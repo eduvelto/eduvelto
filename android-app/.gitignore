@@ -1,0 +1,9 @@
+# Node modules (reinstall with `npm install`)
+node_modules/
+# Gradle / build diagnostics (kept out of the repo; the build recipe is in BUILD.md)
+*.log
+# Local Gradle daemon / caches for this wrapper
+.gradle/
+# Built APKs (the debug APK lives in android/app/build/ — also ignored by android/.gitignore)
+*.apk
+*.aab

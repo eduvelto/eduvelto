@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Base application theme.
+         App-like look (owner design reference, 23 Nov 2026 — 6 admin-app
+         screens): WHITE status bar + WHITE navigation bar with DARK icons,
+         exactly like the reference mockups (9:41 in black on white).
+         This matches the live site, whose header is WHITE (sticky) and
+         whose bottom nav is white — so the system bars blend with the
+         app instead of floating over it.
+         android:windowOptOutEdgeToEdgeEnforcement=true keeps the WebView
+         OUT of the status/navigation-bar areas (system reserves them),
+         so the site's header and bottom nav are never obscured by the
+         status icons or the gesture bar. That opt-out is honoured only
+         when targetSdkVersion is 35 (see variables.gradle) — Android 16
+         ignores it for target 36. -->
+    <style name="AppTheme" parent="Theme.AppCompat.Light.DarkActionBar">
+        <!-- Customize your theme here. -->
+        <item name="colorPrimary">@color/colorPrimary</item>
+        <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
+        <item name="colorAccent">@color/colorAccent</item>
+        <item name="android:statusBarColor">#FFFFFF</item>
+        <item name="android:navigationBarColor">#FFFFFF</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>
+    </style>
+
+    <style name="AppTheme.NoActionBar" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+        <item name="android:background">@null</item>
+        <item name="android:statusBarColor">#FFFFFF</item>
+        <item name="android:navigationBarColor">#FFFFFF</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>
+    </style>
+
+
+    <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
+        <item name="android:background">@drawable/splash</item>
+        <!-- Launch splash is Deep Navy: navy bars + LIGHT (white) icons
+             while the splash shows. MainActivity flips the bars to white
+             + dark icons once the site loads. -->
+        <item name="android:statusBarColor">#0A1F44</item>
+        <item name="android:navigationBarColor">#0A1F44</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>
+    </style>
+</resources>
