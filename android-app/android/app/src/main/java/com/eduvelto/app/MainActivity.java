@@ -1,7 +1,11 @@
 package com.eduvelto.app;
 
+import android.app.DownloadManager;
+import android.net.Uri;
 import android.os.Bundle;
+import android.os.Environment;
 import android.view.WindowManager;
+import android.webkit.URLUtil;
 import androidx.core.view.WindowInsetsControllerCompat;
 import com.getcapacitor.BridgeActivity;
 
@@ -43,6 +47,56 @@ public class MainActivity extends BridgeActivity {
         // Never show a dark flash behind the WebView.
         if (getBridge() != null && getBridge().getWebView() != null) {
             getBridge().getWebView().setBackgroundColor(WHITE);
+        }
+
+        // File downloads (audit fix, 24 Nov 2026): a stock WebView does
+        // not download anything on its own — without this, tapping a
+        // file link (e.g. an official circular PDF) silently does
+        // nothing. Hand http(s) downloads to the system DownloadManager
+        // (visible in Downloads, with a completion notification).
+        // blob:/data: URLs cannot go through DownloadManager (they are
+        // in-memory) — the site handles those in-app via the Filesystem
+        // + Share bridge (see LifePdfToolsPage) instead, so they are
+        // ignored here.
+        if (getBridge() != null && getBridge().getWebView() != null) {
+            getBridge().getWebView().setDownloadListener(
+                (url, userAgent, contentDisposition, mimetype, contentLength) -> {
+                    if (url == null || url.startsWith("blob:") || url.startsWith("data:")) {
+                        return;
+                    }
+                    try {
+                        DownloadManager.Request request =
+                            new DownloadManager.Request(Uri.parse(url));
+                        request.setMimeType(mimetype);
+                        String filename = URLUtil.guessFileName(url, contentDisposition, mimetype);
+                        request.setTitle(filename);
+                        request.setNotificationVisibility(
+                            DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
+                        request.setDestinationInExternalPublicDir(
+                            Environment.DIRECTORY_DOWNLOADS, filename);
+                        request.allowScanningByMediaScanner();
+                        DownloadManager dm = (DownloadManager) getSystemService(DOWNLOAD_SERVICE);
+                        if (dm != null) {
+                            dm.enqueue(request);
+                        }
+                    } catch (Exception ignored) {
+                        // A malformed download URL must never crash the app.
+                    }
+                });
+        }
+
+        // Push topic (audit, 24 Nov 2026): subscribe this install to
+        // 'eduvelto-announcements' so Firebase console sends reach it.
+        // The Capacitor push plugin exposes NO topic API, so this is done
+        // natively via FirebaseMessaging (it queues the subscription
+        // until a token exists). Guarded: without google-services.json
+        // Firebase is not configured and getInstance() throws — push then
+        // stays off silently and the app runs normally.
+        try {
+            com.google.firebase.messaging.FirebaseMessaging.getInstance()
+                    .subscribeToTopic("eduvelto-announcements");
+        } catch (Exception ignored) {
+            // Firebase not configured yet (owner step: google-services.json).
         }
     }
 }

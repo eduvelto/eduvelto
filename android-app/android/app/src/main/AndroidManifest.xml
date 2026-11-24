@@ -2,7 +2,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <application
-        android:allowBackup="true"
+        android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
@@ -22,6 +22,25 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
 
+            <!-- App Links (audit fix, 24 Nov 2026): https://eduvelto.com
+                 links open in the app instead of a browser. This is what
+                 makes Google sign-in work in-app: signInWithRedirect goes
+                 to accounts.google.com (system browser, outside
+                 allowNavigation) and the return to
+                 eduvelto.com/__/auth/handler must land back in this
+                 activity, not in the browser. Verified by
+                 /.well-known/assetlinks.json on the live site (debug
+                 fingerprint now; the release fingerprint must be added
+                 when the release keystore exists). -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" />
+                <data android:host="eduvelto.com" />
+                <data android:host="www.eduvelto.com" />
+            </intent-filter>
+
         </activity>
 
         <provider
@@ -35,7 +54,16 @@
         </provider>
     </application>
 
-    <!-- Permissions -->
-
+    <!-- Permissions (audit, 24 Nov 2026 — minimal set) -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Push notifications on Android 13+ need this RUNTIME permission
+         (the user grants it in a system dialog; the app works fully
+         without it). Declared here so @capacitor/push-notifications can
+         request it; on Android 12 and below it is granted at install. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- DownloadManager writing to public Downloads needs this only on
+         Android 9 and below (scoped storage covers 10+). -->
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28" />
 </manifest>

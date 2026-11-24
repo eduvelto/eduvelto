@@ -3,21 +3,94 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Eduvelto</title>
+<title>Eduvelto — ইন্টারনেট সংযোগ প্রয়োজন</title>
 <style>
-  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
-         background: #0A1F44; color: #F4F1E9; font-family: system-ui, sans-serif; text-align: center; padding: 24px; }
-  h1 { font-size: 28px; margin: 0 0 12px; }
-  p { font-size: 17px; line-height: 1.8; margin: 0 0 20px; }
-  a { display: inline-block; background: #D9A441; color: #142B3B; font-weight: 700;
-      padding: 14px 28px; border-radius: 8px; text-decoration: none; font-size: 18px; }
+  /* Eduvelto Connection Required screen — shown by the Android app when
+     https://eduvelto.com cannot be reached (Capacitor server.errorPath).
+     ONLINE-ONLY by the owner's 09:55 brief: this page stores no content
+     and shows no cached lessons — it only waits for the internet and
+     re-opens the live site the moment it returns. */
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: #0A1F44; color: #F4F1E9; font-family: system-ui, -apple-system, sans-serif;
+    text-align: center; padding: 28px 24px;
+  }
+  main { max-width: 420px; }
+  img.logo { width: 120px; height: auto; margin-bottom: 8px; }
+  h1 { font-size: 26px; margin: 8px 0 4px; color: #FFFFFF; }
+  .tagline { color: #D9A441; font-size: 14px; letter-spacing: 2px; margin: 0 0 20px; }
+  h2 { font-size: 20px; margin: 0 0 10px; color: #FFFFFF; }
+  p { font-size: 16px; line-height: 1.8; margin: 0 0 10px; color: #D7DEE8; }
+  p.en { font-size: 14px; color: #9AA7BA; }
+  button {
+    display: inline-block; margin-top: 14px; background: #D9A441; color: #142B3B;
+    font-weight: 700; font-size: 18px; padding: 14px 34px; border: none; border-radius: 10px;
+    cursor: pointer; min-height: 52px;
+  }
+  button:disabled { opacity: 0.6; cursor: default; }
+  #status { margin-top: 16px; font-size: 14px; color: #9AA7BA; min-height: 22px; }
+  .spin {
+    display: inline-block; width: 16px; height: 16px; border: 2px solid #9AA7BA;
+    border-top-color: #D9A441; border-radius: 50%;
+    animation: spin 1s linear infinite; vertical-align: -3px; margin-right: 6px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
 </style>
 </head>
 <body>
 <main>
+  <img class="logo" src="eduvelto-mark.png" alt="Eduvelto">
   <h1>Eduvelto</h1>
-  <p>ইন্টারনেট সংযোগ ছাড়া Eduvelto খুলবে না।<br>ইন্টারনেট চালু করে আবার চেষ্টা করুন।</p>
-  <a href="https://eduvelto.com">আবার চেষ্টা করুন</a>
+  <p class="tagline">শেখো, এগিয়ে যাও, স্বপ্ন গড়ো</p>
+  <h2>ইন্টারনেট সংযোগ প্রয়োজন</h2>
+  <p>ইন্টারনেট ছাড়া Eduvelto খুলবে না।<br>Wi-Fi বা মোবাইল ডেটা চালু করে আবার চেষ্টা করুন।</p>
+  <p class="en">Internet connection required — please turn on Wi-Fi or mobile data and try again.</p>
+  <button id="retry" type="button">আবার চেষ্টা করুন</button>
+  <p id="status"><span class="spin"></span>সংযোগ ফিরে এলে নিজে থেকেই খুলে যাবে…</p>
 </main>
+<script>
+  // Auto-reconnect: probe the live site every 5 seconds and re-open it
+  // the moment it answers. The probe is a no-cors fetch (opaque response
+  // = online); nothing is downloaded or stored. The Retry button probes
+  // immediately. No service worker, no offline content — online-only.
+  (function () {
+    var SITE = 'https://eduvelto.com/';
+    var PROBE_MS = 5000;
+    var retryBtn = document.getElementById('retry');
+    var statusEl = document.getElementById('status');
+    var probing = false;
+    var timer = null;
+
+    function setStatus(html) { statusEl.innerHTML = html; }
+
+    function probe() {
+      if (probing) return;
+      probing = true;
+      retryBtn.disabled = true;
+      retryBtn.textContent = 'চেষ্টা করা হচ্ছে…';
+      var controller = new AbortController();
+      var timeout = setTimeout(function () { controller.abort(); }, 8000);
+      fetch(SITE, { mode: 'no-cors', cache: 'no-store', signal: controller.signal })
+        .then(function () {
+          clearTimeout(timeout);
+          setStatus('সংযোগ ফিরে এসেছে — খুলছে…');
+          window.location.href = SITE;
+        })
+        .catch(function () {
+          clearTimeout(timeout);
+          probing = false;
+          retryBtn.disabled = false;
+          retryBtn.textContent = 'আবার চেষ্টা করুন';
+          setStatus('<span class="spin"></span>এখনো সংযোগ নেই — নিজে থেকেই চেষ্টা করা হচ্ছে…');
+          timer = setTimeout(probe, PROBE_MS);
+        });
+    }
+
+    retryBtn.addEventListener('click', probe);
+    window.addEventListener('online', probe);
+    timer = setTimeout(probe, PROBE_MS);
+  })();
+</script>
 </body>
 </html>

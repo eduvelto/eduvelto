@@ -23,10 +23,34 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    // Release signing (audit, 24 Nov 2026): the release keystore does
+    // NOT exist yet — it must be created + held by the owner (see
+    // APKPURE-LISTING-AND-KEYSTORE.md §4; losing it means no future
+    // updates under com.eduvelto.app). signingConfig.release is applied
+    // ONLY when the keystore properties are present in
+    // ~/.gradle/gradle.properties (never committed, never in the repo);
+    // without them the release build stays unsigned and still succeeds.
+    // R8 / minify stays OFF until a device test proves the shrunk app
+    // runs (Capacitor plugins + reflection make an untested R8 pass
+    // risky — enabling it blind could break the app on users' phones).
+    signingConfigs {
+        release {
+            if (project.hasProperty('eduveltoReleaseStoreFile')) {
+                storeFile file(project.property('eduveltoReleaseStoreFile'))
+                storePassword project.property('eduveltoReleaseStorePassword')
+                keyAlias project.property('eduveltoReleaseKeyAlias')
+                keyPassword project.property('eduveltoReleaseKeyPassword')
+            }
+        }
+    }
     buildTypes {
         release {
             minifyEnabled false
+            shrinkResources false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            if (project.hasProperty('eduveltoReleaseStoreFile')) {
+                signingConfig signingConfigs.release
+            }
         }
     }
 }
@@ -47,6 +71,14 @@ dependencies {
     androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
     androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
     implementation project(':capacitor-cordova-android-plugins')
+    // Push topic subscription (audit, 24 Nov 2026): MainActivity calls
+    // FirebaseMessaging.subscribeToTopic() directly, so the app module
+    // needs firebase-messaging on its own compile classpath — the push
+    // plugin's copy is `implementation` (not `api`), so it is NOT visible
+    // here. Version must match the plugin's default (25.0.1); Gradle
+    // resolves any drift to the highest version. Harmless without
+    // google-services.json (the call is try/catch-guarded at runtime).
+    implementation 'com.google.firebase:firebase-messaging:25.0.1'
 }
 
 apply from: 'capacitor.build.gradle'

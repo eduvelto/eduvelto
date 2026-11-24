@@ -1,5 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <paths xmlns:android="http://schemas.android.com/apk/res/android">
-    <external-path name="my_images" path="." />
-    <cache-path name="my_cache_images" path="." />
+    <!-- Audit fix, 24 Nov 2026: the previous file shared the WHOLE
+         external-storage root and the WHOLE cache dir (path="."). Scope
+         is now two dedicated subdirectories only:
+         - external "Eduvelto/" (files the user explicitly saves/shares)
+         - cache "shared/" (in-app generated files handed to the system
+           share sheet, e.g. PDFs from Life PDF Tools — the site writes
+           them to Cache/shared/ via the Filesystem bridge).
+         Per-URI grants still apply; narrowing the paths bounds what any
+         future share call can ever expose. -->
+    <external-path name="eduvelto_shared" path="Eduvelto/" />
+    <cache-path name="eduvelto_cache_shared" path="shared/" />
 </paths>

@@ -25,6 +25,16 @@ const config: CapacitorConfig = {
     // link (YouTube, Facebook, LinkedIn, payment pages) opens in the
     // system browser.
     allowNavigation: ['eduvelto.com', 'www.eduvelto.com'],
+    // Offline routing (audit fix, 24 Nov 2026): when the main-frame load
+    // of https://eduvelto.com fails (no internet), Capacitor's
+    // BridgeWebViewClient routes the error to server.errorPath, served
+    // from the bundled webDir at https://localhost/<errorPath>. Without
+    // this line getErrorUrl() is null and the user sees the stock
+    // Android WebView network-error page instead of our Connection
+    // Required screen. www/index.html IS that screen (Retry +
+    // auto-reconnect); it stores no content offline — the app is
+    // online-only by the owner's 09:55 brief.
+    errorPath: 'index.html',
   },
   android: {
     // Keep the app usable on older phones; Capacitor 8 default is 26+.
