@@ -29,6 +29,32 @@ Free Job letters (as of 26 Nov): A, B, C, E, F, K, O, Q, S, T, U, V, W, X, Y, Z.
 Admission DU/GST/RU worker (ADMQ family), so the letter K is confusing in Job
 context even though `JOBQ-K###` strings would not collide with `ADMQ-*`.
 
+## PYQ mirror drafts — `PYQ-` (Phase 4, 29 Nov 2026)
+
+Previous-year questions extracted from third-party transcriptions of the
+real exam papers — NO official PYQ source exists for any of these exams
+(BPSC, BSCS/Bangladesh Bank, DPE and NTRCA publish no official papers or
+keys; universities publish none either). Every `PYQ-` question carries
+`source_status: mirror-not-official` + a `source_note`, and
+`review_verdict: NEEDS-REVIEW` — the owner verifies every key before any
+of them can be published. IDs encode the paper question number where the
+mirror gives one (45th BCS: 1–200 minus the 3 image questions).
+
+| Prefix | Worker | Files | IDs | Status |
+|---|---|---|---|---|
+| `PYQ-BCS47-###` | Phase 4 — BCS | `job-questions-drafts/bcs/bcs-47th-preliminary-draft.json` | 001–200 (198) | draft |
+| `PYQ-BCS45-###` | Phase 4 — BCS | `job-questions-drafts/bcs/bcs-45th-preliminary-draft.json` | 001–200 (197) | draft |
+| `PYQ-BCS44-###` | Phase 4 — BCS | `job-questions-drafts/bcs/bcs-44th-preliminary-draft.json` | 001–200 (199) | draft |
+| `PYQ-BCS43-*` | Phase 4 — BCS | `job-questions-drafts/bcs/bcs-43rd-preliminary-draft.json` | 001–200 (197; incl. `PYQ-BCS43-X01`, no verified paper number) | draft |
+| `PYQ-BANK-2024-###` | Phase 4 — Bank | `job-questions-drafts/bank/bank-combined-officer-cash-2024-draft.json` | 001–096 (96) | draft |
+| `PYQ-BANK-2025-###` | Phase 4 — Bank | `job-questions-drafts/bank/bank-combined-officer-cash-2025-draft.json` | 001–100 (100) | draft |
+| `PYQ-BANK-2025G-###` | Phase 4 — Bank | `job-questions-drafts/bank/bank-combined-officer-general-2025-draft.json` | 001–100 (100) | draft |
+| `PYQ-BANK-2026-###` | Phase 4 — Bank | `job-questions-drafts/bank/bank-combined-senior-officer-2026-draft.json` | 001–100 (100) | draft |
+| `PYQ-NTRCA18-SCH-###` | Phase 4 — NTRCA | `job-questions-drafts/ntrca/ntrca-18th-school-draft.json` | 001–100 (100) | draft |
+| `PYQ-NTRCA18-SCH2-###` | Phase 4 — NTRCA | `job-questions-drafts/ntrca/ntrca-18th-school-2-draft.json` | 001–099 (99) | draft |
+| `PYQ-NTRCA18-COL-###` | Phase 4 — NTRCA | `job-questions-drafts/ntrca/ntrca-18th-college-draft.json` | 001–099 (99) | draft |
+| `PYQ-PRIMARY-2023-###` | Phase 4 — Primary | `job-questions-drafts/primary/primary-1st-phase-2023-draft.json` | 001–075 (75) | draft |
+
 ## Admission bank — `ADMQ-`
 
 | Prefix | Worker | Files | IDs | Status |

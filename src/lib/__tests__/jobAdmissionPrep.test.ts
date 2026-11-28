@@ -236,7 +236,10 @@ describe('Verified pool counts (28 Nov 2026; chunks 29 Nov 2026)', () => {
     expect(BANK_STATE.jobVerified).toBe(1208);
     expect(BANK_STATE.jobFixed).toBe(132);
     expect(BANK_STATE.jobNeedsFix).toBe(1);
-    expect(BANK_STATE.jobNeedsReview).toBe(5007);
+    // 5,007 + 1,560 Phase 4 mirror PYQ drafts (791 BCS + 769
+    // Bank/NTRCA/Primary), all NEEDS-REVIEW, mirror-not-official.
+    expect(BANK_STATE.jobNeedsReview).toBe(6567);
+    expect(BANK_STATE.jobPyqMirrorDrafts).toBe(1560);
     expect(BANK_STATE.admissionVerified).toBe(0);
     expect(BANK_STATE.admissionPyq).toBe(0);
     expect(BANK_STATE.bcs46thPyqInBank).toBe(173);

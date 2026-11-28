@@ -449,7 +449,16 @@ export const BANK_STATE = {
   jobVerified: 1208,
   jobFixed: 132,
   jobNeedsFix: 1,
-  jobNeedsReview: 5007,
+  jobNeedsReview: 6567,
+  /** Phase 4 mirror PYQ drafts (29 Nov 2026) inside jobNeedsReview:
+   *  1,560 NEEDS-REVIEW questions extracted from third-party
+   *  transcriptions of real papers (791 BCS 47th/45th/44th/43rd +
+   *  769 Bank/NTRCA/Primary) — NO official PYQ source exists for
+   *  any of these exams, so every one is mirror-not-official and
+   *  the owner verifies every key. They carry no explanations
+   *  (none exist in the sources), so the bank importer rejects
+   *  them until explanations are added during verification. */
+  jobPyqMirrorDrafts: 1560,
   admissionReviewed: 977,
   admissionVerified: 0,
   admissionPyq: 0,

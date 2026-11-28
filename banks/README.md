@@ -150,3 +150,91 @@ reversible from the pre-shuffle sources (B `reviewed/` + C
 - NTRCA 19th pattern + 52nd BCS circular + BCS viva 100 vs 200 —
   unresolved per C-job §5/§9; bank keeps targeting the verified
   50th BCS / 18th NTRCA patterns.
+
+---
+
+## Phase 4 — PYQ sourcing (29 Nov 2026, owner order "kuje ne question")
+
+Headline finding: **NO official previous-year question paper exists for
+any exam in scope.** BPSC, BSCS/Bangladesh Bank, DPE and NTRCA publish
+notices, circulars, results and syllabuses only — no official papers or
+answer keys. Universities (DU, Medical/Dental, BUET, CKRUET, GST,
+Agriculture) publish none either. Every question below is therefore a
+third-party transcription (mirror) of a real paper, flagged
+`source_status: mirror-not-official` with a `source_note`, and
+`review_verdict: NEEDS-REVIEW` throughout. The owner verifies every key
+(full verification, not a light check) before any of them can be
+published. Nothing here is labelled verified, and nothing was invented.
+
+### Landed (1,560 NEEDS-REVIEW drafts, all mirror-not-official)
+
+| Paper | File | Qs | With key |
+|---|---|---|---|
+| 47th BCS Preliminary, 19 Sep 2025, Set-01 | `job-questions-drafts/bcs/bcs-47th-preliminary-draft.json` | 198 | 197 |
+| 45th BCS Preliminary, 19 May 2023 | `job-questions-drafts/bcs/bcs-45th-preliminary-draft.json` | 197 | 196 |
+| 44th BCS Preliminary, 27 May 2022, Set 4 | `job-questions-drafts/bcs/bcs-44th-preliminary-draft.json` | 199 | 199 |
+| 43rd BCS Preliminary, 29 Oct 2021 | `job-questions-drafts/bcs/bcs-43rd-preliminary-draft.json` | 197 | 197 |
+| Combined 5 Bank Officer (Cash), 11 Jul 2025, Set B | `job-questions-drafts/bank/bank-combined-officer-cash-2025-draft.json` | 100 | 100 |
+| Combined 7 Bank Officer (Cash), 24 May 2024, Set B | `job-questions-drafts/bank/bank-combined-officer-cash-2024-draft.json` | 96 | 95 |
+| Combined 9 Bank Officer (General), 4 Jul 2025, Set B | `job-questions-drafts/bank/bank-combined-officer-general-2025-draft.json` | 100 | 99 |
+| Combined 11 Bank Senior Officer, 13 Nov 2026, Set A | `job-questions-drafts/bank/bank-combined-senior-officer-2026-draft.json` | 100 | 100 |
+| 18th NTRCA School, 15 Mar 2024, Set Shiuli Code-4 | `job-questions-drafts/ntrca/ntrca-18th-school-draft.json` | 100 | 100 |
+| 18th NTRCA School-2, 15 Mar 2024, Set Shiuli Code-2 | `job-questions-drafts/ntrca/ntrca-18th-school-2-draft.json` | 99 | 97 |
+| 18th NTRCA College, 15 Mar 2024, Set Joba Code-1 | `job-questions-drafts/ntrca/ntrca-18th-college-draft.json` | 99 | 99 |
+| Primary Asst Teacher 1st Phase, 8 Dec 2023, Set 3671 | `job-questions-drafts/primary/primary-1st-phase-2023-draft.json` | 75 | 75 |
+
+Total 1,560 (1,554 with keys, 6 with `correct_index: null` and a quoted
+`answer_note`). ID prefixes `PYQ-BCS43/44/45/47-*`, `PYQ-BANK-2024/
+2025/2025G/2026-*`, `PYQ-NTRCA18-SCH/SCH2/COL-*`,
+`PYQ-PRIMARY-2023-*` are registered in `ID-NAMESPACES.md`.
+Sourcing notes: `~/workspace/eduorbit/phase4-sourcing/bcs/
+README-SOURCING.md`, `~/workspace/eduorbit/phase4-sourcing/
+job-others/SOURCING-NOTES.md`, `~/workspace/eduorbit/phase4-sourcing/
+admission/REPORT.md`.
+
+### Import gate status (dry-run 29 Nov 2026: 207 files, 8,930 seen)
+
+- The 1,554 keyed Phase 4 drafts are **rejected by the importer for
+  empty explanation** — no explanations exist in the mirror sources,
+  and none were invented. They become importable once explanations
+  are written during owner/teacher verification. The 6 keyless ones
+  are rejected for no answer key. The importer reports 0 unregistered
+  prefixes and 0 missing citations for these files.
+- The 5 exact-duplicate rejections (JOBQ-D278, JOBQ-I211, JOBQ-D060,
+  JOBQ-G017, JOBQ-J960) are pre-existing JOBQ-vs-JOBQ duplicates, not
+  introduced by Phase 4. (Generic stems such as "নিচের কোন বানানটি
+  শুদ্ধ?" recur across papers with different options — those are
+  distinct questions, not duplicates.)
+- Known key conflicts are flagged per question in `source_note` and
+  must be decided by the owner: 45th BCS #50/#97/#98/#100/#123/#144/
+  #161/#184/#190/#196/#197/#198, 43rd #84, 47th #165, plus 47th Q110
+  and 45th Q72 (null key).
+
+### NOT delivered (say plainly)
+
+- 42nd BCS (Special, 26 Feb 2021): mirror gives 100 general-part
+  stems + answer text only, no options; medical 100 Q are a different
+  syllabus; paper images exist but no OCR was available in the
+  sandbox.
+- Primary 9 Jan 2026 (90 Q): only a scanned-image PDF exists; no
+  OCR in the sandbox.
+- NTRCA 17th & 16th: text sources give questions + answer text only,
+  no 4 options; the 17th solve PDF has garbled Bangla extraction.
+- Admission (DU/Medical/BUET/CKRUET/GST/Agriculture): 0 official
+  papers, 0 drafts. Mirrors exist but were not bulk-copied — their
+  keys are third-party-solved with no official key to check against.
+  A mirror-sourcing pass needs the owner's explicit approval.
+- 46th BCS was NOT re-extracted: its 173 verified PYQs are already
+  published (public bundle 208).
+
+### Bank totals after Phase 4
+
+Job drafts 6,348 → 7,908 (NEEDS-REVIEW 5,007 → 6,567, incl. the 1,560
+mirror drafts); Admission 977 unchanged; master index 11,043 (all
+NEEDS-REVIEW, no `source` field on any entry) vs 7,325 landed before
+Phase 4 — the 3,718 gap is unlanded pre-dedup material, not extra
+content. Only the 977 Admission drafts carry a literal `source`
+field, and those are circular/syllabus citations, not question-level
+sources. The only genuinely reliable-source questions remain the
+published 208 (35 owner-verified Batch-1 + 173 verified 46th BCS
+PYQs).
