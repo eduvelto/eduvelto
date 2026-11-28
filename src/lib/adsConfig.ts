@@ -144,6 +144,20 @@ export function getPageAdType(pathname: string): PageAdType {
   if (path === '/exam') return 'exam';
   // Timed job mocks are exams in progress — NO ads (23 Nov 2026 rule).
   if (seg[0] === 'jobs' && seg[1] === 'mock') return 'exam';
+  // Phase 6 (29 Nov 2026): every route where the student ANSWERS
+  // questions is an exam. The old classifier left these as 'unknown',
+  // so the bottom banner showed DURING the exam — the syllabus
+  // section mocks, the live exams, the practice-answering screens
+  // and the academic practice pages. Listing-only pages under the
+  // same prefixes (e.g. /jobs/wrong-answers, /jobs/recent-repeated)
+  // stay normal pages — the banner is fine there.
+  if (seg[0] === 'jobs' && seg[1] === 'syllabus-mock') return 'exam';
+  if (seg[0] === 'jobs' && seg[1] === 'live-exam') return 'exam';
+  if (seg[0] === 'jobs' && seg[1] === 'practice') return 'exam';
+  if (seg[0] === 'jobs' && seg[1] === 'wrong-answers' && seg[2] === 'practice') return 'exam';
+  if (seg[0] === 'jobs' && seg[1] === 'bcs' && seg[2] === 'practice') return 'exam';
+  if (seg[0] === 'learn' && seg[1] === 'practice') return 'exam';
+  if (path === '/mock-exam' || path === '/live-exam' || path === '/free-quiz') return 'exam';
   // Job mock results are after the exam — the banner returns there.
   if (seg[0] === 'jobs' && seg[1] === 'result') return 'exam-result';
   // Articles (no routes exist yet — /blog is a Part 1 item). The policy

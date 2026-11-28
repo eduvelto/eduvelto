@@ -90,6 +90,34 @@ describe('getPageAdType', () => {
     expect(getPageAdType('/jobs/bcs-english')).toBe('unknown');
   });
 
+  it('Phase 6: syllabus mocks, live exams and practice-answering screens are exams (no ads during tests)', () => {
+    // Syllabus section mocks (Phase 2/3 exam engine) — bn + en.
+    expect(getPageAdType('/jobs/syllabus-mock')).toBe('exam');
+    expect(getPageAdType('/jobs/syllabus-mock/bcs')).toBe('exam');
+    expect(getPageAdType('/bn/jobs/syllabus-mock/bcs')).toBe('exam');
+    expect(getPageAdType('/en/jobs/syllabus-mock/bank')).toBe('exam');
+    // Live exams.
+    expect(getPageAdType('/jobs/live-exam/bcs')).toBe('exam');
+    expect(getPageAdType('/live-exam')).toBe('exam');
+    // Practice-answering screens.
+    expect(getPageAdType('/jobs/practice/bcs')).toBe('exam');
+    expect(getPageAdType('/jobs/wrong-answers/practice/t1')).toBe('exam');
+    expect(getPageAdType('/jobs/bcs/practice/english')).toBe('exam');
+    expect(getPageAdType('/bn/jobs/bcs/practice/english')).toBe('exam');
+    expect(getPageAdType('/learn/practice')).toBe('exam');
+    expect(getPageAdType('/learn/practice/class-6/english')).toBe('exam');
+    expect(getPageAdType('/mock-exam')).toBe('exam');
+    expect(getPageAdType('/free-quiz')).toBe('exam');
+    // No banner on any of them.
+    expect(getBannerPlacementForPath('/jobs/syllabus-mock/bcs')).toBeNull();
+    expect(getBannerPlacementForPath('/bn/learn/practice/class-6/english')).toBeNull();
+    expect(getBannerPlacementForPath('/free-quiz')).toBeNull();
+    // Listing-only pages under the same prefixes keep the banner.
+    expect(getPageAdType('/jobs/wrong-answers')).not.toBe('exam');
+    expect(getPageAdType('/jobs/recent-repeated')).not.toBe('exam');
+    expect(getBannerPlacementForPath('/jobs/recent-repeated')).toBe('bottom-banner');
+  });
+
   it('classifies article routes (no article routes exist yet — policy is ready)', () => {
     expect(getPageAdType('/blog')).toBe('article');
     expect(getPageAdType('/blog/hello')).toBe('article');

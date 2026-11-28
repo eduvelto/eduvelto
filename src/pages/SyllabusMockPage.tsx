@@ -32,6 +32,15 @@
 // in every subject, so they get none. The result is labelled
 // practice only — never a real exam result (same binding label as
 // the job engine).
+// Phase 6 (29 Nov 2026): (C) Exam Readiness Score on the result
+// screen + latest score per mock on the hub — 50% accuracy, 30%
+// speed, 20% coverage, formula disclosed, Eduvelto's own scale;
+// (D) cut-mark comparison — "প্রকাশিত হয়নি" until a cut-mark is
+// sourced (BPSC publishes none); (F) Date-Seeded Live Model Test
+// on the BCS hub — daily 21:00 + Friday 10:00 (Dhaka), 30 questions
+// from the verified pool only, identical paper per date + slot;
+// (G) no ads during exams — see adsConfig.ts (syllabus mocks,
+// live exams and practice screens classify as 'exam').
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
@@ -49,7 +58,7 @@ import {
   type SectionMockPlan,
   type SyllabusMockPlan,
 } from '../lib/jobAdmissionPrep';
-import { chunkSlugForSubject, loadVerifiedChunk } from '../lib/verifiedQuestionChunks';
+import { chunkSlugForSubject, loadAllVerifiedChunks, loadVerifiedChunk } from '../lib/verifiedQuestionChunks';
 import {
   clearMistakeBank,
   loadMistakeBank,
@@ -57,6 +66,34 @@ import {
   recordMistakes,
 } from '../lib/mistakeBank';
 import { buildWeaknessRadar } from '../lib/weaknessRadar';
+import {
+  drawSeededLivePaper,
+  nextSeededLiveSlot,
+  SEEDED_LIVE_MINUTES,
+  SEEDED_LIVE_NEGATIVE_MARKING,
+  SEEDED_LIVE_PACE_SECONDS,
+  SEEDED_LIVE_QUESTION_COUNT,
+  type SeededLiveSlot,
+} from '../lib/seededLiveExam';
+import {
+  computeReadiness,
+  loadReadiness,
+  READINESS_BAND_BN,
+  READINESS_BAND_EN,
+  READINESS_FORMULA_BN,
+  READINESS_FORMULA_EN,
+  READINESS_FORMULA_UNTIMED_BN,
+  READINESS_FORMULA_UNTIMED_EN,
+  READINESS_SCALE_NOTE_BN,
+  READINESS_SCALE_NOTE_EN,
+  saveReadiness,
+  type SavedReadiness,
+} from '../lib/readinessScore';
+import {
+  CUT_MARK_NOT_PUBLISHED_BN,
+  CUT_MARK_NOT_PUBLISHED_EN,
+  latestCutMark,
+} from '../lib/cutMarks';
 
 const EXAM_NAMES: Record<string, { bn: string; en: string }> = {
   bcs: { bn: 'বিসিএস', en: 'BCS' },
@@ -98,6 +135,22 @@ export default function SyllabusMockPage() {
   // lazy JSON chunk, fetched on demand).
   const [loadingMock, setLoadingMock] = useState(false);
   const [loadError, setLoadError] = useState(false);
+  // Phase 6F — Date-Seeded Live Model Test: the next scheduled
+  // slot (daily 21:00 + Friday 10:00, Dhaka time), the paper's
+  // verified-pool size, and its per-subject counts for the honest
+  // coverage line. The live paper draws from the verified pool
+  // only — never drafts.
+  const [liveMode, setLiveMode] = useState(false);
+  const [loadingLive, setLoadingLive] = useState(false);
+  const [liveSlot, setLiveSlot] = useState<SeededLiveSlot | null>(null);
+  const [livePoolSize, setLivePoolSize] = useState(0);
+  const [liveBySubject, setLiveBySubject] = useState<{ bn: string; en: string; count: number }[]>([]);
+  // Phase 6C — latest saved readiness per section mock ('section:<subject>')
+  // and for the live paper ('live'), shown on the hub.
+  const [readinessByKey, setReadinessByKey] = useState<Record<string, SavedReadiness>>({});
+  // Distinct topics in the SERVING pool of the running attempt —
+  // the denominator of the readiness coverage component.
+  const poolTopicsRef = useRef<Set<string>>(new Set());
   // Phase 5 — Smart Mistake Bank: revision test from the banked
   // mistakes (no timer, no negative marking), the bank size for the
   // hub count line, and the two-step clear confirmation.
@@ -118,6 +171,21 @@ export default function SyllabusMockPage() {
     plan?.sectionMocks[0] ??
     null;
 
+  /** Phase 6F — the live paper runs as a pseudo section mock: 30
+   *  questions, 18 minutes, −0.50, from the verified pool only. */
+  const LIVE_MOCK: SectionMockPlan = {
+    subjectNameEn: 'Live Model Test',
+    subjectNameBn: 'লাইভ মডেল টেস্ট',
+    questionCount: SEEDED_LIVE_QUESTION_COUNT,
+    timeMinutes: SEEDED_LIVE_MINUTES,
+    negativeMarking: SEEDED_LIVE_NEGATIVE_MARKING,
+    poolSize: 0,
+    sectionMarks: SEEDED_LIVE_QUESTION_COUNT,
+  };
+  const runningMock: SectionMockPlan | null = liveMode
+    ? { ...LIVE_MOCK, poolSize: livePoolSize }
+    : activeMock;
+
   // Switching exam resets any running mock.
   useEffect(() => {
     setPhase('plan');
@@ -126,23 +194,56 @@ export default function SyllabusMockPage() {
     setIndex(0);
     setSelectedSubject(null);
     setMistakeMode(false);
+    setLiveMode(false);
+    setLiveSlot(null);
+    setLivePoolSize(0);
+    setLiveBySubject([]);
     setConfirmClearMistakes(false);
     recordedRef.current = null;
+    poolTopicsRef.current = new Set();
     if (timerRef.current) clearInterval(timerRef.current);
   }, [examSlug]);
 
   // The hub count line: refresh the bank size whenever the hub is shown.
   useEffect(() => {
-    if (phase === 'plan') setMistakeCount(loadMistakeBank().length);
-  }, [phase]);
+    if (phase !== 'plan') return;
+    setMistakeCount(loadMistakeBank().length);
+    setLiveSlot(nextSeededLiveSlot(new Date()));
+    const map: Record<string, SavedReadiness> = {};
+    for (const m of plan?.sectionMocks ?? []) {
+      const r = loadReadiness(examSlug, m.subjectNameEn);
+      if (r) map[`section:${m.subjectNameEn}`] = r;
+    }
+    const live = loadReadiness(examSlug, 'live');
+    if (live) map.live = live;
+    setReadinessByKey(map);
+  }, [phase, examSlug, plan]);
 
   useEffect(() => () => {
     if (timerRef.current) clearInterval(timerRef.current);
   }, []);
 
+  /** Shared countdown for every timed attempt (section mock and
+   *  live paper alike): reaching zero submits the attempt. */
+  const startTimer = (totalSeconds: number) => {
+    if (timerRef.current) clearInterval(timerRef.current);
+    setSecondsLeft(totalSeconds);
+    timerRef.current = setInterval(() => {
+      setSecondsLeft((s) => {
+        if (s <= 1) {
+          if (timerRef.current) clearInterval(timerRef.current);
+          setPhase('done');
+          return 0;
+        }
+        return s - 1;
+      });
+    }, 1000);
+  };
+
   const startSectionMock = async () => {
     if (!activeMock || loadingMock) return;
     setMistakeMode(false);
+    setLiveMode(false);
     recordedRef.current = null;
     const slug = chunkSlugForSubject(activeMock.subjectNameEn);
     if (!slug) {
@@ -161,22 +262,14 @@ export default function SyllabusMockPage() {
           ? chunk.questions.filter((q) => q.kind === 'batch1')
           : chunk.questions;
       const picked = shuffle(pool).slice(0, activeMock.questionCount);
+      // Readiness coverage denominator: the distinct topics in the
+      // serving pool (not just the picked slice).
+      poolTopicsRef.current = new Set(pool.map((q) => q.topic));
       setQuestions(picked);
       setAnswers({});
       setIndex(0);
-      setSecondsLeft(activeMock.timeMinutes * 60);
       setPhase('playing');
-      if (timerRef.current) clearInterval(timerRef.current);
-      timerRef.current = setInterval(() => {
-        setSecondsLeft((s) => {
-          if (s <= 1) {
-            if (timerRef.current) clearInterval(timerRef.current);
-            setPhase('done');
-            return 0;
-          }
-          return s - 1;
-        });
-      }, 1000);
+      startTimer(activeMock.timeMinutes * 60);
     } catch {
       setLoadError(true);
     } finally {
@@ -203,8 +296,56 @@ export default function SyllabusMockPage() {
     setIndex(0);
     setSecondsLeft(0);
     setMistakeMode(true);
+    setLiveMode(false);
     recordedRef.current = null;
     setPhase('playing');
+  };
+
+  /** Phase 6F — start the Live Model Test for the next scheduled
+   *  slot: load every verified chunk, draw the slot's seeded paper
+   *  (30 questions from the verified pool only), and play it in the
+   *  same timed view as a section mock (18 min, −0.50). The paper
+   *  is identical for everyone on this date + slot. */
+  const startLiveExam = async () => {
+    if (loadingLive || !liveSlot) return;
+    setLiveMode(true);
+    setMistakeMode(false);
+    recordedRef.current = null;
+    setLoadingLive(true);
+    setLoadError(false);
+    try {
+      const chunks = await loadAllVerifiedChunks();
+      const pools = chunks.map((c) => c.questions);
+      const total = pools.reduce((n, p) => n + p.length, 0);
+      const paper = drawSeededLivePaper(pools, liveSlot.dateKey, liveSlot.kind, SEEDED_LIVE_QUESTION_COUNT);
+      const subjectOf = new Map<string, { bn: string; en: string }>();
+      for (const c of chunks) {
+        for (const q of c.questions) subjectOf.set(q.id, { bn: c.subjectBn, en: c.subjectEn });
+      }
+      const counts = new Map<string, { bn: string; en: string; count: number }>();
+      for (const q of paper) {
+        const s = subjectOf.get(q.id);
+        if (!s) continue;
+        const entry = counts.get(s.en) ?? { ...s, count: 0 };
+        entry.count += 1;
+        counts.set(s.en, entry);
+      }
+      // Readiness coverage denominator: the distinct topics in the
+      // whole verified pool (the live paper's source).
+      poolTopicsRef.current = new Set(chunks.flatMap((c) => c.questions.map((q) => q.topic)));
+      setLivePoolSize(total);
+      setLiveBySubject([...counts.values()]);
+      setQuestions(paper);
+      setAnswers({});
+      setIndex(0);
+      setPhase('playing');
+      startTimer(SEEDED_LIVE_MINUTES * 60);
+    } catch {
+      setLoadError(true);
+      setLiveMode(false);
+    } finally {
+      setLoadingLive(false);
+    }
   };
 
   /** Phase 5 — clear ONLY the mistake bank (two-step confirm in the UI). */
@@ -218,16 +359,10 @@ export default function SyllabusMockPage() {
    *  into the mistake bank exactly once. Runs for section mocks and
    *  for mistake-bank revision tests alike (a re-missed question
    *  bumps its miss count); right answers and skips are never saved
-   *  (enforced inside recordMistakes). */
-  useEffect(() => {
-    if (phase !== 'done' || questions.length === 0) return;
-    const key = questions.map((q) => q.id).join('|');
-    if (recordedRef.current === key) return;
-    recordedRef.current = key;
-    recordMistakes(questions, answers, examSlug, activeMock?.subjectNameEn ?? '');
-    setMistakeCount(loadMistakeBank().length);
-  }, [phase, questions, answers, examSlug, activeMock]);
-
+   *  (enforced inside recordMistakes). Phase 6C — a timed attempt
+   *  also saves its readiness score for the hub (section mock or
+   *  live paper). (Defined below the readiness memo it reads, so
+   *  the memo is initialised before this effect ever runs.) */
   const result = useMemo(() => {
     if (phase !== 'done') return null;
     let correct = 0;
@@ -240,11 +375,18 @@ export default function SyllabusMockPage() {
       else wrong++;
     }
     // Mistake-bank revision is practice with no penalty; a section
-    // mock uses its verified negative marking.
-    const negativeMarking = mistakeMode ? 0 : activeMock?.negativeMarking ?? 0;
+    // mock or the live paper uses its verified negative marking.
+    const negativeMarking = mistakeMode ? 0 : runningMock?.negativeMarking ?? 0;
     const score = correct - wrong * negativeMarking;
-    return { correct, wrong, skipped, score, total: questions.length, negativeMarking };
-  }, [phase, questions, answers, activeMock, mistakeMode]);
+    // Elapsed seconds for the readiness speed component (null for
+    // untimed revision — the timer never runs there).
+    const elapsedSeconds = mistakeMode
+      ? null
+      : runningMock
+        ? runningMock.timeMinutes * 60 - secondsLeft
+        : null;
+    return { correct, wrong, skipped, score, total: questions.length, negativeMarking, elapsedSeconds };
+  }, [phase, questions, answers, activeMock, runningMock, secondsLeft, mistakeMode]);
 
   /** Per-topic scorecard for the attempt just finished (Phase 3,
    *  29 Nov 2026): attempted + correct per question topic, computed
@@ -281,6 +423,52 @@ export default function SyllabusMockPage() {
   }, [phase, topicStats]);
 
   const weakestTopics = radar?.weakest ?? [];
+
+  /** Phase 6C — Exam Readiness Score for the attempt just
+   *  finished (timed attempts only; revision has no timer, so no
+   *  speed component and no readiness score). Accuracy from the
+   *  result, speed from elapsed time vs the official 36 s/question
+   *  pace (every timed mock on this page runs at that pace),
+   *  coverage from the topics attempted vs the serving pool. */
+  const readiness = useMemo(() => {
+    if (phase !== 'done' || mistakeMode || !result) return null;
+    const attempted = result.correct + result.wrong;
+    const avg =
+      result.elapsedSeconds !== null && attempted > 0
+        ? result.elapsedSeconds / attempted
+        : null;
+    return computeReadiness({
+      correct: result.correct,
+      attempted,
+      avgSecondsPerQuestion: avg,
+      paceSecondsPerQuestion: SEEDED_LIVE_PACE_SECONDS,
+      topicsAttempted: topicStats.filter((s) => s.attempted > 0).length,
+      topicsTotal: poolTopicsRef.current.size,
+    });
+  }, [phase, mistakeMode, result, topicStats]);
+
+  /** Phase 6D — latest sourced cut-mark for this exam (null when
+   *  none was ever published — the honest state for every exam
+   *  today). A section/live-paper score is never compared to a
+   *  full-exam cut-mark; the comparison unlocks with a full mock. */
+  const latestCut = useMemo(
+    () => (phase === 'done' ? latestCutMark(examSlug) : null),
+    [phase, examSlug],
+  );
+
+  /** Runs once per finished attempt: mistake-bank recording +
+   *  readiness saving (see the comment above `result`). */
+  useEffect(() => {
+    if (phase !== 'done' || questions.length === 0) return;
+    const key = questions.map((q) => q.id).join('|');
+    if (recordedRef.current === key) return;
+    recordedRef.current = key;
+    recordMistakes(questions, answers, examSlug, liveMode ? 'Live Model Test' : activeMock?.subjectNameEn ?? '');
+    setMistakeCount(loadMistakeBank().length);
+    if (!mistakeMode && readiness) {
+      saveReadiness(examSlug, liveMode ? 'live' : activeMock?.subjectNameEn ?? '', readiness);
+    }
+  }, [phase, questions, answers, examSlug, activeMock, liveMode, mistakeMode, readiness]);
 
   const examName = EXAM_NAMES[examSlug];
 
@@ -377,6 +565,47 @@ export default function SyllabusMockPage() {
             </AlertBox>
           )}
 
+          {examSlug === 'bcs' && liveSlot ? (
+            <Card style={{ marginBottom: 12 }}>
+              <h2 style={{ margin: '0 0 8px', fontSize: 18 }}>
+                {t({ bn: 'লাইভ মডেল টেস্ট', en: 'Live Model Test' })}
+              </h2>
+              <p style={{ margin: '0 0 6px', lineHeight: 1.8 }}>
+                {t({
+                  bn: `পরের লাইভ: ${liveSlot.labelBn} — প্রতিদিন রাত ৯:০০ ও প্রতি শুক্রবার সকাল ১০:০০।`,
+                  en: `Next live: ${liveSlot.labelEn} — every day 9:00 PM and every Friday 10:00 AM.`,
+                })}
+              </p>
+              <p style={{ margin: '0 0 10px', lineHeight: 1.8, color: 'var(--ink-soft)' }}>
+                {t({
+                  bn: `${bnDigits(SEEDED_LIVE_QUESTION_COUNT)}টি প্রশ্ন, ${bnDigits(SEEDED_LIVE_MINUTES)} মিনিট, ভুল উত্তরে −${bnDigits(SEEDED_LIVE_NEGATIVE_MARKING.toFixed(2))}। পেপারটি ${bnDigits(RECENT_REPEATED_COUNT)}টি যাচাইকৃত প্রশ্ন থেকে তারিখ + স্লটের বীজ দিয়ে বানানো — একই তারিখে সবাই একই পেপার পায়।`,
+                  en: `${SEEDED_LIVE_QUESTION_COUNT} questions, ${SEEDED_LIVE_MINUTES} minutes, −${SEEDED_LIVE_NEGATIVE_MARKING.toFixed(2)} per wrong answer. The paper is drawn from ${RECENT_REPEATED_COUNT} verified questions by a date + slot seed — everyone on the same date gets the same paper.`,
+                })}
+              </p>
+              {readinessByKey.live ? (
+                <p style={{ margin: '0 0 10px', lineHeight: 1.8 }}>
+                  {t({
+                    bn: `সর্বশেষ লাইভ প্রস্তুতি: ${bnDigits(readinessByKey.live.score)}% (${READINESS_BAND_BN[readinessByKey.live.band]})`,
+                    en: `Latest live readiness: ${readinessByKey.live.score}% (${READINESS_BAND_EN[readinessByKey.live.band]})`,
+                  })}
+                </p>
+              ) : null}
+              {loadError ? (
+                <AlertBox tone="info">
+                  {t({
+                    bn: 'প্রশ্ন লোড করা যায়নি — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।',
+                    en: 'The questions could not be loaded — check your connection and try again.',
+                  })}
+                </AlertBox>
+              ) : null}
+              <Button variant="primary" onClick={() => void startLiveExam()} loading={loadingLive}>
+                {loadingLive
+                  ? t({ bn: 'লাইভ পেপার বানানো হচ্ছে…', en: 'Building the live paper…' })
+                  : t({ bn: 'লাইভ পেপার শুরু করুন →', en: 'Start the live paper →' })}
+              </Button>
+            </Card>
+          ) : null}
+
           {plan.sectionMocks.length > 0 ? (
             <Card style={{ marginTop: 12 }}>
               <h2 style={{ margin: '0 0 8px', fontSize: 18 }}>
@@ -406,6 +635,15 @@ export default function SyllabusMockPage() {
                       bn: `${bnDigits(m.questionCount)}টি প্রশ্ন, ${bnDigits(m.timeMinutes)} মিনিট — ${bnDigits(m.sectionMarks)} নম্বরের বিভাগে ${bnDigits(m.poolSize)}টি যাচাইকৃত প্রশ্ন`,
                       en: `${m.questionCount} questions, ${m.timeMinutes} minutes — ${m.poolSize} verified questions in a ${m.sectionMarks}-mark section`,
                     })}
+                    {readinessByKey[`section:${m.subjectNameEn}`] ? (
+                      <>
+                        <br />
+                        {t({
+                          bn: `সর্বশেষ প্রস্তুতি: ${bnDigits(readinessByKey[`section:${m.subjectNameEn}`]!.score)}% (${READINESS_BAND_BN[readinessByKey[`section:${m.subjectNameEn}`]!.band]})`,
+                          en: `Latest readiness: ${readinessByKey[`section:${m.subjectNameEn}`]!.score}% (${READINESS_BAND_EN[readinessByKey[`section:${m.subjectNameEn}`]!.band]})`,
+                        })}
+                      </>
+                    ) : null}
                   </button>
                 ))}
               </div>
@@ -541,10 +779,15 @@ export default function SyllabusMockPage() {
                   bn: 'ভুল-ব্যাংক অনুশীলন — সময়সীমা নেই, ভুল উত্তরে নম্বর কাটা হয় না। অনুশীলন মক — নিয়োগ পরীক্ষার ফল নয়।',
                   en: 'Mistake-bank revision — no time limit, no negative marking. Practice mock — not a recruitment exam result.',
                 })
-              : t({
-                  bn: 'অনুশীলন মক — নিয়োগ পরীক্ষার ফল নয়।',
-                  en: 'Practice mock — not a recruitment exam result.',
-                })}
+              : liveMode
+                ? t({
+                    bn: 'লাইভ মডেল টেস্ট — একই তারিখে সবাই একই পেপার পায়। অনুশীলন মক — নিয়োগ পরীক্ষার ফল নয়।',
+                    en: 'Live Model Test — everyone on the same date gets the same paper. Practice mock — not a recruitment exam result.',
+                  })
+                : t({
+                    bn: 'অনুশীলন মক — নিয়োগ পরীক্ষার ফল নয়।',
+                    en: 'Practice mock — not a recruitment exam result.',
+                  })}
           </p>
         </>
       ) : phase === 'done' && result ? (
@@ -575,6 +818,14 @@ export default function SyllabusMockPage() {
                 {t({
                   bn: 'ভুল-ব্যাংক অনুশীলন — শুধু আপনার ভুল প্রশ্নগুলো দিয়ে অনুশীলন।',
                   en: 'Mistake-bank revision — practise with only the questions you got wrong.',
+                })}
+              </p>
+            ) : null}
+            {liveMode && liveBySubject.length > 0 ? (
+              <p style={{ margin: '6px 0 0', lineHeight: 1.8, color: 'var(--ink-soft)' }}>
+                {t({
+                  bn: `এই পেপার ${bnDigits(livePoolSize)}টি যাচাইকৃত প্রশ্ন থেকে নেওয়া — ${liveBySubject.map((s) => `${s.bn} ${bnDigits(s.count)}`).join(' · ')}। একই তারিখে সবাই একই পেপার পায়।`,
+                  en: `This paper was drawn from ${livePoolSize} verified questions — ${liveBySubject.map((s) => `${s.en} ${s.count}`).join(' · ')}. Everyone on the same date gets the same paper.`,
                 })}
               </p>
             ) : null}
@@ -693,6 +944,53 @@ export default function SyllabusMockPage() {
               )}
             </Card>
           ) : null}
+          {readiness ? (
+            <Card style={{ margin: '12px 0' }}>
+              <h2 style={{ margin: '0 0 8px', fontSize: 18 }}>
+                {t({ bn: 'প্রস্তুতি স্কোর', en: 'Exam Readiness Score' })}
+              </h2>
+              <p style={{ margin: '0 0 6px', lineHeight: 1.8 }}>
+                {t({
+                  bn: `${bnDigits(readiness.score)}% — ${READINESS_BAND_BN[readiness.band]} (নির্ভুলতা ${bnDigits(readiness.accuracyPct)}% · গতি ${readiness.speedPct === null ? '—' : `${bnDigits(readiness.speedPct)}%`} · কভারেজ ${bnDigits(readiness.coveragePct)}%)।`,
+                  en: `${readiness.score}% — ${READINESS_BAND_EN[readiness.band]} (accuracy ${readiness.accuracyPct}% · speed ${readiness.speedPct === null ? '—' : `${readiness.speedPct}%`} · coverage ${readiness.coveragePct}%).`,
+                })}
+              </p>
+              <p style={{ margin: '0 0 6px', lineHeight: 1.8, color: 'var(--ink-soft)' }}>
+                {t({
+                  bn: readiness.untimed ? READINESS_FORMULA_UNTIMED_BN : READINESS_FORMULA_BN,
+                  en: readiness.untimed ? READINESS_FORMULA_UNTIMED_EN : READINESS_FORMULA_EN,
+                })}
+              </p>
+              <p style={{ margin: 0, lineHeight: 1.8, color: 'var(--ink-soft)' }}>
+                {t({ bn: READINESS_SCALE_NOTE_BN, en: READINESS_SCALE_NOTE_EN })}
+              </p>
+            </Card>
+          ) : null}
+          <Card style={{ margin: '12px 0' }}>
+            <h2 style={{ margin: '0 0 8px', fontSize: 18 }}>
+              {t({ bn: 'কাট-মার্ক তুলনা', en: 'Cut-Mark Comparison' })}
+            </h2>
+            {latestCut ? (
+              <p style={{ margin: 0, lineHeight: 1.8 }}>
+                {t({
+                  bn: `সর্বশেষ প্রকাশিত কাট-মার্ক (${latestCut.year}): ${bnDigits(latestCut.mark)} নম্বর — উৎস: ${latestCut.source}। এই তুলনা শুধু পূর্ণাঙ্গ মকের স্কোরের সাথে করা যায় — বিভাগের মক বা লাইভ পেপারের নম্বর পূর্ণ পরীক্ষার কাট-মার্কের সাথে মেলানো যায় না।`,
+                  en: `Latest published cut-mark (${latestCut.year}): ${latestCut.mark} marks — source: ${latestCut.source}. This comparison only works for a full-mock score — a section-mock or live-paper score cannot be compared with a full-exam cut-mark.`,
+                })}
+              </p>
+            ) : (
+              <>
+                <p style={{ margin: '0 0 6px', lineHeight: 1.8 }}>
+                  {t({ bn: CUT_MARK_NOT_PUBLISHED_BN, en: CUT_MARK_NOT_PUBLISHED_EN })}
+                </p>
+                <p style={{ margin: 0, lineHeight: 1.8, color: 'var(--ink-soft)' }}>
+                  {t({
+                    bn: 'পূর্ণাঙ্গ মক চালু হলে এবং কাট-মার্ক প্রকাশিত হলে স্কোরের সাথে তুলনা দেখানো হবে — বিভাগের মক বা লাইভ পেপারের নম্বর পূর্ণ পরীক্ষার কাট-মার্কের সাথে মেলানো যায় না।',
+                    en: 'Once a full mock runs and a cut-mark is published, the comparison will appear here — a section-mock or live-paper score cannot be compared with a full-exam cut-mark.',
+                  })}
+                </p>
+              </>
+            )}
+          </Card>
           <Card style={{ margin: '12px 0' }}>
             <h2 style={{ margin: '0 0 8px', fontSize: 18 }}>
               {t({ bn: 'ভুল ব্যাংক', en: 'Mistake Bank' })}
