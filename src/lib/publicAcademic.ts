@@ -255,7 +255,7 @@ export const PUBLIC_ACADEMIC_CHAPTERS: PublicAcademicChapter[] = (() => {
   );
 })();
 
-/** Classes with verified practice questions (class + subject pairs).
+/** Classes with practice questions (class + subject pairs).
  *  Class 10 shares the Class 9 pool (same combined draft set — no
  *  separate Class 10 set) and Class 12 shares the Class 11 pool (same
  *  combined draft set — no separate Class 12 set), so every class-9 row

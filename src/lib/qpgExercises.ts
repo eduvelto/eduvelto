@@ -2,7 +2,7 @@
 //
 // Printable practice sheets built per EXERCISE (অনুশীলনী), not per
 // chapter. A teacher picks a book → chapter → one or more exercises
-// and gets a sheet of verified practice questions for exactly those
+// and gets a sheet of practice questions for exactly those
 // exercises. The sheet is the smaller, exercise-grained sibling of
 // the chapter paper.
 //

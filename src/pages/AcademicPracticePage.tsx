@@ -1,9 +1,11 @@
 // Eduvelto — Academic chapter practice (Education Hub, 26 Nov 2026).
 //
-// Chapter-wise practice for the Education Hub, fed by the SAME verified
+// Chapter-wise practice for the Education Hub, fed by the SAME practice
 // bank as the Question Maker (QPG): the static pool in
-// src/lib/publicAcademic.ts (Classes 3–6, twelve subjects, 810 verified
-// questions). A question verified once appears in both places
+// src/lib/publicAcademic.ts (Classes 6–11, 35 subjects, 2,201 original
+// practice questions — 1,842 MCQ + 359 CQ — each checked once against
+// its cited NCTB lesson; NOT board / previous-year questions). A question
+// checked once appears in both places
 // — teachers generate papers from it in /question-maker, students
 // practise it here, chapter by chapter.
 //
@@ -15,8 +17,8 @@
 //
 // Static data only — zero Firestore reads, no login (same pattern as
 // the public BCS English practice). A chapter exists only when it
-// holds verified questions; any other class/subject/chapter shows the
-// honest "যাচাই চলছে" empty state, never filler, never NEEDS-REVIEW
+// holds practice questions; any other class/subject/chapter shows the
+// honest "প্রস্তুতি চলছে" empty state, never filler, never NEEDS-REVIEW
 // drafts, never invented questions.
 
 import { useMemo, useState } from 'react';
@@ -56,19 +58,20 @@ function subjectLabel(classId: string, subjectId: string, lang: Lang): string {
   return subjectId;
 }
 
-const VERIFIED_BADGE_BN = 'যাচাইকৃত অনুশীলন প্রশ্ন — NCTB পাঠভিত্তিক (বোর্ড প্রশ্ন নয়)';
-const VERIFIED_BADGE_EN = 'Verified practice questions — NCTB lesson-based (not board questions)';
+const PRACTICE_BADGE_BN = 'অনুশীলন প্রশ্ন — NCTB পাঠভিত্তিক (বোর্ড প্রশ্ন নয়)';
+const PRACTICE_BADGE_EN = 'Practice questions — NCTB lesson-based (not board questions)';
 
-/** Pool-truth caveat: Class 9 was verified against the Dakhil editions
- *  and Class 11–12 against standard references + syllabus (no HSC book
- *  in the workspace). Shown on the class subject pages (landing 27 Nov 2026). */
-function VerificationCaveat({ classId, lang }: { classId: string; lang: Lang }) {
+/** Pool-truth caveat (Phase 5D): Class 9 was checked against the Dakhil
+ *  editions and Class 11–12 against standard references + syllabus
+ *  (no HSC book in the workspace). Shown on the class subject pages
+ *  (landing 27 Nov 2026). */
+function PracticeCaveat({ classId, lang }: { classId: string; lang: Lang }) {
   if (classId === 'class-9' || classId === 'class-10') {
     return (
       <p style={{ fontSize: 14, lineHeight: 1.7, margin: '0 0 16px', color: 'var(--muted)' }}>
         {lang === 'bn'
-          ? 'নবম–দশম শ্রেণির প্রশ্ন দাখিল সংস্করণের বই অনুযায়ী যাচাই করা।'
-          : 'Class 9–10 questions verified against the Dakhil edition of the NCTB books.'}
+          ? 'নবম–দশম শ্রেণির প্রশ্ন দাখিল সংস্করণের বইয়ের পাঠের সাথে মিলিয়ে একবার দেখা হয়েছে।'
+          : 'Class 9–10 questions checked once against the Dakhil edition of the NCTB books.'}
       </p>
     );
   }
@@ -76,20 +79,20 @@ function VerificationCaveat({ classId, lang }: { classId: string; lang: Lang }) 
     return (
       <p style={{ fontSize: 14, lineHeight: 1.7, margin: '0 0 16px', color: 'var(--muted)' }}>
         {lang === 'bn'
-          ? 'একাদশ–দ্বাদশ শ্রেণির প্রশ্ন মানসম্মত তথ্যসূত্র ও সিলেবাস অনুযায়ী যাচাই করা; এইচএসসি বইয়ের সঙ্গে মিলিয়ে দেখা হয়নি।'
-          : 'Class 11–12 questions verified against standard references and the syllabus; not yet checked against the HSC textbooks.'}
+          ? 'একাদশ–দ্বাদশ শ্রেণির প্রশ্ন মানসম্মত তথ্যসূত্র ও সিলেবাস অনুযায়ী একবার দেখা হয়েছে; এইচএসসি বইয়ের সঙ্গে মিলিয়ে দেখা হয়নি।'
+          : 'Class 11–12 questions checked once against standard references and the syllabus; not yet checked against the HSC textbooks.'}
       </p>
     );
   }
   return null;
 }
 
-function VerifiedNote({ lang }: { lang: Lang }) {
+function PracticeNote({ lang }: { lang: Lang }) {
   return (
     <AlertBox tone="info">
       {lang === 'bn'
-        ? 'এই প্রশ্নগুলো NCTB পাঠের জন্য নতুন করে লেখা অনুশীলন প্রশ্ন — কোনোটাই বোর্ড / বিগত বছরের প্রশ্ন নয়। প্রতিটি প্রশ্ন তার পাঠের বইয়ের সাথে মিলিয়ে যাচাই করা হয়েছে।'
-        : 'These are newly written practice questions for the NCTB lessons — none of them is a board / previous-year question. Every question was verified against its lesson in the book.'}
+        ? 'এই প্রশ্নগুলো NCTB পাঠের জন্য নতুন করে লেখা অনুশীলন প্রশ্ন — কোনোটাই বোর্ড / বিগত বছরের প্রশ্ন নয়। প্রতিটি প্রশ্ন তার পাঠের বইয়ের সাথে মিলিয়ে একবার দেখা হয়েছে।'
+        : 'These are newly written practice questions for the NCTB lessons — none of them is a board / previous-year question. Every question was checked once against its lesson in the book.'}
     </AlertBox>
   );
 }
@@ -107,11 +110,11 @@ function PracticeHub() {
       />
       <p style={{ fontSize: 16, lineHeight: 1.75 }}>
         {lang === 'bn'
-          ? 'প্রতিটি অধ্যায়ের (Unit) যাচাইকৃত অনুশীলন প্রশ্ন দিয়ে অনুশীলন করুন — উত্তর দিলেই সঠিক উত্তর ও ব্যাখ্যা দেখতে পাবেন। প্রশ্নগুলো NCTB বইয়ের পাঠের সাথে মিলিয়ে যাচাই করা। লগইন ছাড়াই অনুশীলন করা যায়।'
-          : 'Practise with verified practice questions for every chapter (Unit) — see the correct answer and explanation as soon as you answer. Every question was verified against its NCTB book lesson. No login needed.'}
+          ? 'প্রতিটি অধ্যায়ের (Unit) অনুশীলন প্রশ্ন দিয়ে অনুশীলন করুন — উত্তর দিলেই সঠিক উত্তর ও ব্যাখ্যা দেখতে পাবেন। প্রশ্নগুলো NCTB বইয়ের পাঠের সাথে মিলিয়ে একবার দেখা হয়েছে। লগইন ছাড়াই অনুশীলন করা যায়।'
+          : 'Practise with practice questions for every chapter (Unit) — see the correct answer and explanation as soon as you answer. Every question was checked once against its NCTB book lesson. No login needed.'}
       </p>
       <p style={{ margin: '0 0 16px' }}>
-        <Chip tone="gold">{lang === 'bn' ? VERIFIED_BADGE_BN : VERIFIED_BADGE_EN}</Chip>
+        <Chip tone="gold">{lang === 'bn' ? PRACTICE_BADGE_BN : PRACTICE_BADGE_EN}</Chip>
       </p>
       <h2 style={{ fontSize: 20, margin: '24px 0 12px' }}>
         {lang === 'bn' ? 'যে শ্রেণিতে অনুশীলন আছে' : 'Classes with practice'}
@@ -125,8 +128,8 @@ function PracticeHub() {
           </h3>
           <p style={{ fontSize: 15, lineHeight: 1.75, margin: '0 0 10px' }}>
             {lang === 'bn'
-              ? `${toBnDigits(r.chapterCount)}টি অধ্যায় • ${toBnDigits(r.questionCount)}টি যাচাইকৃত অনুশীলন প্রশ্ন`
-              : `${r.chapterCount} chapters • ${r.questionCount} verified practice questions`}
+              ? `${toBnDigits(r.chapterCount)}টি অধ্যায় • ${toBnDigits(r.questionCount)}টি অনুশীলন প্রশ্ন`
+              : `${r.chapterCount} chapters • ${r.questionCount} practice questions`}
           </p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
             {publicAcademicChaptersFor(r.classId, r.subjectId).map((c) => (
@@ -137,11 +140,11 @@ function PracticeHub() {
           </div>
         </Card>
       ))}
-      <VerifiedNote lang={lang} />
+      <PracticeNote lang={lang} />
       <p style={{ fontSize: 14, lineHeight: 1.7, marginTop: 16 }}>
         {lang === 'bn'
-          ? 'অন্য শ্রেণি ও বিষয়ের প্রশ্ন যাচাই চলছে — যাচাই শেষ হলেই এখানে যোগ হবে। শিক্ষকরা এই একই প্রশ্ন দিয়ে প্রশ্নপত্র বানাতে পারেন: '
-          : 'Questions for other classes and subjects are being verified — they will appear here once verified. Teachers can build question papers from these same questions: '}
+          ? 'অন্য শ্রেণি ও বিষয়ের প্রশ্ন প্রস্তুতি চলছে — তৈরি হলেই এখানে যোগ হবে। শিক্ষকরা এই একই প্রশ্ন দিয়ে প্রশ্নপত্র বানাতে পারেন: '
+          : 'Questions for other classes and subjects are being prepared — they will appear here once ready. Teachers can build question papers from these same questions: '}
         <Link to="/question-maker">
           {lang === 'bn' ? 'প্রশ্নপত্র তৈরি' : 'Question Maker'}
         </Link>
@@ -165,8 +168,8 @@ function SubjectPage({ classId, subjectId }: { classId: string; subjectId: strin
           ]}
         />
         <EmptyState
-          bn="এই শ্রেণি / বিষয়ের যাচাইকৃত প্রশ্ন এখনো তৈরি হয়নি — যাচাই চলছে। যাচাই শেষ হলেই এখানে অধ্যায়ভিত্তিক অনুশীলন আসবে।"
-          en="Verified questions for this class / subject are not ready yet — verification is in progress. Chapter-wise practice will appear here once verified."
+          bn="এই শ্রেণি / বিষয়ের অনুশীলন প্রশ্ন এখনো তৈরি হয়নি — প্রস্তুতি চলছে। তৈরি হলেই এখানে অধ্যায়ভিত্তিক অনুশীলন আসবে।"
+          en="Practice questions for this class / subject are not ready yet — preparation is in progress. Chapter-wise practice will appear here once ready."
         />
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 16 }}>
           <LinkButton to="/learn/practice" variant="primary">
@@ -188,13 +191,13 @@ function SubjectPage({ classId, subjectId }: { classId: string; subjectId: strin
       />
       <p style={{ fontSize: 16, lineHeight: 1.75 }}>
         {lang === 'bn'
-          ? `${classLabel(classId, 'bn')} ${subjectLabel(classId, subjectId, 'bn')} — ${toBnDigits(chapters.length)}টি অধ্যায়ে মোট ${toBnDigits(total)}টি যাচাইকৃত অনুশীলন প্রশ্ন। অধ্যায় বেছে নিন, উত্তর দিন, সাথে সাথে সঠিক উত্তর ও ব্যাখ্যা দেখুন।`
-          : `${classLabel(classId, 'en')} ${subjectLabel(classId, subjectId, 'en')} — ${total} verified practice questions across ${chapters.length} chapters. Pick a chapter, answer, and see the correct answer and explanation right away.`}
+          ? `${classLabel(classId, 'bn')} ${subjectLabel(classId, subjectId, 'bn')} — ${toBnDigits(chapters.length)}টি অধ্যায়ে মোট ${toBnDigits(total)}টি অনুশীলন প্রশ্ন। অধ্যায় বেছে নিন, উত্তর দিন, সাথে সাথে সঠিক উত্তর ও ব্যাখ্যা দেখুন।`
+          : `${classLabel(classId, 'en')} ${subjectLabel(classId, subjectId, 'en')} — ${total} practice questions across ${chapters.length} chapters. Pick a chapter, answer, and see the correct answer and explanation right away.`}
       </p>
       <p style={{ margin: '0 0 16px' }}>
-        <Chip tone="gold">{lang === 'bn' ? VERIFIED_BADGE_BN : VERIFIED_BADGE_EN}</Chip>
+        <Chip tone="gold">{lang === 'bn' ? PRACTICE_BADGE_BN : PRACTICE_BADGE_EN}</Chip>
       </p>
-      <VerificationCaveat classId={classId} lang={lang} />
+      <PracticeCaveat classId={classId} lang={lang} />
       <div style={{ display: 'grid', gap: 12 }}>
         {chapters.map((c: PublicAcademicChapter) => (
           <Card key={c.id}>
@@ -217,7 +220,7 @@ function SubjectPage({ classId, subjectId }: { classId: string; subjectId: strin
         ))}
       </div>
       <div style={{ marginTop: 24 }}>
-        <VerifiedNote lang={lang} />
+        <PracticeNote lang={lang} />
       </div>
     </PageShell>
   );
@@ -368,8 +371,8 @@ function ChapterPractice({
           ]}
         />
         <EmptyState
-          bn="এই অধ্যায়ের যাচাইকৃত প্রশ্ন এখনো তৈরি হয়নি — যাচাই চলছে। যাচাই শেষ হলেই এখানে অনুশীলন আসবে।"
-          en="Verified questions for this chapter are not ready yet — verification is in progress. Practice will appear here once verified."
+          bn="এই অধ্যায়ের অনুশীলন প্রশ্ন এখনো তৈরি হয়নি — প্রস্তুতি চলছে। তৈরি হলেই এখানে অনুশীলন আসবে।"
+          en="Practice questions for this chapter are not ready yet — preparation is in progress. Practice will appear here once ready."
         />
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 16 }}>
           <LinkButton to={`/learn/practice/${classId}/${subjectId}`} variant="primary">
@@ -395,7 +398,7 @@ function ChapterPractice({
         ]}
       />
       <p style={{ margin: '0 0 16px' }}>
-        <Chip tone="gold">{lang === 'bn' ? VERIFIED_BADGE_BN : VERIFIED_BADGE_EN}</Chip>
+        <Chip tone="gold">{lang === 'bn' ? PRACTICE_BADGE_BN : PRACTICE_BADGE_EN}</Chip>
       </p>
 
       {/* Progress — answered / total + score, live as the student answers. */}
@@ -484,7 +487,7 @@ function ChapterPractice({
         ))}
       </div>
 
-      <VerifiedNote lang={lang} />
+      <PracticeNote lang={lang} />
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 24 }}>
         {prev ? (
           <LinkButton to={`/learn/practice/${classId}/${subjectId}/${prev.id}`} variant="outline">
@@ -519,6 +522,7 @@ export default function AcademicPracticePage() {
   return <PracticeHub />;
 }
 
-// Re-exported for tests / future callers: total verified Academic
-// questions in the pool (810 today — grows as batches are verified).
+// Re-exported for tests / future callers: total practice Academic
+// questions in the pool (2,201 today — 1,842 MCQ + 359 CQ; grows as
+// batches are prepared).
 export const ACADEMIC_PRACTICE_TOTAL = PUBLIC_ACADEMIC_QUESTIONS.length;

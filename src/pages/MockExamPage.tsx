@@ -308,8 +308,8 @@ export default function MockExamPage() {
     >
       <p style={{ color: '#5A6478', margin: '0 0 20px' }}>
         {t({
-          bn: 'যাচাইকৃত অনুশীলন প্রশ্নে নিজের গতিতে মক পরীক্ষা দিন — সময় শেষ হলে উত্তর জমা হয়ে যাবে।',
-          en: 'Take a self-paced mock exam on verified practice questions — answers submit when the time ends.',
+          bn: 'অনুশীলন প্রশ্নে নিজের গতিতে মক পরীক্ষা দিন — সময় শেষ হলে উত্তর জমা হয়ে যাবে।',
+          en: 'Take a self-paced mock exam on practice questions — answers submit when the time ends.',
         })}
       </p>
 
@@ -397,7 +397,7 @@ export default function MockExamPage() {
                             {' '}
                             {cat.category === 'academic' ? (
                               <Chip tone="outline">
-                                {t({ bn: 'যাচাইকৃত অনুশীলন প্রশ্ন', en: 'Verified practice questions' })}
+                                {t({ bn: 'অনুশীলন প্রশ্ন', en: 'Practice questions' })}
                               </Chip>
                             ) : null}
                           </div>
@@ -423,8 +423,8 @@ export default function MockExamPage() {
           <h2 style={{ margin: '0 0 6px', fontSize: 20 }}>{lang === 'bn' ? meta.titleBn : meta.titleEn}</h2>
           <p style={{ margin: '0 0 6px', color: '#5A6478' }}>
             {t({
-              bn: `${bundle.questions.length}টি যাচাইকৃত অনুশীলন প্রশ্ন · ${timeMinutesFor(bundle.questions.length)} মিনিট · প্রতি প্রশ্নে ১ নম্বর`,
-              en: `${bundle.questions.length} verified practice questions · ${timeMinutesFor(bundle.questions.length)} minutes · 1 mark per question`,
+              bn: `${bundle.questions.length}টি অনুশীলন প্রশ্ন · ${timeMinutesFor(bundle.questions.length)} মিনিট · প্রতি প্রশ্নে ১ নম্বর`,
+              en: `${bundle.questions.length} practice questions · ${timeMinutesFor(bundle.questions.length)} minutes · 1 mark per question`,
             })}
           </p>
           {fromCache ? (

@@ -81,7 +81,7 @@ export default function AboutPage() {
 
       {/* Live counts + what Eduvelto is NOT (24 Nov 2026, brand-SEO
           wave 1, trust draft §1): the counts are the live library
-          numbers (609 books / 2,307 chapters / 23,346 questions),
+          numbers (609 books / 2,307 chapters / 23,259 questions),
           the 35 published BCS English questions and the 7 Opportunity
           Hub listings. Only classes with books are named (28 Nov 2026:
           Class 1–5 and 6–8 have no books, so they are not listed). */}

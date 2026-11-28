@@ -398,14 +398,17 @@ const ADMISSION_TILES = [
 
 // Audit-verified library totals (24 Nov 2026 audit, §8.10): the
 // live book list gives the book count, but chapter/question totals
-// are not stored on the Book rows — these constants are the verified
-// figures, never the mockup's invented numbers.
-// VERIFIED_QUESTION_COUNT = 23,259 is effective AFTER the 25 Nov 2026
+// are not stored on the Book rows — these constants are the library
+// figures, never the mockup's invented numbers. They are lesson-pack
+// item counts (Phase 5 audit, 29 Nov 2026): NOT NCTB-textbook
+// questions and NOT verified questions — the on-screen labels say
+// just "Chapters" / "Questions" for that reason.
+// LIBRARY_QUESTION_COUNT = 23,259 is effective AFTER the 25 Nov 2026
 // NCTB crons (15:00 2nd-paper + 15:30 MCQ rebuild): the 24 Nov backup
 // total is 23,346, and the crons remove 87 questions (39 exam-set +
 // 48 MCQ-set). Before those crons run, the live total is still 23,346.
-const VERIFIED_CHAPTER_COUNT = 2307;
-const VERIFIED_QUESTION_COUNT = 23259;
+const LIBRARY_CHAPTER_COUNT = 2307;
+const LIBRARY_QUESTION_COUNT = 23259;
 
 function bnNum(n: number): string {
   return n.toLocaleString('bn-BD');
@@ -1080,11 +1083,11 @@ export default function HomePage() {
               <span>{t({ bn: 'বই', en: 'Books' })}</span>
             </div>
             <div className="ev-rd-stat">
-              <strong>{bnNum(VERIFIED_CHAPTER_COUNT)}</strong>
+              <strong>{bnNum(LIBRARY_CHAPTER_COUNT)}</strong>
               <span>{t({ bn: 'অধ্যায়', en: 'Chapters' })}</span>
             </div>
             <div className="ev-rd-stat">
-              <strong>{bnNum(VERIFIED_QUESTION_COUNT)}</strong>
+              <strong>{bnNum(LIBRARY_QUESTION_COUNT)}</strong>
               <span>{t({ bn: 'প্রশ্ন', en: 'Questions' })}</span>
             </div>
             <div className="ev-rd-stat">

@@ -50,6 +50,13 @@ import {
   type SyllabusMockPlan,
 } from '../lib/jobAdmissionPrep';
 import { chunkSlugForSubject, loadVerifiedChunk } from '../lib/verifiedQuestionChunks';
+import {
+  clearMistakeBank,
+  loadMistakeBank,
+  mistakeBankQuestions,
+  recordMistakes,
+} from '../lib/mistakeBank';
+import { buildWeaknessRadar } from '../lib/weaknessRadar';
 
 const EXAM_NAMES: Record<string, { bn: string; en: string }> = {
   bcs: { bn: 'বিসিএস', en: 'BCS' },
@@ -91,6 +98,16 @@ export default function SyllabusMockPage() {
   // lazy JSON chunk, fetched on demand).
   const [loadingMock, setLoadingMock] = useState(false);
   const [loadError, setLoadError] = useState(false);
+  // Phase 5 — Smart Mistake Bank: revision test from the banked
+  // mistakes (no timer, no negative marking), the bank size for the
+  // hub count line, and the two-step clear confirmation.
+  const [mistakeMode, setMistakeMode] = useState(false);
+  const [mistakeCount, setMistakeCount] = useState(0);
+  const [confirmClearMistakes, setConfirmClearMistakes] = useState(false);
+  // Guards the one-time recording of an attempt's wrong answers
+  // into the bank (the done-phase effect runs once per attempt;
+  // StrictMode's double effect and re-renders must not double-count).
+  const recordedRef = useRef<string | null>(null);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   // The mock actually running (or about to run). Derived, never
@@ -108,8 +125,16 @@ export default function SyllabusMockPage() {
     setAnswers({});
     setIndex(0);
     setSelectedSubject(null);
+    setMistakeMode(false);
+    setConfirmClearMistakes(false);
+    recordedRef.current = null;
     if (timerRef.current) clearInterval(timerRef.current);
   }, [examSlug]);
+
+  // The hub count line: refresh the bank size whenever the hub is shown.
+  useEffect(() => {
+    if (phase === 'plan') setMistakeCount(loadMistakeBank().length);
+  }, [phase]);
 
   useEffect(() => () => {
     if (timerRef.current) clearInterval(timerRef.current);
@@ -117,6 +142,8 @@ export default function SyllabusMockPage() {
 
   const startSectionMock = async () => {
     if (!activeMock || loadingMock) return;
+    setMistakeMode(false);
+    recordedRef.current = null;
     const slug = chunkSlugForSubject(activeMock.subjectNameEn);
     if (!slug) {
       setLoadError(true);
@@ -162,8 +189,47 @@ export default function SyllabusMockPage() {
     setPhase('done');
   };
 
+  /** Phase 5 — Smart Mistake Bank revision test: the banked
+   *  questions become the question set, played in the same playing
+   *  view but with NO timer and NO negative marking — revision, not
+   *  an exam. Works even on exams with no section mocks, because
+   *  the bank is global to the browser. */
+  const startMistakeTest = () => {
+    const bank = loadMistakeBank();
+    if (bank.length === 0) return;
+    if (timerRef.current) clearInterval(timerRef.current);
+    setQuestions(shuffle(mistakeBankQuestions(bank)));
+    setAnswers({});
+    setIndex(0);
+    setSecondsLeft(0);
+    setMistakeMode(true);
+    recordedRef.current = null;
+    setPhase('playing');
+  };
+
+  /** Phase 5 — clear ONLY the mistake bank (two-step confirm in the UI). */
+  const handleClearMistakes = () => {
+    clearMistakeBank();
+    setMistakeCount(0);
+    setConfirmClearMistakes(false);
+  };
+
+  /** Phase 5 — when an attempt finishes, record its wrong answers
+   *  into the mistake bank exactly once. Runs for section mocks and
+   *  for mistake-bank revision tests alike (a re-missed question
+   *  bumps its miss count); right answers and skips are never saved
+   *  (enforced inside recordMistakes). */
+  useEffect(() => {
+    if (phase !== 'done' || questions.length === 0) return;
+    const key = questions.map((q) => q.id).join('|');
+    if (recordedRef.current === key) return;
+    recordedRef.current = key;
+    recordMistakes(questions, answers, examSlug, activeMock?.subjectNameEn ?? '');
+    setMistakeCount(loadMistakeBank().length);
+  }, [phase, questions, answers, examSlug, activeMock]);
+
   const result = useMemo(() => {
-    if (phase !== 'done' || !activeMock) return null;
+    if (phase !== 'done') return null;
     let correct = 0;
     let wrong = 0;
     let skipped = 0;
@@ -173,9 +239,12 @@ export default function SyllabusMockPage() {
       else if (a === q.correctLetter) correct++;
       else wrong++;
     }
-    const score = correct - wrong * activeMock.negativeMarking;
-    return { correct, wrong, skipped, score, total: questions.length };
-  }, [phase, questions, answers, activeMock]);
+    // Mistake-bank revision is practice with no penalty; a section
+    // mock uses its verified negative marking.
+    const negativeMarking = mistakeMode ? 0 : activeMock?.negativeMarking ?? 0;
+    const score = correct - wrong * negativeMarking;
+    return { correct, wrong, skipped, score, total: questions.length, negativeMarking };
+  }, [phase, questions, answers, activeMock, mistakeMode]);
 
   /** Per-topic scorecard for the attempt just finished (Phase 3,
    *  29 Nov 2026): attempted + correct per question topic, computed
@@ -203,9 +272,15 @@ export default function SyllabusMockPage() {
     return found ? t({ bn: found.nameBn, en: found.nameEn }) : topic;
   }
 
-  const weakestTopics = topicStats.filter(
-    (s) => s.attempted >= 2 && s.correct / s.attempted < 0.5,
-  );
+  /** Phase 5 — Weakness Radar: extends the Phase 3 per-topic stats
+   *  above into weakest-first percentages. The stats are computed
+   *  once (topicStats) and passed in — never recomputed here. */
+  const radar = useMemo(() => {
+    if (phase !== 'done') return null;
+    return buildWeaknessRadar(topicStats);
+  }, [phase, topicStats]);
+
+  const weakestTopics = radar?.weakest ?? [];
 
   const examName = EXAM_NAMES[examSlug];
 
@@ -366,6 +441,47 @@ export default function SyllabusMockPage() {
               </p>
             </Card>
           )}
+
+          <Card style={{ marginTop: 12 }}>
+            <h2 style={{ margin: '0 0 8px', fontSize: 18 }}>
+              {t({ bn: 'ভুল ব্যাংক', en: 'Mistake Bank' })}
+            </h2>
+            <p style={{ margin: '0 0 10px', lineHeight: 1.8 }}>
+              {t({
+                bn: `ভুল ব্যাংকে ${bnDigits(mistakeCount)}টি প্রশ্ন জমা আছে — মকে ভুল করলেই প্রশ্ন এখানে জমা হয়, শুধু আপনার ব্রাউজারেই থাকে।`,
+                en: `${mistakeCount} question${mistakeCount === 1 ? '' : 's'} saved in your mistake bank — a question lands here whenever you get it wrong in a mock, stored only in your browser.`,
+              })}
+            </p>
+            {mistakeCount > 0 ? (
+              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                <Button variant="primary" onClick={startMistakeTest}>
+                  {t({ bn: 'শুধু ভুলগুলো দিয়ে অনুশীলন করুন →', en: 'Practise with my mistakes only →' })}
+                </Button>
+                {confirmClearMistakes ? (
+                  <>
+                    <Button variant="outline" onClick={handleClearMistakes}>
+                      {t({ bn: 'হ্যাঁ, সব ভুল মুছে ফেলুন', en: 'Yes, clear all mistakes' })}
+                    </Button>
+                    <Button variant="outline" onClick={() => setConfirmClearMistakes(false)}>
+                      {t({ bn: 'বাতিল', en: 'Cancel' })}
+                    </Button>
+                  </>
+                ) : (
+                  <Button variant="outline" onClick={() => setConfirmClearMistakes(true)}>
+                    {t({ bn: 'ভুল ব্যাংক মুছে ফেলুন', en: 'Clear mistake bank' })}
+                  </Button>
+                )}
+              </div>
+            ) : null}
+            {confirmClearMistakes ? (
+              <p style={{ margin: '10px 0 0', lineHeight: 1.8, color: 'var(--ink-soft)' }}>
+                {t({
+                  bn: 'নিশ্চিত? এতে শুধু ভুল ব্যাংকের প্রশ্নগুলো মুছে যাবে — অন্য কিছু মুছবে না।',
+                  en: 'Are you sure? This clears only the mistake bank — nothing else.',
+                })}
+              </p>
+            ) : null}
+          </Card>
         </>
       ) : phase === 'playing' && questions.length > 0 ? (
         <>
@@ -374,9 +490,15 @@ export default function SyllabusMockPage() {
               <strong>
                 {t({ bn: `প্রশ্ন ${bnDigits(index + 1)} / ${bnDigits(questions.length)}`, en: `Question ${index + 1} / ${questions.length}` })}
               </strong>
-              <strong style={{ color: secondsLeft <= 60 ? '#B91C1C' : 'inherit' }}>
-                {t({ bn: `সময় বাকি: ${formatTime(secondsLeft)}`, en: `Time left: ${formatTime(secondsLeft)}` })}
-              </strong>
+              {mistakeMode ? (
+                <strong>
+                  {t({ bn: 'সময়সীমা নেই — নিজের গতিতে অনুশীলন করুন', en: 'No time limit — practise at your own pace' })}
+                </strong>
+              ) : (
+                <strong style={{ color: secondsLeft <= 60 ? '#B91C1C' : 'inherit' }}>
+                  {t({ bn: `সময় বাকি: ${formatTime(secondsLeft)}`, en: `Time left: ${formatTime(secondsLeft)}` })}
+                </strong>
+              )}
             </div>
             <p style={{ margin: '12px 0', lineHeight: 1.8 }}>{questions[index].questionText}</p>
             {questions[index].topic === 'reading' ? (
@@ -414,10 +536,15 @@ export default function SyllabusMockPage() {
             </div>
           </Card>
           <p style={{ lineHeight: 1.8, color: 'var(--ink-soft)' }}>
-            {t({
-              bn: 'অনুশীলন মক — নিয়োগ পরীক্ষার ফল নয়।',
-              en: 'Practice mock — not a recruitment exam result.',
-            })}
+            {mistakeMode
+              ? t({
+                  bn: 'ভুল-ব্যাংক অনুশীলন — সময়সীমা নেই, ভুল উত্তরে নম্বর কাটা হয় না। অনুশীলন মক — নিয়োগ পরীক্ষার ফল নয়।',
+                  en: 'Mistake-bank revision — no time limit, no negative marking. Practice mock — not a recruitment exam result.',
+                })
+              : t({
+                  bn: 'অনুশীলন মক — নিয়োগ পরীক্ষার ফল নয়।',
+                  en: 'Practice mock — not a recruitment exam result.',
+                })}
           </p>
         </>
       ) : phase === 'done' && result ? (
@@ -433,11 +560,24 @@ export default function SyllabusMockPage() {
               {t({ bn: 'ফলাফল', en: 'Result' })}
             </h2>
             <p style={{ margin: '0 0 6px', lineHeight: 1.8 }}>
-              {t({
-                bn: `নম্বর: ${bnDigits(result.score)} / ${bnDigits(result.total)} (সঠিক ${bnDigits(result.correct)}টি, ভুল ${bnDigits(result.wrong)}টি, উত্তর দেওয়া হয়নি ${bnDigits(result.skipped)}টি; ভুল উত্তরে −${bnDigits(activeMock!.negativeMarking.toFixed(2))} করে কাটা হয়েছে)।`,
-                en: `Score: ${result.score} / ${result.total} (correct ${result.correct}, wrong ${result.wrong}, skipped ${result.skipped}; −${activeMock!.negativeMarking.toFixed(2)} per wrong answer).`,
-              })}
+              {mistakeMode
+                ? t({
+                    bn: `নম্বর: ${bnDigits(result.score)} / ${bnDigits(result.total)} (সঠিক ${bnDigits(result.correct)}টি, ভুল ${bnDigits(result.wrong)}টি, উত্তর দেওয়া হয়নি ${bnDigits(result.skipped)}টি; ভুল উত্তরে নম্বর কাটা হয়নি)।`,
+                    en: `Score: ${result.score} / ${result.total} (correct ${result.correct}, wrong ${result.wrong}, skipped ${result.skipped}; no negative marking).`,
+                  })
+                : t({
+                    bn: `নম্বর: ${bnDigits(result.score)} / ${bnDigits(result.total)} (সঠিক ${bnDigits(result.correct)}টি, ভুল ${bnDigits(result.wrong)}টি, উত্তর দেওয়া হয়নি ${bnDigits(result.skipped)}টি; ভুল উত্তরে −${bnDigits(result.negativeMarking.toFixed(2))} করে কাটা হয়েছে)।`,
+                    en: `Score: ${result.score} / ${result.total} (correct ${result.correct}, wrong ${result.wrong}, skipped ${result.skipped}; −${result.negativeMarking.toFixed(2)} per wrong answer).`,
+                  })}
             </p>
+            {mistakeMode ? (
+              <p style={{ margin: 0, lineHeight: 1.8, color: 'var(--ink-soft)' }}>
+                {t({
+                  bn: 'ভুল-ব্যাংক অনুশীলন — শুধু আপনার ভুল প্রশ্নগুলো দিয়ে অনুশীলন।',
+                  en: 'Mistake-bank revision — practise with only the questions you got wrong.',
+                })}
+              </p>
+            ) : null}
           </Card>
           {topicStats.length > 0 ? (
             <Card style={{ margin: '12px 0' }}>
@@ -491,6 +631,112 @@ export default function SyllabusMockPage() {
               )}
             </Card>
           ) : null}
+          {radar && radar.rows.length > 0 ? (
+            <Card style={{ margin: '12px 0' }}>
+              <h2 style={{ margin: '0 0 8px', fontSize: 18 }}>
+                {t({ bn: 'দুর্বলতা রাডার', en: 'Weakness Radar' })}
+              </h2>
+              <p style={{ margin: '0 0 12px', lineHeight: 1.8, color: 'var(--ink-soft)' }}>
+                {t({
+                  bn: 'শুধু আপনার এই মকের ফলের ভিত্তিতে — এটি অফিসিয়াল মূল্যায়ন নয়।',
+                  en: 'Based only on your result in this mock — not an official assessment.',
+                })}
+              </p>
+              {radar.rows.map((r) => (
+                <div key={r.topic} style={{ marginBottom: 10 }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, lineHeight: 1.6 }}>
+                    <span>{topicName(r.topic)}</span>
+                    <span>
+                      {lang === 'bn'
+                        ? `${bnDigits(r.correct)}/${bnDigits(r.attempted)} · ${bnDigits(r.pct)}%`
+                        : `${r.correct}/${r.attempted} · ${r.pct}%`}
+                    </span>
+                  </div>
+                  <div
+                    style={{
+                      height: 10, background: 'var(--hatch-widget-surface-muted)', borderRadius: 5,
+                      overflow: 'hidden', marginTop: 4,
+                    }}
+                  >
+                    <div
+                      style={{
+                        width: `${r.pct}%`, height: '100%', borderRadius: 5,
+                        background: r.pct < 50 ? '#B91C1C' : r.pct < 70 ? '#B45309' : 'var(--teal-text)',
+                      }}
+                    />
+                  </div>
+                </div>
+              ))}
+              {radar.weakest.length > 0 ? (
+                <>
+                  {radar.weakest.map((w) => (
+                    <p key={w.topic} style={{ margin: '10px 0 0', lineHeight: 1.8 }}>
+                      {w.adviceLevel === 'low'
+                        ? t({
+                            bn: `${topicName(w.topic)}: এই বিষয়টি প্রথমে আবার পড়ুন, তারপর অনুশীলন করুন — আবার মক দিন।`,
+                            en: `${topicName(w.topic)}: revise this topic first, then practise — and take the mock again.`,
+                          })
+                        : t({
+                            bn: `${topicName(w.topic)}: এই বিষয়ে আরও অনুশীলন করুন, তারপর আবার মক দিন।`,
+                            en: `${topicName(w.topic)}: practise this topic more, then take the mock again.`,
+                          })}
+                    </p>
+                  ))}
+                </>
+              ) : (
+                <p style={{ margin: '10px 0 0', lineHeight: 1.8 }}>
+                  {t({
+                    bn: 'কোনো বিষয়ে ৫০%-এর নিচে হার নেই — এই মকে দুর্বল বিষয় পাওয়া যায়নি।',
+                    en: 'No topic fell below a 50% rate — no weak topic found in this mock.',
+                  })}
+                </p>
+              )}
+            </Card>
+          ) : null}
+          <Card style={{ margin: '12px 0' }}>
+            <h2 style={{ margin: '0 0 8px', fontSize: 18 }}>
+              {t({ bn: 'ভুল ব্যাংক', en: 'Mistake Bank' })}
+            </h2>
+            <p style={{ margin: '0 0 6px', lineHeight: 1.8 }}>
+              {t({
+                bn: 'এই মকে ভুল করা প্রশ্নগুলো আপনার ভুল ব্যাংকে জমা হয়েছে — শুধু আপনার ব্রাউজারেই থাকে, কোথাও পাঠানো হয় না।',
+                en: 'The questions you got wrong in this mock are saved in your mistake bank — stored only in your browser, never sent anywhere.',
+              })}
+            </p>
+            <p style={{ margin: '0 0 10px', lineHeight: 1.8 }}>
+              {t({
+                bn: `ভুল ব্যাংকে ${bnDigits(mistakeCount)}টি প্রশ্ন জমা আছে।`,
+                en: `${mistakeCount} question${mistakeCount === 1 ? '' : 's'} saved in your mistake bank.`,
+              })}
+            </p>
+            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+              <Button variant="primary" disabled={mistakeCount === 0} onClick={startMistakeTest}>
+                {t({ bn: 'শুধু ভুলগুলো দিয়ে অনুশীলন করুন →', en: 'Practise with my mistakes only →' })}
+              </Button>
+              {confirmClearMistakes ? (
+                <>
+                  <Button variant="outline" onClick={handleClearMistakes}>
+                    {t({ bn: 'হ্যাঁ, সব ভুল মুছে ফেলুন', en: 'Yes, clear all mistakes' })}
+                  </Button>
+                  <Button variant="outline" onClick={() => setConfirmClearMistakes(false)}>
+                    {t({ bn: 'বাতিল', en: 'Cancel' })}
+                  </Button>
+                </>
+              ) : (
+                <Button variant="outline" disabled={mistakeCount === 0} onClick={() => setConfirmClearMistakes(true)}>
+                  {t({ bn: 'ভুল ব্যাংক মুছে ফেলুন', en: 'Clear mistake bank' })}
+                </Button>
+              )}
+            </div>
+            {confirmClearMistakes ? (
+              <p style={{ margin: '10px 0 0', lineHeight: 1.8, color: 'var(--ink-soft)' }}>
+                {t({
+                  bn: 'নিশ্চিত? এতে শুধু ভুল ব্যাংকের প্রশ্নগুলো মুছে যাবে — অন্য কিছু মুছবে না।',
+                  en: 'Are you sure? This clears only the mistake bank — nothing else.',
+                })}
+              </p>
+            ) : null}
+          </Card>
           {questions.map((q, i) => (
             <Card key={q.id} style={{ marginBottom: 12 }}>
               <p style={{ margin: '0 0 6px', lineHeight: 1.8 }}>

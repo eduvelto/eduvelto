@@ -171,7 +171,7 @@ describe('Academic practice SEO (resolveRouteSeo)', () => {
 });
 
 describe('Academic practice first paint (renderToString)', () => {
-  it('hub lists the seven classes with verified practice', async () => {
+  it('hub lists the seven classes with practice questions (Phase 5D: Practice badge, never Verified)', async () => {
     const html = await renderPractice('/bn/learn/practice');
     expect(html).toContain('অধ্যায়ভিত্তিক অনুশীলন');
     expect(html).not.toContain('৩য় শ্রেণি');
@@ -197,7 +197,11 @@ describe('Academic practice first paint (renderToString)', () => {
     expect(html).toContain('/learn/practice/class-11/physics');
     expect(html).toContain('/learn/practice/class-11/islamic-history');
     expect(html).toContain('/learn/practice/class-12/physics');
-    expect(html).toContain('যাচাইকৃত অনুশীলন প্রশ্ন');
+    expect(html).toContain('অনুশীলন প্রশ্ন');
+    // Phase 5D: the original practice pool must never carry the
+    // Verified badge — only NCTB-book questions with confirmed
+    // provenance and past government exam questions do.
+    expect(html).not.toContain('যাচাইকৃত অনুশীলন প্রশ্ন');
   });
 
   it('subject page lists its units with counts', async () => {
@@ -224,7 +228,7 @@ describe('Academic practice first paint (renderToString)', () => {
     const html = await renderPractice(
       '/bn/learn/practice/class-6/english/acad-class-6-eng-lesson-99',
     );
-    expect(html).toContain('যাচাই চলছে');
+    expect(html).toContain('প্রস্তুতি চলছে');
     expect(html).not.toContain('What should we do at a new school?');
     expect(html).toContain('অধ্যায়ের তালিকা');
   });
@@ -248,7 +252,7 @@ describe('Academic practice first paint (renderToString)', () => {
 
   it('unknown subject shows the honest empty state', async () => {
     const html = await renderPractice('/bn/learn/practice/class-11/math');
-    expect(html).toContain('যাচাই চলছে');
+    expect(html).toContain('প্রস্তুতি চলছে');
     expect(html).toContain('অনুশীলনের তালিকা');
   });
 

@@ -3,7 +3,7 @@
 // Route: /sheet-builder. Per-exercise sheets: a chapter expands into
 // its exercises (e.g. Math 9/10 Ch.2 → ২.১/২.২/২.৩) and the teacher
 // selects a whole chapter or individual exercises. The sheet is built
-// ONLY from verified questions; the preview is protected and the
+// ONLY from practice questions in the pool; the preview is protected and the
 // download reuses QuestionPaperDownloadDialog (same quota + Pro rules
 // as the generator).
 //
@@ -13,8 +13,7 @@
 // chapter's exercise list shows the honest "not yet available" state
 // and the exercise path yields zero questions (qpgSheetQuestionsFor
 // says so plainly). The whole-chapter path below still works for the
-// chapters that DO have verified questions (today: BCS English batch
-// 1, 35 questions) — a chapter sheet from verified questions only.
+// chapters that DO have pool questions — a chapter sheet from practice questions only.
 // Book exercise text is NEVER copied verbatim: exercise labels are
 // structural (২.১, ২.২ …), never the book's question text.
 
@@ -213,8 +212,8 @@ export default function SheetBuilderPage() {
   return (
     <PageShell titleBn="শিট বিল্ডার" titleEn="Sheet Builder" wide className="ev-qpg-theme">
       <AlertBox tone="info">
-        অধ্যায় থেকে অনুশীলনী বেছে শিট বানান — শুধু যাচাইকৃত অনুশীলন প্রশ্ন দিয়ে। অনুশীলনীভিত্তিক শিটের জন্য Phase B
-        যাচাই (অধ্যায় → অনুশীলনী ম্যাপিং) এখনো চলছে; যাচাই হয়নি এমন প্রশ্ন এখানে কখনো দেখানো হয় না।
+        অধ্যায় থেকে অনুশীলনী বেছে শিট বানান — শুধু অনুশীলন প্রশ্ন দিয়ে। অনুশীলনীভিত্তিক শিটের জন্য Phase B
+        যাচাই (অধ্যায় → অনুশীলনী ম্যাপিং) এখনো চলছে।
       </AlertBox>
       <p style={{ fontSize: 13, margin: '12px 0' }}>
         <Link to="/question-paper-generator">← প্রশ্নপত্র জেনারেটর</Link>
@@ -286,7 +285,7 @@ export default function SheetBuilderPage() {
                     </Button>
                   ) : chapter.verifiedCount > 0 ? (
                     <Button variant="outline" onClick={() => void buildSheet('whole-chapter')}>
-                      পুরো অধ্যায়ের শিট (যাচাইকৃত অনুশীলন প্রশ্ন)
+                      পুরো অধ্যায়ের শিট (অনুশীলন প্রশ্ন)
                     </Button>
                   ) : null}
                 </div>

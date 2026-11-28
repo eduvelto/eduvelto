@@ -754,8 +754,8 @@ export default function QuestionPaperGeneratorPage() {
       sections: hasCq ? qpgSectionsForQuestions(paperQuestions) : undefined,
       isCustomVariant: false,
       kind: 'chapter-paper',
-      patternLabelBn: 'অধ্যায়ভিত্তিক প্রশ্নপত্র — যাচাইকৃত অনুশীলন প্রশ্ন',
-      patternLabelEn: 'Chapter-based paper — verified practice questions',
+      patternLabelBn: 'অধ্যায়ভিত্তিক প্রশ্নপত্র — অনুশীলন প্রশ্ন',
+      patternLabelEn: 'Chapter-based paper — practice questions',
     });
     setPaper(built);
     rememberPaperKey(built);
@@ -975,10 +975,10 @@ export default function QuestionPaperGeneratorPage() {
   return (
     <PageShell titleBn="প্রশ্নপত্র জেনারেটর" titleEn="Question Paper Generator" wide className="ev-qpg-theme">
       <AlertBox tone="info">
-        যাচাইকৃত অনুশীলন প্রশ্ন: {toBnDigits(qpgMcqTotal)}টি MCQ ({toBnDigits(qpgBcsMcq)}টি BCS ইংরেজি +{' '}
+        অনুশীলন প্রশ্ন: {toBnDigits(qpgMcqTotal)}টি MCQ ({toBnDigits(qpgBcsMcq)}টি যাচাইকৃত BCS ইংরেজি +{' '}
         {toBnDigits(qpgAcademicMcq)}টি একাডেমিক, Class 6–12) ও {toBnDigits(qpgCqTotal)}টি সৃজনশীল (CQ) প্রশ্ন
         (Class 9–12)। Class 6–8 + মাদ্রাসার বই সংগ্রহ ও যাচাই চলছে; যাচাই শেষে অধ্যায়ভিত্তিক প্রশ্ন এখানে
-        যোগ হবে। যাচাই হয়নি এমন প্রশ্ন এই জেনারেটরে কখনো দেখানো হয় না।{' '}
+        যোগ হবে। একাডেমিক প্রশ্নগুলো NCTB পাঠভিত্তিক অনুশীলন প্রশ্ন (বোর্ড প্রশ্ন নয়)।{' '}
         <Link to="/jobs/bcs/practice/english">যাচাইকৃত {toBnDigits(qpgBcsMcq)}টি BCS প্রশ্ন দেখুন</Link>
       </AlertBox>
       <p style={{ fontSize: 13, color: '#555', margin: '12px 0 4px' }}>

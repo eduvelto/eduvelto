@@ -1,0 +1,156 @@
+// Eduvelto — Smart Mistake Bank (Phase 5, 29 Nov 2026).
+//
+// Every question a student gets WRONG in a syllabus mock is
+// auto-saved in the BROWSER's localStorage (key
+// `eduvelto-mistake-bank-v1`) — zero Firestore reads, zero network,
+// FOREVER-AUTO compliant: the bank works with no backend at all.
+// The full question is stored (id, questionText, options,
+// correctLetter, explanation) plus where it was missed (exam,
+// subject, topic lives on the question itself), when it was last
+// missed, and how many times it has been missed.
+//
+// Rules (owner order, Phase 5):
+// - Only answered-WRONG questions are saved. A question the student
+//   got right is never saved, and a skipped (unanswered) question
+//   is not a wrong answer, so it is never saved either.
+// - Re-missing a banked question bumps its miss count and refreshes
+//   its timestamp; the original exam/subject it came from is kept.
+// - The bank caps at 500 entries; the least-recently-missed entry
+//   is dropped first, so localStorage never bloats.
+// - Clearing the bank touches ONLY this key — nothing else.
+// - Never touches Firestore. Storage is injectable so the logic is
+//   unit-testable in a node environment with no window.
+
+import type { MockQuestion } from './jobAdmissionPrep';
+
+/** localStorage key for the mistake bank (v1). */
+export const MISTAKE_BANK_KEY = 'eduvelto-mistake-bank-v1';
+
+/** Hard cap so the bank can never bloat localStorage. */
+export const MISTAKE_BANK_MAX_ENTRIES = 500;
+
+export interface MistakeEntry {
+  /** The full question, exactly as served by the mock. */
+  question: MockQuestion;
+  /** Exam slug it was missed in (e.g. 'bcs'). */
+  exam: string;
+  /** Subject it was missed in (the section mock's subject name). */
+  subject: string;
+  /** ISO timestamp of the latest miss. */
+  missedAt: string;
+  /** How many times this question has been missed. */
+  missCount: number;
+}
+
+/** Minimal storage surface — localStorage in the browser, a fake in tests. */
+export type MistakeStorage = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
+
+function defaultStorage(): MistakeStorage | null {
+  try {
+    if (typeof window === 'undefined' || !window.localStorage) return null;
+    return window.localStorage;
+  } catch {
+    return null;
+  }
+}
+
+function isMistakeEntry(value: unknown): value is MistakeEntry {
+  if (!value || typeof value !== 'object') return false;
+  const e = value as Record<string, unknown>;
+  const q = e.question as Record<string, unknown> | null;
+  if (!q || typeof q !== 'object') return false;
+  if (typeof q.id !== 'string' || typeof q.questionText !== 'string') return false;
+  if (!Array.isArray(q.options) || typeof q.correctLetter !== 'string') return false;
+  if (typeof q.explanation !== 'string') return false;
+  return (
+    typeof e.exam === 'string' &&
+    typeof e.subject === 'string' &&
+    typeof e.missedAt === 'string' &&
+    typeof e.missCount === 'number'
+  );
+}
+
+function persistMistakeBank(entries: MistakeEntry[], storage: MistakeStorage | null): void {
+  if (!storage) return;
+  try {
+    storage.setItem(MISTAKE_BANK_KEY, JSON.stringify(entries));
+  } catch {
+    // localStorage full or unavailable — the bank is a bonus, never
+    // allowed to break the mock. Fail silent.
+  }
+}
+
+/** Load the bank (newest-missed last). Corrupt or foreign entries are dropped. */
+export function loadMistakeBank(storage: MistakeStorage | null = defaultStorage()): MistakeEntry[] {
+  if (!storage) return [];
+  try {
+    const raw = storage.getItem(MISTAKE_BANK_KEY);
+    if (!raw) return [];
+    const parsed: unknown = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter(isMistakeEntry).slice(0, MISTAKE_BANK_MAX_ENTRIES);
+  } catch {
+    return [];
+  }
+}
+
+/** How many questions are banked (0 when storage is unavailable). */
+export function mistakeBankCount(storage: MistakeStorage | null = defaultStorage()): number {
+  return loadMistakeBank(storage).length;
+}
+
+/**
+ * Record an attempt's wrong answers into the bank. Only questions
+ * the student answered AND got wrong are saved — right answers and
+ * skipped questions are ignored. Returns the bank after saving.
+ */
+export function recordMistakes(
+  questions: MockQuestion[],
+  answers: Record<string, string>,
+  exam: string,
+  subject: string,
+  storage: MistakeStorage | null = defaultStorage(),
+): MistakeEntry[] {
+  // No storage, no bank: nothing can be saved, so report nothing saved.
+  if (!storage) return [];
+  const wrong = questions.filter((q) => {
+    const a = answers[q.id];
+    return a !== undefined && a !== q.correctLetter;
+  });
+  if (wrong.length === 0) return loadMistakeBank(storage);
+  const bank = loadMistakeBank(storage);
+  const now = new Date().toISOString();
+  for (const q of wrong) {
+    const idx = bank.findIndex((e) => e.question.id === q.id);
+    if (idx >= 0) {
+      // Re-missed: bump the count, refresh the timestamp, and move
+      // it to the end so the cap drops the least-recently-missed
+      // entry first. The original exam/subject are kept.
+      const [existing] = bank.splice(idx, 1);
+      bank.push({ ...existing, question: q, missedAt: now, missCount: existing.missCount + 1 });
+    } else {
+      bank.push({ question: q, exam, subject, missedAt: now, missCount: 1 });
+    }
+  }
+  const trimmed =
+    bank.length > MISTAKE_BANK_MAX_ENTRIES
+      ? bank.slice(bank.length - MISTAKE_BANK_MAX_ENTRIES)
+      : bank;
+  persistMistakeBank(trimmed, storage);
+  return trimmed;
+}
+
+/** The bank's questions as a playable question set (same order as stored). */
+export function mistakeBankQuestions(entries: MistakeEntry[]): MockQuestion[] {
+  return entries.map((e) => e.question);
+}
+
+/** Clear ONLY the mistake bank. Nothing else in storage is touched. */
+export function clearMistakeBank(storage: MistakeStorage | null = defaultStorage()): void {
+  if (!storage) return;
+  try {
+    storage.removeItem(MISTAKE_BANK_KEY);
+  } catch {
+    // See persistMistakeBank — never break the page over the bank.
+  }
+}
