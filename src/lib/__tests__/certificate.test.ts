@@ -16,6 +16,7 @@ import {
   MAKER_CERTIFICATE_FOOTER,
   QUIZ_CERTIFICATE_FOOTER,
   buildMakerCertificateData,
+  certificateFileBase,
   buildQuizCertificateData,
   formatCertificateDateLong,
   getCertificateTemplate,
@@ -322,5 +323,46 @@ describe('wave header fill (regression 28 Nov 2026)', () => {
     );
     expect(segment).toContain('GOLD');
     expect(segment).not.toContain('IVORY');
+  });
+});
+
+describe('certificateFileBase', () => {
+  it('preserves a Bangla name whole in the filename (29 Nov 2026)', () => {
+    // Regression: the old sanitiser dropped combining marks, so
+    // "রহিম উদ্দিন" downloaded as "রহম-উদদন" — the vowel sign ি
+    // (U+09BF, category Mn) is not a letter. \p{M} keeps it.
+    const data = buildMakerCertificateData(
+      'রহিম উদ্দিন',
+      'English Spoken Course',
+      '2026-11-28',
+      'EDU-2026-4821',
+    );
+    expect(certificateFileBase(data)).toBe(
+      'Eduvelto-Certificate-রহিম-উদ্দিন-EDU-2026-4821',
+    );
+  });
+
+  it('keeps a Latin name and strips punctuation', () => {
+    const data = buildMakerCertificateData(
+      'Rahim Uddin!',
+      'English Spoken Course',
+      '2026-11-28',
+      'EDU-2026-4821',
+    );
+    expect(certificateFileBase(data)).toBe(
+      'Eduvelto-Certificate-Rahim-Uddin-EDU-2026-4821',
+    );
+  });
+
+  it('falls back to Student for a blank name', () => {
+    const data = buildMakerCertificateData(
+      '   ',
+      'English Spoken Course',
+      '2026-11-28',
+      'EDU-2026-4821',
+    );
+    expect(certificateFileBase(data)).toBe(
+      'Eduvelto-Certificate-Student-EDU-2026-4821',
+    );
   });
 });

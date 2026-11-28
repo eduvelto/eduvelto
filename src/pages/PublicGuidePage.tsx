@@ -6,8 +6,10 @@
 //
 // Static data only (src/lib/publicGuides.ts) — zero Firestore reads,
 // no login. Present tense only (28 Nov 2026 AdSense cleanup): no
-// draft label on the page. (The SEO meta descriptions in lib/seo.ts
-// still carry the draft wording — test-guarded honesty policy.)
+// draft label on verified pages. Guides with review-needed passages
+// (needsReview — GST + DU admission) carry the honest under-review
+// badge instead of the verified one (29 Nov 2026 fix), matching
+// their draft-worded SEO meta descriptions.
 // The NU guide additionally carries its prominent warning (the
 // 2026–27 circular is not published yet) in an alert box.
 //
@@ -20,7 +22,7 @@
 import { Link } from 'react-router-dom';
 import { PageShell, EmptyState } from '../components/PageShell';
 import { Breadcrumb } from '../components/Breadcrumb';
-import EditorialBadge from '../components/EditorialBadge';
+import EditorialBadge, { EditorialReviewBadge } from '../components/EditorialBadge';
 import { AlertBox, LinkButton } from '../components/ui';
 import { useLanguage } from '../i18n/LanguageContext';
 import { publicGuideBySlug, type PublicGuide } from '../lib/publicGuides';
@@ -109,8 +111,11 @@ export default function PublicGuidePage({ guide }: { guide: string }) {
       </p>
       {/* Editorial verification badge (owner order 28 Nov 2026):
           article pages only — never on question banks, books or
-          exam pages. */}
-      <EditorialBadge />
+          exam pages. Guides whose metadata records review-needed
+          passages (needsReview — GST + DU admission, 29 Nov 2026
+          fix) carry the honest under-review badge instead: the
+          page must not claim verification its meta does not. */}
+      {(data.needsReview?.length ?? 0) > 0 ? <EditorialReviewBadge /> : <EditorialBadge />}
     </PageShell>
   );
 }

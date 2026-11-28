@@ -290,8 +290,14 @@ export function buildMakerCertificateData(
 }
 
 export function certificateFileBase(data: QuizCertificateData): string {
+  // Bangla vowel signs such as ি (U+09BF) are category Mn
+  // (combining marks), not letters — stripping them mangled
+  // "রহিম উদ্দিন" into "রহম-উদদন" in downloaded filenames
+  // (28 Nov 2026). \p{M} keeps them, so the Bangla name survives
+  // whole; UTF-8 filenames work in browsers via the download
+  // attribute / jsPDF save.
   const safe = data.recipientName
-    .replace(/[^\p{L}\p{N} _-]/gu, '')
+    .replace(/[^\p{L}\p{M}\p{N} _-]/gu, '')
     .trim()
     .replace(/\s+/g, '-')
     .slice(0, 60);
