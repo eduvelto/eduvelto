@@ -45,10 +45,16 @@
 //     UI must say so honestly ("এই বিষয়ে যাচাইকৃত প্রশ্ন এখনো নেই")
 //     instead of serving drafts. NO full mock is publishable on
 //     verified questions alone — fullMockPossible is false for every
-//     exam. The one runnable mock is the BCS English SECTION mock:
-//     30 questions drawn from the 35 Batch-1 English questions, 18
-//     minutes (official pace 120 min / 200 questions = 36 s per
-//     question), −0.50 per wrong answer.
+//     exam. Runnable SECTION mocks (29 Nov 2026): every BCS subject
+//     whose verified serving pool holds at least 10 questions gets
+//     one — English 30, Bangla 30, Bangladesh Affairs 25,
+//     International Affairs 15, Computer & ICT 15, General Science
+//     10, Ethics 10 — each at the official pace (36 s/question) with
+//     the verified negative marking (−0.50). Geography (9),
+//     Mathematics (8) and Mental Ability (7) have too few verified
+//     questions for a real section mock, so they get none; Bank,
+//     Primary and NTRCA have 0 verified questions in every subject,
+//     so they get none. Every mock is labelled practice only.
 //
 // BANK STATE (owner brief, 28 Nov 2026 — Firestore bank figures,
 // NOT re-counted from the bundle; the bundle holds far less):
@@ -67,6 +73,7 @@ import {
   PUBLIC_BCS_PYQ_QUESTIONS,
   PUBLIC_BCS_PYQ_SUBJECTS,
   publicBcsPyqCountBySubject,
+  publicBcsPyqQuestionsBySubject,
   type PublicBcsPyqQuestion,
   type PublicBcsPyqSubject,
 } from './publicBcsPyq';
@@ -290,13 +297,48 @@ export interface SyllabusSubjectPlan {
 export interface SectionMockPlan {
   subjectNameEn: string;
   subjectNameBn: string;
-  /** Questions served (30 drawn from the 35 Batch-1 BCS English
-   *  questions — the section mock's serving pool, not the whole
-   *  bundled English pool of 66). */
+  /** Questions served: the largest multiple of 5 in the serving
+   *  pool, capped at 30 (English 30 of 35, Bangla 30 of 31,
+   *  Bangladesh Affairs 25 of 29, International 15 of 19, ICT 15
+   *  of 15, General Science 10 of 14, Ethics 10 of 10). */
   questionCount: number;
-  /** Minutes at the official pace (120 min / 200 Q = 36 s/Q). */
+  /** Minutes at the official pace (120 min / 200 Q = 36 s/Q);
+   *  every served size is a multiple of 5, so this is whole. */
   timeMinutes: number;
   negativeMarking: number;
+  /** Verified questions in the serving pool (see
+   *  SECTION_MOCK_POOLS). */
+  poolSize: number;
+  /** Official marks of this section (verified pattern) — shown
+   *  next to the mock so the coverage is honest. */
+  sectionMarks: number;
+}
+
+/** A question a section mock can serve: a Batch-1 question or a
+ *  46th BCS PYQ. Both shapes carry id, questionText, options
+ *  (letter + text), correctLetter and explanation. */
+export type MockQuestion = PublicBcsQuestion | PublicBcsPyqQuestion;
+
+/** Serving pools for the runnable BCS section mocks, keyed by the
+ *  rulesConfig subject's English name. English serves the 35
+ *  owner-verified Batch-1 questions ONLY — the existing mock's pool,
+ *  unchanged (the 31 PYQ English questions stay in the bundle at
+ *  /jobs/recent-repeated). Every other subject serves its verified
+ *  46th BCS Preliminary PYQ pool. */
+export const SECTION_MOCK_POOLS: Record<string, MockQuestion[]> = {
+  'English Language & Literature': PUBLIC_BCS_ENGLISH_QUESTIONS,
+  'Bangla Language & Literature': publicBcsPyqQuestionsBySubject('bangla'),
+  'Bangladesh Affairs': publicBcsPyqQuestionsBySubject('bangladesh-affairs'),
+  'International Affairs': publicBcsPyqQuestionsBySubject('international-affairs'),
+  'Computer & ICT': publicBcsPyqQuestionsBySubject('ict'),
+  'General Science': publicBcsPyqQuestionsBySubject('general-science'),
+  'Ethics, Values & Good Governance': publicBcsPyqQuestionsBySubject('ethics'),
+};
+
+/** The serving pool for one section mock (empty when the subject
+ *  has no runnable mock). */
+export function sectionMockQuestions(subjectNameEn: string): MockQuestion[] {
+  return SECTION_MOCK_POOLS[subjectNameEn] ?? [];
 }
 
 export interface SyllabusMockPlan {
@@ -311,8 +353,11 @@ export interface SyllabusMockPlan {
   /** False for every exam today — no exam has all subjects covered
    *  by verified questions, so no full mock is publishable. */
   fullMockPossible: boolean;
-  /** The one runnable mock, or null when no subject has questions. */
+  /** The first runnable mock, or null when no subject has enough
+   *  verified questions. Kept for callers that need one mock. */
   sectionMock: SectionMockPlan | null;
+  /** Every runnable section mock, in official subject order. */
+  sectionMocks: SectionMockPlan[];
   /** e.g. '18th' for NTRCA — the 19th pattern is unresolved. */
   applicableCycle: string | null;
 }
@@ -333,20 +378,28 @@ export function syllabusMockPlan(examSlug: string): SyllabusMockPlan | null {
     };
   });
   const totalMarks = rules.subjects.reduce((sum, s) => sum + s.marks, 0);
-  // The only servable section today: BCS English — 30 questions
-  // drawn from the 35 Batch-1 English questions, at the official
-  // pace (36 s/question).
-  let sectionMock: SectionMockPlan | null = null;
-  if (examSlug === 'bcs') {
-    const english = subjects.find((s) => s.nameEn === 'English Language & Literature');
-    if (english && english.verifiedAvailable >= 30 && rules.negativeMarking !== null) {
-      sectionMock = {
-        subjectNameEn: english.nameEn,
-        subjectNameBn: english.nameBn,
-        questionCount: 30,
-        timeMinutes: 18,
+  // Runnable section mocks (BCS only — every other exam's subjects
+  // have 0 verified questions). RULE: a subject gets a mock when
+  // its serving pool holds at least 10 verified questions; the mock
+  // serves the largest multiple of 5 in the pool, capped at 30, at
+  // the official pace (36 s/question). Geography (9), Mathematics
+  // (8) and Mental Ability (7) are below the floor, so they get
+  // none — the table still shows their real verified counts.
+  const sectionMocks: SectionMockPlan[] = [];
+  if (examSlug === 'bcs' && rules.negativeMarking !== null) {
+    for (const subject of subjects) {
+      const pool = SECTION_MOCK_POOLS[subject.nameEn];
+      if (!pool || pool.length < 10) continue;
+      const questionCount = Math.min(30, Math.floor(pool.length / 5) * 5);
+      sectionMocks.push({
+        subjectNameEn: subject.nameEn,
+        subjectNameBn: subject.nameBn,
+        questionCount,
+        timeMinutes: Math.round((questionCount * 36) / 60),
         negativeMarking: rules.negativeMarking,
-      };
+        poolSize: pool.length,
+        sectionMarks: subject.marks,
+      });
     }
   }
   return {
@@ -359,7 +412,8 @@ export function syllabusMockPlan(examSlug: string): SyllabusMockPlan | null {
     negativeMarking: rules.negativeMarking,
     negativeMarkingVerified: rules.negativeMarkingVerified,
     fullMockPossible: subjects.every((s) => s.verifiedAvailable >= s.marks),
-    sectionMock,
+    sectionMock: sectionMocks[0] ?? null,
+    sectionMocks,
     applicableCycle: rules.applicableCycle,
   };
 }

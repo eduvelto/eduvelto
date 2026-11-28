@@ -17,6 +17,7 @@ import {
   admissionUnitByRoute,
   bnDigits,
   bundledVerifiedCount,
+  sectionMockQuestions,
   syllabusMockPlan,
 } from '../jobAdmissionPrep';
 import {
@@ -136,18 +137,46 @@ describe('syllabus-based exam engine (28 Nov 2026)', () => {
     expect(bcs.subjects.find((s) => s.nameEn === 'International Affairs')!.verifiedAvailable).toBe(19);
   });
 
-  it('the one runnable mock is the BCS English section: 30 Q, 18 min, −0.50', () => {
+  it('runnable section mocks: 7 BCS subjects, each at the official 36 s/question pace, −0.50', () => {
     const bcs = syllabusMockPlan('bcs')!;
-    expect(bcs.sectionMock).toEqual({
-      subjectNameEn: 'English Language & Literature',
-      subjectNameBn: 'ইংরেজি ভাষা ও সাহিত্য',
-      questionCount: 30,
-      timeMinutes: 18,
-      negativeMarking: 0.5,
-    });
+    // 50th BCS marks (verified pattern): Bangla 30, English 30,
+    // Bangladesh Affairs 25, International 25, General Science 15,
+    // ICT 15, Ethics 15. Geography (9), Math (8) and Mental
+    // Ability (7) are below the 10-question floor, so no mock.
+    expect(bcs.sectionMocks).toEqual([
+      { subjectNameEn: 'Bangla Language & Literature', subjectNameBn: 'বাংলা ভাষা ও সাহিত্য', questionCount: 30, timeMinutes: 18, negativeMarking: 0.5, poolSize: 31, sectionMarks: 30 },
+      { subjectNameEn: 'English Language & Literature', subjectNameBn: 'ইংরেজি ভাষা ও সাহিত্য', questionCount: 30, timeMinutes: 18, negativeMarking: 0.5, poolSize: 35, sectionMarks: 30 },
+      { subjectNameEn: 'Bangladesh Affairs', subjectNameBn: 'বাংলাদেশ বিষয়াবলি', questionCount: 25, timeMinutes: 15, negativeMarking: 0.5, poolSize: 29, sectionMarks: 25 },
+      { subjectNameEn: 'International Affairs', subjectNameBn: 'আন্তর্জাতিক বিষয়াবলি', questionCount: 15, timeMinutes: 9, negativeMarking: 0.5, poolSize: 19, sectionMarks: 25 },
+      { subjectNameEn: 'General Science', subjectNameBn: 'সাধারণ বিজ্ঞান', questionCount: 10, timeMinutes: 6, negativeMarking: 0.5, poolSize: 14, sectionMarks: 15 },
+      { subjectNameEn: 'Computer & ICT', subjectNameBn: 'কম্পিউটার ও তথ্যপ্রযুক্তি', questionCount: 15, timeMinutes: 9, negativeMarking: 0.5, poolSize: 15, sectionMarks: 15 },
+      { subjectNameEn: 'Ethics, Values & Good Governance', subjectNameBn: 'নৈতিকতা, মূল্যবোধ ও সুশাসন', questionCount: 10, timeMinutes: 6, negativeMarking: 0.5, poolSize: 10, sectionMarks: 15 },
+    ]);
+    // sectionMock stays the first runnable mock (backward compat).
+    expect(bcs.sectionMock).toEqual(bcs.sectionMocks[0]);
+    // Bank, Primary and NTRCA: 0 verified questions, no mocks.
     for (const slug of ['bank', 'primary-teacher', 'ntrca']) {
-      expect(syllabusMockPlan(slug)!.sectionMock, slug).toBeNull();
+      const plan = syllabusMockPlan(slug)!;
+      expect(plan.sectionMocks, slug).toEqual([]);
+      expect(plan.sectionMock, slug).toBeNull();
     }
+  });
+
+  it('sectionMockQuestions serves each runnable mock pool, unique ids, 4 options, valid key', () => {
+    const bcs = syllabusMockPlan('bcs')!;
+    for (const m of bcs.sectionMocks) {
+      const pool = sectionMockQuestions(m.subjectNameEn);
+      expect(pool).toHaveLength(m.poolSize);
+      expect(new Set(pool.map((q) => q.id)).size).toBe(pool.length);
+      for (const q of pool) {
+        expect(q.options).toHaveLength(4);
+        expect(['A', 'B', 'C', 'D']).toContain(q.correctLetter);
+        expect(q.explanation.length).toBeGreaterThan(0);
+      }
+    }
+    // No pool for subjects below the floor.
+    expect(sectionMockQuestions('Mathematical Reasoning')).toEqual([]);
+    expect(sectionMockQuestions('Geography, Environment & Disaster Management')).toEqual([]);
   });
 });
 

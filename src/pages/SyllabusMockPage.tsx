@@ -20,11 +20,16 @@
 // and no full mock is offered; a subject with zero verified
 // questions would show "এই বিষয়ে যাচাইকৃত প্রশ্ন এখনো নেই"
 // instead of serving drafts. NO full mock is runnable on verified
-// questions alone. The one runnable mock is the BCS English
-// SECTION mock: 30 unique shuffled questions drawn
-// from the 35 Batch-1 English questions, 18 minutes (official pace:
-// 120 min / 200 questions = 36 s per question), −0.50 per wrong
-// answer, instant result with explanations. The result is labelled
+// questions alone. RUNNABLE SECTION mocks (29 Nov 2026): every BCS
+// subject whose verified serving pool holds at least 10 questions
+// gets one — English 30, Bangla 30, Bangladesh Affairs 25,
+// International Affairs 15, Computer & ICT 15, General Science 10,
+// Ethics 10 — each at the official pace (36 s/question) with the
+// verified negative marking (−0.50), instant result with
+// explanations. Geography (9), Mathematics (8) and Mental Ability
+// (7) have too few verified questions for a real section mock, so
+// they get none; Bank, Primary and NTRCA have 0 verified questions
+// in every subject, so they get none. The result is labelled
 // practice only — never a real exam result (same binding label as
 // the job engine).
 
@@ -33,13 +38,16 @@ import { Link, useParams } from 'react-router-dom';
 import { PageShell } from '../components/PageShell';
 import { AlertBox, Button, Card, Chip, LinkButton } from '../components/ui';
 import { useLanguage } from '../i18n/LanguageContext';
-import { PUBLIC_BCS_ENGLISH_QUESTIONS, PUBLIC_BCS_READING_PASSAGE, type PublicBcsQuestion } from '../lib/publicBcsEnglish';
+import { PUBLIC_BCS_READING_PASSAGE } from '../lib/publicBcsEnglish';
 import {
   BANK_STATE,
   RECENT_REPEATED_COUNT,
   SYLLABUS_MOCK_EXAMS,
   bnDigits,
+  sectionMockQuestions,
   syllabusMockPlan,
+  type MockQuestion,
+  type SectionMockPlan,
   type SyllabusMockPlan,
 } from '../lib/jobAdmissionPrep';
 
@@ -73,11 +81,21 @@ export default function SyllabusMockPage() {
   const plan: SyllabusMockPlan | null = useMemo(() => syllabusMockPlan(examSlug), [examSlug]);
 
   const [phase, setPhase] = useState<Phase>('plan');
-  const [questions, setQuestions] = useState<PublicBcsQuestion[]>([]);
+  const [questions, setQuestions] = useState<MockQuestion[]>([]);
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [secondsLeft, setSecondsLeft] = useState(0);
+  // Which section mock the student picked (null = the first one).
+  const [selectedSubject, setSelectedSubject] = useState<string | null>(null);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  // The mock actually running (or about to run). Derived, never
+  // stored separately, so the result always uses the mock that was
+  // started.
+  const activeMock: SectionMockPlan | null =
+    plan?.sectionMocks.find((m) => m.subjectNameEn === selectedSubject) ??
+    plan?.sectionMocks[0] ??
+    null;
 
   // Switching exam resets any running mock.
   useEffect(() => {
@@ -85,6 +103,7 @@ export default function SyllabusMockPage() {
     setQuestions([]);
     setAnswers({});
     setIndex(0);
+    setSelectedSubject(null);
     if (timerRef.current) clearInterval(timerRef.current);
   }, [examSlug]);
 
@@ -93,12 +112,12 @@ export default function SyllabusMockPage() {
   }, []);
 
   const startSectionMock = () => {
-    if (!plan?.sectionMock) return;
-    const picked = shuffle(PUBLIC_BCS_ENGLISH_QUESTIONS).slice(0, plan.sectionMock.questionCount);
+    if (!activeMock) return;
+    const picked = shuffle(sectionMockQuestions(activeMock.subjectNameEn)).slice(0, activeMock.questionCount);
     setQuestions(picked);
     setAnswers({});
     setIndex(0);
-    setSecondsLeft(plan.sectionMock.timeMinutes * 60);
+    setSecondsLeft(activeMock.timeMinutes * 60);
     setPhase('playing');
     if (timerRef.current) clearInterval(timerRef.current);
     timerRef.current = setInterval(() => {
@@ -119,7 +138,7 @@ export default function SyllabusMockPage() {
   };
 
   const result = useMemo(() => {
-    if (phase !== 'done' || !plan?.sectionMock) return null;
+    if (phase !== 'done' || !activeMock) return null;
     let correct = 0;
     let wrong = 0;
     let skipped = 0;
@@ -129,9 +148,9 @@ export default function SyllabusMockPage() {
       else if (a === q.correctLetter) correct++;
       else wrong++;
     }
-    const score = correct - wrong * plan.sectionMock.negativeMarking;
+    const score = correct - wrong * activeMock.negativeMarking;
     return { correct, wrong, skipped, score, total: questions.length };
-  }, [phase, questions, answers, plan]);
+  }, [phase, questions, answers, activeMock]);
 
   const examName = EXAM_NAMES[examSlug];
 
@@ -228,17 +247,46 @@ export default function SyllabusMockPage() {
             </AlertBox>
           )}
 
-          {plan.sectionMock ? (
+          {plan.sectionMocks.length > 0 ? (
             <Card style={{ marginTop: 12 }}>
               <h2 style={{ margin: '0 0 8px', fontSize: 18 }}>
-                {t({ bn: 'চালানো যাবে: ইংরেজি বিভাগের মক', en: 'Runnable now: English section mock' })}
+                {t({ bn: 'চালানো যাবে: বিভাগের মক', en: 'Runnable now: section mocks' })}
               </h2>
-              <p style={{ margin: '0 0 10px', lineHeight: 1.8 }}>
+              <p style={{ margin: '0 0 10px', lineHeight: 1.8, color: 'var(--ink-soft)' }}>
                 {t({
-                  bn: `${bnDigits(plan.sectionMock.questionCount)}টি যাচাইকৃত প্রশ্ন, ${bnDigits(plan.sectionMock.timeMinutes)} মিনিট (অফিসিয়াল গতি: ৩৬ সেকেন্ড/প্রশ্ন), ভুল উত্তরে −${bnDigits(plan.sectionMock.negativeMarking.toFixed(2))}।`,
-                  en: `${plan.sectionMock.questionCount} verified questions, ${plan.sectionMock.timeMinutes} minutes (official pace: 36 seconds per question), −${plan.sectionMock.negativeMarking.toFixed(2)} per wrong answer.`,
+                  bn: 'বিষয় বেছে নিন — প্রতিটি মক অফিসিয়াল গতিতে (৩৬ সেকেন্ড/প্রশ্ন) চলে, শুধু যাচাইকৃত প্রশ্ন দিয়ে।',
+                  en: 'Pick a subject — every mock runs at the official pace (36 seconds per question), with verified questions only.',
                 })}
               </p>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 12 }}>
+                {plan.sectionMocks.map((m) => (
+                  <button
+                    key={m.subjectNameEn}
+                    type="button"
+                    onClick={() => setSelectedSubject(m.subjectNameEn)}
+                    style={{
+                      textAlign: 'left', padding: '10px 12px', borderRadius: 8, cursor: 'pointer',
+                      border: activeMock?.subjectNameEn === m.subjectNameEn ? '2px solid var(--teal-text)' : '1px solid var(--hatch-widget-border)',
+                      background: activeMock?.subjectNameEn === m.subjectNameEn ? 'var(--teal-soft, #E3F2F0)' : 'transparent',
+                    }}
+                  >
+                    <strong>{t({ bn: m.subjectNameBn, en: m.subjectNameEn })}</strong>
+                    <br />
+                    {t({
+                      bn: `${bnDigits(m.questionCount)}টি প্রশ্ন, ${bnDigits(m.timeMinutes)} মিনিট — ${bnDigits(m.sectionMarks)} নম্বরের বিভাগে ${bnDigits(m.poolSize)}টি যাচাইকৃত প্রশ্ন`,
+                      en: `${m.questionCount} questions, ${m.timeMinutes} minutes — ${m.poolSize} verified questions in a ${m.sectionMarks}-mark section`,
+                    })}
+                  </button>
+                ))}
+              </div>
+              {activeMock ? (
+                <p style={{ margin: '0 0 10px', lineHeight: 1.8 }}>
+                  {t({
+                    bn: `${bnDigits(activeMock.questionCount)}টি যাচাইকৃত প্রশ্ন, ${bnDigits(activeMock.timeMinutes)} মিনিট (অফিসিয়াল গতি: ৩৬ সেকেন্ড/প্রশ্ন), ভুল উত্তরে −${bnDigits(activeMock.negativeMarking.toFixed(2))}।`,
+                    en: `${activeMock.questionCount} verified questions, ${activeMock.timeMinutes} minutes (official pace: 36 seconds per question), −${activeMock.negativeMarking.toFixed(2)} per wrong answer.`,
+                  })}
+                </p>
+              ) : null}
               <Button variant="primary" onClick={startSectionMock}>
                 {t({ bn: 'মক শুরু করুন →', en: 'Start the mock →' })}
               </Button>
@@ -321,8 +369,8 @@ export default function SyllabusMockPage() {
             </h2>
             <p style={{ margin: '0 0 6px', lineHeight: 1.8 }}>
               {t({
-                bn: `নম্বর: ${bnDigits(result.score)} / ${bnDigits(result.total)} (সঠিক ${bnDigits(result.correct)}টি, ভুল ${bnDigits(result.wrong)}টি, উত্তর দেওয়া হয়নি ${bnDigits(result.skipped)}টি; ভুল উত্তরে −${bnDigits(plan!.sectionMock!.negativeMarking.toFixed(2))} করে কাটা হয়েছে)।`,
-                en: `Score: ${result.score} / ${result.total} (correct ${result.correct}, wrong ${result.wrong}, skipped ${result.skipped}; −${plan!.sectionMock!.negativeMarking.toFixed(2)} per wrong answer).`,
+                bn: `নম্বর: ${bnDigits(result.score)} / ${bnDigits(result.total)} (সঠিক ${bnDigits(result.correct)}টি, ভুল ${bnDigits(result.wrong)}টি, উত্তর দেওয়া হয়নি ${bnDigits(result.skipped)}টি; ভুল উত্তরে −${bnDigits(activeMock!.negativeMarking.toFixed(2))} করে কাটা হয়েছে)।`,
+                en: `Score: ${result.score} / ${result.total} (correct ${result.correct}, wrong ${result.wrong}, skipped ${result.skipped}; −${activeMock!.negativeMarking.toFixed(2)} per wrong answer).`,
               })}
             </p>
           </Card>
