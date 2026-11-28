@@ -1,0 +1,386 @@
+{
+  "subject": "general-science",
+  "subjectBn": "সাধারণ বিজ্ঞান",
+  "subjectEn": "General Science",
+  "source": "46th BCS Preliminary PYQs — verified (exam 26 Apr 2024, Set-02)",
+  "questions": [
+    {
+      "id": "PYQ-BCS46-171",
+      "questionText": "নিচের কোনটি গ্রীনহাউজ গ্যাস নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জলীয় বাষ্প (H2O)"
+        },
+        {
+          "letter": "B",
+          "text": "কার্বন ডাইঅক্সাইড (CO2)"
+        },
+        {
+          "letter": "C",
+          "text": "মিথেন (CH4)"
+        },
+        {
+          "letter": "D",
+          "text": "নাইট্রিক অক্সাইড (NO)"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "জলীয় বাষ্প, CO₂ ও মিথেন গ্রিনহাউস গ্যাস; নাইট্রিক অক্সাইড (NO) নয়।",
+      "kind": "pyq",
+      "topic": "গ্রিনহাউস গ্যাস",
+      "paperQno": 171
+    },
+    {
+      "id": "PYQ-BCS46-172",
+      "questionText": "জলীয় দ্রবণে PH এর সর্বোচ্চ মান কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৭"
+        },
+        {
+          "letter": "B",
+          "text": "১০"
+        },
+        {
+          "letter": "C",
+          "text": "১৪"
+        },
+        {
+          "letter": "D",
+          "text": "২০"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "জলীয় দ্রবণে pH-এর সর্বোচ্চ মান ১৪।",
+      "kind": "pyq",
+      "topic": "pH",
+      "paperQno": 172
+    },
+    {
+      "id": "PYQ-BCS46-173",
+      "questionText": "কোন অর্গানেলটি পর্দা দ্বারা আবেষ্টিত থাকে না?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রাইবোসোম"
+        },
+        {
+          "letter": "B",
+          "text": "ক্লোরোপ্লাস্ট"
+        },
+        {
+          "letter": "C",
+          "text": "মাইটোকন্ড্রিয়া"
+        },
+        {
+          "letter": "D",
+          "text": "পারোক্সিসোম"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "রাইবোসোম পর্দাবিহীন অর্গানেল।",
+      "kind": "pyq",
+      "topic": "কোষ",
+      "paperQno": 173
+    },
+    {
+      "id": "PYQ-BCS46-174",
+      "questionText": "প্রাকৃতিক ইউরেনিয়ামে শতকরা কতভাগ 238 U আইসোটোপ থাকে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "50%"
+        },
+        {
+          "letter": "B",
+          "text": "99.3%"
+        },
+        {
+          "letter": "C",
+          "text": "0%"
+        },
+        {
+          "letter": "D",
+          "text": "69.3%"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "প্রাকৃতিক ইউরেনিয়ামে U-238 থাকে প্রায় ৯৯.৩%।",
+      "kind": "pyq",
+      "topic": "আইসোটোপ",
+      "paperQno": 174
+    },
+    {
+      "id": "PYQ-BCS46-175",
+      "questionText": "জীববিজ্ঞানে কী ধরনের তথ্য প্রযুক্তি ব্যবহার করা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বায়োইনফরমেটিক্স"
+        },
+        {
+          "letter": "B",
+          "text": "বায়োমেট্রিক্স"
+        },
+        {
+          "letter": "C",
+          "text": "বায়োকেমিস্ট্রি"
+        },
+        {
+          "letter": "D",
+          "text": "কোনটিই নয়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "জীববিজ্ঞানে তথ্য প্রযুক্তির ব্যবহার — বায়োইনফরমেটিক্স।",
+      "kind": "pyq",
+      "topic": "বায়োইনফরমেটিক্স",
+      "paperQno": 175
+    },
+    {
+      "id": "PYQ-BCS46-176",
+      "questionText": "গমের মোজাইক ভাইরাস কীভাবে ছড়ায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ইদুরের মাধ্যমে"
+        },
+        {
+          "letter": "B",
+          "text": "মাইটের মাধ্যমে"
+        },
+        {
+          "letter": "C",
+          "text": "বাতাসের মাধ্যমে"
+        },
+        {
+          "letter": "D",
+          "text": "পাখির মাধ্যমে"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "গমের মোজাইক ভাইরাস মাইটের মাধ্যমে ছড়ায়।",
+      "kind": "pyq",
+      "topic": "ভাইরাস",
+      "paperQno": 176
+    },
+    {
+      "id": "PYQ-BCS46-177",
+      "questionText": "এন্টিবডি তৈরি করে নিচের কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Red blood corpuscle"
+        },
+        {
+          "letter": "B",
+          "text": "Thrombocyte"
+        },
+        {
+          "letter": "C",
+          "text": "B Lymphocyte"
+        },
+        {
+          "letter": "D",
+          "text": "Monocyte"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "B লিম্ফোসাইট অ্যান্টিবডি তৈরি করে।",
+      "kind": "pyq",
+      "topic": "রোগ প্রতিরোধ",
+      "paperQno": 177
+    },
+    {
+      "id": "PYQ-BCS46-179",
+      "questionText": "প্রকৃতিতে মৌলিক বল কয়টি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২ টি"
+        },
+        {
+          "letter": "B",
+          "text": "3 টি"
+        },
+        {
+          "letter": "C",
+          "text": "4 টি"
+        },
+        {
+          "letter": "D",
+          "text": "5 5 টি"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "প্রকৃতিতে মৌলিক বল ৪টি: মহাকর্ষ, তড়িৎ-চুম্বকীয়, সবল নিউক্লীয়, দুর্বল নিউক্লীয়।",
+      "kind": "pyq",
+      "topic": "মৌলিক বল",
+      "paperQno": 179
+    },
+    {
+      "id": "PYQ-BCS46-180",
+      "questionText": "জেমস্ ওয়েব টেলিস্কোপ কোন ধরনের রেডিয়েশন ব্যবহার করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ultra-violet"
+        },
+        {
+          "letter": "B",
+          "text": "Infrared"
+        },
+        {
+          "letter": "C",
+          "text": "Visible"
+        },
+        {
+          "letter": "D",
+          "text": "X-ray"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "জেমস ওয়েব টেলিস্কোপ অবলোহিত (infrared) রশ্মি ব্যবহার করে।",
+      "kind": "pyq",
+      "topic": "টেলিস্কোপ",
+      "paperQno": 180
+    },
+    {
+      "id": "PYQ-BCS46-181",
+      "questionText": "কোনটি আলোর প্রাথমিক রং হিসাবে বিবেচনা করা হয় না?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সবুজ"
+        },
+        {
+          "letter": "B",
+          "text": "নীল"
+        },
+        {
+          "letter": "C",
+          "text": "লাল"
+        },
+        {
+          "letter": "D",
+          "text": "হলুদ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "আলোর প্রাথমিক রং লাল, সবুজ, নীল; হলুদ নয়।",
+      "kind": "pyq",
+      "topic": "আলো",
+      "paperQno": 181
+    },
+    {
+      "id": "PYQ-BCS46-182",
+      "questionText": "রক্ত জমাট বাঁধার জন্য প্রয়োজনীয় ভিটামিনটি হল-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Vitamin K"
+        },
+        {
+          "letter": "B",
+          "text": "Vitamin A"
+        },
+        {
+          "letter": "C",
+          "text": "Vitamin B"
+        },
+        {
+          "letter": "D",
+          "text": "Vitamin C"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "রক্ত জমাট বাঁধতে ভিটামিন K প্রয়োজন।",
+      "kind": "pyq",
+      "topic": "ভিটামিন",
+      "paperQno": 182
+    },
+    {
+      "id": "PYQ-BCS46-183",
+      "questionText": "ফোটন শক্তি ‘E’ এর সমীকরণটি হল-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "hλ/c"
+        },
+        {
+          "letter": "B",
+          "text": "hc/λ"
+        },
+        {
+          "letter": "C",
+          "text": "cλ/h"
+        },
+        {
+          "letter": "D",
+          "text": "chλ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ফোটন শক্তি E = hc/λ।",
+      "kind": "pyq",
+      "topic": "ফোটন",
+      "paperQno": 183
+    },
+    {
+      "id": "PYQ-BCS46-184",
+      "questionText": "দ্বিপদ নামকরণে দ্বিতীয় নামটি নির্দেশ করে-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রজাতি"
+        },
+        {
+          "letter": "B",
+          "text": "বর্গ"
+        },
+        {
+          "letter": "C",
+          "text": "রাজ্য"
+        },
+        {
+          "letter": "D",
+          "text": "শ্রেণি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "দ্বিপদ নামকরণে দ্বিতীয় নামটি প্রজাতি (species) নির্দেশ করে।",
+      "kind": "pyq",
+      "topic": "নামকরণ",
+      "paperQno": 184
+    },
+    {
+      "id": "PYQ-BCS46-185",
+      "questionText": "ধাতব কার্বোনেটের সাথে এসিডের বিক্রিয়ায় উৎপন্ন হয়-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "লবণ"
+        },
+        {
+          "letter": "B",
+          "text": "পানি"
+        },
+        {
+          "letter": "C",
+          "text": "কার্বন ডাইঅক্সাইড"
+        },
+        {
+          "letter": "D",
+          "text": "সবগুলো"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "ধাতব কার্বোনেট + এসিড → লবণ + পানি + কার্বন ডাইঅক্সাইড।",
+      "kind": "pyq",
+      "topic": "রসায়ন — বিক্রিয়া",
+      "paperQno": 185
+    }
+  ]
+}

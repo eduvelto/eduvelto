@@ -12,28 +12,91 @@
 // plainly instead of faking the count. Exam year is not recorded
 // in the Batch-1 questions, so no year is shown on those; the PYQs
 // carry their recorded year, 2024.
+//
+// DELIVERY (Phase 3, 29 Nov 2026): the questions come from the
+// lazy per-subject JSON chunks (public/verified-questions/), loaded
+// on demand — the page no longer bundles the whole pool up front.
+// The small topic/subject NAME tables stay static imports; only
+// the question arrays moved to chunks.
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { PageShell } from '../components/PageShell';
-import { AlertBox, Card, Chip, LinkButton } from '../components/ui';
+import { AlertBox, Button, Card, Chip, LinkButton } from '../components/ui';
 import { useLanguage } from '../i18n/LanguageContext';
-import { PUBLIC_BCS_READING_PASSAGE, PUBLIC_BCS_TOPICS, type PublicBcsTopic } from '../lib/publicBcsEnglish';
-import { PUBLIC_BCS_PYQ_SUBJECTS, type PublicBcsPyqSubject } from '../lib/publicBcsPyq';
-import {
-  BANK_STATE,
-  RECENT_REPEATED_COUNT,
-  RECENT_REPEATED_QUESTIONS,
-  bnDigits,
-  recentRepeatedByTopic,
-} from '../lib/jobAdmissionPrep';
+import { PUBLIC_BCS_READING_PASSAGE, PUBLIC_BCS_TOPICS } from '../lib/publicBcsEnglish';
+import { PUBLIC_BCS_PYQ_SUBJECTS } from '../lib/publicBcsPyq';
+import { BANK_STATE, RECENT_REPEATED_COUNT, bnDigits } from '../lib/jobAdmissionPrep';
+import { loadAllVerifiedChunks, type ChunkQuestion } from '../lib/verifiedQuestionChunks';
+
+interface RecentRepeatedItem {
+  question: ChunkQuestion;
+  /** Filter key: a Batch-1 English topic, or a PYQ subject. */
+  topic: string;
+  topicBn: string;
+  topicEn: string;
+  examBn: string;
+  examEn: string;
+  /** The PYQ's own free-text topic (e.g. 'সংবিধান'); Batch-1
+   *  questions have none — their topic IS the filter key. */
+  subtopic?: string;
+  /** Null for Batch 1: the published batch records no exam year —
+   *  never guessed. 2024 for the PYQs: their year IS recorded. */
+  year: number | null;
+}
+
+/** Build the collection's items from the loaded chunks (same shape
+ *  the page always rendered — only the source changed). */
+function itemsFromChunks(chunks: Awaited<ReturnType<typeof loadAllVerifiedChunks>>): RecentRepeatedItem[] {
+  const items: RecentRepeatedItem[] = [];
+  for (const chunk of chunks) {
+    for (const q of chunk.questions) {
+      if (q.kind === 'batch1') {
+        const topic = PUBLIC_BCS_TOPICS.find((t) => t.topic === q.topic)!;
+        items.push({
+          question: q,
+          topic: q.topic,
+          topicBn: topic.nameBn,
+          topicEn: topic.nameEn,
+          examBn: 'বিসিএস',
+          examEn: 'BCS',
+          year: null,
+        });
+      } else {
+        items.push({
+          question: q,
+          topic: chunk.subject,
+          topicBn: chunk.subjectBn,
+          topicEn: chunk.subjectEn,
+          examBn: '৪৬তম বিসিএস প্রিলিমিনারি',
+          examEn: '46th BCS Preliminary',
+          subtopic: q.topic,
+          year: 2024,
+        });
+      }
+    }
+  }
+  return items;
+}
 
 export default function RecentRepeatedPage() {
   const { t } = useLanguage();
-  const [topic, setTopic] = useState<PublicBcsTopic | PublicBcsPyqSubject | 'all'>('all');
+  const [topic, setTopic] = useState<string | 'all'>('all');
+  const [items, setItems] = useState<RecentRepeatedItem[] | null>(null);
+  const [loadError, setLoadError] = useState(false);
+
+  function load() {
+    setLoadError(false);
+    loadAllVerifiedChunks()
+      .then((chunks) => setItems(itemsFromChunks(chunks)))
+      .catch(() => setLoadError(true));
+  }
+
+  useEffect(load, []);
+
   const questions = useMemo(
-    () => (topic === 'all' ? RECENT_REPEATED_QUESTIONS : recentRepeatedByTopic(topic)),
-    [topic],
+    () => (items === null ? [] : topic === 'all' ? items : items.filter((r) => r.topic === topic)),
+    [items, topic],
   );
 
   return (
@@ -51,6 +114,24 @@ export default function RecentRepeatedPage() {
           en: `Of the 46th BCS Preliminary's 200 questions, the ${BANK_STATE.bcs46thPyqInBank} verified ones are here; the other 27 are not in the verified set, so no substitute question was written for them. The bank holds more verified questions that are not yet published to the public bundle — they will be added here once published. No exam year is recorded for the Batch 1 questions, so no year is shown on those; the PYQs show 2024.`,
         })}
       </AlertBox>
+
+      {loadError ? (
+        <AlertBox tone="info">
+          {t({
+            bn: 'প্রশ্ন লোড করা যায়নি — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।',
+            en: 'The questions could not be loaded — check your connection and try again.',
+          })}
+          <p style={{ margin: '8px 0 0' }}>
+            <Button variant="primary" onClick={load}>
+              {t({ bn: 'আবার চেষ্টা করুন', en: 'Try again' })}
+            </Button>
+          </p>
+        </AlertBox>
+      ) : items === null ? (
+        <p style={{ lineHeight: 1.8, color: 'var(--ink-soft)' }}>
+          {t({ bn: 'প্রশ্ন লোড হচ্ছে…', en: 'Loading questions…' })}
+        </p>
+      ) : null}
 
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, margin: '16px 0' }}>
         <button

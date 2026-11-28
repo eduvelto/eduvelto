@@ -1,0 +1,845 @@
+{
+  "subject": "bangla",
+  "subjectBn": "বাংলা ভাষা ও সাহিত্য",
+  "subjectEn": "Bangla Language & Literature",
+  "source": "46th BCS Preliminary PYQs — verified (exam 26 Apr 2024, Set-02)",
+  "questions": [
+    {
+      "id": "PYQ-BCS46-106",
+      "questionText": "বাংলা ভাষায় কোন স্বরধ্বনি উচ্চারণকালে জিহ্বা, উচ্চ অবস্থানে থাকে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আ"
+        },
+        {
+          "letter": "B",
+          "text": "এ"
+        },
+        {
+          "letter": "C",
+          "text": "উ"
+        },
+        {
+          "letter": "D",
+          "text": "ও"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "উ উচ্চারণে জিহ্বা সর্বোচ্চ অবস্থানে থাকে।",
+      "kind": "pyq",
+      "topic": "ধ্বনিতত্ত্ব",
+      "paperQno": 106
+    },
+    {
+      "id": "PYQ-BCS46-107",
+      "questionText": "বাংলা শব্দ ভাণ্ডারে অনার্য জাতির ব্যবহৃত শব্দ-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তৎসম"
+        },
+        {
+          "letter": "B",
+          "text": "তদ্ভব"
+        },
+        {
+          "letter": "C",
+          "text": "দেশি"
+        },
+        {
+          "letter": "D",
+          "text": "বিদেশি"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "অনার্য জাতির ব্যবহৃত শব্দ দেশি শব্দ।",
+      "kind": "pyq",
+      "topic": "শব্দ ভাণ্ডার",
+      "paperQno": 107
+    },
+    {
+      "id": "PYQ-BCS46-108",
+      "questionText": "‘ধ্বনিবিজ্ঞান ও বাংলা ধ্বনিতত্ত্ব’ গ্রন্থের রচয়িতা-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মুহম্মদ আবদুল হাই"
+        },
+        {
+          "letter": "B",
+          "text": "মুহম্মদ শহীদুল্লাহ্"
+        },
+        {
+          "letter": "C",
+          "text": "মুনীর চৌধুরী"
+        },
+        {
+          "letter": "D",
+          "text": "মুহম্মদ এনামুল হক"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘ধ্বনিবিজ্ঞান ও বাংলা ধ্বনিতত্ত্ব’ — মুহম্মদ আবদুল হাই।",
+      "kind": "pyq",
+      "topic": "সাহিত্য — গ্রন্থ",
+      "paperQno": 108
+    },
+    {
+      "id": "PYQ-BCS46-109",
+      "questionText": "বাংলা বর্ণমালায় যৌগিক স্বর কয়টি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১টি"
+        },
+        {
+          "letter": "B",
+          "text": "২টি"
+        },
+        {
+          "letter": "C",
+          "text": "৩টি"
+        },
+        {
+          "letter": "D",
+          "text": "৪টি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "যৌগিক স্বর ২টি: ঐ ও ঔ।",
+      "kind": "pyq",
+      "topic": "ধ্বনিতত্ত্ব",
+      "paperQno": 109
+    },
+    {
+      "id": "PYQ-BCS46-110",
+      "questionText": "যোগরূঢ় শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কলম"
+        },
+        {
+          "letter": "B",
+          "text": "মলম"
+        },
+        {
+          "letter": "C",
+          "text": "বাঁশি"
+        },
+        {
+          "letter": "D",
+          "text": "শাখামৃগ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "শাখামৃগ (বানর) যোগরূঢ় শব্দ — যৌগিক অর্থ ছাড়াও বিশেষ অর্থ আছে।",
+      "kind": "pyq",
+      "topic": "শব্দ — যোগরূঢ়",
+      "paperQno": 110
+    },
+    {
+      "id": "PYQ-BCS46-111",
+      "questionText": "উপসর্গযুক্ত শব্দ-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বিদ্যা"
+        },
+        {
+          "letter": "B",
+          "text": "বিদ্রোহী"
+        },
+        {
+          "letter": "C",
+          "text": "বিষয়"
+        },
+        {
+          "letter": "D",
+          "text": "বিপুল"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বিদ্রোহী = বি (উপসর্গ) + দ্রোহ + ঈ।",
+      "kind": "pyq",
+      "topic": "উপসর্গ",
+      "paperQno": 111
+    },
+    {
+      "id": "PYQ-BCS46-112",
+      "questionText": "বিভক্তিযুক্ত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সরোবরে"
+        },
+        {
+          "letter": "B",
+          "text": "চশমা"
+        },
+        {
+          "letter": "C",
+          "text": "সরোজ"
+        },
+        {
+          "letter": "D",
+          "text": "চম্পক"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সরোবরে = সরোবর + এ (বিভক্তি)।",
+      "kind": "pyq",
+      "topic": "বিভক্তি",
+      "paperQno": 112
+    },
+    {
+      "id": "PYQ-BCS46-113",
+      "questionText": "কোনটি প্রত্যয়-সাধিত শব্দ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভাইবোন"
+        },
+        {
+          "letter": "B",
+          "text": "রাজপথ"
+        },
+        {
+          "letter": "C",
+          "text": "বকলম"
+        },
+        {
+          "letter": "D",
+          "text": "ঐকিক"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "ঐকিক = এক + ইক (প্রত্যয়)।",
+      "kind": "pyq",
+      "topic": "প্রত্যয়",
+      "paperQno": 113
+    },
+    {
+      "id": "PYQ-BCS46-114",
+      "questionText": "‘শিরশ্ছেদ’ শব্দের সন্ধিবিচ্ছেদ-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শির + ছেদ"
+        },
+        {
+          "letter": "B",
+          "text": "শিরঃ + ছেদ"
+        },
+        {
+          "letter": "C",
+          "text": "শিরশ্ + ছেদ"
+        },
+        {
+          "letter": "D",
+          "text": "শির + উচ্ছেদ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "শিরঃ + ছেদ = শিরশ্ছেদ।",
+      "kind": "pyq",
+      "topic": "সন্ধি",
+      "paperQno": 114
+    },
+    {
+      "id": "PYQ-BCS46-115",
+      "questionText": "‘নীলকর’ কোন সমাসের দৃষ্টান্ত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দ্বন্দ্ব"
+        },
+        {
+          "letter": "B",
+          "text": "বহুব্রীহি"
+        },
+        {
+          "letter": "C",
+          "text": "নিত্য"
+        },
+        {
+          "letter": "D",
+          "text": "উপপদ তৎপুরুষ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "নীলকর = নীল করে যে (কৃৎ প্রত্যয় + উপপদ) — উপপদ তৎপুরুষ।",
+      "kind": "pyq",
+      "topic": "সমাস",
+      "paperQno": 115
+    },
+    {
+      "id": "PYQ-BCS46-117",
+      "questionText": "‘বঙ্কিম’ এর বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বন্ধুর"
+        },
+        {
+          "letter": "B",
+          "text": "অসম"
+        },
+        {
+          "letter": "C",
+          "text": "সুষম"
+        },
+        {
+          "letter": "D",
+          "text": "ঋজু"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "বঙ্কিম (বাঁকা)-এর বিপরীত ঋজু (সোজা)।",
+      "kind": "pyq",
+      "topic": "বিপরীত শব্দ",
+      "paperQno": 117
+    },
+    {
+      "id": "PYQ-BCS46-118",
+      "questionText": "বাংলা একাডেমির ‘প্রমিত বাংলা বানানের নিয়ম’ কত সালে প্রণীত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯৯০"
+        },
+        {
+          "letter": "B",
+          "text": "১৯৯২"
+        },
+        {
+          "letter": "C",
+          "text": "১৯৯৪"
+        },
+        {
+          "letter": "D",
+          "text": "১৯৯৬"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বাংলা একাডেমির ‘প্রমিত বাংলা বানানের নিয়ম’ ১৯৯২ সালে প্রণীত হয়।",
+      "kind": "pyq",
+      "topic": "বানান — ইতিহাস",
+      "paperQno": 118
+    },
+    {
+      "id": "PYQ-BCS46-120",
+      "questionText": "‘নদী’-র সমার্থ শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সিন্ধু"
+        },
+        {
+          "letter": "B",
+          "text": "হিল্লোল"
+        },
+        {
+          "letter": "C",
+          "text": "তটিনী"
+        },
+        {
+          "letter": "D",
+          "text": "নির্ঝর"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "নদীর সমার্থক: তটিনী।",
+      "kind": "pyq",
+      "topic": "সমার্থক শব্দ",
+      "paperQno": 120
+    },
+    {
+      "id": "PYQ-BCS46-121",
+      "questionText": "চর্যাপদের কবিরা ছিলেন-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মহাঘানী বৌদ্ধ"
+        },
+        {
+          "letter": "B",
+          "text": "বজ্রঘানী বৌদ্ধ"
+        },
+        {
+          "letter": "C",
+          "text": "বাউল"
+        },
+        {
+          "letter": "D",
+          "text": "সহজঘানী বৌদ্ধ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "চর্যাপদের কবিরা সহজযানী (সহজঘানী) বৌদ্ধ ছিলেন।",
+      "kind": "pyq",
+      "topic": "চর্যাপদ",
+      "paperQno": 121
+    },
+    {
+      "id": "PYQ-BCS46-122",
+      "questionText": "‘শূন্যপূরাণের’ রচয়িতা-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রামাই পন্ডিত"
+        },
+        {
+          "letter": "B",
+          "text": "হলায়ুধ মিশ্র"
+        },
+        {
+          "letter": "C",
+          "text": "কাহ্নপা"
+        },
+        {
+          "letter": "D",
+          "text": "লুইপা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘শূন্যপুরাণ’-এর রচয়িতা রামাই পণ্ডিত।",
+      "kind": "pyq",
+      "topic": "সাহিত্য — গ্রন্থ",
+      "paperQno": 122
+    },
+    {
+      "id": "PYQ-BCS46-123",
+      "questionText": "বাংলা সাহিত্যের ইতিহাসে কাঁকিল্যা গ্রাম কেন উল্লেখযোগ্য?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শ্রীচৈতন্যদেবের জন্মস্থান"
+        },
+        {
+          "letter": "B",
+          "text": "বড়ু চণ্ডীদাসের জন্মস্থান"
+        },
+        {
+          "letter": "C",
+          "text": "চর্যাপদের প্রাপ্তিস্থান"
+        },
+        {
+          "letter": "D",
+          "text": "শ্রীকৃষ্ণকীর্তন কাব্যের প্রাপ্তিস্থান"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "কাঁকিল্যা গ্রাম থেকে শ্রীকৃষ্ণকীর্তন কাব্যের পুঁথি পাওয়া যায়।",
+      "kind": "pyq",
+      "topic": "শ্রীকৃষ্ণকীর্তন",
+      "paperQno": 123
+    },
+    {
+      "id": "PYQ-BCS46-124",
+      "questionText": "‘যে সবে বঙ্গেত জন্মি হিংসে বঙ্গবাণী। সে সব কাহার জন্ম নির্ণয় ন জানি।।’-কবিতাংশটি কোন কাব্যের অন্তর্গত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নূরনামা"
+        },
+        {
+          "letter": "B",
+          "text": "নসিহতনামা"
+        },
+        {
+          "letter": "C",
+          "text": "মধুমালতী"
+        },
+        {
+          "letter": "D",
+          "text": "ইউসুফ-জুলেখা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘যে সবে বঙ্গেত জন্মি হিংসে বঙ্গবাণী…’ — আবদুল হাকিমের নূরনামা।",
+      "kind": "pyq",
+      "topic": "সাহিত্য — কাব্য",
+      "paperQno": 124
+    },
+    {
+      "id": "PYQ-BCS46-125",
+      "questionText": "আলাওল কোন শতাব্দীর কবি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পঞ্চদশ"
+        },
+        {
+          "letter": "B",
+          "text": "ষোড়শ"
+        },
+        {
+          "letter": "C",
+          "text": "সপ্তদশ"
+        },
+        {
+          "letter": "D",
+          "text": "অষ্টাদশ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "আলাওল সপ্তদশ শতাব্দীর কবি।",
+      "kind": "pyq",
+      "topic": "সাহিত্য — কবি",
+      "paperQno": 125
+    },
+    {
+      "id": "PYQ-BCS46-126",
+      "questionText": "কোন বাংলা গানকে ইউনেস্কো Heritage of Humanity অভিধায় ভূষিত করেছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রবীন্দ্র সংগীত"
+        },
+        {
+          "letter": "B",
+          "text": "নজরুল সংগীত"
+        },
+        {
+          "letter": "C",
+          "text": "ভাটিয়ালি গান"
+        },
+        {
+          "letter": "D",
+          "text": "বাউল গান"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "বাউল গান ২০০৮ সালে ইউনেস্কোর মানবতার অধরা সাংস্কৃতিক ঐতিহ্য ঘোষিত হয়।",
+      "kind": "pyq",
+      "topic": "সাহিত্য — সংগীত",
+      "paperQno": 126
+    },
+    {
+      "id": "PYQ-BCS46-127",
+      "questionText": "চন্ডীচরণ মুন্সী কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শ্রীরামপুর মিশনের লিপিকর"
+        },
+        {
+          "letter": "B",
+          "text": "ফোর্ট উইলিয়াম কলেজের পণ্ডিত"
+        },
+        {
+          "letter": "C",
+          "text": "কেরী সাহেবের মুন্সী গ্রন্থের রচয়িতা"
+        },
+        {
+          "letter": "D",
+          "text": "সমাচার চন্দ্রিকা পত্রিকার সম্পাদক"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "চণ্ডীচরণ মুন্সী ফোর্ট উইলিয়াম কলেজের পণ্ডিত ছিলেন।",
+      "kind": "pyq",
+      "topic": "সাহিত্য — ব্যক্তি",
+      "paperQno": 127
+    },
+    {
+      "id": "PYQ-BCS46-128",
+      "questionText": "‘রত্নপরীক্ষা’ গ্রন্থের রচয়িতা-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রামমোহন রায়"
+        },
+        {
+          "letter": "B",
+          "text": "অক্ষয়কুমার দত্ত"
+        },
+        {
+          "letter": "C",
+          "text": "ঈশ্বরচন্দ্র বিদ্যাসাগর"
+        },
+        {
+          "letter": "D",
+          "text": "রাধানাথ শিকদার"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘রত্নপরীক্ষা’ ঈশ্বরচন্দ্র বিদ্যাসাগরের গ্রন্থ।",
+      "kind": "pyq",
+      "topic": "সাহিত্য — গ্রন্থ",
+      "paperQno": 128
+    },
+    {
+      "id": "PYQ-BCS46-129",
+      "questionText": "স্বর্ণকুমারী দেবীর পিতার নাম-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দ্বারকানাথ ঠাকুর"
+        },
+        {
+          "letter": "B",
+          "text": "দেবেন্দ্রনাথ ঠাকুর"
+        },
+        {
+          "letter": "C",
+          "text": "রথীন্দ্রনাথ ঠাকুর"
+        },
+        {
+          "letter": "D",
+          "text": "প্রমথ চৌধুরী"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "স্বর্ণকুমারী দেবীর পিতা দেবেন্দ্রনাথ ঠাকুর।",
+      "kind": "pyq",
+      "topic": "সাহিত্য — ব্যক্তি",
+      "paperQno": 129
+    },
+    {
+      "id": "PYQ-BCS46-130",
+      "questionText": "ভীষ্মদেব খোশনবীশ বঙ্কিমচন্দ্র চট্টোপাধ্যায়ের কোন গ্রন্থের চরিত্র?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কমলাকান্ত"
+        },
+        {
+          "letter": "B",
+          "text": "লোকরহস্য"
+        },
+        {
+          "letter": "C",
+          "text": "মুচিরাম গুড়ের জীবনচরিত"
+        },
+        {
+          "letter": "D",
+          "text": "যুগলাঙ্গুরীয়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ভীষ্মদেব খোশনবীশ বঙ্কিমের ‘কমলাকান্তের দপ্তর’-এর চরিত্র।",
+      "kind": "pyq",
+      "topic": "সাহিত্য — চরিত্র",
+      "paperQno": 130
+    },
+    {
+      "id": "PYQ-BCS46-132",
+      "questionText": "রঞ্জন চরিত্রটি রবীন্দ্রনাথ ঠাকুরের কোন নাটকের?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বিসর্জন"
+        },
+        {
+          "letter": "B",
+          "text": "রক্তকরবী"
+        },
+        {
+          "letter": "C",
+          "text": "মুক্তধারা"
+        },
+        {
+          "letter": "D",
+          "text": "ডাকঘর"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "রঞ্জন রবীন্দ্রনাথের ‘রক্তকরবী’ নাটকের চরিত্র।",
+      "kind": "pyq",
+      "topic": "সাহিত্য — নাটক",
+      "paperQno": 132
+    },
+    {
+      "id": "PYQ-BCS46-133",
+      "questionText": "‘তৈল’ প্রবন্ধটি লিখেছেন-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সুকুমার রায়"
+        },
+        {
+          "letter": "B",
+          "text": "রমেশচন্দ্র মজুমদার"
+        },
+        {
+          "letter": "C",
+          "text": "শিবনারায়ণ রায়"
+        },
+        {
+          "letter": "D",
+          "text": "হরপ্রসাদ শাস্ত্রী"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘তৈল’ প্রবন্ধের লেখক হরপ্রসাদ শাস্ত্রী।",
+      "kind": "pyq",
+      "topic": "সাহিত্য — প্রবন্ধ",
+      "paperQno": 133
+    },
+    {
+      "id": "PYQ-BCS46-134",
+      "questionText": "“নাম রেখেছি কোমল গান্ধার” কাব্যের রচয়িতা-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রবীন্দ্রনাথ ঠাকুর"
+        },
+        {
+          "letter": "B",
+          "text": "বিষ্ণু দে"
+        },
+        {
+          "letter": "C",
+          "text": "অমিয় চক্রবর্তী"
+        },
+        {
+          "letter": "D",
+          "text": "প্রেমেন্দ্র মিত্র"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "“নাম রেখেছি কোমল গান্ধার” — বিষ্ণু দে।",
+      "kind": "pyq",
+      "topic": "সাহিত্য — কাব্য",
+      "paperQno": 134
+    },
+    {
+      "id": "PYQ-BCS46-135",
+      "questionText": "‘ও মন রমজানের ঐ রোজার শেষে এলো খুশির ঈদ’ গানটির রচয়িতা",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কাজী নজরুল ইসলাম"
+        },
+        {
+          "letter": "B",
+          "text": "গোলাম মোস্তফা"
+        },
+        {
+          "letter": "C",
+          "text": "জসীমউদ্দীন"
+        },
+        {
+          "letter": "D",
+          "text": "আব্বাস উদ্দীন আহমদ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘ও মন রমজানের ঐ রোজার শেষে এলো খুশির ঈদ’ — কাজী নজরুল ইসলাম।",
+      "kind": "pyq",
+      "topic": "সাহিত্য — গান",
+      "paperQno": 135
+    },
+    {
+      "id": "PYQ-BCS46-136",
+      "questionText": "শামসুর রাহমানের রচিত উপন্যাস",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পতঙ্গ পিঞ্জর"
+        },
+        {
+          "letter": "B",
+          "text": "প্রেম একটি লাল গোলাপ"
+        },
+        {
+          "letter": "C",
+          "text": "রৌদ্র করোটিতে"
+        },
+        {
+          "letter": "D",
+          "text": "অদ্ভুত আঁধার এক"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "শামসুর রাহমানের উপন্যাস ‘অদ্ভুত আঁধার এক’।",
+      "kind": "pyq",
+      "topic": "সাহিত্য — উপন্যাস",
+      "paperQno": 136
+    },
+    {
+      "id": "PYQ-BCS46-137",
+      "questionText": "সেলিম আল দীনের নাটকে অনুসৃত শিল্পতত্ত্ব-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অস্তিত্ববাদ"
+        },
+        {
+          "letter": "B",
+          "text": "অভিব্যক্তিবাদ"
+        },
+        {
+          "letter": "C",
+          "text": "পরাবাস্তববাদ"
+        },
+        {
+          "letter": "D",
+          "text": "দ্বৈতাদ্বৈতবাদ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সেলিম আল দীনের নাটকে দ্বৈতাদ্বৈতবাদ শিল্পতত্ত্ব অনুসৃত হয়।",
+      "kind": "pyq",
+      "topic": "সাহিত্য — নাট্যতত্ত্ব",
+      "paperQno": 137
+    },
+    {
+      "id": "PYQ-BCS46-138",
+      "questionText": "‘পৃথক পালঙ্ক’ কাব্যগ্রন্থের কবি-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আল মাহমুদ"
+        },
+        {
+          "letter": "B",
+          "text": "রফিক আজাদ"
+        },
+        {
+          "letter": "C",
+          "text": "আবুল হাসান"
+        },
+        {
+          "letter": "D",
+          "text": "আবুল হোসেন"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘পৃথক পালঙ্ক’ — আবুল হাসান।",
+      "kind": "pyq",
+      "topic": "সাহিত্য — কাব্য",
+      "paperQno": 138
+    },
+    {
+      "id": "PYQ-BCS46-139",
+      "questionText": "কোন গল্পকারের গল্পে ম্যাজিক রিয়েলিজমের প্রতিফলন ঘটেছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জ্যোতিপ্রকাশ দত্ত"
+        },
+        {
+          "letter": "B",
+          "text": "রিজিয়া রহমান"
+        },
+        {
+          "letter": "C",
+          "text": "শহীদুল জহির"
+        },
+        {
+          "letter": "D",
+          "text": "দিলারা হাশেম"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "শহীদুল জহিরের গল্পে ম্যাজিক রিয়েলিজমের প্রতিফলন ঘটেছে।",
+      "kind": "pyq",
+      "topic": "সাহিত্য — গল্প",
+      "paperQno": 139
+    }
+  ]
+}

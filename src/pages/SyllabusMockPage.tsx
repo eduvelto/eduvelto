@@ -38,18 +38,18 @@ import { Link, useParams } from 'react-router-dom';
 import { PageShell } from '../components/PageShell';
 import { AlertBox, Button, Card, Chip, LinkButton } from '../components/ui';
 import { useLanguage } from '../i18n/LanguageContext';
-import { PUBLIC_BCS_READING_PASSAGE } from '../lib/publicBcsEnglish';
+import { PUBLIC_BCS_READING_PASSAGE, PUBLIC_BCS_TOPICS } from '../lib/publicBcsEnglish';
 import {
   BANK_STATE,
   RECENT_REPEATED_COUNT,
   SYLLABUS_MOCK_EXAMS,
   bnDigits,
-  sectionMockQuestions,
   syllabusMockPlan,
   type MockQuestion,
   type SectionMockPlan,
   type SyllabusMockPlan,
 } from '../lib/jobAdmissionPrep';
+import { chunkSlugForSubject, loadVerifiedChunk } from '../lib/verifiedQuestionChunks';
 
 const EXAM_NAMES: Record<string, { bn: string; en: string }> = {
   bcs: { bn: 'বিসিএস', en: 'BCS' },
@@ -87,6 +87,10 @@ export default function SyllabusMockPage() {
   const [secondsLeft, setSecondsLeft] = useState(0);
   // Which section mock the student picked (null = the first one).
   const [selectedSubject, setSelectedSubject] = useState<string | null>(null);
+  // Chunk loading state for the mock start (Phase 3: the pool is a
+  // lazy JSON chunk, fetched on demand).
+  const [loadingMock, setLoadingMock] = useState(false);
+  const [loadError, setLoadError] = useState(false);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   // The mock actually running (or about to run). Derived, never
@@ -111,25 +115,46 @@ export default function SyllabusMockPage() {
     if (timerRef.current) clearInterval(timerRef.current);
   }, []);
 
-  const startSectionMock = () => {
-    if (!activeMock) return;
-    const picked = shuffle(sectionMockQuestions(activeMock.subjectNameEn)).slice(0, activeMock.questionCount);
-    setQuestions(picked);
-    setAnswers({});
-    setIndex(0);
-    setSecondsLeft(activeMock.timeMinutes * 60);
-    setPhase('playing');
-    if (timerRef.current) clearInterval(timerRef.current);
-    timerRef.current = setInterval(() => {
-      setSecondsLeft((s) => {
-        if (s <= 1) {
-          if (timerRef.current) clearInterval(timerRef.current);
-          setPhase('done');
-          return 0;
-        }
-        return s - 1;
-      });
-    }, 1000);
+  const startSectionMock = async () => {
+    if (!activeMock || loadingMock) return;
+    const slug = chunkSlugForSubject(activeMock.subjectNameEn);
+    if (!slug) {
+      setLoadError(true);
+      return;
+    }
+    setLoadingMock(true);
+    setLoadError(false);
+    try {
+      const chunk = await loadVerifiedChunk(slug);
+      // English serves the 35 owner-verified Batch-1 questions
+      // only (the existing mock's pool); every other subject serves
+      // its whole verified PYQ chunk.
+      const pool =
+        activeMock.subjectNameEn === 'English Language & Literature'
+          ? chunk.questions.filter((q) => q.kind === 'batch1')
+          : chunk.questions;
+      const picked = shuffle(pool).slice(0, activeMock.questionCount);
+      setQuestions(picked);
+      setAnswers({});
+      setIndex(0);
+      setSecondsLeft(activeMock.timeMinutes * 60);
+      setPhase('playing');
+      if (timerRef.current) clearInterval(timerRef.current);
+      timerRef.current = setInterval(() => {
+        setSecondsLeft((s) => {
+          if (s <= 1) {
+            if (timerRef.current) clearInterval(timerRef.current);
+            setPhase('done');
+            return 0;
+          }
+          return s - 1;
+        });
+      }, 1000);
+    } catch {
+      setLoadError(true);
+    } finally {
+      setLoadingMock(false);
+    }
   };
 
   const submitMock = () => {
@@ -151,6 +176,36 @@ export default function SyllabusMockPage() {
     const score = correct - wrong * activeMock.negativeMarking;
     return { correct, wrong, skipped, score, total: questions.length };
   }, [phase, questions, answers, activeMock]);
+
+  /** Per-topic scorecard for the attempt just finished (Phase 3,
+   *  29 Nov 2026): attempted + correct per question topic, computed
+   *  client-side from this attempt only. Batch-1 topics resolve to
+   *  their names; PYQ topics are the paper's own free-text topic. */
+  const topicStats = useMemo(() => {
+    if (phase !== 'done') return [];
+    const map = new Map<string, { attempted: number; correct: number }>();
+    for (const q of questions) {
+      const entry = map.get(q.topic) ?? { attempted: 0, correct: 0 };
+      const a = answers[q.id];
+      if (a) {
+        entry.attempted += 1;
+        if (a === q.correctLetter) entry.correct += 1;
+      }
+      map.set(q.topic, entry);
+    }
+    return [...map.entries()]
+      .map(([topic, s]) => ({ topic, ...s }))
+      .sort((x, y) => x.correct / Math.max(1, x.attempted) - y.correct / Math.max(1, y.attempted));
+  }, [phase, questions, answers]);
+
+  function topicName(topic: string): string {
+    const found = PUBLIC_BCS_TOPICS.find((x) => x.topic === topic);
+    return found ? t({ bn: found.nameBn, en: found.nameEn }) : topic;
+  }
+
+  const weakestTopics = topicStats.filter(
+    (s) => s.attempted >= 2 && s.correct / s.attempted < 0.5,
+  );
 
   const examName = EXAM_NAMES[examSlug];
 
@@ -241,8 +296,8 @@ export default function SyllabusMockPage() {
           {plan.fullMockPossible ? null : (
             <AlertBox tone="info">
               {t({
-                bn: `পূর্ণ মক এখনো দেওয়া যাচ্ছে না — সব বিষয়ে যাচাইকৃত প্রশ্ন যথেষ্ট নেই। ব্যাংকে যাচাইকৃত প্রশ্ন ${bnDigits(BANK_STATE.jobVerified)}টি, কিন্তু পাবলিক বান্ডেলে এখন ${bnDigits(RECENT_REPEATED_COUNT)}টি যাচাইকৃত প্রশ্ন আছে (বিসিএস ইংরেজি ব্যাচ ১-এর ৩৫টি + ৪৬তম বিসিএস প্রিলিমিনারি PYQ ১৭৩টি) — সব বিষয়ে পূর্ণ মকের জন্য যথেষ্ট নয়।`,
-                en: `A full mock is not available yet — not every subject has enough verified questions. The bank holds ${BANK_STATE.jobVerified} verified questions, but the public bundle now has ${RECENT_REPEATED_COUNT} verified questions (35 BCS English Batch 1 + 173 46th BCS Preliminary PYQs) — not enough in every subject for a full mock.`,
+                bn: `পূর্ণ মক এখনো দেওয়া যাচ্ছে না — সব বিষয়ে যাচাইকৃত প্রশ্ন যথেষ্ট নেই। এই পরীক্ষার পূর্ণ মকের জন্য আরও ${bnDigits(plan.fullMockShortfall)}টি যাচাইকৃত প্রশ্ন লাগবে। ব্যাংকে যাচাইকৃত প্রশ্ন ${bnDigits(BANK_STATE.jobVerified)}টি, কিন্তু পাবলিক বান্ডেলে এখন ${bnDigits(RECENT_REPEATED_COUNT)}টি যাচাইকৃত প্রশ্ন আছে (বিসিএস ইংরেজি ব্যাচ ১-এর ৩৫টি + ৪৬তম বিসিএস প্রিলিমিনারি PYQ ১৭৩টি) — সব বিষয়ে পূর্ণ মকের জন্য যথেষ্ট নয়।`,
+                en: `A full mock is not available yet — not every subject has enough verified questions. A full mock for this exam needs ${plan.fullMockShortfall} more verified questions. The bank holds ${BANK_STATE.jobVerified} verified questions, but the public bundle now has ${RECENT_REPEATED_COUNT} verified questions (35 BCS English Batch 1 + 173 46th BCS Preliminary PYQs) — not enough in every subject for a full mock.`,
               })}
             </AlertBox>
           )}
@@ -287,8 +342,18 @@ export default function SyllabusMockPage() {
                   })}
                 </p>
               ) : null}
-              <Button variant="primary" onClick={startSectionMock}>
-                {t({ bn: 'মক শুরু করুন →', en: 'Start the mock →' })}
+              {loadError ? (
+                <AlertBox tone="info">
+                  {t({
+                    bn: 'প্রশ্ন লোড করা যায়নি — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।',
+                    en: 'The questions could not be loaded — check your connection and try again.',
+                  })}
+                </AlertBox>
+              ) : null}
+              <Button variant="primary" onClick={() => void startSectionMock()} loading={loadingMock}>
+                {loadingMock
+                  ? t({ bn: 'প্রশ্ন লোড হচ্ছে…', en: 'Loading questions…' })
+                  : t({ bn: 'মক শুরু করুন →', en: 'Start the mock →' })}
               </Button>
             </Card>
           ) : (
@@ -374,6 +439,58 @@ export default function SyllabusMockPage() {
               })}
             </p>
           </Card>
+          {topicStats.length > 0 ? (
+            <Card style={{ margin: '12px 0' }}>
+              <h2 style={{ margin: '0 0 8px', fontSize: 18 }}>
+                {t({ bn: 'বিষয়ভিত্তিক স্কোরকার্ড', en: 'Topic-Wise Scorecard' })}
+              </h2>
+              <table style={{ width: '100%', borderCollapse: 'collapse', lineHeight: 1.8 }}>
+                <thead>
+                  <tr>
+                    <th style={{ textAlign: 'left', borderBottom: '1px solid var(--hatch-widget-border)', padding: '6px 4px' }}>
+                      {t({ bn: 'বিষয়', en: 'Topic' })}
+                    </th>
+                    <th style={{ textAlign: 'right', borderBottom: '1px solid var(--hatch-widget-border)', padding: '6px 4px' }}>
+                      {t({ bn: 'উত্তর দেওয়া', en: 'Attempted' })}
+                    </th>
+                    <th style={{ textAlign: 'right', borderBottom: '1px solid var(--hatch-widget-border)', padding: '6px 4px' }}>
+                      {t({ bn: 'সঠিক', en: 'Correct' })}
+                    </th>
+                    <th style={{ textAlign: 'right', borderBottom: '1px solid var(--hatch-widget-border)', padding: '6px 4px' }}>
+                      {t({ bn: 'হার', en: 'Rate' })}
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {topicStats.map((s) => (
+                    <tr key={s.topic}>
+                      <td style={{ borderBottom: '1px solid var(--hatch-widget-border)', padding: '6px 4px' }}>{topicName(s.topic)}</td>
+                      <td style={{ textAlign: 'right', borderBottom: '1px solid var(--hatch-widget-border)', padding: '6px 4px' }}>{lang === 'bn' ? bnDigits(s.attempted) : s.attempted}</td>
+                      <td style={{ textAlign: 'right', borderBottom: '1px solid var(--hatch-widget-border)', padding: '6px 4px' }}>{lang === 'bn' ? bnDigits(s.correct) : s.correct}</td>
+                      <td style={{ textAlign: 'right', borderBottom: '1px solid var(--hatch-widget-border)', padding: '6px 4px' }}>
+                        {s.attempted === 0 ? '—' : `${Math.round((s.correct / s.attempted) * 100)}%`}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              {weakestTopics.length > 0 ? (
+                <p style={{ margin: '10px 0 0', lineHeight: 1.8 }}>
+                  {t({
+                    bn: `দুর্বল দিক: ${weakestTopics.map((s) => topicName(s.topic)).join(', ')} — এই বিষয়গুলো আবার পড়ুন, তারপর আবার মক দিন।`,
+                    en: `Weakest topics: ${weakestTopics.map((s) => topicName(s.topic)).join(', ')} — revise these topics, then take the mock again.`,
+                  })}
+                </p>
+              ) : (
+                <p style={{ margin: '10px 0 0', lineHeight: 1.8 }}>
+                  {t({
+                    bn: 'কোনো বিষয়ে ৫০%-এর নিচে হার নেই — এই মকে দুর্বল বিষয় পাওয়া যায়নি।',
+                    en: 'No topic fell below a 50% rate — no weak topic found in this mock.',
+                  })}
+                </p>
+              )}
+            </Card>
+          ) : null}
           {questions.map((q, i) => (
             <Card key={q.id} style={{ marginBottom: 12 }}>
               <p style={{ margin: '0 0 6px', lineHeight: 1.8 }}>

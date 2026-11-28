@@ -12,14 +12,14 @@ import {
   ADMISSION_STRUCTURE,
   BANK_STATE,
   RECENT_REPEATED_COUNT,
-  RECENT_REPEATED_QUESTIONS,
   SYLLABUS_MOCK_EXAMS,
   admissionUnitByRoute,
   bnDigits,
   bundledVerifiedCount,
-  sectionMockQuestions,
+  SECTION_MOCK_POOL_SIZES,
   syllabusMockPlan,
 } from '../jobAdmissionPrep';
+import { PUBLIC_BCS_ENGLISH_QUESTIONS } from '../publicBcsEnglish';
 import {
   PUBLIC_BCS_PYQ_QUESTIONS,
   PUBLIC_BCS_PYQ_SUBJECTS,
@@ -162,21 +162,40 @@ describe('syllabus-based exam engine (28 Nov 2026)', () => {
     }
   });
 
-  it('sectionMockQuestions serves each runnable mock pool, unique ids, 4 options, valid key', () => {
-    const bcs = syllabusMockPlan('bcs')!;
-    for (const m of bcs.sectionMocks) {
-      const pool = sectionMockQuestions(m.subjectNameEn);
-      expect(pool).toHaveLength(m.poolSize);
-      expect(new Set(pool.map((q) => q.id)).size).toBe(pool.length);
-      for (const q of pool) {
-        expect(q.options).toHaveLength(4);
-        expect(['A', 'B', 'C', 'D']).toContain(q.correctLetter);
-        expect(q.explanation.length).toBeGreaterThan(0);
-      }
+  it('static pool sizes match the canonical TS pool (Phase 3: arrays moved to lazy chunks)', () => {
+    // The mock pools are now sizes, not arrays — they must still
+    // agree with the canonical pool, or a mock would serve the
+    // wrong number of questions.
+    expect(SECTION_MOCK_POOL_SIZES).toEqual({
+      'English Language & Literature': PUBLIC_BCS_ENGLISH_QUESTIONS.length,
+      'Bangla Language & Literature': publicBcsPyqCountBySubject('bangla'),
+      'Bangladesh Affairs': publicBcsPyqCountBySubject('bangladesh-affairs'),
+      'International Affairs': publicBcsPyqCountBySubject('international-affairs'),
+      'Computer & ICT': publicBcsPyqCountBySubject('ict'),
+      'General Science': publicBcsPyqCountBySubject('general-science'),
+      'Ethics, Values & Good Governance': publicBcsPyqCountBySubject('ethics'),
+    });
+    // And the bundled counts table agrees too (English is the
+    // exception: 35 Batch-1 + 31 PYQ = 66, not the PYQ table's 31).
+    for (const subject of PUBLIC_BCS_PYQ_SUBJECTS) {
+      if (subject.subject === 'english') continue;
+      expect(bundledVerifiedCount('bcs', subject.rulesSubjectNameEn)).toBe(subject.count);
     }
-    // No pool for subjects below the floor.
-    expect(sectionMockQuestions('Mathematical Reasoning')).toEqual([]);
-    expect(sectionMockQuestions('Geography, Environment & Disaster Management')).toEqual([]);
+    expect(bundledVerifiedCount('bcs', 'English Language & Literature')).toBe(
+      PUBLIC_BCS_ENGLISH_QUESTIONS.length + publicBcsPyqCountBySubject('english'),
+    );
+  });
+
+  it('full-mock shortfall is the honest gap: BCS 33, others the whole paper', () => {
+    // BCS: International 6 + Geography 1 + General Science 1 +
+    // Mathematics 12 + Mental Ability 8 + Ethics 5 = 33.
+    expect(syllabusMockPlan('bcs')!.fullMockShortfall).toBe(33);
+    expect(syllabusMockPlan('bank')!.fullMockShortfall).toBe(100);
+    expect(syllabusMockPlan('primary-teacher')!.fullMockShortfall).toBe(90);
+    expect(syllabusMockPlan('ntrca')!.fullMockShortfall).toBe(100);
+    const bcs = syllabusMockPlan('bcs')!;
+    expect(bcs.subjects.find((s) => s.nameEn === 'Mathematical Reasoning')!.shortfall).toBe(12);
+    expect(bcs.subjects.find((s) => s.nameEn === 'Bangla Language & Literature')!.shortfall).toBe(0);
   });
 });
 
@@ -190,38 +209,7 @@ describe('bnDigits (28 Nov 2026)', () => {
   });
 });
 
-describe('Recent & Most Repeated collection (28 Nov 2026)', () => {
-  it('holds exactly the 208 bundled verified questions — 35 Batch-1 English + 173 46th BCS PYQs', () => {
-    expect(RECENT_REPEATED_COUNT).toBe(208);
-    expect(RECENT_REPEATED_QUESTIONS).toHaveLength(208);
-    for (const r of RECENT_REPEATED_QUESTIONS) {
-      expect(r.examEn).toMatch(/^(BCS|46th BCS Preliminary)$/);
-      expect(r.question.questionText.length).toBeGreaterThan(0);
-      expect(r.question.options).toHaveLength(4);
-      expect(r.question.explanation.length).toBeGreaterThan(0);
-      // The correct letter must point at one of the four options.
-      expect(['A', 'B', 'C', 'D']).toContain(r.question.correctLetter);
-    }
-    const ids = new Set(RECENT_REPEATED_QUESTIONS.map((r) => r.question.id));
-    expect(ids.size).toBe(208);
-    // Batch 1: 35, no exam year recorded — never guessed.
-    const batch1 = RECENT_REPEATED_QUESTIONS.filter((r) => r.question.id.startsWith('bcs-eng-'));
-    expect(batch1).toHaveLength(35);
-    for (const r of batch1) {
-      expect(r.examEn).toBe('BCS');
-      expect(r.year).toBeNull();
-      expect(r.subtopic).toBeUndefined();
-    }
-    // PYQs: 173, recorded year 2024, each with its bank topic.
-    const pyq = RECENT_REPEATED_QUESTIONS.filter((r) => r.question.id.startsWith('PYQ-BCS46-'));
-    expect(pyq).toHaveLength(173);
-    for (const r of pyq) {
-      expect(r.examEn).toBe('46th BCS Preliminary');
-      expect(r.year).toBe(2024);
-      expect(r.subtopic).toBeTruthy();
-    }
-  });
-
+describe('Verified pool counts (28 Nov 2026; chunks 29 Nov 2026)', () => {
   it('the PYQ bundle file holds exactly the 173 verified questions, per subject', () => {
     expect(PUBLIC_BCS_PYQ_QUESTIONS).toHaveLength(173);
     expect(PUBLIC_BCS_PYQ_SUBJECTS).toHaveLength(10);
@@ -244,9 +232,11 @@ describe('Recent & Most Repeated collection (28 Nov 2026)', () => {
     }
   });
 
-  it('bank state is reported as the brief states it — and the 173 PYQs ARE now in the bundle count', () => {
+  it('bank state is the landed-bank recount (29 Nov 2026) — and the 173 PYQs ARE in the bundle count', () => {
     expect(BANK_STATE.jobVerified).toBe(1208);
-    expect(BANK_STATE.jobNeedsReview).toBe(3568);
+    expect(BANK_STATE.jobFixed).toBe(132);
+    expect(BANK_STATE.jobNeedsFix).toBe(1);
+    expect(BANK_STATE.jobNeedsReview).toBe(5007);
     expect(BANK_STATE.admissionVerified).toBe(0);
     expect(BANK_STATE.admissionPyq).toBe(0);
     expect(BANK_STATE.bcs46thPyqInBank).toBe(173);

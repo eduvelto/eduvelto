@@ -1,0 +1,197 @@
+{
+  "subject": "mental-ability",
+  "subjectBn": "মানসিক দক্ষতা",
+  "subjectEn": "Mental Ability",
+  "source": "46th BCS Preliminary PYQs — verified (exam 26 Apr 2024, Set-02)",
+  "questions": [
+    {
+      "id": "PYQ-BCS46-051",
+      "questionText": "একজন লোক উত্তর-পশ্চিম দিকে মুখ করে আছে। সে ঘড়ির কাঁটার দিকে ৯০° ঘুরে, তারপরে ঘড়ির কাঁটার বিপরীত দিকে ১৮০° ঘুরে এবং তারপর একই দিকে আরো ৯০° ঘুরে। এখন সে কোন দিকে মুখ করে আছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দক্ষিণ"
+        },
+        {
+          "letter": "B",
+          "text": "দক্ষিণ-পশ্চিম"
+        },
+        {
+          "letter": "C",
+          "text": "দক্ষিণ-পূর্ব"
+        },
+        {
+          "letter": "D",
+          "text": "পূর্ব"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "উত্তর-পশ্চিম → (ঘড়ির কাঁটায় ৯০°) উত্তর-পূর্ব → (বিপরীতে ১৮০°) দক্ষিণ-পশ্চিম → (একই দিকে অর্থাৎ বিপরীতে আরও ৯০°) দক্ষিণ-পূর্ব।",
+      "kind": "pyq",
+      "topic": "দিক নির্ণয়",
+      "paperQno": 51
+    },
+    {
+      "id": "PYQ-BCS46-052",
+      "questionText": "নিম্নের শব্দগুলো অভিধানে যে ক্রমে আছে সেভাবে সাজান; (১) Protect, (২) Pragmatic, (৩) Pastel, (৪) Postal, (৫) Pebble",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪৩৫২১"
+        },
+        {
+          "letter": "B",
+          "text": "৩৫৪২১"
+        },
+        {
+          "letter": "C",
+          "text": "৩৪৫১২"
+        },
+        {
+          "letter": "D",
+          "text": "৪৩৫১২"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "অভিধান ক্রম: Pastel (৩), Pebble (৫), Postal (৪), Pragmatic (২), Protect (১)।",
+      "kind": "pyq",
+      "topic": "অভিধান ক্রম",
+      "paperQno": 52
+    },
+    {
+      "id": "PYQ-BCS46-053",
+      "questionText": "একটি ছবিতে একজন পুরুষের দিকে ইঙ্গিত করে একজন মহিলা বলেন, “তার ভাইয়ের বাবা আমার দাদার একমাত্র ছেলে।” ছবির পুরুষের সঙ্গে উক্ত মহিলার সম্পর্ক কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মা"
+        },
+        {
+          "letter": "B",
+          "text": "খালা"
+        },
+        {
+          "letter": "C",
+          "text": "বোন"
+        },
+        {
+          "letter": "D",
+          "text": "কন্যা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "দাদার একমাত্র ছেলে = মহিলার বাবা; পুরুষটির বাবাও তিনিই, তাই পুরুষটি মহিলার ভাই — মহিলা তার বোন।",
+      "kind": "pyq",
+      "topic": "রক্তের সম্পর্ক",
+      "paperQno": 53
+    },
+    {
+      "id": "PYQ-BCS46-055",
+      "questionText": "নিচের কোন শব্দটি অন্যদের থেকে আলাদা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Kiwi"
+        },
+        {
+          "letter": "B",
+          "text": "Eagle"
+        },
+        {
+          "letter": "C",
+          "text": "Emu"
+        },
+        {
+          "letter": "D",
+          "text": "Ostrich"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Eagle উড়তে পারে; Kiwi, Emu ও Ostrich উড়তে পারে না।",
+      "kind": "pyq",
+      "topic": "Odd one out",
+      "paperQno": 55
+    },
+    {
+      "id": "PYQ-BCS46-056",
+      "questionText": "একজন মহিলা বলছেন, “আপনি যদি আমার নিজের বয়সকে উল্টে দেন তাহলে তা আমার স্বামীর বয়সকে নির্দেশ করে। তিনি আমার থেকে বয়সে বড় এবং আমাদের বয়সের পার্থক্য আমাদের মোট বয়সের যোগফলের এগারো ভাগের একভাগ।” মহিলার বয়স কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৩ বছর"
+        },
+        {
+          "letter": "B",
+          "text": "৩৪ বছর"
+        },
+        {
+          "letter": "C",
+          "text": "৪৫ বছর"
+        },
+        {
+          "letter": "D",
+          "text": "কোনোটিই নয়"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "মহিলা ৪৫, স্বামী ৫৪ (অঙ্ক উল্টানো); পার্থক্য ৯ = (৪৫+৫৪)/১১।",
+      "kind": "pyq",
+      "topic": "বয়স",
+      "paperQno": 56
+    },
+    {
+      "id": "PYQ-BCS46-058",
+      "questionText": "একটি সভায় ১৫ জন লোক রয়েছে এবং তারা সকলেই সভা শেষে একে অপরের সাথে করমর্দন করে। মোট কতটি করমর্দন হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২১০"
+        },
+        {
+          "letter": "B",
+          "text": "১০৫"
+        },
+        {
+          "letter": "C",
+          "text": "২২৫"
+        },
+        {
+          "letter": "D",
+          "text": "১৯৬"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "C(15,2) = 15×14/2 = 105।",
+      "kind": "pyq",
+      "topic": "করমর্দন",
+      "paperQno": 58
+    },
+    {
+      "id": "PYQ-BCS46-059",
+      "questionText": "সেই জুটি নির্বাচন করুন যা- “Children: pediatrician” জুটির মধ্যে প্রকাশিত সম্পর্কটির মতো একটি সম্পর্ককে সর্বোত্তমভাবে প্রকাশ করে।",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Adult: Orthopedist"
+        },
+        {
+          "letter": "B",
+          "text": "Kidney: Nephrologist"
+        },
+        {
+          "letter": "C",
+          "text": "Females: Gynecologist"
+        },
+        {
+          "letter": "D",
+          "text": "Skin: Darmatologist"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "শিশুদের চিকিৎসক pediatrician; নারীদের চিকিৎসক gynecologist — একই ধরনের সম্পর্ক।",
+      "kind": "pyq",
+      "topic": "Analogy",
+      "paperQno": 59
+    }
+  ]
+}

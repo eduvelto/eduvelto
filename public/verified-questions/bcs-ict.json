@@ -1,0 +1,413 @@
+{
+  "subject": "ict",
+  "subjectBn": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+  "subjectEn": "Computer & ICT",
+  "source": "46th BCS Preliminary PYQs — verified (exam 26 Apr 2024, Set-02)",
+  "questions": [
+    {
+      "id": "PYQ-BCS46-186",
+      "questionText": "Windows অপারেটিং সিস্টেম সম্পর্কিত নিম্নের কোন তথ্যটি সঠিক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "এটি মাল্টি টাস্কিং অপারেটিং সিস্টেম"
+        },
+        {
+          "letter": "B",
+          "text": "এটি Open source অপারেটিং সিস্টেম"
+        },
+        {
+          "letter": "C",
+          "text": "ক এবং খ উভয়ই সত্য"
+        },
+        {
+          "letter": "D",
+          "text": "কোনোটিই সত্য নয়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Windows মাল্টিটাস্কিং OS; এটি ওপেন সোর্স নয়।",
+      "kind": "pyq",
+      "topic": "অপারেটিং সিস্টেম",
+      "paperQno": 186
+    },
+    {
+      "id": "PYQ-BCS46-187",
+      "questionText": "নিচের কোনটি কম্পিউটার মেমোরি হিসেবে দ্রুততম?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "RAM"
+        },
+        {
+          "letter": "B",
+          "text": "Hard Disk"
+        },
+        {
+          "letter": "C",
+          "text": "ROM"
+        },
+        {
+          "letter": "D",
+          "text": "Register"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "রেজিস্টার দ্রুততম মেমোরি।",
+      "kind": "pyq",
+      "topic": "মেমোরি",
+      "paperQno": 187
+    },
+    {
+      "id": "PYQ-BCS46-188",
+      "questionText": "নিচের কোনটি কম্পিউটার সিস্টেমের কার্যক্ষমতায় কোনো ভূমিকা রাখে না?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Size of RAM"
+        },
+        {
+          "letter": "B",
+          "text": "Size of ROM"
+        },
+        {
+          "letter": "C",
+          "text": "Size of Cache Memory"
+        },
+        {
+          "letter": "D",
+          "text": "Size of Register"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ROM-এর আকার সিস্টেমের কার্যক্ষমতায় ভূমিকা রাখে না (প্রমিত গাইড-উত্তর)।",
+      "kind": "pyq",
+      "topic": "কম্পিউটার কার্যক্ষমতা",
+      "paperQno": 188
+    },
+    {
+      "id": "PYQ-BCS46-189",
+      "questionText": "নিচের কোনটি অক্টাল সংখ্যা (২৪)৮ এর সঠিক বাইনারি রূপ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "(111 101)2"
+        },
+        {
+          "letter": "B",
+          "text": "(010 100 )2"
+        },
+        {
+          "letter": "C",
+          "text": "(111 100 )2"
+        },
+        {
+          "letter": "D",
+          "text": "(101 010)2"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "অক্টাল ২৪: ২=০১০, ৪=১০০ → (010100)₂।",
+      "kind": "pyq",
+      "topic": "সংখ্যা পদ্ধতি",
+      "paperQno": 189
+    },
+    {
+      "id": "PYQ-BCS46-190",
+      "questionText": "একটি অপারেটিং সিস্টেম একজন ব্যক্তিকে বিভিন্ন symbols, icon অথবা visual metaphor এর মাধ্যমে কম্পিউটারের সাথে সংযোগ স্থাপনে ভূমিকা পালন করে। নিচের কোনটি এ শ্রেণির কাজকে নির্দেশ করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Command-Line Interface"
+        },
+        {
+          "letter": "B",
+          "text": "Graphical User Interface"
+        },
+        {
+          "letter": "C",
+          "text": "Block User Interface"
+        },
+        {
+          "letter": "D",
+          "text": "Tap User Interface"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Symbols/icons/visual metaphor দিয়ে কাজ করা — GUI।",
+      "kind": "pyq",
+      "topic": "ইউজার ইন্টারফেস",
+      "paperQno": 190
+    },
+    {
+      "id": "PYQ-BCS46-191",
+      "questionText": "নিচের কোন বিবৃতিটি কম্পাইলার সম্পর্কিত সঠিক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "এটি Interpreter-এর চেয়ে অনুবাদ করতে বেশি সময় লাগে"
+        },
+        {
+          "letter": "B",
+          "text": "এটি প্রতি লাইন প্রোগ্রাম পড়ে এবং অনুবাদ করে"
+        },
+        {
+          "letter": "C",
+          "text": "এটি একবারে পুরো প্রোগ্রাম অনুবাদ করে"
+        },
+        {
+          "letter": "D",
+          "text": "এটি মেশিন প্রোগ্রামকে সোর্স প্রোগ্রামে রূপান্তর করে"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "কম্পাইলার একবারে পুরো প্রোগ্রাম অনুবাদ করে; ইন্টারপ্রেটার লাইন ধরে করে।",
+      "kind": "pyq",
+      "topic": "কম্পাইলার",
+      "paperQno": 191
+    },
+    {
+      "id": "PYQ-BCS46-192",
+      "questionText": "নিচের কোনটি সোস্যাল মিডিয়া প্ল্যাটফর্ম নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Facebook"
+        },
+        {
+          "letter": "B",
+          "text": "Twitter"
+        },
+        {
+          "letter": "C",
+          "text": "Instagram"
+        },
+        {
+          "letter": "D",
+          "text": "Google"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Google সার্চ ইঞ্জিন, সোশ্যাল মিডিয়া প্ল্যাটফর্ম নয়।",
+      "kind": "pyq",
+      "topic": "সোশ্যাল মিডিয়া",
+      "paperQno": 192
+    },
+    {
+      "id": "PYQ-BCS46-193",
+      "questionText": "Cellular Data Network এর ক্ষেত্রে GPRS বলতে কী বুঝায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Global Positioning Radio Service"
+        },
+        {
+          "letter": "B",
+          "text": "General Positioning Radio Service"
+        },
+        {
+          "letter": "C",
+          "text": "Global Packet Radio Service"
+        },
+        {
+          "letter": "D",
+          "text": "General Packet Radio Service"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "GPRS = General Packet Radio Service।",
+      "kind": "pyq",
+      "topic": "মোবাইল নেটওয়ার্ক",
+      "paperQno": 193
+    },
+    {
+      "id": "PYQ-BCS46-194",
+      "questionText": "বাহিরের আক্রমণ থেকে প্রাইভেট নেটওয়ার্ক রক্ষার্থে নিচের কোনটি ব্যবহৃত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Antivirus"
+        },
+        {
+          "letter": "B",
+          "text": "Digital Signature"
+        },
+        {
+          "letter": "C",
+          "text": "Encryption"
+        },
+        {
+          "letter": "D",
+          "text": "Firewall"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "ফায়ারওয়াল প্রাইভেট নেটওয়ার্ককে বাইরের আক্রমণ থেকে রক্ষা করে।",
+      "kind": "pyq",
+      "topic": "নেটওয়ার্ক নিরাপত্তা",
+      "paperQno": 194
+    },
+    {
+      "id": "PYQ-BCS46-195",
+      "questionText": "নিচের কোনটি সার্চ ইঞ্চিন নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Bing"
+        },
+        {
+          "letter": "B",
+          "text": "Google"
+        },
+        {
+          "letter": "C",
+          "text": "Yahoo"
+        },
+        {
+          "letter": "D",
+          "text": "Safari"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Safari ব্রাউজার, সার্চ ইঞ্জিন নয়।",
+      "kind": "pyq",
+      "topic": "সার্চ ইঞ্জিন",
+      "paperQno": 195
+    },
+    {
+      "id": "PYQ-BCS46-196",
+      "questionText": "ইন্টারনেট জগতে hyper-linked document গুলোর কালেকশানকে কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "HTML"
+        },
+        {
+          "letter": "B",
+          "text": "Email"
+        },
+        {
+          "letter": "C",
+          "text": "WWW"
+        },
+        {
+          "letter": "D",
+          "text": "DWS"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Hyper-linked document-এর সংগ্রহ — World Wide Web (WWW)।",
+      "kind": "pyq",
+      "topic": "WWW",
+      "paperQno": 196
+    },
+    {
+      "id": "PYQ-BCS46-197",
+      "questionText": "গ্রাহকের চাহিদা অনুযায়ী, ইউটিলিটি-ভিত্তিক কম্পিউটিং পরিষেবা প্রদানের জন্য কোন প্রযুক্তিটি Distributed Computing এর একটি দৃষ্টান্ত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Remote Sensing"
+        },
+        {
+          "letter": "B",
+          "text": "Cloud Computing"
+        },
+        {
+          "letter": "C",
+          "text": "Remote Invocation"
+        },
+        {
+          "letter": "D",
+          "text": "Private Computing"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ইউটিলিটি-ভিত্তিক কম্পিউটিং পরিষেবা — ক্লাউড কম্পিউটিং, Distributed Computing-এর দৃষ্টান্ত।",
+      "kind": "pyq",
+      "topic": "ক্লাউড কম্পিউটিং",
+      "paperQno": 197
+    },
+    {
+      "id": "PYQ-BCS46-198",
+      "questionText": "নিচের কোন নেটওয়ার্কটি সবচেয়ে বেশি জায়গা ব্যাপ্তি হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "LAN"
+        },
+        {
+          "letter": "B",
+          "text": "WAN"
+        },
+        {
+          "letter": "C",
+          "text": "MAN"
+        },
+        {
+          "letter": "D",
+          "text": "PAN"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "WAN (Wide Area Network) সবচেয়ে বেশি এলাকা জুড়ে থাকে।",
+      "kind": "pyq",
+      "topic": "নেটওয়ার্ক",
+      "paperQno": 198
+    },
+    {
+      "id": "PYQ-BCS46-199",
+      "questionText": "নিচের কোন প্রযুক্তি Face Recognition সিস্টেমে ব্যবহার করা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Applied AI"
+        },
+        {
+          "letter": "B",
+          "text": "Applied IoT"
+        },
+        {
+          "letter": "C",
+          "text": "Virtual Reality"
+        },
+        {
+          "letter": "D",
+          "text": "কোনোটিই নয়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Face Recognition-এ Applied AI ব্যবহৃত হয়।",
+      "kind": "pyq",
+      "topic": "AI",
+      "paperQno": 199
+    },
+    {
+      "id": "PYQ-BCS46-200",
+      "questionText": "নেটওয়ার্ক ট্রান্সমিশন রেট বোঝাতে ব্যবহৃত ‘MbPS’ এর পূর্ণরূপ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Megabytes per second"
+        },
+        {
+          "letter": "B",
+          "text": "Megabits per second"
+        },
+        {
+          "letter": "C",
+          "text": "Milibits per second"
+        },
+        {
+          "letter": "D",
+          "text": "কোনোটিই নয়"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Mbps = Megabits per second।",
+      "kind": "pyq",
+      "topic": "নেটওয়ার্ক গতি",
+      "paperQno": 200
+    }
+  ]
+}

@@ -1,0 +1,1755 @@
+{
+  "subject": "english",
+  "subjectBn": "ইংরেজি ভাষা ও সাহিত্য",
+  "subjectEn": "English Language & Literature",
+  "source": "BCS English Batch 1 — owner-verified (published 22 Nov 2026) + 46th BCS Preliminary PYQs — verified (exam 26 Apr 2024, Set-02)",
+  "questions": [
+    {
+      "id": "bcs-eng-001",
+      "questionText": "Choose the correct sentence.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "He go to school every day."
+        },
+        {
+          "letter": "B",
+          "text": "He going to school every day."
+        },
+        {
+          "letter": "C",
+          "text": "He goes to school every day."
+        },
+        {
+          "letter": "D",
+          "text": "He gone to school every day."
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "He হলো third person singular, তাই present simple-এ verb-এর শেষে -s/-es বসে — goes সঠিক।",
+      "kind": "batch1",
+      "topic": "tense"
+    },
+    {
+      "id": "bcs-eng-002",
+      "questionText": "By the time you arrive, I ___ my homework.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "will have finished"
+        },
+        {
+          "letter": "B",
+          "text": "will finish"
+        },
+        {
+          "letter": "C",
+          "text": "finish"
+        },
+        {
+          "letter": "D",
+          "text": "have finished"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'By the time you arrive' — ভবিষ্যতের একটা সময়ের আগেই কাজ শেষ হয়ে যাবে, তাই future perfect (will have + past participle) হয়।",
+      "kind": "batch1",
+      "topic": "tense"
+    },
+    {
+      "id": "bcs-eng-003",
+      "questionText": "She ___ in Dhaka since 2015.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "lives"
+        },
+        {
+          "letter": "B",
+          "text": "is living"
+        },
+        {
+          "letter": "C",
+          "text": "lived"
+        },
+        {
+          "letter": "D",
+          "text": "has been living"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'since 2015' — অতীত থেকে এখন পর্যন্ত চলছে, তাই present perfect continuous (has/have been + verb-ing) হয়।",
+      "kind": "batch1",
+      "topic": "tense"
+    },
+    {
+      "id": "bcs-eng-004",
+      "questionText": "Choose the passive form of the sentence: 'The cat chased the mouse.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The mouse was chased by the cat."
+        },
+        {
+          "letter": "B",
+          "text": "The mouse chased the cat."
+        },
+        {
+          "letter": "C",
+          "text": "The mouse is chasing the cat."
+        },
+        {
+          "letter": "D",
+          "text": "The cat was chased by the mouse."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Past simple-এর passive হয় was/were + past participle — the mouse was chased by the cat।",
+      "kind": "batch1",
+      "topic": "voice"
+    },
+    {
+      "id": "bcs-eng-005",
+      "questionText": "Choose the passive form of the sentence: 'Someone stole my bicycle yesterday.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "My bicycle is stolen yesterday."
+        },
+        {
+          "letter": "B",
+          "text": "My bicycle was stolen yesterday."
+        },
+        {
+          "letter": "C",
+          "text": "My bicycle has stolen yesterday."
+        },
+        {
+          "letter": "D",
+          "text": "My bicycle had been stole yesterday."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Past simple passive — was stolen। 'Someone' কে করেছে তা জানা না থাকলে passive-এ কর্তা বাদ যায়।",
+      "kind": "batch1",
+      "topic": "voice"
+    },
+    {
+      "id": "bcs-eng-006",
+      "questionText": "Choose the passive form of the sentence: 'They are building a new bridge over the river.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A new bridge is built over the river."
+        },
+        {
+          "letter": "B",
+          "text": "A new bridge was being built over the river."
+        },
+        {
+          "letter": "C",
+          "text": "A new bridge is being built over the river."
+        },
+        {
+          "letter": "D",
+          "text": "A new bridge has been built over the river."
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Present continuous passive হয় is/am/are + being + past participle — is being built।",
+      "kind": "batch1",
+      "topic": "voice"
+    },
+    {
+      "id": "bcs-eng-007",
+      "questionText": "Choose the correct indirect speech: He said, 'I am busy today.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "He said that he was busy that day."
+        },
+        {
+          "letter": "B",
+          "text": "He said that he is busy today."
+        },
+        {
+          "letter": "C",
+          "text": "He said that he had been busy today."
+        },
+        {
+          "letter": "D",
+          "text": "He said that I was busy that day."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Reporting verb past tense হলে reported speech-এর present simple → past simple হয়, আর today → that day, I → he বদলায়।",
+      "kind": "batch1",
+      "topic": "narration"
+    },
+    {
+      "id": "bcs-eng-008",
+      "questionText": "Choose the correct indirect speech: She asked me, 'Where do you live?'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "She asked me where do I live."
+        },
+        {
+          "letter": "B",
+          "text": "She asked me where did I live."
+        },
+        {
+          "letter": "C",
+          "text": "She asked me where I lived."
+        },
+        {
+          "letter": "D",
+          "text": "She asked me where I live."
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Wh-question-এর indirect speech-এ question word-এর পর statement-এর ক্রম হয় (where I lived), আর tense past হয়।",
+      "kind": "batch1",
+      "topic": "narration"
+    },
+    {
+      "id": "bcs-eng-009",
+      "questionText": "Choose the correct indirect speech: The teacher said to the students, 'Do not make a noise.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The teacher told the students do not make a noise."
+        },
+        {
+          "letter": "B",
+          "text": "The teacher told the students not to make a noise."
+        },
+        {
+          "letter": "C",
+          "text": "The teacher said the students not to make a noise."
+        },
+        {
+          "letter": "D",
+          "text": "The teacher told to the students not to make a noise."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "না-বোধক imperative-এর indirect speech হয় told + not to + verb — told the students not to make a noise।",
+      "kind": "batch1",
+      "topic": "narration"
+    },
+    {
+      "id": "bcs-eng-010",
+      "questionText": "Fill in the blank: ___ sun rises in the east.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A"
+        },
+        {
+          "letter": "B",
+          "text": "An"
+        },
+        {
+          "letter": "C",
+          "text": "(no article)"
+        },
+        {
+          "letter": "D",
+          "text": "The"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সূর্য একটাই — তাই the sun। একমাত্র জিনিসের আগে the বসে।",
+      "kind": "batch1",
+      "topic": "articles"
+    },
+    {
+      "id": "bcs-eng-011",
+      "questionText": "Fill in the blank: He is ___ honest man.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "a"
+        },
+        {
+          "letter": "B",
+          "text": "the"
+        },
+        {
+          "letter": "C",
+          "text": "an"
+        },
+        {
+          "letter": "D",
+          "text": "(no article)"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'honest' শব্দের h উচ্চারিত হয় না, vowel sound দিয়ে শুরু হয় — তাই a নয়, an বসে।",
+      "kind": "batch1",
+      "topic": "articles"
+    },
+    {
+      "id": "bcs-eng-012",
+      "questionText": "Fill in the blank: She is good ___ mathematics.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "in"
+        },
+        {
+          "letter": "B",
+          "text": "at"
+        },
+        {
+          "letter": "C",
+          "text": "on"
+        },
+        {
+          "letter": "D",
+          "text": "for"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'good at' — কোনো বিষয়ে ভালো বোঝাতে good-এর পর at বসে।",
+      "kind": "batch1",
+      "topic": "preposition"
+    },
+    {
+      "id": "bcs-eng-013",
+      "questionText": "Fill in the blank: The train arrived ___ time, but the bus was late.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "in"
+        },
+        {
+          "letter": "B",
+          "text": "at"
+        },
+        {
+          "letter": "C",
+          "text": "on"
+        },
+        {
+          "letter": "D",
+          "text": "by"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'on time' মানে ঠিক সময়ে। 'in time' মানে সময়ের মধ্যে (দেরি না করে)।",
+      "kind": "batch1",
+      "topic": "preposition"
+    },
+    {
+      "id": "bcs-eng-014",
+      "questionText": "Fill in the blank: He died ___ cholera in 1998.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "of"
+        },
+        {
+          "letter": "B",
+          "text": "from"
+        },
+        {
+          "letter": "C",
+          "text": "by"
+        },
+        {
+          "letter": "D",
+          "text": "with"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "রোগে মারা যাওয়া বোঝাতে die-এর পর of বসে — died of cholera।",
+      "kind": "batch1",
+      "topic": "preposition"
+    },
+    {
+      "id": "bcs-eng-015",
+      "questionText": "Fill in the blank: It is high time we ___ the work.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "start"
+        },
+        {
+          "letter": "B",
+          "text": "will start"
+        },
+        {
+          "letter": "C",
+          "text": "started"
+        },
+        {
+          "letter": "D",
+          "text": "have started"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'It is high time'-এর পর past simple হয় — it is high time we started।",
+      "kind": "batch1",
+      "topic": "right-form-of-verbs"
+    },
+    {
+      "id": "bcs-eng-016",
+      "questionText": "Fill in the blank: If I ___ rich, I would travel the world.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "am"
+        },
+        {
+          "letter": "B",
+          "text": "were"
+        },
+        {
+          "letter": "C",
+          "text": "was"
+        },
+        {
+          "letter": "D",
+          "text": "will be"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "অবাস্তব শর্তে (unreal condition) সব person-এর সঙ্গেই were বসে — If I were rich...।",
+      "kind": "batch1",
+      "topic": "right-form-of-verbs"
+    },
+    {
+      "id": "bcs-eng-017",
+      "questionText": "Fill in the blank: It is essential that the meeting ___ on time.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "starts"
+        },
+        {
+          "letter": "B",
+          "text": "started"
+        },
+        {
+          "letter": "C",
+          "text": "will start"
+        },
+        {
+          "letter": "D",
+          "text": "start"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'essential that'-এর পর subjunctive হয় — verb-এর base form বসে, -s যোগ হয় না — the meeting start।",
+      "kind": "batch1",
+      "topic": "right-form-of-verbs"
+    },
+    {
+      "id": "bcs-eng-018",
+      "questionText": "Fill in the blank: If it rains tomorrow, we ___ at home.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "stay"
+        },
+        {
+          "letter": "B",
+          "text": "would stay"
+        },
+        {
+          "letter": "C",
+          "text": "will stay"
+        },
+        {
+          "letter": "D",
+          "text": "stayed"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "First conditional — if + present simple, will + verb — If it rains, we will stay।",
+      "kind": "batch1",
+      "topic": "conditionals"
+    },
+    {
+      "id": "bcs-eng-019",
+      "questionText": "Fill in the blank: If I had studied harder, I ___ the exam.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "would pass"
+        },
+        {
+          "letter": "B",
+          "text": "would have passed"
+        },
+        {
+          "letter": "C",
+          "text": "will pass"
+        },
+        {
+          "letter": "D",
+          "text": "pass"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Third conditional — if + past perfect, would have + past participle — If I had studied, I would have passed।",
+      "kind": "batch1",
+      "topic": "conditionals"
+    },
+    {
+      "id": "bcs-eng-020",
+      "questionText": "Fill in the blank: Had I known the truth, I ___ differently.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "would have acted"
+        },
+        {
+          "letter": "B",
+          "text": "would act"
+        },
+        {
+          "letter": "C",
+          "text": "will act"
+        },
+        {
+          "letter": "D",
+          "text": "acted"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Had I known...' মানে If I had known... — তৃতীয় শর্ত, তাই would have + past participle হয়।",
+      "kind": "batch1",
+      "topic": "conditionals"
+    },
+    {
+      "id": "bcs-eng-021",
+      "questionText": "Choose the synonym of 'happy'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "sad"
+        },
+        {
+          "letter": "B",
+          "text": "joyful"
+        },
+        {
+          "letter": "C",
+          "text": "angry"
+        },
+        {
+          "letter": "D",
+          "text": "tired"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'happy' মানে আনন্দিত — এর সমার্থক joyful।",
+      "kind": "batch1",
+      "topic": "synonym"
+    },
+    {
+      "id": "bcs-eng-022",
+      "questionText": "Choose the synonym of 'abandon'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "desert"
+        },
+        {
+          "letter": "B",
+          "text": "keep"
+        },
+        {
+          "letter": "C",
+          "text": "protect"
+        },
+        {
+          "letter": "D",
+          "text": "build"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'abandon' মানে পরিত্যাগ করা — এর সমার্থক desert।",
+      "kind": "batch1",
+      "topic": "synonym"
+    },
+    {
+      "id": "bcs-eng-023",
+      "questionText": "Choose the synonym of 'meticulous'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "careless"
+        },
+        {
+          "letter": "B",
+          "text": "hasty"
+        },
+        {
+          "letter": "C",
+          "text": "thorough"
+        },
+        {
+          "letter": "D",
+          "text": "lazy"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'meticulous' মানে খুঁটিনাটি বিষয়ে যত্নশীল — এর সমার্থক thorough।",
+      "kind": "batch1",
+      "topic": "synonym"
+    },
+    {
+      "id": "bcs-eng-024",
+      "questionText": "Choose the antonym of 'brave'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "bold"
+        },
+        {
+          "letter": "B",
+          "text": "strong"
+        },
+        {
+          "letter": "C",
+          "text": "honest"
+        },
+        {
+          "letter": "D",
+          "text": "cowardly"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'brave' মানে সাহসী — এর বিপরীত cowardly (ভীরু)।",
+      "kind": "batch1",
+      "topic": "antonym"
+    },
+    {
+      "id": "bcs-eng-025",
+      "questionText": "Choose the antonym of 'ancient'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "old"
+        },
+        {
+          "letter": "B",
+          "text": "modern"
+        },
+        {
+          "letter": "C",
+          "text": "historic"
+        },
+        {
+          "letter": "D",
+          "text": "antique"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'ancient' মানে প্রাচীন — এর বিপরীত modern (আধুনিক)।",
+      "kind": "batch1",
+      "topic": "antonym"
+    },
+    {
+      "id": "bcs-eng-026",
+      "questionText": "Choose the correctly spelled word.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Receive"
+        },
+        {
+          "letter": "B",
+          "text": "Recieve"
+        },
+        {
+          "letter": "C",
+          "text": "Receeve"
+        },
+        {
+          "letter": "D",
+          "text": "Receiv"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'i before e except after c' — receive বানানে c-এর পর ei হয়।",
+      "kind": "batch1",
+      "topic": "spelling"
+    },
+    {
+      "id": "bcs-eng-027",
+      "questionText": "Choose the correctly spelled word.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Accomodation"
+        },
+        {
+          "letter": "B",
+          "text": "Acommodation"
+        },
+        {
+          "letter": "C",
+          "text": "Accomodattion"
+        },
+        {
+          "letter": "D",
+          "text": "Accommodation"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'accommodation' বানানে double c আর double m হয়।",
+      "kind": "batch1",
+      "topic": "spelling"
+    },
+    {
+      "id": "bcs-eng-028",
+      "questionText": "A person who speaks many languages is called a —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "linguist"
+        },
+        {
+          "letter": "B",
+          "text": "polyglot"
+        },
+        {
+          "letter": "C",
+          "text": "bilingual"
+        },
+        {
+          "letter": "D",
+          "text": "orator"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'polyglot' মানে বহু ভাষায় কথা বলতে পারে এমন ব্যক্তি। 'linguist' মানে ভাষা নিয়ে গবেষণা করে এমন ব্যক্তি।",
+      "kind": "batch1",
+      "topic": "one-word-substitution"
+    },
+    {
+      "id": "bcs-eng-029",
+      "questionText": "A place where birds are kept is called a —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "apiary"
+        },
+        {
+          "letter": "B",
+          "text": "aquarium"
+        },
+        {
+          "letter": "C",
+          "text": "stable"
+        },
+        {
+          "letter": "D",
+          "text": "aviary"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'aviary' মানে পাখির খাঁচা বা পাখিশালা। apiary = মৌমাছির খামার, aquarium = মাছের জায়গা।",
+      "kind": "batch1",
+      "topic": "one-word-substitution"
+    },
+    {
+      "id": "bcs-eng-030",
+      "questionText": "What does the idiom 'to bite the dust' mean?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "to be defeated"
+        },
+        {
+          "letter": "B",
+          "text": "to eat dust"
+        },
+        {
+          "letter": "C",
+          "text": "to work hard"
+        },
+        {
+          "letter": "D",
+          "text": "to hide"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'To bite the dust' মানে পরাজিত হওয়া।",
+      "kind": "batch1",
+      "topic": "idiom"
+    },
+    {
+      "id": "bcs-eng-031",
+      "questionText": "What does the idiom 'a blessing in disguise' mean?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "a hidden curse"
+        },
+        {
+          "letter": "B",
+          "text": "something good that seemed bad at first"
+        },
+        {
+          "letter": "C",
+          "text": "a secret gift"
+        },
+        {
+          "letter": "D",
+          "text": "a lucky charm"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'A blessing in disguise' মানে প্রথমে খারাপ মনে হলেও পরে ভালো প্রমাণিত হওয়া জিনিস।",
+      "kind": "batch1",
+      "topic": "idiom"
+    },
+    {
+      "id": "bcs-eng-032",
+      "questionText": "What does the idiom 'to burn the midnight oil' mean?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "to waste oil"
+        },
+        {
+          "letter": "B",
+          "text": "to light a lamp"
+        },
+        {
+          "letter": "C",
+          "text": "to work late into the night"
+        },
+        {
+          "letter": "D",
+          "text": "to sleep early"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'To burn the midnight oil' মানে গভীর রাত পর্যন্ত পড়াশোনা বা কাজ করা।",
+      "kind": "batch1",
+      "topic": "idiom"
+    },
+    {
+      "id": "bcs-eng-033",
+      "questionText": "How does Rahim go to school?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "By bus"
+        },
+        {
+          "letter": "B",
+          "text": "By bicycle"
+        },
+        {
+          "letter": "C",
+          "text": "By boat"
+        },
+        {
+          "letter": "D",
+          "text": "On foot"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Passage-এ আছে — Rahim walks two kilometres to school, মানে সে হেঁটে যায় (on foot)।",
+      "kind": "batch1",
+      "topic": "reading"
+    },
+    {
+      "id": "bcs-eng-034",
+      "questionText": "Why do his students love him?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Because he explains lessons with simple examples"
+        },
+        {
+          "letter": "B",
+          "text": "Because he gives them money"
+        },
+        {
+          "letter": "C",
+          "text": "Because he is strict"
+        },
+        {
+          "letter": "D",
+          "text": "Because he gives them gifts"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Passage-এ আছে — he explains every lesson with simple examples, তাই ছাত্ররা তাকে ভালোবাসে।",
+      "kind": "batch1",
+      "topic": "reading"
+    },
+    {
+      "id": "bcs-eng-035",
+      "questionText": "What does Rahim believe?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "That money can change life"
+        },
+        {
+          "letter": "B",
+          "text": "That education can change the life of a poor child"
+        },
+        {
+          "letter": "C",
+          "text": "That village life is easy"
+        },
+        {
+          "letter": "D",
+          "text": "That children should work"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Passage-এ আছে — He believes that education can change the life of a poor child।",
+      "kind": "batch1",
+      "topic": "reading"
+    },
+    {
+      "id": "PYQ-BCS46-002",
+      "questionText": "In which sentence 'like' is used as a preposition?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "He likes to eat fish"
+        },
+        {
+          "letter": "B",
+          "text": "He laughs like his father does"
+        },
+        {
+          "letter": "C",
+          "text": "He climed the tree like a cat."
+        },
+        {
+          "letter": "D",
+          "text": "Like minded people are necessary to start a business"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'Like' + noun phrase ('like a cat') is prepositional use. (Spelling 'climed' as printed in the paper.)",
+      "kind": "pyq",
+      "topic": "Preposition — like",
+      "paperQno": 2
+    },
+    {
+      "id": "PYQ-BCS46-003",
+      "questionText": "He died following the incident. The underlined word is a/an—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "adjective"
+        },
+        {
+          "letter": "B",
+          "text": "adverb"
+        },
+        {
+          "letter": "C",
+          "text": "noun"
+        },
+        {
+          "letter": "D",
+          "text": "preposition"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'Following' here governs 'the incident' as a preposition (in the sense of 'after').",
+      "kind": "pyq",
+      "topic": "Parts of speech",
+      "paperQno": 3
+    },
+    {
+      "id": "PYQ-BCS46-005",
+      "questionText": "Fill in the blank with the correct word. _____ he lay on the ground groaning.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Injured"
+        },
+        {
+          "letter": "B",
+          "text": "Injuring"
+        },
+        {
+          "letter": "C",
+          "text": "Having injured"
+        },
+        {
+          "letter": "D",
+          "text": "Be injured"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Past participle 'Injured' describes the subject's state.",
+      "kind": "pyq",
+      "topic": "Participle",
+      "paperQno": 5
+    },
+    {
+      "id": "PYQ-BCS46-006",
+      "questionText": "Find out the meaning of the following phrase: By and large.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "very large"
+        },
+        {
+          "letter": "B",
+          "text": "on the whole"
+        },
+        {
+          "letter": "C",
+          "text": "far away"
+        },
+        {
+          "letter": "D",
+          "text": "the largest one"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'By and large' means on the whole / generally.",
+      "kind": "pyq",
+      "topic": "Idiom",
+      "paperQno": 6
+    },
+    {
+      "id": "PYQ-BCS46-008",
+      "questionText": "'Let the cat out of the bag' means—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "bring out a cat from a bag"
+        },
+        {
+          "letter": "B",
+          "text": "let a cat move at large"
+        },
+        {
+          "letter": "C",
+          "text": "reveal a secret carelessly"
+        },
+        {
+          "letter": "D",
+          "text": "take a pre-caucious steps"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "The idiom means to reveal a secret carelessly.",
+      "kind": "pyq",
+      "topic": "Idiom",
+      "paperQno": 8
+    },
+    {
+      "id": "PYQ-BCS46-009",
+      "questionText": "He is a man to depend on. The underlined part is—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "a noun phrase"
+        },
+        {
+          "letter": "B",
+          "text": "an adjective phrase"
+        },
+        {
+          "letter": "C",
+          "text": "an adverbial phrase"
+        },
+        {
+          "letter": "D",
+          "text": "a prepositional phrase"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'To depend on' modifies the noun 'man', so it is an adjective phrase.",
+      "kind": "pyq",
+      "topic": "Phrase",
+      "paperQno": 9
+    },
+    {
+      "id": "PYQ-BCS46-010",
+      "questionText": "His dream that he will be a B.C.S cadre finally came true. The underlined part is—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "a noun clause"
+        },
+        {
+          "letter": "B",
+          "text": "an adjective clause"
+        },
+        {
+          "letter": "C",
+          "text": "an independent clause"
+        },
+        {
+          "letter": "D",
+          "text": "a co-ordinate clause"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The 'that'-clause stands in apposition to the noun 'dream'; it is a noun clause.",
+      "kind": "pyq",
+      "topic": "Clause",
+      "paperQno": 10
+    },
+    {
+      "id": "PYQ-BCS46-011",
+      "questionText": "Which of the following is a correct simple sentence?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "All that glitters is not gold"
+        },
+        {
+          "letter": "B",
+          "text": "All's well that ends well"
+        },
+        {
+          "letter": "C",
+          "text": "Do or die"
+        },
+        {
+          "letter": "D",
+          "text": "I saw an old man walking past me"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Only (D) has a single finite clause; the others are complex or compound.",
+      "kind": "pyq",
+      "topic": "Sentence type",
+      "paperQno": 11
+    },
+    {
+      "id": "PYQ-BCS46-013",
+      "questionText": "Find out the correct positive form of the sentence: 'Who else is the better player than Zaman in the team'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Is there any other player in this team who is as good as Zaman?"
+        },
+        {
+          "letter": "B",
+          "text": "Who is the best player than Zaman in this team?"
+        },
+        {
+          "letter": "C",
+          "text": "Is there any other players in this team who is as good as Zaman?"
+        },
+        {
+          "letter": "D",
+          "text": "Are there any other player in this team who are as good as Zaman?"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Positive degree uses 'as good as' with singular agreement.",
+      "kind": "pyq",
+      "topic": "Degree — positive form",
+      "paperQno": 13
+    },
+    {
+      "id": "PYQ-BCS46-014",
+      "questionText": "Fill in the blank with the correct word: The submarine dipped to avoid——— by the enemy plane.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "see"
+        },
+        {
+          "letter": "B",
+          "text": "seeing"
+        },
+        {
+          "letter": "C",
+          "text": "being seen"
+        },
+        {
+          "letter": "D",
+          "text": "seen"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'Avoid being seen' — passive gerund after 'avoid'.",
+      "kind": "pyq",
+      "topic": "Gerund / passive",
+      "paperQno": 14
+    },
+    {
+      "id": "PYQ-BCS46-015",
+      "questionText": "In fear of ——— he escaped elsewhere.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "arresting"
+        },
+        {
+          "letter": "B",
+          "text": "arrested"
+        },
+        {
+          "letter": "C",
+          "text": "being arrested"
+        },
+        {
+          "letter": "D",
+          "text": "having arrested"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'In fear of being arrested' — passive gerund.",
+      "kind": "pyq",
+      "topic": "Gerund / passive",
+      "paperQno": 15
+    },
+    {
+      "id": "PYQ-BCS46-016",
+      "questionText": "I didn't follow who passed by me. It——–Shajib.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "were"
+        },
+        {
+          "letter": "B",
+          "text": "must be"
+        },
+        {
+          "letter": "C",
+          "text": "might be"
+        },
+        {
+          "letter": "D",
+          "text": "was"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Uncertainty about identity: 'might be'.",
+      "kind": "pyq",
+      "topic": "Modal",
+      "paperQno": 16
+    },
+    {
+      "id": "PYQ-BCS46-017",
+      "questionText": "Samin is my colleague. I ——— him for ten years.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "know"
+        },
+        {
+          "letter": "B",
+          "text": "knew"
+        },
+        {
+          "letter": "C",
+          "text": "have known"
+        },
+        {
+          "letter": "D",
+          "text": "have been known"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Duration 'for ten years' up to now takes present perfect.",
+      "kind": "pyq",
+      "topic": "Tense — present perfect",
+      "paperQno": 17
+    },
+    {
+      "id": "PYQ-BCS46-018",
+      "questionText": "The snow swirls——–the valley.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "up"
+        },
+        {
+          "letter": "B",
+          "text": "in"
+        },
+        {
+          "letter": "C",
+          "text": "down"
+        },
+        {
+          "letter": "D",
+          "text": "through"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Official key: 'down'.",
+      "kind": "pyq",
+      "topic": "Preposition",
+      "paperQno": 18
+    },
+    {
+      "id": "PYQ-BCS46-019",
+      "questionText": "There is a coffee shop——–the street.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "at"
+        },
+        {
+          "letter": "B",
+          "text": "on"
+        },
+        {
+          "letter": "C",
+          "text": "before"
+        },
+        {
+          "letter": "D",
+          "text": "across"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'Across the street' is the idiomatic phrase.",
+      "kind": "pyq",
+      "topic": "Preposition",
+      "paperQno": 19
+    },
+    {
+      "id": "PYQ-BCS46-020",
+      "questionText": "Identify the correct sentences:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "He has said to me that I will go but you will stay there in Dhaka."
+        },
+        {
+          "letter": "B",
+          "text": "He has told me that he will go but I will stay here in Dhaka."
+        },
+        {
+          "letter": "C",
+          "text": "He has told me that I would go but you would stay there in Dhaka."
+        },
+        {
+          "letter": "D",
+          "text": "He has told me that he would go but I would stay here in Dhaka."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Told' (not 'said to') with correct pronoun/place shift: 'I will stay here'.",
+      "kind": "pyq",
+      "topic": "Narration — correct sentence",
+      "paperQno": 20
+    },
+    {
+      "id": "PYQ-BCS46-021",
+      "questionText": "Identify the correct sentences:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The room was darkened by switching off all the lights."
+        },
+        {
+          "letter": "B",
+          "text": "The room was darkened switching off all the lights."
+        },
+        {
+          "letter": "C",
+          "text": "The room was darkened to switch off all the lights."
+        },
+        {
+          "letter": "D",
+          "text": "Switching off all the lights the room was darkened."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Only (A) has the correct passive + 'by' + gerund construction.",
+      "kind": "pyq",
+      "topic": "Correct sentence",
+      "paperQno": 21
+    },
+    {
+      "id": "PYQ-BCS46-022",
+      "questionText": "Identify the correct sentences:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Had you been there on time, you could have had the information."
+        },
+        {
+          "letter": "B",
+          "text": "If you had been there on time, you could have the information."
+        },
+        {
+          "letter": "C",
+          "text": "If you had been there on time, you might get the information."
+        },
+        {
+          "letter": "D",
+          "text": "Had been you there, you could have got the information."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Third conditional: inversion 'Had you been…' + 'could have had'.",
+      "kind": "pyq",
+      "topic": "Conditional — correct sentence",
+      "paperQno": 22
+    },
+    {
+      "id": "PYQ-BCS46-025",
+      "questionText": "'Plagiarism means—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "the act of using someones else's idea as one's own."
+        },
+        {
+          "letter": "B",
+          "text": "the act of planning everything beforehand."
+        },
+        {
+          "letter": "C",
+          "text": "the act of playing a musical instrument."
+        },
+        {
+          "letter": "D",
+          "text": "the art of dealing with forgery."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Plagiarism is using someone else's idea as one's own.",
+      "kind": "pyq",
+      "topic": "Vocabulary — plagiarism",
+      "paperQno": 25
+    },
+    {
+      "id": "PYQ-BCS46-026",
+      "questionText": "The two cities in A Tale of Two Cities are",
+      "options": [
+        {
+          "letter": "A",
+          "text": "London and Manchester"
+        },
+        {
+          "letter": "B",
+          "text": "London and Paris"
+        },
+        {
+          "letter": "C",
+          "text": "Paris and New York"
+        },
+        {
+          "letter": "D",
+          "text": "Paris and Geneva"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Dickens's novel is set in London and Paris.",
+      "kind": "pyq",
+      "topic": "Literature — A Tale of Two Cities",
+      "paperQno": 26
+    },
+    {
+      "id": "PYQ-BCS46-027",
+      "questionText": "The line 'Frailty, thou name is woman' occurs in Shakespeare's play—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Hamlet"
+        },
+        {
+          "letter": "B",
+          "text": "Macbeth"
+        },
+        {
+          "letter": "C",
+          "text": "Othello"
+        },
+        {
+          "letter": "D",
+          "text": "King Lear"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Hamlet, Act 1, Scene 2.",
+      "kind": "pyq",
+      "topic": "Literature — Shakespeare",
+      "paperQno": 27
+    },
+    {
+      "id": "PYQ-BCS46-028",
+      "questionText": "Who of the following complied an English Dictionary?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Samuel Johnson"
+        },
+        {
+          "letter": "B",
+          "text": "T.S. Eliot"
+        },
+        {
+          "letter": "C",
+          "text": "John Dryden"
+        },
+        {
+          "letter": "D",
+          "text": "William Congreve"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Samuel Johnson's Dictionary of the English Language (1755).",
+      "kind": "pyq",
+      "topic": "Literature — dictionary",
+      "paperQno": 28
+    },
+    {
+      "id": "PYQ-BCS46-029",
+      "questionText": "Which is not a poetry form?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Sonnet"
+        },
+        {
+          "letter": "B",
+          "text": "Ballad"
+        },
+        {
+          "letter": "C",
+          "text": "Tale"
+        },
+        {
+          "letter": "D",
+          "text": "Epic"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Sonnet, ballad and epic are poetry forms; a tale is prose narrative.",
+      "kind": "pyq",
+      "topic": "Literature — poetry forms",
+      "paperQno": 29
+    },
+    {
+      "id": "PYQ-BCS46-030",
+      "questionText": "'I am a man more sinned against than sinning'. This is uttered by—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Horatio"
+        },
+        {
+          "letter": "B",
+          "text": "Hamlet"
+        },
+        {
+          "letter": "C",
+          "text": "King Lear"
+        },
+        {
+          "letter": "D",
+          "text": "Macbeth"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "King Lear, Act 3, Scene 2.",
+      "kind": "pyq",
+      "topic": "Literature — King Lear",
+      "paperQno": 30
+    },
+    {
+      "id": "PYQ-BCS46-031",
+      "questionText": "Which event influenced the literature of the Romantic period?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "French Revolution"
+        },
+        {
+          "letter": "B",
+          "text": "Industrial Revolution"
+        },
+        {
+          "letter": "C",
+          "text": "Russian Revolution"
+        },
+        {
+          "letter": "D",
+          "text": "Hundred Years' War"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The French Revolution (1789) profoundly shaped Romantic literature.",
+      "kind": "pyq",
+      "topic": "Literature — Romantic period",
+      "paperQno": 31
+    },
+    {
+      "id": "PYQ-BCS46-032",
+      "questionText": "The author of A Farewell to Arms is—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Somerset Maugham"
+        },
+        {
+          "letter": "B",
+          "text": "Ernest Hemingway"
+        },
+        {
+          "letter": "C",
+          "text": "D. H. Lawrence"
+        },
+        {
+          "letter": "D",
+          "text": "Jane Austen"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "A Farewell to Arms (1929) is by Ernest Hemingway.",
+      "kind": "pyq",
+      "topic": "Literature — Hemingway",
+      "paperQno": 32
+    },
+    {
+      "id": "PYQ-BCS46-033",
+      "questionText": "Who is the most famous satirist in English literature?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Alexander Pope"
+        },
+        {
+          "letter": "B",
+          "text": "Jonathan Swift"
+        },
+        {
+          "letter": "C",
+          "text": "John Dryden"
+        },
+        {
+          "letter": "D",
+          "text": "William Wordsworth"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Jonathan Swift (Gulliver's Travels, A Modest Proposal) is the most famous English satirist.",
+      "kind": "pyq",
+      "topic": "Literature — satirist",
+      "paperQno": 33
+    },
+    {
+      "id": "PYQ-BCS46-034",
+      "questionText": "Which period is known as “The Golden Age of English Literature”?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The Victorian Age"
+        },
+        {
+          "letter": "B",
+          "text": "The Elizabethan Age"
+        },
+        {
+          "letter": "C",
+          "text": "The Eighteen Century"
+        },
+        {
+          "letter": "D",
+          "text": "The Restoration period"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The Elizabethan Age is called the Golden Age of English literature.",
+      "kind": "pyq",
+      "topic": "Literature — Golden Age",
+      "paperQno": 34
+    },
+    {
+      "id": "PYQ-BCS46-035",
+      "questionText": "Which novel is written by an Indian novelist?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The Ministry of Utmost Happiness"
+        },
+        {
+          "letter": "B",
+          "text": "The Return of the Native"
+        },
+        {
+          "letter": "C",
+          "text": "Things Fall Apart"
+        },
+        {
+          "letter": "D",
+          "text": "Heart of Darkness"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "By Arundhati Roy (Indian). The others are by Hardy, Achebe and Conrad.",
+      "kind": "pyq",
+      "topic": "Literature — Indian novelist",
+      "paperQno": 35
+    },
+    {
+      "id": "PYQ-BCS46-062",
+      "questionText": "সঠিক বানান কোনটি চিহ্নিত করুন।",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Consciencious"
+        },
+        {
+          "letter": "B",
+          "text": "Conscienctious"
+        },
+        {
+          "letter": "C",
+          "text": "Consciencitious"
+        },
+        {
+          "letter": "D",
+          "text": "Conscientious"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Correct spelling: Conscientious.",
+      "kind": "pyq",
+      "topic": "Spelling",
+      "paperQno": 62
+    },
+    {
+      "id": "PYQ-BCS46-064",
+      "questionText": "'Ubiquitous' শব্দটির সমার্থক শব্দ কোনটি চিহ্নিত করুন।",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Scarce"
+        },
+        {
+          "letter": "B",
+          "text": "Abundant"
+        },
+        {
+          "letter": "C",
+          "text": "Widespread"
+        },
+        {
+          "letter": "D",
+          "text": "Limited"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Ubiquitous means present everywhere — widespread.",
+      "kind": "pyq",
+      "topic": "Vocabulary — synonym",
+      "paperQno": 64
+    }
+  ]
+}

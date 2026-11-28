@@ -1,0 +1,224 @@
+{
+  "subject": "mathematics",
+  "subjectBn": "গাণিতিক যুক্তি",
+  "subjectEn": "Mathematical Reasoning",
+  "source": "46th BCS Preliminary PYQs — verified (exam 26 Apr 2024, Set-02)",
+  "questions": [
+    {
+      "id": "PYQ-BCS46-037",
+      "questionText": "বার্ষিক ৫% হার মুনাফায় ৪০০ টাকার ২ বছরের চক্রবৃদ্ধি মূলধন কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪৪০ টাকা"
+        },
+        {
+          "letter": "B",
+          "text": "৪৪১ টাকা"
+        },
+        {
+          "letter": "C",
+          "text": "৪৪৫ টাকা"
+        },
+        {
+          "letter": "D",
+          "text": "৪৫০ টাকা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "৪০০ × (১.০৫)² = ৪০০ × ১.১০২৫ = ৪৪১ টাকা।",
+      "kind": "pyq",
+      "topic": "চক্রবৃদ্ধি মুনাফা",
+      "paperQno": 37
+    },
+    {
+      "id": "PYQ-BCS46-039",
+      "questionText": "x^2 – 7x + 12 <= 0 এর সমাধান সেট-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "(-∞, 3]"
+        },
+        {
+          "letter": "B",
+          "text": "(3, 4)"
+        },
+        {
+          "letter": "C",
+          "text": "[3, 4]"
+        },
+        {
+          "letter": "D",
+          "text": "[4, ∞)"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "x²−7x+12 = (x−3)(x−4) ≤ 0 হলে 3 ≤ x ≤ 4।",
+      "kind": "pyq",
+      "topic": "অসমতা",
+      "paperQno": 39
+    },
+    {
+      "id": "PYQ-BCS46-040",
+      "questionText": "x²+y²+z² = 2, xy + yz + zx = 1 হলে, (x + 2y)^2 + (y + 2z)^2 + (z + 2x)^2 এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "12"
+        },
+        {
+          "letter": "B",
+          "text": "19"
+        },
+        {
+          "letter": "C",
+          "text": "16"
+        },
+        {
+          "letter": "D",
+          "text": "14"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "বিস্তার করলে = 5(x²+y²+z²) + 4(xy+yz+zx) = 5×2 + 4×1 = 14।",
+      "kind": "pyq",
+      "topic": "বীজগণিত",
+      "paperQno": 40
+    },
+    {
+      "id": "PYQ-BCS46-041",
+      "questionText": "3x – y = 3, 5x + y = 21 হলে (x, y) এর মান-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "(2,5)"
+        },
+        {
+          "letter": "B",
+          "text": "(2,6)"
+        },
+        {
+          "letter": "C",
+          "text": "(3,5)"
+        },
+        {
+          "letter": "D",
+          "text": "(3,6)"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "যোগ করলে 8x = 24, x = 3; y = 3x−3 = 6।",
+      "kind": "pyq",
+      "topic": "সহসমীকরণ",
+      "paperQno": 41
+    },
+    {
+      "id": "PYQ-BCS46-042",
+      "questionText": "1/2 * 2^(x – 3) + 1 = 5 হলে x এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "3"
+        },
+        {
+          "letter": "B",
+          "text": "4"
+        },
+        {
+          "letter": "C",
+          "text": "5"
+        },
+        {
+          "letter": "D",
+          "text": "6"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "2^(x−3) = 8 = 2³, তাই x−3 = 3, x = 6।",
+      "kind": "pyq",
+      "topic": "সূচক",
+      "paperQno": 42
+    },
+    {
+      "id": "PYQ-BCS46-045",
+      "questionText": "একটি সিলিন্ডারের বৃত্তীয় তলের ব্যাসার্ধ ২ সেমি এবং উচ্চতা ৬ সেমি হলে, উহার তলগুলির মোট ক্ষেত্রফল কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৬π বর্গ সেমি"
+        },
+        {
+          "letter": "B",
+          "text": "৩২π বর্গ সেমি"
+        },
+        {
+          "letter": "C",
+          "text": "৩৬π বর্গ সেমি"
+        },
+        {
+          "letter": "D",
+          "text": "৪৮π বর্গ সেমি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "মোট ক্ষেত্রফল = 2πr(r+h) = 2π×2×8 = 32π বর্গ সেমি।",
+      "kind": "pyq",
+      "topic": "জ্যামিতি — সিলিন্ডার",
+      "paperQno": 45
+    },
+    {
+      "id": "PYQ-BCS46-046",
+      "questionText": "কোনো একটি ত্রিভুজের দুইটি কোণের পরিমাণ ২৮° ও ৬২°। ত্রিভুজটি কোন ধরনের?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সমকোণী"
+        },
+        {
+          "letter": "B",
+          "text": "সূক্ষ্মকোণী"
+        },
+        {
+          "letter": "C",
+          "text": "স্থূলকোণী"
+        },
+        {
+          "letter": "D",
+          "text": "সমদ্বিবাহু সমকোণী"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "তৃতীয় কোণ = 180°−28°−62° = 90°, তাই সমকোণী।",
+      "kind": "pyq",
+      "topic": "জ্যামিতি — ত্রিভুজ",
+      "paperQno": 46
+    },
+    {
+      "id": "PYQ-BCS46-048",
+      "questionText": "CONIC শব্দটির অক্ষরগুলো নিয়ে গঠিত বিন্যাস সংখ্যা কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "24"
+        },
+        {
+          "letter": "B",
+          "text": "40"
+        },
+        {
+          "letter": "C",
+          "text": "60"
+        },
+        {
+          "letter": "D",
+          "text": "120"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "C দুইবার আছে: 5!/2! = 60।",
+      "kind": "pyq",
+      "topic": "বিন্যাস",
+      "paperQno": 48
+    }
+  ]
+}

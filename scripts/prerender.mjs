@@ -150,6 +150,15 @@ export const PRERENDER_STATIC_PATHS = [
   '/jobs/bcs/practice/english/grammar',
   '/jobs/bcs/practice/english/vocabulary',
   '/jobs/bcs/practice/english/reading',
+  // Phase 3 (29 Nov 2026): the verified-question bundle page and
+  // the syllabus-mock pages (hub + one per exam) — real routes
+  // that were missing from the sitemap.
+  '/jobs/recent-repeated',
+  '/jobs/syllabus-mock',
+  '/jobs/syllabus-mock/bcs',
+  '/jobs/syllabus-mock/bank',
+  '/jobs/syllabus-mock/primary-teacher',
+  '/jobs/syllabus-mock/ntrca',
   '/learn/bcs-english-tense',
   '/learn/bcs-english-preposition',
   '/learn/bcs-preparation-guide',
@@ -246,6 +255,22 @@ export const PRERENDER_STATIC_PATHS = [
   '/admissions/national-university/humanities',
   '/admissions/national-university/science',
   '/admissions/national-university/business',
+  // Phase 3 (29 Nov 2026): the Admission structure unit pages
+  // (ADMISSION_STRUCTURE in src/lib/jobAdmissionPrep.ts) — real
+  // routes that were missing from the sitemap. The pages are
+  // structure-only (pattern unverified, 0 verified questions)
+  // and say so honestly.
+  '/admissions/du/ka',
+  '/admissions/du/kha',
+  '/admissions/du/ga',
+  '/admissions/medical/mbbs',
+  '/admissions/medical/bds',
+  '/admissions/engineering/buet',
+  '/admissions/engineering/ckruet',
+  '/admissions/gst/a',
+  '/admissions/gst/b',
+  '/admissions/gst/c',
+  '/admissions/agriculture/agriculture',
   '/library',
   '/books',
   '/class',

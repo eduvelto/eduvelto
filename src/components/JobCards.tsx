@@ -20,7 +20,8 @@ import { T, useLanguage } from '../i18n/LanguageContext';
 import { type JobExamDef } from '../lib/jobExams';
 import { jobCategoryGroups } from '../lib/jobProfile';
 
-/** Bangla digits for group numbers ("১ · BCS ও BPSC"). */
+/** Bangla digits for group numbers on Bangla pages ("১ · BCS ও BPSC");
+ *  English pages use Western digits ("1 · BCS & BPSC"). */
 function bnNum(n: number): string {
   return String(n)
     .split('')
@@ -52,9 +53,10 @@ export function JobNonAffiliationNote() {
  * truth; the cards carry no "Coming soon" chip any more (28 Nov 2026
  * completeness audit) — every card just says "View structure".
  * Group headings use the canonical category name with its
- * number ("১ · BCS ও BPSC").
+ * number ("১ · BCS ও BPSC" in Bangla, "1 · BCS & BPSC" in English).
  */
 export function JobCategoryGroups() {
+  const { lang } = useLanguage();
   const groups = jobCategoryGroups();
   // auto-fit (not auto-fill): empty tracks collapse, so a group with a
   // single exam (Bank, Primary Teacher, NTRCA…) fills its row instead
@@ -70,7 +72,7 @@ export function JobCategoryGroups() {
       {groups.map((g, gi) => (
         <div key={g.category.slug}>
           <p style={{ color: 'var(--heading)', margin: '0 0 6px', fontSize: 16, fontWeight: 700 }}>
-            <span style={{ color: 'var(--heading)' }}>{bnNum(gi + 1)}</span>
+            <span style={{ color: 'var(--heading)' }}>{lang === 'bn' ? bnNum(gi + 1) : String(gi + 1)}</span>
             {' · '}
             <T bn={g.category.bn} en={g.category.en} />
           </p>

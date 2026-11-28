@@ -56,27 +56,17 @@
 //     Primary and NTRCA have 0 verified questions in every subject,
 //     so they get none. Every mock is labelled practice only.
 //
-// BANK STATE (owner brief, 28 Nov 2026 — Firestore bank figures,
-// NOT re-counted from the bundle; the bundle holds far less):
-// Job VERIFIED 1,208 + 128 fixed, NEEDS-FIX 1,445, NEEDS-REVIEW
-// 3,568; Admission 977 reviewed, 0 verified, 0 PYQ.
+// BANK STATE (recounted 29 Nov 2026 from the landed bank
+// banks/job-questions-drafts — 6,348 unique; supersedes the 28 Nov
+// owner-brief figures, which predate the landing shuffle fixes):
+// Job VERIFIED 1,208 + 132 fixed, NEEDS-FIX 1 (JOBQ-J813),
+// NEEDS-REVIEW 5,007; Admission 977 reviewed, 0 verified, 0 PYQ.
+// (The landing README says 133 after-fix; the file recount finds
+// 132 — one counted twice there. The recount is the authority.)
 
 import { jobRulesConfig, type JobRulesConfig } from './jobExams';
-import {
-  PUBLIC_BCS_ENGLISH_QUESTIONS,
-  PUBLIC_BCS_TOPICS,
-  publicBcsQuestionsByTopic,
-  type PublicBcsQuestion,
-  type PublicBcsTopic,
-} from './publicBcsEnglish';
-import {
-  PUBLIC_BCS_PYQ_QUESTIONS,
-  PUBLIC_BCS_PYQ_SUBJECTS,
-  publicBcsPyqCountBySubject,
-  publicBcsPyqQuestionsBySubject,
-  type PublicBcsPyqQuestion,
-  type PublicBcsPyqSubject,
-} from './publicBcsPyq';
+import type { PublicBcsQuestion } from './publicBcsEnglish';
+import type { PublicBcsPyqQuestion } from './publicBcsPyq';
 
 /* ------------------------------------------------------------------ */
 /* Admission structure (navigation only — no patterns, no questions)   */
@@ -257,21 +247,24 @@ export function bnDigits(n: number | string): string {
  *  questions in all 10 subjects: the 35 Batch-1 English questions
  *  plus the 173 verified 46th BCS Preliminary PYQs (31 of them
  *  English, so English totals 66). Every other exam's subjects
- *  are 0. Counts are derived from the bundled arrays, never
- *  hand-typed — a miscount in a source file shows up here. */
+ *  are 0. STATIC counts (Phase 3, 29 Nov 2026): the question
+ *  arrays themselves moved to the lazy JSON chunks
+ *  (public/verified-questions/, loaded by
+ *  src/lib/verifiedQuestionChunks.ts), so this module no longer
+ *  imports them — the counts are pinned by test against the
+ *  canonical TS pool and the generated chunks. */
 export const BUNDLED_VERIFIED_BY_SUBJECT: Record<string, Record<string, number>> = {
   bcs: {
-    'Bangla Language & Literature': publicBcsPyqCountBySubject('bangla'),
-    'English Language & Literature':
-      PUBLIC_BCS_ENGLISH_QUESTIONS.length + publicBcsPyqCountBySubject('english'),
-    'Bangladesh Affairs': publicBcsPyqCountBySubject('bangladesh-affairs'),
-    'International Affairs': publicBcsPyqCountBySubject('international-affairs'),
-    'Geography, Environment & Disaster Management': publicBcsPyqCountBySubject('geography'),
-    'General Science': publicBcsPyqCountBySubject('general-science'),
-    'Computer & ICT': publicBcsPyqCountBySubject('ict'),
-    'Mathematical Reasoning': publicBcsPyqCountBySubject('mathematics'),
-    'Mental Ability': publicBcsPyqCountBySubject('mental-ability'),
-    'Ethics, Values & Good Governance': publicBcsPyqCountBySubject('ethics'),
+    'Bangla Language & Literature': 31,
+    'English Language & Literature': 66,
+    'Bangladesh Affairs': 29,
+    'International Affairs': 19,
+    'Geography, Environment & Disaster Management': 9,
+    'General Science': 14,
+    'Computer & ICT': 15,
+    'Mathematical Reasoning': 8,
+    'Mental Ability': 7,
+    'Ethics, Values & Good Governance': 10,
   },
 };
 
@@ -292,6 +285,9 @@ export interface SyllabusSubjectPlan {
   verifiedAvailable: number;
   /** True when the subject cannot run at all yet. */
   hasNoVerifiedQuestions: boolean;
+  /** Verified questions still missing for a full mock
+   *  (marks − verifiedAvailable, floored at 0). */
+  shortfall: number;
 }
 
 export interface SectionMockPlan {
@@ -319,27 +315,23 @@ export interface SectionMockPlan {
  *  (letter + text), correctLetter and explanation. */
 export type MockQuestion = PublicBcsQuestion | PublicBcsPyqQuestion;
 
-/** Serving pools for the runnable BCS section mocks, keyed by the
- *  rulesConfig subject's English name. English serves the 35
- *  owner-verified Batch-1 questions ONLY — the existing mock's pool,
- *  unchanged (the 31 PYQ English questions stay in the bundle at
- *  /jobs/recent-repeated). Every other subject serves its verified
- *  46th BCS Preliminary PYQ pool. */
-export const SECTION_MOCK_POOLS: Record<string, MockQuestion[]> = {
-  'English Language & Literature': PUBLIC_BCS_ENGLISH_QUESTIONS,
-  'Bangla Language & Literature': publicBcsPyqQuestionsBySubject('bangla'),
-  'Bangladesh Affairs': publicBcsPyqQuestionsBySubject('bangladesh-affairs'),
-  'International Affairs': publicBcsPyqQuestionsBySubject('international-affairs'),
-  'Computer & ICT': publicBcsPyqQuestionsBySubject('ict'),
-  'General Science': publicBcsPyqQuestionsBySubject('general-science'),
-  'Ethics, Values & Good Governance': publicBcsPyqQuestionsBySubject('ethics'),
+/** Serving-pool SIZES for the runnable BCS section mocks, keyed by
+ *  the rulesConfig subject's English name. STATIC counts (Phase 3):
+ *  the question arrays live in the lazy JSON chunks, so the plan
+ *  derives mocks from these sizes — pinned by test against the
+ *  canonical TS pool and the generated chunks. English serves the
+ *  35 owner-verified Batch-1 questions ONLY (the existing mock's
+ *  pool, unchanged); every other subject serves its verified 46th
+ *  BCS Preliminary PYQ pool. */
+export const SECTION_MOCK_POOL_SIZES: Record<string, number> = {
+  'English Language & Literature': 35,
+  'Bangla Language & Literature': 31,
+  'Bangladesh Affairs': 29,
+  'International Affairs': 19,
+  'Computer & ICT': 15,
+  'General Science': 14,
+  'Ethics, Values & Good Governance': 10,
 };
-
-/** The serving pool for one section mock (empty when the subject
- *  has no runnable mock). */
-export function sectionMockQuestions(subjectNameEn: string): MockQuestion[] {
-  return SECTION_MOCK_POOLS[subjectNameEn] ?? [];
-}
 
 export interface SyllabusMockPlan {
   examSlug: string;
@@ -353,6 +345,9 @@ export interface SyllabusMockPlan {
   /** False for every exam today — no exam has all subjects covered
    *  by verified questions, so no full mock is publishable. */
   fullMockPossible: boolean;
+  /** Verified questions still missing across all subjects for a
+   *  full mock (sum of per-subject shortfalls) — the honest gap. */
+  fullMockShortfall: number;
   /** The first runnable mock, or null when no subject has enough
    *  verified questions. Kept for callers that need one mock. */
   sectionMock: SectionMockPlan | null;
@@ -375,6 +370,7 @@ export function syllabusMockPlan(examSlug: string): SyllabusMockPlan | null {
       marks: s.marks,
       verifiedAvailable,
       hasNoVerifiedQuestions: verifiedAvailable === 0,
+      shortfall: Math.max(0, s.marks - verifiedAvailable),
     };
   });
   const totalMarks = rules.subjects.reduce((sum, s) => sum + s.marks, 0);
@@ -388,16 +384,16 @@ export function syllabusMockPlan(examSlug: string): SyllabusMockPlan | null {
   const sectionMocks: SectionMockPlan[] = [];
   if (examSlug === 'bcs' && rules.negativeMarking !== null) {
     for (const subject of subjects) {
-      const pool = SECTION_MOCK_POOLS[subject.nameEn];
-      if (!pool || pool.length < 10) continue;
-      const questionCount = Math.min(30, Math.floor(pool.length / 5) * 5);
+      const poolSize = SECTION_MOCK_POOL_SIZES[subject.nameEn];
+      if (!poolSize || poolSize < 10) continue;
+      const questionCount = Math.min(30, Math.floor(poolSize / 5) * 5);
       sectionMocks.push({
         subjectNameEn: subject.nameEn,
         subjectNameBn: subject.nameBn,
         questionCount,
         timeMinutes: Math.round((questionCount * 36) / 60),
         negativeMarking: rules.negativeMarking,
-        poolSize: pool.length,
+        poolSize,
         sectionMarks: subject.marks,
       });
     }
@@ -412,6 +408,7 @@ export function syllabusMockPlan(examSlug: string): SyllabusMockPlan | null {
     negativeMarking: rules.negativeMarking,
     negativeMarkingVerified: rules.negativeMarkingVerified,
     fullMockPossible: subjects.every((s) => s.verifiedAvailable >= s.marks),
+    fullMockShortfall: subjects.reduce((sum, s) => sum + s.shortfall, 0),
     sectionMock: sectionMocks[0] ?? null,
     sectionMocks,
     applicableCycle: rules.applicableCycle,
@@ -422,82 +419,42 @@ export function syllabusMockPlan(examSlug: string): SyllabusMockPlan | null {
 export const SYLLABUS_MOCK_EXAMS = ['bcs', 'bank', 'primary-teacher', 'ntrca'] as const;
 
 /* ------------------------------------------------------------------ */
-/* Recent & Most Repeated — verified pool only                         */
+/* Recent & Most Repeated — verified pool only (lazy chunks)           */
 /* ------------------------------------------------------------------ */
 
-export interface RecentRepeatedQuestion {
-  question: PublicBcsQuestion | PublicBcsPyqQuestion;
-  /** Filter key: a Batch-1 English topic, or a PYQ subject. */
-  topic: PublicBcsTopic | PublicBcsPyqSubject;
-  topicBn: string;
-  topicEn: string;
-  examBn: string;
-  examEn: string;
-  /** The PYQ's own free-text topic (e.g. 'সংবিধান'); Batch-1
-   *  questions have none — their topic IS the filter key. */
-  subtopic?: string;
-  /** Null for Batch 1: the published batch records no exam year —
-   *  never guessed. 2024 for the PYQs: their year IS recorded. */
-  year: number | null;
-}
-
-/** The whole collection: 35 verified BCS English Batch-1 questions
- *  + the 173 verified 46th BCS Preliminary PYQs = 208. */
-export const RECENT_REPEATED_QUESTIONS: RecentRepeatedQuestion[] = [
-  ...PUBLIC_BCS_ENGLISH_QUESTIONS.map((q) => {
-    const topic = PUBLIC_BCS_TOPICS.find((t) => t.topic === q.topic)!;
-    return {
-      question: q,
-      topic: q.topic,
-      topicBn: topic.nameBn,
-      topicEn: topic.nameEn,
-      examBn: 'বিসিএস',
-      examEn: 'BCS',
-      year: null,
-    };
-  }),
-  ...PUBLIC_BCS_PYQ_QUESTIONS.map((q) => {
-    const subject = PUBLIC_BCS_PYQ_SUBJECTS.find((s) => s.subject === q.subject)!;
-    return {
-      question: q,
-      topic: q.subject,
-      topicBn: subject.nameBn,
-      topicEn: subject.nameEn,
-      examBn: '৪৬তম বিসিএস প্রিলিমিনারি',
-      examEn: '46th BCS Preliminary',
-      subtopic: q.topic,
-      year: 2024,
-    };
-  }),
-];
-
-export const RECENT_REPEATED_COUNT = RECENT_REPEATED_QUESTIONS.length;
-
-/** Questions of one topic (or one PYQ subject), for the
- *  collection's filter. */
-export function recentRepeatedByTopic(topic: PublicBcsTopic | PublicBcsPyqSubject): RecentRepeatedQuestion[] {
-  return RECENT_REPEATED_QUESTIONS.filter((r) => r.topic === topic);
-}
-
-export { publicBcsQuestionsByTopic };
+// The 208-question collection (35 verified BCS English Batch-1 +
+// 173 verified 46th BCS Preliminary PYQs) is NO LONGER built here:
+// its questions live in the lazy per-subject JSON chunks
+// (public/verified-questions/, loaded by
+// src/lib/verifiedQuestionChunks.ts) and the bundle page
+// (src/pages/RecentRepeatedPage.tsx) loads them on demand. This
+// module keeps only the static total, pinned by test against the
+// canonical TS pool and the generated chunks — pages that display
+// the count (Jobs hub, mock page) must not pull the question
+// arrays in.
+/** Verified questions in the public bundle: 35 Batch-1 + 173 PYQs. */
+export const RECENT_REPEATED_COUNT = 208;
 
 /* ------------------------------------------------------------------ */
 /* Honest coverage table (bank state from the owner brief)             */
 /* ------------------------------------------------------------------ */
 
-/** Firestore-bank state as reported in the owner brief (28 Nov
- *  2026) — NOT counted from the bundle. The bundle serves far less
- *  (see BUNDLED_VERIFIED_BY_SUBJECT): that gap is the honest story. */
+/** Bank state, recounted 29 Nov 2026 from the landed bank
+ *  (banks/job-questions-drafts, 6,348 unique; banks/admission-
+ *  questions-drafts, 977) — supersedes the 28 Nov owner-brief
+ *  figures, which predate the landing shuffle fixes. The bundle
+ *  serves far less (see BUNDLED_VERIFIED_BY_SUBJECT): that gap is
+ *  the honest story. */
 export const BANK_STATE = {
   jobVerified: 1208,
-  jobFixed: 128,
-  jobNeedsFix: 1445,
-  jobNeedsReview: 3568,
+  jobFixed: 132,
+  jobNeedsFix: 1,
+  jobNeedsReview: 5007,
   admissionReviewed: 977,
   admissionVerified: 0,
   admissionPyq: 0,
   /** Verified 46th BCS Preliminary PYQs in the Firestore bank —
-   *  published to the public bundle on 28 Nov 2026 as well (see
-   *  RECENT_REPEATED_QUESTIONS: 35 Batch-1 + these 173 = 208). */
+   *  published to the public bundle on 28 Nov 2026 as well (35
+   *  Batch-1 + these 173 = 208). */
   bcs46thPyqInBank: 173,
 } as const;

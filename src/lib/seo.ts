@@ -532,6 +532,69 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
       'Guide to writing a job CV — what to write, what not to write, and a sample structure. General guidance; your information never leaves your browser. Eduvelto.',
     crumbEn: 'Writing a CV',
   },
+  // Phase 3 (29 Nov 2026): Job mock + bundle pages — real pages with
+  // verified questions only; the no-verified-questions exams say so
+  // honestly on the page, so their descriptions say so too.
+  '/jobs/recent-repeated': {
+    title: 'সাম্প্রতিক ও বহুল পুনরাবৃত্ত প্রশ্ন — ২০৮টি যাচাইকৃত প্রশ্ন | Eduvelto',
+    description:
+      '২০৮টি যাচাইকৃত প্রশ্ন — বিসিএস ইংরেজি ব্যাচ ১ (৩৫টি) ও ৪৬তম বিসিএস প্রিলিমিনারি PYQ (১৭৩টি), উত্তর ও ব্যাখ্যাসহ, বিষয় অনুযায়ী। সম্পূর্ণ ফ্রি।',
+    crumb: 'সাম্প্রতিক ও বহুল পুনরাবৃত্ত',
+    titleEn: 'Recent & Most Repeated Questions — 208 Verified Questions | Eduvelto',
+    descriptionEn:
+      '208 verified questions — BCS English Batch 1 (35) and 46th BCS Preliminary PYQs (173), with answers and explanations, by topic. Completely free.',
+    crumbEn: 'Recent & Most Repeated',
+  },
+  '/jobs/syllabus-mock': {
+    title: 'সিলেবাসভিত্তিক মক পরীক্ষা — চাকরি প্রস্তুতি | Eduvelto',
+    description:
+      'সিলেবাসভিত্তিক মক পরীক্ষা — BCS, ব্যাংক, প্রাথমিক শিক্ষক ও NTRCA। যাচাইকৃত প্রশ্নে অনুশীলন; যে পরীক্ষায় যাচাইকৃত প্রশ্ন নেই, সেখানে কভারেজ সত্যভাবে দেখানো হয়।',
+    crumb: 'সিলেবাসভিত্তিক মক',
+    titleEn: 'Syllabus-Based Mock Exams — Job Preparation | Eduvelto',
+    descriptionEn:
+      'Syllabus-based mock exams — BCS, Bank, Primary Teacher and NTRCA. Practice on verified questions only; exams with no verified questions yet show their coverage honestly.',
+    crumbEn: 'Syllabus-Based Mocks',
+  },
+  '/jobs/syllabus-mock/bcs': {
+    title: 'BCS প্রিলিমিনারি মক পরীক্ষা — ৭টি বিষয়ভিত্তিক মক | Eduvelto',
+    description:
+      'BCS প্রিলিমিনারি বিষয়ভিত্তিক মক — ২০০ নম্বর, ১২০ মিনিট, নেগেটিভ −০.৫০। যাচাইকৃত প্রশ্নে অনুশীলন; পূর্ণাঙ্গ মকের ঘাটতি পাতায় সত্যভাবে দেখানো হয়।',
+    crumb: 'BCS মক',
+    titleEn: 'BCS Preliminary Mock Exams — 7 Section Mocks | Eduvelto',
+    descriptionEn:
+      'BCS Preliminary section mocks — 200 marks, 120 minutes, negative marking −0.50. Practice on verified questions; the full-mock shortfall is shown honestly on the page.',
+    crumbEn: 'BCS Mocks',
+  },
+  '/jobs/syllabus-mock/bank': {
+    title: 'ব্যাংক নিয়োগ মক পরীক্ষা — সম্মিলিত ব্যাংক | Eduvelto',
+    description:
+      'সম্মিলিত ব্যাংক নিয়োগ মক — ১০০ নম্বর, ৬০ মিনিট, নেগেটিভ −০.২৫। যাচাইকৃত ব্যাংক প্রশ্ন এখনো তৈরি হচ্ছে; কভারেজ পাতায় সত্যভাবে দেখানো হয়।',
+    crumb: 'ব্যাংক মক',
+    titleEn: 'Bank Recruitment Mock Exams — Combined Bank | Eduvelto',
+    descriptionEn:
+      'Combined bank recruitment mocks — 100 marks, 60 minutes, negative marking −0.25. Verified bank questions are still being prepared; coverage is shown honestly on the page.',
+    crumbEn: 'Bank Mocks',
+  },
+  '/jobs/syllabus-mock/primary-teacher': {
+    title: 'প্রাথমিক শিক্ষক নিয়োগ মক পরীক্ষা — DPE | Eduvelto',
+    description:
+      'প্রাথমিক সহকারী শিক্ষক নিয়োগ মক — ৯০ নম্বর, ৯০ মিনিট, নেগেটিভ −০.২৫ (DPE নিয়োগবিধি ২০২৫)। যাচাইকৃত প্রশ্ন এখনো তৈরি হচ্ছে; কভারেজ পাতায় সত্যভাবে দেখানো হয়।',
+    crumb: 'প্রাথমিক শিক্ষক মক',
+    titleEn: 'Primary Teacher Recruitment Mock Exams — DPE | Eduvelto',
+    descriptionEn:
+      'Primary Assistant Teacher recruitment mocks — 90 marks, 90 minutes, negative marking −0.25 (DPE Recruitment Rules 2025). Verified questions are still being prepared; coverage is shown honestly on the page.',
+    crumbEn: 'Primary Teacher Mocks',
+  },
+  '/jobs/syllabus-mock/ntrca': {
+    title: 'NTRCA মক পরীক্ষা — ১৮তম শিক্ষক নিবন্ধন | Eduvelto',
+    description:
+      'NTRCA ১৮তম শিক্ষক নিবন্ধন মক — ১০০ নম্বর, ৬০ মিনিট, নেগেটিভ −০.২৫। যাচাইকৃত প্রশ্ন এখনো তৈরি হচ্ছে; কভারেজ পাতায় সত্যভাবে দেখানো হয়।',
+    crumb: 'NTRCA মক',
+    titleEn: 'NTRCA Mock Exams — 18th Teacher Registration | Eduvelto',
+    descriptionEn:
+      'NTRCA 18th teacher registration mocks — 100 marks, 60 minutes, negative marking −0.25. Verified questions are still being prepared; coverage is shown honestly on the page.',
+    crumbEn: 'NTRCA Mocks',
+  },
   '/install': {
     title: 'Eduvelto অ্যাপ ইনস্টল করুন — ফোনে পড়ুন | Eduvelto',
     description:
@@ -591,6 +654,121 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
     descriptionEn:
       'Business Studies group — National University admission: Bangla, English, General Knowledge and the Business syllabus.',
     crumbEn: 'Business Studies Group',
+  },
+  // Phase 3 (29 Nov 2026): Admission unit pages — structure + syllabus
+  // + honest verified-question coverage. Patterns are shown as the
+  // official circular states them; where the pattern is not yet
+  // wired into the engine, the page says so, so the descriptions
+  // here assert no specific marks.
+  '/admissions/du/ka': {
+    title: 'ঢাকা বিশ্ববিদ্যালয় ক ইউনিট — বিজ্ঞান ভর্তি | Eduvelto',
+    description:
+      'ঢাকা বিশ্ববিদ্যালয় ক ইউনিট (বিজ্ঞান) ভর্তি প্রস্তুতির কাঠামো — সিলেবাস, প্রশ্নের ধরন ও যাচাইকৃত প্রশ্নের অবস্থা সত্যভাবে দেখানো হয়।',
+    crumb: 'ঢাবি ক ইউনিট',
+    titleEn: 'Dhaka University Ka Unit — Science Admission | Eduvelto',
+    descriptionEn:
+      'Dhaka University Ka Unit (Science) admission preparation — syllabus, question pattern and verified-question coverage, shown honestly.',
+    crumbEn: 'DU Ka Unit',
+  },
+  '/admissions/du/kha': {
+    title: 'ঢাকা বিশ্ববিদ্যালয় খ ইউনিট — মানবিক ভর্তি | Eduvelto',
+    description:
+      'ঢাকা বিশ্ববিদ্যালয় খ ইউনিট (মানবিক) ভর্তি প্রস্তুতির কাঠামো — সিলেবাস, প্রশ্নের ধরন ও যাচাইকৃত প্রশ্নের অবস্থা সত্যভাবে দেখানো হয়।',
+    crumb: 'ঢাবি খ ইউনিট',
+    titleEn: 'Dhaka University Kha Unit — Arts Admission | Eduvelto',
+    descriptionEn:
+      'Dhaka University Kha Unit (Arts) admission preparation — syllabus, question pattern and verified-question coverage, shown honestly.',
+    crumbEn: 'DU Kha Unit',
+  },
+  '/admissions/du/ga': {
+    title: 'ঢাকা বিশ্ববিদ্যালয় গ ইউনিট — ব্যবসায় ভর্তি | Eduvelto',
+    description:
+      'ঢাকা বিশ্ববিদ্যালয় গ ইউনিট (ব্যবসায় শিক্ষা) ভর্তি প্রস্তুতির কাঠামো — সিলেবাস, প্রশ্নের ধরন ও যাচাইকৃত প্রশ্নের অবস্থা সত্যভাবে দেখানো হয়।',
+    crumb: 'ঢাবি গ ইউনিট',
+    titleEn: 'Dhaka University Ga Unit — Business Admission | Eduvelto',
+    descriptionEn:
+      'Dhaka University Ga Unit (Business Studies) admission preparation — syllabus, question pattern and verified-question coverage, shown honestly.',
+    crumbEn: 'DU Ga Unit',
+  },
+  '/admissions/medical/mbbs': {
+    title: 'মেডিকেল ভর্তি MBBS — মেডিকেল ও ডেন্টাল | Eduvelto',
+    description:
+      'মেডিকেল ভর্তি MBBS প্রস্তুতির কাঠামো — সিলেবাস, প্রশ্নের ধরন ও যাচাইকৃত প্রশ্নের অবস্থা সত্যভাবে দেখানো হয়।',
+    crumb: 'MBBS ভর্তি',
+    titleEn: 'Medical Admission MBBS — Medical & Dental | Eduvelto',
+    descriptionEn:
+      'Medical admission MBBS preparation — syllabus, question pattern and verified-question coverage, shown honestly.',
+    crumbEn: 'MBBS Admission',
+  },
+  '/admissions/medical/bds': {
+    title: 'ডেন্টাল ভর্তি BDS — মেডিকেল ও ডেন্টাল | Eduvelto',
+    description:
+      'ডেন্টাল ভর্তি BDS প্রস্তুতির কাঠামো — সিলেবাস, প্রশ্নের ধরন ও যাচাইকৃত প্রশ্নের অবস্থা সত্যভাবে দেখানো হয়।',
+    crumb: 'BDS ভর্তি',
+    titleEn: 'Dental Admission BDS — Medical & Dental | Eduvelto',
+    descriptionEn:
+      'Dental admission BDS preparation — syllabus, question pattern and verified-question coverage, shown honestly.',
+    crumbEn: 'BDS Admission',
+  },
+  '/admissions/engineering/buet': {
+    title: 'বুয়েট ভর্তি — প্রকৌশল ভর্তি | Eduvelto',
+    description:
+      'বুয়েট ভর্তি প্রস্তুতির কাঠামো — সিলেবাস, প্রশ্নের ধরন ও যাচাইকৃত প্রশ্নের অবস্থা সত্যভাবে দেখানো হয়।',
+    crumb: 'বুয়েট ভর্তি',
+    titleEn: 'BUET Admission — Engineering Admission | Eduvelto',
+    descriptionEn:
+      'BUET admission preparation — syllabus, question pattern and verified-question coverage, shown honestly.',
+    crumbEn: 'BUET Admission',
+  },
+  '/admissions/engineering/ckruet': {
+    title: 'CKRUET ভর্তি — প্রকৌশল গুচ্ছ | Eduvelto',
+    description:
+      'CKRUET প্রকৌশল গুচ্ছ ভর্তি প্রস্তুতির কাঠামো — সিলেবাস, প্রশ্নের ধরন ও যাচাইকৃত প্রশ্নের অবস্থা সত্যভাবে দেখানো হয়।',
+    crumb: 'CKRUET ভর্তি',
+    titleEn: 'CKRUET Admission — Engineering Cluster | Eduvelto',
+    descriptionEn:
+      'CKRUET engineering cluster admission preparation — syllabus, question pattern and verified-question coverage, shown honestly.',
+    crumbEn: 'CKRUET Admission',
+  },
+  '/admissions/gst/a': {
+    title: 'GST গুচ্ছ A ইউনিট — বিজ্ঞান ভর্তি | Eduvelto',
+    description:
+      'GST গুচ্ছ A ইউনিট (বিজ্ঞান) ভর্তি প্রস্তুতির কাঠামো — সিলেবাস, প্রশ্নের ধরন ও যাচাইকৃত প্রশ্নের অবস্থা সত্যভাবে দেখানো হয়।',
+    crumb: 'GST A ইউনিট',
+    titleEn: 'GST Cluster A Unit — Science Admission | Eduvelto',
+    descriptionEn:
+      'GST cluster A Unit (Science) admission preparation — syllabus, question pattern and verified-question coverage, shown honestly.',
+    crumbEn: 'GST A Unit',
+  },
+  '/admissions/gst/b': {
+    title: 'GST গুচ্ছ B ইউনিট — মানবিক ভর্তি | Eduvelto',
+    description:
+      'GST গুচ্ছ B ইউনিট (মানবিক) ভর্তি প্রস্তুতির কাঠামো — সিলেবাস, প্রশ্নের ধরন ও যাচাইকৃত প্রশ্নের অবস্থা সত্যভাবে দেখানো হয়।',
+    crumb: 'GST B ইউনিট',
+    titleEn: 'GST Cluster B Unit — Arts Admission | Eduvelto',
+    descriptionEn:
+      'GST cluster B Unit (Arts) admission preparation — syllabus, question pattern and verified-question coverage, shown honestly.',
+    crumbEn: 'GST B Unit',
+  },
+  '/admissions/gst/c': {
+    title: 'GST গুচ্ছ C ইউনিট — ব্যবসায় ভর্তি | Eduvelto',
+    description:
+      'GST গুচ্ছ C ইউনিট (ব্যবসায় শিক্ষা) ভর্তি প্রস্তুতির কাঠামো — সিলেবাস, প্রশ্নের ধরন ও যাচাইকৃত প্রশ্নের অবস্থা সত্যভাবে দেখানো হয়।',
+    crumb: 'GST C ইউনিট',
+    titleEn: 'GST Cluster C Unit — Business Admission | Eduvelto',
+    descriptionEn:
+      'GST cluster C Unit (Business Studies) admission preparation — syllabus, question pattern and verified-question coverage, shown honestly.',
+    crumbEn: 'GST C Unit',
+  },
+  '/admissions/agriculture/agriculture': {
+    title: 'কৃষি গুচ্ছ ভর্তি — কৃষি বিশ্ববিদ্যালয় | Eduvelto',
+    description:
+      'কৃষি গুচ্ছ ভর্তি প্রস্তুতির কাঠামো — সিলেবাস, প্রশ্নের ধরন ও যাচাইকৃত প্রশ্নের অবস্থা সত্যভাবে দেখানো হয়।',
+    crumb: 'কৃষি গুচ্ছ ভর্তি',
+    titleEn: 'Agriculture Cluster Admission — Agricultural Universities | Eduvelto',
+    descriptionEn:
+      'Agriculture cluster admission preparation — syllabus, question pattern and verified-question coverage, shown honestly.',
+    crumbEn: 'Agriculture Cluster',
   },
   '/library': {
     title: 'ডিজিটাল লাইব্রেরি — বিনামূল্যে বই ও প্রশ্নব্যাংক | Eduvelto',

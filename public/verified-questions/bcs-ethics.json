@@ -1,0 +1,278 @@
+{
+  "subject": "ethics",
+  "subjectBn": "নৈতিকতা, মূল্যবোধ ও সুশাসন",
+  "subjectEn": "Ethics, Values & Good Governance",
+  "source": "46th BCS Preliminary PYQs — verified (exam 26 Apr 2024, Set-02)",
+  "questions": [
+    {
+      "id": "PYQ-BCS46-066",
+      "questionText": "‘Animal Liberation’ গ্রন্থটির রচয়িতা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "হেগেল"
+        },
+        {
+          "letter": "B",
+          "text": "কান্ট"
+        },
+        {
+          "letter": "C",
+          "text": "বেন্থাম"
+        },
+        {
+          "letter": "D",
+          "text": "পিটার সিঙ্গার"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Animal Liberation (1975) — Peter Singer।",
+      "kind": "pyq",
+      "topic": "নৈতিকতা — গ্রন্থ",
+      "paperQno": 66
+    },
+    {
+      "id": "PYQ-BCS46-067",
+      "questionText": "কোন শ্রেণির ক্রিয়া নীতিবিদ্যার আলোচ্য বিষয়ের অন্তর্ভুক্ত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নৈতিকতা-নিরপেক্ষ ক্রিয়া"
+        },
+        {
+          "letter": "B",
+          "text": "সামাজিক ক্রিয়া"
+        },
+        {
+          "letter": "C",
+          "text": "ঐচ্ছিক ক্রিয়া"
+        },
+        {
+          "letter": "D",
+          "text": "ইচ্ছা-নিরপেক্ষ ক্রিয়া"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "নীতিবিদ্যায় ঐচ্ছিক (voluntary) ক্রিয়াই আলোচ্য; অনৈচ্ছিক ক্রিয়া নয়।",
+      "kind": "pyq",
+      "topic": "নীতিবিদ্যা",
+      "paperQno": 67
+    },
+    {
+      "id": "PYQ-BCS46-068",
+      "questionText": "বাংলাদেশের ‘নব্য-নৈতিকতার’ প্রবর্তক হলেন-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মোহাম্মদ বরকতুল্লাহ"
+        },
+        {
+          "letter": "B",
+          "text": "জি. সি. দেব"
+        },
+        {
+          "letter": "C",
+          "text": "আরজ আলী মাতুব্বর"
+        },
+        {
+          "letter": "D",
+          "text": "আব্দুল মতীন"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "আরজ আলী মাতুব্বর বাংলাদেশে নব্য-নৈতিকতার (neo-ethics) প্রবর্তক হিসেবে পরিচিত।",
+      "kind": "pyq",
+      "topic": "নব্য-নৈতিকতা",
+      "paperQno": 68
+    },
+    {
+      "id": "PYQ-BCS46-069",
+      "questionText": "নিচের কোনটি সুশাসনের মূলনীতি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "স্বচ্ছতা ও জবাবদিহিতা"
+        },
+        {
+          "letter": "B",
+          "text": "কর্তৃত্ববাদী শাসন"
+        },
+        {
+          "letter": "C",
+          "text": "কেন্দ্রীভূত সিদ্ধান্ত গ্রহণ"
+        },
+        {
+          "letter": "D",
+          "text": "স্বজন প্রীতি ও পক্ষপাতিত্ব"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "স্বচ্ছতা ও জবাবদিহিতা সুশাসনের মূলনীতি।",
+      "kind": "pyq",
+      "topic": "সুশাসন",
+      "paperQno": 69
+    },
+    {
+      "id": "PYQ-BCS46-070",
+      "questionText": "“মানুষ হও এবং মরে বাঁচ।”-এটি কার উক্তি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্লেটো"
+        },
+        {
+          "letter": "B",
+          "text": "হেগেল"
+        },
+        {
+          "letter": "C",
+          "text": "জি. ই. ম্যূর"
+        },
+        {
+          "letter": "D",
+          "text": "রাসেল"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "প্রমিত গাইড-উত্তর: হেগেল।",
+      "kind": "pyq",
+      "topic": "উক্তি",
+      "paperQno": 70
+    },
+    {
+      "id": "PYQ-BCS46-071",
+      "questionText": "জাতীয় শুদ্ধাচার কৌশল নীতিমালা কত সালে পাশ হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২০১০"
+        },
+        {
+          "letter": "B",
+          "text": "২০১১"
+        },
+        {
+          "letter": "C",
+          "text": "২০১২"
+        },
+        {
+          "letter": "D",
+          "text": "২০১৮"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "জাতীয় শুদ্ধাচার কৌশল (National Integrity Strategy) ২০১২ সালে পাশ হয়।",
+      "kind": "pyq",
+      "topic": "শুদ্ধাচার",
+      "paperQno": 71
+    },
+    {
+      "id": "PYQ-BCS46-072",
+      "questionText": "“দর্শন হচ্ছে ধর্ম ও বিজ্ঞানের মধ্যবর্তী এক অনধিকৃত প্রদেশ।”-উক্তিটি কে করেছেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আর. বি. পেরি"
+        },
+        {
+          "letter": "B",
+          "text": "প্লেটো"
+        },
+        {
+          "letter": "C",
+          "text": "সি. ডি. ব্রড"
+        },
+        {
+          "letter": "D",
+          "text": "বাট্রান্ড রাসেল"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Bertrand Russell, A History of Western Philosophy: philosophy is 'a No Man's Land between science and theology'.",
+      "kind": "pyq",
+      "topic": "দর্শন — উক্তি",
+      "paperQno": 72
+    },
+    {
+      "id": "PYQ-BCS46-073",
+      "questionText": "‘সুশাসন চারটি স্তম্ভের উপর নির্ভরশীল’-এই অভিমত কোন সংস্থা প্রকাশ করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জাতিসংঘ"
+        },
+        {
+          "letter": "B",
+          "text": "জাতিসংঘের উন্নয়ন কর্মসূচি"
+        },
+        {
+          "letter": "C",
+          "text": "বিশ্বব্যাংক"
+        },
+        {
+          "letter": "D",
+          "text": "এশিয়া উন্নয়ন ব্যাংক"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "বিশ্বব্যাংকের সুশাসন-সংক্রান্ত অভিমত: চারটি স্তম্ভ।",
+      "kind": "pyq",
+      "topic": "সুশাসন — স্তম্ভ",
+      "paperQno": 73
+    },
+    {
+      "id": "PYQ-BCS46-074",
+      "questionText": "নিচের কোনটি ‘SMART Bangladesh’ এর উপাদান?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Smart Democracy"
+        },
+        {
+          "letter": "B",
+          "text": "Smart Politics"
+        },
+        {
+          "letter": "C",
+          "text": "Smart Society"
+        },
+        {
+          "letter": "D",
+          "text": "Smart Parliament"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "SMART Bangladesh-এর চার স্তম্ভ: Smart Citizen, Smart Economy, Smart Government, Smart Society।",
+      "kind": "pyq",
+      "topic": "SMART Bangladesh",
+      "paperQno": 74
+    },
+    {
+      "id": "PYQ-BCS46-075",
+      "questionText": "‘Republic’ গ্রন্থটির রচয়িতা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বার্কলে"
+        },
+        {
+          "letter": "B",
+          "text": "জন লক"
+        },
+        {
+          "letter": "C",
+          "text": "ডেকার্ট"
+        },
+        {
+          "letter": "D",
+          "text": "প্লেটো"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Plato's Republic।",
+      "kind": "pyq",
+      "topic": "দর্শন — গ্রন্থ",
+      "paperQno": 75
+    }
+  ]
+}
