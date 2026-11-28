@@ -90,9 +90,9 @@ import {
   type SavedReadiness,
 } from '../lib/readinessScore';
 import {
-  CUT_MARK_NOT_PUBLISHED_BN,
-  CUT_MARK_NOT_PUBLISHED_EN,
   latestCutMark,
+  notPublishedReason,
+  passMarkFor,
 } from '../lib/cutMarks';
 
 const EXAM_NAMES: Record<string, { bn: string; en: string }> = {
@@ -450,9 +450,19 @@ export default function SyllabusMockPage() {
   /** Phase 6D — latest sourced cut-mark for this exam (null when
    *  none was ever published — the honest state for every exam
    *  today). A section/live-paper score is never compared to a
-   *  full-exam cut-mark; the comparison unlocks with a full mock. */
+   *  full-exam cut-mark; the comparison unlocks with a full mock.
+   *  NTRCA has no cut-off at all — its fixed 40% pass mark is the
+   *  benchmark instead. */
   const latestCut = useMemo(
     () => (phase === 'done' ? latestCutMark(examSlug) : null),
+    [phase, examSlug],
+  );
+  const passMark = useMemo(
+    () => (phase === 'done' ? passMarkFor(examSlug) : null),
+    [phase, examSlug],
+  );
+  const cutReason = useMemo(
+    () => (phase === 'done' ? notPublishedReason(examSlug) : null),
     [phase, examSlug],
   );
 
@@ -977,10 +987,17 @@ export default function SyllabusMockPage() {
                   en: `Latest published cut-mark (${latestCut.year}): ${latestCut.mark} marks — source: ${latestCut.source}. This comparison only works for a full-mock score — a section-mock or live-paper score cannot be compared with a full-exam cut-mark.`,
                 })}
               </p>
+            ) : passMark ? (
+              <p style={{ margin: 0, lineHeight: 1.8 }}>
+                {t({
+                  bn: `এই পরীক্ষায় কাট-মার্ক নেই — প্রতি ধাপে পাস নম্বর ${bnDigits(passMark.mark)}/${bnDigits(passMark.total)}। উৎস: ${passMark.source}।`,
+                  en: `This exam has no cut-mark — the pass mark is ${passMark.mark}/${passMark.total} at every stage. Source: ${passMark.source}.`,
+                })}
+              </p>
             ) : (
               <>
                 <p style={{ margin: '0 0 6px', lineHeight: 1.8 }}>
-                  {t({ bn: CUT_MARK_NOT_PUBLISHED_BN, en: CUT_MARK_NOT_PUBLISHED_EN })}
+                  {t({ bn: cutReason?.bn ?? '', en: cutReason?.en ?? '' })}
                 </p>
                 <p style={{ margin: 0, lineHeight: 1.8, color: 'var(--ink-soft)' }}>
                   {t({

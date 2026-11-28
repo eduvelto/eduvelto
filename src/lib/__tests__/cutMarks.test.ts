@@ -2,7 +2,14 @@
 // numeric cut-mark in the table must carry a source + URL; today
 // the table is empty because no authority has published one.
 import { describe, expect, it } from 'vitest';
-import { compareScoreToCutMark, cutMarkComparison, CUT_MARK_TABLE } from '../cutMarks';
+import {
+  compareScoreToCutMark,
+  cutMarkComparison,
+  CUT_MARK_TABLE,
+  notPublishedReason,
+  PASS_MARK_TABLE,
+  passMarkFor,
+} from '../cutMarks';
 
 describe('cutMarkComparison', () => {
   it('reports not-published for every exam with no sourced figure', () => {
@@ -10,8 +17,8 @@ describe('cutMarkComparison', () => {
       const c = cutMarkComparison(exam, 150);
       expect(c.status).toBe('not-published');
       if (c.status === 'not-published') {
-        expect(c.reasonBn).toContain('প্রকাশিত হয়নি');
-        expect(c.reasonEn).toContain('never published');
+        expect(c.reasonBn).toMatch(/প্রকাশিত হয়নি|প্রকাশ করে না/);
+        expect(c.reasonEn).toMatch(/never published|does not publish/);
       }
     }
   });
@@ -30,6 +37,35 @@ describe('cutMarkComparison', () => {
 
   it('an unknown exam slug is also not-published, never a guess', () => {
     expect(cutMarkComparison('some-new-exam', 50).status).toBe('not-published');
+  });
+
+  it('BCS carries the specific on-the-record reason (BPSC refuses to publish)', () => {
+    const c = cutMarkComparison('bcs', 150);
+    expect(c.status).toBe('not-published');
+    if (c.status === 'not-published') {
+      expect(c.reasonEn).toContain('does not publish');
+      expect(c.reasonEn).toContain('We do not want to publish this score');
+    }
+    expect(notPublishedReason('bank').bn).toContain('BSCS');
+    expect(notPublishedReason('primary-teacher').bn).toContain('উপজেলাভিত্তিক');
+    expect(notPublishedReason('unknown-exam').en).toContain('never published');
+  });
+
+  it('NTRCA has no cut-off — the fixed 40% pass mark is the honest benchmark', () => {
+    const p = passMarkFor('ntrca');
+    expect(p).toMatchObject({ mark: 40, total: 100 });
+    expect(p?.source).toContain('১৮তম NTRCA');
+    expect(passMarkFor('bcs')).toBeNull();
+    expect(passMarkFor('bank')).toBeNull();
+  });
+
+  it('every pass mark also carries a source and an authority URL', () => {
+    for (const pm of Object.values(PASS_MARK_TABLE)) {
+      expect(pm.source.trim().length).toBeGreaterThan(0);
+      expect(pm.url.startsWith('https://')).toBe(true);
+      expect(pm.mark).toBeGreaterThan(0);
+      expect(pm.mark).toBeLessThanOrEqual(pm.total);
+    }
   });
 
   it('compareScoreToCutMark: safe zone and need-more, on the same scale', () => {
