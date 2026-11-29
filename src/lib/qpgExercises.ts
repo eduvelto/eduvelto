@@ -66,8 +66,8 @@ export function qpgExerciseAvailable(exercise: QpgExercise): boolean {
   return exercise.verifiedCount > 0;
 }
 
-export const QPG_EXERCISE_UNAVAILABLE_BN = 'এই অনুশীলনীর যাচাইকৃত প্রশ্ন এখনো তৈরি হয়নি';
-export const QPG_EXERCISE_UNAVAILABLE_EN = 'No verified questions exist for this exercise yet';
+export const QPG_EXERCISE_UNAVAILABLE_BN = 'এই অনুশীলনীর অনুশীলন প্রশ্ন এখনো তৈরি হয়নি';
+export const QPG_EXERCISE_UNAVAILABLE_EN = 'No practice questions exist for this exercise yet';
 
 /** How many exercises in a chapter are usable today. */
 export function qpgUsableExerciseCount(entry: QpgChapterExercises): number {
@@ -160,13 +160,13 @@ export function qpgSheetQuestionsFor(
     reasonsBn:
       questions.length === 0
         ? [
-            'নির্বাচিত অনুশীলনীগুলোর যাচাইকৃত প্রশ্ন এখনো তৈরি হয়নি — Phase B যাচাই শেষে এখানে যোগ হবে।',
+            'নির্বাচিত অনুশীলনীগুলোর অনুশীলন প্রশ্ন এখনো তৈরি হয়নি — অনুশীলনী ম্যাপিং শেষে এখানে যোগ হবে।',
           ]
         : [],
     reasonsEn:
       questions.length === 0
         ? [
-            'No verified questions exist for the selected exercises yet — they join here once Phase B verification finishes.',
+            'No practice questions exist for the selected exercises yet — they join here once exercise mapping finishes.',
           ]
         : [],
   };

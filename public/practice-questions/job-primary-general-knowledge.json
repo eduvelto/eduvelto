@@ -1,0 +1,4602 @@
+{
+  "slug": "job-primary-general-knowledge",
+  "bank": "job",
+  "kind": "practice",
+  "exam": "primary",
+  "examBn": "প্রাথমিক শিক্ষক",
+  "subject": "General Knowledge",
+  "subjectBn": "সাধারণ জ্ঞান",
+  "count": 170,
+  "questions": [
+    {
+      "id": "JOBQ-I901",
+      "questionText": "When was the United Nations founded?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1 January 1946"
+        },
+        {
+          "letter": "B",
+          "text": "24 October 1945"
+        },
+        {
+          "letter": "C",
+          "text": "24 October 1944"
+        },
+        {
+          "letter": "D",
+          "text": "26 June 1945"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The UN was founded on 24 October 1945.",
+      "topic": "International affairs",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I902",
+      "questionText": "Where is the headquarters of the United Nations?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Paris"
+        },
+        {
+          "letter": "B",
+          "text": "London"
+        },
+        {
+          "letter": "C",
+          "text": "New York"
+        },
+        {
+          "letter": "D",
+          "text": "Geneva"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "The UN headquarters is in New York, USA.",
+      "topic": "International affairs",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I903",
+      "questionText": "Where is the headquarters of UNESCO?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Geneva"
+        },
+        {
+          "letter": "B",
+          "text": "Rome"
+        },
+        {
+          "letter": "C",
+          "text": "Paris"
+        },
+        {
+          "letter": "D",
+          "text": "Vienna"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "UNESCO headquarters is in Paris, France.",
+      "topic": "International affairs",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I904",
+      "questionText": "Where is the headquarters of the World Health Organization (WHO)?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "New York"
+        },
+        {
+          "letter": "B",
+          "text": "Paris"
+        },
+        {
+          "letter": "C",
+          "text": "Rome"
+        },
+        {
+          "letter": "D",
+          "text": "Geneva"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "WHO headquarters is in Geneva, Switzerland.",
+      "topic": "International affairs",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I905",
+      "questionText": "Where is the headquarters of the World Bank?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "New York"
+        },
+        {
+          "letter": "B",
+          "text": "Washington D.C."
+        },
+        {
+          "letter": "C",
+          "text": "Geneva"
+        },
+        {
+          "letter": "D",
+          "text": "London"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The World Bank headquarters is in Washington D.C., USA.",
+      "topic": "International affairs",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I906",
+      "questionText": "Where is the headquarters of SAARC?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Kathmandu"
+        },
+        {
+          "letter": "B",
+          "text": "New Delhi"
+        },
+        {
+          "letter": "C",
+          "text": "Colombo"
+        },
+        {
+          "letter": "D",
+          "text": "Dhaka"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "SAARC headquarters is in Kathmandu, Nepal.",
+      "topic": "International affairs",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I907",
+      "questionText": "When was SAARC founded?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1985"
+        },
+        {
+          "letter": "B",
+          "text": "1975"
+        },
+        {
+          "letter": "C",
+          "text": "1980"
+        },
+        {
+          "letter": "D",
+          "text": "1990"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "SAARC was founded in 1985.",
+      "topic": "International affairs",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I908",
+      "questionText": "Where is the headquarters of ASEAN?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Kuala Lumpur"
+        },
+        {
+          "letter": "B",
+          "text": "Bangkok"
+        },
+        {
+          "letter": "C",
+          "text": "Jakarta"
+        },
+        {
+          "letter": "D",
+          "text": "Singapore"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ASEAN headquarters is in Jakarta, Indonesia.",
+      "topic": "International affairs",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I909",
+      "questionText": "Which is the longest river in the world?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Amazon"
+        },
+        {
+          "letter": "B",
+          "text": "Nile"
+        },
+        {
+          "letter": "C",
+          "text": "Yangtze"
+        },
+        {
+          "letter": "D",
+          "text": "Mississippi"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The Nile is generally regarded as the longest river in the world.",
+      "topic": "International affairs",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I910",
+      "questionText": "Which is the largest desert in the world?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Kalahari"
+        },
+        {
+          "letter": "B",
+          "text": "Gobi"
+        },
+        {
+          "letter": "C",
+          "text": "Sahara"
+        },
+        {
+          "letter": "D",
+          "text": "Arabian"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "The Sahara is the largest hot desert in the world.",
+      "topic": "International affairs",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I911",
+      "questionText": "Which is the largest ocean in the world?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Arctic Ocean"
+        },
+        {
+          "letter": "B",
+          "text": "Atlantic Ocean"
+        },
+        {
+          "letter": "C",
+          "text": "Pacific Ocean"
+        },
+        {
+          "letter": "D",
+          "text": "Indian Ocean"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "The Pacific Ocean is the largest ocean in the world.",
+      "topic": "International affairs",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I912",
+      "questionText": "Which is the smallest ocean in the world?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Arctic Ocean"
+        },
+        {
+          "letter": "B",
+          "text": "Atlantic Ocean"
+        },
+        {
+          "letter": "C",
+          "text": "Indian Ocean"
+        },
+        {
+          "letter": "D",
+          "text": "Southern Ocean"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The Arctic Ocean is the smallest ocean in the world.",
+      "topic": "International affairs",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I913",
+      "questionText": "Which is the highest mountain peak in the world?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "K2"
+        },
+        {
+          "letter": "B",
+          "text": "Makalu"
+        },
+        {
+          "letter": "C",
+          "text": "Kangchenjunga"
+        },
+        {
+          "letter": "D",
+          "text": "Mount Everest"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Mount Everest (8,848 m) is the highest peak in the world.",
+      "topic": "International affairs",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I914",
+      "questionText": "Who was the first man to walk on the Moon?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Michael Collins"
+        },
+        {
+          "letter": "B",
+          "text": "Buzz Aldrin"
+        },
+        {
+          "letter": "C",
+          "text": "Yuri Gagarin"
+        },
+        {
+          "letter": "D",
+          "text": "Neil Armstrong"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Neil Armstrong first walked on the Moon in 1969.",
+      "topic": "International affairs",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I915",
+      "questionText": "In which year did the Second World War end?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1943"
+        },
+        {
+          "letter": "B",
+          "text": "1944"
+        },
+        {
+          "letter": "C",
+          "text": "1945"
+        },
+        {
+          "letter": "D",
+          "text": "1946"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "The Second World War ended in 1945.",
+      "topic": "International affairs",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I916",
+      "questionText": "Where is the headquarters of the International Labour Organization (ILO)?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Geneva"
+        },
+        {
+          "letter": "B",
+          "text": "Paris"
+        },
+        {
+          "letter": "C",
+          "text": "Rome"
+        },
+        {
+          "letter": "D",
+          "text": "Vienna"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ILO headquarters is in Geneva, Switzerland.",
+      "topic": "International affairs",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I917",
+      "questionText": "Where is the headquarters of the Food and Agriculture Organization (FAO)?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Rome"
+        },
+        {
+          "letter": "B",
+          "text": "Geneva"
+        },
+        {
+          "letter": "C",
+          "text": "New York"
+        },
+        {
+          "letter": "D",
+          "text": "Paris"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "FAO headquarters is in Rome, Italy.",
+      "topic": "International affairs",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I918",
+      "questionText": "Where is the headquarters of the International Committee of the Red Cross?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "London"
+        },
+        {
+          "letter": "B",
+          "text": "Brussels"
+        },
+        {
+          "letter": "C",
+          "text": "Geneva"
+        },
+        {
+          "letter": "D",
+          "text": "Paris"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "The Red Cross headquarters is in Geneva, Switzerland.",
+      "topic": "International affairs",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I919",
+      "questionText": "Which country is known as the 'Land of the Rising Sun'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "South Korea"
+        },
+        {
+          "letter": "B",
+          "text": "Thailand"
+        },
+        {
+          "letter": "C",
+          "text": "Japan"
+        },
+        {
+          "letter": "D",
+          "text": "China"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Japan is known as the 'Land of the Rising Sun'.",
+      "topic": "International affairs",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I920",
+      "questionText": "Which country is known as the 'Land of the Midnight Sun'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Sweden"
+        },
+        {
+          "letter": "B",
+          "text": "Norway"
+        },
+        {
+          "letter": "C",
+          "text": "Iceland"
+        },
+        {
+          "letter": "D",
+          "text": "Finland"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Norway is known as the 'Land of the Midnight Sun'.",
+      "topic": "International affairs",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I921",
+      "questionText": "What is the capital of Australia?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Perth"
+        },
+        {
+          "letter": "B",
+          "text": "Melbourne"
+        },
+        {
+          "letter": "C",
+          "text": "Canberra"
+        },
+        {
+          "letter": "D",
+          "text": "Sydney"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Canberra is the capital of Australia.",
+      "topic": "International affairs",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I922",
+      "questionText": "What is the capital of Canada?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Toronto"
+        },
+        {
+          "letter": "B",
+          "text": "Ottawa"
+        },
+        {
+          "letter": "C",
+          "text": "Vancouver"
+        },
+        {
+          "letter": "D",
+          "text": "Montreal"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Ottawa is the capital of Canada.",
+      "topic": "International affairs",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I923",
+      "questionText": "What is the capital of Japan?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Nagoya"
+        },
+        {
+          "letter": "B",
+          "text": "Osaka"
+        },
+        {
+          "letter": "C",
+          "text": "Tokyo"
+        },
+        {
+          "letter": "D",
+          "text": "Kyoto"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Tokyo is the capital of Japan.",
+      "topic": "International affairs",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I924",
+      "questionText": "What is the capital of France?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Nice"
+        },
+        {
+          "letter": "B",
+          "text": "Lyon"
+        },
+        {
+          "letter": "C",
+          "text": "Marseille"
+        },
+        {
+          "letter": "D",
+          "text": "Paris"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Paris is the capital of France.",
+      "topic": "International affairs",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I925",
+      "questionText": "What is the currency of Japan?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Won"
+        },
+        {
+          "letter": "B",
+          "text": "Ringgit"
+        },
+        {
+          "letter": "C",
+          "text": "Yuan"
+        },
+        {
+          "letter": "D",
+          "text": "Yen"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "The currency of Japan is the Yen.",
+      "topic": "International affairs",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I926",
+      "questionText": "What is the currency of the United Kingdom?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Euro"
+        },
+        {
+          "letter": "B",
+          "text": "Pound Sterling"
+        },
+        {
+          "letter": "C",
+          "text": "Dollar"
+        },
+        {
+          "letter": "D",
+          "text": "Franc"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The currency of the United Kingdom is the Pound Sterling.",
+      "topic": "International affairs",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I927",
+      "questionText": "Which planet is known as the Red Planet?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Saturn"
+        },
+        {
+          "letter": "B",
+          "text": "Jupiter"
+        },
+        {
+          "letter": "C",
+          "text": "Venus"
+        },
+        {
+          "letter": "D",
+          "text": "Mars"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Mars is known as the Red Planet.",
+      "topic": "International affairs",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I928",
+      "questionText": "Which planet is the largest in the solar system?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Jupiter"
+        },
+        {
+          "letter": "B",
+          "text": "Earth"
+        },
+        {
+          "letter": "C",
+          "text": "Saturn"
+        },
+        {
+          "letter": "D",
+          "text": "Neptune"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Jupiter is the largest planet in the solar system.",
+      "topic": "International affairs",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I929",
+      "questionText": "How many continents are there in the world?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "5"
+        },
+        {
+          "letter": "B",
+          "text": "7"
+        },
+        {
+          "letter": "C",
+          "text": "6"
+        },
+        {
+          "letter": "D",
+          "text": "8"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "There are 7 continents in the world.",
+      "topic": "International affairs",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I930",
+      "questionText": "Which is the largest continent in the world?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Asia"
+        },
+        {
+          "letter": "B",
+          "text": "Africa"
+        },
+        {
+          "letter": "C",
+          "text": "Europe"
+        },
+        {
+          "letter": "D",
+          "text": "North America"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Asia is the largest continent in the world.",
+      "topic": "International affairs",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I931",
+      "questionText": "Which is the smallest continent in the world?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Australia"
+        },
+        {
+          "letter": "B",
+          "text": "Europe"
+        },
+        {
+          "letter": "C",
+          "text": "South America"
+        },
+        {
+          "letter": "D",
+          "text": "Antarctica"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Australia is the smallest continent in the world.",
+      "topic": "International affairs",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I932",
+      "questionText": "When did Bangladesh become a member of the United Nations?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1975"
+        },
+        {
+          "letter": "B",
+          "text": "1972"
+        },
+        {
+          "letter": "C",
+          "text": "1973"
+        },
+        {
+          "letter": "D",
+          "text": "1974"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Bangladesh became a UN member on 17 September 1974.",
+      "topic": "International affairs",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I933",
+      "questionText": "Where is the headquarters of the Commonwealth?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "New York"
+        },
+        {
+          "letter": "B",
+          "text": "Ottawa"
+        },
+        {
+          "letter": "C",
+          "text": "London"
+        },
+        {
+          "letter": "D",
+          "text": "Geneva"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "The Commonwealth headquarters is in London.",
+      "topic": "International affairs",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I934",
+      "questionText": "What is the full form of UNO?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Universal Nations Organization"
+        },
+        {
+          "letter": "B",
+          "text": "United Nations Organization"
+        },
+        {
+          "letter": "C",
+          "text": "United National Organization"
+        },
+        {
+          "letter": "D",
+          "text": "Union of Nations Organization"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "UNO stands for United Nations Organization.",
+      "topic": "International affairs",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I935",
+      "questionText": "What is the full form of UNICEF?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "United International Children's Emergency Fund"
+        },
+        {
+          "letter": "B",
+          "text": "United Nations International Children's Emergency Fund"
+        },
+        {
+          "letter": "C",
+          "text": "United Nations Industrial Child Education Fund"
+        },
+        {
+          "letter": "D",
+          "text": "United Nations International Child Education Fund"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "UNICEF stands for United Nations International Children's Emergency Fund.",
+      "topic": "International affairs",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I936",
+      "questionText": "Which gas do plants absorb from the air for photosynthesis?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Oxygen"
+        },
+        {
+          "letter": "B",
+          "text": "Nitrogen"
+        },
+        {
+          "letter": "C",
+          "text": "Carbon dioxide"
+        },
+        {
+          "letter": "D",
+          "text": "Hydrogen"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Plants absorb carbon dioxide for photosynthesis and release oxygen.",
+      "topic": "Daily science",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I937",
+      "questionText": "Which gas do humans need to breathe to live?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Nitrogen"
+        },
+        {
+          "letter": "B",
+          "text": "Oxygen"
+        },
+        {
+          "letter": "C",
+          "text": "Helium"
+        },
+        {
+          "letter": "D",
+          "text": "Carbon dioxide"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Humans need oxygen to breathe.",
+      "topic": "Daily science",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I938",
+      "questionText": "What is the chemical formula of water?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "O2"
+        },
+        {
+          "letter": "B",
+          "text": "H2O"
+        },
+        {
+          "letter": "C",
+          "text": "CO2"
+        },
+        {
+          "letter": "D",
+          "text": "NaCl"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The chemical formula of water is H2O.",
+      "topic": "Daily science",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I939",
+      "questionText": "What is the boiling point of pure water at sea level?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "90°C"
+        },
+        {
+          "letter": "B",
+          "text": "120°C"
+        },
+        {
+          "letter": "C",
+          "text": "100°C"
+        },
+        {
+          "letter": "D",
+          "text": "80°C"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Pure water boils at 100°C at sea level.",
+      "topic": "Daily science",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I940",
+      "questionText": "What is the freezing point of water?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "10°C"
+        },
+        {
+          "letter": "B",
+          "text": "0°C"
+        },
+        {
+          "letter": "C",
+          "text": "5°C"
+        },
+        {
+          "letter": "D",
+          "text": "-10°C"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Water freezes at 0°C.",
+      "topic": "Daily science",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I941",
+      "questionText": "Which vitamin is produced in the skin by sunlight?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Vitamin D"
+        },
+        {
+          "letter": "B",
+          "text": "Vitamin A"
+        },
+        {
+          "letter": "C",
+          "text": "Vitamin C"
+        },
+        {
+          "letter": "D",
+          "text": "Vitamin B"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Sunlight helps the skin produce Vitamin D.",
+      "topic": "Daily science",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I942",
+      "questionText": "Which vitamin is found in citrus fruits and prevents scurvy?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Vitamin D"
+        },
+        {
+          "letter": "B",
+          "text": "Vitamin B12"
+        },
+        {
+          "letter": "C",
+          "text": "Vitamin A"
+        },
+        {
+          "letter": "D",
+          "text": "Vitamin C"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Vitamin C is found in citrus fruits and prevents scurvy.",
+      "topic": "Daily science",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I943",
+      "questionText": "Which vitamin is important for good eyesight?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Vitamin C"
+        },
+        {
+          "letter": "B",
+          "text": "Vitamin D"
+        },
+        {
+          "letter": "C",
+          "text": "Vitamin A"
+        },
+        {
+          "letter": "D",
+          "text": "Vitamin E"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Vitamin A is important for good eyesight.",
+      "topic": "Daily science",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I944",
+      "questionText": "Which organ pumps blood through the human body?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Kidney"
+        },
+        {
+          "letter": "B",
+          "text": "Heart"
+        },
+        {
+          "letter": "C",
+          "text": "Liver"
+        },
+        {
+          "letter": "D",
+          "text": "Lung"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The heart pumps blood through the body.",
+      "topic": "Daily science",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I945",
+      "questionText": "How many bones are there in the adult human body?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "196"
+        },
+        {
+          "letter": "B",
+          "text": "206"
+        },
+        {
+          "letter": "C",
+          "text": "226"
+        },
+        {
+          "letter": "D",
+          "text": "216"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "An adult human has 206 bones.",
+      "topic": "Daily science",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I946",
+      "questionText": "What is the normal body temperature of a healthy human?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "40°C"
+        },
+        {
+          "letter": "B",
+          "text": "39°C"
+        },
+        {
+          "letter": "C",
+          "text": "37°C (98.6°F)"
+        },
+        {
+          "letter": "D",
+          "text": "35°C"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Normal body temperature is about 37°C (98.6°F).",
+      "topic": "Daily science",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I947",
+      "questionText": "Which part of the plant makes food by photosynthesis?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Root"
+        },
+        {
+          "letter": "B",
+          "text": "Stem"
+        },
+        {
+          "letter": "C",
+          "text": "Flower"
+        },
+        {
+          "letter": "D",
+          "text": "Leaf"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Leaves make food by photosynthesis.",
+      "topic": "Daily science",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I948",
+      "questionText": "What force pulls objects towards the Earth?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Inertia"
+        },
+        {
+          "letter": "B",
+          "text": "Friction"
+        },
+        {
+          "letter": "C",
+          "text": "Magnetism"
+        },
+        {
+          "letter": "D",
+          "text": "Gravity"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Gravity pulls objects towards the Earth.",
+      "topic": "Daily science",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I949",
+      "questionText": "Which instrument is used to measure temperature?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ammeter"
+        },
+        {
+          "letter": "B",
+          "text": "Barometer"
+        },
+        {
+          "letter": "C",
+          "text": "Thermometer"
+        },
+        {
+          "letter": "D",
+          "text": "Voltmeter"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "A thermometer measures temperature.",
+      "topic": "Daily science",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I950",
+      "questionText": "Which instrument is used to measure atmospheric pressure?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Altimeter"
+        },
+        {
+          "letter": "B",
+          "text": "Barometer"
+        },
+        {
+          "letter": "C",
+          "text": "Thermometer"
+        },
+        {
+          "letter": "D",
+          "text": "Speedometer"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "A barometer measures atmospheric pressure.",
+      "topic": "Daily science",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I951",
+      "questionText": "What is the unit of electric current?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ampere"
+        },
+        {
+          "letter": "B",
+          "text": "Watt"
+        },
+        {
+          "letter": "C",
+          "text": "Ohm"
+        },
+        {
+          "letter": "D",
+          "text": "Volt"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The unit of electric current is the ampere.",
+      "topic": "Daily science",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I952",
+      "questionText": "What is the unit of power?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Volt"
+        },
+        {
+          "letter": "B",
+          "text": "Joule"
+        },
+        {
+          "letter": "C",
+          "text": "Ampere"
+        },
+        {
+          "letter": "D",
+          "text": "Watt"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "The unit of power is the watt.",
+      "topic": "Daily science",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I953",
+      "questionText": "Which planet is closest to the Sun?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Mercury"
+        },
+        {
+          "letter": "B",
+          "text": "Venus"
+        },
+        {
+          "letter": "C",
+          "text": "Earth"
+        },
+        {
+          "letter": "D",
+          "text": "Mars"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Mercury is the closest planet to the Sun.",
+      "topic": "Daily science",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I954",
+      "questionText": "How many days are there in a leap year?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "365"
+        },
+        {
+          "letter": "B",
+          "text": "366"
+        },
+        {
+          "letter": "C",
+          "text": "364"
+        },
+        {
+          "letter": "D",
+          "text": "360"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "A leap year has 366 days.",
+      "topic": "Daily science",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I955",
+      "questionText": "What is the main source of energy for the Earth?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The Sun"
+        },
+        {
+          "letter": "B",
+          "text": "The Moon"
+        },
+        {
+          "letter": "C",
+          "text": "Coal"
+        },
+        {
+          "letter": "D",
+          "text": "Wind"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The Sun is the main source of energy for the Earth.",
+      "topic": "Daily science",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I956",
+      "questionText": "What is the national fruit of Bangladesh?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Litchi"
+        },
+        {
+          "letter": "B",
+          "text": "Jackfruit"
+        },
+        {
+          "letter": "C",
+          "text": "Banana"
+        },
+        {
+          "letter": "D",
+          "text": "Mango"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Jackfruit is the national fruit of Bangladesh.",
+      "topic": "Bangladesh affairs",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I957",
+      "questionText": "What is the national game of Bangladesh?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Cricket"
+        },
+        {
+          "letter": "B",
+          "text": "Hockey"
+        },
+        {
+          "letter": "C",
+          "text": "Football"
+        },
+        {
+          "letter": "D",
+          "text": "Kabaddi (Ha-du-du)"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Kabaddi (Ha-du-du) is the national game of Bangladesh.",
+      "topic": "Bangladesh affairs",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I958",
+      "questionText": "Who designed the national flag of Bangladesh?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Kamrul Hasan"
+        },
+        {
+          "letter": "B",
+          "text": "Zainul Abedin"
+        },
+        {
+          "letter": "C",
+          "text": "Hamidur Rahman"
+        },
+        {
+          "letter": "D",
+          "text": "Syed Mainul Hossain"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The national flag of Bangladesh was designed by Kamrul Hasan.",
+      "topic": "Bangladesh affairs",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I959",
+      "questionText": "In which year was the national flag of Bangladesh adopted?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1973"
+        },
+        {
+          "letter": "B",
+          "text": "1971"
+        },
+        {
+          "letter": "C",
+          "text": "1972"
+        },
+        {
+          "letter": "D",
+          "text": "1975"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "The national flag was adopted on 17 January 1972.",
+      "topic": "Bangladesh affairs",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I960",
+      "questionText": "How many Bir Sreshtho gallantry awards were given for the Liberation War?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "7"
+        },
+        {
+          "letter": "B",
+          "text": "175"
+        },
+        {
+          "letter": "C",
+          "text": "69"
+        },
+        {
+          "letter": "D",
+          "text": "11"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Seven Bir Sreshtho awards were given for the Liberation War.",
+      "topic": "Liberation War",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I961",
+      "questionText": "In which year did Dhaka first become a capital city?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1610"
+        },
+        {
+          "letter": "B",
+          "text": "1757"
+        },
+        {
+          "letter": "C",
+          "text": "1608"
+        },
+        {
+          "letter": "D",
+          "text": "1700"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Dhaka first became a capital in 1610 under the Mughals (as Jahangirnagar).",
+      "topic": "Bangladesh affairs",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I962",
+      "questionText": "In which year was Dhaka University founded?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1921"
+        },
+        {
+          "letter": "B",
+          "text": "1925"
+        },
+        {
+          "letter": "C",
+          "text": "1911"
+        },
+        {
+          "letter": "D",
+          "text": "1947"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Dhaka University was founded in 1921.",
+      "topic": "Bangladesh affairs",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I963",
+      "questionText": "Which building is the National Parliament House of Bangladesh?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Curzon Hall"
+        },
+        {
+          "letter": "B",
+          "text": "Jatiya Sangsad Bhaban"
+        },
+        {
+          "letter": "C",
+          "text": "Bangabhaban"
+        },
+        {
+          "letter": "D",
+          "text": "Ahsan Manzil"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The Jatiya Sangsad Bhaban in Dhaka is the National Parliament House.",
+      "topic": "Bangladesh affairs",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I964",
+      "questionText": "Who designed the Jatiya Sangsad Bhaban?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Muzharul Islam"
+        },
+        {
+          "letter": "B",
+          "text": "Louis I. Kahn"
+        },
+        {
+          "letter": "C",
+          "text": "Syed Mainul Hossain"
+        },
+        {
+          "letter": "D",
+          "text": "Hamidur Rahman"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The Jatiya Sangsad Bhaban was designed by Louis I. Kahn.",
+      "topic": "Bangladesh affairs",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I965",
+      "questionText": "Which is the largest island of Bangladesh?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Saint Martin's"
+        },
+        {
+          "letter": "B",
+          "text": "Bhola"
+        },
+        {
+          "letter": "C",
+          "text": "Hatiya"
+        },
+        {
+          "letter": "D",
+          "text": "Sandwip"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Bhola is the largest island of Bangladesh.",
+      "topic": "Geography",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I966",
+      "questionText": "Which place is the southernmost point of Bangladesh?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Tetulia"
+        },
+        {
+          "letter": "B",
+          "text": "Teknaf"
+        },
+        {
+          "letter": "C",
+          "text": "Kuakata"
+        },
+        {
+          "letter": "D",
+          "text": "Cox's Bazar"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Teknaf is the southernmost point of Bangladesh.",
+      "topic": "Geography",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I967",
+      "questionText": "Which place is the northernmost point of Bangladesh?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Panchagarh town"
+        },
+        {
+          "letter": "B",
+          "text": "Dinajpur"
+        },
+        {
+          "letter": "C",
+          "text": "Tetulia"
+        },
+        {
+          "letter": "D",
+          "text": "Teknaf"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Tetulia is the northernmost point of Bangladesh.",
+      "topic": "Geography",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I968",
+      "questionText": "Which beach is known as the 'Daughter of the Sea' (Sagarkanya)?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Saint Martin's"
+        },
+        {
+          "letter": "B",
+          "text": "Cox's Bazar"
+        },
+        {
+          "letter": "C",
+          "text": "Kuakata"
+        },
+        {
+          "letter": "D",
+          "text": "Patenga"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Kuakata is known as Sagarkanya, the Daughter of the Sea.",
+      "topic": "Geography",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I969",
+      "questionText": "Which is the largest man-made lake of Bangladesh?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Dhanmondi Lake"
+        },
+        {
+          "letter": "B",
+          "text": "Foy's Lake"
+        },
+        {
+          "letter": "C",
+          "text": "Kaptai Lake"
+        },
+        {
+          "letter": "D",
+          "text": "Boga Lake"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Kaptai Lake in Rangamati is the largest man-made lake of Bangladesh.",
+      "topic": "Geography",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I970",
+      "questionText": "When was the Padma Bridge opened to traffic?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "26 March 2022"
+        },
+        {
+          "letter": "B",
+          "text": "25 June 2021"
+        },
+        {
+          "letter": "C",
+          "text": "16 December 2022"
+        },
+        {
+          "letter": "D",
+          "text": "25 June 2022"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "The Padma Bridge was opened on 25 June 2022.",
+      "topic": "Bangladesh affairs",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I971",
+      "questionText": "When was the first metro rail line of Bangladesh opened?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "28 December 2021"
+        },
+        {
+          "letter": "B",
+          "text": "1 January 2023"
+        },
+        {
+          "letter": "C",
+          "text": "16 December 2022"
+        },
+        {
+          "letter": "D",
+          "text": "28 December 2022"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "The first metro rail (MRT-6) was opened on 28 December 2022.",
+      "topic": "Bangladesh affairs",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I972",
+      "questionText": "Where is the Rooppur Nuclear Power Plant located?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Pabna"
+        },
+        {
+          "letter": "B",
+          "text": "Khulna"
+        },
+        {
+          "letter": "C",
+          "text": "Rajshahi"
+        },
+        {
+          "letter": "D",
+          "text": "Chattogram"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The Rooppur Nuclear Power Plant is in Pabna.",
+      "topic": "Bangladesh affairs",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I973",
+      "questionText": "In which year did Bangladesh get Test cricket status?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2001"
+        },
+        {
+          "letter": "B",
+          "text": "1997"
+        },
+        {
+          "letter": "C",
+          "text": "2000"
+        },
+        {
+          "letter": "D",
+          "text": "1999"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Bangladesh got Test status in 2000.",
+      "topic": "Bangladesh affairs",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I974",
+      "questionText": "When is Pahela Boishakh, the Bangla New Year, celebrated?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "21 February"
+        },
+        {
+          "letter": "B",
+          "text": "1 January"
+        },
+        {
+          "letter": "C",
+          "text": "15 August"
+        },
+        {
+          "letter": "D",
+          "text": "14 April"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Pahela Boishakh is celebrated on 14 April.",
+      "topic": "Bangladesh affairs",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I975",
+      "questionText": "Which organization organizes the Ekushey Book Fair in February?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Bangla Academy"
+        },
+        {
+          "letter": "B",
+          "text": "Asiatic Society"
+        },
+        {
+          "letter": "C",
+          "text": "Shilpakala Academy"
+        },
+        {
+          "letter": "D",
+          "text": "National Museum"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The Ekushey Book Fair is organized by Bangla Academy.",
+      "topic": "Bangladesh affairs",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I976",
+      "questionText": "In which year was Bangla Academy established?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1952"
+        },
+        {
+          "letter": "B",
+          "text": "1960"
+        },
+        {
+          "letter": "C",
+          "text": "1955"
+        },
+        {
+          "letter": "D",
+          "text": "1947"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Bangla Academy was established in 1955.",
+      "topic": "Bangladesh affairs",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I977",
+      "questionText": "Which river flows through Dhaka city as its main river?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Padma"
+        },
+        {
+          "letter": "B",
+          "text": "Jamuna"
+        },
+        {
+          "letter": "C",
+          "text": "Buriganga"
+        },
+        {
+          "letter": "D",
+          "text": "Meghna"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "The Buriganga is the main river flowing by Dhaka city.",
+      "topic": "Geography",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I978",
+      "questionText": "What is the time zone of Bangladesh?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "UTC+5"
+        },
+        {
+          "letter": "B",
+          "text": "UTC+6"
+        },
+        {
+          "letter": "C",
+          "text": "UTC+7"
+        },
+        {
+          "letter": "D",
+          "text": "UTC+5:30"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Bangladesh Standard Time is UTC+6.",
+      "topic": "Bangladesh affairs",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I979",
+      "questionText": "How many paisa make one taka?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "10"
+        },
+        {
+          "letter": "B",
+          "text": "50"
+        },
+        {
+          "letter": "C",
+          "text": "100"
+        },
+        {
+          "letter": "D",
+          "text": "1000"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "One taka equals 100 paisa.",
+      "topic": "Economy",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I980",
+      "questionText": "Which three districts make up the Chittagong Hill Tracts?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Khagrachari, Sylhet and Rangamati"
+        },
+        {
+          "letter": "B",
+          "text": "Rangamati, Cox's Bazar and Bandarban"
+        },
+        {
+          "letter": "C",
+          "text": "Rangamati, Bandarban and Khagrachari"
+        },
+        {
+          "letter": "D",
+          "text": "Bandarban, Cumilla and Rangamati"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "The Chittagong Hill Tracts comprise Rangamati, Bandarban and Khagrachari.",
+      "topic": "Geography",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I981",
+      "questionText": "Which waterfall is commonly cited as the highest in Bangladesh?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Shuvolong"
+        },
+        {
+          "letter": "B",
+          "text": "Jadipai"
+        },
+        {
+          "letter": "C",
+          "text": "Nafa-khum"
+        },
+        {
+          "letter": "D",
+          "text": "Madhabkunda"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Madhabkunda waterfall in Moulvibazar is commonly cited as the highest in Bangladesh.",
+      "topic": "Geography",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I982",
+      "questionText": "In which year was the Sundarbans declared a UNESCO World Heritage Site?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2000"
+        },
+        {
+          "letter": "B",
+          "text": "1997"
+        },
+        {
+          "letter": "C",
+          "text": "1985"
+        },
+        {
+          "letter": "D",
+          "text": "1990"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The Sundarbans was declared a UNESCO World Heritage Site in 1997.",
+      "topic": "Bangladesh affairs",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I983",
+      "questionText": "Which historic mosque city in Bagerhat was declared a UNESCO World Heritage Site in 1985?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Sixty Dome Mosque only"
+        },
+        {
+          "letter": "B",
+          "text": "Paharpur Vihara"
+        },
+        {
+          "letter": "C",
+          "text": "Kantajew Temple"
+        },
+        {
+          "letter": "D",
+          "text": "Historic Mosque City of Bagerhat"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "The Historic Mosque City of Bagerhat was listed by UNESCO in 1985.",
+      "topic": "Bangladesh affairs",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I984",
+      "questionText": "Where is the Sixty Dome Mosque located?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Bagerhat"
+        },
+        {
+          "letter": "B",
+          "text": "Rajshahi"
+        },
+        {
+          "letter": "C",
+          "text": "Dinajpur"
+        },
+        {
+          "letter": "D",
+          "text": "Khulna city"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The Sixty Dome Mosque is in Bagerhat.",
+      "topic": "Bangladesh affairs",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I985",
+      "questionText": "Where is the Somapura Mahavihara (Paharpur) located?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Dinajpur"
+        },
+        {
+          "letter": "B",
+          "text": "Bogra"
+        },
+        {
+          "letter": "C",
+          "text": "Naogaon"
+        },
+        {
+          "letter": "D",
+          "text": "Rajshahi"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Somapura Mahavihara at Paharpur is in Naogaon district.",
+      "topic": "Bangladesh affairs",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I986",
+      "questionText": "What is the capital of Nepal?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Kathmandu"
+        },
+        {
+          "letter": "B",
+          "text": "Bhaktapur"
+        },
+        {
+          "letter": "C",
+          "text": "Lalitpur"
+        },
+        {
+          "letter": "D",
+          "text": "Pokhara"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Kathmandu is the capital of Nepal.",
+      "topic": "International affairs",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I987",
+      "questionText": "What is the currency of India?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Rupiah"
+        },
+        {
+          "letter": "B",
+          "text": "Ringgit"
+        },
+        {
+          "letter": "C",
+          "text": "Taka"
+        },
+        {
+          "letter": "D",
+          "text": "Rupee"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "The currency of India is the Rupee.",
+      "topic": "International affairs",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I988",
+      "questionText": "Which is the largest country in the world by area?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "China"
+        },
+        {
+          "letter": "B",
+          "text": "Canada"
+        },
+        {
+          "letter": "C",
+          "text": "Russia"
+        },
+        {
+          "letter": "D",
+          "text": "United States"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Russia is the largest country in the world by area.",
+      "topic": "International affairs",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I989",
+      "questionText": "Which is the smallest country in the world by area?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Maldives"
+        },
+        {
+          "letter": "B",
+          "text": "San Marino"
+        },
+        {
+          "letter": "C",
+          "text": "Monaco"
+        },
+        {
+          "letter": "D",
+          "text": "Vatican City"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Vatican City is the smallest country in the world by area.",
+      "topic": "International affairs",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I990",
+      "questionText": "The Great Wall is located in which country?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "China"
+        },
+        {
+          "letter": "B",
+          "text": "Japan"
+        },
+        {
+          "letter": "C",
+          "text": "Mongolia"
+        },
+        {
+          "letter": "D",
+          "text": "India"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The Great Wall is in China.",
+      "topic": "International affairs",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I991",
+      "questionText": "The Eiffel Tower is located in which city?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "London"
+        },
+        {
+          "letter": "B",
+          "text": "Rome"
+        },
+        {
+          "letter": "C",
+          "text": "Berlin"
+        },
+        {
+          "letter": "D",
+          "text": "Paris"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "The Eiffel Tower is in Paris, France.",
+      "topic": "International affairs",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I992",
+      "questionText": "The Statue of Liberty is located in which city?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Washington D.C."
+        },
+        {
+          "letter": "B",
+          "text": "Boston"
+        },
+        {
+          "letter": "C",
+          "text": "New York"
+        },
+        {
+          "letter": "D",
+          "text": "Los Angeles"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "The Statue of Liberty is in New York, USA.",
+      "topic": "International affairs",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I993",
+      "questionText": "The Pyramids of Giza are located in which country?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Iraq"
+        },
+        {
+          "letter": "B",
+          "text": "Turkey"
+        },
+        {
+          "letter": "C",
+          "text": "Greece"
+        },
+        {
+          "letter": "D",
+          "text": "Egypt"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "The Pyramids of Giza are in Egypt.",
+      "topic": "International affairs",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I994",
+      "questionText": "In which continent is the Amazon rainforest mainly located?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Africa"
+        },
+        {
+          "letter": "B",
+          "text": "Asia"
+        },
+        {
+          "letter": "C",
+          "text": "Australia"
+        },
+        {
+          "letter": "D",
+          "text": "South America"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "The Amazon rainforest is mainly in South America.",
+      "topic": "International affairs",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I995",
+      "questionText": "Which gas is most abundant in the Earth's atmosphere?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Nitrogen"
+        },
+        {
+          "letter": "B",
+          "text": "Carbon dioxide"
+        },
+        {
+          "letter": "C",
+          "text": "Argon"
+        },
+        {
+          "letter": "D",
+          "text": "Oxygen"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Nitrogen makes up about 78% of the Earth's atmosphere.",
+      "topic": "Daily science",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I996",
+      "questionText": "Which metal is liquid at room temperature?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Iron"
+        },
+        {
+          "letter": "B",
+          "text": "Mercury"
+        },
+        {
+          "letter": "C",
+          "text": "Aluminium"
+        },
+        {
+          "letter": "D",
+          "text": "Copper"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Mercury is a metal that is liquid at room temperature.",
+      "topic": "Daily science",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I997",
+      "questionText": "Which organ in the human body produces insulin?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Spleen"
+        },
+        {
+          "letter": "B",
+          "text": "Kidney"
+        },
+        {
+          "letter": "C",
+          "text": "Pancreas"
+        },
+        {
+          "letter": "D",
+          "text": "Liver"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "The pancreas produces insulin.",
+      "topic": "Daily science",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I998",
+      "questionText": "How many minutes are there in 3 hours?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "180"
+        },
+        {
+          "letter": "B",
+          "text": "150"
+        },
+        {
+          "letter": "C",
+          "text": "240"
+        },
+        {
+          "letter": "D",
+          "text": "120"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "3 hours = 3 × 60 = 180 minutes.",
+      "topic": "Daily science",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I999",
+      "questionText": "What is the largest organ of the human body?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Liver"
+        },
+        {
+          "letter": "B",
+          "text": "Skin"
+        },
+        {
+          "letter": "C",
+          "text": "Heart"
+        },
+        {
+          "letter": "D",
+          "text": "Lung"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The skin is the largest organ of the human body.",
+      "topic": "Daily science",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I1000",
+      "questionText": "What is the main export product of Bangladesh?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Jute"
+        },
+        {
+          "letter": "B",
+          "text": "Leather"
+        },
+        {
+          "letter": "C",
+          "text": "Tea"
+        },
+        {
+          "letter": "D",
+          "text": "Readymade garments"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Readymade garments are the main export product of Bangladesh.",
+      "topic": "Economy",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-0438",
+      "questionText": "বাংলাদেশের রাজধানী কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ঢাকা"
+        },
+        {
+          "letter": "B",
+          "text": "চট্টগ্রাম"
+        },
+        {
+          "letter": "C",
+          "text": "খুলনা"
+        },
+        {
+          "letter": "D",
+          "text": "রাজশাহী"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ঢাকা বাংলাদেশের রাজধানী।",
+      "topic": "বাংলাদেশ — সাধারণ",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-0439",
+      "questionText": "জাতীয় সংগীত 'আমার সোনার বাংলা'-র কথা ও সুর কার রচনা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রবীন্দ্রনাথ ঠাকুর"
+        },
+        {
+          "letter": "B",
+          "text": "কাজী নজরুল ইসলাম"
+        },
+        {
+          "letter": "C",
+          "text": "জসীমউদ্দীন"
+        },
+        {
+          "letter": "D",
+          "text": "দ্বিজেন্দ্রলাল রায়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'আমার সোনার বাংলা'-র কথা ও সুর রবীন্দ্রনাথ ঠাকুরের রচনা।",
+      "topic": "জাতীয় প্রতীক",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-0440",
+      "questionText": "বাংলাদেশের জাতীয় প্রতীকে কয়টি তারা আছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২টি"
+        },
+        {
+          "letter": "B",
+          "text": "৩টি"
+        },
+        {
+          "letter": "C",
+          "text": "৪টি"
+        },
+        {
+          "letter": "D",
+          "text": "৫টি"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "বাংলাদেশের জাতীয় প্রতীকে চারটি তারা আছে, যা চার মূলনীতি নির্দেশ করে।",
+      "topic": "জাতীয় প্রতীক",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-0441",
+      "questionText": "জাতীয় স্মৃতিসৌধ কত সালে উদ্বোধন করা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯৭২ সালে"
+        },
+        {
+          "letter": "B",
+          "text": "১৯৭৮ সালে"
+        },
+        {
+          "letter": "C",
+          "text": "১৯৮২ সালে"
+        },
+        {
+          "letter": "D",
+          "text": "১৯৯০ সালে"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "জাতীয় স্মৃতিসৌধ ১৯৮২ সালের ১৬ ডিসেম্বর উদ্বোধন করা হয়।",
+      "topic": "জাতীয় স্থাপনা",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-0442",
+      "questionText": "মুক্তিযুদ্ধের সময় মুজিবনগর সরকারের প্রধানমন্ত্রী কে ছিলেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তাজউদ্দীন আহমদ"
+        },
+        {
+          "letter": "B",
+          "text": "সৈয়দ নজরুল ইসলাম"
+        },
+        {
+          "letter": "C",
+          "text": "এম এ জি ওসমানী"
+        },
+        {
+          "letter": "D",
+          "text": "ক্যাপ্টেন মনসুর আলী"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "মুজিবনগর সরকারের প্রধানমন্ত্রী ছিলেন তাজউদ্দীন আহমদ।",
+      "topic": "মুক্তিযুদ্ধ",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-0443",
+      "questionText": "বাংলাদেশের প্রথম প্রধান সেনাপতি কে ছিলেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "এম এ জি ওসমানী"
+        },
+        {
+          "letter": "B",
+          "text": "জিয়াউর রহমান"
+        },
+        {
+          "letter": "C",
+          "text": "কে এম শফিউল্লাহ"
+        },
+        {
+          "letter": "D",
+          "text": "আবদুর রব"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বাংলাদেশের প্রথম প্রধান সেনাপতি ছিলেন এম এ জি ওসমানী।",
+      "topic": "বাংলাদেশের ইতিহাস",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-0444",
+      "questionText": "পদ্মা সেতু দিয়ে কোন ধরনের যান চলাচল করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শুধু সড়ক"
+        },
+        {
+          "letter": "B",
+          "text": "সড়ক ও রেল"
+        },
+        {
+          "letter": "C",
+          "text": "শুধু রেল"
+        },
+        {
+          "letter": "D",
+          "text": "শুধু পায়ে হাঁটা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "পদ্মা সেতু দিয়ে সড়ক ও রেল — উভয় ধরনের যান চলাচল করে।",
+      "topic": "অবকাঠামো",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-0445",
+      "questionText": "বাংলাদেশের জাতীয় মন্দির কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ঢাকেশ্বরী মন্দির"
+        },
+        {
+          "letter": "B",
+          "text": "কান্তজিউ মন্দির"
+        },
+        {
+          "letter": "C",
+          "text": "পুণ্ড্রবর্ধন"
+        },
+        {
+          "letter": "D",
+          "text": "সোমপুর বিহার"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বাংলাদেশের জাতীয় মন্দির ঢাকেশ্বরী মন্দির।",
+      "topic": "ধর্ম",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-0446",
+      "questionText": "বাংলাদেশের বৃহত্তম সমুদ্রবন্দর কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চট্টগ্রাম"
+        },
+        {
+          "letter": "B",
+          "text": "মোংলা"
+        },
+        {
+          "letter": "C",
+          "text": "পায়রা"
+        },
+        {
+          "letter": "D",
+          "text": "কক্সবাজার"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "চট্টগ্রাম বন্দর বাংলাদেশের বৃহত্তম সমুদ্রবন্দর।",
+      "topic": "বন্দর",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-0447",
+      "questionText": "বাংলাদেশ কত সালে জাতিসংঘের সদস্য হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯৭২"
+        },
+        {
+          "letter": "B",
+          "text": "১৯৭৪"
+        },
+        {
+          "letter": "C",
+          "text": "১৯৭৬"
+        },
+        {
+          "letter": "D",
+          "text": "১৯৭১"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বাংলাদেশ ১৯৭৪ সালের ১৭ সেপ্টেম্বর জাতিসংঘের সদস্যপদ লাভ করে।",
+      "topic": "জাতিসংঘ",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-0448",
+      "questionText": "সার্কের সদর দপ্তর কোন শহরে অবস্থিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ঢাকা"
+        },
+        {
+          "letter": "B",
+          "text": "কাঠমান্ডু"
+        },
+        {
+          "letter": "C",
+          "text": "দিল্লি"
+        },
+        {
+          "letter": "D",
+          "text": "কলম্বো"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সার্কের সদর দপ্তর নেপালের রাজধানী কাঠমান্ডুতে অবস্থিত।",
+      "topic": "আঞ্চলিক সংস্থা",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-0449",
+      "questionText": "বিশ্বের বৃহত্তম মালভূমি কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তিব্বত মালভূমি"
+        },
+        {
+          "letter": "B",
+          "text": "দাক্ষিণাত্য মালভূমি"
+        },
+        {
+          "letter": "C",
+          "text": "কলোরাডো মালভূমি"
+        },
+        {
+          "letter": "D",
+          "text": "আরব মালভূমি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বিশ্বের বৃহত্তম মালভূমি তিব্বত মালভূমি।",
+      "topic": "বিশ্ব ভূগোল",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-0450",
+      "questionText": "ইউনেস্কো ২১ ফেব্রুয়ারিকে আন্তর্জাতিক মাতৃভাষা দিবস হিসেবে ঘোষণা করে কত সালে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯৯৯"
+        },
+        {
+          "letter": "B",
+          "text": "১৯৫২"
+        },
+        {
+          "letter": "C",
+          "text": "১৯৭১"
+        },
+        {
+          "letter": "D",
+          "text": "২০০০"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ইউনেস্কো ১৯৯৯ সালে ২১ ফেব্রুয়ারিকে আন্তর্জাতিক মাতৃভাষা দিবস হিসেবে ঘোষণা করে।",
+      "topic": "ভাষা আন্দোলন",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-0451",
+      "questionText": "বাংলাদেশের প্রথম নারী প্রধানমন্ত্রী কে ছিলেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বেগম খালেদা জিয়া"
+        },
+        {
+          "letter": "B",
+          "text": "শেখ হাসিনা"
+        },
+        {
+          "letter": "C",
+          "text": "বেগম রওশন এরশাদ"
+        },
+        {
+          "letter": "D",
+          "text": "মতিয়া চৌধুরী"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বেগম খালেদা জিয়া ১৯৯১ সালে বাংলাদেশের প্রথম নারী প্রধানমন্ত্রী হন।",
+      "topic": "বাংলাদেশের ইতিহাস",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-0452",
+      "questionText": "বাংলাদেশের সংবিধানে মোট কয়টি অনুচ্ছেদ আছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৫৩টি"
+        },
+        {
+          "letter": "B",
+          "text": "১৫০টি"
+        },
+        {
+          "letter": "C",
+          "text": "১৪৫টি"
+        },
+        {
+          "letter": "D",
+          "text": "১৬০টি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বাংলাদেশের সংবিধানে মোট ১৫৩টি অনুচ্ছেদ আছে।",
+      "topic": "সংবিধান",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-0453",
+      "questionText": "ঢাকা কত সালে বাংলার রাজধানী হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৬১০"
+        },
+        {
+          "letter": "B",
+          "text": "১৫৭৫"
+        },
+        {
+          "letter": "C",
+          "text": "১৭৫৭"
+        },
+        {
+          "letter": "D",
+          "text": "১৯০৫"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "১৬১০ সালে সুবেদার ইসলাম খান ঢাকাকে বাংলার রাজধানী করেন।",
+      "topic": "বাংলাদেশের ইতিহাস",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-0454",
+      "questionText": "২৬ মার্চ ১৯৭১ স্বাধীনতার ঘোষণা চট্টগ্রাম বেতার থেকে পাঠ করেন কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "এম এ হান্নান"
+        },
+        {
+          "letter": "B",
+          "text": "মেজর জিয়াউর রহমান"
+        },
+        {
+          "letter": "C",
+          "text": "তাজউদ্দীন আহমদ"
+        },
+        {
+          "letter": "D",
+          "text": "এম এ জি ওসমানী"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বঙ্গবন্ধুর পক্ষে স্বাধীনতার ঘোষণা প্রথম চট্টগ্রাম বেতার থেকে পাঠ করেন এম এ হান্নান।",
+      "topic": "মুক্তিযুদ্ধ",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-0455",
+      "questionText": "বিশ্বের গভীরতম খাদ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মারিয়ানা খাদ"
+        },
+        {
+          "letter": "B",
+          "text": "জাভা খাদ"
+        },
+        {
+          "letter": "C",
+          "text": "পুয়ের্তো রিকো খাদ"
+        },
+        {
+          "letter": "D",
+          "text": "টোঙ্গা খাদ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "মারিয়ানা খাদ বিশ্বের গভীরতম খাদ।",
+      "topic": "বিশ্ব ভূগোল",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-0456",
+      "questionText": "বাংলাদেশের জাতীয় সংগীতের প্রথম লাইন কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আমার সোনার বাংলা"
+        },
+        {
+          "letter": "B",
+          "text": "জনগণমন অধিনায়ক"
+        },
+        {
+          "letter": "C",
+          "text": "চল চল চল"
+        },
+        {
+          "letter": "D",
+          "text": "ধনধান্য পুষ্প ভরা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "জাতীয় সংগীত 'আমার সোনার বাংলা' রবীন্দ্রনাথ ঠাকুরের রচনা।",
+      "topic": "বাংলাদেশ — সাধারণ",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-0457",
+      "questionText": "বাংলাদেশ ব্যাংকের প্রধান কার্যালয় কোথায় অবস্থিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ঢাকার মতিঝিলে"
+        },
+        {
+          "letter": "B",
+          "text": "চট্টগ্রামে"
+        },
+        {
+          "letter": "C",
+          "text": "খুলনায়"
+        },
+        {
+          "letter": "D",
+          "text": "রাজশাহীতে"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বাংলাদেশ ব্যাংকের প্রধান কার্যালয় ঢাকার মতিঝিলে অবস্থিত।",
+      "topic": "বাংলাদেশ — সাধারণ",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P091",
+      "questionText": "২৬ মার্চ কী দিবস হিসেবে পালিত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বিজয় দিবস"
+        },
+        {
+          "letter": "B",
+          "text": "স্বাধীনতা দিবস"
+        },
+        {
+          "letter": "C",
+          "text": "ভাষা দিবস"
+        },
+        {
+          "letter": "D",
+          "text": "শহীদ দিবস"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "২৬ মার্চ ১৯৭১ স্বাধীনতা ঘোষণা করা হয় — স্বাধীনতা দিবস ২৬ মার্চ।",
+      "topic": "মুক্তিযুদ্ধ",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P092",
+      "questionText": "১৬ ডিসেম্বর কী দিবস হিসেবে পালিত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "স্বাধীনতা দিবস"
+        },
+        {
+          "letter": "B",
+          "text": "বিজয় দিবস"
+        },
+        {
+          "letter": "C",
+          "text": "সংবিধান দিবস"
+        },
+        {
+          "letter": "D",
+          "text": "শহীদ বুদ্ধিজীবী দিবস"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "১৬ ডিসেম্বর ১৯৭১ পাকিস্তানি বাহিনী আত্মসমর্পণ করে — বিজয় দিবস ১৬ ডিসেম্বর।",
+      "topic": "মুক্তিযুদ্ধ",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P093",
+      "questionText": "৭ মার্চের ঐতিহাসিক ভাষণ দেন কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তাজউদ্দীন আহমদ"
+        },
+        {
+          "letter": "B",
+          "text": "বঙ্গবন্ধু শেখ মুজিবুর রহমান"
+        },
+        {
+          "letter": "C",
+          "text": "জিয়াউর রহমান"
+        },
+        {
+          "letter": "D",
+          "text": "সৈয়দ নজরুল ইসলাম"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "৭ মার্চ ১৯৭১ রেসকোর্স ময়দানে বঙ্গবন্ধু শেখ মুজিবুর রহমান ভাষণ দেন।",
+      "topic": "মুক্তিযুদ্ধ",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P095",
+      "questionText": "মুক্তিযুদ্ধের সময় বাংলাদেশ কয়টি সেক্টরে বিভক্ত ছিল?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৭টি"
+        },
+        {
+          "letter": "B",
+          "text": "৯টি"
+        },
+        {
+          "letter": "C",
+          "text": "১১টি"
+        },
+        {
+          "letter": "D",
+          "text": "১৩টি"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "মুক্তিযুদ্ধের সময় বাংলাদেশ ১১টি সেক্টরে বিভক্ত ছিল।",
+      "topic": "মুক্তিযুদ্ধ",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P096",
+      "questionText": "ভাষা আন্দোলনের শহিদদের স্মরণে নির্মিত প্রথম শহিদ মিনার কবে উদ্বোধন করা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৩ ফেব্রুয়ারি ১৯৫২"
+        },
+        {
+          "letter": "B",
+          "text": "২১ ফেব্রুয়ারি ১৯৫২"
+        },
+        {
+          "letter": "C",
+          "text": "২৬ ফেব্রুয়ারি ১৯৫২"
+        },
+        {
+          "letter": "D",
+          "text": "২১ ফেব্রুয়ারি ১৯৫৩"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "১৯৫২ সালের ২৩ ফেব্রুয়ারি ঢাকা মেডিকেল কলেজের ছাত্ররা প্রথম শহিদ মিনার উদ্বোধন করেন।",
+      "topic": "ভাষা আন্দোলন",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P097",
+      "questionText": "বাংলাদেশের সংবিধান গৃহীত হয় কত তারিখে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৬ মার্চ ১৯৭২"
+        },
+        {
+          "letter": "B",
+          "text": "৪ নভেম্বর ১৯৭২"
+        },
+        {
+          "letter": "C",
+          "text": "১৬ ডিসেম্বর ১৯৭২"
+        },
+        {
+          "letter": "D",
+          "text": "১০ এপ্রিল ১৯৭২"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সংবিধান গৃহীত হয় ৪ নভেম্বর ১৯৭২ ও কার্যকর হয় ১৬ ডিসেম্বর ১৯৭২।",
+      "topic": "সংবিধান",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P098",
+      "questionText": "'আমার সোনার বাংলা' গানটি কে রচনা করেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কাজী নজরুল ইসলাম"
+        },
+        {
+          "letter": "B",
+          "text": "রবীন্দ্রনাথ ঠাকুর"
+        },
+        {
+          "letter": "C",
+          "text": "জসীমউদ্দীন"
+        },
+        {
+          "letter": "D",
+          "text": "সুকান্ত ভট্টাচার্য"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'আমার সোনার বাংলা' রবীন্দ্রনাথ ঠাকুরের রচনা।",
+      "topic": "জাতীয় প্রতীক",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P099",
+      "questionText": "সুন্দরবনের বিখ্যাত প্রাণী, যা বাংলাদেশের জাতীয় পশু, সেটি কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "হাতি"
+        },
+        {
+          "letter": "B",
+          "text": "রয়েল বেঙ্গল টাইগার"
+        },
+        {
+          "letter": "C",
+          "text": "হরিণ"
+        },
+        {
+          "letter": "D",
+          "text": "সিংহ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বাংলাদেশের জাতীয় পশু রয়েল বেঙ্গল টাইগার।",
+      "topic": "জাতীয় প্রতীক",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P100",
+      "questionText": "কাঁঠাল বাংলাদেশের কী হিসেবে পরিচিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জাতীয় ফল"
+        },
+        {
+          "letter": "B",
+          "text": "জাতীয় ফুল"
+        },
+        {
+          "letter": "C",
+          "text": "জাতীয় গাছ"
+        },
+        {
+          "letter": "D",
+          "text": "জাতীয় সবজি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বাংলাদেশের জাতীয় ফল কাঁঠাল।",
+      "topic": "জাতীয় প্রতীক",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P101",
+      "questionText": "ইলিশ বাংলাদেশের কী হিসেবে পরিচিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জাতীয় মাছ"
+        },
+        {
+          "letter": "B",
+          "text": "জাতীয় পাখি"
+        },
+        {
+          "letter": "C",
+          "text": "জাতীয় ফল"
+        },
+        {
+          "letter": "D",
+          "text": "জাতীয় পশু"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বাংলাদেশের জাতীয় মাছ ইলিশ।",
+      "topic": "জাতীয় প্রতীক",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P102",
+      "questionText": "বিশ্বের দীর্ঘতম সমুদ্রসৈকত কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কক্সবাজার"
+        },
+        {
+          "letter": "B",
+          "text": "পতেঙ্গা"
+        },
+        {
+          "letter": "C",
+          "text": "কুয়াকাটা"
+        },
+        {
+          "letter": "D",
+          "text": "সেন্টমার্টিন"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "কক্সবাজার সমুদ্রসৈকত (প্রায় ১২০ কিমি) বিশ্বের দীর্ঘতম প্রাকৃতিক সমুদ্রসৈকত।",
+      "topic": "ভূগোল",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P103",
+      "questionText": "সুন্দরবন কী ধরনের বন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চিরহরিৎ বন"
+        },
+        {
+          "letter": "B",
+          "text": "পৃথিবীর বৃহত্তম ম্যানগ্রোভ বন"
+        },
+        {
+          "letter": "C",
+          "text": "পাইন বন"
+        },
+        {
+          "letter": "D",
+          "text": "পত্রঝরা বন"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সুন্দরবন পৃথিবীর বৃহত্তম ম্যানগ্রোভ বন।",
+      "topic": "ভূগোল",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P104",
+      "questionText": "পদ্মা সেতু কোন দুটি জেলা যুক্ত করেছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ঢাকা ও ফরিদপুর"
+        },
+        {
+          "letter": "B",
+          "text": "মুন্সিগঞ্জ ও শরীয়তপুর"
+        },
+        {
+          "letter": "C",
+          "text": "নারায়ণগঞ্জ ও চাঁদপুর"
+        },
+        {
+          "letter": "D",
+          "text": "মাদারীপুর ও বরিশাল"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "পদ্মা সেতু মুন্সিগঞ্জের মাওয়া ও শরীয়তপুরের জাজিরাকে যুক্ত করেছে।",
+      "topic": "অবকাঠামো",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P106",
+      "questionText": "বাংলাদেশের ক্ষুদ্রতম জেলা কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মেহেরপুর"
+        },
+        {
+          "letter": "B",
+          "text": "নারায়ণগঞ্জ"
+        },
+        {
+          "letter": "C",
+          "text": "ঝালকাঠি"
+        },
+        {
+          "letter": "D",
+          "text": "বাগেরহাট"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "আয়তনে বাংলাদেশের ক্ষুদ্রতম জেলা নারায়ণগঞ্জ।",
+      "topic": "ভূগোল",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P110",
+      "questionText": "জাতিসংঘের সনদ কত সালে স্বাক্ষরিত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯১৯ সালে"
+        },
+        {
+          "letter": "B",
+          "text": "১৯৪৫ সালে"
+        },
+        {
+          "letter": "C",
+          "text": "১৯৫০ সালে"
+        },
+        {
+          "letter": "D",
+          "text": "১৯৬০ সালে"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "জাতিসংঘের সনদ ১৯৪৫ সালের ২৬ জুন স্বাক্ষরিত হয়।",
+      "topic": "জাতিসংঘ",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P111",
+      "questionText": "জাতিসংঘের সদর দপ্তর কোন দেশে অবস্থিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "যুক্তরাজ্য"
+        },
+        {
+          "letter": "B",
+          "text": "যুক্তরাষ্ট্র"
+        },
+        {
+          "letter": "C",
+          "text": "সুইজারল্যান্ড"
+        },
+        {
+          "letter": "D",
+          "text": "ফ্রান্স"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "জাতিসংঘের সদর দপ্তর যুক্তরাষ্ট্রের নিউইয়র্কে অবস্থিত।",
+      "topic": "জাতিসংঘ",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P112",
+      "questionText": "বিশ্ব স্বাস্থ্য সংস্থার সদর দপ্তর কোন শহরে অবস্থিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নিউইয়র্ক"
+        },
+        {
+          "letter": "B",
+          "text": "জেনেভা"
+        },
+        {
+          "letter": "C",
+          "text": "প্যারিস"
+        },
+        {
+          "letter": "D",
+          "text": "রোম"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "WHO-এর সদর দপ্তর সুইজারল্যান্ডের জেনেভায়।",
+      "topic": "আন্তর্জাতিক সংস্থা",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P117",
+      "questionText": "বিশ্বব্যাংকের প্রধান কার্যালয় কোন শহরে অবস্থিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নিউইয়র্ক"
+        },
+        {
+          "letter": "B",
+          "text": "জেনেভা"
+        },
+        {
+          "letter": "C",
+          "text": "ওয়াশিংটন ডিসি"
+        },
+        {
+          "letter": "D",
+          "text": "লন্ডন"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "বিশ্বব্যাংকের সদর দপ্তর যুক্তরাষ্ট্রের ওয়াশিংটন ডিসিতে।",
+      "topic": "আন্তর্জাতিক সংস্থা",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P118",
+      "questionText": "জাতীয় স্মৃতিসৌধটি ঢাকার কোন এলাকায় অবস্থিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ঢাকা শহর"
+        },
+        {
+          "letter": "B",
+          "text": "সাভার"
+        },
+        {
+          "letter": "C",
+          "text": "চট্টগ্রাম"
+        },
+        {
+          "letter": "D",
+          "text": "খুলনা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "জাতীয় স্মৃতিসৌধ ঢাকার সাভারে অবস্থিত।",
+      "topic": "জাতীয় স্থাপনা",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P119",
+      "questionText": "বাংলাদেশে বর্তমানে মোট কয়টি জেলা রয়েছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৬২"
+        },
+        {
+          "letter": "B",
+          "text": "৬৪"
+        },
+        {
+          "letter": "C",
+          "text": "৬৬"
+        },
+        {
+          "letter": "D",
+          "text": "৬৮"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বাংলাদেশে মোট ৬৪টি জেলা আছে।",
+      "topic": "ভূগোল",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P120",
+      "questionText": "বাংলাদেশের প্রথম স্যাটেলাইটের নাম কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বঙ্গবন্ধু-১"
+        },
+        {
+          "letter": "B",
+          "text": "বাংলাদেশ-১"
+        },
+        {
+          "letter": "C",
+          "text": "পদ্মা-১"
+        },
+        {
+          "letter": "D",
+          "text": "স্বাধীনতা-১"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বঙ্গবন্ধু-১ (২০১৮ সালে উৎক্ষেপিত) বাংলাদেশের প্রথম স্যাটেলাইট।",
+      "topic": "মহাকাশ",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P542",
+      "questionText": "'চল চল চল' গানটি বাংলাদেশের কী হিসেবে পরিচিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জাতীয় সংগীত"
+        },
+        {
+          "letter": "B",
+          "text": "রণসংগীত"
+        },
+        {
+          "letter": "C",
+          "text": "জাতীয় গান"
+        },
+        {
+          "letter": "D",
+          "text": "দেশাত্মবোধক গান"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'চল চল চল' কাজী নজরুল ইসলামের রচনা — বাংলাদেশের রণসংগীত।",
+      "topic": "জাতীয় সংগীত",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P544",
+      "questionText": "বাংলাদেশের জাতীয় প্রতীকের নকশা করেন কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কামরুল হাসান"
+        },
+        {
+          "letter": "B",
+          "text": "জয়নুল আবেদিন"
+        },
+        {
+          "letter": "C",
+          "text": "শিব নারায়ণ দাস"
+        },
+        {
+          "letter": "D",
+          "text": "হাশেম খান"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বাংলাদেশের জাতীয় প্রতীকের নকশা করেন শিল্পী কামরুল হাসান।",
+      "topic": "জাতীয় প্রতীক",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P545",
+      "questionText": "বাংলাদেশের সংবিধানের জনক হিসেবে কে পরিচিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ড. কামাল হোসেন"
+        },
+        {
+          "letter": "B",
+          "text": "তাজউদ্দীন আহমদ"
+        },
+        {
+          "letter": "C",
+          "text": "সৈয়দ নজরুল ইসলাম"
+        },
+        {
+          "letter": "D",
+          "text": "এ. এস. এম. সায়েম"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সংবিধান প্রণয়ন কমিটির প্রধান ড. কামাল হোসেন সংবিধানের জনক হিসেবে পরিচিত।",
+      "topic": "সংবিধান",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P546",
+      "questionText": "সর্বকনিষ্ঠ বীরশ্রেষ্ঠ কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মতিউর রহমান"
+        },
+        {
+          "letter": "B",
+          "text": "হামিদুর রহমান"
+        },
+        {
+          "letter": "C",
+          "text": "মোস্তফা কামাল"
+        },
+        {
+          "letter": "D",
+          "text": "নূর মোহাম্মদ শেখ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সিপাহী হামিদুর রহমান সর্বকনিষ্ঠ বীরশ্রেষ্ঠ।",
+      "topic": "মুক্তিযুদ্ধ",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P547",
+      "questionText": "মুক্তিযুদ্ধে প্রথম শহীদ বীরশ্রেষ্ঠ কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মোস্তফা কামাল"
+        },
+        {
+          "letter": "B",
+          "text": "হামিদুর রহমান"
+        },
+        {
+          "letter": "C",
+          "text": "মতিউর রহমান"
+        },
+        {
+          "letter": "D",
+          "text": "রুহুল আমিন"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সিপাহী মোস্তফা কামাল মুক্তিযুদ্ধে প্রথম শহীদ বীরশ্রেষ্ঠ।",
+      "topic": "মুক্তিযুদ্ধ",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P548",
+      "questionText": "বাংলাদেশের প্রথম নারী পাইলট কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কানিজ ফাতেমা রোকসানা"
+        },
+        {
+          "letter": "B",
+          "text": "সৈয়দা তাহেরা"
+        },
+        {
+          "letter": "C",
+          "text": "নাজমা খাতুন"
+        },
+        {
+          "letter": "D",
+          "text": "ফাহমিদা হক"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "কানিজ ফাতেমা রোকসানা বাংলাদেশের প্রথম নারী পাইলট।",
+      "topic": "বাংলাদেশের ইতিহাস",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P549",
+      "questionText": "আয়তনের দিক থেকে বাংলাদেশের সবচেয়ে বড় বিভাগ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ঢাকা"
+        },
+        {
+          "letter": "B",
+          "text": "চট্টগ্রাম"
+        },
+        {
+          "letter": "C",
+          "text": "খুলনা"
+        },
+        {
+          "letter": "D",
+          "text": "রাজশাহী"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "আয়তনে বাংলাদেশের বৃহত্তম বিভাগ চট্টগ্রাম।",
+      "topic": "ভূগোল",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P550",
+      "questionText": "পৃথিবীর বৃহত্তম উপগ্রহ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "টাইটান"
+        },
+        {
+          "letter": "B",
+          "text": "গ্যানিমিড"
+        },
+        {
+          "letter": "C",
+          "text": "চাঁদ"
+        },
+        {
+          "letter": "D",
+          "text": "ইউরোপা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বৃহস্পতির উপগ্রহ গ্যানিমিড সৌরজগতের বৃহত্তম উপগ্রহ।",
+      "topic": "ভূগোল",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P551",
+      "questionText": "বাংলাদেশের সবচেয়ে দীর্ঘ নদী কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পদ্মা"
+        },
+        {
+          "letter": "B",
+          "text": "মেঘনা"
+        },
+        {
+          "letter": "C",
+          "text": "যমুনা"
+        },
+        {
+          "letter": "D",
+          "text": "কর্ণফুলী"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বাংলাদেশের দীর্ঘতম নদী মেঘনা।",
+      "topic": "ভূগোল",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P552",
+      "questionText": "পৃথিবীর বৃহত্তম মরুভূমি কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গোবি মরুভূমি"
+        },
+        {
+          "letter": "B",
+          "text": "সাহারা মরুভূমি"
+        },
+        {
+          "letter": "C",
+          "text": "থর মরুভূমি"
+        },
+        {
+          "letter": "D",
+          "text": "কালাহারি মরুভূমি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সাহারা পৃথিবীর বৃহত্তম মরুভূমি।",
+      "topic": "ভূগোল",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P553",
+      "questionText": "সেন্টমার্টিন দ্বীপ বাংলাদেশের কী হিসেবে পরিচিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "একমাত্র প্রবাল দ্বীপ"
+        },
+        {
+          "letter": "B",
+          "text": "বৃহত্তম দ্বীপ"
+        },
+        {
+          "letter": "C",
+          "text": "একমাত্র পাহাড়ি দ্বীপ"
+        },
+        {
+          "letter": "D",
+          "text": "বৃহত্তম বিল"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সেন্টমার্টিন বাংলাদেশের একমাত্র প্রবাল দ্বীপ।",
+      "topic": "ভূগোল",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P554",
+      "questionText": "চাঁদ পৃথিবীর চারদিকে ঘুরতে কত দিন সময় নেয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রায় ২৭ দিন"
+        },
+        {
+          "letter": "B",
+          "text": "প্রায় ৩০ দিন"
+        },
+        {
+          "letter": "C",
+          "text": "প্রায় ৩৬৫ দিন"
+        },
+        {
+          "letter": "D",
+          "text": "২৪ ঘণ্টা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "চাঁদ পৃথিবীর চারদিকে একবার ঘুরতে প্রায় ২৭ দিন সময় নেয়।",
+      "topic": "ভূগোল",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P555",
+      "questionText": "বিশ্বের উষ্ণতম মহাদেশ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "এশিয়া"
+        },
+        {
+          "letter": "B",
+          "text": "অস্ট্রেলিয়া"
+        },
+        {
+          "letter": "C",
+          "text": "আফ্রিকা"
+        },
+        {
+          "letter": "D",
+          "text": "ইউরোপ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "আফ্রিকা বিশ্বের উষ্ণতম মহাদেশ।",
+      "topic": "ভূগোল",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P556",
+      "questionText": "কাপ্তাই হ্রদ বাংলাদেশের কী হিসেবে পরিচিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বৃহত্তম প্রাকৃতিক হ্রদ"
+        },
+        {
+          "letter": "B",
+          "text": "বৃহত্তম কৃত্রিম হ্রদ"
+        },
+        {
+          "letter": "C",
+          "text": "গভীরতম হ্রদ"
+        },
+        {
+          "letter": "D",
+          "text": "ক্ষুদ্রতম হ্রদ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "কাপ্তাই হ্রদ বাংলাদেশের বৃহত্তম কৃত্রিম হ্রদ।",
+      "topic": "ভূগোল",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P557",
+      "questionText": "সুন্দরবনের প্রধান বৃক্ষ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গরান"
+        },
+        {
+          "letter": "B",
+          "text": "গেওয়া"
+        },
+        {
+          "letter": "C",
+          "text": "সুন্দরী"
+        },
+        {
+          "letter": "D",
+          "text": "কেওড়া"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সুন্দরবনের প্রধান বৃক্ষ সুন্দরী।",
+      "topic": "ভূগোল",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P558",
+      "questionText": "চট্টগ্রামের পর বাংলাদেশের দ্বিতীয় বৃহত্তম সমুদ্রবন্দর কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মংলা"
+        },
+        {
+          "letter": "B",
+          "text": "পায়রা"
+        },
+        {
+          "letter": "C",
+          "text": "কক্সবাজার"
+        },
+        {
+          "letter": "D",
+          "text": "টেকনাফ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বাংলাদেশের দ্বিতীয় বৃহত্তম সমুদ্রবন্দর মংলা।",
+      "topic": "বন্দর",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P559",
+      "questionText": "বাংলাদেশের প্রথম স্থলবন্দর কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বেনাপোল"
+        },
+        {
+          "letter": "B",
+          "text": "হিলি"
+        },
+        {
+          "letter": "C",
+          "text": "বাংলাবান্ধা"
+        },
+        {
+          "letter": "D",
+          "text": "আখাউড়া"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বেনাপোল বাংলাদেশের প্রথম স্থলবন্দর।",
+      "topic": "বন্দর",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P560",
+      "questionText": "ঢাকা বেতার কেন্দ্র প্রতিষ্ঠিত হয় কত সালে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯৩৯"
+        },
+        {
+          "letter": "B",
+          "text": "১৯৪৭"
+        },
+        {
+          "letter": "C",
+          "text": "১৯৫২"
+        },
+        {
+          "letter": "D",
+          "text": "১৯৬৪"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ঢাকা বেতার কেন্দ্র প্রতিষ্ঠিত হয় ১৯৩৯ সালে।",
+      "topic": "গণমাধ্যম",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P561",
+      "questionText": "বাংলাদেশের প্রথম ইংরেজি দৈনিক সংবাদপত্র কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The Daily Star"
+        },
+        {
+          "letter": "B",
+          "text": "The Bangladesh Observer"
+        },
+        {
+          "letter": "C",
+          "text": "The Financial Express"
+        },
+        {
+          "letter": "D",
+          "text": "New Age"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The Bangladesh Observer বাংলাদেশের প্রথম ইংরেজি দৈনিক।",
+      "topic": "গণমাধ্যম",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P562",
+      "questionText": "বর্তমানে বিশ্বের বৃহত্তম জনসংখ্যার দেশ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চীন"
+        },
+        {
+          "letter": "B",
+          "text": "ভারত"
+        },
+        {
+          "letter": "C",
+          "text": "যুক্তরাষ্ট্র"
+        },
+        {
+          "letter": "D",
+          "text": "ইন্দোনেশিয়া"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "২০২৩ সাল থেকে ভারত বিশ্বের বৃহত্তম জনসংখ্যার দেশ।",
+      "topic": "বিশ্ব ভূগোল",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P563",
+      "questionText": "জনসংখ্যায় বিশ্বের দ্বিতীয় বৃহত্তম মুসলিম দেশ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বাংলাদেশ"
+        },
+        {
+          "letter": "B",
+          "text": "পাকিস্তান"
+        },
+        {
+          "letter": "C",
+          "text": "ভারত"
+        },
+        {
+          "letter": "D",
+          "text": "তুরস্ক"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "জনসংখ্যায় বিশ্বের দ্বিতীয় বৃহত্তম মুসলিম দেশ পাকিস্তান।",
+      "topic": "বিশ্ব ভূগোল",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P564",
+      "questionText": "বাংলাদেশের জাতীয় পতাকার লাল বৃত্ত কী নির্দেশ করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সবুজ প্রকৃতি"
+        },
+        {
+          "letter": "B",
+          "text": "নদীমাতৃক দেশ"
+        },
+        {
+          "letter": "C",
+          "text": "সোনালি ফসল"
+        },
+        {
+          "letter": "D",
+          "text": "উদীয়মান সূর্য ও শহিদের রক্ত"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "পতাকার লাল বৃত্ত উদীয়মান সূর্য ও স্বাধীনতার জন্য ঝরানো রক্তের প্রতীক।",
+      "topic": "বিশ্ব ভূগোল",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P565",
+      "questionText": "পৃথিবীর একমাত্র উপগ্রহের নাম কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চাঁদ"
+        },
+        {
+          "letter": "B",
+          "text": "মঙ্গল"
+        },
+        {
+          "letter": "C",
+          "text": "শুক্র"
+        },
+        {
+          "letter": "D",
+          "text": "বুধ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "চাঁদ পৃথিবীর একমাত্র প্রাকৃতিক উপগ্রহ।",
+      "topic": "মহাকাশ",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P566",
+      "questionText": "চাঁদ থেকে পৃথিবীর দূরত্ব প্রায় কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১,৫০,০০০ কিমি"
+        },
+        {
+          "letter": "B",
+          "text": "৩,৮৪,৪০০ কিমি"
+        },
+        {
+          "letter": "C",
+          "text": "৫,০০,০০০ কিমি"
+        },
+        {
+          "letter": "D",
+          "text": "২,০০,০০০ কিমি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "চাঁদ থেকে পৃথিবীর গড় দূরত্ব প্রায় ৩,৮৪,৪০০ কিমি।",
+      "topic": "মহাকাশ",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P567",
+      "questionText": "বঙ্গবন্ধু স্যাটেলাইট-১ উৎক্ষেপণ করা হয় কত তারিখে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১২ মে ২০১৮"
+        },
+        {
+          "letter": "B",
+          "text": "২৫ জুন ২০২২"
+        },
+        {
+          "letter": "C",
+          "text": "২৬ মার্চ ২০১৮"
+        },
+        {
+          "letter": "D",
+          "text": "১৬ ডিসেম্বর ২০১৮"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বঙ্গবন্ধু স্যাটেলাইট-১ উৎক্ষেপণ করা হয় ১২ মে ২০১৮।",
+      "topic": "মহাকাশ",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P568",
+      "questionText": "বাংলাদেশের প্রথম পারমাণবিক বিদ্যুৎকেন্দ্র কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রূপপুর"
+        },
+        {
+          "letter": "B",
+          "text": "মাতারবাড়ী"
+        },
+        {
+          "letter": "C",
+          "text": "পায়রা"
+        },
+        {
+          "letter": "D",
+          "text": "রামপাল"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "রূপপুর বাংলাদেশের প্রথম পারমাণবিক বিদ্যুৎকেন্দ্র।",
+      "topic": "অবকাঠামো",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P569",
+      "questionText": "ঢাকায় প্রথম মেট্রোরেল চালু হয় কত তারিখে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৮ ডিসেম্বর ২০২২"
+        },
+        {
+          "letter": "B",
+          "text": "২৫ জুন ২০২২"
+        },
+        {
+          "letter": "C",
+          "text": "১ জানুয়ারি ২০২৩"
+        },
+        {
+          "letter": "D",
+          "text": "২৬ মার্চ ২০২২"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ঢাকা মেট্রোরেল (এমআরটি-৬) চালু হয় ২৮ ডিসেম্বর ২০২২।",
+      "topic": "অবকাঠামো",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P570",
+      "questionText": "বাংলাদেশের ৫ টাকার নোটে কিসের ছবি থাকে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জাতীয় স্মৃতিসৌধ"
+        },
+        {
+          "letter": "B",
+          "text": "কুসুম্বা মসজিদ"
+        },
+        {
+          "letter": "C",
+          "text": "আহসান মঞ্জিল"
+        },
+        {
+          "letter": "D",
+          "text": "ষাট গম্বুজ মসজিদ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বাংলাদেশের ৫ টাকার নোটে কুসুম্বা মসজিদের ছবি থাকে।",
+      "topic": "মুদ্রা",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P571",
+      "questionText": "বাংলাদেশের জাতীয় পতাকার নকশা করেন কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জয়নুল আবেদিন"
+        },
+        {
+          "letter": "B",
+          "text": "কামরুল হাসান"
+        },
+        {
+          "letter": "C",
+          "text": "এস এম সুলতান"
+        },
+        {
+          "letter": "D",
+          "text": "কাইয়ুম চৌধুরী"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বাংলাদেশের জাতীয় পতাকার নকশা করেন শিল্পী কামরুল হাসান।",
+      "topic": "জাতীয় পতাকা",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    }
+  ]
+}

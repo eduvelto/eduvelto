@@ -1,0 +1,282 @@
+{
+  "slug": "admission-engineering-english",
+  "bank": "admission",
+  "kind": "practice",
+  "exam": "Engineering",
+  "examBn": "প্রকৌশল ভর্তি",
+  "subject": "English",
+  "subjectBn": "ইংরেজি",
+  "count": 10,
+  "questions": [
+    {
+      "id": "ADMQ-ENG116",
+      "questionText": "Choose the correct passive form: 'He does the work.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The work is done by him."
+        },
+        {
+          "letter": "B",
+          "text": "The work has been done by him."
+        },
+        {
+          "letter": "C",
+          "text": "The work is being done by him."
+        },
+        {
+          "letter": "D",
+          "text": "The work was done by him."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Present indefinite → am/is/are + past participle.",
+      "topic": "Voice",
+      "difficulty": "easy",
+      "source": "BUET pre-admission (buet.ac.bd): 100 MCQ, Math 34, Physics 33, Chemistry 33, -0.25 per wrong answer; CKRUET MCQ: Math/Physics/Chemistry + English"
+    },
+    {
+      "id": "ADMQ-ENG117",
+      "questionText": "Fill in the blank: 'He is capable ___ doing it.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "for"
+        },
+        {
+          "letter": "B",
+          "text": "in"
+        },
+        {
+          "letter": "C",
+          "text": "at"
+        },
+        {
+          "letter": "D",
+          "text": "of"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'Capable of' is the correct collocation.",
+      "topic": "Preposition",
+      "difficulty": "easy",
+      "source": "BUET pre-admission (buet.ac.bd): 100 MCQ, Math 34, Physics 33, Chemistry 33, -0.25 per wrong answer; CKRUET MCQ: Math/Physics/Chemistry + English"
+    },
+    {
+      "id": "ADMQ-ENG118",
+      "questionText": "Choose the synonym of 'Glad'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Tired"
+        },
+        {
+          "letter": "B",
+          "text": "Sad"
+        },
+        {
+          "letter": "C",
+          "text": "Angry"
+        },
+        {
+          "letter": "D",
+          "text": "Happy"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'Glad' means happy, so its synonym is 'Happy'.",
+      "topic": "Synonym",
+      "difficulty": "easy",
+      "source": "BUET pre-admission (buet.ac.bd): 100 MCQ, Math 34, Physics 33, Chemistry 33, -0.25 per wrong answer; CKRUET MCQ: Math/Physics/Chemistry + English"
+    },
+    {
+      "id": "ADMQ-ENG119",
+      "questionText": "The opposite of 'timid' is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Nervous"
+        },
+        {
+          "letter": "B",
+          "text": "Brave"
+        },
+        {
+          "letter": "C",
+          "text": "Fearful"
+        },
+        {
+          "letter": "D",
+          "text": "Shy"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Timid' means shy and fearful; its opposite is 'brave'.",
+      "topic": "Antonym",
+      "difficulty": "easy",
+      "source": "BUET pre-admission (buet.ac.bd): 100 MCQ, Math 34, Physics 33, Chemistry 33, -0.25 per wrong answer; CKRUET MCQ: Math/Physics/Chemistry + English"
+    },
+    {
+      "id": "ADMQ-ENG120",
+      "questionText": "Choose the correct spelling of the word 'questionnaire'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Questionnaire"
+        },
+        {
+          "letter": "B",
+          "text": "Questionaire"
+        },
+        {
+          "letter": "C",
+          "text": "Questionnair"
+        },
+        {
+          "letter": "D",
+          "text": "Quesionnaire"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The correct spelling is 'questionnaire' — double 'n' and 'aire' at the end.",
+      "topic": "Spelling",
+      "difficulty": "easy",
+      "source": "BUET pre-admission (buet.ac.bd): 100 MCQ, Math 34, Physics 33, Chemistry 33, -0.25 per wrong answer; CKRUET MCQ: Math/Physics/Chemistry + English"
+    },
+    {
+      "id": "ADMQ-ENG121",
+      "questionText": "Fill in the blank: 'It ___ raining since morning.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "had been"
+        },
+        {
+          "letter": "B",
+          "text": "is"
+        },
+        {
+          "letter": "C",
+          "text": "has been"
+        },
+        {
+          "letter": "D",
+          "text": "was"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'Since morning' with duration → present perfect continuous.",
+      "topic": "Right form of verb",
+      "difficulty": "medium",
+      "source": "BUET pre-admission (buet.ac.bd): 100 MCQ, Math 34, Physics 33, Chemistry 33, -0.25 per wrong answer; CKRUET MCQ: Math/Physics/Chemistry + English"
+    },
+    {
+      "id": "ADMQ-ENG122",
+      "questionText": "Fill in the blank: 'If he had studied, he ___ passed.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "will"
+        },
+        {
+          "letter": "B",
+          "text": "would have"
+        },
+        {
+          "letter": "C",
+          "text": "would"
+        },
+        {
+          "letter": "D",
+          "text": "can"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Third conditional: would have + past participle.",
+      "topic": "Conditional",
+      "difficulty": "medium",
+      "source": "BUET pre-admission (buet.ac.bd): 100 MCQ, Math 34, Physics 33, Chemistry 33, -0.25 per wrong answer; CKRUET MCQ: Math/Physics/Chemistry + English"
+    },
+    {
+      "id": "ADMQ-ENG123",
+      "questionText": "What does 'to cry over spilt milk' mean?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "To regret something that cannot be changed"
+        },
+        {
+          "letter": "B",
+          "text": "To waste food"
+        },
+        {
+          "letter": "C",
+          "text": "To cry loudly"
+        },
+        {
+          "letter": "D",
+          "text": "To spill milk on the floor"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'To cry over spilt milk' means to regret something that cannot be changed.",
+      "topic": "Idiom",
+      "difficulty": "medium",
+      "source": "BUET pre-admission (buet.ac.bd): 100 MCQ, Math 34, Physics 33, Chemistry 33, -0.25 per wrong answer; CKRUET MCQ: Math/Physics/Chemistry + English"
+    },
+    {
+      "id": "ADMQ-ENG124",
+      "questionText": "Choose the correct indirect speech: He said, 'The earth is round.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "He said that the earth had been round."
+        },
+        {
+          "letter": "B",
+          "text": "He said that the earth is round."
+        },
+        {
+          "letter": "C",
+          "text": "He said that the earth is rounded."
+        },
+        {
+          "letter": "D",
+          "text": "He said that the earth was round."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Universal truth does not change tense in indirect speech.",
+      "topic": "Narration",
+      "difficulty": "medium",
+      "source": "BUET pre-admission (buet.ac.bd): 100 MCQ, Math 34, Physics 33, Chemistry 33, -0.25 per wrong answer; CKRUET MCQ: Math/Physics/Chemistry + English"
+    },
+    {
+      "id": "ADMQ-ENG125",
+      "questionText": "Fill in the blank: 'He is ___ M.A. in English.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "the"
+        },
+        {
+          "letter": "B",
+          "text": "no article"
+        },
+        {
+          "letter": "C",
+          "text": "an"
+        },
+        {
+          "letter": "D",
+          "text": "a"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'M.A.' begins with a vowel sound (em), so 'an' is used.",
+      "topic": "Article",
+      "difficulty": "easy",
+      "source": "BUET pre-admission (buet.ac.bd): 100 MCQ, Math 34, Physics 33, Chemistry 33, -0.25 per wrong answer; CKRUET MCQ: Math/Physics/Chemistry + English"
+    }
+  ]
+}

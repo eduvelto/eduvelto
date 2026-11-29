@@ -1,0 +1,606 @@
+{
+  "slug": "admission-cu-bangla",
+  "bank": "admission",
+  "kind": "practice",
+  "exam": "CU",
+  "examBn": "চট্টগ্রাম বিশ্ববিদ্যালয়",
+  "subject": "Bangla",
+  "subjectBn": "বাংলা",
+  "count": 22,
+  "questions": [
+    {
+      "id": "ADMQ-CU002",
+      "questionText": "'ত্রিলোচন' শব্দের ব্যাসবাক্য কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তিনটি লোচন"
+        },
+        {
+          "letter": "B",
+          "text": "তিন লোচন যার"
+        },
+        {
+          "letter": "C",
+          "text": "লোচন তিনটির সমাহার"
+        },
+        {
+          "letter": "D",
+          "text": "তিন লোচনের সমাহার"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'ত্রিলোচন'-এর ব্যাসবাক্য 'তিন লোচন যার' — এটি বহুব্রীহি সমাস।",
+      "topic": "সমাস",
+      "difficulty": "easy",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; B unit: Bangla 30, English 30, General Knowledge 40"
+    },
+    {
+      "id": "ADMQ-CU003",
+      "questionText": "'শিক্ষক ছাত্রকে পড়ান' — 'ছাত্রকে' কোন কারক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কর্তৃকারক"
+        },
+        {
+          "letter": "B",
+          "text": "কর্মকারক"
+        },
+        {
+          "letter": "C",
+          "text": "অধিকরণ কারক"
+        },
+        {
+          "letter": "D",
+          "text": "অপাদান কারক"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'ছাত্রকে' কর্ম বোঝায় বলে এটি কর্মকারক।",
+      "topic": "কারক",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; B unit: Bangla 30, English 30, General Knowledge 40"
+    },
+    {
+      "id": "ADMQ-CU004",
+      "questionText": "'পৃথিবী' শব্দের শুদ্ধ বানান কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পৃথিবী"
+        },
+        {
+          "letter": "B",
+          "text": "প্রিথিবী"
+        },
+        {
+          "letter": "C",
+          "text": "পৃথীবি"
+        },
+        {
+          "letter": "D",
+          "text": "পৃথিবি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "শুদ্ধ বানান 'পৃথিবী'।",
+      "topic": "বানান",
+      "difficulty": "easy",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; B unit: Bangla 30, English 30, General Knowledge 40"
+    },
+    {
+      "id": "ADMQ-CU005",
+      "questionText": "‘অগ্নি’ শব্দের সমার্থক কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অনল"
+        },
+        {
+          "letter": "B",
+          "text": "মারুত"
+        },
+        {
+          "letter": "C",
+          "text": "অচল"
+        },
+        {
+          "letter": "D",
+          "text": "সলিল"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "অনল = আগুন। সলিল = জল, মারুত = বাতাস।",
+      "topic": "সমার্থক শব্দ",
+      "difficulty": "easy",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; B unit: Bangla 30, English 30, General Knowledge 40"
+    },
+    {
+      "id": "ADMQ-CU006",
+      "questionText": "‘অনুরাগ’ শব্দের বিপরীতার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বিরাগ"
+        },
+        {
+          "letter": "B",
+          "text": "প্রীতি"
+        },
+        {
+          "letter": "C",
+          "text": "আসক্তি"
+        },
+        {
+          "letter": "D",
+          "text": "স্নেহ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "অনুরাগের বিপরীত বিরাগ।",
+      "topic": "বিপরীতার্থক শব্দ",
+      "difficulty": "easy",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; B unit: Bangla 30, English 30, General Knowledge 40"
+    },
+    {
+      "id": "ADMQ-CU008",
+      "questionText": "‘যা বলা হয়নি’ — এক কথায় কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অনুচ্চারিত"
+        },
+        {
+          "letter": "B",
+          "text": "অকথ্য"
+        },
+        {
+          "letter": "C",
+          "text": "অনুক্ত"
+        },
+        {
+          "letter": "D",
+          "text": "অব্যক্ত"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "যা বলা হয়নি = অনুক্ত।",
+      "topic": "এক কথায় প্রকাশ",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; B unit: Bangla 30, English 30, General Knowledge 40"
+    },
+    {
+      "id": "ADMQ-CU009",
+      "questionText": "'অপ' উপসর্গযুক্ত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অনুবাদ"
+        },
+        {
+          "letter": "B",
+          "text": "অপমান"
+        },
+        {
+          "letter": "C",
+          "text": "প্রভাব"
+        },
+        {
+          "letter": "D",
+          "text": "প্রতিদান"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'অপমান' শব্দে 'অপ' উপসর্গ যুক্ত হয়েছে।",
+      "topic": "উপসর্গ",
+      "difficulty": "easy",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; B unit: Bangla 30, English 30, General Knowledge 40"
+    },
+    {
+      "id": "ADMQ-CU010",
+      "questionText": "‘দৈনিক’ শব্দে কোন প্রত্যয় যুক্ত হয়েছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ইক"
+        },
+        {
+          "letter": "B",
+          "text": "অক"
+        },
+        {
+          "letter": "C",
+          "text": "ইক প্রত্যয় (দিন + ইক)"
+        },
+        {
+          "letter": "D",
+          "text": "ঈক"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "দিন + ইক = দৈনিক (ইক প্রত্যয়, আদিস্বর বৃদ্ধি পেয়ে ‘দৈ’ হয়েছে)।",
+      "topic": "প্রত্যয়",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; B unit: Bangla 30, English 30, General Knowledge 40"
+    },
+    {
+      "id": "ADMQ-CU011",
+      "questionText": "'চিত্রা' কাব্যগ্রন্থের রচয়িতা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কাজী নজরুল ইসলাম"
+        },
+        {
+          "letter": "B",
+          "text": "জসীমউদ্দীন"
+        },
+        {
+          "letter": "C",
+          "text": "মাইকেল মধুসূদন দত্ত"
+        },
+        {
+          "letter": "D",
+          "text": "রবীন্দ্রনাথ ঠাকুর"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'চিত্রা' কাব্যগ্রন্থের রচয়িতা রবীন্দ্রনাথ ঠাকুর।",
+      "topic": "সাহিত্য: রবীন্দ্রনাথ",
+      "difficulty": "easy",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; B unit: Bangla 30, English 30, General Knowledge 40"
+    },
+    {
+      "id": "ADMQ-CU012",
+      "questionText": "'ধূমকেতু' পত্রিকার সম্পাদক কে ছিলেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কাজী নজরুল ইসলাম"
+        },
+        {
+          "letter": "B",
+          "text": "সুকান্ত ভট্টাচার্য"
+        },
+        {
+          "letter": "C",
+          "text": "রবীন্দ্রনাথ ঠাকুর"
+        },
+        {
+          "letter": "D",
+          "text": "জসীমউদ্দীন"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'ধূমকেতু' পত্রিকার সম্পাদক ছিলেন কাজী নজরুল ইসলাম।",
+      "topic": "সাহিত্য: নজরুল",
+      "difficulty": "easy",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; B unit: Bangla 30, English 30, General Knowledge 40"
+    },
+    {
+      "id": "ADMQ-CU013",
+      "questionText": "‘পথের দাবী’ উপন্যাসের রচয়িতা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মানিক বন্দ্যোপাধ্যায়"
+        },
+        {
+          "letter": "B",
+          "text": "বঙ্কিমচন্দ্র চট্টোপাধ্যায়"
+        },
+        {
+          "letter": "C",
+          "text": "শরৎচন্দ্র চট্টোপাধ্যায়"
+        },
+        {
+          "letter": "D",
+          "text": "তারাশঙ্কর বন্দ্যোপাধ্যায়"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘পথের দাবী’ (১৯২৬) শরৎচন্দ্র চট্টোপাধ্যায়ের উপন্যাস।",
+      "topic": "সাহিত্য: শরৎচন্দ্র",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; B unit: Bangla 30, English 30, General Knowledge 40"
+    },
+    {
+      "id": "ADMQ-CU014",
+      "questionText": "‘বনলতা সেন’ কবিতাটি কোন কাব্যগ্রন্থের অন্তর্গত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মহাপৃথিবী"
+        },
+        {
+          "letter": "B",
+          "text": "ধূসর পাণ্ডুলিপি"
+        },
+        {
+          "letter": "C",
+          "text": "ঝরা পালক"
+        },
+        {
+          "letter": "D",
+          "text": "বনলতা সেন"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘বনলতা সেন’ (১৯৪২) জীবনানন্দ দাশের কাব্যগ্রন্থ; কবিতাটিও একই নামে আছে।",
+      "topic": "সাহিত্য: জীবনানন্দ",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; B unit: Bangla 30, English 30, General Knowledge 40"
+    },
+    {
+      "id": "ADMQ-CU015",
+      "questionText": "‘বিড়াল’ প্রবন্ধের রচয়িতা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ঈশ্বরচন্দ্র বিদ্যাসাগর"
+        },
+        {
+          "letter": "B",
+          "text": "প্রমথ চৌধুরী"
+        },
+        {
+          "letter": "C",
+          "text": "রবীন্দ্রনাথ ঠাকুর"
+        },
+        {
+          "letter": "D",
+          "text": "বঙ্কিমচন্দ্র চট্টোপাধ্যায়"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘বিড়াল’ বঙ্কিমচন্দ্র চট্টোপাধ্যায়ের ব্যঙ্গাত্মক প্রবন্ধ।",
+      "topic": "HSC বাংলা ১ম: গদ্য",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; B unit: Bangla 30, English 30, General Knowledge 40"
+    },
+    {
+      "id": "ADMQ-CU016",
+      "questionText": "‘অপরিচিতা’ গল্পের নায়কের নাম কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শেখর"
+        },
+        {
+          "letter": "B",
+          "text": "নিখিলেশ"
+        },
+        {
+          "letter": "C",
+          "text": "অনুপম"
+        },
+        {
+          "letter": "D",
+          "text": "মধুসূদন"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘অপরিচিতা’ গল্পের নায়ক অনুপম; নায়িকা কল্যাণী।",
+      "topic": "HSC বাংলা ১ম: গদ্য",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; B unit: Bangla 30, English 30, General Knowledge 40"
+    },
+    {
+      "id": "ADMQ-CU017",
+      "questionText": "‘ঐকতান’ কবিতার কবি কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কাজী নজরুল ইসলাম"
+        },
+        {
+          "letter": "B",
+          "text": "রবীন্দ্রনাথ ঠাকুর"
+        },
+        {
+          "letter": "C",
+          "text": "সুকান্ত ভট্টাচার্য"
+        },
+        {
+          "letter": "D",
+          "text": "জসীমউদ্দীন"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘ঐকতান’ রবীন্দ্রনাথ ঠাকুরের ‘জন্মদিনে’ কাব্যগ্রন্থের কবিতা।",
+      "topic": "HSC বাংলা ১ম: কবিতা",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; B unit: Bangla 30, English 30, General Knowledge 40"
+    },
+    {
+      "id": "ADMQ-CU018",
+      "questionText": "'আসাদের শার্ট' কবিতার কবি কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আল মাহমুদ"
+        },
+        {
+          "letter": "B",
+          "text": "শামসুর রাহমান"
+        },
+        {
+          "letter": "C",
+          "text": "নির্মলেন্দু গুণ"
+        },
+        {
+          "letter": "D",
+          "text": "সৈয়দ শামসুল হক"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'আসাদের শার্ট' কবিতার কবি শামসুর রাহমান।",
+      "topic": "HSC বাংলা ১ম: কবিতা",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; B unit: Bangla 30, English 30, General Knowledge 40"
+    },
+    {
+      "id": "ADMQ-CU020",
+      "questionText": "‘বায়ান্নর দিনগুলো’ গ্রন্থের রচয়িতা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বঙ্গবন্ধু শেখ মুজিবুর রহমান"
+        },
+        {
+          "letter": "B",
+          "text": "মাওলানা ভাসানী"
+        },
+        {
+          "letter": "C",
+          "text": "এ কে ফজলুল হক"
+        },
+        {
+          "letter": "D",
+          "text": "তাজউদ্দীন আহমদ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘বায়ান্নর দিনগুলো’ বঙ্গবন্ধু শেখ মুজিবুর রহমানের আত্মজীবনীমূলক গ্রন্থ।",
+      "topic": "HSC বাংলা ১ম: গদ্য",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; B unit: Bangla 30, English 30, General Knowledge 40"
+    },
+    {
+      "id": "ADMQ-CU021",
+      "questionText": "‘ষ’ এর ব্যবহার সংক্রান্ত নিয়মকে কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ণত্ব বিধান"
+        },
+        {
+          "letter": "B",
+          "text": "সমাস"
+        },
+        {
+          "letter": "C",
+          "text": "সন্ধি"
+        },
+        {
+          "letter": "D",
+          "text": "ষত্ব বিধান"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘ষ’ ব্যবহারের নিয়ম ষত্ব বিধান; ‘ণ’ ব্যবহারের নিয়ম ণত্ব বিধান।",
+      "topic": "ণত্ব-ষত্ব বিধান",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; B unit: Bangla 30, English 30, General Knowledge 40"
+    },
+    {
+      "id": "ADMQ-CU022",
+      "questionText": "‘সুন্দর’ শব্দটি কোন পদ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ক্রিয়া"
+        },
+        {
+          "letter": "B",
+          "text": "বিশেষ্য"
+        },
+        {
+          "letter": "C",
+          "text": "বিশেষণ"
+        },
+        {
+          "letter": "D",
+          "text": "সর্বনাম"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘সুন্দর’ গুণবাচক বিশেষণ; এর বিশেষ্য ‘সৌন্দর্য’।",
+      "topic": "পদ প্রকরণ",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; B unit: Bangla 30, English 30, General Knowledge 40"
+    },
+    {
+      "id": "ADMQ-CU023",
+      "questionText": "‘ছাড়পত্র’ কাব্যগ্রন্থের কবি কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বুদ্ধদেব বসু"
+        },
+        {
+          "letter": "B",
+          "text": "সুকান্ত ভট্টাচার্য"
+        },
+        {
+          "letter": "C",
+          "text": "জীবনানন্দ দাশ"
+        },
+        {
+          "letter": "D",
+          "text": "জসীমউদ্দীন"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘ছাড়পত্র’ (১৯৪৮) সুকান্ত ভট্টাচার্যের কাব্যগ্রন্থ।",
+      "topic": "সাহিত্য: সুকান্ত",
+      "difficulty": "easy",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; B unit: Bangla 30, English 30, General Knowledge 40"
+    },
+    {
+      "id": "ADMQ-CU024",
+      "questionText": "‘রেইনকোট’ গল্পের রচয়িতা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আখতারুজ্জামান ইলিয়াস"
+        },
+        {
+          "letter": "B",
+          "text": "সৈয়দ ওয়ালীউল্লাহ"
+        },
+        {
+          "letter": "C",
+          "text": "শওকত ওসমান"
+        },
+        {
+          "letter": "D",
+          "text": "হুমায়ূন আহমেদ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘রেইনকোট’ আখতারুজ্জামান ইলিয়াসের গল্প; নায়ক নুরুল হুদা।",
+      "topic": "HSC বাংলা ১ম: গদ্য",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; B unit: Bangla 30, English 30, General Knowledge 40"
+    },
+    {
+      "id": "ADMQ-CU025",
+      "questionText": "‘আমি কিংবদন্তির কথা বলছি’ কবিতার কবি কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শামসুর রাহমান"
+        },
+        {
+          "letter": "B",
+          "text": "রফিক আজাদ"
+        },
+        {
+          "letter": "C",
+          "text": "আল মাহমুদ"
+        },
+        {
+          "letter": "D",
+          "text": "আবু জাফর ওবায়দুল্লাহ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘আমি কিংবদন্তির কথা বলছি’ আবু জাফর ওবায়দুল্লাহর বিখ্যাত কবিতা।",
+      "topic": "HSC বাংলা ১ম: কবিতা",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; B unit: Bangla 30, English 30, General Knowledge 40"
+    }
+  ]
+}

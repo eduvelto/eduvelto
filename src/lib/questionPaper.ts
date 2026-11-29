@@ -143,6 +143,7 @@ export function qpgDefaultSectionHeading(type: QpgSectionType, index: number): s
  *  as a board question. */
 export type QpgQuestionSource =
   | 'verified-batch'
+  | 'practice-batch'
   | 'board'
   | 'test-exam'
   | 'repeated-board'
@@ -727,10 +728,12 @@ function toQpgQuestion(q: PublicBcsQuestion): QpgQuestion {
   };
 }
 
-/** Map one verified Academic question (NCTB unit) to the pool shape.
+/** Map one Academic practice question (NCTB unit) to the pool shape.
  *  The Academic easy/medium difficulty lives in the Academic pool file
  *  (the practice UI shows it); the QPG pool type carries 'unspecified'
- *  until verified questions carry difficulty tags the QPG filters on. */
+ *  until verified questions carry difficulty tags the QPG filters on.
+ *  Source is 'practice-batch' (29 Nov 2026): the Academic pool is NOT
+ *  owner-verified — only the BCS English batch keeps 'verified-batch'. */
 function toQpgAcademicQuestion(q: PublicAcademicQuestion): QpgQuestion {
   return {
     id: q.id,
@@ -742,7 +745,7 @@ function toQpgAcademicQuestion(q: PublicAcademicQuestion): QpgQuestion {
     type: 'mcq',
     difficulty: 'unspecified',
     verified: true,
-    source: 'verified-batch',
+    source: 'practice-batch',
     cognitiveLevel: 'unspecified',
     nature: 'unspecified',
     questionText: q.questionText,
@@ -753,13 +756,14 @@ function toQpgAcademicQuestion(q: PublicAcademicQuestion): QpgQuestion {
   };
 }
 
-/** Map one verified Academic CQ (NCTB unit) to the pool shape.
+/** Map one Academic practice CQ (NCTB unit) to the pool shape.
  *  CQ is chapter-level (topicId 'cq') with a stimulus + 4 parts
  *  (marks 1/2/3/4 = 10). questionText IS the stimulus so search /
  *  list / report flows keep working; options / correctLetter stay
  *  undefined (a CQ has neither). The Academic easy/medium difficulty
  *  lives in the CQ pool file; the QPG pool type carries 'unspecified'
- *  until verified questions carry difficulty tags the QPG filters on. */
+ *  until verified questions carry difficulty tags the QPG filters on.
+ *  Source is 'practice-batch' (29 Nov 2026) — see toQpgAcademicQuestion. */
 function toQpgCqQuestion(q: PublicAcademicCqQuestion): QpgQuestion {
   return {
     id: q.id,
@@ -771,7 +775,7 @@ function toQpgCqQuestion(q: PublicAcademicCqQuestion): QpgQuestion {
     type: 'cq',
     difficulty: 'unspecified',
     verified: true,
-    source: 'verified-batch',
+    source: 'practice-batch',
     cognitiveLevel: 'unspecified',
     nature: 'unspecified',
     questionText: q.stimulus,
@@ -829,9 +833,9 @@ export function qpgVerifiedChapter(): QpgChapter {
   };
 }
 
-/** Chapters with verified questions for a class/subject. Every other
+/** Chapters with questions for a class/subject. Every other
  *  class/subject returns [] — the UI shows the honest empty state
- *  ("এই অধ্যায়ের যাচাইকৃত প্রশ্ন এখনো তৈরি হয়নি"), never filler. */
+ *  ("এই অধ্যায়ের অনুশীলন প্রশ্ন এখনো তৈরি হয়নি"), never filler. */
 export function qpgChaptersFor(stream: QpgStream, classId: string, subjectId: string): QpgChapter[] {
   if (stream === 'general' && classId === 'honours' && subjectId === 'english') {
     return [qpgVerifiedChapter()];
@@ -913,8 +917,8 @@ export function qpgAcademicChaptersFor(classId: string, subjectId: string): QpgC
       subjectId: cq.subjectId,
       nameBn: cq.name,
       nameEn: cq.name,
-      sourceNoteBn: `NCTB ${subjBn} — যাচাইকৃত সৃজনশীল (CQ) প্রশ্ন (মূল পাঠভিত্তিক, বোর্ড প্রশ্ন নয়)।`,
-      sourceNoteEn: `NCTB ${subjEn} — verified Creative (CQ) questions (lesson-based, not board questions).`,
+      sourceNoteBn: `NCTB ${subjBn} — সৃজনশীল (CQ) অনুশীলন প্রশ্ন (মূল পাঠভিত্তিক, বোর্ড প্রশ্ন নয়; যাচাই হয়নি)।`,
+      sourceNoteEn: `NCTB ${subjEn} — Creative (CQ) practice questions (lesson-based, not board questions; not verified).`,
       topics: [
         {
           id: 'cq',
@@ -989,8 +993,15 @@ export const QPG_SOURCE_OPTIONS: Array<{
   { id: 'any', nameBn: 'সব উৎস', nameEn: 'All sources', disabled: false, disabledReasonBn: '' },
   {
     id: 'verified-batch',
-    nameBn: 'যাচাইকৃত ব্যাচ',
-    nameEn: 'Verified batch',
+    nameBn: 'যাচাইকৃত ব্যাচ (BCS ইংরেজি)',
+    nameEn: 'Verified batch (BCS English)',
+    disabled: false,
+    disabledReasonBn: '',
+  },
+  {
+    id: 'practice-batch',
+    nameBn: 'অনুশীলন প্রশ্ন (একাডেমিক)',
+    nameEn: 'Practice questions (Academic)',
     disabled: false,
     disabledReasonBn: '',
   },
@@ -1092,10 +1103,10 @@ export function selectQpgQuestions(
     );
     if (mapped.length === 0) {
       reasonsBn.push(
-        'নির্বাচিত অনুশীলনীগুলোর যাচাইকৃত প্রশ্ন এখনো তৈরি হয়নি — Phase B যাচাই শেষে এখানে যোগ হবে। অনুশীলনী না বেছে পুরো অধ্যায় দিয়ে পেপার বানান।',
+        'নির্বাচিত অনুশীলনীগুলোর অনুশীলন প্রশ্ন এখনো তৈরি হয়নি — অনুশীলনী ম্যাপিং শেষে এখানে যোগ হবে। অনুশীলনী না বেছে পুরো অধ্যায় দিয়ে পেপার বানান।',
       );
       reasonsEn.push(
-        'No verified questions exist for the selected exercises yet — they join here once Phase B verification finishes. Build from the whole chapter instead.',
+        'No practice questions exist for the selected exercises yet — they join here once exercise mapping finishes. Build from the whole chapter instead.',
       );
     }
     filtered = mapped;
@@ -1117,10 +1128,10 @@ export function selectQpgQuestions(
       const typeBn = section?.nameBn ?? sel.type;
       const typeEn = section?.nameEn ?? sel.type;
       reasonsBn.push(
-        `নির্বাচিত অধ্যায়/টপিকে যাচাইকৃত ${typeBn} প্রশ্ন নেই। অন্য অধ্যায় বা ধরন বেছে নিন — যাচাই হয়নি এমন প্রশ্ন এখানে দেখানো হয় না।`,
+        `নির্বাচিত অধ্যায়/টপিকে অনুশীলন ${typeBn} প্রশ্ন নেই। অন্য অধ্যায় বা ধরন বেছে নিন।`,
       );
       reasonsEn.push(
-        `No verified ${typeEn} questions in the selected chapters/topics. Pick another chapter or kind — unverified questions are never shown here.`,
+        `No practice ${typeEn} questions in the selected chapters/topics. Pick another chapter or kind.`,
       );
     }
   }
@@ -1137,20 +1148,20 @@ export function selectQpgQuestions(
   if (sel.cognitiveLevel && sel.cognitiveLevel !== 'any') {
     // Verified questions carry no cognitive-level tags yet.
     reasonsBn.push(
-      'যাচাইকৃত প্রশ্নে জ্ঞান/অনুধাবন/প্রয়োগ স্তর এখনো ট্যাগ করা হয়নি — আপাতত "সব স্তর" বেছে নিন।',
+      'অনুশীলন প্রশ্নে জ্ঞান/অনুধাবন/প্রয়োগ স্তর এখনো ট্যাগ করা হয়নি — আপাতত "সব স্তর" বেছে নিন।',
     );
     reasonsEn.push(
-      'Verified questions are not cognitive-level-tagged yet — please keep "All levels" for now.',
+      'Practice questions are not cognitive-level-tagged yet — please keep "All levels" for now.',
     );
     filtered = [];
   }
   if (sel.nature && sel.nature !== 'any') {
     // Verified questions carry no nature tags yet.
     reasonsBn.push(
-      'যাচাইকৃত প্রশ্নে গাণিতিক/তত্ত্বীয় ধরন এখনো ট্যাগ করা হয়নি — আপাতত "সব ধরন" বেছে নিন।',
+      'অনুশীলন প্রশ্নে গাণিতিক/তত্ত্বীয় ধরন এখনো ট্যাগ করা হয়নি — আপাতত "সব ধরন" বেছে নিন।',
     );
     reasonsEn.push(
-      'Verified questions are not nature-tagged yet — please keep "All natures" for now.',
+      'Practice questions are not nature-tagged yet — please keep "All natures" for now.',
     );
     filtered = [];
   }
@@ -1158,10 +1169,10 @@ export function selectQpgQuestions(
     // Verified questions carry no difficulty tags yet; filtering by a
     // guessed difficulty would be inventing metadata.
     reasonsBn.push(
-      'যাচাইকৃত প্রশ্নে কাঠিন্য স্তর (সহজ/মাঝারি/কঠিন) এখনো ট্যাগ করা হয়নি — আপাতত "সবগুলো" বেছে নিন।',
+      'অনুশীলন প্রশ্নে কাঠিন্য স্তর (সহজ/মাঝারি/কঠিন) এখনো ট্যাগ করা হয়নি — আপাতত "সবগুলো" বেছে নিন।',
     );
     reasonsEn.push(
-      'Verified questions are not difficulty-tagged yet — please keep "All" for now.',
+      'Practice questions are not difficulty-tagged yet — please keep "All" for now.',
     );
     filtered = [];
   }
@@ -1169,17 +1180,23 @@ export function selectQpgQuestions(
   const requested = Math.max(0, Math.floor(sel.count));
   const questions = filtered.slice(0, requested);
   const shortfall = Math.max(0, requested - questions.length);
+  // Shortfall wording splits per selection (29 Nov 2026): the BCS
+  // English batch chapter is owner-verified, every other chapter is
+  // practice — a mixed selection reads "অনুশীলন" for the total.
+  const bcsOnlySelection =
+    sel.chapterIds.length > 0 &&
+    sel.chapterIds.every((id) => id === QPG_VERIFIED_CHAPTER_ID);
   if (shortfall > 0 && available > 0) {
     reasonsBn.push(
-      `এই অধ্যায়ে যাচাইকৃত প্রশ্ন আছে ${available}টি — চাওয়া ${requested}টির মধ্যে ${shortfall}টির ঘাটতি।`,
+      `এই অধ্যায়ে ${bcsOnlySelection ? 'যাচাইকৃত' : 'অনুশীলন'} প্রশ্ন আছে ${available}টি — চাওয়া ${requested}টির মধ্যে ${shortfall}টির ঘাটতি।`,
     );
     reasonsEn.push(
-      `This chapter has ${available} verified questions — ${shortfall} short of the ${requested} requested.`,
+      `This chapter has ${available} ${bcsOnlySelection ? 'verified' : 'practice'} questions — ${shortfall} short of the ${requested} requested.`,
     );
   }
   if (available === 0 && (sel.type === 'mcq' || sel.type === 'all') && sel.difficulty === 'all') {
-    reasonsBn.push('এই অধ্যায়ের যাচাইকৃত প্রশ্ন এখনো তৈরি হয়নি।');
-    reasonsEn.push('No verified questions exist for this chapter yet.');
+    reasonsBn.push('এই অধ্যায়ের অনুশীলন প্রশ্ন এখনো তৈরি হয়নি।');
+    reasonsEn.push('No practice questions exist for this chapter yet.');
   }
   return { questions, available, requested, shortfall, reasonsBn, reasonsEn };
 }
@@ -1612,7 +1629,12 @@ export interface QpgStandardCheck {
 export function checkQpgPaperStandard(args: {
   sections: QpgStandardSectionInput[];
   declaredMarks: number;
+  /** True when the checked pool is owner-verified (Track 3 job
+   *  papers); false for the Academic practice pool (29 Nov 2026).
+   *  Defaults true so older callers keep the verified wording. */
+  verified?: boolean;
 }): QpgStandardCheck {
+  const verified = args.verified ?? true;
   const sections: QpgStandardSectionCheck[] = args.sections.map((s) => {
     const requested = Math.max(0, Math.floor(s.requested));
     const available = Math.max(0, Math.floor(s.available));
@@ -1628,8 +1650,8 @@ export function checkQpgPaperStandard(args: {
         requested === 0
           ? `${s.headingBn}: কোনো প্রশ্ন নেই — অন্তত ১টি প্রশ্ন নিন।`
           : shortfall > 0
-            ? `${s.headingBn}: ${available}টি যাচাইকৃত প্রশ্ন আছে, ${requested}টি চাওয়া — ${shortfall}টির ঘাটতি।`
-            : `${s.headingBn}: ${requested}টি প্রশ্ন — যথেষ্ট যাচাইকৃত প্রশ্ন আছে।`,
+            ? `${s.headingBn}: ${available}টি ${verified ? 'যাচাইকৃত' : 'অনুশীলন'} প্রশ্ন আছে, ${requested}টি চাওয়া — ${shortfall}টির ঘাটতি।`
+            : `${s.headingBn}: ${requested}টি প্রশ্ন — যথেষ্ট ${verified ? 'যাচাইকৃত' : 'অনুশীলন'} প্রশ্ন আছে।`,
     };
   });
   const totalRequested = sections.reduce((a, s) => a + s.requested, 0);
@@ -1638,7 +1660,7 @@ export function checkQpgPaperStandard(args: {
   const marksMatch = computedMarks === args.declaredMarks;
   const passes = sections.length > 0 && sections.every((s) => s.sufficient) && marksMatch;
   const summaryBn = passes
-    ? 'মান যাচাই পাস — প্রতিটি বিভাগে যথেষ্ট যাচাইকৃত প্রশ্ন আছে এবং পূর্ণমান মিলেছে।'
+    ? `মান যাচাই পাস — প্রতিটি বিভাগে যথেষ্ট ${verified ? 'যাচাইকৃত' : 'অনুশীলন'} প্রশ্ন আছে এবং পূর্ণমান মিলেছে।`
     : `মান যাচাই পাস হয়নি — ${sections
         .filter((s) => !s.sufficient)
         .map((s) => s.messageBn)

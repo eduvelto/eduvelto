@@ -1,0 +1,552 @@
+{
+  "slug": "admission-ru-general-knowledge",
+  "bank": "admission",
+  "kind": "practice",
+  "exam": "RU",
+  "examBn": "রাজশাহী বিশ্ববিদ্যালয়",
+  "subject": "General Knowledge",
+  "subjectBn": "সাধারণ জ্ঞান",
+  "count": 20,
+  "questions": [
+    {
+      "id": "ADMQ-RU051",
+      "questionText": "The Liberation War of Bangladesh began on —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "26 March 1971"
+        },
+        {
+          "letter": "B",
+          "text": "21 February 1952"
+        },
+        {
+          "letter": "C",
+          "text": "7 March 1971"
+        },
+        {
+          "letter": "D",
+          "text": "16 December 1971"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Independence was declared on 26 March 1971; the war ended 16 December 1971.",
+      "topic": "GK — Bangladesh History",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU052",
+      "questionText": "The historic 7 March speech was delivered by —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ziaur Rahman"
+        },
+        {
+          "letter": "B",
+          "text": "M. A. G. Osmani"
+        },
+        {
+          "letter": "C",
+          "text": "Sheikh Mujibur Rahman"
+        },
+        {
+          "letter": "D",
+          "text": "Tajuddin Ahmad"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Bangabandhu Sheikh Mujibur Rahman delivered the 7 March 1971 speech.",
+      "topic": "GK — Bangladesh History",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU053",
+      "questionText": "মুক্তিযুদ্ধের সময় ঢাকা কোন সেক্টরের অন্তর্গত ছিল?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১ নম্বর"
+        },
+        {
+          "letter": "B",
+          "text": "২ নম্বর"
+        },
+        {
+          "letter": "C",
+          "text": "১১ নম্বর"
+        },
+        {
+          "letter": "D",
+          "text": "৩ নম্বর"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "মুক্তিযুদ্ধের সময় ঢাকা ২ নম্বর সেক্টরের অন্তর্গত ছিল।",
+      "topic": "GK — Bangladesh History",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU054",
+      "questionText": "The first Speaker of the National Parliament of Bangladesh was —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Humayun Rasheed Choudhury"
+        },
+        {
+          "letter": "B",
+          "text": "Abdul Malek Ukil"
+        },
+        {
+          "letter": "C",
+          "text": "Shamsul Huda"
+        },
+        {
+          "letter": "D",
+          "text": "Mohammad Ullah"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Mohammad Ullah was the first Speaker of the National Parliament of Bangladesh.",
+      "topic": "GK — Bangladesh History",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU055",
+      "questionText": "The national emblem of Bangladesh was designed by —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "S. M. Sultan"
+        },
+        {
+          "letter": "B",
+          "text": "Quamrul Hassan"
+        },
+        {
+          "letter": "C",
+          "text": "Zainul Abedin"
+        },
+        {
+          "letter": "D",
+          "text": "Novera Ahmed"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Quamrul Hassan designed the national emblem of Bangladesh.",
+      "topic": "GK — Bangladesh",
+      "difficulty": "hard",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU056",
+      "questionText": "The first national flag of Bangladesh was designed by —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Hashem Khan"
+        },
+        {
+          "letter": "B",
+          "text": "Zainul Abedin"
+        },
+        {
+          "letter": "C",
+          "text": "Shib Narayan Das"
+        },
+        {
+          "letter": "D",
+          "text": "Quamrul Hassan"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Shib Narayan Das designed the first flag of Bangladesh.",
+      "topic": "GK — Bangladesh",
+      "difficulty": "hard",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU057",
+      "questionText": "The Constitution of Bangladesh came into effect on —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "26 March 1971"
+        },
+        {
+          "letter": "B",
+          "text": "4 November 1972"
+        },
+        {
+          "letter": "C",
+          "text": "14 December 1972"
+        },
+        {
+          "letter": "D",
+          "text": "16 December 1972"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "The Constitution was adopted 4 November 1972 and came into effect 16 December 1972.",
+      "topic": "GK — Bangladesh Civics",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU058",
+      "questionText": "The number of articles in the Constitution of Bangladesh is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "25"
+        },
+        {
+          "letter": "B",
+          "text": "11"
+        },
+        {
+          "letter": "C",
+          "text": "153"
+        },
+        {
+          "letter": "D",
+          "text": "14"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "The Constitution of Bangladesh has 153 articles.",
+      "topic": "GK — Bangladesh Civics",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU059",
+      "questionText": "The highest court of Bangladesh is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "District Court"
+        },
+        {
+          "letter": "B",
+          "text": "High Court"
+        },
+        {
+          "letter": "C",
+          "text": "Supreme Court"
+        },
+        {
+          "letter": "D",
+          "text": "Tribunal"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "The Supreme Court is the highest court of Bangladesh.",
+      "topic": "GK — Bangladesh Civics",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU060",
+      "questionText": "The largest sea beach in the world is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Patenga"
+        },
+        {
+          "letter": "B",
+          "text": "Saint Martin's"
+        },
+        {
+          "letter": "C",
+          "text": "Kuakata"
+        },
+        {
+          "letter": "D",
+          "text": "Cox's Bazar"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Cox's Bazar (about 120 km) is the longest natural sea beach in the world.",
+      "topic": "GK — Bangladesh Geography",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU061",
+      "questionText": "The capital of Egypt is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Alexandria"
+        },
+        {
+          "letter": "B",
+          "text": "Cairo"
+        },
+        {
+          "letter": "C",
+          "text": "Giza"
+        },
+        {
+          "letter": "D",
+          "text": "Luxor"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Cairo is the capital of Egypt.",
+      "topic": "GK — World",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU062",
+      "questionText": "The capital of Brazil is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Brasília"
+        },
+        {
+          "letter": "B",
+          "text": "Lima"
+        },
+        {
+          "letter": "C",
+          "text": "São Paulo"
+        },
+        {
+          "letter": "D",
+          "text": "Rio de Janeiro"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The capital of Brazil is Brasília.",
+      "topic": "GK — World",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU063",
+      "questionText": "The currency of India is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Rupee"
+        },
+        {
+          "letter": "B",
+          "text": "Taka"
+        },
+        {
+          "letter": "C",
+          "text": "Dinar"
+        },
+        {
+          "letter": "D",
+          "text": "Yen"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "India's currency is the rupee (INR).",
+      "topic": "GK — International",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU064",
+      "questionText": "The headquarters of the World Trade Organization (WTO) is in —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Brussels"
+        },
+        {
+          "letter": "B",
+          "text": "Geneva"
+        },
+        {
+          "letter": "C",
+          "text": "New York"
+        },
+        {
+          "letter": "D",
+          "text": "Paris"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "WTO headquarters is in Geneva, Switzerland.",
+      "topic": "GK — International",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU065",
+      "questionText": "The World Bank was founded in —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1944"
+        },
+        {
+          "letter": "B",
+          "text": "1945"
+        },
+        {
+          "letter": "C",
+          "text": "1919"
+        },
+        {
+          "letter": "D",
+          "text": "1950"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The World Bank was founded in 1944.",
+      "topic": "GK — International",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU066",
+      "questionText": "The deepest lake in the world is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Caspian Sea"
+        },
+        {
+          "letter": "B",
+          "text": "Lake Baikal"
+        },
+        {
+          "letter": "C",
+          "text": "Lake Victoria"
+        },
+        {
+          "letter": "D",
+          "text": "Lake Superior"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Lake Baikal in Siberia is the deepest lake in the world.",
+      "topic": "GK — World Geography",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU067",
+      "questionText": "The river Brahmaputra is known as Jamuna in —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "China"
+        },
+        {
+          "letter": "B",
+          "text": "Myanmar"
+        },
+        {
+          "letter": "C",
+          "text": "Bangladesh"
+        },
+        {
+          "letter": "D",
+          "text": "India"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "In Bangladesh the Brahmaputra is called Jamuna after joining the Tista.",
+      "topic": "GK — Bangladesh Geography",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU068",
+      "questionText": "Rajshahi University was established in —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1966"
+        },
+        {
+          "letter": "B",
+          "text": "1961"
+        },
+        {
+          "letter": "C",
+          "text": "1921"
+        },
+        {
+          "letter": "D",
+          "text": "1953"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Rajshahi University was established in 1953.",
+      "topic": "GK — Bangladesh Education",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU069",
+      "questionText": "The first woman to win a Nobel Prize was —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Mother Teresa"
+        },
+        {
+          "letter": "B",
+          "text": "Florence Nightingale"
+        },
+        {
+          "letter": "C",
+          "text": "Malala Yousafzai"
+        },
+        {
+          "letter": "D",
+          "text": "Marie Curie"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Marie Curie (Physics, 1903) was the first woman Nobel laureate.",
+      "topic": "GK — International",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU070",
+      "questionText": "The national mosque of Bangladesh is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Baitul Mukarram"
+        },
+        {
+          "letter": "B",
+          "text": "Sixty Dome Mosque"
+        },
+        {
+          "letter": "C",
+          "text": "Star Mosque"
+        },
+        {
+          "letter": "D",
+          "text": "Choto Sona Mosque"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The Baitul Mukarram is the national mosque of Bangladesh.",
+      "topic": "GK — Bangladesh",
+      "difficulty": "easy",
+      "source": ""
+    }
+  ]
+}

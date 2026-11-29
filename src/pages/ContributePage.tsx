@@ -204,7 +204,7 @@ export default function ContributePage() {
     const dups = findPossibleDuplicates(questionText, QPG_VERIFIED_POOL);
     if (dups.length > 0) {
       setDuplicateWarning(
-        `সতর্কতা: যাচাইকৃত প্রশ্নব্যাংকে ${dups.length}টি কাছাকাছি প্রশ্ন পাওয়া গেছে — একই প্রশ্ন আগে থেকে থাকলে অনুমোদন হবে না।`,
+        `সতর্কতা: প্রশ্নব্যাংকে ${dups.length}টি কাছাকাছি প্রশ্ন পাওয়া গেছে — একই প্রশ্ন আগে থেকে থাকলে অনুমোদন হবে না।`,
       );
       return;
     }

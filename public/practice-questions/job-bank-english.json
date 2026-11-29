@@ -1,0 +1,5385 @@
+{
+  "slug": "job-bank-english",
+  "bank": "job",
+  "kind": "practice",
+  "exam": "bank",
+  "examBn": "ব্যাংক",
+  "subject": "English",
+  "subjectBn": "ইংরেজি",
+  "count": 199,
+  "questions": [
+    {
+      "id": "JOBQ-D260",
+      "questionText": "Choose the synonym of 'abandon'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Forsake"
+        },
+        {
+          "letter": "B",
+          "text": "Keep"
+        },
+        {
+          "letter": "C",
+          "text": "Hold"
+        },
+        {
+          "letter": "D",
+          "text": "Protect"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Abandon' means to leave completely; 'forsake' is its synonym.",
+      "topic": "Grammar — Synonym",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D261",
+      "questionText": "Choose the synonym of 'Vast'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Small"
+        },
+        {
+          "letter": "B",
+          "text": "Huge"
+        },
+        {
+          "letter": "C",
+          "text": "Narrow"
+        },
+        {
+          "letter": "D",
+          "text": "Tiny"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Vast means huge.",
+      "topic": "Grammar — Synonym",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D262",
+      "questionText": "Choose the synonym of 'frugal'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Thrifty"
+        },
+        {
+          "letter": "B",
+          "text": "Wasteful"
+        },
+        {
+          "letter": "C",
+          "text": "Rich"
+        },
+        {
+          "letter": "D",
+          "text": "Greedy"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Frugal' means careful with money; 'thrifty' is its synonym.",
+      "topic": "Grammar — Synonym",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D263",
+      "questionText": "Choose the antonym of 'Humility'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Modesty"
+        },
+        {
+          "letter": "B",
+          "text": "Meekness"
+        },
+        {
+          "letter": "C",
+          "text": "Pride"
+        },
+        {
+          "letter": "D",
+          "text": "Shyness"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Humility means modesty, so its antonym is pride.",
+      "topic": "Grammar — Antonym",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D264",
+      "questionText": "Choose the antonym of 'optimistic'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Pessimistic"
+        },
+        {
+          "letter": "B",
+          "text": "Hopeful"
+        },
+        {
+          "letter": "C",
+          "text": "Cheerful"
+        },
+        {
+          "letter": "D",
+          "text": "Confident"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Optimistic' means hopeful; its opposite is 'pessimistic'.",
+      "topic": "Grammar — Antonym",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D265",
+      "questionText": "'A blessing in disguise' means —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A good thing that seems bad at first"
+        },
+        {
+          "letter": "B",
+          "text": "A hidden curse"
+        },
+        {
+          "letter": "C",
+          "text": "A lucky charm"
+        },
+        {
+          "letter": "D",
+          "text": "A secret gift"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'A blessing in disguise' is a good thing that at first seems bad.",
+      "topic": "Grammar — Idiom",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D266",
+      "questionText": "'To hit the nail on the head' means —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "To say exactly the right thing"
+        },
+        {
+          "letter": "B",
+          "text": "To hammer a nail"
+        },
+        {
+          "letter": "C",
+          "text": "To hurt someone"
+        },
+        {
+          "letter": "D",
+          "text": "To win a prize"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The idiom means to describe exactly what is causing a situation.",
+      "topic": "Grammar — Idiom",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D267",
+      "questionText": "'To bite the dust' means —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "To fail or be defeated"
+        },
+        {
+          "letter": "B",
+          "text": "To eat dust"
+        },
+        {
+          "letter": "C",
+          "text": "To work hard"
+        },
+        {
+          "letter": "D",
+          "text": "To hide"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The idiom 'to bite the dust' means to fail or be defeated.",
+      "topic": "Grammar — Idiom",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D268",
+      "questionText": "'Call off' means —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Cancel"
+        },
+        {
+          "letter": "B",
+          "text": "Call back"
+        },
+        {
+          "letter": "C",
+          "text": "Shout"
+        },
+        {
+          "letter": "D",
+          "text": "Invite"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Call off' means to cancel something planned.",
+      "topic": "Grammar — Phrasal verb",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D269",
+      "questionText": "'Take after' means —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Resemble"
+        },
+        {
+          "letter": "B",
+          "text": "Follow"
+        },
+        {
+          "letter": "C",
+          "text": "Take away"
+        },
+        {
+          "letter": "D",
+          "text": "Look after"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Take after' means to resemble an older relative.",
+      "topic": "Grammar — Phrasal verb",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D270",
+      "questionText": "Choose the passive form: 'He is building a house.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A house is being built by him."
+        },
+        {
+          "letter": "B",
+          "text": "A house is built by him."
+        },
+        {
+          "letter": "C",
+          "text": "A house was built by him."
+        },
+        {
+          "letter": "D",
+          "text": "A house has been built by him."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Present continuous active becomes 'is being + past participle' in the passive.",
+      "topic": "Grammar — Voice",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D271",
+      "questionText": "Choose the passive form: 'Who broke the window?'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "By whom was the window broken?"
+        },
+        {
+          "letter": "B",
+          "text": "Who was the window broken by?"
+        },
+        {
+          "letter": "C",
+          "text": "By whom is the window broken?"
+        },
+        {
+          "letter": "D",
+          "text": "Whom was the window broken by?"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "In passive questions, 'who' becomes 'by whom' and the verb takes 'was + past participle'.",
+      "topic": "Grammar — Voice",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D272",
+      "questionText": "Choose the indirect speech: She said, \"I will come tomorrow.\"",
+      "options": [
+        {
+          "letter": "A",
+          "text": "She said that she would come the next day."
+        },
+        {
+          "letter": "B",
+          "text": "She said that she will come tomorrow."
+        },
+        {
+          "letter": "C",
+          "text": "She said that she would come tomorrow."
+        },
+        {
+          "letter": "D",
+          "text": "She said that she comes the next day."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Will' becomes 'would' and 'tomorrow' becomes 'the next day' in indirect speech.",
+      "topic": "Grammar — Narration",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D273",
+      "questionText": "Choose the correct tag: 'You are coming, ___?'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "aren't you"
+        },
+        {
+          "letter": "B",
+          "text": "are you"
+        },
+        {
+          "letter": "C",
+          "text": "isn't you"
+        },
+        {
+          "letter": "D",
+          "text": "don't you"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "A positive statement takes a negative tag: 'aren't you?'.",
+      "topic": "Grammar — Tag question",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D274",
+      "questionText": "Fill in the blank: 'He is ___ honest man.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "an"
+        },
+        {
+          "letter": "B",
+          "text": "a"
+        },
+        {
+          "letter": "C",
+          "text": "the"
+        },
+        {
+          "letter": "D",
+          "text": "no article"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'An' is used before a vowel sound; 'honest' begins with a silent h, so 'an honest man'.",
+      "topic": "Grammar — Article",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D275",
+      "questionText": "Fill in the blank: 'He is ___ university student.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "a"
+        },
+        {
+          "letter": "B",
+          "text": "an"
+        },
+        {
+          "letter": "C",
+          "text": "the"
+        },
+        {
+          "letter": "D",
+          "text": "no article"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'University' begins with a consonant sound (yu), so 'a university student'.",
+      "topic": "Grammar — Article",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D276",
+      "questionText": "Fill in the blank: 'If I had known, I ___ have come.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "would"
+        },
+        {
+          "letter": "B",
+          "text": "will"
+        },
+        {
+          "letter": "C",
+          "text": "shall"
+        },
+        {
+          "letter": "D",
+          "text": "can"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Third conditional uses 'would have + past participle'.",
+      "topic": "Grammar — Conditional",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D277",
+      "questionText": "Fill in the blank: 'If it rains, we ___ stay at home.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "will"
+        },
+        {
+          "letter": "B",
+          "text": "would"
+        },
+        {
+          "letter": "C",
+          "text": "would have"
+        },
+        {
+          "letter": "D",
+          "text": "shall have"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "First conditional: 'If + present simple, will + verb'.",
+      "topic": "Grammar — Conditional",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D278",
+      "questionText": "One who hates mankind is called —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Misanthrope"
+        },
+        {
+          "letter": "B",
+          "text": "Philanthropist"
+        },
+        {
+          "letter": "C",
+          "text": "Misanthropist"
+        },
+        {
+          "letter": "D",
+          "text": "Humanist"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "A misanthrope hates mankind; a philanthropist loves mankind.",
+      "topic": "Grammar — One word",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D280",
+      "questionText": "A speech made without preparation is called —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Extempore"
+        },
+        {
+          "letter": "B",
+          "text": "Eloquent"
+        },
+        {
+          "letter": "C",
+          "text": "Verbose"
+        },
+        {
+          "letter": "D",
+          "text": "Oration"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "An extempore speech is made without preparation.",
+      "topic": "Grammar — One word",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D282",
+      "questionText": "She is keen ___ travelling.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "on"
+        },
+        {
+          "letter": "B",
+          "text": "in"
+        },
+        {
+          "letter": "C",
+          "text": "at"
+        },
+        {
+          "letter": "D",
+          "text": "to"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "\"Keen on\" is the correct collocation.",
+      "topic": "Grammar — Preposition",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D283",
+      "questionText": "Which sentence is grammatically correct?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "He does not know nothing."
+        },
+        {
+          "letter": "B",
+          "text": "He knows nothing."
+        },
+        {
+          "letter": "C",
+          "text": "He do not know anything."
+        },
+        {
+          "letter": "D",
+          "text": "He does not knows anything."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'He knows nothing.' is correct; double negatives are wrong in standard English.",
+      "topic": "Grammar — Correct sentence",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D284",
+      "questionText": "Select the correctly spelt word from the list.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Millenium"
+        },
+        {
+          "letter": "B",
+          "text": "Milennium"
+        },
+        {
+          "letter": "C",
+          "text": "Millennuim"
+        },
+        {
+          "letter": "D",
+          "text": "Millennium"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "The correct spelling is Millennium.",
+      "topic": "Grammar — Spelling",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D609",
+      "questionText": "Choose the synonym of 'eloquent'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Weak"
+        },
+        {
+          "letter": "B",
+          "text": "Rude"
+        },
+        {
+          "letter": "C",
+          "text": "Fluent"
+        },
+        {
+          "letter": "D",
+          "text": "Silent"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'Eloquent' means fluent and persuasive in speech.",
+      "topic": "Grammar — Synonym",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D610",
+      "questionText": "Choose the synonym of 'hostile'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Kind"
+        },
+        {
+          "letter": "B",
+          "text": "Friendly"
+        },
+        {
+          "letter": "C",
+          "text": "Calm"
+        },
+        {
+          "letter": "D",
+          "text": "Unfriendly"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'Hostile' means unfriendly or opposed.",
+      "topic": "Grammar — Synonym",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D611",
+      "questionText": "The word 'Honest' means —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Truthful"
+        },
+        {
+          "letter": "B",
+          "text": "Clever"
+        },
+        {
+          "letter": "C",
+          "text": "Dishonest"
+        },
+        {
+          "letter": "D",
+          "text": "Brave"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Honest means truthful.",
+      "topic": "Grammar — Synonym",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D612",
+      "questionText": "Who wrote 'Julius Caesar'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "John Milton"
+        },
+        {
+          "letter": "B",
+          "text": "Charles Dickens"
+        },
+        {
+          "letter": "C",
+          "text": "Geoffrey Chaucer"
+        },
+        {
+          "letter": "D",
+          "text": "William Shakespeare"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "William Shakespeare wrote Julius Caesar.",
+      "topic": "Grammar — Antonym",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D613",
+      "questionText": "Choose the antonym of 'happy'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Glad"
+        },
+        {
+          "letter": "B",
+          "text": "Sad"
+        },
+        {
+          "letter": "C",
+          "text": "Joyful"
+        },
+        {
+          "letter": "D",
+          "text": "Cheerful"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Happy' means feeling pleasure; its opposite is 'sad'.",
+      "topic": "Grammar — Antonym",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D614",
+      "questionText": "'To be in hot water' means —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "To be in trouble"
+        },
+        {
+          "letter": "B",
+          "text": "To take a bath"
+        },
+        {
+          "letter": "C",
+          "text": "To be angry"
+        },
+        {
+          "letter": "D",
+          "text": "To drink hot water"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'To be in hot water' means to be in trouble.",
+      "topic": "Grammar — Idiom",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D615",
+      "questionText": "'To smell a rat' means —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "To suspect something wrong"
+        },
+        {
+          "letter": "B",
+          "text": "To catch a rat"
+        },
+        {
+          "letter": "C",
+          "text": "To be afraid"
+        },
+        {
+          "letter": "D",
+          "text": "To smell badly"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'To smell a rat' means to suspect that something is wrong.",
+      "topic": "Grammar — Idiom",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D616",
+      "questionText": "'To let the cat out of the bag' means —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "To free a cat"
+        },
+        {
+          "letter": "B",
+          "text": "To tell a lie"
+        },
+        {
+          "letter": "C",
+          "text": "To reveal a secret"
+        },
+        {
+          "letter": "D",
+          "text": "To buy a bag"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'To let the cat out of the bag' means to reveal a secret by mistake.",
+      "topic": "Grammar — Idiom",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D617",
+      "questionText": "'Break into' means —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "To enter by force"
+        },
+        {
+          "letter": "B",
+          "text": "To interrupt"
+        },
+        {
+          "letter": "C",
+          "text": "To break something"
+        },
+        {
+          "letter": "D",
+          "text": "To divide"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Break into' means to enter a place by force.",
+      "topic": "Grammar — Phrasal verb",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D618",
+      "questionText": "'Come across' means —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "To meet by chance"
+        },
+        {
+          "letter": "B",
+          "text": "To come over"
+        },
+        {
+          "letter": "C",
+          "text": "To cross a river"
+        },
+        {
+          "letter": "D",
+          "text": "To understand"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Come across' means to meet or find someone or something by chance.",
+      "topic": "Grammar — Phrasal verb",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D619",
+      "questionText": "'Get over' means —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "To climb over"
+        },
+        {
+          "letter": "B",
+          "text": "To get up"
+        },
+        {
+          "letter": "C",
+          "text": "To recover from"
+        },
+        {
+          "letter": "D",
+          "text": "To forget"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'Get over' means to recover from an illness or difficulty.",
+      "topic": "Grammar — Phrasal verb",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D620",
+      "questionText": "Choose the passive form: 'He has done the work.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The work was done by him."
+        },
+        {
+          "letter": "B",
+          "text": "The work has done by him."
+        },
+        {
+          "letter": "C",
+          "text": "The work has been done by him."
+        },
+        {
+          "letter": "D",
+          "text": "The work is done by him."
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Present perfect active becomes 'has been + past participle' in the passive.",
+      "topic": "Grammar — Voice",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D621",
+      "questionText": "Choose the passive form: 'They are playing football.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Football is being played by them."
+        },
+        {
+          "letter": "B",
+          "text": "Football has been played by them."
+        },
+        {
+          "letter": "C",
+          "text": "Football was played by them."
+        },
+        {
+          "letter": "D",
+          "text": "Football is played by them."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Present continuous active becomes 'is being + past participle' in the passive.",
+      "topic": "Grammar — Voice",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D622",
+      "questionText": "Choose the indirect speech: He said, \"I am busy now.\"",
+      "options": [
+        {
+          "letter": "A",
+          "text": "He said that he had been busy then."
+        },
+        {
+          "letter": "B",
+          "text": "He said that he was busy now."
+        },
+        {
+          "letter": "C",
+          "text": "He said that he is busy now."
+        },
+        {
+          "letter": "D",
+          "text": "He said that he was busy then."
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'Am' becomes 'was' and 'now' becomes 'then' in indirect speech.",
+      "topic": "Grammar — Narration",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D623",
+      "questionText": "Choose the correct tag: 'She can swim, ___?'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "can't she"
+        },
+        {
+          "letter": "B",
+          "text": "isn't she"
+        },
+        {
+          "letter": "C",
+          "text": "can she"
+        },
+        {
+          "letter": "D",
+          "text": "doesn't she"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "A positive statement takes a negative tag: 'can't she?'.",
+      "topic": "Grammar — Tag question",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D624",
+      "questionText": "Choose the correct tag: 'They went home, ___?'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "did they"
+        },
+        {
+          "letter": "B",
+          "text": "didn't they"
+        },
+        {
+          "letter": "C",
+          "text": "don't they"
+        },
+        {
+          "letter": "D",
+          "text": "weren't they"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Past simple positive takes the negative tag 'didn't they?'.",
+      "topic": "Grammar — Tag question",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D625",
+      "questionText": "Fill in the blank: 'He carries ___ umbrella.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "the"
+        },
+        {
+          "letter": "B",
+          "text": "a"
+        },
+        {
+          "letter": "C",
+          "text": "no article"
+        },
+        {
+          "letter": "D",
+          "text": "an"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'An' is used before a vowel sound; 'umbrella' begins with a vowel sound.",
+      "topic": "Grammar — Article",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D626",
+      "questionText": "Fill in the blank: 'He is ___ one-eyed man.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "no article"
+        },
+        {
+          "letter": "B",
+          "text": "the"
+        },
+        {
+          "letter": "C",
+          "text": "a"
+        },
+        {
+          "letter": "D",
+          "text": "an"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'One-eyed' begins with a consonant sound (w), so 'a one-eyed man'.",
+      "topic": "Grammar — Article",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D627",
+      "questionText": "Fill in the blank: 'If I were rich, I ___ travel the world.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "can"
+        },
+        {
+          "letter": "B",
+          "text": "would"
+        },
+        {
+          "letter": "C",
+          "text": "shall"
+        },
+        {
+          "letter": "D",
+          "text": "will"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Second conditional uses 'would + verb'.",
+      "topic": "Grammar — Conditional",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D628",
+      "questionText": "Fill in the blank: 'Had I known, I ___ have helped you.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "shall"
+        },
+        {
+          "letter": "B",
+          "text": "would"
+        },
+        {
+          "letter": "C",
+          "text": "will"
+        },
+        {
+          "letter": "D",
+          "text": "can"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Third conditional in inverted form: 'Had I known, I would have helped'.",
+      "topic": "Grammar — Conditional",
+      "difficulty": "hard",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D629",
+      "questionText": "A person who writes dictionaries is called —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Editor"
+        },
+        {
+          "letter": "B",
+          "text": "Lexicographer"
+        },
+        {
+          "letter": "C",
+          "text": "Author"
+        },
+        {
+          "letter": "D",
+          "text": "Librarian"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "A lexicographer writes or compiles dictionaries.",
+      "topic": "Grammar — One word",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D630",
+      "questionText": "One who is present everywhere is called —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Omnipotent"
+        },
+        {
+          "letter": "B",
+          "text": "Universal"
+        },
+        {
+          "letter": "C",
+          "text": "Omniscient"
+        },
+        {
+          "letter": "D",
+          "text": "Omnipresent"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'Omnipresent' means present everywhere.",
+      "topic": "Grammar — One word",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D631",
+      "questionText": "Government by one person is called —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Oligarchy"
+        },
+        {
+          "letter": "B",
+          "text": "Monarchy"
+        },
+        {
+          "letter": "C",
+          "text": "Autocracy"
+        },
+        {
+          "letter": "D",
+          "text": "Democracy"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'Autocracy' is government by one person with absolute power.",
+      "topic": "Grammar — One word",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D632",
+      "questionText": "Choose the correctly spelt word — 'restaurant'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Resturant"
+        },
+        {
+          "letter": "B",
+          "text": "Restaraunt"
+        },
+        {
+          "letter": "C",
+          "text": "Restaurent"
+        },
+        {
+          "letter": "D",
+          "text": "Restaurant"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "The correct spelling is 'restaurant'.",
+      "topic": "Grammar — Spelling",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D633",
+      "questionText": "Choose the correctly spelt word — 'calendar'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Calender"
+        },
+        {
+          "letter": "B",
+          "text": "Calendar"
+        },
+        {
+          "letter": "C",
+          "text": "Callender"
+        },
+        {
+          "letter": "D",
+          "text": "Calandar"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The correct spelling is 'calendar'.",
+      "topic": "Grammar — Spelling",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D751",
+      "questionText": "Choose the synonym of 'Copious'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Limited"
+        },
+        {
+          "letter": "B",
+          "text": "Scarce"
+        },
+        {
+          "letter": "C",
+          "text": "Plentiful"
+        },
+        {
+          "letter": "D",
+          "text": "Rare"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'Copious' means in large quantities, so its synonym is 'Plentiful'.",
+      "topic": "Grammar — Synonym",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D752",
+      "questionText": "Choose the synonym of 'Industrious'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Careless"
+        },
+        {
+          "letter": "B",
+          "text": "Idle"
+        },
+        {
+          "letter": "C",
+          "text": "Hardworking"
+        },
+        {
+          "letter": "D",
+          "text": "Lazy"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'Industrious' means working hard, so its synonym is 'Hardworking'.",
+      "topic": "Grammar — Synonym",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D753",
+      "questionText": "Choose the synonym of 'vacant'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Crowded"
+        },
+        {
+          "letter": "B",
+          "text": "Empty"
+        },
+        {
+          "letter": "C",
+          "text": "Busy"
+        },
+        {
+          "letter": "D",
+          "text": "Full"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Vacant' means empty.",
+      "topic": "Grammar — Synonym",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D754",
+      "questionText": "Choose the antonym of 'clever'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Smart"
+        },
+        {
+          "letter": "B",
+          "text": "Foolish"
+        },
+        {
+          "letter": "C",
+          "text": "Bright"
+        },
+        {
+          "letter": "D",
+          "text": "Wise"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Clever' means smart; its opposite is 'foolish'.",
+      "topic": "Grammar — Antonym",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D755",
+      "questionText": "Choose the antonym of 'Admire'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Despise"
+        },
+        {
+          "letter": "B",
+          "text": "Respect"
+        },
+        {
+          "letter": "C",
+          "text": "Honour"
+        },
+        {
+          "letter": "D",
+          "text": "Praise"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Admire' means to respect highly, so its antonym is 'Despise'.",
+      "topic": "Grammar — Antonym",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D756",
+      "questionText": "Choose the antonym of 'begin'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "End"
+        },
+        {
+          "letter": "B",
+          "text": "Start"
+        },
+        {
+          "letter": "C",
+          "text": "Open"
+        },
+        {
+          "letter": "D",
+          "text": "Launch"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Begin' means to start; its opposite is 'end'.",
+      "topic": "Grammar — Antonym",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D757",
+      "questionText": "'To face the music' means —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "To sing a song"
+        },
+        {
+          "letter": "B",
+          "text": "To dance"
+        },
+        {
+          "letter": "C",
+          "text": "To listen to music"
+        },
+        {
+          "letter": "D",
+          "text": "To accept the consequences"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'To face the music' means to accept the consequences of one's actions.",
+      "topic": "Grammar — Idiom",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D758",
+      "questionText": "'To bite off more than one can chew' means —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "To work hard"
+        },
+        {
+          "letter": "B",
+          "text": "To take on more than one can handle"
+        },
+        {
+          "letter": "C",
+          "text": "To speak loudly"
+        },
+        {
+          "letter": "D",
+          "text": "To eat too much"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The idiom means to take on a task that is too big to handle.",
+      "topic": "Grammar — Idiom",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D759",
+      "questionText": "'Turn up' means —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "To arrive or appear"
+        },
+        {
+          "letter": "B",
+          "text": "To increase the volume"
+        },
+        {
+          "letter": "C",
+          "text": "To turn around"
+        },
+        {
+          "letter": "D",
+          "text": "To switch on"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Turn up' means to arrive or appear, often unexpectedly.",
+      "topic": "Grammar — Phrasal verb",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D760",
+      "questionText": "'Break out' means —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "To break something"
+        },
+        {
+          "letter": "B",
+          "text": "To go out for a walk"
+        },
+        {
+          "letter": "C",
+          "text": "To escape from prison"
+        },
+        {
+          "letter": "D",
+          "text": "To stop working"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'Break out' means to escape, for example from prison.",
+      "topic": "Grammar — Phrasal verb",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D761",
+      "questionText": "'Set up' means —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "To arrange a meeting only"
+        },
+        {
+          "letter": "B",
+          "text": "To establish"
+        },
+        {
+          "letter": "C",
+          "text": "To put away"
+        },
+        {
+          "letter": "D",
+          "text": "To set down"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Set up' means to establish something, such as a business.",
+      "topic": "Grammar — Phrasal verb",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D762",
+      "questionText": "Choose the passive form: 'She sings a song.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A song was sung by her."
+        },
+        {
+          "letter": "B",
+          "text": "A song is sang by her."
+        },
+        {
+          "letter": "C",
+          "text": "A song has been sung by her."
+        },
+        {
+          "letter": "D",
+          "text": "A song is sung by her."
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Present simple active becomes 'is + past participle' in the passive.",
+      "topic": "Grammar — Voice",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D763",
+      "questionText": "Choose the passive form: 'We have won the match.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The match has been won by us."
+        },
+        {
+          "letter": "B",
+          "text": "The match was won by us."
+        },
+        {
+          "letter": "C",
+          "text": "The match has won by us."
+        },
+        {
+          "letter": "D",
+          "text": "The match is won by us."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Present perfect active becomes 'has been + past participle' in the passive.",
+      "topic": "Grammar — Voice",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D764",
+      "questionText": "Choose the indirect speech: She said, \"I am reading a book.\"",
+      "options": [
+        {
+          "letter": "A",
+          "text": "She said that she reads a book."
+        },
+        {
+          "letter": "B",
+          "text": "She said that she was reading a book."
+        },
+        {
+          "letter": "C",
+          "text": "She said that I am reading a book."
+        },
+        {
+          "letter": "D",
+          "text": "She said that she is reading a book."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "In indirect speech the present continuous changes to past continuous and 'I' becomes 'she'.",
+      "topic": "Grammar — Narration",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D765",
+      "questionText": "Choose the correct tag: 'It is raining, ___?'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "doesn't it"
+        },
+        {
+          "letter": "B",
+          "text": "is it"
+        },
+        {
+          "letter": "C",
+          "text": "isn't it"
+        },
+        {
+          "letter": "D",
+          "text": "aren't it"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "A positive statement takes a negative tag: 'isn't it?'.",
+      "topic": "Grammar — Tag question",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D766",
+      "questionText": "Choose the correct tag: 'You have done it, ___?'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "have you"
+        },
+        {
+          "letter": "B",
+          "text": "didn't you"
+        },
+        {
+          "letter": "C",
+          "text": "don't you"
+        },
+        {
+          "letter": "D",
+          "text": "haven't you"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Present perfect positive takes the negative tag 'haven't you?'.",
+      "topic": "Grammar — Tag question",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D767",
+      "questionText": "Fill in the blank: 'He is ___ European.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "no article"
+        },
+        {
+          "letter": "B",
+          "text": "an"
+        },
+        {
+          "letter": "C",
+          "text": "the"
+        },
+        {
+          "letter": "D",
+          "text": "a"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'European' begins with a consonant sound (yu), so 'a European'.",
+      "topic": "Grammar — Article",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D768",
+      "questionText": "Fill in the blank: 'He has ___ MA degree.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "the"
+        },
+        {
+          "letter": "B",
+          "text": "a"
+        },
+        {
+          "letter": "C",
+          "text": "no article"
+        },
+        {
+          "letter": "D",
+          "text": "an"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'MA' begins with a vowel sound (em), so 'an MA degree'.",
+      "topic": "Grammar — Article",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D769",
+      "questionText": "One who writes poems is called —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Dramatist"
+        },
+        {
+          "letter": "B",
+          "text": "Essayist"
+        },
+        {
+          "letter": "C",
+          "text": "Poet"
+        },
+        {
+          "letter": "D",
+          "text": "Novelist"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "One who writes poems is called a poet.",
+      "topic": "Grammar — One word",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D770",
+      "questionText": "Choose the correctly spelt word — 'bureaucracy'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Bureaucracy"
+        },
+        {
+          "letter": "B",
+          "text": "Burocracy"
+        },
+        {
+          "letter": "C",
+          "text": "Bureaucrasy"
+        },
+        {
+          "letter": "D",
+          "text": "Beurocracy"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The correct spelling is 'bureaucracy'.",
+      "topic": "Grammar — Spelling",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-I121",
+      "questionText": "Choose the synonym of 'obstinate'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "stubborn"
+        },
+        {
+          "letter": "B",
+          "text": "flexible"
+        },
+        {
+          "letter": "C",
+          "text": "polite"
+        },
+        {
+          "letter": "D",
+          "text": "calm"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Obstinate' means stubborn.",
+      "topic": "Vocabulary",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I122",
+      "questionText": "Choose the synonym of 'vivid'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "dull"
+        },
+        {
+          "letter": "B",
+          "text": "bright"
+        },
+        {
+          "letter": "C",
+          "text": "vague"
+        },
+        {
+          "letter": "D",
+          "text": "silent"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Vivid' means bright and clear.",
+      "topic": "Vocabulary",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I123",
+      "questionText": "Choose the synonym of 'accurate'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "cruel"
+        },
+        {
+          "letter": "B",
+          "text": "exact"
+        },
+        {
+          "letter": "C",
+          "text": "hot"
+        },
+        {
+          "letter": "D",
+          "text": "relieve"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'accurate' means 'exact'.",
+      "topic": "Vocabulary",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I124",
+      "questionText": "Choose the synonym of 'adverse'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "hide"
+        },
+        {
+          "letter": "B",
+          "text": "unfavourable"
+        },
+        {
+          "letter": "C",
+          "text": "hot"
+        },
+        {
+          "letter": "D",
+          "text": "plentiful"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'adverse' means 'unfavourable'.",
+      "topic": "Vocabulary",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I125",
+      "questionText": "Choose the synonym of 'alleviate'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "keen"
+        },
+        {
+          "letter": "B",
+          "text": "careful"
+        },
+        {
+          "letter": "C",
+          "text": "relieve"
+        },
+        {
+          "letter": "D",
+          "text": "sympathy"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'alleviate' means 'relieve'.",
+      "topic": "Vocabulary",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I126",
+      "questionText": "Choose the synonym of 'ambiguous'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "sympathy"
+        },
+        {
+          "letter": "B",
+          "text": "hardworking"
+        },
+        {
+          "letter": "C",
+          "text": "unclear"
+        },
+        {
+          "letter": "D",
+          "text": "easy"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'ambiguous' means 'unclear'.",
+      "topic": "Vocabulary",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I127",
+      "questionText": "Choose the synonym of 'scarce'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "common"
+        },
+        {
+          "letter": "B",
+          "text": "plentiful"
+        },
+        {
+          "letter": "C",
+          "text": "rare"
+        },
+        {
+          "letter": "D",
+          "text": "cheap"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'Scarce' means rare or in short supply.",
+      "topic": "Vocabulary",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I128",
+      "questionText": "Choose the synonym of 'anonymous'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "hard"
+        },
+        {
+          "letter": "B",
+          "text": "graceful"
+        },
+        {
+          "letter": "C",
+          "text": "nameless"
+        },
+        {
+          "letter": "D",
+          "text": "obvious"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'anonymous' means 'nameless'.",
+      "topic": "Vocabulary",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I129",
+      "questionText": "Choose the synonym of 'apparent'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "graceful"
+        },
+        {
+          "letter": "B",
+          "text": "short"
+        },
+        {
+          "letter": "C",
+          "text": "obvious"
+        },
+        {
+          "letter": "D",
+          "text": "poor"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'apparent' means 'obvious'.",
+      "topic": "Vocabulary",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I130",
+      "questionText": "Choose the synonym of 'authentic'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "big"
+        },
+        {
+          "letter": "B",
+          "text": "modern"
+        },
+        {
+          "letter": "C",
+          "text": "relieve"
+        },
+        {
+          "letter": "D",
+          "text": "genuine"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'authentic' means 'genuine'.",
+      "topic": "Vocabulary",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I131",
+      "questionText": "Choose the synonym of 'barrier'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "obstacle"
+        },
+        {
+          "letter": "B",
+          "text": "easy"
+        },
+        {
+          "letter": "C",
+          "text": "courageous"
+        },
+        {
+          "letter": "D",
+          "text": "slow"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'barrier' means 'obstacle'.",
+      "topic": "Vocabulary",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I132",
+      "questionText": "Choose the synonym of 'benevolent'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "short"
+        },
+        {
+          "letter": "B",
+          "text": "rich"
+        },
+        {
+          "letter": "C",
+          "text": "kind"
+        },
+        {
+          "letter": "D",
+          "text": "happy"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'benevolent' means 'kind'.",
+      "topic": "Vocabulary",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I133",
+      "questionText": "Choose the synonym of 'fragile'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "strong"
+        },
+        {
+          "letter": "B",
+          "text": "delicate"
+        },
+        {
+          "letter": "C",
+          "text": "heavy"
+        },
+        {
+          "letter": "D",
+          "text": "rough"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Fragile' means delicate.",
+      "topic": "Vocabulary",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I134",
+      "questionText": "Choose the synonym of 'brief'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "sympathy"
+        },
+        {
+          "letter": "B",
+          "text": "varied"
+        },
+        {
+          "letter": "C",
+          "text": "brave"
+        },
+        {
+          "letter": "D",
+          "text": "short"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'brief' means 'short'.",
+      "topic": "Vocabulary",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I135",
+      "questionText": "Choose the synonym of 'calm'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "joy"
+        },
+        {
+          "letter": "B",
+          "text": "peaceful"
+        },
+        {
+          "letter": "C",
+          "text": "varied"
+        },
+        {
+          "letter": "D",
+          "text": "graceful"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'calm' means 'peaceful'.",
+      "topic": "Vocabulary",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I136",
+      "questionText": "Choose the synonym of 'candid'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "unfavourable"
+        },
+        {
+          "letter": "B",
+          "text": "good"
+        },
+        {
+          "letter": "C",
+          "text": "cruel"
+        },
+        {
+          "letter": "D",
+          "text": "frank"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'candid' means 'frank'.",
+      "topic": "Vocabulary",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I137",
+      "questionText": "Choose the synonym of 'cautious'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "careful"
+        },
+        {
+          "letter": "B",
+          "text": "hard"
+        },
+        {
+          "letter": "C",
+          "text": "brave"
+        },
+        {
+          "letter": "D",
+          "text": "peaceful"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'cautious' means 'careful'.",
+      "topic": "Vocabulary",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I138",
+      "questionText": "Choose the synonym of 'cease'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "keen"
+        },
+        {
+          "letter": "B",
+          "text": "leave"
+        },
+        {
+          "letter": "C",
+          "text": "stop"
+        },
+        {
+          "letter": "D",
+          "text": "old"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'cease' means 'stop'.",
+      "topic": "Vocabulary",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I139",
+      "questionText": "Choose the synonym of 'compassion'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "unfavourable"
+        },
+        {
+          "letter": "B",
+          "text": "bad"
+        },
+        {
+          "letter": "C",
+          "text": "bravery"
+        },
+        {
+          "letter": "D",
+          "text": "sympathy"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'compassion' means 'sympathy'.",
+      "topic": "Vocabulary",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I140",
+      "questionText": "Choose the synonym of 'conceal'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "leave"
+        },
+        {
+          "letter": "B",
+          "text": "hide"
+        },
+        {
+          "letter": "C",
+          "text": "plentiful"
+        },
+        {
+          "letter": "D",
+          "text": "bad"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'conceal' means 'hide'.",
+      "topic": "Vocabulary",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I141",
+      "questionText": "Choose the synonym of 'contemporary'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "new"
+        },
+        {
+          "letter": "B",
+          "text": "exact"
+        },
+        {
+          "letter": "C",
+          "text": "weak"
+        },
+        {
+          "letter": "D",
+          "text": "modern"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'contemporary' means 'modern'.",
+      "topic": "Vocabulary",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I142",
+      "questionText": "Choose the synonym of 'courage'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "bravery"
+        },
+        {
+          "letter": "B",
+          "text": "courageous"
+        },
+        {
+          "letter": "C",
+          "text": "poor"
+        },
+        {
+          "letter": "D",
+          "text": "stop"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'courage' means 'bravery'.",
+      "topic": "Vocabulary",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I143",
+      "questionText": "Choose the synonym of 'crucial'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "bravery"
+        },
+        {
+          "letter": "B",
+          "text": "old"
+        },
+        {
+          "letter": "C",
+          "text": "weak"
+        },
+        {
+          "letter": "D",
+          "text": "important"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'crucial' means 'important'.",
+      "topic": "Vocabulary",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I144",
+      "questionText": "Choose the synonym of 'delight'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "reduce"
+        },
+        {
+          "letter": "B",
+          "text": "true"
+        },
+        {
+          "letter": "C",
+          "text": "joy"
+        },
+        {
+          "letter": "D",
+          "text": "happy"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'delight' means 'joy'.",
+      "topic": "Vocabulary",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I145",
+      "questionText": "Choose the synonym of 'gloomy'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "cheerful"
+        },
+        {
+          "letter": "B",
+          "text": "dreary"
+        },
+        {
+          "letter": "C",
+          "text": "bright"
+        },
+        {
+          "letter": "D",
+          "text": "calm"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Gloomy' means dreary and dark.",
+      "topic": "Vocabulary",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I146",
+      "questionText": "Choose the synonym of 'diminish'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "big"
+        },
+        {
+          "letter": "B",
+          "text": "reduce"
+        },
+        {
+          "letter": "C",
+          "text": "sad"
+        },
+        {
+          "letter": "D",
+          "text": "varied"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'diminish' means 'reduce'.",
+      "topic": "Vocabulary",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I147",
+      "questionText": "Choose the synonym of 'disaster'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "poor"
+        },
+        {
+          "letter": "B",
+          "text": "weak"
+        },
+        {
+          "letter": "C",
+          "text": "true"
+        },
+        {
+          "letter": "D",
+          "text": "calamity"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'disaster' means 'calamity'.",
+      "topic": "Vocabulary",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I148",
+      "questionText": "Choose the synonym of 'diverse'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "hard"
+        },
+        {
+          "letter": "B",
+          "text": "weak"
+        },
+        {
+          "letter": "C",
+          "text": "false"
+        },
+        {
+          "letter": "D",
+          "text": "varied"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'diverse' means 'varied'.",
+      "topic": "Vocabulary",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I149",
+      "questionText": "Choose the synonym of 'eager'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "bad"
+        },
+        {
+          "letter": "B",
+          "text": "keen"
+        },
+        {
+          "letter": "C",
+          "text": "unfavourable"
+        },
+        {
+          "letter": "D",
+          "text": "reduce"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'eager' means 'keen'.",
+      "topic": "Vocabulary",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I150",
+      "questionText": "Choose the synonym of 'elegant'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "graceful"
+        },
+        {
+          "letter": "B",
+          "text": "calamity"
+        },
+        {
+          "letter": "C",
+          "text": "obstacle"
+        },
+        {
+          "letter": "D",
+          "text": "good"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'elegant' means 'graceful'.",
+      "topic": "Vocabulary",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I151",
+      "questionText": "Choose the antonym of 'honesty'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "truth"
+        },
+        {
+          "letter": "B",
+          "text": "dishonesty"
+        },
+        {
+          "letter": "C",
+          "text": "fairness"
+        },
+        {
+          "letter": "D",
+          "text": "loyalty"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The antonym of 'honesty' is 'dishonesty'.",
+      "topic": "Vocabulary",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I152",
+      "questionText": "Choose the antonym of 'arrival'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "coming"
+        },
+        {
+          "letter": "B",
+          "text": "departure"
+        },
+        {
+          "letter": "C",
+          "text": "entry"
+        },
+        {
+          "letter": "D",
+          "text": "return"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The antonym of 'arrival' is 'departure'.",
+      "topic": "Vocabulary",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I153",
+      "questionText": "Choose the antonym of 'bright'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "dull"
+        },
+        {
+          "letter": "B",
+          "text": "dark"
+        },
+        {
+          "letter": "C",
+          "text": "small"
+        },
+        {
+          "letter": "D",
+          "text": "hot"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The opposite of 'bright' is 'dull'.",
+      "topic": "Vocabulary",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I154",
+      "questionText": "Choose the antonym of 'cruel'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "bad"
+        },
+        {
+          "letter": "B",
+          "text": "kind"
+        },
+        {
+          "letter": "C",
+          "text": "dark"
+        },
+        {
+          "letter": "D",
+          "text": "temporary"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The opposite of 'cruel' is 'kind'.",
+      "topic": "Vocabulary",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I155",
+      "questionText": "Choose the antonym of 'deep'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "pessimistic"
+        },
+        {
+          "letter": "B",
+          "text": "cowardly"
+        },
+        {
+          "letter": "C",
+          "text": "bad"
+        },
+        {
+          "letter": "D",
+          "text": "shallow"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "The opposite of 'deep' is 'shallow'.",
+      "topic": "Vocabulary",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I156",
+      "questionText": "Choose the antonym of 'scarce'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "rare"
+        },
+        {
+          "letter": "B",
+          "text": "plentiful"
+        },
+        {
+          "letter": "C",
+          "text": "few"
+        },
+        {
+          "letter": "D",
+          "text": "little"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The antonym of 'scarce' is 'plentiful'.",
+      "topic": "Vocabulary",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I157",
+      "questionText": "Choose the antonym of 'obedient'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "faithful"
+        },
+        {
+          "letter": "B",
+          "text": "disobedient"
+        },
+        {
+          "letter": "C",
+          "text": "loyal"
+        },
+        {
+          "letter": "D",
+          "text": "humble"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The antonym of 'obedient' is 'disobedient'.",
+      "topic": "Vocabulary",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I158",
+      "questionText": "Choose the antonym of 'false'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "poor"
+        },
+        {
+          "letter": "B",
+          "text": "temporary"
+        },
+        {
+          "letter": "C",
+          "text": "rich"
+        },
+        {
+          "letter": "D",
+          "text": "true"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "The opposite of 'false' is 'true'.",
+      "topic": "Vocabulary",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I159",
+      "questionText": "Choose the antonym of 'noisy'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "loud"
+        },
+        {
+          "letter": "B",
+          "text": "quiet"
+        },
+        {
+          "letter": "C",
+          "text": "harsh"
+        },
+        {
+          "letter": "D",
+          "text": "busy"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The antonym of 'noisy' is 'quiet'.",
+      "topic": "Vocabulary",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I160",
+      "questionText": "Choose the antonym of 'wealthy'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "rich"
+        },
+        {
+          "letter": "B",
+          "text": "poor"
+        },
+        {
+          "letter": "C",
+          "text": "lucky"
+        },
+        {
+          "letter": "D",
+          "text": "proud"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The antonym of 'wealthy' is 'poor'.",
+      "topic": "Vocabulary",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I161",
+      "questionText": "Choose the antonym of 'rigid'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "stiff"
+        },
+        {
+          "letter": "B",
+          "text": "flexible"
+        },
+        {
+          "letter": "C",
+          "text": "firm"
+        },
+        {
+          "letter": "D",
+          "text": "hard"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The antonym of 'rigid' is 'flexible'.",
+      "topic": "Vocabulary",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I162",
+      "questionText": "Choose the antonym of 'hot'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "sad"
+        },
+        {
+          "letter": "B",
+          "text": "cold"
+        },
+        {
+          "letter": "C",
+          "text": "cruel"
+        },
+        {
+          "letter": "D",
+          "text": "shallow"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The opposite of 'hot' is 'cold'.",
+      "topic": "Vocabulary",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I163",
+      "questionText": "Choose the antonym of 'gentle'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "soft"
+        },
+        {
+          "letter": "B",
+          "text": "rough"
+        },
+        {
+          "letter": "C",
+          "text": "mild"
+        },
+        {
+          "letter": "D",
+          "text": "calm"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The antonym of 'gentle' is 'rough'.",
+      "topic": "Vocabulary",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I164",
+      "questionText": "Choose the antonym of 'innocent'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "guilty"
+        },
+        {
+          "letter": "B",
+          "text": "new"
+        },
+        {
+          "letter": "C",
+          "text": "true"
+        },
+        {
+          "letter": "D",
+          "text": "dark"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The opposite of 'innocent' is 'guilty'.",
+      "topic": "Vocabulary",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I165",
+      "questionText": "Choose the antonym of 'just'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "rich"
+        },
+        {
+          "letter": "B",
+          "text": "new"
+        },
+        {
+          "letter": "C",
+          "text": "unjust"
+        },
+        {
+          "letter": "D",
+          "text": "bad"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "The opposite of 'just' is 'unjust'.",
+      "topic": "Vocabulary",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I166",
+      "questionText": "Choose the antonym of 'kind'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "false"
+        },
+        {
+          "letter": "B",
+          "text": "cruel"
+        },
+        {
+          "letter": "C",
+          "text": "bright"
+        },
+        {
+          "letter": "D",
+          "text": "rude"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The opposite of 'kind' is 'cruel'.",
+      "topic": "Vocabulary",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I167",
+      "questionText": "Choose the antonym of 'expand'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "enlarge"
+        },
+        {
+          "letter": "B",
+          "text": "contract"
+        },
+        {
+          "letter": "C",
+          "text": "extend"
+        },
+        {
+          "letter": "D",
+          "text": "widen"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The antonym of 'expand' is 'contract'.",
+      "topic": "Vocabulary",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I168",
+      "questionText": "Choose the antonym of 'legal'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "old"
+        },
+        {
+          "letter": "B",
+          "text": "new"
+        },
+        {
+          "letter": "C",
+          "text": "guilty"
+        },
+        {
+          "letter": "D",
+          "text": "illegal"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "The opposite of 'legal' is 'illegal'.",
+      "topic": "Vocabulary",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I169",
+      "questionText": "Choose the antonym of 'loyal'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "modern"
+        },
+        {
+          "letter": "B",
+          "text": "kind"
+        },
+        {
+          "letter": "C",
+          "text": "disloyal"
+        },
+        {
+          "letter": "D",
+          "text": "small"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "The opposite of 'loyal' is 'disloyal'.",
+      "topic": "Vocabulary",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I170",
+      "questionText": "Choose the antonym of 'moral'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "rich"
+        },
+        {
+          "letter": "B",
+          "text": "modern"
+        },
+        {
+          "letter": "C",
+          "text": "immoral"
+        },
+        {
+          "letter": "D",
+          "text": "hot"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "The opposite of 'moral' is 'immoral'.",
+      "topic": "Vocabulary",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I171",
+      "questionText": "Choose the antonym of 'natural'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "full"
+        },
+        {
+          "letter": "B",
+          "text": "temporary"
+        },
+        {
+          "letter": "C",
+          "text": "hard"
+        },
+        {
+          "letter": "D",
+          "text": "artificial"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "The opposite of 'natural' is 'artificial'.",
+      "topic": "Vocabulary",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I172",
+      "questionText": "Choose the antonym of 'tidy'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "neat"
+        },
+        {
+          "letter": "B",
+          "text": "messy"
+        },
+        {
+          "letter": "C",
+          "text": "clean"
+        },
+        {
+          "letter": "D",
+          "text": "orderly"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The antonym of 'tidy' is 'messy'.",
+      "topic": "Vocabulary",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I173",
+      "questionText": "Choose the antonym of 'permanent'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "dishonest"
+        },
+        {
+          "letter": "B",
+          "text": "bad"
+        },
+        {
+          "letter": "C",
+          "text": "temporary"
+        },
+        {
+          "letter": "D",
+          "text": "cruel"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "The opposite of 'permanent' is 'temporary'.",
+      "topic": "Vocabulary",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I174",
+      "questionText": "Choose the antonym of 'frequent'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "often"
+        },
+        {
+          "letter": "B",
+          "text": "rare"
+        },
+        {
+          "letter": "C",
+          "text": "usual"
+        },
+        {
+          "letter": "D",
+          "text": "common"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The antonym of 'frequent' is 'rare'.",
+      "topic": "Vocabulary",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I175",
+      "questionText": "Choose the antonym of 'poor'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "rude"
+        },
+        {
+          "letter": "B",
+          "text": "rich"
+        },
+        {
+          "letter": "C",
+          "text": "cold"
+        },
+        {
+          "letter": "D",
+          "text": "kind"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The opposite of 'poor' is 'rich'.",
+      "topic": "Vocabulary",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I176",
+      "questionText": "Each of the students ___ present today.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "is"
+        },
+        {
+          "letter": "B",
+          "text": "are"
+        },
+        {
+          "letter": "C",
+          "text": "were"
+        },
+        {
+          "letter": "D",
+          "text": "have"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Each' is singular, so it takes the singular verb 'is'.",
+      "topic": "Subject-verb agreement",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I177",
+      "questionText": "The committee ___ decided to postpone the meeting.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "has"
+        },
+        {
+          "letter": "B",
+          "text": "have"
+        },
+        {
+          "letter": "C",
+          "text": "were"
+        },
+        {
+          "letter": "D",
+          "text": "are"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "A committee acting as one unit takes a singular verb.",
+      "topic": "Subject-verb agreement",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I178",
+      "questionText": "Each of the students ___ a pen.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "has"
+        },
+        {
+          "letter": "B",
+          "text": "were"
+        },
+        {
+          "letter": "C",
+          "text": "are"
+        },
+        {
+          "letter": "D",
+          "text": "have"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Each' takes a singular verb.",
+      "topic": "Subject-verb agreement",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I179",
+      "questionText": "They are interested ___ cricket.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "in"
+        },
+        {
+          "letter": "B",
+          "text": "on"
+        },
+        {
+          "letter": "C",
+          "text": "at"
+        },
+        {
+          "letter": "D",
+          "text": "of"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Interested in' is the correct collocation — interested in cricket, interested in reading.",
+      "topic": "Preposition",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I180",
+      "questionText": "You should depend ___ your own effort.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "on"
+        },
+        {
+          "letter": "B",
+          "text": "to"
+        },
+        {
+          "letter": "C",
+          "text": "at"
+        },
+        {
+          "letter": "D",
+          "text": "in"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Depend on' is the correct phrase.",
+      "topic": "Preposition",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I181",
+      "questionText": "The book is divided ___ three chapters.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "into"
+        },
+        {
+          "letter": "B",
+          "text": "in"
+        },
+        {
+          "letter": "C",
+          "text": "on"
+        },
+        {
+          "letter": "D",
+          "text": "to"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Divided into' is the correct collocation — a book is divided into chapters.",
+      "topic": "Preposition",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I182",
+      "questionText": "___ honest man always speaks the truth.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "An"
+        },
+        {
+          "letter": "B",
+          "text": "The"
+        },
+        {
+          "letter": "C",
+          "text": "A"
+        },
+        {
+          "letter": "D",
+          "text": "No article"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Honest' begins with a vowel sound, so 'an' is used.",
+      "topic": "Article",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I183",
+      "questionText": "She is ___ honest woman.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "a"
+        },
+        {
+          "letter": "B",
+          "text": "an"
+        },
+        {
+          "letter": "C",
+          "text": "the"
+        },
+        {
+          "letter": "D",
+          "text": "no article"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Honest' begins with a silent 'h', so it takes 'an'.",
+      "topic": "Article",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I184",
+      "questionText": "She ___ to school every day.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "gone"
+        },
+        {
+          "letter": "B",
+          "text": "go"
+        },
+        {
+          "letter": "C",
+          "text": "goes"
+        },
+        {
+          "letter": "D",
+          "text": "going"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Present simple with third person singular takes 'goes'.",
+      "topic": "Tense",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I185",
+      "questionText": "It ___ raining now.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "is"
+        },
+        {
+          "letter": "B",
+          "text": "are"
+        },
+        {
+          "letter": "C",
+          "text": "was"
+        },
+        {
+          "letter": "D",
+          "text": "were"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "With 'now', the present continuous 'is raining' is used.",
+      "topic": "Tense",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I186",
+      "questionText": "I ___ him yesterday.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "seeing"
+        },
+        {
+          "letter": "B",
+          "text": "saw"
+        },
+        {
+          "letter": "C",
+          "text": "see"
+        },
+        {
+          "letter": "D",
+          "text": "seen"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Past simple of 'see' is 'saw'.",
+      "topic": "Tense",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I187",
+      "questionText": "The letter ___ yesterday.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "was written"
+        },
+        {
+          "letter": "B",
+          "text": "has written"
+        },
+        {
+          "letter": "C",
+          "text": "wrote"
+        },
+        {
+          "letter": "D",
+          "text": "is written"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Passive past: 'was written'.",
+      "topic": "Voice",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I188",
+      "questionText": "The work ___ by them tomorrow.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "will do"
+        },
+        {
+          "letter": "B",
+          "text": "will be done"
+        },
+        {
+          "letter": "C",
+          "text": "is done"
+        },
+        {
+          "letter": "D",
+          "text": "has done"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Passive future: 'will be done'.",
+      "topic": "Voice",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I189",
+      "questionText": "He said, 'I am busy.' — He said that he ___ busy.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "has been"
+        },
+        {
+          "letter": "B",
+          "text": "is"
+        },
+        {
+          "letter": "C",
+          "text": "was"
+        },
+        {
+          "letter": "D",
+          "text": "will be"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "In reported speech the present simple shifts to past simple.",
+      "topic": "Narration",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I190",
+      "questionText": "She asked me where I ___.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "had live"
+        },
+        {
+          "letter": "B",
+          "text": "living"
+        },
+        {
+          "letter": "C",
+          "text": "live"
+        },
+        {
+          "letter": "D",
+          "text": "lived"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Reported question uses past simple 'lived'.",
+      "topic": "Narration",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I191",
+      "questionText": "If he works hard, he ___ succeed.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "will"
+        },
+        {
+          "letter": "B",
+          "text": "can"
+        },
+        {
+          "letter": "C",
+          "text": "shall"
+        },
+        {
+          "letter": "D",
+          "text": "would"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "First conditional: if + present, will + verb.",
+      "topic": "Conditional",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I192",
+      "questionText": "If I were rich, I ___ travel the world.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "can"
+        },
+        {
+          "letter": "B",
+          "text": "shall"
+        },
+        {
+          "letter": "C",
+          "text": "would"
+        },
+        {
+          "letter": "D",
+          "text": "will"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Second conditional uses 'would'.",
+      "topic": "Conditional",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I193",
+      "questionText": "He has been ill ___ Monday.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "since"
+        },
+        {
+          "letter": "B",
+          "text": "from"
+        },
+        {
+          "letter": "C",
+          "text": "for"
+        },
+        {
+          "letter": "D",
+          "text": "by"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Since' is used with a point of time.",
+      "topic": "Preposition",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I194",
+      "questionText": "It has been raining ___ two hours.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "for"
+        },
+        {
+          "letter": "B",
+          "text": "from"
+        },
+        {
+          "letter": "C",
+          "text": "since"
+        },
+        {
+          "letter": "D",
+          "text": "at"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'For' is used with a period of time.",
+      "topic": "Preposition",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I195",
+      "questionText": "The teacher divided the sweets ___ the children.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "in"
+        },
+        {
+          "letter": "B",
+          "text": "among"
+        },
+        {
+          "letter": "C",
+          "text": "between"
+        },
+        {
+          "letter": "D",
+          "text": "with"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Among' is used for more than two.",
+      "topic": "Preposition",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I196",
+      "questionText": "There is no difference ___ the two books.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "between"
+        },
+        {
+          "letter": "B",
+          "text": "among"
+        },
+        {
+          "letter": "C",
+          "text": "in"
+        },
+        {
+          "letter": "D",
+          "text": "of"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Between' is used for two things.",
+      "topic": "Preposition",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I197",
+      "questionText": "She is good ___ singing.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "at"
+        },
+        {
+          "letter": "B",
+          "text": "in"
+        },
+        {
+          "letter": "C",
+          "text": "on"
+        },
+        {
+          "letter": "D",
+          "text": "of"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Good' is followed by 'at' when it means skilled.",
+      "topic": "Preposition",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I198",
+      "questionText": "He succeeded ___ passing the examination.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "by"
+        },
+        {
+          "letter": "B",
+          "text": "on"
+        },
+        {
+          "letter": "C",
+          "text": "in"
+        },
+        {
+          "letter": "D",
+          "text": "at"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'Succeed in' is correct.",
+      "topic": "Preposition",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I199",
+      "questionText": "Choose the correct sentence: 'He is senior ___ me.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "from"
+        },
+        {
+          "letter": "B",
+          "text": "over"
+        },
+        {
+          "letter": "C",
+          "text": "to"
+        },
+        {
+          "letter": "D",
+          "text": "than"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'Senior to' is correct; 'senior' does not take 'than'.",
+      "topic": "Correct sentence",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I200",
+      "questionText": "Choose the correct sentence: 'I prefer tea ___ coffee.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "from"
+        },
+        {
+          "letter": "B",
+          "text": "than"
+        },
+        {
+          "letter": "C",
+          "text": "to"
+        },
+        {
+          "letter": "D",
+          "text": "over"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'Prefer' takes 'to'.",
+      "topic": "Correct sentence",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I201",
+      "questionText": "He ___ (go) home yesterday.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "gone"
+        },
+        {
+          "letter": "B",
+          "text": "going"
+        },
+        {
+          "letter": "C",
+          "text": "went"
+        },
+        {
+          "letter": "D",
+          "text": "goes"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Past simple 'went' fits 'yesterday'.",
+      "topic": "Right form of verb",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I202",
+      "questionText": "The train had left before we ___ (reach) the station.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "reached"
+        },
+        {
+          "letter": "B",
+          "text": "reach"
+        },
+        {
+          "letter": "C",
+          "text": "had reached"
+        },
+        {
+          "letter": "D",
+          "text": "reaching"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "After 'before' with past perfect in the main clause, the subordinate clause takes past simple — 'reached'.",
+      "topic": "Right form of verb",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I203",
+      "questionText": "I have just ___ (finish) my work.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "finishing"
+        },
+        {
+          "letter": "B",
+          "text": "finished"
+        },
+        {
+          "letter": "C",
+          "text": "finish"
+        },
+        {
+          "letter": "D",
+          "text": "finishes"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Present perfect takes past participle 'finished'.",
+      "topic": "Right form of verb",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I204",
+      "questionText": "The news ___ true.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "are"
+        },
+        {
+          "letter": "B",
+          "text": "have been"
+        },
+        {
+          "letter": "C",
+          "text": "were"
+        },
+        {
+          "letter": "D",
+          "text": "is"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'News' is uncountable and takes a singular verb.",
+      "topic": "Subject-verb agreement",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I205",
+      "questionText": "Mathematics ___ my favourite subject.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "have"
+        },
+        {
+          "letter": "B",
+          "text": "were"
+        },
+        {
+          "letter": "C",
+          "text": "are"
+        },
+        {
+          "letter": "D",
+          "text": "is"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'Mathematics' takes a singular verb.",
+      "topic": "Subject-verb agreement",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I206",
+      "questionText": "What does the idiom 'To bite the dust' mean?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "To be very expensive"
+        },
+        {
+          "letter": "B",
+          "text": "To be defeated"
+        },
+        {
+          "letter": "C",
+          "text": "To say exactly the right thing"
+        },
+        {
+          "letter": "D",
+          "text": "To start a conversation"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'To bite the dust' means: To be defeated.",
+      "topic": "Idioms and phrases",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I207",
+      "questionText": "What does the idiom 'A bolt from the blue' mean?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "An unexpected event"
+        },
+        {
+          "letter": "B",
+          "text": "To be very expensive"
+        },
+        {
+          "letter": "C",
+          "text": "Very rarely"
+        },
+        {
+          "letter": "D",
+          "text": "To reveal a secret"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'A bolt from the blue' means: An unexpected event.",
+      "topic": "Idioms and phrases",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I208",
+      "questionText": "What does the idiom 'To call it a day' mean?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "To stop working"
+        },
+        {
+          "letter": "B",
+          "text": "To be very expensive"
+        },
+        {
+          "letter": "C",
+          "text": "To do something cheaply and quickly"
+        },
+        {
+          "letter": "D",
+          "text": "Slightly ill"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'To call it a day' means: To stop working.",
+      "topic": "Idioms and phrases",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I209",
+      "questionText": "What does the idiom 'To break the ice' mean?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "To do something cheaply and quickly"
+        },
+        {
+          "letter": "B",
+          "text": "To say exactly the right thing"
+        },
+        {
+          "letter": "C",
+          "text": "To study or work late at night"
+        },
+        {
+          "letter": "D",
+          "text": "To start a conversation"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'To break the ice' means: To start a conversation.",
+      "topic": "Idioms and phrases",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I210",
+      "questionText": "What does the idiom 'Once in a blue moon' mean?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "To regret something past that cannot be changed"
+        },
+        {
+          "letter": "B",
+          "text": "By any means possible"
+        },
+        {
+          "letter": "C",
+          "text": "Slightly ill"
+        },
+        {
+          "letter": "D",
+          "text": "Very rarely"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'Once in a blue moon' means: Very rarely.",
+      "topic": "Idioms and phrases",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I211",
+      "questionText": "What does the idiom 'To spill the beans' mean?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "To stop working"
+        },
+        {
+          "letter": "B",
+          "text": "To be defeated"
+        },
+        {
+          "letter": "C",
+          "text": "To reveal a secret"
+        },
+        {
+          "letter": "D",
+          "text": "To say exactly the right thing"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'To spill the beans' means: To reveal a secret.",
+      "topic": "Idioms and phrases",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I212",
+      "questionText": "What does the idiom 'Under the weather' mean?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Practical and realistic"
+        },
+        {
+          "letter": "B",
+          "text": "To do something cheaply and quickly"
+        },
+        {
+          "letter": "C",
+          "text": "Slightly ill"
+        },
+        {
+          "letter": "D",
+          "text": "To be defeated"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'Under the weather' means: Slightly ill.",
+      "topic": "Idioms and phrases",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I213",
+      "questionText": "What does the idiom 'To hit the nail on the head' mean?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "To say exactly the right thing"
+        },
+        {
+          "letter": "B",
+          "text": "Slightly ill"
+        },
+        {
+          "letter": "C",
+          "text": "To do something cheaply and quickly"
+        },
+        {
+          "letter": "D",
+          "text": "Very rarely"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'To hit the nail on the head' means: To say exactly the right thing.",
+      "topic": "Idioms and phrases",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I214",
+      "questionText": "What does the idiom 'The ball is in your court' mean?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "It is your turn to act"
+        },
+        {
+          "letter": "B",
+          "text": "To stop working"
+        },
+        {
+          "letter": "C",
+          "text": "An unexpected event"
+        },
+        {
+          "letter": "D",
+          "text": "By any means possible"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'The ball is in your court' means: It is your turn to act.",
+      "topic": "Idioms and phrases",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I215",
+      "questionText": "What does the idiom 'To cost an arm and a leg' mean?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "To stop working"
+        },
+        {
+          "letter": "B",
+          "text": "To regret something past that cannot be changed"
+        },
+        {
+          "letter": "C",
+          "text": "To be very expensive"
+        },
+        {
+          "letter": "D",
+          "text": "To be defeated"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'To cost an arm and a leg' means: To be very expensive.",
+      "topic": "Idioms and phrases",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I216",
+      "questionText": "What does the idiom 'To burn the midnight oil' mean?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Practical and realistic"
+        },
+        {
+          "letter": "B",
+          "text": "Slightly ill"
+        },
+        {
+          "letter": "C",
+          "text": "To be defeated"
+        },
+        {
+          "letter": "D",
+          "text": "To study or work late at night"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'To burn the midnight oil' means: To study or work late at night.",
+      "topic": "Idioms and phrases",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I217",
+      "questionText": "What does the idiom 'By hook or by crook' mean?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "By any means possible"
+        },
+        {
+          "letter": "B",
+          "text": "Slightly ill"
+        },
+        {
+          "letter": "C",
+          "text": "To be defeated"
+        },
+        {
+          "letter": "D",
+          "text": "Very rarely"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'By hook or by crook' means: By any means possible.",
+      "topic": "Idioms and phrases",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I218",
+      "questionText": "What does the idiom 'To cry over spilt milk' mean?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "To reveal a secret"
+        },
+        {
+          "letter": "B",
+          "text": "To start a conversation"
+        },
+        {
+          "letter": "C",
+          "text": "To regret something past that cannot be changed"
+        },
+        {
+          "letter": "D",
+          "text": "Very rarely"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'To cry over spilt milk' means: To regret something past that cannot be changed.",
+      "topic": "Idioms and phrases",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I219",
+      "questionText": "What does the idiom 'To cut corners' mean?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "To stop working"
+        },
+        {
+          "letter": "B",
+          "text": "To do something cheaply and quickly"
+        },
+        {
+          "letter": "C",
+          "text": "To regret something past that cannot be changed"
+        },
+        {
+          "letter": "D",
+          "text": "To be defeated"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'To cut corners' means: To do something cheaply and quickly.",
+      "topic": "Idioms and phrases",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I220",
+      "questionText": "What does the idiom 'Down to earth' mean?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Practical and realistic"
+        },
+        {
+          "letter": "B",
+          "text": "To be defeated"
+        },
+        {
+          "letter": "C",
+          "text": "Slightly ill"
+        },
+        {
+          "letter": "D",
+          "text": "To study or work late at night"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Down to earth' means: Practical and realistic.",
+      "topic": "Idioms and phrases",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I221",
+      "questionText": "Choose the correctly spelt word: 'necessary' is spelt correctly in which option?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "necessary"
+        },
+        {
+          "letter": "B",
+          "text": "necessarye"
+        },
+        {
+          "letter": "C",
+          "text": "necessari"
+        },
+        {
+          "letter": "D",
+          "text": "necesary"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The correct spelling is 'necessary'.",
+      "topic": "Spelling",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I222",
+      "questionText": "Choose the correctly spelt word: 'accommodate' is spelt correctly in which option?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "accommodate"
+        },
+        {
+          "letter": "B",
+          "text": "acommodate"
+        },
+        {
+          "letter": "C",
+          "text": "accommodat"
+        },
+        {
+          "letter": "D",
+          "text": "accomodate"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The correct spelling is 'accommodate'.",
+      "topic": "Spelling",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I223",
+      "questionText": "Choose the correctly spelt word: 'separate' is spelt correctly in which option?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "separat"
+        },
+        {
+          "letter": "B",
+          "text": "seperate"
+        },
+        {
+          "letter": "C",
+          "text": "separatx"
+        },
+        {
+          "letter": "D",
+          "text": "separate"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "The correct spelling is 'separate'.",
+      "topic": "Spelling",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I224",
+      "questionText": "Choose the correctly spelt word: 'occurred' is spelt correctly in which option?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "occurred"
+        },
+        {
+          "letter": "B",
+          "text": "occured"
+        },
+        {
+          "letter": "C",
+          "text": "ocurred"
+        },
+        {
+          "letter": "D",
+          "text": "occurrede"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The correct spelling is 'occurred'.",
+      "topic": "Spelling",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I225",
+      "questionText": "Choose the correctly spelt word: 'millennium' is spelt correctly in which option?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "millenniums"
+        },
+        {
+          "letter": "B",
+          "text": "milennium"
+        },
+        {
+          "letter": "C",
+          "text": "millenniume"
+        },
+        {
+          "letter": "D",
+          "text": "millennium"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "The correct spelling is 'millennium'.",
+      "topic": "Spelling",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I226",
+      "questionText": "Choose the correctly spelt word: 'embarrass' is spelt correctly in which option?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "embarras"
+        },
+        {
+          "letter": "B",
+          "text": "embarrasse"
+        },
+        {
+          "letter": "C",
+          "text": "embarrass"
+        },
+        {
+          "letter": "D",
+          "text": "embarass"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "The correct spelling is 'embarrass'.",
+      "topic": "Spelling",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I227",
+      "questionText": "Choose the correctly spelt word: 'occurrence' is spelt correctly in which option?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "occurence"
+        },
+        {
+          "letter": "B",
+          "text": "occurrence"
+        },
+        {
+          "letter": "C",
+          "text": "ocurrence"
+        },
+        {
+          "letter": "D",
+          "text": "occurrenc"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The correct spelling is 'occurrence'.",
+      "topic": "Spelling",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I228",
+      "questionText": "Choose the correctly spelt word: 'recommend' is spelt correctly in which option?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "recommend"
+        },
+        {
+          "letter": "B",
+          "text": "recommends"
+        },
+        {
+          "letter": "C",
+          "text": "recomend"
+        },
+        {
+          "letter": "D",
+          "text": "recommende"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The correct spelling is 'recommend'.",
+      "topic": "Spelling",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I229",
+      "questionText": "Choose the correctly spelt word: 'definitely' is spelt correctly in which option?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "definitelys"
+        },
+        {
+          "letter": "B",
+          "text": "definiteli"
+        },
+        {
+          "letter": "C",
+          "text": "definitelye"
+        },
+        {
+          "letter": "D",
+          "text": "definitely"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "The correct spelling is 'definitely'.",
+      "topic": "Spelling",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I230",
+      "questionText": "Choose the correctly spelt word: 'independent' is spelt correctly in which option?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "independenb"
+        },
+        {
+          "letter": "B",
+          "text": "independente"
+        },
+        {
+          "letter": "C",
+          "text": "independents"
+        },
+        {
+          "letter": "D",
+          "text": "independent"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "The correct spelling is 'independent'.",
+      "topic": "Spelling",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I231",
+      "questionText": "Choose the correctly spelt word: 'maintenance' is spelt correctly in which option?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "maintenanca"
+        },
+        {
+          "letter": "B",
+          "text": "maintenanc"
+        },
+        {
+          "letter": "C",
+          "text": "maintenance"
+        },
+        {
+          "letter": "D",
+          "text": "meintenance"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "The correct spelling is 'maintenance'.",
+      "topic": "Spelling",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I232",
+      "questionText": "Choose the correctly spelt word: 'possession' is spelt correctly in which option?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "posession"
+        },
+        {
+          "letter": "B",
+          "text": "possessions"
+        },
+        {
+          "letter": "C",
+          "text": "possession"
+        },
+        {
+          "letter": "D",
+          "text": "possessione"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "The correct spelling is 'possession'.",
+      "topic": "Spelling",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I234",
+      "questionText": "One who speaks many languages:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ambidextrous"
+        },
+        {
+          "letter": "B",
+          "text": "Polyglot"
+        },
+        {
+          "letter": "C",
+          "text": "Astronomer"
+        },
+        {
+          "letter": "D",
+          "text": "Misanthrope"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The correct one-word substitution is 'Polyglot'.",
+      "topic": "One-word substitution",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I235",
+      "questionText": "A place where birds are kept:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ambidextrous"
+        },
+        {
+          "letter": "B",
+          "text": "Biography"
+        },
+        {
+          "letter": "C",
+          "text": "Autobiography"
+        },
+        {
+          "letter": "D",
+          "text": "Aviary"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "The correct one-word substitution is 'Aviary'.",
+      "topic": "One-word substitution",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I236",
+      "questionText": "A place where bees are kept:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Biography"
+        },
+        {
+          "letter": "B",
+          "text": "Apiary"
+        },
+        {
+          "letter": "C",
+          "text": "Aviary"
+        },
+        {
+          "letter": "D",
+          "text": "Astronomer"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The correct one-word substitution is 'Apiary'.",
+      "topic": "One-word substitution",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I237",
+      "questionText": "A person who studies the stars:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Misanthrope"
+        },
+        {
+          "letter": "B",
+          "text": "Aviary"
+        },
+        {
+          "letter": "C",
+          "text": "Astronomer"
+        },
+        {
+          "letter": "D",
+          "text": "Polyglot"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "The correct one-word substitution is 'Astronomer'.",
+      "topic": "One-word substitution",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I238",
+      "questionText": "A life history written by oneself:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Autobiography"
+        },
+        {
+          "letter": "B",
+          "text": "Apiary"
+        },
+        {
+          "letter": "C",
+          "text": "Biography"
+        },
+        {
+          "letter": "D",
+          "text": "Ambidextrous"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The correct one-word substitution is 'Autobiography'.",
+      "topic": "One-word substitution",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I239",
+      "questionText": "A life history written by another:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Biography"
+        },
+        {
+          "letter": "B",
+          "text": "Apiary"
+        },
+        {
+          "letter": "C",
+          "text": "Ambidextrous"
+        },
+        {
+          "letter": "D",
+          "text": "Polyglot"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The correct one-word substitution is 'Biography'.",
+      "topic": "One-word substitution",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I240",
+      "questionText": "One who hates mankind:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Astronomer"
+        },
+        {
+          "letter": "B",
+          "text": "Aviary"
+        },
+        {
+          "letter": "C",
+          "text": "Misanthrope"
+        },
+        {
+          "letter": "D",
+          "text": "Autobiography"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "The correct one-word substitution is 'Misanthrope'.",
+      "topic": "One-word substitution",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-0013",
+      "questionText": "He arrived ___ Dhaka yesterday.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "at"
+        },
+        {
+          "letter": "B",
+          "text": "in"
+        },
+        {
+          "letter": "C",
+          "text": "on"
+        },
+        {
+          "letter": "D",
+          "text": "to"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Arrive in' is used for large places (cities, countries); 'arrive at' for small places.",
+      "topic": "Preposition",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-0014",
+      "questionText": "Choose the passive form of: 'They built a bridge.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A bridge has been built by them."
+        },
+        {
+          "letter": "B",
+          "text": "A bridge is built by them."
+        },
+        {
+          "letter": "C",
+          "text": "A bridge is being built by them."
+        },
+        {
+          "letter": "D",
+          "text": "A bridge was built by them."
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Past simple active becomes past simple passive: 'was built'.",
+      "topic": "Voice",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-0015",
+      "questionText": "The synonym of 'Candid' is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Cunning"
+        },
+        {
+          "letter": "B",
+          "text": "Frank"
+        },
+        {
+          "letter": "C",
+          "text": "Rude"
+        },
+        {
+          "letter": "D",
+          "text": "Secretive"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Candid' means truthful and straightforward; 'frank' is its synonym.",
+      "topic": "Synonym",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-0016",
+      "questionText": "The antonym of 'Transparent' is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Opaque"
+        },
+        {
+          "letter": "B",
+          "text": "Obvious"
+        },
+        {
+          "letter": "C",
+          "text": "Lucid"
+        },
+        {
+          "letter": "D",
+          "text": "Clear"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Transparent' means allowing light through; its opposite is 'opaque'.",
+      "topic": "Antonym",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-0017",
+      "questionText": "'To burn the midnight oil' means —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "To waste oil"
+        },
+        {
+          "letter": "B",
+          "text": "To light a lamp"
+        },
+        {
+          "letter": "C",
+          "text": "To sleep early"
+        },
+        {
+          "letter": "D",
+          "text": "To study or work late at night"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "The idiom means to work or study late into the night.",
+      "topic": "Idioms and phrases",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-0018",
+      "questionText": "Which word is spelt correctly?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Separate"
+        },
+        {
+          "letter": "B",
+          "text": "Seperate"
+        },
+        {
+          "letter": "C",
+          "text": "Seperete"
+        },
+        {
+          "letter": "D",
+          "text": "Separete"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Separate' is the correct spelling (remember: 'a rat' in sep-a-rat-e).",
+      "topic": "Spelling",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-0019",
+      "questionText": "He is ___ university student.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "the"
+        },
+        {
+          "letter": "B",
+          "text": "no article"
+        },
+        {
+          "letter": "C",
+          "text": "a"
+        },
+        {
+          "letter": "D",
+          "text": "an"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'University' begins with a consonant sound (/ju:/), so 'a' is used.",
+      "topic": "Article",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-0020",
+      "questionText": "If it rains, we ___ at home.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "would stay"
+        },
+        {
+          "letter": "B",
+          "text": "stay"
+        },
+        {
+          "letter": "C",
+          "text": "will stay"
+        },
+        {
+          "letter": "D",
+          "text": "stayed"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "First conditional (real future): if + present simple, will + base verb.",
+      "topic": "Conditional sentence",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-0021",
+      "questionText": "This book is ___ than that one.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "better"
+        },
+        {
+          "letter": "B",
+          "text": "well"
+        },
+        {
+          "letter": "C",
+          "text": "best"
+        },
+        {
+          "letter": "D",
+          "text": "good"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "With 'than', the comparative form is needed: 'better'.",
+      "topic": "Comparative degree",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-0022",
+      "questionText": "'Look after' means —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Look behind"
+        },
+        {
+          "letter": "B",
+          "text": "Wait for"
+        },
+        {
+          "letter": "C",
+          "text": "Take care of"
+        },
+        {
+          "letter": "D",
+          "text": "Search for"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'Look after' means to take care of someone or something.",
+      "topic": "Phrasal verb",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-0023",
+      "questionText": "Who wrote 'Pride and Prejudice'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Charlotte Brontë"
+        },
+        {
+          "letter": "B",
+          "text": "Jane Austen"
+        },
+        {
+          "letter": "C",
+          "text": "George Eliot"
+        },
+        {
+          "letter": "D",
+          "text": "Charles Dickens"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Pride and Prejudice' (1813) is a novel by Jane Austen.",
+      "topic": "English literature",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-0024",
+      "questionText": "'Paradise Lost' was written by —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "William Shakespeare"
+        },
+        {
+          "letter": "B",
+          "text": "Alexander Pope"
+        },
+        {
+          "letter": "C",
+          "text": "John Dryden"
+        },
+        {
+          "letter": "D",
+          "text": "John Milton"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Milton's epic poem 'Paradise Lost' was published in 1667.",
+      "topic": "English literature",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+    }
+  ]
+}

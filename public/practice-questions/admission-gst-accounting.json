@@ -1,0 +1,417 @@
+{
+  "slug": "admission-gst-accounting",
+  "bank": "admission",
+  "kind": "practice",
+  "exam": "GST",
+  "examBn": "গুচ্ছ ভর্তি পরীক্ষা",
+  "subject": "Accounting",
+  "subjectBn": "হিসাববিজ্ঞান",
+  "count": 15,
+  "questions": [
+    {
+      "id": "ADMQ-GST136",
+      "questionText": "Which of these is a fixed asset?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Debtors"
+        },
+        {
+          "letter": "B",
+          "text": "Cash"
+        },
+        {
+          "letter": "C",
+          "text": "Furniture"
+        },
+        {
+          "letter": "D",
+          "text": "Stock"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Furniture is a fixed (non-current) asset.",
+      "topic": "Accounting 1st — Assets",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST137",
+      "questionText": "The journal is also called —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ledger"
+        },
+        {
+          "letter": "B",
+          "text": "book of final entry"
+        },
+        {
+          "letter": "C",
+          "text": "book of original entry"
+        },
+        {
+          "letter": "D",
+          "text": "trial balance"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "The journal is the book of original entry.",
+      "topic": "Accounting 1st — Journal",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST138",
+      "questionText": "Which account is credited when goods are sold on credit?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Debtors"
+        },
+        {
+          "letter": "B",
+          "text": "Cash"
+        },
+        {
+          "letter": "C",
+          "text": "Purchases"
+        },
+        {
+          "letter": "D",
+          "text": "Sales"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Sales account is credited; debtors account is debited.",
+      "topic": "Accounting 1st — Journal Entry",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST139",
+      "questionText": "The ledger is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "book of original entry"
+        },
+        {
+          "letter": "B",
+          "text": "book of secondary entry"
+        },
+        {
+          "letter": "C",
+          "text": "a financial statement"
+        },
+        {
+          "letter": "D",
+          "text": "a voucher"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The ledger is the book of secondary (final) entry.",
+      "topic": "Accounting 1st — Ledger",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST140",
+      "questionText": "Drawings are deducted from —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "profit"
+        },
+        {
+          "letter": "B",
+          "text": "liabilities"
+        },
+        {
+          "letter": "C",
+          "text": "assets"
+        },
+        {
+          "letter": "D",
+          "text": "capital"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Drawings reduce the owner's capital.",
+      "topic": "Accounting 1st — Capital",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST141",
+      "questionText": "The formula for gross profit is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Sales − Expenses"
+        },
+        {
+          "letter": "B",
+          "text": "Sales − Cost of goods sold"
+        },
+        {
+          "letter": "C",
+          "text": "Sales + Purchases"
+        },
+        {
+          "letter": "D",
+          "text": "Net profit + Expenses"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Gross profit = Net sales − Cost of goods sold.",
+      "topic": "Accounting 1st — Final Accounts",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST142",
+      "questionText": "Rent paid in advance is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "a prepaid expense (asset)"
+        },
+        {
+          "letter": "B",
+          "text": "an expense"
+        },
+        {
+          "letter": "C",
+          "text": "a liability"
+        },
+        {
+          "letter": "D",
+          "text": "an income"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Prepaid rent is a current asset.",
+      "topic": "Accounting 1st — Final Accounts",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST143",
+      "questionText": "Which of these is an intangible asset?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Patent"
+        },
+        {
+          "letter": "B",
+          "text": "Stock"
+        },
+        {
+          "letter": "C",
+          "text": "Land"
+        },
+        {
+          "letter": "D",
+          "text": "Building"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "A patent has no physical form → intangible asset.",
+      "topic": "Accounting 1st — Assets",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST144",
+      "questionText": "The main objective of accounting is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "to earn profit"
+        },
+        {
+          "letter": "B",
+          "text": "to provide financial information to users"
+        },
+        {
+          "letter": "C",
+          "text": "to pay tax"
+        },
+        {
+          "letter": "D",
+          "text": "to prepare budgets only"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Accounting provides financial information for decision-making.",
+      "topic": "Accounting 1st — Introduction",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST145",
+      "questionText": "A cheque that has been issued but not presented is called —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "bearer cheque"
+        },
+        {
+          "letter": "B",
+          "text": "stale cheque"
+        },
+        {
+          "letter": "C",
+          "text": "outstanding cheque"
+        },
+        {
+          "letter": "D",
+          "text": "crossed cheque"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "An issued but unpresented cheque is an outstanding cheque.",
+      "topic": "Accounting 1st — Bank Reconciliation",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST146",
+      "questionText": "Bad debts are —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "discount allowed"
+        },
+        {
+          "letter": "B",
+          "text": "amounts owed to creditors"
+        },
+        {
+          "letter": "C",
+          "text": "amounts recovered from debtors"
+        },
+        {
+          "letter": "D",
+          "text": "amounts that debtors fail to pay"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Bad debts are irrecoverable amounts from debtors, treated as a loss.",
+      "topic": "Accounting 1st — Debtors",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST147",
+      "questionText": "The accounting period concept means —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "accounts are kept forever"
+        },
+        {
+          "letter": "B",
+          "text": "tax is paid yearly"
+        },
+        {
+          "letter": "C",
+          "text": "business life is divided into periods for reporting"
+        },
+        {
+          "letter": "D",
+          "text": "profit is calculated daily"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "The life of a business is divided into accounting periods (usually a year).",
+      "topic": "Accounting 1st — Concepts",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST148",
+      "questionText": "Capital is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "a liability of the business to the owner"
+        },
+        {
+          "letter": "B",
+          "text": "an expense"
+        },
+        {
+          "letter": "C",
+          "text": "an income"
+        },
+        {
+          "letter": "D",
+          "text": "an asset"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Capital is the owner's claim on the business — shown on the liabilities side.",
+      "topic": "Accounting 1st — Capital",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST149",
+      "questionText": "Which statement shows the profit or loss of a business?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Income statement"
+        },
+        {
+          "letter": "B",
+          "text": "Balance sheet"
+        },
+        {
+          "letter": "C",
+          "text": "Trial balance"
+        },
+        {
+          "letter": "D",
+          "text": "Cash flow statement"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The income statement (profit & loss account) shows profit or loss.",
+      "topic": "Accounting 1st — Final Accounts",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST150",
+      "questionText": "Discount received is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "an asset"
+        },
+        {
+          "letter": "B",
+          "text": "an income"
+        },
+        {
+          "letter": "C",
+          "text": "a liability"
+        },
+        {
+          "letter": "D",
+          "text": "an expense"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Discount received is a gain → income.",
+      "topic": "Accounting 1st — Accounts",
+      "difficulty": "easy",
+      "source": ""
+    }
+  ]
+}

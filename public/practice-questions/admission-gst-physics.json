@@ -1,0 +1,687 @@
+{
+  "slug": "admission-gst-physics",
+  "bank": "admission",
+  "kind": "practice",
+  "exam": "GST",
+  "examBn": "গুচ্ছ ভর্তি পরীক্ষা",
+  "subject": "Physics",
+  "subjectBn": "পদার্থবিজ্ঞান",
+  "count": 25,
+  "questions": [
+    {
+      "id": "ADMQ-GST001",
+      "questionText": "The SI unit of velocity is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "m/s"
+        },
+        {
+          "letter": "B",
+          "text": "m/s²"
+        },
+        {
+          "letter": "C",
+          "text": "km/h only"
+        },
+        {
+          "letter": "D",
+          "text": "m"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Velocity = displacement/time; SI unit m/s.",
+      "topic": "Physics 1st — Motion",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST002",
+      "questionText": "A body moving with uniform velocity has acceleration —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "negative"
+        },
+        {
+          "letter": "B",
+          "text": "zero"
+        },
+        {
+          "letter": "C",
+          "text": "positive"
+        },
+        {
+          "letter": "D",
+          "text": "infinite"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Uniform velocity means no change in velocity → acceleration zero.",
+      "topic": "Physics 1st — Motion",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST003",
+      "questionText": "The first law of motion is also called —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "law of momentum"
+        },
+        {
+          "letter": "B",
+          "text": "law of action-reaction"
+        },
+        {
+          "letter": "C",
+          "text": "law of gravitation"
+        },
+        {
+          "letter": "D",
+          "text": "law of inertia"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Newton's first law is the law of inertia.",
+      "topic": "Physics 1st — Newton's Laws",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST004",
+      "questionText": "The value of universal gravitational constant G is about —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "6.67 × 10⁻¹¹ N·m²/kg²"
+        },
+        {
+          "letter": "B",
+          "text": "6.67 × 10¹¹"
+        },
+        {
+          "letter": "C",
+          "text": "1.6 × 10⁻¹⁹"
+        },
+        {
+          "letter": "D",
+          "text": "9.8 N·m²/kg²"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "G ≈ 6.67 × 10⁻¹¹ N·m²/kg².",
+      "topic": "Physics 1st — Gravitation",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST005",
+      "questionText": "Potential energy of a 2 kg mass at height 5 m (g = 10 m/s²) is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "25 J"
+        },
+        {
+          "letter": "B",
+          "text": "10 J"
+        },
+        {
+          "letter": "C",
+          "text": "100 J"
+        },
+        {
+          "letter": "D",
+          "text": "50 J"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "PE = mgh = 2 × 10 × 5 = 100 J.",
+      "topic": "Physics 1st — Energy",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST006",
+      "questionText": "The SI unit of work is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Erg only"
+        },
+        {
+          "letter": "B",
+          "text": "Watt"
+        },
+        {
+          "letter": "C",
+          "text": "Newton"
+        },
+        {
+          "letter": "D",
+          "text": "Joule"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Work is measured in joule (J).",
+      "topic": "Physics 1st — Work",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST007",
+      "questionText": "Which of these is a scalar quantity?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Force"
+        },
+        {
+          "letter": "B",
+          "text": "Displacement"
+        },
+        {
+          "letter": "C",
+          "text": "Temperature"
+        },
+        {
+          "letter": "D",
+          "text": "Acceleration"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Temperature has magnitude only → scalar.",
+      "topic": "Physics 1st — Vector",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST008",
+      "questionText": "The frequency of a tuning fork of time period 0.01 s is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1 Hz"
+        },
+        {
+          "letter": "B",
+          "text": "100 Hz"
+        },
+        {
+          "letter": "C",
+          "text": "1000 Hz"
+        },
+        {
+          "letter": "D",
+          "text": "10 Hz"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "f = 1/T = 1/0.01 = 100 Hz.",
+      "topic": "Physics 1st — Periodic Motion",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST009",
+      "questionText": "The unit of angular velocity is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "m/s"
+        },
+        {
+          "letter": "B",
+          "text": "rev only"
+        },
+        {
+          "letter": "C",
+          "text": "rad/s"
+        },
+        {
+          "letter": "D",
+          "text": "degree"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Angular velocity is measured in rad/s.",
+      "topic": "Physics 1st — Circular Motion",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST010",
+      "questionText": "Centripetal force acts —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "away from centre"
+        },
+        {
+          "letter": "B",
+          "text": "tangentially"
+        },
+        {
+          "letter": "C",
+          "text": "towards the centre"
+        },
+        {
+          "letter": "D",
+          "text": "along velocity"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Centripetal force acts towards the centre of the circular path.",
+      "topic": "Physics 1st — Circular Motion",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST011",
+      "questionText": "The pressure at a depth h in a liquid is given by —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "P = ρg/h"
+        },
+        {
+          "letter": "B",
+          "text": "P = ρgh"
+        },
+        {
+          "letter": "C",
+          "text": "P = ρh"
+        },
+        {
+          "letter": "D",
+          "text": "P = h/ρg"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "P = ρgh (ρ = density, g = gravity, h = depth).",
+      "topic": "Physics 1st — Pressure",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST012",
+      "questionText": "The SI unit of electric resistance is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Watt"
+        },
+        {
+          "letter": "B",
+          "text": "Ohm"
+        },
+        {
+          "letter": "C",
+          "text": "Ampere"
+        },
+        {
+          "letter": "D",
+          "text": "Volt"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Resistance is measured in ohm (Ω).",
+      "topic": "Physics 2nd — Current Electricity",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST013",
+      "questionText": "A 100 W bulb used for 10 hours consumes —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "100 kWh"
+        },
+        {
+          "letter": "B",
+          "text": "10 kWh"
+        },
+        {
+          "letter": "C",
+          "text": "1 kWh"
+        },
+        {
+          "letter": "D",
+          "text": "0.1 kWh"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Energy = 100 W × 10 h = 1000 Wh = 1 kWh.",
+      "topic": "Physics 2nd — Current Electricity",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST014",
+      "questionText": "The resistance of a wire depends on —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "length, area and material"
+        },
+        {
+          "letter": "B",
+          "text": "area only"
+        },
+        {
+          "letter": "C",
+          "text": "length only"
+        },
+        {
+          "letter": "D",
+          "text": "temperature only"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "R = ρL/A; depends on length, cross-sectional area and resistivity (material).",
+      "topic": "Physics 2nd — Current Electricity",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST015",
+      "questionText": "Which device converts electrical energy into mechanical energy?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Transformer"
+        },
+        {
+          "letter": "B",
+          "text": "Generator"
+        },
+        {
+          "letter": "C",
+          "text": "Motor"
+        },
+        {
+          "letter": "D",
+          "text": "Battery"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "An electric motor converts electrical energy to mechanical energy.",
+      "topic": "Physics 2nd — Electromagnetism",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST016",
+      "questionText": "The transformer works on —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "AC only"
+        },
+        {
+          "letter": "B",
+          "text": "battery"
+        },
+        {
+          "letter": "C",
+          "text": "DC only"
+        },
+        {
+          "letter": "D",
+          "text": "both AC and DC"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "A transformer works on alternating current (changing magnetic flux).",
+      "topic": "Physics 2nd — Electromagnetism",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST017",
+      "questionText": "The refractive index of a medium is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "equal to 1"
+        },
+        {
+          "letter": "B",
+          "text": "speed in medium / speed in vacuum"
+        },
+        {
+          "letter": "C",
+          "text": "always less than 1"
+        },
+        {
+          "letter": "D",
+          "text": "speed in vacuum / speed in medium"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "n = c/v, always ≥ 1 for a material medium.",
+      "topic": "Physics 2nd — Light",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST018",
+      "questionText": "Total internal reflection occurs when light goes from —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "rarer to denser medium"
+        },
+        {
+          "letter": "B",
+          "text": "any medium at any angle"
+        },
+        {
+          "letter": "C",
+          "text": "vacuum to glass"
+        },
+        {
+          "letter": "D",
+          "text": "denser to rarer medium at angle greater than critical angle"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "TIR needs denser → rarer medium with incidence angle above the critical angle.",
+      "topic": "Physics 2nd — Light",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST019",
+      "questionText": "The colour of light with the longest wavelength in visible spectrum is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Violet"
+        },
+        {
+          "letter": "B",
+          "text": "Green"
+        },
+        {
+          "letter": "C",
+          "text": "Blue"
+        },
+        {
+          "letter": "D",
+          "text": "Red"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Red has the longest wavelength (~700 nm) in the visible spectrum.",
+      "topic": "Physics 2nd — Light",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST020",
+      "questionText": "The SI unit of magnetic flux is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ampere"
+        },
+        {
+          "letter": "B",
+          "text": "Weber"
+        },
+        {
+          "letter": "C",
+          "text": "Henry"
+        },
+        {
+          "letter": "D",
+          "text": "Tesla"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Magnetic flux is measured in weber (Wb).",
+      "topic": "Physics 2nd — Magnetism",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST021",
+      "questionText": "The energy of a photon is given by —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "E = hν"
+        },
+        {
+          "letter": "B",
+          "text": "E = mc² only"
+        },
+        {
+          "letter": "C",
+          "text": "E = ½mv²"
+        },
+        {
+          "letter": "D",
+          "text": "E = qV only"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Photon energy E = hν (h = Planck's constant, ν = frequency).",
+      "topic": "Physics 2nd — Modern Physics",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST022",
+      "questionText": "Which of these is an electromagnetic wave?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Water wave"
+        },
+        {
+          "letter": "B",
+          "text": "Seismic wave"
+        },
+        {
+          "letter": "C",
+          "text": "Sound wave"
+        },
+        {
+          "letter": "D",
+          "text": "Light wave"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Light is an electromagnetic wave; sound is mechanical.",
+      "topic": "Physics 2nd — Waves",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST023",
+      "questionText": "The focal length of a plane mirror is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "infinite"
+        },
+        {
+          "letter": "B",
+          "text": "negative"
+        },
+        {
+          "letter": "C",
+          "text": "zero"
+        },
+        {
+          "letter": "D",
+          "text": "equal to its radius"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "A plane mirror has infinite focal length (no convergence).",
+      "topic": "Physics 2nd — Light",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST024",
+      "questionText": "The image formed by a plane mirror is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "real and inverted"
+        },
+        {
+          "letter": "B",
+          "text": "virtual and erect, same size"
+        },
+        {
+          "letter": "C",
+          "text": "virtual and magnified"
+        },
+        {
+          "letter": "D",
+          "text": "real and erect"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Plane mirror: virtual, erect, same size, laterally inverted.",
+      "topic": "Physics 2nd — Light",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST025",
+      "questionText": "The unit of capacitance is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Farad"
+        },
+        {
+          "letter": "B",
+          "text": "Ohm"
+        },
+        {
+          "letter": "C",
+          "text": "Henry"
+        },
+        {
+          "letter": "D",
+          "text": "Volt"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Capacitance is measured in farad (F).",
+      "topic": "Physics 2nd — Electrostatics",
+      "difficulty": "easy",
+      "source": ""
+    }
+  ]
+}

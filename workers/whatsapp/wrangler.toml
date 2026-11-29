@@ -1,0 +1,29 @@
+name = "eduvelto-whatsapp"
+main = "src/index.ts"
+compatibility_date = "2026-11-29"
+
+# Free tier: 100,000 requests/day, no card required.
+# Secrets are NEVER written here — set each with `wrangler secret put`:
+#   wrangler secret put WHATSAPP_TOKEN
+#   wrangler secret put WHATSAPP_VERIFY_TOKEN
+#   wrangler secret put WHATSAPP_WORKER_SECRET
+#   wrangler secret put FIREBASE_SERVICE_ACCOUNT
+#   wrangler secret put WHATSAPP_APP_SECRET   (optional, recommended)
+# (then deploy: wrangler deploy)
+
+[vars]
+# Verified 29 Nov 2026 on the owner's laptop (Business Manager):
+# WABA 3055928131413645, phone number 1368986152975057 (+8801518926854).
+PHONE_NUMBER_ID = "1368986152975057"
+WABA_ID = "3055928131413645"
+# Every incoming business-number message is auto-forwarded to the
+# owner's PERSONAL WhatsApp (owner order 29 Nov 2026, 07:38) — NOT
+# the Eduvelto payment/support number +8801975225751.
+OWNER_FORWARD_NUMBER = "8801538264070"
+FORWARD_TEMPLATE = "eduvelto_incoming_alert"
+RECEIPT_TEMPLATE = "eduvelto_store_receipt"
+DAILY_TEMPLATE = "eduvelto_daily_update"
+# Broadcasts stay DISABLED until the owner approves the recipient
+# list + the marketing template (29 Nov 2026): 'false' here means
+# POST /broadcast answers 403 broadcast-disabled (dry-run still works).
+BROADCAST_ENABLED = "false"

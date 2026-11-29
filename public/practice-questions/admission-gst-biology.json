@@ -1,0 +1,390 @@
+{
+  "slug": "admission-gst-biology",
+  "bank": "admission",
+  "kind": "practice",
+  "exam": "GST",
+  "examBn": "গুচ্ছ ভর্তি পরীক্ষা",
+  "subject": "Biology",
+  "subjectBn": "জীববিজ্ঞান",
+  "count": 14,
+  "questions": [
+    {
+      "id": "ADMQ-GST051",
+      "questionText": "The organ that pumps blood through the body is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Heart"
+        },
+        {
+          "letter": "B",
+          "text": "Liver"
+        },
+        {
+          "letter": "C",
+          "text": "Kidney"
+        },
+        {
+          "letter": "D",
+          "text": "Lung"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The heart pumps blood through the circulatory system.",
+      "topic": "Biology 2nd — Circulation",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST052",
+      "questionText": "The process of taking in oxygen and giving out carbon dioxide is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Photosynthesis"
+        },
+        {
+          "letter": "B",
+          "text": "Transpiration"
+        },
+        {
+          "letter": "C",
+          "text": "Digestion"
+        },
+        {
+          "letter": "D",
+          "text": "Respiration"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Respiration is the gaseous exchange process.",
+      "topic": "Biology 2nd — Respiration",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST053",
+      "questionText": "Which of these is a source of vitamin C?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Egg"
+        },
+        {
+          "letter": "B",
+          "text": "Rice"
+        },
+        {
+          "letter": "C",
+          "text": "Milk"
+        },
+        {
+          "letter": "D",
+          "text": "Lemon"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Citrus fruits like lemon are rich in vitamin C.",
+      "topic": "Biology 2nd — Nutrition",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST054",
+      "questionText": "Deficiency of vitamin B1 causes —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Night blindness"
+        },
+        {
+          "letter": "B",
+          "text": "Rickets"
+        },
+        {
+          "letter": "C",
+          "text": "Scurvy"
+        },
+        {
+          "letter": "D",
+          "text": "Beriberi"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Deficiency of vitamin B1 causes beriberi.",
+      "topic": "Biology 2nd — Nutrition",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST056",
+      "questionText": "The female reproductive cell is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Zygote"
+        },
+        {
+          "letter": "B",
+          "text": "Ovum"
+        },
+        {
+          "letter": "C",
+          "text": "Embryo"
+        },
+        {
+          "letter": "D",
+          "text": "Sperm"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The ovum (egg) is the female gamete.",
+      "topic": "Biology 2nd — Reproduction",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST057",
+      "questionText": "The male gamete is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Sperm"
+        },
+        {
+          "letter": "B",
+          "text": "Pollen only"
+        },
+        {
+          "letter": "C",
+          "text": "Zygote"
+        },
+        {
+          "letter": "D",
+          "text": "Ovum"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The sperm is the male gamete.",
+      "topic": "Biology 2nd — Reproduction",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST058",
+      "questionText": "Fertilisation in flowering plants occurs in —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Petal"
+        },
+        {
+          "letter": "B",
+          "text": "Ovary"
+        },
+        {
+          "letter": "C",
+          "text": "Stigma"
+        },
+        {
+          "letter": "D",
+          "text": "Anther"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Fertilisation occurs in the ovary (ovule) after pollination.",
+      "topic": "Biology 1st — Reproduction in Plants",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST059",
+      "questionText": "The part of the plant that absorbs water is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Root"
+        },
+        {
+          "letter": "B",
+          "text": "Flower"
+        },
+        {
+          "letter": "C",
+          "text": "Leaf"
+        },
+        {
+          "letter": "D",
+          "text": "Stem"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Roots (root hairs) absorb water and minerals from soil.",
+      "topic": "Biology 1st — Plant Physiology",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST060",
+      "questionText": "The stomata are mainly found on —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Leaves"
+        },
+        {
+          "letter": "B",
+          "text": "Roots"
+        },
+        {
+          "letter": "C",
+          "text": "Stem"
+        },
+        {
+          "letter": "D",
+          "text": "Flowers"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Stomata are pores mostly on leaves for gas exchange.",
+      "topic": "Biology 1st — Plant Anatomy",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST061",
+      "questionText": "The genetic material of a cell is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Lipid"
+        },
+        {
+          "letter": "B",
+          "text": "Protein"
+        },
+        {
+          "letter": "C",
+          "text": "DNA"
+        },
+        {
+          "letter": "D",
+          "text": "Carbohydrate"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "DNA carries genetic information.",
+      "topic": "Biology 1st — Genetics",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST062",
+      "questionText": "Which of these is a decomposer?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Grass"
+        },
+        {
+          "letter": "B",
+          "text": "Goat"
+        },
+        {
+          "letter": "C",
+          "text": "Bacteria"
+        },
+        {
+          "letter": "D",
+          "text": "Lion"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Bacteria and fungi decompose dead organic matter.",
+      "topic": "Biology 1st — Ecology",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST063",
+      "questionText": "The first trophic level in a food chain is occupied by —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Carnivores"
+        },
+        {
+          "letter": "B",
+          "text": "Decomposers"
+        },
+        {
+          "letter": "C",
+          "text": "Producers"
+        },
+        {
+          "letter": "D",
+          "text": "Herbivores"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Producers (green plants) form the first trophic level.",
+      "topic": "Biology 1st — Ecology",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST064",
+      "questionText": "Malaria is spread by —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Cockroach"
+        },
+        {
+          "letter": "B",
+          "text": "Female Anopheles mosquito"
+        },
+        {
+          "letter": "C",
+          "text": "Rat"
+        },
+        {
+          "letter": "D",
+          "text": "Housefly"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Female Anopheles mosquitoes transmit malaria (Plasmodium).",
+      "topic": "Biology 2nd — Disease",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST065",
+      "questionText": "The powerhouse of the cell produces —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Oxygen"
+        },
+        {
+          "letter": "B",
+          "text": "ATP"
+        },
+        {
+          "letter": "C",
+          "text": "Protein"
+        },
+        {
+          "letter": "D",
+          "text": "Glucose"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Mitochondria produce ATP through respiration.",
+      "topic": "Biology 1st — Cell",
+      "difficulty": "easy",
+      "source": ""
+    }
+  ]
+}

@@ -289,6 +289,11 @@ export const BACKUP_COLLECTIONS: string[] = [
   // visitor counts must be backed up or the daily history is lost.
   // Single-doc read is public; list is owner/admin only.)
   'dailyStats',
+  // Added 29 Nov 2026 (WhatsApp Cloud API — the business-number
+  // inbox + broadcast opt-ins must be backed up or customer messages
+  // and consent are lost. Admin-only read; writes are Worker-only.)
+  'whatsappMessages',
+  'whatsappOptIns',
 ];
 
 /**

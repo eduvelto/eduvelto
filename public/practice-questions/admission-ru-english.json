@@ -1,0 +1,660 @@
+{
+  "slug": "admission-ru-english",
+  "bank": "admission",
+  "kind": "practice",
+  "exam": "RU",
+  "examBn": "রাজশাহী বিশ্ববিদ্যালয়",
+  "subject": "English",
+  "subjectBn": "ইংরেজি",
+  "count": 24,
+  "questions": [
+    {
+      "id": "ADMQ-RU026",
+      "questionText": "Choose the correct sentence.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "He have gone home."
+        },
+        {
+          "letter": "B",
+          "text": "He has gone home."
+        },
+        {
+          "letter": "C",
+          "text": "He has went home."
+        },
+        {
+          "letter": "D",
+          "text": "He had went home."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Present perfect: has + past participle (gone).",
+      "topic": "English Grammar — Tense",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU027",
+      "questionText": "The synonym of 'tired' is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Lively"
+        },
+        {
+          "letter": "B",
+          "text": "Active"
+        },
+        {
+          "letter": "C",
+          "text": "Exhausted"
+        },
+        {
+          "letter": "D",
+          "text": "Fresh"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Tired means exhausted.",
+      "topic": "English — Vocabulary: Synonym",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU028",
+      "questionText": "The antonym of 'brave' is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Heroic"
+        },
+        {
+          "letter": "B",
+          "text": "Bold"
+        },
+        {
+          "letter": "C",
+          "text": "Cowardly"
+        },
+        {
+          "letter": "D",
+          "text": "Fearless"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Brave means bold, so its antonym is cowardly.",
+      "topic": "English — Vocabulary: Antonym",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU029",
+      "questionText": "Which of the following is correctly spelled?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Seprate"
+        },
+        {
+          "letter": "B",
+          "text": "Separete"
+        },
+        {
+          "letter": "C",
+          "text": "Separate"
+        },
+        {
+          "letter": "D",
+          "text": "Seperate"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "The correct spelling is Separate.",
+      "topic": "English — Spelling",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU030",
+      "questionText": "She is accustomed ___ getting up early.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "to"
+        },
+        {
+          "letter": "B",
+          "text": "in"
+        },
+        {
+          "letter": "C",
+          "text": "with"
+        },
+        {
+          "letter": "D",
+          "text": "of"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Accustomed to' is the correct collocation.",
+      "topic": "English Grammar — Preposition",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU031",
+      "questionText": "The passive of 'The cat killed the mouse.' is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The mouse is being killed by the cat."
+        },
+        {
+          "letter": "B",
+          "text": "The mouse has killed by the cat."
+        },
+        {
+          "letter": "C",
+          "text": "The mouse was killed by the cat."
+        },
+        {
+          "letter": "D",
+          "text": "The mouse is killed by the cat."
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Past simple passive: was + past participle.",
+      "topic": "English Grammar — Voice",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU032",
+      "questionText": "Choose the correct article: He is ___ university student.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "the"
+        },
+        {
+          "letter": "B",
+          "text": "no article"
+        },
+        {
+          "letter": "C",
+          "text": "an"
+        },
+        {
+          "letter": "D",
+          "text": "a"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'University' begins with a consonant sound (yu), so 'a'.",
+      "topic": "English Grammar — Article",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU033",
+      "questionText": "Neither Rina nor her friends ___ present.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "has"
+        },
+        {
+          "letter": "B",
+          "text": "was"
+        },
+        {
+          "letter": "C",
+          "text": "are"
+        },
+        {
+          "letter": "D",
+          "text": "is"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "With 'neither...nor', the verb agrees with the nearer subject (friends → are).",
+      "topic": "English Grammar — Agreement",
+      "difficulty": "hard",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU034",
+      "questionText": "The plural of 'foot' is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "feets"
+        },
+        {
+          "letter": "B",
+          "text": "foots"
+        },
+        {
+          "letter": "C",
+          "text": "footes"
+        },
+        {
+          "letter": "D",
+          "text": "feet"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Foot → feet (irregular plural).",
+      "topic": "English Grammar — Number",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU035",
+      "questionText": "I have known him ___ five years.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "since"
+        },
+        {
+          "letter": "B",
+          "text": "by"
+        },
+        {
+          "letter": "C",
+          "text": "for"
+        },
+        {
+          "letter": "D",
+          "text": "from"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'For' is used with a duration (five years).",
+      "topic": "English Grammar — Preposition",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU036",
+      "questionText": "The idiom 'to call it a day' means —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "to start work"
+        },
+        {
+          "letter": "B",
+          "text": "to phone someone"
+        },
+        {
+          "letter": "C",
+          "text": "to celebrate"
+        },
+        {
+          "letter": "D",
+          "text": "to stop work for the day"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Call it a day = stop working for the day.",
+      "topic": "English — Idioms",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU037",
+      "questionText": "Choose the correct preposition: She is married ___ a doctor.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "to"
+        },
+        {
+          "letter": "B",
+          "text": "with"
+        },
+        {
+          "letter": "C",
+          "text": "for"
+        },
+        {
+          "letter": "D",
+          "text": "by"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Married to (someone).",
+      "topic": "English Grammar — Preposition",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU038",
+      "questionText": "The superlative degree of 'bad' is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "worse"
+        },
+        {
+          "letter": "B",
+          "text": "worst"
+        },
+        {
+          "letter": "C",
+          "text": "most bad"
+        },
+        {
+          "letter": "D",
+          "text": "baddest"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Bad → worse → worst.",
+      "topic": "English Grammar — Degree",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU039",
+      "questionText": "If I had money, I ___ buy a car.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "will"
+        },
+        {
+          "letter": "B",
+          "text": "can"
+        },
+        {
+          "letter": "C",
+          "text": "shall"
+        },
+        {
+          "letter": "D",
+          "text": "would"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Second conditional: would + verb.",
+      "topic": "English Grammar — Conditional",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU040",
+      "questionText": "Choose the correct sentence.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The committee has decided."
+        },
+        {
+          "letter": "B",
+          "text": "The committee are decided."
+        },
+        {
+          "letter": "C",
+          "text": "The committee have decided."
+        },
+        {
+          "letter": "D",
+          "text": "The committee is decide."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Committee as a single body takes singular verb (has).",
+      "topic": "English Grammar — Agreement",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU041",
+      "questionText": "The word 'beauty' is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "a verb"
+        },
+        {
+          "letter": "B",
+          "text": "an adjective"
+        },
+        {
+          "letter": "C",
+          "text": "an adverb"
+        },
+        {
+          "letter": "D",
+          "text": "a noun"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Beauty is a noun; beautiful is the adjective.",
+      "topic": "English Grammar — Parts of Speech",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU042",
+      "questionText": "Choose the word with the correct spelling.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Embarrass"
+        },
+        {
+          "letter": "B",
+          "text": "Embaras"
+        },
+        {
+          "letter": "C",
+          "text": "Embarras"
+        },
+        {
+          "letter": "D",
+          "text": "Embaress"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The correct spelling is Embarrass.",
+      "topic": "English — Spelling",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU043",
+      "questionText": "The synonym of 'ancient' is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "modern"
+        },
+        {
+          "letter": "B",
+          "text": "old"
+        },
+        {
+          "letter": "C",
+          "text": "new"
+        },
+        {
+          "letter": "D",
+          "text": "recent"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Ancient = old.",
+      "topic": "English — Vocabulary: Synonym",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU044",
+      "questionText": "The antonym of 'generous' is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "kind"
+        },
+        {
+          "letter": "B",
+          "text": "selfish"
+        },
+        {
+          "letter": "C",
+          "text": "brave"
+        },
+        {
+          "letter": "D",
+          "text": "noble"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Generous ↔ selfish/miserly.",
+      "topic": "English — Vocabulary: Antonym",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU045",
+      "questionText": "She ___ TV when I called her.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "has watched"
+        },
+        {
+          "letter": "B",
+          "text": "watches"
+        },
+        {
+          "letter": "C",
+          "text": "watched"
+        },
+        {
+          "letter": "D",
+          "text": "was watching"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Past continuous for an action in progress when another happened.",
+      "topic": "English Grammar — Tense",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU046",
+      "questionText": "The passive of 'Someone stole my pen.' is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "My pen is being stolen."
+        },
+        {
+          "letter": "B",
+          "text": "My pen was stolen."
+        },
+        {
+          "letter": "C",
+          "text": "My pen has stolen."
+        },
+        {
+          "letter": "D",
+          "text": "My pen is stolen."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Past simple passive: was stolen (agent omitted).",
+      "topic": "English Grammar — Voice",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU047",
+      "questionText": "She said, ‘I am reading a book.’ (Indirect speech)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "She says that she was reading a book."
+        },
+        {
+          "letter": "B",
+          "text": "She said that she was reading a book."
+        },
+        {
+          "letter": "C",
+          "text": "She said that I was reading a book."
+        },
+        {
+          "letter": "D",
+          "text": "She said that she is reading a book."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "In indirect speech the present continuous changes to past continuous: she was reading a book.",
+      "topic": "English Grammar — Narration",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU048",
+      "questionText": "Choose the correct preposition: He died ___ a road accident.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "in"
+        },
+        {
+          "letter": "B",
+          "text": "from"
+        },
+        {
+          "letter": "C",
+          "text": "of"
+        },
+        {
+          "letter": "D",
+          "text": "by"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Die in (an accident); die of (a disease); die by (violence).",
+      "topic": "English Grammar — Preposition",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU050",
+      "questionText": "The word 'quick' is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "an adjective"
+        },
+        {
+          "letter": "B",
+          "text": "a verb"
+        },
+        {
+          "letter": "C",
+          "text": "an adverb"
+        },
+        {
+          "letter": "D",
+          "text": "a noun"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Quick describes a noun → adjective; quickly is the adverb.",
+      "topic": "English Grammar — Parts of Speech",
+      "difficulty": "easy",
+      "source": ""
+    }
+  ]
+}

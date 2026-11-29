@@ -1,0 +1,282 @@
+{
+  "slug": "admission-ru-accounting",
+  "bank": "admission",
+  "kind": "practice",
+  "exam": "RU",
+  "examBn": "রাজশাহী বিশ্ববিদ্যালয়",
+  "subject": "Accounting",
+  "subjectBn": "হিসাববিজ্ঞান",
+  "count": 10,
+  "questions": [
+    {
+      "id": "ADMQ-RU141",
+      "questionText": "Which of these is a current liability?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Bank overdraft"
+        },
+        {
+          "letter": "B",
+          "text": "Share capital"
+        },
+        {
+          "letter": "C",
+          "text": "Debenture"
+        },
+        {
+          "letter": "D",
+          "text": "Long-term loan"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "A bank overdraft is repayable on demand → current liability.",
+      "topic": "Accounting 1st — Liabilities",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU142",
+      "questionText": "The accounting concept that the business is separate from its owner is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "business entity"
+        },
+        {
+          "letter": "B",
+          "text": "money measurement"
+        },
+        {
+          "letter": "C",
+          "text": "dual aspect"
+        },
+        {
+          "letter": "D",
+          "text": "going concern"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Business entity concept: business and owner are separate.",
+      "topic": "Accounting 1st — Concepts",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU143",
+      "questionText": "Which book records cash and bank transactions?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Sales book"
+        },
+        {
+          "letter": "B",
+          "text": "Cash book"
+        },
+        {
+          "letter": "C",
+          "text": "Journal proper"
+        },
+        {
+          "letter": "D",
+          "text": "Purchase book"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The cash book records cash and bank receipts and payments.",
+      "topic": "Accounting 1st — Cash Book",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU144",
+      "questionText": "The difference between the debit and credit sides of an account is its —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "profit"
+        },
+        {
+          "letter": "B",
+          "text": "value"
+        },
+        {
+          "letter": "C",
+          "text": "total"
+        },
+        {
+          "letter": "D",
+          "text": "balance"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Balance = difference between debit and credit totals.",
+      "topic": "Accounting 1st — Ledger",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU145",
+      "questionText": "Depreciation on a machine costing ৳100,000 at 10% per year (straight line) is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৳5,000"
+        },
+        {
+          "letter": "B",
+          "text": "৳10,000"
+        },
+        {
+          "letter": "C",
+          "text": "৳1,000"
+        },
+        {
+          "letter": "D",
+          "text": "৳100,000"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "10% of ৳100,000 = ৳10,000 per year.",
+      "topic": "Accounting 1st — Depreciation",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU146",
+      "questionText": "Which of these appears on the debit side of a trial balance?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Loan"
+        },
+        {
+          "letter": "B",
+          "text": "Sales"
+        },
+        {
+          "letter": "C",
+          "text": "Rent expense"
+        },
+        {
+          "letter": "D",
+          "text": "Capital"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Expenses (rent) have debit balances; capital, sales and loans are credit balances.",
+      "topic": "Accounting 1st — Trial Balance",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU147",
+      "questionText": "The net profit is transferred to —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "drawings account"
+        },
+        {
+          "letter": "B",
+          "text": "sales account"
+        },
+        {
+          "letter": "C",
+          "text": "cash account"
+        },
+        {
+          "letter": "D",
+          "text": "capital account"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Net profit is added to the capital account.",
+      "topic": "Accounting 1st — Final Accounts",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU148",
+      "questionText": "Which of these is an example of a direct expense?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Salary of manager"
+        },
+        {
+          "letter": "B",
+          "text": "Rent"
+        },
+        {
+          "letter": "C",
+          "text": "Wages of factory workers"
+        },
+        {
+          "letter": "D",
+          "text": "Advertisement"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Factory wages are a direct expense (part of production cost).",
+      "topic": "Accounting 1st — Final Accounts",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU149",
+      "questionText": "A business bought goods for cash ৳5,000. The journal entry is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Sales Dr 5,000; Cash Cr 5,000"
+        },
+        {
+          "letter": "B",
+          "text": "Purchases Dr 5,000; Cash Cr 5,000"
+        },
+        {
+          "letter": "C",
+          "text": "Cash Dr 5,000; Capital Cr 5,000"
+        },
+        {
+          "letter": "D",
+          "text": "Cash Dr 5,000; Purchases Cr 5,000"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Purchases increase (debit), cash decreases (credit).",
+      "topic": "Accounting 1st — Journal Entry",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU150",
+      "questionText": "The purpose of the income statement is to find —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "profit or loss for the period"
+        },
+        {
+          "letter": "B",
+          "text": "assets"
+        },
+        {
+          "letter": "C",
+          "text": "cash balance"
+        },
+        {
+          "letter": "D",
+          "text": "liabilities"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The income statement shows the profit or loss of a period.",
+      "topic": "Accounting 1st — Final Accounts",
+      "difficulty": "easy",
+      "source": ""
+    }
+  ]
+}

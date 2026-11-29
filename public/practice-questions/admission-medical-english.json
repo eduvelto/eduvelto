@@ -1,0 +1,552 @@
+{
+  "slug": "admission-medical-english",
+  "bank": "admission",
+  "kind": "practice",
+  "exam": "Medical",
+  "examBn": "মেডিকেল ভর্তি",
+  "subject": "English",
+  "subjectBn": "ইংরেজি",
+  "count": 20,
+  "questions": [
+    {
+      "id": "ADMQ-MED091",
+      "questionText": "Choose the correct passive form: 'They play football.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Football is played by them."
+        },
+        {
+          "letter": "B",
+          "text": "Football was played by them."
+        },
+        {
+          "letter": "C",
+          "text": "Football is being played by them."
+        },
+        {
+          "letter": "D",
+          "text": "Football has been played by them."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Present indefinite → am/is/are + past participle.",
+      "topic": "Voice",
+      "difficulty": "easy",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED092",
+      "questionText": "Choose the correct indirect speech: He said, 'I am busy.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "He said that he was busy."
+        },
+        {
+          "letter": "B",
+          "text": "He said that I was busy."
+        },
+        {
+          "letter": "C",
+          "text": "He said that he had been busy."
+        },
+        {
+          "letter": "D",
+          "text": "He said that he is busy."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Present → past in indirect speech.",
+      "topic": "Narration",
+      "difficulty": "easy",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED093",
+      "questionText": "Fill in the blank: 'He is interested ___ music.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "in"
+        },
+        {
+          "letter": "B",
+          "text": "for"
+        },
+        {
+          "letter": "C",
+          "text": "at"
+        },
+        {
+          "letter": "D",
+          "text": "on"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Interested in' is the correct collocation.",
+      "topic": "Preposition",
+      "difficulty": "easy",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED094",
+      "questionText": "What is the synonym of 'Polite'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Cruel"
+        },
+        {
+          "letter": "B",
+          "text": "Harsh"
+        },
+        {
+          "letter": "C",
+          "text": "Courteous"
+        },
+        {
+          "letter": "D",
+          "text": "Rude"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'Polite' means showing good manners; 'Courteous' means the same.",
+      "topic": "Synonym",
+      "difficulty": "easy",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED095",
+      "questionText": "What is the antonym of 'Expand'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Enlarge"
+        },
+        {
+          "letter": "B",
+          "text": "Extend"
+        },
+        {
+          "letter": "C",
+          "text": "Contract"
+        },
+        {
+          "letter": "D",
+          "text": "Grow"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'Expand' means to become larger; its opposite is 'Contract'.",
+      "topic": "Antonym",
+      "difficulty": "easy",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED096",
+      "questionText": "Which of the following words is spelled correctly?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Occurrance"
+        },
+        {
+          "letter": "B",
+          "text": "Ocurrence"
+        },
+        {
+          "letter": "C",
+          "text": "Occurrence"
+        },
+        {
+          "letter": "D",
+          "text": "Occurence"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'Occurrence' is the correctly spelled word.",
+      "topic": "Spelling",
+      "difficulty": "easy",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED097",
+      "questionText": "Fill in the blank: 'The sun ___ in the east.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "rose"
+        },
+        {
+          "letter": "B",
+          "text": "rise"
+        },
+        {
+          "letter": "C",
+          "text": "rising"
+        },
+        {
+          "letter": "D",
+          "text": "rises"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Universal truth → present indefinite; 'sun' is singular, so 'rises'.",
+      "topic": "Right form of verb",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED098",
+      "questionText": "Fill in the blank: 'If I were rich, I ___ help the poor.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "would"
+        },
+        {
+          "letter": "B",
+          "text": "can"
+        },
+        {
+          "letter": "C",
+          "text": "will"
+        },
+        {
+          "letter": "D",
+          "text": "shall"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Second conditional: If + past, would + base verb.",
+      "topic": "Conditional",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED099",
+      "questionText": "Fill in the blank: '___ earth moves round the sun.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The"
+        },
+        {
+          "letter": "B",
+          "text": "A"
+        },
+        {
+          "letter": "C",
+          "text": "No article"
+        },
+        {
+          "letter": "D",
+          "text": "An"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'The earth' — definite article for unique objects.",
+      "topic": "Article",
+      "difficulty": "easy",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED100",
+      "questionText": "What does 'a black sheep' mean?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A black animal"
+        },
+        {
+          "letter": "B",
+          "text": "A lucky person"
+        },
+        {
+          "letter": "C",
+          "text": "A rare sheep"
+        },
+        {
+          "letter": "D",
+          "text": "A person who brings disgrace to the family"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'Black sheep' means a disreputable member of a group.",
+      "topic": "Idiom",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED101",
+      "questionText": "Choose the correct active form: 'The letter was written by him.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "He has written the letter."
+        },
+        {
+          "letter": "B",
+          "text": "He is writing the letter."
+        },
+        {
+          "letter": "C",
+          "text": "He writes the letter."
+        },
+        {
+          "letter": "D",
+          "text": "He wrote the letter."
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Past indefinite passive → active past form.",
+      "topic": "Voice",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED102",
+      "questionText": "Fill in the blank: 'He is married ___ a doctor.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "with"
+        },
+        {
+          "letter": "B",
+          "text": "to"
+        },
+        {
+          "letter": "C",
+          "text": "for"
+        },
+        {
+          "letter": "D",
+          "text": "by"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Married to' is the correct collocation.",
+      "topic": "Preposition",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED103",
+      "questionText": "What is the synonym of 'Small'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Large"
+        },
+        {
+          "letter": "B",
+          "text": "Huge"
+        },
+        {
+          "letter": "C",
+          "text": "Vast"
+        },
+        {
+          "letter": "D",
+          "text": "Tiny"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'Small' means tiny.",
+      "topic": "Synonym",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED104",
+      "questionText": "What is the antonym of 'Hard'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Rough"
+        },
+        {
+          "letter": "B",
+          "text": "Easy"
+        },
+        {
+          "letter": "C",
+          "text": "Strong"
+        },
+        {
+          "letter": "D",
+          "text": "Tough"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The antonym of 'hard' is 'easy'.",
+      "topic": "Antonym",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED105",
+      "questionText": "Fill in the blank: 'I ___ him yesterday.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "see"
+        },
+        {
+          "letter": "B",
+          "text": "saw"
+        },
+        {
+          "letter": "C",
+          "text": "have seen"
+        },
+        {
+          "letter": "D",
+          "text": "am seeing"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Yesterday' → past indefinite.",
+      "topic": "Tense",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED106",
+      "questionText": "Choose the correct indirect speech: She said to him, 'Please help me.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "She requested him for help me."
+        },
+        {
+          "letter": "B",
+          "text": "She requested him to help her."
+        },
+        {
+          "letter": "C",
+          "text": "She said him to help her."
+        },
+        {
+          "letter": "D",
+          "text": "She requested him that help her."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Imperative with 'please' → requested + to + verb.",
+      "topic": "Narration",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED107",
+      "questionText": "Which word is spelled correctly?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Occurrance"
+        },
+        {
+          "letter": "B",
+          "text": "Ocurrence"
+        },
+        {
+          "letter": "C",
+          "text": "Occurrence"
+        },
+        {
+          "letter": "D",
+          "text": "Occurence"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'Occurrence' is the correct spelling, with double 'c' and double 'r'.",
+      "topic": "Spelling",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED108",
+      "questionText": "What does 'to look after' mean?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "To avoid"
+        },
+        {
+          "letter": "B",
+          "text": "To take care of"
+        },
+        {
+          "letter": "C",
+          "text": "To resemble"
+        },
+        {
+          "letter": "D",
+          "text": "To search for"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'To look after' means to take care of someone or something.",
+      "topic": "Idiom",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED109",
+      "questionText": "Fill in the blank: 'Each of the students ___ present.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "were"
+        },
+        {
+          "letter": "B",
+          "text": "are"
+        },
+        {
+          "letter": "C",
+          "text": "is"
+        },
+        {
+          "letter": "D",
+          "text": "have been"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'Each of' takes a singular verb.",
+      "topic": "Grammar: agreement",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED110",
+      "questionText": "Fill in the blank: 'He died ___ overwork.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "of"
+        },
+        {
+          "letter": "B",
+          "text": "by"
+        },
+        {
+          "letter": "C",
+          "text": "with"
+        },
+        {
+          "letter": "D",
+          "text": "from"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'Die from' is used for a cause like overwork; 'die of' for a disease.",
+      "topic": "Preposition",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    }
+  ]
+}

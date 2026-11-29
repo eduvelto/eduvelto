@@ -1,0 +1,260 @@
+#!/usr/bin/env node
+// Generate the lazy-loaded PRACTICE-question chunks:
+// public/practice-questions/job-<exam>-<subject>.json (Job drafts)
+// public/practice-questions/admission-<exam>-<subject>.json (Admission drafts)
+// + public/practice-questions/manifest.json
+//
+// SOURCE: banks/job-questions-drafts/ + banks/admission-questions-drafts/
+// (landed bank copies, 29 Nov 2026). These are DRAFTS — every question
+// served here is PRACTICE, never Verified. The generator enforces the
+// owner's honesty rules at build time:
+//
+//   * Mirror PYQ drafts (1,560) stay OUT: they carry no explanation
+//     (and 6 carry no key either) — none is invented here.
+//   * Only questions with a real key AND a non-empty explanation are
+//     served. Invalid shape (missing text, != 4 options, key outside
+//     0–3, empty explanation) is dropped and counted, never fixed up.
+//   * Answer options are served in their STORED order — never
+//     shuffled (owner: verify content first, THEN shuffle).
+//   * No verdict/status field is emitted: the UI cannot render any
+//     draft as "যাচাইকৃত"/Verified. The chunks carry kind:'practice'
+//     only, and no chunk text contains 'যাচাইকৃত' or 'Verified'.
+//   * No question, explanation, key, or source is invented anywhere.
+//
+// Deterministic: same bank input → byte-identical JSON. Run via
+// `npm run generate:practice-chunks` (wired into build:pages).
+// Totals are asserted exactly — a bank change that moves a count
+// fails the build loudly instead of silently serving a wrong count.
+import { readdirSync, readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from 'node:fs';
+import { dirname, join, basename } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const banksDir = join(root, 'banks');
+const outDir = join(root, 'public', 'practice-questions');
+
+// Pinned live counts (owner order "sob live koro", 29 Nov 2026):
+// Job = 7,908 bank items − 1,560 mirror drafts with no explanation
+// (1,554 keyed + 6 key-less) = 6,348. Admission = 977, all with keys.
+const EXPECTED = { job: 6348, admission: 977, mirrorDropped: 1560 };
+
+const EXAM_BN = {
+  bcs: 'বিসিএস',
+  bank: 'ব্যাংক',
+  primary: 'প্রাথমিক শিক্ষক',
+  ntrca: 'এনটিআরসিএ',
+  'grade11-20': '১১–২০ গ্রেড',
+  ministries: 'মন্ত্রণালয়',
+  'shared-pool': 'সাধারণ ভাণ্ডার',
+  du: 'ঢাকা বিশ্ববিদ্যালয়',
+  cu: 'চট্টগ্রাম বিশ্ববিদ্যালয়',
+  ru: 'রাজশাহী বিশ্ববিদ্যালয়',
+  ju: 'জাহাঙ্গীরনগর বিশ্ববিদ্যালয়',
+  gst: 'গুচ্ছ ভর্তি পরীক্ষা',
+  medical: 'মেডিকেল ভর্তি',
+  engineering: 'প্রকৌশল ভর্তি',
+};
+
+const SUBJECT_BN = {
+  Bangla: 'বাংলা',
+  English: 'ইংরেজি',
+  Mathematics: 'গণিত',
+  Physics: 'পদার্থবিজ্ঞান',
+  Chemistry: 'রসায়ন',
+  Biology: 'জীববিজ্ঞান',
+  'General Knowledge': 'সাধারণ জ্ঞান',
+  'General Science': 'সাধারণ বিজ্ঞান',
+  'ICT and Computer': 'আইসিটি ও কম্পিউটার',
+  'Mental Ability': 'মানসিক দক্ষতা',
+  'Bangladesh Affairs': 'বাংলাদেশ বিষয়াবলি',
+  'International Affairs': 'আন্তর্জাতিক বিষয়াবলি',
+  'Geography, Environment and Disaster Management': 'ভূগোল, পরিবেশ ও দুর্যোগ ব্যবস্থাপনা',
+  'Ethics, Values and Good Governance': 'নৈতিকতা, মূল্যবোধ ও সুশাসন',
+  'Constitution and Administration': 'সংবিধান ও প্রশাসন',
+  'Analytical Skills': 'বিশ্লেষণী দক্ষতা',
+  'Banking and Financial Knowledge': 'ব্যাংকিং ও আর্থিক জ্ঞান',
+  'Mathematics and Daily Science': 'গণিত ও দৈনন্দিন বিজ্ঞান',
+  'Office, Typing and Accounts': 'অফিস, টাইপিং ও হিসাব',
+  Accounting: 'হিসাববিজ্ঞান',
+  'Analytical Ability': 'বিশ্লেষণী দক্ষতা',
+};
+
+function slugify(s) {
+  return String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'other';
+}
+
+function listJsonFiles(dir) {
+  const out = [];
+  const walk = (d) => {
+    for (const e of readdirSync(d, { withFileTypes: true })) {
+      const p = join(d, e.name);
+      if (e.isDirectory()) walk(p);
+      else if (e.isFile() && e.name.endsWith('.json')) out.push(p);
+    }
+  };
+  walk(dir);
+  return out.sort();
+}
+
+function loadItems(file) {
+  const d = JSON.parse(readFileSync(file, 'utf8'));
+  if (Array.isArray(d)) return d.filter((x) => x && typeof x === 'object');
+  if (d && typeof d === 'object') {
+    for (const k of ['questions', 'items', 'bank', 'drafts']) {
+      if (Array.isArray(d[k])) return d[k].filter((x) => x && typeof x === 'object');
+    }
+  }
+  return [];
+}
+
+function keyOf(q) {
+  for (const k of ['correct_index', 'correctOptionIndex', 'correct_answer_index']) {
+    if (q[k] !== undefined && q[k] !== null) return q[k];
+  }
+  return null;
+}
+
+const LETTERS = ['A', 'B', 'C', 'D'];
+const dropped = { mirrorNoExplanation: 0, mirrorNoKey: 0, invalid: [] };
+const seenContent = new Set();
+
+/** Validate + normalise one bank item into a chunk question, or null (dropped). */
+function normalise(q, bank) {
+  const id = typeof q.id === 'string' ? q.id.trim() : '';
+  const questionText = typeof q.question === 'string' ? q.question.trim() : '';
+  const options = Array.isArray(q.options) ? q.options : [];
+  const key = keyOf(q);
+  const explanation = typeof q.explanation === 'string' ? q.explanation.trim() : '';
+  // Mirror drafts: no explanation (and 6 have no key either) — stay out.
+  if (bank === 'job' && explanation === '') {
+    if (key === null) dropped.mirrorNoKey += 1;
+    else dropped.mirrorNoExplanation += 1;
+    return null;
+  }
+  if (bank === 'job' && key === null) {
+    dropped.mirrorNoKey += 1;
+    return null;
+  }
+  if (!id || !questionText || options.length !== 4 || options.some((o) => typeof o !== 'string' || !o.trim())) {
+    dropped.invalid.push(`${id || '(no id)'}: bad text/options`);
+    return null;
+  }
+  if (typeof key !== 'number' || key < 0 || key > 3) {
+    dropped.invalid.push(`${id}: bad key ${String(key)}`);
+    return null;
+  }
+  if (explanation === '') {
+    dropped.invalid.push(`${id}: empty explanation`);
+    return null;
+  }
+  // Full-content dedupe (text + options): distinct questions that
+  // share a generic stem (e.g. "Choose the correct sentence:") are
+  // DIFFERENT questions — only byte-identical content is dropped.
+  const sig = `${questionText}\n${options.join('\n')}`;
+  if (seenContent.has(sig)) {
+    dropped.invalid.push(`${id}: duplicate content`);
+    return null;
+  }
+  seenContent.add(sig);
+  return {
+    id,
+    questionText,
+    options: options.map((text, i) => ({ letter: LETTERS[i], text: String(text) })),
+    correctLetter: LETTERS[key],
+    explanation,
+    topic: typeof q.topic === 'string' ? q.topic : '',
+    difficulty: typeof q.difficulty === 'string' ? q.difficulty : '',
+    source: typeof q.syllabus_source === 'string' ? q.syllabus_source : '',
+  };
+}
+
+function buildBank(bank, bankDir, examOf, subjectOf) {
+  const groups = new Map();
+  for (const file of listJsonFiles(bankDir)) {
+    if (basename(file).toLowerCase().includes('index')) continue;
+    for (const q of loadItems(file)) {
+      const nq = normalise(q, bank);
+      if (!nq) continue;
+      const exam = examOf(q);
+      const subject = subjectOf(q);
+      const slug = `${bank}-${slugify(exam)}-${slugify(subject)}`;
+      let g = groups.get(slug);
+      if (!g) {
+        g = {
+          slug,
+          bank,
+          kind: 'practice',
+          exam: String(exam),
+          examBn: EXAM_BN[String(exam).toLowerCase()] ?? String(exam),
+          subject: String(subject),
+          subjectBn: SUBJECT_BN[String(subject)] ?? String(subject),
+          count: 0,
+          questions: [],
+        };
+        groups.set(slug, g);
+      }
+      g.questions.push(nq);
+      g.count = g.questions.length;
+    }
+  }
+  return [...groups.values()].sort((a, b) => (a.slug < b.slug ? -1 : 1));
+}
+
+const jobGroups = buildBank('job', join(banksDir, 'job-questions-drafts'), (q) => q.exam_canonical ?? '?', (q) => q.subject_canonical ?? '?');
+const admGroups = buildBank('admission', join(banksDir, 'admission-questions-drafts'), (q) => q.exam ?? '?', (q) => q.subject ?? '?');
+
+const jobTotal = jobGroups.reduce((n, g) => n + g.count, 0);
+const admTotal = admGroups.reduce((n, g) => n + g.count, 0);
+const mirrorDropped = dropped.mirrorNoExplanation + dropped.mirrorNoKey;
+
+if (jobTotal !== EXPECTED.job) {
+  console.error(`ERROR: expected ${EXPECTED.job} live Job questions, got ${jobTotal}`);
+  process.exit(1);
+}
+if (admTotal !== EXPECTED.admission) {
+  console.error(`ERROR: expected ${EXPECTED.admission} live Admission questions, got ${admTotal}`);
+  process.exit(1);
+}
+if (mirrorDropped !== EXPECTED.mirrorDropped) {
+  console.error(`ERROR: expected ${EXPECTED.mirrorDropped} mirror drafts dropped, got ${mirrorDropped}`);
+  process.exit(1);
+}
+if (dropped.invalid.length > 0) {
+  console.error(`ERROR: ${dropped.invalid.length} invalid items dropped:`, dropped.invalid.slice(0, 10));
+  process.exit(1);
+}
+
+mkdirSync(outDir, { recursive: true });
+// Remove stale chunk files from earlier runs (never the manifest).
+if (existsSync(outDir)) {
+  for (const f of readdirSync(outDir)) {
+    if (/^(job|admission)-.*\.json$/.test(f)) rmSync(join(outDir, f));
+  }
+}
+const groups = [...jobGroups, ...admGroups].sort((a, b) => (a.slug < b.slug ? -1 : 1));
+for (const g of groups) {
+  const file = `${g.slug}.json`;
+  writeFileSync(join(outDir, file), `${JSON.stringify(g, null, 2)}\n`, 'utf8');
+}
+const manifest = {
+  generatedAt: new Date().toISOString(),
+  generator: 'scripts/generate-practice-question-chunks.mjs',
+  jobTotal,
+  admissionTotal: admTotal,
+  total: jobTotal + admTotal,
+  jobGroups: jobGroups.length,
+  admissionGroups: admGroups.length,
+  groups: groups.map((g) => ({
+    slug: g.slug,
+    bank: g.bank,
+    exam: g.exam,
+    examBn: g.examBn,
+    subject: g.subject,
+    subjectBn: g.subjectBn,
+    count: g.count,
+    file: `${g.slug}.json`,
+  })),
+};
+writeFileSync(join(outDir, 'manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`, 'utf8');
+console.log(`practice chunks: ${groups.length} files (${jobGroups.length} job + ${admGroups.length} admission), ${jobTotal} job + ${admTotal} admission = ${jobTotal + admTotal} questions`);
+console.log(`dropped mirror drafts: ${mirrorDropped} (no explanation ${dropped.mirrorNoExplanation} + no key ${dropped.mirrorNoKey}); invalid: 0`);

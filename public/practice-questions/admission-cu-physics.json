@@ -1,0 +1,390 @@
+{
+  "slug": "admission-cu-physics",
+  "bank": "admission",
+  "kind": "practice",
+  "exam": "CU",
+  "examBn": "চট্টগ্রাম বিশ্ববিদ্যালয়",
+  "subject": "Physics",
+  "subjectBn": "পদার্থবিজ্ঞান",
+  "count": 14,
+  "questions": [
+    {
+      "id": "ADMQ-CU076",
+      "questionText": "দুটি ভেক্টরের লব্ধি সর্বোচ্চ হয় যখন তাদের মধ্যবর্তী কোণ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "45°"
+        },
+        {
+          "letter": "B",
+          "text": "0°"
+        },
+        {
+          "letter": "C",
+          "text": "90°"
+        },
+        {
+          "letter": "D",
+          "text": "180°"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "R = √(P²+Q²+2PQcosθ); θ=0° হলে cosθ=1, লব্ধি সর্বোচ্চ (P+Q)।",
+      "topic": "ভেক্টর",
+      "difficulty": "easy",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    },
+    {
+      "id": "ADMQ-CU077",
+      "questionText": "স্থির অবস্থা থেকে 2 m/s² ত্বরণে 5 s চললে বেগ কত হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "7 m/s"
+        },
+        {
+          "letter": "B",
+          "text": "10 m/s"
+        },
+        {
+          "letter": "C",
+          "text": "2.5 m/s"
+        },
+        {
+          "letter": "D",
+          "text": "25 m/s"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "v = u + at = 0 + 2×5 = 10 m/s।",
+      "topic": "গতিবিদ্যা",
+      "difficulty": "easy",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    },
+    {
+      "id": "ADMQ-CU078",
+      "questionText": "ভরবেগের পরিবর্তনের হার কিসের সমানুপাতিক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রযুক্ত বলের"
+        },
+        {
+          "letter": "B",
+          "text": "ত্বরণের"
+        },
+        {
+          "letter": "C",
+          "text": "ভরের"
+        },
+        {
+          "letter": "D",
+          "text": "বেগের"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "নিউটনের দ্বিতীয় সূত্র: ভরবেগের পরিবর্তনের হার প্রযুক্ত বলের সমানুপাতিক।",
+      "topic": "নিউটনের সূত্র",
+      "difficulty": "easy",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    },
+    {
+      "id": "ADMQ-CU079",
+      "questionText": "2 kg ভরের বস্তু 5 m/s বেগে চললে গতিশক্তি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "20 J"
+        },
+        {
+          "letter": "B",
+          "text": "25 J"
+        },
+        {
+          "letter": "C",
+          "text": "10 J"
+        },
+        {
+          "letter": "D",
+          "text": "50 J"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "K = ½mv² = ½×2×25 = 25 J।",
+      "topic": "কাজ-শক্তি",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    },
+    {
+      "id": "ADMQ-CU080",
+      "questionText": "পৃথিবীর পৃষ্ঠে অভিকর্ষজ ত্বরণ g-এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "8.9 m/s²"
+        },
+        {
+          "letter": "B",
+          "text": "10.8 m/s²"
+        },
+        {
+          "letter": "C",
+          "text": "9.0 m/s²"
+        },
+        {
+          "letter": "D",
+          "text": "9.8 m/s²"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "g ≈ 9.8 m/s² (গড় মান)।",
+      "topic": "মহাকর্ষ",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    },
+    {
+      "id": "ADMQ-CU081",
+      "questionText": "সরল দোলকের পর্যায়কাল কোনটির ওপর নির্ভর করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ববের ভর"
+        },
+        {
+          "letter": "B",
+          "text": "কার্যকর দৈর্ঘ্য"
+        },
+        {
+          "letter": "C",
+          "text": "ববের আকার"
+        },
+        {
+          "letter": "D",
+          "text": "বিস্তার (ছোট কোণে)"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "T = 2π√(l/g); পর্যায়কাল কার্যকর দৈর্ঘ্য ও g-এর ওপর নির্ভর করে, ভরের ওপর নয়।",
+      "topic": "সরল ছন্দিত গতি",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    },
+    {
+      "id": "ADMQ-CU082",
+      "questionText": "শব্দ তরঙ্গ কোন ধরনের তরঙ্গ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অনুপ্রস্থ"
+        },
+        {
+          "letter": "B",
+          "text": "তড়িৎচুম্বকীয়"
+        },
+        {
+          "letter": "C",
+          "text": "অনুদৈর্ঘ্য"
+        },
+        {
+          "letter": "D",
+          "text": "স্থির"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "শব্দ তরঙ্গ অনুদৈর্ঘ্য যান্ত্রিক তরঙ্গ; মাধ্যমের প্রয়োজন হয়।",
+      "topic": "তরঙ্গ",
+      "difficulty": "easy",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    },
+    {
+      "id": "ADMQ-CU083",
+      "questionText": "স্থির তাপমাত্রায় গ্যাসের চাপ আয়তনের ব্যস্তানুপাতিক — এটি কোন সূত্র?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বয়েলের সূত্র"
+        },
+        {
+          "letter": "B",
+          "text": "ডালটনের সূত্র"
+        },
+        {
+          "letter": "C",
+          "text": "চার্লসের সূত্র"
+        },
+        {
+          "letter": "D",
+          "text": "অ্যাভোগাড্রোর সূত্র"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বয়েলের সূত্র: T স্থির থাকলে PV = ধ্রুবক।",
+      "topic": "আদর্শ গ্যাস",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    },
+    {
+      "id": "ADMQ-CU085",
+      "questionText": "দুটি আধানের মধ্যে বল দূরত্বের বর্গের ব্যস্তানুপাতিক — এটি কার সূত্র?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অ্যাম্পিয়ারের সূত্র"
+        },
+        {
+          "letter": "B",
+          "text": "ফ্যারাডের সূত্র"
+        },
+        {
+          "letter": "C",
+          "text": "কুলম্বের সূত্র"
+        },
+        {
+          "letter": "D",
+          "text": "ওহমের সূত্র"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "কুলম্বের সূত্র: F ∝ q1q2/r²।",
+      "topic": "স্থির তড়িৎ",
+      "difficulty": "easy",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    },
+    {
+      "id": "ADMQ-CU086",
+      "questionText": "10 Ω রোধের মধ্য দিয়ে 2 A তড়িৎ প্রবাহিত হলে বিভব পার্থক্য কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "5 V"
+        },
+        {
+          "letter": "B",
+          "text": "12 V"
+        },
+        {
+          "letter": "C",
+          "text": "8 V"
+        },
+        {
+          "letter": "D",
+          "text": "20 V"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "V = IR = 2×10 = 20 V (ওহমের সূত্র)।",
+      "topic": "চল তড়িৎ",
+      "difficulty": "easy",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    },
+    {
+      "id": "ADMQ-CU087",
+      "questionText": "তড়িৎবাহী তারের চারপাশে চুম্বক ক্ষেত্রের অভিমুখ নির্ণয়ে কোন নিয়ম ব্যবহৃত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "লেঞ্জের সূত্র"
+        },
+        {
+          "letter": "B",
+          "text": "ফ্লেমিংয়ের বাম হাতের নিয়ম"
+        },
+        {
+          "letter": "C",
+          "text": "ডান হাতের বৃদ্ধাঙ্গুলি নিয়ম"
+        },
+        {
+          "letter": "D",
+          "text": "বায়ো-স্যাভার্ট সূত্রের বিপরীত"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ডান হাতের বৃদ্ধাঙ্গুলি নিয়মে তড়িৎবাহী তারের চারপাশের ক্ষেত্রের অভিমুখ পাওয়া যায়।",
+      "topic": "চুম্বকত্ব",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    },
+    {
+      "id": "ADMQ-CU088",
+      "questionText": "আলোর প্রতিসরণের সূত্র কে দেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "হাইগেনস"
+        },
+        {
+          "letter": "B",
+          "text": "ইয়ং"
+        },
+        {
+          "letter": "C",
+          "text": "নিউটন"
+        },
+        {
+          "letter": "D",
+          "text": "স্নেল"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "স্নেলের সূত্র: sin i / sin r = ধ্রুবক (প্রতিসরাঙ্ক)।",
+      "topic": "আলো",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    },
+    {
+      "id": "ADMQ-CU089",
+      "questionText": "আপেক্ষিকতা তত্ত্বের প্রবর্তক কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আইনস্টাইন"
+        },
+        {
+          "letter": "B",
+          "text": "নিউটন"
+        },
+        {
+          "letter": "C",
+          "text": "প্ল্যাঙ্ক"
+        },
+        {
+          "letter": "D",
+          "text": "বোর"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "আপেক্ষিকতা তত্ত্বের প্রবর্তক আলবার্ট আইনস্টাইন।",
+      "topic": "আধুনিক পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    },
+    {
+      "id": "ADMQ-CU090",
+      "questionText": "পরমাণুর ইলেকট্রন কোথায় থাকে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নিউক্লিয়াসের বাইরের কক্ষপথে"
+        },
+        {
+          "letter": "B",
+          "text": "প্রোটনের ভেতরে"
+        },
+        {
+          "letter": "C",
+          "text": "নিউট্রনের ভেতরে"
+        },
+        {
+          "letter": "D",
+          "text": "নিউক্লিয়াসে"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ইলেকট্রন নিউক্লিয়াসের বাইরে নির্দিষ্ট কক্ষপথে ঘোরে।",
+      "topic": "পরমাণু",
+      "difficulty": "easy",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    }
+  ]
+}

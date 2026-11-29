@@ -1,0 +1,417 @@
+{
+  "slug": "admission-ru-biology",
+  "bank": "admission",
+  "kind": "practice",
+  "exam": "RU",
+  "examBn": "রাজশাহী বিশ্ববিদ্যালয়",
+  "subject": "Biology",
+  "subjectBn": "জীববিজ্ঞান",
+  "count": 15,
+  "questions": [
+    {
+      "id": "ADMQ-RU111",
+      "questionText": "The basic unit of classification is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Genus"
+        },
+        {
+          "letter": "B",
+          "text": "Family"
+        },
+        {
+          "letter": "C",
+          "text": "Order"
+        },
+        {
+          "letter": "D",
+          "text": "Species"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Species is the basic unit of classification.",
+      "topic": "Biology 1st — Classification",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU112",
+      "questionText": "The scientific name of human is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Homo sapiens"
+        },
+        {
+          "letter": "B",
+          "text": "Australopithecus"
+        },
+        {
+          "letter": "C",
+          "text": "Homo erectus"
+        },
+        {
+          "letter": "D",
+          "text": "Pan troglodytes"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Human: Homo sapiens.",
+      "topic": "Biology 1st — Classification",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU113",
+      "questionText": "The process of cell division that produces gametes is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Meiosis"
+        },
+        {
+          "letter": "B",
+          "text": "Binary fission"
+        },
+        {
+          "letter": "C",
+          "text": "Amitosis"
+        },
+        {
+          "letter": "D",
+          "text": "Mitosis"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Meiosis produces gametes with half the chromosome number.",
+      "topic": "Biology 1st — Cell Division",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU114",
+      "questionText": "Mitosis occurs in —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "somatic (body) cells"
+        },
+        {
+          "letter": "B",
+          "text": "bacteria only"
+        },
+        {
+          "letter": "C",
+          "text": "gamete formation only"
+        },
+        {
+          "letter": "D",
+          "text": "both gametes and body cells"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Mitosis occurs in somatic cells for growth and repair.",
+      "topic": "Biology 1st — Cell Division",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU115",
+      "questionText": "The pigment that gives blood its red colour is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Carotene"
+        },
+        {
+          "letter": "B",
+          "text": "Melanin"
+        },
+        {
+          "letter": "C",
+          "text": "Haemoglobin"
+        },
+        {
+          "letter": "D",
+          "text": "Chlorophyll"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Haemoglobin in RBCs gives blood its red colour.",
+      "topic": "Biology 2nd — Blood",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU116",
+      "questionText": "The normal blood pressure of a healthy adult is about —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "140/90 mmHg"
+        },
+        {
+          "letter": "B",
+          "text": "100/70 mmHg"
+        },
+        {
+          "letter": "C",
+          "text": "80/120 mmHg"
+        },
+        {
+          "letter": "D",
+          "text": "120/80 mmHg"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Normal BP ≈ 120/80 mmHg.",
+      "topic": "Biology 2nd — Circulation",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU117",
+      "questionText": "The enzyme in saliva that digests starch is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Lipase"
+        },
+        {
+          "letter": "B",
+          "text": "Amylase (ptyalin)"
+        },
+        {
+          "letter": "C",
+          "text": "Pepsin"
+        },
+        {
+          "letter": "D",
+          "text": "Trypsin"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Salivary amylase (ptyalin) begins starch digestion.",
+      "topic": "Biology 2nd — Digestion",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU118",
+      "questionText": "The site of digestion of proteins begins in —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Mouth"
+        },
+        {
+          "letter": "B",
+          "text": "Stomach"
+        },
+        {
+          "letter": "C",
+          "text": "Large intestine"
+        },
+        {
+          "letter": "D",
+          "text": "Small intestine"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Protein digestion begins in the stomach (pepsin).",
+      "topic": "Biology 2nd — Digestion",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU119",
+      "questionText": "The hormone that regulates the body's metabolic rate is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Adrenaline"
+        },
+        {
+          "letter": "B",
+          "text": "Insulin"
+        },
+        {
+          "letter": "C",
+          "text": "Thyroxine"
+        },
+        {
+          "letter": "D",
+          "text": "Growth hormone"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Thyroxine (from the thyroid) regulates metabolic rate.",
+      "topic": "Biology 2nd — Coordination",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU120",
+      "questionText": "The part of the brain that controls balance is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Cerebrum"
+        },
+        {
+          "letter": "B",
+          "text": "Cerebellum"
+        },
+        {
+          "letter": "C",
+          "text": "Medulla"
+        },
+        {
+          "letter": "D",
+          "text": "Hypothalamus"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The cerebellum controls balance and coordination.",
+      "topic": "Biology 2nd — Coordination",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU121",
+      "questionText": "The organ that produces insulin is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Kidney"
+        },
+        {
+          "letter": "B",
+          "text": "Pancreas"
+        },
+        {
+          "letter": "C",
+          "text": "Liver"
+        },
+        {
+          "letter": "D",
+          "text": "Spleen"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The pancreas (islets of Langerhans) produces insulin.",
+      "topic": "Biology 2nd — Coordination",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU122",
+      "questionText": "The disease caused by the bite of a rabid dog is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Cholera"
+        },
+        {
+          "letter": "B",
+          "text": "Typhoid"
+        },
+        {
+          "letter": "C",
+          "text": "Rabies"
+        },
+        {
+          "letter": "D",
+          "text": "Malaria"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Rabies is a viral disease transmitted by bites of rabid animals.",
+      "topic": "Biology 2nd — Disease",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU123",
+      "questionText": "The vector of dengue fever is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Housefly"
+        },
+        {
+          "letter": "B",
+          "text": "Anopheles mosquito"
+        },
+        {
+          "letter": "C",
+          "text": "Sandfly"
+        },
+        {
+          "letter": "D",
+          "text": "Aedes mosquito"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Aedes mosquitoes transmit dengue.",
+      "topic": "Biology 2nd — Disease",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU124",
+      "questionText": "The process by which green plants make food is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Fermentation"
+        },
+        {
+          "letter": "B",
+          "text": "Chemosynthesis"
+        },
+        {
+          "letter": "C",
+          "text": "Photosynthesis"
+        },
+        {
+          "letter": "D",
+          "text": "Respiration"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Photosynthesis: plants make glucose from CO₂ and water using sunlight.",
+      "topic": "Biology 1st — Photosynthesis",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU125",
+      "questionText": "The number of chambers in a fish heart is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2"
+        },
+        {
+          "letter": "B",
+          "text": "1"
+        },
+        {
+          "letter": "C",
+          "text": "4"
+        },
+        {
+          "letter": "D",
+          "text": "3"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "A fish heart has 2 chambers (1 atrium, 1 ventricle).",
+      "topic": "Biology 2nd — Circulation",
+      "difficulty": "medium",
+      "source": ""
+    }
+  ]
+}

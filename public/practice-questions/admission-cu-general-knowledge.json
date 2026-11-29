@@ -1,0 +1,687 @@
+{
+  "slug": "admission-cu-general-knowledge",
+  "bank": "admission",
+  "kind": "practice",
+  "exam": "CU",
+  "examBn": "চট্টগ্রাম বিশ্ববিদ্যালয়",
+  "subject": "General Knowledge",
+  "subjectBn": "সাধারণ জ্ঞান",
+  "count": 25,
+  "questions": [
+    {
+      "id": "ADMQ-CU051",
+      "questionText": "মুক্তিযুদ্ধের সময় মুজিবনগর সরকার কবে গঠিত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৬ ডিসেম্বর ১৯৭১"
+        },
+        {
+          "letter": "B",
+          "text": "১০ এপ্রিল ১৯৭১"
+        },
+        {
+          "letter": "C",
+          "text": "২৬ মার্চ ১৯৭১"
+        },
+        {
+          "letter": "D",
+          "text": "১৭ এপ্রিল ১৯৭১"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "১০ এপ্রিল ১৯৭১ সালে মুজিবনগর সরকার গঠিত হয়।",
+      "topic": "বাংলাদেশের ইতিহাস",
+      "difficulty": "easy",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; B unit: Bangla 30, English 30, General Knowledge 40"
+    },
+    {
+      "id": "ADMQ-CU052",
+      "questionText": "মুজিবনগর সরকারের শপথগ্রহণ অনুষ্ঠান কবে অনুষ্ঠিত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১০ এপ্রিল ১৯৭১"
+        },
+        {
+          "letter": "B",
+          "text": "১৭ এপ্রিল ১৯৭১"
+        },
+        {
+          "letter": "C",
+          "text": "১৬ ডিসেম্বর ১৯৭১"
+        },
+        {
+          "letter": "D",
+          "text": "২৬ মার্চ ১৯৭১"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "মুজিবনগর সরকার গঠিত হয় ১০ এপ্রিল ১৯৭১; শপথ নেয় ১৭ এপ্রিল ১৯৭১।",
+      "topic": "মুক্তিযুদ্ধ",
+      "difficulty": "easy",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; B unit: Bangla 30, English 30, General Knowledge 40"
+    },
+    {
+      "id": "ADMQ-CU053",
+      "questionText": "মুক্তিযুদ্ধে ‘সেক্টর কমান্ডার’ হিসেবে ১ নম্বর সেক্টরের দায়িত্বে কে ছিলেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মেজর জিয়াউর রহমান"
+        },
+        {
+          "letter": "B",
+          "text": "মেজর এম এ জলিল"
+        },
+        {
+          "letter": "C",
+          "text": "মেজর শফিউল্লাহ"
+        },
+        {
+          "letter": "D",
+          "text": "মেজর খালেদ মোশাররফ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "১ নম্বর সেক্টরের কমান্ডার ছিলেন মেজর জিয়াউর রহমান।",
+      "topic": "মুক্তিযুদ্ধ",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; B unit: Bangla 30, English 30, General Knowledge 40"
+    },
+    {
+      "id": "ADMQ-CU054",
+      "questionText": "আন্তর্জাতিক মাতৃভাষা দিবস প্রথম কোন সালে পালিত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২০০০ সালে"
+        },
+        {
+          "letter": "B",
+          "text": "১৯৯৯ সালে"
+        },
+        {
+          "letter": "C",
+          "text": "১৯৫২ সালে"
+        },
+        {
+          "letter": "D",
+          "text": "২০০১ সালে"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ইউনেস্কো ১৯৯৯ সালের ১৭ নভেম্বর ২১ ফেব্রুয়ারিকে আন্তর্জাতিক মাতৃভাষা দিবস ঘোষণা করে এবং ২০০০ সালের ২১ ফেব্রুয়ারি প্রথমবার পালিত হয়।",
+      "topic": "ভাষা আন্দোলন",
+      "difficulty": "easy",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; B unit: Bangla 30, English 30, General Knowledge 40"
+    },
+    {
+      "id": "ADMQ-CU055",
+      "questionText": "পদ্মা নদী বাংলাদেশের কোন জেলায় মেঘনার সঙ্গে মিলিত হয়েছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "খুলনা"
+        },
+        {
+          "letter": "B",
+          "text": "বরিশাল"
+        },
+        {
+          "letter": "C",
+          "text": "রাজশাহী"
+        },
+        {
+          "letter": "D",
+          "text": "চাঁদপুর"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "পদ্মা নদী চাঁদপুরের কাছে মেঘনার সঙ্গে মিলিত হয়েছে।",
+      "topic": "বাংলাদেশের ভূগোল",
+      "difficulty": "easy",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; B unit: Bangla 30, English 30, General Knowledge 40"
+    },
+    {
+      "id": "ADMQ-CU056",
+      "questionText": "সুন্দরবন বাংলাদেশের কতটি জেলায় বিস্তৃত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩টি"
+        },
+        {
+          "letter": "B",
+          "text": "৫টি"
+        },
+        {
+          "letter": "C",
+          "text": "৪টি"
+        },
+        {
+          "letter": "D",
+          "text": "৬টি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সুন্দরবন খুলনা, সাতক্ষীরা, বাগেরহাট, পটুয়াখালী ও বরগুনা — এই ৫টি জেলায় বিস্তৃত।",
+      "topic": "বাংলাদেশের ভূগোল",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; B unit: Bangla 30, English 30, General Knowledge 40"
+    },
+    {
+      "id": "ADMQ-CU057",
+      "questionText": "জাতিসংঘ প্রতিষ্ঠিত হয় কবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৪ অক্টোবর ১৯৪৫"
+        },
+        {
+          "letter": "B",
+          "text": "১০ ডিসেম্বর ১৯৪৮"
+        },
+        {
+          "letter": "C",
+          "text": "১ জানুয়ারি ১৯৪৫"
+        },
+        {
+          "letter": "D",
+          "text": "৪ এপ্রিল ১৯৪৯"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "জাতিসংঘ সনদ কার্যকর হয় ২৪ অক্টোবর ১৯৪৫; দিনটি জাতিসংঘ দিবস।",
+      "topic": "আন্তর্জাতিক সংস্থা",
+      "difficulty": "easy",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; B unit: Bangla 30, English 30, General Knowledge 40"
+    },
+    {
+      "id": "ADMQ-CU058",
+      "questionText": "আসিয়ানের সদর দপ্তর কোন শহরে অবস্থিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জাকার্তা"
+        },
+        {
+          "letter": "B",
+          "text": "সিঙ্গাপুর"
+        },
+        {
+          "letter": "C",
+          "text": "ব্যাংকক"
+        },
+        {
+          "letter": "D",
+          "text": "কুয়ালালামপুর"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "দক্ষিণ-পূর্ব এশীয় জাতিসমূহের সংস্থা আসিয়ানের সদর দপ্তর ইন্দোনেশিয়ার জাকার্তায় অবস্থিত।",
+      "topic": "আন্তর্জাতিক সংস্থা",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; B unit: Bangla 30, English 30, General Knowledge 40"
+    },
+    {
+      "id": "ADMQ-CU059",
+      "questionText": "বাংলাদেশের সংবিধানের কত নম্বর অনুচ্ছেদে ‘প্রজাতন্ত্রের রাষ্ট্রভাষা বাংলা’ বলা হয়েছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫ নম্বর"
+        },
+        {
+          "letter": "B",
+          "text": "২ নম্বর"
+        },
+        {
+          "letter": "C",
+          "text": "৪ নম্বর"
+        },
+        {
+          "letter": "D",
+          "text": "৩ নম্বর"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সংবিধানের ৩ নম্বর অনুচ্ছেদে রাষ্ট্রভাষা বাংলা বলে ঘোষণা করা হয়েছে।",
+      "topic": "বাংলাদেশের সংবিধান",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; B unit: Bangla 30, English 30, General Knowledge 40"
+    },
+    {
+      "id": "ADMQ-CU060",
+      "questionText": "বাংলাদেশের মুদ্রানীতি প্রণয়ন করে কোন প্রতিষ্ঠান?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জাতীয় রাজস্ব বোর্ড"
+        },
+        {
+          "letter": "B",
+          "text": "বাংলাদেশ ব্যাংক"
+        },
+        {
+          "letter": "C",
+          "text": "সোনালী ব্যাংক"
+        },
+        {
+          "letter": "D",
+          "text": "অর্থ মন্ত্রণালয়"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বাংলাদেশের মুদ্রানীতি প্রণয়ন করে বাংলাদেশ ব্যাংক।",
+      "topic": "বাংলাদেশের অর্থনীতি",
+      "difficulty": "easy",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; B unit: Bangla 30, English 30, General Knowledge 40"
+    },
+    {
+      "id": "ADMQ-CU061",
+      "questionText": "ছয় দফা কর্মসূচি কে ঘোষণা করেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বঙ্গবন্ধু শেখ মুজিবুর রহমান"
+        },
+        {
+          "letter": "B",
+          "text": "তাজউদ্দীন আহমদ"
+        },
+        {
+          "letter": "C",
+          "text": "এ কে ফজলুল হক"
+        },
+        {
+          "letter": "D",
+          "text": "মাওলানা ভাসানী"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ছয় দফা ১৯৬৬ সালে বঙ্গবন্ধু শেখ মুজিবুর রহমান ঘোষণা করেন।",
+      "topic": "বাংলাদেশের ইতিহাস",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; B unit: Bangla 30, English 30, General Knowledge 40"
+    },
+    {
+      "id": "ADMQ-CU062",
+      "questionText": "দ্বিতীয় বিশ্বযুদ্ধ কবে শেষ হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯৪৩ সালে"
+        },
+        {
+          "letter": "B",
+          "text": "১৯৪৪ সালে"
+        },
+        {
+          "letter": "C",
+          "text": "১৯৪৫ সালে"
+        },
+        {
+          "letter": "D",
+          "text": "১৯৪৬ সালে"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "দ্বিতীয় বিশ্বযুদ্ধ ১৯৪৫ সালে শেষ হয় (জাপানের আত্মসমর্পণ ২ সেপ্টেম্বর ১৯৪৫)।",
+      "topic": "বিশ্ব ইতিহাস",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; B unit: Bangla 30, English 30, General Knowledge 40"
+    },
+    {
+      "id": "ADMQ-CU063",
+      "questionText": "বাংলাদেশের দ্বিতীয় সর্বোচ্চ পর্বতশৃঙ্গ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সাকাহাফং"
+        },
+        {
+          "letter": "B",
+          "text": "কেওক্রাডং"
+        },
+        {
+          "letter": "C",
+          "text": "জোগি হাফং"
+        },
+        {
+          "letter": "D",
+          "text": "তাজিংডং"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "কেওক্রাডং বাংলাদেশের দ্বিতীয় সর্বোচ্চ পর্বতশৃঙ্গ।",
+      "topic": "বাংলাদেশের ভূগোল",
+      "difficulty": "easy",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; B unit: Bangla 30, English 30, General Knowledge 40"
+    },
+    {
+      "id": "ADMQ-CU064",
+      "questionText": "বঙ্গবন্ধু-১ উপগ্রহ কবে উৎক্ষেপণ করা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১২ মে ২০১৮"
+        },
+        {
+          "letter": "B",
+          "text": "১২ জুন ২০১৮"
+        },
+        {
+          "letter": "C",
+          "text": "১২ মে ২০১৭"
+        },
+        {
+          "letter": "D",
+          "text": "১১ মে ২০১৯"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বাংলাদেশের প্রথম কৃত্রিম উপগ্রহ বঙ্গবন্ধু-১ ২০১৮ সালের ১২ মে উৎক্ষেপণ করা হয়।",
+      "topic": "বিজ্ঞান ও প্রযুক্তি",
+      "difficulty": "easy",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; B unit: Bangla 30, English 30, General Knowledge 40"
+    },
+    {
+      "id": "ADMQ-CU065",
+      "questionText": "আন্তর্জাতিক উন্নয়ন সংস্থা (IDA) কোন প্রতিষ্ঠানের অঙ্গ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "এডিবি"
+        },
+        {
+          "letter": "B",
+          "text": "আইএমএফ"
+        },
+        {
+          "letter": "C",
+          "text": "বিশ্বব্যাংক"
+        },
+        {
+          "letter": "D",
+          "text": "জাতিসংঘ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "আন্তর্জাতিক উন্নয়ন সংস্থা (IDA) বিশ্বব্যাংকের অঙ্গসংস্থা।",
+      "topic": "আন্তর্জাতিক সংস্থা",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; B unit: Bangla 30, English 30, General Knowledge 40"
+    },
+    {
+      "id": "ADMQ-CU066",
+      "questionText": "বাংলা নববর্ষ পালিত হয় কোন তারিখে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৬ ডিসেম্বর"
+        },
+        {
+          "letter": "B",
+          "text": "১ জানুয়ারি"
+        },
+        {
+          "letter": "C",
+          "text": "১৪ এপ্রিল"
+        },
+        {
+          "letter": "D",
+          "text": "২১ ফেব্রুয়ারি"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "পহেলা বৈশাখ (১৪ এপ্রিল) বাংলা নববর্ষ।",
+      "topic": "বাংলাদেশের সংস্কৃতি",
+      "difficulty": "easy",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; B unit: Bangla 30, English 30, General Knowledge 40"
+    },
+    {
+      "id": "ADMQ-CU067",
+      "questionText": "‘জয় বাংলা’ স্লোগানটি প্রথম কবে ব্যবহৃত হয় বলে ধরা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯৫২ সালের ভাষা আন্দোলনে"
+        },
+        {
+          "letter": "B",
+          "text": "১৯৭০ সালের নির্বাচনী প্রচারে"
+        },
+        {
+          "letter": "C",
+          "text": "১৯৬৬ সালের ছয় দফায়"
+        },
+        {
+          "letter": "D",
+          "text": "১৯৭১ সালের ডিসেম্বরে"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘জয় বাংলা’ স্লোগান ১৯৭০ সালের নির্বাচনী প্রচারে ব্যাপকভাবে ব্যবহৃত হয় এবং মুক্তিযুদ্ধে জাতীয় স্লোগানে পরিণত হয়।",
+      "topic": "মুক্তিযুদ্ধ",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; B unit: Bangla 30, English 30, General Knowledge 40"
+    },
+    {
+      "id": "ADMQ-CU068",
+      "questionText": "বাংলাদেশের বৃহত্তম জেলা কোনটি (আয়তনে)?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "খাগড়াছড়ি"
+        },
+        {
+          "letter": "B",
+          "text": "চট্টগ্রাম"
+        },
+        {
+          "letter": "C",
+          "text": "রাঙামাটি"
+        },
+        {
+          "letter": "D",
+          "text": "বান্দরবান"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "রাঙামাটি (৬,১১৬ বর্গকিমি) আয়তনে বাংলাদেশের বৃহত্তম জেলা।",
+      "topic": "বাংলাদেশের ভূগোল",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; B unit: Bangla 30, English 30, General Knowledge 40"
+    },
+    {
+      "id": "ADMQ-CU069",
+      "questionText": "গণঅভ্যুত্থান দিবস কবে পালিত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৫ মার্চ"
+        },
+        {
+          "letter": "B",
+          "text": "১০ জানুয়ারি"
+        },
+        {
+          "letter": "C",
+          "text": "৭ মার্চ"
+        },
+        {
+          "letter": "D",
+          "text": "২৪ জানুয়ারি"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "১৯৬৯ সালের গণঅভ্যুত্থানের স্মরণে ২৪ জানুয়ারি গণঅভ্যুত্থান দিবস।",
+      "topic": "বাংলাদেশের ইতিহাস",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; B unit: Bangla 30, English 30, General Knowledge 40"
+    },
+    {
+      "id": "ADMQ-CU070",
+      "questionText": "আফ্রিকা মহাদেশের বৃহত্তম দেশ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সুদান"
+        },
+        {
+          "letter": "B",
+          "text": "মিসর"
+        },
+        {
+          "letter": "C",
+          "text": "নাইজেরিয়া"
+        },
+        {
+          "letter": "D",
+          "text": "আলজেরিয়া"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "আলজেরিয়া আফ্রিকা মহাদেশের বৃহত্তম দেশ।",
+      "topic": "আন্তর্জাতিক",
+      "difficulty": "easy",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; B unit: Bangla 30, English 30, General Knowledge 40"
+    },
+    {
+      "id": "ADMQ-CU071",
+      "questionText": "বাংলাদেশের মোট রপ্তানি আয়ে সবচেয়ে বড় অবদান কোন খাতের?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পাট"
+        },
+        {
+          "letter": "B",
+          "text": "চা"
+        },
+        {
+          "letter": "C",
+          "text": "চামড়া"
+        },
+        {
+          "letter": "D",
+          "text": "তৈরি পোশাক"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "তৈরি পোশাক খাত বাংলাদেশের মোট রপ্তানি আয়ের সিংহভাগ জোগায়।",
+      "topic": "বাংলাদেশের অর্থনীতি",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; B unit: Bangla 30, English 30, General Knowledge 40"
+    },
+    {
+      "id": "ADMQ-CU072",
+      "questionText": "চুনাপাথরের রাসায়নিক সংকেত কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "KCl"
+        },
+        {
+          "letter": "B",
+          "text": "HCl"
+        },
+        {
+          "letter": "C",
+          "text": "CaCO3"
+        },
+        {
+          "letter": "D",
+          "text": "NaCl"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "চুনাপাথর ক্যালসিয়াম কার্বনেট, এর সংকেত CaCO3।",
+      "topic": "বিজ্ঞান",
+      "difficulty": "easy",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; B unit: Bangla 30, English 30, General Knowledge 40"
+    },
+    {
+      "id": "ADMQ-CU073",
+      "questionText": "ইউনেস্কো কত সালে প্রতিষ্ঠিত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯৪৫"
+        },
+        {
+          "letter": "B",
+          "text": "১৯৫০"
+        },
+        {
+          "letter": "C",
+          "text": "১৯৪৮"
+        },
+        {
+          "letter": "D",
+          "text": "১৯৫৫"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "জাতিসংঘের শিক্ষা, বিজ্ঞান ও সংস্কৃতি সংস্থা ইউনেস্কো ১৯৪৫ সালে প্রতিষ্ঠিত হয়।",
+      "topic": "আন্তর্জাতিক সংস্থা",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; B unit: Bangla 30, English 30, General Knowledge 40"
+    },
+    {
+      "id": "ADMQ-CU074",
+      "questionText": "৭ মার্চের ভাষণ কে দিয়েছিলেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সৈয়দ নজরুল ইসলাম"
+        },
+        {
+          "letter": "B",
+          "text": "মাওলানা ভাসানী"
+        },
+        {
+          "letter": "C",
+          "text": "বঙ্গবন্ধু শেখ মুজিবুর রহমান"
+        },
+        {
+          "letter": "D",
+          "text": "তাজউদ্দীন আহমদ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "৭ মার্চ ১৯৭১ সালে রেসকোর্স ময়দানে বঙ্গবন্ধু ঐতিহাসিক ভাষণ দেন।",
+      "topic": "বাংলাদেশের ইতিহাস",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; B unit: Bangla 30, English 30, General Knowledge 40"
+    },
+    {
+      "id": "ADMQ-CU075",
+      "questionText": "বাংলাদেশের দীর্ঘতম সমুদ্র সৈকত কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পতেঙ্গা"
+        },
+        {
+          "letter": "B",
+          "text": "সেন্টমার্টিন"
+        },
+        {
+          "letter": "C",
+          "text": "কুয়াকাটা"
+        },
+        {
+          "letter": "D",
+          "text": "কক্সবাজার"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "কক্সবাজার সমুদ্র সৈকত (প্রায় ১২০ কিমি) বিশ্বের দীর্ঘতম প্রাকৃতিক সমুদ্র সৈকত।",
+      "topic": "বাংলাদেশের ভূগোল",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; B unit: Bangla 30, English 30, General Knowledge 40"
+    }
+  ]
+}

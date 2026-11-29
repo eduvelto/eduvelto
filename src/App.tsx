@@ -157,6 +157,7 @@ const QuizPage = lazy(() => import('./pages/QuizPage'));
 const QuizResultPage = lazy(() => import('./pages/QuizResultPage'));
 const FreeQuizPage = lazy(() => import('./pages/FreeQuizPage'));
 const RecentRepeatedPage = lazy(() => import('./pages/RecentRepeatedPage'));
+const PracticeDraftsPage = lazy(() => import('./pages/PracticeDraftsPage'));
 const SyllabusMockPage = lazy(() => import('./pages/SyllabusMockPage'));
 const AdmissionUnitPage = lazy(() => import('./pages/AdmissionUnitPage'));
 const VerifyCertificatePage = lazy(() => import('./pages/VerifyCertificatePage'));
@@ -187,6 +188,7 @@ const AdminAdmissionsPage = lazy(() => import('./pages/AdminAdmissionsPage'));
 const AdminAnalyticsPage = lazy(() => import('./pages/AdminAnalyticsPage'));
 const AdminReferralsPage = lazy(() => import('./pages/AdminReferralsPage'));
 const AdminStorePage = lazy(() => import('./pages/AdminStorePage'));
+const AdminWhatsappPage = lazy(() => import('./pages/AdminWhatsappPage'));
 const AdminSettingsPage = lazy(() => import('./pages/AdminSettingsPage'));
 const OwnerSecurityPage = lazy(() => import('./pages/OwnerSecurityPage'));
 const AdminContentPage = lazy(() => import('./pages/AdminContentPage'));
@@ -613,6 +615,10 @@ export default function App() {
             group page, never the "science" tab. NU-Q6 (final):
             the dashboard is `/admissions/dashboard`. */}
         <Route path="admissions" element={<AdmissionsIndexPage />} />
+        {/* Practice drafts (owner order 29 Nov 2026, "sob live koro"):
+            the full Admission draft bank (977) as PRACTICE — login-free,
+            static chunks, never Verified. */}
+        <Route path="admissions/practice-drafts" element={<PracticeDraftsPage bank="admission" />} />
         {/* Job & Admission Prep (owner order 28 Nov 2026, 10:23):
             admission unit hubs — structure only, patterns unverified.
             One param route: static NU routes above rank higher, so
@@ -645,6 +651,11 @@ export default function App() {
             syllabus-based mock engine. Static routes, before
             /jobs/:exam/:tab below. */}
         <Route path="jobs/recent-repeated" element={<RecentRepeatedPage />} />
+        {/* Practice drafts (owner order 29 Nov 2026, "sob live koro"):
+            the full Job draft bank (6,348) as PRACTICE — login-free,
+            static chunks, never Verified. Static route, before
+            /jobs/:exam/:tab below. */}
+        <Route path="jobs/practice-drafts" element={<PracticeDraftsPage bank="job" />} />
         <Route path="jobs/syllabus-mock" element={<SyllabusMockPage />} />
         <Route path="jobs/syllabus-mock/:exam" element={<SyllabusMockPage />} />
         <Route path="jobs/common" element={<JobsCommonPage />} />
@@ -1066,6 +1077,9 @@ export default function App() {
           {/* Digital Store admin (29 Nov 2026): order log + CSV for
               statement-matching, complaint list with picture preview. */}
           <Route path="store" element={<AdminStorePage />} />
+          {/* WhatsApp admin (29 Nov 2026): business-number inbox +
+              broadcast (template-only outside the 24h window). */}
+          <Route path="whatsapp" element={<AdminWhatsappPage />} />
           <Route path="settings" element={<AdminSettingsPage />} />
           <Route path="security" element={<OwnerSecurityPage />} />
           <Route path="content" element={<AdminContentPage />} />

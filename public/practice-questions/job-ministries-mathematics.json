@@ -1,0 +1,3225 @@
+{
+  "slug": "job-ministries-mathematics",
+  "bank": "job",
+  "kind": "practice",
+  "exam": "ministries",
+  "examBn": "মন্ত্রণালয়",
+  "subject": "Mathematics",
+  "subjectBn": "গণিত",
+  "count": 119,
+  "questions": [
+    {
+      "id": "JOBQ-0363",
+      "questionText": "১০০০-এর ৫% কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৫"
+        },
+        {
+          "letter": "B",
+          "text": "৪০"
+        },
+        {
+          "letter": "C",
+          "text": "৫০"
+        },
+        {
+          "letter": "D",
+          "text": "৬০"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "১০০০ × ৫/১০০ = ৫০।",
+      "topic": "শতকরা",
+      "difficulty": "easy",
+      "source": "Ministry/Department recruitment circulars (per-post) — common pattern DGFood Office Assistant-cum-Computer Typist (notice 20 Sep 2025): MCQ 100 (Bangla 30, English 30, Math 20, GK 20) + viva 10; 90 min"
+    },
+    {
+      "id": "JOBQ-0364",
+      "questionText": "১০ ও ১৫-এর লসাগু কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৫"
+        },
+        {
+          "letter": "B",
+          "text": "৩০"
+        },
+        {
+          "letter": "C",
+          "text": "৪৫"
+        },
+        {
+          "letter": "D",
+          "text": "৬০"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "১০ ও ১৫ উভয়ের গুণিতকগুলোর মধ্যে ক্ষুদ্রতম ৩০।",
+      "topic": "লসাগু",
+      "difficulty": "easy",
+      "source": "Ministry/Department recruitment circulars (per-post) — common pattern DGFood Office Assistant-cum-Computer Typist (notice 20 Sep 2025): MCQ 100 (Bangla 30, English 30, Math 20, GK 20) + viva 10; 90 min"
+    },
+    {
+      "id": "JOBQ-0365",
+      "questionText": "২৭ ও ৩৬-এর গসাগু কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩"
+        },
+        {
+          "letter": "B",
+          "text": "৬"
+        },
+        {
+          "letter": "C",
+          "text": "৯"
+        },
+        {
+          "letter": "D",
+          "text": "১২"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "২৭ ও ৩৬ উভয়কে ভাগ করে এমন বৃহত্তম সংখ্যা ৯।",
+      "topic": "গসাগু",
+      "difficulty": "easy",
+      "source": "Ministry/Department recruitment circulars (per-post) — common pattern DGFood Office Assistant-cum-Computer Typist (notice 20 Sep 2025): MCQ 100 (Bangla 30, English 30, Math 20, GK 20) + viva 10; 90 min"
+    },
+    {
+      "id": "JOBQ-0366",
+      "questionText": "৪, ৮, ১২, ১৬-এর গড় কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৮"
+        },
+        {
+          "letter": "B",
+          "text": "১০"
+        },
+        {
+          "letter": "C",
+          "text": "১২"
+        },
+        {
+          "letter": "D",
+          "text": "৯"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "যোগফল ৪০; ৪০ ÷ ৪ = ১০।",
+      "topic": "গড়",
+      "difficulty": "easy",
+      "source": "Ministry/Department recruitment circulars (per-post) — common pattern DGFood Office Assistant-cum-Computer Typist (notice 20 Sep 2025): MCQ 100 (Bangla 30, English 30, Math 20, GK 20) + viva 10; 90 min"
+    },
+    {
+      "id": "JOBQ-0367",
+      "questionText": "৬০০০ টাকার ৮% হারে ২ বছরের সরল সুদ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৮৬০ টাকা"
+        },
+        {
+          "letter": "B",
+          "text": "৯৬০ টাকা"
+        },
+        {
+          "letter": "C",
+          "text": "১০৬০ টাকা"
+        },
+        {
+          "letter": "D",
+          "text": "৭৬০ টাকা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সুদ = ৬০০০ × ৮ × ২ ÷ ১০০ = ৯৬০ টাকা।",
+      "topic": "সরল সুদ",
+      "difficulty": "medium",
+      "source": "Ministry/Department recruitment circulars (per-post) — common pattern DGFood Office Assistant-cum-Computer Typist (notice 20 Sep 2025): MCQ 100 (Bangla 30, English 30, Math 20, GK 20) + viva 10; 90 min"
+    },
+    {
+      "id": "JOBQ-0368",
+      "questionText": "2x − ৫ = ৯ হলে x-এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫"
+        },
+        {
+          "letter": "B",
+          "text": "৬"
+        },
+        {
+          "letter": "C",
+          "text": "৭"
+        },
+        {
+          "letter": "D",
+          "text": "৮"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "2x = ৯ + ৫ = ১৪; x = ৭।",
+      "topic": "বীজগণিত",
+      "difficulty": "easy",
+      "source": "Ministry/Department recruitment circulars (per-post) — common pattern DGFood Office Assistant-cum-Computer Typist (notice 20 Sep 2025): MCQ 100 (Bangla 30, English 30, Math 20, GK 20) + viva 10; 90 min"
+    },
+    {
+      "id": "JOBQ-0369",
+      "questionText": "দুটি সংখ্যার অনুপাত ২ : ৩ এবং যোগফল ১০০ হলে বড় সংখ্যাটি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪০"
+        },
+        {
+          "letter": "B",
+          "text": "৫০"
+        },
+        {
+          "letter": "C",
+          "text": "৬০"
+        },
+        {
+          "letter": "D",
+          "text": "৭০"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "মোট অংশ ৫; এক অংশ = ১০০ ÷ ৫ = ২০; বড় সংখ্যা = ৩ × ২০ = ৬০।",
+      "topic": "অনুপাত",
+      "difficulty": "medium",
+      "source": "Ministry/Department recruitment circulars (per-post) — common pattern DGFood Office Assistant-cum-Computer Typist (notice 20 Sep 2025): MCQ 100 (Bangla 30, English 30, Math 20, GK 20) + viva 10; 90 min"
+    },
+    {
+      "id": "JOBQ-0370",
+      "questionText": "৮০০ টাকায় কিনে ১০০০ টাকায় বিক্রি করলে লাভের হার কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২০%"
+        },
+        {
+          "letter": "B",
+          "text": "২৫%"
+        },
+        {
+          "letter": "C",
+          "text": "৩০%"
+        },
+        {
+          "letter": "D",
+          "text": "১৫%"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "লাভ ২০০ টাকা; হার = ২০০/৮০০ × ১০০% = ২৫%।",
+      "topic": "লাভ-ক্ষতি",
+      "difficulty": "easy",
+      "source": "Ministry/Department recruitment circulars (per-post) — common pattern DGFood Office Assistant-cum-Computer Typist (notice 20 Sep 2025): MCQ 100 (Bangla 30, English 30, Math 20, GK 20) + viva 10; 90 min"
+    },
+    {
+      "id": "JOBQ-0371",
+      "questionText": "একটি গাড়ি ৩ ঘণ্টায় ১৮০ কিমি যায়। গাড়ির গতিবেগ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫০ কিমি/ঘণ্টা"
+        },
+        {
+          "letter": "B",
+          "text": "৬০ কিমি/ঘণ্টা"
+        },
+        {
+          "letter": "C",
+          "text": "৭০ কিমি/ঘণ্টা"
+        },
+        {
+          "letter": "D",
+          "text": "৪৫ কিমি/ঘণ্টা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "গতিবেগ = ১৮০ ÷ ৩ = ৬০ কিমি/ঘণ্টা।",
+      "topic": "গতি",
+      "difficulty": "easy",
+      "source": "Ministry/Department recruitment circulars (per-post) — common pattern DGFood Office Assistant-cum-Computer Typist (notice 20 Sep 2025): MCQ 100 (Bangla 30, English 30, Math 20, GK 20) + viva 10; 90 min"
+    },
+    {
+      "id": "JOBQ-0372",
+      "questionText": "√১৬৯ = কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১১"
+        },
+        {
+          "letter": "B",
+          "text": "১২"
+        },
+        {
+          "letter": "C",
+          "text": "১৩"
+        },
+        {
+          "letter": "D",
+          "text": "১৪"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "১৩ × ১৩ = ১৬৯, তাই √১৬৯ = ১৩।",
+      "topic": "বর্গমূল",
+      "difficulty": "easy",
+      "source": "Ministry/Department recruitment circulars (per-post) — common pattern DGFood Office Assistant-cum-Computer Typist (notice 20 Sep 2025): MCQ 100 (Bangla 30, English 30, Math 20, GK 20) + viva 10; 90 min"
+    },
+    {
+      "id": "JOBQ-J551",
+      "questionText": "১৩, ২৬, ৩৯, ৫২, ৬৫-এর গড় কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩৩"
+        },
+        {
+          "letter": "B",
+          "text": "৩৯"
+        },
+        {
+          "letter": "C",
+          "text": "৪৫"
+        },
+        {
+          "letter": "D",
+          "text": "৫১"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "মোট ১৯৫ ÷ ৫ = ৩৯।",
+      "topic": "গড়",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J552",
+      "questionText": "১৬, ৩২, ৪৮, ৬৪-এর গড় কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩৪"
+        },
+        {
+          "letter": "B",
+          "text": "৪০"
+        },
+        {
+          "letter": "C",
+          "text": "৪৬"
+        },
+        {
+          "letter": "D",
+          "text": "৫২"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "মোট ১৬০ ÷ ৪ = ৪০।",
+      "topic": "গড়",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J553",
+      "questionText": "১৮, ৩৬, ৫৪, ৭২-এর গড় কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫৭"
+        },
+        {
+          "letter": "B",
+          "text": "৪৫"
+        },
+        {
+          "letter": "C",
+          "text": "৩৯"
+        },
+        {
+          "letter": "D",
+          "text": "৫১"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "মোট ১৮০ ÷ ৪ = ৪৫।",
+      "topic": "গড়",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J554",
+      "questionText": "২১, ৪২, ৬৩, ৮৪, ১০৫-এর গড় কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৬৯"
+        },
+        {
+          "letter": "B",
+          "text": "৫৭"
+        },
+        {
+          "letter": "C",
+          "text": "৬৩"
+        },
+        {
+          "letter": "D",
+          "text": "৭৫"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "মোট ৩১৫ ÷ ৫ = ৬৩।",
+      "topic": "গড়",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J555",
+      "questionText": "১৪, ২৮, ৪২, ৫৬, ৭০-এর গড় কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩৬"
+        },
+        {
+          "letter": "B",
+          "text": "৪২"
+        },
+        {
+          "letter": "C",
+          "text": "৫৪"
+        },
+        {
+          "letter": "D",
+          "text": "৪৮"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "মোট ২১০ ÷ ৫ = ৪২।",
+      "topic": "গড়",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J556",
+      "questionText": "১৯, ৩৮, ৫৭, ৭৬, ৯৫-এর গড় কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫৭"
+        },
+        {
+          "letter": "B",
+          "text": "৬৯"
+        },
+        {
+          "letter": "C",
+          "text": "৫১"
+        },
+        {
+          "letter": "D",
+          "text": "৬৩"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "মোট ২৮৫ ÷ ৫ = ৫৭।",
+      "topic": "গড়",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J557",
+      "questionText": "১৭, ৩৪, ৫১, ৬৮, ৮৫-এর গড় কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫১"
+        },
+        {
+          "letter": "B",
+          "text": "৬৩"
+        },
+        {
+          "letter": "C",
+          "text": "৫৭"
+        },
+        {
+          "letter": "D",
+          "text": "৪৫"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "মোট ২৫৫ ÷ ৫ = ৫১।",
+      "topic": "গড়",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J558",
+      "questionText": "২৩, ৪৬, ৬৯-এর গড় কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫৮"
+        },
+        {
+          "letter": "B",
+          "text": "৫২"
+        },
+        {
+          "letter": "C",
+          "text": "৪০"
+        },
+        {
+          "letter": "D",
+          "text": "৪৬"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "মোট ১৩৮ ÷ ৩ = ৪৬।",
+      "topic": "গড়",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J559",
+      "questionText": "১৪ টাকা দরে ৬টি খাতার দাম কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৯৬"
+        },
+        {
+          "letter": "B",
+          "text": "৭২"
+        },
+        {
+          "letter": "C",
+          "text": "১০৮"
+        },
+        {
+          "letter": "D",
+          "text": "৮৪"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "১৪ × ৬ = ৮৪ টাকা।",
+      "topic": "ঐকিক নিয়ম",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J560",
+      "questionText": "২২ টাকা দরে ৫টি খাতার দাম কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১২২"
+        },
+        {
+          "letter": "B",
+          "text": "১৩৪"
+        },
+        {
+          "letter": "C",
+          "text": "৯৮"
+        },
+        {
+          "letter": "D",
+          "text": "১১০"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "২২ × ৫ = ১১০ টাকা।",
+      "topic": "ঐকিক নিয়ম",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J561",
+      "questionText": "১৬ টাকা দরে ৮টি খাতার দাম কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১১৬"
+        },
+        {
+          "letter": "B",
+          "text": "১৫২"
+        },
+        {
+          "letter": "C",
+          "text": "১৪০"
+        },
+        {
+          "letter": "D",
+          "text": "১২৮"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "১৬ × ৮ = ১২৮ টাকা।",
+      "topic": "ঐকিক নিয়ম",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J562",
+      "questionText": "২৮ টাকা দরে ৪টি খাতার দাম কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৩৬"
+        },
+        {
+          "letter": "B",
+          "text": "১২৪"
+        },
+        {
+          "letter": "C",
+          "text": "১১২"
+        },
+        {
+          "letter": "D",
+          "text": "১০০"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "২৮ × ৪ = ১১২ টাকা।",
+      "topic": "ঐকিক নিয়ম",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J563",
+      "questionText": "৩৫ টাকা দরে ৩টি খাতার দাম কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১২৯"
+        },
+        {
+          "letter": "B",
+          "text": "১০৫"
+        },
+        {
+          "letter": "C",
+          "text": "৯৩"
+        },
+        {
+          "letter": "D",
+          "text": "১১৭"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "৩৫ × ৩ = ১০৫ টাকা।",
+      "topic": "ঐকিক নিয়ম",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J564",
+      "questionText": "৪৫ টাকা দরে ২টি খাতার দাম কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১০২"
+        },
+        {
+          "letter": "B",
+          "text": "৭৮"
+        },
+        {
+          "letter": "C",
+          "text": "৯০"
+        },
+        {
+          "letter": "D",
+          "text": "১১৪"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "৪৫ × ২ = ৯০ টাকা।",
+      "topic": "ঐকিক নিয়ম",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J565",
+      "questionText": "১৩ টাকা দরে ৯টি খাতার দাম কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১০৫"
+        },
+        {
+          "letter": "B",
+          "text": "১১৭"
+        },
+        {
+          "letter": "C",
+          "text": "১২৯"
+        },
+        {
+          "letter": "D",
+          "text": "১৪১"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "১৩ × ৯ = ১১৭ টাকা।",
+      "topic": "ঐকিক নিয়ম",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J566",
+      "questionText": "২৬ টাকা দরে ৬টি খাতার দাম কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৫৬"
+        },
+        {
+          "letter": "B",
+          "text": "১৪৪"
+        },
+        {
+          "letter": "C",
+          "text": "১৬৮"
+        },
+        {
+          "letter": "D",
+          "text": "১৮০"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "২৬ × ৬ = ১৫৬ টাকা।",
+      "topic": "ঐকিক নিয়ম",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J567",
+      "questionText": "১২ ও ১৫-এর লসাগু কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৬০"
+        },
+        {
+          "letter": "B",
+          "text": "৩০"
+        },
+        {
+          "letter": "C",
+          "text": "৪৫"
+        },
+        {
+          "letter": "D",
+          "text": "১৮০"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "১২ ও ১৫-এর লসাগু ৬০; ৬০ হলো উভয়ের দ্বারা বিভাজ্য ক্ষুদ্রতম সংখ্যা।",
+      "topic": "লসাগু",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J568",
+      "questionText": "২০ ও ৩০-এর লসাগু কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫২"
+        },
+        {
+          "letter": "B",
+          "text": "৭৬"
+        },
+        {
+          "letter": "C",
+          "text": "৬০"
+        },
+        {
+          "letter": "D",
+          "text": "৬৮"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "২০ ও ৩০-এর লসাগু ৬০।",
+      "topic": "লসাগু",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J569",
+      "questionText": "২৪ ও ৩৬-এর লসাগু কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৬৪"
+        },
+        {
+          "letter": "B",
+          "text": "৭২"
+        },
+        {
+          "letter": "C",
+          "text": "৮৮"
+        },
+        {
+          "letter": "D",
+          "text": "৮০"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "২৪ ও ৩৬-এর লসাগু ৭২।",
+      "topic": "লসাগু",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J570",
+      "questionText": "১৫ ও ২৫-এর লসাগু কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৬৭"
+        },
+        {
+          "letter": "B",
+          "text": "৮৩"
+        },
+        {
+          "letter": "C",
+          "text": "৭৫"
+        },
+        {
+          "letter": "D",
+          "text": "৯১"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "১৫ ও ২৫-এর লসাগু ৭৫।",
+      "topic": "লসাগু",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J571",
+      "questionText": "২৮ ও ৩৫-এর লসাগু কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৫৬"
+        },
+        {
+          "letter": "B",
+          "text": "১৪৮"
+        },
+        {
+          "letter": "C",
+          "text": "১৩২"
+        },
+        {
+          "letter": "D",
+          "text": "১৪০"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "২৮ ও ৩৫-এর লসাগু ১৪০।",
+      "topic": "লসাগু",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J572",
+      "questionText": "৩২ ও ৪৮-এর লসাগু কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১০৪"
+        },
+        {
+          "letter": "B",
+          "text": "১১২"
+        },
+        {
+          "letter": "C",
+          "text": "৮৮"
+        },
+        {
+          "letter": "D",
+          "text": "৯৬"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "৩২ ও ৪৮-এর লসাগু ৯৬।",
+      "topic": "লসাগু",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J573",
+      "questionText": "৩০ ও ৪৫-এর গসাগু কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯"
+        },
+        {
+          "letter": "B",
+          "text": "১৫"
+        },
+        {
+          "letter": "C",
+          "text": "১১"
+        },
+        {
+          "letter": "D",
+          "text": "২৩"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "৩০ ও ৪৫-এর গসাগু ১৫।",
+      "topic": "গসাগু",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J574",
+      "questionText": "৪৮ ও ৬০-এর গসাগু কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৮"
+        },
+        {
+          "letter": "B",
+          "text": "১৬"
+        },
+        {
+          "letter": "C",
+          "text": "২০"
+        },
+        {
+          "letter": "D",
+          "text": "১২"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "৪৮ ও ৬০-এর গসাগু ১২।",
+      "topic": "গসাগু",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J575",
+      "questionText": "৫৬ ও ৭০-এর গসাগু কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৪"
+        },
+        {
+          "letter": "B",
+          "text": "২২"
+        },
+        {
+          "letter": "C",
+          "text": "১৮"
+        },
+        {
+          "letter": "D",
+          "text": "১০"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "৫৬ ও ৭০-এর গসাগু ১৪।",
+      "topic": "গসাগু",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J576",
+      "questionText": "৬৪ ও ৮০-এর গসাগু কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৬"
+        },
+        {
+          "letter": "B",
+          "text": "২০"
+        },
+        {
+          "letter": "C",
+          "text": "২৪"
+        },
+        {
+          "letter": "D",
+          "text": "১২"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "৬৪ ও ৮০-এর গসাগু ১৬।",
+      "topic": "গসাগু",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J577",
+      "questionText": "৭২ ও ৯০-এর গসাগু কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৬"
+        },
+        {
+          "letter": "B",
+          "text": "১৮"
+        },
+        {
+          "letter": "C",
+          "text": "২২"
+        },
+        {
+          "letter": "D",
+          "text": "১৪"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "৭২ ও ৯০-এর গসাগু ১৮।",
+      "topic": "গসাগু",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J578",
+      "questionText": "৪০ ও ৬০-এর গসাগু কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২০"
+        },
+        {
+          "letter": "B",
+          "text": "২৪"
+        },
+        {
+          "letter": "C",
+          "text": "১৬"
+        },
+        {
+          "letter": "D",
+          "text": "২৮"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "৪০ ও ৬০-এর গসাগু ২০।",
+      "topic": "গসাগু",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J579",
+      "questionText": "৫৫০-এর ২০% কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১১০"
+        },
+        {
+          "letter": "B",
+          "text": "১৩২"
+        },
+        {
+          "letter": "C",
+          "text": "৯৯"
+        },
+        {
+          "letter": "D",
+          "text": "১২১"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "৫৫০ × ২০/১০০ = ১১০।",
+      "topic": "শতকরা",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J580",
+      "questionText": "৭৫০-এর ১৬% কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১২০"
+        },
+        {
+          "letter": "B",
+          "text": "১৩১"
+        },
+        {
+          "letter": "C",
+          "text": "১৪২"
+        },
+        {
+          "letter": "D",
+          "text": "১০৯"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "৭৫০ × ১৬/১০০ = ১২০।",
+      "topic": "শতকরা",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J581",
+      "questionText": "৮৫০-এর ১০% কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৯৬"
+        },
+        {
+          "letter": "B",
+          "text": "৭৪"
+        },
+        {
+          "letter": "C",
+          "text": "১০৭"
+        },
+        {
+          "letter": "D",
+          "text": "৮৫"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "৮৫০ × ১০/১০০ = ৮৫।",
+      "topic": "শতকরা",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J582",
+      "questionText": "৯৫০-এর ৩০% কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩০৭"
+        },
+        {
+          "letter": "B",
+          "text": "২৮৫"
+        },
+        {
+          "letter": "C",
+          "text": "২৯৬"
+        },
+        {
+          "letter": "D",
+          "text": "২৭৪"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "৯৫০ × ৩০/১০০ = ২৮৫।",
+      "topic": "শতকরা",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J583",
+      "questionText": "৬৫০-এর ১২% কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৮৯"
+        },
+        {
+          "letter": "B",
+          "text": "৬৭"
+        },
+        {
+          "letter": "C",
+          "text": "৭৮"
+        },
+        {
+          "letter": "D",
+          "text": "১০০"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "৬৫০ × ১২/১০০ = ৭৮।",
+      "topic": "শতকরা",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J584",
+      "questionText": "১১০০-এর ১৫% কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৮৭"
+        },
+        {
+          "letter": "B",
+          "text": "১৭৬"
+        },
+        {
+          "letter": "C",
+          "text": "১৫৪"
+        },
+        {
+          "letter": "D",
+          "text": "১৬৫"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "১১০০ × ১৫/১০০ = ১৬৫।",
+      "topic": "শতকরা",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J585",
+      "questionText": "৪৫০-এর ৪০% কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২০২"
+        },
+        {
+          "letter": "B",
+          "text": "১৮০"
+        },
+        {
+          "letter": "C",
+          "text": "১৯১"
+        },
+        {
+          "letter": "D",
+          "text": "১৬৯"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "৪৫০ × ৪০/১০০ = ১৮০।",
+      "topic": "শতকরা",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J586",
+      "questionText": "১৩০০-এর ১০% কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১১৯"
+        },
+        {
+          "letter": "B",
+          "text": "১৫২"
+        },
+        {
+          "letter": "C",
+          "text": "১৪১"
+        },
+        {
+          "letter": "D",
+          "text": "১৩০"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "১৩০০ × ১০/১০০ = ১৩০।",
+      "topic": "শতকরা",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J587",
+      "questionText": "৭০০০ টাকার ৯% হারে ২ বছরের সরল সুদ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১২৬০"
+        },
+        {
+          "letter": "B",
+          "text": "১১১০"
+        },
+        {
+          "letter": "C",
+          "text": "১৫৬০"
+        },
+        {
+          "letter": "D",
+          "text": "১৪১০"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সুদ = ৭০০০ × ৯ × ২/১০০ = ১২৬০ টাকা।",
+      "topic": "সরল সুদ",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J588",
+      "questionText": "৫৫০০ টাকার ৬% হারে ৩ বছরের সরল সুদ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৮৪০"
+        },
+        {
+          "letter": "B",
+          "text": "১১৪০"
+        },
+        {
+          "letter": "C",
+          "text": "১২৯০"
+        },
+        {
+          "letter": "D",
+          "text": "৯৯০"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সুদ = ৫৫০০ × ৬ × ৩/১০০ = ৯৯০ টাকা।",
+      "topic": "সরল সুদ",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J589",
+      "questionText": "৭৫০০ টাকার ৮% হারে ২ বছরের সরল সুদ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১০৫০"
+        },
+        {
+          "letter": "B",
+          "text": "১২০০"
+        },
+        {
+          "letter": "C",
+          "text": "১৫০০"
+        },
+        {
+          "letter": "D",
+          "text": "১৩৫০"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সুদ = ৭৫০০ × ৮ × ২/১০০ = ১২০০ টাকা।",
+      "topic": "সরল সুদ",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J590",
+      "questionText": "৪৫০০ টাকার ১২% হারে ৩ বছরের সরল সুদ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৬২০"
+        },
+        {
+          "letter": "B",
+          "text": "১৪৭০"
+        },
+        {
+          "letter": "C",
+          "text": "১৯২০"
+        },
+        {
+          "letter": "D",
+          "text": "১৭৭০"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সুদ = ৪৫০০ × ১২ × ৩/১০০ = ১৬২০ টাকা।",
+      "topic": "সরল সুদ",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J591",
+      "questionText": "১১০০০ টাকার ৫% হারে ৪ বছরের সরল সুদ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৩৫০"
+        },
+        {
+          "letter": "B",
+          "text": "২৫০০"
+        },
+        {
+          "letter": "C",
+          "text": "২২০০"
+        },
+        {
+          "letter": "D",
+          "text": "২০৫০"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সুদ = ১১০০০ × ৫ × ৪/১০০ = ২২০০ টাকা।",
+      "topic": "সরল সুদ",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J592",
+      "questionText": "৬৫০০ টাকার ১০% হারে ২ বছরের সরল সুদ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১১৫০"
+        },
+        {
+          "letter": "B",
+          "text": "১৩০০"
+        },
+        {
+          "letter": "C",
+          "text": "১৬০০"
+        },
+        {
+          "letter": "D",
+          "text": "১৪৫০"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সুদ = ৬৫০০ × ১০ × ২/১০০ = ১৩০০ টাকা।",
+      "topic": "সরল সুদ",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J593",
+      "questionText": "একটি কলম ৭০০ টাকায় কিনে ৮৪০ টাকায় বিক্রি করলে শতকরা লাভ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২০%"
+        },
+        {
+          "letter": "B",
+          "text": "২৪%"
+        },
+        {
+          "letter": "C",
+          "text": "১৬%"
+        },
+        {
+          "letter": "D",
+          "text": "২৮%"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "লাভ ১৪০ টাকা; লাভ% = ১৪০×১০০/৭০০ = ২০%।",
+      "topic": "লাভ-ক্ষতি",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J594",
+      "questionText": "একটি কলম ৯০০ টাকায় কিনে ১০৮০ টাকায় বিক্রি করলে শতকরা লাভ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২০%"
+        },
+        {
+          "letter": "B",
+          "text": "১৬%"
+        },
+        {
+          "letter": "C",
+          "text": "২৮%"
+        },
+        {
+          "letter": "D",
+          "text": "২৪%"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "লাভ ১৮০ টাকা; লাভ% = ১৮০×১০০/৯০০ = ২০%।",
+      "topic": "লাভ-ক্ষতি",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J595",
+      "questionText": "একটি কলম ৫৫০ টাকায় কিনে ৬৬০ টাকায় বিক্রি করলে শতকরা লাভ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৬%"
+        },
+        {
+          "letter": "B",
+          "text": "২০%"
+        },
+        {
+          "letter": "C",
+          "text": "২৮%"
+        },
+        {
+          "letter": "D",
+          "text": "২৪%"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "লাভ ১১০ টাকা; লাভ% = ১১০×১০০/৫৫০ = ২০%।",
+      "topic": "লাভ-ক্ষতি",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J596",
+      "questionText": "একটি কলম ৬৫০ টাকায় কিনে ৭৮০ টাকায় বিক্রি করলে শতকরা লাভ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৪%"
+        },
+        {
+          "letter": "B",
+          "text": "২৮%"
+        },
+        {
+          "letter": "C",
+          "text": "২০%"
+        },
+        {
+          "letter": "D",
+          "text": "১৬%"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "লাভ ১৩০ টাকা; লাভ% = ১৩০×১০০/৬৫০ = ২০%।",
+      "topic": "লাভ-ক্ষতি",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J597",
+      "questionText": "একটি কলম ৮৫০ টাকায় কিনে ৭৬৫ টাকায় বিক্রি করলে শতকরা ক্ষতি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৬%"
+        },
+        {
+          "letter": "B",
+          "text": "১৮%"
+        },
+        {
+          "letter": "C",
+          "text": "১৪%"
+        },
+        {
+          "letter": "D",
+          "text": "১০%"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "ক্ষতি ৮৫ টাকা; ক্ষতি% = ৮৫×১০০/৮৫০ = ১০%।",
+      "topic": "লাভ-ক্ষতি",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J598",
+      "questionText": "একটি কলম ৯৫০ টাকায় কিনে ১১৪০ টাকায় বিক্রি করলে শতকরা লাভ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৪%"
+        },
+        {
+          "letter": "B",
+          "text": "১৬%"
+        },
+        {
+          "letter": "C",
+          "text": "২৮%"
+        },
+        {
+          "letter": "D",
+          "text": "২০%"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "লাভ ১৯০ টাকা; লাভ% = ১৯০×১০০/৯৫০ = ২০%।",
+      "topic": "লাভ-ক্ষতি",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J599",
+      "questionText": "একটি কলম ৪৫০ টাকায় কিনে ৫৪০ টাকায় বিক্রি করলে শতকরা লাভ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৮%"
+        },
+        {
+          "letter": "B",
+          "text": "২০%"
+        },
+        {
+          "letter": "C",
+          "text": "২৪%"
+        },
+        {
+          "letter": "D",
+          "text": "১৬%"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "লাভ ৯০ টাকা; লাভ% = ৯০×১০০/৪৫০ = ২০%।",
+      "topic": "লাভ-ক্ষতি",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J600",
+      "questionText": "একটি কলম ১০৫০ টাকায় কিনে ৯৪৫ টাকায় বিক্রি করলে শতকরা ক্ষতি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৮%"
+        },
+        {
+          "letter": "B",
+          "text": "১০%"
+        },
+        {
+          "letter": "C",
+          "text": "৬%"
+        },
+        {
+          "letter": "D",
+          "text": "১৪%"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ক্ষতি ১০৫ টাকা; ক্ষতি% = ১০৫×১০০/১০৫০ = ১০%।",
+      "topic": "লাভ-ক্ষতি",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J601",
+      "questionText": "৭০০ টাকা ৩:৪ অনুপাতে ভাগ করলে প্রথম অংশ কত টাকা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪২০"
+        },
+        {
+          "letter": "B",
+          "text": "৩০০"
+        },
+        {
+          "letter": "C",
+          "text": "৩৬০"
+        },
+        {
+          "letter": "D",
+          "text": "২৪০"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "মোট অনুপাত ৭; প্রথম অংশ = ৭০০ × ৩/৭ = ৩০০ টাকা।",
+      "topic": "অনুপাত",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J602",
+      "questionText": "৮০০ টাকা ৫:৩ অনুপাতে ভাগ করলে প্রথম অংশ কত টাকা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫৬০"
+        },
+        {
+          "letter": "B",
+          "text": "৬২০"
+        },
+        {
+          "letter": "C",
+          "text": "৪৪০"
+        },
+        {
+          "letter": "D",
+          "text": "৫০০"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "মোট অনুপাত ৮; প্রথম অংশ = ৮০০ × ৫/৮ = ৫০০ টাকা।",
+      "topic": "অনুপাত",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J603",
+      "questionText": "৯০০ টাকা ২:৭ অনুপাতে ভাগ করলে প্রথম অংশ কত টাকা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২০০"
+        },
+        {
+          "letter": "B",
+          "text": "২৬০"
+        },
+        {
+          "letter": "C",
+          "text": "৩২০"
+        },
+        {
+          "letter": "D",
+          "text": "১৪০"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "মোট অনুপাত ৯; প্রথম অংশ = ৯০০ × ২/৯ = ২০০ টাকা।",
+      "topic": "অনুপাত",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J604",
+      "questionText": "৭০০ টাকা ৪:৩ অনুপাতে ভাগ করলে প্রথম অংশ কত টাকা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩৪০"
+        },
+        {
+          "letter": "B",
+          "text": "৪৬০"
+        },
+        {
+          "letter": "C",
+          "text": "৫২০"
+        },
+        {
+          "letter": "D",
+          "text": "৪০০"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "মোট অনুপাত ৭; প্রথম অংশ = ৭০০ × ৪/৭ = ৪০০ টাকা।",
+      "topic": "অনুপাত",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J605",
+      "questionText": "১২০০ টাকা ৫:৭ অনুপাতে ভাগ করলে প্রথম অংশ কত টাকা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫৬০"
+        },
+        {
+          "letter": "B",
+          "text": "৪৪০"
+        },
+        {
+          "letter": "C",
+          "text": "৬২০"
+        },
+        {
+          "letter": "D",
+          "text": "৫০০"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "মোট অনুপাত ১২; প্রথম অংশ = ১২০০ × ৫/১২ = ৫০০ টাকা।",
+      "topic": "অনুপাত",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J606",
+      "questionText": "৬০০ টাকা ১:৫ অনুপাতে ভাগ করলে প্রথম অংশ কত টাকা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১০০"
+        },
+        {
+          "letter": "B",
+          "text": "২২০"
+        },
+        {
+          "letter": "C",
+          "text": "১৬০"
+        },
+        {
+          "letter": "D",
+          "text": "৪০"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "মোট অনুপাত ৬; প্রথম অংশ = ৬০০ × ১/৬ = ১০০ টাকা।",
+      "topic": "অনুপাত",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J607",
+      "questionText": "a = ১১, b = ৫ হলে (a + b)²-এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৫৬"
+        },
+        {
+          "letter": "B",
+          "text": "২৬৫"
+        },
+        {
+          "letter": "C",
+          "text": "২৭৪"
+        },
+        {
+          "letter": "D",
+          "text": "২৪৭"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "(a + b)² = (১১ + ৫)² = ১৬² = ২৫৬।",
+      "topic": "বীজগণিত",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J608",
+      "questionText": "a = ১৩, b = ৪ হলে (a + b)²-এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৮০"
+        },
+        {
+          "letter": "B",
+          "text": "২৮৯"
+        },
+        {
+          "letter": "C",
+          "text": "৩০৭"
+        },
+        {
+          "letter": "D",
+          "text": "২৯৮"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "(a + b)² = (১৩ + ৪)² = ১৭² = ২৮৯।",
+      "topic": "বীজগণিত",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J609",
+      "questionText": "a = ১২, b = ৬ হলে (a + b)²-এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩৪২"
+        },
+        {
+          "letter": "B",
+          "text": "৩৩৩"
+        },
+        {
+          "letter": "C",
+          "text": "৩২৪"
+        },
+        {
+          "letter": "D",
+          "text": "৩১৫"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "(a + b)² = (১২ + ৬)² = ১৮² = ৩২৪।",
+      "topic": "বীজগণিত",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J610",
+      "questionText": "a = ১৩, b = ৭ হলে a² − b²-এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১০৮"
+        },
+        {
+          "letter": "B",
+          "text": "১৪৪"
+        },
+        {
+          "letter": "C",
+          "text": "১২০"
+        },
+        {
+          "letter": "D",
+          "text": "১৩২"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "a² − b² = ১৬৯ − ৪৯ = ১২০।",
+      "topic": "বীজগণিত",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J611",
+      "questionText": "a = ১৭, b = ৯ হলে a² − b²-এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২২০"
+        },
+        {
+          "letter": "B",
+          "text": "১৯৬"
+        },
+        {
+          "letter": "C",
+          "text": "২০৮"
+        },
+        {
+          "letter": "D",
+          "text": "২৩২"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "a² − b² = ২৮৯ − ৮১ = ২০৮।",
+      "topic": "বীজগণিত",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J612",
+      "questionText": "x² − ৬৪-এর উৎপাদক কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "(x + ৮)(x + ৮)"
+        },
+        {
+          "letter": "B",
+          "text": "(x − ৯)(x + ৯)"
+        },
+        {
+          "letter": "C",
+          "text": "(x − ৮)(x + ৮)"
+        },
+        {
+          "letter": "D",
+          "text": "(x − ৮)(x − ৮)"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "x² − ৬৪ = x² − ৮² = (x − ৮)(x + ৮)।",
+      "topic": "উৎপাদক",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J613",
+      "questionText": "x² − ৮১-এর উৎপাদক কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "(x − ১০)(x + ১০)"
+        },
+        {
+          "letter": "B",
+          "text": "(x − ৯)(x − ৯)"
+        },
+        {
+          "letter": "C",
+          "text": "(x + ৯)(x + ৯)"
+        },
+        {
+          "letter": "D",
+          "text": "(x − ৯)(x + ৯)"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "x² − ৮১ = x² − ৯² = (x − ৯)(x + ৯)।",
+      "topic": "উৎপাদক",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J614",
+      "questionText": "৪^২-এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১০"
+        },
+        {
+          "letter": "B",
+          "text": "২৮"
+        },
+        {
+          "letter": "C",
+          "text": "২২"
+        },
+        {
+          "letter": "D",
+          "text": "১৬"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "৪^২ = ১৬।",
+      "topic": "সূচক",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J615",
+      "questionText": "৩^৪-এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৮১"
+        },
+        {
+          "letter": "B",
+          "text": "৭৫"
+        },
+        {
+          "letter": "C",
+          "text": "৯৩"
+        },
+        {
+          "letter": "D",
+          "text": "৮৭"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "৩^৪ = ৮১।",
+      "topic": "সূচক",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J616",
+      "questionText": "৬^২-এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪২"
+        },
+        {
+          "letter": "B",
+          "text": "৩০"
+        },
+        {
+          "letter": "C",
+          "text": "৩৬"
+        },
+        {
+          "letter": "D",
+          "text": "৪৮"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "৬^২ = ৩৬।",
+      "topic": "সূচক",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J617",
+      "questionText": "একটি ত্রিভুজের ভূমি 12 সেমি ও উচ্চতা 8 সেমি হলে ক্ষেত্রফল কত বর্গ সেমি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৭২"
+        },
+        {
+          "letter": "B",
+          "text": "৩৬"
+        },
+        {
+          "letter": "C",
+          "text": "৪৮"
+        },
+        {
+          "letter": "D",
+          "text": "৬০"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ত্রিভুজের ক্ষেত্রফল = ½ × ভূমি × উচ্চতা = ½ × 12 × 8 = 48 বর্গ সেমি।",
+      "topic": "জ্যামিতি",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J618",
+      "questionText": "একটি আয়তক্ষেত্রের দৈর্ঘ্য 14 সেমি ও প্রস্থ 6 সেমি হলে ক্ষেত্রফল কত বর্গ সেমি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১১২"
+        },
+        {
+          "letter": "B",
+          "text": "৭০"
+        },
+        {
+          "letter": "C",
+          "text": "৮৪"
+        },
+        {
+          "letter": "D",
+          "text": "৯৮"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "আয়তক্ষেত্রের ক্ষেত্রফল = দৈর্ঘ্য × প্রস্থ = 14 × 6 = 84 বর্গ সেমি।",
+      "topic": "জ্যামিতি",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J619",
+      "questionText": "একটি বর্গক্ষেত্রের এক বাহুর দৈর্ঘ্য 11 সেমি হলে ক্ষেত্রফল কত বর্গ সেমি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১১০"
+        },
+        {
+          "letter": "B",
+          "text": "১২১"
+        },
+        {
+          "letter": "C",
+          "text": "১৩২"
+        },
+        {
+          "letter": "D",
+          "text": "১৪৩"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বর্গক্ষেত্রের ক্ষেত্রফল = বাহু² = 11² = 121 বর্গ সেমি।",
+      "topic": "জ্যামিতি",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J620",
+      "questionText": "একটি বৃত্তের ব্যাসার্ধ 14 সেমি হলে পরিধি কত সেমি? (π = 22/7)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৮৮"
+        },
+        {
+          "letter": "B",
+          "text": "১১৬"
+        },
+        {
+          "letter": "C",
+          "text": "৭৪"
+        },
+        {
+          "letter": "D",
+          "text": "১০২"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "পরিধি = 2πr = 2 × 22/7 × 14 = 88 সেমি।",
+      "topic": "জ্যামিতি",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J621",
+      "questionText": "একটি বৃত্তের ব্যাস 14 সেমি হলে ক্ষেত্রফল কত বর্গ সেমি? (π = 22/7)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯৮"
+        },
+        {
+          "letter": "B",
+          "text": "১৩২"
+        },
+        {
+          "letter": "C",
+          "text": "১৫৪"
+        },
+        {
+          "letter": "D",
+          "text": "১৭৬"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ব্যাসার্ধ 7 সেমি; ক্ষেত্রফল = πr² = 22/7 × 49 = 154 বর্গ সেমি।",
+      "topic": "জ্যামিতি",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J622",
+      "questionText": "একটি সমকোণী ত্রিভুজের অতিভুজ 25 সেমি ও এক বাহু 7 সেমি হলে অপর বাহু কত সেমি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৪"
+        },
+        {
+          "letter": "B",
+          "text": "১৭"
+        },
+        {
+          "letter": "C",
+          "text": "৩১"
+        },
+        {
+          "letter": "D",
+          "text": "৩৮"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "পিথাগোরাসের উপপাদ্য: √(25² − 7²) = √(625 − 49) = √576 = 24 সেমি।",
+      "topic": "জ্যামিতি",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J623",
+      "questionText": "একটি চতুর্ভুজের চার কোণের সমষ্টি কত ডিগ্রি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৮০"
+        },
+        {
+          "letter": "B",
+          "text": "৪৫০"
+        },
+        {
+          "letter": "C",
+          "text": "৩৬০"
+        },
+        {
+          "letter": "D",
+          "text": "৫৪০"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "চতুর্ভুজের চার কোণের সমষ্টি 360°।",
+      "topic": "জ্যামিতি",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J624",
+      "questionText": "একটি বর্গক্ষেত্রের এক বাহুর দৈর্ঘ্য 12 সেমি হলে পরিসীমা কত সেমি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩৬"
+        },
+        {
+          "letter": "B",
+          "text": "৭২"
+        },
+        {
+          "letter": "C",
+          "text": "৪৮"
+        },
+        {
+          "letter": "D",
+          "text": "৬০"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "পরিসীমা = 4 × বাহু = 4 × 12 = 48 সেমি।",
+      "topic": "জ্যামিতি",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J625",
+      "questionText": "একটি আয়তক্ষেত্রের দৈর্ঘ্য 18 সেমি ও প্রস্থ 7 সেমি হলে পরিসীমা কত সেমি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪০"
+        },
+        {
+          "letter": "B",
+          "text": "৭০"
+        },
+        {
+          "letter": "C",
+          "text": "৫০"
+        },
+        {
+          "letter": "D",
+          "text": "৬০"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "পরিসীমা = 2 × (দৈর্ঘ্য + প্রস্থ) = 2 × 25 = 50 সেমি।",
+      "topic": "জ্যামিতি",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-M261",
+      "questionText": "৮৫০-এর ৪০% কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩৩০"
+        },
+        {
+          "letter": "B",
+          "text": "৩৫০"
+        },
+        {
+          "letter": "C",
+          "text": "৩৪০"
+        },
+        {
+          "letter": "D",
+          "text": "৩২০"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "৮৫০-এর ৪০% = ৮৫০ × ৪০ ÷ ১০০ = ৩৪০।",
+      "topic": "শতকরা",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M262",
+      "questionText": "১৮ ও ২৪-এর লসাগু কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪৮"
+        },
+        {
+          "letter": "B",
+          "text": "৭২"
+        },
+        {
+          "letter": "C",
+          "text": "৯৬"
+        },
+        {
+          "letter": "D",
+          "text": "১৪৪"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "১৮ ও ২৪-এর লসাগু ৭২।",
+      "topic": "লসাগু",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M263",
+      "questionText": "৪৮ ও ৮০-এর গসাগু কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৮"
+        },
+        {
+          "letter": "B",
+          "text": "২৪"
+        },
+        {
+          "letter": "C",
+          "text": "১৬"
+        },
+        {
+          "letter": "D",
+          "text": "৩২"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "৪৮ ও ৮০-এর গসাগু ১৬।",
+      "topic": "গসাগু",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M264",
+      "questionText": "২০, ৩০, ৪০, ৫০-এর গড় কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩০"
+        },
+        {
+          "letter": "B",
+          "text": "৩৫"
+        },
+        {
+          "letter": "C",
+          "text": "৪০"
+        },
+        {
+          "letter": "D",
+          "text": "৪৫"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "যোগফল ১৪০; গড় = ১৪০ ÷ ৪ = ৩৫।",
+      "topic": "গড়",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M265",
+      "questionText": "৮০০০ টাকার ৬% হারে ২.৫ বছরের সরল সুদ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৯৬০ টাকা"
+        },
+        {
+          "letter": "B",
+          "text": "১২০০ টাকা"
+        },
+        {
+          "letter": "C",
+          "text": "১৪৪০ টাকা"
+        },
+        {
+          "letter": "D",
+          "text": "৮০০ টাকা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সুদ = ৮০০০ × ৬/১০০ × ২.৫ = ১২০০ টাকা।",
+      "topic": "সরল সুদ",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M266",
+      "questionText": "5x + ৭ = ৩২ হলে x-এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪"
+        },
+        {
+          "letter": "B",
+          "text": "৫"
+        },
+        {
+          "letter": "C",
+          "text": "৬"
+        },
+        {
+          "letter": "D",
+          "text": "৭"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "5x = ২৫; x = ৫।",
+      "topic": "বীজগণিত",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M267",
+      "questionText": "দুটি সংখ্যার অনুপাত ৫ : ৭ এবং যোগফল ১৪৪ হলে বড় সংখ্যাটি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৬০"
+        },
+        {
+          "letter": "B",
+          "text": "৭০"
+        },
+        {
+          "letter": "C",
+          "text": "৮৪"
+        },
+        {
+          "letter": "D",
+          "text": "৯৬"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "৫ + ৭ = ১২ ভাগ; এক ভাগ ১২; বড় সংখ্যা ৭ × ১২ = ৮৪।",
+      "topic": "অনুপাত",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M268",
+      "questionText": "১২০০ টাকায় কিনে ৯০০ টাকায় বিক্রি করলে ক্ষতির হার কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২০%"
+        },
+        {
+          "letter": "B",
+          "text": "২৫%"
+        },
+        {
+          "letter": "C",
+          "text": "৩০%"
+        },
+        {
+          "letter": "D",
+          "text": "৩৩%"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ক্ষতি ৩০০ টাকা; হার = ৩০০/১২০০ × ১০০ = ২৫%।",
+      "topic": "লাভ-ক্ষতি",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M269",
+      "questionText": "√২৫৬ = কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৪"
+        },
+        {
+          "letter": "B",
+          "text": "১৫"
+        },
+        {
+          "letter": "C",
+          "text": "১৬"
+        },
+        {
+          "letter": "D",
+          "text": "১৮"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "১৬ × ১৬ = ২৫৬, তাই √২৫৬ = ১৬।",
+      "topic": "বর্গমূল",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M270",
+      "questionText": "ব্যাসার্ধ ১৪ সেমি বৃত্তের পরিধি কত? (π = ২২/৭)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪৪ সেমি"
+        },
+        {
+          "letter": "B",
+          "text": "৮৮ সেমি"
+        },
+        {
+          "letter": "C",
+          "text": "১৭৬ সেমি"
+        },
+        {
+          "letter": "D",
+          "text": "৬১৬ সেমি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "পরিধি = ২πr = ২ × ২২/৭ × ১৪ = ৮৮ সেমি।",
+      "topic": "পরিমিতি",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M271",
+      "questionText": "৪, ৮, ১৬, ৩২, … ধারার পরের সংখ্যাটি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪৮"
+        },
+        {
+          "letter": "B",
+          "text": "৬৪"
+        },
+        {
+          "letter": "C",
+          "text": "৪০"
+        },
+        {
+          "letter": "D",
+          "text": "৫৬"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "প্রতিটি সংখ্যা আগেরটির দ্বিগুণ; ৩২ × ২ = ৬৪।",
+      "topic": "ধারা",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M272",
+      "questionText": "৮০০ টাকার পণ্যে ১০% ছাড় দিলে দাম কত হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৭০০ টাকা"
+        },
+        {
+          "letter": "B",
+          "text": "৭২০ টাকা"
+        },
+        {
+          "letter": "C",
+          "text": "৭৫০ টাকা"
+        },
+        {
+          "letter": "D",
+          "text": "৬৮০ টাকা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ছাড় ৮০ টাকা; দাম ৮০০ − ৮০ = ৭২০ টাকা।",
+      "topic": "ছাড়",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M274",
+      "questionText": "একটি ট্রেন ৩ ঘণ্টায় ১৫০ কিমি গেলে গতিবেগ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪০ কিমি/ঘণ্টা"
+        },
+        {
+          "letter": "B",
+          "text": "৫০ কিমি/ঘণ্টা"
+        },
+        {
+          "letter": "C",
+          "text": "৬০ কিমি/ঘণ্টা"
+        },
+        {
+          "letter": "D",
+          "text": "৭৫ কিমি/ঘণ্টা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "গতিবেগ = ১৫০ ÷ ৩ = ৫০ কিমি/ঘণ্টা।",
+      "topic": "গতি",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M275",
+      "questionText": "পিতার বয়স ৪০ বছর ও পুত্রের বয়স ১০ বছর। ১০ বছর পর তাদের বয়সের অনুপাত কত হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪ : ১"
+        },
+        {
+          "letter": "B",
+          "text": "৫ : ২"
+        },
+        {
+          "letter": "C",
+          "text": "৩ : ১"
+        },
+        {
+          "letter": "D",
+          "text": "২ : ১"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "১০ বছর পর: পিতা ৫০, পুত্র ২০; অনুপাত ৫০ : ২০ = ৫ : ২।",
+      "topic": "বয়স",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M762",
+      "questionText": "৫০০-এর ২২% কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১০০"
+        },
+        {
+          "letter": "B",
+          "text": "১১০"
+        },
+        {
+          "letter": "C",
+          "text": "১২০"
+        },
+        {
+          "letter": "D",
+          "text": "৯০"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "৫০০ × ২২/১০০ = ১১০।",
+      "topic": "শতকরা",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M763",
+      "questionText": "১২ ও ২০-এর লসাগু কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩০"
+        },
+        {
+          "letter": "B",
+          "text": "৬০"
+        },
+        {
+          "letter": "C",
+          "text": "১২০"
+        },
+        {
+          "letter": "D",
+          "text": "৪০"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "১২ ও ২০-এর লসাগু ৬০।",
+      "topic": "লসাগু",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M764",
+      "questionText": "২০ ও ৩২-এর গসাগু কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২"
+        },
+        {
+          "letter": "B",
+          "text": "৪"
+        },
+        {
+          "letter": "C",
+          "text": "৮"
+        },
+        {
+          "letter": "D",
+          "text": "১৬"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "২০ ও ৩২-এর গসাগু ৪।",
+      "topic": "গসাগু",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M765",
+      "questionText": "১০, ২০, ৩০, ৪০, ৫০-এর গড় কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২০"
+        },
+        {
+          "letter": "B",
+          "text": "২৫"
+        },
+        {
+          "letter": "C",
+          "text": "৩০"
+        },
+        {
+          "letter": "D",
+          "text": "৩৫"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "যোগফল ১৫০; গড় = ১৫০ ÷ ৫ = ৩০।",
+      "topic": "গড়",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M766",
+      "questionText": "১২,০০০ টাকার ৫% হারে ২ বছরের সরল সুদ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১০০০ টাকা"
+        },
+        {
+          "letter": "B",
+          "text": "১২০০ টাকা"
+        },
+        {
+          "letter": "C",
+          "text": "১৫০০ টাকা"
+        },
+        {
+          "letter": "D",
+          "text": "৬০০ টাকা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সুদ = ১২,০০০ × ৫/১০০ × ২ = ১২০০ টাকা।",
+      "topic": "সরল সুদ",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M767",
+      "questionText": "৭৫০ টাকায় কিনে ৯০০ টাকায় বিক্রি করলে লাভের হার কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৫%"
+        },
+        {
+          "letter": "B",
+          "text": "২০%"
+        },
+        {
+          "letter": "C",
+          "text": "২৫%"
+        },
+        {
+          "letter": "D",
+          "text": "১০%"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "লাভ ১৫০ টাকা; হার = ১৫০/৭৫০ × ১০০ = ২০%।",
+      "topic": "লাভ-ক্ষতি",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M768",
+      "questionText": "6x + ৫ = ২৯ হলে x-এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩"
+        },
+        {
+          "letter": "B",
+          "text": "৪"
+        },
+        {
+          "letter": "C",
+          "text": "৫"
+        },
+        {
+          "letter": "D",
+          "text": "৬"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "6x = ২৪; x = ৪।",
+      "topic": "বীজগণিত",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M769",
+      "questionText": "√৩৬১ = কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৭"
+        },
+        {
+          "letter": "B",
+          "text": "১৮"
+        },
+        {
+          "letter": "C",
+          "text": "১৯"
+        },
+        {
+          "letter": "D",
+          "text": "২১"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "১৯ × ১৯ = ৩৬১, তাই √৩৬১ = ১৯।",
+      "topic": "বর্গমূল",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M770",
+      "questionText": "a = ৪, b = ৩ হলে (a + b)²-এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৫"
+        },
+        {
+          "letter": "B",
+          "text": "৩৬"
+        },
+        {
+          "letter": "C",
+          "text": "৪৯"
+        },
+        {
+          "letter": "D",
+          "text": "১৬"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "(৪ + ৩)² = ৭² = ৪৯।",
+      "topic": "বীজগণিত",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M771",
+      "questionText": "২৪০-এর ৫/৬ অংশ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৫০"
+        },
+        {
+          "letter": "B",
+          "text": "১৮০"
+        },
+        {
+          "letter": "C",
+          "text": "২০০"
+        },
+        {
+          "letter": "D",
+          "text": "২২০"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "২৪০ × ৫/৬ = ২০০।",
+      "topic": "ভগ্নাংশ",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M772",
+      "questionText": "০.৪-কে সাধারণ ভগ্নাংশে প্রকাশ করলে কত হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১/৪"
+        },
+        {
+          "letter": "B",
+          "text": "২/৫"
+        },
+        {
+          "letter": "C",
+          "text": "৩/৫"
+        },
+        {
+          "letter": "D",
+          "text": "১/২"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "০.৪ = ৪/১০ = ২/৫।",
+      "topic": "ভগ্নাংশ",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M773",
+      "questionText": "একটি গাড়ি ৬ ঘণ্টায় ৩৬০ কিমি গেলে গতিবেগ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫০ কিমি/ঘণ্টা"
+        },
+        {
+          "letter": "B",
+          "text": "৬০ কিমি/ঘণ্টা"
+        },
+        {
+          "letter": "C",
+          "text": "৭০ কিমি/ঘণ্টা"
+        },
+        {
+          "letter": "D",
+          "text": "৫৫ কিমি/ঘণ্টা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "গতিবেগ = ৩৬০ ÷ ৬ = ৬০ কিমি/ঘণ্টা।",
+      "topic": "গতি",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M774",
+      "questionText": "A একটি কাজ ১২ দিনে এবং B একই কাজ ৪ দিনে করতে পারে। একসঙ্গে কাজটি কত দিনে শেষ হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২ দিন"
+        },
+        {
+          "letter": "B",
+          "text": "৩ দিন"
+        },
+        {
+          "letter": "C",
+          "text": "৪ দিন"
+        },
+        {
+          "letter": "D",
+          "text": "৬ দিন"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "১/১২ + ১/৪ = ৪/১২ = ১/৩; সময় = ৩ দিন।",
+      "topic": "কাজ ও সময়",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M775",
+      "questionText": "দুই ভাইয়ের বর্তমান বয়সের অনুপাত ৩ : ১ এবং যোগফল ৪০ হলে ছোট ভাইয়ের বয়স কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৮ বছর"
+        },
+        {
+          "letter": "B",
+          "text": "১০ বছর"
+        },
+        {
+          "letter": "C",
+          "text": "১২ বছর"
+        },
+        {
+          "letter": "D",
+          "text": "১৫ বছর"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "৩ + ১ = ৪ ভাগ; এক ভাগ ১০; ছোট ভাইয়ের বয়স ১০ বছর।",
+      "topic": "বয়স",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M776",
+      "questionText": "২৫০০ টাকার পণ্যে ১০% ছাড় দিলে দাম কত হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২০০০ টাকা"
+        },
+        {
+          "letter": "B",
+          "text": "২২৫০ টাকা"
+        },
+        {
+          "letter": "C",
+          "text": "২৩০০ টাকা"
+        },
+        {
+          "letter": "D",
+          "text": "২৪০০ টাকা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ছাড় ২৫০ টাকা; দাম ২৫০০ − ২৫০ = ২২৫০ টাকা।",
+      "topic": "ছাড়",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M777",
+      "questionText": "দুটি সংখ্যার অনুপাত ৩ : ৪ এবং যোগফল ৬৩ হলে বড় সংখ্যাটি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৭"
+        },
+        {
+          "letter": "B",
+          "text": "৩০"
+        },
+        {
+          "letter": "C",
+          "text": "৩৬"
+        },
+        {
+          "letter": "D",
+          "text": "৪০"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "৩ + ৪ = ৭ ভাগ; এক ভাগ ৯; বড় সংখ্যা ৪ × ৯ = ৩৬।",
+      "topic": "অনুপাত",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M778",
+      "questionText": "এক বাহু ১৩ সেমি বর্গক্ষেত্রের ক্ষেত্রফল কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৩০ বর্গ সেমি"
+        },
+        {
+          "letter": "B",
+          "text": "১৬৯ বর্গ সেমি"
+        },
+        {
+          "letter": "C",
+          "text": "১৫৬ বর্গ সেমি"
+        },
+        {
+          "letter": "D",
+          "text": "১৮২ বর্গ সেমি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ক্ষেত্রফল = ১৩ × ১৩ = ১৬৯ বর্গ সেমি।",
+      "topic": "ক্ষেত্রফল",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M779",
+      "questionText": "ভূমি ২৪ সেমি ও উচ্চতা ১০ সেমি ত্রিভুজের ক্ষেত্রফল কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১২০ বর্গ সেমি"
+        },
+        {
+          "letter": "B",
+          "text": "২৪০ বর্গ সেমি"
+        },
+        {
+          "letter": "C",
+          "text": "১০০ বর্গ সেমি"
+        },
+        {
+          "letter": "D",
+          "text": "১৪০ বর্গ সেমি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ক্ষেত্রফল = ½ × ২৪ × ১০ = ১২০ বর্গ সেমি।",
+      "topic": "ক্ষেত্রফল",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M780",
+      "questionText": "৭³ = কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪৯"
+        },
+        {
+          "letter": "B",
+          "text": "৩৪৩"
+        },
+        {
+          "letter": "C",
+          "text": "২১"
+        },
+        {
+          "letter": "D",
+          "text": "২৪০১"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "৭³ = ৭ × ৭ × ৭ = ৩৪৩।",
+      "topic": "ঘাত",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M781",
+      "questionText": "প্রথম ১০টি জোড় সংখ্যার যোগফল কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৯০"
+        },
+        {
+          "letter": "B",
+          "text": "১০০"
+        },
+        {
+          "letter": "C",
+          "text": "১১০"
+        },
+        {
+          "letter": "D",
+          "text": "১২০"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "২+৪+…+২০ = ১১০।",
+      "topic": "যোগফল",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    }
+  ]
+}

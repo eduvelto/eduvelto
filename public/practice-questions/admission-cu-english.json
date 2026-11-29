@@ -1,0 +1,687 @@
+{
+  "slug": "admission-cu-english",
+  "bank": "admission",
+  "kind": "practice",
+  "exam": "CU",
+  "examBn": "চট্টগ্রাম বিশ্ববিদ্যালয়",
+  "subject": "English",
+  "subjectBn": "ইংরেজি",
+  "count": 25,
+  "questions": [
+    {
+      "id": "ADMQ-CU026",
+      "questionText": "Choose the correct passive form: 'She writes a letter.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A letter is being written by her."
+        },
+        {
+          "letter": "B",
+          "text": "A letter has been written by her."
+        },
+        {
+          "letter": "C",
+          "text": "A letter was written by her."
+        },
+        {
+          "letter": "D",
+          "text": "A letter is written by her."
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Present indefinite active → passive: am/is/are + past participle.",
+      "topic": "Voice",
+      "difficulty": "easy",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; B unit: Bangla 30, English 30, General Knowledge 40"
+    },
+    {
+      "id": "ADMQ-CU027",
+      "questionText": "Choose the correct indirect speech: He said, 'I am ill.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "He said that he had been ill."
+        },
+        {
+          "letter": "B",
+          "text": "He said that he was ill."
+        },
+        {
+          "letter": "C",
+          "text": "He said that I was ill."
+        },
+        {
+          "letter": "D",
+          "text": "He said that he is ill."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Reporting verb in past tense → reported speech shifts to past tense.",
+      "topic": "Narration",
+      "difficulty": "easy",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; B unit: Bangla 30, English 30, General Knowledge 40"
+    },
+    {
+      "id": "ADMQ-CU028",
+      "questionText": "Fill in the blank: 'It is high time we ___ home.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "went"
+        },
+        {
+          "letter": "B",
+          "text": "have gone"
+        },
+        {
+          "letter": "C",
+          "text": "going"
+        },
+        {
+          "letter": "D",
+          "text": "go"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "After 'it is high time', past indefinite is used.",
+      "topic": "Right form of verb",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; B unit: Bangla 30, English 30, General Knowledge 40"
+    },
+    {
+      "id": "ADMQ-CU029",
+      "questionText": "Fill in the blank: 'He is good ___ English.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "on"
+        },
+        {
+          "letter": "B",
+          "text": "in"
+        },
+        {
+          "letter": "C",
+          "text": "at"
+        },
+        {
+          "letter": "D",
+          "text": "for"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'Good at' is the correct collocation.",
+      "topic": "Preposition",
+      "difficulty": "easy",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; B unit: Bangla 30, English 30, General Knowledge 40"
+    },
+    {
+      "id": "ADMQ-CU030",
+      "questionText": "Choose the synonym of 'Vigilant'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Careless"
+        },
+        {
+          "letter": "B",
+          "text": "Lazy"
+        },
+        {
+          "letter": "C",
+          "text": "Watchful"
+        },
+        {
+          "letter": "D",
+          "text": "Sleepy"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'Vigilant' means watchful and alert.",
+      "topic": "Synonym",
+      "difficulty": "easy",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; B unit: Bangla 30, English 30, General Knowledge 40"
+    },
+    {
+      "id": "ADMQ-CU031",
+      "questionText": "Choose the antonym of 'Frugal'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Economical"
+        },
+        {
+          "letter": "B",
+          "text": "Careful"
+        },
+        {
+          "letter": "C",
+          "text": "Thrifty"
+        },
+        {
+          "letter": "D",
+          "text": "Extravagant"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'Frugal' means economical; its antonym is 'extravagant'.",
+      "topic": "Antonym",
+      "difficulty": "easy",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; B unit: Bangla 30, English 30, General Knowledge 40"
+    },
+    {
+      "id": "ADMQ-CU032",
+      "questionText": "Pick out the correctly spelled word.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "neccessary"
+        },
+        {
+          "letter": "B",
+          "text": "necesary"
+        },
+        {
+          "letter": "C",
+          "text": "nessecary"
+        },
+        {
+          "letter": "D",
+          "text": "necessary"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "The correct spelling is \"necessary\" (one c, double s).",
+      "topic": "Spelling",
+      "difficulty": "easy",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; B unit: Bangla 30, English 30, General Knowledge 40"
+    },
+    {
+      "id": "ADMQ-CU033",
+      "questionText": "Fill in the blank: 'If I had money, I ___ a car.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "will buy"
+        },
+        {
+          "letter": "B",
+          "text": "buy"
+        },
+        {
+          "letter": "C",
+          "text": "would buy"
+        },
+        {
+          "letter": "D",
+          "text": "bought"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Second conditional: If + past indefinite, would + base verb.",
+      "topic": "Conditional",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; B unit: Bangla 30, English 30, General Knowledge 40"
+    },
+    {
+      "id": "ADMQ-CU034",
+      "questionText": "Fill in the blank: '___ honest man is respected everywhere.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The"
+        },
+        {
+          "letter": "B",
+          "text": "A"
+        },
+        {
+          "letter": "C",
+          "text": "An"
+        },
+        {
+          "letter": "D",
+          "text": "No article"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'Honest' begins with a vowel sound (h is silent), so 'an' is used.",
+      "topic": "Article",
+      "difficulty": "easy",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; B unit: Bangla 30, English 30, General Knowledge 40"
+    },
+    {
+      "id": "ADMQ-CU035",
+      "questionText": "Fill in the blank: 'By 2030, he ___ his degree.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "will complete"
+        },
+        {
+          "letter": "B",
+          "text": "will have completed"
+        },
+        {
+          "letter": "C",
+          "text": "has completed"
+        },
+        {
+          "letter": "D",
+          "text": "completes"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Future perfect is used for an action completed before a future time.",
+      "topic": "Tense",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; B unit: Bangla 30, English 30, General Knowledge 40"
+    },
+    {
+      "id": "ADMQ-CU036",
+      "questionText": "What does 'to call it a day' mean?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "To name a day"
+        },
+        {
+          "letter": "B",
+          "text": "To stop working for the day"
+        },
+        {
+          "letter": "C",
+          "text": "To celebrate a day"
+        },
+        {
+          "letter": "D",
+          "text": "To start a new day"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Call it a day' means to stop working for the day.",
+      "topic": "Idiom",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; B unit: Bangla 30, English 30, General Knowledge 40"
+    },
+    {
+      "id": "ADMQ-CU037",
+      "questionText": "Book : Read :: Pen : ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Draw"
+        },
+        {
+          "letter": "B",
+          "text": "Write"
+        },
+        {
+          "letter": "C",
+          "text": "Ink"
+        },
+        {
+          "letter": "D",
+          "text": "Paper"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "A book is used to read; a pen is used to write.",
+      "topic": "Analogy",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; B unit: Bangla 30, English 30, General Knowledge 40"
+    },
+    {
+      "id": "ADMQ-CU038",
+      "questionText": "Choose the correct active form: 'The work was done by them.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "They did the work."
+        },
+        {
+          "letter": "B",
+          "text": "They have done the work."
+        },
+        {
+          "letter": "C",
+          "text": "They are doing the work."
+        },
+        {
+          "letter": "D",
+          "text": "They do the work."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Past indefinite passive → active: subject + past form of verb.",
+      "topic": "Voice",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; B unit: Bangla 30, English 30, General Knowledge 40"
+    },
+    {
+      "id": "ADMQ-CU039",
+      "questionText": "Fill in the blank: 'He died ___ cholera.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "of"
+        },
+        {
+          "letter": "B",
+          "text": "from"
+        },
+        {
+          "letter": "C",
+          "text": "by"
+        },
+        {
+          "letter": "D",
+          "text": "with"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Die of' is used for a disease.",
+      "topic": "Preposition",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; B unit: Bangla 30, English 30, General Knowledge 40"
+    },
+    {
+      "id": "ADMQ-CU040",
+      "questionText": "Choose the synonym of 'Lucid'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Vague"
+        },
+        {
+          "letter": "B",
+          "text": "Dark"
+        },
+        {
+          "letter": "C",
+          "text": "Clear"
+        },
+        {
+          "letter": "D",
+          "text": "Confusing"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'Lucid' means clear and easy to understand.",
+      "topic": "Synonym",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; B unit: Bangla 30, English 30, General Knowledge 40"
+    },
+    {
+      "id": "ADMQ-CU041",
+      "questionText": "Choose the antonym of 'Bold'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Brave"
+        },
+        {
+          "letter": "B",
+          "text": "Daring"
+        },
+        {
+          "letter": "C",
+          "text": "Courageous"
+        },
+        {
+          "letter": "D",
+          "text": "Timid"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Bold means brave, so its antonym is timid.",
+      "topic": "Antonym",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; B unit: Bangla 30, English 30, General Knowledge 40"
+    },
+    {
+      "id": "ADMQ-CU042",
+      "questionText": "Fill in the blank: 'The baby ___ now.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "sleeps"
+        },
+        {
+          "letter": "B",
+          "text": "sleep"
+        },
+        {
+          "letter": "C",
+          "text": "has sleep"
+        },
+        {
+          "letter": "D",
+          "text": "is sleeping"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'Now' indicates present continuous tense.",
+      "topic": "Right form of verb",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; B unit: Bangla 30, English 30, General Knowledge 40"
+    },
+    {
+      "id": "ADMQ-CU043",
+      "questionText": "Choose the correct indirect speech: She said, 'I will come tomorrow.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "She said that she would come the next day."
+        },
+        {
+          "letter": "B",
+          "text": "She said that I would come the next day."
+        },
+        {
+          "letter": "C",
+          "text": "She said that she will come tomorrow."
+        },
+        {
+          "letter": "D",
+          "text": "She said that she would come tomorrow."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Will → would, tomorrow → the next day in indirect speech.",
+      "topic": "Narration",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; B unit: Bangla 30, English 30, General Knowledge 40"
+    },
+    {
+      "id": "ADMQ-CU044",
+      "questionText": "Pick the word with the correct spelling.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Recommend"
+        },
+        {
+          "letter": "B",
+          "text": "Reccomend"
+        },
+        {
+          "letter": "C",
+          "text": "Recommmend"
+        },
+        {
+          "letter": "D",
+          "text": "Recomend"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The correct spelling is Recommend.",
+      "topic": "Spelling",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; B unit: Bangla 30, English 30, General Knowledge 40"
+    },
+    {
+      "id": "ADMQ-CU045",
+      "questionText": "What does 'a bolt from the blue' mean?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A sudden surprise"
+        },
+        {
+          "letter": "B",
+          "text": "A rainy day"
+        },
+        {
+          "letter": "C",
+          "text": "A blue lightning"
+        },
+        {
+          "letter": "D",
+          "text": "A fast runner"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'A bolt from the blue' means a sudden, unexpected event.",
+      "topic": "Idiom",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; B unit: Bangla 30, English 30, General Knowledge 40"
+    },
+    {
+      "id": "ADMQ-CU046",
+      "questionText": "Fill in the blank: 'Neither of the boys ___ present.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "were"
+        },
+        {
+          "letter": "B",
+          "text": "is"
+        },
+        {
+          "letter": "C",
+          "text": "have been"
+        },
+        {
+          "letter": "D",
+          "text": "are"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Neither of' takes a singular verb.",
+      "topic": "Grammar: subject-verb agreement",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; B unit: Bangla 30, English 30, General Knowledge 40"
+    },
+    {
+      "id": "ADMQ-CU047",
+      "questionText": "Fill in the blank: 'She is fond ___ music.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "of"
+        },
+        {
+          "letter": "B",
+          "text": "with"
+        },
+        {
+          "letter": "C",
+          "text": "for"
+        },
+        {
+          "letter": "D",
+          "text": "in"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Fond of' is the correct collocation.",
+      "topic": "Preposition",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; B unit: Bangla 30, English 30, General Knowledge 40"
+    },
+    {
+      "id": "ADMQ-CU048",
+      "questionText": "Choose the synonym of 'Cunning'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Honest"
+        },
+        {
+          "letter": "B",
+          "text": "Naive"
+        },
+        {
+          "letter": "C",
+          "text": "Sly"
+        },
+        {
+          "letter": "D",
+          "text": "Simple"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Cunning means sly.",
+      "topic": "Synonym",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; B unit: Bangla 30, English 30, General Knowledge 40"
+    },
+    {
+      "id": "ADMQ-CU049",
+      "questionText": "Choose the antonym of 'Courage'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Boldness"
+        },
+        {
+          "letter": "B",
+          "text": "Cowardice"
+        },
+        {
+          "letter": "C",
+          "text": "Bravery"
+        },
+        {
+          "letter": "D",
+          "text": "Valour"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Courage ↔ Cowardice.",
+      "topic": "Antonym",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; B unit: Bangla 30, English 30, General Knowledge 40"
+    },
+    {
+      "id": "ADMQ-CU050",
+      "questionText": "Fill in the blank: 'Had I known, I ___ you.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "will help"
+        },
+        {
+          "letter": "B",
+          "text": "helped"
+        },
+        {
+          "letter": "C",
+          "text": "help"
+        },
+        {
+          "letter": "D",
+          "text": "would have helped"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Third conditional: Had + past participle, would have + past participle.",
+      "topic": "Conditional",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; B unit: Bangla 30, English 30, General Knowledge 40"
+    }
+  ]
+}

@@ -1,0 +1,417 @@
+{
+  "slug": "admission-cu-chemistry",
+  "bank": "admission",
+  "kind": "practice",
+  "exam": "CU",
+  "examBn": "চট্টগ্রাম বিশ্ববিদ্যালয়",
+  "subject": "Chemistry",
+  "subjectBn": "রসায়ন",
+  "count": 15,
+  "questions": [
+    {
+      "id": "ADMQ-CU091",
+      "questionText": "নাইট্রোজেনের পারমাণবিক সংখ্যা কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৭"
+        },
+        {
+          "letter": "B",
+          "text": "৯"
+        },
+        {
+          "letter": "C",
+          "text": "১৪"
+        },
+        {
+          "letter": "D",
+          "text": "৫"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "নাইট্রোজেনের পারমাণবিক সংখ্যা ৭।",
+      "topic": "পরমাণুর গঠন",
+      "difficulty": "easy",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    },
+    {
+      "id": "ADMQ-CU092",
+      "questionText": "পর্যায় সারণির ১৮ নম্বর শ্রেণির মৌলগুলোকে কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ক্ষার ধাতু"
+        },
+        {
+          "letter": "B",
+          "text": "মৃৎক্ষার ধাতু"
+        },
+        {
+          "letter": "C",
+          "text": "নিষ্ক্রিয় গ্যাস"
+        },
+        {
+          "letter": "D",
+          "text": "হ্যালোজেন"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "পর্যায় সারণির ১৮ নম্বর শ্রেণির মৌলগুলোকে নিষ্ক্রিয় গ্যাস বলে।",
+      "topic": "পর্যায় সারণি",
+      "difficulty": "easy",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    },
+    {
+      "id": "ADMQ-CU093",
+      "questionText": "পানির অণুতে অক্সিজেনের সংকরণ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "sp"
+        },
+        {
+          "letter": "B",
+          "text": "sp2"
+        },
+        {
+          "letter": "C",
+          "text": "sp3"
+        },
+        {
+          "letter": "D",
+          "text": "sp3d"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "H2O-তে অক্সিজেন sp3 সংকরিত (দুটি বন্ধন জোড় + দুটি নিঃসঙ্গ জোড়)।",
+      "topic": "রাসায়নিক বন্ধন",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    },
+    {
+      "id": "ADMQ-CU094",
+      "questionText": "pH = 7 দ্রবণ কেমন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অম্লীয়"
+        },
+        {
+          "letter": "B",
+          "text": "ক্ষারীয়"
+        },
+        {
+          "letter": "C",
+          "text": "লবণাক্ত"
+        },
+        {
+          "letter": "D",
+          "text": "প্রশম"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "pH 7 = প্রশম; 7-এর কম অম্লীয়, বেশি ক্ষারীয়।",
+      "topic": "অম্ল-ক্ষারক",
+      "difficulty": "easy",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    },
+    {
+      "id": "ADMQ-CU095",
+      "questionText": "Zn + CuSO4 → ZnSO4 + Cu বিক্রিয়ায় জারক কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "CuSO4"
+        },
+        {
+          "letter": "B",
+          "text": "ZnSO4"
+        },
+        {
+          "letter": "C",
+          "text": "Zn"
+        },
+        {
+          "letter": "D",
+          "text": "Cu"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Cu²⁺ ইলেকট্রন গ্রহণ করে Cu হয় (বিজারিত), তাই CuSO4 জারক।",
+      "topic": "জারণ-বিজারণ",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    },
+    {
+      "id": "ADMQ-CU096",
+      "questionText": "1 মোল পানির ভর কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "18 g"
+        },
+        {
+          "letter": "B",
+          "text": "20 g"
+        },
+        {
+          "letter": "C",
+          "text": "36 g"
+        },
+        {
+          "letter": "D",
+          "text": "16 g"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "H2O-র আণবিক ভর = 2×1 + 16 = 18; 1 মোল = 18 g।",
+      "topic": "মোল",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    },
+    {
+      "id": "ADMQ-CU097",
+      "questionText": "বিউটেনের সংকেত কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "C3H8"
+        },
+        {
+          "letter": "B",
+          "text": "C4H10"
+        },
+        {
+          "letter": "C",
+          "text": "C4H8"
+        },
+        {
+          "letter": "D",
+          "text": "C2H6"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বিউটেনের সংকেত C4H10।",
+      "topic": "জৈব রসায়ন",
+      "difficulty": "easy",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    },
+    {
+      "id": "ADMQ-CU098",
+      "questionText": "ইথানলকে ঘন H2SO4-সহ 170°C-এ উত্তপ্ত করলে কী পাওয়া যায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ডাইইথাইল ইথার"
+        },
+        {
+          "letter": "B",
+          "text": "ইথিন"
+        },
+        {
+          "letter": "C",
+          "text": "ইথানাল"
+        },
+        {
+          "letter": "D",
+          "text": "ইথেন"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ইথানলের নিরুদন (dehydration) ঘটে ইথিন (C2H4) উৎপন্ন হয়।",
+      "topic": "জৈব রসায়ন",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    },
+    {
+      "id": "ADMQ-CU099",
+      "questionText": "তড়িৎ বিশ্লেষণে কোন তড়িৎদ্বারে ধনাত্মক আয়ন জমা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "উভয় তড়িৎদ্বারে"
+        },
+        {
+          "letter": "B",
+          "text": "ক্যাথোডে"
+        },
+        {
+          "letter": "C",
+          "text": "কোনোটিতেই নয়"
+        },
+        {
+          "letter": "D",
+          "text": "অ্যানোডে"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "তড়িৎ বিশ্লেষণে ধনাত্মক আয়ন ক্যাথোডে জমা হয়।",
+      "topic": "তড়িৎ রসায়ন",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    },
+    {
+      "id": "ADMQ-CU100",
+      "questionText": "N2 + 3H2 ⇌ 2NH3 বিক্রিয়ায় চাপ বাড়ালে সাম্য কোন দিকে সরে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কোনো দিকে নয়"
+        },
+        {
+          "letter": "B",
+          "text": "বাম দিকে"
+        },
+        {
+          "letter": "C",
+          "text": "ডান দিকে (অ্যামোনিয়া উৎপাদন)"
+        },
+        {
+          "letter": "D",
+          "text": "প্রথমে বামে পরে ডানে"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "লে-শাতেলিয়ার নীতি: চাপ বাড়ালে কম মোল সংখ্যার দিকে (ডানে, 4→2 মোল) সাম্য সরে।",
+      "topic": "রাসায়নিক সাম্য",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    },
+    {
+      "id": "ADMQ-CU101",
+      "questionText": "কোন মৌলটি নোবেল গ্যাস?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অক্সিজেন"
+        },
+        {
+          "letter": "B",
+          "text": "সোডিয়াম"
+        },
+        {
+          "letter": "C",
+          "text": "আর্গন"
+        },
+        {
+          "letter": "D",
+          "text": "ক্লোরিন"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "আর্গন (Ar) নোবেল গ্যাস (শ্রেণি ১৮)।",
+      "topic": "পর্যায় সারণি",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    },
+    {
+      "id": "ADMQ-CU102",
+      "questionText": "শক্তিশালী অম্ল কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "HCl"
+        },
+        {
+          "letter": "B",
+          "text": "H3PO4"
+        },
+        {
+          "letter": "C",
+          "text": "CH3COOH"
+        },
+        {
+          "letter": "D",
+          "text": "H2CO3"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "HCl পানিতে সম্পূর্ণ বিয়োজিত হয়; এটি শক্তিশালী অম্ল।",
+      "topic": "অম্ল-ক্ষারক",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    },
+    {
+      "id": "ADMQ-CU103",
+      "questionText": "দৈনন্দিন জীবনে আঙুর ফলে যে অম্লটি পাওয়া যায় তার নাম কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অ্যাসিটিক অম্ল"
+        },
+        {
+          "letter": "B",
+          "text": "সাইট্রিক অম্ল"
+        },
+        {
+          "letter": "C",
+          "text": "ল্যাকটিক অম্ল"
+        },
+        {
+          "letter": "D",
+          "text": "টারটারিক অম্ল"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "আঙুর ও তেঁতুলে টারটারিক অম্ল থাকে।",
+      "topic": "জৈব রসায়ন",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    },
+    {
+      "id": "ADMQ-CU104",
+      "questionText": "STP-তে 1 মোল আদর্শ গ্যাসের আয়তন কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "44.8 L"
+        },
+        {
+          "letter": "B",
+          "text": "24.0 L"
+        },
+        {
+          "letter": "C",
+          "text": "11.2 L"
+        },
+        {
+          "letter": "D",
+          "text": "22.4 L"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "STP-তে 1 মোল গ্যাসের আয়তন 22.4 লিটার।",
+      "topic": "গ্যাসের সূত্র",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    },
+    {
+      "id": "ADMQ-CU105",
+      "questionText": "চুনের পানিতে কার্বন ডাই-অক্সাইড চালালে কোন লবণ তৈরি হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ক্যালসিয়াম অক্সাইড"
+        },
+        {
+          "letter": "B",
+          "text": "ক্যালসিয়াম কার্বনেট"
+        },
+        {
+          "letter": "C",
+          "text": "সোডিয়াম কার্বনেট"
+        },
+        {
+          "letter": "D",
+          "text": "সোডিয়াম ক্লোরাইড"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "চুনের পানি (ক্যালসিয়াম হাইড্রক্সাইড) কার্বন ডাই-অক্সাইডের সঙ্গে বিক্রিয়া করে অদ্রবণীয় ক্যালসিয়াম কার্বনেট তৈরি করে, তাই পানি ঘোলা হয়।",
+      "topic": "লবণ",
+      "difficulty": "easy",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    }
+  ]
+}

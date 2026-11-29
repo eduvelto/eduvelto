@@ -1,0 +1,1470 @@
+{
+  "slug": "job-bank-ict-and-computer",
+  "bank": "job",
+  "kind": "practice",
+  "exam": "bank",
+  "examBn": "ব্যাংক",
+  "subject": "ICT and Computer",
+  "subjectBn": "আইসিটি ও কম্পিউটার",
+  "count": 54,
+  "questions": [
+    {
+      "id": "JOBQ-I441",
+      "questionText": "What does CPU stand for?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Central Program Unit"
+        },
+        {
+          "letter": "B",
+          "text": "Computer Processing Unit"
+        },
+        {
+          "letter": "C",
+          "text": "Central Processing Unit"
+        },
+        {
+          "letter": "D",
+          "text": "Central Processor Utility"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "CPU stands for Central Processing Unit.",
+      "topic": "ICT",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I442",
+      "questionText": "What does RAM stand for?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Rapid Access Memory"
+        },
+        {
+          "letter": "B",
+          "text": "Random Access Memory"
+        },
+        {
+          "letter": "C",
+          "text": "Read Access Memory"
+        },
+        {
+          "letter": "D",
+          "text": "Remote Access Memory"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "RAM stands for Random Access Memory; it is volatile memory.",
+      "topic": "ICT",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I443",
+      "questionText": "What does ROM stand for?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Random Only Memory"
+        },
+        {
+          "letter": "B",
+          "text": "Read Open Memory"
+        },
+        {
+          "letter": "C",
+          "text": "Read Only Memory"
+        },
+        {
+          "letter": "D",
+          "text": "Rapid Only Memory"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ROM stands for Read Only Memory; it is non-volatile.",
+      "topic": "ICT",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I444",
+      "questionText": "How many bits are there in one byte?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "16"
+        },
+        {
+          "letter": "B",
+          "text": "4"
+        },
+        {
+          "letter": "C",
+          "text": "32"
+        },
+        {
+          "letter": "D",
+          "text": "8"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "One byte consists of 8 bits.",
+      "topic": "ICT",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I445",
+      "questionText": "How many bytes are there in one kilobyte (KB)?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1000"
+        },
+        {
+          "letter": "B",
+          "text": "2048"
+        },
+        {
+          "letter": "C",
+          "text": "1024"
+        },
+        {
+          "letter": "D",
+          "text": "512"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "One kilobyte equals 1024 bytes.",
+      "topic": "ICT",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I446",
+      "questionText": "Which of the following is an input device?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Printer"
+        },
+        {
+          "letter": "B",
+          "text": "Monitor"
+        },
+        {
+          "letter": "C",
+          "text": "Speaker"
+        },
+        {
+          "letter": "D",
+          "text": "Keyboard"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "A keyboard is an input device; monitor, printer and speaker are output devices.",
+      "topic": "ICT",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I447",
+      "questionText": "Which of the following is an output device?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Monitor"
+        },
+        {
+          "letter": "B",
+          "text": "Scanner"
+        },
+        {
+          "letter": "C",
+          "text": "Keyboard"
+        },
+        {
+          "letter": "D",
+          "text": "Mouse"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "A monitor is an output device.",
+      "topic": "ICT",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I448",
+      "questionText": "What does WWW stand for?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Web World Wide"
+        },
+        {
+          "letter": "B",
+          "text": "World Wide Web"
+        },
+        {
+          "letter": "C",
+          "text": "World Web Wide"
+        },
+        {
+          "letter": "D",
+          "text": "Wide World Web"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "WWW stands for World Wide Web.",
+      "topic": "ICT",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I449",
+      "questionText": "What does HTTP stand for?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "High Text Transfer Protocol"
+        },
+        {
+          "letter": "B",
+          "text": "HyperText Transfer Protocol"
+        },
+        {
+          "letter": "C",
+          "text": "High Transfer Text Protocol"
+        },
+        {
+          "letter": "D",
+          "text": "Hyper Transfer Text Program"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "HTTP stands for HyperText Transfer Protocol.",
+      "topic": "ICT",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I450",
+      "questionText": "What does HTML stand for?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Hyperlink Text Markup Language"
+        },
+        {
+          "letter": "B",
+          "text": "HyperText Machine Language"
+        },
+        {
+          "letter": "C",
+          "text": "HyperText Markup Language"
+        },
+        {
+          "letter": "D",
+          "text": "HighText Machine Language"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "HTML stands for HyperText Markup Language.",
+      "topic": "ICT",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I451",
+      "questionText": "What does URL stand for?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Universal Reference Locator"
+        },
+        {
+          "letter": "B",
+          "text": "Uniform Resource Locator"
+        },
+        {
+          "letter": "C",
+          "text": "Universal Resource Link"
+        },
+        {
+          "letter": "D",
+          "text": "Uniform Record Locator"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "URL stands for Uniform Resource Locator.",
+      "topic": "ICT",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I452",
+      "questionText": "Who is known as the father of the computer?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Alan Turing"
+        },
+        {
+          "letter": "B",
+          "text": "John von Neumann"
+        },
+        {
+          "letter": "C",
+          "text": "Charles Babbage"
+        },
+        {
+          "letter": "D",
+          "text": "Bill Gates"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Charles Babbage is known as the father of the computer.",
+      "topic": "ICT",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I453",
+      "questionText": "Who invented the World Wide Web?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Bill Gates"
+        },
+        {
+          "letter": "B",
+          "text": "Tim Berners-Lee"
+        },
+        {
+          "letter": "C",
+          "text": "Steve Jobs"
+        },
+        {
+          "letter": "D",
+          "text": "Mark Zuckerberg"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Tim Berners-Lee invented the World Wide Web.",
+      "topic": "ICT",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I454",
+      "questionText": "Which of the following is a binary digit?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0 and 1"
+        },
+        {
+          "letter": "B",
+          "text": "0 and 2"
+        },
+        {
+          "letter": "C",
+          "text": "0 and 9"
+        },
+        {
+          "letter": "D",
+          "text": "1 and 2"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Binary digits are 0 and 1.",
+      "topic": "ICT",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I455",
+      "questionText": "What is the full form of ICT?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Information and Common Technology"
+        },
+        {
+          "letter": "B",
+          "text": "Information and Communication Technology"
+        },
+        {
+          "letter": "C",
+          "text": "Information and Computer Technology"
+        },
+        {
+          "letter": "D",
+          "text": "Internet and Communication Technology"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ICT stands for Information and Communication Technology.",
+      "topic": "ICT",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I456",
+      "questionText": "Which of the following is an operating system?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Microsoft Word"
+        },
+        {
+          "letter": "B",
+          "text": "Google Chrome"
+        },
+        {
+          "letter": "C",
+          "text": "Windows"
+        },
+        {
+          "letter": "D",
+          "text": "Adobe Photoshop"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Windows is an operating system; the others are applications.",
+      "topic": "ICT",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I457",
+      "questionText": "What is a firewall used for?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Storing data"
+        },
+        {
+          "letter": "B",
+          "text": "Printing documents"
+        },
+        {
+          "letter": "C",
+          "text": "Increasing internet speed"
+        },
+        {
+          "letter": "D",
+          "text": "Protecting a network from unauthorized access"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "A firewall protects a network from unauthorized access.",
+      "topic": "ICT",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I458",
+      "questionText": "What is phishing?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A method of speeding up a computer"
+        },
+        {
+          "letter": "B",
+          "text": "A type of computer virus"
+        },
+        {
+          "letter": "C",
+          "text": "A fraud attempt to steal sensitive information by pretending to be trustworthy"
+        },
+        {
+          "letter": "D",
+          "text": "A way to back up data"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Phishing is a fraud that tricks people into revealing passwords or bank details.",
+      "topic": "ICT",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I459",
+      "questionText": "What is the full form of AI?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Artificial Intelligence"
+        },
+        {
+          "letter": "B",
+          "text": "Automatic Intelligence"
+        },
+        {
+          "letter": "C",
+          "text": "Advanced Internet"
+        },
+        {
+          "letter": "D",
+          "text": "Applied Intelligence"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "AI stands for Artificial Intelligence.",
+      "topic": "ICT",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I460",
+      "questionText": "Which device is used to connect a computer to the internet over a telephone line?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Scanner"
+        },
+        {
+          "letter": "B",
+          "text": "Modem"
+        },
+        {
+          "letter": "C",
+          "text": "Speaker"
+        },
+        {
+          "letter": "D",
+          "text": "Printer"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "A modem connects a computer to the internet over a telephone line.",
+      "topic": "ICT",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I461",
+      "questionText": "What does LAN stand for?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Long Area Network"
+        },
+        {
+          "letter": "B",
+          "text": "Local Access Network"
+        },
+        {
+          "letter": "C",
+          "text": "Local Area Network"
+        },
+        {
+          "letter": "D",
+          "text": "Large Area Network"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "LAN stands for Local Area Network.",
+      "topic": "ICT",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I462",
+      "questionText": "What does WAN stand for?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Wide Access Network"
+        },
+        {
+          "letter": "B",
+          "text": "Wide Area Network"
+        },
+        {
+          "letter": "C",
+          "text": "World Area Network"
+        },
+        {
+          "letter": "D",
+          "text": "Wireless Area Network"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "WAN stands for Wide Area Network.",
+      "topic": "ICT",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I463",
+      "questionText": "What is email?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A computer program for typing"
+        },
+        {
+          "letter": "B",
+          "text": "A type of letter posted by air"
+        },
+        {
+          "letter": "C",
+          "text": "A website for shopping"
+        },
+        {
+          "letter": "D",
+          "text": "Electronic mail sent over a network"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Email is electronic mail sent over a computer network.",
+      "topic": "ICT",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I464",
+      "questionText": "Which symbol is used in every email address?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "#"
+        },
+        {
+          "letter": "B",
+          "text": "%"
+        },
+        {
+          "letter": "C",
+          "text": "@"
+        },
+        {
+          "letter": "D",
+          "text": "$"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Every email address contains the @ symbol.",
+      "topic": "ICT",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I465",
+      "questionText": "What is the first computer in the world generally called?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ENIAC"
+        },
+        {
+          "letter": "B",
+          "text": "UNIVAC"
+        },
+        {
+          "letter": "C",
+          "text": "IBM PC"
+        },
+        {
+          "letter": "D",
+          "text": "EDVAC"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ENIAC is generally regarded as the first general-purpose electronic computer.",
+      "topic": "ICT",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-D330",
+      "questionText": "১ গিগাবাইট (GB) সমান কত মেগাবাইট?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১০২৪ মেগাবাইট"
+        },
+        {
+          "letter": "B",
+          "text": "১০০০ মেগাবাইট"
+        },
+        {
+          "letter": "C",
+          "text": "৫১২ মেগাবাইট"
+        },
+        {
+          "letter": "D",
+          "text": "২০৪৮ মেগাবাইট"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "১ GB = ১০২৪ MB।",
+      "topic": "ICT — একক",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D331",
+      "questionText": "বাইনারি সংখ্যা ১০১০-এর দশমিক মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৮"
+        },
+        {
+          "letter": "B",
+          "text": "১০"
+        },
+        {
+          "letter": "C",
+          "text": "১২"
+        },
+        {
+          "letter": "D",
+          "text": "৫"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "১০১০₂ = ৮ + ২ = ১০।",
+      "topic": "ICT — সংখ্যা পদ্ধতি",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D332",
+      "questionText": "ওয়েবপেজ তৈরির মূল ভাষা কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "HTML"
+        },
+        {
+          "letter": "B",
+          "text": "HTTP"
+        },
+        {
+          "letter": "C",
+          "text": "FTP"
+        },
+        {
+          "letter": "D",
+          "text": "TCP"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "HTML দিয়ে ওয়েবপেজের কাঠামো তৈরি করা হয়; HTTP তথ্য আদান-প্রদানের প্রটোকল।",
+      "topic": "ICT — HTML",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D333",
+      "questionText": "ইন্টারনেটের পূর্ণরূপ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Interconnected Network"
+        },
+        {
+          "letter": "B",
+          "text": "International Network"
+        },
+        {
+          "letter": "C",
+          "text": "Internal Network"
+        },
+        {
+          "letter": "D",
+          "text": "Intercontinental Network"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Internet শব্দটি Interconnected Network থেকে এসেছে; এটি বিশ্বব্যাপী সংযুক্ত কম্পিউটার নেটওয়ার্ক।",
+      "topic": "ICT — ইন্টারনেট",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D334",
+      "questionText": "ই-মেইল পাঠাতে কোন প্রটোকল ব্যবহৃত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "SMTP"
+        },
+        {
+          "letter": "B",
+          "text": "HTTP"
+        },
+        {
+          "letter": "C",
+          "text": "FTP"
+        },
+        {
+          "letter": "D",
+          "text": "TCP"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "SMTP (Simple Mail Transfer Protocol) ই-মেইল পাঠাতে ব্যবহৃত হয়।",
+      "topic": "ICT — ইমেইল",
+      "difficulty": "hard",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D335",
+      "questionText": "MS Word-এ নতুন ফাইল তৈরি করতে কোন শর্টকাট ব্যবহৃত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ctrl + N"
+        },
+        {
+          "letter": "B",
+          "text": "Ctrl + O"
+        },
+        {
+          "letter": "C",
+          "text": "Ctrl + S"
+        },
+        {
+          "letter": "D",
+          "text": "Ctrl + P"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "MS Word-এ নতুন ফাইল তৈরি করতে Ctrl + N ব্যবহৃত হয়।",
+      "topic": "ICT — ফাইল",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D336",
+      "questionText": "MS Excel-এ ফাইল সংরক্ষণ করতে কোন শর্টকাট ব্যবহৃত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ctrl + S"
+        },
+        {
+          "letter": "B",
+          "text": "Ctrl + N"
+        },
+        {
+          "letter": "C",
+          "text": "Ctrl + O"
+        },
+        {
+          "letter": "D",
+          "text": "Ctrl + P"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "MS Excel-এ ফাইল সংরক্ষণ করতে Ctrl + S ব্যবহৃত হয়।",
+      "topic": "ICT — ফাইল",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D337",
+      "questionText": "কম্পিউটারে সংরক্ষণ (Save) করার শর্টকাট কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ctrl + S"
+        },
+        {
+          "letter": "B",
+          "text": "Ctrl + C"
+        },
+        {
+          "letter": "C",
+          "text": "Ctrl + V"
+        },
+        {
+          "letter": "D",
+          "text": "Ctrl + P"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Ctrl + S দিয়ে ফাইল সংরক্ষণ করা হয়; Ctrl + C কপি, Ctrl + V পেস্ট।",
+      "topic": "ICT — শর্টকাট",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D338",
+      "questionText": "IPv4 ঠিকানা কত বিটের হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩২ বিট"
+        },
+        {
+          "letter": "B",
+          "text": "৬৪ বিট"
+        },
+        {
+          "letter": "C",
+          "text": "১২৮ বিট"
+        },
+        {
+          "letter": "D",
+          "text": "১৬ বিট"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "IPv4 ঠিকানা ৩২ বিটের; IPv6 ঠিকানা ১২৮ বিটের।",
+      "topic": "ICT — IP",
+      "difficulty": "hard",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D339",
+      "questionText": "কোনটি ওয়্যারলেস নেটওয়ার্ক প্রযুক্তি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Wi-Fi"
+        },
+        {
+          "letter": "B",
+          "text": "ইথারনেট কেবল"
+        },
+        {
+          "letter": "C",
+          "text": "ফাইবার অপটিক"
+        },
+        {
+          "letter": "D",
+          "text": "HDMI"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Wi-Fi একটি ওয়্যারলেস নেটওয়ার্ক প্রযুক্তি।",
+      "topic": "ICT — নেটওয়ার্ক",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D679",
+      "questionText": "১ পেটাবাইট (PB) সমান কত টেরাবাইট?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১০২৪ টেরাবাইট"
+        },
+        {
+          "letter": "B",
+          "text": "১০০০ টেরাবাইট"
+        },
+        {
+          "letter": "C",
+          "text": "৫১২ টেরাবাইট"
+        },
+        {
+          "letter": "D",
+          "text": "২০৪৮ টেরাবাইট"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "১ PB = ১০২৪ TB।",
+      "topic": "ICT — একক",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D680",
+      "questionText": "বাইনারি সংখ্যা ১১১১-এর দশমিক মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৩"
+        },
+        {
+          "letter": "B",
+          "text": "১৪"
+        },
+        {
+          "letter": "C",
+          "text": "১৫"
+        },
+        {
+          "letter": "D",
+          "text": "১৬"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "১১১১₂ = ৮ + ৪ + ২ + ১ = ১৫।",
+      "topic": "ICT — সংখ্যা পদ্ধতি",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D681",
+      "questionText": "দশমিক সংখ্যা ১৩-এর বাইনারি মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১১০১"
+        },
+        {
+          "letter": "B",
+          "text": "১০১১"
+        },
+        {
+          "letter": "C",
+          "text": "১১১০"
+        },
+        {
+          "letter": "D",
+          "text": "১০০১"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "১৩ = ৮ + ৪ + ১; বাইনারিতে ১১০১।",
+      "topic": "ICT — সংখ্যা পদ্ধতি",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D682",
+      "questionText": "HTML-এ শিরোনাম (heading) তৈরিতে কোন ট্যাগ ব্যবহৃত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "<h1>"
+        },
+        {
+          "letter": "B",
+          "text": "<p>"
+        },
+        {
+          "letter": "C",
+          "text": "<div>"
+        },
+        {
+          "letter": "D",
+          "text": "<a>"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "<h1> ট্যাগ দিয়ে ওয়েবপেজের প্রধান শিরোনাম তৈরি করা হয়।",
+      "topic": "ICT — HTML",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D683",
+      "questionText": "CSS-এর পূর্ণরূপ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Cascading Style Sheets"
+        },
+        {
+          "letter": "B",
+          "text": "Computer Style Sheets"
+        },
+        {
+          "letter": "C",
+          "text": "Creative Style Sheets"
+        },
+        {
+          "letter": "D",
+          "text": "Central Style System"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "CSS = Cascading Style Sheets — ওয়েবপেজের নকশা ও সজ্জার ভাষা।",
+      "topic": "ICT — CSS",
+      "difficulty": "hard",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D684",
+      "questionText": "ওয়েবপেজকে ইন্টারঅ্যাকটিভ করতে কোন ভাষা ব্যবহৃত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "JavaScript"
+        },
+        {
+          "letter": "B",
+          "text": "HTML"
+        },
+        {
+          "letter": "C",
+          "text": "SQL"
+        },
+        {
+          "letter": "D",
+          "text": "CSS"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "JavaScript ওয়েবপেজে ইন্টারঅ্যাকটিভ আচরণ যোগ করে।",
+      "topic": "ICT — ওয়েব",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D685",
+      "questionText": "DBMS-এর পূর্ণরূপ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Database Management System"
+        },
+        {
+          "letter": "B",
+          "text": "Data Base Management Software"
+        },
+        {
+          "letter": "C",
+          "text": "Digital Base Management System"
+        },
+        {
+          "letter": "D",
+          "text": "Database Maintenance System"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "DBMS = Database Management System।",
+      "topic": "ICT — ডাটাবেস",
+      "difficulty": "hard",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D686",
+      "questionText": "MS Access কী ধরনের সফটওয়্যার?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ডাটাবেস"
+        },
+        {
+          "letter": "B",
+          "text": "স্প্রেডশিট"
+        },
+        {
+          "letter": "C",
+          "text": "ওয়ার্ড প্রসেসর"
+        },
+        {
+          "letter": "D",
+          "text": "প্রেজেন্টেশন"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "MS Access একটি ডাটাবেস পরিচালনার সফটওয়্যার।",
+      "topic": "ICT — সফটওয়্যার",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D687",
+      "questionText": "কম্পিউটারে 'Undo' করার শর্টকাট কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ctrl + Z"
+        },
+        {
+          "letter": "B",
+          "text": "Ctrl + Y"
+        },
+        {
+          "letter": "C",
+          "text": "Ctrl + X"
+        },
+        {
+          "letter": "D",
+          "text": "Ctrl + U"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Ctrl + Z দিয়ে শেষ কাজটি বাতিল (Undo) করা হয়; Ctrl + Y দিয়ে Redo করা হয়।",
+      "topic": "ICT — শর্টকাট",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D688",
+      "questionText": "QR কোডের পূর্ণরূপ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Quick Response Code"
+        },
+        {
+          "letter": "B",
+          "text": "Quick Read Code"
+        },
+        {
+          "letter": "C",
+          "text": "Quality Response Code"
+        },
+        {
+          "letter": "D",
+          "text": "Quick Recognition Code"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "QR = Quick Response Code।",
+      "topic": "ICT — QR কোড",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-0058",
+      "questionText": "MS Word কী ধরনের সফটওয়্যার?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ওয়ার্ড প্রসেসর"
+        },
+        {
+          "letter": "B",
+          "text": "স্প্রেডশিট"
+        },
+        {
+          "letter": "C",
+          "text": "ডাটাবেস"
+        },
+        {
+          "letter": "D",
+          "text": "অপারেটিং সিস্টেম"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "MS Word একটি ওয়ার্ড প্রসেসিং সফটওয়্যার; লেখালেখি ও নথি তৈরির কাজে ব্যবহৃত হয়।",
+      "topic": "সফটওয়্যার",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-0059",
+      "questionText": "ইন্টারনেটের জনক হিসেবে কে পরিচিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভিন্টন সার্ফ"
+        },
+        {
+          "letter": "B",
+          "text": "টিম বার্নার্স-লি"
+        },
+        {
+          "letter": "C",
+          "text": "বিল গেটস"
+        },
+        {
+          "letter": "D",
+          "text": "স্টিভ জবস"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ভিন্টন সার্ফ TCP/IP প্রোটোকলের অন্যতম উদ্ভাবক; তাঁকে 'ইন্টারনেটের জনক' বলা হয়।",
+      "topic": "ইন্টারনেট",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-0060",
+      "questionText": "E-mail-এর পূর্ণরূপ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Electronic Mail"
+        },
+        {
+          "letter": "B",
+          "text": "Express Mail"
+        },
+        {
+          "letter": "C",
+          "text": "Electric Mail"
+        },
+        {
+          "letter": "D",
+          "text": "Easy Mail"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "E-mail = Electronic Mail।",
+      "topic": "ইমেইল",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-0061",
+      "questionText": "আধুনিক কম্পিউটারের জনক কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চার্লস ব্যাবেজ"
+        },
+        {
+          "letter": "B",
+          "text": "অ্যালান টুরিং"
+        },
+        {
+          "letter": "C",
+          "text": "জন ভন নিউম্যান"
+        },
+        {
+          "letter": "D",
+          "text": "বিল গেটস"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "চার্লস ব্যাবেজ অ্যানালিটিক্যাল ইঞ্জিনের নকশা করেন; তাঁকে আধুনিক কম্পিউটারের জনক বলা হয়।",
+      "topic": "কম্পিউটারের ইতিহাস",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-0062",
+      "questionText": "মডেমের কাজ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ডিজিটাল সংকেতকে অ্যানালগ ও অ্যানালগকে ডিজিটাল সংকেতে রূপান্তর করা"
+        },
+        {
+          "letter": "B",
+          "text": "তথ্য সংরক্ষণ করা"
+        },
+        {
+          "letter": "C",
+          "text": "তথ্য ছাপানো"
+        },
+        {
+          "letter": "D",
+          "text": "তথ্য মুছে ফেলা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "মডেম (Modulator-Demodulator) ডিজিটাল ও অ্যানালগ সংকেতের মধ্যে রূপান্তর করে।",
+      "topic": "হার্ডওয়্যার",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-0063",
+      "questionText": "USB-এর পূর্ণরূপ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Universal Serial Bus"
+        },
+        {
+          "letter": "B",
+          "text": "United Serial Bus"
+        },
+        {
+          "letter": "C",
+          "text": "Universal System Bus"
+        },
+        {
+          "letter": "D",
+          "text": "Unified Serial Bus"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "USB = Universal Serial Bus।",
+      "topic": "হার্ডওয়্যার",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-0064",
+      "questionText": "সফটওয়্যার প্রধানত কয় প্রকার?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২ প্রকার"
+        },
+        {
+          "letter": "B",
+          "text": "৩ প্রকার"
+        },
+        {
+          "letter": "C",
+          "text": "৪ প্রকার"
+        },
+        {
+          "letter": "D",
+          "text": "৫ প্রকার"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সফটওয়্যার প্রধানত ২ প্রকার: সিস্টেম সফটওয়্যার ও অ্যাপ্লিকেশন সফটওয়্যার।",
+      "topic": "সফটওয়্যার",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-0065",
+      "questionText": "গুগল (Google) কত সালে প্রতিষ্ঠিত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯৯৫"
+        },
+        {
+          "letter": "B",
+          "text": "১৯৯৮"
+        },
+        {
+          "letter": "C",
+          "text": "২০০০"
+        },
+        {
+          "letter": "D",
+          "text": "২০০৪"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "গুগল ১৯৯৮ সালে ল্যারি পেজ ও সের্গেই ব্রিন প্রতিষ্ঠা করেন।",
+      "topic": "ইন্টারনেট",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-0075",
+      "questionText": "কম্পিউটারের 'মস্তিষ্ক' হিসেবে কোনটি পরিচিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "CPU"
+        },
+        {
+          "letter": "B",
+          "text": "RAM"
+        },
+        {
+          "letter": "C",
+          "text": "মনিটর"
+        },
+        {
+          "letter": "D",
+          "text": "হার্ডডিস্ক"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "CPU (Central Processing Unit) কম্পিউটারের যাবতীয় প্রক্রিয়াকরণ করে বলে একে কম্পিউটারের মস্তিষ্ক বলা হয়।",
+      "topic": "হার্ডওয়্যার",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+    }
+  ]
+}

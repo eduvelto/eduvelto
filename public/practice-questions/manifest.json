@@ -1,0 +1,931 @@
+{
+  "generatedAt": "2026-11-29T05:54:17.542Z",
+  "generator": "scripts/generate-practice-question-chunks.mjs",
+  "jobTotal": 6348,
+  "admissionTotal": 977,
+  "total": 7325,
+  "jobGroups": 44,
+  "admissionGroups": 48,
+  "groups": [
+    {
+      "slug": "admission-cu-bangla",
+      "bank": "admission",
+      "exam": "CU",
+      "examBn": "চট্টগ্রাম বিশ্ববিদ্যালয়",
+      "subject": "Bangla",
+      "subjectBn": "বাংলা",
+      "count": 22,
+      "file": "admission-cu-bangla.json"
+    },
+    {
+      "slug": "admission-cu-biology",
+      "bank": "admission",
+      "exam": "CU",
+      "examBn": "চট্টগ্রাম বিশ্ববিদ্যালয়",
+      "subject": "Biology",
+      "subjectBn": "জীববিজ্ঞান",
+      "count": 10,
+      "file": "admission-cu-biology.json"
+    },
+    {
+      "slug": "admission-cu-chemistry",
+      "bank": "admission",
+      "exam": "CU",
+      "examBn": "চট্টগ্রাম বিশ্ববিদ্যালয়",
+      "subject": "Chemistry",
+      "subjectBn": "রসায়ন",
+      "count": 15,
+      "file": "admission-cu-chemistry.json"
+    },
+    {
+      "slug": "admission-cu-english",
+      "bank": "admission",
+      "exam": "CU",
+      "examBn": "চট্টগ্রাম বিশ্ববিদ্যালয়",
+      "subject": "English",
+      "subjectBn": "ইংরেজি",
+      "count": 25,
+      "file": "admission-cu-english.json"
+    },
+    {
+      "slug": "admission-cu-general-knowledge",
+      "bank": "admission",
+      "exam": "CU",
+      "examBn": "চট্টগ্রাম বিশ্ববিদ্যালয়",
+      "subject": "General Knowledge",
+      "subjectBn": "সাধারণ জ্ঞান",
+      "count": 25,
+      "file": "admission-cu-general-knowledge.json"
+    },
+    {
+      "slug": "admission-cu-mathematics",
+      "bank": "admission",
+      "exam": "CU",
+      "examBn": "চট্টগ্রাম বিশ্ববিদ্যালয়",
+      "subject": "Mathematics",
+      "subjectBn": "গণিত",
+      "count": 10,
+      "file": "admission-cu-mathematics.json"
+    },
+    {
+      "slug": "admission-cu-physics",
+      "bank": "admission",
+      "exam": "CU",
+      "examBn": "চট্টগ্রাম বিশ্ববিদ্যালয়",
+      "subject": "Physics",
+      "subjectBn": "পদার্থবিজ্ঞান",
+      "count": 14,
+      "file": "admission-cu-physics.json"
+    },
+    {
+      "slug": "admission-du-accounting",
+      "bank": "admission",
+      "exam": "DU",
+      "examBn": "ঢাকা বিশ্ববিদ্যালয়",
+      "subject": "Accounting",
+      "subjectBn": "হিসাববিজ্ঞান",
+      "count": 15,
+      "file": "admission-du-accounting.json"
+    },
+    {
+      "slug": "admission-du-bangla",
+      "bank": "admission",
+      "exam": "DU",
+      "examBn": "ঢাকা বিশ্ববিদ্যালয়",
+      "subject": "Bangla",
+      "subjectBn": "বাংলা",
+      "count": 27,
+      "file": "admission-du-bangla.json"
+    },
+    {
+      "slug": "admission-du-biology",
+      "bank": "admission",
+      "exam": "DU",
+      "examBn": "ঢাকা বিশ্ববিদ্যালয়",
+      "subject": "Biology",
+      "subjectBn": "জীববিজ্ঞান",
+      "count": 25,
+      "file": "admission-du-biology.json"
+    },
+    {
+      "slug": "admission-du-chemistry",
+      "bank": "admission",
+      "exam": "DU",
+      "examBn": "ঢাকা বিশ্ববিদ্যালয়",
+      "subject": "Chemistry",
+      "subjectBn": "রসায়ন",
+      "count": 25,
+      "file": "admission-du-chemistry.json"
+    },
+    {
+      "slug": "admission-du-english",
+      "bank": "admission",
+      "exam": "DU",
+      "examBn": "ঢাকা বিশ্ববিদ্যালয়",
+      "subject": "English",
+      "subjectBn": "ইংরেজি",
+      "count": 29,
+      "file": "admission-du-english.json"
+    },
+    {
+      "slug": "admission-du-general-knowledge",
+      "bank": "admission",
+      "exam": "DU",
+      "examBn": "ঢাকা বিশ্ববিদ্যালয়",
+      "subject": "General Knowledge",
+      "subjectBn": "সাধারণ জ্ঞান",
+      "count": 20,
+      "file": "admission-du-general-knowledge.json"
+    },
+    {
+      "slug": "admission-du-mathematics",
+      "bank": "admission",
+      "exam": "DU",
+      "examBn": "ঢাকা বিশ্ববিদ্যালয়",
+      "subject": "Mathematics",
+      "subjectBn": "গণিত",
+      "count": 24,
+      "file": "admission-du-mathematics.json"
+    },
+    {
+      "slug": "admission-du-physics",
+      "bank": "admission",
+      "exam": "DU",
+      "examBn": "ঢাকা বিশ্ববিদ্যালয়",
+      "subject": "Physics",
+      "subjectBn": "পদার্থবিজ্ঞান",
+      "count": 30,
+      "file": "admission-du-physics.json"
+    },
+    {
+      "slug": "admission-engineering-chemistry",
+      "bank": "admission",
+      "exam": "Engineering",
+      "examBn": "প্রকৌশল ভর্তি",
+      "subject": "Chemistry",
+      "subjectBn": "রসায়ন",
+      "count": 30,
+      "file": "admission-engineering-chemistry.json"
+    },
+    {
+      "slug": "admission-engineering-english",
+      "bank": "admission",
+      "exam": "Engineering",
+      "examBn": "প্রকৌশল ভর্তি",
+      "subject": "English",
+      "subjectBn": "ইংরেজি",
+      "count": 10,
+      "file": "admission-engineering-english.json"
+    },
+    {
+      "slug": "admission-engineering-mathematics",
+      "bank": "admission",
+      "exam": "Engineering",
+      "examBn": "প্রকৌশল ভর্তি",
+      "subject": "Mathematics",
+      "subjectBn": "গণিত",
+      "count": 44,
+      "file": "admission-engineering-mathematics.json"
+    },
+    {
+      "slug": "admission-engineering-physics",
+      "bank": "admission",
+      "exam": "Engineering",
+      "examBn": "প্রকৌশল ভর্তি",
+      "subject": "Physics",
+      "subjectBn": "পদার্থবিজ্ঞান",
+      "count": 40,
+      "file": "admission-engineering-physics.json"
+    },
+    {
+      "slug": "admission-gst-accounting",
+      "bank": "admission",
+      "exam": "GST",
+      "examBn": "গুচ্ছ ভর্তি পরীক্ষা",
+      "subject": "Accounting",
+      "subjectBn": "হিসাববিজ্ঞান",
+      "count": 15,
+      "file": "admission-gst-accounting.json"
+    },
+    {
+      "slug": "admission-gst-bangla",
+      "bank": "admission",
+      "exam": "GST",
+      "examBn": "গুচ্ছ ভর্তি পরীক্ষা",
+      "subject": "Bangla",
+      "subjectBn": "বাংলা",
+      "count": 16,
+      "file": "admission-gst-bangla.json"
+    },
+    {
+      "slug": "admission-gst-biology",
+      "bank": "admission",
+      "exam": "GST",
+      "examBn": "গুচ্ছ ভর্তি পরীক্ষা",
+      "subject": "Biology",
+      "subjectBn": "জীববিজ্ঞান",
+      "count": 14,
+      "file": "admission-gst-biology.json"
+    },
+    {
+      "slug": "admission-gst-chemistry",
+      "bank": "admission",
+      "exam": "GST",
+      "examBn": "গুচ্ছ ভর্তি পরীক্ষা",
+      "subject": "Chemistry",
+      "subjectBn": "রসায়ন",
+      "count": 25,
+      "file": "admission-gst-chemistry.json"
+    },
+    {
+      "slug": "admission-gst-english",
+      "bank": "admission",
+      "exam": "GST",
+      "examBn": "গুচ্ছ ভর্তি পরীক্ষা",
+      "subject": "English",
+      "subjectBn": "ইংরেজি",
+      "count": 20,
+      "file": "admission-gst-english.json"
+    },
+    {
+      "slug": "admission-gst-general-knowledge",
+      "bank": "admission",
+      "exam": "GST",
+      "examBn": "গুচ্ছ ভর্তি পরীক্ষা",
+      "subject": "General Knowledge",
+      "subjectBn": "সাধারণ জ্ঞান",
+      "count": 14,
+      "file": "admission-gst-general-knowledge.json"
+    },
+    {
+      "slug": "admission-gst-mathematics",
+      "bank": "admission",
+      "exam": "GST",
+      "examBn": "গুচ্ছ ভর্তি পরীক্ষা",
+      "subject": "Mathematics",
+      "subjectBn": "গণিত",
+      "count": 15,
+      "file": "admission-gst-mathematics.json"
+    },
+    {
+      "slug": "admission-gst-physics",
+      "bank": "admission",
+      "exam": "GST",
+      "examBn": "গুচ্ছ ভর্তি পরীক্ষা",
+      "subject": "Physics",
+      "subjectBn": "পদার্থবিজ্ঞান",
+      "count": 25,
+      "file": "admission-gst-physics.json"
+    },
+    {
+      "slug": "admission-ju-analytical-ability",
+      "bank": "admission",
+      "exam": "JU",
+      "examBn": "জাহাঙ্গীরনগর বিশ্ববিদ্যালয়",
+      "subject": "Analytical Ability",
+      "subjectBn": "বিশ্লেষণী দক্ষতা",
+      "count": 5,
+      "file": "admission-ju-analytical-ability.json"
+    },
+    {
+      "slug": "admission-ju-bangla",
+      "bank": "admission",
+      "exam": "JU",
+      "examBn": "জাহাঙ্গীরনগর বিশ্ববিদ্যালয়",
+      "subject": "Bangla",
+      "subjectBn": "বাংলা",
+      "count": 16,
+      "file": "admission-ju-bangla.json"
+    },
+    {
+      "slug": "admission-ju-biology",
+      "bank": "admission",
+      "exam": "JU",
+      "examBn": "জাহাঙ্গীরনগর বিশ্ববিদ্যালয়",
+      "subject": "Biology",
+      "subjectBn": "জীববিজ্ঞান",
+      "count": 15,
+      "file": "admission-ju-biology.json"
+    },
+    {
+      "slug": "admission-ju-chemistry",
+      "bank": "admission",
+      "exam": "JU",
+      "examBn": "জাহাঙ্গীরনগর বিশ্ববিদ্যালয়",
+      "subject": "Chemistry",
+      "subjectBn": "রসায়ন",
+      "count": 15,
+      "file": "admission-ju-chemistry.json"
+    },
+    {
+      "slug": "admission-ju-english",
+      "bank": "admission",
+      "exam": "JU",
+      "examBn": "জাহাঙ্গীরনগর বিশ্ববিদ্যালয়",
+      "subject": "English",
+      "subjectBn": "ইংরেজি",
+      "count": 20,
+      "file": "admission-ju-english.json"
+    },
+    {
+      "slug": "admission-ju-general-knowledge",
+      "bank": "admission",
+      "exam": "JU",
+      "examBn": "জাহাঙ্গীরনগর বিশ্ববিদ্যালয়",
+      "subject": "General Knowledge",
+      "subjectBn": "সাধারণ জ্ঞান",
+      "count": 15,
+      "file": "admission-ju-general-knowledge.json"
+    },
+    {
+      "slug": "admission-ju-mathematics",
+      "bank": "admission",
+      "exam": "JU",
+      "examBn": "জাহাঙ্গীরনগর বিশ্ববিদ্যালয়",
+      "subject": "Mathematics",
+      "subjectBn": "গণিত",
+      "count": 20,
+      "file": "admission-ju-mathematics.json"
+    },
+    {
+      "slug": "admission-ju-physics",
+      "bank": "admission",
+      "exam": "JU",
+      "examBn": "জাহাঙ্গীরনগর বিশ্ববিদ্যালয়",
+      "subject": "Physics",
+      "subjectBn": "পদার্থবিজ্ঞান",
+      "count": 15,
+      "file": "admission-ju-physics.json"
+    },
+    {
+      "slug": "admission-medical-biology",
+      "bank": "admission",
+      "exam": "Medical",
+      "examBn": "মেডিকেল ভর্তি",
+      "subject": "Biology",
+      "subjectBn": "জীববিজ্ঞান",
+      "count": 39,
+      "file": "admission-medical-biology.json"
+    },
+    {
+      "slug": "admission-medical-chemistry",
+      "bank": "admission",
+      "exam": "Medical",
+      "examBn": "মেডিকেল ভর্তি",
+      "subject": "Chemistry",
+      "subjectBn": "রসায়ন",
+      "count": 30,
+      "file": "admission-medical-chemistry.json"
+    },
+    {
+      "slug": "admission-medical-english",
+      "bank": "admission",
+      "exam": "Medical",
+      "examBn": "মেডিকেল ভর্তি",
+      "subject": "English",
+      "subjectBn": "ইংরেজি",
+      "count": 20,
+      "file": "admission-medical-english.json"
+    },
+    {
+      "slug": "admission-medical-general-knowledge",
+      "bank": "admission",
+      "exam": "Medical",
+      "examBn": "মেডিকেল ভর্তি",
+      "subject": "General Knowledge",
+      "subjectBn": "সাধারণ জ্ঞান",
+      "count": 15,
+      "file": "admission-medical-general-knowledge.json"
+    },
+    {
+      "slug": "admission-medical-physics",
+      "bank": "admission",
+      "exam": "Medical",
+      "examBn": "মেডিকেল ভর্তি",
+      "subject": "Physics",
+      "subjectBn": "পদার্থবিজ্ঞান",
+      "count": 20,
+      "file": "admission-medical-physics.json"
+    },
+    {
+      "slug": "admission-ru-accounting",
+      "bank": "admission",
+      "exam": "RU",
+      "examBn": "রাজশাহী বিশ্ববিদ্যালয়",
+      "subject": "Accounting",
+      "subjectBn": "হিসাববিজ্ঞান",
+      "count": 10,
+      "file": "admission-ru-accounting.json"
+    },
+    {
+      "slug": "admission-ru-bangla",
+      "bank": "admission",
+      "exam": "RU",
+      "examBn": "রাজশাহী বিশ্ববিদ্যালয়",
+      "subject": "Bangla",
+      "subjectBn": "বাংলা",
+      "count": 24,
+      "file": "admission-ru-bangla.json"
+    },
+    {
+      "slug": "admission-ru-biology",
+      "bank": "admission",
+      "exam": "RU",
+      "examBn": "রাজশাহী বিশ্ববিদ্যালয়",
+      "subject": "Biology",
+      "subjectBn": "জীববিজ্ঞান",
+      "count": 15,
+      "file": "admission-ru-biology.json"
+    },
+    {
+      "slug": "admission-ru-chemistry",
+      "bank": "admission",
+      "exam": "RU",
+      "examBn": "রাজশাহী বিশ্ববিদ্যালয়",
+      "subject": "Chemistry",
+      "subjectBn": "রসায়ন",
+      "count": 20,
+      "file": "admission-ru-chemistry.json"
+    },
+    {
+      "slug": "admission-ru-english",
+      "bank": "admission",
+      "exam": "RU",
+      "examBn": "রাজশাহী বিশ্ববিদ্যালয়",
+      "subject": "English",
+      "subjectBn": "ইংরেজি",
+      "count": 24,
+      "file": "admission-ru-english.json"
+    },
+    {
+      "slug": "admission-ru-general-knowledge",
+      "bank": "admission",
+      "exam": "RU",
+      "examBn": "রাজশাহী বিশ্ববিদ্যালয়",
+      "subject": "General Knowledge",
+      "subjectBn": "সাধারণ জ্ঞান",
+      "count": 20,
+      "file": "admission-ru-general-knowledge.json"
+    },
+    {
+      "slug": "admission-ru-mathematics",
+      "bank": "admission",
+      "exam": "RU",
+      "examBn": "রাজশাহী বিশ্ববিদ্যালয়",
+      "subject": "Mathematics",
+      "subjectBn": "গণিত",
+      "count": 15,
+      "file": "admission-ru-mathematics.json"
+    },
+    {
+      "slug": "admission-ru-physics",
+      "bank": "admission",
+      "exam": "RU",
+      "examBn": "রাজশাহী বিশ্ববিদ্যালয়",
+      "subject": "Physics",
+      "subjectBn": "পদার্থবিজ্ঞান",
+      "count": 20,
+      "file": "admission-ru-physics.json"
+    },
+    {
+      "slug": "job-bank-analytical-skills",
+      "bank": "job",
+      "exam": "bank",
+      "examBn": "ব্যাংক",
+      "subject": "Analytical Skills",
+      "subjectBn": "বিশ্লেষণী দক্ষতা",
+      "count": 66,
+      "file": "job-bank-analytical-skills.json"
+    },
+    {
+      "slug": "job-bank-bangla",
+      "bank": "job",
+      "exam": "bank",
+      "examBn": "ব্যাংক",
+      "subject": "Bangla",
+      "subjectBn": "বাংলা",
+      "count": 194,
+      "file": "job-bank-bangla.json"
+    },
+    {
+      "slug": "job-bank-banking-and-financial-knowledge",
+      "bank": "job",
+      "exam": "bank",
+      "examBn": "ব্যাংক",
+      "subject": "Banking and Financial Knowledge",
+      "subjectBn": "ব্যাংকিং ও আর্থিক জ্ঞান",
+      "count": 88,
+      "file": "job-bank-banking-and-financial-knowledge.json"
+    },
+    {
+      "slug": "job-bank-english",
+      "bank": "job",
+      "exam": "bank",
+      "examBn": "ব্যাংক",
+      "subject": "English",
+      "subjectBn": "ইংরেজি",
+      "count": 199,
+      "file": "job-bank-english.json"
+    },
+    {
+      "slug": "job-bank-general-knowledge",
+      "bank": "job",
+      "exam": "bank",
+      "examBn": "ব্যাংক",
+      "subject": "General Knowledge",
+      "subjectBn": "সাধারণ জ্ঞান",
+      "count": 64,
+      "file": "job-bank-general-knowledge.json"
+    },
+    {
+      "slug": "job-bank-ict-and-computer",
+      "bank": "job",
+      "exam": "bank",
+      "examBn": "ব্যাংক",
+      "subject": "ICT and Computer",
+      "subjectBn": "আইসিটি ও কম্পিউটার",
+      "count": 54,
+      "file": "job-bank-ict-and-computer.json"
+    },
+    {
+      "slug": "job-bank-mathematics",
+      "bank": "job",
+      "exam": "bank",
+      "examBn": "ব্যাংক",
+      "subject": "Mathematics",
+      "subjectBn": "গণিত",
+      "count": 199,
+      "file": "job-bank-mathematics.json"
+    },
+    {
+      "slug": "job-bcs-bangla",
+      "bank": "job",
+      "exam": "bcs",
+      "examBn": "বিসিএস",
+      "subject": "Bangla",
+      "subjectBn": "বাংলা",
+      "count": 344,
+      "file": "job-bcs-bangla.json"
+    },
+    {
+      "slug": "job-bcs-bangladesh-affairs",
+      "bank": "job",
+      "exam": "bcs",
+      "examBn": "বিসিএস",
+      "subject": "Bangladesh Affairs",
+      "subjectBn": "বাংলাদেশ বিষয়াবলি",
+      "count": 320,
+      "file": "job-bcs-bangladesh-affairs.json"
+    },
+    {
+      "slug": "job-bcs-constitution-and-administration",
+      "bank": "job",
+      "exam": "bcs",
+      "examBn": "বিসিএস",
+      "subject": "Constitution and Administration",
+      "subjectBn": "সংবিধান ও প্রশাসন",
+      "count": 106,
+      "file": "job-bcs-constitution-and-administration.json"
+    },
+    {
+      "slug": "job-bcs-english",
+      "bank": "job",
+      "exam": "bcs",
+      "examBn": "বিসিএস",
+      "subject": "English",
+      "subjectBn": "ইংরেজি",
+      "count": 383,
+      "file": "job-bcs-english.json"
+    },
+    {
+      "slug": "job-bcs-ethics-values-and-good-governance",
+      "bank": "job",
+      "exam": "bcs",
+      "examBn": "বিসিএস",
+      "subject": "Ethics, Values and Good Governance",
+      "subjectBn": "নৈতিকতা, মূল্যবোধ ও সুশাসন",
+      "count": 94,
+      "file": "job-bcs-ethics-values-and-good-governance.json"
+    },
+    {
+      "slug": "job-bcs-general-science",
+      "bank": "job",
+      "exam": "bcs",
+      "examBn": "বিসিএস",
+      "subject": "General Science",
+      "subjectBn": "সাধারণ বিজ্ঞান",
+      "count": 242,
+      "file": "job-bcs-general-science.json"
+    },
+    {
+      "slug": "job-bcs-geography-environment-and-disaster-management",
+      "bank": "job",
+      "exam": "bcs",
+      "examBn": "বিসিএস",
+      "subject": "Geography, Environment and Disaster Management",
+      "subjectBn": "ভূগোল, পরিবেশ ও দুর্যোগ ব্যবস্থাপনা",
+      "count": 139,
+      "file": "job-bcs-geography-environment-and-disaster-management.json"
+    },
+    {
+      "slug": "job-bcs-ict-and-computer",
+      "bank": "job",
+      "exam": "bcs",
+      "examBn": "বিসিএস",
+      "subject": "ICT and Computer",
+      "subjectBn": "আইসিটি ও কম্পিউটার",
+      "count": 199,
+      "file": "job-bcs-ict-and-computer.json"
+    },
+    {
+      "slug": "job-bcs-international-affairs",
+      "bank": "job",
+      "exam": "bcs",
+      "examBn": "বিসিএস",
+      "subject": "International Affairs",
+      "subjectBn": "আন্তর্জাতিক বিষয়াবলি",
+      "count": 280,
+      "file": "job-bcs-international-affairs.json"
+    },
+    {
+      "slug": "job-bcs-mathematics",
+      "bank": "job",
+      "exam": "bcs",
+      "examBn": "বিসিএস",
+      "subject": "Mathematics",
+      "subjectBn": "গণিত",
+      "count": 267,
+      "file": "job-bcs-mathematics.json"
+    },
+    {
+      "slug": "job-bcs-mental-ability",
+      "bank": "job",
+      "exam": "bcs",
+      "examBn": "বিসিএস",
+      "subject": "Mental Ability",
+      "subjectBn": "মানসিক দক্ষতা",
+      "count": 226,
+      "file": "job-bcs-mental-ability.json"
+    },
+    {
+      "slug": "job-grade11-20-bangla",
+      "bank": "job",
+      "exam": "grade11-20",
+      "examBn": "১১–২০ গ্রেড",
+      "subject": "Bangla",
+      "subjectBn": "বাংলা",
+      "count": 111,
+      "file": "job-grade11-20-bangla.json"
+    },
+    {
+      "slug": "job-grade11-20-english",
+      "bank": "job",
+      "exam": "grade11-20",
+      "examBn": "১১–২০ গ্রেড",
+      "subject": "English",
+      "subjectBn": "ইংরেজি",
+      "count": 109,
+      "file": "job-grade11-20-english.json"
+    },
+    {
+      "slug": "job-grade11-20-general-knowledge",
+      "bank": "job",
+      "exam": "grade11-20",
+      "examBn": "১১–২০ গ্রেড",
+      "subject": "General Knowledge",
+      "subjectBn": "সাধারণ জ্ঞান",
+      "count": 82,
+      "file": "job-grade11-20-general-knowledge.json"
+    },
+    {
+      "slug": "job-grade11-20-ict-and-computer",
+      "bank": "job",
+      "exam": "grade11-20",
+      "examBn": "১১–২০ গ্রেড",
+      "subject": "ICT and Computer",
+      "subjectBn": "আইসিটি ও কম্পিউটার",
+      "count": 42,
+      "file": "job-grade11-20-ict-and-computer.json"
+    },
+    {
+      "slug": "job-grade11-20-mathematics",
+      "bank": "job",
+      "exam": "grade11-20",
+      "examBn": "১১–২০ গ্রেড",
+      "subject": "Mathematics",
+      "subjectBn": "গণিত",
+      "count": 114,
+      "file": "job-grade11-20-mathematics.json"
+    },
+    {
+      "slug": "job-grade11-20-mental-ability",
+      "bank": "job",
+      "exam": "grade11-20",
+      "examBn": "১১–২০ গ্রেড",
+      "subject": "Mental Ability",
+      "subjectBn": "মানসিক দক্ষতা",
+      "count": 26,
+      "file": "job-grade11-20-mental-ability.json"
+    },
+    {
+      "slug": "job-grade11-20-office-typing-and-accounts",
+      "bank": "job",
+      "exam": "grade11-20",
+      "examBn": "১১–২০ গ্রেড",
+      "subject": "Office, Typing and Accounts",
+      "subjectBn": "অফিস, টাইপিং ও হিসাব",
+      "count": 46,
+      "file": "job-grade11-20-office-typing-and-accounts.json"
+    },
+    {
+      "slug": "job-ministries-bangla",
+      "bank": "job",
+      "exam": "ministries",
+      "examBn": "মন্ত্রণালয়",
+      "subject": "Bangla",
+      "subjectBn": "বাংলা",
+      "count": 125,
+      "file": "job-ministries-bangla.json"
+    },
+    {
+      "slug": "job-ministries-english",
+      "bank": "job",
+      "exam": "ministries",
+      "examBn": "মন্ত্রণালয়",
+      "subject": "English",
+      "subjectBn": "ইংরেজি",
+      "count": 123,
+      "file": "job-ministries-english.json"
+    },
+    {
+      "slug": "job-ministries-general-knowledge",
+      "bank": "job",
+      "exam": "ministries",
+      "examBn": "মন্ত্রণালয়",
+      "subject": "General Knowledge",
+      "subjectBn": "সাধারণ জ্ঞান",
+      "count": 117,
+      "file": "job-ministries-general-knowledge.json"
+    },
+    {
+      "slug": "job-ministries-mathematics",
+      "bank": "job",
+      "exam": "ministries",
+      "examBn": "মন্ত্রণালয়",
+      "subject": "Mathematics",
+      "subjectBn": "গণিত",
+      "count": 119,
+      "file": "job-ministries-mathematics.json"
+    },
+    {
+      "slug": "job-ntrca-bangla",
+      "bank": "job",
+      "exam": "ntrca",
+      "examBn": "এনটিআরসিএ",
+      "subject": "Bangla",
+      "subjectBn": "বাংলা",
+      "count": 197,
+      "file": "job-ntrca-bangla.json"
+    },
+    {
+      "slug": "job-ntrca-english",
+      "bank": "job",
+      "exam": "ntrca",
+      "examBn": "এনটিআরসিএ",
+      "subject": "English",
+      "subjectBn": "ইংরেজি",
+      "count": 194,
+      "file": "job-ntrca-english.json"
+    },
+    {
+      "slug": "job-ntrca-general-knowledge",
+      "bank": "job",
+      "exam": "ntrca",
+      "examBn": "এনটিআরসিএ",
+      "subject": "General Knowledge",
+      "subjectBn": "সাধারণ জ্ঞান",
+      "count": 145,
+      "file": "job-ntrca-general-knowledge.json"
+    },
+    {
+      "slug": "job-ntrca-mathematics",
+      "bank": "job",
+      "exam": "ntrca",
+      "examBn": "এনটিআরসিএ",
+      "subject": "Mathematics",
+      "subjectBn": "গণিত",
+      "count": 153,
+      "file": "job-ntrca-mathematics.json"
+    },
+    {
+      "slug": "job-primary-bangla",
+      "bank": "job",
+      "exam": "primary",
+      "examBn": "প্রাথমিক শিক্ষক",
+      "subject": "Bangla",
+      "subjectBn": "বাংলা",
+      "count": 226,
+      "file": "job-primary-bangla.json"
+    },
+    {
+      "slug": "job-primary-english",
+      "bank": "job",
+      "exam": "primary",
+      "examBn": "প্রাথমিক শিক্ষক",
+      "subject": "English",
+      "subjectBn": "ইংরেজি",
+      "count": 230,
+      "file": "job-primary-english.json"
+    },
+    {
+      "slug": "job-primary-general-knowledge",
+      "bank": "job",
+      "exam": "primary",
+      "examBn": "প্রাথমিক শিক্ষক",
+      "subject": "General Knowledge",
+      "subjectBn": "সাধারণ জ্ঞান",
+      "count": 170,
+      "file": "job-primary-general-knowledge.json"
+    },
+    {
+      "slug": "job-primary-mathematics",
+      "bank": "job",
+      "exam": "primary",
+      "examBn": "প্রাথমিক শিক্ষক",
+      "subject": "Mathematics",
+      "subjectBn": "গণিত",
+      "count": 99,
+      "file": "job-primary-mathematics.json"
+    },
+    {
+      "slug": "job-primary-mathematics-and-daily-science",
+      "bank": "job",
+      "exam": "primary",
+      "examBn": "প্রাথমিক শিক্ষক",
+      "subject": "Mathematics and Daily Science",
+      "subjectBn": "গণিত ও দৈনন্দিন বিজ্ঞান",
+      "count": 74,
+      "file": "job-primary-mathematics-and-daily-science.json"
+    },
+    {
+      "slug": "job-shared-pool-bangla",
+      "bank": "job",
+      "exam": "shared-pool",
+      "examBn": "সাধারণ ভাণ্ডার",
+      "subject": "Bangla",
+      "subjectBn": "বাংলা",
+      "count": 54,
+      "file": "job-shared-pool-bangla.json"
+    },
+    {
+      "slug": "job-shared-pool-english",
+      "bank": "job",
+      "exam": "shared-pool",
+      "examBn": "সাধারণ ভাণ্ডার",
+      "subject": "English",
+      "subjectBn": "ইংরেজি",
+      "count": 58,
+      "file": "job-shared-pool-english.json"
+    },
+    {
+      "slug": "job-shared-pool-general-knowledge",
+      "bank": "job",
+      "exam": "shared-pool",
+      "examBn": "সাধারণ ভাণ্ডার",
+      "subject": "General Knowledge",
+      "subjectBn": "সাধারণ জ্ঞান",
+      "count": 137,
+      "file": "job-shared-pool-general-knowledge.json"
+    },
+    {
+      "slug": "job-shared-pool-general-science",
+      "bank": "job",
+      "exam": "shared-pool",
+      "examBn": "সাধারণ ভাণ্ডার",
+      "subject": "General Science",
+      "subjectBn": "সাধারণ বিজ্ঞান",
+      "count": 34,
+      "file": "job-shared-pool-general-science.json"
+    },
+    {
+      "slug": "job-shared-pool-ict-and-computer",
+      "bank": "job",
+      "exam": "shared-pool",
+      "examBn": "সাধারণ ভাণ্ডার",
+      "subject": "ICT and Computer",
+      "subjectBn": "আইসিটি ও কম্পিউটার",
+      "count": 29,
+      "file": "job-shared-pool-ict-and-computer.json"
+    },
+    {
+      "slug": "job-shared-pool-mathematics",
+      "bank": "job",
+      "exam": "shared-pool",
+      "examBn": "সাধারণ ভাণ্ডার",
+      "subject": "Mathematics",
+      "subjectBn": "গণিত",
+      "count": 70,
+      "file": "job-shared-pool-mathematics.json"
+    }
+  ]
+}

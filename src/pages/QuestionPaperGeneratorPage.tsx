@@ -54,6 +54,7 @@ import {
   QPG_SECTION_TYPES,
   QPG_SET_CODES,
   QPG_SOURCE_OPTIONS,
+  QPG_VERIFIED_CHAPTER_ID,
   QPG_VERIFIED_POOL,
   applyQpgTemplate,
   buildQpgPaper,
@@ -635,6 +636,7 @@ export default function QuestionPaperGeneratorPage() {
           },
         ],
         declaredMarks: setup.totalMarks,
+        verified: true,
       });
     }
     const sections = qpgSectionsForQuestions(selectedQuestions).map((s) => ({
@@ -643,7 +645,7 @@ export default function QuestionPaperGeneratorPage() {
       available: selection.questions.filter((q) => q.type === s.type).length,
       marksPerQuestion: s.marksPerQuestion,
     }));
-    return checkQpgPaperStandard({ sections, declaredMarks: setup.totalMarks });
+    return checkQpgPaperStandard({ sections, declaredMarks: setup.totalMarks, verified: false });
   }, [
     stream,
     jobExam.marksPerQuestion,
@@ -831,6 +833,14 @@ export default function QuestionPaperGeneratorPage() {
    *  academic chapter pool, or the Job subject pool for Track 3. */
   const paperPool = stream === 'job_admission' ? jobAvailable : availableQuestions;
 
+  /** Whether the current chapter selection is ONLY the owner-verified
+   *  BCS English batch (29 Nov 2026): chapter-picker / question-picker
+   *  labels read "যাচাইকৃত" only then; any Academic chapter in the
+   *  selection makes the whole pool practice ("অনুশীলন"). */
+  const bcsOnlySelection =
+    chapterIds.length > 0 &&
+    chapterIds.every((id) => id === QPG_VERIFIED_CHAPTER_ID);
+
   /** All questions the editor can reference (pool + paper), by id —
    *  used to resolve a section's question ids in order. */
   const paperQuestionById = useMemo(() => {
@@ -1012,8 +1022,8 @@ export default function QuestionPaperGeneratorPage() {
           প্রস্তুত পেপার — Class 8 স্কলারশিপ বান্ডল (১০০ নম্বর · ৩ ঘণ্টা)
         </h2>
         <p style={{ fontSize: 13, color: '#555', margin: '0 0 12px' }}>
-          পুরো বান্ডল একবারে — সেকশন বাদ দিতে পারবেন (টিক উঠিয়ে দিন)। ৮ম শ্রেণির যাচাইকৃত প্রশ্ন
-          এসেছে, প্রতিটি সেকশনে যাচাইকৃত প্রশ্নের সংখ্যা দেখানো হচ্ছে; বান্ডল থেকে পেপার বানানো এখনো
+          পুরো বান্ডল একবারে — সেকশন বাদ দিতে পারবেন (টিক উঠিয়ে দিন)। ৮ম শ্রেণির অনুশীলন প্রশ্ন
+          এসেছে, প্রতিটি সেকশনে অনুশীলন প্রশ্নের সংখ্যা দেখানো হচ্ছে; বান্ডল থেকে পেপার বানানো এখনো
           চালু হয়নি।
         </p>
         {QPG_COMBINED_PAPERS.map((bundle) => {
@@ -1045,7 +1055,7 @@ export default function QuestionPaperGeneratorPage() {
                         }))
                       }
                     />{' '}
-                    {sec.headingBn} — {sec.marks} নম্বর · যাচাইকৃত {available}টি প্রশ্ন
+                    {sec.headingBn} — {sec.marks} নম্বর · অনুশীলন {available}টি প্রশ্ন
                   </label>
                 );
               })}
@@ -1058,12 +1068,12 @@ export default function QuestionPaperGeneratorPage() {
                 </Button>{' '}
                 {!ready ? (
                   <span style={{ fontSize: 12, color: '#666' }}>
-                    যাচাইকৃত প্রশ্ন নেই (০টি) — Class 8-এর প্রশ্ন যাচাই শেষে এলে তৈরি করা যাবে। প্রশ্ন
+                    অনুশীলন প্রশ্ন নেই (০টি) — Class 8-এর প্রশ্ন এলে তৈরি করা যাবে। প্রশ্ন
                     বানিয়ে ঘাটতি পূরণ করা হবে না।
                   </span>
                 ) : (
                   <span style={{ fontSize: 12, color: '#666' }}>
-                    যাচাইকৃত প্রশ্ন এসেছে — তবে বান্ডল থেকে পেপার বানানো এখনো চালু হয়নি।
+                    অনুশীলন প্রশ্ন এসেছে — তবে বান্ডল থেকে পেপার বানানো এখনো চালু হয়নি।
                   </span>
                 )}
               </div>
@@ -1264,7 +1274,7 @@ export default function QuestionPaperGeneratorPage() {
               </h2>
               {chapters.length === 0 ? (
                 <AlertBox tone="info">
-                  এই অধ্যায়ের যাচাইকৃত প্রশ্ন এখনো তৈরি হয়নি। এই বিষয়ের NCTB বই যাচাই শেষে অধ্যায়ভিত্তিক
+                  এই অধ্যায়ের অনুশীলন প্রশ্ন এখনো তৈরি হয়নি। এই বিষয়ের NCTB বইয়ের প্রশ্ন এলে অধ্যায়ভিত্তিক
                   প্রশ্ন এখানে যোগ হবে — ততদিন কোনো প্রশ্ন দেখানো হবে না।{' '}
                   <Link to="/library">বই দেখুন</Link> — লাইব্রেরিতে বইগুলো পড়া যায়।
                 </AlertBox>
@@ -1277,7 +1287,7 @@ export default function QuestionPaperGeneratorPage() {
                           const sel = chapters.filter((c) => chapterIds.includes(c.id));
                           const mcq = sel.reduce((sum, c) => sum + c.verifiedCount, 0);
                           const cq = sel.reduce((sum, c) => sum + (c.cqVerifiedCount ?? 0), 0);
-                          return ` — যাচাইকৃত ${mcq}টি প্রশ্ন${cq > 0 ? ` • ${cq}টি সৃজনশীল (CQ)` : ''}`;
+                          return ` — ${bcsOnlySelection ? 'যাচাইকৃত' : 'অনুশীলন'} ${mcq}টি প্রশ্ন${cq > 0 ? ` • ${cq}টি সৃজনশীল (CQ)` : ''}`;
                         })()
                       : ''}
                     {' · '}
@@ -1322,7 +1332,7 @@ export default function QuestionPaperGeneratorPage() {
                           checked={chapterIds.includes(ch.id)}
                           onChange={() => toggleChapter(ch.id)}
                         />{' '}
-                        <strong>{ch.nameBn}</strong> — যাচাইকৃত {ch.verifiedCount}টি প্রশ্ন
+                        <strong>{ch.nameBn}</strong> — {ch.id === QPG_VERIFIED_CHAPTER_ID ? 'যাচাইকৃত' : 'অনুশীলন'} {ch.verifiedCount}টি প্রশ্ন
                         {(ch.cqVerifiedCount ?? 0) > 0
                           ? ` • ${(ch.cqVerifiedCount ?? 0)}টি সৃজনশীল (CQ)`
                           : ''}
@@ -1375,7 +1385,7 @@ export default function QuestionPaperGeneratorPage() {
                               ))}
                             </div>
                             <p style={{ fontSize: 12, color: '#666', margin: '4px 0 0' }}>
-                              অনুশীলনী বাছলে শুধু সেই অনুশীলনীর যাচাইকৃত প্রশ্ন আসবে। যাচাইকৃত প্রশ্ন নেই
+                              অনুশীলনী বাছলে শুধু সেই অনুশীলনীর অনুশীলন প্রশ্ন আসবে। অনুশীলন প্রশ্ন নেই
                               এমন অনুশীলনী বন্ধ আছে।
                             </p>
                           </div>
@@ -1501,10 +1511,10 @@ export default function QuestionPaperGeneratorPage() {
               {qKind !== 'mcq' && level !== 'primary' ? (
                 <AlertBox tone="info">
                   {qKind === 'combined'
-                    ? 'সমন্বিত পেপারে যাচাইকৃত MCQ ও সৃজনশীল (CQ) — দুটোই আসবে (Class 9–12-এ CQ আছে; অন্য শ্রেণিতে শুধু MCQ)। প্রশ্ন বানিয়ে ঘাটতি পূরণ করা হবে না।'
+                    ? 'সমন্বিত পেপারে অনুশীলন MCQ ও সৃজনশীল (CQ) — দুটোই আসবে (Class 9–12-এ CQ আছে; অন্য শ্রেণিতে শুধু MCQ)। প্রশ্ন বানিয়ে ঘাটতি পূরণ করা হবে না।'
                     : qKind === 'creative'
-                      ? 'সৃজনশীল (CQ) প্রশ্ন এখন Class 9–12-এ যাচাইকৃত আছে। অন্য শ্রেণিতে এই ধরনের যাচাইকৃত প্রশ্ন এখনো তৈরি হয়নি — যাচাইকৃত প্যাক এলে চালু হবে; প্রশ্ন বানিয়ে ঘাটতি পূরণ করা হবে না।'
-                      : 'যাচাইকৃত প্রশ্নভান্ডারে এখন MCQ ও সৃজনশীল (CQ) আছে — এই ধরনের (রচনামূলক) যাচাইকৃত প্রশ্ন এখনো তৈরি হয়নি। যাচাইকৃত প্যাক এলে এই ধরন পুরোপুরি চালু হবে; প্রশ্ন বানিয়ে ঘাটতি পূরণ করা হবে না।'}
+                      ? 'সৃজনশীল (CQ) অনুশীলন প্রশ্ন এখন Class 9–12-এ আছে। অন্য শ্রেণিতে এই ধরনের অনুশীলন প্রশ্ন এখনো তৈরি হয়নি — অনুশীলন প্যাক এলে চালু হবে; প্রশ্ন বানিয়ে ঘাটতি পূরণ করা হবে না।'
+                      : 'অনুশীলন প্রশ্নভান্ডারে এখন MCQ ও সৃজনশীল (CQ) আছে — এই ধরনের (রচনামূলক) অনুশীলন প্রশ্ন এখনো তৈরি হয়নি। অনুশীলন প্যাক এলে এই ধরন পুরোপুরি চালু হবে; প্রশ্ন বানিয়ে ঘাটতি পূরণ করা হবে না।'}
                 </AlertBox>
               ) : null}
             </Card>
@@ -1516,13 +1526,13 @@ export default function QuestionPaperGeneratorPage() {
               happens here by ticking, and in the paper setup below). */}
           {chapterIds.length > 0 ? (
             <Card style={{ marginBottom: 16 }}>
-              <h2 style={{ margin: '0 0 8px', fontSize: 16 }}>৬. প্রশ্ন বাছুন (যাচাইকৃত প্রশ্ন)</h2>
+              <h2 style={{ margin: '0 0 8px', fontSize: 16 }}>৬. প্রশ্ন বাছুন ({bcsOnlySelection ? 'যাচাইকৃত' : 'অনুশীলন'} প্রশ্ন)</h2>
               <p style={{ fontSize: 13, color: '#555', margin: '0 0 10px' }}>
-                এই অধ্যায়ের সব যাচাইকৃত প্রশ্ন আগেই নির্বাচিত — যেটা লাগবে না, তার টিক উঠিয়ে দিন।
+                এই অধ্যায়ের সব {bcsOnlySelection ? 'যাচাইকৃত' : 'অনুশীলন'} প্রশ্ন আগেই নির্বাচিত — যেটা লাগবে না, তার টিক উঠিয়ে দিন।
                 নম্বর / কাঠিন্য আগেভাগে ঠিক করতে হয় না; পেপারের সেটআপ নিচে বদলানো যায়।
               </p>
               <label style={{ fontSize: 13, display: 'block', marginBottom: 10 }}>
-                টপিক / প্রশ্ন খুঁজুন (শুধু যাচাইকৃত প্রশ্নের ভেতরে)
+                টপিক / প্রশ্ন খুঁজুন (শুধু {bcsOnlySelection ? 'যাচাইকৃত' : 'অনুশীলন'} প্রশ্নের ভেতরে)
                 <input
                   type="text"
                   value={searchText}
@@ -1595,7 +1605,7 @@ export default function QuestionPaperGeneratorPage() {
               {availableQuestions.length > 0 ? (
                 <div>
                   <p style={{ fontSize: 13 }}>
-                    যাচাইকৃত প্রশ্ন পাওয়া গেছে {selection.available}টি — নির্বাচিত {selectedQuestions.length}টি।
+                    {bcsOnlySelection ? 'যাচাইকৃত' : 'অনুশীলন'} প্রশ্ন পাওয়া গেছে {selection.available}টি — নির্বাচিত {selectedQuestions.length}টি।
                     প্রতিটি প্রশ্নে “ভুল জানান” বোতাম আছে।
                   </p>
                   <div style={{ display: 'flex', gap: 8, marginBottom: 10 }}>
@@ -1753,7 +1763,7 @@ export default function QuestionPaperGeneratorPage() {
                       {replacingId === q.id ? (
                         <div style={{ marginTop: 8, paddingLeft: 24 }}>
                           <p style={{ fontSize: 12, color: '#666', margin: '0 0 6px' }}>
-                            এই প্রশ্নের বদলে নিচের যাচাইকৃত প্রশ্নগুলোর একটি নিন — বাছলেই একই জায়গায় বদলে
+                            এই প্রশ্নের বদলে নিচের {bcsOnlySelection ? 'যাচাইকৃত' : 'অনুশীলন'} প্রশ্নগুলোর একটি নিন — বাছলেই একই জায়গায় বদলে
                             যাবে (সংরক্ষিত হবে)। বদলানোর মতো{' '}
                             {
                               availableQuestions.filter(
@@ -1805,7 +1815,7 @@ export default function QuestionPaperGeneratorPage() {
                           {availableQuestions.filter(
                             (c) => c.id !== q.id && !selectedIds.includes(c.id),
                           ).length === 0 ? (
-                            <p style={{ fontSize: 13 }}>বদলানোর মতো আর কোনো যাচাইকৃত প্রশ্ন নেই।</p>
+                            <p style={{ fontSize: 13 }}>বদলানোর মতো আর কোনো {bcsOnlySelection ? 'যাচাইকৃত' : 'অনুশীলন'} প্রশ্ন নেই।</p>
                           ) : null}
                         </div>
                       ) : null}
@@ -2179,7 +2189,7 @@ export default function QuestionPaperGeneratorPage() {
           <h2 style={{ margin: '0 0 8px', fontSize: 16 }}>Smart Engine — প্রশ্নপত্র তৈরি হচ্ছে</h2>
           <ol style={{ fontSize: 14, margin: 0, paddingLeft: 20 }}>
             <li>
-              {genProgress.phase === 'selecting' ? '⏳' : '✓'} যাচাইকৃত প্রশ্ন বাছাই
+              {genProgress.phase === 'selecting' ? '⏳' : '✓'} {stream === 'job_admission' ? 'যাচাইকৃত' : 'অনুশীলন'} প্রশ্ন বাছাই
               {genProgress.phase === 'selecting' ? ' — চলছে…' : ''}
             </li>
             <li>
@@ -2227,7 +2237,7 @@ export default function QuestionPaperGeneratorPage() {
             <p style={{ fontSize: 12, color: '#666', margin: '0 0 10px' }}>
               পেপারটি {editorSections.length}টি বিভাগে ভাগ করা — প্রতিটি বিভাগের শিরোনাম / ধরন / প্রতি
               প্রশ্নের নম্বর / উত্তর দিতে হবে আলাদা করে বদলানো যায়; পূর্ণমান স্বয়ংক্রিয়ভাবে হিসাব হয়
-              (বিভাগের প্রশ্ন × প্রতি প্রশ্নের নম্বর)। প্রশ্ন যোগ করা যায় শুধু যাচাইকৃত অতিরিক্ত প্রশ্ন থেকে।
+              (বিভাগের প্রশ্ন × প্রতি প্রশ্নের নম্বর)। প্রশ্ন যোগ করা যায় শুধু {stream === 'job_admission' ? 'যাচাইকৃত' : 'অনুশীলন'} অতিরিক্ত প্রশ্ন থেকে।
               নিচের সব পরিবর্তন “প্রয়োগ করুন” চাপলে পেপারে আসবে।
             </p>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
@@ -2357,8 +2367,8 @@ export default function QuestionPaperGeneratorPage() {
                     <p style={{ fontSize: 13 }}>
                       এই বিভাগে এখনো কোনো প্রশ্ন নেই —{' '}
                       {secExtras.length > 0
-                        ? 'নিচের যাচাইকৃত অতিরিক্ত প্রশ্ন থেকে যোগ করুন।'
-                        : 'এই ধরনের যাচাইকৃত প্রশ্ন এখনো তৈরি হয়নি।'}
+                        ? `নিচের ${stream === 'job_admission' ? 'যাচাইকৃত' : 'অনুশীলন'} অতিরিক্ত প্রশ্ন থেকে যোগ করুন।`
+                        : `এই ধরনের ${stream === 'job_admission' ? 'যাচাইকৃত' : 'অনুশীলন'} প্রশ্ন এখনো তৈরি হয়নি।`}
                     </p>
                   ) : null}
                   {secQuestions.map((q) => {
@@ -2402,7 +2412,7 @@ export default function QuestionPaperGeneratorPage() {
                         {paperReplacingId === q.id ? (
                           <div style={{ marginTop: 6 }}>
                             <p style={{ fontSize: 12, color: '#666', margin: '0 0 6px' }}>
-                              এই প্রশ্নের বদলে নিচের যাচাইকৃত প্রশ্নগুলোর একটি নিন — বাছলেই একই জায়গায়
+                              এই প্রশ্নের বদলে নিচের {stream === 'job_admission' ? 'যাচাইকৃত' : 'অনুশীলন'} প্রশ্নগুলোর একটি নিন — বাছলেই একই জায়গায়
                               বদলে যাবে। এই বিভাগের ধরন (
                               {QPG_SECTION_TYPES.find((t) => t.id === sec.type)?.nameBn}) অনুযায়ী বদলানোর
                               মতো {secExtras.length}টি প্রশ্ন আছে।
@@ -2434,7 +2444,7 @@ export default function QuestionPaperGeneratorPage() {
                             ) : null}
                             {secExtras.length === 0 ? (
                               <p style={{ fontSize: 13 }}>
-                                বদলানোর মতো আর কোনো যাচাইকৃত প্রশ্ন নেই।{' '}
+                                বদলানোর মতো আর কোনো {stream === 'job_admission' ? 'যাচাইকৃত' : 'অনুশীলন'} প্রশ্ন নেই।{' '}
                                 <Link to="/contribute">যাচাইয়ের জন্য নিজের প্রশ্ন জমা দিন</Link>।
                               </p>
                             ) : null}
@@ -2444,11 +2454,11 @@ export default function QuestionPaperGeneratorPage() {
                     );
                   })}
                   <h4 style={{ margin: '10px 0 6px', fontSize: 14 }}>
-                    অতিরিক্ত বিকল্প (যাচাইকৃত — পেপারে নেই): {secExtras.length}টি
+                    অতিরিক্ত বিকল্প ({stream === 'job_admission' ? 'যাচাইকৃত' : 'অনুশীলন'} — পেপারে নেই): {secExtras.length}টি
                   </h4>
                   {secExtras.length === 0 ? (
                     <p style={{ fontSize: 13 }}>
-                      আর কোনো যাচাইকৃত অতিরিক্ত প্রশ্ন নেই — এই ধরনের সব যাচাইকৃত প্রশ্নই পেপারে আছে।{' '}
+                      আর কোনো {stream === 'job_admission' ? 'যাচাইকৃত' : 'অনুশীলন'} অতিরিক্ত প্রশ্ন নেই — এই ধরনের সব {stream === 'job_admission' ? 'যাচাইকৃত' : 'অনুশীলন'} প্রশ্নই পেপারে আছে।{' '}
                       <Link to="/contribute">যাচাইয়ের জন্য নিজের প্রশ্ন জমা দিন</Link>।
                     </p>
                   ) : (

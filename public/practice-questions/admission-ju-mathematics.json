@@ -1,0 +1,552 @@
+{
+  "slug": "admission-ju-mathematics",
+  "bank": "admission",
+  "kind": "practice",
+  "exam": "JU",
+  "examBn": "জাহাঙ্গীরনগর বিশ্ববিদ্যালয়",
+  "subject": "Mathematics",
+  "subjectBn": "গণিত",
+  "count": 20,
+  "questions": [
+    {
+      "id": "ADMQ-JU041",
+      "questionText": "১৫-এর ২০% কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩"
+        },
+        {
+          "letter": "B",
+          "text": "৪"
+        },
+        {
+          "letter": "C",
+          "text": "৫"
+        },
+        {
+          "letter": "D",
+          "text": "২"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "১৫ × ২০/১০০ = ৩।",
+      "topic": "পাটিগণিত",
+      "difficulty": "easy",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU042",
+      "questionText": "(a+b)² = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "a²+b²"
+        },
+        {
+          "letter": "B",
+          "text": "a²+ab+b²"
+        },
+        {
+          "letter": "C",
+          "text": "a²−2ab+b²"
+        },
+        {
+          "letter": "D",
+          "text": "a²+2ab+b²"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "বর্গের সূত্র: (a+b)² = a² + 2ab + b²।",
+      "topic": "বীজগণিত",
+      "difficulty": "easy",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU043",
+      "questionText": "দুটি সংখ্যার অনুপাত ৩:৫ এবং তাদের যোগফল ৪০ হলে বড় সংখ্যাটি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২০"
+        },
+        {
+          "letter": "B",
+          "text": "২৫"
+        },
+        {
+          "letter": "C",
+          "text": "৩০"
+        },
+        {
+          "letter": "D",
+          "text": "১৫"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "মোট ভাগ ৮; বড় অংশ = ৪০×৫/৮ = ২৫।",
+      "topic": "অনুপাত",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU044",
+      "questionText": "৫, ১০, ১৫ সংখ্যাগুলোর গড় কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫"
+        },
+        {
+          "letter": "B",
+          "text": "১০"
+        },
+        {
+          "letter": "C",
+          "text": "১৫"
+        },
+        {
+          "letter": "D",
+          "text": "৩০"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "গড় = (৫+১০+১৫)/৩ = ৩০/৩ = ১০।",
+      "topic": "গড়",
+      "difficulty": "easy",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU045",
+      "questionText": "১০০০ টাকার ১০% হারে ২ বছরের সরল সুদ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২০ টাকা"
+        },
+        {
+          "letter": "B",
+          "text": "১০০ টাকা"
+        },
+        {
+          "letter": "C",
+          "text": "২০০ টাকা"
+        },
+        {
+          "letter": "D",
+          "text": "৩০০ টাকা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "I = Prn = ১০০০×১০/১০০×২ = ২০০ টাকা।",
+      "topic": "সরল সুদ",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU046",
+      "questionText": "x + 1/x = 3 হলে x² + 1/x² = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "7"
+        },
+        {
+          "letter": "B",
+          "text": "5"
+        },
+        {
+          "letter": "C",
+          "text": "11"
+        },
+        {
+          "letter": "D",
+          "text": "9"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "x²+1/x² = (x+1/x)² − 2 = 9 − 2 = 7।",
+      "topic": "বীজগণিত",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU047",
+      "questionText": "tan 45°-এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0"
+        },
+        {
+          "letter": "B",
+          "text": "1/√3"
+        },
+        {
+          "letter": "C",
+          "text": "1"
+        },
+        {
+          "letter": "D",
+          "text": "√3"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "tan 45° = 1।",
+      "topic": "ত্রিকোণমিতি",
+      "difficulty": "easy",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU048",
+      "questionText": "২, ৪, ৮, ১৬, … ধারার পরের পদ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩২"
+        },
+        {
+          "letter": "B",
+          "text": "২০"
+        },
+        {
+          "letter": "C",
+          "text": "২৪"
+        },
+        {
+          "letter": "D",
+          "text": "৬৪"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "গুণোত্তর ধারা, সাধারণ অনুপাত ২; পরের পদ ১৬×২ = ৩২।",
+      "topic": "ধারা",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU049",
+      "questionText": "একটি মুদ্রা দুবার নিক্ষেপে দুবারই হেড পাওয়ার সম্ভাবনা কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1/3"
+        },
+        {
+          "letter": "B",
+          "text": "3/4"
+        },
+        {
+          "letter": "C",
+          "text": "1/2"
+        },
+        {
+          "letter": "D",
+          "text": "1/4"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "মোট ফল ৪টি (HH, HT, TH, TT); HH একটি; সম্ভাবনা ১/৪।",
+      "topic": "সম্ভাবনা",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU050",
+      "questionText": "log₁₀ 1000 = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "3"
+        },
+        {
+          "letter": "B",
+          "text": "10"
+        },
+        {
+          "letter": "C",
+          "text": "2"
+        },
+        {
+          "letter": "D",
+          "text": "4"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "10³ = 1000, তাই log₁₀ 1000 = 3।",
+      "topic": "লগারিদম",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU051",
+      "questionText": "বৃত্তের পরিধি ও ব্যাসের অনুপাত কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩"
+        },
+        {
+          "letter": "B",
+          "text": "২"
+        },
+        {
+          "letter": "C",
+          "text": "π"
+        },
+        {
+          "letter": "D",
+          "text": "৪"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "বৃত্তের পরিধি ও ব্যাসের অনুপাত π (প্রায় ৩.১৪১৬)।",
+      "topic": "জ্যামিতি",
+      "difficulty": "easy",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU052",
+      "questionText": "ব্যাসার্ধ ৭ সে.মি. বৃত্তের পরিধি কত? (π = ২২/৭)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩০ সে.মি."
+        },
+        {
+          "letter": "B",
+          "text": "২২ সে.মি."
+        },
+        {
+          "letter": "C",
+          "text": "৪৯ সে.মি."
+        },
+        {
+          "letter": "D",
+          "text": "৪৪ সে.মি."
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "পরিধি = 2πr = ২×(২২/৭)×৭ = ৪৪ সে.মি.।",
+      "topic": "জ্যামিতি",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU053",
+      "questionText": "2x + 3 = 11 হলে x = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "4"
+        },
+        {
+          "letter": "B",
+          "text": "3"
+        },
+        {
+          "letter": "C",
+          "text": "7"
+        },
+        {
+          "letter": "D",
+          "text": "5"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "2x = 8 ⇒ x = 4।",
+      "topic": "বীজগণিত",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU054",
+      "questionText": "ক্রয়মূল্য ৮০ টাকা, বিক্রয়মূল্য ১০০ টাকা হলে লাভের হার কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২০%"
+        },
+        {
+          "letter": "B",
+          "text": "১৫%"
+        },
+        {
+          "letter": "C",
+          "text": "২৫%"
+        },
+        {
+          "letter": "D",
+          "text": "৩০%"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "লাভ ২০ টাকা; হার = ২০/৮০×১০০ = ২৫%।",
+      "topic": "লাভ-ক্ষতি",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU055",
+      "questionText": "d/dx (x² + 3x) = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "x + 3"
+        },
+        {
+          "letter": "B",
+          "text": "2x + 1"
+        },
+        {
+          "letter": "C",
+          "text": "2x + 3"
+        },
+        {
+          "letter": "D",
+          "text": "2x"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "d/dx(x²)=2x, d/dx(3x)=3; যোগফল 2x+3।",
+      "topic": "অন্তরীকরণ",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90, 55 min; A: Math 22, Physics 22, Chemistry 22, ICT 8, Bangla 3, English 3; B: Bangla 20, English 20, Gen Math 20, GK 15, Analytical 5; D: Bangla 4, English 4, IQ 4, Chemistry 24, Biology 44"
+    },
+    {
+      "id": "ADMQ-JU056",
+      "questionText": "∫3x² dx = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "3x³ + C"
+        },
+        {
+          "letter": "B",
+          "text": "x³ + C"
+        },
+        {
+          "letter": "C",
+          "text": "x² + C"
+        },
+        {
+          "letter": "D",
+          "text": "6x + C"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "∫3x² dx = 3·x³/3 + C = x³ + C।",
+      "topic": "সমাকলন",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90, 55 min; A: Math 22, Physics 22, Chemistry 22, ICT 8, Bangla 3, English 3; B: Bangla 20, English 20, Gen Math 20, GK 15, Analytical 5; D: Bangla 4, English 4, IQ 4, Chemistry 24, Biology 44"
+    },
+    {
+      "id": "ADMQ-JU057",
+      "questionText": "2×2 একক ম্যাট্রিক্স কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "[2 0; 0 2]"
+        },
+        {
+          "letter": "B",
+          "text": "[1 0; 0 1]"
+        },
+        {
+          "letter": "C",
+          "text": "[0 1; 1 0]"
+        },
+        {
+          "letter": "D",
+          "text": "[1 1; 1 1]"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "একক ম্যাট্রিক্সের কর্ণের উপাদান ১, বাকি ০।",
+      "topic": "ম্যাট্রিক্স",
+      "difficulty": "easy",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90, 55 min; A: Math 22, Physics 22, Chemistry 22, ICT 8, Bangla 3, English 3; B: Bangla 20, English 20, Gen Math 20, GK 15, Analytical 5; D: Bangla 4, English 4, IQ 4, Chemistry 24, Biology 44"
+    },
+    {
+      "id": "ADMQ-JU058",
+      "questionText": "(2 + 3i) + (1 − i) = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "3 − 2i"
+        },
+        {
+          "letter": "B",
+          "text": "3 + 4i"
+        },
+        {
+          "letter": "C",
+          "text": "1 + 2i"
+        },
+        {
+          "letter": "D",
+          "text": "3 + 2i"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "বাস্তব: ২+১=৩; কাল্পনিক: ৩i−i=২i; ফল ৩+২i।",
+      "topic": "জটিল সংখ্যা",
+      "difficulty": "easy",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90, 55 min; A: Math 22, Physics 22, Chemistry 22, ICT 8, Bangla 3, English 3; B: Bangla 20, English 20, Gen Math 20, GK 15, Analytical 5; D: Bangla 4, English 4, IQ 4, Chemistry 24, Biology 44"
+    },
+    {
+      "id": "ADMQ-JU059",
+      "questionText": "5টি ভিন্ন বই কতভাবে সাজানো যায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "10"
+        },
+        {
+          "letter": "B",
+          "text": "120"
+        },
+        {
+          "letter": "C",
+          "text": "60"
+        },
+        {
+          "letter": "D",
+          "text": "25"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "5! = 5×4×3×2×1 = 120।",
+      "topic": "বিন্যাস",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90, 55 min; A: Math 22, Physics 22, Chemistry 22, ICT 8, Bangla 3, English 3; B: Bangla 20, English 20, Gen Math 20, GK 15, Analytical 5; D: Bangla 4, English 4, IQ 4, Chemistry 24, Biology 44"
+    },
+    {
+      "id": "ADMQ-JU060",
+      "questionText": "৫২টি তাসের প্যাকেট থেকে একটি তাস নিলে সেটি লাল হওয়ার সম্ভাবনা কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1/52"
+        },
+        {
+          "letter": "B",
+          "text": "1/13"
+        },
+        {
+          "letter": "C",
+          "text": "1/4"
+        },
+        {
+          "letter": "D",
+          "text": "1/2"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "লাল তাস ২৬টি; সম্ভাবনা = ২৬/৫২ = ১/২।",
+      "topic": "সম্ভাবনা",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90, 55 min; A: Math 22, Physics 22, Chemistry 22, ICT 8, Bangla 3, English 3; B: Bangla 20, English 20, Gen Math 20, GK 15, Analytical 5; D: Bangla 4, English 4, IQ 4, Chemistry 24, Biology 44"
+    }
+  ]
+}

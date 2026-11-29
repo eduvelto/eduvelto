@@ -1,0 +1,6222 @@
+{
+  "slug": "job-primary-english",
+  "bank": "job",
+  "kind": "practice",
+  "exam": "primary",
+  "examBn": "প্রাথমিক শিক্ষক",
+  "subject": "English",
+  "subjectBn": "ইংরেজি",
+  "count": 230,
+  "questions": [
+    {
+      "id": "JOBQ-I651",
+      "questionText": "What is the synonym of 'Calm'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Angry"
+        },
+        {
+          "letter": "B",
+          "text": "Peaceful"
+        },
+        {
+          "letter": "C",
+          "text": "Noisy"
+        },
+        {
+          "letter": "D",
+          "text": "Excited"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Calm' means quiet and peaceful; 'Peaceful' is its synonym.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I652",
+      "questionText": "What is the synonym of 'tiny'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "huge"
+        },
+        {
+          "letter": "B",
+          "text": "minute"
+        },
+        {
+          "letter": "C",
+          "text": "enormous"
+        },
+        {
+          "letter": "D",
+          "text": "vast"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Tiny' means very small; 'minute' also means extremely small.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I653",
+      "questionText": "What is the synonym of 'rapid'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "slow"
+        },
+        {
+          "letter": "B",
+          "text": "quick"
+        },
+        {
+          "letter": "C",
+          "text": "late"
+        },
+        {
+          "letter": "D",
+          "text": "lazy"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Rapid' means happening in a short time; 'quick' has the same meaning.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I654",
+      "questionText": "What is the synonym of 'sluggish'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "swift"
+        },
+        {
+          "letter": "B",
+          "text": "slow"
+        },
+        {
+          "letter": "C",
+          "text": "brisk"
+        },
+        {
+          "letter": "D",
+          "text": "hasty"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Sluggish' means slow-moving; it is a synonym of 'slow'.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I655",
+      "questionText": "Choose the synonym of 'cold'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "fast"
+        },
+        {
+          "letter": "B",
+          "text": "chilly"
+        },
+        {
+          "letter": "C",
+          "text": "bright"
+        },
+        {
+          "letter": "D",
+          "text": "occupied"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'cold' means 'chilly'.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I656",
+      "questionText": "What is the synonym of 'prosperous'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "poor"
+        },
+        {
+          "letter": "B",
+          "text": "wealthy"
+        },
+        {
+          "letter": "C",
+          "text": "needy"
+        },
+        {
+          "letter": "D",
+          "text": "broke"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Prosperous' means rich and successful; 'wealthy' has the same meaning.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I657",
+      "questionText": "What is the synonym of 'furious'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "enraged"
+        },
+        {
+          "letter": "B",
+          "text": "calm"
+        },
+        {
+          "letter": "C",
+          "text": "pleased"
+        },
+        {
+          "letter": "D",
+          "text": "gentle"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Furious' means extremely angry; 'enraged' has the same meaning.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I658",
+      "questionText": "What is the synonym of 'sorrowful'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "joyful"
+        },
+        {
+          "letter": "B",
+          "text": "sad"
+        },
+        {
+          "letter": "C",
+          "text": "cheerful"
+        },
+        {
+          "letter": "D",
+          "text": "glad"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Sorrowful' means full of sorrow; it means the same as 'sad'.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I659",
+      "questionText": "What is the synonym of 'lovely'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ugly"
+        },
+        {
+          "letter": "B",
+          "text": "beautiful"
+        },
+        {
+          "letter": "C",
+          "text": "plain"
+        },
+        {
+          "letter": "D",
+          "text": "dull"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Lovely' means beautiful and attractive.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I660",
+      "questionText": "What is the synonym of 'hideous'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ugly"
+        },
+        {
+          "letter": "B",
+          "text": "pretty"
+        },
+        {
+          "letter": "C",
+          "text": "lovely"
+        },
+        {
+          "letter": "D",
+          "text": "charming"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Hideous' means very ugly in appearance.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I661",
+      "questionText": "What is the synonym of 'mighty'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "powerful"
+        },
+        {
+          "letter": "B",
+          "text": "feeble"
+        },
+        {
+          "letter": "C",
+          "text": "frail"
+        },
+        {
+          "letter": "D",
+          "text": "weak"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Mighty' means very strong and powerful.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I662",
+      "questionText": "What is the synonym of 'feeble'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "strong"
+        },
+        {
+          "letter": "B",
+          "text": "weak"
+        },
+        {
+          "letter": "C",
+          "text": "sturdy"
+        },
+        {
+          "letter": "D",
+          "text": "firm"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Feeble' means lacking strength; it means the same as 'weak'.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I663",
+      "questionText": "What is the synonym of 'intelligent'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "dull"
+        },
+        {
+          "letter": "B",
+          "text": "clever"
+        },
+        {
+          "letter": "C",
+          "text": "foolish"
+        },
+        {
+          "letter": "D",
+          "text": "slow"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Intelligent' means clever and able to learn quickly.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I664",
+      "questionText": "Choose the synonym of 'lazy'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "purchase"
+        },
+        {
+          "letter": "B",
+          "text": "fast"
+        },
+        {
+          "letter": "C",
+          "text": "start"
+        },
+        {
+          "letter": "D",
+          "text": "idle"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'lazy' means 'idle'.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I665",
+      "questionText": "Choose the synonym of 'busy'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "occupied"
+        },
+        {
+          "letter": "B",
+          "text": "unhappy"
+        },
+        {
+          "letter": "C",
+          "text": "easy"
+        },
+        {
+          "letter": "D",
+          "text": "fresh"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'busy' means 'occupied'.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I666",
+      "questionText": "What is the synonym of 'simple'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "easy"
+        },
+        {
+          "letter": "B",
+          "text": "hard"
+        },
+        {
+          "letter": "C",
+          "text": "tough"
+        },
+        {
+          "letter": "D",
+          "text": "complex"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Simple' means not difficult; it means the same as 'easy'.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I667",
+      "questionText": "What is the synonym of 'arduous'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "easy"
+        },
+        {
+          "letter": "B",
+          "text": "difficult"
+        },
+        {
+          "letter": "C",
+          "text": "simple"
+        },
+        {
+          "letter": "D",
+          "text": "plain"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Arduous' means difficult and needing great effort.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I668",
+      "questionText": "What is the synonym of 'commence'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "begin"
+        },
+        {
+          "letter": "B",
+          "text": "finish"
+        },
+        {
+          "letter": "C",
+          "text": "close"
+        },
+        {
+          "letter": "D",
+          "text": "stop"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Commence' means to begin or start something.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I669",
+      "questionText": "What is the synonym of 'conclude'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "begin"
+        },
+        {
+          "letter": "B",
+          "text": "finish"
+        },
+        {
+          "letter": "C",
+          "text": "start"
+        },
+        {
+          "letter": "D",
+          "text": "open"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Conclude' means to bring something to an end.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I670",
+      "questionText": "What is the synonym of 'purchase'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "sell"
+        },
+        {
+          "letter": "B",
+          "text": "buy"
+        },
+        {
+          "letter": "C",
+          "text": "lend"
+        },
+        {
+          "letter": "D",
+          "text": "borrow"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Purchase' means to buy something.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I671",
+      "questionText": "What is the synonym of 'depart'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "leave"
+        },
+        {
+          "letter": "B",
+          "text": "arrive"
+        },
+        {
+          "letter": "C",
+          "text": "stay"
+        },
+        {
+          "letter": "D",
+          "text": "remain"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Depart' means to leave a place.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I672",
+      "questionText": "What is the synonym of 'donate'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "give"
+        },
+        {
+          "letter": "B",
+          "text": "take"
+        },
+        {
+          "letter": "C",
+          "text": "keep"
+        },
+        {
+          "letter": "D",
+          "text": "seize"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Donate' means to give something, especially to a good cause.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I673",
+      "questionText": "What is the synonym of 'seize'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "grab"
+        },
+        {
+          "letter": "B",
+          "text": "release"
+        },
+        {
+          "letter": "C",
+          "text": "free"
+        },
+        {
+          "letter": "D",
+          "text": "drop"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Seize' means to take hold of something quickly and firmly.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I674",
+      "questionText": "What is the synonym of 'assist'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "help"
+        },
+        {
+          "letter": "B",
+          "text": "hinder"
+        },
+        {
+          "letter": "C",
+          "text": "block"
+        },
+        {
+          "letter": "D",
+          "text": "harm"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Assist' means to help someone.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I675",
+      "questionText": "What is the synonym of 'inquire'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ask"
+        },
+        {
+          "letter": "B",
+          "text": "answer"
+        },
+        {
+          "letter": "C",
+          "text": "reply"
+        },
+        {
+          "letter": "D",
+          "text": "ignore"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Inquire' means to ask for information.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I676",
+      "questionText": "What is the synonym of 'reply'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "answer"
+        },
+        {
+          "letter": "B",
+          "text": "question"
+        },
+        {
+          "letter": "C",
+          "text": "ignore"
+        },
+        {
+          "letter": "D",
+          "text": "ask"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Reply' means to answer someone.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I677",
+      "questionText": "What is the synonym of 'construct'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "build"
+        },
+        {
+          "letter": "B",
+          "text": "destroy"
+        },
+        {
+          "letter": "C",
+          "text": "break"
+        },
+        {
+          "letter": "D",
+          "text": "ruin"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Construct' means to build something.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I678",
+      "questionText": "Choose the synonym of 'break'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "shatter"
+        },
+        {
+          "letter": "B",
+          "text": "smart"
+        },
+        {
+          "letter": "C",
+          "text": "select"
+        },
+        {
+          "letter": "D",
+          "text": "finish"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'break' means 'shatter'.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I679",
+      "questionText": "Choose the synonym of 'choose'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "reply"
+        },
+        {
+          "letter": "B",
+          "text": "finish"
+        },
+        {
+          "letter": "C",
+          "text": "false"
+        },
+        {
+          "letter": "D",
+          "text": "select"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'choose' means 'select'.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I680",
+      "questionText": "Choose the synonym of 'close'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "brave"
+        },
+        {
+          "letter": "B",
+          "text": "shut"
+        },
+        {
+          "letter": "C",
+          "text": "distant"
+        },
+        {
+          "letter": "D",
+          "text": "short"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'close' means 'shut'.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I681",
+      "questionText": "Choose the synonym of 'open'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "hard"
+        },
+        {
+          "letter": "B",
+          "text": "shatter"
+        },
+        {
+          "letter": "C",
+          "text": "unlock"
+        },
+        {
+          "letter": "D",
+          "text": "hot"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'open' means 'unlock'.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I682",
+      "questionText": "What is the synonym of 'tidy'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "neat"
+        },
+        {
+          "letter": "B",
+          "text": "dirty"
+        },
+        {
+          "letter": "C",
+          "text": "messy"
+        },
+        {
+          "letter": "D",
+          "text": "filthy"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Tidy' means clean and neatly arranged.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I683",
+      "questionText": "Choose the synonym of 'dirty'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "inquire"
+        },
+        {
+          "letter": "B",
+          "text": "unclean"
+        },
+        {
+          "letter": "C",
+          "text": "lovely"
+        },
+        {
+          "letter": "D",
+          "text": "distant"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'dirty' means 'unclean'.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I684",
+      "questionText": "Choose the synonym of 'dark'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "rich"
+        },
+        {
+          "letter": "B",
+          "text": "slow"
+        },
+        {
+          "letter": "C",
+          "text": "dim"
+        },
+        {
+          "letter": "D",
+          "text": "new"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'dark' means 'dim'.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I685",
+      "questionText": "Choose the synonym of 'near'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "powerful"
+        },
+        {
+          "letter": "B",
+          "text": "good"
+        },
+        {
+          "letter": "C",
+          "text": "close"
+        },
+        {
+          "letter": "D",
+          "text": "construct"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'near' means 'close'.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I686",
+      "questionText": "Choose the synonym of 'far'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "vend"
+        },
+        {
+          "letter": "B",
+          "text": "dim"
+        },
+        {
+          "letter": "C",
+          "text": "distant"
+        },
+        {
+          "letter": "D",
+          "text": "powerful"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'far' means 'distant'.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I687",
+      "questionText": "Choose the synonym of 'high'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "powerful"
+        },
+        {
+          "letter": "B",
+          "text": "tall"
+        },
+        {
+          "letter": "C",
+          "text": "good"
+        },
+        {
+          "letter": "D",
+          "text": "furious"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'high' means 'tall'.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I688",
+      "questionText": "Choose the synonym of 'low'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "close"
+        },
+        {
+          "letter": "B",
+          "text": "lovely"
+        },
+        {
+          "letter": "C",
+          "text": "short"
+        },
+        {
+          "letter": "D",
+          "text": "finish"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'low' means 'short'.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I689",
+      "questionText": "Choose the synonym of 'new'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "start"
+        },
+        {
+          "letter": "B",
+          "text": "lovely"
+        },
+        {
+          "letter": "C",
+          "text": "false"
+        },
+        {
+          "letter": "D",
+          "text": "fresh"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'new' means 'fresh'.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I690",
+      "questionText": "Choose the synonym of 'old'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "cruel"
+        },
+        {
+          "letter": "B",
+          "text": "short"
+        },
+        {
+          "letter": "C",
+          "text": "ancient"
+        },
+        {
+          "letter": "D",
+          "text": "rich"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'old' means 'ancient'.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I691",
+      "questionText": "Choose the synonym of 'true'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "chilly"
+        },
+        {
+          "letter": "B",
+          "text": "reply"
+        },
+        {
+          "letter": "C",
+          "text": "correct"
+        },
+        {
+          "letter": "D",
+          "text": "brave"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'true' means 'correct'.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I692",
+      "questionText": "Choose the antonym of 'above'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "small"
+        },
+        {
+          "letter": "B",
+          "text": "kind"
+        },
+        {
+          "letter": "C",
+          "text": "minor"
+        },
+        {
+          "letter": "D",
+          "text": "below"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "The opposite of 'above' is 'below'.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I693",
+      "questionText": "What is the antonym of 'reject'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "accept"
+        },
+        {
+          "letter": "B",
+          "text": "refuse"
+        },
+        {
+          "letter": "C",
+          "text": "deny"
+        },
+        {
+          "letter": "D",
+          "text": "decline"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Reject' means to refuse something; its opposite is 'accept'.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I694",
+      "questionText": "What is the antonym of 'idle'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "active"
+        },
+        {
+          "letter": "B",
+          "text": "lazy"
+        },
+        {
+          "letter": "C",
+          "text": "slow"
+        },
+        {
+          "letter": "D",
+          "text": "dull"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Idle' means not active; its opposite is 'active'.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I695",
+      "questionText": "Choose the antonym of 'add'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "subtract"
+        },
+        {
+          "letter": "B",
+          "text": "big"
+        },
+        {
+          "letter": "C",
+          "text": "depart"
+        },
+        {
+          "letter": "D",
+          "text": "absent"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The opposite of 'add' is 'subtract'.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I696",
+      "questionText": "Choose the antonym of 'advantage'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "sell"
+        },
+        {
+          "letter": "B",
+          "text": "disadvantage"
+        },
+        {
+          "letter": "C",
+          "text": "cry"
+        },
+        {
+          "letter": "D",
+          "text": "kind"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The opposite of 'advantage' is 'disadvantage'.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I697",
+      "questionText": "Choose the antonym of 'agree'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "sad"
+        },
+        {
+          "letter": "B",
+          "text": "hot"
+        },
+        {
+          "letter": "C",
+          "text": "answer"
+        },
+        {
+          "letter": "D",
+          "text": "disagree"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "The opposite of 'agree' is 'disagree'.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I698",
+      "questionText": "Choose the antonym of 'alive'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "pass"
+        },
+        {
+          "letter": "B",
+          "text": "thin"
+        },
+        {
+          "letter": "C",
+          "text": "depart"
+        },
+        {
+          "letter": "D",
+          "text": "dead"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "The opposite of 'alive' is 'dead'.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I699",
+      "questionText": "What is the antonym of 'depart'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "leave"
+        },
+        {
+          "letter": "B",
+          "text": "arrive"
+        },
+        {
+          "letter": "C",
+          "text": "go"
+        },
+        {
+          "letter": "D",
+          "text": "exit"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Depart' means to leave; its opposite is 'arrive'.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I700",
+      "questionText": "What is the antonym of 'hideous'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "pretty"
+        },
+        {
+          "letter": "B",
+          "text": "ugly"
+        },
+        {
+          "letter": "C",
+          "text": "plain"
+        },
+        {
+          "letter": "D",
+          "text": "rough"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Hideous' means very ugly; its opposite is 'pretty'.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I701",
+      "questionText": "What is the antonym of 'finish'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "end"
+        },
+        {
+          "letter": "B",
+          "text": "begin"
+        },
+        {
+          "letter": "C",
+          "text": "close"
+        },
+        {
+          "letter": "D",
+          "text": "complete"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Finish' means to end; its opposite is 'begin'.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I702",
+      "questionText": "Choose the antonym of 'bitter'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "sweet"
+        },
+        {
+          "letter": "B",
+          "text": "minor"
+        },
+        {
+          "letter": "C",
+          "text": "false"
+        },
+        {
+          "letter": "D",
+          "text": "wrong"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The opposite of 'bitter' is 'sweet'.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I703",
+      "questionText": "Choose the antonym of 'borrow'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "lend"
+        },
+        {
+          "letter": "B",
+          "text": "dark"
+        },
+        {
+          "letter": "C",
+          "text": "good"
+        },
+        {
+          "letter": "D",
+          "text": "below"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The opposite of 'borrow' is 'lend'.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I704",
+      "questionText": "Choose the antonym of 'broad'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "absent"
+        },
+        {
+          "letter": "B",
+          "text": "narrow"
+        },
+        {
+          "letter": "C",
+          "text": "close"
+        },
+        {
+          "letter": "D",
+          "text": "big"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The opposite of 'broad' is 'narrow'.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I705",
+      "questionText": "What is the antonym of 'borrow'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "lend"
+        },
+        {
+          "letter": "B",
+          "text": "take"
+        },
+        {
+          "letter": "C",
+          "text": "use"
+        },
+        {
+          "letter": "D",
+          "text": "keep"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Borrow' means to take something for a time; its opposite is 'lend'.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I706",
+      "questionText": "What is the antonym of 'filthy'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "dirty"
+        },
+        {
+          "letter": "B",
+          "text": "clean"
+        },
+        {
+          "letter": "C",
+          "text": "messy"
+        },
+        {
+          "letter": "D",
+          "text": "stained"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Filthy' means very dirty; its opposite is 'clean'.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I707",
+      "questionText": "Choose the antonym of 'come'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "smooth"
+        },
+        {
+          "letter": "B",
+          "text": "minor"
+        },
+        {
+          "letter": "C",
+          "text": "go"
+        },
+        {
+          "letter": "D",
+          "text": "below"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "The opposite of 'come' is 'go'.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I708",
+      "questionText": "What is the antonym of 'destroy'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ruin"
+        },
+        {
+          "letter": "B",
+          "text": "create"
+        },
+        {
+          "letter": "C",
+          "text": "damage"
+        },
+        {
+          "letter": "D",
+          "text": "break"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Destroy' means to ruin completely; its opposite is 'create'.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I709",
+      "questionText": "Choose the antonym of 'day'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "night"
+        },
+        {
+          "letter": "B",
+          "text": "answer"
+        },
+        {
+          "letter": "C",
+          "text": "cry"
+        },
+        {
+          "letter": "D",
+          "text": "disagree"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The opposite of 'day' is 'night'.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I710",
+      "questionText": "Choose the antonym of 'dry'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "low"
+        },
+        {
+          "letter": "B",
+          "text": "wet"
+        },
+        {
+          "letter": "C",
+          "text": "soft"
+        },
+        {
+          "letter": "D",
+          "text": "poor"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The opposite of 'dry' is 'wet'.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I711",
+      "questionText": "Choose the antonym of 'easy'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "false"
+        },
+        {
+          "letter": "B",
+          "text": "difficult"
+        },
+        {
+          "letter": "C",
+          "text": "thin"
+        },
+        {
+          "letter": "D",
+          "text": "hot"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The opposite of 'easy' is 'difficult'.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I712",
+      "questionText": "Choose the antonym of 'export'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "innocent"
+        },
+        {
+          "letter": "B",
+          "text": "import"
+        },
+        {
+          "letter": "C",
+          "text": "go"
+        },
+        {
+          "letter": "D",
+          "text": "sad"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The opposite of 'export' is 'import'.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I713",
+      "questionText": "Choose the antonym of 'fail'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "pass"
+        },
+        {
+          "letter": "B",
+          "text": "kind"
+        },
+        {
+          "letter": "C",
+          "text": "rich"
+        },
+        {
+          "letter": "D",
+          "text": "war"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The opposite of 'fail' is 'pass'.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I714",
+      "questionText": "Choose the antonym of 'fat'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "sad"
+        },
+        {
+          "letter": "B",
+          "text": "narrow"
+        },
+        {
+          "letter": "C",
+          "text": "innocent"
+        },
+        {
+          "letter": "D",
+          "text": "thin"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "The opposite of 'fat' is 'thin'.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I715",
+      "questionText": "Choose the antonym of 'finish'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "import"
+        },
+        {
+          "letter": "B",
+          "text": "kind"
+        },
+        {
+          "letter": "C",
+          "text": "start"
+        },
+        {
+          "letter": "D",
+          "text": "poor"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "The opposite of 'finish' is 'start'.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I716",
+      "questionText": "Choose the antonym of 'forget'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "answer"
+        },
+        {
+          "letter": "B",
+          "text": "remember"
+        },
+        {
+          "letter": "C",
+          "text": "wrong"
+        },
+        {
+          "letter": "D",
+          "text": "thin"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The opposite of 'forget' is 'remember'.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I717",
+      "questionText": "What is the antonym of 'foe'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "enemy"
+        },
+        {
+          "letter": "B",
+          "text": "friend"
+        },
+        {
+          "letter": "C",
+          "text": "rival"
+        },
+        {
+          "letter": "D",
+          "text": "stranger"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Foe' means an enemy; its opposite is 'friend'.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I718",
+      "questionText": "What is the antonym of 'receive'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "get"
+        },
+        {
+          "letter": "B",
+          "text": "give"
+        },
+        {
+          "letter": "C",
+          "text": "accept"
+        },
+        {
+          "letter": "D",
+          "text": "take"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Receive' means to get something; its opposite is 'give'.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I719",
+      "questionText": "Choose the antonym of 'guilty'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "sell"
+        },
+        {
+          "letter": "B",
+          "text": "soft"
+        },
+        {
+          "letter": "C",
+          "text": "innocent"
+        },
+        {
+          "letter": "D",
+          "text": "sad"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "The opposite of 'guilty' is 'innocent'.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I720",
+      "questionText": "Choose the antonym of 'hard'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "war"
+        },
+        {
+          "letter": "B",
+          "text": "small"
+        },
+        {
+          "letter": "C",
+          "text": "soft"
+        },
+        {
+          "letter": "D",
+          "text": "sad"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "The opposite of 'hard' is 'soft'.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I721",
+      "questionText": "What is the antonym of 'deep'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "profound"
+        },
+        {
+          "letter": "B",
+          "text": "shallow"
+        },
+        {
+          "letter": "C",
+          "text": "dark"
+        },
+        {
+          "letter": "D",
+          "text": "low"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Deep' means going far down; its opposite is 'shallow'.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I722",
+      "questionText": "Choose the antonym of 'joy'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "bright"
+        },
+        {
+          "letter": "B",
+          "text": "go"
+        },
+        {
+          "letter": "C",
+          "text": "sorrow"
+        },
+        {
+          "letter": "D",
+          "text": "rich"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "The opposite of 'joy' is 'sorrow'.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I723",
+      "questionText": "Choose the antonym of 'junior'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "import"
+        },
+        {
+          "letter": "B",
+          "text": "senior"
+        },
+        {
+          "letter": "C",
+          "text": "bright"
+        },
+        {
+          "letter": "D",
+          "text": "hate"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The opposite of 'junior' is 'senior'.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I724",
+      "questionText": "Choose the antonym of 'laugh'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "cry"
+        },
+        {
+          "letter": "B",
+          "text": "import"
+        },
+        {
+          "letter": "C",
+          "text": "depart"
+        },
+        {
+          "letter": "D",
+          "text": "take"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The opposite of 'laugh' is 'cry'.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I725",
+      "questionText": "What is the antonym of 'hate'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "dislike"
+        },
+        {
+          "letter": "B",
+          "text": "love"
+        },
+        {
+          "letter": "C",
+          "text": "fear"
+        },
+        {
+          "letter": "D",
+          "text": "scorn"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Hate' means to dislike strongly; its opposite is 'love'.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I726",
+      "questionText": "Choose the antonym of 'major'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "new"
+        },
+        {
+          "letter": "B",
+          "text": "minor"
+        },
+        {
+          "letter": "C",
+          "text": "brave"
+        },
+        {
+          "letter": "D",
+          "text": "poor"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The opposite of 'major' is 'minor'.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I727",
+      "questionText": "What is the antonym of 'shut'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "close"
+        },
+        {
+          "letter": "B",
+          "text": "open"
+        },
+        {
+          "letter": "C",
+          "text": "lock"
+        },
+        {
+          "letter": "D",
+          "text": "seal"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Shut' means to close; its opposite is 'open'.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I728",
+      "questionText": "Choose the antonym of 'peace'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "pass"
+        },
+        {
+          "letter": "B",
+          "text": "war"
+        },
+        {
+          "letter": "C",
+          "text": "start"
+        },
+        {
+          "letter": "D",
+          "text": "enemy"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The opposite of 'peace' is 'war'.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I729",
+      "questionText": "What is the antonym of 'absent'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "away"
+        },
+        {
+          "letter": "B",
+          "text": "present"
+        },
+        {
+          "letter": "C",
+          "text": "missing"
+        },
+        {
+          "letter": "D",
+          "text": "gone"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Absent' means not present; its opposite is 'present'.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I730",
+      "questionText": "Choose the antonym of 'question'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "answer"
+        },
+        {
+          "letter": "B",
+          "text": "old"
+        },
+        {
+          "letter": "C",
+          "text": "sweet"
+        },
+        {
+          "letter": "D",
+          "text": "narrow"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The opposite of 'question' is 'answer'.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I731",
+      "questionText": "Choose the antonym of 'right'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "spend"
+        },
+        {
+          "letter": "B",
+          "text": "take"
+        },
+        {
+          "letter": "C",
+          "text": "weak"
+        },
+        {
+          "letter": "D",
+          "text": "wrong"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "The opposite of 'right' is 'wrong'.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I732",
+      "questionText": "Choose the antonym of 'rough'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "thin"
+        },
+        {
+          "letter": "B",
+          "text": "passive"
+        },
+        {
+          "letter": "C",
+          "text": "smooth"
+        },
+        {
+          "letter": "D",
+          "text": "low"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "The opposite of 'rough' is 'smooth'.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I733",
+      "questionText": "Choose the antonym of 'save'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "innocent"
+        },
+        {
+          "letter": "B",
+          "text": "hate"
+        },
+        {
+          "letter": "C",
+          "text": "sorrow"
+        },
+        {
+          "letter": "D",
+          "text": "spend"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "The opposite of 'save' is 'spend'.",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I734",
+      "questionText": "He ___ a student.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "be"
+        },
+        {
+          "letter": "B",
+          "text": "am"
+        },
+        {
+          "letter": "C",
+          "text": "are"
+        },
+        {
+          "letter": "D",
+          "text": "is"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Third person singular takes 'is'.",
+      "topic": "Verb",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I735",
+      "questionText": "They ___ playing in the field.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "am"
+        },
+        {
+          "letter": "B",
+          "text": "was"
+        },
+        {
+          "letter": "C",
+          "text": "is"
+        },
+        {
+          "letter": "D",
+          "text": "are"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Plural subject takes 'are'.",
+      "topic": "Verb",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I736",
+      "questionText": "Rina ___ to school every day.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "gone"
+        },
+        {
+          "letter": "B",
+          "text": "going"
+        },
+        {
+          "letter": "C",
+          "text": "go"
+        },
+        {
+          "letter": "D",
+          "text": "goes"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Third person singular present simple takes 'goes'.",
+      "topic": "Tense",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I737",
+      "questionText": "I ___ my homework yesterday.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "done"
+        },
+        {
+          "letter": "B",
+          "text": "do"
+        },
+        {
+          "letter": "C",
+          "text": "did"
+        },
+        {
+          "letter": "D",
+          "text": "doing"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Past simple of 'do' is 'did'.",
+      "topic": "Tense",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I738",
+      "questionText": "We ___ reading a book now.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "are"
+        },
+        {
+          "letter": "B",
+          "text": "is"
+        },
+        {
+          "letter": "C",
+          "text": "am"
+        },
+        {
+          "letter": "D",
+          "text": "was"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Present continuous plural: 'are reading'.",
+      "topic": "Tense",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I739",
+      "questionText": "The cat ___ under the table.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "were"
+        },
+        {
+          "letter": "B",
+          "text": "are"
+        },
+        {
+          "letter": "C",
+          "text": "am"
+        },
+        {
+          "letter": "D",
+          "text": "is"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Singular subject takes 'is'.",
+      "topic": "Preposition",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I740",
+      "questionText": "The dog is sitting ___ the boy.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "under"
+        },
+        {
+          "letter": "B",
+          "text": "beside"
+        },
+        {
+          "letter": "C",
+          "text": "over"
+        },
+        {
+          "letter": "D",
+          "text": "into"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The dog sits next to the boy, so the preposition is 'beside'.",
+      "topic": "Preposition",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I741",
+      "questionText": "She is capable ___ doing the work.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "of"
+        },
+        {
+          "letter": "B",
+          "text": "at"
+        },
+        {
+          "letter": "C",
+          "text": "in"
+        },
+        {
+          "letter": "D",
+          "text": "on"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The correct preposition after 'capable' is 'of'.",
+      "topic": "Preposition",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I742",
+      "questionText": "The train is ___ the platform.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "in"
+        },
+        {
+          "letter": "B",
+          "text": "on"
+        },
+        {
+          "letter": "C",
+          "text": "at"
+        },
+        {
+          "letter": "D",
+          "text": "under"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "A train stands at the platform, so the preposition is 'at'.",
+      "topic": "Preposition",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I743",
+      "questionText": "She lives ___ Dhaka.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "on"
+        },
+        {
+          "letter": "B",
+          "text": "at"
+        },
+        {
+          "letter": "C",
+          "text": "in"
+        },
+        {
+          "letter": "D",
+          "text": "to"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'In Dhaka' (a large place) is correct.",
+      "topic": "Preposition",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I744",
+      "questionText": "He comes ___ a poor family.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "from"
+        },
+        {
+          "letter": "B",
+          "text": "with"
+        },
+        {
+          "letter": "C",
+          "text": "of"
+        },
+        {
+          "letter": "D",
+          "text": "by"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Come from' is correct.",
+      "topic": "Preposition",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I745",
+      "questionText": "___ apple a day keeps the doctor away.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A"
+        },
+        {
+          "letter": "B",
+          "text": "An"
+        },
+        {
+          "letter": "C",
+          "text": "No article"
+        },
+        {
+          "letter": "D",
+          "text": "The"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Apple' begins with a vowel sound, so 'an' is used.",
+      "topic": "Article",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I746",
+      "questionText": "He is ___ honest boy.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "a"
+        },
+        {
+          "letter": "B",
+          "text": "an"
+        },
+        {
+          "letter": "C",
+          "text": "the"
+        },
+        {
+          "letter": "D",
+          "text": "no article"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Honest' begins with a vowel sound, so 'an' is used.",
+      "topic": "Article",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I747",
+      "questionText": "This is ___ best book I have read.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "no article"
+        },
+        {
+          "letter": "B",
+          "text": "an"
+        },
+        {
+          "letter": "C",
+          "text": "the"
+        },
+        {
+          "letter": "D",
+          "text": "a"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Superlative takes 'the'.",
+      "topic": "Article",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I748",
+      "questionText": "Birds ___ in the sky.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "flies"
+        },
+        {
+          "letter": "B",
+          "text": "fly"
+        },
+        {
+          "letter": "C",
+          "text": "flying"
+        },
+        {
+          "letter": "D",
+          "text": "flew"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Plural subject takes 'fly'.",
+      "topic": "Subject-verb agreement",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I749",
+      "questionText": "Two and two ___ four.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "make"
+        },
+        {
+          "letter": "B",
+          "text": "makes"
+        },
+        {
+          "letter": "C",
+          "text": "making"
+        },
+        {
+          "letter": "D",
+          "text": "made"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Two and two' as a sum takes singular 'makes'.",
+      "topic": "Subject-verb agreement",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I750",
+      "questionText": "The sun ___ in the east.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "rise"
+        },
+        {
+          "letter": "B",
+          "text": "rising"
+        },
+        {
+          "letter": "C",
+          "text": "rises"
+        },
+        {
+          "letter": "D",
+          "text": "rose"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Universal truth in present simple: 'rises'.",
+      "topic": "Tense",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I751",
+      "questionText": "He ___ (write) a letter yesterday.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "writes"
+        },
+        {
+          "letter": "B",
+          "text": "wrote"
+        },
+        {
+          "letter": "C",
+          "text": "writing"
+        },
+        {
+          "letter": "D",
+          "text": "written"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Past simple 'wrote' fits 'yesterday'.",
+      "topic": "Right form of verb",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I752",
+      "questionText": "They have ___ (eat) their lunch.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ate"
+        },
+        {
+          "letter": "B",
+          "text": "eat"
+        },
+        {
+          "letter": "C",
+          "text": "eaten"
+        },
+        {
+          "letter": "D",
+          "text": "eating"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Present perfect takes past participle 'eaten'.",
+      "topic": "Right form of verb",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I753",
+      "questionText": "She is ___ than her sister.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "more tall"
+        },
+        {
+          "letter": "B",
+          "text": "tall"
+        },
+        {
+          "letter": "C",
+          "text": "taller"
+        },
+        {
+          "letter": "D",
+          "text": "tallest"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Comparative of 'tall' is 'taller'.",
+      "topic": "Degree",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I754",
+      "questionText": "This is the ___ mango I have ever eaten.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "sweeter"
+        },
+        {
+          "letter": "B",
+          "text": "sweet"
+        },
+        {
+          "letter": "C",
+          "text": "more sweet"
+        },
+        {
+          "letter": "D",
+          "text": "sweetest"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Superlative 'sweetest' fits 'the ... I have ever eaten'.",
+      "topic": "Degree",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I755",
+      "questionText": "Choose the correct sentence: 'He does not know ___ to swim.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "when"
+        },
+        {
+          "letter": "B",
+          "text": "where"
+        },
+        {
+          "letter": "C",
+          "text": "how"
+        },
+        {
+          "letter": "D",
+          "text": "what"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'Know how to swim' is correct.",
+      "topic": "Correct sentence",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I756",
+      "questionText": "The passive form of 'He wrote a letter' is 'A letter ___ by him.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "wrote"
+        },
+        {
+          "letter": "B",
+          "text": "was written"
+        },
+        {
+          "letter": "C",
+          "text": "is written"
+        },
+        {
+          "letter": "D",
+          "text": "has written"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Past simple passive: 'was written'.",
+      "topic": "Voice",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I757",
+      "questionText": "He said, 'I am happy.' — He said that he ___ happy.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "were"
+        },
+        {
+          "letter": "B",
+          "text": "was"
+        },
+        {
+          "letter": "C",
+          "text": "is"
+        },
+        {
+          "letter": "D",
+          "text": "are"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Reported speech shifts present to past.",
+      "topic": "Narration",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I758",
+      "questionText": "I saw ___ one-eyed man.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "no article"
+        },
+        {
+          "letter": "B",
+          "text": "the"
+        },
+        {
+          "letter": "C",
+          "text": "an"
+        },
+        {
+          "letter": "D",
+          "text": "a"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'One-eyed' begins with a consonant sound, so 'a' is used.",
+      "topic": "Article",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I759",
+      "questionText": "Water ___ essential for life.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "is"
+        },
+        {
+          "letter": "B",
+          "text": "have"
+        },
+        {
+          "letter": "C",
+          "text": "were"
+        },
+        {
+          "letter": "D",
+          "text": "are"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Water' is uncountable and takes 'is'.",
+      "topic": "Subject-verb agreement",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I761",
+      "questionText": "My father ___ (go) to office every day.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "go"
+        },
+        {
+          "letter": "B",
+          "text": "goes"
+        },
+        {
+          "letter": "C",
+          "text": "gone"
+        },
+        {
+          "letter": "D",
+          "text": "going"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Third person singular takes 'goes'.",
+      "topic": "Tense",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I762",
+      "questionText": "The plural of 'child' is ___.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "childs"
+        },
+        {
+          "letter": "B",
+          "text": "children"
+        },
+        {
+          "letter": "C",
+          "text": "childrens"
+        },
+        {
+          "letter": "D",
+          "text": "childes"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The plural of 'child' is 'children'.",
+      "topic": "Number",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I763",
+      "questionText": "The plural of 'foot' is ___.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "foots"
+        },
+        {
+          "letter": "B",
+          "text": "feets"
+        },
+        {
+          "letter": "C",
+          "text": "footes"
+        },
+        {
+          "letter": "D",
+          "text": "feet"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "The plural of 'foot' is 'feet'.",
+      "topic": "Number",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I764",
+      "questionText": "Choose the correctly spelt word: 'beautiful' is spelt correctly in which option?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "beautifule"
+        },
+        {
+          "letter": "B",
+          "text": "beautifuc"
+        },
+        {
+          "letter": "C",
+          "text": "beeutiful"
+        },
+        {
+          "letter": "D",
+          "text": "beautiful"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "The correct spelling is 'beautiful'.",
+      "topic": "Spelling",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I765",
+      "questionText": "Choose the correctly spelt word: 'believe' is spelt correctly in which option?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "believes"
+        },
+        {
+          "letter": "B",
+          "text": "beleive"
+        },
+        {
+          "letter": "C",
+          "text": "believ"
+        },
+        {
+          "letter": "D",
+          "text": "believe"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "The correct spelling is 'believe'.",
+      "topic": "Spelling",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I766",
+      "questionText": "Choose the correctly spelt word: 'friend' is spelt correctly in which option?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "friends"
+        },
+        {
+          "letter": "B",
+          "text": "friend"
+        },
+        {
+          "letter": "C",
+          "text": "friende"
+        },
+        {
+          "letter": "D",
+          "text": "freind"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The correct spelling is 'friend'.",
+      "topic": "Spelling",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I767",
+      "questionText": "Choose the correctly spelt word: 'because' is spelt correctly in which option?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "beceuse"
+        },
+        {
+          "letter": "B",
+          "text": "becausx"
+        },
+        {
+          "letter": "C",
+          "text": "becaus"
+        },
+        {
+          "letter": "D",
+          "text": "because"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "The correct spelling is 'because'.",
+      "topic": "Spelling",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I768",
+      "questionText": "Choose the correctly spelt word: 'together' is spelt correctly in which option?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "togethere"
+        },
+        {
+          "letter": "B",
+          "text": "togethey"
+        },
+        {
+          "letter": "C",
+          "text": "togethers"
+        },
+        {
+          "letter": "D",
+          "text": "together"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "The correct spelling is 'together'.",
+      "topic": "Spelling",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I769",
+      "questionText": "Choose the correctly spelt word: 'library' is spelt correctly in which option?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "librery"
+        },
+        {
+          "letter": "B",
+          "text": "librari"
+        },
+        {
+          "letter": "C",
+          "text": "librarye"
+        },
+        {
+          "letter": "D",
+          "text": "library"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "The correct spelling is 'library'.",
+      "topic": "Spelling",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I770",
+      "questionText": "Choose the correctly spelt word: 'school' is spelt correctly in which option?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "schooc"
+        },
+        {
+          "letter": "B",
+          "text": "school"
+        },
+        {
+          "letter": "C",
+          "text": "schoole"
+        },
+        {
+          "letter": "D",
+          "text": "schools"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The correct spelling is 'school'.",
+      "topic": "Spelling",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I771",
+      "questionText": "Choose the correctly spelt word: 'teacher' is spelt correctly in which option?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "teecher"
+        },
+        {
+          "letter": "B",
+          "text": "teacher"
+        },
+        {
+          "letter": "C",
+          "text": "teachere"
+        },
+        {
+          "letter": "D",
+          "text": "teachex"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The correct spelling is 'teacher'.",
+      "topic": "Spelling",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I772",
+      "questionText": "Choose the correctly spelt word: 'morning' is spelt correctly in which option?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "mornings"
+        },
+        {
+          "letter": "B",
+          "text": "morning"
+        },
+        {
+          "letter": "C",
+          "text": "morninge"
+        },
+        {
+          "letter": "D",
+          "text": "morninc"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The correct spelling is 'morning'.",
+      "topic": "Spelling",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I773",
+      "questionText": "Choose the correctly spelt word: 'village' is spelt correctly in which option?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "village"
+        },
+        {
+          "letter": "B",
+          "text": "villege"
+        },
+        {
+          "letter": "C",
+          "text": "villag"
+        },
+        {
+          "letter": "D",
+          "text": "vilage"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The correct spelling is 'village'.",
+      "topic": "Spelling",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I774",
+      "questionText": "Choose the correctly spelt word: 'weather' is spelt correctly in which option?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "weather"
+        },
+        {
+          "letter": "B",
+          "text": "weether"
+        },
+        {
+          "letter": "C",
+          "text": "weathea"
+        },
+        {
+          "letter": "D",
+          "text": "weathere"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The correct spelling is 'weather'.",
+      "topic": "Spelling",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I775",
+      "questionText": "Choose the correctly spelt word: 'writing' is spelt correctly in which option?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "writinge"
+        },
+        {
+          "letter": "B",
+          "text": "writing"
+        },
+        {
+          "letter": "C",
+          "text": "writinc"
+        },
+        {
+          "letter": "D",
+          "text": "writings"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The correct spelling is 'writing'.",
+      "topic": "Spelling",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I776",
+      "questionText": "Choose the correctly spelt word: 'important' is spelt correctly in which option?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "important"
+        },
+        {
+          "letter": "B",
+          "text": "importante"
+        },
+        {
+          "letter": "C",
+          "text": "importent"
+        },
+        {
+          "letter": "D",
+          "text": "importanx"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The correct spelling is 'important'.",
+      "topic": "Spelling",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I777",
+      "questionText": "Choose the correctly spelt word: 'different' is spelt correctly in which option?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "differena"
+        },
+        {
+          "letter": "B",
+          "text": "different"
+        },
+        {
+          "letter": "C",
+          "text": "differents"
+        },
+        {
+          "letter": "D",
+          "text": "differente"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The correct spelling is 'different'.",
+      "topic": "Spelling",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I778",
+      "questionText": "Choose the correctly spelt word: 'children' is spelt correctly in which option?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "childrene"
+        },
+        {
+          "letter": "B",
+          "text": "childrens"
+        },
+        {
+          "letter": "C",
+          "text": "children"
+        },
+        {
+          "letter": "D",
+          "text": "childrez"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "The correct spelling is 'children'.",
+      "topic": "Spelling",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I779",
+      "questionText": "Choose the correctly spelt word: 'through' is spelt correctly in which option?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "through"
+        },
+        {
+          "letter": "B",
+          "text": "througc"
+        },
+        {
+          "letter": "C",
+          "text": "throughs"
+        },
+        {
+          "letter": "D",
+          "text": "throughe"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The correct spelling is 'through'.",
+      "topic": "Spelling",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I780",
+      "questionText": "Choose the correctly spelt word: 'enough' is spelt correctly in which option?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "enoughe"
+        },
+        {
+          "letter": "B",
+          "text": "enoughs"
+        },
+        {
+          "letter": "C",
+          "text": "enough"
+        },
+        {
+          "letter": "D",
+          "text": "enougz"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "The correct spelling is 'enough'.",
+      "topic": "Spelling",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I781",
+      "questionText": "Choose the correctly spelt word: 'answer' is spelt correctly in which option?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "answer"
+        },
+        {
+          "letter": "B",
+          "text": "answez"
+        },
+        {
+          "letter": "C",
+          "text": "answers"
+        },
+        {
+          "letter": "D",
+          "text": "answere"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The correct spelling is 'answer'.",
+      "topic": "Spelling",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I782",
+      "questionText": "Choose the correctly spelt word: 'listen' is spelt correctly in which option?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "listene"
+        },
+        {
+          "letter": "B",
+          "text": "listens"
+        },
+        {
+          "letter": "C",
+          "text": "listeb"
+        },
+        {
+          "letter": "D",
+          "text": "listen"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "The correct spelling is 'listen'.",
+      "topic": "Spelling",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I783",
+      "questionText": "Choose the correctly spelt word: 'people' is spelt correctly in which option?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "people"
+        },
+        {
+          "letter": "B",
+          "text": "peopl"
+        },
+        {
+          "letter": "C",
+          "text": "peoples"
+        },
+        {
+          "letter": "D",
+          "text": "peoplc"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The correct spelling is 'people'.",
+      "topic": "Spelling",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I784",
+      "questionText": "What does the idiom 'To bark up the wrong tree' mean?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "To blame the wrong person"
+        },
+        {
+          "letter": "B",
+          "text": "To climb a tree"
+        },
+        {
+          "letter": "C",
+          "text": "To hunt animals"
+        },
+        {
+          "letter": "D",
+          "text": "To cut down a tree"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'To bark up the wrong tree' means to blame or pursue the wrong person or course.",
+      "topic": "Idioms and phrases",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I785",
+      "questionText": "What does the idiom 'In hot water' mean?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A good thing that at first seemed bad"
+        },
+        {
+          "letter": "B",
+          "text": "In trouble"
+        },
+        {
+          "letter": "C",
+          "text": "To begin studying"
+        },
+        {
+          "letter": "D",
+          "text": "To reveal a secret carelessly"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'In hot water' means: In trouble.",
+      "topic": "Idioms and phrases",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I786",
+      "questionText": "What does the idiom 'To take the bull by the horns' mean?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "To face a difficulty boldly"
+        },
+        {
+          "letter": "B",
+          "text": "To fight a bull"
+        },
+        {
+          "letter": "C",
+          "text": "To run away from danger"
+        },
+        {
+          "letter": "D",
+          "text": "To catch an animal"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'To take the bull by the horns' means to face a difficulty boldly and directly.",
+      "topic": "Idioms and phrases",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I787",
+      "questionText": "What does the idiom 'To add fuel to the fire' mean?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "To make a bad situation worse"
+        },
+        {
+          "letter": "B",
+          "text": "To light a fire"
+        },
+        {
+          "letter": "C",
+          "text": "To cook food"
+        },
+        {
+          "letter": "D",
+          "text": "To warm a room"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'To add fuel to the fire' means to make a bad situation worse.",
+      "topic": "Idioms and phrases",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I788",
+      "questionText": "What does the idiom 'On cloud nine' mean?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "To reveal a secret carelessly"
+        },
+        {
+          "letter": "B",
+          "text": "Extremely happy"
+        },
+        {
+          "letter": "C",
+          "text": "To begin studying"
+        },
+        {
+          "letter": "D",
+          "text": "A good thing that at first seemed bad"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'On cloud nine' means: Extremely happy.",
+      "topic": "Idioms and phrases",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I789",
+      "questionText": "What does the idiom 'A blessing in disguise' mean?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Extremely happy"
+        },
+        {
+          "letter": "B",
+          "text": "In trouble"
+        },
+        {
+          "letter": "C",
+          "text": "A good thing that at first seemed bad"
+        },
+        {
+          "letter": "D",
+          "text": "To begin studying"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'A blessing in disguise' means: A good thing that at first seemed bad.",
+      "topic": "Idioms and phrases",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I790",
+      "questionText": "One who loves mankind:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Monarchy"
+        },
+        {
+          "letter": "B",
+          "text": "Biology"
+        },
+        {
+          "letter": "C",
+          "text": "Democracy"
+        },
+        {
+          "letter": "D",
+          "text": "Philanthropist"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "The correct one-word substitution is 'Philanthropist'.",
+      "topic": "One-word substitution",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I791",
+      "questionText": "A word that has the same meaning as another:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Philanthropist"
+        },
+        {
+          "letter": "B",
+          "text": "Astronomy"
+        },
+        {
+          "letter": "C",
+          "text": "Democracy"
+        },
+        {
+          "letter": "D",
+          "text": "Synonym"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "The correct one-word substitution is 'Synonym'.",
+      "topic": "One-word substitution",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I792",
+      "questionText": "A word that has the opposite meaning:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Monarchy"
+        },
+        {
+          "letter": "B",
+          "text": "Antonym"
+        },
+        {
+          "letter": "C",
+          "text": "Astronomy"
+        },
+        {
+          "letter": "D",
+          "text": "Democracy"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The correct one-word substitution is 'Antonym'.",
+      "topic": "One-word substitution",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I793",
+      "questionText": "Government by the people:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Monarchy"
+        },
+        {
+          "letter": "B",
+          "text": "Democracy"
+        },
+        {
+          "letter": "C",
+          "text": "Astronomy"
+        },
+        {
+          "letter": "D",
+          "text": "Philanthropist"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The correct one-word substitution is 'Democracy'.",
+      "topic": "One-word substitution",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I795",
+      "questionText": "The study of living things:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Synonym"
+        },
+        {
+          "letter": "B",
+          "text": "Antonym"
+        },
+        {
+          "letter": "C",
+          "text": "Democracy"
+        },
+        {
+          "letter": "D",
+          "text": "Biology"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "The correct one-word substitution is 'Biology'.",
+      "topic": "One-word substitution",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I796",
+      "questionText": "The study of the stars and planets:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Antonym"
+        },
+        {
+          "letter": "B",
+          "text": "Democracy"
+        },
+        {
+          "letter": "C",
+          "text": "Philanthropist"
+        },
+        {
+          "letter": "D",
+          "text": "Astronomy"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "The correct one-word substitution is 'Astronomy'.",
+      "topic": "One-word substitution",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I797",
+      "questionText": "What does the idiom 'To pull someone's leg' mean?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "To tease or joke with someone"
+        },
+        {
+          "letter": "B",
+          "text": "To hurt someone's leg"
+        },
+        {
+          "letter": "C",
+          "text": "To help someone walk"
+        },
+        {
+          "letter": "D",
+          "text": "To trip someone"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'To pull someone's leg' means to tease or joke with someone.",
+      "topic": "Idioms and phrases",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I798",
+      "questionText": "What does the idiom 'To break the bank' mean?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "To cost too much money"
+        },
+        {
+          "letter": "B",
+          "text": "To ignore someone deliberately"
+        },
+        {
+          "letter": "C",
+          "text": "To accept the consequences"
+        },
+        {
+          "letter": "D",
+          "text": "To avoid saying what you mean"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'To break the bank' means: To cost too much money.",
+      "topic": "Idioms and phrases",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I799",
+      "questionText": "What does the idiom 'To break the news' mean?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "To inform someone of something important"
+        },
+        {
+          "letter": "B",
+          "text": "To break a television"
+        },
+        {
+          "letter": "C",
+          "text": "To tell a lie"
+        },
+        {
+          "letter": "D",
+          "text": "To hear bad news"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'To break the news' means to inform someone of something important, often bad news.",
+      "topic": "Idioms and phrases",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I800",
+      "questionText": "What does the idiom 'To give someone the cold shoulder' mean?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "To avoid saying what you mean"
+        },
+        {
+          "letter": "B",
+          "text": "To ignore someone deliberately"
+        },
+        {
+          "letter": "C",
+          "text": "To accept the consequences"
+        },
+        {
+          "letter": "D",
+          "text": "To cost too much money"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'To give someone the cold shoulder' means: To ignore someone deliberately.",
+      "topic": "Idioms and phrases",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P031",
+      "questionText": "What is the plural form of 'Mouse'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Mouses"
+        },
+        {
+          "letter": "B",
+          "text": "Mice"
+        },
+        {
+          "letter": "C",
+          "text": "Mouse"
+        },
+        {
+          "letter": "D",
+          "text": "Mices"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Mouse-এর plural Mice (অনিয়মিত বহুবচন)।",
+      "topic": "Plural number",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P032",
+      "questionText": "What is the plural form of 'Tooth'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Tooths"
+        },
+        {
+          "letter": "B",
+          "text": "Teeth"
+        },
+        {
+          "letter": "C",
+          "text": "Toothes"
+        },
+        {
+          "letter": "D",
+          "text": "Tooth"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Tooth-এর plural Teeth।",
+      "topic": "Plural number",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P033",
+      "questionText": "What is the plural form of 'Knife'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Knifes"
+        },
+        {
+          "letter": "B",
+          "text": "Knives"
+        },
+        {
+          "letter": "C",
+          "text": "Knifves"
+        },
+        {
+          "letter": "D",
+          "text": "Knife"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Knife-এর plural Knives (f → ves)।",
+      "topic": "Plural number",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P034",
+      "questionText": "She ___ a letter last night.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "writes"
+        },
+        {
+          "letter": "B",
+          "text": "wrote"
+        },
+        {
+          "letter": "C",
+          "text": "writing"
+        },
+        {
+          "letter": "D",
+          "text": "write"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "last night অতীতের চিহ্ন — past form wrote।",
+      "topic": "Tense",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P035",
+      "questionText": "I have ___ my work.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "finish"
+        },
+        {
+          "letter": "B",
+          "text": "finishing"
+        },
+        {
+          "letter": "C",
+          "text": "finished"
+        },
+        {
+          "letter": "D",
+          "text": "finishes"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "have-এর পর past participle — finished।",
+      "topic": "Tense",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P037",
+      "questionText": "He is ___ honest man.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "a"
+        },
+        {
+          "letter": "B",
+          "text": "an"
+        },
+        {
+          "letter": "C",
+          "text": "the"
+        },
+        {
+          "letter": "D",
+          "text": "no article"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "honest-এর h অনুচ্চারিত, স্বরধ্বনি দিয়ে শুরু — an।",
+      "topic": "Article",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P038",
+      "questionText": "___ Ganges is a big river.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A"
+        },
+        {
+          "letter": "B",
+          "text": "An"
+        },
+        {
+          "letter": "C",
+          "text": "The"
+        },
+        {
+          "letter": "D",
+          "text": "No article"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "নদীর নামের আগে The বসে।",
+      "topic": "Article",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P039",
+      "questionText": "They are fond ___ cricket.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "of"
+        },
+        {
+          "letter": "B",
+          "text": "in"
+        },
+        {
+          "letter": "C",
+          "text": "at"
+        },
+        {
+          "letter": "D",
+          "text": "for"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "\"Fond of\" is the correct collocation.",
+      "topic": "Preposition",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P040",
+      "questionText": "Divide the mango ___ the two boys.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "among"
+        },
+        {
+          "letter": "B",
+          "text": "between"
+        },
+        {
+          "letter": "C",
+          "text": "in"
+        },
+        {
+          "letter": "D",
+          "text": "with"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "দুজনের মধ্যে ভাগ করতে between ব্যবহৃত হয়।",
+      "topic": "Preposition",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P041",
+      "questionText": "We are proud ___ our country.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "of"
+        },
+        {
+          "letter": "B",
+          "text": "in"
+        },
+        {
+          "letter": "C",
+          "text": "at"
+        },
+        {
+          "letter": "D",
+          "text": "for"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "\"Proud of\" is the correct collocation.",
+      "topic": "Preposition",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P042",
+      "questionText": "The synonym of 'Begin' is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "End"
+        },
+        {
+          "letter": "B",
+          "text": "Start"
+        },
+        {
+          "letter": "C",
+          "text": "Finish"
+        },
+        {
+          "letter": "D",
+          "text": "Close"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Begin অর্থ শুরু করা — synonym Start।",
+      "topic": "Synonym",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P043",
+      "questionText": "The synonym of 'Beautiful' is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ugly"
+        },
+        {
+          "letter": "B",
+          "text": "Lovely"
+        },
+        {
+          "letter": "C",
+          "text": "Bad"
+        },
+        {
+          "letter": "D",
+          "text": "Plain"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Beautiful-এর synonym Lovely।",
+      "topic": "Synonym",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P044",
+      "questionText": "The antonym of 'Success' is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Victory"
+        },
+        {
+          "letter": "B",
+          "text": "Failure"
+        },
+        {
+          "letter": "C",
+          "text": "Progress"
+        },
+        {
+          "letter": "D",
+          "text": "Win"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Success-এর antonym Failure।",
+      "topic": "Antonym",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P045",
+      "questionText": "The antonym of 'Polite' is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Gentle"
+        },
+        {
+          "letter": "B",
+          "text": "Rude"
+        },
+        {
+          "letter": "C",
+          "text": "Kind"
+        },
+        {
+          "letter": "D",
+          "text": "Humble"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Polite-এর antonym Rude।",
+      "topic": "Antonym",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P046",
+      "questionText": "Choose the passive form of: 'He reads a book.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A book is read by him."
+        },
+        {
+          "letter": "B",
+          "text": "A book was read by him."
+        },
+        {
+          "letter": "C",
+          "text": "A book is being read by him."
+        },
+        {
+          "letter": "D",
+          "text": "A book has been read by him."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Present indefinite-এর passive: is + past participle।",
+      "topic": "Voice",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P047",
+      "questionText": "Choose the passive form of: 'They built a house.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A house is built by them."
+        },
+        {
+          "letter": "B",
+          "text": "A house was built by them."
+        },
+        {
+          "letter": "C",
+          "text": "A house has been built by them."
+        },
+        {
+          "letter": "D",
+          "text": "A house is being built by them."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Past indefinite-এর passive: was + past participle।",
+      "topic": "Voice",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P048",
+      "questionText": "He said, 'I am busy.' The indirect speech is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "He said that he is busy."
+        },
+        {
+          "letter": "B",
+          "text": "He said that he was busy."
+        },
+        {
+          "letter": "C",
+          "text": "He said that I was busy."
+        },
+        {
+          "letter": "D",
+          "text": "He said that he had been busy."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Reporting verb past tense হলে reported speech-এর tense এক ধাপ পেছায়।",
+      "topic": "Narration",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P049",
+      "questionText": "The correct spelling of the word 'beautiful' is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Beautifull"
+        },
+        {
+          "letter": "B",
+          "text": "Beautiful"
+        },
+        {
+          "letter": "C",
+          "text": "Biutiful"
+        },
+        {
+          "letter": "D",
+          "text": "Beautifel"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক বানান Beautiful।",
+      "topic": "Spelling",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P050",
+      "questionText": "The correct spelling of the word 'necessary' is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Necessary"
+        },
+        {
+          "letter": "B",
+          "text": "Neccessary"
+        },
+        {
+          "letter": "C",
+          "text": "Necessery"
+        },
+        {
+          "letter": "D",
+          "text": "Necessarry"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক বানান Necessary।",
+      "topic": "Spelling",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P051",
+      "questionText": "He is the ___ boy in the class. (good)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "better"
+        },
+        {
+          "letter": "B",
+          "text": "best"
+        },
+        {
+          "letter": "C",
+          "text": "good"
+        },
+        {
+          "letter": "D",
+          "text": "more good"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Superlative degree: the best।",
+      "topic": "Degree",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P052",
+      "questionText": "Iron is ___ than wood. (heavy)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "heavy"
+        },
+        {
+          "letter": "B",
+          "text": "heavier"
+        },
+        {
+          "letter": "C",
+          "text": "heaviest"
+        },
+        {
+          "letter": "D",
+          "text": "more heavy"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Comparative degree: heavier than।",
+      "topic": "Degree",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P053",
+      "questionText": "He ___ to school daily. (go)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "go"
+        },
+        {
+          "letter": "B",
+          "text": "goes"
+        },
+        {
+          "letter": "C",
+          "text": "going"
+        },
+        {
+          "letter": "D",
+          "text": "gone"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Third person singular present — goes।",
+      "topic": "Right form of verbs",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P054",
+      "questionText": "Bread and butter ___ my favourite breakfast.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "is"
+        },
+        {
+          "letter": "B",
+          "text": "are"
+        },
+        {
+          "letter": "C",
+          "text": "were"
+        },
+        {
+          "letter": "D",
+          "text": "have been"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Bread and butter' is treated as a single item, so it takes a singular verb.",
+      "topic": "Right form of verbs",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P055",
+      "questionText": "'To rain cats and dogs' means —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "to rain lightly"
+        },
+        {
+          "letter": "B",
+          "text": "to rain heavily"
+        },
+        {
+          "letter": "C",
+          "text": "to rain with animals"
+        },
+        {
+          "letter": "D",
+          "text": "to stop raining"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "To rain cats and dogs অর্থ মুষলধারে বৃষ্টি হওয়া।",
+      "topic": "Idioms",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P056",
+      "questionText": "'A black sheep' means —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "a black animal"
+        },
+        {
+          "letter": "B",
+          "text": "a bad person in a family"
+        },
+        {
+          "letter": "C",
+          "text": "a lucky person"
+        },
+        {
+          "letter": "D",
+          "text": "a brave person"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "A black sheep অর্থ পরিবারের কলঙ্ক / খারাপ লোক।",
+      "topic": "Idioms",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P058",
+      "questionText": "What is the feminine form of 'Nephew'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Niece"
+        },
+        {
+          "letter": "B",
+          "text": "Nephewess"
+        },
+        {
+          "letter": "C",
+          "text": "Niecee"
+        },
+        {
+          "letter": "D",
+          "text": "Sister"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Nephew-এর feminine Niece।",
+      "topic": "Gender",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P059",
+      "questionText": "What is the feminine form of 'Fox'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Foxen"
+        },
+        {
+          "letter": "B",
+          "text": "Vixen"
+        },
+        {
+          "letter": "C",
+          "text": "She-fox"
+        },
+        {
+          "letter": "D",
+          "text": "Foxx"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Fox-এর feminine Vixen।",
+      "topic": "Gender",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P060",
+      "questionText": "One who studies birds is called —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Astronomer"
+        },
+        {
+          "letter": "B",
+          "text": "Ornithologist"
+        },
+        {
+          "letter": "C",
+          "text": "Zoologist"
+        },
+        {
+          "letter": "D",
+          "text": "Botanist"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "পাখি নিয়ে অধ্যয়ন করেন যিনি — Ornithologist।",
+      "topic": "One-word substitution",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P477",
+      "questionText": "What is the plural form of 'Sheep'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Sheeps"
+        },
+        {
+          "letter": "B",
+          "text": "Sheep"
+        },
+        {
+          "letter": "C",
+          "text": "Sheepes"
+        },
+        {
+          "letter": "D",
+          "text": "Sheep's"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Sheep-এর plural Sheep-ই থাকে।",
+      "topic": "Plural number",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P478",
+      "questionText": "What is the plural form of 'Deer'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Deers"
+        },
+        {
+          "letter": "B",
+          "text": "Deer"
+        },
+        {
+          "letter": "C",
+          "text": "Deeres"
+        },
+        {
+          "letter": "D",
+          "text": "Deer's"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Deer-এর plural Deer-ই থাকে।",
+      "topic": "Plural number",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P479",
+      "questionText": "What is the plural form of 'Furniture'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Furnitures"
+        },
+        {
+          "letter": "B",
+          "text": "Furniture"
+        },
+        {
+          "letter": "C",
+          "text": "Furniturees"
+        },
+        {
+          "letter": "D",
+          "text": "Furnituress"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Furniture অগণনীয় (uncountable) — এর plural হয় না।",
+      "topic": "Plural number",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P480",
+      "questionText": "She ___ rice now. (eat)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "eats"
+        },
+        {
+          "letter": "B",
+          "text": "is eating"
+        },
+        {
+          "letter": "C",
+          "text": "ate"
+        },
+        {
+          "letter": "D",
+          "text": "eaten"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এখন চলমান কাজ — present continuous is eating।",
+      "topic": "Tense",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P481",
+      "questionText": "I ___ a book at this moment. (read)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "read"
+        },
+        {
+          "letter": "B",
+          "text": "am reading"
+        },
+        {
+          "letter": "C",
+          "text": "reads"
+        },
+        {
+          "letter": "D",
+          "text": "reading"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "at this moment চলমান কাজ বোঝায় — am reading।",
+      "topic": "Tense",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P482",
+      "questionText": "They ___ since morning. (play)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "have played"
+        },
+        {
+          "letter": "B",
+          "text": "have been playing"
+        },
+        {
+          "letter": "C",
+          "text": "are playing"
+        },
+        {
+          "letter": "D",
+          "text": "played"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "since morning + চলমান — present perfect continuous have been playing।",
+      "topic": "Tense",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P483",
+      "questionText": "She bought ___ umbrella yesterday.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "an"
+        },
+        {
+          "letter": "B",
+          "text": "a"
+        },
+        {
+          "letter": "C",
+          "text": "the"
+        },
+        {
+          "letter": "D",
+          "text": "No article"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'An' is used before 'umbrella' because it starts with a vowel sound.",
+      "topic": "Article",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P484",
+      "questionText": "___ moon shines at night.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A"
+        },
+        {
+          "letter": "B",
+          "text": "An"
+        },
+        {
+          "letter": "C",
+          "text": "The"
+        },
+        {
+          "letter": "D",
+          "text": "No article"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "একমাত্র চাঁদ বোঝাতে The বসে।",
+      "topic": "Article",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P485",
+      "questionText": "He jumped ___ the wall.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "in"
+        },
+        {
+          "letter": "B",
+          "text": "on"
+        },
+        {
+          "letter": "C",
+          "text": "over"
+        },
+        {
+          "letter": "D",
+          "text": "at"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "দেয়াল পেরিয়ে যাওয়া অর্থে over বসে।",
+      "topic": "Preposition",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P486",
+      "questionText": "He sat ___ me.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "beside"
+        },
+        {
+          "letter": "B",
+          "text": "besides"
+        },
+        {
+          "letter": "C",
+          "text": "between"
+        },
+        {
+          "letter": "D",
+          "text": "among"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "পাশে অর্থে beside বসে।",
+      "topic": "Preposition",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P487",
+      "questionText": "The synonym of 'Clever' is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Foolish"
+        },
+        {
+          "letter": "B",
+          "text": "Smart"
+        },
+        {
+          "letter": "C",
+          "text": "Dull"
+        },
+        {
+          "letter": "D",
+          "text": "Slow"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Clever-এর synonym Smart।",
+      "topic": "Synonym",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P488",
+      "questionText": "The synonym of 'Honest' is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Dishonest"
+        },
+        {
+          "letter": "B",
+          "text": "Truthful"
+        },
+        {
+          "letter": "C",
+          "text": "Cunning"
+        },
+        {
+          "letter": "D",
+          "text": "False"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Honest-এর synonym Truthful।",
+      "topic": "Synonym",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P489",
+      "questionText": "The antonym of 'Hot' is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Warm"
+        },
+        {
+          "letter": "B",
+          "text": "Cold"
+        },
+        {
+          "letter": "C",
+          "text": "Cool"
+        },
+        {
+          "letter": "D",
+          "text": "Boiling"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Hot-এর antonym Cold।",
+      "topic": "Antonym",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P490",
+      "questionText": "The antonym of 'Tall' is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "High"
+        },
+        {
+          "letter": "B",
+          "text": "Short"
+        },
+        {
+          "letter": "C",
+          "text": "Long"
+        },
+        {
+          "letter": "D",
+          "text": "Big"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Tall-এর antonym Short।",
+      "topic": "Antonym",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P491",
+      "questionText": "Choose the passive form of: 'She reads a book.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A book is read by her."
+        },
+        {
+          "letter": "B",
+          "text": "A book was read by her."
+        },
+        {
+          "letter": "C",
+          "text": "A book is being read by her."
+        },
+        {
+          "letter": "D",
+          "text": "A book has been read by her."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Present indefinite-এর passive: is + past participle।",
+      "topic": "Voice",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P492",
+      "questionText": "Choose the passive form of: 'I write a letter.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A letter is written by me."
+        },
+        {
+          "letter": "B",
+          "text": "A letter was written by me."
+        },
+        {
+          "letter": "C",
+          "text": "A letter is being written by me."
+        },
+        {
+          "letter": "D",
+          "text": "A letter has been written by me."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Present indefinite-এর passive: is + past participle।",
+      "topic": "Voice",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P493",
+      "questionText": "Rina said, 'I am fine.' The indirect speech is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Rina said that she is fine."
+        },
+        {
+          "letter": "B",
+          "text": "Rina said that she was fine."
+        },
+        {
+          "letter": "C",
+          "text": "Rina said that I was fine."
+        },
+        {
+          "letter": "D",
+          "text": "Rina said that she had been fine."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Reporting verb past tense হলে am → was হয়।",
+      "topic": "Narration",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P494",
+      "questionText": "The correct spelling of the word 'friend' is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Frend"
+        },
+        {
+          "letter": "B",
+          "text": "Friend"
+        },
+        {
+          "letter": "C",
+          "text": "Freind"
+        },
+        {
+          "letter": "D",
+          "text": "Frind"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক বানান Friend।",
+      "topic": "Spelling",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P495",
+      "questionText": "The correct spelling of the word 'because' is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Becaus"
+        },
+        {
+          "letter": "B",
+          "text": "Because"
+        },
+        {
+          "letter": "C",
+          "text": "Becouse"
+        },
+        {
+          "letter": "D",
+          "text": "Bicause"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক বানান Because।",
+      "topic": "Spelling",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P496",
+      "questionText": "This is the ___ mango. (sweet)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "sweeter"
+        },
+        {
+          "letter": "B",
+          "text": "sweetest"
+        },
+        {
+          "letter": "C",
+          "text": "sweet"
+        },
+        {
+          "letter": "D",
+          "text": "more sweet"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Superlative degree: the sweetest।",
+      "topic": "Degree",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P497",
+      "questionText": "Karim is ___ than Rahim. (wise)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "wise"
+        },
+        {
+          "letter": "B",
+          "text": "wiser"
+        },
+        {
+          "letter": "C",
+          "text": "wisest"
+        },
+        {
+          "letter": "D",
+          "text": "more wise"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Comparative degree: wiser than।",
+      "topic": "Degree",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P499",
+      "questionText": "Birds ___ in the sky. (fly)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "flies"
+        },
+        {
+          "letter": "B",
+          "text": "fly"
+        },
+        {
+          "letter": "C",
+          "text": "flying"
+        },
+        {
+          "letter": "D",
+          "text": "flew"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Birds plural — fly।",
+      "topic": "Right form of verbs",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P500",
+      "questionText": "'In the nick of time' means —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "at the last moment"
+        },
+        {
+          "letter": "B",
+          "text": "in time of danger"
+        },
+        {
+          "letter": "C",
+          "text": "very late"
+        },
+        {
+          "letter": "D",
+          "text": "on time"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "In the nick of time অর্থ ঠিক শেষ মুহূর্তে।",
+      "topic": "Idioms",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P501",
+      "questionText": "'At the eleventh hour' means —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "at 11 o'clock"
+        },
+        {
+          "letter": "B",
+          "text": "at the last moment"
+        },
+        {
+          "letter": "C",
+          "text": "in the morning"
+        },
+        {
+          "letter": "D",
+          "text": "early"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "At the eleventh hour অর্থ শেষ মুহূর্তে।",
+      "topic": "Idioms",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P502",
+      "questionText": "Choose the correct English of: 'সে একজন ছাত্রী।'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "She is an student."
+        },
+        {
+          "letter": "B",
+          "text": "She are a student."
+        },
+        {
+          "letter": "C",
+          "text": "She is student."
+        },
+        {
+          "letter": "D",
+          "text": "She is a student."
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "\"She is a student\" is the correct translation of \"সে একজন ছাত্রী।\"",
+      "topic": "Translation",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P503",
+      "questionText": "Choose the correct English of: 'ঢাকা বাংলাদেশের রাজধানী।'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Dhaka is the capital of Bangladesh."
+        },
+        {
+          "letter": "B",
+          "text": "Dhaka are the capital of Bangladesh."
+        },
+        {
+          "letter": "C",
+          "text": "Dhaka is a capital of Bangladesh."
+        },
+        {
+          "letter": "D",
+          "text": "Dhaka the capital of Bangladesh."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক অনুবাদ: Dhaka is the capital of Bangladesh।",
+      "topic": "Translation",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P504",
+      "questionText": "What is the feminine form of 'Man'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Men"
+        },
+        {
+          "letter": "B",
+          "text": "Woman"
+        },
+        {
+          "letter": "C",
+          "text": "Female"
+        },
+        {
+          "letter": "D",
+          "text": "Lady"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Man-এর feminine Woman।",
+      "topic": "Gender",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P505",
+      "questionText": "What is the feminine form of 'Brother'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Sister"
+        },
+        {
+          "letter": "B",
+          "text": "Brotheress"
+        },
+        {
+          "letter": "C",
+          "text": "Sistren"
+        },
+        {
+          "letter": "D",
+          "text": "Female"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Brother-এর feminine Sister।",
+      "topic": "Gender",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P506",
+      "questionText": "What is the feminine form of 'Uncle'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Aunty"
+        },
+        {
+          "letter": "B",
+          "text": "Aunt"
+        },
+        {
+          "letter": "C",
+          "text": "Uncleess"
+        },
+        {
+          "letter": "D",
+          "text": "Niece"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Uncle-এর feminine Aunt।",
+      "topic": "Gender",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P507",
+      "questionText": "___ is your name?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Who"
+        },
+        {
+          "letter": "B",
+          "text": "What"
+        },
+        {
+          "letter": "C",
+          "text": "Where"
+        },
+        {
+          "letter": "D",
+          "text": "When"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "নাম জানতে What ব্যবহৃত হয়।",
+      "topic": "Question word",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P508",
+      "questionText": "___ are you going?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "What"
+        },
+        {
+          "letter": "B",
+          "text": "Where"
+        },
+        {
+          "letter": "C",
+          "text": "When"
+        },
+        {
+          "letter": "D",
+          "text": "Why"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "স্থান জানতে Where ব্যবহৃত হয়।",
+      "topic": "Question word",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P509",
+      "questionText": "One who writes dramas is called —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Novelist"
+        },
+        {
+          "letter": "B",
+          "text": "Poet"
+        },
+        {
+          "letter": "C",
+          "text": "Dramatist"
+        },
+        {
+          "letter": "D",
+          "text": "Author"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "নাটক লেখেন যিনি — Dramatist।",
+      "topic": "One-word substitution",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P510",
+      "questionText": "One who writes novels is called —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Novelist"
+        },
+        {
+          "letter": "B",
+          "text": "Poet"
+        },
+        {
+          "letter": "C",
+          "text": "Dramatist"
+        },
+        {
+          "letter": "D",
+          "text": "Author"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "উপন্যাস লেখেন যিনি — Novelist।",
+      "topic": "One-word substitution",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P511",
+      "questionText": "He runs ___ than I. (fast)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "fast"
+        },
+        {
+          "letter": "B",
+          "text": "faster"
+        },
+        {
+          "letter": "C",
+          "text": "fastest"
+        },
+        {
+          "letter": "D",
+          "text": "more fast"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Comparative degree: faster than।",
+      "topic": "Comparative degree",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-0403",
+      "questionText": "Which one is a verb?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Run"
+        },
+        {
+          "letter": "B",
+          "text": "Beauty"
+        },
+        {
+          "letter": "C",
+          "text": "Quick"
+        },
+        {
+          "letter": "D",
+          "text": "Table"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Run' is an action word, so it is a verb; 'beauty' is a noun, 'quick' an adjective, 'table' a noun.",
+      "topic": "Parts of speech",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-0404",
+      "questionText": "What is the plural form of 'Child'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Childs"
+        },
+        {
+          "letter": "B",
+          "text": "Children"
+        },
+        {
+          "letter": "C",
+          "text": "Childes"
+        },
+        {
+          "letter": "D",
+          "text": "Childrens"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The plural of 'child' is 'children' (irregular plural).",
+      "topic": "Plural number",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-0405",
+      "questionText": "What is the plural form of 'Ox'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Oxes"
+        },
+        {
+          "letter": "B",
+          "text": "Oxen"
+        },
+        {
+          "letter": "C",
+          "text": "Oxs"
+        },
+        {
+          "letter": "D",
+          "text": "Oxens"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The plural of 'ox' is 'oxen'.",
+      "topic": "Plural number",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-0406",
+      "questionText": "He ___ to school every day.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "go"
+        },
+        {
+          "letter": "B",
+          "text": "goes"
+        },
+        {
+          "letter": "C",
+          "text": "went"
+        },
+        {
+          "letter": "D",
+          "text": "going"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "With third-person singular 'he' in present simple, the verb takes -es: 'goes'.",
+      "topic": "Tense",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-0407",
+      "questionText": "What is the past form of 'Go'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Goed"
+        },
+        {
+          "letter": "B",
+          "text": "Went"
+        },
+        {
+          "letter": "C",
+          "text": "Gone"
+        },
+        {
+          "letter": "D",
+          "text": "Going"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The past form of 'go' is 'went'; 'gone' is the past participle.",
+      "topic": "Tense",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-0408",
+      "questionText": "I ___ reading a book now.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "am"
+        },
+        {
+          "letter": "B",
+          "text": "is"
+        },
+        {
+          "letter": "C",
+          "text": "are"
+        },
+        {
+          "letter": "D",
+          "text": "was"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "With 'I' in present continuous, the auxiliary is 'am'.",
+      "topic": "Tense",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-0409",
+      "questionText": "The sun rises ___ the east.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "in"
+        },
+        {
+          "letter": "B",
+          "text": "at"
+        },
+        {
+          "letter": "C",
+          "text": "on"
+        },
+        {
+          "letter": "D",
+          "text": "to"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'In the east' is the correct prepositional phrase for direction.",
+      "topic": "Preposition",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-0410",
+      "questionText": "He goes to school ___ the morning.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "in"
+        },
+        {
+          "letter": "B",
+          "text": "at"
+        },
+        {
+          "letter": "C",
+          "text": "on"
+        },
+        {
+          "letter": "D",
+          "text": "by"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'In the morning' is the correct phrase (in + part of the day).",
+      "topic": "Preposition",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-0411",
+      "questionText": "___ sun rises in the east.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A"
+        },
+        {
+          "letter": "B",
+          "text": "An"
+        },
+        {
+          "letter": "C",
+          "text": "The"
+        },
+        {
+          "letter": "D",
+          "text": "No article"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'The sun' is a unique object, so the definite article 'the' is used.",
+      "topic": "Article",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-0412",
+      "questionText": "The synonym of 'Happy' is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Glad"
+        },
+        {
+          "letter": "B",
+          "text": "Sad"
+        },
+        {
+          "letter": "C",
+          "text": "Angry"
+        },
+        {
+          "letter": "D",
+          "text": "Tired"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Happy' and 'glad' both mean feeling pleased.",
+      "topic": "Synonym",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-0413",
+      "questionText": "The antonym of 'Rich' is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Poor"
+        },
+        {
+          "letter": "B",
+          "text": "Wealthy"
+        },
+        {
+          "letter": "C",
+          "text": "Strong"
+        },
+        {
+          "letter": "D",
+          "text": "Brave"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Rich' means having much money; its opposite is 'poor'.",
+      "topic": "Antonym",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-0414",
+      "questionText": "Which of these words is spelt correctly?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Beautiful"
+        },
+        {
+          "letter": "B",
+          "text": "Beautifull"
+        },
+        {
+          "letter": "C",
+          "text": "Beutiful"
+        },
+        {
+          "letter": "D",
+          "text": "Beautifel"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Beautiful' is the correct spelling.",
+      "topic": "Spelling",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-0415",
+      "questionText": "What is the feminine form of 'King'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Queen"
+        },
+        {
+          "letter": "B",
+          "text": "Princess"
+        },
+        {
+          "letter": "C",
+          "text": "Lady"
+        },
+        {
+          "letter": "D",
+          "text": "Mistress"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The feminine form of 'king' is 'queen'.",
+      "topic": "Gender",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-0416",
+      "questionText": "Choose the passive form of: 'He eats rice.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Rice is eaten by him."
+        },
+        {
+          "letter": "B",
+          "text": "Rice was eaten by him."
+        },
+        {
+          "letter": "C",
+          "text": "Rice is eating by him."
+        },
+        {
+          "letter": "D",
+          "text": "Rice eats by him."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Present simple active becomes present simple passive: 'is eaten'.",
+      "topic": "Voice",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-0417",
+      "questionText": "Choose the correct English of: 'আমি একজন শিক্ষক।'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "I am a teacher."
+        },
+        {
+          "letter": "B",
+          "text": "I is a teacher."
+        },
+        {
+          "letter": "C",
+          "text": "I am teacher."
+        },
+        {
+          "letter": "D",
+          "text": "I are a teacher."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'I am a teacher' is the correct translation.",
+      "topic": "Translation",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-0418",
+      "questionText": "Dhaka is ___ than Chittagong in population.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "bigger"
+        },
+        {
+          "letter": "B",
+          "text": "big"
+        },
+        {
+          "letter": "C",
+          "text": "biggest"
+        },
+        {
+          "letter": "D",
+          "text": "more big"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "With 'than', the comparative form 'bigger' is needed.",
+      "topic": "Comparative degree",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-0419",
+      "questionText": "She is afraid ___ the dark.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "of"
+        },
+        {
+          "letter": "B",
+          "text": "from"
+        },
+        {
+          "letter": "C",
+          "text": "by"
+        },
+        {
+          "letter": "D",
+          "text": "with"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Afraid of' is the correct collocation.",
+      "topic": "Preposition",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-0420",
+      "questionText": "___ is your father? — He is a teacher.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "What"
+        },
+        {
+          "letter": "B",
+          "text": "Who"
+        },
+        {
+          "letter": "C",
+          "text": "Where"
+        },
+        {
+          "letter": "D",
+          "text": "When"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The answer is a person, so the question word is 'who'.",
+      "topic": "Question word",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-0421",
+      "questionText": "The synonym of 'Big' is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Large"
+        },
+        {
+          "letter": "B",
+          "text": "Small"
+        },
+        {
+          "letter": "C",
+          "text": "Tiny"
+        },
+        {
+          "letter": "D",
+          "text": "Little"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Big' and 'large' both mean of great size.",
+      "topic": "Synonym",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-0422",
+      "questionText": "They ___ playing football now.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "is"
+        },
+        {
+          "letter": "B",
+          "text": "are"
+        },
+        {
+          "letter": "C",
+          "text": "was"
+        },
+        {
+          "letter": "D",
+          "text": "has"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "With plural 'they' in present continuous, the auxiliary is 'are'.",
+      "topic": "Tense",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    }
+  ]
+}

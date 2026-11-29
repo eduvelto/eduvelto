@@ -1,0 +1,552 @@
+{
+  "slug": "admission-ju-english",
+  "bank": "admission",
+  "kind": "practice",
+  "exam": "JU",
+  "examBn": "জাহাঙ্গীরনগর বিশ্ববিদ্যালয়",
+  "subject": "English",
+  "subjectBn": "ইংরেজি",
+  "count": 20,
+  "questions": [
+    {
+      "id": "ADMQ-JU021",
+      "questionText": "Choose the correct passive form: 'He eats rice.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Rice has been eaten by him."
+        },
+        {
+          "letter": "B",
+          "text": "Rice was eaten by him."
+        },
+        {
+          "letter": "C",
+          "text": "Rice is eaten by him."
+        },
+        {
+          "letter": "D",
+          "text": "Rice is being eaten by him."
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Present indefinite → am/is/are + past participle.",
+      "topic": "Voice",
+      "difficulty": "easy",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU022",
+      "questionText": "Choose the correct indirect speech: He said, 'I will go tomorrow.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "He said that he would go tomorrow."
+        },
+        {
+          "letter": "B",
+          "text": "He said that he would go the next day."
+        },
+        {
+          "letter": "C",
+          "text": "He said that he will go tomorrow."
+        },
+        {
+          "letter": "D",
+          "text": "He said that I will go the next day."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "In indirect speech 'will' becomes 'would' and 'tomorrow' becomes 'the next day'.",
+      "topic": "Narration",
+      "difficulty": "easy",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU023",
+      "questionText": "Fill in the blank: 'He is afraid ___ dogs.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "from"
+        },
+        {
+          "letter": "B",
+          "text": "by"
+        },
+        {
+          "letter": "C",
+          "text": "of"
+        },
+        {
+          "letter": "D",
+          "text": "at"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'Afraid of' is the correct collocation.",
+      "topic": "Preposition",
+      "difficulty": "easy",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU024",
+      "questionText": "Choose the synonym of 'Tired'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "active"
+        },
+        {
+          "letter": "B",
+          "text": "fresh"
+        },
+        {
+          "letter": "C",
+          "text": "exhausted"
+        },
+        {
+          "letter": "D",
+          "text": "lively"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'Tired' means exhausted, so its synonym is 'exhausted'.",
+      "topic": "Synonym",
+      "difficulty": "easy",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU025",
+      "questionText": "Choose the antonym of 'Weak'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "tired"
+        },
+        {
+          "letter": "B",
+          "text": "lazy"
+        },
+        {
+          "letter": "C",
+          "text": "feeble"
+        },
+        {
+          "letter": "D",
+          "text": "strong"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "The opposite of 'weak' is 'strong'.",
+      "topic": "Antonym",
+      "difficulty": "easy",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU026",
+      "questionText": "Choose the correct spelling of the word meaning 'a place where books are kept'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Librery"
+        },
+        {
+          "letter": "B",
+          "text": "Library"
+        },
+        {
+          "letter": "C",
+          "text": "Librare"
+        },
+        {
+          "letter": "D",
+          "text": "Libary"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The correct spelling is 'Library'.",
+      "topic": "Spelling",
+      "difficulty": "easy",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU027",
+      "questionText": "Fill in the blank: 'I wish I ___ a bird.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "were"
+        },
+        {
+          "letter": "B",
+          "text": "was"
+        },
+        {
+          "letter": "C",
+          "text": "have been"
+        },
+        {
+          "letter": "D",
+          "text": "am"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "After 'wish', 'were' is used for unreal present (subjunctive).",
+      "topic": "Right form of verb",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU028",
+      "questionText": "Fill in the blank: 'If you study hard, you ___ succeed.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "would have"
+        },
+        {
+          "letter": "B",
+          "text": "would"
+        },
+        {
+          "letter": "C",
+          "text": "will"
+        },
+        {
+          "letter": "D",
+          "text": "can"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "First conditional: If + present, will + base verb.",
+      "topic": "Conditional",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU029",
+      "questionText": "Fill in the blank: '___ Mount Everest is the highest mountain in the world.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "An"
+        },
+        {
+          "letter": "B",
+          "text": "A"
+        },
+        {
+          "letter": "C",
+          "text": "The"
+        },
+        {
+          "letter": "D",
+          "text": "No article"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "No article is used before the name of a mountain peak.",
+      "topic": "Article",
+      "difficulty": "easy",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU030",
+      "questionText": "What does 'to break the ice' mean?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "To start a conversation"
+        },
+        {
+          "letter": "B",
+          "text": "To break frozen water"
+        },
+        {
+          "letter": "C",
+          "text": "To end a friendship"
+        },
+        {
+          "letter": "D",
+          "text": "To feel cold"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Break the ice' means to start a conversation in a social setting.",
+      "topic": "Idiom",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU031",
+      "questionText": "Choose the correct active form: 'A song was sung by her.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "She is singing a song."
+        },
+        {
+          "letter": "B",
+          "text": "She has sung a song."
+        },
+        {
+          "letter": "C",
+          "text": "She sings a song."
+        },
+        {
+          "letter": "D",
+          "text": "She sang a song."
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Past indefinite passive → active past form.",
+      "topic": "Voice",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU032",
+      "questionText": "Fill in the blank: 'He is blind ___ his faults.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "to"
+        },
+        {
+          "letter": "B",
+          "text": "at"
+        },
+        {
+          "letter": "C",
+          "text": "of"
+        },
+        {
+          "letter": "D",
+          "text": "in"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Blind to' means unaware of.",
+      "topic": "Preposition",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU033",
+      "questionText": "Choose the synonym of 'Enormous'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Tiny"
+        },
+        {
+          "letter": "B",
+          "text": "Small"
+        },
+        {
+          "letter": "C",
+          "text": "Little"
+        },
+        {
+          "letter": "D",
+          "text": "Huge"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Enormous means huge or very large.",
+      "topic": "Synonym",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU034",
+      "questionText": "Which word is opposite in meaning to 'Wise'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "foolish"
+        },
+        {
+          "letter": "B",
+          "text": "clever"
+        },
+        {
+          "letter": "C",
+          "text": "intelligent"
+        },
+        {
+          "letter": "D",
+          "text": "smart"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The opposite of 'wise' is 'foolish'.",
+      "topic": "Antonym",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU035",
+      "questionText": "Fill in the blank: 'He ___ here since 2010.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "lived"
+        },
+        {
+          "letter": "B",
+          "text": "is living"
+        },
+        {
+          "letter": "C",
+          "text": "has been living"
+        },
+        {
+          "letter": "D",
+          "text": "lives"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'Since 2010' with duration → present perfect continuous.",
+      "topic": "Tense",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU036",
+      "questionText": "Choose the correct indirect speech: He said to me, 'Are you ill?'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "He asked me are you ill."
+        },
+        {
+          "letter": "B",
+          "text": "He asked me that I was ill."
+        },
+        {
+          "letter": "C",
+          "text": "He asked me if was I ill."
+        },
+        {
+          "letter": "D",
+          "text": "He asked me if I was ill."
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Yes/no question → asked + if/whether + assertive word order.",
+      "topic": "Narration",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU037",
+      "questionText": "Choose the correct spelling of the word meaning 'to receive guests'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Receive"
+        },
+        {
+          "letter": "B",
+          "text": "Riceive"
+        },
+        {
+          "letter": "C",
+          "text": "Recieve"
+        },
+        {
+          "letter": "D",
+          "text": "Receve"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The correct spelling is 'Receive'.",
+      "topic": "Spelling",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU038",
+      "questionText": "What does 'to hit the nail on the head' mean?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "To hurt someone"
+        },
+        {
+          "letter": "B",
+          "text": "To say exactly the right thing"
+        },
+        {
+          "letter": "C",
+          "text": "To hammer a nail"
+        },
+        {
+          "letter": "D",
+          "text": "To miss the point"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "It means to describe something exactly right.",
+      "topic": "Idiom",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU039",
+      "questionText": "Fill in the blank: 'The number of students ___ increasing.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "are"
+        },
+        {
+          "letter": "B",
+          "text": "is"
+        },
+        {
+          "letter": "C",
+          "text": "were"
+        },
+        {
+          "letter": "D",
+          "text": "have been"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'The number of' takes a singular verb.",
+      "topic": "Grammar: agreement",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU040",
+      "questionText": "Fill in the blank: 'He deals ___ rice.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "with"
+        },
+        {
+          "letter": "B",
+          "text": "in"
+        },
+        {
+          "letter": "C",
+          "text": "for"
+        },
+        {
+          "letter": "D",
+          "text": "on"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Deal in' means to trade in something.",
+      "topic": "Preposition",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    }
+  ]
+}

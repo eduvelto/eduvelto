@@ -1,0 +1,5385 @@
+{
+  "slug": "job-bank-mathematics",
+  "bank": "job",
+  "kind": "practice",
+  "exam": "bank",
+  "examBn": "ব্যাংক",
+  "subject": "Mathematics",
+  "subjectBn": "গণিত",
+  "count": 199,
+  "questions": [
+    {
+      "id": "JOBQ-I241",
+      "questionText": "A thing is bought for Tk. 800 and sold at a profit of 25%. What is the selling price?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1000"
+        },
+        {
+          "letter": "B",
+          "text": "1100"
+        },
+        {
+          "letter": "C",
+          "text": "950"
+        },
+        {
+          "letter": "D",
+          "text": "1050"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Profit = 800 × 25% = Tk. 200; SP = 800 + 200 = Tk. 1000.",
+      "topic": "Profit and loss",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I242",
+      "questionText": "Tk. 1200 is divided between A and B in the ratio 1:2. How much does A get?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "500"
+        },
+        {
+          "letter": "B",
+          "text": "350"
+        },
+        {
+          "letter": "C",
+          "text": "400"
+        },
+        {
+          "letter": "D",
+          "text": "300"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "A's share = 1200 × 1/(1+2) = Tk. 400.",
+      "topic": "Ratio and proportion",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I243",
+      "questionText": "What is the LCM of 6 and 9?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "12"
+        },
+        {
+          "letter": "B",
+          "text": "18"
+        },
+        {
+          "letter": "C",
+          "text": "30"
+        },
+        {
+          "letter": "D",
+          "text": "24"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "LCM(6, 9) = 18.",
+      "topic": "LCM and HCF",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I244",
+      "questionText": "What is the HCF (GCD) of 28 and 42?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "12"
+        },
+        {
+          "letter": "B",
+          "text": "14"
+        },
+        {
+          "letter": "C",
+          "text": "10"
+        },
+        {
+          "letter": "D",
+          "text": "16"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "HCF(28, 42) = 14.",
+      "topic": "LCM and HCF",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I245",
+      "questionText": "What is the simple interest on Tk. 1000 at 8% per annum for 4 years?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "320"
+        },
+        {
+          "letter": "B",
+          "text": "120"
+        },
+        {
+          "letter": "C",
+          "text": "720"
+        },
+        {
+          "letter": "D",
+          "text": "220"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "SI = P×R×T/100 = 1000×8×4/100 = Tk. 320.",
+      "topic": "Simple interest",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I246",
+      "questionText": "A train covers 180 km in 6 hours. What is its speed in km/h?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "30"
+        },
+        {
+          "letter": "B",
+          "text": "50"
+        },
+        {
+          "letter": "C",
+          "text": "40"
+        },
+        {
+          "letter": "D",
+          "text": "60"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Speed = distance/time = 180/6 = 30 km/h.",
+      "topic": "Speed and distance",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I247",
+      "questionText": "If x = 3, what is the value of 2x + 1?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "4"
+        },
+        {
+          "letter": "B",
+          "text": "7"
+        },
+        {
+          "letter": "C",
+          "text": "15"
+        },
+        {
+          "letter": "D",
+          "text": "12"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "2×3 + 1 = 6 + 1 = 7.",
+      "topic": "Algebra",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I248",
+      "questionText": "What is the square of 21?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "541"
+        },
+        {
+          "letter": "B",
+          "text": "466"
+        },
+        {
+          "letter": "C",
+          "text": "416"
+        },
+        {
+          "letter": "D",
+          "text": "441"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "21² = 441.",
+      "topic": "Squares and roots",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I249",
+      "questionText": "What is the square root of 196?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "16"
+        },
+        {
+          "letter": "B",
+          "text": "19"
+        },
+        {
+          "letter": "C",
+          "text": "14"
+        },
+        {
+          "letter": "D",
+          "text": "12"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "√196 = 14 because 14² = 196.",
+      "topic": "Squares and roots",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I250",
+      "questionText": "The marked price of an article is Tk. 400. If a discount of 10% is given, what is the selling price?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "360"
+        },
+        {
+          "letter": "B",
+          "text": "460"
+        },
+        {
+          "letter": "C",
+          "text": "260"
+        },
+        {
+          "letter": "D",
+          "text": "310"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Discount = 400 × 10% = Tk. 40; SP = 400 − 40 = Tk. 360.",
+      "topic": "Profit and loss",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I251",
+      "questionText": "5% of 500 is how much?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "5"
+        },
+        {
+          "letter": "B",
+          "text": "25"
+        },
+        {
+          "letter": "C",
+          "text": "45"
+        },
+        {
+          "letter": "D",
+          "text": "35"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "5% of 500 = 500 × 5/100 = 25.",
+      "topic": "Percentage",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I252",
+      "questionText": "A thing is bought for Tk. 500 and sold at a profit of 10%. What is the selling price?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "525"
+        },
+        {
+          "letter": "B",
+          "text": "600"
+        },
+        {
+          "letter": "C",
+          "text": "650"
+        },
+        {
+          "letter": "D",
+          "text": "550"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Profit = 500 × 10% = Tk. 50; SP = 500 + 50 = Tk. 550.",
+      "topic": "Profit and loss",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I253",
+      "questionText": "Tk. 1200 is divided between A and B in the ratio 1:3. How much does A get?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "300"
+        },
+        {
+          "letter": "B",
+          "text": "400"
+        },
+        {
+          "letter": "C",
+          "text": "350"
+        },
+        {
+          "letter": "D",
+          "text": "200"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "A's share = 1200 × 1/(1+3) = Tk. 300.",
+      "topic": "Ratio and proportion",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I254",
+      "questionText": "What is the average of 65, 70, 25, 40?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "50"
+        },
+        {
+          "letter": "B",
+          "text": "45"
+        },
+        {
+          "letter": "C",
+          "text": "60"
+        },
+        {
+          "letter": "D",
+          "text": "55"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Sum = 200; average = 200/4 = 50.",
+      "topic": "Average",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I255",
+      "questionText": "What is the LCM of 4 and 6?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "24"
+        },
+        {
+          "letter": "B",
+          "text": "18"
+        },
+        {
+          "letter": "C",
+          "text": "12"
+        },
+        {
+          "letter": "D",
+          "text": "6"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "LCM(4, 6) = 12.",
+      "topic": "LCM and HCF",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I256",
+      "questionText": "What is the HCF (GCD) of 15 and 25?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1"
+        },
+        {
+          "letter": "B",
+          "text": "3"
+        },
+        {
+          "letter": "C",
+          "text": "5"
+        },
+        {
+          "letter": "D",
+          "text": "7"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "HCF(15, 25) = 5.",
+      "topic": "LCM and HCF",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I257",
+      "questionText": "What is the simple interest on Tk. 8000 at 8% per annum for 2 years?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1180"
+        },
+        {
+          "letter": "B",
+          "text": "1380"
+        },
+        {
+          "letter": "C",
+          "text": "1280"
+        },
+        {
+          "letter": "D",
+          "text": "1680"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "SI = P×R×T/100 = 8000×8×2/100 = Tk. 1280.",
+      "topic": "Simple interest",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I258",
+      "questionText": "A can do a work in 6 days and B in 12 days. In how many days can they do it together?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "7"
+        },
+        {
+          "letter": "B",
+          "text": "2"
+        },
+        {
+          "letter": "C",
+          "text": "4"
+        },
+        {
+          "letter": "D",
+          "text": "1"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Together in 1 day they do 1/6 + 1/12 = 18/72 of the work, so days = 72/18 = 4.",
+      "topic": "Time and work",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I259",
+      "questionText": "If x = 6, what is the value of 3x + 3?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "24"
+        },
+        {
+          "letter": "B",
+          "text": "26"
+        },
+        {
+          "letter": "C",
+          "text": "21"
+        },
+        {
+          "letter": "D",
+          "text": "29"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "3×6 + 3 = 18 + 3 = 21.",
+      "topic": "Algebra",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I260",
+      "questionText": "What is the square of 30?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1000"
+        },
+        {
+          "letter": "B",
+          "text": "925"
+        },
+        {
+          "letter": "C",
+          "text": "850"
+        },
+        {
+          "letter": "D",
+          "text": "900"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "30² = 900.",
+      "topic": "Squares and roots",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I261",
+      "questionText": "What is the square root of 256?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "21"
+        },
+        {
+          "letter": "B",
+          "text": "12"
+        },
+        {
+          "letter": "C",
+          "text": "18"
+        },
+        {
+          "letter": "D",
+          "text": "16"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "√256 = 16 because 16² = 256.",
+      "topic": "Squares and roots",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I262",
+      "questionText": "The marked price of an article is Tk. 1000. If a discount of 20% is given, what is the selling price?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1000"
+        },
+        {
+          "letter": "B",
+          "text": "800"
+        },
+        {
+          "letter": "C",
+          "text": "700"
+        },
+        {
+          "letter": "D",
+          "text": "850"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Discount = 1000 × 20% = Tk. 200; SP = 1000 − 200 = Tk. 800.",
+      "topic": "Profit and loss",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I263",
+      "questionText": "40% of 600 is how much?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "190"
+        },
+        {
+          "letter": "B",
+          "text": "290"
+        },
+        {
+          "letter": "C",
+          "text": "230"
+        },
+        {
+          "letter": "D",
+          "text": "240"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "40% of 600 = 600 × 40/100 = 240.",
+      "topic": "Percentage",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I264",
+      "questionText": "A thing is bought for Tk. 400 and sold at a profit of 15%. What is the selling price?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "460"
+        },
+        {
+          "letter": "B",
+          "text": "510"
+        },
+        {
+          "letter": "C",
+          "text": "560"
+        },
+        {
+          "letter": "D",
+          "text": "410"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Profit = 400 × 15% = Tk. 60; SP = 400 + 60 = Tk. 460.",
+      "topic": "Profit and loss",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I265",
+      "questionText": "What is the simple interest on Tk. 5000 at 5% per annum for 3 years?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "750"
+        },
+        {
+          "letter": "B",
+          "text": "850"
+        },
+        {
+          "letter": "C",
+          "text": "650"
+        },
+        {
+          "letter": "D",
+          "text": "1150"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "SI = P×R×T/100 = 5000×5×3/100 = Tk. 750.",
+      "topic": "Simple interest",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I266",
+      "questionText": "A train covers 300 km in 4 hours. What is its speed in km/h?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "65"
+        },
+        {
+          "letter": "B",
+          "text": "75"
+        },
+        {
+          "letter": "C",
+          "text": "95"
+        },
+        {
+          "letter": "D",
+          "text": "55"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Speed = distance/time = 300/4 = 75 km/h.",
+      "topic": "Speed and distance",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I267",
+      "questionText": "If x = 5, what is the value of 4x + 3?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "31"
+        },
+        {
+          "letter": "B",
+          "text": "23"
+        },
+        {
+          "letter": "C",
+          "text": "28"
+        },
+        {
+          "letter": "D",
+          "text": "20"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "4×5 + 3 = 20 + 3 = 23.",
+      "topic": "Algebra",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I268",
+      "questionText": "What is the square of 22?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "509"
+        },
+        {
+          "letter": "B",
+          "text": "459"
+        },
+        {
+          "letter": "C",
+          "text": "534"
+        },
+        {
+          "letter": "D",
+          "text": "484"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "22² = 484.",
+      "topic": "Squares and roots",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I269",
+      "questionText": "What is the square root of 121?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "11"
+        },
+        {
+          "letter": "B",
+          "text": "13"
+        },
+        {
+          "letter": "C",
+          "text": "16"
+        },
+        {
+          "letter": "D",
+          "text": "9"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "√121 = 11 because 11² = 121.",
+      "topic": "Squares and roots",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I270",
+      "questionText": "The marked price of an article is Tk. 800. If a discount of 25% is given, what is the selling price?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "600"
+        },
+        {
+          "letter": "B",
+          "text": "550"
+        },
+        {
+          "letter": "C",
+          "text": "700"
+        },
+        {
+          "letter": "D",
+          "text": "650"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Discount = 800 × 25% = Tk. 200; SP = 800 − 200 = Tk. 600.",
+      "topic": "Profit and loss",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I271",
+      "questionText": "10% of 600 is how much?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "60"
+        },
+        {
+          "letter": "B",
+          "text": "80"
+        },
+        {
+          "letter": "C",
+          "text": "10"
+        },
+        {
+          "letter": "D",
+          "text": "110"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "10% of 600 = 600 × 10/100 = 60.",
+      "topic": "Percentage",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I272",
+      "questionText": "A thing is bought for Tk. 250 and sold at a profit of 20%. What is the selling price?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "350"
+        },
+        {
+          "letter": "B",
+          "text": "250"
+        },
+        {
+          "letter": "C",
+          "text": "275"
+        },
+        {
+          "letter": "D",
+          "text": "300"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Profit = 250 × 20% = Tk. 50; SP = 250 + 50 = Tk. 300.",
+      "topic": "Profit and loss",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I273",
+      "questionText": "What is the LCM of 14 and 21?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "54"
+        },
+        {
+          "letter": "B",
+          "text": "36"
+        },
+        {
+          "letter": "C",
+          "text": "42"
+        },
+        {
+          "letter": "D",
+          "text": "30"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "LCM(14, 21) = 42.",
+      "topic": "LCM and HCF",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I274",
+      "questionText": "What is the HCF (GCD) of 24 and 36?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "14"
+        },
+        {
+          "letter": "B",
+          "text": "15"
+        },
+        {
+          "letter": "C",
+          "text": "10"
+        },
+        {
+          "letter": "D",
+          "text": "12"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "HCF(24, 36) = 12.",
+      "topic": "LCM and HCF",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I275",
+      "questionText": "What is the simple interest on Tk. 10000 at 5% per annum for 4 years?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2000"
+        },
+        {
+          "letter": "B",
+          "text": "2400"
+        },
+        {
+          "letter": "C",
+          "text": "2200"
+        },
+        {
+          "letter": "D",
+          "text": "2100"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "SI = P×R×T/100 = 10000×5×4/100 = Tk. 2000.",
+      "topic": "Simple interest",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I276",
+      "questionText": "A can do a work in 10 days and B in 15 days. In how many days can they do it together?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "8"
+        },
+        {
+          "letter": "B",
+          "text": "4"
+        },
+        {
+          "letter": "C",
+          "text": "3"
+        },
+        {
+          "letter": "D",
+          "text": "6"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Together in 1 day they do 1/10 + 1/15 = 25/150 of the work, so days = 150/25 = 6.",
+      "topic": "Time and work",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I277",
+      "questionText": "A train covers 150 km in 5 hours. What is its speed in km/h?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "30"
+        },
+        {
+          "letter": "B",
+          "text": "50"
+        },
+        {
+          "letter": "C",
+          "text": "20"
+        },
+        {
+          "letter": "D",
+          "text": "60"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Speed = distance/time = 150/5 = 30 km/h.",
+      "topic": "Speed and distance",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I278",
+      "questionText": "If x = 8, what is the value of 4x + 1?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "41"
+        },
+        {
+          "letter": "B",
+          "text": "30"
+        },
+        {
+          "letter": "C",
+          "text": "36"
+        },
+        {
+          "letter": "D",
+          "text": "33"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "4×8 + 1 = 32 + 1 = 33.",
+      "topic": "Algebra",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I279",
+      "questionText": "What is the square of 13?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "194"
+        },
+        {
+          "letter": "B",
+          "text": "169"
+        },
+        {
+          "letter": "C",
+          "text": "219"
+        },
+        {
+          "letter": "D",
+          "text": "269"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "13² = 169.",
+      "topic": "Squares and roots",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I280",
+      "questionText": "The marked price of an article is Tk. 1200. If a discount of 20% is given, what is the selling price?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "960"
+        },
+        {
+          "letter": "B",
+          "text": "910"
+        },
+        {
+          "letter": "C",
+          "text": "1160"
+        },
+        {
+          "letter": "D",
+          "text": "1060"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Discount = 1200 × 20% = Tk. 240; SP = 1200 − 240 = Tk. 960.",
+      "topic": "Profit and loss",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I281",
+      "questionText": "5% of 200 is how much?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "10"
+        },
+        {
+          "letter": "B",
+          "text": "110"
+        },
+        {
+          "letter": "C",
+          "text": "-10"
+        },
+        {
+          "letter": "D",
+          "text": "0"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "5% of 200 = 200 × 5/100 = 10.",
+      "topic": "Percentage",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I282",
+      "questionText": "A thing is bought for Tk. 100 and sold at a profit of 15%. What is the selling price?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "115"
+        },
+        {
+          "letter": "B",
+          "text": "140"
+        },
+        {
+          "letter": "C",
+          "text": "90"
+        },
+        {
+          "letter": "D",
+          "text": "165"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Profit = 100 × 15% = Tk. 15; SP = 100 + 15 = Tk. 115.",
+      "topic": "Profit and loss",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I283",
+      "questionText": "What is the LCM of 15 and 20?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "84"
+        },
+        {
+          "letter": "B",
+          "text": "66"
+        },
+        {
+          "letter": "C",
+          "text": "48"
+        },
+        {
+          "letter": "D",
+          "text": "60"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "LCM(15, 20) = 60.",
+      "topic": "LCM and HCF",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I284",
+      "questionText": "What is the HCF (GCD) of 20 and 30?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "10"
+        },
+        {
+          "letter": "B",
+          "text": "6"
+        },
+        {
+          "letter": "C",
+          "text": "12"
+        },
+        {
+          "letter": "D",
+          "text": "8"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "HCF(20, 30) = 10.",
+      "topic": "LCM and HCF",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I285",
+      "questionText": "What is the simple interest on Tk. 1000 at 5% per annum for 2 years?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0"
+        },
+        {
+          "letter": "B",
+          "text": "200"
+        },
+        {
+          "letter": "C",
+          "text": "-100"
+        },
+        {
+          "letter": "D",
+          "text": "100"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "SI = P×R×T/100 = 1000×5×2/100 = Tk. 100.",
+      "topic": "Simple interest",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I286",
+      "questionText": "A can do a work in 20 days and B in 30 days. In how many days can they do it together?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "9"
+        },
+        {
+          "letter": "B",
+          "text": "15"
+        },
+        {
+          "letter": "C",
+          "text": "17"
+        },
+        {
+          "letter": "D",
+          "text": "12"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Together in 1 day they do 1/20 + 1/30 = 50/600 of the work, so days = 600/50 = 12.",
+      "topic": "Time and work",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I287",
+      "questionText": "A train covers 240 km in 5 hours. What is its speed in km/h?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "68"
+        },
+        {
+          "letter": "B",
+          "text": "78"
+        },
+        {
+          "letter": "C",
+          "text": "58"
+        },
+        {
+          "letter": "D",
+          "text": "48"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Speed = distance/time = 240/5 = 48 km/h.",
+      "topic": "Speed and distance",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I288",
+      "questionText": "If x = 3, what is the value of 4x + 1?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "10"
+        },
+        {
+          "letter": "B",
+          "text": "13"
+        },
+        {
+          "letter": "C",
+          "text": "16"
+        },
+        {
+          "letter": "D",
+          "text": "21"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "4×3 + 1 = 12 + 1 = 13.",
+      "topic": "Algebra",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I289",
+      "questionText": "What is the square of 24?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "526"
+        },
+        {
+          "letter": "B",
+          "text": "676"
+        },
+        {
+          "letter": "C",
+          "text": "576"
+        },
+        {
+          "letter": "D",
+          "text": "601"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "24² = 576.",
+      "topic": "Squares and roots",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I290",
+      "questionText": "The marked price of an article is Tk. 400. If a discount of 15% is given, what is the selling price?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "390"
+        },
+        {
+          "letter": "B",
+          "text": "240"
+        },
+        {
+          "letter": "C",
+          "text": "540"
+        },
+        {
+          "letter": "D",
+          "text": "340"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Discount = 400 × 15% = Tk. 60; SP = 400 − 60 = Tk. 340.",
+      "topic": "Profit and loss",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I291",
+      "questionText": "10% of 1500 is how much?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "130"
+        },
+        {
+          "letter": "B",
+          "text": "150"
+        },
+        {
+          "letter": "C",
+          "text": "100"
+        },
+        {
+          "letter": "D",
+          "text": "160"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "10% of 1500 = 1500 × 10/100 = 150.",
+      "topic": "Percentage",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I292",
+      "questionText": "A thing is bought for Tk. 100 and sold at a profit of 20%. What is the selling price?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "120"
+        },
+        {
+          "letter": "B",
+          "text": "170"
+        },
+        {
+          "letter": "C",
+          "text": "145"
+        },
+        {
+          "letter": "D",
+          "text": "70"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Profit = 100 × 20% = Tk. 20; SP = 100 + 20 = Tk. 120.",
+      "topic": "Profit and loss",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I293",
+      "questionText": "Tk. 900 is divided between A and B in the ratio 1:3. How much does A get?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "375"
+        },
+        {
+          "letter": "B",
+          "text": "125"
+        },
+        {
+          "letter": "C",
+          "text": "325"
+        },
+        {
+          "letter": "D",
+          "text": "225"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "A's share = 900 × 1/(1+3) = Tk. 225.",
+      "topic": "Ratio and proportion",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I294",
+      "questionText": "What is the LCM of 10 and 15?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "30"
+        },
+        {
+          "letter": "B",
+          "text": "36"
+        },
+        {
+          "letter": "C",
+          "text": "18"
+        },
+        {
+          "letter": "D",
+          "text": "24"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "LCM(10, 15) = 30.",
+      "topic": "LCM and HCF",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I295",
+      "questionText": "What is the HCF (GCD) of 18 and 27?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "5"
+        },
+        {
+          "letter": "B",
+          "text": "9"
+        },
+        {
+          "letter": "C",
+          "text": "7"
+        },
+        {
+          "letter": "D",
+          "text": "11"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "HCF(18, 27) = 9.",
+      "topic": "LCM and HCF",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I296",
+      "questionText": "What is the simple interest on Tk. 1000 at 10% per annum for 2 years?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "200"
+        },
+        {
+          "letter": "B",
+          "text": "100"
+        },
+        {
+          "letter": "C",
+          "text": "600"
+        },
+        {
+          "letter": "D",
+          "text": "400"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "SI = P×R×T/100 = 1000×10×2/100 = Tk. 200.",
+      "topic": "Simple interest",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I297",
+      "questionText": "A train covers 300 km in 6 hours. What is its speed in km/h?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "40"
+        },
+        {
+          "letter": "B",
+          "text": "50"
+        },
+        {
+          "letter": "C",
+          "text": "30"
+        },
+        {
+          "letter": "D",
+          "text": "60"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Speed = distance/time = 300/6 = 50 km/h.",
+      "topic": "Speed and distance",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I298",
+      "questionText": "If x = 6, what is the value of 5x + 3?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "33"
+        },
+        {
+          "letter": "B",
+          "text": "30"
+        },
+        {
+          "letter": "C",
+          "text": "38"
+        },
+        {
+          "letter": "D",
+          "text": "41"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "5×6 + 3 = 30 + 3 = 33.",
+      "topic": "Algebra",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I299",
+      "questionText": "What is the square root of 289?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "13"
+        },
+        {
+          "letter": "B",
+          "text": "15"
+        },
+        {
+          "letter": "C",
+          "text": "17"
+        },
+        {
+          "letter": "D",
+          "text": "21"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "√289 = 17 because 17² = 289.",
+      "topic": "Squares and roots",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I300",
+      "questionText": "40% of 240 is how much?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "116"
+        },
+        {
+          "letter": "B",
+          "text": "106"
+        },
+        {
+          "letter": "C",
+          "text": "96"
+        },
+        {
+          "letter": "D",
+          "text": "76"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "40% of 240 = 240 × 40/100 = 96.",
+      "topic": "Percentage",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I301",
+      "questionText": "A thing is bought for Tk. 1000 and sold at a profit of 15%. What is the selling price?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1200"
+        },
+        {
+          "letter": "B",
+          "text": "1250"
+        },
+        {
+          "letter": "C",
+          "text": "1175"
+        },
+        {
+          "letter": "D",
+          "text": "1150"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Profit = 1000 × 15% = Tk. 150; SP = 1000 + 150 = Tk. 1150.",
+      "topic": "Profit and loss",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I302",
+      "questionText": "Tk. 800 is divided between A and B in the ratio 2:3. How much does A get?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "470"
+        },
+        {
+          "letter": "B",
+          "text": "220"
+        },
+        {
+          "letter": "C",
+          "text": "420"
+        },
+        {
+          "letter": "D",
+          "text": "320"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "A's share = 800 × 2/(2+3) = Tk. 320.",
+      "topic": "Ratio and proportion",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I303",
+      "questionText": "What is the LCM of 12 and 18?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "36"
+        },
+        {
+          "letter": "B",
+          "text": "24"
+        },
+        {
+          "letter": "C",
+          "text": "60"
+        },
+        {
+          "letter": "D",
+          "text": "42"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "LCM(12, 18) = 36.",
+      "topic": "LCM and HCF",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I304",
+      "questionText": "If x = 8, what is the value of 3x + 5?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "26"
+        },
+        {
+          "letter": "B",
+          "text": "24"
+        },
+        {
+          "letter": "C",
+          "text": "29"
+        },
+        {
+          "letter": "D",
+          "text": "37"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "3×8 + 5 = 24 + 5 = 29.",
+      "topic": "Algebra",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I305",
+      "questionText": "What is the square of 16?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "256"
+        },
+        {
+          "letter": "B",
+          "text": "281"
+        },
+        {
+          "letter": "C",
+          "text": "231"
+        },
+        {
+          "letter": "D",
+          "text": "206"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "16² = 256.",
+      "topic": "Squares and roots",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I306",
+      "questionText": "What is the square root of 225?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "20"
+        },
+        {
+          "letter": "B",
+          "text": "11"
+        },
+        {
+          "letter": "C",
+          "text": "13"
+        },
+        {
+          "letter": "D",
+          "text": "15"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "√225 = 15 because 15² = 225.",
+      "topic": "Squares and roots",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I307",
+      "questionText": "The marked price of an article is Tk. 400. If a discount of 20% is given, what is the selling price?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "420"
+        },
+        {
+          "letter": "B",
+          "text": "320"
+        },
+        {
+          "letter": "C",
+          "text": "220"
+        },
+        {
+          "letter": "D",
+          "text": "520"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Discount = 400 × 20% = Tk. 80; SP = 400 − 80 = Tk. 320.",
+      "topic": "Profit and loss",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I308",
+      "questionText": "60% of 800 is how much?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "430"
+        },
+        {
+          "letter": "B",
+          "text": "480"
+        },
+        {
+          "letter": "C",
+          "text": "530"
+        },
+        {
+          "letter": "D",
+          "text": "500"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "60% of 800 = 800 × 60/100 = 480.",
+      "topic": "Percentage",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I309",
+      "questionText": "What is the HCF (GCD) of 12 and 18?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "12"
+        },
+        {
+          "letter": "B",
+          "text": "2"
+        },
+        {
+          "letter": "C",
+          "text": "9"
+        },
+        {
+          "letter": "D",
+          "text": "6"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "HCF(12, 18) = 6.",
+      "topic": "LCM and HCF",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I310",
+      "questionText": "What is the simple interest on Tk. 1000 at 5% per annum for 5 years?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "250"
+        },
+        {
+          "letter": "B",
+          "text": "350"
+        },
+        {
+          "letter": "C",
+          "text": "450"
+        },
+        {
+          "letter": "D",
+          "text": "650"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "SI = P×R×T/100 = 1000×5×5/100 = Tk. 250.",
+      "topic": "Simple interest",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I311",
+      "questionText": "A train covers 180 km in 3 hours. What is its speed in km/h?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "40"
+        },
+        {
+          "letter": "B",
+          "text": "50"
+        },
+        {
+          "letter": "C",
+          "text": "60"
+        },
+        {
+          "letter": "D",
+          "text": "70"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Speed = distance/time = 180/3 = 60 km/h.",
+      "topic": "Speed and distance",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I312",
+      "questionText": "If x = 4, what is the value of 3x + 2?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "17"
+        },
+        {
+          "letter": "B",
+          "text": "14"
+        },
+        {
+          "letter": "C",
+          "text": "9"
+        },
+        {
+          "letter": "D",
+          "text": "22"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "3×4 + 2 = 12 + 2 = 14.",
+      "topic": "Algebra",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I313",
+      "questionText": "What is the square root of 361?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "23"
+        },
+        {
+          "letter": "B",
+          "text": "19"
+        },
+        {
+          "letter": "C",
+          "text": "15"
+        },
+        {
+          "letter": "D",
+          "text": "21"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "√361 = 19 because 19² = 361.",
+      "topic": "Squares and roots",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I314",
+      "questionText": "The marked price of an article is Tk. 1000. If a discount of 10% is given, what is the selling price?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1100"
+        },
+        {
+          "letter": "B",
+          "text": "800"
+        },
+        {
+          "letter": "C",
+          "text": "850"
+        },
+        {
+          "letter": "D",
+          "text": "900"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Discount = 1000 × 10% = Tk. 100; SP = 1000 − 100 = Tk. 900.",
+      "topic": "Profit and loss",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I315",
+      "questionText": "The sum of the ages of two brothers is 45 years and their ages are in the ratio 4:5. What is the younger brother's age?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "20"
+        },
+        {
+          "letter": "B",
+          "text": "15"
+        },
+        {
+          "letter": "C",
+          "text": "35"
+        },
+        {
+          "letter": "D",
+          "text": "30"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Younger's age = 45 × 4/(4+5) = 20 years.",
+      "topic": "Ratio and proportion",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I316",
+      "questionText": "10% of 1000 is how much?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "120"
+        },
+        {
+          "letter": "B",
+          "text": "100"
+        },
+        {
+          "letter": "C",
+          "text": "110"
+        },
+        {
+          "letter": "D",
+          "text": "200"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "10% of 1000 = 1000 × 10/100 = 100.",
+      "topic": "Percentage",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I317",
+      "questionText": "A thing is bought for Tk. 800 and sold at a profit of 20%. What is the selling price?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "985"
+        },
+        {
+          "letter": "B",
+          "text": "960"
+        },
+        {
+          "letter": "C",
+          "text": "935"
+        },
+        {
+          "letter": "D",
+          "text": "910"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Profit = 800 × 20% = Tk. 160; SP = 800 + 160 = Tk. 960.",
+      "topic": "Profit and loss",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I318",
+      "questionText": "Tk. 600 is divided between A and B in the ratio 3:5. How much does A get?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "375"
+        },
+        {
+          "letter": "B",
+          "text": "175"
+        },
+        {
+          "letter": "C",
+          "text": "225"
+        },
+        {
+          "letter": "D",
+          "text": "125"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "A's share = 600 × 3/(3+5) = Tk. 225.",
+      "topic": "Ratio and proportion",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I319",
+      "questionText": "What is the average of 70, 10, 45, 35?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "50"
+        },
+        {
+          "letter": "B",
+          "text": "40"
+        },
+        {
+          "letter": "C",
+          "text": "35"
+        },
+        {
+          "letter": "D",
+          "text": "45"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Sum = 160; average = 160/4 = 40.",
+      "topic": "Average",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I320",
+      "questionText": "What is the simple interest on Tk. 5000 at 12% per annum for 2 years?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1400"
+        },
+        {
+          "letter": "B",
+          "text": "1200"
+        },
+        {
+          "letter": "C",
+          "text": "1000"
+        },
+        {
+          "letter": "D",
+          "text": "1100"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "SI = P×R×T/100 = 5000×12×2/100 = Tk. 1200.",
+      "topic": "Simple interest",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I321",
+      "questionText": "A train covers 120 km in 4 hours. What is its speed in km/h?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "30"
+        },
+        {
+          "letter": "B",
+          "text": "20"
+        },
+        {
+          "letter": "C",
+          "text": "40"
+        },
+        {
+          "letter": "D",
+          "text": "50"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Speed = distance/time = 120/4 = 30 km/h.",
+      "topic": "Speed and distance",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I322",
+      "questionText": "If x = 3, what is the value of 5x + 3?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "21"
+        },
+        {
+          "letter": "B",
+          "text": "23"
+        },
+        {
+          "letter": "C",
+          "text": "18"
+        },
+        {
+          "letter": "D",
+          "text": "15"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "5×3 + 3 = 15 + 3 = 18.",
+      "topic": "Algebra",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I323",
+      "questionText": "The marked price of an article is Tk. 1000. If a discount of 25% is given, what is the selling price?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "650"
+        },
+        {
+          "letter": "B",
+          "text": "750"
+        },
+        {
+          "letter": "C",
+          "text": "700"
+        },
+        {
+          "letter": "D",
+          "text": "800"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Discount = 1000 × 25% = Tk. 250; SP = 1000 − 250 = Tk. 750.",
+      "topic": "Profit and loss",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I324",
+      "questionText": "20% of 500 is how much?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "200"
+        },
+        {
+          "letter": "B",
+          "text": "150"
+        },
+        {
+          "letter": "C",
+          "text": "100"
+        },
+        {
+          "letter": "D",
+          "text": "110"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "20% of 500 = 500 × 20/100 = 100.",
+      "topic": "Percentage",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I325",
+      "questionText": "A thing is bought for Tk. 400 and sold at a profit of 25%. What is the selling price?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "450"
+        },
+        {
+          "letter": "B",
+          "text": "600"
+        },
+        {
+          "letter": "C",
+          "text": "550"
+        },
+        {
+          "letter": "D",
+          "text": "500"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Profit = 400 × 25% = Tk. 100; SP = 400 + 100 = Tk. 500.",
+      "topic": "Profit and loss",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I326",
+      "questionText": "What is the simple interest on Tk. 10000 at 5% per annum for 5 years?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2500"
+        },
+        {
+          "letter": "B",
+          "text": "2300"
+        },
+        {
+          "letter": "C",
+          "text": "2900"
+        },
+        {
+          "letter": "D",
+          "text": "2400"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "SI = P×R×T/100 = 10000×5×5/100 = Tk. 2500.",
+      "topic": "Simple interest",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I327",
+      "questionText": "A train covers 240 km in 2 hours. What is its speed in km/h?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "120"
+        },
+        {
+          "letter": "B",
+          "text": "140"
+        },
+        {
+          "letter": "C",
+          "text": "110"
+        },
+        {
+          "letter": "D",
+          "text": "100"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Speed = distance/time = 240/2 = 120 km/h.",
+      "topic": "Speed and distance",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I328",
+      "questionText": "If x = 4, what is the value of 4x + 5?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "18"
+        },
+        {
+          "letter": "B",
+          "text": "21"
+        },
+        {
+          "letter": "C",
+          "text": "24"
+        },
+        {
+          "letter": "D",
+          "text": "16"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "4×4 + 5 = 16 + 5 = 21.",
+      "topic": "Algebra",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I329",
+      "questionText": "What is the square root of 900?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "30"
+        },
+        {
+          "letter": "B",
+          "text": "32"
+        },
+        {
+          "letter": "C",
+          "text": "34"
+        },
+        {
+          "letter": "D",
+          "text": "28"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "√900 = 30 because 30² = 900.",
+      "topic": "Squares and roots",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I330",
+      "questionText": "The marked price of an article is Tk. 1000. If a discount of 15% is given, what is the selling price?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "750"
+        },
+        {
+          "letter": "B",
+          "text": "800"
+        },
+        {
+          "letter": "C",
+          "text": "950"
+        },
+        {
+          "letter": "D",
+          "text": "850"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Discount = 1000 × 15% = Tk. 150; SP = 1000 − 150 = Tk. 850.",
+      "topic": "Profit and loss",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I331",
+      "questionText": "30% of 1500 is how much?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "430"
+        },
+        {
+          "letter": "B",
+          "text": "400"
+        },
+        {
+          "letter": "C",
+          "text": "450"
+        },
+        {
+          "letter": "D",
+          "text": "460"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "30% of 1500 = 1500 × 30/100 = 450.",
+      "topic": "Percentage",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I332",
+      "questionText": "A thing is bought for Tk. 400 and sold at a profit of 20%. What is the selling price?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "580"
+        },
+        {
+          "letter": "B",
+          "text": "455"
+        },
+        {
+          "letter": "C",
+          "text": "480"
+        },
+        {
+          "letter": "D",
+          "text": "430"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Profit = 400 × 20% = Tk. 80; SP = 400 + 80 = Tk. 480.",
+      "topic": "Profit and loss",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I333",
+      "questionText": "What is the simple interest on Tk. 8000 at 10% per annum for 2 years?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1700"
+        },
+        {
+          "letter": "B",
+          "text": "1400"
+        },
+        {
+          "letter": "C",
+          "text": "1800"
+        },
+        {
+          "letter": "D",
+          "text": "1600"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "SI = P×R×T/100 = 8000×10×2/100 = Tk. 1600.",
+      "topic": "Simple interest",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I334",
+      "questionText": "A train covers 240 km in 3 hours. What is its speed in km/h?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "70"
+        },
+        {
+          "letter": "B",
+          "text": "90"
+        },
+        {
+          "letter": "C",
+          "text": "80"
+        },
+        {
+          "letter": "D",
+          "text": "110"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Speed = distance/time = 240/3 = 80 km/h.",
+      "topic": "Speed and distance",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I335",
+      "questionText": "If x = 2, what is the value of 2x + 2?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "3"
+        },
+        {
+          "letter": "B",
+          "text": "1"
+        },
+        {
+          "letter": "C",
+          "text": "6"
+        },
+        {
+          "letter": "D",
+          "text": "9"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "2×2 + 2 = 4 + 2 = 6.",
+      "topic": "Algebra",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I336",
+      "questionText": "The marked price of an article is Tk. 1200. If a discount of 10% is given, what is the selling price?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1180"
+        },
+        {
+          "letter": "B",
+          "text": "1280"
+        },
+        {
+          "letter": "C",
+          "text": "1080"
+        },
+        {
+          "letter": "D",
+          "text": "1130"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Discount = 1200 × 10% = Tk. 120; SP = 1200 − 120 = Tk. 1080.",
+      "topic": "Profit and loss",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I337",
+      "questionText": "80% of 1200 is how much?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1010"
+        },
+        {
+          "letter": "B",
+          "text": "980"
+        },
+        {
+          "letter": "C",
+          "text": "970"
+        },
+        {
+          "letter": "D",
+          "text": "960"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "80% of 1200 = 1200 × 80/100 = 960.",
+      "topic": "Percentage",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I338",
+      "questionText": "A thing is bought for Tk. 400 and sold at a profit of 10%. What is the selling price?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "390"
+        },
+        {
+          "letter": "B",
+          "text": "540"
+        },
+        {
+          "letter": "C",
+          "text": "440"
+        },
+        {
+          "letter": "D",
+          "text": "465"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Profit = 400 × 10% = Tk. 40; SP = 400 + 40 = Tk. 440.",
+      "topic": "Profit and loss",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I339",
+      "questionText": "What is the average of 80, 85, 90, 65?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "90"
+        },
+        {
+          "letter": "B",
+          "text": "80"
+        },
+        {
+          "letter": "C",
+          "text": "70"
+        },
+        {
+          "letter": "D",
+          "text": "85"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Sum = 320; average = 320/4 = 80.",
+      "topic": "Average",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I340",
+      "questionText": "What is the simple interest on Tk. 5000 at 12% per annum for 3 years?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1900"
+        },
+        {
+          "letter": "B",
+          "text": "1800"
+        },
+        {
+          "letter": "C",
+          "text": "2200"
+        },
+        {
+          "letter": "D",
+          "text": "1700"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "SI = P×R×T/100 = 5000×12×3/100 = Tk. 1800.",
+      "topic": "Simple interest",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I341",
+      "questionText": "A train covers 150 km in 3 hours. What is its speed in km/h?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "60"
+        },
+        {
+          "letter": "B",
+          "text": "80"
+        },
+        {
+          "letter": "C",
+          "text": "50"
+        },
+        {
+          "letter": "D",
+          "text": "70"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Speed = distance/time = 150/3 = 50 km/h.",
+      "topic": "Speed and distance",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I342",
+      "questionText": "If x = 5, what is the value of 2x + 7?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "20"
+        },
+        {
+          "letter": "B",
+          "text": "25"
+        },
+        {
+          "letter": "C",
+          "text": "17"
+        },
+        {
+          "letter": "D",
+          "text": "12"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "2×5 + 7 = 10 + 7 = 17.",
+      "topic": "Algebra",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I343",
+      "questionText": "What is the square of 20?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "350"
+        },
+        {
+          "letter": "B",
+          "text": "450"
+        },
+        {
+          "letter": "C",
+          "text": "375"
+        },
+        {
+          "letter": "D",
+          "text": "400"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "20² = 400.",
+      "topic": "Squares and roots",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I344",
+      "questionText": "75% of 240 is how much?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "130"
+        },
+        {
+          "letter": "B",
+          "text": "200"
+        },
+        {
+          "letter": "C",
+          "text": "170"
+        },
+        {
+          "letter": "D",
+          "text": "180"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "75% of 240 = 240 × 75/100 = 180.",
+      "topic": "Percentage",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I345",
+      "questionText": "A thing is bought for Tk. 100 and sold at a profit of 5%. What is the selling price?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "205"
+        },
+        {
+          "letter": "B",
+          "text": "155"
+        },
+        {
+          "letter": "C",
+          "text": "105"
+        },
+        {
+          "letter": "D",
+          "text": "55"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Profit = 100 × 5% = Tk. 5; SP = 100 + 5 = Tk. 105.",
+      "topic": "Profit and loss",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I346",
+      "questionText": "Tk. 900 is divided between A and B in the ratio 5:7. How much does A get?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "375"
+        },
+        {
+          "letter": "B",
+          "text": "525"
+        },
+        {
+          "letter": "C",
+          "text": "475"
+        },
+        {
+          "letter": "D",
+          "text": "425"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "A's share = 900 × 5/(5+7) = Tk. 375.",
+      "topic": "Ratio and proportion",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I347",
+      "questionText": "What is the LCM of 6 and 8?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "48"
+        },
+        {
+          "letter": "B",
+          "text": "36"
+        },
+        {
+          "letter": "C",
+          "text": "24"
+        },
+        {
+          "letter": "D",
+          "text": "12"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "LCM(6, 8) = 24.",
+      "topic": "LCM and HCF",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I348",
+      "questionText": "What is the simple interest on Tk. 1000 at 8% per annum for 2 years?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "-40"
+        },
+        {
+          "letter": "B",
+          "text": "260"
+        },
+        {
+          "letter": "C",
+          "text": "160"
+        },
+        {
+          "letter": "D",
+          "text": "60"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "SI = P×R×T/100 = 1000×8×2/100 = Tk. 160.",
+      "topic": "Simple interest",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I349",
+      "questionText": "What is the square of 14?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "171"
+        },
+        {
+          "letter": "B",
+          "text": "196"
+        },
+        {
+          "letter": "C",
+          "text": "146"
+        },
+        {
+          "letter": "D",
+          "text": "221"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "14² = 196.",
+      "topic": "Squares and roots",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I350",
+      "questionText": "The marked price of an article is Tk. 400. If a discount of 25% is given, what is the selling price?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "400"
+        },
+        {
+          "letter": "B",
+          "text": "350"
+        },
+        {
+          "letter": "C",
+          "text": "300"
+        },
+        {
+          "letter": "D",
+          "text": "250"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Discount = 400 × 25% = Tk. 100; SP = 400 − 100 = Tk. 300.",
+      "topic": "Profit and loss",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I351",
+      "questionText": "30% of 1000 is how much?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "280"
+        },
+        {
+          "letter": "B",
+          "text": "310"
+        },
+        {
+          "letter": "C",
+          "text": "300"
+        },
+        {
+          "letter": "D",
+          "text": "250"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "30% of 1000 = 1000 × 30/100 = 300.",
+      "topic": "Percentage",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I352",
+      "questionText": "The marked price of an article is Tk. 800. If a discount of 20% is given, what is the selling price?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "840"
+        },
+        {
+          "letter": "B",
+          "text": "640"
+        },
+        {
+          "letter": "C",
+          "text": "590"
+        },
+        {
+          "letter": "D",
+          "text": "540"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Discount = 800 × 20% = Tk. 160; SP = 800 − 160 = Tk. 640.",
+      "topic": "Profit and loss",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I353",
+      "questionText": "The sum of the ages of two brothers is 55 years and their ages are in the ratio 2:3. What is the younger brother's age?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "22"
+        },
+        {
+          "letter": "B",
+          "text": "17"
+        },
+        {
+          "letter": "C",
+          "text": "12"
+        },
+        {
+          "letter": "D",
+          "text": "37"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Younger's age = 55 × 2/(2+3) = 22 years.",
+      "topic": "Ratio and proportion",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I354",
+      "questionText": "25% of 300 is how much?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "95"
+        },
+        {
+          "letter": "B",
+          "text": "25"
+        },
+        {
+          "letter": "C",
+          "text": "85"
+        },
+        {
+          "letter": "D",
+          "text": "75"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "25% of 300 = 300 × 25/100 = 75.",
+      "topic": "Percentage",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I355",
+      "questionText": "Tk. 600 is divided between A and B in the ratio 1:2. How much does A get?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "150"
+        },
+        {
+          "letter": "B",
+          "text": "200"
+        },
+        {
+          "letter": "C",
+          "text": "250"
+        },
+        {
+          "letter": "D",
+          "text": "100"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "A's share = 600 × 1/(1+2) = Tk. 200.",
+      "topic": "Ratio and proportion",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I356",
+      "questionText": "What is the LCM of 8 and 12?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "12"
+        },
+        {
+          "letter": "B",
+          "text": "24"
+        },
+        {
+          "letter": "C",
+          "text": "18"
+        },
+        {
+          "letter": "D",
+          "text": "48"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "LCM(8, 12) = 24.",
+      "topic": "LCM and HCF",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I357",
+      "questionText": "What is the simple interest on Tk. 4000 at 5% per annum for 4 years?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1200"
+        },
+        {
+          "letter": "B",
+          "text": "700"
+        },
+        {
+          "letter": "C",
+          "text": "800"
+        },
+        {
+          "letter": "D",
+          "text": "600"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "SI = P×R×T/100 = 4000×5×4/100 = Tk. 800.",
+      "topic": "Simple interest",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I358",
+      "questionText": "If x = 6, what is the value of 2x + 5?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "25"
+        },
+        {
+          "letter": "B",
+          "text": "14"
+        },
+        {
+          "letter": "C",
+          "text": "17"
+        },
+        {
+          "letter": "D",
+          "text": "12"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "2×6 + 5 = 12 + 5 = 17.",
+      "topic": "Algebra",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I359",
+      "questionText": "What is the square root of 324?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "14"
+        },
+        {
+          "letter": "B",
+          "text": "20"
+        },
+        {
+          "letter": "C",
+          "text": "16"
+        },
+        {
+          "letter": "D",
+          "text": "18"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "√324 = 18 because 18² = 324.",
+      "topic": "Squares and roots",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I360",
+      "questionText": "The sum of the ages of two brothers is 50 years and their ages are in the ratio 2:3. What is the younger brother's age?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "15"
+        },
+        {
+          "letter": "B",
+          "text": "20"
+        },
+        {
+          "letter": "C",
+          "text": "35"
+        },
+        {
+          "letter": "D",
+          "text": "10"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Younger's age = 50 × 2/(2+3) = 20 years.",
+      "topic": "Ratio and proportion",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-D285",
+      "questionText": "৪৮০-এর ২৫% কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১০০"
+        },
+        {
+          "letter": "B",
+          "text": "১২০"
+        },
+        {
+          "letter": "C",
+          "text": "১৪০"
+        },
+        {
+          "letter": "D",
+          "text": "১৬০"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "৪৮০ × ২৫/১০০ = ১২০।",
+      "topic": "শতকরা",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D286",
+      "questionText": "2x + 5 = 17 হলে x-এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫"
+        },
+        {
+          "letter": "B",
+          "text": "৬"
+        },
+        {
+          "letter": "C",
+          "text": "৭"
+        },
+        {
+          "letter": "D",
+          "text": "৮"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "2x = 12, তাই x = 6।",
+      "topic": "বীজগণিত",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D287",
+      "questionText": "৯ ও ১৫-এর লসাগু কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩০"
+        },
+        {
+          "letter": "B",
+          "text": "৪৫"
+        },
+        {
+          "letter": "C",
+          "text": "৬০"
+        },
+        {
+          "letter": "D",
+          "text": "৯০"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "৯ = ৩², ১৫ = ৩×৫; লসাগু = ৩²×৫ = ৪৫।",
+      "topic": "লসাগু-গসাগু",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D288",
+      "questionText": "৩৬ ও ৫৪-এর গসাগু কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৯"
+        },
+        {
+          "letter": "B",
+          "text": "১২"
+        },
+        {
+          "letter": "C",
+          "text": "১৮"
+        },
+        {
+          "letter": "D",
+          "text": "২৭"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "৩৬ = ২²×৩², ৫৪ = ২×৩³; গসাগু = ২×৩² = ১৮।",
+      "topic": "লসাগু-গসাগু",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D289",
+      "questionText": "দুটি সংখ্যার অনুপাত ২ : ৩ এবং যোগফল ৭৫ হলে বড় সংখ্যাটি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩০"
+        },
+        {
+          "letter": "B",
+          "text": "৪০"
+        },
+        {
+          "letter": "C",
+          "text": "৪৫"
+        },
+        {
+          "letter": "D",
+          "text": "৫০"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "বড় সংখ্যা = ৭৫ × ৩/৫ = ৪৫।",
+      "topic": "অনুপাত",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D290",
+      "questionText": "ক্রয়মূল্য ১২০০ টাকা, বিক্রয়মূল্য ১৫০০ টাকা হলে লাভের হার কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২০%"
+        },
+        {
+          "letter": "B",
+          "text": "২৫%"
+        },
+        {
+          "letter": "C",
+          "text": "৩০%"
+        },
+        {
+          "letter": "D",
+          "text": "১৫%"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "লাভ ৩০০ টাকা; ৩০০/১২০০ × ১০০ = ২৫%।",
+      "topic": "লাভ-ক্ষতি",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D291",
+      "questionText": "ক্রয়মূল্য ৯০০ টাকা, বিক্রয়মূল্য ৮১০ টাকা হলে ক্ষতির হার কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫%"
+        },
+        {
+          "letter": "B",
+          "text": "১০%"
+        },
+        {
+          "letter": "C",
+          "text": "১৫%"
+        },
+        {
+          "letter": "D",
+          "text": "৯%"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ক্ষতি ৯০ টাকা; ৯০/৯০০ × ১০০ = ১০%।",
+      "topic": "লাভ-ক্ষতি",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D292",
+      "questionText": "৫০০০ টাকার ৬% হারে ২ বছরের সরল সুদ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫০০ টাকা"
+        },
+        {
+          "letter": "B",
+          "text": "৬০০ টাকা"
+        },
+        {
+          "letter": "C",
+          "text": "৭০০ টাকা"
+        },
+        {
+          "letter": "D",
+          "text": "৮০০ টাকা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সুদ = ৫০০০ × ৬ × ২ / ১০০ = ৬০০ টাকা।",
+      "topic": "সরল সুদ",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D293",
+      "questionText": "A একটি কাজ ২০ দিনে এবং B ৩০ দিনে করতে পারে। একত্রে কত দিনে কাজটি শেষ হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১০ দিন"
+        },
+        {
+          "letter": "B",
+          "text": "১২ দিন"
+        },
+        {
+          "letter": "C",
+          "text": "১৫ দিন"
+        },
+        {
+          "letter": "D",
+          "text": "৮ দিন"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "একদিনে করে ১/২০ + ১/৩০ = ১/১২ অংশ; তাই ১২ দিন লাগবে।",
+      "topic": "কাজ",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D294",
+      "questionText": "১৫, ২৫, ৩৫, ৪৫ সংখ্যাগুলোর গড় কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৫"
+        },
+        {
+          "letter": "B",
+          "text": "৩০"
+        },
+        {
+          "letter": "C",
+          "text": "৩৫"
+        },
+        {
+          "letter": "D",
+          "text": "৪০"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "যোগফল ১২০; গড় = ১২০/৪ = ৩০।",
+      "topic": "গড়",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D295",
+      "questionText": "মায়ের বয়স মেয়ের বয়সের ৪ গুণ। দুজনের বয়সের সমষ্টি ৫০ বছর হলে মেয়ের বয়স কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৮ বছর"
+        },
+        {
+          "letter": "B",
+          "text": "১০ বছর"
+        },
+        {
+          "letter": "C",
+          "text": "১২ বছর"
+        },
+        {
+          "letter": "D",
+          "text": "১৫ বছর"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "মেয়ে x হলে ৫x = ৫০, x = ১০ বছর।",
+      "topic": "বয়স",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D296",
+      "questionText": "একটি গাড়ি ৩ ঘণ্টায় ১৮০ কিমি গেলে তার গড় গতিবেগ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫০ কিমি/ঘণ্টা"
+        },
+        {
+          "letter": "B",
+          "text": "৬০ কিমি/ঘণ্টা"
+        },
+        {
+          "letter": "C",
+          "text": "৭০ কিমি/ঘণ্টা"
+        },
+        {
+          "letter": "D",
+          "text": "৯০ কিমি/ঘণ্টা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "গতিবেগ = ১৮০/৩ = ৬০ কিমি/ঘণ্টা।",
+      "topic": "গতি",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D297",
+      "questionText": "১২০ মিটার দীর্ঘ একটি ট্রেন ঘণ্টায় ৭২ কিমি বেগে চললে একটি খুঁটি অতিক্রম করতে কত সময় নেবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫ সেকেন্ড"
+        },
+        {
+          "letter": "B",
+          "text": "৬ সেকেন্ড"
+        },
+        {
+          "letter": "C",
+          "text": "৮ সেকেন্ড"
+        },
+        {
+          "letter": "D",
+          "text": "১০ সেকেন্ড"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "৭২ কিমি/ঘণ্টা = ২০ মি/সে; সময় = ১২০/২০ = ৬ সেকেন্ড।",
+      "topic": "ট্রেন",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D298",
+      "questionText": "২০০০ টাকা মূল্যের পণ্যে ১৫% ছাড় দিলে বিক্রয়মূল্য কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৬০০ টাকা"
+        },
+        {
+          "letter": "B",
+          "text": "১৭০০ টাকা"
+        },
+        {
+          "letter": "C",
+          "text": "১৮০০ টাকা"
+        },
+        {
+          "letter": "D",
+          "text": "১৮৫০ টাকা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ছাড় ৩০০ টাকা; বিক্রয়মূল্য = ২০০০ − ৩০০ = ১৭০০ টাকা।",
+      "topic": "ছাড়",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D299",
+      "questionText": "একটি বর্গক্ষেত্রের বাহু ১৫ সেমি হলে তার ক্ষেত্রফল কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২২৫ বর্গসেমি"
+        },
+        {
+          "letter": "B",
+          "text": "৬০ বর্গসেমি"
+        },
+        {
+          "letter": "C",
+          "text": "১৫০ বর্গসেমি"
+        },
+        {
+          "letter": "D",
+          "text": "৩০০ বর্গসেমি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ক্ষেত্রফল = ১৫² = ২২৫ বর্গসেমি।",
+      "topic": "জ্যামিতি — বর্গ",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D300",
+      "questionText": "দৈর্ঘ্য ১২ সেমি ও প্রস্থ ৮ সেমি হলে আয়তক্ষেত্রের ক্ষেত্রফল কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৮০ বর্গসেমি"
+        },
+        {
+          "letter": "B",
+          "text": "৯৬ বর্গসেমি"
+        },
+        {
+          "letter": "C",
+          "text": "১০০ বর্গসেমি"
+        },
+        {
+          "letter": "D",
+          "text": "৪০ বর্গসেমি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ক্ষেত্রফল = ১২ × ৮ = ৯৬ বর্গসেমি।",
+      "topic": "জ্যামিতি — আয়তক্ষেত্র",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D301",
+      "questionText": "১৪ সেমি ব্যাসার্ধের বৃত্তের ক্ষেত্রফল কত? (π = ২২/৭)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫১৬ বর্গসেমি"
+        },
+        {
+          "letter": "B",
+          "text": "৬১৬ বর্গসেমি"
+        },
+        {
+          "letter": "C",
+          "text": "৭১৬ বর্গসেমি"
+        },
+        {
+          "letter": "D",
+          "text": "৪১৬ বর্গসেমি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ক্ষেত্রফল = ২২/৭ × ১৪² = ২২ × ২৮ = ৬১৬ বর্গসেমি।",
+      "topic": "জ্যামিতি — বৃত্ত",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D302",
+      "questionText": "x = 2 হলে x² + 3x-এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৮"
+        },
+        {
+          "letter": "B",
+          "text": "১০"
+        },
+        {
+          "letter": "C",
+          "text": "১২"
+        },
+        {
+          "letter": "D",
+          "text": "৬"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "৪ + ৬ = ১০।",
+      "topic": "বীজগণিত",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D303",
+      "questionText": "৩, ৯, ২৭, ৮১, … ধারার পরের সংখ্যাটি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৬২"
+        },
+        {
+          "letter": "B",
+          "text": "২৪৩"
+        },
+        {
+          "letter": "C",
+          "text": "২১৬"
+        },
+        {
+          "letter": "D",
+          "text": "৩২৪"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "প্রতিটি সংখ্যা আগেরটির ৩ গুণ; ৮১ × ৩ = ২৪৩।",
+      "topic": "ধারা",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D304",
+      "questionText": "দুটি মুদ্রা একসঙ্গে নিক্ষেপ করলে দুটিতেই হেড ওঠার সম্ভাবনা কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১/২"
+        },
+        {
+          "letter": "B",
+          "text": "১/৪"
+        },
+        {
+          "letter": "C",
+          "text": "১/৩"
+        },
+        {
+          "letter": "D",
+          "text": "৩/৪"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "মোট ফলাফল ৪টি (HH, HT, TH, TT); অনুকূল ১টি; সম্ভাবনা ১/৪।",
+      "topic": "সম্ভাবনা",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D305",
+      "questionText": "কোনো সংখ্যা ৫০ থেকে বেড়ে ৭৫ হলে শতকরা বৃদ্ধি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৫%"
+        },
+        {
+          "letter": "B",
+          "text": "৪০%"
+        },
+        {
+          "letter": "C",
+          "text": "৫০%"
+        },
+        {
+          "letter": "D",
+          "text": "৭৫%"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "বৃদ্ধি ২৫; ২৫/৫০ × ১০০ = ৫০%।",
+      "topic": "শতকরা বৃদ্ধি",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D306",
+      "questionText": "দুধ ও পানির অনুপাত ৩ : ২ হলে ১০০ লিটার মিশ্রণে দুধ কত লিটার?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪০ লিটার"
+        },
+        {
+          "letter": "B",
+          "text": "৫০ লিটার"
+        },
+        {
+          "letter": "C",
+          "text": "৬০ লিটার"
+        },
+        {
+          "letter": "D",
+          "text": "৭০ লিটার"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "দুধ = ১০০ × ৩/৫ = ৬০ লিটার।",
+      "topic": "মিশ্রণ",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D307",
+      "questionText": "২০০০ টাকা ৫% চক্রবৃদ্ধি হারে ২ বছর পর সুদ-আসল কত হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২১০০ টাকা"
+        },
+        {
+          "letter": "B",
+          "text": "২২০০ টাকা"
+        },
+        {
+          "letter": "C",
+          "text": "২২০৫ টাকা"
+        },
+        {
+          "letter": "D",
+          "text": "২৩০০ টাকা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সুদ-আসল = ২০০০ × (১.০৫)² = ২০০০ × ১.১০২৫ = ২২০৫ টাকা।",
+      "topic": "চক্রবৃদ্ধি সুদ",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D308",
+      "questionText": "২৫০-এর ১৮% কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩৫"
+        },
+        {
+          "letter": "B",
+          "text": "৪০"
+        },
+        {
+          "letter": "C",
+          "text": "৪৫"
+        },
+        {
+          "letter": "D",
+          "text": "৫০"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "২৫০ × ১৮/১০০ = ৪৫।",
+      "topic": "শতকরা",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D309",
+      "questionText": "√৬২৫-এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৫"
+        },
+        {
+          "letter": "B",
+          "text": "২০"
+        },
+        {
+          "letter": "C",
+          "text": "২৫"
+        },
+        {
+          "letter": "D",
+          "text": "৩৫"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "২৫² = ৬২৫, তাই √৬২৫ = ২৫।",
+      "topic": "বর্গমূল",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D634",
+      "questionText": "৯০০-এর ৩০% কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৪০"
+        },
+        {
+          "letter": "B",
+          "text": "২৭০"
+        },
+        {
+          "letter": "C",
+          "text": "৩০০"
+        },
+        {
+          "letter": "D",
+          "text": "৩৩০"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "৯০০ × ৩০/১০০ = ২৭০।",
+      "topic": "শতকরা",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D635",
+      "questionText": "4x − 9 = 27 হলে x-এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৮"
+        },
+        {
+          "letter": "B",
+          "text": "৯"
+        },
+        {
+          "letter": "C",
+          "text": "১০"
+        },
+        {
+          "letter": "D",
+          "text": "১১"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "4x = 36, তাই x = 9।",
+      "topic": "বীজগণিত",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D636",
+      "questionText": "১১ ও ১৩-এর লসাগু কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৪৩"
+        },
+        {
+          "letter": "B",
+          "text": "১৩০"
+        },
+        {
+          "letter": "C",
+          "text": "১৫৬"
+        },
+        {
+          "letter": "D",
+          "text": "১২১"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "১১ ও ১৩ মৌলিক সংখ্যা; লসাগু = ১১ × ১৩ = ১৪৩।",
+      "topic": "লসাগু-গসাগু",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D637",
+      "questionText": "৪২ ও ৬৩-এর গসাগু কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৭"
+        },
+        {
+          "letter": "B",
+          "text": "১৪"
+        },
+        {
+          "letter": "C",
+          "text": "২১"
+        },
+        {
+          "letter": "D",
+          "text": "২৮"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "৪২ = ২×৩×৭, ৬৩ = ৩²×৭; গসাগু = ৩×৭ = ২১।",
+      "topic": "লসাগু-গসাগু",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D638",
+      "questionText": "দুটি সংখ্যার অনুপাত ৫ : ৭ এবং ছোট সংখ্যাটি ৩৫ হলে বড় সংখ্যাটি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪২"
+        },
+        {
+          "letter": "B",
+          "text": "৪৫"
+        },
+        {
+          "letter": "C",
+          "text": "৪৯"
+        },
+        {
+          "letter": "D",
+          "text": "৫৬"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "বড় সংখ্যা = ৩৫ × ৭/৫ = ৪৯।",
+      "topic": "অনুপাত",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D639",
+      "questionText": "ক্রয়মূল্য ১৬০০ টাকা, বিক্রয়মূল্য ২০০০ টাকা হলে লাভের হার কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২০%"
+        },
+        {
+          "letter": "B",
+          "text": "২৫%"
+        },
+        {
+          "letter": "C",
+          "text": "৩০%"
+        },
+        {
+          "letter": "D",
+          "text": "১৫%"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "লাভ ৪০০ টাকা; ৪০০/১৬০০ × ১০০ = ২৫%।",
+      "topic": "লাভ-ক্ষতি",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D640",
+      "questionText": "ক্রয়মূল্য ১২০০ টাকা, বিক্রয়মূল্য ১০২০ টাকা হলে ক্ষতির হার কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১০%"
+        },
+        {
+          "letter": "B",
+          "text": "১২%"
+        },
+        {
+          "letter": "C",
+          "text": "১৫%"
+        },
+        {
+          "letter": "D",
+          "text": "১৮%"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ক্ষতি ১৮০ টাকা; ১৮০/১২০০ × ১০০ = ১৫%।",
+      "topic": "লাভ-ক্ষতি",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D641",
+      "questionText": "৬০০০ টাকার ৮% হারে ৩ বছরের সরল সুদ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১২০০ টাকা"
+        },
+        {
+          "letter": "B",
+          "text": "১৪৪০ টাকা"
+        },
+        {
+          "letter": "C",
+          "text": "১৬০০ টাকা"
+        },
+        {
+          "letter": "D",
+          "text": "১৮০০ টাকা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সুদ = ৬০০০ × ৮ × ৩ / ১০০ = ১৪৪০ টাকা।",
+      "topic": "সরল সুদ",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D642",
+      "questionText": "৪০০০ টাকা ৫% চক্রবৃদ্ধি হারে ২ বছর পর সুদ-আসল কত হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪২০০ টাকা"
+        },
+        {
+          "letter": "B",
+          "text": "৪৪০০ টাকা"
+        },
+        {
+          "letter": "C",
+          "text": "৪৪১০ টাকা"
+        },
+        {
+          "letter": "D",
+          "text": "৪৫০০ টাকা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সুদ-আসল = ৪০০০ × (১.০৫)² = ৪৪১০ টাকা।",
+      "topic": "চক্রবৃদ্ধি সুদ",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D643",
+      "questionText": "A একটি কাজ ৯ দিনে এবং B ১৮ দিনে করতে পারে। একত্রে কত দিনে কাজটি শেষ হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫ দিন"
+        },
+        {
+          "letter": "B",
+          "text": "৬ দিন"
+        },
+        {
+          "letter": "C",
+          "text": "৭ দিন"
+        },
+        {
+          "letter": "D",
+          "text": "৮ দিন"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "একদিনে করে ১/৯ + ১/১৮ = ১/৬ অংশ; তাই ৬ দিন লাগবে।",
+      "topic": "কাজ",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D644",
+      "questionText": "৮, ১৪, ২০, ২৬, ৩২ সংখ্যাগুলোর গড় কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৮"
+        },
+        {
+          "letter": "B",
+          "text": "২০"
+        },
+        {
+          "letter": "C",
+          "text": "২২"
+        },
+        {
+          "letter": "D",
+          "text": "২৪"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "যোগফল ১০০; গড় = ১০০/৫ = ২০।",
+      "topic": "গড়",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D645",
+      "questionText": "পিতার বয়স পুত্রের বয়সের ৫ গুণ। পুত্রের বয়স ৭ বছর হলে পিতার বয়স কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩০ বছর"
+        },
+        {
+          "letter": "B",
+          "text": "৩৫ বছর"
+        },
+        {
+          "letter": "C",
+          "text": "৪০ বছর"
+        },
+        {
+          "letter": "D",
+          "text": "৪২ বছর"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "পিতার বয়স = ৭ × ৫ = ৩৫ বছর।",
+      "topic": "বয়স",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D646",
+      "questionText": "ঘণ্টায় ৬০ কিমি বেগে চললে ৩০০ কিমি যেতে কত সময় লাগবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪ ঘণ্টা"
+        },
+        {
+          "letter": "B",
+          "text": "৫ ঘণ্টা"
+        },
+        {
+          "letter": "C",
+          "text": "৬ ঘণ্টা"
+        },
+        {
+          "letter": "D",
+          "text": "৩ ঘণ্টা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সময় = ৩০০/৬০ = ৫ ঘণ্টা।",
+      "topic": "গতি",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D647",
+      "questionText": "১৮০ মিটার দীর্ঘ একটি ট্রেন ঘণ্টায় ৩৬ কিমি বেগে চললে একটি খুঁটি অতিক্রম করতে কত সময় নেবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৫ সেকেন্ড"
+        },
+        {
+          "letter": "B",
+          "text": "১৮ সেকেন্ড"
+        },
+        {
+          "letter": "C",
+          "text": "২০ সেকেন্ড"
+        },
+        {
+          "letter": "D",
+          "text": "১২ সেকেন্ড"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "৩৬ কিমি/ঘণ্টা = ১০ মি/সে; সময় = ১৮০/১০ = ১৮ সেকেন্ড।",
+      "topic": "ট্রেন",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D648",
+      "questionText": "৩০০০ টাকা মূল্যের পণ্যে ২৫% ছাড় দিলে বিক্রয়মূল্য কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২০০০ টাকা"
+        },
+        {
+          "letter": "B",
+          "text": "২২৫০ টাকা"
+        },
+        {
+          "letter": "C",
+          "text": "২৫০০ টাকা"
+        },
+        {
+          "letter": "D",
+          "text": "২৭৫০ টাকা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ছাড় ৭৫০ টাকা; বিক্রয়মূল্য = ৩০০০ − ৭৫০ = ২২৫০ টাকা।",
+      "topic": "ছাড়",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D649",
+      "questionText": "একটি বর্গক্ষেত্রের বাহু ১৮ সেমি হলে তার ক্ষেত্রফল কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩২৪ বর্গসেমি"
+        },
+        {
+          "letter": "B",
+          "text": "৩৬০ বর্গসেমি"
+        },
+        {
+          "letter": "C",
+          "text": "২৮৮ বর্গসেমি"
+        },
+        {
+          "letter": "D",
+          "text": "৩০০ বর্গসেমি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ক্ষেত্রফল = ১৮² = ৩২৪ বর্গসেমি।",
+      "topic": "জ্যামিতি — বর্গ",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D650",
+      "questionText": "দৈর্ঘ্য ১৫ সেমি ও প্রস্থ ৯ সেমি হলে আয়তক্ষেত্রের ক্ষেত্রফল কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১২০ বর্গসেমি"
+        },
+        {
+          "letter": "B",
+          "text": "১৩৫ বর্গসেমি"
+        },
+        {
+          "letter": "C",
+          "text": "১৪০ বর্গসেমি"
+        },
+        {
+          "letter": "D",
+          "text": "১৫০ বর্গসেমি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ক্ষেত্রফল = ১৫ × ৯ = ১৩৫ বর্গসেমি।",
+      "topic": "জ্যামিতি — আয়তক্ষেত্র",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D651",
+      "questionText": "২১ সেমি ব্যাসার্ধের বৃত্তের ক্ষেত্রফল কত? (π = ২২/৭)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১২৮৬ বর্গসেমি"
+        },
+        {
+          "letter": "B",
+          "text": "১৩৮৬ বর্গসেমি"
+        },
+        {
+          "letter": "C",
+          "text": "১৪৮৬ বর্গসেমি"
+        },
+        {
+          "letter": "D",
+          "text": "১১৮৬ বর্গসেমি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ক্ষেত্রফল = ২২/৭ × ২১² = ২২ × ৬৩ = ১৩৮৬ বর্গসেমি।",
+      "topic": "জ্যামিতি — বৃত্ত",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D652",
+      "questionText": "x = 3 হলে x³ − 2x-এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৫"
+        },
+        {
+          "letter": "B",
+          "text": "১৮"
+        },
+        {
+          "letter": "C",
+          "text": "২১"
+        },
+        {
+          "letter": "D",
+          "text": "২৪"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "২৭ − ৬ = ২১।",
+      "topic": "বীজগণিত",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D653",
+      "questionText": "৫, ১০, ১৭, ২৬, ৩৭, … ধারার পরের সংখ্যাটি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪৬"
+        },
+        {
+          "letter": "B",
+          "text": "৪৮"
+        },
+        {
+          "letter": "C",
+          "text": "৫০"
+        },
+        {
+          "letter": "D",
+          "text": "৫২"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "পার্থক্য ৫, ৭, ৯, ১১ — পরের পার্থক্য ১৩; ৩৭ + ১৩ = ৫০।",
+      "topic": "ধারা",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D654",
+      "questionText": "একটি ছক্কা নিক্ষেপ করলে ৪-এর চেয়ে বড় সংখ্যা ওঠার সম্ভাবনা কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১/২"
+        },
+        {
+          "letter": "B",
+          "text": "১/৩"
+        },
+        {
+          "letter": "C",
+          "text": "১/৬"
+        },
+        {
+          "letter": "D",
+          "text": "২/৩"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "৪-এর চেয়ে বড় সংখ্যা ২টি (৫, ৬); সম্ভাবনা = ২/৬ = ১/৩।",
+      "topic": "সম্ভাবনা",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D655",
+      "questionText": "চিনি ও পানির অনুপাত ১ : ৪ হলে ২৫০ গ্রাম মিশ্রণে চিনি কত গ্রাম?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪০ গ্রাম"
+        },
+        {
+          "letter": "B",
+          "text": "৫০ গ্রাম"
+        },
+        {
+          "letter": "C",
+          "text": "৬০ গ্রাম"
+        },
+        {
+          "letter": "D",
+          "text": "৭৫ গ্রাম"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "চিনি = ২৫০ × ১/৫ = ৫০ গ্রাম।",
+      "topic": "মিশ্রণ",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D656",
+      "questionText": "দুটি সংখ্যার যোগফল ৮৪ এবং অনুপাত ৩ : ৪ হলে বড় সংখ্যাটি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩৬"
+        },
+        {
+          "letter": "B",
+          "text": "৪২"
+        },
+        {
+          "letter": "C",
+          "text": "৪৮"
+        },
+        {
+          "letter": "D",
+          "text": "৫৬"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "বড় সংখ্যা = ৮৪ × ৪/৭ = ৪৮।",
+      "topic": "অনুপাত",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D657",
+      "questionText": "২৪০-এর কত শতাংশ ৬০?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২০%"
+        },
+        {
+          "letter": "B",
+          "text": "২৫%"
+        },
+        {
+          "letter": "C",
+          "text": "৩০%"
+        },
+        {
+          "letter": "D",
+          "text": "৩৫%"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "৬০/২৪০ × ১০০ = ২৫%।",
+      "topic": "শতকরা",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D658",
+      "questionText": "√১০২৪-এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৮"
+        },
+        {
+          "letter": "B",
+          "text": "৩০"
+        },
+        {
+          "letter": "C",
+          "text": "৩২"
+        },
+        {
+          "letter": "D",
+          "text": "৩৬"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "৩২² = ১০২৪, তাই √১০২৪ = ৩২।",
+      "topic": "বর্গমূল",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D771",
+      "questionText": "৮০০-এর ৪৫% কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩২০"
+        },
+        {
+          "letter": "B",
+          "text": "৩৬০"
+        },
+        {
+          "letter": "C",
+          "text": "৪০০"
+        },
+        {
+          "letter": "D",
+          "text": "৪৪০"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "৮০০ × ৪৫/১০০ = ৩৬০।",
+      "topic": "শতকরা",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D772",
+      "questionText": "6x − 11 = 25 হলে x-এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫"
+        },
+        {
+          "letter": "B",
+          "text": "৬"
+        },
+        {
+          "letter": "C",
+          "text": "৭"
+        },
+        {
+          "letter": "D",
+          "text": "৮"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "6x = 36, তাই x = 6।",
+      "topic": "বীজগণিত",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D773",
+      "questionText": "১২ ও ১৬-এর লসাগু কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩২"
+        },
+        {
+          "letter": "B",
+          "text": "৪০"
+        },
+        {
+          "letter": "C",
+          "text": "৪৮"
+        },
+        {
+          "letter": "D",
+          "text": "৬৪"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "১২ = ২²×৩, ১৬ = ২⁴; লসাগু = ২⁴×৩ = ৪৮।",
+      "topic": "লসাগু-গসাগু",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D774",
+      "questionText": "৭২ ও ৯৬-এর গসাগু কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৪"
+        },
+        {
+          "letter": "B",
+          "text": "১২"
+        },
+        {
+          "letter": "C",
+          "text": "৩৬"
+        },
+        {
+          "letter": "D",
+          "text": "৪৮"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "৭২ ও ৯৬-এর গসাগু ২৪।",
+      "topic": "লসাগু-গসাগু",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D775",
+      "questionText": "দুটি সংখ্যার অনুপাত ৩ : ৫ এবং যোগফল ৬৪ হলে ছোট সংখ্যাটি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২০"
+        },
+        {
+          "letter": "B",
+          "text": "২৪"
+        },
+        {
+          "letter": "C",
+          "text": "২৮"
+        },
+        {
+          "letter": "D",
+          "text": "৩২"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ছোট সংখ্যা = ৬৪ × ৩/৮ = ২৪।",
+      "topic": "অনুপাত",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D776",
+      "questionText": "ক্রয়মূল্য ১৮০০ টাকা, বিক্রয়মূল্য ২১৬০ টাকা হলে লাভের হার কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৫%"
+        },
+        {
+          "letter": "B",
+          "text": "২০%"
+        },
+        {
+          "letter": "C",
+          "text": "২৫%"
+        },
+        {
+          "letter": "D",
+          "text": "১০%"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "লাভ ৩৬০ টাকা; ৩৬০/১৮০০ × ১০০ = ২০%।",
+      "topic": "লাভ-ক্ষতি",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D777",
+      "questionText": "৭০০০ টাকার ৫% হারে ৪ বছরের সরল সুদ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১২০০ টাকা"
+        },
+        {
+          "letter": "B",
+          "text": "১৪০০ টাকা"
+        },
+        {
+          "letter": "C",
+          "text": "১৬০০ টাকা"
+        },
+        {
+          "letter": "D",
+          "text": "১৮০০ টাকা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সুদ = ৭০০০ × ৫ × ৪ / ১০০ = ১৪০০ টাকা।",
+      "topic": "সরল সুদ",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D778",
+      "questionText": "A একটি কাজ ১৫ দিনে এবং B ১০ দিনে করতে পারে। একত্রে কত দিনে কাজটি শেষ হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫ দিন"
+        },
+        {
+          "letter": "B",
+          "text": "৬ দিন"
+        },
+        {
+          "letter": "C",
+          "text": "৭ দিন"
+        },
+        {
+          "letter": "D",
+          "text": "৮ দিন"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "একদিনে করে ১/১৫ + ১/১০ = ১/৬ অংশ; তাই ৬ দিন লাগবে।",
+      "topic": "কাজ",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D779",
+      "questionText": "১২, ১৬, ২০, ২৪ সংখ্যাগুলোর গড় কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৬"
+        },
+        {
+          "letter": "B",
+          "text": "১৮"
+        },
+        {
+          "letter": "C",
+          "text": "২০"
+        },
+        {
+          "letter": "D",
+          "text": "২২"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "যোগফল ৭২; গড় = ৭২/৪ = ১৮।",
+      "topic": "গড়",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D780",
+      "questionText": "মায়ের বয়স মেয়ের বয়সের ৩ গুণ। মেয়ের বয়স ১৪ বছর হলে মায়ের বয়স কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩৮ বছর"
+        },
+        {
+          "letter": "B",
+          "text": "৪০ বছর"
+        },
+        {
+          "letter": "C",
+          "text": "৪২ বছর"
+        },
+        {
+          "letter": "D",
+          "text": "৪৫ বছর"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "মায়ের বয়স = ১৪ × ৩ = ৪২ বছর।",
+      "topic": "বয়স",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D781",
+      "questionText": "ঘণ্টায় ৬০ কিমি বেগে চললে ৩৬০ কিমি যেতে কত সময় লাগবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫ ঘণ্টা"
+        },
+        {
+          "letter": "B",
+          "text": "৬ ঘণ্টা"
+        },
+        {
+          "letter": "C",
+          "text": "৭ ঘণ্টা"
+        },
+        {
+          "letter": "D",
+          "text": "৪ ঘণ্টা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সময় = ৩৬০/৬০ = ৬ ঘণ্টা।",
+      "topic": "গতি",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D782",
+      "questionText": "৪০০০ টাকা মূল্যের পণ্যে ২০% ছাড় দিলে বিক্রয়মূল্য কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩০০০ টাকা"
+        },
+        {
+          "letter": "B",
+          "text": "৩২০০ টাকা"
+        },
+        {
+          "letter": "C",
+          "text": "৩৪০০ টাকা"
+        },
+        {
+          "letter": "D",
+          "text": "৩৬০০ টাকা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ছাড় ৮০০ টাকা; বিক্রয়মূল্য = ৪০০০ − ৮০০ = ৩২০০ টাকা।",
+      "topic": "ছাড়",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D783",
+      "questionText": "ভূমি ১৪ সেমি ও উচ্চতা ৮ সেমি হলে ত্রিভুজের ক্ষেত্রফল কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪৮ বর্গসেমি"
+        },
+        {
+          "letter": "B",
+          "text": "৫৬ বর্গসেমি"
+        },
+        {
+          "letter": "C",
+          "text": "৬৪ বর্গসেমি"
+        },
+        {
+          "letter": "D",
+          "text": "১১২ বর্গসেমি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ক্ষেত্রফল = ১/২ × ১৪ × ৮ = ৫৬ বর্গসেমি।",
+      "topic": "জ্যামিতি — ত্রিভুজ",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D784",
+      "questionText": "a + b = 9 এবং ab = 20 হলে a² + b² = কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪১"
+        },
+        {
+          "letter": "B",
+          "text": "৬১"
+        },
+        {
+          "letter": "C",
+          "text": "৮১"
+        },
+        {
+          "letter": "D",
+          "text": "৪০"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "a² + b² = (a+b)² − ২ab = ৮১ − ৪০ = ৪১।",
+      "topic": "বীজগণিত — অভেদ",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D785",
+      "questionText": "৪, ৯, ১৯, ৩৯, … ধারার পরের সংখ্যাটি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৭৭"
+        },
+        {
+          "letter": "B",
+          "text": "৭৯"
+        },
+        {
+          "letter": "C",
+          "text": "৮১"
+        },
+        {
+          "letter": "D",
+          "text": "৬৯"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "প্রতিটি সংখ্যা = আগেরটি × ২ + ১; ৩৯ × ২ + ১ = ৭৯।",
+      "topic": "ধারা",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-0025",
+      "questionText": "৫০০-এর ১২% কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫০"
+        },
+        {
+          "letter": "B",
+          "text": "৬০"
+        },
+        {
+          "letter": "C",
+          "text": "৭০"
+        },
+        {
+          "letter": "D",
+          "text": "৮০"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "৫০০ × ১২/১০০ = ৬০।",
+      "topic": "শতকরা",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-0026",
+      "questionText": "৮ ও ১২-এর লসাগু কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১২"
+        },
+        {
+          "letter": "B",
+          "text": "২৪"
+        },
+        {
+          "letter": "C",
+          "text": "৩৬"
+        },
+        {
+          "letter": "D",
+          "text": "৪৮"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "৮ ও ১২ উভয়ের গুণিতকগুলোর মধ্যে ক্ষুদ্রতম ২৪।",
+      "topic": "লসাগু",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-0027",
+      "questionText": "১৮ ও ২৪-এর গসাগু কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩"
+        },
+        {
+          "letter": "B",
+          "text": "৬"
+        },
+        {
+          "letter": "C",
+          "text": "৯"
+        },
+        {
+          "letter": "D",
+          "text": "১২"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "১৮ ও ২৪ উভয়কে ভাগ করে এমন বৃহত্তম সংখ্যা ৬।",
+      "topic": "গসাগু",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-0028",
+      "questionText": "১২, ১৮, ২৪-এর গড় কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৬"
+        },
+        {
+          "letter": "B",
+          "text": "১৮"
+        },
+        {
+          "letter": "C",
+          "text": "২০"
+        },
+        {
+          "letter": "D",
+          "text": "২২"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "যোগফল ৫৪; ৫৪ ÷ ৩ = ১৮।",
+      "topic": "গড়",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-0029",
+      "questionText": "৪০০০ টাকার ৫% হারে ৩ বছরের সরল সুদ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫০০ টাকা"
+        },
+        {
+          "letter": "B",
+          "text": "৬০০ টাকা"
+        },
+        {
+          "letter": "C",
+          "text": "৭০০ টাকা"
+        },
+        {
+          "letter": "D",
+          "text": "৮০০ টাকা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সুদ = ৪০০০ × ৫ × ৩ ÷ ১০০ = ৬০০ টাকা।",
+      "topic": "সরল সুদ",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-0030",
+      "questionText": "x² = ৪৯ হলে x-এর ধনাত্মক মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৬"
+        },
+        {
+          "letter": "B",
+          "text": "৭"
+        },
+        {
+          "letter": "C",
+          "text": "৮"
+        },
+        {
+          "letter": "D",
+          "text": "৯"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "৭ × ৭ = ৪৯, তাই x = ৭।",
+      "topic": "বীজগণিত",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-0031",
+      "questionText": "দুটি সংখ্যার অনুপাত ৫ : ৩ এবং যোগফল ৬৪ হলে বড় সংখ্যাটি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩০"
+        },
+        {
+          "letter": "B",
+          "text": "৩৬"
+        },
+        {
+          "letter": "C",
+          "text": "৪০"
+        },
+        {
+          "letter": "D",
+          "text": "৪৮"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "মোট অংশ ৮; এক অংশ = ৬৪ ÷ ৮ = ৮; বড় সংখ্যা = ৫ × ৮ = ৪০।",
+      "topic": "অনুপাত",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-0032",
+      "questionText": "২০০ টাকার একটি জিনিস ৩০% লাভে বিক্রি করলে বিক্রয়মূল্য কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৩০ টাকা"
+        },
+        {
+          "letter": "B",
+          "text": "২৪০ টাকা"
+        },
+        {
+          "letter": "C",
+          "text": "২৬০ টাকা"
+        },
+        {
+          "letter": "D",
+          "text": "২৮০ টাকা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "লাভ = ২০০ × ৩০% = ৬০ টাকা; বিক্রয়মূল্য = ২০০ + ৬০ = ২৬০ টাকা।",
+      "topic": "লাভ-ক্ষতি",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-0033",
+      "questionText": "একটি ট্রেন ১.৫ ঘণ্টায় ৯০ কিমি যায়। ট্রেনের গতিবেগ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫০ কিমি/ঘণ্টা"
+        },
+        {
+          "letter": "B",
+          "text": "৬০ কিমি/ঘণ্টা"
+        },
+        {
+          "letter": "C",
+          "text": "৭০ কিমি/ঘণ্টা"
+        },
+        {
+          "letter": "D",
+          "text": "৪৫ কিমি/ঘণ্টা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "গতিবেগ = ৯০ ÷ ১.৫ = ৬০ কিমি/ঘণ্টা।",
+      "topic": "গতি",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-0034",
+      "questionText": "√১৪৪ = কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১১"
+        },
+        {
+          "letter": "B",
+          "text": "১২"
+        },
+        {
+          "letter": "C",
+          "text": "১৩"
+        },
+        {
+          "letter": "D",
+          "text": "১৪"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "১২ × ১২ = ১৪৪, তাই √১৪৪ = ১২।",
+      "topic": "বর্গমূল",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-0035",
+      "questionText": "১, ৩, ৬, ১০, ১৫, … ধারার পরের সংখ্যাটি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৮"
+        },
+        {
+          "letter": "B",
+          "text": "২০"
+        },
+        {
+          "letter": "C",
+          "text": "২১"
+        },
+        {
+          "letter": "D",
+          "text": "২৫"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "পার্থক্য: ২, ৩, ৪, ৫ — পরের পার্থক্য ৬; ১৫ + ৬ = ২১।",
+      "topic": "ধারা",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-0036",
+      "questionText": "১৫০০ টাকার একটি পণ্যে ১০% ছাড় দিলে দাম কত হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১২০০ টাকা"
+        },
+        {
+          "letter": "B",
+          "text": "১৩০০ টাকা"
+        },
+        {
+          "letter": "C",
+          "text": "১৩৫০ টাকা"
+        },
+        {
+          "letter": "D",
+          "text": "১৪০০ টাকা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ছাড় = ১৫০০ × ১০% = ১৫০ টাকা; দাম = ১৫০০ − ১৫০ = ১৩৫০ টাকা।",
+      "topic": "ছাড়",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-0037",
+      "questionText": "২৫০-এর ২/৫ অংশ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৮০"
+        },
+        {
+          "letter": "B",
+          "text": "৯০"
+        },
+        {
+          "letter": "C",
+          "text": "১০০"
+        },
+        {
+          "letter": "D",
+          "text": "১২০"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "২৫০ × ২/৫ = ১০০।",
+      "topic": "ভগ্নাংশ",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-0038",
+      "questionText": "৭ × ৮ + ৬ = কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫৬"
+        },
+        {
+          "letter": "B",
+          "text": "৬২"
+        },
+        {
+          "letter": "C",
+          "text": "৯৮"
+        },
+        {
+          "letter": "D",
+          "text": "৬০"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "গুণ আগে: ৭ × ৮ = ৫৬; ৫৬ + ৬ = ৬২।",
+      "topic": "সরল অঙ্ক",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+    }
+  ]
+}

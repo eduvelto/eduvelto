@@ -1,0 +1,444 @@
+{
+  "slug": "admission-gst-bangla",
+  "bank": "admission",
+  "kind": "practice",
+  "exam": "GST",
+  "examBn": "গুচ্ছ ভর্তি পরীক্ষা",
+  "subject": "Bangla",
+  "subjectBn": "বাংলা",
+  "count": 16,
+  "questions": [
+    {
+      "id": "ADMQ-GST081",
+      "questionText": "‘বিলাসী’ গল্পের নায়কের নাম কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মৃত্যুঞ্জয়"
+        },
+        {
+          "letter": "B",
+          "text": "অনুপম"
+        },
+        {
+          "letter": "C",
+          "text": "ন্যাড়া"
+        },
+        {
+          "letter": "D",
+          "text": "শেখর"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "শরৎচন্দ্র চট্টোপাধ্যায়ের ‘বিলাসী’ গল্পের নায়ক মৃত্যুঞ্জয়; গল্পের কথক ন্যাড়া।",
+      "topic": "বাংলা ১ম পত্র — গল্প",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST083",
+      "questionText": "‘সোনার তরী’ কবিতাটি কার লেখা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জীবনানন্দ দাশ"
+        },
+        {
+          "letter": "B",
+          "text": "রবীন্দ্রনাথ ঠাকুর"
+        },
+        {
+          "letter": "C",
+          "text": "কাজী নজরুল ইসলাম"
+        },
+        {
+          "letter": "D",
+          "text": "জসীমউদ্দীন"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘সোনার তরী’ রবীন্দ্রনাথ ঠাকুরের কবিতা।",
+      "topic": "বাংলা ১ম পত্র — কবিতা",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST084",
+      "questionText": "‘বিদ্রোহী’ কবিতাটি কত সালে রচিত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯২১"
+        },
+        {
+          "letter": "B",
+          "text": "১৯২২"
+        },
+        {
+          "letter": "C",
+          "text": "১৯২০"
+        },
+        {
+          "letter": "D",
+          "text": "১৯২৫"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "কাজী নজরুল ইসলাম ‘বিদ্রোহী’ কবিতাটি ১৯২১ সালের ডিসেম্বরে রচনা করেন; এটি ১৯২২ সালে ‘বিজলী’ পত্রিকায় প্রকাশিত হয়।",
+      "topic": "বাংলা ১ম পত্র — কবিতা",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST085",
+      "questionText": "তাহারেই পড়ে মনে কবিতায় কবি কোন ঋতুর কথা বলেছেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শরৎ"
+        },
+        {
+          "letter": "B",
+          "text": "হেমন্ত"
+        },
+        {
+          "letter": "C",
+          "text": "বসন্ত"
+        },
+        {
+          "letter": "D",
+          "text": "বর্ষা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "তাহারেই পড়ে মনে কবিতায় কবি বসন্ত ঋতুর কথা বলেছেন।",
+      "topic": "বাংলা ১ম পত্র — কবিতা",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST086",
+      "questionText": "‘পথের পাঁচালী’ উপন্যাসের প্রধান চরিত্র কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অপু"
+        },
+        {
+          "letter": "B",
+          "text": "দুর্গা"
+        },
+        {
+          "letter": "C",
+          "text": "হরিহর"
+        },
+        {
+          "letter": "D",
+          "text": "সর্বজয়া"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বিভূতিভূষণ বন্দ্যোপাধ্যায়ের ‘পথের পাঁচালী’ উপন্যাসের প্রধান চরিত্র অপু (অপূর্ব কুমার রায়)।",
+      "topic": "বাংলা ১ম পত্র — উপন্যাস",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST088",
+      "questionText": "বিভূতিভূষণ বন্দ্যোপাধ্যায়ের বিখ্যাত উপন্যাস পথের পাঁচালী প্রকাশিত হয় কত সালে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯২৫"
+        },
+        {
+          "letter": "B",
+          "text": "১৯৩২"
+        },
+        {
+          "letter": "C",
+          "text": "১৯২৯"
+        },
+        {
+          "letter": "D",
+          "text": "১৯৪০"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "বিভূতিভূষণ বন্দ্যোপাধ্যায়ের পথের পাঁচালী ১৯২৯ সালে প্রকাশিত হয়।",
+      "topic": "বাংলা ১ম পত্র — গল্প",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST089",
+      "questionText": "‘সিরাজউদ্দৌলা’ নাটকের লেখক কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সিকান্দার আবু জাফর"
+        },
+        {
+          "letter": "B",
+          "text": "মাইকেল মধুসূদন দত্ত"
+        },
+        {
+          "letter": "C",
+          "text": "দীনবন্ধু মিত্র"
+        },
+        {
+          "letter": "D",
+          "text": "গিরিশচন্দ্র ঘোষ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘সিরাজউদ্দৌলা’ সিকান্দার আবু জাফরের নাটক।",
+      "topic": "বাংলা ১ম পত্র — নাটক",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST090",
+      "questionText": "ফেব্রুয়ারি ১৯৬৯ কবিতায় কবি কোন আন্দোলনের কথা বলেছেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভাষা আন্দোলন"
+        },
+        {
+          "letter": "B",
+          "text": "মুক্তিযুদ্ধ"
+        },
+        {
+          "letter": "C",
+          "text": "১৯৬৯-এর গণঅভ্যুত্থান"
+        },
+        {
+          "letter": "D",
+          "text": "ছয় দফা আন্দোলন"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "শামসুর রাহমানের ফেব্রুয়ারি ১৯৬৯ কবিতায় ১৯৬৯-এর গণঅভ্যুত্থানের কথা বলা হয়েছে।",
+      "topic": "বাংলা ১ম পত্র — কবিতা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST091",
+      "questionText": "মাসি-পিসি গল্পের প্রধান চরিত্র কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জগু"
+        },
+        {
+          "letter": "B",
+          "text": "কানাই"
+        },
+        {
+          "letter": "C",
+          "text": "মাসি"
+        },
+        {
+          "letter": "D",
+          "text": "আহ্লাদি"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "মানিক বন্দ্যোপাধ্যায়ের মাসি-পিসি গল্পের প্রধান চরিত্র আহ্লাদি।",
+      "topic": "বাংলা ১ম পত্র — গল্প",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST093",
+      "questionText": "আমার পথ প্রবন্ধটি কোন গ্রন্থের অন্তর্গত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অগ্নিবীণা"
+        },
+        {
+          "letter": "B",
+          "text": "ব্যথার দান"
+        },
+        {
+          "letter": "C",
+          "text": "রুদ্র-মঙ্গল"
+        },
+        {
+          "letter": "D",
+          "text": "ঝিঙে ফুল"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "নজরুলের আমার পথ প্রবন্ধটি রুদ্র-মঙ্গল গ্রন্থের অন্তর্গত।",
+      "topic": "বাংলা ১ম পত্র — প্রবন্ধ",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST094",
+      "questionText": "বাংলা ভাষার উদ্ভব কোন শতকে বলে ধরা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সপ্তম শতক"
+        },
+        {
+          "letter": "B",
+          "text": "নবম শতক"
+        },
+        {
+          "letter": "C",
+          "text": "দশম শতক"
+        },
+        {
+          "letter": "D",
+          "text": "দ্বাদশ শতক"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বাংলা ভাষার উদ্ভব সপ্তম শতকের দিকে বলে ধরা হয় (মাগধী প্রাকৃত থেকে)।",
+      "topic": "বাংলা ২য় পত্র — ভাষার ইতিহাস",
+      "difficulty": "hard",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST095",
+      "questionText": "‘সন্ধি’ কয় প্রকার?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২ প্রকার"
+        },
+        {
+          "letter": "B",
+          "text": "৩ প্রকার"
+        },
+        {
+          "letter": "C",
+          "text": "৪ প্রকার"
+        },
+        {
+          "letter": "D",
+          "text": "৫ প্রকার"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বাংলা সন্ধি প্রধানত ৩ প্রকার: স্বরসন্ধি, ব্যঞ্জনসন্ধি ও বিসর্গসন্ধি।",
+      "topic": "বাংলা ২য় পত্র — ব্যাকরণ: সন্ধি",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST096",
+      "questionText": "‘দ্বন্দ্ব’ সমাসের উদাহরণ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রাজপুত্র"
+        },
+        {
+          "letter": "B",
+          "text": "দম্পতি"
+        },
+        {
+          "letter": "C",
+          "text": "নীলাম্বর"
+        },
+        {
+          "letter": "D",
+          "text": "মহানদী"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘দম্পতি’ (জায়া ও পতি) দ্বন্দ্ব সমাসের উদাহরণ।",
+      "topic": "বাংলা ২য় পত্র — ব্যাকরণ: সমাস",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST097",
+      "questionText": "‘কর্মকারক’ কোন বিভক্তি দিয়ে চেনা যায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রথমা"
+        },
+        {
+          "letter": "B",
+          "text": "দ্বিতীয়া"
+        },
+        {
+          "letter": "C",
+          "text": "তৃতীয়া"
+        },
+        {
+          "letter": "D",
+          "text": "পঞ্চমী"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "কর্মকারকে দ্বিতীয়া বিভক্তি হয়।",
+      "topic": "বাংলা ২য় পত্র — ব্যাকরণ: কারক",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST098",
+      "questionText": "‘সূর্য’ শব্দের সমার্থক কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চন্দ্র"
+        },
+        {
+          "letter": "B",
+          "text": "রবি"
+        },
+        {
+          "letter": "C",
+          "text": "তারা"
+        },
+        {
+          "letter": "D",
+          "text": "মেঘ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সূর্যের সমার্থক: রবি, ভানু, দিবাকর।",
+      "topic": "বাংলা ২য় পত্র — সমার্থক শব্দ",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST099",
+      "questionText": "‘জল’ শব্দের সমার্থক কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আগুন"
+        },
+        {
+          "letter": "B",
+          "text": "পানি"
+        },
+        {
+          "letter": "C",
+          "text": "মাটি"
+        },
+        {
+          "letter": "D",
+          "text": "বায়ু"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "জলের সমার্থক: পানি, বারি, সলিল।",
+      "topic": "বাংলা ২য় পত্র — সমার্থক শব্দ",
+      "difficulty": "easy",
+      "source": ""
+    }
+  ]
+}

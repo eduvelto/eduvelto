@@ -1,0 +1,2685 @@
+{
+  "slug": "job-primary-mathematics",
+  "bank": "job",
+  "kind": "practice",
+  "exam": "primary",
+  "examBn": "প্রাথমিক শিক্ষক",
+  "subject": "Mathematics",
+  "subjectBn": "গণিত",
+  "count": 99,
+  "questions": [
+    {
+      "id": "JOBQ-I801",
+      "questionText": "What is 42 × 4?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "168"
+        },
+        {
+          "letter": "B",
+          "text": "192"
+        },
+        {
+          "letter": "C",
+          "text": "174"
+        },
+        {
+          "letter": "D",
+          "text": "156"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "42 × 4 = 168.",
+      "topic": "Arithmetic",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I802",
+      "questionText": "What is 50% of 100?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "40"
+        },
+        {
+          "letter": "B",
+          "text": "90"
+        },
+        {
+          "letter": "C",
+          "text": "50"
+        },
+        {
+          "letter": "D",
+          "text": "70"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "50% of 100 = 100 × 50/100 = 50.",
+      "topic": "Percentage",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I803",
+      "questionText": "What is the average of 80, 40, 60?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "55"
+        },
+        {
+          "letter": "B",
+          "text": "60"
+        },
+        {
+          "letter": "C",
+          "text": "65"
+        },
+        {
+          "letter": "D",
+          "text": "70"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Sum = 180; average = 180/3 = 60.",
+      "topic": "Average",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I804",
+      "questionText": "What is the LCM of 9 and 12?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "36"
+        },
+        {
+          "letter": "B",
+          "text": "24"
+        },
+        {
+          "letter": "C",
+          "text": "18"
+        },
+        {
+          "letter": "D",
+          "text": "108"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "LCM(9, 12) = 36.",
+      "topic": "LCM and HCF",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I805",
+      "questionText": "What is the HCF of 8 and 12?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "3"
+        },
+        {
+          "letter": "B",
+          "text": "2"
+        },
+        {
+          "letter": "C",
+          "text": "6"
+        },
+        {
+          "letter": "D",
+          "text": "4"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "HCF(8, 12) = 4.",
+      "topic": "LCM and HCF",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I806",
+      "questionText": "Rahim bought a pen for Tk. 50 and sold it for Tk. 70. What is his profit?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "20"
+        },
+        {
+          "letter": "B",
+          "text": "15"
+        },
+        {
+          "letter": "C",
+          "text": "25"
+        },
+        {
+          "letter": "D",
+          "text": "30"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Profit = SP − CP = 70 − 50 = Tk. 20.",
+      "topic": "Profit and loss",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I807",
+      "questionText": "If one book costs Tk. 30, what is the cost of 4 books?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "180"
+        },
+        {
+          "letter": "B",
+          "text": "120"
+        },
+        {
+          "letter": "C",
+          "text": "60"
+        },
+        {
+          "letter": "D",
+          "text": "150"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Cost = 30 × 4 = Tk. 120.",
+      "topic": "Unitary method",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I808",
+      "questionText": "What is 1/5 of 400?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "80"
+        },
+        {
+          "letter": "B",
+          "text": "55"
+        },
+        {
+          "letter": "C",
+          "text": "130"
+        },
+        {
+          "letter": "D",
+          "text": "30"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "1/5 of 400 = 400 × 1/5 = 80.",
+      "topic": "Fractions",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I809",
+      "questionText": "What is the perimeter of a rectangle of length 12 cm and width 9 cm?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "34"
+        },
+        {
+          "letter": "B",
+          "text": "42"
+        },
+        {
+          "letter": "C",
+          "text": "50"
+        },
+        {
+          "letter": "D",
+          "text": "46"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Perimeter = 2 × (12 + 9) = 42 cm.",
+      "topic": "Geometry",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I810",
+      "questionText": "What is the area of a rectangle of length 9 cm and width 9 cm?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "86"
+        },
+        {
+          "letter": "B",
+          "text": "81"
+        },
+        {
+          "letter": "C",
+          "text": "101"
+        },
+        {
+          "letter": "D",
+          "text": "71"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Area = 9 × 9 = 81 sq cm.",
+      "topic": "Geometry",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I811",
+      "questionText": "What is the simple interest on Tk. 1500 at 5% per annum for 2 years?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "150"
+        },
+        {
+          "letter": "B",
+          "text": "100"
+        },
+        {
+          "letter": "C",
+          "text": "200"
+        },
+        {
+          "letter": "D",
+          "text": "75"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "SI = 1500×5×2/100 = Tk. 150.",
+      "topic": "Simple interest",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I812",
+      "questionText": "What is 81 + 29?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "115"
+        },
+        {
+          "letter": "B",
+          "text": "110"
+        },
+        {
+          "letter": "C",
+          "text": "100"
+        },
+        {
+          "letter": "D",
+          "text": "130"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "81 + 29 = 110.",
+      "topic": "Arithmetic",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I813",
+      "questionText": "What is 15 × 10?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "174"
+        },
+        {
+          "letter": "B",
+          "text": "150"
+        },
+        {
+          "letter": "C",
+          "text": "138"
+        },
+        {
+          "letter": "D",
+          "text": "162"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "15 × 10 = 150.",
+      "topic": "Arithmetic",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I814",
+      "questionText": "What is 10% of 400?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "80"
+        },
+        {
+          "letter": "B",
+          "text": "50"
+        },
+        {
+          "letter": "C",
+          "text": "40"
+        },
+        {
+          "letter": "D",
+          "text": "60"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "10% of 400 = 400 × 10/100 = 40.",
+      "topic": "Percentage",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I815",
+      "questionText": "What is the LCM of 3 and 4?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "9"
+        },
+        {
+          "letter": "B",
+          "text": "15"
+        },
+        {
+          "letter": "C",
+          "text": "24"
+        },
+        {
+          "letter": "D",
+          "text": "12"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "LCM(3, 4) = 12.",
+      "topic": "LCM and HCF",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I816",
+      "questionText": "What is the HCF of 9 and 12?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "5"
+        },
+        {
+          "letter": "B",
+          "text": "3"
+        },
+        {
+          "letter": "C",
+          "text": "1"
+        },
+        {
+          "letter": "D",
+          "text": "4"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "HCF(9, 12) = 3.",
+      "topic": "LCM and HCF",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I817",
+      "questionText": "Rahim bought a pen for Tk. 200 and sold it for Tk. 210. What is his profit?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "10"
+        },
+        {
+          "letter": "B",
+          "text": "20"
+        },
+        {
+          "letter": "C",
+          "text": "15"
+        },
+        {
+          "letter": "D",
+          "text": "1"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Profit = SP − CP = 210 − 200 = Tk. 10.",
+      "topic": "Profit and loss",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I818",
+      "questionText": "If one book costs Tk. 60, what is the cost of 4 books?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "240"
+        },
+        {
+          "letter": "B",
+          "text": "330"
+        },
+        {
+          "letter": "C",
+          "text": "210"
+        },
+        {
+          "letter": "D",
+          "text": "300"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Cost = 60 × 4 = Tk. 240.",
+      "topic": "Unitary method",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I819",
+      "questionText": "What is 3/4 of 100?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "75"
+        },
+        {
+          "letter": "B",
+          "text": "175"
+        },
+        {
+          "letter": "C",
+          "text": "125"
+        },
+        {
+          "letter": "D",
+          "text": "50"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "3/4 of 100 = 100 × 3/4 = 75.",
+      "topic": "Fractions",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I820",
+      "questionText": "What is the perimeter of a rectangle of length 13 cm and width 10 cm?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "38"
+        },
+        {
+          "letter": "B",
+          "text": "46"
+        },
+        {
+          "letter": "C",
+          "text": "50"
+        },
+        {
+          "letter": "D",
+          "text": "58"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Perimeter = 2 × (13 + 10) = 46 cm.",
+      "topic": "Geometry",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I821",
+      "questionText": "What is the area of a rectangle of length 11 cm and width 10 cm?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "105"
+        },
+        {
+          "letter": "B",
+          "text": "120"
+        },
+        {
+          "letter": "C",
+          "text": "110"
+        },
+        {
+          "letter": "D",
+          "text": "115"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Area = 11 × 10 = 110 sq cm.",
+      "topic": "Geometry",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I822",
+      "questionText": "What is the simple interest on Tk. 5000 at 5% per annum for 2 years?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "600"
+        },
+        {
+          "letter": "B",
+          "text": "450"
+        },
+        {
+          "letter": "C",
+          "text": "700"
+        },
+        {
+          "letter": "D",
+          "text": "500"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "SI = 5000×5×2/100 = Tk. 500.",
+      "topic": "Simple interest",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I823",
+      "questionText": "What is 25 + 51?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "96"
+        },
+        {
+          "letter": "B",
+          "text": "86"
+        },
+        {
+          "letter": "C",
+          "text": "66"
+        },
+        {
+          "letter": "D",
+          "text": "76"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "25 + 51 = 76.",
+      "topic": "Arithmetic",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I824",
+      "questionText": "What is 13 × 6?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "78"
+        },
+        {
+          "letter": "B",
+          "text": "66"
+        },
+        {
+          "letter": "C",
+          "text": "102"
+        },
+        {
+          "letter": "D",
+          "text": "90"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "13 × 6 = 78.",
+      "topic": "Arithmetic",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I825",
+      "questionText": "What is 10% of 800?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "100"
+        },
+        {
+          "letter": "B",
+          "text": "60"
+        },
+        {
+          "letter": "C",
+          "text": "70"
+        },
+        {
+          "letter": "D",
+          "text": "80"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "10% of 800 = 800 × 10/100 = 80.",
+      "topic": "Percentage",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I826",
+      "questionText": "What is the average of 40, 80, 30?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "45"
+        },
+        {
+          "letter": "B",
+          "text": "40"
+        },
+        {
+          "letter": "C",
+          "text": "50"
+        },
+        {
+          "letter": "D",
+          "text": "55"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Sum = 150; average = 150/3 = 50.",
+      "topic": "Average",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I827",
+      "questionText": "What is the LCM of 5 and 10?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "10"
+        },
+        {
+          "letter": "B",
+          "text": "4"
+        },
+        {
+          "letter": "C",
+          "text": "13"
+        },
+        {
+          "letter": "D",
+          "text": "22"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "LCM(5, 10) = 10.",
+      "topic": "LCM and HCF",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I828",
+      "questionText": "What is the HCF of 10 and 15?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "6"
+        },
+        {
+          "letter": "B",
+          "text": "4"
+        },
+        {
+          "letter": "C",
+          "text": "3"
+        },
+        {
+          "letter": "D",
+          "text": "5"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "HCF(10, 15) = 5.",
+      "topic": "LCM and HCF",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I829",
+      "questionText": "Rahim bought a pen for Tk. 150 and sold it for Tk. 160. What is his profit?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "25"
+        },
+        {
+          "letter": "B",
+          "text": "1"
+        },
+        {
+          "letter": "C",
+          "text": "20"
+        },
+        {
+          "letter": "D",
+          "text": "10"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Profit = SP − CP = 160 − 150 = Tk. 10.",
+      "topic": "Profit and loss",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I830",
+      "questionText": "If one book costs Tk. 40, what is the cost of 10 books?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "400"
+        },
+        {
+          "letter": "B",
+          "text": "490"
+        },
+        {
+          "letter": "C",
+          "text": "340"
+        },
+        {
+          "letter": "D",
+          "text": "460"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Cost = 40 × 10 = Tk. 400.",
+      "topic": "Unitary method",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I831",
+      "questionText": "What is 1/5 of 100?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "-30"
+        },
+        {
+          "letter": "B",
+          "text": "45"
+        },
+        {
+          "letter": "C",
+          "text": "20"
+        },
+        {
+          "letter": "D",
+          "text": "70"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "1/5 of 100 = 100 × 1/5 = 20.",
+      "topic": "Fractions",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I832",
+      "questionText": "What is the perimeter of a rectangle of length 14 cm and width 8 cm?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "56"
+        },
+        {
+          "letter": "B",
+          "text": "48"
+        },
+        {
+          "letter": "C",
+          "text": "44"
+        },
+        {
+          "letter": "D",
+          "text": "36"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Perimeter = 2 × (14 + 8) = 44 cm.",
+      "topic": "Geometry",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I833",
+      "questionText": "What is the area of a rectangle of length 11 cm and width 9 cm?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "94"
+        },
+        {
+          "letter": "B",
+          "text": "119"
+        },
+        {
+          "letter": "C",
+          "text": "104"
+        },
+        {
+          "letter": "D",
+          "text": "99"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Area = 11 × 9 = 99 sq cm.",
+      "topic": "Geometry",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I834",
+      "questionText": "What is the simple interest on Tk. 2000 at 10% per annum for 4 years?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "750"
+        },
+        {
+          "letter": "B",
+          "text": "800"
+        },
+        {
+          "letter": "C",
+          "text": "850"
+        },
+        {
+          "letter": "D",
+          "text": "1000"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "SI = 2000×10×4/100 = Tk. 800.",
+      "topic": "Simple interest",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I835",
+      "questionText": "What is 38 + 74?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "112"
+        },
+        {
+          "letter": "B",
+          "text": "117"
+        },
+        {
+          "letter": "C",
+          "text": "122"
+        },
+        {
+          "letter": "D",
+          "text": "107"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "38 + 74 = 112.",
+      "topic": "Arithmetic",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I836",
+      "questionText": "What is 40 × 12?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "474"
+        },
+        {
+          "letter": "B",
+          "text": "504"
+        },
+        {
+          "letter": "C",
+          "text": "480"
+        },
+        {
+          "letter": "D",
+          "text": "468"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "40 × 12 = 480.",
+      "topic": "Arithmetic",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I837",
+      "questionText": "What is 25% of 800?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "210"
+        },
+        {
+          "letter": "B",
+          "text": "200"
+        },
+        {
+          "letter": "C",
+          "text": "240"
+        },
+        {
+          "letter": "D",
+          "text": "190"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "25% of 800 = 800 × 25/100 = 200.",
+      "topic": "Percentage",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I838",
+      "questionText": "Rahim bought a pen for Tk. 200 and sold it for Tk. 220. What is his profit?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "20"
+        },
+        {
+          "letter": "B",
+          "text": "35"
+        },
+        {
+          "letter": "C",
+          "text": "25"
+        },
+        {
+          "letter": "D",
+          "text": "10"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Profit = SP − CP = 220 − 200 = Tk. 20.",
+      "topic": "Profit and loss",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I839",
+      "questionText": "If one book costs Tk. 50, what is the cost of 6 books?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "270"
+        },
+        {
+          "letter": "B",
+          "text": "330"
+        },
+        {
+          "letter": "C",
+          "text": "300"
+        },
+        {
+          "letter": "D",
+          "text": "360"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Cost = 50 × 6 = Tk. 300.",
+      "topic": "Unitary method",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I840",
+      "questionText": "What is 3/5 of 200?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "145"
+        },
+        {
+          "letter": "B",
+          "text": "220"
+        },
+        {
+          "letter": "C",
+          "text": "95"
+        },
+        {
+          "letter": "D",
+          "text": "120"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "3/5 of 200 = 200 × 3/5 = 120.",
+      "topic": "Fractions",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I841",
+      "questionText": "What is the perimeter of a rectangle of length 13 cm and width 8 cm?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "42"
+        },
+        {
+          "letter": "B",
+          "text": "38"
+        },
+        {
+          "letter": "C",
+          "text": "46"
+        },
+        {
+          "letter": "D",
+          "text": "54"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Perimeter = 2 × (13 + 8) = 42 cm.",
+      "topic": "Geometry",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I842",
+      "questionText": "What is the area of a rectangle of length 8 cm and width 10 cm?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "75"
+        },
+        {
+          "letter": "B",
+          "text": "100"
+        },
+        {
+          "letter": "C",
+          "text": "80"
+        },
+        {
+          "letter": "D",
+          "text": "90"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Area = 8 × 10 = 80 sq cm.",
+      "topic": "Geometry",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I843",
+      "questionText": "What is the simple interest on Tk. 2000 at 5% per annum for 4 years?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "300"
+        },
+        {
+          "letter": "B",
+          "text": "400"
+        },
+        {
+          "letter": "C",
+          "text": "350"
+        },
+        {
+          "letter": "D",
+          "text": "500"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "SI = 2000×5×4/100 = Tk. 400.",
+      "topic": "Simple interest",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I844",
+      "questionText": "What is 50 + 27?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "97"
+        },
+        {
+          "letter": "B",
+          "text": "77"
+        },
+        {
+          "letter": "C",
+          "text": "82"
+        },
+        {
+          "letter": "D",
+          "text": "67"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "50 + 27 = 77.",
+      "topic": "Arithmetic",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I845",
+      "questionText": "What is 30 × 5?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "162"
+        },
+        {
+          "letter": "B",
+          "text": "156"
+        },
+        {
+          "letter": "C",
+          "text": "144"
+        },
+        {
+          "letter": "D",
+          "text": "150"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "30 × 5 = 150.",
+      "topic": "Arithmetic",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I846",
+      "questionText": "What is 25% of 200?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "40"
+        },
+        {
+          "letter": "B",
+          "text": "50"
+        },
+        {
+          "letter": "C",
+          "text": "30"
+        },
+        {
+          "letter": "D",
+          "text": "60"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "25% of 200 = 200 × 25/100 = 50.",
+      "topic": "Percentage",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I847",
+      "questionText": "What is the average of 70, 10, 40?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "40"
+        },
+        {
+          "letter": "B",
+          "text": "30"
+        },
+        {
+          "letter": "C",
+          "text": "50"
+        },
+        {
+          "letter": "D",
+          "text": "45"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Sum = 120; average = 120/3 = 40.",
+      "topic": "Average",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I848",
+      "questionText": "What is the HCF of 6 and 9?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "4"
+        },
+        {
+          "letter": "B",
+          "text": "3"
+        },
+        {
+          "letter": "C",
+          "text": "1"
+        },
+        {
+          "letter": "D",
+          "text": "5"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "HCF(6, 9) = 3.",
+      "topic": "LCM and HCF",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I849",
+      "questionText": "Rahim bought a pen for Tk. 100 and sold it for Tk. 120. What is his profit?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "35"
+        },
+        {
+          "letter": "B",
+          "text": "15"
+        },
+        {
+          "letter": "C",
+          "text": "10"
+        },
+        {
+          "letter": "D",
+          "text": "20"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Profit = SP − CP = 120 − 100 = Tk. 20.",
+      "topic": "Profit and loss",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I850",
+      "questionText": "If one book costs Tk. 40, what is the cost of 5 books?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "290"
+        },
+        {
+          "letter": "B",
+          "text": "260"
+        },
+        {
+          "letter": "C",
+          "text": "200"
+        },
+        {
+          "letter": "D",
+          "text": "230"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Cost = 40 × 5 = Tk. 200.",
+      "topic": "Unitary method",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I851",
+      "questionText": "What is 2/10 of 500?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "75"
+        },
+        {
+          "letter": "B",
+          "text": "150"
+        },
+        {
+          "letter": "C",
+          "text": "100"
+        },
+        {
+          "letter": "D",
+          "text": "200"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "2/10 of 500 = 500 × 2/10 = 100.",
+      "topic": "Fractions",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I852",
+      "questionText": "What is the perimeter of a rectangle of length 12 cm and width 5 cm?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "26"
+        },
+        {
+          "letter": "B",
+          "text": "42"
+        },
+        {
+          "letter": "C",
+          "text": "38"
+        },
+        {
+          "letter": "D",
+          "text": "34"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Perimeter = 2 × (12 + 5) = 34 cm.",
+      "topic": "Geometry",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I853",
+      "questionText": "What is the area of a rectangle of length 14 cm and width 4 cm?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "56"
+        },
+        {
+          "letter": "B",
+          "text": "46"
+        },
+        {
+          "letter": "C",
+          "text": "61"
+        },
+        {
+          "letter": "D",
+          "text": "51"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Area = 14 × 4 = 56 sq cm.",
+      "topic": "Geometry",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I854",
+      "questionText": "What is the simple interest on Tk. 500 at 10% per annum for 3 years?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "150"
+        },
+        {
+          "letter": "B",
+          "text": "50"
+        },
+        {
+          "letter": "C",
+          "text": "250"
+        },
+        {
+          "letter": "D",
+          "text": "350"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "SI = 500×10×3/100 = Tk. 150.",
+      "topic": "Simple interest",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I855",
+      "questionText": "What is 30 + 40?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "60"
+        },
+        {
+          "letter": "B",
+          "text": "90"
+        },
+        {
+          "letter": "C",
+          "text": "80"
+        },
+        {
+          "letter": "D",
+          "text": "70"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "30 + 40 = 70.",
+      "topic": "Arithmetic",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I856",
+      "questionText": "What is 45 × 11?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "507"
+        },
+        {
+          "letter": "B",
+          "text": "495"
+        },
+        {
+          "letter": "C",
+          "text": "519"
+        },
+        {
+          "letter": "D",
+          "text": "501"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "45 × 11 = 495.",
+      "topic": "Arithmetic",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I857",
+      "questionText": "What is the LCM of 5 and 7?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "35"
+        },
+        {
+          "letter": "B",
+          "text": "12"
+        },
+        {
+          "letter": "C",
+          "text": "20"
+        },
+        {
+          "letter": "D",
+          "text": "70"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "LCM(5, 7) = 35.",
+      "topic": "LCM and HCF",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I858",
+      "questionText": "If one book costs Tk. 50, what is the cost of 10 books?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "590"
+        },
+        {
+          "letter": "B",
+          "text": "560"
+        },
+        {
+          "letter": "C",
+          "text": "440"
+        },
+        {
+          "letter": "D",
+          "text": "500"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Cost = 50 × 10 = Tk. 500.",
+      "topic": "Unitary method",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I859",
+      "questionText": "What is 2/4 of 200?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "50"
+        },
+        {
+          "letter": "B",
+          "text": "100"
+        },
+        {
+          "letter": "C",
+          "text": "75"
+        },
+        {
+          "letter": "D",
+          "text": "150"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "2/4 of 200 = 200 × 2/4 = 100.",
+      "topic": "Fractions",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I860",
+      "questionText": "What is the perimeter of a rectangle of length 5 cm and width 6 cm?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "14"
+        },
+        {
+          "letter": "B",
+          "text": "26"
+        },
+        {
+          "letter": "C",
+          "text": "18"
+        },
+        {
+          "letter": "D",
+          "text": "22"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Perimeter = 2 × (5 + 6) = 22 cm.",
+      "topic": "Geometry",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I861",
+      "questionText": "What is the area of a rectangle of length 6 cm and width 3 cm?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "18"
+        },
+        {
+          "letter": "B",
+          "text": "13"
+        },
+        {
+          "letter": "C",
+          "text": "38"
+        },
+        {
+          "letter": "D",
+          "text": "8"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Area = 6 × 3 = 18 sq cm.",
+      "topic": "Geometry",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I862",
+      "questionText": "What is the simple interest on Tk. 4000 at 5% per annum for 3 years?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "600"
+        },
+        {
+          "letter": "B",
+          "text": "750"
+        },
+        {
+          "letter": "C",
+          "text": "500"
+        },
+        {
+          "letter": "D",
+          "text": "800"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "SI = 4000×5×3/100 = Tk. 600.",
+      "topic": "Simple interest",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I863",
+      "questionText": "What is 63 + 19?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "92"
+        },
+        {
+          "letter": "B",
+          "text": "82"
+        },
+        {
+          "letter": "C",
+          "text": "77"
+        },
+        {
+          "letter": "D",
+          "text": "102"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "63 + 19 = 82.",
+      "topic": "Arithmetic",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I864",
+      "questionText": "What is 36 × 3?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "108"
+        },
+        {
+          "letter": "B",
+          "text": "102"
+        },
+        {
+          "letter": "C",
+          "text": "132"
+        },
+        {
+          "letter": "D",
+          "text": "96"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "36 × 3 = 108.",
+      "topic": "Arithmetic",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I865",
+      "questionText": "What is 20% of 800?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "180"
+        },
+        {
+          "letter": "B",
+          "text": "200"
+        },
+        {
+          "letter": "C",
+          "text": "160"
+        },
+        {
+          "letter": "D",
+          "text": "170"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "20% of 800 = 800 × 20/100 = 160.",
+      "topic": "Percentage",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I866",
+      "questionText": "What is the average of 70, 30, 20?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "40"
+        },
+        {
+          "letter": "B",
+          "text": "50"
+        },
+        {
+          "letter": "C",
+          "text": "35"
+        },
+        {
+          "letter": "D",
+          "text": "45"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Sum = 120; average = 120/3 = 40.",
+      "topic": "Average",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I867",
+      "questionText": "What is the HCF of 12 and 16?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "6"
+        },
+        {
+          "letter": "B",
+          "text": "4"
+        },
+        {
+          "letter": "C",
+          "text": "7"
+        },
+        {
+          "letter": "D",
+          "text": "5"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "HCF(12, 16) = 4.",
+      "topic": "LCM and HCF",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I868",
+      "questionText": "Rahim bought a pen for Tk. 150 and sold it for Tk. 175. What is his profit?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "25"
+        },
+        {
+          "letter": "B",
+          "text": "35"
+        },
+        {
+          "letter": "C",
+          "text": "20"
+        },
+        {
+          "letter": "D",
+          "text": "30"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Profit = SP − CP = 175 − 150 = Tk. 25.",
+      "topic": "Profit and loss",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I869",
+      "questionText": "If one book costs Tk. 50, what is the cost of 4 books?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "170"
+        },
+        {
+          "letter": "B",
+          "text": "140"
+        },
+        {
+          "letter": "C",
+          "text": "230"
+        },
+        {
+          "letter": "D",
+          "text": "200"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Cost = 50 × 4 = Tk. 200.",
+      "topic": "Unitary method",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I870",
+      "questionText": "What is 3/5 of 500?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "400"
+        },
+        {
+          "letter": "B",
+          "text": "300"
+        },
+        {
+          "letter": "C",
+          "text": "250"
+        },
+        {
+          "letter": "D",
+          "text": "325"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "3/5 of 500 = 500 × 3/5 = 300.",
+      "topic": "Fractions",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I871",
+      "questionText": "What is the perimeter of a rectangle of length 13 cm and width 6 cm?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "46"
+        },
+        {
+          "letter": "B",
+          "text": "38"
+        },
+        {
+          "letter": "C",
+          "text": "50"
+        },
+        {
+          "letter": "D",
+          "text": "34"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Perimeter = 2 × (13 + 6) = 38 cm.",
+      "topic": "Geometry",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I873",
+      "questionText": "What is 70 + 76?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "151"
+        },
+        {
+          "letter": "B",
+          "text": "146"
+        },
+        {
+          "letter": "C",
+          "text": "141"
+        },
+        {
+          "letter": "D",
+          "text": "166"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "70 + 76 = 146.",
+      "topic": "Arithmetic",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I874",
+      "questionText": "What is 37 × 8?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "302"
+        },
+        {
+          "letter": "B",
+          "text": "296"
+        },
+        {
+          "letter": "C",
+          "text": "284"
+        },
+        {
+          "letter": "D",
+          "text": "290"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "37 × 8 = 296.",
+      "topic": "Arithmetic",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I875",
+      "questionText": "What is the average of 40, 20, 30?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "40"
+        },
+        {
+          "letter": "B",
+          "text": "30"
+        },
+        {
+          "letter": "C",
+          "text": "35"
+        },
+        {
+          "letter": "D",
+          "text": "25"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Sum = 90; average = 90/3 = 30.",
+      "topic": "Average",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I876",
+      "questionText": "What is the HCF of 14 and 21?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "9"
+        },
+        {
+          "letter": "B",
+          "text": "5"
+        },
+        {
+          "letter": "C",
+          "text": "7"
+        },
+        {
+          "letter": "D",
+          "text": "6"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "HCF(14, 21) = 7.",
+      "topic": "LCM and HCF",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I877",
+      "questionText": "Rahim bought a pen for Tk. 50 and sold it for Tk. 75. What is his profit?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "25"
+        },
+        {
+          "letter": "B",
+          "text": "30"
+        },
+        {
+          "letter": "C",
+          "text": "40"
+        },
+        {
+          "letter": "D",
+          "text": "35"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Profit = SP − CP = 75 − 50 = Tk. 25.",
+      "topic": "Profit and loss",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I878",
+      "questionText": "If one book costs Tk. 30, what is the cost of 10 books?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "360"
+        },
+        {
+          "letter": "B",
+          "text": "300"
+        },
+        {
+          "letter": "C",
+          "text": "330"
+        },
+        {
+          "letter": "D",
+          "text": "390"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Cost = 30 × 10 = Tk. 300.",
+      "topic": "Unitary method",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I879",
+      "questionText": "What is 3/4 of 400?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "250"
+        },
+        {
+          "letter": "B",
+          "text": "350"
+        },
+        {
+          "letter": "C",
+          "text": "275"
+        },
+        {
+          "letter": "D",
+          "text": "300"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "3/4 of 400 = 400 × 3/4 = 300.",
+      "topic": "Fractions",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I880",
+      "questionText": "What is the perimeter of a rectangle of length 8 cm and width 9 cm?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "34"
+        },
+        {
+          "letter": "B",
+          "text": "42"
+        },
+        {
+          "letter": "C",
+          "text": "26"
+        },
+        {
+          "letter": "D",
+          "text": "46"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Perimeter = 2 × (8 + 9) = 34 cm.",
+      "topic": "Geometry",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I881",
+      "questionText": "What is the area of a rectangle of length 4 cm and width 4 cm?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "16"
+        },
+        {
+          "letter": "B",
+          "text": "21"
+        },
+        {
+          "letter": "C",
+          "text": "36"
+        },
+        {
+          "letter": "D",
+          "text": "6"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Area = 4 × 4 = 16 sq cm.",
+      "topic": "Geometry",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I882",
+      "questionText": "What is the simple interest on Tk. 1000 at 10% per annum for 4 years?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "300"
+        },
+        {
+          "letter": "B",
+          "text": "400"
+        },
+        {
+          "letter": "C",
+          "text": "350"
+        },
+        {
+          "letter": "D",
+          "text": "500"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "SI = 1000×10×4/100 = Tk. 400.",
+      "topic": "Simple interest",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I883",
+      "questionText": "What is 61 + 60?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "141"
+        },
+        {
+          "letter": "B",
+          "text": "126"
+        },
+        {
+          "letter": "C",
+          "text": "116"
+        },
+        {
+          "letter": "D",
+          "text": "121"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "61 + 60 = 121.",
+      "topic": "Arithmetic",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I884",
+      "questionText": "What is 12 × 6?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "66"
+        },
+        {
+          "letter": "B",
+          "text": "78"
+        },
+        {
+          "letter": "C",
+          "text": "96"
+        },
+        {
+          "letter": "D",
+          "text": "72"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "12 × 6 = 72.",
+      "topic": "Arithmetic",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I885",
+      "questionText": "What is 20% of 400?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "70"
+        },
+        {
+          "letter": "B",
+          "text": "120"
+        },
+        {
+          "letter": "C",
+          "text": "80"
+        },
+        {
+          "letter": "D",
+          "text": "90"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "20% of 400 = 400 × 20/100 = 80.",
+      "topic": "Percentage",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I886",
+      "questionText": "What is the LCM of 4 and 8?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "20"
+        },
+        {
+          "letter": "B",
+          "text": "11"
+        },
+        {
+          "letter": "C",
+          "text": "2"
+        },
+        {
+          "letter": "D",
+          "text": "8"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "LCM(4, 8) = 8.",
+      "topic": "LCM and HCF",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I887",
+      "questionText": "Rahim bought a pen for Tk. 50 and sold it for Tk. 100. What is his profit?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "40"
+        },
+        {
+          "letter": "B",
+          "text": "65"
+        },
+        {
+          "letter": "C",
+          "text": "45"
+        },
+        {
+          "letter": "D",
+          "text": "50"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Profit = SP − CP = 100 − 50 = Tk. 50.",
+      "topic": "Profit and loss",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I888",
+      "questionText": "If one book costs Tk. 20, what is the cost of 5 books?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "40"
+        },
+        {
+          "letter": "B",
+          "text": "70"
+        },
+        {
+          "letter": "C",
+          "text": "190"
+        },
+        {
+          "letter": "D",
+          "text": "100"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Cost = 20 × 5 = Tk. 100.",
+      "topic": "Unitary method",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I889",
+      "questionText": "What is the perimeter of a rectangle of length 19 cm and width 12 cm?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "58"
+        },
+        {
+          "letter": "B",
+          "text": "62"
+        },
+        {
+          "letter": "C",
+          "text": "74"
+        },
+        {
+          "letter": "D",
+          "text": "66"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Perimeter = 2 × (19 + 12) = 62 cm.",
+      "topic": "Geometry",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I890",
+      "questionText": "What is the area of a rectangle of length 9 cm and width 10 cm?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "85"
+        },
+        {
+          "letter": "B",
+          "text": "90"
+        },
+        {
+          "letter": "C",
+          "text": "100"
+        },
+        {
+          "letter": "D",
+          "text": "110"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Area = 9 × 10 = 90 sq cm.",
+      "topic": "Geometry",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I891",
+      "questionText": "What is 89 + 52?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "131"
+        },
+        {
+          "letter": "B",
+          "text": "141"
+        },
+        {
+          "letter": "C",
+          "text": "136"
+        },
+        {
+          "letter": "D",
+          "text": "161"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "89 + 52 = 141.",
+      "topic": "Arithmetic",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I892",
+      "questionText": "What is 23 × 10?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "236"
+        },
+        {
+          "letter": "B",
+          "text": "254"
+        },
+        {
+          "letter": "C",
+          "text": "218"
+        },
+        {
+          "letter": "D",
+          "text": "230"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "23 × 10 = 230.",
+      "topic": "Arithmetic",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I893",
+      "questionText": "What is 25% of 400?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "140"
+        },
+        {
+          "letter": "B",
+          "text": "110"
+        },
+        {
+          "letter": "C",
+          "text": "120"
+        },
+        {
+          "letter": "D",
+          "text": "100"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "25% of 400 = 400 × 25/100 = 100.",
+      "topic": "Percentage",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I894",
+      "questionText": "Rahim bought a pen for Tk. 300 and sold it for Tk. 350. What is his profit?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "40"
+        },
+        {
+          "letter": "B",
+          "text": "45"
+        },
+        {
+          "letter": "C",
+          "text": "50"
+        },
+        {
+          "letter": "D",
+          "text": "60"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Profit = SP − CP = 350 − 300 = Tk. 50.",
+      "topic": "Profit and loss",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I895",
+      "questionText": "If one book costs Tk. 60, what is the cost of 3 books?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "180"
+        },
+        {
+          "letter": "B",
+          "text": "150"
+        },
+        {
+          "letter": "C",
+          "text": "120"
+        },
+        {
+          "letter": "D",
+          "text": "270"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Cost = 60 × 3 = Tk. 180.",
+      "topic": "Unitary method",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I896",
+      "questionText": "What is the perimeter of a rectangle of length 8 cm and width 8 cm?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "44"
+        },
+        {
+          "letter": "B",
+          "text": "28"
+        },
+        {
+          "letter": "C",
+          "text": "24"
+        },
+        {
+          "letter": "D",
+          "text": "32"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Perimeter = 2 × (8 + 8) = 32 cm.",
+      "topic": "Geometry",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I897",
+      "questionText": "What is the area of a rectangle of length 7 cm and width 7 cm?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "69"
+        },
+        {
+          "letter": "B",
+          "text": "49"
+        },
+        {
+          "letter": "C",
+          "text": "54"
+        },
+        {
+          "letter": "D",
+          "text": "39"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Area = 7 × 7 = 49 sq cm.",
+      "topic": "Geometry",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I898",
+      "questionText": "What is the simple interest on Tk. 1000 at 5% per annum for 3 years?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "150"
+        },
+        {
+          "letter": "B",
+          "text": "100"
+        },
+        {
+          "letter": "C",
+          "text": "200"
+        },
+        {
+          "letter": "D",
+          "text": "250"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "SI = 1000×5×3/100 = Tk. 150.",
+      "topic": "Simple interest",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I899",
+      "questionText": "What is 59 + 56?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "105"
+        },
+        {
+          "letter": "B",
+          "text": "135"
+        },
+        {
+          "letter": "C",
+          "text": "115"
+        },
+        {
+          "letter": "D",
+          "text": "125"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "59 + 56 = 115.",
+      "topic": "Arithmetic",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I900",
+      "questionText": "What is 24 × 4?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "90"
+        },
+        {
+          "letter": "B",
+          "text": "84"
+        },
+        {
+          "letter": "C",
+          "text": "96"
+        },
+        {
+          "letter": "D",
+          "text": "120"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "24 × 4 = 96.",
+      "topic": "Arithmetic",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    }
+  ]
+}

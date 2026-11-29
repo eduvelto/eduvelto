@@ -1,0 +1,2010 @@
+{
+  "slug": "job-primary-mathematics-and-daily-science",
+  "bank": "job",
+  "kind": "practice",
+  "exam": "primary",
+  "examBn": "প্রাথমিক শিক্ষক",
+  "subject": "Mathematics and Daily Science",
+  "subjectBn": "গণিত ও দৈনন্দিন বিজ্ঞান",
+  "count": 74,
+  "questions": [
+    {
+      "id": "JOBQ-P061",
+      "questionText": "৩২০-এর ১৫% কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪০"
+        },
+        {
+          "letter": "B",
+          "text": "৪৮"
+        },
+        {
+          "letter": "C",
+          "text": "৫০"
+        },
+        {
+          "letter": "D",
+          "text": "৬০"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "৩২০ × ১৫/১০০ = ৪৮।",
+      "topic": "শতকরা",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P062",
+      "questionText": "১০ ও ১৪-এর লসাগু কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৮"
+        },
+        {
+          "letter": "B",
+          "text": "৩৫"
+        },
+        {
+          "letter": "C",
+          "text": "৭০"
+        },
+        {
+          "letter": "D",
+          "text": "১৪০"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "১০ ও ১৪-এর লসাগু ৭০।",
+      "topic": "লসাগু",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P063",
+      "questionText": "১৪ ও ২১-এর গসাগু কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩"
+        },
+        {
+          "letter": "B",
+          "text": "৭"
+        },
+        {
+          "letter": "C",
+          "text": "১৪"
+        },
+        {
+          "letter": "D",
+          "text": "২১"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "১৪ ও ২১-এর গসাগু ৭।",
+      "topic": "গসাগু",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P064",
+      "questionText": "৫০০০ টাকার ৬% হারে ৩ বছরের সরল সুদ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৬০০ টাকা"
+        },
+        {
+          "letter": "B",
+          "text": "৯০০ টাকা"
+        },
+        {
+          "letter": "C",
+          "text": "১২০০ টাকা"
+        },
+        {
+          "letter": "D",
+          "text": "১৫০০ টাকা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সরল সুদ = (৫০০০ × ৬ × ৩) ÷ ১০০ = ৯০০ টাকা।",
+      "topic": "সরল সুদ",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P065",
+      "questionText": "৪০০ টাকায় কিনে ৪৬০ টাকায় বিক্রি করলে লাভের হার কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১০%"
+        },
+        {
+          "letter": "B",
+          "text": "১৫%"
+        },
+        {
+          "letter": "C",
+          "text": "২০%"
+        },
+        {
+          "letter": "D",
+          "text": "১২%"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "লাভ ৬০ টাকা; হার = ৬০/৪০০ × ১০০ = ১৫%।",
+      "topic": "লাভ-ক্ষতি",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P067",
+      "questionText": "দুটি সংখ্যার অনুপাত ৩ : ৫ এবং যোগফল ৪০ হলে ছোট সংখ্যাটি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১০"
+        },
+        {
+          "letter": "B",
+          "text": "১৫"
+        },
+        {
+          "letter": "C",
+          "text": "২০"
+        },
+        {
+          "letter": "D",
+          "text": "২৫"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "৩ + ৫ = ৮ ভাগ; এক ভাগ ৫; ছোট সংখ্যা ৩ × ৫ = ১৫।",
+      "topic": "অনুপাত",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P068",
+      "questionText": "2x − ৩ = ৭ হলে x-এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪"
+        },
+        {
+          "letter": "B",
+          "text": "৫"
+        },
+        {
+          "letter": "C",
+          "text": "৬"
+        },
+        {
+          "letter": "D",
+          "text": "৭"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "2x = ১০; x = ৫।",
+      "topic": "বীজগণিত",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P069",
+      "questionText": "২⁵ = কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১০"
+        },
+        {
+          "letter": "B",
+          "text": "১৬"
+        },
+        {
+          "letter": "C",
+          "text": "৩২"
+        },
+        {
+          "letter": "D",
+          "text": "৬৪"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "২⁵ = ২×২×২×২×২ = ৩২।",
+      "topic": "ঘাত",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P070",
+      "questionText": "√৪০০ = কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৮"
+        },
+        {
+          "letter": "B",
+          "text": "২০"
+        },
+        {
+          "letter": "C",
+          "text": "২২"
+        },
+        {
+          "letter": "D",
+          "text": "৪০"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "২০ × ২০ = ৪০০, তাই √৪০০ = ২০।",
+      "topic": "বর্গমূল",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P071",
+      "questionText": "দৈর্ঘ্য ১২ সেমি ও প্রস্থ ৮ সেমি আয়তক্ষেত্রের ক্ষেত্রফল কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪০ বর্গ সেমি"
+        },
+        {
+          "letter": "B",
+          "text": "৯৬ বর্গ সেমি"
+        },
+        {
+          "letter": "C",
+          "text": "২০ বর্গ সেমি"
+        },
+        {
+          "letter": "D",
+          "text": "৮০ বর্গ সেমি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ক্ষেত্রফল = ১২ × ৮ = ৯৬ বর্গ সেমি।",
+      "topic": "ক্ষেত্রফল",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P072",
+      "questionText": "ভূমি ১০ সেমি ও উচ্চতা ৬ সেমি ত্রিভুজের ক্ষেত্রফল কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩০ বর্গ সেমি"
+        },
+        {
+          "letter": "B",
+          "text": "৬০ বর্গ সেমি"
+        },
+        {
+          "letter": "C",
+          "text": "২০ বর্গ সেমি"
+        },
+        {
+          "letter": "D",
+          "text": "৪০ বর্গ সেমি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ক্ষেত্রফল = ½ × ১০ × ৬ = ৩০ বর্গ সেমি।",
+      "topic": "ক্ষেত্রফল",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P073",
+      "questionText": "৮০-এর ৩/৪ অংশ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪০"
+        },
+        {
+          "letter": "B",
+          "text": "৫০"
+        },
+        {
+          "letter": "C",
+          "text": "৬০"
+        },
+        {
+          "letter": "D",
+          "text": "৭০"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "৮০ × ৩/৪ = ৬০।",
+      "topic": "ভগ্নাংশ",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P074",
+      "questionText": "০.২৫-কে সাধারণ ভগ্নাংশে প্রকাশ করলে কত হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১/২"
+        },
+        {
+          "letter": "B",
+          "text": "১/৩"
+        },
+        {
+          "letter": "C",
+          "text": "১/৪"
+        },
+        {
+          "letter": "D",
+          "text": "১/৫"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "০.২৫ = ২৫/১০০ = ১/৪।",
+      "topic": "ভগ্নাংশ",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P075",
+      "questionText": "একটি গাড়ি ঘণ্টায় ৬০ কিমি বেগে ২.৫ ঘণ্টা চললে কত কিমি যাবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১২০ কিমি"
+        },
+        {
+          "letter": "B",
+          "text": "১৫০ কিমি"
+        },
+        {
+          "letter": "C",
+          "text": "১৮০ কিমি"
+        },
+        {
+          "letter": "D",
+          "text": "১০০ কিমি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "দূরত্ব = ৬০ × ২.৫ = ১৫০ কিমি।",
+      "topic": "গতি",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P076",
+      "questionText": "x² − ৯-এর উৎপাদক কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "(x − ৩)(x + ৩)"
+        },
+        {
+          "letter": "B",
+          "text": "(x − ৯)(x + ৯)"
+        },
+        {
+          "letter": "C",
+          "text": "(x − ৩)²"
+        },
+        {
+          "letter": "D",
+          "text": "(x + ৩)²"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "a² − b² = (a − b)(a + b); x² − ৯ = (x − ৩)(x + ৩)।",
+      "topic": "বীজগণিত",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P077",
+      "questionText": "৭ + ৩ × ৪ = কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪০"
+        },
+        {
+          "letter": "B",
+          "text": "২৮"
+        },
+        {
+          "letter": "C",
+          "text": "১৯"
+        },
+        {
+          "letter": "D",
+          "text": "১০"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "গুণ আগে: ৩ × ৪ = ১২; ৭ + ১২ = ১৯।",
+      "topic": "সরলীকরণ",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P078",
+      "questionText": "৫, ২৫, ১২৫, … ধারার পরের সংখ্যাটি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৫০"
+        },
+        {
+          "letter": "B",
+          "text": "৬২৫"
+        },
+        {
+          "letter": "C",
+          "text": "৫০০"
+        },
+        {
+          "letter": "D",
+          "text": "৩৭৫"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "প্রতিটি সংখ্যা আগেরটির ৫ গুণ; ১২৫ × ৫ = ৬২৫।",
+      "topic": "ধারা",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P079",
+      "questionText": "২০০-এর ৪৫% কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪৫"
+        },
+        {
+          "letter": "B",
+          "text": "৬০"
+        },
+        {
+          "letter": "C",
+          "text": "৯০"
+        },
+        {
+          "letter": "D",
+          "text": "১০০"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "২০০ × ৪৫/১০০ = ৯০।",
+      "topic": "শতকরা",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P080",
+      "questionText": "৫০০ টাকার পণ্যে ২০% ছাড় দিলে দাম কত হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩০০ টাকা"
+        },
+        {
+          "letter": "B",
+          "text": "৪০০ টাকা"
+        },
+        {
+          "letter": "C",
+          "text": "৪৫০ টাকা"
+        },
+        {
+          "letter": "D",
+          "text": "৩৫০ টাকা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ছাড় ১০০ টাকা; দাম ৫০০ − ১০০ = ৪০০ টাকা।",
+      "topic": "ছাড়",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P081",
+      "questionText": "এক বাহু ৯ সেমি বর্গক্ষেত্রের পরিসীমা কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৮ সেমি"
+        },
+        {
+          "letter": "B",
+          "text": "২৭ সেমি"
+        },
+        {
+          "letter": "C",
+          "text": "৩৬ সেমি"
+        },
+        {
+          "letter": "D",
+          "text": "৮১ সেমি"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "পরিসীমা = ৪ × ৯ = ৩৬ সেমি।",
+      "topic": "পরিসীমা",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P082",
+      "questionText": "ব্যাসার্ধ ৭ সেমি বৃত্তের পরিধি কত? (π = ২২/৭)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২২ সেমি"
+        },
+        {
+          "letter": "B",
+          "text": "৩৩ সেমি"
+        },
+        {
+          "letter": "C",
+          "text": "৪৪ সেমি"
+        },
+        {
+          "letter": "D",
+          "text": "৪৯ সেমি"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "পরিধি = ২πr = ২ × ২২/৭ × ৭ = ৪৪ সেমি।",
+      "topic": "পরিমিতি",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P083",
+      "questionText": "১ থেকে ১০ পর্যন্ত সংখ্যাগুলোর যোগফল কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪৫"
+        },
+        {
+          "letter": "B",
+          "text": "৫০"
+        },
+        {
+          "letter": "C",
+          "text": "৫৫"
+        },
+        {
+          "letter": "D",
+          "text": "৬০"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "১+২+…+১০ = ৫৫।",
+      "topic": "যোগফল",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P084",
+      "questionText": "৫টি কলমের দাম ৭৫ টাকা হলে ১টি কলমের দাম কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১০ টাকা"
+        },
+        {
+          "letter": "B",
+          "text": "১২ টাকা"
+        },
+        {
+          "letter": "C",
+          "text": "১৫ টাকা"
+        },
+        {
+          "letter": "D",
+          "text": "২০ টাকা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "৭৫ ÷ ৫ = ১৫ টাকা।",
+      "topic": "ঐকিক নিয়ম",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P085",
+      "questionText": "অক্সিজেনের রাসায়নিক সংকেত কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "CO₂"
+        },
+        {
+          "letter": "B",
+          "text": "H₂O"
+        },
+        {
+          "letter": "C",
+          "text": "O₂"
+        },
+        {
+          "letter": "D",
+          "text": "N₂"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "অক্সিজেনের সংকেত O₂।",
+      "topic": "রসায়ন",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P086",
+      "questionText": "সালোকসংশ্লেষণে গাছ বাতাস থেকে কোন গ্যাস শোষণ করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অক্সিজেন"
+        },
+        {
+          "letter": "B",
+          "text": "নাইট্রোজেন"
+        },
+        {
+          "letter": "C",
+          "text": "কার্বন ডাই-অক্সাইড"
+        },
+        {
+          "letter": "D",
+          "text": "হাইড্রোজেন"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সালোকসংশ্লেষণে গাছ CO₂ শোষণ করে ও অক্সিজেন ত্যাগ করে।",
+      "topic": "উদ্ভিদবিজ্ঞান",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P087",
+      "questionText": "মানবদেহে হাড়ের সংখ্যা কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১০৬টি"
+        },
+        {
+          "letter": "B",
+          "text": "২০৬টি"
+        },
+        {
+          "letter": "C",
+          "text": "৩০৬টি"
+        },
+        {
+          "letter": "D",
+          "text": "৪০৬টি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "প্রাপ্তবয়স্ক মানবদেহে হাড়ের সংখ্যা ২০৬টি।",
+      "topic": "মানবদেহ",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P088",
+      "questionText": "রক্তে অক্সিজেন বহন করে কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শ্বেতকণিকা"
+        },
+        {
+          "letter": "B",
+          "text": "অণুচক্রিকা"
+        },
+        {
+          "letter": "C",
+          "text": "হিমোগ্লোবিন"
+        },
+        {
+          "letter": "D",
+          "text": "প্লাজমা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "লোহিত রক্তকণিকার হিমোগ্লোবিন অক্সিজেন বহন করে।",
+      "topic": "মানবদেহ",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P089",
+      "questionText": "কোন ভিটামিনের অভাবে স্কার্ভি রোগ হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভিটামিন এ"
+        },
+        {
+          "letter": "B",
+          "text": "ভিটামিন বি"
+        },
+        {
+          "letter": "C",
+          "text": "ভিটামিন সি"
+        },
+        {
+          "letter": "D",
+          "text": "ভিটামিন ডি"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ভিটামিন সি-এর অভাবে স্কার্ভি রোগ হয়।",
+      "topic": "পুষ্টি",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P090",
+      "questionText": "তড়িৎ প্রবাহের একক কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভোল্ট"
+        },
+        {
+          "letter": "B",
+          "text": "ওয়াট"
+        },
+        {
+          "letter": "C",
+          "text": "অ্যাম্পিয়ার"
+        },
+        {
+          "letter": "D",
+          "text": "ওহম"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "তড়িৎ প্রবাহের একক অ্যাম্পিয়ার; ভোল্ট বিভবের একক।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P512",
+      "questionText": "৭০০-এর ১২% কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৭০"
+        },
+        {
+          "letter": "B",
+          "text": "৮৪"
+        },
+        {
+          "letter": "C",
+          "text": "৯৬"
+        },
+        {
+          "letter": "D",
+          "text": "৬০"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "৭০০ × ১২/১০০ = ৮৪।",
+      "topic": "শতকরা",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P513",
+      "questionText": "১৪ ও ৩৫-এর লসাগু কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩৫"
+        },
+        {
+          "letter": "B",
+          "text": "৭০"
+        },
+        {
+          "letter": "C",
+          "text": "১৪০"
+        },
+        {
+          "letter": "D",
+          "text": "২৮০"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "১৪ ও ৩৫-এর লসাগু ৭০।",
+      "topic": "লসাগু",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P514",
+      "questionText": "৩২ ও ৪০-এর গসাগু কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪"
+        },
+        {
+          "letter": "B",
+          "text": "৮"
+        },
+        {
+          "letter": "C",
+          "text": "১৬"
+        },
+        {
+          "letter": "D",
+          "text": "১০"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "৩২ ও ৪০-এর গসাগু ৮।",
+      "topic": "গসাগু",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P515",
+      "questionText": "৩০০০ টাকার ৮% হারে ২ বছরের সরল সুদ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩২০ টাকা"
+        },
+        {
+          "letter": "B",
+          "text": "৪৮০ টাকা"
+        },
+        {
+          "letter": "C",
+          "text": "৪০০ টাকা"
+        },
+        {
+          "letter": "D",
+          "text": "৬০০ টাকা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সুদ = ৩০০০ × ৮/১০০ × ২ = ৪৮০ টাকা।",
+      "topic": "সরল সুদ",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P516",
+      "questionText": "৬০০ টাকায় কিনে ৫৪০ টাকায় বিক্রি করলে ক্ষতির হার কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫%"
+        },
+        {
+          "letter": "B",
+          "text": "১০%"
+        },
+        {
+          "letter": "C",
+          "text": "১৫%"
+        },
+        {
+          "letter": "D",
+          "text": "২০%"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ক্ষতি ৬০ টাকা; হার = ৬০/৬০০ × ১০০ = ১০%।",
+      "topic": "লাভ-ক্ষতি",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P517",
+      "questionText": "৫, ১০, ১৫, ২০-এর গড় কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১০"
+        },
+        {
+          "letter": "B",
+          "text": "১২"
+        },
+        {
+          "letter": "C",
+          "text": "১২.৫"
+        },
+        {
+          "letter": "D",
+          "text": "১৫"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "যোগফল ৫০; গড় = ৫০ ÷ ৪ = ১২.৫।",
+      "topic": "গড়",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P518",
+      "questionText": "দুটি সংখ্যার অনুপাত ৪ : ৭ এবং যোগফল ৫৫ হলে ছোট সংখ্যাটি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৫"
+        },
+        {
+          "letter": "B",
+          "text": "২০"
+        },
+        {
+          "letter": "C",
+          "text": "২৫"
+        },
+        {
+          "letter": "D",
+          "text": "৩৫"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "৪ + ৭ = ১১ ভাগ; এক ভাগ ৫; ছোট সংখ্যা ৪ × ৫ = ২০।",
+      "topic": "অনুপাত",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P519",
+      "questionText": "5x − ৩ = ১৭ হলে x-এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩"
+        },
+        {
+          "letter": "B",
+          "text": "৪"
+        },
+        {
+          "letter": "C",
+          "text": "৫"
+        },
+        {
+          "letter": "D",
+          "text": "৬"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "5x = ২০; x = ৪।",
+      "topic": "বীজগণিত",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P520",
+      "questionText": "৩³ = কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৯"
+        },
+        {
+          "letter": "B",
+          "text": "১৮"
+        },
+        {
+          "letter": "C",
+          "text": "২৭"
+        },
+        {
+          "letter": "D",
+          "text": "৮১"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "৩³ = ৩ × ৩ × ৩ = ২৭।",
+      "topic": "ঘাত",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P521",
+      "questionText": "√১২১ = কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৯"
+        },
+        {
+          "letter": "B",
+          "text": "১০"
+        },
+        {
+          "letter": "C",
+          "text": "১১"
+        },
+        {
+          "letter": "D",
+          "text": "১২"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "১১ × ১১ = ১২১, তাই √১২১ = ১১।",
+      "topic": "বর্গমূল",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P522",
+      "questionText": "দৈর্ঘ্য ১৫ সেমি ও প্রস্থ ৬ সেমি আয়তক্ষেত্রের ক্ষেত্রফল কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৬০ বর্গ সেমি"
+        },
+        {
+          "letter": "B",
+          "text": "৭৫ বর্গ সেমি"
+        },
+        {
+          "letter": "C",
+          "text": "৯০ বর্গ সেমি"
+        },
+        {
+          "letter": "D",
+          "text": "১০৫ বর্গ সেমি"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ক্ষেত্রফল = ১৫ × ৬ = ৯০ বর্গ সেমি।",
+      "topic": "ক্ষেত্রফল",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P523",
+      "questionText": "ভূমি ১৪ সেমি ও উচ্চতা ৬ সেমি ত্রিভুজের ক্ষেত্রফল কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪২ বর্গ সেমি"
+        },
+        {
+          "letter": "B",
+          "text": "৮৪ বর্গ সেমি"
+        },
+        {
+          "letter": "C",
+          "text": "৩৬ বর্গ সেমি"
+        },
+        {
+          "letter": "D",
+          "text": "৪৮ বর্গ সেমি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ক্ষেত্রফল = ½ × ১৪ × ৬ = ৪২ বর্গ সেমি।",
+      "topic": "ক্ষেত্রফল",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P524",
+      "questionText": "৯০-এর ২/৩ অংশ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩০"
+        },
+        {
+          "letter": "B",
+          "text": "৪৫"
+        },
+        {
+          "letter": "C",
+          "text": "৬০"
+        },
+        {
+          "letter": "D",
+          "text": "৭৫"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "৯০ × ২/৩ = ৬০।",
+      "topic": "ভগ্নাংশ",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P525",
+      "questionText": "০.৫-কে সাধারণ ভগ্নাংশে প্রকাশ করলে কত হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১/২"
+        },
+        {
+          "letter": "B",
+          "text": "১/৩"
+        },
+        {
+          "letter": "C",
+          "text": "১/৪"
+        },
+        {
+          "letter": "D",
+          "text": "২/৩"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "০.৫ = ৫/১০ = ১/২।",
+      "topic": "ভগ্নাংশ",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P526",
+      "questionText": "একটি গাড়ি ঘণ্টায় ৮০ কিমি বেগে ৩ ঘণ্টা চললে কত কিমি যাবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২০০ কিমি"
+        },
+        {
+          "letter": "B",
+          "text": "২৪০ কিমি"
+        },
+        {
+          "letter": "C",
+          "text": "২৮০ কিমি"
+        },
+        {
+          "letter": "D",
+          "text": "১৬০ কিমি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "দূরত্ব = ৮০ × ৩ = ২৪০ কিমি।",
+      "topic": "গতি",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P527",
+      "questionText": "(৪ + ৩)²-এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৪"
+        },
+        {
+          "letter": "B",
+          "text": "২৫"
+        },
+        {
+          "letter": "C",
+          "text": "৪৯"
+        },
+        {
+          "letter": "D",
+          "text": "২৪"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "(৪ + ৩)² = ৭² = ৪৯।",
+      "topic": "বীজগণিত",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P528",
+      "questionText": "(x + ৩)²-এর বিস্তৃতি কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "x² + ৬x + ৯"
+        },
+        {
+          "letter": "B",
+          "text": "x² + ৩x + ৯"
+        },
+        {
+          "letter": "C",
+          "text": "x² − ৬x + ৯"
+        },
+        {
+          "letter": "D",
+          "text": "x² + ৬x − ৯"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "(x + ৩)² = x² + ৬x + ৯।",
+      "topic": "বীজগণিত",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P529",
+      "questionText": "১২ − ৪ × ২ = কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৬"
+        },
+        {
+          "letter": "B",
+          "text": "৮"
+        },
+        {
+          "letter": "C",
+          "text": "৪"
+        },
+        {
+          "letter": "D",
+          "text": "০"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "গুণ আগে: ৪ × ২ = ৮; ১২ − ৮ = ৪।",
+      "topic": "সরলীকরণ",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P530",
+      "questionText": "৫, ১০, ১৫, ২০, … ধারার পরের সংখ্যাটি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২২"
+        },
+        {
+          "letter": "B",
+          "text": "২৫"
+        },
+        {
+          "letter": "C",
+          "text": "৩০"
+        },
+        {
+          "letter": "D",
+          "text": "২৪"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "প্রতিটি সংখ্যা ৫ করে বাড়ে; ২০ + ৫ = ২৫।",
+      "topic": "ধারা",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P531",
+      "questionText": "৩০০-এর ৬০% কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১২০"
+        },
+        {
+          "letter": "B",
+          "text": "১৫০"
+        },
+        {
+          "letter": "C",
+          "text": "১৮০"
+        },
+        {
+          "letter": "D",
+          "text": "২০০"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "৩০০ × ৬০/১০০ = ১৮০।",
+      "topic": "শতকরা",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P532",
+      "questionText": "১০০০ টাকার পণ্যে ১৫% ছাড় দিলে দাম কত হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৮০০ টাকা"
+        },
+        {
+          "letter": "B",
+          "text": "৮৫০ টাকা"
+        },
+        {
+          "letter": "C",
+          "text": "৯০০ টাকা"
+        },
+        {
+          "letter": "D",
+          "text": "৭৫০ টাকা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ছাড় ১৫০ টাকা; দাম ১০০০ − ১৫০ = ৮৫০ টাকা।",
+      "topic": "ছাড়",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P533",
+      "questionText": "এক বাহু ৭ সেমি বর্গক্ষেত্রের ক্ষেত্রফল কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৪ বর্গ সেমি"
+        },
+        {
+          "letter": "B",
+          "text": "২৮ বর্গ সেমি"
+        },
+        {
+          "letter": "C",
+          "text": "৪৯ বর্গ সেমি"
+        },
+        {
+          "letter": "D",
+          "text": "৫৬ বর্গ সেমি"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ক্ষেত্রফল = ৭ × ৭ = ৪৯ বর্গ সেমি।",
+      "topic": "ক্ষেত্রফল",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P534",
+      "questionText": "সমকোণী ত্রিভুজের লম্ব ৬ ও ভূমি ৮ হলে অতিভুজ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৯"
+        },
+        {
+          "letter": "B",
+          "text": "১০"
+        },
+        {
+          "letter": "C",
+          "text": "১২"
+        },
+        {
+          "letter": "D",
+          "text": "১৪"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "অতিভুজ = √(৬² + ৮²) = √১০০ = ১০।",
+      "topic": "জ্যামিতি",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P535",
+      "questionText": "১ থেকে ২০ পর্যন্ত সংখ্যাগুলোর যোগফল কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯০"
+        },
+        {
+          "letter": "B",
+          "text": "২০০"
+        },
+        {
+          "letter": "C",
+          "text": "২১০"
+        },
+        {
+          "letter": "D",
+          "text": "২২০"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "১+২+…+২০ = ২০×২১/২ = ২১০।",
+      "topic": "যোগফল",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P536",
+      "questionText": "৮টি কলমের দাম ৯৬ টাকা হলে ১টি কলমের দাম কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১০ টাকা"
+        },
+        {
+          "letter": "B",
+          "text": "১২ টাকা"
+        },
+        {
+          "letter": "C",
+          "text": "১৪ টাকা"
+        },
+        {
+          "letter": "D",
+          "text": "১৬ টাকা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "৯৬ ÷ ৮ = ১২ টাকা।",
+      "topic": "ঐকিক নিয়ম",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P537",
+      "questionText": "কোন ভিটামিনের অভাবে রিকেট রোগ হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভিটামিন এ"
+        },
+        {
+          "letter": "B",
+          "text": "ভিটামিন সি"
+        },
+        {
+          "letter": "C",
+          "text": "ভিটামিন ডি"
+        },
+        {
+          "letter": "D",
+          "text": "ভিটামিন বি"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ভিটামিন ডি-এর অভাবে রিকেট রোগ হয়।",
+      "topic": "পুষ্টি",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P538",
+      "questionText": "সালোকসংশ্লেষণে গাছ কোন শক্তি ব্যবহার করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বাতাসের শক্তি"
+        },
+        {
+          "letter": "B",
+          "text": "সূর্যের আলো"
+        },
+        {
+          "letter": "C",
+          "text": "মাটির শক্তি"
+        },
+        {
+          "letter": "D",
+          "text": "পানির শক্তি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সালোকসংশ্লেষণে গাছ সূর্যের আলোর শক্তি ব্যবহার করে।",
+      "topic": "উদ্ভিদবিজ্ঞান",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P539",
+      "questionText": "বাতাসে অক্সিজেনের পরিমাণ প্রায় কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৭৮%"
+        },
+        {
+          "letter": "B",
+          "text": "২১%"
+        },
+        {
+          "letter": "C",
+          "text": "১%"
+        },
+        {
+          "letter": "D",
+          "text": "৫০%"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বাতাসে অক্সিজেন প্রায় ২১% ও নাইট্রোজেন প্রায় ৭৮%।",
+      "topic": "বায়ুমণ্ডল",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P540",
+      "questionText": "বরফ কত ডিগ্রি সেলসিয়াস তাপমাত্রায় গলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১০°C"
+        },
+        {
+          "letter": "B",
+          "text": "০°C"
+        },
+        {
+          "letter": "C",
+          "text": "১০০°C"
+        },
+        {
+          "letter": "D",
+          "text": "৩৭°C"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বরফ ০°C তাপমাত্রায় গলে।",
+      "topic": "তাপমাত্রা",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P541",
+      "questionText": "বিদ্যুৎ পরিবহনে কোন ধাতু সবচেয়ে বেশি ব্যবহৃত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "লোহা"
+        },
+        {
+          "letter": "B",
+          "text": "তামা"
+        },
+        {
+          "letter": "C",
+          "text": "সোনা"
+        },
+        {
+          "letter": "D",
+          "text": "দস্তা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "তামা বিদ্যুতের সুপরিবাহী বলে তারে ব্যবহৃত হয়।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-0423",
+      "questionText": "৭ + ৮ = কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৩"
+        },
+        {
+          "letter": "B",
+          "text": "১৪"
+        },
+        {
+          "letter": "C",
+          "text": "১৫"
+        },
+        {
+          "letter": "D",
+          "text": "১৬"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "৭ + ৮ = ১৫।",
+      "topic": "যোগ",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-0424",
+      "questionText": "২০ − ৫ = কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১০"
+        },
+        {
+          "letter": "B",
+          "text": "১২"
+        },
+        {
+          "letter": "C",
+          "text": "১৫"
+        },
+        {
+          "letter": "D",
+          "text": "১৮"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "২০ − ৫ = ১৫।",
+      "topic": "বিয়োগ",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-0425",
+      "questionText": "৬ × ৭ = কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩৬"
+        },
+        {
+          "letter": "B",
+          "text": "৪২"
+        },
+        {
+          "letter": "C",
+          "text": "৪৮"
+        },
+        {
+          "letter": "D",
+          "text": "৫৪"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "৬ × ৭ = ৪২।",
+      "topic": "গুণ",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-0426",
+      "questionText": "১০০ ÷ ৪ = কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২০"
+        },
+        {
+          "letter": "B",
+          "text": "২৫"
+        },
+        {
+          "letter": "C",
+          "text": "৩০"
+        },
+        {
+          "letter": "D",
+          "text": "৪০"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "১০০ ÷ ৪ = ২৫।",
+      "topic": "ভাগ",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-0427",
+      "questionText": "১/২ + ১/২ = কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১/৪"
+        },
+        {
+          "letter": "B",
+          "text": "১/২"
+        },
+        {
+          "letter": "C",
+          "text": "১"
+        },
+        {
+          "letter": "D",
+          "text": "২"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "১/২ + ১/২ = ২/২ = ১।",
+      "topic": "ভগ্নাংশ",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-0428",
+      "questionText": "একটি বর্গক্ষেত্রের এক বাহু ৫ সেমি হলে পরিসীমা কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৫ সেমি"
+        },
+        {
+          "letter": "B",
+          "text": "২০ সেমি"
+        },
+        {
+          "letter": "C",
+          "text": "২৫ সেমি"
+        },
+        {
+          "letter": "D",
+          "text": "১০ সেমি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বর্গের পরিসীমা = ৪ × বাহু = ৪ × ৫ = ২০ সেমি।",
+      "topic": "পরিসীমা",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-0429",
+      "questionText": "দৈর্ঘ্য ৬ সেমি ও প্রস্থ ৪ সেমি আয়তক্ষেত্রের ক্ষেত্রফল কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২০ বর্গসেমি"
+        },
+        {
+          "letter": "B",
+          "text": "২৪ বর্গসেমি"
+        },
+        {
+          "letter": "C",
+          "text": "১০ বর্গসেমি"
+        },
+        {
+          "letter": "D",
+          "text": "৩০ বর্গসেমি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ক্ষেত্রফল = দৈর্ঘ্য × প্রস্থ = ৬ × ৪ = ২৪ বর্গসেমি।",
+      "topic": "ক্ষেত্রফল",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-0430",
+      "questionText": "২³ = কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৬"
+        },
+        {
+          "letter": "B",
+          "text": "৮"
+        },
+        {
+          "letter": "C",
+          "text": "৪"
+        },
+        {
+          "letter": "D",
+          "text": "৯"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "২³ = ২ × ২ × ২ = ৮।",
+      "topic": "ঘাত",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-0431",
+      "questionText": "৩০০-এর ১০% কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২০"
+        },
+        {
+          "letter": "B",
+          "text": "৩০"
+        },
+        {
+          "letter": "C",
+          "text": "৪০"
+        },
+        {
+          "letter": "D",
+          "text": "৬০"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "৩০০ × ১০/১০০ = ৩০।",
+      "topic": "শতকরা",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-0432",
+      "questionText": "১৪-এর পরের জোড় সংখ্যাটি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৫"
+        },
+        {
+          "letter": "B",
+          "text": "১৬"
+        },
+        {
+          "letter": "C",
+          "text": "১৭"
+        },
+        {
+          "letter": "D",
+          "text": "১৮"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "১৪-এর পরের জোড় সংখ্যা ১৬।",
+      "topic": "সংখ্যা",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-0433",
+      "questionText": "প্রাপ্তবয়স্ক মানুষের শরীরে কয়টি হাড় থাকে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১০৬টি"
+        },
+        {
+          "letter": "B",
+          "text": "২০৬টি"
+        },
+        {
+          "letter": "C",
+          "text": "৩০৬টি"
+        },
+        {
+          "letter": "D",
+          "text": "২৫৬টি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "প্রাপ্তবয়স্ক মানুষের শরীরে ২০৬টি হাড় থাকে।",
+      "topic": "মানবদেহ",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-0434",
+      "questionText": "গাছ খাদ্য তৈরি করে কোন প্রক্রিয়ায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সালোকসংশ্লেষণ"
+        },
+        {
+          "letter": "B",
+          "text": "শ্বসন"
+        },
+        {
+          "letter": "C",
+          "text": "বাষ্পীভবন"
+        },
+        {
+          "letter": "D",
+          "text": "পরাগায়ণ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সবুজ উদ্ভিদ সূর্যের আলো ব্যবহার করে সালোকসংশ্লেষণ প্রক্রিয়ায় খাদ্য তৈরি করে।",
+      "topic": "উদ্ভিদবিজ্ঞান",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-0435",
+      "questionText": "চাঁদ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "উপগ্রহ"
+        },
+        {
+          "letter": "B",
+          "text": "গ্রহ"
+        },
+        {
+          "letter": "C",
+          "text": "নক্ষত্র"
+        },
+        {
+          "letter": "D",
+          "text": "ধূমকেতু"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "চাঁদ পৃথিবীর একমাত্র প্রাকৃতিক উপগ্রহ।",
+      "topic": "মহাকাশ",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-0436",
+      "questionText": "স্বাভাবিক চাপে পানি কত ডিগ্রি সেলসিয়াসে ফোটে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৯০°"
+        },
+        {
+          "letter": "B",
+          "text": "১০০°"
+        },
+        {
+          "letter": "C",
+          "text": "৮০°"
+        },
+        {
+          "letter": "D",
+          "text": "১২০°"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "স্বাভাবিক বায়ুমণ্ডলীয় চাপে পানি ১০০° সেলসিয়াসে ফোটে।",
+      "topic": "তাপমাত্রা",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-0437",
+      "questionText": "কোন ভিটামিনের অভাবে রাতকানা রোগ হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভিটামিন এ"
+        },
+        {
+          "letter": "B",
+          "text": "ভিটামিন বি"
+        },
+        {
+          "letter": "C",
+          "text": "ভিটামিন সি"
+        },
+        {
+          "letter": "D",
+          "text": "ভিটামিন ডি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ভিটামিন এ-এর অভাবে রাতকানা রোগ হয়।",
+      "topic": "পুষ্টি",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    }
+  ]
+}

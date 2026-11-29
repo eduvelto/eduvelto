@@ -1,0 +1,417 @@
+{
+  "slug": "admission-ju-chemistry",
+  "bank": "admission",
+  "kind": "practice",
+  "exam": "JU",
+  "examBn": "জাহাঙ্গীরনগর বিশ্ববিদ্যালয়",
+  "subject": "Chemistry",
+  "subjectBn": "রসায়ন",
+  "count": 15,
+  "questions": [
+    {
+      "id": "ADMQ-JU076",
+      "questionText": "ইলেকট্রন পরমাণুর কোথায় থাকে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রোটনের ভেতরে"
+        },
+        {
+          "letter": "B",
+          "text": "নিউক্লিয়াসের বাইরে কক্ষপথে"
+        },
+        {
+          "letter": "C",
+          "text": "নিউট্রনের ভেতরে"
+        },
+        {
+          "letter": "D",
+          "text": "নিউক্লিয়াসের ভেতরে"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ইলেকট্রন নিউক্লিয়াসের বাইরে নির্দিষ্ট কক্ষপথে ঘোরে।",
+      "topic": "পরমাণুর গঠন",
+      "difficulty": "easy",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; D unit: Bangla 4, English 4, IQ 4, Chemistry 24, Biology 44 (Botany 22, Zoology 22)"
+    },
+    {
+      "id": "ADMQ-JU077",
+      "questionText": "কোন মৌলটি ক্ষার ধাতু?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সোডিয়াম"
+        },
+        {
+          "letter": "B",
+          "text": "আয়রন"
+        },
+        {
+          "letter": "C",
+          "text": "ক্যালসিয়াম"
+        },
+        {
+          "letter": "D",
+          "text": "অ্যালুমিনিয়াম"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সোডিয়াম (Na) শ্রেণি ১-এর ক্ষার ধাতু।",
+      "topic": "পর্যায় সারণি",
+      "difficulty": "easy",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; D unit: Bangla 4, English 4, IQ 4, Chemistry 24, Biology 44 (Botany 22, Zoology 22)"
+    },
+    {
+      "id": "ADMQ-JU078",
+      "questionText": "সমযোজী বন্ধন কোন যৌগে আছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "MgO"
+        },
+        {
+          "letter": "B",
+          "text": "NaCl"
+        },
+        {
+          "letter": "C",
+          "text": "H₂O"
+        },
+        {
+          "letter": "D",
+          "text": "KCl"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "পানিতে (H₂O) হাইড্রোজেন ও অক্সিজেনের মধ্যে সমযোজী বন্ধন থাকে।",
+      "topic": "রাসায়নিক বন্ধন",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; D unit: Bangla 4, English 4, IQ 4, Chemistry 24, Biology 44 (Botany 22, Zoology 22)"
+    },
+    {
+      "id": "ADMQ-JU079",
+      "questionText": "0.01 M HCl দ্রবণের pH কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1"
+        },
+        {
+          "letter": "B",
+          "text": "3"
+        },
+        {
+          "letter": "C",
+          "text": "12"
+        },
+        {
+          "letter": "D",
+          "text": "2"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "[H⁺] = 0.01 = 10⁻² ⇒ pH = 2।",
+      "topic": "অম্ল-ক্ষারক",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; D unit: Bangla 4, English 4, IQ 4, Chemistry 24, Biology 44 (Botany 22, Zoology 22)"
+    },
+    {
+      "id": "ADMQ-JU080",
+      "questionText": "Fe²⁺ → Fe³⁺ + e⁻ বিক্রিয়াটি কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জারণ"
+        },
+        {
+          "letter": "B",
+          "text": "প্রশমন"
+        },
+        {
+          "letter": "C",
+          "text": "অধঃক্ষেপণ"
+        },
+        {
+          "letter": "D",
+          "text": "বিজারণ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ইলেকট্রন ত্যাগ = জারণ।",
+      "topic": "জারণ-বিজারণ",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; D unit: Bangla 4, English 4, IQ 4, Chemistry 24, Biology 44 (Botany 22, Zoology 22)"
+    },
+    {
+      "id": "ADMQ-JU081",
+      "questionText": "2 মোল CO2-র ভর কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "66 g"
+        },
+        {
+          "letter": "B",
+          "text": "44 g"
+        },
+        {
+          "letter": "C",
+          "text": "88 g"
+        },
+        {
+          "letter": "D",
+          "text": "22 g"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "CO2-র আণবিক ভর ৪৪; ২ মোল = ৮৮ g।",
+      "topic": "মোল",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; D unit: Bangla 4, English 4, IQ 4, Chemistry 24, Biology 44 (Botany 22, Zoology 22)"
+    },
+    {
+      "id": "ADMQ-JU082",
+      "questionText": "ইথিনের সংকেত কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "C₂H₄"
+        },
+        {
+          "letter": "B",
+          "text": "C₂H₆"
+        },
+        {
+          "letter": "C",
+          "text": "CH₄"
+        },
+        {
+          "letter": "D",
+          "text": "C₃H₈"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ইথিন (অ্যালকিন) এর সংকেত C₂H₄।",
+      "topic": "জৈব রসায়ন",
+      "difficulty": "easy",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; D unit: Bangla 4, English 4, IQ 4, Chemistry 24, Biology 44 (Botany 22, Zoology 22)"
+    },
+    {
+      "id": "ADMQ-JU083",
+      "questionText": "ফেনলের সংকেত কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "C₂H₅OH"
+        },
+        {
+          "letter": "B",
+          "text": "CH₃COOH"
+        },
+        {
+          "letter": "C",
+          "text": "C₆H₆"
+        },
+        {
+          "letter": "D",
+          "text": "C₆H₅OH"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "ফেনলের সংকেত C₆H₅OH।",
+      "topic": "জৈব রসায়ন",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; D unit: Bangla 4, English 4, IQ 4, Chemistry 24, Biology 44 (Botany 22, Zoology 22)"
+    },
+    {
+      "id": "ADMQ-JU084",
+      "questionText": "ড্যানিয়েল কোষে ক্যাথোড কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দস্তা (Zn)"
+        },
+        {
+          "letter": "B",
+          "text": "অ্যালুমিনিয়াম (Al)"
+        },
+        {
+          "letter": "C",
+          "text": "তামা (Cu)"
+        },
+        {
+          "letter": "D",
+          "text": "লোহা (Fe)"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ড্যানিয়েল কোষে তামার দণ্ড ক্যাথোড হিসেবে কাজ করে।",
+      "topic": "তড়িৎ রসায়ন",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; D unit: Bangla 4, English 4, IQ 4, Chemistry 24, Biology 44 (Botany 22, Zoology 22)"
+    },
+    {
+      "id": "ADMQ-JU085",
+      "questionText": "সাম্য ধ্রুবক Kc-এর মান বেশি হলে কী বোঝায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সাম্য নেই"
+        },
+        {
+          "letter": "B",
+          "text": "উৎপাদ বেশি"
+        },
+        {
+          "letter": "C",
+          "text": "বিক্রিয়ক বেশি"
+        },
+        {
+          "letter": "D",
+          "text": "বিক্রিয়া ধীর"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Kc বড় হলে সাম্য ডানদিকে (উৎপাদের দিকে) ঝুঁকে থাকে।",
+      "topic": "রাসায়নিক সাম্য",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; D unit: Bangla 4, English 4, IQ 4, Chemistry 24, Biology 44 (Botany 22, Zoology 22)"
+    },
+    {
+      "id": "ADMQ-JU086",
+      "questionText": "কোনটির আয়নায়ন শক্তি সবচেয়ে বেশি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "He"
+        },
+        {
+          "letter": "B",
+          "text": "K"
+        },
+        {
+          "letter": "C",
+          "text": "Na"
+        },
+        {
+          "letter": "D",
+          "text": "Li"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "একই পর্যায়ে বাম থেকে ডানে আয়নায়ন শক্তি বাড়ে; He-এর সবচেয়ে বেশি।",
+      "topic": "পর্যায় সারণি",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; D unit: Bangla 4, English 4, IQ 4, Chemistry 24, Biology 44 (Botany 22, Zoology 22)"
+    },
+    {
+      "id": "ADMQ-JU087",
+      "questionText": "কোনটি দুর্বল অম্ল?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "HCl"
+        },
+        {
+          "letter": "B",
+          "text": "CH3COOH"
+        },
+        {
+          "letter": "C",
+          "text": "HNO3"
+        },
+        {
+          "letter": "D",
+          "text": "H2SO4"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "অ্যাসিটিক অম্ল আংশিক বিয়োজিত হয়; এটি দুর্বল অম্ল।",
+      "topic": "অম্ল-ক্ষারক",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; D unit: Bangla 4, English 4, IQ 4, Chemistry 24, Biology 44 (Botany 22, Zoology 22)"
+    },
+    {
+      "id": "ADMQ-JU088",
+      "questionText": "অ্যালকাইনের সাধারণ সংকেত কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "CₙH₂ₙ₊₂"
+        },
+        {
+          "letter": "B",
+          "text": "CₙH₂ₙ₊₁"
+        },
+        {
+          "letter": "C",
+          "text": "CₙH₂ₙ"
+        },
+        {
+          "letter": "D",
+          "text": "CₙH₂ₙ₋₂"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "অ্যালকাইনের সাধারণ সংকেত CₙH₂ₙ₋₂।",
+      "topic": "জৈব রসায়ন",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; D unit: Bangla 4, English 4, IQ 4, Chemistry 24, Biology 44 (Botany 22, Zoology 22)"
+    },
+    {
+      "id": "ADMQ-JU089",
+      "questionText": "চার্লসের সূত্রে কোনটি স্থির থাকে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তাপমাত্রা"
+        },
+        {
+          "letter": "B",
+          "text": "চাপ"
+        },
+        {
+          "letter": "C",
+          "text": "আয়তন"
+        },
+        {
+          "letter": "D",
+          "text": "মোল সংখ্যা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "চার্লসের সূত্রে চাপ স্থির রেখে আয়তন তাপমাত্রার সমানুপাতিক।",
+      "topic": "গ্যাসের সূত্র",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; D unit: Bangla 4, English 4, IQ 4, Chemistry 24, Biology 44 (Botany 22, Zoology 22)"
+    },
+    {
+      "id": "ADMQ-JU090",
+      "questionText": "বেকিং সোডার সংকেত কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Na2CO3"
+        },
+        {
+          "letter": "B",
+          "text": "NaOH"
+        },
+        {
+          "letter": "C",
+          "text": "NaHCO3"
+        },
+        {
+          "letter": "D",
+          "text": "NaCl"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "বেকিং সোডা = সোডিয়াম বাইকার্বনেট (NaHCO3)।",
+      "topic": "লবণ",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; D unit: Bangla 4, English 4, IQ 4, Chemistry 24, Biology 44 (Botany 22, Zoology 22)"
+    }
+  ]
+}

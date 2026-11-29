@@ -291,9 +291,12 @@ describe('Step 18 — backup / recovery (emulator)', () => {
     // + 3: users +2, settings +1 — see seedOnePerCollection).
     // Free visitor counter 29 Nov 2026: 95 → 96 — the `dailyStats`
     // collection joined BACKUP_COLLECTIONS.
-    expect(preflight.total).toBe(96);
+    // WhatsApp Cloud API 29 Nov 2026: 96 → 98 — the
+    // `whatsappMessages` + `whatsappOptIns` collections joined
+    // BACKUP_COLLECTIONS with the business-number inbox + broadcast.
+    expect(preflight.total).toBe(98);
     expect(preflight.perCollection).toHaveLength(BACKUP_COLLECTIONS.length);
-    expect(preflight.readsPercent).toBeCloseTo(96 / 500, 5);
+    expect(preflight.readsPercent).toBeCloseTo(98 / 500, 5);
     const backup = await buildBackup(db, OWNER_UID);
     expect(validateBackup(backup).ok).toBe(true);
     expect(Object.keys(backup.data).sort()).toEqual([...BACKUP_COLLECTIONS].sort());

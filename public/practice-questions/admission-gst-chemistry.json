@@ -1,0 +1,687 @@
+{
+  "slug": "admission-gst-chemistry",
+  "bank": "admission",
+  "kind": "practice",
+  "exam": "GST",
+  "examBn": "গুচ্ছ ভর্তি পরীক্ষা",
+  "subject": "Chemistry",
+  "subjectBn": "রসায়ন",
+  "count": 25,
+  "questions": [
+    {
+      "id": "ADMQ-GST026",
+      "questionText": "The atomic mass of oxygen is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "8"
+        },
+        {
+          "letter": "B",
+          "text": "12"
+        },
+        {
+          "letter": "C",
+          "text": "16"
+        },
+        {
+          "letter": "D",
+          "text": "14"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Oxygen's atomic mass is about 16 u.",
+      "topic": "Chemistry 1st — Atomic Structure",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST027",
+      "questionText": "The number of electrons in a neutral sodium atom (Na, Z=11) is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "10"
+        },
+        {
+          "letter": "B",
+          "text": "12"
+        },
+        {
+          "letter": "C",
+          "text": "23"
+        },
+        {
+          "letter": "D",
+          "text": "11"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Neutral atom: electrons = protons = atomic number 11.",
+      "topic": "Chemistry 1st — Atomic Structure",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST028",
+      "questionText": "The pH of lemon juice is about —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "9"
+        },
+        {
+          "letter": "B",
+          "text": "7"
+        },
+        {
+          "letter": "C",
+          "text": "12"
+        },
+        {
+          "letter": "D",
+          "text": "2"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Lemon juice is acidic, pH ≈ 2.",
+      "topic": "Chemistry 1st — pH",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST029",
+      "questionText": "Which of these is a strong acid?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Citric acid"
+        },
+        {
+          "letter": "B",
+          "text": "Carbonic acid"
+        },
+        {
+          "letter": "C",
+          "text": "Acetic acid"
+        },
+        {
+          "letter": "D",
+          "text": "Hydrochloric acid"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "HCl is a strong acid (fully ionised in water).",
+      "topic": "Chemistry 1st — Acids",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST030",
+      "questionText": "The chemical name of baking soda is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Sodium bicarbonate"
+        },
+        {
+          "letter": "B",
+          "text": "Sodium hydroxide"
+        },
+        {
+          "letter": "C",
+          "text": "Sodium carbonate"
+        },
+        {
+          "letter": "D",
+          "text": "Calcium carbonate"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Baking soda is sodium bicarbonate, NaHCO₃.",
+      "topic": "Chemistry 1st — Salts",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST031",
+      "questionText": "The formula of washing soda is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "NaOH"
+        },
+        {
+          "letter": "B",
+          "text": "Ca(OH)₂"
+        },
+        {
+          "letter": "C",
+          "text": "Na₂CO₃·10H₂O"
+        },
+        {
+          "letter": "D",
+          "text": "NaHCO₃"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Washing soda is hydrated sodium carbonate, Na₂CO₃·10H₂O.",
+      "topic": "Chemistry 1st — Salts",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST032",
+      "questionText": "Which metal is used in making aircraft bodies for its lightness?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Iron"
+        },
+        {
+          "letter": "B",
+          "text": "Lead"
+        },
+        {
+          "letter": "C",
+          "text": "Copper"
+        },
+        {
+          "letter": "D",
+          "text": "Aluminium"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Aluminium is light, strong and corrosion-resistant.",
+      "topic": "Chemistry 1st — Metals",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST033",
+      "questionText": "The main component of natural gas is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Methane"
+        },
+        {
+          "letter": "B",
+          "text": "Propane"
+        },
+        {
+          "letter": "C",
+          "text": "Butane"
+        },
+        {
+          "letter": "D",
+          "text": "Ethane"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Natural gas is mainly methane (CH₄).",
+      "topic": "Chemistry 2nd — Organic",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST034",
+      "questionText": "The general formula of alkanes is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "CₙH₂ₙ₊₁"
+        },
+        {
+          "letter": "B",
+          "text": "CₙH₂ₙ₋₂"
+        },
+        {
+          "letter": "C",
+          "text": "CₙH₂ₙ₊₂"
+        },
+        {
+          "letter": "D",
+          "text": "CₙH₂ₙ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Alkanes: CₙH₂ₙ₊₂.",
+      "topic": "Chemistry 2nd — Organic",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST035",
+      "questionText": "The general formula of alkenes is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "CₙH₂ₙ₋₂"
+        },
+        {
+          "letter": "B",
+          "text": "CₙH₂ₙ"
+        },
+        {
+          "letter": "C",
+          "text": "CₙHₙ"
+        },
+        {
+          "letter": "D",
+          "text": "CₙH₂ₙ₊₂"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Alkenes: CₙH₂ₙ.",
+      "topic": "Chemistry 2nd — Organic",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST036",
+      "questionText": "Ethanol belongs to the homologous series of —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Alcohols"
+        },
+        {
+          "letter": "B",
+          "text": "Aldehydes"
+        },
+        {
+          "letter": "C",
+          "text": "Alkanes"
+        },
+        {
+          "letter": "D",
+          "text": "Carboxylic acids"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Ethanol (C₂H₅OH) is an alcohol.",
+      "topic": "Chemistry 2nd — Organic",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST037",
+      "questionText": "Which gas is known as laughing gas?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ammonia"
+        },
+        {
+          "letter": "B",
+          "text": "Nitrous oxide"
+        },
+        {
+          "letter": "C",
+          "text": "Nitric oxide"
+        },
+        {
+          "letter": "D",
+          "text": "Nitrogen dioxide"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Nitrous oxide (N₂O) is laughing gas.",
+      "topic": "Chemistry 1st — Gases",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST038",
+      "questionText": "The chemical formula of ammonia is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "NH₄"
+        },
+        {
+          "letter": "B",
+          "text": "NH₃"
+        },
+        {
+          "letter": "C",
+          "text": "NO₂"
+        },
+        {
+          "letter": "D",
+          "text": "N₂H₄"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Ammonia is NH₃.",
+      "topic": "Chemistry 1st — Compounds",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST039",
+      "questionText": "Which of these is a greenhouse gas?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Carbon dioxide"
+        },
+        {
+          "letter": "B",
+          "text": "Nitrogen"
+        },
+        {
+          "letter": "C",
+          "text": "Hydrogen"
+        },
+        {
+          "letter": "D",
+          "text": "Oxygen"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "CO₂ is a greenhouse gas.",
+      "topic": "Chemistry 1st — Environment",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST040",
+      "questionText": "The number of moles in 44 g of CO₂ is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1 mol"
+        },
+        {
+          "letter": "B",
+          "text": "2 mol"
+        },
+        {
+          "letter": "C",
+          "text": "4 mol"
+        },
+        {
+          "letter": "D",
+          "text": "0.5 mol"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Molar mass CO₂ = 44 g/mol → 44 g = 1 mol.",
+      "topic": "Chemistry 1st — Mole Concept",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST041",
+      "questionText": "Oxidation is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "gain of electrons"
+        },
+        {
+          "letter": "B",
+          "text": "loss of electrons"
+        },
+        {
+          "letter": "C",
+          "text": "gain of protons"
+        },
+        {
+          "letter": "D",
+          "text": "loss of neutrons"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Oxidation is loss of electrons (OIL RIG).",
+      "topic": "Chemistry 2nd — Oxidation",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST042",
+      "questionText": "Reduction is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "gain of neutrons"
+        },
+        {
+          "letter": "B",
+          "text": "loss of protons"
+        },
+        {
+          "letter": "C",
+          "text": "gain of electrons"
+        },
+        {
+          "letter": "D",
+          "text": "loss of electrons"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Reduction is gain of electrons.",
+      "topic": "Chemistry 2nd — Oxidation",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST043",
+      "questionText": "The anode in an electrolytic cell is the —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "negative electrode"
+        },
+        {
+          "letter": "B",
+          "text": "salt bridge"
+        },
+        {
+          "letter": "C",
+          "text": "neutral electrode"
+        },
+        {
+          "letter": "D",
+          "text": "positive electrode"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "In electrolysis, the anode is positive and oxidation occurs there.",
+      "topic": "Chemistry 1st — Electrolysis",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST044",
+      "questionText": "Which element has the symbol Fe?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Zinc"
+        },
+        {
+          "letter": "B",
+          "text": "Iron"
+        },
+        {
+          "letter": "C",
+          "text": "Fluorine"
+        },
+        {
+          "letter": "D",
+          "text": "Lead"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Fe (from ferrum) is iron.",
+      "topic": "Chemistry 1st — Elements",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST045",
+      "questionText": "The symbol of gold is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ag"
+        },
+        {
+          "letter": "B",
+          "text": "Go"
+        },
+        {
+          "letter": "C",
+          "text": "Au"
+        },
+        {
+          "letter": "D",
+          "text": "Gd"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Gold: Au (from aurum). Silver is Ag.",
+      "topic": "Chemistry 1st — Elements",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST046",
+      "questionText": "Which of these is a physical change?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Burning of wood"
+        },
+        {
+          "letter": "B",
+          "text": "Cooking of food"
+        },
+        {
+          "letter": "C",
+          "text": "Rusting of iron"
+        },
+        {
+          "letter": "D",
+          "text": "Melting of ice"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Melting ice is a physical change (no new substance).",
+      "topic": "Chemistry 1st — Changes",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST047",
+      "questionText": "The boiling point of water at standard pressure is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "100°C"
+        },
+        {
+          "letter": "B",
+          "text": "95°C"
+        },
+        {
+          "letter": "C",
+          "text": "110°C"
+        },
+        {
+          "letter": "D",
+          "text": "90°C"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Water boils at 100°C at 1 atm.",
+      "topic": "Chemistry 1st — States of Matter",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST048",
+      "questionText": "The freezing point of water is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "10°C"
+        },
+        {
+          "letter": "B",
+          "text": "4°C"
+        },
+        {
+          "letter": "C",
+          "text": "0°C"
+        },
+        {
+          "letter": "D",
+          "text": "-10°C"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Water freezes at 0°C at standard pressure.",
+      "topic": "Chemistry 1st — States of Matter",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST049",
+      "questionText": "Which acid is present in the human stomach?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Hydrochloric acid"
+        },
+        {
+          "letter": "B",
+          "text": "Acetic acid"
+        },
+        {
+          "letter": "C",
+          "text": "Sulfuric acid"
+        },
+        {
+          "letter": "D",
+          "text": "Nitric acid"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Gastric juice contains dilute hydrochloric acid.",
+      "topic": "Chemistry 1st — Acids",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST050",
+      "questionText": "The IUPAC name of CH₃COOH is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Propanoic acid"
+        },
+        {
+          "letter": "B",
+          "text": "Ethanoic acid"
+        },
+        {
+          "letter": "C",
+          "text": "Methanoic acid"
+        },
+        {
+          "letter": "D",
+          "text": "Butanoic acid"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "CH₃COOH is ethanoic acid (acetic acid).",
+      "topic": "Chemistry 2nd — Organic",
+      "difficulty": "medium",
+      "source": ""
+    }
+  ]
+}

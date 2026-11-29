@@ -1,0 +1,3331 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function uid() { return request.auth.uid; }
+    function isOwner(id) { return signedIn() && uid() == id; }
+    function callerRole() {
+      return get(/databases/$(database)/documents/users/$(uid())).data.get('role', '');
+    }
+    function callerActive() {
+      return get(/databases/$(database)/documents/users/$(uid())).data.get('isActive', true) != false;
+    }
+    function isAdmin() {
+      return signedIn() && callerActive() && callerRole() in ['admin', 'owner'];
+    }
+    function isOwnerRole() {
+      return signedIn() && callerRole() == 'owner';
+    }
+    function isModerator() {
+      return signedIn() && callerActive() && (callerRole() in ['moderator', 'admin', 'owner']);
+    }
+    function isTeacher() {
+      return signedIn() && callerActive() && (callerRole() in ['teacher', 'admin', 'moderator', 'owner']);
+    }
+    function isVerifiedTeacher() {
+      return signedIn() && callerActive() && callerRole() == 'teacher'
+        && get(/databases/$(database)/documents/users/$(uid())).data.get('verificationStatus', '') == 'verified';
+    }
+    function isVerifiedJobBankAuthor() {
+      return signedIn()
+        && isVerifiedJobBankAuthorFor(get(/databases/$(database)/documents/users/$(uid())).data);
+    }
+    function isVerifiedJobBankAuthorFor(d) {
+      return d.get('isActive', true) != false
+        && (d.get('role', '') in ['admin', 'moderator', 'owner']
+            || (d.get('role', '') == 'teacher' && d.get('verificationStatus', '') == 'verified'));
+    }
+    function isLinkedGuardian(studentId) {
+      return signedIn() && callerActive()
+        && exists(/databases/$(database)/documents/parentLinks/$(uid() + '_' + studentId))
+        && get(/databases/$(database)/documents/parentLinks/$(uid() + '_' + studentId)).data.status == 'verified';
+    }
+    function isStr(v, max) { return v is string && v.size() > 0 && v.size() <= max; }
+    function isReqStr(v) { return v is string && v.size() > 0; }
+    function isOptStr(v, max) { return v == null || (v is string && v.size() <= max); }
+    function isIntRange(d, f, lo, hi) { return d.get(f, null) is int && d.get(f, 0) >= lo && d.get(f, 0) <= hi; }
+    function isNumRange(d, f, lo, hi) { return d.get(f, null) is number && d.get(f, 0) >= lo && d.get(f, 0) <= hi; }
+    function isPosInt(d, f) { return d.get(f, null) is int && d.get(f, 0) >= 1; }
+    function isNonNegInt(d, f) { return d.get(f, null) is int && d.get(f, -1) >= 0; }
+    function isStrF(d, f, max) { return isStr(d.get(f, null), max); }
+    function isOptStrF(d, f, max) { return isOptStr(d.get(f, null), max); }
+    function isStrType(d, f) { return d.get(f, null) is string; }
+    function isIntType(d, f) { return d.get(f, null) is int; }
+    function isListType(d, f) { return d.get(f, null) is list; }
+    function isTsType(d, f) { return d.get(f, null) is timestamp; }
+    function isOptList(d, f) { return d.get(f, null) == null || d.get(f, null) is list; }
+    function isNullOrEmptyList(v) { return v == null || (v is list && v.size() == 0); }
+    function isOptMap(d, f) { return d.get(f, null) == null || d.get(f, null) is map; }
+    function isOptNum(d, f) { return d.get(f, null) == null || d.get(f, null) is number; }
+    function isOptPosInt(d, f) { return d.get(f, null) == null || (d.get(f, null) is int && d.get(f, 0) >= 1); }
+    function isOptNonNegInt(d, f) { return d.get(f, null) == null || (d.get(f, null) is int && d.get(f, -1) >= 0); }
+    function isOptIntRange(d, f, lo, hi) { return d.get(f, null) == null || (d.get(f, null) is int && d.get(f, 0) >= lo && d.get(f, 0) <= hi); }
+    function changedKeys() { return request.resource.data.diff(resource.data).affectedKeys(); }
+    function onlyKeys(keys) { return request.resource.data.keys().hasOnly(keys); }
+    function reqBundleExists() { return exists(/databases/$(database)/documents/jobQuestionBundles/$(request.resource.data.get('bundleId', ''))); }
+    function isOptTs(d, f) { return d.get(f, null) == null || d.get(f, null) is timestamp; }
+    function isOptStrNoMax(d, f) { return d.get(f, null) == null || d.get(f, null) is string; }
+    function sameCreator() { return request.resource.data.createdBy == resource.data.createdBy; }
+    function adminOrOwnTeacher() { return isAdmin() || (isVerifiedTeacher() && resource.data.createdBy == uid()); }
+    function ownCreate() { return signedIn() && callerActive() && request.resource.data.userId == uid(); }
+    function ownExisting() { return signedIn() && callerActive() && resource.data.userId == uid(); }
+    function reviewKeys() { return ['status', 'reviewStatus', 'verifiedBy', 'verifiedAt', 'updatedAt']; }
+    function isVersionStr(v) { return v is string && v.matches('^[0-9]+(\\.[0-9]+){0,2}$'); }
+    function isDraftStatus(s) { return s in ['Not Started', 'In Progress', 'Under Review']; }
+    function isPublished(d) { return d.get('reviewStatus', '') == 'Published'; }
+    function publishedOrMod() { return isPublished(resource.data) || isModerator(); }
+    function publishedAuthorRead() { return publishedOrMod() || (signedIn() && resource.data.authorId == uid()); }
+    function ownUnderReviewCreate() { return signedIn() && callerActive() && request.resource.data.authorId == uid() && request.resource.data.reviewStatus == 'Under Review'; }
+    function jobTeacherDraftUpdate() { return isTeacher() && resource.data.get('authorId', '') == uid() && isDraftStatus(resource.data.get('reviewStatus', '')) && isDraftStatus(request.resource.data.get('reviewStatus', '')) && resource.data.get('status', '') == 'draft' && request.resource.data.get('status', '') == 'draft'; }
+    function jobCategoryIds() {
+      return ['bcs-bpsc', 'govt', 'bank', 'primary-teacher',
+              'ntrca-teacher', 'defence-police', 'autonomous',
+              'ngo-private', 'it-professional', 'other-competitive'];
+    }
+    function jobExamSlugs() {
+      return ['bcs', 'bank', 'primary-teacher', 'ntrca', 'dgfood',
+              'bpsc-non-cadre', 'cag', 'bfsa', 'others', 'ministries',
+              'defence', 'autonomous', 'private-ngo', 'it-professional',
+              'grade-11-20'];
+    }
+    function jobExamSlugOk(d) { return d.get('examSlug', null) in jobExamSlugs() && d.get('examSlug', null) != 'it-professional'; }
+    function canonicalJobSubjectIds() {
+      return ['bcs__bangla', 'bcs__english', 'bcs__bangladesh-affairs',
+              'bcs__international-affairs', 'bcs__geography',
+              'bcs__general-science', 'bcs__computer-ict',
+              'bcs__mathematical-reasoning', 'bcs__mental-ability',
+              'bcs__ethics',
+              'bank__bangla', 'bank__english', 'bank__math',
+              'bank__general-knowledge', 'bank__computer',
+              'primary-teacher__bangla', 'primary-teacher__english',
+              'primary-teacher__math-science',
+              'primary-teacher__general-knowledge',
+              'ntrca__bangla', 'ntrca__english', 'ntrca__math',
+              'ntrca__general-knowledge'];
+    }
+    function isJobExamReviewState(s) {
+      return s in ['Not Started', 'In Progress', 'Under Review', 'Published'];
+    }
+    function jobExamStatesConsistent(d) {
+      return (d.get('status', '') == 'published') == (d.get('reviewStatus', '') == 'Published');
+    }
+    function jobPatternStatuses() {
+      return ['verified', 'last_verified', 'not_verified', 'not_applicable', 'scope_pending'];
+    }
+    function validJobRulesConfig(c) {
+      return c == null || (c is map
+        && isOptPosInt(c, 'questionCount')
+        && isOptPosInt(c, 'timeMinutes')
+        && isOptPosInt(c, 'marksPerQuestion')
+        && (c.get('negativeMarking', null) == null
+            || (c.get('negativeMarking', null) is number && c.get('negativeMarking', null) >= 0
+                && (c.get('marksPerQuestion', null) == null
+                    || c.get('negativeMarking', null) < c.get('marksPerQuestion', null))))
+        && (c.get('provisionalNegativeMarking', null) == null
+            || (c.get('provisionalNegativeMarking', null) is number
+                && c.get('provisionalNegativeMarking', null) >= 0))
+        && (c.get('negativeMarkingVerified', null) == null
+            || c.get('negativeMarkingVerified', null) is bool)
+        && (c.get('negativeMarkingVerified', null) != false
+            || c.get('negativeMarking', null) == null)
+        && isOptNonNegInt(c, 'passMark')
+        && isOptIntRange(c, 'passPercent', 0, 100)
+        && isOptList(c, 'subjects')
+        && (c.get('patternLabel', null) == null
+            || c.get('patternLabel', null) in ['verified', 'last-verified-18th', 'circular-based'])
+        && (c.get('patternStatus', null) == null
+            || c.get('patternStatus', null) in jobPatternStatuses())
+        && (c.get('patternStatus', null) != 'verified'
+            || c.get('negativeMarkingVerified', null) != false)
+        && (c.get('applicableCycle', null) == null || isStrType(c, 'applicableCycle'))
+        && (c.get('patternSource', null) == null || isStrType(c, 'patternSource'))
+        && (c.get('patternVerifiedAt', null) == null || isTsType(c, 'patternVerifiedAt')));
+    }
+    function lastHistoryEntry(hist) {
+      return hist[hist.size() - 1];
+    }
+    function validJobRulesConfigHistoryChange(oldDoc, newDoc) {
+      return isListType(newDoc, 'rulesConfigHistory')
+        && ((newDoc.get('rulesConfigHistory', null) == oldDoc.get('rulesConfigHistory', null)
+              && newDoc.get('rulesConfig', null) == oldDoc.get('rulesConfig', null))
+            || (newDoc.get('rulesConfigHistory', null).size()
+                  == oldDoc.get('rulesConfigHistory', []).size() + 1
+                && newDoc.get('rulesConfigHistory', null).toSet()
+                     .hasAll(oldDoc.get('rulesConfigHistory', []).toSet())
+                && lastHistoryEntry(newDoc.get('rulesConfigHistory', null)) is map
+                && lastHistoryEntry(newDoc.get('rulesConfigHistory', null))
+                     .get('changedAt', null) is timestamp
+                && lastHistoryEntry(newDoc.get('rulesConfigHistory', null))
+                     .get('changedBy', null) == uid()
+                && lastHistoryEntry(newDoc.get('rulesConfigHistory', null))
+                     .get('reason', null) is string
+                && lastHistoryEntry(newDoc.get('rulesConfigHistory', null))
+                     .get('before', null) == oldDoc.get('rulesConfig', null)
+                && lastHistoryEntry(newDoc.get('rulesConfigHistory', null))
+                     .get('after', null) == newDoc.get('rulesConfig', null)
+                && (lastHistoryEntry(newDoc.get('rulesConfigHistory', null))
+                     .get('sourceCircular', null) == null
+                    || lastHistoryEntry(newDoc.get('rulesConfigHistory', null))
+                     .get('sourceCircular', null) is string)));
+    }
+    function isValidNuSubject(data) {
+      return isReqStr(data.slug)
+        && isReqStr(data.nameBn)
+        && isReqStr(data.syllabusSource)
+        && data.status in ['draft', 'published']
+        && isReqStr(data.circularVersion)
+        && isReqStr(data.createdBy)
+        && data.groupIds is list
+        && data.groupIds.size() >= 1 && data.groupIds.size() <= 3
+        && data.groupIds.hasOnly(['humanities', 'science', 'business'])
+        && data.marks is int
+        && data.isGroupBlock is bool
+        && !('order' in data)
+        && ((data.isGroupBlock == true && data.marks == 40
+            && data.slug in ['group-humanities', 'group-science', 'group-business'])
+          || (data.isGroupBlock == false && data.marks == 20
+            && data.slug in ['bangla', 'english', 'general-knowledge']));
+    }
+    function isValidNuChapter(data) {
+      return isReqStr(data.subjectId)
+        && isReqStr(data.slug)
+        && isReqStr(data.nameBn)
+        && data.order is int && data.order >= 1
+        && isReqStr(data.syllabusSource)
+        && data.syllabusVerified is bool
+        && data.status in ['draft', 'published']
+        && isReqStr(data.circularVersion)
+        && isReqStr(data.createdBy);
+    }
+    function isValidNuTopic(data) {
+      return isValidNuChapter(data)
+        && isReqStr(data.chapterId)
+        && isReqStr(data.detailBn);
+    }
+    function isValidNuLesson(data) {
+      return isReqStr(data.subjectId)
+        && isReqStr(data.chapterId)
+        && isReqStr(data.topicId)
+        && isReqStr(data.slug)
+        && isReqStr(data.titleBn)
+        && isReqStr(data.bodyBn)
+        && data.order is int && data.order >= 1
+        && data.status in ['draft', 'published']
+        && isReqStr(data.circularVersion)
+        && isReqStr(data.createdBy);
+    }
+    function isValidNuQuestion(data) {
+      return data.subjectId in ['bangla', 'english', 'general-knowledge']
+        && isReqStr(data.chapterId)
+        && isReqStr(data.topicId)
+        && data.groupIds is list && data.groupIds.size() >= 1 && data.groupIds.size() <= 3
+        && data.groupIds.toSet().size() == data.groupIds.size()
+        && data.groupIds.toSet().hasOnly(['humanities', 'science', 'business'])
+        && isReqStr(data.questionText) && data.questionText.size() <= 2000
+        && data.questionLang in ['bn', 'en']
+        && data.options is list && data.options.size() == 4
+        && data.options[0] is string && data.options[0].size() > 0
+        && data.options[1] is string && data.options[1].size() > 0
+        && data.options[2] is string && data.options[2].size() > 0
+        && data.options[3] is string && data.options[3].size() > 0
+        && data.options.toSet().size() == 4
+        && data.difficulty in ['easy', 'medium', 'hard']
+        && isReqStr(data.explanation)
+        && data.sourceType in ['original_practice', 'official_previous_year', 'adapted_hsc', 'unverified_source', 'imported_academic']
+        && isReqStr(data.provenance)
+        && isReqStr(data.circularVersion)
+        && data.version is int && data.version >= 1
+        && data.status in ['draft', 'submitted_for_review', 'under_review', 'approved', 'published', 'rejected', 'changes_requested', 'withdrawn']
+        && !('correctOptionIndex' in data)
+        && (!('examYear' in data) || (data.examYear is int && data.examYear >= 1900 && data.examYear <= 2100))
+        && (data.sourceType == 'official_previous_year' || !('examYear' in data))
+        && (data.sourceType != 'official_previous_year' || ('examYear' in data && data.examYear is int));
+    }
+    function isValidNuQuestionDraftKey(data) {
+      return isReqStr(data.questionId)
+        && data.version is int && data.version >= 1
+        && data.correctOptionIndex is int
+        && data.correctOptionIndex >= 0 && data.correctOptionIndex <= 3
+        && isReqStr(data.createdBy)
+        && data.subjectId in ['bangla', 'english', 'general-knowledge']
+        && data.groupIds is list && data.groupIds.size() >= 1
+        && data.groupIds.toSet().hasOnly(['humanities', 'science', 'business']);
+    }
+    function isValidNuBundle(data) {
+      return data.kind in ['topic', 'mock', 'daily']
+        && data.groupId in ['humanities', 'science', 'business']
+        && data.questions is list && data.questions.size() >= 1
+        && data.questionCount is int && data.questionCount == data.questions.size()
+        && data.questions[0] is map
+        && data.questions[0].questionId is string
+        && data.questions[0].version is int && data.questions[0].version >= 1
+        && data.questions[0].options is list && data.questions[0].options.size() == 4
+        && data.configSnapshot is map
+        && data.configSnapshot.marking is map
+        && data.configSnapshot.marking.correct == 1
+        && data.configSnapshot.marking.incorrect == 0
+        && data.configSnapshot.marking.unanswered == 0
+        && data.configSnapshot.marking.negativeMarking == false
+        && data.configSnapshot.totalQuestions is int
+        && data.configSnapshot.totalQuestions == data.questionCount
+        && data.status in ['draft', 'published', 'withdrawn']
+        && data.version is int && data.version >= 1
+        && data.sourceQuestionIds is list && data.sourceQuestionIds.size() == data.questionCount
+        && ((data.kind == 'mock'
+            && data.configSnapshot.totalQuestions == 100
+            && data.configSnapshot.durationSeconds == 3600
+            && data.configSnapshot.passMark == 35)
+          || (data.kind == 'daily'
+            && data.configSnapshot.totalQuestions >= 20
+            && data.configSnapshot.totalQuestions <= 30
+            && data.configSnapshot.durationSeconds is int
+            && data.configSnapshot.durationSeconds >= 1200
+            && data.configSnapshot.durationSeconds <= 1800)
+          || (data.kind == 'topic'
+            && data.configSnapshot.get('durationSeconds', null) == null
+            && data.configSnapshot.get('passMark', null) == null));
+    }
+    function isNuQuestionTransitionAllowed(from, to) {
+      return (from == 'draft' && to in ['submitted_for_review', 'withdrawn'])
+        || (from == 'submitted_for_review' && to == 'under_review')
+        || (from == 'under_review' && to in ['approved', 'rejected', 'changes_requested'])
+        || (from == 'changes_requested' && to == 'submitted_for_review')
+        || (from == 'approved' && to == 'published')
+        || (from == 'published' && to == 'withdrawn');
+    }
+    function isNuQuestionTransitionActorOk(to) {
+      return (to == 'submitted_for_review' && (isAdmin() || resource.data.createdBy == uid()))
+        || (to == 'under_review' && (isAdmin() || isVerifiedTeacher())
+            && resource.data.createdBy != uid()
+            && request.resource.data.reviewedBy == uid())
+        || (to in ['approved', 'rejected', 'changes_requested'] && (isAdmin() || isVerifiedTeacher())
+            && resource.data.createdBy != uid()
+            && resource.data.reviewedBy == uid()
+            && request.resource.data.reviewedBy == uid())
+        || (to == 'published' && isAdmin())
+        || (to == 'withdrawn' && isAdmin());
+    }
+    function jobCreateCommonCore(d) {
+      return d.get('status', '') == 'draft'
+        && d.get('reviewStatus', '') == 'Not Started'
+        && (d.get('authorId', null) == null || d.get('authorId', null) == uid())
+        && (d.get('createdBy', null) == null || d.get('createdBy', null) == uid())
+        && d.get('verifiedBy', null) == null
+        && d.get('verifiedAt', null) == null
+        && !('publishedAt' in d)
+        && !('publishedBy' in d)
+        && (isOptTs(d, 'createdAt'))
+        && (isOptTs(d, 'updatedAt'));
+    }
+    function jobContentCreateCommon(d) {
+      return jobCreateCommonCore(d);
+    }
+    function jobContentSecondEye(oldDoc, newDoc) {
+      return (newDoc.get('verifiedBy', null) == oldDoc.get('verifiedBy', null)
+          || newDoc.get('verifiedBy', null) == null
+          || (newDoc.get('verifiedBy', null) == uid()
+              && uid() != oldDoc.get('authorId', '')))
+        && (newDoc.get('status', '') != 'published'
+            || (isStrType(newDoc, 'verifiedBy')
+                && newDoc.get('verifiedBy', null) != oldDoc.get('authorId', '')
+                && isTsType(newDoc, 'verifiedAt')));
+    }
+    function jobContentPublishTransition(oldDoc, newDoc) {
+      return oldDoc.get('status', '') != 'published'
+        || newDoc.get('status', '') != 'published'
+        || (newDoc.get('status', '') == oldDoc.get('status', '')
+            && newDoc.get('reviewStatus', '') == oldDoc.get('reviewStatus', '')
+            && newDoc.get('verifiedBy', null) == oldDoc.get('verifiedBy', null)
+            && newDoc.get('verifiedAt', null) == oldDoc.get('verifiedAt', null));
+    }
+    function isJobSubjectId(s) {
+      return s is string && s.matches('^[a-z0-9-]+__[a-z0-9-]+$');
+    }
+    function isJobChapterId(s) {
+      return s is string && s.matches('^[a-z0-9-]+__[a-z0-9-]+__[a-z0-9-]+$');
+    }
+    function isJobTopicId(s) {
+      return s is string && s.matches('^[a-z0-9-]+__[a-z0-9-]+__[a-z0-9-]+__[a-z0-9-]+$');
+    }
+    function validJobSubject(d) {
+      return jobExamSlugOk(d)
+        && isStrF(d, 'nameBn', 100)
+        && isStrF(d, 'nameEn', 100)
+        && isPosInt(d, 'order')
+        && isOptNonNegInt(d, 'marks')
+        && isOptStrF(d, 'syllabusSource', 500)
+        && (d.get('slug', null) == null
+            || (isStrType(d, 'slug') && d.get('slug', null).matches('^[a-z0-9-]+$')))
+        && (isOptStrNoMax(d, 'applicableCycle'))
+        && (isOptStrNoMax(d, 'configVersion'))
+        && jobContentStateOk(d);
+    }
+    function validJobChapter(d) {
+      return jobExamSlugOk(d)
+        && isJobSubjectId(d.get('subjectId', null))
+        && isStrF(d, 'nameBn', 200)
+        && isStrF(d, 'nameEn', 200)
+        && isOptStrF(d, 'descriptionBn', 1000)
+        && isOptStrF(d, 'descriptionEn', 1000)
+        && isPosInt(d, 'order')
+        && jobContentStateOk(d);
+    }
+    function validJobTopic(d) {
+      return jobExamSlugOk(d)
+        && isJobSubjectId(d.get('subjectId', null))
+        && isJobChapterId(d.get('chapterId', null))
+        && isStrF(d, 'nameBn', 200)
+        && isStrF(d, 'nameEn', 200)
+        && isPosInt(d, 'order')
+        && d.get('isCommon', null) is bool
+        && (d.get('commonExams', null) == null
+            || (isListType(d, 'commonExams')
+                && d.get('commonExams', null).toSet().hasOnly(jobExamSlugs())))
+        && (d.get('isCommon', null) != true
+            || (isListType(d, 'commonExams')
+                && d.get('commonExams', null).toSet().size() >= 3))
+        && d.get('commonStatus', null) in ['preliminary', 'verified']
+        && isOptNonNegInt(d, 'questionTarget')
+        && isNonNegInt(d, 'publishedQuestionCount')
+        && jobContentStateOk(d);
+    }
+    function validJobLesson(d) {
+      return jobExamSlugOk(d)
+        && d.get('lessonType', null) in ['lesson', 'viva-question', 'viva-guide',
+                                          'career-guide', 'cv-guide']
+        && (d.get('lessonType', null) != 'lesson'
+            || (isJobSubjectId(d.get('subjectId', null))
+                && isJobChapterId(d.get('chapterId', null))
+                && isJobTopicId(d.get('topicId', null))))
+        && (isOptStrNoMax(d, 'subjectId'))
+        && (isOptStrNoMax(d, 'chapterId'))
+        && (isOptStrNoMax(d, 'topicId'))
+        && isStrF(d, 'titleBn', 200)
+        && isStrF(d, 'titleEn', 200)
+        && isStrF(d, 'body', 100000)
+        && isOptStrF(d, 'bodyEn', 100000)
+        && isPosInt(d, 'order')
+        && jobContentStateOk(d);
+    }
+    function isJobQuestionReviewState(s) {
+      return s in ['Not Started', 'In Progress', 'Under Review',
+                   'Published', 'Rejected', 'Archived'];
+    }
+    function jobQuestionCreateCommon(d) {
+      return jobCreateCommonCore(d)
+        && d.get('reviewerId', null) == null
+        && d.get('rejectionReason', null) == null;
+    }
+    function jobQuestionSecondEye(oldDoc, newDoc) {
+      return (newDoc.get('verifiedBy', null) == oldDoc.get('verifiedBy', null)
+          || newDoc.get('verifiedBy', null) == null
+          || (newDoc.get('verifiedBy', null) == uid()
+              && uid() != oldDoc.get('authorId', '')))
+        && (newDoc.get('verifiedAt', null) == oldDoc.get('verifiedAt', null)
+            || (newDoc.get('verifiedAt', null) is timestamp
+                && newDoc.get('verifiedAt', null) <= request.time
+                && newDoc.get('verifiedAt', null) > request.time - duration.value(5, 'm')))
+        && (newDoc.get('status', '') != 'published'
+            || (newDoc.get('verifiedBy', null) == uid()
+                && newDoc.get('verifiedBy', null) != oldDoc.get('authorId', '')
+                && newDoc.get('verifiedAt', null) is timestamp
+                && newDoc.get('verifiedAt', null) <= request.time));
+    }
+    function jobQuestionTransition(oldDoc, newDoc) {
+      return (newDoc.get('reviewStatus', '') == oldDoc.get('reviewStatus', '')
+          || (oldDoc.get('reviewStatus', '') in ['Not Started', 'In Progress']
+              && newDoc.get('reviewStatus', '') in ['Under Review', 'Rejected', 'Archived'])
+          || (oldDoc.get('reviewStatus', '') == 'Under Review'
+              && newDoc.get('reviewStatus', '') in ['Published', 'Rejected', 'Archived', 'Not Started'])
+          || (oldDoc.get('reviewStatus', '') == 'Published'
+              && newDoc.get('reviewStatus', '') in ['Not Started', 'Archived'])
+          || (oldDoc.get('reviewStatus', '') == 'Rejected'
+              && newDoc.get('reviewStatus', '') in ['Not Started', 'Archived'])
+          || (oldDoc.get('reviewStatus', '') == 'Archived'
+              && newDoc.get('reviewStatus', '') == 'Not Started'))
+        && (newDoc.get('reviewStatus', '') != 'Published'
+            || oldDoc.get('reviewStatus', '') == 'Under Review')
+        && (newDoc.get('reviewStatus', '') != 'Published'
+            || newDoc.get('duplicateCandidates', null) == null
+            || (newDoc.get('duplicateCandidates', null) is list
+                && newDoc.get('duplicateCandidates', null).size() == 0))
+        && (newDoc.get('reviewStatus', '') != 'Rejected'
+            || (newDoc.get('rejectionReason', null) is string
+                && newDoc.get('rejectionReason', '').size() >= 10))
+        && (oldDoc.get('status', '') != 'published'
+            || newDoc.get('status', '') != 'draft'
+            || newDoc.get('version', 0) == oldDoc.get('version', 0) + 1)
+        && ((oldDoc.get('status', '') == 'published' && newDoc.get('status', '') == 'draft')
+            || newDoc.get('version', 0) == oldDoc.get('version', 0));
+    }
+    function jobContentStateOk(d) { return d.get('status', null) in ['draft', 'published'] && isJobExamReviewState(d.get('reviewStatus', null)) && jobExamStatesConsistent(d); }
+    function jobQuestionStateOk(d) { return d.get('status', null) in ['draft', 'published'] && isJobQuestionReviewState(d.get('reviewStatus', null)) && jobExamStatesConsistent(d); }
+    function jobContentChecks() { return jobContentSecondEye(resource.data, request.resource.data) && jobContentPublishTransition(resource.data, request.resource.data); }
+    function validJobQuestionV2(d) {
+      return !('examSlug' in d) && !('chapterId' in d)
+        && !('questionText' in d) && !('correctLetter' in d)
+        && !('isPreviousYear' in d) && !('sourceUrl' in d)
+        && !('bundleId' in d)
+        && d.get('questionId', null) is string
+        && d.get('subjectId', null) is string
+        && d.get('topicId', null) is string
+        && (d.get('subtopicId', null) == null || d.get('subtopicId', null) is string)
+        && d.get('difficulty', null) in ['easy', 'medium', 'hard']
+        && d.get('questionType', null) == 'mcq'
+        && isStr(d.get('question', null), 2000)
+        && d.get('options', null) is list && d.get('options', null).size() == 4
+        && d.get('correctAnswer', null) in ['A', 'B', 'C', 'D']
+        && isStr(d.get('explanation', null), 2000)
+        && (d.get('whyWrong', null) == null || d.get('whyWrong', null) is map)
+        && d.get('examMappings', null) is list
+        && d.get('examMappings', null).size() >= 1
+        && d.get('syllabusMappings', null) is map
+        && d.get('verificationStatus', null) in ['draft', 'reviewed', 'verified', 'rejected', 'disputed']
+        && (d.get('verificationStatus', null) == 'verified')
+             == (d.get('status', null) == 'published')
+        && d.get('isActive', null) is bool
+        && d.get('origin', null) in ['admin-practice', 'verified-previous',
+             'ai-generated-practice', 'teacher-submitted', 'imported']
+        && d.get('source', null) is map
+        && d.get('source', null).get('type', null) in ['original-practice',
+             'previous-year', 'ai-generated', 'teacher-submitted', 'imported']
+        && (d.get('origin', null) == 'verified-previous')
+             == (d.get('source', null).get('type', null) == 'previous-year')
+        && (d.get('origin', null) != 'verified-previous'
+            || (d.get('examYear', null) is int
+                && d.get('examYear', null) >= 1900 && d.get('examYear', null) <= 2100
+                && d.get('source', null).get('url', null) is string))
+        && d.get('tags', null) is list
+        && (d.get('passageId', null) == null || d.get('passageId', null) is string)
+        && isStr(d.get('duplicateHash', null), 200)
+        && d.get('duplicateHashV2', null) is string
+        && d.get('duplicateHashV2', null).size() == 16
+        && (d.get('stemHash', null) == null || d.get('stemHash', null) is string)
+        && (d.get('duplicateOf', null) == null || d.get('duplicateOf', null) is string)
+        && (d.get('duplicateCandidates', null) == null
+            || d.get('duplicateCandidates', null) is list)
+        && (d.get('duplicateReview', null) == null || d.get('duplicateReview', null) is map)
+        && d.get('status', null) in ['draft', 'published']
+        && isJobQuestionReviewState(d.get('reviewStatus', null))
+        && jobExamStatesConsistent(d)
+        && d.get('version', null) is int && d.get('version', null) >= 1
+        && d.get('schemaVersion', null) is int && d.get('schemaVersion', null) == 2
+        && (isOptStrNoMax(d, 'legacyId'))
+        && (isOptStrNoMax(d, 'rejectionReason'))
+        && (isOptStrNoMax(d, 'reviewerId'))
+        && (isOptStrNoMax(d, 'configVersion'));
+    }
+    function validJobQuestion(d) {
+      return ('questionId' in d)
+        ? validJobQuestionV2(d) : validJobQuestionLegacy(d);
+    }
+    function validJobQuestionLegacy(d) {
+      return !('questionId' in d) && !('duplicateHashV2' in d)
+        && !('examMappings' in d) && !('syllabusMappings' in d)
+        && !('verificationStatus' in d) && !('schemaVersion' in d)
+        && d.get('examSlug', null) in jobExamSlugs()
+        && d.get('examSlug', null) != 'it-professional'
+        && isJobSubjectId(d.get('subjectId', null))
+        && isJobChapterId(d.get('chapterId', null))
+        && isJobTopicId(d.get('topicId', null))
+        && d.get('subjectId', '').matches('^' + d.get('examSlug', '') + '__[a-z0-9-]+$')
+        && d.get('chapterId', '').matches('^' + d.get('subjectId', '') + '__[a-z0-9-]+$')
+        && d.get('topicId', '').matches('^' + d.get('chapterId', '') + '__[a-z0-9-]+$')
+        && isStrF(d, 'questionText', 2000)
+        && isListType(d, 'options') && d.get('options', null).size() == 4
+        && d.get('correctLetter', null) in ['A', 'B', 'C', 'D']
+        && isStrF(d, 'explanation', 2000)
+        && isOptMap(d, 'whyWrong')
+        && d.get('difficulty', null) in ['easy', 'medium', 'hard']
+        && d.get('isPreviousYear', null) is bool
+        && (d.get('isPreviousYear', null) != true
+            || (isIntRange(d, 'examYear', 1900, 2100)
+                && isStrType(d, 'sourceUrl')))
+        && isStrF(d, 'source', 500)
+        && (isOptStrNoMax(d, 'sourceUrl'))
+        && jobQuestionStateOk(d)
+        && isStrF(d, 'duplicateHash', 200)
+        && isPosInt(d, 'version')
+        && (isOptStrNoMax(d, 'rejectionReason'))
+        && (isOptStrNoMax(d, 'reviewerId'))
+        && (isOptStrNoMax(d, 'configVersion'))
+        && (isOptStrNoMax(d, 'bundleId'))
+        && (isOptStrNoMax(d, 'duplicateOf'));
+    }
+    function validJobQuestionBundle(d) {
+      return d.get('kind', null) in ['topic', 'mock', 'daily', 'weekly', 'previous']
+        && d.get('examSlug', null) in jobExamSlugs()
+        && d.get('examSlug', null) != 'it-professional'
+        && (d.get('kind', null) != 'topic' || isStrType(d, 'topicId'))
+        && (d.get('kind', null) != 'mock' || isStrType(d, 'mockId'))
+        && (d.get('kind', null) != 'daily' || isStrType(d, 'mockId'))
+        && (d.get('kind', null) != 'weekly' || isStrType(d, 'mockId'))
+        && (d.get('kind', null) != 'previous' || isIntType(d, 'year'))
+        && isStrF(d, 'titleBn', 200)
+        && isStrF(d, 'titleEn', 200)
+        && isListType(d, 'questions')
+        && d.get('questions', null).size() <= 200
+        && isIntRange(d, 'questionCount', 1, 200)
+        && d.get('questionCount', null) == d.get('questions', null).size()
+        && isListType(d, 'sourceQuestionIds')
+        && jobQuestionStateOk(d)
+        && (isOptStrNoMax(d, 'configVersion'))
+        && isOptPosInt(d, 'bundleVersion');
+    }
+    function validJobQuestionKey(d, bundleId) {
+      return d.get('bundleId', null) == bundleId
+        && isListType(d, 'answers')
+        && d.get('answers', null).size() >= 1
+        && d.get('answers', null).size() <= 200
+        && (isOptStrNoMax(d, 'configVersion'))
+        && (isOptTs(d, 'createdAt'))
+        && (isOptTs(d, 'updatedAt'));
+    }
+    function jobKeyMatchesBundle(d, bundleId, bundle) {
+      return bundle.questionCount == d.get('answers', []).size()
+        && isStrType(d, 'configVersion')
+        && bundle.get('configVersion', null) == d.get('configVersion', null);
+    }
+    function isPracticeJobBundle(bundle) {
+      return signedIn() && callerActive()
+        && bundle.kind == 'topic'
+        && bundle.status == 'published';
+    }
+    function jobReceiptData(bundleId) {
+      return get(/databases/$(database)/documents/jobReceipts/$(uid() + '_' + bundleId)).data;
+    }
+    function jobReceiptAttemptData(attemptId) {
+      return get(/databases/$(database)/documents/users/$(uid())/jobAttempts/$(attemptId)).data;
+    }
+    function jobReceiptExamAttemptData(attemptId) {
+      return get(/databases/$(database)/documents/users/$(uid())/jobExamAttempts/$(attemptId)).data;
+    }
+    function jobReceiptExamSessionData(attemptId) {
+      return get(/databases/$(database)/documents/users/$(uid())/jobExamSessions/$(attemptId)).data;
+    }
+    function hasFreshJobReceipt(bundleId, receipt, bundle) {
+      return signedIn() && callerActive()
+        && receipt.createdAt > request.time - duration.value(10, 'm')
+        && receipt.createdAt <= request.time + duration.value(5, 'm')
+        && receipt.attemptId is string
+        && ((bundle.kind in ['mock', 'daily', 'weekly']
+              && receipt.purpose == 'exam_review'
+              && ((exists(/databases/$(database)/documents/users/$(uid())/jobExamAttempts/$(receipt.attemptId))
+                    && jobReceiptExamAttemptData(receipt.attemptId).status == 'submitted'
+                    && jobReceiptExamAttemptData(receipt.attemptId).bundleId == bundleId
+                    && jobReceiptExamAttemptData(receipt.attemptId).userId == uid()
+                    && jobReceiptExamAttemptData(receipt.attemptId).kind == 'mock')
+                  || (exists(/databases/$(database)/documents/users/$(uid())/jobExamSessions/$(receipt.attemptId))
+                    && jobReceiptExamSessionData(receipt.attemptId).status == 'submitted'
+                    && jobReceiptExamSessionData(receipt.attemptId).bundleId == bundleId
+                    && jobReceiptExamSessionData(receipt.attemptId).kind == 'mock')))
+            || (bundle.kind in ['topic', 'previous']
+              && receipt.purpose == 'practice_review'
+              && exists(/databases/$(database)/documents/users/$(uid())/jobAttempts/$(receipt.attemptId))
+              && jobReceiptAttemptData(receipt.attemptId).status == 'submitted'
+              && jobReceiptAttemptData(receipt.attemptId).bundleId == bundleId
+              && jobReceiptAttemptData(receipt.attemptId).userId == uid()
+              && jobReceiptAttemptData(receipt.attemptId).kind == 'practice'));
+    }
+    function validJobPracticeAttemptAnchor(data, a) {
+      return a.status == 'submitted'
+        && a.bundleId == data.get('bundleId', '')
+        && a.userId == uid()
+        && a.kind == 'practice'
+        && a.bundleVersion == data.get('bundleVersion', null);
+    }
+    function validJobExamAttemptAnchor(data, a) {
+      return a.status == 'submitted'
+        && a.bundleId == data.get('bundleId', '')
+        && a.userId == uid()
+        && a.kind == 'mock'
+        && a.bundleVersion == data.get('bundleVersion', null);
+    }
+    function validJobExamSessionAnchor(data, s) {
+      return s.status == 'submitted'
+        && s.bundleId == data.get('bundleId', '')
+        && s.kind == 'mock'
+        && s.bundleVersion == data.get('bundleVersion', null);
+    }
+    function validJobReceiptAnchor(data) {
+      return (((data.get('purpose', '') == 'practice_review')
+              && exists(/databases/$(database)/documents/users/$(uid())/jobAttempts/$(data.get('attemptId', '')))
+              && validJobPracticeAttemptAnchor(data, get(/databases/$(database)/documents/users/$(uid())/jobAttempts/$(data.get('attemptId', ''))).data))
+            || ((data.get('purpose', '') == 'exam_review')
+              && ((exists(/databases/$(database)/documents/users/$(uid())/jobExamAttempts/$(data.get('attemptId', '')))
+                    && validJobExamAttemptAnchor(data, get(/databases/$(database)/documents/users/$(uid())/jobExamAttempts/$(data.get('attemptId', ''))).data))
+                  || (exists(/databases/$(database)/documents/users/$(uid())/jobExamSessions/$(data.get('attemptId', '')))
+                    && validJobExamSessionAnchor(data, get(/databases/$(database)/documents/users/$(uid())/jobExamSessions/$(data.get('attemptId', ''))).data)))));
+    }
+    function jobBundleData(bundleId) {
+      return get(/databases/$(database)/documents/jobQuestionBundles/$(bundleId)).data;
+    }
+    function jobSessionDataAfter(userId, sessionId) {
+      return getAfter(/databases/$(database)/documents/users/$(userId)/jobSessions/$(sessionId)).data;
+    }
+    function jobBundleKindFitsAttemptKind(bundleKind, kind) {
+      return kind == 'practice' && bundleKind in ['topic', 'previous'];
+    }
+    function jobExamDefinitionData(definitionId) {
+      return get(/databases/$(database)/documents/jobExamDefinitions/$(definitionId)).data;
+    }
+    function jobManifestData(questionSetId) {
+      return get(/databases/$(database)/documents/jobQuestionSetManifests/$(questionSetId)).data;
+    }
+    function jobExamSessionDataAfter(userId, sessionId) {
+      return getAfter(/databases/$(database)/documents/users/$(userId)/jobExamSessions/$(sessionId)).data;
+    }
+    function validJobAttemptCore(d, attemptId) {
+        return isListType(d, 'answers')
+        && d.get('answers', []).size() >= 1
+        && d.get('score', null) is number
+        && d.get('totalMarks', null) is number && d.get('totalMarks', 0) > 0
+        && d.get('score', 0) <= d.get('totalMarks', 0)
+        && d.get('score', 0) >= -d.get('totalMarks', 0)
+        && d.get('clientCalculatedScore', null) == d.get('score', null)
+        && d.get('negativeDeduction', null) is number
+        && d.get('negativeDeduction', -1) >= 0
+        && d.get('negativeMarkingUsed', null) is number
+        && (d.get('negativeMarkingUsed', -1) == 0
+            || d.get('negativeMarkingUsed', -1) == 0.25
+            || d.get('negativeMarkingUsed', -1) == 0.5)
+        && d.get('negativeDeduction', -1)
+             == d.get('wrongCount', 0) * d.get('negativeMarkingUsed', -1)
+        && isStrF(d, 'markingSchemeVersion', 100)
+        && isPosInt(d, 'bundleVersion')
+        && isNonNegInt(d, 'correctCount')
+        && isNonNegInt(d, 'wrongCount')
+        && isNonNegInt(d, 'unansweredCount')
+        && d.get('correctCount', 0) + d.get('wrongCount', 0) + d.get('unansweredCount', 0)
+             == d.get('answers', []).size()
+        && isNumRange(d, 'accuracy', 0, 100)
+        && isNumRange(d, 'percentage', -100, 100)
+        && d.get('timeSpentSeconds', null) is number
+        && d.get('timeSpentSeconds', -1) >= 0
+        && isTsType(d, 'startedAt')
+        && isTsType(d, 'submittedAt')
+        && d.get('startedAt', null) <= d.get('submittedAt', null)
+        && d.get('submittedAt', null) <= request.time
+        && d.get('status', '') == 'submitted'
+        && d.get('markingStatus', '') == 'auto'
+        && d.get('resultLabel', '') == 'practice'
+        && d.get('trustLevel', '') == 'unverified'
+        && d.get('resultType', '') == 'practice'
+        && d.get('submissionIntegrity', '') == 'client_calculated'
+        && d.get('serverVerifiedScore', null) == null
+        && isOptMap(d, 'audit')
+        && isOptList(d, 'answerHashes')
+        && isOptList(d, 'anomalyFlags')
+        && d.get('sessionId', '') == attemptId;
+    }
+    function validJobAttemptCreate(d, userId, attemptId, bundle, sessAfter) {
+      return d.keys().hasOnly(['userId', 'kind', 'mockId', 'bundleId',
+             'examSlug', 'subjectId', 'topicId', 'answers', 'score',
+             'totalMarks', 'negativeDeduction', 'negativeMarkingUsed',
+             'markingSchemeVersion', 'bundleVersion', 'correctCount',
+             'wrongCount', 'unansweredCount', 'accuracy', 'percentage',
+             'timeSpentSeconds', 'startedAt', 'submittedAt', 'status',
+             'markingStatus', 'resultLabel', 'clientCalculatedScore',
+             'serverVerifiedScore', 'trustLevel', 'resultType',
+             'sessionId', 'audit', 'answerHashes', 'anomalyFlags',
+             'submissionIntegrity'])
+        && d.keys().hasAll(['userId', 'kind', 'mockId', 'bundleId',
+             'examSlug', 'subjectId', 'topicId', 'answers', 'score',
+             'totalMarks', 'negativeDeduction', 'negativeMarkingUsed',
+             'markingSchemeVersion', 'bundleVersion', 'correctCount',
+             'wrongCount', 'unansweredCount', 'accuracy', 'percentage',
+             'timeSpentSeconds', 'startedAt', 'submittedAt', 'status',
+             'markingStatus', 'resultLabel', 'clientCalculatedScore',
+             'trustLevel', 'resultType', 'sessionId',
+             'submissionIntegrity'])
+        && d.get('userId', '') == userId
+        && d.get('kind', null) == 'practice'
+        && d.get('mockId', null) == null
+        && isStrType(d, 'bundleId')
+        && (d.get('subjectId', null) == null
+            || (isStrType(d, 'subjectId') && d.get('subjectId', '').size() <= 200))
+        && (d.get('topicId', null) == null
+            || (isStrType(d, 'topicId') && d.get('topicId', '').size() <= 200))
+                && validJobAttemptCore(d, attemptId)
+        && bundle.status == 'published'
+        && bundle.examSlug == d.get('examSlug', null)
+        && jobBundleKindFitsAttemptKind(bundle.kind, d.get('kind', null))
+        && d.get('answers', []).size() <= bundle.questionCount
+        && bundle.get('bundleVersion', null) == d.get('bundleVersion', null)
+        && sessAfter.status == 'submitted'
+        && sessAfter.bundleId == d.get('bundleId', '')
+        && sessAfter.kind == d.get('kind', null)
+        && sessAfter.examSlug == d.get('examSlug', null)
+        && sessAfter.mockId == d.get('mockId', null)
+        && sessAfter.questionRefs.size() == d.get('answers', []).size();
+    }
+    function validJobSessionCreate(d, bundle) {
+      return d.keys().hasOnly(['kind', 'mockId', 'bundleId', 'examSlug',
+             'status', 'startedAt', 'endsAt', 'questionRefs', 'answers',
+             'currentQuestion', 'lastSyncedAt', 'clientEndsAtMillis',
+             'submittedAt', 'createdAt', 'updatedAt', 'revision'])
+        && d.keys().hasAll(['kind', 'mockId', 'bundleId', 'examSlug',
+             'status', 'startedAt', 'endsAt', 'questionRefs', 'answers',
+             'currentQuestion', 'lastSyncedAt', 'clientEndsAtMillis',
+             'submittedAt', 'createdAt', 'updatedAt', 'revision'])
+        && d.get('kind', null) == 'practice'
+        && d.get('mockId', null) == null
+        && isStrType(d, 'bundleId')
+        && d.get('status', '') == 'in-progress'
+        && isTsType(d, 'startedAt')
+        && d.get('endsAt', null) == null
+        && isListType(d, 'questionRefs')
+        && d.get('questionRefs', []).size() >= 1
+        && d.get('answers', null) is map
+        && d.get('answers', {}).size() == d.get('questionRefs', []).size()
+        && isPosInt(d, 'currentQuestion')
+        && string(d.get('currentQuestion', 0)) in d.get('answers', {}).keys()
+        && isTsType(d, 'lastSyncedAt')
+        && isIntType(d, 'revision') && d.get('revision', 0) == 1
+        && isTsType(d, 'lastSyncedAt')
+        && d.get('clientEndsAtMillis', null) == null
+        && d.get('submittedAt', null) == null
+        && isTsType(d, 'createdAt')
+        && isTsType(d, 'updatedAt')
+        && bundle.status == 'published'
+        && bundle.examSlug == d.get('examSlug', null)
+        && jobBundleKindFitsAttemptKind(bundle.kind, d.get('kind', null));
+    }
+    function validJobSessionUpdateCore(d, old) {
+      return d.get('status', '') in ['in-progress', 'submitted', 'abandoned']
+        && ((d.get('status', '') == 'submitted' && isTsType(d, 'submittedAt'))
+            || (d.get('status', '') != 'submitted' && d.get('submittedAt', null) == null))
+        && d.get('answers', null) is map
+        && d.get('answers', {}).size() <= old.get('questionRefs', []).size()
+        && isPosInt(d, 'currentQuestion')
+        && string(d.get('currentQuestion', 0)) in d.get('answers', {}).keys()
+        && isIntType(d, 'revision')
+        && d.get('revision', -1) == old.get('revision', 0) + 1
+        && isTsType(d, 'lastSyncedAt')
+        && isTsType(d, 'updatedAt');
+    }
+    function validJobSessionUpdate(d, old) {
+      return validJobSessionUpdateCore(d, old)
+        && d.get('endsAt', null) == null
+        && d.get('clientEndsAtMillis', null) == null;
+    }
+    function validJobExamSessionCreate(d, sessionId, bundle, manifest, def, lockAfter) {
+      return d.keys().hasOnly(['kind', 'mockId', 'bundleId', 'examSlug',
+             'definitionId', 'questionSetId', 'bundleVersion', 'status',
+             'startedAt', 'endsAt', 'questionRefs', 'answers',
+             'currentQuestion', 'lastSyncedAt', 'clientEndsAtMillis',
+             'submittedAt', 'createdAt', 'updatedAt', 'revision'])
+        && d.keys().hasAll(['kind', 'mockId', 'bundleId', 'examSlug',
+             'definitionId', 'questionSetId', 'bundleVersion', 'status',
+             'startedAt', 'endsAt', 'questionRefs', 'answers',
+             'currentQuestion', 'lastSyncedAt', 'clientEndsAtMillis',
+             'submittedAt', 'createdAt', 'updatedAt', 'revision'])
+        && d.get('kind', null) == 'mock'
+        && isStrType(d, 'mockId') && d.get('mockId', '').size() > 0
+        && isStrType(d, 'bundleId')
+        && isStrType(d, 'definitionId') && d.get('definitionId', '').size() > 0
+        && isStrType(d, 'questionSetId') && d.get('questionSetId', '').size() > 0
+        && isPosInt(d, 'bundleVersion')
+        && d.get('status', '') == 'in-progress'
+        && d.get('startedAt', null) == request.time
+        && d.get('endsAt', null) == null
+        && isListType(d, 'questionRefs')
+        && d.get('questionRefs', []).size() >= 1
+        && d.get('answers', null) is map
+        && d.get('answers', {}).size() == d.get('questionRefs', []).size()
+        && isPosInt(d, 'currentQuestion')
+        && d.get('currentQuestion', 0) <= d.get('questionRefs', []).size()
+        && isIntType(d, 'revision') && d.get('revision', 0) == 1
+        && isTsType(d, 'lastSyncedAt')
+        && isOptNum(d, 'clientEndsAtMillis')
+        && d.get('submittedAt', null) == null
+        && isTsType(d, 'createdAt')
+        && isTsType(d, 'updatedAt')
+        && bundle.get('status', null) == 'published'
+        && bundle.get('examSlug', null) == d.get('examSlug', null)
+        && bundle.get('kind', null) in ['mock', 'daily', 'weekly']
+        && bundle.get('mockId', null) == d.get('mockId', null)
+        && bundle.get('bundleVersion', null) == d.get('bundleVersion', null)
+        && manifest.get('status', null) == 'published'
+        && manifest.get('mockId', null) == d.get('mockId', null)
+        && manifest.get('examSlug', null) == d.get('examSlug', null)
+        && manifest.get('questionRefs', null) == d.get('questionRefs', null)
+        && manifest.get('questionCount', null) == d.get('questionRefs', []).size()
+        && def.get('status', null) == 'published'
+        && def.get('bundleId', null) == d.get('bundleId', '')
+        && def.get('questionSetId', null) == d.get('questionSetId', '')
+        && def.get('examSlug', null) == d.get('examSlug', null)
+        && lockAfter.get('activeSessionId', '') == sessionId
+        && lockAfter.get('status', '') == 'in_progress'
+        && lockAfter.get('definitionId', '') == d.get('definitionId', '');
+    }
+    function jobExamEndsAtIsExact(old, d, def) {
+      return def.get('rulesSnapshot', null) is map
+        && isIntType(def.rulesSnapshot, 'timeMinutes')
+        && isTsType(d, 'endsAt')
+        && isTsType(old, 'startedAt')
+        && d.get('endsAt', null) == old.get('startedAt', null)
+             + duration.value(def.rulesSnapshot.timeMinutes * 60, 's');
+    }
+    function validJobExamSessionUpdate(d, old) {
+      return validJobSessionUpdateCore(d, old)
+        && ((old.get('endsAt', null) == null
+              && (d.get('endsAt', null) == null
+                  || (exists(/databases/$(database)/documents/jobQuestionBundles/$(old.get('bundleId', '')))
+                      && exists(/databases/$(database)/documents/jobExamDefinitions/$(old.get('definitionId', '')))
+                      && jobExamEndsAtIsExact(old, d, jobExamDefinitionData(old.get('definitionId', ''))))))
+            || (old.get('endsAt', null) != null && d.get('endsAt', null) == old.get('endsAt', null)))
+        && ((d.get('status', '') != 'submitted' && d.get('answers', {}) == old.get('answers', {}))
+            || old.get('endsAt', null) == null
+            || request.time < old.get('endsAt', null))
+        && isOptNum(d, 'clientEndsAtMillis');
+    }
+    function validJobExamAttemptCreate(d, userId, attemptId, bundle, sessAfter) {
+      return d.keys().hasOnly(['userId', 'kind', 'mockId', 'bundleId',
+             'examSlug', 'subjectId', 'topicId', 'questionSetId',
+             'answers', 'score', 'totalMarks', 'negativeDeduction',
+             'negativeMarkingUsed', 'markingSchemeVersion',
+             'bundleVersion', 'correctCount', 'wrongCount',
+             'unansweredCount', 'accuracy', 'percentage',
+             'timeSpentSeconds', 'startedAt', 'submittedAt', 'status',
+             'markingStatus', 'resultLabel', 'clientCalculatedScore',
+             'serverVerifiedScore', 'trustLevel', 'resultType',
+             'sessionId', 'audit', 'answerHashes', 'anomalyFlags',
+             'submissionIntegrity'])
+        && d.keys().hasAll(['userId', 'kind', 'mockId', 'bundleId',
+             'examSlug', 'subjectId', 'topicId', 'questionSetId',
+             'answers', 'score', 'totalMarks', 'negativeDeduction',
+             'negativeMarkingUsed', 'markingSchemeVersion',
+             'bundleVersion', 'correctCount', 'wrongCount',
+             'unansweredCount', 'accuracy', 'percentage',
+             'timeSpentSeconds', 'startedAt', 'submittedAt', 'status',
+             'markingStatus', 'resultLabel', 'clientCalculatedScore',
+             'serverVerifiedScore', 'trustLevel', 'resultType', 'sessionId',
+             'submissionIntegrity'])
+        && d.get('userId', '') == userId
+        && d.get('kind', null) == 'mock'
+        && isStrType(d, 'mockId') && d.get('mockId', '').size() > 0
+        && isStrType(d, 'bundleId')
+        && d.get('subjectId', null) == null
+        && d.get('topicId', null) == null
+        && isStrType(d, 'questionSetId') && d.get('questionSetId', '').size() > 0
+                && validJobAttemptCore(d, attemptId)
+        && bundle.get('status', null) == 'published'
+        && bundle.get('examSlug', null) == d.get('examSlug', null)
+        && bundle.get('kind', null) in ['mock', 'daily', 'weekly']
+        && bundle.get('mockId', null) == d.get('mockId', null)
+        && d.get('answers', []).size() <= bundle.get('questionCount', 0)
+        && bundle.get('bundleVersion', null) == d.get('bundleVersion', null)
+        && sessAfter.get('status', '') == 'submitted'
+        && sessAfter.get('bundleId', '') == d.get('bundleId', '')
+        && sessAfter.get('kind', null) == d.get('kind', null)
+        && sessAfter.get('examSlug', null) == d.get('examSlug', null)
+        && sessAfter.get('mockId', null) == d.get('mockId', null)
+        && sessAfter.get('questionSetId', null) == d.get('questionSetId', null)
+        && sessAfter.get('bundleVersion', null) == d.get('bundleVersion', null)
+        && sessAfter.get('startedAt', null) == d.get('startedAt', null)
+        && sessAfter.get('questionRefs', []).size() == d.get('answers', []).size()
+        && d.get('submittedAt', null) <= sessAfter.get('endsAt', null);
+    }
+    function validVerificationTransition() {
+      return !('verificationStatus' in changedKeys())
+        || (request.resource.data.verificationStatus == 'verified'
+            && request.resource.data.role == 'teacher')
+        || (request.resource.data.verificationStatus == 'pending'
+            && (request.resource.data.role == 'teacher'
+                || resource.data.get('verificationStatus', '') in ['rejected', 'revoked', 'verified']))
+        || (request.resource.data.verificationStatus == 'rejected'
+            && resource.data.get('verificationStatus', '') in ['pending', ''])
+        || (request.resource.data.verificationStatus == 'revoked'
+            && resource.data.get('verificationStatus', '') == 'verified');
+    }
+    function validJobProfileFields(d) {
+      return (!('enrolledCategories' in d)
+            || d.enrolledCategories == null
+            || (d.enrolledCategories is list
+                && d.enrolledCategories.size() <= 10
+                && d.enrolledCategories.toSet().size()
+                     == d.enrolledCategories.size()
+                && d.enrolledCategories.toSet().hasOnly(
+                     ['bcs-bpsc', 'govt', 'bank', 'primary-teacher',
+                      'ntrca-teacher', 'defence-police', 'autonomous',
+                      'ngo-private', 'it-professional', 'other-competitive'])))
+        && (!('targetExam' in d)
+            || d.targetExam == null
+            || d.targetExam in
+               ['bcs', 'bank', 'primary-teacher', 'ntrca', 'dgfood',
+                'bpsc-non-cadre', 'cag', 'bfsa', 'others', 'ministries',
+                'defence', 'autonomous', 'private-ngo'])
+        && (!('dailyGoalQuestions' in d)
+            || d.dailyGoalQuestions == null
+            || (d.dailyGoalQuestions is int
+                && d.dailyGoalQuestions >= 0
+                && d.dailyGoalQuestions <= 500))
+        && (!('dailyGoalMinutes' in d)
+            || d.dailyGoalMinutes == null
+            || (d.dailyGoalMinutes is int
+                && d.dailyGoalMinutes >= 0
+                && d.dailyGoalMinutes <= 600))
+        && (!('jobOnboarded' in d)
+            || d.jobOnboarded == null
+            || d.jobOnboarded is bool);
+    }
+    function validNuProfileFields(d) {
+      return (!('admissionTargetInstitution' in d)
+            || d.admissionTargetInstitution == null
+            || d.admissionTargetInstitution == 'national-university')
+        && (!('admissionTargetGroup' in d)
+            || d.admissionTargetGroup == null
+            || d.admissionTargetGroup in ['humanities', 'science', 'business'])
+        && (!('admissionMode' in d)
+            || d.admissionMode in ['beginner', 'advanced'])
+        && (!('admissionOnboarded' in d)
+            || d.admissionOnboarded is bool);
+    }
+    function validUsersCreate(d, userId) {
+      return isOwner(userId)
+        && onlyKeys(['displayName', 'email',
+             'role', 'verificationStatus', 'language', 'createdAt', 'updatedAt',
+             'lastActiveAt',
+             'publicIdNumber',
+             'educationType', 'board', 'institution', 'academicYear',
+             'program', 'department', 'classLevel', 'semester',
+             'academicSession', 'curriculum', 'phone', 'teachingLevel',
+             'subjects', 'qualifications', 'experienceYears', 'jobMode',
+             'enrolledCategories', 'targetExam', 'dailyGoalQuestions',
+             'dailyGoalMinutes', 'jobOnboarded',
+             'admissionTargetInstitution', 'admissionTargetGroup',
+             'admissionMode', 'admissionOnboarded'])
+        && d.role in ['student', 'teacher', 'parent']
+        && (!('verificationStatus' in d)
+            || (d.role in ['teacher', 'parent']
+                && d.verificationStatus == 'pending'))
+        && !('isActive' in d)
+        && isStr(d.displayName, 100)
+        && (!('publicIdNumber' in d)
+            || (d.publicIdNumber is int
+                && d.publicIdNumber >= 1
+                && d.publicIdNumber
+                     == get(/databases/$(database)/documents/counters/publicUserIds).data.get('next', 0)))
+        && d.email is string
+        && d.language in ['bn', 'en']
+        && isOptStrF(d, 'board', 200)
+        && isOptStrF(d, 'institution', 200)
+        && isOptStrF(d, 'academicSession', 50)
+        && isOptStrF(d, 'curriculum', 200)
+        && isOptStrF(d, 'classLevel', 100)
+        && isOptStrF(d, 'department', 100)
+        && isOptStrF(d, 'semester', 50)
+        && isOptStrF(d, 'phone', 20)
+        && isOptStrF(d, 'teachingLevel', 100)
+        && isOptStrF(d, 'qualifications', 500)
+        && (!('jobMode' in d)
+            || d.jobMode in ['beginner', 'advanced'])
+        && validJobProfileFields(d)
+        && (!('subjects' in d)
+            || (d.subjects is list
+                && d.subjects.size() <= 20))
+        && (!('experienceYears' in d)
+            || (d.experienceYears is number
+                && d.experienceYears >= 0
+                && d.experienceYears <= 60))
+        && validNuProfileFields(d);
+    }
+    function validUsersUpdateOwner(d, userId) {
+      return isOwner(userId)
+        && changedKeys()
+             .hasOnly(['displayName', 'educationType', 'board', 'institution',
+                       'academicYear', 'academicSession', 'curriculum',
+                       'program', 'department', 'classLevel', 'semester',
+                       'phone', 'experienceYears', 'jobMode',
+                       'enrolledCategories', 'targetExam',
+                       'dailyGoalQuestions', 'dailyGoalMinutes', 'jobOnboarded',
+                       'admissionTargetInstitution', 'admissionTargetGroup',
+                       'admissionMode', 'admissionOnboarded',
+                       'language', 'lastActiveAt', 'updatedAt'])
+        && isOptStr(d.displayName, 100)
+        && isOptStrF(d, 'phone', 20)
+        && (!('jobMode' in d)
+            || d.jobMode in ['beginner', 'advanced'])
+        && validJobProfileFields(d)
+        && (!('experienceYears' in d)
+            || (d.experienceYears is number
+                && d.experienceYears >= 0
+                && d.experienceYears <= 60))
+        && validNuProfileFields(d);
+    }
+    function validUsersUpdateAdmin(d, old) {
+      return isAdmin()
+        && old.role != 'owner'
+        && (!(old.role in ['admin', 'moderator']) || isOwnerRole())
+        && changedKeys()
+             .hasOnly(['role', 'verificationStatus', 'isActive', 'suspendedReason',
+                       'verifiedBy', 'verifiedAt', 'updatedAt'])
+        && (!('role' in d)
+            || d.role in ['admin', 'moderator', 'teacher', 'student', 'parent'])
+        && (!('verificationStatus' in d)
+            || d.verificationStatus in ['pending', 'verified', 'rejected', 'revoked'])
+        && validVerificationTransition()
+        && (!('isActive' in d) || d.isActive is bool)
+        && (!('suspendedReason' in d)
+            || d.suspendedReason is string
+            || d.suspendedReason == null)
+        && (!('verificationStatus' in changedKeys())
+            || d.verifiedBy == uid());
+    }
+    match /users/{userId} {
+      allow read: if isOwner(userId) || isAdmin();
+      allow create: if validUsersCreate(request.resource.data, userId);
+      allow update: if validUsersUpdateOwner(request.resource.data, userId);
+      allow update: if validUsersUpdateAdmin(request.resource.data, resource.data);
+      allow update: if isAdmin()
+        && resource.data.role == 'teacher'
+        && changedKeys()
+             .hasOnly(['subjects', 'teachingLevel', 'classLevel', 'updatedAt'])
+        && (!('subjects' in request.resource.data)
+            || (request.resource.data.subjects is list
+                && request.resource.data.subjects.size() > 0
+                && request.resource.data.subjects.size() <= 20))
+        && isOptStrF(request.resource.data, 'teachingLevel', 100)
+        && isOptStrF(request.resource.data, 'classLevel', 100);
+      allow update: if isOwnerRole()
+        && changedKeys()
+             .hasOnly(['displayName', 'educationType', 'board', 'institution',
+                       'academicYear', 'program', 'department', 'classLevel',
+                       'language', 'lastActiveAt', 'role', 'verificationStatus',
+                       'isActive', 'suspendedReason', 'verifiedBy', 'verifiedAt',
+                       'jobMode', 'enrolledCategories', 'targetExam',
+                       'dailyGoalQuestions', 'dailyGoalMinutes', 'jobOnboarded',
+                       'publicIdNumber',
+                       'updatedAt'])
+        && (!('role' in changedKeys())
+            || request.resource.data.role in ['admin', 'moderator', 'teacher', 'student', 'parent'])
+        && (!('verificationStatus' in changedKeys())
+            || request.resource.data.verificationStatus in ['pending', 'verified', 'rejected', 'revoked'])
+        && validVerificationTransition()
+        && (!('isActive' in request.resource.data) || request.resource.data.isActive is bool)
+        && isOptStr(request.resource.data.displayName, 100)
+        && (!('publicIdNumber' in changedKeys())
+            || (request.resource.data.publicIdNumber is int
+                && request.resource.data.publicIdNumber >= 1
+                && !('publicIdNumber' in resource.data)))
+        && validJobProfileFields(request.resource.data);
+      allow delete: if false;
+    }
+    match /counters/{counterId} {
+      allow get: if signedIn() && counterId == 'publicUserIds';
+      allow list: if signedIn();
+      allow create: if isOwnerRole()
+        && counterId == 'publicUserIds'
+        && request.resource.data.keys().hasOnly(['next', 'updatedAt'])
+        && request.resource.data.next is int
+        && request.resource.data.next >= 1;
+      allow update: if signedIn()
+        && counterId == 'publicUserIds'
+        && changedKeys()
+             .hasOnly(['next', 'updatedAt'])
+        && request.resource.data.next is int
+        && request.resource.data.next == resource.data.next + 1;
+      allow delete: if false;
+    }
+    function validQuizAttemptCreate(d, userId) {
+      return isOwner(userId) && callerActive()
+        && d.quizId is string
+        && d.userId == uid()
+        && d.status == 'submitted'
+        && d.markingStatus in ['auto', 'pending']
+        && d.scored is bool
+        && ((d.markingStatus == 'auto' && d.scored == false)
+            || (d.markingStatus == 'pending' && d.scored == true))
+        && d.answers is list
+        && d.score is number
+        && d.score >= 0
+        && d.totalMarks is number
+        && d.totalMarks > 0
+        && d.score <= d.totalMarks
+        && d.percentage is number
+        && d.percentage >= 0
+        && d.percentage <= 100
+        && exists(/databases/$(database)/documents/quizzes/$(d.quizId))
+        && d.answers.size() <= get(/databases/$(database)/documents/quizzes/$(d.quizId)).data.questions.size()
+        && ((get(/databases/$(database)/documents/quizzes/$(d.quizId)).data.totalMarks is number
+            && get(/databases/$(database)/documents/quizzes/$(d.quizId)).data.totalMarks > 0
+            && d.totalMarks == get(/databases/$(database)/documents/quizzes/$(d.quizId)).data.totalMarks)
+          || (!(get(/databases/$(database)/documents/quizzes/$(d.quizId)).data.totalMarks is number
+              && get(/databases/$(database)/documents/quizzes/$(d.quizId)).data.totalMarks > 0)
+            && d.totalMarks <= d.answers.size() * 10));
+    }
+    match /users/{userId}/quizAttempts/{attemptId} {
+      allow read: if isOwner(userId) || isModerator();
+      allow create: if validQuizAttemptCreate(request.resource.data, userId);
+      allow update: if isModerator()
+        && resource.data.markingStatus == 'pending'
+        && changedKeys()
+            .hasOnly(['answers', 'marks', 'score', 'percentage', 'markingStatus', 'markedBy', 'markedAt'])
+        || (isOwner(userId) && callerActive()
+            && resource.data.markingStatus == 'auto'
+            && resource.data.scored == false
+            && changedKeys()
+                .hasOnly(['answers', 'score', 'percentage', 'scored', 'updatedAt'])
+            && request.resource.data.scored == true
+            && request.resource.data.score is number
+            && request.resource.data.score >= 0
+            && request.resource.data.score <= resource.data.totalMarks
+            && request.resource.data.percentage is number
+            && request.resource.data.percentage >= 0
+            && request.resource.data.percentage <= 100
+            && request.resource.data.answers is list
+            && request.resource.data.answers.size() == resource.data.answers.size());
+      allow delete: if false;
+    }
+    function quizReceiptData(quizId) {
+      return get(/databases/$(database)/documents/quizReceipts/$(uid() + '_' + quizId)).data;
+    }
+    function quizReceiptAttemptData(attemptId) {
+      return get(/databases/$(database)/documents/users/$(uid())/quizAttempts/$(attemptId)).data;
+    }
+    function hasFreshReceipt(quizId, receipt) {
+      return signedIn() && callerActive()
+        && receipt.createdAt > request.time - duration.value(10, 'm')
+        && receipt.createdAt <= request.time
+        && receipt.attemptId is string
+        && exists(/databases/$(database)/documents/users/$(uid())/quizAttempts/$(receipt.attemptId))
+        && quizReceiptAttemptData(receipt.attemptId).status == 'submitted'
+        && quizReceiptAttemptData(receipt.attemptId).quizId == quizId
+        && quizReceiptAttemptData(receipt.attemptId).userId == uid();
+    }
+    match /quizKeys/{quizId} {
+      allow read: if isModerator()
+        || (signedIn() && callerActive()
+            && exists(/databases/$(database)/documents/quizReceipts/$(uid() + '_' + quizId))
+            && hasFreshReceipt(quizId, quizReceiptData(quizId)));
+      allow create, update: if isModerator();
+      allow delete: if isAdmin();
+    }
+    function quizReceiptAttemptMatches(data, a) {
+      return a.status == 'submitted'
+        && a.quizId == data.get('quizId', '')
+        && a.userId == uid();
+    }
+    match /quizReceipts/{receiptId} {
+      allow read: if isOwner(receiptId.split('_')[0]) || isAdmin();
+      allow create: if signedIn() && callerActive()
+        && receiptId == uid() + '_' + request.resource.data.quizId
+        && onlyKeys(['userId', 'quizId', 'attemptId', 'createdAt'])
+        && request.resource.data.userId == uid()
+        && request.resource.data.quizId is string
+        && request.resource.data.quizId.size() <= 200
+        && request.resource.data.attemptId is string
+        && request.resource.data.attemptId.size() <= 200
+        && request.resource.data.createdAt is timestamp
+        && request.resource.data.createdAt <= request.time
+        && request.resource.data.createdAt > request.time - duration.value(5, 'm')
+        && exists(/databases/$(database)/documents/users/$(uid())/quizAttempts/$(request.resource.data.attemptId))
+        && quizReceiptAttemptMatches(request.resource.data, get(/databases/$(database)/documents/users/$(uid())/quizAttempts/$(request.resource.data.attemptId)).data)
+        && exists(/databases/$(database)/documents/quizzes/$(request.resource.data.quizId));
+      allow update: if false;
+      allow delete: if isOwner(receiptId.split('_')[0]);
+    }
+    match /studyPlans/{planId} {
+      allow read: if signedIn() && (resource.data.userId == uid() || isAdmin());
+      allow create: if ownCreate()
+        && isStr(request.resource.data.title, 200);
+      allow update, delete: if ownExisting();
+    }
+    match /progressSummaries/{summaryId} {
+      allow read: if signedIn() && (resource.data.userId == uid() || isAdmin()
+        || isLinkedGuardian(resource.data.userId));
+      allow create, update: if ownCreate()
+        && request.resource.data.attemptsCount is int
+        && request.resource.data.attemptsCount >= 0
+        && request.resource.data.attemptsCount <= 10000
+        && request.resource.data.averagePercentage is number
+        && request.resource.data.averagePercentage >= 0
+        && request.resource.data.averagePercentage <= 100;
+      allow delete: if isAdmin();
+    }
+    match /bookmarks/{bookmarkId} {
+      allow read: if signedIn() && (resource.data.userId == uid() || isAdmin()
+        || isLinkedGuardian(resource.data.userId));
+      allow create: if ownCreate()
+        && isStr(request.resource.data.lessonId, 200)
+        && isStr(request.resource.data.title, 200);
+      allow update: if ownExisting()
+        && request.resource.data.userId == uid();
+      allow delete: if ownExisting();
+    }
+    match /progress/{progressId} {
+      allow read: if signedIn() && (resource.data.userId == uid() || isAdmin()
+        || isLinkedGuardian(resource.data.userId));
+      allow create: if ownCreate()
+        && isStr(request.resource.data.subject, 100);
+      allow update: if ownExisting()
+        && request.resource.data.userId == uid();
+      allow delete: if isAdmin();
+    }
+    function contentRead(d) {
+      return isPublished(d)
+        || isModerator()
+        || (signedIn() && callerActive() && d.get('authorId', '') == uid())
+        || (signedIn() && callerActive() && d.get('createdBy', '') == uid());
+    }
+    function contentCreate() {
+      return isVerifiedJobBankAuthor()
+        && isDraftStatus(request.resource.data.reviewStatus)
+        && isStr(request.resource.data.title, 200);
+    }
+    function contentUpdate(d) {
+      return isModerator()
+        || (signedIn() && callerActive() && d.get('authorId', '') == uid()
+            && isDraftStatus(d.reviewStatus)
+            && isDraftStatus(request.resource.data.reviewStatus))
+        || (signedIn() && callerActive() && d.get('createdBy', '') == uid()
+            && isDraftStatus(d.reviewStatus)
+            && isDraftStatus(request.resource.data.reviewStatus));
+    }
+    function isPreviewContent(d) { return d.get('isPreview', false) == true; }
+    function gatedContentRead(d) {
+      return contentRead(d) && (signedIn() || isPreviewContent(d));
+    }
+    match /educationDirectory/{docId} {
+      allow read: if contentRead(resource.data);
+      allow create: if isVerifiedJobBankAuthor() && isDraftStatus(request.resource.data.reviewStatus);
+      allow update: if contentUpdate(resource.data);
+      allow delete: if isAdmin();
+    }
+    match /books/{bookId} {
+      allow read: if contentRead(resource.data);
+      allow create: if contentCreate() && isStr(request.resource.data.sourceUrl, 2000);
+      allow update: if contentUpdate(resource.data);
+      allow delete: if isAdmin();
+    }
+    match /chapters/{chapterId} {
+      allow read: if gatedContentRead(resource.data);
+      allow create: if contentCreate();
+      allow update: if contentUpdate(resource.data);
+      allow delete: if isAdmin();
+    }
+    match /lessons/{lessonId} {
+      allow read: if gatedContentRead(resource.data);
+      allow create: if contentCreate() && isStr(request.resource.data.body, 100000);
+      allow update: if contentUpdate(resource.data);
+      allow delete: if isAdmin();
+    }
+    match /quizzes/{quizId} {
+      allow read: if contentRead(resource.data) && signedIn();
+      allow create: if contentCreate() && request.resource.data.questions is list;
+      allow update: if contentUpdate(resource.data);
+      allow delete: if isAdmin();
+    }
+    match /newsletterSubscribers/{subscriberId} {
+      allow read: if isAdmin();
+      allow create: if onlyKeys(['email', 'source', 'status', 'createdAt'])
+        && request.resource.data.email is string
+        && request.resource.data.email.size() >= 4
+        && request.resource.data.email.size() <= 200
+        && request.resource.data.email.matches('^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$')
+        && request.resource.data.source == 'footer'
+        && request.resource.data.status == 'subscribed'
+        && request.resource.data.createdAt is timestamp;
+      allow update, delete: if false;
+    }
+    match /quizReferrals/{code} {
+      allow read: if isAdmin();
+      allow create: if code.size() == 6
+        && onlyKeys(['code', 'name', 'createdAt', 'firstSeen', 'lastSeen', 'count'])
+        && request.resource.data.code == code
+        && isStr(request.resource.data.name, 100)
+        && request.resource.data.count == 0
+        && request.resource.data.createdAt is timestamp
+        && request.resource.data.firstSeen is timestamp
+        && request.resource.data.lastSeen is timestamp;
+      allow update: if changedKeys().hasOnly(['count', 'lastSeen'])
+        && request.resource.data.count == resource.data.count + 1
+        && request.resource.data.lastSeen is timestamp;
+      allow delete: if false;
+    }
+    match /usedTrxIds/{trxId} {
+      allow get: if true;
+      allow list: if isAdmin();
+      allow create: if onlyKeys(['usedAt', 'product'])
+        && trxId.matches('^[A-Z0-9]{8,10}$')
+        && request.resource.data.product in ['p3', 'p5', 'p7', 'p8']
+        && request.resource.data.usedAt is timestamp;
+      allow update, delete: if false;
+    }
+    match /storeOrders/{orderId} {
+      allow read: if isAdmin();
+      allow create: if onlyKeys(['name', 'mobile', 'method', 'productId', 'productName', 'trxId', 'amount', 'createdAt'])
+        && isStr(request.resource.data.name, 100)
+        && isStr(request.resource.data.mobile, 11)
+        && request.resource.data.mobile.matches('^01[3-9][0-9]{8}$')
+        && request.resource.data.method in ['bkash', 'nagad']
+        && request.resource.data.productId in ['p3', 'p5', 'p7', 'p8']
+        && isStr(request.resource.data.productName, 200)
+        && ((request.resource.data.method == 'bkash'
+          && request.resource.data.trxId.matches('^[A-Z0-9]{10}$'))
+          || (request.resource.data.method == 'nagad'
+          && request.resource.data.trxId.matches('^[A-Z0-9]{8,10}$')))
+        && request.resource.data.amount is number
+        && request.resource.data.amount > 0
+        && request.resource.data.amount <= 100000
+        && request.resource.data.createdAt is timestamp;
+      allow update, delete: if false;
+    }
+    match /storeComplaints/{complaintId} {
+      allow read: if isAdmin();
+      allow create: if onlyKeys(['type', 'name', 'mobile', 'trxId', 'details', 'imagePath', 'productId', 'productName', 'createdAt'])
+        && request.resource.data.type in ['payment-not-downloaded', 'wrong-file', 'file-broken', 'money-deducted-no-trxid', 'other']
+        && isStr(request.resource.data.name, 100)
+        && isStr(request.resource.data.mobile, 11)
+        && request.resource.data.mobile.matches('^01[3-9][0-9]{8}$')
+        && ((request.resource.data.type in ['payment-not-downloaded', 'wrong-file', 'file-broken']
+          && request.resource.data.trxId.matches('^[A-Z0-9]{8,10}$'))
+          || (request.resource.data.type in ['money-deducted-no-trxid', 'other']
+          && (request.resource.data.trxId == '' || request.resource.data.trxId.matches('^[A-Z0-9]{8,10}$'))))
+        && isStr(request.resource.data.details, 2000)
+        && isStr(request.resource.data.imagePath, 300)
+        && request.resource.data.imagePath.matches('^store-complaints/[a-z0-9]+/[0-9]+-[a-f0-9]+\\.(jpg|jpeg|png)$')
+        && request.resource.data.productId in ['p3', 'p5', 'p7', 'p8']
+        && isStr(request.resource.data.productName, 200)
+        && request.resource.data.createdAt is timestamp;
+      allow update, delete: if false;
+    }
+    match /dailyStats/{dateId} {
+      allow get: if true;
+      allow list: if isAdmin();
+      allow create: if onlyKeys(['uniqueVisitors', 'updatedAt'])
+        && dateId.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && request.resource.data.uniqueVisitors == 1
+        && request.resource.data.updatedAt is timestamp;
+      allow update: if changedKeys().hasOnly(['uniqueVisitors', 'updatedAt'])
+        && request.resource.data.uniqueVisitors == resource.data.uniqueVisitors + 1
+        && request.resource.data.updatedAt is timestamp;
+      allow delete: if false;
+    }
+    match /whatsappMessages/{messageId} {
+      allow read: if isAdmin();
+      allow create, delete: if false;
+      allow update: if isAdmin()
+        && changedKeys().hasOnly(['readAt', 'repliedAt', 'replyMessageId', 'forwardStatus', 'forwardedAt', 'forwardMessageId']);
+    }
+    match /whatsappOptIns/{phone} {
+      allow read: if isAdmin();
+      allow create, update, delete: if false;
+    }
+    match /donations/{donationId} {
+      allow read: if true;
+      allow create: if onlyKeys(['name', 'amount', 'trxId', 'createdAt'])
+        && isStr(request.resource.data.name, 100)
+        && request.resource.data.amount is number
+        && request.resource.data.amount > 0
+        && request.resource.data.amount <= 10000000
+        && isStr(request.resource.data.trxId, 50)
+        && request.resource.data.createdAt is timestamp;
+      allow update, delete: if false;
+    }
+    match /orders/{orderId} {
+      allow read: if isAdmin() || (signedIn() && resource.data.userId == uid());
+      allow create: if signedIn() && callerActive()
+        && request.resource.data.userId == uid()
+        && onlyKeys(['userId', 'productId', 'amount', 'trxId', 'status', 'createdAt'])
+        && request.resource.data.productId == 'suggestion-pdf'
+        && request.resource.data.amount == 149
+        && request.resource.data.status == 'pending'
+        && isStr(request.resource.data.trxId, 50)
+        && request.resource.data.createdAt is timestamp;
+      allow update, delete: if false;
+    }
+    match /posts/{postId} {
+      allow read: if publishedAuthorRead();
+      allow create: if ownUnderReviewCreate()
+        && isStr(request.resource.data.title, 200)
+        && isStr(request.resource.data.body, 5000);
+      allow update: if isModerator()
+        || (signedIn() && callerActive() && resource.data.authorId == uid()
+            && resource.data.reviewStatus == 'Under Review'
+            && request.resource.data.reviewStatus == 'Under Review');
+      allow delete: if isAdmin();
+    }
+    match /posts/{postId}/comments/{commentId} {
+      allow read: if publishedAuthorRead();
+      allow create: if ownUnderReviewCreate()
+        && isStr(request.resource.data.body, 1000);
+      allow update, delete: if isModerator();
+    }
+    match /questions/{questionId} {
+      allow read: if publishedAuthorRead();
+      allow create: if ownUnderReviewCreate()
+        && isStr(request.resource.data.title, 200)
+        && isStr(request.resource.data.body, 5000);
+      allow update: if isModerator()
+        || (signedIn() && callerActive() && resource.data.authorId == uid()
+            && resource.data.reviewStatus == 'Under Review'
+            && request.resource.data.reviewStatus == 'Under Review');
+      allow delete: if isAdmin();
+    }
+    match /questions/{questionId}/answers/{answerId} {
+      allow read: if publishedAuthorRead();
+      allow create: if ownUnderReviewCreate()
+        && isStr(request.resource.data.body, 5000);
+      allow update: if isModerator()
+        || (signedIn() && callerActive() && get(/databases/$(database)/documents/questions/$(questionId)).data.authorId == uid()
+            && changedKeys().hasOnly(['isAccepted', 'updatedAt']));
+      allow delete: if isAdmin();
+    }
+    match /teacherVerifications/{recordId} {
+      allow read: if signedIn() && (resource == null || resource.data.userId == uid() || isModerator());
+      allow create: if signedIn() && callerActive()
+        && recordId == 'tv_' + uid()
+        && request.resource.data.userId == uid()
+        && request.resource.data.status == 'pending'
+        && isStr(request.resource.data.fullName, 100)
+        && isStr(request.resource.data.institution, 200)
+        && isOptStrF(request.resource.data, 'post', 100)
+        && isOptStrF(request.resource.data, 'institutionContact', 100)
+        && onlyKeys(['id', 'userId', 'fullName', 'teachingLevel',
+             'subjects', 'classes', 'institution', 'post', 'institutionContact',
+             'qualifications', 'experienceYears', 'verificationReason', 'evidenceRef',
+             'status', 'verificationStatus', 'submittedAt', 'updatedAt', 'createdAt']);
+      allow update: if signedIn() && callerActive()
+        && resource.data.userId == uid()
+        && resource.data.status == 'rejected'
+        && request.resource.data.status == 'pending'
+        && changedKeys()
+             .hasOnly(['teachingLevel', 'subjects', 'classes', 'institution',
+                       'post', 'institutionContact',
+                       'qualifications', 'experienceYears', 'verificationReason',
+                       'evidenceRef', 'status', 'verificationStatus',
+                       'submittedAt', 'updatedAt'])
+        && isStr(request.resource.data.fullName, 100)
+        && isStr(request.resource.data.institution, 200);
+      allow update: if isAdmin()
+        && resource.data.status == 'pending'
+        && resource.data.userId != uid()
+        && changedKeys()
+             .hasOnly(['status', 'checkedBy', 'checkedAt', 'reason', 'checks', 'updatedAt'])
+        && request.resource.data.status in ['pending', 'verified', 'rejected', 'revoked']
+        && request.resource.data.checkedBy == uid()
+        && request.resource.data.reason is string
+        && request.resource.data.reason.size() >= 10
+        && (request.resource.data.status != 'verified'
+            || (request.resource.data.checks is map
+                && request.resource.data.checks.get('identity', false) == true
+                && request.resource.data.checks.get('institution', false) == true
+                && request.resource.data.checks.get('subject', false) == true
+                && request.resource.data.checks.get('adult', false) == true));
+      allow update: if isAdmin()
+        && resource.data.status == 'verified'
+        && resource.data.userId != uid()
+        && request.resource.data.status == 'revoked'
+        && changedKeys()
+             .hasOnly(['status', 'checkedBy', 'checkedAt', 'reason', 'updatedAt'])
+        && request.resource.data.checkedBy == uid()
+        && request.resource.data.reason is string
+        && request.resource.data.reason.size() >= 10;
+      allow update: if isAdmin()
+        && resource.data.status in ['verified', 'rejected', 'revoked']
+        && resource.data.userId != uid()
+        && request.resource.data.status == 'pending'
+        && changedKeys()
+             .hasOnly(['status', 'checkedBy', 'checkedAt', 'reason', 'updatedAt'])
+        && request.resource.data.checkedBy == uid()
+        && request.resource.data.reason is string
+        && request.resource.data.reason.size() >= 10;
+      allow delete: if isAdmin();
+    }
+    match /teacherChangeRequests/{requestId} {
+      allow read: if signedIn() && (resource.data.teacherUid == uid() || isAdmin());
+      allow create: if signedIn() && callerActive()
+        && request.resource.data.teacherUid == uid()
+        && request.resource.data.status == 'pending'
+        && request.resource.data.requestedSubjects is list
+        && request.resource.data.requestedSubjects.size() > 0
+        && request.resource.data.requestedSubjects.size() <= 20
+        && request.resource.data.requestedClasses is list
+        && request.resource.data.requestedClasses.size() > 0
+        && request.resource.data.requestedClasses.size() <= 20
+        && isOptStrF(request.resource.data, 'requestedTeachingLevel', 100)
+        && request.resource.data.reason is string
+        && request.resource.data.reason.size() >= 10;
+      allow update: if isAdmin()
+        && resource.data.status == 'pending'
+        && resource.data.teacherUid != uid()
+        && request.resource.data.status in ['approved', 'rejected']
+        && changedKeys()
+             .hasOnly(['status', 'decidedBy', 'decidedAt', 'decisionReason', 'updatedAt'])
+        && request.resource.data.decidedBy == uid()
+        && request.resource.data.decisionReason is string
+        && request.resource.data.decisionReason.size() >= 10;
+      allow delete: if false;
+    }
+    function healthRead(d) {
+      return isPublished(d) || isModerator();
+    }
+    function healthDraftCreate() {
+      return isModerator() && isDraftStatus(request.resource.data.reviewStatus);
+    }
+    function healthUpdate(d) {
+      return (isModerator()
+              && isDraftStatus(d.reviewStatus)
+              && isDraftStatus(request.resource.data.reviewStatus))
+        || isAdmin();
+    }
+    function noDosage() { return !('dosage' in request.resource.data); }
+    match /medicines/{medicineId} {
+      allow read: if healthRead(resource.data);
+      allow create: if healthDraftCreate() && noDosage()
+        && isStr(request.resource.data.title, 100)
+        && isStr(request.resource.data.titleBn, 100)
+        && isStr(request.resource.data.useBn, 2000)
+        && isStr(request.resource.data.useEn, 2000)
+        && isStr(request.resource.data.formBn, 200)
+        && isStr(request.resource.data.formEn, 200)
+        && isStr(request.resource.data.sideEffectsBn, 2000)
+        && isStr(request.resource.data.sideEffectsEn, 2000)
+        && isStr(request.resource.data.warningsBn, 2000)
+        && isStr(request.resource.data.warningsEn, 2000)
+        && isStr(request.resource.data.source, 200)
+        && request.resource.data.prescriptionOnly is bool;
+      allow update: if healthUpdate(resource.data) && noDosage();
+      allow delete: if isAdmin();
+    }
+    match /diseases/{diseaseId} {
+      allow read: if healthRead(resource.data);
+      allow create: if healthDraftCreate()
+        && isStr(request.resource.data.title, 100)
+        && isStr(request.resource.data.titleBn, 100)
+        && isStr(request.resource.data.symptomsBn, 2000)
+        && isStr(request.resource.data.symptomsEn, 2000)
+        && isStr(request.resource.data.preventionBn, 2000)
+        && isStr(request.resource.data.preventionEn, 2000)
+        && isStr(request.resource.data.seeDoctorBn, 2000)
+        && isStr(request.resource.data.seeDoctorEn, 2000)
+        && isStr(request.resource.data.source, 200);
+      allow update: if healthUpdate(resource.data);
+      allow delete: if isAdmin();
+    }
+    match /facilities/{facilityId} {
+      allow read: if healthRead(resource.data);
+      allow create: if healthDraftCreate()
+        && isStr(request.resource.data.title, 200)
+        && isStr(request.resource.data.titleBn, 200)
+        && request.resource.data.kind in ['hospital', 'clinic', 'pharmacy']
+        && isStr(request.resource.data.areaBn, 100)
+        && isStr(request.resource.data.areaEn, 100)
+        && isStr(request.resource.data.source, 200);
+      allow update: if healthUpdate(resource.data);
+      allow delete: if isAdmin();
+    }
+    match /doctors/{doctorId} {
+      allow read: if (isPublished(resource.data)
+              && resource.data.verificationStatus == 'verified')
+        || isModerator();
+      allow create: if healthDraftCreate()
+        && request.resource.data.verificationStatus == 'pending'
+        && isStr(request.resource.data.title, 100)
+        && isStr(request.resource.data.titleBn, 100)
+        && isStr(request.resource.data.qualificationBn, 500)
+        && isStr(request.resource.data.qualificationEn, 500)
+        && isStr(request.resource.data.specialityBn, 200)
+        && isStr(request.resource.data.specialityEn, 200)
+        && isStr(request.resource.data.workplaceBn, 200)
+        && isStr(request.resource.data.workplaceEn, 200);
+      allow update: if isModerator()
+        && resource.data.verificationStatus == 'pending'
+        && request.resource.data.verificationStatus == 'pending'
+        && isDraftStatus(resource.data.reviewStatus)
+        && isDraftStatus(request.resource.data.reviewStatus);
+      allow update: if isAdmin()
+        && resource.data.verificationStatus == 'pending'
+        && resource.data.get('userId', '') != uid()
+        && changedKeys()
+             .hasOnly(['verificationStatus', 'verifiedBy', 'verifiedAt', 'reason', 'checks', 'updatedAt'])
+        && request.resource.data.verificationStatus in ['verified', 'rejected']
+        && request.resource.data.verifiedBy == uid()
+        && request.resource.data.reason is string
+        && request.resource.data.reason.size() >= 10
+        && (request.resource.data.verificationStatus != 'verified'
+            || (request.resource.data.checks is map
+                && request.resource.data.checks.get('identity', false) == true
+                && request.resource.data.checks.get('qualification', false) == true
+                && request.resource.data.checks.get('adult', false) == true));
+      allow update: if isAdmin()
+        && resource.data.verificationStatus == 'verified'
+        && resource.data.get('userId', '') != uid()
+        && request.resource.data.verificationStatus == 'revoked'
+        && changedKeys()
+             .hasOnly(['verificationStatus', 'verifiedBy', 'verifiedAt', 'reason', 'updatedAt'])
+        && request.resource.data.verifiedBy == uid()
+        && request.resource.data.reason is string
+        && request.resource.data.reason.size() >= 10;
+      allow update: if isAdmin()
+        && !('verificationStatus' in changedKeys());
+      allow delete: if isAdmin();
+    }
+    match /notices/{noticeId} {
+      allow read: if publishedOrMod();
+      allow create: if isModerator()
+        && request.resource.data.reviewStatus == 'Under Review'
+        && isStr(request.resource.data.title, 200) && isStr(request.resource.data.body, 2000);
+      allow update: if isModerator();
+      allow delete: if isAdmin();
+    }
+    match /games/{gameId} {
+      allow read: if publishedOrMod();
+      allow create: if contentCreate();
+      allow update: if contentUpdate(resource.data);
+      allow delete: if isAdmin();
+    }
+    match /leaderboardSnapshots/{snapshotId} {
+      allow read: if true;
+      allow write: if isModerator();
+    }
+    match /users/{userId}/{achColl}/{key} {
+      allow read: if achColl == 'userAchievements'
+        && (isOwner(userId) || isAdmin());
+      allow create: if achColl == 'userAchievements'
+        && isOwner(userId) && callerActive();
+      allow update, delete: if false;
+    }
+    match /careerPaths/{pathId} {
+      allow read: if publishedOrMod();
+      allow create: if isVerifiedJobBankAuthor() && isDraftStatus(request.resource.data.reviewStatus);
+      allow update: if contentUpdate(resource.data);
+      allow delete: if isAdmin();
+    }
+    match /opportunities/{oppId} {
+      allow read: if publishedOrMod();
+      allow create: if isModerator() && isDraftStatus(request.resource.data.reviewStatus);
+      allow update: if isModerator();
+      allow delete: if isAdmin();
+    }
+    function validParentLinkCreate(d, linkId) {
+      return signedIn() && callerActive()
+        && linkId == uid() + '_' + d.studentId
+        && d.parentId == uid()
+        && d.studentId is string
+        && d.studentId != uid()
+        && d.status == 'pending'
+        && isStr(d.guardianDisplayName, 100)
+        && isStr(d.relationship, 50)
+        && isOptStrF(d, 'guardianContact', 20)
+        && isStr(d.childDisplayName, 100)
+        && isStr(d.childClassLevel, 100)
+        && isOptStrF(d, 'childInstitution', 200)
+        && isOptStrF(d, 'childEducationType', 50)
+        && isOptStrF(d, 'childDepartment', 100)
+        && isOptStrF(d, 'childProgram', 100)
+        && isOptStrF(d, 'childBoard', 200);
+    }
+    match /parentLinks/{linkId} {
+      allow read: if signedIn()
+        && (resource == null || resource.data.parentId == uid() || resource.data.studentId == uid() || isAdmin());
+      allow create: if validParentLinkCreate(request.resource.data, linkId);
+      allow update: if signedIn() && callerActive()
+        && resource.data.studentId == uid()
+        && resource.data.status == 'pending'
+        && request.resource.data.status == 'confirmed'
+        && changedKeys()
+             .hasOnly(['status', 'confirmedAt', 'updatedAt']);
+      allow update: if signedIn() && callerActive()
+        && resource.data.studentId == uid()
+        && request.resource.data.status == resource.data.status
+        && changedKeys()
+             .hasOnly(['childClassLevel', 'childDisplayName', 'childEducationType',
+                       'childDepartment', 'childProgram', 'childBoard', 'updatedAt'])
+        && isStr(request.resource.data.childDisplayName, 100)
+        && isStr(request.resource.data.childClassLevel, 100);
+      allow update: if signedIn() && callerActive()
+        && (resource.data.parentId == uid() || resource.data.studentId == uid())
+        && request.resource.data.status == 'revoked'
+        && changedKeys()
+             .hasOnly(['status', 'revokedAt', 'updatedAt']);
+      allow update: if isAdmin()
+        && resource.data.status in ['pending', 'confirmed']
+        && request.resource.data.status == 'verified'
+        && changedKeys()
+             .hasOnly(['status', 'verifiedBy', 'verifiedAt', 'decidedBy', 'decisionReason', 'updatedAt'])
+        && request.resource.data.verifiedBy == uid()
+        && (request.resource.data.get('decidedBy', null) == null || request.resource.data.decidedBy == uid())
+        && isOptStrF(request.resource.data, 'decisionReason', 500);
+      allow update: if isAdmin()
+        && resource.data.status in ['pending', 'confirmed']
+        && request.resource.data.status == 'rejected'
+        && changedKeys()
+             .hasOnly(['status', 'decidedBy', 'decisionReason', 'rejectedAt', 'updatedAt'])
+        && request.resource.data.decidedBy == uid()
+        && isStr(request.resource.data.decisionReason, 500);
+      allow update: if isAdmin()
+        && resource.data.status in ['pending', 'confirmed', 'verified']
+        && request.resource.data.status == 'revoked'
+        && changedKeys()
+             .hasOnly(['status', 'revokedAt', 'updatedAt']);
+      allow delete: if isAdmin();
+    }
+    match /adminActions/{actionId} {
+      allow create: if isAdmin()
+        && request.resource.data.actorId == uid()
+        && request.resource.data.action in [
+             'user-suspend', 'user-reactivate', 'user-role-change',
+             'teacher-verification-approved', 'teacher-verification-rejected',
+             'teacher-verification-revoked', 'teacher-verification-reopened',
+             'teacher-change-approved', 'teacher-change-rejected',
+             'guardian-link-approved', 'guardian-link-rejected', 'guardian-link-revoked',
+             'feature-enabled', 'feature-disabled',
+             'backup-exported', 'nu-structure-applied', 'nu-syllabus-applied',
+             'nu-question-published', 'nu-question-withdrawn',
+             'job-content-published', 'job-content-unpublished',
+             'job-content-verified', 'job-content-returned',
+             'job-content-deleted',
+             'user-profile-viewed', 'user-messages-viewed',
+             'support-message-sent', 'message-reported', 'message-blocked']
+        && onlyKeys(
+             ['actorId', 'action', 'details', 'targetId', 'before', 'after', 'reason', 'createdAt'])
+        && request.resource.data.createdAt is timestamp;
+      allow create: if signedIn() && callerActive()
+        && request.resource.data.actorId == uid()
+        && request.resource.data.targetId == uid()
+        && request.resource.data.action == 'profile-changed'
+        && onlyKeys(
+             ['actorId', 'action', 'details', 'targetId', 'before', 'after', 'createdAt'])
+        && request.resource.data.details is string
+        && request.resource.data.createdAt is timestamp;
+      allow create: if signedIn() && callerActive()
+        && request.resource.data.actorId == uid()
+        && request.resource.data.action in [
+             'guardian-link-requested', 'guardian-link-confirmed', 'guardian-link-revoked']
+        && request.resource.data.targetId is string
+        && request.resource.data.targetId.matches('^[^_]+_[^_]+$')
+        && onlyKeys(
+             ['actorId', 'action', 'details', 'targetId', 'before', 'after', 'createdAt'])
+        && request.resource.data.details is string
+        && request.resource.data.createdAt is timestamp;
+      allow read: if isOwnerRole();
+      allow update, delete: if false;
+    }
+    function validSettingsFeaturesCreate(d) {
+      return isOwnerRole()
+        && d.keys().toSet().hasOnly(
+             ['ai-teacher', 'video-uploads', 'comments', 'social', 'games',
+              'health', 'career', 'offline-downloads', 'live-classes',
+              'video-ads', 'paid-subscriptions', 'updatedAt'])
+        && d.get('ai-teacher', false) is bool
+        && d.get('video-uploads', false) is bool
+        && d.get('comments', false) is bool
+        && d.get('social', false) is bool
+        && d.get('games', false) is bool
+        && d.get('health', false) is bool
+        && d.get('career', false) is bool
+        && d.get('offline-downloads', false) is bool
+        && d.get('live-classes', false) is bool
+        && d.get('video-ads', false) is bool
+        && d.get('paid-subscriptions', false) is bool
+        && d.updatedAt is timestamp;
+    }
+    function validSettingsFeaturesUpdate(d) {
+      return isOwnerRole()
+        && changedKeys()
+             .hasOnly(['ai-teacher', 'video-uploads', 'comments', 'social', 'games',
+                       'health', 'career', 'offline-downloads', 'live-classes',
+                       'video-ads', 'paid-subscriptions', 'updatedAt'])
+        && d.get('ai-teacher', false) is bool
+        && d.get('video-uploads', false) is bool
+        && d.get('comments', false) is bool
+        && d.get('social', false) is bool
+        && d.get('games', false) is bool
+        && d.get('health', false) is bool
+        && d.get('career', false) is bool
+        && d.get('offline-downloads', false) is bool
+        && d.get('live-classes', false) is bool
+        && d.get('video-ads', false) is bool
+        && d.get('paid-subscriptions', false) is bool;
+    }
+    match /settings/features {
+      allow read: if signedIn();
+      allow create: if validSettingsFeaturesCreate(request.resource.data);
+      allow update: if validSettingsFeaturesUpdate(request.resource.data);
+      allow delete: if false;
+    }
+    match /settings/ads {
+      allow read: if signedIn();
+      allow create, update: if isOwnerRole()
+        && request.resource.data.keys().toSet().hasOnly(['in-feed', 'in-feed-2', 'updatedAt'])
+        && request.resource.data.get('in-feed', true) is bool
+        && request.resource.data.get('in-feed-2', true) is bool;
+      allow delete: if false;
+    }
+    match /supportMessages/{threadId} {
+      allow read: if signedIn() && (resource.data.userId == uid() || isAdmin());
+      allow create: if signedIn() && callerActive()
+        && request.resource.data.userId == uid()
+        && request.resource.data.status in ['open', 'closed'];
+      allow update: if isAdmin()
+        && changedKeys().hasOnly(['status', 'updatedAt'])
+        && request.resource.data.status in ['open', 'closed'];
+      allow delete: if false;
+    }
+    match /supportMessages/{threadId}/messages/{messageId} {
+      allow read: if signedIn()
+        && (get(/databases/$(database)/documents/supportMessages/$(threadId)).data.userId == uid() || isAdmin());
+      allow create: if signedIn() && callerActive()
+        && request.resource.data.senderId == uid()
+        && request.resource.data.kind == 'text'
+        && isStr(request.resource.data.body, 2000);
+      allow update, delete: if false;
+    }
+    match /directMessages/{threadId} {
+      allow read: if signedIn() && uid() in resource.data.get('participants', []);
+      allow create, update, delete: if false;
+    }
+    match /jobCategories/{categoryId} {
+      allow read: if true;
+      allow create, update: if isAdmin()
+        && isStr(request.resource.data.nameBn, 100)
+        && isStr(request.resource.data.nameEn, 100)
+        && request.resource.data.order is int
+        && request.resource.data.order >= 1
+        && request.resource.data.order <= 10
+        && request.resource.data.hubSlugs is list
+        && request.resource.data.hubSlugs.size() >= 1
+        && request.resource.data.hubSlugs.toSet().hasOnly(jobExamSlugs())
+        && isStr(request.resource.data.accent, 20)
+        && request.resource.data.status in ['active', 'inactive'];
+      allow delete: if false;
+    }
+    function validJobExamCreate(d, examSlug) {
+      return isModerator()
+        && d.slug == examSlug
+        && d.categoryId in jobCategoryIds()
+        && d.tier in [1, 2, 3]
+        && isDraftStatus(d.reviewStatus)
+        && d.status == 'draft'
+        && isStr(d.nameBn, 100)
+        && validJobRulesConfig(d.rulesConfig)
+        && (!('rulesConfigHistory' in d)
+            || d.rulesConfigHistory == [])
+        && (!('authorId' in d)
+            || d.authorId == uid())
+        && (!('createdBy' in d)
+            || d.createdBy is string)
+        && d.patternStatus in jobPatternStatuses()
+        && (d.applicableCycle == null
+            || d.applicableCycle is string)
+        && d.get('scopeStatus', 'defined') in ['defined', 'scope_pending']
+        && (!('createdAt' in d) || d.createdAt is timestamp)
+        && (!('updatedAt' in d) || d.updatedAt is timestamp);
+    }
+    function validJobExamUpdateModerator(d, old) {
+      return isModerator()
+        && d.get('rulesConfig', null) == old.get('rulesConfig', null)
+        && d.get('rulesConfigHistory', null) == old.get('rulesConfigHistory', null)
+        && changedKeys()
+             .hasOnly(['nameBn', 'nameEn', 'fullBn', 'fullEn', 'orgBn', 'orgEn',
+                       'stepsBn', 'stepsEn', 'officialUrl', 'accent', 'accentSoft',
+                       'accentDeep', 'descriptionBn', 'descriptionEn',
+                       'syllabusSource', 'reviewStatus', 'updatedAt'])
+        && isDraftStatus(old.reviewStatus)
+        && isDraftStatus(d.reviewStatus)
+        && d.status == 'draft'
+        && isStr(d.nameBn, 100)
+        && isOptStrF(d, 'nameEn', 100)
+        && isOptStrF(d, 'fullBn', 200)
+        && isOptStrF(d, 'fullEn', 200)
+        && isOptStrF(d, 'orgBn', 200)
+        && isOptStrF(d, 'orgEn', 200)
+        && isOptStrF(d, 'stepsBn', 200)
+        && isOptStrF(d, 'stepsEn', 200)
+        && (d.get('officialUrl', null) == null
+            || isStrType(d, 'officialUrl'))
+        && isOptStrF(d, 'accent', 20)
+        && isOptStrF(d, 'accentSoft', 20)
+        && isOptStrF(d, 'accentDeep', 20)
+        && isOptStrF(d, 'descriptionBn', 500)
+        && isOptStrF(d, 'descriptionEn', 500)
+        && (d.get('syllabusSource', null) == null
+            || isStrType(d, 'syllabusSource'))
+        && (!('updatedAt' in d) || d.updatedAt is timestamp);
+    }
+    function validJobExamUpdateAdminConfig(d, old) {
+      return isAdmin()
+        && d.get('rulesConfig', null) != old.get('rulesConfig', null)
+        && validJobRulesConfig(d.rulesConfig)
+        && validJobRulesConfigHistoryChange(old, d)
+        && isListType(d, 'rulesConfigHistory')
+        && d.status == old.status
+        && d.reviewStatus == old.reviewStatus
+        && d.slug == old.slug
+        && d.categoryId == old.categoryId
+        && d.tier == old.tier
+        && d.get('authorId', null) == old.get('authorId', null)
+        && d.get('createdBy', null) == old.get('createdBy', null)
+        && d.get('createdAt', null) == old.get('createdAt', null)
+        && d.get('scopeStatus', 'defined') == old.get('scopeStatus', 'defined')
+        && d.get('patternStatus', null) == old.get('patternStatus', null)
+        && d.get('applicableCycle', null) == old.get('applicableCycle', null)
+        && (!('updatedAt' in d) || d.updatedAt is timestamp);
+    }
+    function validJobExamUpdateAdmin(d, old, examSlug) {
+      return isAdmin()
+        && d.get('rulesConfig', null) == old.get('rulesConfig', null)
+        && d.get('rulesConfigHistory', null) == old.get('rulesConfigHistory', null)
+        && d.slug == examSlug
+        && d.categoryId in jobCategoryIds()
+        && d.tier in [1, 2, 3]
+        && isJobExamReviewState(d.reviewStatus)
+        && d.status in ['draft', 'published']
+        && jobExamStatesConsistent(d)
+        && d.get('authorId', null) == old.get('authorId', null)
+        && d.get('createdBy', null) == old.get('createdBy', null)
+        && d.get('createdAt', null) == old.get('createdAt', null)
+        && (!('patternStatus' in d)
+            || d.patternStatus in jobPatternStatuses())
+        && (d.get('applicableCycle', null) == null
+            || isStrType(d, 'applicableCycle'))
+        && d.get('scopeStatus', 'defined') in ['defined', 'scope_pending']
+        && isStr(d.nameBn, 100)
+        && isOptStrF(d, 'nameEn', 100)
+        && isOptStrF(d, 'fullBn', 200)
+        && isOptStrF(d, 'fullEn', 200)
+        && isOptStrF(d, 'orgBn', 200)
+        && isOptStrF(d, 'orgEn', 200)
+        && isOptStrF(d, 'stepsBn', 200)
+        && isOptStrF(d, 'stepsEn', 200)
+        && (d.get('officialUrl', null) == null
+            || isStrType(d, 'officialUrl'))
+        && isOptStrF(d, 'accent', 20)
+        && isOptStrF(d, 'accentSoft', 20)
+        && isOptStrF(d, 'accentDeep', 20)
+        && isOptStrF(d, 'descriptionBn', 500)
+        && isOptStrF(d, 'descriptionEn', 500)
+        && (d.get('syllabusSource', null) == null
+            || isStrType(d, 'syllabusSource'))
+        && (!('updatedAt' in d) || d.updatedAt is timestamp);
+    }
+    match /jobExams/{examSlug} {
+      allow read: if resource.data.get('status', '') == 'published'
+        || (signedIn() && resource.data.get('authorId', '') == uid())
+        || isModerator();
+      allow create: if validJobExamCreate(request.resource.data, examSlug);
+      allow update: if validJobExamUpdateModerator(request.resource.data, resource.data);
+      allow update: if validJobExamUpdateAdminConfig(request.resource.data, resource.data);
+      allow update: if validJobExamUpdateAdmin(request.resource.data, resource.data, examSlug);
+      allow delete: if isAdmin();
+    }
+    function isPracticeNuBundle(bundleId) {
+      return exists(/databases/$(database)/documents/nuQuestionBundles/$(bundleId))
+        && get(/databases/$(database)/documents/nuQuestionBundles/$(bundleId)).data.get('kind', '') == 'topic';
+    }
+    function hasFreshNuReceipt(bundleId) {
+      return exists(/databases/$(database)/documents/nuReceipts/$(uid() + '_' + bundleId))
+        && get(/databases/$(database)/documents/nuReceipts/$(uid() + '_' + bundleId)).data.userId == uid()
+        && get(/databases/$(database)/documents/nuReceipts/$(uid() + '_' + bundleId)).data.attemptId is string
+        && exists(/databases/$(database)/documents/users/$(uid())/nuAttempts/$(get(/databases/$(database)/documents/nuReceipts/$(uid() + '_' + bundleId)).data.attemptId))
+        && get(/databases/$(database)/documents/users/$(uid())/nuAttempts/$(get(/databases/$(database)/documents/nuReceipts/$(uid() + '_' + bundleId)).data.attemptId)).data.status == 'submitted'
+        && get(/databases/$(database)/documents/users/$(uid())/nuAttempts/$(get(/databases/$(database)/documents/nuReceipts/$(uid() + '_' + bundleId)).data.attemptId)).data.bundleId == bundleId
+        && get(/databases/$(database)/documents/users/$(uid())/nuAttempts/$(get(/databases/$(database)/documents/nuReceipts/$(uid() + '_' + bundleId)).data.attemptId)).data.userId == uid()
+        && get(/databases/$(database)/documents/nuReceipts/$(uid() + '_' + bundleId)).data.createdAt is timestamp
+        && get(/databases/$(database)/documents/nuReceipts/$(uid() + '_' + bundleId)).data.createdAt <= request.time
+        && request.time < get(/databases/$(database)/documents/nuReceipts/$(uid() + '_' + bundleId)).data.createdAt + duration.value(10, 'm');
+    }
+    function validNuExamConfigCreateUpdate(d) {
+      return isAdmin()
+        && d.examType in ['NU_ADMISSION', 'NU_DAILY']
+        && d.questionMode == 'MCQ'
+        && d.marking is map
+        && d.marking.correct == 1
+        && d.marking.incorrect == 0
+        && d.marking.unanswered == 0
+        && d.marking.negativeMarking == false
+        && d.vivaEnabled == false
+        && d.officialRankEnabled == false
+        && d.configVersion is int
+        && d.configVersion >= 1
+        && d.circularVersion is string
+        && d.status in ['draft', 'published', 'withdrawn']
+        && ((d.examType == 'NU_ADMISSION'
+            && d.totalQuestions == 100
+            && d.durationSeconds == 3600
+            && d.sections is map
+            && d.sections.bangla == 20
+            && d.sections.english == 20
+            && d.sections.generalKnowledge == 20
+            && d.sections.groupSubjects == 40
+            && d.sections.groupSubjectsDetail == null)
+          || (d.examType == 'NU_DAILY'
+            && d.totalQuestions is int
+            && d.totalQuestions >= 20
+            && d.totalQuestions <= 30
+            && d.durationSeconds is int
+            && d.durationSeconds >= 1200
+            && d.durationSeconds <= 1800));
+    }
+    match /nuExamConfigs/{configId} {
+      allow read: if resource.data.status == 'published' || isAdmin();
+      allow create, update: if validNuExamConfigCreateUpdate(request.resource.data);
+      allow delete: if false;
+    }
+    match /nuCircularConfigs/{admissionId} {
+      allow read: if resource.data.status in ['published', 'historical', 'superseded'] || isAdmin();
+      allow create, update: if isAdmin()
+        && request.resource.data.status in ['draft', 'verified', 'published', 'historical', 'superseded']
+        && request.resource.data.academicSession is string
+        && request.resource.data.sourceType == 'official_circular';
+      allow delete: if false;
+    }
+    match /nuInstitutions/{institutionId} {
+      allow read: if resource.data.status == 'active' || isAdmin();
+      allow create, update: if isAdmin()
+        && request.resource.data.slug is string
+        && request.resource.data.officialUrl is string;
+      allow delete: if false;
+    }
+    match /nuGroups/{groupId} {
+      allow read: if resource.data.status == 'published' || isAdmin();
+      allow create, update: if isAdmin()
+        && request.resource.data.slug in ['humanities', 'science', 'business']
+        && request.resource.data.institutionId is string
+        && request.resource.data.examConfigId is string
+        && request.resource.data.circularVersion is string;
+      allow delete: if false;
+    }
+    function validNuContent(coll, d) {
+      return coll == 'nuSubjects' ? isValidNuSubject(d)
+        : coll == 'nuChapters' ? isValidNuChapter(d)
+        : coll == 'nuTopics' ? isValidNuTopic(d)
+        : isValidNuLesson(d);
+    }
+    match /{nuColl}/{docId} {
+      allow read: if nuColl.matches('^nu(Subjects|Chapters|Topics|Lessons)$')
+        && signedIn() && (resource.data.status == 'published' || isAdmin()
+        || (isVerifiedTeacher() && resource.data.createdBy == uid()));
+      allow create: if nuColl.matches('^nu(Subjects|Chapters|Topics|Lessons)$')
+        && (isAdmin() || (isVerifiedTeacher() && request.resource.data.createdBy == uid()))
+        && request.resource.data.status == 'draft'
+        && validNuContent(nuColl, request.resource.data);
+      allow update: if nuColl.matches('^nu(Subjects|Chapters|Topics|Lessons)$')
+        && adminOrOwnTeacher()
+        && resource.data.status != 'published'
+        && !(request.resource.data.status == 'published' && !isAdmin())
+        && sameCreator()
+        && validNuContent(nuColl, request.resource.data);
+      allow delete: if false;
+    }
+    match /nuQuestions/{questionId} {
+      allow read: if isAdmin() || (isVerifiedTeacher() && resource.data.createdBy == uid());
+      allow create: if (isAdmin() || isVerifiedTeacher())
+        && request.resource.data.status == 'draft'
+        && request.resource.data.version == 1
+        && request.resource.data.createdBy == uid()
+        && request.resource.data.createdAt is timestamp
+        && request.resource.data.createdAt == request.time
+        && isValidNuQuestion(request.resource.data);
+      allow update: if adminOrOwnTeacher()
+        && resource.data.status in ['draft', 'changes_requested']
+        && request.resource.data.status == resource.data.status
+        && request.resource.data.version == resource.data.version
+        && sameCreator()
+        && changedKeys().hasOnly(
+             ['questionText', 'questionLang', 'options', 'difficulty',
+              'explanation', 'sourceType', 'provenance', 'examYear',
+              'groupIds', 'subjectId', 'chapterId', 'topicId',
+              'circularVersion', 'updatedAt'])
+        && isValidNuQuestion(request.resource.data);
+      allow update: if isNuQuestionTransitionAllowed(resource.data.status, request.resource.data.status)
+        && isNuQuestionTransitionActorOk(request.resource.data.status)
+        && request.resource.data.version == resource.data.version
+        && sameCreator()
+        && changedKeys().hasOnly(
+             ['status', 'reviewedBy', 'reviewedAt', 'publishedAt', 'updatedAt'])
+        && (request.resource.data.status != 'submitted_for_review'
+            || (exists(/databases/$(database)/documents/nuQuestionDraftKeys/$(questionId))
+                && get(/databases/$(database)/documents/nuQuestionDraftKeys/$(questionId)).data.version == resource.data.version))
+        && (request.resource.data.status != 'under_review'
+            || (request.resource.data.reviewedBy == uid() && request.resource.data.reviewedAt is timestamp))
+        && (request.resource.data.status != 'published'
+            || (isValidNuQuestion(request.resource.data)
+                && request.resource.data.reviewedBy is string
+                && request.resource.data.reviewedAt is timestamp));
+      allow delete: if false;
+    }
+    match /nuQuestionDraftKeys/{questionId} {
+      allow read: if isAdmin() || (isVerifiedTeacher() && resource.data.createdBy == uid())
+        || (isVerifiedTeacher()
+            && exists(/databases/$(database)/documents/nuQuestions/$(questionId))
+            && get(/databases/$(database)/documents/nuQuestions/$(questionId)).data.status == 'under_review'
+            && get(/databases/$(database)/documents/nuQuestions/$(questionId)).data.reviewedBy == uid());
+      allow create: if (isAdmin() || isVerifiedTeacher())
+        && request.resource.data.questionId == questionId
+        && request.resource.data.createdBy == uid()
+        && isValidNuQuestionDraftKey(request.resource.data)
+        && exists(/databases/$(database)/documents/nuQuestions/$(questionId))
+        && get(/databases/$(database)/documents/nuQuestions/$(questionId)).data.status == 'draft'
+        && get(/databases/$(database)/documents/nuQuestions/$(questionId)).data.version == request.resource.data.version;
+      allow update: if adminOrOwnTeacher()
+        && request.resource.data.questionId == questionId
+        && request.resource.data.version == resource.data.version
+        && sameCreator()
+        && isValidNuQuestionDraftKey(request.resource.data)
+        && exists(/databases/$(database)/documents/nuQuestions/$(questionId))
+        && get(/databases/$(database)/documents/nuQuestions/$(questionId)).data.status == 'draft'
+        && get(/databases/$(database)/documents/nuQuestions/$(questionId)).data.version == request.resource.data.version;
+      allow delete: if false;
+    }
+    match /nuQuestionBundles/{bundleId} {
+      allow read: if (signedIn() && resource.data.status == 'published') || isAdmin();
+      allow create, update: if isAdmin()
+        && request.resource.data.bundleId == bundleId
+        && isValidNuBundle(request.resource.data);
+      allow delete: if false;
+    }
+    match /nuQuestionKeys/{bundleId} {
+      allow read: if isAdmin()
+        || (signedIn() && isPracticeNuBundle(bundleId))
+        || (signedIn() && hasFreshNuReceipt(bundleId));
+      allow create, update: if isAdmin()
+        && request.resource.data.bundleId == bundleId
+        && request.resource.data.questionVersion is int && request.resource.data.questionVersion >= 1
+        && request.resource.data.keys is list && request.resource.data.keys.size() >= 1
+        && request.resource.data.keys[0] is map
+        && request.resource.data.keys[0].questionId is string
+        && request.resource.data.keys[0].version is int && request.resource.data.keys[0].version >= 1
+        && request.resource.data.keys[0].correctOptionIndex is int
+        && request.resource.data.keys[0].correctOptionIndex >= 0 && request.resource.data.keys[0].correctOptionIndex <= 3
+        && exists(/databases/$(database)/documents/nuQuestionBundles/$(bundleId))
+        && request.resource.data.questionVersion == get(/databases/$(database)/documents/nuQuestionBundles/$(bundleId)).data.version;
+      allow delete: if false;
+    }
+    match /nuReceipts/{receiptId} {
+      allow read: if (signedIn() && resource.data.userId == uid()) || isAdmin();
+      allow create: if signedIn() && callerActive()
+        && receiptId == uid() + '_' + request.resource.data.bundleId
+        && onlyKeys(['userId', 'bundleId', 'attemptId', 'createdAt'])
+        && request.resource.data.userId == uid()
+        && request.resource.data.bundleId is string
+        && request.resource.data.bundleId.size() <= 200
+        && request.resource.data.attemptId is string
+        && request.resource.data.attemptId.size() <= 200
+        && request.resource.data.createdAt is timestamp
+        && request.resource.data.createdAt <= request.time
+        && request.resource.data.createdAt > request.time - duration.value(5, 'm')
+        && exists(/databases/$(database)/documents/users/$(uid())/nuAttempts/$(request.resource.data.attemptId))
+        && get(/databases/$(database)/documents/users/$(uid())/nuAttempts/$(request.resource.data.attemptId)).data.status == 'submitted'
+        && get(/databases/$(database)/documents/users/$(uid())/nuAttempts/$(request.resource.data.attemptId)).data.bundleId == request.resource.data.bundleId
+        && !exists(/databases/$(database)/documents/nuReceipts/$(receiptId));
+      allow update: if false;
+      allow delete: if resource.data.userId == uid();
+    }
+    function validNuAttemptCreate(d, uid) {
+      return isOwner(uid)
+        && d.userId == uid
+        && d.status == 'not_started'
+        && d.kind in ['practice', 'mock', 'daily']
+        && d.questionIds is list
+        && d.startedAt == request.time
+        && d.configSnapshot is map
+        && ((d.kind == 'mock'
+            && d.questionIds.size() == 100
+            && d.configSnapshot.totalQuestions == 100
+            && d.configSnapshot.durationSeconds == 3600
+            && d.deadlineAt is timestamp
+            && d.deadlineAt > request.time
+            && d.deadlineAt <= request.time + duration.value(3600, 's'))
+          || (d.kind == 'daily'
+            && d.questionIds.size() >= 20
+            && d.questionIds.size() <= 30
+            && d.configSnapshot.totalQuestions >= 20
+            && d.configSnapshot.totalQuestions <= 30
+            && d.configSnapshot.durationSeconds >= 1200
+            && d.configSnapshot.durationSeconds <= 1800
+            && d.deadlineAt is timestamp
+            && d.deadlineAt > request.time
+            && d.deadlineAt <= request.time + duration.value(d.configSnapshot.durationSeconds, 's'))
+          || (d.kind == 'practice'
+            && d.questionIds.size() >= 1
+            && d.questionIds.size() <= 100));
+    }
+    match /users/{uid}/nuAttempts/{attemptId} {
+      allow read: if isOwner(uid) || isAdmin();
+      allow create: if validNuAttemptCreate(request.resource.data, uid);
+      allow update: if isOwner(uid)
+        && resource.data.status != 'submitted'
+        && request.time <= resource.data.deadlineAt
+        && request.resource.data.questionIds == resource.data.questionIds
+        && request.resource.data.configSnapshot == resource.data.configSnapshot
+        && (request.resource.data.status != 'submitted'
+            || request.resource.data.submittedAt == request.time)
+        && changedKeys().hasOnly(
+            ['answers', 'score', 'percentage', 'correctCount', 'wrongCount',
+             'unansweredCount', 'status', 'submittedAt', 'updatedAt']);
+      allow delete: if false;
+    }
+    match /users/{uid}/nuSessions/{sessionId} {
+      allow read: if isOwner(uid);
+      allow create: if isOwner(uid)
+        && onlyKeys(['attemptId', 'status', 'startedAt',
+             'deadlineAt', 'lastSavedAt', 'answers', 'deviceInfo', 'updatedAt'])
+        && request.resource.data.attemptId is string
+        && request.resource.data.status in ['in_progress', 'submitted']
+        && request.resource.data.startedAt is timestamp
+        && request.resource.data.deadlineAt is timestamp
+        && request.resource.data.updatedAt is timestamp;
+      allow update: if isOwner(uid)
+        && changedKeys()
+             .hasOnly(['status', 'lastSavedAt', 'answers', 'deviceInfo', 'updatedAt'])
+        && request.resource.data.status in ['in_progress', 'submitted'];
+      allow delete: if isOwner(uid) && resource.data.status == 'submitted';
+    }
+    function validNuReviewCreate(d) {
+      return (isAdmin() || isVerifiedTeacher())
+        && d.reviewerId == uid()
+        && d.questionId is string
+        && d.decision in ['approved', 'rejected', 'changes_requested']
+        && (!('reason' in d)
+            || d.reason is string)
+        && (d.decision == 'approved'
+            || d.get('reason', '').size() >= 10)
+        && exists(/databases/$(database)/documents/nuQuestions/$(d.questionId))
+        && get(/databases/$(database)/documents/nuQuestions/$(d.questionId)).data.createdBy != uid()
+        && d.questionVersion is int
+        && d.questionVersion == get(/databases/$(database)/documents/nuQuestions/$(d.questionId)).data.version
+        && get(/databases/$(database)/documents/nuQuestions/$(d.questionId)).data.status == 'under_review'
+        && get(/databases/$(database)/documents/nuQuestions/$(d.questionId)).data.reviewedBy == uid()
+        && d.checks is map
+        && d.checks.questionCorrect is bool
+        && d.checks.correctAnswerCorrect is bool
+        && d.checks.explanationCorrect is bool
+        && d.checks.sourceCorrect is bool
+        && d.reviewedAt is timestamp
+        && d.reviewedAt == request.time;
+    }
+    match /nuReviews/{reviewId} {
+      allow read: if isAdmin() || (signedIn() && resource.data.reviewerId == uid());
+      allow create: if validNuReviewCreate(request.resource.data);
+      allow update, delete: if false;
+    }
+    match /nuPublications/{publicationId} {
+      allow read: if isAdmin();
+      allow create: if isAdmin()
+        && request.resource.data.action in ['published', 'withdrawn']
+        && request.resource.data.actorId == uid()
+        && request.resource.data.createdAt is timestamp
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.questionId is string
+        && request.resource.data.questionVersion is int
+        && exists(/databases/$(database)/documents/nuQuestions/$(request.resource.data.questionId))
+        && request.resource.data.questionVersion == get(/databases/$(database)/documents/nuQuestions/$(request.resource.data.questionId)).data.version
+        && ((request.resource.data.action == 'published'
+             && get(/databases/$(database)/documents/nuQuestions/$(request.resource.data.questionId)).data.status == 'published')
+            || (request.resource.data.action == 'withdrawn'
+             && get(/databases/$(database)/documents/nuQuestions/$(request.resource.data.questionId)).data.status == 'withdrawn'));
+      allow update, delete: if false;
+    }
+    match /nuNotices/{noticeId} {
+      allow read: if resource.data.status == 'published' || isAdmin();
+      allow create, update: if isAdmin();
+      allow delete: if false;
+    }
+    match /nuCalendarEvents/{eventId} {
+      allow read: if resource.data.status == 'published' || isAdmin();
+      allow create, update: if isAdmin()
+        && request.resource.data.eventDate is timestamp;
+      allow delete: if false;
+    }
+    match /nuFacts/{factId} {
+      allow read: if true;
+      allow create, update: if isAdmin();
+      allow delete: if false;
+    }
+    match /nuReports/{reportId} {
+      allow read: if (signedIn() && resource.data.userId == uid()) || isAdmin();
+      allow create: if signedIn()
+        && request.resource.data.userId == uid()
+        && request.resource.data.status == 'open';
+      allow update: if isAdmin()
+        && changedKeys()
+             .hasOnly(['status', 'resolvedNote', 'updatedAt'])
+        && request.resource.data.status in ['open', 'investigating', 'resolved', 'dismissed'];
+      allow delete: if false;
+    }
+    match /nuCorrections/{correctionId} {
+      allow read: if (signedIn() && resource.data.userId == uid()) || isAdmin();
+      allow create: if signedIn()
+        && request.resource.data.userId == uid()
+        && request.resource.data.status == 'open';
+      allow update: if isAdmin()
+        && changedKeys()
+             .hasOnly(['status', 'updatedAt'])
+        && request.resource.data.status in ['open', 'approved', 'rejected'];
+      allow delete: if false;
+    }
+    function validJobContent(coll, d) {
+      return coll == 'jobSubjects' ? validJobSubject(d)
+        : coll == 'jobChapters' ? validJobChapter(d)
+        : coll == 'jobTopics' ? validJobTopic(d)
+        : validJobLesson(d);
+    }
+    function jobContentTeacherKeys(coll) {
+      return coll == 'jobSubjects' ? ['nameBn', 'nameEn', 'order', 'marks', 'syllabusSource', 'reviewStatus', 'updatedAt']
+        : coll == 'jobChapters' ? ['nameBn', 'nameEn', 'descriptionBn', 'descriptionEn', 'order', 'reviewStatus', 'updatedAt']
+        : coll == 'jobTopics' ? ['nameBn', 'nameEn', 'order', 'isCommon', 'commonExams', 'commonStatus', 'questionTarget', 'reviewStatus', 'updatedAt']
+        : ['titleBn', 'titleEn', 'body', 'bodyEn', 'order', 'reviewStatus', 'updatedAt'];
+    }
+    function jobContentModKeys(coll) {
+      return coll == 'jobSubjects' ? ['nameBn', 'nameEn', 'order', 'marks', 'syllabusSource', 'status', 'reviewStatus', 'verifiedBy', 'verifiedAt', 'updatedAt']
+        : coll == 'jobChapters' ? ['nameBn', 'nameEn', 'descriptionBn', 'descriptionEn', 'order', 'status', 'reviewStatus', 'verifiedBy', 'verifiedAt', 'updatedAt']
+        : coll == 'jobTopics' ? ['nameBn', 'nameEn', 'order', 'isCommon', 'commonExams', 'commonStatus', 'questionTarget', 'publishedQuestionCount', 'status', 'reviewStatus', 'verifiedBy', 'verifiedAt', 'updatedAt']
+        : ['titleBn', 'titleEn', 'body', 'bodyEn', 'order', 'status', 'reviewStatus', 'verifiedBy', 'verifiedAt', 'updatedAt'];
+    }
+    function jobContentIdOk(coll, docId, d) {
+      return coll == 'jobSubjects'
+        ? (docId in canonicalJobSubjectIds()
+           && docId.matches('^' + d.get('examSlug', '') + '__[a-z0-9-]+$')
+           && (d.get('slug', null) == null || docId == d.get('examSlug', '') + '__' + d.get('slug', '')))
+        : coll == 'jobChapters'
+        ? (docId.matches('^' + d.get('subjectId', '') + '__[a-z0-9-]+$')
+           && d.get('subjectId', '').matches('^' + d.get('examSlug', '') + '__[a-z0-9-]+$')
+           && exists(/databases/$(database)/documents/jobSubjects/$(d.get('subjectId', ''))))
+        : coll == 'jobTopics'
+        ? (docId.matches('^' + d.get('chapterId', '') + '__[a-z0-9-]+$')
+           && d.get('subjectId', '').matches('^' + d.get('examSlug', '') + '__[a-z0-9-]+$')
+           && d.get('chapterId', '').matches('^' + d.get('subjectId', '') + '__[a-z0-9-]+$')
+           && exists(/databases/$(database)/documents/jobChapters/$(d.get('chapterId', ''))))
+        : (d.get('lessonType', '') == 'lesson'
+           && d.get('subjectId', '').matches('^' + d.get('examSlug', '') + '__[a-z0-9-]+$')
+           && d.get('chapterId', '').matches('^' + d.get('subjectId', '') + '__[a-z0-9-]+$')
+           && d.get('topicId', '').matches('^' + d.get('chapterId', '') + '__[a-z0-9-]+$')
+           && exists(/databases/$(database)/documents/jobTopics/$(d.get('topicId', ''))));
+    }
+    match /{jobColl}/{docId} {
+      allow read: if jobColl.matches('^job(Subjects|Chapters|Topics|Lessons)$')
+        && (signedIn() && resource.data.get('status', '') == 'published'
+        || (signedIn() && resource.data.get('authorId', '') == uid())
+        || isModerator());
+      allow create: if jobColl.matches('^job(Subjects|Chapters|Topics|Lessons)$')
+        && (jobColl == 'jobSubjects' ? isAdmin() : isVerifiedJobBankAuthor())
+        && jobContentCreateCommon(request.resource.data)
+        && validJobContent(jobColl, request.resource.data)
+        && jobContentIdOk(jobColl, docId, request.resource.data);
+      allow update: if jobColl.matches('^job(Subjects|Chapters|Topics|Lessons)$')
+        && ((jobTeacherDraftUpdate()
+             && changedKeys().hasOnly(jobContentTeacherKeys(jobColl)))
+            || (isModerator()
+                && changedKeys().hasOnly(jobContentModKeys(jobColl))
+                && (resource.data.get('status', '') != 'published'
+                    || changedKeys().hasOnly(reviewKeys()))
+                && jobContentChecks())
+            || (isAdmin()
+                && changedKeys().hasOnly(jobContentModKeys(jobColl))
+                && jobContentChecks()))
+        && validJobContent(jobColl, request.resource.data);
+      allow delete: if jobColl.matches('^job(Subjects|Chapters|Topics|Lessons)$')
+        && isAdmin();
+    }
+    function validJobExamDefinitionRulesSnapshot(s, kind) {
+      return s is map
+        && isIntRange(s, 'questionCount', 1, 200)
+        && isIntRange(s, 'timeMinutes', 1, 600)
+        && (kind != 'daily'
+            || (s.get('questionCount', 0) >= 20 && s.get('questionCount', 0) <= 30
+                && s.get('timeMinutes', 0) >= 20 && s.get('timeMinutes', 0) <= 30))
+        && s.get('marksPerQuestion', null) == 1
+        && (s.get('negativeMarking', null) == null
+            || s.get('negativeMarking', null) == 0
+            || s.get('negativeMarking', null) == 0.25
+            || s.get('negativeMarking', null) == 0.5)
+        && s.get('negativeMarkingVerified', null) is bool
+        && (s.get('passPercent', null) == null
+            || (isNumRange(s, 'passPercent', 0, 100)))
+        && isStrF(s, 'scoringConfigVersion', 100);
+    }
+    function validJobExamDefinition(d, mockId) {
+      return jobExamSlugOk(d)
+        && isStrF(d, 'titleBn', 200)
+        && isStrF(d, 'titleEn', 200)
+        && d.get('kind', null) in ['daily', 'weekly', 'full']
+        && isStrF(d, 'bundleId', 200)
+        && isStrF(d, 'questionSetId', 200)
+        && validJobExamDefinitionRulesSnapshot(d.get('rulesSnapshot', null), d.get('kind', null))
+        && ((d.get('kind', null) == 'daily'
+              && isStrType(d, 'scheduleDate')
+              && mockId == 'daily__' + d.get('scheduleDate', ''))
+            || (d.get('kind', null) == 'weekly'
+              && isStrType(d, 'scheduleDate')
+              && mockId.matches('^weekly__[0-9]{4}-W[0-9]{2}$'))
+            || (d.get('kind', null) == 'full'
+              && d.get('scheduleDate', null) == null
+              && mockId.matches('^full__' + d.get('examSlug', '') + '__[0-9]+$')))
+        && ((d.get('kind', null) == 'weekly'
+              && d.get('examSlugCycle', null) in ['bcs', 'bank', 'primary-teacher', 'ntrca'])
+            || (d.get('kind', null) != 'weekly' && d.get('examSlugCycle', null) == null))
+        && d.get('status', null) in ['draft', 'published', 'archived']
+        && d.get('retakeAllowed', null) is bool
+        && isOptPosInt(d, 'maxAttempts')
+        && (isOptTs(d, 'publishedAt'))
+        && (isOptStrNoMax(d, 'publishedBy'))
+        && (isOptTs(d, 'createdAt'))
+        && (isOptTs(d, 'updatedAt'));
+    }
+    match /jobExamDefinitions/{mockId} {
+      allow read: if resource.data.get('status', '') == 'published' || isModerator();
+      allow create: if isModerator()
+        && onlyKeys(['examSlug', 'titleBn', 'titleEn',
+             'kind', 'bundleId', 'questionSetId', 'rulesSnapshot', 'scheduleDate', 'examSlugCycle',
+             'status', 'retakeAllowed', 'maxAttempts', 'publishedAt', 'publishedBy',
+             'createdAt', 'updatedAt'])
+        && request.resource.data.get('status', '') == 'draft'
+        && validJobExamDefinition(request.resource.data, mockId);
+      allow update: if isModerator()
+        && onlyKeys(['examSlug', 'titleBn', 'titleEn',
+             'kind', 'bundleId', 'questionSetId', 'rulesSnapshot', 'scheduleDate', 'examSlugCycle',
+             'status', 'retakeAllowed', 'maxAttempts', 'publishedAt', 'publishedBy',
+             'createdAt', 'updatedAt'])
+        && validJobExamDefinition(request.resource.data, mockId)
+        && ((resource.data.get('status', '') == 'draft'
+              && request.resource.data.get('status', '') in ['draft', 'published', 'archived'])
+            || (resource.data.get('status', '') == 'published'
+              && request.resource.data.get('status', '') in ['published', 'archived']
+              && changedKeys()
+                   .hasOnly(['titleBn', 'titleEn', 'status', 'retakeAllowed',
+                             'maxAttempts', 'questionSetId', 'publishedAt', 'publishedBy', 'updatedAt']))
+            || (resource.data.get('status', '') == 'archived'
+              && request.resource.data.get('status', '') in ['archived', 'draft']));
+      allow delete: if isAdmin();
+    }
+    function validJobQuestionSetManifest(d) {
+      return jobExamSlugOk(d)
+        && isStrF(d, 'mockId', 200)
+        && isPosInt(d, 'version')
+        && isIntRange(d, 'questionCount', 1, 200)
+        && isListType(d, 'questionRefs')
+        && d.get('questionRefs', []).size() == d.get('questionCount', 0)
+        && isStrF(d, 'markingSchemeVersion', 100)
+        && d.get('status', null) in ['draft', 'published', 'archived']
+        && (isOptTs(d, 'publishedAt'))
+        && (isOptStrNoMax(d, 'publishedBy'))
+        && (isOptTs(d, 'createdAt'))
+        && (isOptTs(d, 'updatedAt'));
+    }
+    match /jobQuestionSetManifests/{questionSetId} {
+      allow read: if resource.data.get('status', '') == 'published' || isModerator();
+      allow create: if isModerator()
+        && onlyKeys(['examSlug', 'mockId', 'version',
+             'questionCount', 'questionRefs', 'markingSchemeVersion', 'status',
+             'publishedAt', 'publishedBy', 'createdAt', 'updatedAt'])
+        && request.resource.data.get('status', '') == 'draft'
+        && validJobQuestionSetManifest(request.resource.data);
+      allow update: if isModerator()
+        && onlyKeys(['examSlug', 'mockId', 'version',
+             'questionCount', 'questionRefs', 'markingSchemeVersion', 'status',
+             'publishedAt', 'publishedBy', 'createdAt', 'updatedAt'])
+        && validJobQuestionSetManifest(request.resource.data)
+        && ((resource.data.get('status', '') == 'draft'
+              && request.resource.data.get('status', '') in ['draft', 'published', 'archived'])
+            || (resource.data.get('status', '') == 'published'
+              && request.resource.data.get('status', '') in ['published', 'archived']
+              && changedKeys()
+                   .hasOnly(['status', 'publishedAt', 'publishedBy', 'updatedAt']))
+            || (resource.data.get('status', '') == 'archived'
+              && request.resource.data.get('status', '') in ['archived', 'draft']));
+      allow delete: if isAdmin();
+    }
+    function validJobExamUserLock(d, lockId, def) {
+      return d.keys().hasOnly(['uid', 'examSlug', 'mockId', 'definitionId',
+             'activeSessionId', 'status', 'durationSeconds', 'createdAt', 'updatedAt'])
+        && d.keys().hasAll(['uid', 'examSlug', 'mockId', 'definitionId',
+             'activeSessionId', 'status', 'durationSeconds', 'createdAt', 'updatedAt'])
+        && d.get('uid', '') == uid()
+        && lockId == uid() + '_' + d.get('examSlug', '')
+        && d.get('examSlug', null) in jobExamSlugs()
+        && isStrType(d, 'mockId') && d.get('mockId', '').size() > 0
+        && isStrType(d, 'definitionId') && d.get('definitionId', '').size() > 0
+        && isStrType(d, 'activeSessionId') && d.get('activeSessionId', '').size() > 0
+        && d.get('status', '') == 'in_progress'
+        && isIntRange(d, 'durationSeconds', 60, 7200)
+        && isTsType(d, 'createdAt')
+        && d.get('createdAt', null) <= request.time
+        && d.get('createdAt', null) > request.time - duration.value(5, 'm')
+        && isTsType(d, 'updatedAt')
+        && def.get('status', null) == 'published'
+        && def.get('rulesSnapshot', null) is map
+        && def.get('rulesSnapshot', null).get('timeMinutes', null) is int
+        && d.get('durationSeconds', 0)
+             == def.rulesSnapshot.timeMinutes * 60
+        && def.get('examSlug', null) == d.get('examSlug', null);
+    }
+    function jobExamUserLockIsReleasable(lock) {
+      return lock.status == 'terminal'
+        || request.time > lock.createdAt
+             + duration.value(lock.durationSeconds, 's')
+             + duration.value(15, 'm');
+    }
+    match /jobExamUserLocks/{lockId} {
+      allow read: if (signedIn() && resource.data.get('uid', '') == uid()) || isModerator();
+      allow create: if signedIn() && callerActive()
+        && exists(/databases/$(database)/documents/jobExamDefinitions/$(request.resource.data.get('definitionId', '')))
+        && validJobExamUserLock(request.resource.data, lockId,
+             jobExamDefinitionData(request.resource.data.get('definitionId', '')))
+        && (!exists(/databases/$(database)/documents/jobExamUserLocks/$(lockId))
+            || jobExamUserLockIsReleasable(get(/databases/$(database)/documents/jobExamUserLocks/$(lockId)).data));
+      allow update: if signedIn() && callerActive()
+        && resource.data.get('uid', '') == uid()
+        && ((changedKeys().hasOnly(['status', 'updatedAt'])
+             && resource.data.get('status', '') == 'in_progress'
+             && request.resource.data.get('status', '') == 'terminal'
+             && getAfter(/databases/$(database)/documents/users/$(uid())/jobExamSessions/$(resource.data.get('activeSessionId', ''))).data.status in ['submitted', 'abandoned'])
+            || ((resource.data.get('status', '') == 'terminal'
+                 || (resource.data.get('status', '') == 'in_progress'
+                     && isTsType(resource.data, 'createdAt')
+                     && isIntType(resource.data, 'durationSeconds')
+                     && request.time > resource.data.get('createdAt', null)
+                          + duration.value(resource.data.get('durationSeconds', 0), 's')
+                          + duration.value(15, 'm')))
+                && exists(/databases/$(database)/documents/jobExamDefinitions/$(request.resource.data.get('definitionId', '')))
+                && validJobExamUserLock(request.resource.data, lockId,
+                     jobExamDefinitionData(request.resource.data.get('definitionId', '')))));
+      allow delete: if false;
+    }
+    match /jobQuestions/{questionId} {
+      allow read: if isModerator()
+        || (isTeacher() && resource.data.get('authorId', '') == uid());
+      allow create: if isVerifiedJobBankAuthor()
+        && onlyKeys(['examSlug', 'subjectId',
+             'chapterId', 'topicId', 'questionText', 'options',
+             'correctLetter', 'explanation', 'whyWrong', 'difficulty',
+             'isPreviousYear', 'examYear', 'source', 'sourceUrl',
+             'status', 'reviewStatus', 'reviewerId', 'verifiedBy',
+             'verifiedAt', 'rejectionReason', 'duplicateHash',
+             'duplicateOf', 'bundleId', 'version', 'configVersion',
+             'authorId', 'createdBy', 'createdAt', 'updatedAt',
+             'questionId', 'question', 'correctAnswer',
+             'examMappings', 'syllabusMappings', 'verificationStatus',
+             'isActive', 'origin', 'tags', 'passageId',
+             'duplicateHashV2', 'stemHash', 'duplicateCandidates',
+             'duplicateReview', 'legacyId', 'schemaVersion',
+             'subtopicId', 'questionType', 'reviewContentPassed'])
+        && jobQuestionCreateCommon(request.resource.data)
+        && validJobQuestion(request.resource.data);
+      allow update: if isVerifiedJobBankAuthor()
+        && resource.data.get('authorId', '') == uid()
+        && resource.data.get('status', '') == 'draft'
+        && request.resource.data.get('status', '') == 'draft'
+        && resource.data.get('reviewStatus', '') in ['Not Started', 'In Progress']
+        && request.resource.data.get('reviewStatus', '') in ['Not Started', 'In Progress', 'Under Review']
+        && changedKeys()
+             .hasOnly(['questionText', 'options', 'correctLetter',
+                       'explanation', 'whyWrong', 'difficulty', 'source',
+                       'sourceUrl', 'examYear', 'isPreviousYear',
+                       'duplicateHash', 'duplicateOf', 'reviewStatus', 'updatedAt',
+                       'question', 'correctAnswer', 'examMappings',
+                       'syllabusMappings', 'origin', 'tags', 'passageId',
+                       'duplicateHashV2', 'stemHash', 'duplicateCandidates',
+                       'subtopicId', 'questionType'])
+        && request.resource.data.get('version', 0) == resource.data.get('version', 0)
+        && validJobQuestion(request.resource.data);
+      allow update: if isModerator()
+        && changedKeys()
+             .hasOnly(['questionText', 'options', 'correctLetter',
+                       'explanation', 'whyWrong', 'difficulty', 'source',
+                       'sourceUrl', 'examYear', 'isPreviousYear',
+                       'duplicateHash', 'duplicateOf', 'bundleId',
+                       'status', 'reviewStatus', 'reviewerId',
+                       'verifiedBy', 'verifiedAt', 'rejectionReason',
+                       'version', 'updatedAt',
+                       'question', 'correctAnswer', 'examMappings',
+                       'syllabusMappings', 'verificationStatus',
+                       'isActive', 'origin', 'tags', 'passageId',
+                       'duplicateHashV2', 'stemHash', 'duplicateCandidates',
+                       'duplicateReview', 'legacyId', 'schemaVersion',
+                       'subtopicId', 'questionType', 'reviewContentPassed'])
+        && jobQuestionSecondEye(resource.data, request.resource.data)
+        && jobQuestionTransition(resource.data, request.resource.data)
+        && validJobQuestion(request.resource.data);
+      allow delete: if isAdmin();
+    }
+    function validJobQuestionBundleCreate(d, bundleId) {
+      return isModerator()
+        && !('correctLetter' in d)
+        && !('explanation' in d)
+        && !('correctText' in d)
+        && (d.get('kind', '') != 'topic'
+            || bundleId == 'topic__' + d.get('topicId', ''))
+        && (d.get('kind', '') != 'mock'
+            || bundleId == 'mock__' + d.get('mockId', ''))
+        && (d.get('kind', '') != 'daily'
+            || bundleId == 'daily__' + d.get('mockId', ''))
+        && (d.get('kind', '') != 'weekly'
+            || bundleId == 'weekly__' + d.get('mockId', ''))
+        && onlyKeys(['kind', 'examSlug',
+             'topicId', 'mockId', 'year', 'titleBn', 'titleEn',
+             'questions', 'questionCount', 'status', 'reviewStatus',
+             'publishedAt', 'publishedBy', 'sourceQuestionIds',
+             'configVersion', 'bundleVersion', 'createdAt', 'updatedAt'])
+        && validJobQuestionBundle(d);
+    }
+    function validJobQuestionBundleUpdate(d, old, bundleId) {
+      return isModerator()
+        && !('correctLetter' in d)
+        && !('explanation' in d)
+        && !('correctText' in d)
+        && (d.get('kind', '') != 'topic'
+            || bundleId == 'topic__' + d.get('topicId', ''))
+        && (d.get('kind', '') != 'mock'
+            || bundleId == 'mock__' + d.get('mockId', ''))
+        && (d.get('kind', '') != 'daily'
+            || bundleId == 'daily__' + d.get('mockId', ''))
+        && (d.get('kind', '') != 'weekly'
+            || bundleId == 'weekly__' + d.get('mockId', ''))
+        && validJobQuestionBundle(d)
+        && (old.get('status', '') != 'published'
+            || changedKeys()
+                 .hasOnly(['titleBn', 'titleEn', 'status', 'reviewStatus',
+                           'publishedAt', 'publishedBy', 'updatedAt']));
+    }
+    match /jobQuestionBundles/{bundleId} {
+      allow read: if (signedIn() && resource.data.get('status', '') == 'published')
+        || isModerator();
+      allow create: if validJobQuestionBundleCreate(request.resource.data, bundleId);
+      allow update: if validJobQuestionBundleUpdate(request.resource.data, resource.data, bundleId);
+      allow delete: if isAdmin();
+    }
+    match /jobPassages/{passageId} {
+      allow read: if signedIn();
+      allow create, update: if isModerator()
+        && isStr(request.resource.data.text, 5000)
+        && request.resource.data.questionIds is list
+        && onlyKeys(['text', 'questionIds', 'createdAt', 'updatedAt']);
+      allow delete: if isAdmin();
+    }
+    match /jobExamSelectionRules/{examId} {
+      allow read: if signedIn();
+      allow create, update: if isModerator()
+        && (request.resource.data.totalQuestions == null
+            || (request.resource.data.totalQuestions is int
+                && request.resource.data.totalQuestions >= 1))
+        && request.resource.data.durationMinutes is int
+        && request.resource.data.negativeMarking is number
+        && request.resource.data.subjectWeights is list
+        && request.resource.data.verificationStatus in ['verified', 'last-verified', 'draft']
+        && isStr(request.resource.data.syllabusVersion, 200)
+        && isStr(request.resource.data.scoringConfigVersion, 200);
+      allow delete: if isAdmin();
+    }
+    match /examQuestionPools/{poolId} {
+      allow read: if isModerator();
+      allow create, update, delete: if false;
+    }
+    match /jobQuestionBankStats/{statId} {
+      allow read: if signedIn();
+      allow create, update, delete: if false;
+    }
+    match /jobBankCoverage/{rowId} {
+      allow read: if signedIn();
+      allow create, update, delete: if false;
+    }
+    match /topicAnalytics/{topicId} {
+      allow read: if signedIn();
+      allow create, update, delete: if false;
+    }
+    match /historicalQuestions/{historicalId} {
+      allow read: if isModerator()
+        || (signedIn() && callerActive()
+            && resource.data.get('verificationStatus', '') == 'Verified');
+      allow create, update: if isModerator()
+        && request.resource.data.verificationStatus in ['Verified', 'Partially verified', 'Unverified']
+        && isStr(request.resource.data.sourceReference, 500);
+      allow delete: if isAdmin();
+    }
+    match /writtenQuestions/{questionId} {
+      allow read: if isModerator()
+        || (signedIn() && callerActive()
+            && resource.data.get('status', '') == 'published');
+      allow create, update: if isModerator()
+        && request.resource.data.status in ['draft', 'published']
+        && request.resource.data.reviewStatus in ['Not Started', 'In Progress', 'Under Review', 'Published', 'Rejected', 'Archived'];
+      allow delete: if isAdmin();
+    }
+    match /writtenSubmissions/{submissionId} {
+      allow read: if isModerator()
+        || (signedIn() && resource.data.get('uid', '') == request.auth.uid);
+      allow create: if signedIn() && callerActive()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.status in ['submitted', 'self-checked'];
+      allow update, delete: if false;
+    }
+    match /writtenFeedback/{feedbackId} {
+      allow read: if isModerator()
+        || (signedIn() && resource.data.get('uid', '') == request.auth.uid);
+      allow create: if isModerator()
+        || (signedIn() && callerActive()
+            && request.resource.data.uid == request.auth.uid
+            && request.resource.data.evaluationType == 'self');
+      allow update: if isModerator();
+      allow delete: if isAdmin();
+    }
+    match /modelTests/{modelTestId} {
+      allow read: if isModerator()
+        || (signedIn() && callerActive()
+            && resource.data.get('publishedAt', null) != null);
+      allow create, update: if isModerator();
+      allow delete: if isAdmin();
+    }
+    match /grade1120Configs/{configId} {
+      allow read: if signedIn();
+      allow create, update: if isModerator();
+      allow delete: if isAdmin();
+    }
+    match /circulars/{circularId} {
+      allow read: if resource.data.get('reviewStatus', '') == 'published' || isModerator();
+      allow create, update: if isModerator()
+        && onlyKeys(['examSlug', 'postTitleBn', 'postTitleEn', 'circularNumber', 'publishedDate', 'applicationDeadline', 'deadlinePrecision', 'totalPosts', 'eligibilitySummaryBn', 'eligibilitySummaryEn', 'officialUrl', 'applyUrl', 'copyStatus', 'copyTextExcerpt', 'reviewStatus', 'verifiedBy', 'verifiedAt', 'examDate', 'applicationStartDate', 'authorId', 'createdAt', 'updatedAt', 'verificationChecklist', 'reviewNote', 'lastEditedBy'])
+        && request.resource.data.get('reviewStatus', '') in ['draft', 'in-review', 'verified', 'published', 'rejected'];
+      allow delete: if isAdmin();
+    }
+    match /jobReports/{reportId} {
+      allow read: if signedIn() && (resource.data.reporterId == uid() || isModerator());
+      allow create: if signedIn() && callerActive()
+        && request.resource.data.reporterId == uid()
+        && request.resource.data.status == 'open'
+        && request.resource.data.reason in ['wrong-answer', 'wrong-explanation', 'wrong-info', 'wrong-deadline', 'wrong-post-count', 'broken-link', 'new-extension', 'wrong-organization', 'duplicate', 'other']
+        && request.resource.data.targetType in ['jobQuestion', 'jobLesson', 'jobCircular', 'jobMock']
+        && request.resource.data.targetId is string
+        && request.resource.data.targetAuthorId is string
+        && isOptStr(request.resource.data.details, 2000)
+        && onlyKeys(['reporterId', 'targetType', 'targetId', 'targetAuthorId', 'reason', 'details', 'suggestedValue', 'evidenceUrl', 'status', 'priority', 'resolvedBy', 'resolvedAt', 'resolutionNote', 'createdAt', 'updatedAt']);
+      allow update: if isModerator()
+        && changedKeys()
+             .hasOnly(['status', 'priority', 'resolvedBy', 'resolvedAt', 'resolutionNote', 'updatedAt'])
+        && request.resource.data.status in ['open', 'investigating', 'resolved', 'dismissed'];
+      allow delete: if false;
+    }
+    match /jobCorrections/{correctionId} {
+      allow read: if signedIn() && (resource.data.requesterId == uid() || isModerator());
+      allow create: if signedIn() && callerActive()
+        && request.resource.data.requesterId == uid()
+        && request.resource.data.status == 'pending'
+        && request.resource.data.targetType in ['jobQuestion', 'jobLesson', 'jobCircular', 'jobMock']
+        && isStr(request.resource.data.whatsWrong, 2000)
+        && isStr(request.resource.data.proposedFix, 2000)
+        && isStr(request.resource.data.source, 500)
+        && onlyKeys(['requesterId', 'targetType', 'targetId', 'whatsWrong', 'proposedFix', 'source', 'status', 'decidedBy', 'decidedAt', 'decisionReason', 'createdAt', 'updatedAt']);
+      allow update: if isModerator()
+        && resource.data.status == 'pending'
+        && request.resource.data.status in ['accepted', 'rejected']
+        && changedKeys()
+             .hasOnly(['status', 'decidedBy', 'decidedAt', 'decisionReason', 'updatedAt'])
+        && request.resource.data.decidedBy == uid()
+        && request.resource.data.decisionReason is string
+        && request.resource.data.decisionReason.size() >= 10;
+      allow delete: if false;
+    }
+    match /circularHistory/{historyId} {
+      allow read: if isModerator();
+      allow create: if isModerator()
+        && onlyKeys(['circularId', 'fieldChanged', 'previousValue', 'newValue', 'sourceId', 'changedBy', 'changedAt', 'note'])
+        && request.resource.data.fieldChanged in ['applicationDeadline', 'officialUrl', 'applyUrl', 'totalPosts', 'reviewStatus', 'examDate', 'applicationStartDate', 'duplicateOf', 'correctionOf', 'extensionOf', 'relatedTo']
+        && request.resource.data.changedBy == uid()
+        && request.resource.data.circularId is string
+        && request.resource.data.changedAt is timestamp;
+      allow update, delete: if false;
+    }
+    match /approvedDomains/{domainId} {
+      allow read: if isModerator();
+      allow create, update: if isAdmin()
+        && onlyKeys(['domain', 'organization', 'examSlugs', 'addedBy', 'createdAt', 'updatedAt', 'status'])
+        && isStr(request.resource.data.domain, 200)
+        && isStr(request.resource.data.organization, 200)
+        && request.resource.data.get('status', 'active') in ['active', 'watch', 'deprecated'];
+      allow delete: if isAdmin();
+    }
+    match /jobQuestionKeys/{bundleId} {
+      allow read: if isModerator()
+        || (signedIn() && callerActive()
+            && ((exists(/databases/$(database)/documents/jobReceipts/$(uid() + '_' + bundleId))
+                 && exists(/databases/$(database)/documents/jobQuestionBundles/$(bundleId))
+                 && hasFreshJobReceipt(bundleId, jobReceiptData(bundleId), jobBundleData(bundleId)))
+                || (exists(/databases/$(database)/documents/jobQuestionBundles/$(bundleId))
+                 && isPracticeJobBundle(jobBundleData(bundleId)))));
+      allow create: if isModerator()
+        && onlyKeys(['bundleId', 'answers',
+             'configVersion', 'createdAt', 'updatedAt'])
+        && validJobQuestionKey(request.resource.data, bundleId)
+        && exists(/databases/$(database)/documents/jobQuestionBundles/$(bundleId))
+        && jobKeyMatchesBundle(request.resource.data, bundleId,
+             jobBundleData(bundleId));
+      allow update: if false;
+      allow delete: if isAdmin();
+    }
+    function validJobReceiptCreate(d, receiptId) {
+      return signedIn() && callerActive()
+        && receiptId == uid() + '_' + d.get('bundleId', '')
+        && onlyKeys(['userId', 'bundleId',
+             'attemptId', 'createdAt', 'purpose', 'bundleVersion'])
+        && d.get('userId', '') == uid()
+        && isStrType(d, 'bundleId')
+        && d.get('bundleId', '').size() <= 200
+        && isStrType(d, 'attemptId')
+        && d.get('attemptId', '').size() <= 200
+        && d.get('purpose', null) in ['practice_review', 'exam_review']
+        && isPosInt(d, 'bundleVersion')
+        && isTsType(d, 'createdAt')
+        && d.get('createdAt', null) <= request.time
+        && d.get('createdAt', null) > request.time - duration.value(5, 'm')
+        && validJobReceiptAnchor(d)
+        && reqBundleExists()
+        && get(/databases/$(database)/documents/jobQuestionBundles/$(d.get('bundleId', ''))).data.status == 'published';
+    }
+    function validJobReceiptUpdate(d, old, receiptId) {
+      return signedIn() && callerActive()
+        && receiptId == uid() + '_' + d.get('bundleId', '')
+        && d.get('userId', '') == uid()
+        && old.get('userId', '') == uid()
+        && old.get('bundleId', '') == d.get('bundleId', '')
+        && onlyKeys(['userId', 'bundleId',
+             'attemptId', 'createdAt', 'purpose', 'bundleVersion'])
+        && isStrType(d, 'bundleId')
+        && d.get('bundleId', '').size() <= 200
+        && isStrType(d, 'attemptId')
+        && d.get('attemptId', '').size() <= 200
+        && d.get('purpose', null) in ['practice_review', 'exam_review']
+        && isPosInt(d, 'bundleVersion')
+        && isTsType(d, 'createdAt')
+        && d.get('createdAt', null) <= request.time
+        && d.get('createdAt', null) > request.time - duration.value(5, 'm')
+        && validJobReceiptAnchor(d)
+        && reqBundleExists()
+        && get(/databases/$(database)/documents/jobQuestionBundles/$(d.get('bundleId', ''))).data.status == 'published';
+    }
+    match /jobReceipts/{receiptId} {
+      allow read: if (signedIn() && resource.data.get('userId', '') == uid()) || isAdmin();
+      allow create: if validJobReceiptCreate(request.resource.data, receiptId);
+      allow update: if validJobReceiptUpdate(request.resource.data, resource.data, receiptId);
+      allow delete: if isAdmin();
+    }
+    match /users/{userId}/jobAttempts/{attemptId} {
+      allow read: if isOwner(userId) || isModerator();
+      allow create: if isOwner(userId) && callerActive()
+        && reqBundleExists()
+        && exists(/databases/$(database)/documents/users/$(userId)/jobSessions/$(attemptId))
+        && validJobAttemptCreate(request.resource.data, userId, attemptId,
+             jobBundleData(request.resource.data.get('bundleId', '')),
+             jobSessionDataAfter(userId, attemptId));
+      allow update, delete: if false;
+    }
+    match /users/{userId}/jobSessions/{sessionId} {
+      allow read: if isOwner(userId) || isModerator();
+      allow create: if isOwner(userId) && callerActive()
+        && reqBundleExists()
+        && validJobSessionCreate(request.resource.data,
+             jobBundleData(request.resource.data.get('bundleId', '')));
+      allow update: if isOwner(userId) && callerActive()
+        && resource.data.get('status', '') == 'in-progress'
+        && changedKeys()
+             .hasOnly(['answers', 'currentQuestion', 'lastSyncedAt',
+                       'updatedAt', 'status', 'submittedAt', 'revision'])
+        && validJobSessionUpdate(request.resource.data, resource.data);
+      allow delete: if false;
+    }
+    match /users/{userId}/jobExamAttempts/{attemptId} {
+      allow read: if isOwner(userId) || isModerator();
+      allow create: if isOwner(userId) && callerActive()
+        && reqBundleExists()
+        && exists(/databases/$(database)/documents/users/$(userId)/jobExamSessions/$(attemptId))
+        && validJobExamAttemptCreate(request.resource.data, userId, attemptId,
+             jobBundleData(request.resource.data.get('bundleId', '')),
+             jobExamSessionDataAfter(userId, attemptId));
+      allow update, delete: if false;
+    }
+    match /users/{userId}/jobExamSessions/{sessionId} {
+      allow read: if isOwner(userId) || isModerator();
+      allow create: if isOwner(userId) && callerActive()
+        && reqBundleExists()
+        && exists(/databases/$(database)/documents/jobQuestionSetManifests/$(request.resource.data.get('questionSetId', '')))
+        && exists(/databases/$(database)/documents/jobExamDefinitions/$(request.resource.data.get('definitionId', '')))
+        && validJobExamSessionCreate(request.resource.data, sessionId,
+             jobBundleData(request.resource.data.get('bundleId', '')),
+             jobManifestData(request.resource.data.get('questionSetId', '')),
+             jobExamDefinitionData(request.resource.data.get('definitionId', '')),
+             getAfter(/databases/$(database)/documents/jobExamUserLocks/$(uid() + '_' + request.resource.data.get('examSlug', ''))).data);
+      allow update: if isOwner(userId) && callerActive()
+        && resource.data.get('status', '') == 'in-progress'
+        && changedKeys()
+             .hasOnly(['answers', 'currentQuestion', 'lastSyncedAt',
+                       'updatedAt', 'endsAt', 'clientEndsAtMillis',
+                       'status', 'submittedAt', 'revision'])
+        && validJobExamSessionUpdate(request.resource.data, resource.data);
+      allow delete: if false;
+    }
+    function validJobExamAuditLog(d, userId) {
+      return d.keys().hasOnly(['uid', 'event', 'examSlug', 'mockId',
+              'sessionId', 'bundleId', 'createdAt', 'detail'])
+        && d.get('uid', '') == userId
+        && d.get('event', '') in ['mock_started', 'mock_submitted',
+             'mock_abandoned', 'mock_submit_failed']
+        && isStrType(d, 'examSlug')
+        && d.get('examSlug', '').size() > 0
+        && d.get('examSlug', '').size() <= 200
+        && isStrType(d, 'mockId')
+        && d.get('mockId', '').size() > 0
+        && d.get('mockId', '').size() <= 200
+        && isStrType(d, 'sessionId')
+        && d.get('sessionId', '').size() > 0
+        && d.get('sessionId', '').size() <= 200
+        && isStrType(d, 'bundleId')
+        && d.get('bundleId', '').size() > 0
+        && d.get('bundleId', '').size() <= 200
+        && (d.get('detail', null) == null
+            || (isStrType(d, 'detail')
+                && d.get('detail', '').size() <= 500))
+        && isTsType(d, 'createdAt')
+        && d.get('createdAt', null) <= request.time
+        && d.get('createdAt', null) > request.time - duration.value(5, 'm');
+    }
+    match /users/{userId}/jobExamAuditLogs/{logId} {
+      allow read: if isOwner(userId) || isModerator();
+      allow create: if isOwner(userId) && callerActive()
+        && validJobExamAuditLog(request.resource.data, userId);
+      allow update: if false;
+      allow delete: if isAdmin();
+    }
+    match /users/{userId}/examHistory/{examId} {
+      allow read: if isOwner(userId) || isModerator();
+      allow create, update: if isOwner(userId) && callerActive()
+        && request.resource.data.recentQuestionIds is list
+        && request.resource.data.recentQuestionIds.size() <= 500
+        && request.resource.data.lastAttemptNo is int
+        && request.resource.data.lastAttemptNo >= 0
+        && (resource == null
+            || request.resource.data.lastAttemptNo >= resource.data.get('lastAttemptNo', 0))
+        && onlyKeys(['recentQuestionIds', 'lastAttemptNo', 'updatedAt']);
+      allow delete: if false;
+    }
+    match /config/{docId} {
+      allow read: if docId == 'appVersion';
+      allow create, update: if isAdmin() && docId == 'appVersion'
+        && request.resource.data.keys().toSet().hasOnly(['latestVersion', 'minVersion', 'releaseNotes', 'downloadUrl', 'updatedAt'])
+        && isVersionStr(request.resource.data.latestVersion)
+        && isVersionStr(request.resource.data.minVersion)
+        && request.resource.data.releaseNotes is string
+        && request.resource.data.releaseNotes.size() <= 2000
+        && request.resource.data.downloadUrl is string
+        && request.resource.data.downloadUrl.size() > 0
+        && request.resource.data.downloadUrl.size() <= 500
+        && request.resource.data.downloadUrl.matches('^(/|https://).*$')
+        && request.resource.data.updatedAt is timestamp;
+      allow delete: if false;
+    }
+    function isValidOwnerSecurityDoc(d) {
+      return onlyKeys(['lastLoginAt', 'knownDeviceIds', 'mfaEnrolledAt', 'backupCodesUpdatedAt', 'updatedAt'])
+        && isOptTs(d, 'lastLoginAt')
+        && isOptTs(d, 'mfaEnrolledAt')
+        && isOptTs(d, 'backupCodesUpdatedAt')
+        && isOptTs(d, 'updatedAt')
+        && isOptList(d, 'knownDeviceIds');
+    }
+    match /ownerSecurity/{ownerId} {
+      allow get, delete: if isOwnerRole() && isOwner(ownerId);
+      allow list: if false;
+      allow create, update: if isOwnerRole() && isOwner(ownerId)
+        && isValidOwnerSecurityDoc(request.resource.data);
+      match /loginHistory/{entryId} {
+        allow get, list, delete: if isOwnerRole() && isOwner(ownerId);
+        allow create: if isOwnerRole() && isOwner(ownerId)
+          && request.resource.data.keys().toSet().hasOnly(['createdAt', 'deviceId', 'userAgent', 'isNewDevice'])
+          && request.resource.data.createdAt is timestamp
+          && isStr(request.resource.data.deviceId, 40)
+          && request.resource.data.userAgent is string
+          && request.resource.data.userAgent.size() <= 300
+          && request.resource.data.isNewDevice is bool;
+        allow update: if false;
+      }
+      match /backupCodes/{codeHash} {
+        allow get, list, delete: if isOwnerRole() && isOwner(ownerId);
+        allow create: if isOwnerRole() && isOwner(ownerId)
+          && request.resource.data.keys().toSet().hasOnly(['salt', 'createdAt'])
+          && isStr(request.resource.data.salt, 64)
+          && request.resource.data.createdAt is timestamp;
+        allow update: if false;
+      }
+    }
+    match /qpgUsage/{usageId} {
+      allow read: if signedIn() && (resource.data.uid == uid() || isModerator());
+      allow create: if signedIn() && callerActive()
+        && request.resource.data.uid == uid()
+        && isStr(request.resource.data.month, 7)
+        && request.resource.data.freeDownloads == 0
+        && request.resource.data.updatedAt is timestamp
+        && onlyKeys(['uid', 'month', 'freeDownloads', 'updatedAt']);
+      allow update: if signedIn() && callerActive()
+        && resource.data.uid == uid()
+        && request.resource.data.uid == uid()
+        && request.resource.data.month == resource.data.month
+        && request.resource.data.freeDownloads == resource.data.freeDownloads + 1
+        && request.resource.data.freeDownloads <= 3
+        && request.resource.data.updatedAt is timestamp
+        && changedKeys().hasOnly(['freeDownloads', 'updatedAt']);
+      allow delete: if false;
+    }
+    function validQpgProOrderCreate(d) {
+      return signedIn() && callerActive()
+        && d.uid == uid()
+        && d.plan in ['per-paper', 'monthly',
+          'class-6-8', 'class-9-10', 'class-11-12',
+          'per-subject', 'subject-teacher',
+          'bundle-6-8', 'bundle-6-10',
+          'coaching-6-12']
+        && ((d.plan == 'per-paper' && d.amountBdt == 49)
+          || (d.plan == 'monthly' && d.amountBdt == 199)
+          || (d.plan == 'class-6-8' && d.amountBdt == 300)
+          || (d.plan == 'class-9-10' && d.amountBdt == 450)
+          || (d.plan == 'class-11-12' && d.amountBdt == 390)
+          || (d.plan == 'per-subject' && d.amountBdt == 75)
+          || (d.plan == 'subject-teacher' && d.amountBdt == 210)
+          || (d.plan == 'bundle-6-8' && d.amountBdt == 750)
+          || (d.plan == 'bundle-6-10' && d.amountBdt == 1050)
+          || (d.plan == 'coaching-6-12' && d.amountBdt == 1350))
+        && d.paymentMethod in ['bkash', 'nagad']
+        && isStr(d.trxId, 30)
+        && d.trxId.size() >= 6
+        && isStr(d.senderLast3, 3)
+        && d.senderLast3.size() == 3
+        && isOptStrF(d, 'senderWhatsapp', 20)
+        && isOptStrF(d, 'couponCode', 20)
+        && d.source in ['onsite', 'whatsapp']
+        && d.status == 'pending-review'
+        && d.createdAt is timestamp
+        && onlyKeys(['uid', 'plan', 'amountBdt', 'paymentMethod', 'trxId', 'senderLast3', 'senderWhatsapp', 'couponCode', 'status', 'source', 'createdAt']);
+    }
+    function validQpgProOrderUpdate(d, old) {
+      return isModerator()
+        && old.status == 'pending-review'
+        && d.status in ['approved', 'rejected']
+        && d.decidedBy == uid()
+        && d.decidedAt is timestamp
+        && isOptTs(d, 'proStart')
+        && isOptTs(d, 'proEnd')
+        && (d.status == 'rejected'
+          || (d.proStart is timestamp
+            && d.proEnd is timestamp
+            && (d.plan != 'per-paper' || d.remainingUses == 1)))
+        && changedKeys().hasOnly(['status', 'decidedBy', 'decidedAt', 'decisionNote', 'proStart', 'proEnd', 'remainingUses']);
+    }
+    match /qpgProOrders/{orderId} {
+      allow read: if signedIn() && (resource.data.uid == uid() || isModerator());
+      allow create: if validQpgProOrderCreate(request.resource.data);
+      allow update: if validQpgProOrderUpdate(request.resource.data, resource.data);
+      allow update: if signedIn() && callerActive()
+        && resource.data.uid == uid()
+        && resource.data.status == 'approved'
+        && resource.data.plan == 'per-paper'
+        && resource.data.remainingUses > 0
+        && resource.data.proEnd is timestamp
+        && resource.data.proEnd > request.time
+        && request.resource.data.remainingUses == resource.data.remainingUses - 1
+        && changedKeys().hasOnly(['remainingUses']);
+      allow delete: if false;
+    }
+    match /qpgReports/{reportId} {
+      allow read: if signedIn() && (resource.data.reporterId == uid() || isModerator());
+      allow create: if signedIn() && callerActive()
+        && request.resource.data.reporterId == uid()
+        && request.resource.data.status == 'open'
+        && request.resource.data.reason in ['typo', 'wrong-answer', 'wrong-explanation', 'unclear-question', 'other']
+        && request.resource.data.targetType == 'qpgQuestion'
+        && isStr(request.resource.data.questionId, 200)
+        && isStr(request.resource.data.chapterId, 200)
+        && isOptStr(request.resource.data.details, 2000)
+        && request.resource.data.createdAt is timestamp
+        && request.resource.data.get('rewardStatus', 'none') == 'none'
+        && onlyKeys(['reporterId', 'targetType', 'questionId', 'chapterId', 'reason', 'details', 'status', 'createdAt', 'resolvedBy', 'resolvedAt', 'resolutionNote', 'rewardStatus', 'rewardDays', 'rewardGrantedAt', 'rewardExpiresAt']);
+      allow update: if isModerator()
+        && resource.data.status in ['open', 'investigating']
+        && request.resource.data.status in ['open', 'investigating', 'resolved', 'dismissed']
+        && request.resource.data.get('rewardStatus', 'none') in ['none', 'pending', 'granted']
+        && request.resource.data.get('rewardDays', 7) == 7
+        && changedKeys().hasOnly(['status', 'resolvedBy', 'resolvedAt', 'resolutionNote', 'rewardStatus', 'rewardDays', 'rewardGrantedAt', 'rewardExpiresAt']);
+      allow delete: if false;
+    }
+    function validFeedbackQuestionError(d) {
+      return d.get('status', '') == 'pending'
+        && d.get('errorType', '') in ['wrong-answer', 'wrong-explanation', 'typo', 'out-of-syllabus', 'other']
+        && isStrF(d, 'questionId', 200)
+        && isStrF(d, 'questionText', 200)
+        && isStrF(d, 'description', 1000)
+        && d.get('flaggedForCorrection', null) == false
+        && d.get('decidedBy', null) == null
+        && d.get('decidedAt', null) == null
+        && d.get('decisionNote', null) == null
+        && onlyKeys(['type', 'reporterUid', 'status', 'questionId', 'questionText', 'errorType', 'description', 'flaggedForCorrection', 'decidedBy', 'decidedAt', 'decisionNote', 'createdAt', 'updatedAt']);
+    }
+    function validFeedbackContact(d) {
+      return d.get('status', '') == 'pending'
+        && isStrF(d, 'name', 100)
+        && isStrF(d, 'message', 5000)
+        && isOptStrF(d, 'email', 200)
+        && onlyKeys(['type', 'reporterUid', 'status', 'name', 'message', 'email', 'createdAt', 'updatedAt']);
+    }
+    function validFeedbackReport(d) {
+      return d.get('status', '') == 'open'
+        && d.get('reason', '') in ['spam', 'abuse', 'copyright', 'personal-info', 'other']
+        && d.get('targetType', '') in ['post', 'comment', 'socialPost', 'user', 'message']
+        && isStrType(d, 'targetId')
+        && isStrType(d, 'targetAuthorId')
+        && isOptStrF(d, 'details', 2000)
+        && onlyKeys(['type', 'reporterUid', 'status', 'reason', 'targetType', 'targetId', 'targetAuthorId', 'details', 'createdAt', 'updatedAt']);
+    }
+    function validFeedbackCreate(d) {
+      return (d.get('type', '') == 'question-error' && validFeedbackQuestionError(d))
+        || (d.get('type', '') == 'contact' && validFeedbackContact(d))
+        || (d.get('type', '') == 'report' && validFeedbackReport(d));
+    }
+    function validFeedbackQuestionErrorUpdate(old, d) {
+      return d.get('type', '') == old.get('type', '')
+        && old.get('status', '') == 'pending'
+        && d.get('status', '') in ['valid', 'invalid']
+        && d.get('flaggedForCorrection', null) == (d.get('status', '') == 'valid')
+        && d.get('decidedBy', null) == uid()
+        && isTsType(d, 'decidedAt')
+        && isOptStrF(d, 'decisionNote', 500)
+        && changedKeys().hasOnly(['status', 'flaggedForCorrection', 'decidedBy', 'decidedAt', 'decisionNote', 'updatedAt']);
+    }
+    function validFeedbackUpdate(old, d) {
+      return (old.get('type', '') == 'question-error' && validFeedbackQuestionErrorUpdate(old, d))
+        || (old.get('type', '') == 'report' && d.get('type', '') == old.get('type', '') && d.get('reporterUid', null) == old.get('reporterUid', null));
+    }
+    match /feedback/{feedbackId} {
+      allow read: if isModerator()
+        || (signedIn() && resource.data.type == 'report' && resource.data.reporterUid == uid());
+      allow create: if signedIn() && callerActive()
+        && request.resource.data.reporterUid == uid()
+        && request.resource.data.createdAt is timestamp
+        && request.resource.data.updatedAt is timestamp
+        && validFeedbackCreate(request.resource.data);
+      allow update: if isModerator() && validFeedbackUpdate(resource.data, request.resource.data);
+      allow delete: if false;
+    }
+    match /qpgBoards/{boardId} {
+      allow read: if signedIn() && (resource.data.ownerUid == uid() || isModerator() || resource.data.get('shareEnabled', false) == true);
+      allow create: if signedIn() && callerActive()
+        && request.resource.data.ownerUid == uid()
+        && isStr(request.resource.data.title, 200)
+        && isOptStrF(request.resource.data, 'subject', 100)
+        && isOptStrF(request.resource.data, 'classLabel', 100)
+        && isOptStrF(request.resource.data, 'setCode', 10)
+        && request.resource.data.layout in ['separate', 'whole-paper']
+        && request.resource.data.paperRef is map
+        && request.resource.data.slides is list
+        && request.resource.data.slides.size() >= 1
+        && request.resource.data.slides.size() <= 120
+        && request.resource.data.shareEnabled == false
+        && request.resource.data.createdAt is timestamp
+        && request.resource.data.updatedAt is timestamp
+        && onlyKeys(['ownerUid', 'ownerName', 'title', 'subject', 'classLabel', 'setCode', 'layout', 'paperRef', 'slides', 'shareEnabled', 'createdAt', 'updatedAt']);
+      allow update: if signedIn() && callerActive()
+        && (resource.data.ownerUid == uid() || isModerator())
+        && request.resource.data.updatedAt is timestamp
+        && changedKeys().hasOnly(['title', 'subject', 'classLabel', 'setCode', 'layout', 'slides', 'shareEnabled', 'updatedAt']);
+      allow delete: if signedIn() && callerActive()
+        && (resource.data.ownerUid == uid() || isModerator());
+    }
+    function validQpgContributionCreate(d) {
+      return signedIn() && callerActive()
+        && d.contributorUid == uid()
+        && isStr(d.contributorName, 100)
+        && isOptStrF(d, 'institution', 200)
+        && d.stream in ['general', 'madrasah']
+        && isStr(d.classId, 100)
+        && isStr(d.subjectId, 100)
+        && isStr(d.chapterId, 200)
+        && isStr(d.topic, 200)
+        && d.type in ['mcq', 'cq', 'short', 'multi-completion', 'situation-set', 'picture-based']
+        && isStr(d.questionText, 5000)
+        && d.options is list
+        && d.options.size() <= 4
+        && isStr(d.explanation, 5000)
+        && isOptStrF(d, 'source', 500)
+        && d.difficulty in ['easy', 'medium', 'hard']
+        && d.cognitiveLevel in ['unspecified', 'knowledge', 'comprehension', 'application', 'higher']
+        && d.nature in ['unspecified', 'mathematical', 'theoretical']
+        && d.ownWordingConfirmed == true
+        && d.status == 'pending_review'
+        && d.createdAt is timestamp
+        && onlyKeys(['contributorUid', 'contributorName', 'institution', 'stream', 'classId', 'subjectId', 'chapterId', 'topic', 'type', 'questionText', 'options', 'correctAnswer', 'explanation', 'source', 'difficulty', 'cognitiveLevel', 'nature', 'ownWordingConfirmed', 'status', 'createdAt']);
+    }
+    match /qpgContributions/{contributionId} {
+      allow read: if signedIn() && (resource.data.contributorUid == uid() || isModerator());
+      allow create: if validQpgContributionCreate(request.resource.data);
+      allow update: if isModerator()
+        && resource.data.status == 'pending_review'
+        && request.resource.data.status in ['approved', 'rejected']
+        && request.resource.data.reviewedByUid == uid()
+        && request.resource.data.reviewedAt is timestamp
+        && (request.resource.data.status == 'approved'
+          || request.resource.data.get('rejectReason', null) in ['wrong-answer', 'copied-verbatim', 'already-exists', 'off-syllabus', 'low-quality', 'board-claim-unverified'])
+        && isOptTs(request.resource.data, 'couponExpiresAt')
+        && changedKeys().hasOnly(['status', 'reviewedByUid', 'reviewedAt', 'rejectReason', 'rejectNote', 'pointsAwarded', 'couponCode', 'couponExpiresAt', 'couponUsedAt', 'couponUsedOrderId']);
+      allow delete: if false;
+    }
+    match /qpgContributorStats/{statsUid} {
+      allow read: if signedIn();
+      allow create: if signedIn() && callerActive()
+        && statsUid == uid()
+        && request.resource.data.uid == uid()
+        && request.resource.data.totalSubmitted == 1
+        && request.resource.data.approved == 0
+        && request.resource.data.rejected == 0
+        && request.resource.data.points == 0
+        && request.resource.data.level == 'নবীন'
+        && request.resource.data.updatedAt is timestamp
+        && onlyKeys(['uid', 'displayName', 'institution', 'totalSubmitted', 'approved', 'rejected', 'points', 'level', 'updatedAt']);
+      allow update: if signedIn() && callerActive()
+        && statsUid == uid()
+        && resource.data.uid == uid()
+        && request.resource.data.totalSubmitted == resource.data.totalSubmitted + 1
+        && request.resource.data.updatedAt is timestamp
+        && changedKeys().hasOnly(['totalSubmitted', 'updatedAt']);
+      allow update: if isModerator()
+        && request.resource.data.updatedAt is timestamp
+        && changedKeys().hasOnly(['totalSubmitted', 'approved', 'rejected', 'points', 'level', 'updatedAt']);
+      allow delete: if false;
+    }
+    function validQpgCustomOrderCreate(d) {
+      return signedIn() && callerActive()
+        && d.uid == uid()
+        && isStr(d.buyerName, 100)
+        && isOptStrF(d, 'buyerWhatsapp', 20)
+        && isStr(d.className, 100)
+        && isStr(d.subject, 100)
+        && isOptStrF(d, 'chapters', 1000)
+        && isOptStrF(d, 'questionTypes', 1000)
+        && d.totalMarks is int
+        && d.totalMarks > 0
+        && isOptStrF(d, 'markDistribution', 2000)
+        && isOptStrF(d, 'examTitle', 200)
+        && isOptStrF(d, 'institutionName', 200)
+        && isStr(d.dateNeeded, 50)
+        && isOptStrF(d, 'instructions', 2000)
+        && d.priceBdt == 49
+        && isOptStrF(d, 'trxId', 30)
+        && d.status == 'pending_payment'
+        && d.source in ['onsite', 'whatsapp']
+        && d.submittedAt is timestamp
+        && onlyKeys(['uid', 'buyerName', 'buyerWhatsapp', 'className', 'subject', 'chapters', 'questionTypes', 'totalMarks', 'markDistribution', 'examTitle', 'institutionName', 'dateNeeded', 'instructions', 'priceBdt', 'trxId', 'status', 'source', 'submittedAt']);
+    }
+    match /qpgCustomOrders/{orderId} {
+      allow read: if signedIn() && (resource.data.uid == uid() || isModerator());
+      allow create: if validQpgCustomOrderCreate(request.resource.data);
+      allow update: if isModerator()
+        && ((resource.data.status == 'pending_payment' && request.resource.data.status == 'paid')
+          || (resource.data.status == 'paid' && request.resource.data.status == 'building')
+          || (resource.data.status == 'building' && request.resource.data.status == 'delivered'))
+        && request.resource.data.updatedByUid == uid()
+        && isOptTs(request.resource.data, 'paidAt')
+        && isOptTs(request.resource.data, 'deliveredAt')
+        && changedKeys().hasOnly(['status', 'updatedByUid', 'paidAt', 'deliveredAt']);
+      allow delete: if false;
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

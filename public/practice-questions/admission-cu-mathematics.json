@@ -1,0 +1,282 @@
+{
+  "slug": "admission-cu-mathematics",
+  "bank": "admission",
+  "kind": "practice",
+  "exam": "CU",
+  "examBn": "চট্টগ্রাম বিশ্ববিদ্যালয়",
+  "subject": "Mathematics",
+  "subjectBn": "গণিত",
+  "count": 10,
+  "questions": [
+    {
+      "id": "ADMQ-CU116",
+      "questionText": "x² − 9 = 0 সমীকরণের মূল কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "−3"
+        },
+        {
+          "letter": "B",
+          "text": "±3"
+        },
+        {
+          "letter": "C",
+          "text": "3"
+        },
+        {
+          "letter": "D",
+          "text": "9"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "x² = 9 ⇒ x = ±3।",
+      "topic": "বীজগণিত",
+      "difficulty": "easy",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    },
+    {
+      "id": "ADMQ-CU117",
+      "questionText": "sin 90°-এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "√3/2"
+        },
+        {
+          "letter": "B",
+          "text": "0"
+        },
+        {
+          "letter": "C",
+          "text": "1/2"
+        },
+        {
+          "letter": "D",
+          "text": "1"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "sin 90° = 1।",
+      "topic": "ত্রিকোণমিতি",
+      "difficulty": "easy",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    },
+    {
+      "id": "ADMQ-CU118",
+      "questionText": "d/dx (x⁵) = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "5x⁴"
+        },
+        {
+          "letter": "B",
+          "text": "5x⁵"
+        },
+        {
+          "letter": "C",
+          "text": "x⁴"
+        },
+        {
+          "letter": "D",
+          "text": "4x⁵"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "d/dx (x⁵) = 5x⁴।",
+      "topic": "অন্তরীকরণ",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    },
+    {
+      "id": "ADMQ-CU119",
+      "questionText": "∫2x dx = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2x² + C"
+        },
+        {
+          "letter": "B",
+          "text": "2 + C"
+        },
+        {
+          "letter": "C",
+          "text": "x² + C"
+        },
+        {
+          "letter": "D",
+          "text": "x + C"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "∫2x dx = 2·x²/2 + C = x² + C।",
+      "topic": "সমাকলন",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    },
+    {
+      "id": "ADMQ-CU120",
+      "questionText": "(0,0) ও (3,4) বিন্দুর মধ্যবর্তী দূরত্ব কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "5"
+        },
+        {
+          "letter": "B",
+          "text": "3"
+        },
+        {
+          "letter": "C",
+          "text": "4"
+        },
+        {
+          "letter": "D",
+          "text": "7"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "d = √(3²+4²) = √25 = 5।",
+      "topic": "সরলরেখা",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    },
+    {
+      "id": "ADMQ-CU121",
+      "questionText": "x² + y² = 25 বৃত্তের ব্যাসার্ধ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "√5"
+        },
+        {
+          "letter": "B",
+          "text": "25"
+        },
+        {
+          "letter": "C",
+          "text": "10"
+        },
+        {
+          "letter": "D",
+          "text": "5"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "x²+y²=r² ⇒ r²=25 ⇒ r=5।",
+      "topic": "বৃত্ত",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    },
+    {
+      "id": "ADMQ-CU122",
+      "questionText": "একটি ছক্কা নিক্ষেপে ৪-এর বেশি সংখ্যা পাওয়ার সম্ভাবনা কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1/3"
+        },
+        {
+          "letter": "B",
+          "text": "2/3"
+        },
+        {
+          "letter": "C",
+          "text": "1/2"
+        },
+        {
+          "letter": "D",
+          "text": "1/6"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "৪-এর বেশি সংখ্যা ৫ ও ৬, অর্থাৎ ২টি অনুকূল ফলাফল; সম্ভাবনা ২/৬ = ১/৩।",
+      "topic": "সম্ভাবনা",
+      "difficulty": "easy",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    },
+    {
+      "id": "ADMQ-CU123",
+      "questionText": "| 2 0 ; 0 3 | নির্ণায়কের মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "5"
+        },
+        {
+          "letter": "B",
+          "text": "2"
+        },
+        {
+          "letter": "C",
+          "text": "6"
+        },
+        {
+          "letter": "D",
+          "text": "0"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "নির্ণায়ক = 2×3 − 0×0 = 6।",
+      "topic": "ম্যাট্রিক্স",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    },
+    {
+      "id": "ADMQ-CU124",
+      "questionText": "i²-এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1"
+        },
+        {
+          "letter": "B",
+          "text": "−1"
+        },
+        {
+          "letter": "C",
+          "text": "0"
+        },
+        {
+          "letter": "D",
+          "text": "i"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "i = √(−1), তাই i² = −1।",
+      "topic": "জটিল সংখ্যা",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    },
+    {
+      "id": "ADMQ-CU125",
+      "questionText": "lim(x→0) sin x / x = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0"
+        },
+        {
+          "letter": "B",
+          "text": "1"
+        },
+        {
+          "letter": "C",
+          "text": "−1"
+        },
+        {
+          "letter": "D",
+          "text": "∞"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "প্রমাণিত সীমা: lim(x→0) sin x/x = 1।",
+      "topic": "সীমা",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    }
+  ]
+}

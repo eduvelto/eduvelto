@@ -1,0 +1,3333 @@
+{
+  "slug": "job-ministries-english",
+  "bank": "job",
+  "kind": "practice",
+  "exam": "ministries",
+  "examBn": "মন্ত্রণালয়",
+  "subject": "English",
+  "subjectBn": "ইংরেজি",
+  "count": 123,
+  "questions": [
+    {
+      "id": "JOBQ-M241",
+      "questionText": "He ___ here yesterday. (come)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "comes"
+        },
+        {
+          "letter": "B",
+          "text": "came"
+        },
+        {
+          "letter": "C",
+          "text": "coming"
+        },
+        {
+          "letter": "D",
+          "text": "come"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "yesterday অতীতের চিহ্ন — came।",
+      "topic": "Right form of verbs",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M243",
+      "questionText": "He is senior ___ me.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "than"
+        },
+        {
+          "letter": "B",
+          "text": "to"
+        },
+        {
+          "letter": "C",
+          "text": "from"
+        },
+        {
+          "letter": "D",
+          "text": "of"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Senior to ব্যবহৃত হয় (senior than নয়)।",
+      "topic": "Preposition",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M244",
+      "questionText": "The cow lives ___ grass.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "in"
+        },
+        {
+          "letter": "B",
+          "text": "on"
+        },
+        {
+          "letter": "C",
+          "text": "with"
+        },
+        {
+          "letter": "D",
+          "text": "by"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "খাদ্য হিসেবে grass-এর আগে on বসে।",
+      "topic": "Preposition",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M245",
+      "questionText": "The synonym of 'Small' is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Big"
+        },
+        {
+          "letter": "B",
+          "text": "Little"
+        },
+        {
+          "letter": "C",
+          "text": "Large"
+        },
+        {
+          "letter": "D",
+          "text": "Huge"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Small-এর synonym Little।",
+      "topic": "Synonym",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M246",
+      "questionText": "The synonym of 'Permit' is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Forbid"
+        },
+        {
+          "letter": "B",
+          "text": "Allow"
+        },
+        {
+          "letter": "C",
+          "text": "Prevent"
+        },
+        {
+          "letter": "D",
+          "text": "Refuse"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Permit-এর synonym Allow।",
+      "topic": "Synonym",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M247",
+      "questionText": "The antonym of 'Arrogant' is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Proud"
+        },
+        {
+          "letter": "B",
+          "text": "Humble"
+        },
+        {
+          "letter": "C",
+          "text": "Rude"
+        },
+        {
+          "letter": "D",
+          "text": "Haughty"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Arrogant-এর antonym Humble।",
+      "topic": "Antonym",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M248",
+      "questionText": "The antonym of 'Scarce' is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Rare"
+        },
+        {
+          "letter": "B",
+          "text": "Abundant"
+        },
+        {
+          "letter": "C",
+          "text": "Short"
+        },
+        {
+          "letter": "D",
+          "text": "Little"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Scarce-এর antonym Abundant।",
+      "topic": "Antonym",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M249",
+      "questionText": "'To take to task' means —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "to assign work"
+        },
+        {
+          "letter": "B",
+          "text": "to scold or rebuke"
+        },
+        {
+          "letter": "C",
+          "text": "to take a test"
+        },
+        {
+          "letter": "D",
+          "text": "to do a task"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "To take to task অর্থ তিরস্কার করা / দোষ ধরা।",
+      "topic": "Idioms",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M250",
+      "questionText": "'In cold blood' means —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "in winter"
+        },
+        {
+          "letter": "B",
+          "text": "deliberately and without emotion"
+        },
+        {
+          "letter": "C",
+          "text": "with fever"
+        },
+        {
+          "letter": "D",
+          "text": "in fear"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "In cold blood অর্থ ঠান্ডা মাথায়, নির্দয়ভাবে।",
+      "topic": "Idioms",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M251",
+      "questionText": "Choose the passive form of: 'Open the door.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Let the door be opened."
+        },
+        {
+          "letter": "B",
+          "text": "The door is opened."
+        },
+        {
+          "letter": "C",
+          "text": "Let the door open."
+        },
+        {
+          "letter": "D",
+          "text": "The door was opened."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Imperative sentence-এর passive: Let + object + be + past participle।",
+      "topic": "Voice",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M252",
+      "questionText": "She said, 'I am reading.' The indirect speech is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "She said that she is reading."
+        },
+        {
+          "letter": "B",
+          "text": "She said that she was reading."
+        },
+        {
+          "letter": "C",
+          "text": "She said that I was reading."
+        },
+        {
+          "letter": "D",
+          "text": "She said that she had read."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Reporting verb past tense হলে am → was হয়।",
+      "topic": "Narration",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M253",
+      "questionText": "___ water is essential for life.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A"
+        },
+        {
+          "letter": "B",
+          "text": "An"
+        },
+        {
+          "letter": "C",
+          "text": "The"
+        },
+        {
+          "letter": "D",
+          "text": "No article"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সাধারণ অর্থে water-এর আগে কোনো article বসে না।",
+      "topic": "Article",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M254",
+      "questionText": "What is the plural form of 'Crisis'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Crisises"
+        },
+        {
+          "letter": "B",
+          "text": "Crises"
+        },
+        {
+          "letter": "C",
+          "text": "Crisis"
+        },
+        {
+          "letter": "D",
+          "text": "Crisiss"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Crisis-এর plural Crises।",
+      "topic": "Plural number",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M255",
+      "questionText": "The correct spelling of the word 'separate' is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Seperate"
+        },
+        {
+          "letter": "B",
+          "text": "Separate"
+        },
+        {
+          "letter": "C",
+          "text": "Saperate"
+        },
+        {
+          "letter": "D",
+          "text": "Seperete"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক বানান Separate।",
+      "topic": "Spelling",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M256",
+      "questionText": "Gold is ___ than silver. (precious)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "precious"
+        },
+        {
+          "letter": "B",
+          "text": "more precious"
+        },
+        {
+          "letter": "C",
+          "text": "most precious"
+        },
+        {
+          "letter": "D",
+          "text": "preciouser"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "দুই সিলেবলের বেশি adjective-এ more ব্যবহৃত হয়: more precious।",
+      "topic": "Degree",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M257",
+      "questionText": "Neither of the two boys ___ come.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "have"
+        },
+        {
+          "letter": "B",
+          "text": "has"
+        },
+        {
+          "letter": "C",
+          "text": "are"
+        },
+        {
+          "letter": "D",
+          "text": "were"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Neither of-এর পর singular verb — has।",
+      "topic": "Subject-verb agreement",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M258",
+      "questionText": "One who hates women is called —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Philanthropist"
+        },
+        {
+          "letter": "B",
+          "text": "Misanthrope"
+        },
+        {
+          "letter": "C",
+          "text": "Misogynist"
+        },
+        {
+          "letter": "D",
+          "text": "Humanist"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Misogynist অর্থ নারীবিদ্বেষী।",
+      "topic": "One-word substitution",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M259",
+      "questionText": "Choose the correct English of: 'তিনি একজন ভালো শিক্ষক।'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "He is a good teacher."
+        },
+        {
+          "letter": "B",
+          "text": "He is good teacher."
+        },
+        {
+          "letter": "C",
+          "text": "He are a good teacher."
+        },
+        {
+          "letter": "D",
+          "text": "He is an good teacher."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক অনুবাদ: He is a good teacher।",
+      "topic": "Translation",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M260",
+      "questionText": "Who wrote 'Of Mice and Men'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "John Steinbeck"
+        },
+        {
+          "letter": "B",
+          "text": "Harper Lee"
+        },
+        {
+          "letter": "C",
+          "text": "Truman Capote"
+        },
+        {
+          "letter": "D",
+          "text": "J. D. Salinger"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Of Mice and Men' is a novella by John Steinbeck.",
+      "topic": "English literature",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M743",
+      "questionText": "It ___ for two hours. (rain)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "rains"
+        },
+        {
+          "letter": "B",
+          "text": "has been raining"
+        },
+        {
+          "letter": "C",
+          "text": "is raining"
+        },
+        {
+          "letter": "D",
+          "text": "rained"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "for two hours + চলমান — present perfect continuous has been raining।",
+      "topic": "Right form of verbs",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M744",
+      "questionText": "The train is bound ___ Dhaka.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "for"
+        },
+        {
+          "letter": "B",
+          "text": "to"
+        },
+        {
+          "letter": "C",
+          "text": "at"
+        },
+        {
+          "letter": "D",
+          "text": "in"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "A vehicle heading to a destination is 'bound for' that place.",
+      "topic": "Preposition",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M745",
+      "questionText": "The train arrived ___ time.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "on"
+        },
+        {
+          "letter": "B",
+          "text": "in"
+        },
+        {
+          "letter": "C",
+          "text": "at"
+        },
+        {
+          "letter": "D",
+          "text": "with"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সময়মতো অর্থে in time ব্যবহৃত হয়।",
+      "topic": "Preposition",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M746",
+      "questionText": "___ sky is blue.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A"
+        },
+        {
+          "letter": "B",
+          "text": "An"
+        },
+        {
+          "letter": "C",
+          "text": "The"
+        },
+        {
+          "letter": "D",
+          "text": "No article"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "একমাত্র আকাশ বোঝাতে The বসে।",
+      "topic": "Article",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M747",
+      "questionText": "The synonym of 'Fast' is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Slow"
+        },
+        {
+          "letter": "B",
+          "text": "Quick"
+        },
+        {
+          "letter": "C",
+          "text": "Late"
+        },
+        {
+          "letter": "D",
+          "text": "Lazy"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Fast-এর synonym Quick।",
+      "topic": "Synonym",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M748",
+      "questionText": "The synonym of 'Sad' is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Happy"
+        },
+        {
+          "letter": "B",
+          "text": "Unhappy"
+        },
+        {
+          "letter": "C",
+          "text": "Glad"
+        },
+        {
+          "letter": "D",
+          "text": "Cheerful"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Sad-এর synonym Unhappy।",
+      "topic": "Synonym",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M749",
+      "questionText": "The antonym of 'Near' is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Close"
+        },
+        {
+          "letter": "B",
+          "text": "Far"
+        },
+        {
+          "letter": "C",
+          "text": "Next"
+        },
+        {
+          "letter": "D",
+          "text": "Beside"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Near-এর antonym Far।",
+      "topic": "Antonym",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M750",
+      "questionText": "The antonym of 'Above' is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Over"
+        },
+        {
+          "letter": "B",
+          "text": "Below"
+        },
+        {
+          "letter": "C",
+          "text": "Up"
+        },
+        {
+          "letter": "D",
+          "text": "High"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Above-এর antonym Below।",
+      "topic": "Antonym",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M751",
+      "questionText": "Choose the passive form of: 'He is doing the work.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The work is done by him."
+        },
+        {
+          "letter": "B",
+          "text": "The work was done by him."
+        },
+        {
+          "letter": "C",
+          "text": "The work is being done by him."
+        },
+        {
+          "letter": "D",
+          "text": "The work has been done by him."
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Present continuous-এর passive: is being + past participle।",
+      "topic": "Voice",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M752",
+      "questionText": "Choose the passive form of: 'They have built a house.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A house is built by them."
+        },
+        {
+          "letter": "B",
+          "text": "A house was built by them."
+        },
+        {
+          "letter": "C",
+          "text": "A house has been built by them."
+        },
+        {
+          "letter": "D",
+          "text": "A house is being built by them."
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Present perfect-এর passive: has been + past participle।",
+      "topic": "Voice",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M753",
+      "questionText": "He said to me, 'You are honest.' The indirect speech is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "He told me that you are honest."
+        },
+        {
+          "letter": "B",
+          "text": "He told me that I was honest."
+        },
+        {
+          "letter": "C",
+          "text": "He told me that he was honest."
+        },
+        {
+          "letter": "D",
+          "text": "He said to me that I am honest."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "said to → told; you → I; are → was।",
+      "topic": "Narration",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M754",
+      "questionText": "The correct spelling of the word 'address' is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Adress"
+        },
+        {
+          "letter": "B",
+          "text": "Address"
+        },
+        {
+          "letter": "C",
+          "text": "Addres"
+        },
+        {
+          "letter": "D",
+          "text": "Addrress"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক বানান Address।",
+      "topic": "Spelling",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M755",
+      "questionText": "The correct spelling of the word 'knowledge' is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Knowlege"
+        },
+        {
+          "letter": "B",
+          "text": "Knowledge"
+        },
+        {
+          "letter": "C",
+          "text": "Knowladge"
+        },
+        {
+          "letter": "D",
+          "text": "Knoledge"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক বানান Knowledge।",
+      "topic": "Spelling",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M756",
+      "questionText": "He is the ___ of all. (tall)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "taller"
+        },
+        {
+          "letter": "B",
+          "text": "tallest"
+        },
+        {
+          "letter": "C",
+          "text": "tall"
+        },
+        {
+          "letter": "D",
+          "text": "more tall"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Superlative degree: the tallest।",
+      "topic": "Degree",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M757",
+      "questionText": "This book is ___ than that one. (interesting)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "interesting"
+        },
+        {
+          "letter": "B",
+          "text": "more interesting"
+        },
+        {
+          "letter": "C",
+          "text": "most interesting"
+        },
+        {
+          "letter": "D",
+          "text": "interestinger"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Comparative degree: more interesting than।",
+      "topic": "Degree",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M758",
+      "questionText": "'To put the cart before the horse' means —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "to travel fast"
+        },
+        {
+          "letter": "B",
+          "text": "to do things in the wrong order"
+        },
+        {
+          "letter": "C",
+          "text": "to work hard"
+        },
+        {
+          "letter": "D",
+          "text": "to be careful"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "To put the cart before the horse অর্থ কাজের ভুল ক্রম করা।",
+      "topic": "Idioms",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M759",
+      "questionText": "'To be in the same boat' means —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "to travel by boat"
+        },
+        {
+          "letter": "B",
+          "text": "to be in the same difficult situation"
+        },
+        {
+          "letter": "C",
+          "text": "to share a boat"
+        },
+        {
+          "letter": "D",
+          "text": "to be good friends"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "To be in the same boat অর্থ একই কঠিন পরিস্থিতিতে থাকা।",
+      "topic": "Idioms",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M760",
+      "questionText": "One who studies animals is called —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Botanist"
+        },
+        {
+          "letter": "B",
+          "text": "Zoologist"
+        },
+        {
+          "letter": "C",
+          "text": "Geologist"
+        },
+        {
+          "letter": "D",
+          "text": "Astronomer"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "প্রাণী নিয়ে অধ্যয়ন করেন যিনি — Zoologist।",
+      "topic": "One-word substitution",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M761",
+      "questionText": "Who wrote 'The Canterville Ghost'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Oscar Wilde"
+        },
+        {
+          "letter": "B",
+          "text": "Charles Dickens"
+        },
+        {
+          "letter": "C",
+          "text": "Mark Twain"
+        },
+        {
+          "letter": "D",
+          "text": "H. G. Wells"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'The Canterville Ghost' (১৮৮৭) অস্কার ওয়াইল্ডের রচনা।",
+      "topic": "English literature",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-0353",
+      "questionText": "She ___ a letter yesterday.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "write"
+        },
+        {
+          "letter": "B",
+          "text": "writes"
+        },
+        {
+          "letter": "C",
+          "text": "wrote"
+        },
+        {
+          "letter": "D",
+          "text": "written"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "With 'yesterday', past simple 'wrote' is needed.",
+      "topic": "Right form of verbs",
+      "difficulty": "easy",
+      "source": "Ministry/Department recruitment circulars (per-post) — common pattern DGFood Office Assistant-cum-Computer Typist (notice 20 Sep 2025): MCQ 100 (Bangla 30, English 30, Math 20, GK 20) + viva 10; 90 min"
+    },
+    {
+      "id": "JOBQ-0354",
+      "questionText": "I prefer tea ___ coffee.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "to"
+        },
+        {
+          "letter": "B",
+          "text": "than"
+        },
+        {
+          "letter": "C",
+          "text": "from"
+        },
+        {
+          "letter": "D",
+          "text": "over"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Prefer ... to ...' is the correct construction.",
+      "topic": "Preposition",
+      "difficulty": "easy",
+      "source": "Ministry/Department recruitment circulars (per-post) — common pattern DGFood Office Assistant-cum-Computer Typist (notice 20 Sep 2025): MCQ 100 (Bangla 30, English 30, Math 20, GK 20) + viva 10; 90 min"
+    },
+    {
+      "id": "JOBQ-0355",
+      "questionText": "The synonym of 'Rapid' is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Slow"
+        },
+        {
+          "letter": "B",
+          "text": "Fast"
+        },
+        {
+          "letter": "C",
+          "text": "Late"
+        },
+        {
+          "letter": "D",
+          "text": "Weak"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Rapid' means fast.",
+      "topic": "Synonym",
+      "difficulty": "easy",
+      "source": "Ministry/Department recruitment circulars (per-post) — common pattern DGFood Office Assistant-cum-Computer Typist (notice 20 Sep 2025): MCQ 100 (Bangla 30, English 30, Math 20, GK 20) + viva 10; 90 min"
+    },
+    {
+      "id": "JOBQ-0356",
+      "questionText": "The antonym of 'Honest' is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Dishonest"
+        },
+        {
+          "letter": "B",
+          "text": "Truthful"
+        },
+        {
+          "letter": "C",
+          "text": "Sincere"
+        },
+        {
+          "letter": "D",
+          "text": "Loyal"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Honest' means truthful; its opposite is 'dishonest'.",
+      "topic": "Antonym",
+      "difficulty": "easy",
+      "source": "Ministry/Department recruitment circulars (per-post) — common pattern DGFood Office Assistant-cum-Computer Typist (notice 20 Sep 2025): MCQ 100 (Bangla 30, English 30, Math 20, GK 20) + viva 10; 90 min"
+    },
+    {
+      "id": "JOBQ-0357",
+      "questionText": "'At sixes and sevens' means —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "In confusion"
+        },
+        {
+          "letter": "B",
+          "text": "In agreement"
+        },
+        {
+          "letter": "C",
+          "text": "In a hurry"
+        },
+        {
+          "letter": "D",
+          "text": "In danger"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The idiom 'at sixes and sevens' means in a state of confusion or disorder.",
+      "topic": "Idioms and phrases",
+      "difficulty": "medium",
+      "source": "Ministry/Department recruitment circulars (per-post) — common pattern DGFood Office Assistant-cum-Computer Typist (notice 20 Sep 2025): MCQ 100 (Bangla 30, English 30, Math 20, GK 20) + viva 10; 90 min"
+    },
+    {
+      "id": "JOBQ-0358",
+      "questionText": "Select the correctly spelt word.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Neccessary"
+        },
+        {
+          "letter": "B",
+          "text": "Necessary"
+        },
+        {
+          "letter": "C",
+          "text": "Necesary"
+        },
+        {
+          "letter": "D",
+          "text": "Neccesary"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Necessary' is the correct spelling.",
+      "topic": "Spelling",
+      "difficulty": "easy",
+      "source": "Ministry/Department recruitment circulars (per-post) — common pattern DGFood Office Assistant-cum-Computer Typist (notice 20 Sep 2025): MCQ 100 (Bangla 30, English 30, Math 20, GK 20) + viva 10; 90 min"
+    },
+    {
+      "id": "JOBQ-0359",
+      "questionText": "Choose the passive form of: 'He gave me a pen.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A pen was given to me by him."
+        },
+        {
+          "letter": "B",
+          "text": "A pen is given to me by him."
+        },
+        {
+          "letter": "C",
+          "text": "A pen has been given to me by him."
+        },
+        {
+          "letter": "D",
+          "text": "A pen gave to me by him."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Past simple active becomes past simple passive: 'was given'.",
+      "topic": "Voice",
+      "difficulty": "medium",
+      "source": "Ministry/Department recruitment circulars (per-post) — common pattern DGFood Office Assistant-cum-Computer Typist (notice 20 Sep 2025): MCQ 100 (Bangla 30, English 30, Math 20, GK 20) + viva 10; 90 min"
+    },
+    {
+      "id": "JOBQ-0360",
+      "questionText": "He said, 'I will come.' The indirect speech is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "He said that he would come."
+        },
+        {
+          "letter": "B",
+          "text": "He said that he will come."
+        },
+        {
+          "letter": "C",
+          "text": "He said that I would come."
+        },
+        {
+          "letter": "D",
+          "text": "He said that he shall come."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Will' shifts to 'would' in indirect speech.",
+      "topic": "Narration",
+      "difficulty": "medium",
+      "source": "Ministry/Department recruitment circulars (per-post) — common pattern DGFood Office Assistant-cum-Computer Typist (notice 20 Sep 2025): MCQ 100 (Bangla 30, English 30, Math 20, GK 20) + viva 10; 90 min"
+    },
+    {
+      "id": "JOBQ-0361",
+      "questionText": "Give me ___ umbrella.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "a"
+        },
+        {
+          "letter": "B",
+          "text": "an"
+        },
+        {
+          "letter": "C",
+          "text": "the"
+        },
+        {
+          "letter": "D",
+          "text": "no article"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Umbrella' begins with a vowel sound, so 'an' is used.",
+      "topic": "Article",
+      "difficulty": "easy",
+      "source": "Ministry/Department recruitment circulars (per-post) — common pattern DGFood Office Assistant-cum-Computer Typist (notice 20 Sep 2025): MCQ 100 (Bangla 30, English 30, Math 20, GK 20) + viva 10; 90 min"
+    },
+    {
+      "id": "JOBQ-0362",
+      "questionText": "What is the plural form of 'Woman'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Womans"
+        },
+        {
+          "letter": "B",
+          "text": "Women"
+        },
+        {
+          "letter": "C",
+          "text": "Womens"
+        },
+        {
+          "letter": "D",
+          "text": "Womanses"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The plural of 'woman' is 'women'.",
+      "topic": "Plural number",
+      "difficulty": "easy",
+      "source": "Ministry/Department recruitment circulars (per-post) — common pattern DGFood Office Assistant-cum-Computer Typist (notice 20 Sep 2025): MCQ 100 (Bangla 30, English 30, Math 20, GK 20) + viva 10; 90 min"
+    },
+    {
+      "id": "JOBQ-J476",
+      "questionText": "Choose the synonym of 'Faithful'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Faithless"
+        },
+        {
+          "letter": "B",
+          "text": "Loyal"
+        },
+        {
+          "letter": "C",
+          "text": "False"
+        },
+        {
+          "letter": "D",
+          "text": "Disloyal"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Faithful' means loyal.",
+      "topic": "Synonyms",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J477",
+      "questionText": "Choose the synonym of 'Generous'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Greedy"
+        },
+        {
+          "letter": "B",
+          "text": "Miserly"
+        },
+        {
+          "letter": "C",
+          "text": "Kind"
+        },
+        {
+          "letter": "D",
+          "text": "Selfish"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'Generous' means kind and giving.",
+      "topic": "Synonyms",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J478",
+      "questionText": "Choose the synonym of 'Humble'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Vain"
+        },
+        {
+          "letter": "B",
+          "text": "Proud"
+        },
+        {
+          "letter": "C",
+          "text": "Arrogant"
+        },
+        {
+          "letter": "D",
+          "text": "Modest"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'Humble' means modest.",
+      "topic": "Synonyms",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J479",
+      "questionText": "Choose the synonym of 'Diligent'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Industrious"
+        },
+        {
+          "letter": "B",
+          "text": "Lazy"
+        },
+        {
+          "letter": "C",
+          "text": "Idle"
+        },
+        {
+          "letter": "D",
+          "text": "Careless"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Diligent' means industrious — hard-working.",
+      "topic": "Synonyms",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J480",
+      "questionText": "Choose the synonym of 'Silent'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Quiet"
+        },
+        {
+          "letter": "B",
+          "text": "Noisy"
+        },
+        {
+          "letter": "C",
+          "text": "Loud"
+        },
+        {
+          "letter": "D",
+          "text": "Talkative"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Silent' means quiet.",
+      "topic": "Synonyms",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J481",
+      "questionText": "Choose the synonym of 'Wise'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Dull"
+        },
+        {
+          "letter": "B",
+          "text": "Ignorant"
+        },
+        {
+          "letter": "C",
+          "text": "Sagacious"
+        },
+        {
+          "letter": "D",
+          "text": "Foolish"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'Wise' means sagacious — having good judgement.",
+      "topic": "Synonyms",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J482",
+      "questionText": "Choose the synonym of 'Polite'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Impudent"
+        },
+        {
+          "letter": "B",
+          "text": "Harsh"
+        },
+        {
+          "letter": "C",
+          "text": "Courteous"
+        },
+        {
+          "letter": "D",
+          "text": "Rude"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'Polite' means courteous.",
+      "topic": "Synonyms",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J483",
+      "questionText": "Choose the synonym of 'Famous'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Renowned"
+        },
+        {
+          "letter": "B",
+          "text": "Hidden"
+        },
+        {
+          "letter": "C",
+          "text": "Unknown"
+        },
+        {
+          "letter": "D",
+          "text": "Obscure"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Famous' means renowned.",
+      "topic": "Synonyms",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J484",
+      "questionText": "Choose the synonym of 'Empty'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Full"
+        },
+        {
+          "letter": "B",
+          "text": "Crowded"
+        },
+        {
+          "letter": "C",
+          "text": "Vacant"
+        },
+        {
+          "letter": "D",
+          "text": "Loaded"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'Empty' means vacant.",
+      "topic": "Synonyms",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J485",
+      "questionText": "Choose the synonym of 'Safe'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Risky"
+        },
+        {
+          "letter": "B",
+          "text": "Dangerous"
+        },
+        {
+          "letter": "C",
+          "text": "Unsafe"
+        },
+        {
+          "letter": "D",
+          "text": "Secure"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'Safe' means secure.",
+      "topic": "Synonyms",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J486",
+      "questionText": "Choose the antonym of 'Generous'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Liberal"
+        },
+        {
+          "letter": "B",
+          "text": "Miserly"
+        },
+        {
+          "letter": "C",
+          "text": "Kind"
+        },
+        {
+          "letter": "D",
+          "text": "Charitable"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The antonym of 'generous' is 'miserly'.",
+      "topic": "Antonyms",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J487",
+      "questionText": "Choose the antonym of 'Humble'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Submissive"
+        },
+        {
+          "letter": "B",
+          "text": "Modest"
+        },
+        {
+          "letter": "C",
+          "text": "Meek"
+        },
+        {
+          "letter": "D",
+          "text": "Proud"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "The antonym of 'humble' is 'proud'.",
+      "topic": "Antonyms",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J488",
+      "questionText": "Choose the antonym of 'Silent'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Noisy"
+        },
+        {
+          "letter": "B",
+          "text": "Quiet"
+        },
+        {
+          "letter": "C",
+          "text": "Still"
+        },
+        {
+          "letter": "D",
+          "text": "Calm"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The antonym of 'silent' is 'noisy'.",
+      "topic": "Antonyms",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J489",
+      "questionText": "Choose the antonym of 'Wise'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Foolish"
+        },
+        {
+          "letter": "B",
+          "text": "Learned"
+        },
+        {
+          "letter": "C",
+          "text": "Prudent"
+        },
+        {
+          "letter": "D",
+          "text": "Sagacious"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The antonym of 'wise' is 'foolish'.",
+      "topic": "Antonyms",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J490",
+      "questionText": "Choose the antonym of 'Polite'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Civil"
+        },
+        {
+          "letter": "B",
+          "text": "Courteous"
+        },
+        {
+          "letter": "C",
+          "text": "Gentle"
+        },
+        {
+          "letter": "D",
+          "text": "Rude"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "The antonym of 'polite' is 'rude'.",
+      "topic": "Antonyms",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J491",
+      "questionText": "Choose the antonym of 'Famous'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Noted"
+        },
+        {
+          "letter": "B",
+          "text": "Unknown"
+        },
+        {
+          "letter": "C",
+          "text": "Renowned"
+        },
+        {
+          "letter": "D",
+          "text": "Celebrated"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The antonym of 'famous' is 'unknown'.",
+      "topic": "Antonyms",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J492",
+      "questionText": "Choose the antonym of 'Safe'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Harmless"
+        },
+        {
+          "letter": "B",
+          "text": "Dangerous"
+        },
+        {
+          "letter": "C",
+          "text": "Protected"
+        },
+        {
+          "letter": "D",
+          "text": "Secure"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The antonym of 'safe' is 'dangerous'.",
+      "topic": "Antonyms",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J493",
+      "questionText": "Choose the antonym of 'Diligent'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Hard-working"
+        },
+        {
+          "letter": "B",
+          "text": "Lazy"
+        },
+        {
+          "letter": "C",
+          "text": "Industrious"
+        },
+        {
+          "letter": "D",
+          "text": "Active"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The antonym of 'diligent' is 'lazy'.",
+      "topic": "Antonyms",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J494",
+      "questionText": "Choose the antonym of 'Faithful'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "True"
+        },
+        {
+          "letter": "B",
+          "text": "Devoted"
+        },
+        {
+          "letter": "C",
+          "text": "Loyal"
+        },
+        {
+          "letter": "D",
+          "text": "Disloyal"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "The antonym of 'faithful' is 'disloyal'.",
+      "topic": "Antonyms",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J495",
+      "questionText": "Choose the antonym of 'Empty'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Full"
+        },
+        {
+          "letter": "B",
+          "text": "Blank"
+        },
+        {
+          "letter": "C",
+          "text": "Vacant"
+        },
+        {
+          "letter": "D",
+          "text": "Hollow"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The antonym of 'empty' is 'full'.",
+      "topic": "Antonyms",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J496",
+      "questionText": "Choose the correctly spelt word — 'millennium'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Millenniam"
+        },
+        {
+          "letter": "B",
+          "text": "Millennium"
+        },
+        {
+          "letter": "C",
+          "text": "Millenium"
+        },
+        {
+          "letter": "D",
+          "text": "Milennium"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The correct spelling is 'millennium'.",
+      "topic": "Spelling",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J497",
+      "questionText": "Choose the correctly spelt word — 'harassment'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Harrassment"
+        },
+        {
+          "letter": "B",
+          "text": "Harassmant"
+        },
+        {
+          "letter": "C",
+          "text": "Harassment"
+        },
+        {
+          "letter": "D",
+          "text": "Harrasment"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "The correct spelling is 'harassment'.",
+      "topic": "Spelling",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J498",
+      "questionText": "Choose the correctly spelt word — 'possession'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Possesion"
+        },
+        {
+          "letter": "B",
+          "text": "Posession"
+        },
+        {
+          "letter": "C",
+          "text": "Possession"
+        },
+        {
+          "letter": "D",
+          "text": "Possesson"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "The correct spelling is 'possession'.",
+      "topic": "Spelling",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J499",
+      "questionText": "Choose the correctly spelt word — 'questionnaire'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Questionaire"
+        },
+        {
+          "letter": "B",
+          "text": "Questionnair"
+        },
+        {
+          "letter": "C",
+          "text": "Questionnare"
+        },
+        {
+          "letter": "D",
+          "text": "Questionnaire"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "The correct spelling is 'questionnaire'.",
+      "topic": "Spelling",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J500",
+      "questionText": "Choose the correctly spelt word — 'rhythm'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Rhythm"
+        },
+        {
+          "letter": "B",
+          "text": "Rhythem"
+        },
+        {
+          "letter": "C",
+          "text": "Rhytm"
+        },
+        {
+          "letter": "D",
+          "text": "Rythm"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The correct spelling is 'rhythm'.",
+      "topic": "Spelling",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J501",
+      "questionText": "Choose the correctly spelt word — 'threshold'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Thresold"
+        },
+        {
+          "letter": "B",
+          "text": "Threshold"
+        },
+        {
+          "letter": "C",
+          "text": "Threshould"
+        },
+        {
+          "letter": "D",
+          "text": "Threshhold"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The correct spelling is 'threshold'.",
+      "topic": "Spelling",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J502",
+      "questionText": "Choose the correctly spelt word — 'vacuum'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Vacume"
+        },
+        {
+          "letter": "B",
+          "text": "Vacuume"
+        },
+        {
+          "letter": "C",
+          "text": "Vacuum"
+        },
+        {
+          "letter": "D",
+          "text": "Vaccum"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "The correct spelling is 'vacuum'.",
+      "topic": "Spelling",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J503",
+      "questionText": "Choose the correctly spelt word — 'conscious'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Concious"
+        },
+        {
+          "letter": "B",
+          "text": "Conscious"
+        },
+        {
+          "letter": "C",
+          "text": "Consious"
+        },
+        {
+          "letter": "D",
+          "text": "Consciouse"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The correct spelling is 'conscious'.",
+      "topic": "Spelling",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J504",
+      "questionText": "I am tired ___ walking.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "by"
+        },
+        {
+          "letter": "B",
+          "text": "of"
+        },
+        {
+          "letter": "C",
+          "text": "in"
+        },
+        {
+          "letter": "D",
+          "text": "from"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Tired of' is the correct use.",
+      "topic": "Preposition",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J505",
+      "questionText": "She is angry ___ me.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "on"
+        },
+        {
+          "letter": "B",
+          "text": "with"
+        },
+        {
+          "letter": "C",
+          "text": "to"
+        },
+        {
+          "letter": "D",
+          "text": "at"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Angry with' a person.",
+      "topic": "Preposition",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J506",
+      "questionText": "He is angry ___ my conduct.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "on"
+        },
+        {
+          "letter": "B",
+          "text": "in"
+        },
+        {
+          "letter": "C",
+          "text": "at"
+        },
+        {
+          "letter": "D",
+          "text": "with"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'Angry at' a thing or conduct.",
+      "topic": "Preposition",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J507",
+      "questionText": "I am pleased ___ you.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "at"
+        },
+        {
+          "letter": "B",
+          "text": "to"
+        },
+        {
+          "letter": "C",
+          "text": "on"
+        },
+        {
+          "letter": "D",
+          "text": "with"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'Pleased with' is the correct use.",
+      "topic": "Preposition",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J508",
+      "questionText": "He is satisfied ___ his result.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "in"
+        },
+        {
+          "letter": "B",
+          "text": "on"
+        },
+        {
+          "letter": "C",
+          "text": "to"
+        },
+        {
+          "letter": "D",
+          "text": "with"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'Satisfied with' is the correct use.",
+      "topic": "Preposition",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J509",
+      "questionText": "She is engaged ___ her studies.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "with"
+        },
+        {
+          "letter": "B",
+          "text": "at"
+        },
+        {
+          "letter": "C",
+          "text": "on"
+        },
+        {
+          "letter": "D",
+          "text": "in"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'Engaged in' is the correct use.",
+      "topic": "Preposition",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J510",
+      "questionText": "I am grateful ___ you.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "on"
+        },
+        {
+          "letter": "B",
+          "text": "with"
+        },
+        {
+          "letter": "C",
+          "text": "for"
+        },
+        {
+          "letter": "D",
+          "text": "to"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'Grateful to' a person; 'grateful for' a thing.",
+      "topic": "Preposition",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J511",
+      "questionText": "He is responsible ___ the work.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "for"
+        },
+        {
+          "letter": "B",
+          "text": "in"
+        },
+        {
+          "letter": "C",
+          "text": "to"
+        },
+        {
+          "letter": "D",
+          "text": "of"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Responsible for' is the correct use.",
+      "topic": "Preposition",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J512",
+      "questionText": "She ___ (sing) a song every morning.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "sang"
+        },
+        {
+          "letter": "B",
+          "text": "sings"
+        },
+        {
+          "letter": "C",
+          "text": "singing"
+        },
+        {
+          "letter": "D",
+          "text": "sing"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Habitual present — 'sings'.",
+      "topic": "Right forms of verb",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J513",
+      "questionText": "We ___ (watch) TV at this moment.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "are watching"
+        },
+        {
+          "letter": "B",
+          "text": "have watched"
+        },
+        {
+          "letter": "C",
+          "text": "watched"
+        },
+        {
+          "letter": "D",
+          "text": "watch"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'At this moment' signals present continuous — 'are watching'.",
+      "topic": "Right forms of verb",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J514",
+      "questionText": "He ___ (leave) Dhaka two days ago.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "leaves"
+        },
+        {
+          "letter": "B",
+          "text": "has left"
+        },
+        {
+          "letter": "C",
+          "text": "left"
+        },
+        {
+          "letter": "D",
+          "text": "leave"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'Two days ago' signals past indefinite — 'left'.",
+      "topic": "Right forms of verb",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J515",
+      "questionText": "I ___ (read) the book already.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "read"
+        },
+        {
+          "letter": "B",
+          "text": "am reading"
+        },
+        {
+          "letter": "C",
+          "text": "have read"
+        },
+        {
+          "letter": "D",
+          "text": "reads"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'Already' signals present perfect — 'have read'.",
+      "topic": "Right forms of verb",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J516",
+      "questionText": "She ___ (go) to school before the rain started.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "had gone"
+        },
+        {
+          "letter": "B",
+          "text": "goes"
+        },
+        {
+          "letter": "C",
+          "text": "has gone"
+        },
+        {
+          "letter": "D",
+          "text": "went"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Earlier past action — past perfect 'had gone'.",
+      "topic": "Right forms of verb",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J517",
+      "questionText": "If I ___ (be) rich, I would help the poor.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "will be"
+        },
+        {
+          "letter": "B",
+          "text": "am"
+        },
+        {
+          "letter": "C",
+          "text": "was"
+        },
+        {
+          "letter": "D",
+          "text": "were"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Second conditional — 'if I were rich'.",
+      "topic": "Right forms of verb",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J518",
+      "questionText": "He ___ (work) here since 2015.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "worked"
+        },
+        {
+          "letter": "B",
+          "text": "works"
+        },
+        {
+          "letter": "C",
+          "text": "is working"
+        },
+        {
+          "letter": "D",
+          "text": "has been working"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'Since 2015' signals present perfect continuous — 'has been working'.",
+      "topic": "Right forms of verb",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J519",
+      "questionText": "The train ___ (leave) before we reached the station.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "leaves"
+        },
+        {
+          "letter": "B",
+          "text": "had left"
+        },
+        {
+          "letter": "C",
+          "text": "left"
+        },
+        {
+          "letter": "D",
+          "text": "has left"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Earlier past action — past perfect 'had left'.",
+      "topic": "Right forms of verb",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J520",
+      "questionText": "Choose the passive form: 'He gave me a book.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "I was given a book by him."
+        },
+        {
+          "letter": "B",
+          "text": "A book is given to me by him."
+        },
+        {
+          "letter": "C",
+          "text": "I have been given a book by him."
+        },
+        {
+          "letter": "D",
+          "text": "I am given a book by him."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Past indefinite passive: 'I was given a book by him.'",
+      "topic": "Voice",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J521",
+      "questionText": "Choose the passive form: 'The boys are playing cricket.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Cricket is played by the boys."
+        },
+        {
+          "letter": "B",
+          "text": "Cricket is being played by the boys."
+        },
+        {
+          "letter": "C",
+          "text": "Cricket was played by the boys."
+        },
+        {
+          "letter": "D",
+          "text": "Cricket has been played by the boys."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Present continuous passive: is being + past participle.",
+      "topic": "Voice",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J522",
+      "questionText": "Choose the passive form: 'She has finished the work.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The work is finished by her."
+        },
+        {
+          "letter": "B",
+          "text": "The work is being finished by her."
+        },
+        {
+          "letter": "C",
+          "text": "The work has been finished by her."
+        },
+        {
+          "letter": "D",
+          "text": "The work was finished by her."
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Present perfect passive: has been + past participle.",
+      "topic": "Voice",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J523",
+      "questionText": "Choose the passive form: 'Do the work.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Let the work be done."
+        },
+        {
+          "letter": "B",
+          "text": "The work be done."
+        },
+        {
+          "letter": "C",
+          "text": "Let the work done."
+        },
+        {
+          "letter": "D",
+          "text": "The work is done."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Imperative passive: 'Let the work be done.'",
+      "topic": "Voice",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J524",
+      "questionText": "Choose the passive form: 'He will write a letter.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A letter was written by him."
+        },
+        {
+          "letter": "B",
+          "text": "A letter is written by him."
+        },
+        {
+          "letter": "C",
+          "text": "A letter will be written by him."
+        },
+        {
+          "letter": "D",
+          "text": "A letter will have been written by him."
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Future indefinite passive: will be + past participle.",
+      "topic": "Voice",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J525",
+      "questionText": "Choose the indirect speech: He said, \"I can do it.\"",
+      "options": [
+        {
+          "letter": "A",
+          "text": "He said that he can do it."
+        },
+        {
+          "letter": "B",
+          "text": "He said that he could do it."
+        },
+        {
+          "letter": "C",
+          "text": "He said that he can did it."
+        },
+        {
+          "letter": "D",
+          "text": "He said that I could do it."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Can' becomes 'could' in indirect speech.",
+      "topic": "Narration",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J526",
+      "questionText": "Choose the indirect speech: She said, \"I was reading.\"",
+      "options": [
+        {
+          "letter": "A",
+          "text": "She said that she has been reading."
+        },
+        {
+          "letter": "B",
+          "text": "She said that she is reading."
+        },
+        {
+          "letter": "C",
+          "text": "She said that she was reading."
+        },
+        {
+          "letter": "D",
+          "text": "She said that she had been reading."
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Past continuous becomes past perfect continuous.",
+      "topic": "Narration",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J527",
+      "questionText": "Choose the indirect speech: He said to me, \"Where do you live?\"",
+      "options": [
+        {
+          "letter": "A",
+          "text": "He asked me where do I live."
+        },
+        {
+          "letter": "B",
+          "text": "He asked me that where I lived."
+        },
+        {
+          "letter": "C",
+          "text": "He said to me where I live."
+        },
+        {
+          "letter": "D",
+          "text": "He asked me where I lived."
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Wh-question — 'asked ... where I lived'.",
+      "topic": "Narration",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J528",
+      "questionText": "Choose the indirect speech: The boy said, \"Let us play.\"",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The boy proposed that they should play."
+        },
+        {
+          "letter": "B",
+          "text": "The boy proposed to play."
+        },
+        {
+          "letter": "C",
+          "text": "The boy said that they played."
+        },
+        {
+          "letter": "D",
+          "text": "The boy said that let us play."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Let us' in a proposal becomes 'proposed that they should play'.",
+      "topic": "Narration",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J529",
+      "questionText": "Choose the indirect speech: He said, \"May you live long.\"",
+      "options": [
+        {
+          "letter": "A",
+          "text": "He said that may you live long."
+        },
+        {
+          "letter": "B",
+          "text": "He prayed that you live long."
+        },
+        {
+          "letter": "C",
+          "text": "He wished that I may live long."
+        },
+        {
+          "letter": "D",
+          "text": "He wished that I might live long."
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Optative sentence — 'wished that I might live long'.",
+      "topic": "Narration",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J530",
+      "questionText": "What does 'at a loss' mean?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Puzzled"
+        },
+        {
+          "letter": "B",
+          "text": "Without money"
+        },
+        {
+          "letter": "C",
+          "text": "In loss"
+        },
+        {
+          "letter": "D",
+          "text": "In debt"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'At a loss' means puzzled.",
+      "topic": "Idioms and phrases",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J531",
+      "questionText": "What does 'in black and white' mean?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "In writing"
+        },
+        {
+          "letter": "B",
+          "text": "In dark colour"
+        },
+        {
+          "letter": "C",
+          "text": "In print"
+        },
+        {
+          "letter": "D",
+          "text": "In secret"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'In black and white' means in writing.",
+      "topic": "Idioms and phrases",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J532",
+      "questionText": "What does 'by hook or by crook' mean?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "By a hook"
+        },
+        {
+          "letter": "B",
+          "text": "By any means"
+        },
+        {
+          "letter": "C",
+          "text": "By trick"
+        },
+        {
+          "letter": "D",
+          "text": "By force"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'By hook or by crook' means by any means.",
+      "topic": "Idioms and phrases",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J533",
+      "questionText": "What does 'to make both ends meet' mean?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "To join two ends"
+        },
+        {
+          "letter": "B",
+          "text": "To earn a lot"
+        },
+        {
+          "letter": "C",
+          "text": "To meet two people"
+        },
+        {
+          "letter": "D",
+          "text": "To live within one's income"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'To make both ends meet' means to live within one's income.",
+      "topic": "Idioms and phrases",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J534",
+      "questionText": "What does 'to beat about the bush' mean?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "To walk around"
+        },
+        {
+          "letter": "B",
+          "text": "To hide in a bush"
+        },
+        {
+          "letter": "C",
+          "text": "To avoid the main point"
+        },
+        {
+          "letter": "D",
+          "text": "To beat a bush"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'To beat about the bush' means to avoid the main point.",
+      "topic": "Idioms and phrases",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J535",
+      "questionText": "What does 'to carry the day' mean?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "To pass a day"
+        },
+        {
+          "letter": "B",
+          "text": "To carry a flag"
+        },
+        {
+          "letter": "C",
+          "text": "To win"
+        },
+        {
+          "letter": "D",
+          "text": "To lead a team"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'To carry the day' means to win.",
+      "topic": "Idioms and phrases",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J536",
+      "questionText": "What does 'to fall flat' mean?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "To fall down"
+        },
+        {
+          "letter": "B",
+          "text": "To be tired"
+        },
+        {
+          "letter": "C",
+          "text": "To fail completely"
+        },
+        {
+          "letter": "D",
+          "text": "To lie flat"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'To fall flat' means to fail completely.",
+      "topic": "Idioms and phrases",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J537",
+      "questionText": "What does 'to give up the ghost' mean?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "To faint"
+        },
+        {
+          "letter": "B",
+          "text": "To die"
+        },
+        {
+          "letter": "C",
+          "text": "To leave a place"
+        },
+        {
+          "letter": "D",
+          "text": "To surrender"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'To give up the ghost' means to die.",
+      "topic": "Idioms and phrases",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J538",
+      "questionText": "Fill in the blank: ___ honesty is the best policy.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "An"
+        },
+        {
+          "letter": "B",
+          "text": "A"
+        },
+        {
+          "letter": "C",
+          "text": "The"
+        },
+        {
+          "letter": "D",
+          "text": "No article"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "No article before an abstract noun used generally.",
+      "topic": "Articles",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J539",
+      "questionText": "Fill in the blank: He is ___ M.A.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "a"
+        },
+        {
+          "letter": "B",
+          "text": "the"
+        },
+        {
+          "letter": "C",
+          "text": "an"
+        },
+        {
+          "letter": "D",
+          "text": "No article"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'An' before 'M.A.' — it begins with a vowel sound (em).",
+      "topic": "Articles",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J540",
+      "questionText": "Fill in the blank: ___ poor are not always unhappy.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A"
+        },
+        {
+          "letter": "B",
+          "text": "An"
+        },
+        {
+          "letter": "C",
+          "text": "The"
+        },
+        {
+          "letter": "D",
+          "text": "No article"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'The' before an adjective used as a noun — the poor.",
+      "topic": "Articles",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J541",
+      "questionText": "Fill in the blank: He went to ___ school.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "a"
+        },
+        {
+          "letter": "B",
+          "text": "an"
+        },
+        {
+          "letter": "C",
+          "text": "the"
+        },
+        {
+          "letter": "D",
+          "text": "No article"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "No article when 'school' means its purpose (to study).",
+      "topic": "Articles",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J542",
+      "questionText": "Fill in the blank: ___ more you read, ___ more you learn.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A, a"
+        },
+        {
+          "letter": "B",
+          "text": "An, an"
+        },
+        {
+          "letter": "C",
+          "text": "The, the"
+        },
+        {
+          "letter": "D",
+          "text": "No article, no article"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'The more ... the more' — comparative correlative.",
+      "topic": "Articles",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J543",
+      "questionText": "Choose the interrogative form: 'Nobody can do it.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Can anybody do it?"
+        },
+        {
+          "letter": "B",
+          "text": "Can nobody do it?"
+        },
+        {
+          "letter": "C",
+          "text": "Can everyone do it?"
+        },
+        {
+          "letter": "D",
+          "text": "Who can do it?"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Nobody can do it' becomes 'Can anybody do it?'",
+      "topic": "Transformation",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J544",
+      "questionText": "Choose the exclamatory form: 'It is a very beautiful flower.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "What a beautiful flower it is!"
+        },
+        {
+          "letter": "B",
+          "text": "How a beautiful flower it is!"
+        },
+        {
+          "letter": "C",
+          "text": "What beautiful flower it is!"
+        },
+        {
+          "letter": "D",
+          "text": "How beautiful flower it is!"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Very beautiful' becomes 'What a beautiful flower it is!'",
+      "topic": "Transformation",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J545",
+      "questionText": "Choose the complex sentence: 'He saw the thief and ran away.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "When he saw the thief, he ran away."
+        },
+        {
+          "letter": "B",
+          "text": "He saw the thief, he ran away."
+        },
+        {
+          "letter": "C",
+          "text": "Seeing the thief, he ran away."
+        },
+        {
+          "letter": "D",
+          "text": "He saw the thief but ran away."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Simple to complex: 'When he saw the thief, he ran away.'",
+      "topic": "Transformation",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J546",
+      "questionText": "Choose the simple sentence: 'He is so weak that he cannot walk.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "He is weak and cannot walk."
+        },
+        {
+          "letter": "B",
+          "text": "He cannot walk because he is weak."
+        },
+        {
+          "letter": "C",
+          "text": "He is too weak to walk."
+        },
+        {
+          "letter": "D",
+          "text": "He is weak so he cannot walk."
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Complex to simple: 'He is too weak to walk.'",
+      "topic": "Transformation",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J547",
+      "questionText": "Choose the correct English of: 'আমি একজন ছাত্র।'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "I am an student."
+        },
+        {
+          "letter": "B",
+          "text": "I am a student."
+        },
+        {
+          "letter": "C",
+          "text": "I student."
+        },
+        {
+          "letter": "D",
+          "text": "I am student."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'আমি একজন ছাত্র।' = 'I am a student.'",
+      "topic": "Translation",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J548",
+      "questionText": "Choose the correct English of: 'সে স্কুলে যায়।'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "He going to school."
+        },
+        {
+          "letter": "B",
+          "text": "He goes to school."
+        },
+        {
+          "letter": "C",
+          "text": "He goes school."
+        },
+        {
+          "letter": "D",
+          "text": "He go to school."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'সে স্কুলে যায়।' = 'He goes to school.'",
+      "topic": "Translation",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J549",
+      "questionText": "Choose the correct English of: 'আমি তাকে চিনি।'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "I am know him."
+        },
+        {
+          "letter": "B",
+          "text": "I know him."
+        },
+        {
+          "letter": "C",
+          "text": "I knows him."
+        },
+        {
+          "letter": "D",
+          "text": "I know he."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'আমি তাকে চিনি।' = 'I know him.'",
+      "topic": "Translation",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J550",
+      "questionText": "Choose the correct English of: 'আজ বৃষ্টি হচ্ছে।'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "It is raining today."
+        },
+        {
+          "letter": "B",
+          "text": "It rains today."
+        },
+        {
+          "letter": "C",
+          "text": "It is rain today."
+        },
+        {
+          "letter": "D",
+          "text": "It raining today."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'আজ বৃষ্টি হচ্ছে।' = 'It is raining today.'",
+      "topic": "Translation",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    }
+  ]
+}

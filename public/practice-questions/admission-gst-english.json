@@ -1,0 +1,552 @@
+{
+  "slug": "admission-gst-english",
+  "bank": "admission",
+  "kind": "practice",
+  "exam": "GST",
+  "examBn": "গুচ্ছ ভর্তি পরীক্ষা",
+  "subject": "English",
+  "subjectBn": "ইংরেজি",
+  "count": 20,
+  "questions": [
+    {
+      "id": "ADMQ-GST101",
+      "questionText": "Choose the correct sentence.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "She doesn't likes tea."
+        },
+        {
+          "letter": "B",
+          "text": "She don't like tea."
+        },
+        {
+          "letter": "C",
+          "text": "She doesn't like tea."
+        },
+        {
+          "letter": "D",
+          "text": "She not like tea."
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Third person singular: does not + base verb.",
+      "topic": "English Grammar — Tense",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST102",
+      "questionText": "The word 'brave' means —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "afraid"
+        },
+        {
+          "letter": "B",
+          "text": "courageous"
+        },
+        {
+          "letter": "C",
+          "text": "cowardly"
+        },
+        {
+          "letter": "D",
+          "text": "weak"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Brave' means showing courage.",
+      "topic": "English — Vocabulary: Synonym",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST103",
+      "questionText": "The word 'ancient' means —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "very new"
+        },
+        {
+          "letter": "B",
+          "text": "very old"
+        },
+        {
+          "letter": "C",
+          "text": "very big"
+        },
+        {
+          "letter": "D",
+          "text": "very small"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Ancient' means very old.",
+      "topic": "English — Vocabulary: Antonym",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST104",
+      "questionText": "Choose the correct spelling of the word 'accommodate'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Accommodate"
+        },
+        {
+          "letter": "B",
+          "text": "Accomodatte"
+        },
+        {
+          "letter": "C",
+          "text": "Accomodate"
+        },
+        {
+          "letter": "D",
+          "text": "Acommodate"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The correct spelling is 'Accommodate' — double 'c' and double 'm'.",
+      "topic": "English — Spelling",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST105",
+      "questionText": "He is addicted ___ drugs.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "in"
+        },
+        {
+          "letter": "B",
+          "text": "of"
+        },
+        {
+          "letter": "C",
+          "text": "with"
+        },
+        {
+          "letter": "D",
+          "text": "to"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'Addicted to' is the correct collocation.",
+      "topic": "English Grammar — Preposition",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST106",
+      "questionText": "The passive form of 'She sings a song.' is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A song is sung by her."
+        },
+        {
+          "letter": "B",
+          "text": "A song has sung by her."
+        },
+        {
+          "letter": "C",
+          "text": "A song is sang by her."
+        },
+        {
+          "letter": "D",
+          "text": "A song was sung by her."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Present simple passive: is + past participle (sung).",
+      "topic": "English Grammar — Voice",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST107",
+      "questionText": "Choose the correct article: ___ apple a day keeps the doctor away.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The"
+        },
+        {
+          "letter": "B",
+          "text": "An"
+        },
+        {
+          "letter": "C",
+          "text": "A"
+        },
+        {
+          "letter": "D",
+          "text": "No article"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Apple' begins with a vowel sound → an.",
+      "topic": "English Grammar — Article",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST108",
+      "questionText": "By 2030, scientists ___ a cure for cancer.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "will have discovered"
+        },
+        {
+          "letter": "B",
+          "text": "have discovered"
+        },
+        {
+          "letter": "C",
+          "text": "discovered"
+        },
+        {
+          "letter": "D",
+          "text": "will discover"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'By 2030' with a completed future action takes the future perfect — will have discovered.",
+      "topic": "English Grammar — Tense",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST109",
+      "questionText": "The plural of 'woman' is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "women"
+        },
+        {
+          "letter": "B",
+          "text": "womanes"
+        },
+        {
+          "letter": "C",
+          "text": "womens"
+        },
+        {
+          "letter": "D",
+          "text": "womans"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Woman → women (irregular plural).",
+      "topic": "English Grammar — Number",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST110",
+      "questionText": "He jumped ___ the river.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "in"
+        },
+        {
+          "letter": "B",
+          "text": "at"
+        },
+        {
+          "letter": "C",
+          "text": "on"
+        },
+        {
+          "letter": "D",
+          "text": "into"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Movement from outside to inside takes the preposition 'into'.",
+      "topic": "English Grammar — Preposition",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST111",
+      "questionText": "The idiom 'a piece of cake' means —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "a birthday cake"
+        },
+        {
+          "letter": "B",
+          "text": "a sweet food"
+        },
+        {
+          "letter": "C",
+          "text": "something very easy"
+        },
+        {
+          "letter": "D",
+          "text": "a difficult task"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "A piece of cake = very easy.",
+      "topic": "English — Idioms",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST112",
+      "questionText": "She works hard ___ she can succeed.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "so that"
+        },
+        {
+          "letter": "B",
+          "text": "although"
+        },
+        {
+          "letter": "C",
+          "text": "because"
+        },
+        {
+          "letter": "D",
+          "text": "but"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'So that' expresses purpose.",
+      "topic": "English Grammar — Conjunction",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST113",
+      "questionText": "The comparative degree of 'big' is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "most big"
+        },
+        {
+          "letter": "B",
+          "text": "bigger"
+        },
+        {
+          "letter": "C",
+          "text": "biggest"
+        },
+        {
+          "letter": "D",
+          "text": "more big"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Big → bigger → biggest.",
+      "topic": "English Grammar — Degree",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST114",
+      "questionText": "Choose the correct sentence.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Each of the boys have a pen."
+        },
+        {
+          "letter": "B",
+          "text": "Each of the boys are having a pen."
+        },
+        {
+          "letter": "C",
+          "text": "Each of the boy has a pen."
+        },
+        {
+          "letter": "D",
+          "text": "Each of the boys has a pen."
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'Each' takes a singular verb.",
+      "topic": "English Grammar — Agreement",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST115",
+      "questionText": "He said, 'I will come tomorrow.' (Indirect)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "He said that he will come tomorrow."
+        },
+        {
+          "letter": "B",
+          "text": "He said that he would come the next day."
+        },
+        {
+          "letter": "C",
+          "text": "He said that he comes tomorrow."
+        },
+        {
+          "letter": "D",
+          "text": "He said that I would come tomorrow."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Will → would; tomorrow → the next day.",
+      "topic": "English Grammar — Narration",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST116",
+      "questionText": "The word 'honesty' is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "an adverb"
+        },
+        {
+          "letter": "B",
+          "text": "a verb"
+        },
+        {
+          "letter": "C",
+          "text": "a noun"
+        },
+        {
+          "letter": "D",
+          "text": "an adjective"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Honesty is a noun (the quality of being honest).",
+      "topic": "English Grammar — Parts of Speech",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST117",
+      "questionText": "Choose the correct spelling of the word 'necessary'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Necessery"
+        },
+        {
+          "letter": "B",
+          "text": "Necesary"
+        },
+        {
+          "letter": "C",
+          "text": "Neccessary"
+        },
+        {
+          "letter": "D",
+          "text": "Necessary"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "The correct spelling is 'Necessary'.",
+      "topic": "English — Spelling",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST118",
+      "questionText": "The word 'generous' means —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Greedy"
+        },
+        {
+          "letter": "B",
+          "text": "Selfish"
+        },
+        {
+          "letter": "C",
+          "text": "Cruel"
+        },
+        {
+          "letter": "D",
+          "text": "Kind and giving"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'Generous' means kind and willing to give.",
+      "topic": "English — Vocabulary: Synonym",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST119",
+      "questionText": "The antonym of 'begin' is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "commence"
+        },
+        {
+          "letter": "B",
+          "text": "open"
+        },
+        {
+          "letter": "C",
+          "text": "end"
+        },
+        {
+          "letter": "D",
+          "text": "start"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Begin ↔ end.",
+      "topic": "English — Vocabulary: Antonym",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST120",
+      "questionText": "If she had studied harder, she ___ the exam.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "would pass"
+        },
+        {
+          "letter": "B",
+          "text": "will pass"
+        },
+        {
+          "letter": "C",
+          "text": "would have passed"
+        },
+        {
+          "letter": "D",
+          "text": "passes"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Third conditional (unreal past): if + past perfect, would have + past participle.",
+      "topic": "English Grammar — Conditional",
+      "difficulty": "medium",
+      "source": ""
+    }
+  ]
+}

@@ -1,0 +1,4143 @@
+{
+  "slug": "job-ntrca-mathematics",
+  "bank": "job",
+  "kind": "practice",
+  "exam": "ntrca",
+  "examBn": "এনটিআরসিএ",
+  "subject": "Mathematics",
+  "subjectBn": "গণিত",
+  "count": 153,
+  "questions": [
+    {
+      "id": "JOBQ-0313",
+      "questionText": "১০, ২০, ৩০-এর গড় কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৫"
+        },
+        {
+          "letter": "B",
+          "text": "২০"
+        },
+        {
+          "letter": "C",
+          "text": "২৫"
+        },
+        {
+          "letter": "D",
+          "text": "৩০"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "যোগফল ৬০; ৬০ ÷ ৩ = ২০।",
+      "topic": "গড়",
+      "difficulty": "easy",
+      "source": "NTRCA 18th Teacher Registration Preliminary Syllabus (ntrca.gov.bd) — 100 MCQ, 1 hr: Bangla 25, English 25, General Mathematics 25, General Knowledge 25; pass 40%"
+    },
+    {
+      "id": "JOBQ-0314",
+      "questionText": "৫টি কলমের দাম ২৫ টাকা হলে ৮টি কলমের দাম কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩০ টাকা"
+        },
+        {
+          "letter": "B",
+          "text": "৩৫ টাকা"
+        },
+        {
+          "letter": "C",
+          "text": "৪০ টাকা"
+        },
+        {
+          "letter": "D",
+          "text": "৪৫ টাকা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "১টি কলমের দাম ২৫ ÷ ৫ = ৫ টাকা; ৮টির দাম ৮ × ৫ = ৪০ টাকা।",
+      "topic": "ঐকিক নিয়ম",
+      "difficulty": "easy",
+      "source": "NTRCA 18th Teacher Registration Preliminary Syllabus (ntrca.gov.bd) — 100 MCQ, 1 hr: Bangla 25, English 25, General Mathematics 25, General Knowledge 25; pass 40%"
+    },
+    {
+      "id": "JOBQ-0315",
+      "questionText": "৬ ও ৮-এর লসাগু কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১২"
+        },
+        {
+          "letter": "B",
+          "text": "২৪"
+        },
+        {
+          "letter": "C",
+          "text": "৩৬"
+        },
+        {
+          "letter": "D",
+          "text": "৪৮"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "৬ ও ৮ উভয়ের গুণিতকগুলোর মধ্যে ক্ষুদ্রতম ২৪।",
+      "topic": "লসাগু",
+      "difficulty": "easy",
+      "source": "NTRCA 18th Teacher Registration Preliminary Syllabus (ntrca.gov.bd) — 100 MCQ, 1 hr: Bangla 25, English 25, General Mathematics 25, General Knowledge 25; pass 40%"
+    },
+    {
+      "id": "JOBQ-0316",
+      "questionText": "১৫ ও ২৫-এর গসাগু কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩"
+        },
+        {
+          "letter": "B",
+          "text": "৫"
+        },
+        {
+          "letter": "C",
+          "text": "১০"
+        },
+        {
+          "letter": "D",
+          "text": "১৫"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "১৫ ও ২৫ উভয়কে ভাগ করে এমন বৃহত্তম সংখ্যা ৫।",
+      "topic": "গসাগু",
+      "difficulty": "easy",
+      "source": "NTRCA 18th Teacher Registration Preliminary Syllabus (ntrca.gov.bd) — 100 MCQ, 1 hr: Bangla 25, English 25, General Mathematics 25, General Knowledge 25; pass 40%"
+    },
+    {
+      "id": "JOBQ-0317",
+      "questionText": "২০০-এর ২৫% কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৫"
+        },
+        {
+          "letter": "B",
+          "text": "৪০"
+        },
+        {
+          "letter": "C",
+          "text": "৫০"
+        },
+        {
+          "letter": "D",
+          "text": "৭৫"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "২০০ × ২৫/১০০ = ৫০।",
+      "topic": "শতকরা",
+      "difficulty": "easy",
+      "source": "NTRCA 18th Teacher Registration Preliminary Syllabus (ntrca.gov.bd) — 100 MCQ, 1 hr: Bangla 25, English 25, General Mathematics 25, General Knowledge 25; pass 40%"
+    },
+    {
+      "id": "JOBQ-0318",
+      "questionText": "২০০০ টাকার ৬% হারে ২ বছরের সরল সুদ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১২০ টাকা"
+        },
+        {
+          "letter": "B",
+          "text": "২৪০ টাকা"
+        },
+        {
+          "letter": "C",
+          "text": "৩৬০ টাকা"
+        },
+        {
+          "letter": "D",
+          "text": "৪৮০ টাকা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সুদ = ২০০০ × ৬ × ২ ÷ ১০০ = ২৪০ টাকা।",
+      "topic": "সরল সুদ",
+      "difficulty": "medium",
+      "source": "NTRCA 18th Teacher Registration Preliminary Syllabus (ntrca.gov.bd) — 100 MCQ, 1 hr: Bangla 25, English 25, General Mathematics 25, General Knowledge 25; pass 40%"
+    },
+    {
+      "id": "JOBQ-0319",
+      "questionText": "১০০ টাকায় কিনে ১২০ টাকায় বিক্রি করলে লাভের হার কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১০%"
+        },
+        {
+          "letter": "B",
+          "text": "১৫%"
+        },
+        {
+          "letter": "C",
+          "text": "২০%"
+        },
+        {
+          "letter": "D",
+          "text": "২৫%"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "লাভ ২০ টাকা; হার = ২০/১০০ × ১০০% = ২০%।",
+      "topic": "লাভ-ক্ষতি",
+      "difficulty": "easy",
+      "source": "NTRCA 18th Teacher Registration Preliminary Syllabus (ntrca.gov.bd) — 100 MCQ, 1 hr: Bangla 25, English 25, General Mathematics 25, General Knowledge 25; pass 40%"
+    },
+    {
+      "id": "JOBQ-0320",
+      "questionText": "2x + ৩ = ১১ হলে x-এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩"
+        },
+        {
+          "letter": "B",
+          "text": "৪"
+        },
+        {
+          "letter": "C",
+          "text": "৫"
+        },
+        {
+          "letter": "D",
+          "text": "৬"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "2x = ১১ − ৩ = ৮; x = ৪।",
+      "topic": "বীজগণিত",
+      "difficulty": "easy",
+      "source": "NTRCA 18th Teacher Registration Preliminary Syllabus (ntrca.gov.bd) — 100 MCQ, 1 hr: Bangla 25, English 25, General Mathematics 25, General Knowledge 25; pass 40%"
+    },
+    {
+      "id": "JOBQ-0321",
+      "questionText": "ত্রিভুজের তিন কোণের সমষ্টি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৯০°"
+        },
+        {
+          "letter": "B",
+          "text": "১৮০°"
+        },
+        {
+          "letter": "C",
+          "text": "২৭০°"
+        },
+        {
+          "letter": "D",
+          "text": "৩৬০°"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ত্রিভুজের তিনটি অন্তঃকোণের সমষ্টি ১৮০°।",
+      "topic": "জ্যামিতি",
+      "difficulty": "easy",
+      "source": "NTRCA 18th Teacher Registration Preliminary Syllabus (ntrca.gov.bd) — 100 MCQ, 1 hr: Bangla 25, English 25, General Mathematics 25, General Knowledge 25; pass 40%"
+    },
+    {
+      "id": "JOBQ-0322",
+      "questionText": "দৈর্ঘ্য ১০ সেমি ও প্রস্থ ৬ সেমি আয়তক্ষেত্রের পরিসীমা কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৬ সেমি"
+        },
+        {
+          "letter": "B",
+          "text": "৩২ সেমি"
+        },
+        {
+          "letter": "C",
+          "text": "৬০ সেমি"
+        },
+        {
+          "letter": "D",
+          "text": "৩০ সেমি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "পরিসীমা = ২ × (দৈর্ঘ্য + প্রস্থ) = ২ × ১৬ = ৩২ সেমি।",
+      "topic": "পরিমিতি",
+      "difficulty": "easy",
+      "source": "NTRCA 18th Teacher Registration Preliminary Syllabus (ntrca.gov.bd) — 100 MCQ, 1 hr: Bangla 25, English 25, General Mathematics 25, General Knowledge 25; pass 40%"
+    },
+    {
+      "id": "JOBQ-0323",
+      "questionText": "ভূমি ৮ সেমি ও উচ্চতা ৫ সেমি ত্রিভুজের ক্ষেত্রফল কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২০ বর্গসেমি"
+        },
+        {
+          "letter": "B",
+          "text": "৪০ বর্গসেমি"
+        },
+        {
+          "letter": "C",
+          "text": "১৩ বর্গসেমি"
+        },
+        {
+          "letter": "D",
+          "text": "৩০ বর্গসেমি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ক্ষেত্রফল = ১/২ × ভূমি × উচ্চতা = ১/২ × ৮ × ৫ = ২০ বর্গসেমি।",
+      "topic": "পরিমিতি",
+      "difficulty": "medium",
+      "source": "NTRCA 18th Teacher Registration Preliminary Syllabus (ntrca.gov.bd) — 100 MCQ, 1 hr: Bangla 25, English 25, General Mathematics 25, General Knowledge 25; pass 40%"
+    },
+    {
+      "id": "JOBQ-0324",
+      "questionText": "√৮১ = কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৭"
+        },
+        {
+          "letter": "B",
+          "text": "৮"
+        },
+        {
+          "letter": "C",
+          "text": "৯"
+        },
+        {
+          "letter": "D",
+          "text": "১১"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "৯ × ৯ = ৮১, তাই √৮১ = ৯।",
+      "topic": "বর্গমূল",
+      "difficulty": "easy",
+      "source": "NTRCA 18th Teacher Registration Preliminary Syllabus (ntrca.gov.bd) — 100 MCQ, 1 hr: Bangla 25, English 25, General Mathematics 25, General Knowledge 25; pass 40%"
+    },
+    {
+      "id": "JOBQ-0325",
+      "questionText": "সমকোণী ত্রিভুজের এক বাহু ৩ ও অন্য বাহু ৪ হলে অতিভুজ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫"
+        },
+        {
+          "letter": "B",
+          "text": "৬"
+        },
+        {
+          "letter": "C",
+          "text": "৭"
+        },
+        {
+          "letter": "D",
+          "text": "৮"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "পিথাগোরাসের উপপাদ্য: অতিভুজ² = ৩² + ৪² = ২৫; অতিভুজ = ৫।",
+      "topic": "ত্রিকোণমিতি",
+      "difficulty": "medium",
+      "source": "NTRCA 18th Teacher Registration Preliminary Syllabus (ntrca.gov.bd) — 100 MCQ, 1 hr: Bangla 25, English 25, General Mathematics 25, General Knowledge 25; pass 40%"
+    },
+    {
+      "id": "JOBQ-0326",
+      "questionText": "১০, ২০, ৩০, ৪০, … ধারার পরের সংখ্যাটি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪৫"
+        },
+        {
+          "letter": "B",
+          "text": "৫০"
+        },
+        {
+          "letter": "C",
+          "text": "৬০"
+        },
+        {
+          "letter": "D",
+          "text": "৪০"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "প্রতিটি সংখ্যা আগেরটির চেয়ে ১০ বেশি; ৪০ + ১০ = ৫০।",
+      "topic": "ধারা",
+      "difficulty": "easy",
+      "source": "NTRCA 18th Teacher Registration Preliminary Syllabus (ntrca.gov.bd) — 100 MCQ, 1 hr: Bangla 25, English 25, General Mathematics 25, General Knowledge 25; pass 40%"
+    },
+    {
+      "id": "JOBQ-0327",
+      "questionText": "১ থেকে ১০ পর্যন্ত মৌলিক সংখ্যা কয়টি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩টি"
+        },
+        {
+          "letter": "B",
+          "text": "৪টি"
+        },
+        {
+          "letter": "C",
+          "text": "৫টি"
+        },
+        {
+          "letter": "D",
+          "text": "৬টি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "১ থেকে ১০ পর্যন্ত মৌলিক সংখ্যা ২, ৩, ৫, ৭ — মোট ৪টি।",
+      "topic": "মৌলিক সংখ্যা",
+      "difficulty": "easy",
+      "source": "NTRCA 18th Teacher Registration Preliminary Syllabus (ntrca.gov.bd) — 100 MCQ, 1 hr: Bangla 25, English 25, General Mathematics 25, General Knowledge 25; pass 40%"
+    },
+    {
+      "id": "JOBQ-J241",
+      "questionText": "১২, ১৮, ২৪, ৩০-এর গড় কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৬"
+        },
+        {
+          "letter": "B",
+          "text": "৩১"
+        },
+        {
+          "letter": "C",
+          "text": "১৬"
+        },
+        {
+          "letter": "D",
+          "text": "২১"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "মোট ৮৪ ÷ ৪ = ২১।",
+      "topic": "গড়",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Mathematics 25: arithmetic (average, unitary method, LCM, HCF, percent, interest, profit-loss, ratio-proportion), algebra (factors, square/cube formulas, indices, logarithms), geometry (lines, angles, triangles, quadrilaterals, area, circle). Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J242",
+      "questionText": "১৫, ২৫, ৩৫, ৪৫-এর গড় কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪০"
+        },
+        {
+          "letter": "B",
+          "text": "২৫"
+        },
+        {
+          "letter": "C",
+          "text": "৩৫"
+        },
+        {
+          "letter": "D",
+          "text": "৩০"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "মোট ১২০ ÷ ৪ = ৩০।",
+      "topic": "গড়",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Mathematics 25: arithmetic (average, unitary method, LCM, HCF, percent, interest, profit-loss, ratio-proportion), algebra (factors, square/cube formulas, indices, logarithms), geometry (lines, angles, triangles, quadrilaterals, area, circle). Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J243",
+      "questionText": "৮, ১৬, ২৪, ৩২, ৪০-এর গড় কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৪"
+        },
+        {
+          "letter": "B",
+          "text": "১৯"
+        },
+        {
+          "letter": "C",
+          "text": "৩৪"
+        },
+        {
+          "letter": "D",
+          "text": "২৯"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "মোট ১২০ ÷ ৫ = ২৪।",
+      "topic": "গড়",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Mathematics 25: arithmetic (average, unitary method, LCM, HCF, percent, interest, profit-loss, ratio-proportion), algebra (factors, square/cube formulas, indices, logarithms), geometry (lines, angles, triangles, quadrilaterals, area, circle). Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J244",
+      "questionText": "২০, ৩০, ৪০, ৫০, ৬০-এর গড় কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫০"
+        },
+        {
+          "letter": "B",
+          "text": "৩৫"
+        },
+        {
+          "letter": "C",
+          "text": "৪০"
+        },
+        {
+          "letter": "D",
+          "text": "৪৫"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "মোট ২০০ ÷ ৫ = ৪০।",
+      "topic": "গড়",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Mathematics 25: arithmetic (average, unitary method, LCM, HCF, percent, interest, profit-loss, ratio-proportion), algebra (factors, square/cube formulas, indices, logarithms), geometry (lines, angles, triangles, quadrilaterals, area, circle). Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J245",
+      "questionText": "৭, ১৪, ২১, ২৮, ৩৫-এর গড় কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৬"
+        },
+        {
+          "letter": "B",
+          "text": "২৬"
+        },
+        {
+          "letter": "C",
+          "text": "৩১"
+        },
+        {
+          "letter": "D",
+          "text": "২১"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "মোট ১০৫ ÷ ৫ = ২১।",
+      "topic": "গড়",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Mathematics 25: arithmetic (average, unitary method, LCM, HCF, percent, interest, profit-loss, ratio-proportion), algebra (factors, square/cube formulas, indices, logarithms), geometry (lines, angles, triangles, quadrilaterals, area, circle). Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J246",
+      "questionText": "১১, ২২, ৩৩, ৪৪, ৫৫-এর গড় কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪৩"
+        },
+        {
+          "letter": "B",
+          "text": "৩৮"
+        },
+        {
+          "letter": "C",
+          "text": "২৮"
+        },
+        {
+          "letter": "D",
+          "text": "৩৩"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "মোট ১৬৫ ÷ ৫ = ৩৩।",
+      "topic": "গড়",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Mathematics 25: arithmetic (average, unitary method, LCM, HCF, percent, interest, profit-loss, ratio-proportion), algebra (factors, square/cube formulas, indices, logarithms), geometry (lines, angles, triangles, quadrilaterals, area, circle). Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J247",
+      "questionText": "১২ টাকা দরে ৭টি কলমের দাম কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৭৪"
+        },
+        {
+          "letter": "B",
+          "text": "১০৪"
+        },
+        {
+          "letter": "C",
+          "text": "৮৪"
+        },
+        {
+          "letter": "D",
+          "text": "৯৪"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "১২ × ৭ = ৮৪ টাকা।",
+      "topic": "ঐকিক নিয়ম",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Mathematics 25: arithmetic (average, unitary method, LCM, HCF, percent, interest, profit-loss, ratio-proportion), algebra (factors, square/cube formulas, indices, logarithms), geometry (lines, angles, triangles, quadrilaterals, area, circle). Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J248",
+      "questionText": "১৫ টাকা দরে ৯টি কলমের দাম কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১২৫"
+        },
+        {
+          "letter": "B",
+          "text": "১৫৫"
+        },
+        {
+          "letter": "C",
+          "text": "১৪৫"
+        },
+        {
+          "letter": "D",
+          "text": "১৩৫"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "১৫ × ৯ = ১৩৫ টাকা।",
+      "topic": "ঐকিক নিয়ম",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Mathematics 25: arithmetic (average, unitary method, LCM, HCF, percent, interest, profit-loss, ratio-proportion), algebra (factors, square/cube formulas, indices, logarithms), geometry (lines, angles, triangles, quadrilaterals, area, circle). Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J249",
+      "questionText": "২০ টাকা দরে ৬টি কলমের দাম কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১১০"
+        },
+        {
+          "letter": "B",
+          "text": "১৩০"
+        },
+        {
+          "letter": "C",
+          "text": "১৪০"
+        },
+        {
+          "letter": "D",
+          "text": "১২০"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "২০ × ৬ = ১২০ টাকা।",
+      "topic": "ঐকিক নিয়ম",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Mathematics 25: arithmetic (average, unitary method, LCM, HCF, percent, interest, profit-loss, ratio-proportion), algebra (factors, square/cube formulas, indices, logarithms), geometry (lines, angles, triangles, quadrilaterals, area, circle). Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J250",
+      "questionText": "২৫ টাকা দরে ৮টি কলমের দাম কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯০"
+        },
+        {
+          "letter": "B",
+          "text": "২২০"
+        },
+        {
+          "letter": "C",
+          "text": "২০০"
+        },
+        {
+          "letter": "D",
+          "text": "২১০"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "২৫ × ৮ = ২০০ টাকা।",
+      "topic": "ঐকিক নিয়ম",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Mathematics 25: arithmetic (average, unitary method, LCM, HCF, percent, interest, profit-loss, ratio-proportion), algebra (factors, square/cube formulas, indices, logarithms), geometry (lines, angles, triangles, quadrilaterals, area, circle). Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J251",
+      "questionText": "৮ টাকা দরে ১১টি কলমের দাম কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৯৮"
+        },
+        {
+          "letter": "B",
+          "text": "৭৮"
+        },
+        {
+          "letter": "C",
+          "text": "৮৮"
+        },
+        {
+          "letter": "D",
+          "text": "১০৮"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "৮ × ১১ = ৮৮ টাকা।",
+      "topic": "ঐকিক নিয়ম",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Mathematics 25: arithmetic (average, unitary method, LCM, HCF, percent, interest, profit-loss, ratio-proportion), algebra (factors, square/cube formulas, indices, logarithms), geometry (lines, angles, triangles, quadrilaterals, area, circle). Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J252",
+      "questionText": "৩০ টাকা দরে ৫টি কলমের দাম কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৬০"
+        },
+        {
+          "letter": "B",
+          "text": "১৭০"
+        },
+        {
+          "letter": "C",
+          "text": "১৫০"
+        },
+        {
+          "letter": "D",
+          "text": "১৪০"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "৩০ × ৫ = ১৫০ টাকা।",
+      "topic": "ঐকিক নিয়ম",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Mathematics 25: arithmetic (average, unitary method, LCM, HCF, percent, interest, profit-loss, ratio-proportion), algebra (factors, square/cube formulas, indices, logarithms), geometry (lines, angles, triangles, quadrilaterals, area, circle). Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J253",
+      "questionText": "৮ ও ১৪-এর লসাগু কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১১২"
+        },
+        {
+          "letter": "B",
+          "text": "৪২"
+        },
+        {
+          "letter": "C",
+          "text": "২৮"
+        },
+        {
+          "letter": "D",
+          "text": "৫৬"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "৮ ও ১৪-এর লসাগু ৫৬।",
+      "topic": "লসাগু",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Mathematics 25: arithmetic (average, unitary method, LCM, HCF, percent, interest, profit-loss, ratio-proportion), algebra (factors, square/cube formulas, indices, logarithms), geometry (lines, angles, triangles, quadrilaterals, area, circle). Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J254",
+      "questionText": "১৪ ও ২১-এর লসাগু কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪৮"
+        },
+        {
+          "letter": "B",
+          "text": "৫৪"
+        },
+        {
+          "letter": "C",
+          "text": "৪২"
+        },
+        {
+          "letter": "D",
+          "text": "৩৬"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "১৪ ও ২১-এর লসাগু ৪২।",
+      "topic": "লসাগু",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Mathematics 25: arithmetic (average, unitary method, LCM, HCF, percent, interest, profit-loss, ratio-proportion), algebra (factors, square/cube formulas, indices, logarithms), geometry (lines, angles, triangles, quadrilaterals, area, circle). Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J255",
+      "questionText": "১৬ ও ২৪-এর লসাগু কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৬০"
+        },
+        {
+          "letter": "B",
+          "text": "৪২"
+        },
+        {
+          "letter": "C",
+          "text": "৫৪"
+        },
+        {
+          "letter": "D",
+          "text": "৪৮"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "১৬ ও ২৪-এর লসাগু ৪৮।",
+      "topic": "লসাগু",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Mathematics 25: arithmetic (average, unitary method, LCM, HCF, percent, interest, profit-loss, ratio-proportion), algebra (factors, square/cube formulas, indices, logarithms), geometry (lines, angles, triangles, quadrilaterals, area, circle). Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J256",
+      "questionText": "১৮ ও ২৭-এর লসাগু কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪৮"
+        },
+        {
+          "letter": "B",
+          "text": "৬৬"
+        },
+        {
+          "letter": "C",
+          "text": "৫৪"
+        },
+        {
+          "letter": "D",
+          "text": "৬০"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "১৮ ও ২৭-এর লসাগু ৫৪।",
+      "topic": "লসাগু",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Mathematics 25: arithmetic (average, unitary method, LCM, HCF, percent, interest, profit-loss, ratio-proportion), algebra (factors, square/cube formulas, indices, logarithms), geometry (lines, angles, triangles, quadrilaterals, area, circle). Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J257",
+      "questionText": "৩ ও ৫-এর লসাগু কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩০"
+        },
+        {
+          "letter": "B",
+          "text": "৮"
+        },
+        {
+          "letter": "C",
+          "text": "১৫"
+        },
+        {
+          "letter": "D",
+          "text": "১০"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "৩ ও ৫-এর লসাগু ১৫।",
+      "topic": "লসাগু",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Mathematics 25: arithmetic (average, unitary method, LCM, HCF, percent, interest, profit-loss, ratio-proportion), algebra (factors, square/cube formulas, indices, logarithms), geometry (lines, angles, triangles, quadrilaterals, area, circle). Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J258",
+      "questionText": "২১ ও ২৮-এর লসাগু কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৮৪"
+        },
+        {
+          "letter": "B",
+          "text": "৭৮"
+        },
+        {
+          "letter": "C",
+          "text": "৯৬"
+        },
+        {
+          "letter": "D",
+          "text": "৯০"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "২১ ও ২৮-এর লসাগু ৮৪।",
+      "topic": "লসাগু",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Mathematics 25: arithmetic (average, unitary method, LCM, HCF, percent, interest, profit-loss, ratio-proportion), algebra (factors, square/cube formulas, indices, logarithms), geometry (lines, angles, triangles, quadrilaterals, area, circle). Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J259",
+      "questionText": "১২ ও ১৮-এর গসাগু কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৯"
+        },
+        {
+          "letter": "B",
+          "text": "৬"
+        },
+        {
+          "letter": "C",
+          "text": "৩"
+        },
+        {
+          "letter": "D",
+          "text": "২"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "১২ ও ১৮-এর গসাগু ৬।",
+      "topic": "গসাগু",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Mathematics 25: arithmetic (average, unitary method, LCM, HCF, percent, interest, profit-loss, ratio-proportion), algebra (factors, square/cube formulas, indices, logarithms), geometry (lines, angles, triangles, quadrilaterals, area, circle). Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J260",
+      "questionText": "১৮ ও ৩০-এর গসাগু কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৯"
+        },
+        {
+          "letter": "B",
+          "text": "৬"
+        },
+        {
+          "letter": "C",
+          "text": "১২"
+        },
+        {
+          "letter": "D",
+          "text": "৩"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "১৮ ও ৩০-এর গসাগু ৬।",
+      "topic": "গসাগু",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Mathematics 25: arithmetic (average, unitary method, LCM, HCF, percent, interest, profit-loss, ratio-proportion), algebra (factors, square/cube formulas, indices, logarithms), geometry (lines, angles, triangles, quadrilaterals, area, circle). Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J261",
+      "questionText": "৪২ ও ৫৬-এর গসাগু কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২০"
+        },
+        {
+          "letter": "B",
+          "text": "১১"
+        },
+        {
+          "letter": "C",
+          "text": "১৭"
+        },
+        {
+          "letter": "D",
+          "text": "১৪"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "৪২ ও ৫৬-এর গসাগু ১৪।",
+      "topic": "গসাগু",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Mathematics 25: arithmetic (average, unitary method, LCM, HCF, percent, interest, profit-loss, ratio-proportion), algebra (factors, square/cube formulas, indices, logarithms), geometry (lines, angles, triangles, quadrilaterals, area, circle). Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J262",
+      "questionText": "২৮ ও ৪২-এর গসাগু কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২০"
+        },
+        {
+          "letter": "B",
+          "text": "১৪"
+        },
+        {
+          "letter": "C",
+          "text": "১১"
+        },
+        {
+          "letter": "D",
+          "text": "১৭"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "২৮ ও ৪২-এর গসাগু ১৪।",
+      "topic": "গসাগু",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Mathematics 25: arithmetic (average, unitary method, LCM, HCF, percent, interest, profit-loss, ratio-proportion), algebra (factors, square/cube formulas, indices, logarithms), geometry (lines, angles, triangles, quadrilaterals, area, circle). Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J263",
+      "questionText": "৩৬ ও ৪৮-এর গসাগু কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৫"
+        },
+        {
+          "letter": "B",
+          "text": "১২"
+        },
+        {
+          "letter": "C",
+          "text": "১৮"
+        },
+        {
+          "letter": "D",
+          "text": "৯"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "৩৬ ও ৪৮-এর গসাগু ১২।",
+      "topic": "গসাগু",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Mathematics 25: arithmetic (average, unitary method, LCM, HCF, percent, interest, profit-loss, ratio-proportion), algebra (factors, square/cube formulas, indices, logarithms), geometry (lines, angles, triangles, quadrilaterals, area, circle). Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J264",
+      "questionText": "৫৪ ও ৭২-এর গসাগু কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৮"
+        },
+        {
+          "letter": "B",
+          "text": "২৪"
+        },
+        {
+          "letter": "C",
+          "text": "১৫"
+        },
+        {
+          "letter": "D",
+          "text": "২১"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "৫৪ ও ৭২-এর গসাগু ১৮।",
+      "topic": "গসাগু",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Mathematics 25: arithmetic (average, unitary method, LCM, HCF, percent, interest, profit-loss, ratio-proportion), algebra (factors, square/cube formulas, indices, logarithms), geometry (lines, angles, triangles, quadrilaterals, area, circle). Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J265",
+      "questionText": "৫০০-এর ২৪% কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১২০"
+        },
+        {
+          "letter": "B",
+          "text": "১১০"
+        },
+        {
+          "letter": "C",
+          "text": "১৩০"
+        },
+        {
+          "letter": "D",
+          "text": "১৪০"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "৫০০ × ২৪/১০০ = ১২০।",
+      "topic": "শতকরা",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Mathematics 25: arithmetic (average, unitary method, LCM, HCF, percent, interest, profit-loss, ratio-proportion), algebra (factors, square/cube formulas, indices, logarithms), geometry (lines, angles, triangles, quadrilaterals, area, circle). Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J266",
+      "questionText": "৬০০-এর ১৫% কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৮০"
+        },
+        {
+          "letter": "B",
+          "text": "৯০"
+        },
+        {
+          "letter": "C",
+          "text": "১১০"
+        },
+        {
+          "letter": "D",
+          "text": "১০০"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "৬০০ × ১৫/১০০ = ৯০।",
+      "topic": "শতকরা",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Mathematics 25: arithmetic (average, unitary method, LCM, HCF, percent, interest, profit-loss, ratio-proportion), algebra (factors, square/cube formulas, indices, logarithms), geometry (lines, angles, triangles, quadrilaterals, area, circle). Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J267",
+      "questionText": "৮০০-এর ১২% কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৯৬"
+        },
+        {
+          "letter": "B",
+          "text": "৮৬"
+        },
+        {
+          "letter": "C",
+          "text": "১০৬"
+        },
+        {
+          "letter": "D",
+          "text": "১১৬"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "৮০০ × ১২/১০০ = ৯৬।",
+      "topic": "শতকরা",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Mathematics 25: arithmetic (average, unitary method, LCM, HCF, percent, interest, profit-loss, ratio-proportion), algebra (factors, square/cube formulas, indices, logarithms), geometry (lines, angles, triangles, quadrilaterals, area, circle). Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J268",
+      "questionText": "৯০০-এর ২০% কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২০০"
+        },
+        {
+          "letter": "B",
+          "text": "১৭০"
+        },
+        {
+          "letter": "C",
+          "text": "১৮০"
+        },
+        {
+          "letter": "D",
+          "text": "১৯০"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "৯০০ × ২০/১০০ = ১৮০।",
+      "topic": "শতকরা",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Mathematics 25: arithmetic (average, unitary method, LCM, HCF, percent, interest, profit-loss, ratio-proportion), algebra (factors, square/cube formulas, indices, logarithms), geometry (lines, angles, triangles, quadrilaterals, area, circle). Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J269",
+      "questionText": "৪০০-এর ৩৫% কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৬০"
+        },
+        {
+          "letter": "B",
+          "text": "১৪০"
+        },
+        {
+          "letter": "C",
+          "text": "১৫০"
+        },
+        {
+          "letter": "D",
+          "text": "১৩০"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "৪০০ × ৩৫/১০০ = ১৪০।",
+      "topic": "শতকরা",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Mathematics 25: arithmetic (average, unitary method, LCM, HCF, percent, interest, profit-loss, ratio-proportion), algebra (factors, square/cube formulas, indices, logarithms), geometry (lines, angles, triangles, quadrilaterals, area, circle). Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J270",
+      "questionText": "১২০০-এর ৮% কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১০৬"
+        },
+        {
+          "letter": "B",
+          "text": "১১৬"
+        },
+        {
+          "letter": "C",
+          "text": "৮৬"
+        },
+        {
+          "letter": "D",
+          "text": "৯৬"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "১২০০ × ৮/১০০ = ৯৬।",
+      "topic": "শতকরা",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Mathematics 25: arithmetic (average, unitary method, LCM, HCF, percent, interest, profit-loss, ratio-proportion), algebra (factors, square/cube formulas, indices, logarithms), geometry (lines, angles, triangles, quadrilaterals, area, circle). Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J271",
+      "questionText": "৫০০০ টাকার ৮% হারে ৩ বছরের সরল সুদ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১০০০"
+        },
+        {
+          "letter": "B",
+          "text": "১২০০"
+        },
+        {
+          "letter": "C",
+          "text": "১৪০০"
+        },
+        {
+          "letter": "D",
+          "text": "১৬০০"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সুদ = ৫০০০ × ৮ × ৩/১০০ = ১২০০ টাকা।",
+      "topic": "সরল সুদ",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Mathematics 25: arithmetic (average, unitary method, LCM, HCF, percent, interest, profit-loss, ratio-proportion), algebra (factors, square/cube formulas, indices, logarithms), geometry (lines, angles, triangles, quadrilaterals, area, circle). Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J272",
+      "questionText": "৬০০০ টাকার ৫% হারে ২ বছরের সরল সুদ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৬০০"
+        },
+        {
+          "letter": "B",
+          "text": "১০০০"
+        },
+        {
+          "letter": "C",
+          "text": "৮০০"
+        },
+        {
+          "letter": "D",
+          "text": "৪০০"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সুদ = ৬০০০ × ৫ × ২/১০০ = ৬০০ টাকা।",
+      "topic": "সরল সুদ",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Mathematics 25: arithmetic (average, unitary method, LCM, HCF, percent, interest, profit-loss, ratio-proportion), algebra (factors, square/cube formulas, indices, logarithms), geometry (lines, angles, triangles, quadrilaterals, area, circle). Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J273",
+      "questionText": "৮০০০ টাকার ৬% হারে ৪ বছরের সরল সুদ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯২০"
+        },
+        {
+          "letter": "B",
+          "text": "২১২০"
+        },
+        {
+          "letter": "C",
+          "text": "২৩২০"
+        },
+        {
+          "letter": "D",
+          "text": "১৭২০"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সুদ = ৮০০০ × ৬ × ৪/১০০ = ১৯২০ টাকা।",
+      "topic": "সরল সুদ",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Mathematics 25: arithmetic (average, unitary method, LCM, HCF, percent, interest, profit-loss, ratio-proportion), algebra (factors, square/cube formulas, indices, logarithms), geometry (lines, angles, triangles, quadrilaterals, area, circle). Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J274",
+      "questionText": "৪০০০ টাকার ১০% হারে ২ বছরের সরল সুদ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১০০০"
+        },
+        {
+          "letter": "B",
+          "text": "৮০০"
+        },
+        {
+          "letter": "C",
+          "text": "১২০০"
+        },
+        {
+          "letter": "D",
+          "text": "৬০০"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সুদ = ৪০০০ × ১০ × ২/১০০ = ৮০০ টাকা।",
+      "topic": "সরল সুদ",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Mathematics 25: arithmetic (average, unitary method, LCM, HCF, percent, interest, profit-loss, ratio-proportion), algebra (factors, square/cube formulas, indices, logarithms), geometry (lines, angles, triangles, quadrilaterals, area, circle). Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J275",
+      "questionText": "১০০০০ টাকার ৭% হারে ৩ বছরের সরল সুদ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৩০০"
+        },
+        {
+          "letter": "B",
+          "text": "২৫০০"
+        },
+        {
+          "letter": "C",
+          "text": "২১০০"
+        },
+        {
+          "letter": "D",
+          "text": "১৯০০"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সুদ = ১০০০০ × ৭ × ৩/১০০ = ২১০০ টাকা।",
+      "topic": "সরল সুদ",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Mathematics 25: arithmetic (average, unitary method, LCM, HCF, percent, interest, profit-loss, ratio-proportion), algebra (factors, square/cube formulas, indices, logarithms), geometry (lines, angles, triangles, quadrilaterals, area, circle). Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J276",
+      "questionText": "৯০০০ টাকার ৪% হারে ৫ বছরের সরল সুদ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৮০০"
+        },
+        {
+          "letter": "B",
+          "text": "২২০০"
+        },
+        {
+          "letter": "C",
+          "text": "১৬০০"
+        },
+        {
+          "letter": "D",
+          "text": "২০০০"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সুদ = ৯০০০ × ৪ × ৫/১০০ = ১৮০০ টাকা।",
+      "topic": "সরল সুদ",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Mathematics 25: arithmetic (average, unitary method, LCM, HCF, percent, interest, profit-loss, ratio-proportion), algebra (factors, square/cube formulas, indices, logarithms), geometry (lines, angles, triangles, quadrilaterals, area, circle). Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J277",
+      "questionText": "একটি বই ৫০০ টাকায় কিনে ৬০০ টাকায় বিক্রি করলে শতকরা লাভ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২০%"
+        },
+        {
+          "letter": "B",
+          "text": "৩০%"
+        },
+        {
+          "letter": "C",
+          "text": "১৫%"
+        },
+        {
+          "letter": "D",
+          "text": "২৫%"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "লাভ ১০০ টাকা; লাভ% = ১০০×১০০/৫০০ = ২০%।",
+      "topic": "লাভ-ক্ষতি",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Mathematics 25: arithmetic (average, unitary method, LCM, HCF, percent, interest, profit-loss, ratio-proportion), algebra (factors, square/cube formulas, indices, logarithms), geometry (lines, angles, triangles, quadrilaterals, area, circle). Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J278",
+      "questionText": "একটি বই ৮০০ টাকায় কিনে ১০০০ টাকায় বিক্রি করলে শতকরা লাভ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৫%"
+        },
+        {
+          "letter": "B",
+          "text": "৩০%"
+        },
+        {
+          "letter": "C",
+          "text": "৩৫%"
+        },
+        {
+          "letter": "D",
+          "text": "২০%"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "লাভ ২০০ টাকা; লাভ% = ২০০×১০০/৮০০ = ২৫%।",
+      "topic": "লাভ-ক্ষতি",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Mathematics 25: arithmetic (average, unitary method, LCM, HCF, percent, interest, profit-loss, ratio-proportion), algebra (factors, square/cube formulas, indices, logarithms), geometry (lines, angles, triangles, quadrilaterals, area, circle). Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J279",
+      "questionText": "একটি বই ৪০০ টাকায় কিনে ৪৬০ টাকায় বিক্রি করলে শতকরা লাভ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২০%"
+        },
+        {
+          "letter": "B",
+          "text": "১৫%"
+        },
+        {
+          "letter": "C",
+          "text": "১০%"
+        },
+        {
+          "letter": "D",
+          "text": "২৫%"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "লাভ ৬০ টাকা; লাভ% = ৬০×১০০/৪০০ = ১৫%।",
+      "topic": "লাভ-ক্ষতি",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Mathematics 25: arithmetic (average, unitary method, LCM, HCF, percent, interest, profit-loss, ratio-proportion), algebra (factors, square/cube formulas, indices, logarithms), geometry (lines, angles, triangles, quadrilaterals, area, circle). Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J280",
+      "questionText": "একটি বই ১০০০ টাকায় কিনে ১১৫০ টাকায় বিক্রি করলে শতকরা লাভ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২০%"
+        },
+        {
+          "letter": "B",
+          "text": "১৫%"
+        },
+        {
+          "letter": "C",
+          "text": "২৫%"
+        },
+        {
+          "letter": "D",
+          "text": "১০%"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "লাভ ১৫০ টাকা; লাভ% = ১৫০×১০০/১০০০ = ১৫%।",
+      "topic": "লাভ-ক্ষতি",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Mathematics 25: arithmetic (average, unitary method, LCM, HCF, percent, interest, profit-loss, ratio-proportion), algebra (factors, square/cube formulas, indices, logarithms), geometry (lines, angles, triangles, quadrilaterals, area, circle). Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J281",
+      "questionText": "একটি বই ৬০০ টাকায় কিনে ৫৪০ টাকায় বিক্রি করলে শতকরা ক্ষতি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫%"
+        },
+        {
+          "letter": "B",
+          "text": "১০%"
+        },
+        {
+          "letter": "C",
+          "text": "২০%"
+        },
+        {
+          "letter": "D",
+          "text": "১৫%"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ক্ষতি ৬০ টাকা; ক্ষতি% = ৬০×১০০/৬০০ = ১০%।",
+      "topic": "লাভ-ক্ষতি",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Mathematics 25: arithmetic (average, unitary method, LCM, HCF, percent, interest, profit-loss, ratio-proportion), algebra (factors, square/cube formulas, indices, logarithms), geometry (lines, angles, triangles, quadrilaterals, area, circle). Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J282",
+      "questionText": "একটি বই ৭৫০ টাকায় কিনে ৯০০ টাকায় বিক্রি করলে শতকরা লাভ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৫%"
+        },
+        {
+          "letter": "B",
+          "text": "৩০%"
+        },
+        {
+          "letter": "C",
+          "text": "২০%"
+        },
+        {
+          "letter": "D",
+          "text": "২৫%"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "লাভ ১৫০ টাকা; লাভ% = ১৫০×১০০/৭৫০ = ২০%।",
+      "topic": "লাভ-ক্ষতি",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Mathematics 25: arithmetic (average, unitary method, LCM, HCF, percent, interest, profit-loss, ratio-proportion), algebra (factors, square/cube formulas, indices, logarithms), geometry (lines, angles, triangles, quadrilaterals, area, circle). Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J283",
+      "questionText": "একটি বই ৩০০ টাকায় কিনে ৩৬০ টাকায় বিক্রি করলে শতকরা লাভ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৫%"
+        },
+        {
+          "letter": "B",
+          "text": "২০%"
+        },
+        {
+          "letter": "C",
+          "text": "৩০%"
+        },
+        {
+          "letter": "D",
+          "text": "২৫%"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "লাভ ৬০ টাকা; লাভ% = ৬০×১০০/৩০০ = ২০%।",
+      "topic": "লাভ-ক্ষতি",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Mathematics 25: arithmetic (average, unitary method, LCM, HCF, percent, interest, profit-loss, ratio-proportion), algebra (factors, square/cube formulas, indices, logarithms), geometry (lines, angles, triangles, quadrilaterals, area, circle). Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J284",
+      "questionText": "একটি বই ১২০০ টাকায় কিনে ১০৮০ টাকায় বিক্রি করলে শতকরা ক্ষতি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫%"
+        },
+        {
+          "letter": "B",
+          "text": "২০%"
+        },
+        {
+          "letter": "C",
+          "text": "১০%"
+        },
+        {
+          "letter": "D",
+          "text": "১৫%"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ক্ষতি ১২০ টাকা; ক্ষতি% = ১২০×১০০/১২০০ = ১০%।",
+      "topic": "লাভ-ক্ষতি",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Mathematics 25: arithmetic (average, unitary method, LCM, HCF, percent, interest, profit-loss, ratio-proportion), algebra (factors, square/cube formulas, indices, logarithms), geometry (lines, angles, triangles, quadrilaterals, area, circle). Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J285",
+      "questionText": "৫০০ টাকা ২:৩ অনুপাতে ভাগ করলে প্রথম অংশ কত টাকা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২০০"
+        },
+        {
+          "letter": "B",
+          "text": "১৫০"
+        },
+        {
+          "letter": "C",
+          "text": "৩০০"
+        },
+        {
+          "letter": "D",
+          "text": "২৫০"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "মোট অনুপাত ৫; প্রথম অংশ = ৫০০ × ২/৫ = ২০০ টাকা।",
+      "topic": "অনুপাত",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Mathematics 25: arithmetic (average, unitary method, LCM, HCF, percent, interest, profit-loss, ratio-proportion), algebra (factors, square/cube formulas, indices, logarithms), geometry (lines, angles, triangles, quadrilaterals, area, circle). Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J286",
+      "questionText": "৮০০ টাকা ৩:৫ অনুপাতে ভাগ করলে প্রথম অংশ কত টাকা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪০০"
+        },
+        {
+          "letter": "B",
+          "text": "৩৫০"
+        },
+        {
+          "letter": "C",
+          "text": "২৫০"
+        },
+        {
+          "letter": "D",
+          "text": "৩০০"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "মোট অনুপাত ৮; প্রথম অংশ = ৮০০ × ৩/৮ = ৩০০ টাকা।",
+      "topic": "অনুপাত",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Mathematics 25: arithmetic (average, unitary method, LCM, HCF, percent, interest, profit-loss, ratio-proportion), algebra (factors, square/cube formulas, indices, logarithms), geometry (lines, angles, triangles, quadrilaterals, area, circle). Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J287",
+      "questionText": "১০০০ টাকা ১:৪ অনুপাতে ভাগ করলে প্রথম অংশ কত টাকা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৫০"
+        },
+        {
+          "letter": "B",
+          "text": "১৫০"
+        },
+        {
+          "letter": "C",
+          "text": "৩০০"
+        },
+        {
+          "letter": "D",
+          "text": "২০০"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "মোট অনুপাত ৫; প্রথম অংশ = ১০০০ × ১/৫ = ২০০ টাকা।",
+      "topic": "অনুপাত",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Mathematics 25: arithmetic (average, unitary method, LCM, HCF, percent, interest, profit-loss, ratio-proportion), algebra (factors, square/cube formulas, indices, logarithms), geometry (lines, angles, triangles, quadrilaterals, area, circle). Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J288",
+      "questionText": "৭০০ টাকা ২:৫ অনুপাতে ভাগ করলে প্রথম অংশ কত টাকা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৫০"
+        },
+        {
+          "letter": "B",
+          "text": "৩০০"
+        },
+        {
+          "letter": "C",
+          "text": "২৫০"
+        },
+        {
+          "letter": "D",
+          "text": "২০০"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "মোট অনুপাত ৭; প্রথম অংশ = ৭০০ × ২/৭ = ২০০ টাকা।",
+      "topic": "অনুপাত",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Mathematics 25: arithmetic (average, unitary method, LCM, HCF, percent, interest, profit-loss, ratio-proportion), algebra (factors, square/cube formulas, indices, logarithms), geometry (lines, angles, triangles, quadrilaterals, area, circle). Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J289",
+      "questionText": "১০০০ টাকা ৩:৭ অনুপাতে ভাগ করলে প্রথম অংশ কত টাকা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩০০"
+        },
+        {
+          "letter": "B",
+          "text": "৪০০"
+        },
+        {
+          "letter": "C",
+          "text": "২৫০"
+        },
+        {
+          "letter": "D",
+          "text": "৩৫০"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "মোট অনুপাত ১০; প্রথম অংশ = ১০০০ × ৩/১০ = ৩০০ টাকা।",
+      "topic": "অনুপাত",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Mathematics 25: arithmetic (average, unitary method, LCM, HCF, percent, interest, profit-loss, ratio-proportion), algebra (factors, square/cube formulas, indices, logarithms), geometry (lines, angles, triangles, quadrilaterals, area, circle). Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J290",
+      "questionText": "৯০০ টাকা ৪:৫ অনুপাতে ভাগ করলে প্রথম অংশ কত টাকা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫০০"
+        },
+        {
+          "letter": "B",
+          "text": "৩৫০"
+        },
+        {
+          "letter": "C",
+          "text": "৪০০"
+        },
+        {
+          "letter": "D",
+          "text": "৪৫০"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "মোট অনুপাত ৯; প্রথম অংশ = ৯০০ × ৪/৯ = ৪০০ টাকা।",
+      "topic": "অনুপাত",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Mathematics 25: arithmetic (average, unitary method, LCM, HCF, percent, interest, profit-loss, ratio-proportion), algebra (factors, square/cube formulas, indices, logarithms), geometry (lines, angles, triangles, quadrilaterals, area, circle). Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J291",
+      "questionText": "a = ৫, b = ৩ হলে (a + b)²-এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫৬"
+        },
+        {
+          "letter": "B",
+          "text": "৬৪"
+        },
+        {
+          "letter": "C",
+          "text": "৮০"
+        },
+        {
+          "letter": "D",
+          "text": "৭২"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "(a + b)² = (৫ + ৩)² = ৮² = ৬৪।",
+      "topic": "বীজগণিত",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Mathematics 25: arithmetic (average, unitary method, LCM, HCF, percent, interest, profit-loss, ratio-proportion), algebra (factors, square/cube formulas, indices, logarithms), geometry (lines, angles, triangles, quadrilaterals, area, circle). Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J292",
+      "questionText": "a = ৭, b = ২ হলে (a + b)²-এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৭৩"
+        },
+        {
+          "letter": "B",
+          "text": "৯৭"
+        },
+        {
+          "letter": "C",
+          "text": "৮১"
+        },
+        {
+          "letter": "D",
+          "text": "৮৯"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "(a + b)² = (৭ + ২)² = ৯² = ৮১।",
+      "topic": "বীজগণিত",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Mathematics 25: arithmetic (average, unitary method, LCM, HCF, percent, interest, profit-loss, ratio-proportion), algebra (factors, square/cube formulas, indices, logarithms), geometry (lines, angles, triangles, quadrilaterals, area, circle). Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J293",
+      "questionText": "a = ৬, b = ৪ হলে (a + b)²-এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১১৬"
+        },
+        {
+          "letter": "B",
+          "text": "১০৮"
+        },
+        {
+          "letter": "C",
+          "text": "৯২"
+        },
+        {
+          "letter": "D",
+          "text": "১০০"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "(a + b)² = (৬ + ৪)² = ১০² = ১০০।",
+      "topic": "বীজগণিত",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Mathematics 25: arithmetic (average, unitary method, LCM, HCF, percent, interest, profit-loss, ratio-proportion), algebra (factors, square/cube formulas, indices, logarithms), geometry (lines, angles, triangles, quadrilaterals, area, circle). Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J294",
+      "questionText": "a = ৯, b = ৩ হলে (a + b)²-এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৩৬"
+        },
+        {
+          "letter": "B",
+          "text": "১৫২"
+        },
+        {
+          "letter": "C",
+          "text": "১৬০"
+        },
+        {
+          "letter": "D",
+          "text": "১৪৪"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "(a + b)² = (৯ + ৩)² = ১২² = ১৪৪।",
+      "topic": "বীজগণিত",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Mathematics 25: arithmetic (average, unitary method, LCM, HCF, percent, interest, profit-loss, ratio-proportion), algebra (factors, square/cube formulas, indices, logarithms), geometry (lines, angles, triangles, quadrilaterals, area, circle). Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J295",
+      "questionText": "a = ৮, b = ৫ হলে (a + b)²-এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৮৫"
+        },
+        {
+          "letter": "B",
+          "text": "১৭৭"
+        },
+        {
+          "letter": "C",
+          "text": "১৬৯"
+        },
+        {
+          "letter": "D",
+          "text": "১৬১"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "(a + b)² = (৮ + ৫)² = ১৩² = ১৬৯।",
+      "topic": "বীজগণিত",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Mathematics 25: arithmetic (average, unitary method, LCM, HCF, percent, interest, profit-loss, ratio-proportion), algebra (factors, square/cube formulas, indices, logarithms), geometry (lines, angles, triangles, quadrilaterals, area, circle). Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J296",
+      "questionText": "a = ১০, b = ৪ হলে (a + b)²-এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২০৪"
+        },
+        {
+          "letter": "B",
+          "text": "২১২"
+        },
+        {
+          "letter": "C",
+          "text": "১৯৬"
+        },
+        {
+          "letter": "D",
+          "text": "১৮৮"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "(a + b)² = (১০ + ৪)² = ১৪² = ১৯৬।",
+      "topic": "বীজগণিত",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Mathematics 25: arithmetic (average, unitary method, LCM, HCF, percent, interest, profit-loss, ratio-proportion), algebra (factors, square/cube formulas, indices, logarithms), geometry (lines, angles, triangles, quadrilaterals, area, circle). Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J297",
+      "questionText": "a = ৯, b = ৪ হলে a² − b²-এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৭৫"
+        },
+        {
+          "letter": "B",
+          "text": "৮৫"
+        },
+        {
+          "letter": "C",
+          "text": "৫৫"
+        },
+        {
+          "letter": "D",
+          "text": "৬৫"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "a² − b² = ৮১ − ১৬ = ৬৫।",
+      "topic": "বীজগণিত",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Mathematics 25: arithmetic (average, unitary method, LCM, HCF, percent, interest, profit-loss, ratio-proportion), algebra (factors, square/cube formulas, indices, logarithms), geometry (lines, angles, triangles, quadrilaterals, area, circle). Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J298",
+      "questionText": "a = ১২, b = ৫ হলে a² − b²-এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১২৯"
+        },
+        {
+          "letter": "B",
+          "text": "১১৯"
+        },
+        {
+          "letter": "C",
+          "text": "১০৯"
+        },
+        {
+          "letter": "D",
+          "text": "১৩৯"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "a² − b² = ১৪৪ − ২৫ = ১১৯।",
+      "topic": "বীজগণিত",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Mathematics 25: arithmetic (average, unitary method, LCM, HCF, percent, interest, profit-loss, ratio-proportion), algebra (factors, square/cube formulas, indices, logarithms), geometry (lines, angles, triangles, quadrilaterals, area, circle). Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J299",
+      "questionText": "a = ১৫, b = ৬ হলে a² − b²-এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯৯"
+        },
+        {
+          "letter": "B",
+          "text": "২০৯"
+        },
+        {
+          "letter": "C",
+          "text": "১৮৯"
+        },
+        {
+          "letter": "D",
+          "text": "১৭৯"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "a² − b² = ২২৫ − ৩৬ = ১৮৯।",
+      "topic": "বীজগণিত",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Mathematics 25: arithmetic (average, unitary method, LCM, HCF, percent, interest, profit-loss, ratio-proportion), algebra (factors, square/cube formulas, indices, logarithms), geometry (lines, angles, triangles, quadrilaterals, area, circle). Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J300",
+      "questionText": "a = ১১, b = ৩ হলে a² − b²-এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১১২"
+        },
+        {
+          "letter": "B",
+          "text": "১৩২"
+        },
+        {
+          "letter": "C",
+          "text": "১২২"
+        },
+        {
+          "letter": "D",
+          "text": "১০২"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "a² − b² = ১২১ − ৯ = ১১২।",
+      "topic": "বীজগণিত",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Mathematics 25: arithmetic (average, unitary method, LCM, HCF, percent, interest, profit-loss, ratio-proportion), algebra (factors, square/cube formulas, indices, logarithms), geometry (lines, angles, triangles, quadrilaterals, area, circle). Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J301",
+      "questionText": "x² − ১৬-এর উৎপাদক কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "(x − ৪)(x − ৪)"
+        },
+        {
+          "letter": "B",
+          "text": "(x − ৫)(x + ৫)"
+        },
+        {
+          "letter": "C",
+          "text": "(x + ৪)(x + ৪)"
+        },
+        {
+          "letter": "D",
+          "text": "(x − ৪)(x + ৪)"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "x² − ১৬ = x² − ৪² = (x − ৪)(x + ৪)।",
+      "topic": "উৎপাদক",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Mathematics 25: arithmetic (average, unitary method, LCM, HCF, percent, interest, profit-loss, ratio-proportion), algebra (factors, square/cube formulas, indices, logarithms), geometry (lines, angles, triangles, quadrilaterals, area, circle). Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J302",
+      "questionText": "x² − ২৫-এর উৎপাদক কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "(x − ৬)(x + ৬)"
+        },
+        {
+          "letter": "B",
+          "text": "(x + ৫)(x + ৫)"
+        },
+        {
+          "letter": "C",
+          "text": "(x − ৫)(x + ৫)"
+        },
+        {
+          "letter": "D",
+          "text": "(x − ৫)(x − ৫)"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "x² − ২৫ = x² − ৫² = (x − ৫)(x + ৫)।",
+      "topic": "উৎপাদক",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Mathematics 25: arithmetic (average, unitary method, LCM, HCF, percent, interest, profit-loss, ratio-proportion), algebra (factors, square/cube formulas, indices, logarithms), geometry (lines, angles, triangles, quadrilaterals, area, circle). Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J303",
+      "questionText": "x² − ৩৬-এর উৎপাদক কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "(x − ৭)(x + ৭)"
+        },
+        {
+          "letter": "B",
+          "text": "(x − ৬)(x + ৬)"
+        },
+        {
+          "letter": "C",
+          "text": "(x + ৬)(x + ৬)"
+        },
+        {
+          "letter": "D",
+          "text": "(x − ৬)(x − ৬)"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "x² − ৩৬ = x² − ৬² = (x − ৬)(x + ৬)।",
+      "topic": "উৎপাদক",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Mathematics 25: arithmetic (average, unitary method, LCM, HCF, percent, interest, profit-loss, ratio-proportion), algebra (factors, square/cube formulas, indices, logarithms), geometry (lines, angles, triangles, quadrilaterals, area, circle). Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J304",
+      "questionText": "x² − ৪৯-এর উৎপাদক কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "(x − ৭)(x + ৭)"
+        },
+        {
+          "letter": "B",
+          "text": "(x − ৭)(x − ৭)"
+        },
+        {
+          "letter": "C",
+          "text": "(x + ৭)(x + ৭)"
+        },
+        {
+          "letter": "D",
+          "text": "(x − ৮)(x + ৮)"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "x² − ৪৯ = x² − ৭² = (x − ৭)(x + ৭)।",
+      "topic": "উৎপাদক",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Mathematics 25: arithmetic (average, unitary method, LCM, HCF, percent, interest, profit-loss, ratio-proportion), algebra (factors, square/cube formulas, indices, logarithms), geometry (lines, angles, triangles, quadrilaterals, area, circle). Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J305",
+      "questionText": "২^৫-এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩২"
+        },
+        {
+          "letter": "B",
+          "text": "৪৮"
+        },
+        {
+          "letter": "C",
+          "text": "৪০"
+        },
+        {
+          "letter": "D",
+          "text": "২৪"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "২^৫ = ৩২।",
+      "topic": "সূচক",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Mathematics 25: arithmetic (average, unitary method, LCM, HCF, percent, interest, profit-loss, ratio-proportion), algebra (factors, square/cube formulas, indices, logarithms), geometry (lines, angles, triangles, quadrilaterals, area, circle). Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J306",
+      "questionText": "৩^৩-এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৭"
+        },
+        {
+          "letter": "B",
+          "text": "১৯"
+        },
+        {
+          "letter": "C",
+          "text": "৩৫"
+        },
+        {
+          "letter": "D",
+          "text": "৪৩"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "৩^৩ = ২৭।",
+      "topic": "সূচক",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Mathematics 25: arithmetic (average, unitary method, LCM, HCF, percent, interest, profit-loss, ratio-proportion), algebra (factors, square/cube formulas, indices, logarithms), geometry (lines, angles, triangles, quadrilaterals, area, circle). Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J307",
+      "questionText": "৫^২-এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৭"
+        },
+        {
+          "letter": "B",
+          "text": "৩৩"
+        },
+        {
+          "letter": "C",
+          "text": "২৫"
+        },
+        {
+          "letter": "D",
+          "text": "৪১"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "৫^২ = ২৫।",
+      "topic": "সূচক",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Mathematics 25: arithmetic (average, unitary method, LCM, HCF, percent, interest, profit-loss, ratio-proportion), algebra (factors, square/cube formulas, indices, logarithms), geometry (lines, angles, triangles, quadrilaterals, area, circle). Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J308",
+      "questionText": "২^৬-এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৬৪"
+        },
+        {
+          "letter": "B",
+          "text": "৭২"
+        },
+        {
+          "letter": "C",
+          "text": "৫৬"
+        },
+        {
+          "letter": "D",
+          "text": "৮০"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "২^৬ = ৬৪।",
+      "topic": "সূচক",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Mathematics 25: arithmetic (average, unitary method, LCM, HCF, percent, interest, profit-loss, ratio-proportion), algebra (factors, square/cube formulas, indices, logarithms), geometry (lines, angles, triangles, quadrilaterals, area, circle). Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J309",
+      "questionText": "log₁₀ 1000-এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫"
+        },
+        {
+          "letter": "B",
+          "text": "৩"
+        },
+        {
+          "letter": "C",
+          "text": "২"
+        },
+        {
+          "letter": "D",
+          "text": "৪"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "10³ = 1000, তাই log₁₀ 1000 = 3।",
+      "topic": "লগারিদম",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Mathematics 25: arithmetic (average, unitary method, LCM, HCF, percent, interest, profit-loss, ratio-proportion), algebra (factors, square/cube formulas, indices, logarithms), geometry (lines, angles, triangles, quadrilaterals, area, circle). Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J310",
+      "questionText": "log₂ 16-এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩"
+        },
+        {
+          "letter": "B",
+          "text": "৬"
+        },
+        {
+          "letter": "C",
+          "text": "৫"
+        },
+        {
+          "letter": "D",
+          "text": "৪"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "2⁴ = 16, তাই log₂ 16 = 4।",
+      "topic": "লগারিদম",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Mathematics 25: arithmetic (average, unitary method, LCM, HCF, percent, interest, profit-loss, ratio-proportion), algebra (factors, square/cube formulas, indices, logarithms), geometry (lines, angles, triangles, quadrilaterals, area, circle). Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J311",
+      "questionText": "একটি ত্রিভুজের ভূমি 10 সেমি ও উচ্চতা 6 সেমি হলে ক্ষেত্রফল কত বর্গ সেমি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩০"
+        },
+        {
+          "letter": "B",
+          "text": "৫০"
+        },
+        {
+          "letter": "C",
+          "text": "৪০"
+        },
+        {
+          "letter": "D",
+          "text": "২০"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ত্রিভুজের ক্ষেত্রফল = ½ × ভূমি × উচ্চতা = ½ × 10 × 6 = 30 বর্গ সেমি।",
+      "topic": "জ্যামিতি",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Mathematics 25: arithmetic (average, unitary method, LCM, HCF, percent, interest, profit-loss, ratio-proportion), algebra (factors, square/cube formulas, indices, logarithms), geometry (lines, angles, triangles, quadrilaterals, area, circle). Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J312",
+      "questionText": "একটি আয়তক্ষেত্রের দৈর্ঘ্য 12 সেমি ও প্রস্থ 5 সেমি হলে ক্ষেত্রফল কত বর্গ সেমি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৮৪"
+        },
+        {
+          "letter": "B",
+          "text": "৪৮"
+        },
+        {
+          "letter": "C",
+          "text": "৭২"
+        },
+        {
+          "letter": "D",
+          "text": "৬০"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "আয়তক্ষেত্রের ক্ষেত্রফল = দৈর্ঘ্য × প্রস্থ = 12 × 5 = 60 বর্গ সেমি।",
+      "topic": "জ্যামিতি",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Mathematics 25: arithmetic (average, unitary method, LCM, HCF, percent, interest, profit-loss, ratio-proportion), algebra (factors, square/cube formulas, indices, logarithms), geometry (lines, angles, triangles, quadrilaterals, area, circle). Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J313",
+      "questionText": "একটি বর্গক্ষেত্রের এক বাহুর দৈর্ঘ্য 9 সেমি হলে ক্ষেত্রফল কত বর্গ সেমি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৮১"
+        },
+        {
+          "letter": "B",
+          "text": "৯০"
+        },
+        {
+          "letter": "C",
+          "text": "৭২"
+        },
+        {
+          "letter": "D",
+          "text": "৯৯"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বর্গক্ষেত্রের ক্ষেত্রফল = বাহু² = 9² = 81 বর্গ সেমি।",
+      "topic": "জ্যামিতি",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Mathematics 25: arithmetic (average, unitary method, LCM, HCF, percent, interest, profit-loss, ratio-proportion), algebra (factors, square/cube formulas, indices, logarithms), geometry (lines, angles, triangles, quadrilaterals, area, circle). Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J314",
+      "questionText": "একটি বৃত্তের ব্যাসার্ধ 7 সেমি হলে পরিধি কত সেমি? (π = 22/7)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫৮"
+        },
+        {
+          "letter": "B",
+          "text": "৩৭"
+        },
+        {
+          "letter": "C",
+          "text": "৪৪"
+        },
+        {
+          "letter": "D",
+          "text": "৫১"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "পরিধি = 2πr = 2 × 22/7 × 7 = 44 সেমি।",
+      "topic": "জ্যামিতি",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Mathematics 25: arithmetic (average, unitary method, LCM, HCF, percent, interest, profit-loss, ratio-proportion), algebra (factors, square/cube formulas, indices, logarithms), geometry (lines, angles, triangles, quadrilaterals, area, circle). Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J315",
+      "questionText": "একটি বৃত্তের ব্যাসার্ধ 7 সেমি হলে ক্ষেত্রফল কত বর্গ সেমি? (π = 22/7)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৭৬"
+        },
+        {
+          "letter": "B",
+          "text": "১৫৪"
+        },
+        {
+          "letter": "C",
+          "text": "১৩২"
+        },
+        {
+          "letter": "D",
+          "text": "১৯৮"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ক্ষেত্রফল = πr² = 22/7 × 49 = 154 বর্গ সেমি।",
+      "topic": "জ্যামিতি",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Mathematics 25: arithmetic (average, unitary method, LCM, HCF, percent, interest, profit-loss, ratio-proportion), algebra (factors, square/cube formulas, indices, logarithms), geometry (lines, angles, triangles, quadrilaterals, area, circle). Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J316",
+      "questionText": "একটি সমকোণী ত্রিভুজের অতিভুজ 13 সেমি ও এক বাহু 5 সেমি হলে অপর বাহু কত সেমি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২২"
+        },
+        {
+          "letter": "B",
+          "text": "১২"
+        },
+        {
+          "letter": "C",
+          "text": "১৭"
+        },
+        {
+          "letter": "D",
+          "text": "৭"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "পিথাগোরাসের উপপাদ্য: √(13² − 5²) = √(169 − 25) = √144 = 12 সেমি।",
+      "topic": "জ্যামিতি",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Mathematics 25: arithmetic (average, unitary method, LCM, HCF, percent, interest, profit-loss, ratio-proportion), algebra (factors, square/cube formulas, indices, logarithms), geometry (lines, angles, triangles, quadrilaterals, area, circle). Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J317",
+      "questionText": "একটি ত্রিভুজের তিন কোণের সমষ্টি কত ডিগ্রি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৯০"
+        },
+        {
+          "letter": "B",
+          "text": "১৮০"
+        },
+        {
+          "letter": "C",
+          "text": "৫৪০"
+        },
+        {
+          "letter": "D",
+          "text": "২৭০"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ত্রিভুজের তিন কোণের সমষ্টি 180°।",
+      "topic": "জ্যামিতি",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Mathematics 25: arithmetic (average, unitary method, LCM, HCF, percent, interest, profit-loss, ratio-proportion), algebra (factors, square/cube formulas, indices, logarithms), geometry (lines, angles, triangles, quadrilaterals, area, circle). Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J318",
+      "questionText": "একটি বর্গক্ষেত্রের এক বাহুর দৈর্ঘ্য 8 সেমি হলে পরিসীমা কত সেমি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৪"
+        },
+        {
+          "letter": "B",
+          "text": "৩২"
+        },
+        {
+          "letter": "C",
+          "text": "৪৮"
+        },
+        {
+          "letter": "D",
+          "text": "৪০"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "পরিসীমা = 4 × বাহু = 4 × 8 = 32 সেমি।",
+      "topic": "জ্যামিতি",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Mathematics 25: arithmetic (average, unitary method, LCM, HCF, percent, interest, profit-loss, ratio-proportion), algebra (factors, square/cube formulas, indices, logarithms), geometry (lines, angles, triangles, quadrilaterals, area, circle). Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J319",
+      "questionText": "একটি আয়তক্ষেত্রের দৈর্ঘ্য 15 সেমি ও প্রস্থ 8 সেমি হলে পরিসীমা কত সেমি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৬৬"
+        },
+        {
+          "letter": "B",
+          "text": "৩৬"
+        },
+        {
+          "letter": "C",
+          "text": "৫৬"
+        },
+        {
+          "letter": "D",
+          "text": "৪৬"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "পরিসীমা = 2 × (দৈর্ঘ্য + প্রস্থ) = 2 × 23 = 46 সেমি।",
+      "topic": "জ্যামিতি",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Mathematics 25: arithmetic (average, unitary method, LCM, HCF, percent, interest, profit-loss, ratio-proportion), algebra (factors, square/cube formulas, indices, logarithms), geometry (lines, angles, triangles, quadrilaterals, area, circle). Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J320",
+      "questionText": "একটি সমবাহু ত্রিভুজের প্রতিটি কোণের মান কত ডিগ্রি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৬০"
+        },
+        {
+          "letter": "B",
+          "text": "১৫০"
+        },
+        {
+          "letter": "C",
+          "text": "৯০"
+        },
+        {
+          "letter": "D",
+          "text": "৩০"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সমবাহু ত্রিভুজের প্রতিটি কোণ 60°।",
+      "topic": "জ্যামিতি",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Mathematics 25: arithmetic (average, unitary method, LCM, HCF, percent, interest, profit-loss, ratio-proportion), algebra (factors, square/cube formulas, indices, logarithms), geometry (lines, angles, triangles, quadrilaterals, area, circle). Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-N171",
+      "questionText": "২০ ও ২৮-এর লসাগু কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫৬"
+        },
+        {
+          "letter": "B",
+          "text": "১৪০"
+        },
+        {
+          "letter": "C",
+          "text": "২৮০"
+        },
+        {
+          "letter": "D",
+          "text": "৭০"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "২০ ও ২৮-এর লসাগু ১৪০।",
+      "topic": "লসাগু",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N172",
+      "questionText": "১৮ ও ২৭-এর গসাগু কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩"
+        },
+        {
+          "letter": "B",
+          "text": "৬"
+        },
+        {
+          "letter": "C",
+          "text": "৯"
+        },
+        {
+          "letter": "D",
+          "text": "১৮"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "১৮ ও ২৭-এর গসাগু ৯।",
+      "topic": "গসাগু",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N173",
+      "questionText": "৩৫০-এর ২০% কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫০"
+        },
+        {
+          "letter": "B",
+          "text": "৬০"
+        },
+        {
+          "letter": "C",
+          "text": "৭০"
+        },
+        {
+          "letter": "D",
+          "text": "৮০"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "৩৫০ × ২০/১০০ = ৭০।",
+      "topic": "শতকরা",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N174",
+      "questionText": "৭০০০ টাকার ৬% হারে ২ বছরের সরল সুদ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৭০০ টাকা"
+        },
+        {
+          "letter": "B",
+          "text": "৮৪০ টাকা"
+        },
+        {
+          "letter": "C",
+          "text": "৯৬০ টাকা"
+        },
+        {
+          "letter": "D",
+          "text": "৪২০ টাকা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সুদ = ৭০০০ × ৬/১০০ × ২ = ৮৪০ টাকা।",
+      "topic": "সরল সুদ",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N175",
+      "questionText": "৬০০ টাকায় কিনে ৭৫০ টাকায় বিক্রি করলে লাভের হার কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২০%"
+        },
+        {
+          "letter": "B",
+          "text": "২৫%"
+        },
+        {
+          "letter": "C",
+          "text": "৩০%"
+        },
+        {
+          "letter": "D",
+          "text": "১৫%"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "লাভ ১৫০ টাকা; হার = ১৫০/৬০০ × ১০০ = ২৫%।",
+      "topic": "লাভ-ক্ষতি",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N176",
+      "questionText": "প্রথম ৫টি বিজোড় সংখ্যার গড় কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩"
+        },
+        {
+          "letter": "B",
+          "text": "৪"
+        },
+        {
+          "letter": "C",
+          "text": "৫"
+        },
+        {
+          "letter": "D",
+          "text": "৬"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "১, ৩, ৫, ৭, ৯-এর যোগফল ২৫; গড় = ২৫ ÷ ৫ = ৫।",
+      "topic": "গড়",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N177",
+      "questionText": "দুটি সংখ্যার অনুপাত ২ : ৩ এবং যোগফল ১০০ হলে ছোট সংখ্যাটি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩০"
+        },
+        {
+          "letter": "B",
+          "text": "৪০"
+        },
+        {
+          "letter": "C",
+          "text": "৫০"
+        },
+        {
+          "letter": "D",
+          "text": "৬০"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "২ + ৩ = ৫ ভাগ; এক ভাগ ২০; ছোট সংখ্যা ২ × ২০ = ৪০।",
+      "topic": "অনুপাত",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N178",
+      "questionText": "3x − ৫ = ১০ হলে x-এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩"
+        },
+        {
+          "letter": "B",
+          "text": "৪"
+        },
+        {
+          "letter": "C",
+          "text": "৫"
+        },
+        {
+          "letter": "D",
+          "text": "৬"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "3x = ১৫; x = ৫।",
+      "topic": "বীজগণিত",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N179",
+      "questionText": "√১৯৬ = কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১২"
+        },
+        {
+          "letter": "B",
+          "text": "১৩"
+        },
+        {
+          "letter": "C",
+          "text": "১৪"
+        },
+        {
+          "letter": "D",
+          "text": "১৬"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "১৪ × ১৪ = ১৯৬, তাই √১৯৬ = ১৪।",
+      "topic": "বর্গমূল",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N180",
+      "questionText": "(x − ২)(x + ৩) বিস্তৃত করলে কী পাওয়া যায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "x² + x − ৬"
+        },
+        {
+          "letter": "B",
+          "text": "x² − x − ৬"
+        },
+        {
+          "letter": "C",
+          "text": "x² + ৫x − ৬"
+        },
+        {
+          "letter": "D",
+          "text": "x² − ৫x + ৬"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "(x − ২)(x + ৩) = x² + ৩x − ২x − ৬ = x² + x − ৬।",
+      "topic": "বীজগণিত",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N181",
+      "questionText": "x² − ৫x + ৬ = ০ সমীকরণের মূলদ্বয় কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২ ও ৩"
+        },
+        {
+          "letter": "B",
+          "text": "১ ও ৬"
+        },
+        {
+          "letter": "C",
+          "text": "−২ ও −৩"
+        },
+        {
+          "letter": "D",
+          "text": "২ ও −৩"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "x² − ৫x + ৬ = (x − ২)(x − ৩) = ০; x = ২, ৩।",
+      "topic": "বীজগণিত",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N182",
+      "questionText": "log₁₀ ১০০ = কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১"
+        },
+        {
+          "letter": "B",
+          "text": "২"
+        },
+        {
+          "letter": "C",
+          "text": "১০"
+        },
+        {
+          "letter": "D",
+          "text": "১০০"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "১০² = ১০০, তাই log₁₀ ১০০ = ২।",
+      "topic": "লগারিদম",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N183",
+      "questionText": "২³ × ২² = কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২⁵"
+        },
+        {
+          "letter": "B",
+          "text": "২⁶"
+        },
+        {
+          "letter": "C",
+          "text": "২¹"
+        },
+        {
+          "letter": "D",
+          "text": "২³"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ঘাতের যোগ: ২³ × ২² = ২^(৩+২) = ২⁵।",
+      "topic": "সূচক",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N184",
+      "questionText": "x = ৪ হলে x² + ৩x-এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৪"
+        },
+        {
+          "letter": "B",
+          "text": "২৬"
+        },
+        {
+          "letter": "C",
+          "text": "২৮"
+        },
+        {
+          "letter": "D",
+          "text": "৩২"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "x = ৪ হলে x² + ৩x = ১৬ + ১২ = ২৮।",
+      "topic": "বীজগণিত",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N185",
+      "questionText": "ভূমি ১২ সেমি ও উচ্চতা ৮ সেমি ত্রিভুজের ক্ষেত্রফল কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪৮ বর্গ সেমি"
+        },
+        {
+          "letter": "B",
+          "text": "৯৬ বর্গ সেমি"
+        },
+        {
+          "letter": "C",
+          "text": "৪০ বর্গ সেমি"
+        },
+        {
+          "letter": "D",
+          "text": "৩২ বর্গ সেমি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ক্ষেত্রফল = ½ × ১২ × ৮ = ৪৮ বর্গ সেমি।",
+      "topic": "ক্ষেত্রফল",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N186",
+      "questionText": "ব্যাসার্ধ ৭ সেমি বৃত্তের ক্ষেত্রফল কত? (π = ২২/৭)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪৪ বর্গ সেমি"
+        },
+        {
+          "letter": "B",
+          "text": "১৫৪ বর্গ সেমি"
+        },
+        {
+          "letter": "C",
+          "text": "১৫৪ সেমি"
+        },
+        {
+          "letter": "D",
+          "text": "৪৯ বর্গ সেমি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ক্ষেত্রফল = πr² = ২২/৭ × ৪৯ = ১৫৪ বর্গ সেমি।",
+      "topic": "পরিমিতি",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N187",
+      "questionText": "৩৫° কোণের পূরক কোণ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪৫°"
+        },
+        {
+          "letter": "B",
+          "text": "৫৫°"
+        },
+        {
+          "letter": "C",
+          "text": "৬৫°"
+        },
+        {
+          "letter": "D",
+          "text": "১৪৫°"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "পূরক কোণের সমষ্টি ৯০°; ৯০ − ৩৫ = ৫৫°।",
+      "topic": "জ্যামিতি",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N188",
+      "questionText": "একটি গাড়ি ১.৫ ঘণ্টায় ৯০ কিমি গেলে গতিবেগ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪৫ কিমি/ঘণ্টা"
+        },
+        {
+          "letter": "B",
+          "text": "৬০ কিমি/ঘণ্টা"
+        },
+        {
+          "letter": "C",
+          "text": "৭৫ কিমি/ঘণ্টা"
+        },
+        {
+          "letter": "D",
+          "text": "৯০ কিমি/ঘণ্টা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "গতিবেগ = ৯০ ÷ ১.৫ = ৬০ কিমি/ঘণ্টা।",
+      "topic": "গতি",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N189",
+      "questionText": "A একটি কাজ ১২ দিনে এবং B একই কাজ ৬ দিনে করতে পারে। একসঙ্গে কাজটি কত দিনে শেষ হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩ দিন"
+        },
+        {
+          "letter": "B",
+          "text": "৪ দিন"
+        },
+        {
+          "letter": "C",
+          "text": "৬ দিন"
+        },
+        {
+          "letter": "D",
+          "text": "৯ দিন"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "১/১২ + ১/৬ = ৩/১২ = ১/৪; সময় = ৪ দিন।",
+      "topic": "কাজ ও সময়",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N190",
+      "questionText": "দুই ব্যক্তির বর্তমান বয়সের অনুপাত ৪ : ৫ এবং যোগফল ৪৫ হলে ছোটজনের বয়স কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৫"
+        },
+        {
+          "letter": "B",
+          "text": "২০"
+        },
+        {
+          "letter": "C",
+          "text": "২৫"
+        },
+        {
+          "letter": "D",
+          "text": "৩০"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "৪ + ৫ = ৯ ভাগ; এক ভাগ ৫; ছোটজন ৪ × ৫ = ২০ বছর।",
+      "topic": "অনুপাত",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N191",
+      "questionText": "১২০০ টাকার পণ্যে ২৫% ছাড় দিলে দাম কত হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৮০০ টাকা"
+        },
+        {
+          "letter": "B",
+          "text": "৯০০ টাকা"
+        },
+        {
+          "letter": "C",
+          "text": "১০০০ টাকা"
+        },
+        {
+          "letter": "D",
+          "text": "৭৫০ টাকা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ছাড় ৩০০ টাকা; দাম ১২০০ − ৩০০ = ৯০০ টাকা।",
+      "topic": "ছাড়",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N192",
+      "questionText": "৪০০-এর ৩/৫ অংশ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২০০"
+        },
+        {
+          "letter": "B",
+          "text": "২৪০"
+        },
+        {
+          "letter": "C",
+          "text": "১৬০"
+        },
+        {
+          "letter": "D",
+          "text": "৩০০"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "৪০০ × ৩/৫ = ২৪০।",
+      "topic": "ভগ্নাংশ",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N193",
+      "questionText": "২, ৬, ১২, ২০, … ধারার পরের সংখ্যাটি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৪"
+        },
+        {
+          "letter": "B",
+          "text": "৩০"
+        },
+        {
+          "letter": "C",
+          "text": "২৮"
+        },
+        {
+          "letter": "D",
+          "text": "৩৬"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "পার্থক্য ৪, ৬, ৮, …; পরের পার্থক্য ১০; ২০ + ১০ = ৩০।",
+      "topic": "ধারা",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N195",
+      "questionText": "A = {১, ২, ৩}, B = {২, ৩, ৪} হলে A ∩ B = কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "{১, ২, ৩, ৪}"
+        },
+        {
+          "letter": "B",
+          "text": "{২, ৩}"
+        },
+        {
+          "letter": "C",
+          "text": "{১, ৪}"
+        },
+        {
+          "letter": "D",
+          "text": "{৩}"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ছেদ সেটে শুধু উভয় সেটের সাধারণ উপাদান থাকে: {২, ৩}।",
+      "topic": "সেট",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N652",
+      "questionText": "৪০০-এর ১৮% কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৬০"
+        },
+        {
+          "letter": "B",
+          "text": "৭২"
+        },
+        {
+          "letter": "C",
+          "text": "৮০"
+        },
+        {
+          "letter": "D",
+          "text": "৯০"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "৪০০ × ১৮/১০০ = ৭২।",
+      "topic": "শতকরা",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N653",
+      "questionText": "৪২ ও ৫৬-এর লসাগু কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১১২"
+        },
+        {
+          "letter": "B",
+          "text": "২৯৪"
+        },
+        {
+          "letter": "C",
+          "text": "১৬৮"
+        },
+        {
+          "letter": "D",
+          "text": "৩৩৬"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "৪২ ও ৫৬-এর লসাগু ১৬৮।",
+      "topic": "লসাগু",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N654",
+      "questionText": "৫৬ ও ৯৮-এর গসাগু কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৭"
+        },
+        {
+          "letter": "B",
+          "text": "২৮"
+        },
+        {
+          "letter": "C",
+          "text": "১৪"
+        },
+        {
+          "letter": "D",
+          "text": "২১"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "৫৬ ও ৯৮-এর গসাগু ১৪।",
+      "topic": "গসাগু",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N655",
+      "questionText": "৬, ১২, ১৮, ২৪, ৩০-এর গড় কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৫"
+        },
+        {
+          "letter": "B",
+          "text": "১৮"
+        },
+        {
+          "letter": "C",
+          "text": "২০"
+        },
+        {
+          "letter": "D",
+          "text": "২৪"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "যোগফল ৯০; গড় = ৯০ ÷ ৫ = ১৮।",
+      "topic": "গড়",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N656",
+      "questionText": "৯০০০ টাকার ৪% হারে ৩ বছরের সরল সুদ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৯০০ টাকা"
+        },
+        {
+          "letter": "B",
+          "text": "১০৮০ টাকা"
+        },
+        {
+          "letter": "C",
+          "text": "১২০০ টাকা"
+        },
+        {
+          "letter": "D",
+          "text": "৭২০ টাকা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সুদ = ৯০০০ × ৪/১০০ × ৩ = ১০৮০ টাকা।",
+      "topic": "সরল সুদ",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N657",
+      "questionText": "৫০০ টাকায় কিনে ৬৫০ টাকায় বিক্রি করলে লাভের হার কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২০%"
+        },
+        {
+          "letter": "B",
+          "text": "২৫%"
+        },
+        {
+          "letter": "C",
+          "text": "৩০%"
+        },
+        {
+          "letter": "D",
+          "text": "৩৫%"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "লাভ ১৫০ টাকা; হার = ১৫০/৫০০ × ১০০ = ৩০%।",
+      "topic": "লাভ-ক্ষতি",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N658",
+      "questionText": "7x − ৪ = ২৪ হলে x-এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩"
+        },
+        {
+          "letter": "B",
+          "text": "৪"
+        },
+        {
+          "letter": "C",
+          "text": "৫"
+        },
+        {
+          "letter": "D",
+          "text": "৬"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "7x = ২৮; x = ৪।",
+      "topic": "বীজগণিত",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N659",
+      "questionText": "√২৮৯ = কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৫"
+        },
+        {
+          "letter": "B",
+          "text": "১৬"
+        },
+        {
+          "letter": "C",
+          "text": "১৭"
+        },
+        {
+          "letter": "D",
+          "text": "১৯"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "১৭ × ১৭ = ২৮৯, তাই √২৮৯ = ১৭।",
+      "topic": "বর্গমূল",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N660",
+      "questionText": "(x + ৩)(x − ৩) বিস্তৃত করলে কী পাওয়া যায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "x² − ৯"
+        },
+        {
+          "letter": "B",
+          "text": "x² + ৯"
+        },
+        {
+          "letter": "C",
+          "text": "x² − ৬x − ৯"
+        },
+        {
+          "letter": "D",
+          "text": "x² + ৬x + ৯"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "(x + ৩)(x − ৩) = x² − ৯।",
+      "topic": "বীজগণিত",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N661",
+      "questionText": "log₂ ৮ = কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২"
+        },
+        {
+          "letter": "B",
+          "text": "৩"
+        },
+        {
+          "letter": "C",
+          "text": "৪"
+        },
+        {
+          "letter": "D",
+          "text": "৮"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "২³ = ৮, তাই log₂ ৮ = ৩।",
+      "topic": "লগারিদম",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N662",
+      "questionText": "২⁴ × ২³ = কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২⁷"
+        },
+        {
+          "letter": "B",
+          "text": "২¹²"
+        },
+        {
+          "letter": "C",
+          "text": "২⁶"
+        },
+        {
+          "letter": "D",
+          "text": "২⁵"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ঘাতের যোগ: ২⁴ × ২³ = ২⁷।",
+      "topic": "সূচক",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N663",
+      "questionText": "a = ৬, b = ২ হলে (a − b)²-এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৮"
+        },
+        {
+          "letter": "B",
+          "text": "১৬"
+        },
+        {
+          "letter": "C",
+          "text": "৩২"
+        },
+        {
+          "letter": "D",
+          "text": "৬৪"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "(৬ − ২)² = ৪² = ১৬।",
+      "topic": "বীজগণিত",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N664",
+      "questionText": "ভূমি ২০ সেমি ও উচ্চতা ১২ সেমি ত্রিভুজের ক্ষেত্রফল কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১২০ বর্গ সেমি"
+        },
+        {
+          "letter": "B",
+          "text": "২৪০ বর্গ সেমি"
+        },
+        {
+          "letter": "C",
+          "text": "১০০ বর্গ সেমি"
+        },
+        {
+          "letter": "D",
+          "text": "১৪০ বর্গ সেমি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ক্ষেত্রফল = ½ × ২০ × ১২ = ১২০ বর্গ সেমি।",
+      "topic": "ক্ষেত্রফল",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N665",
+      "questionText": "ব্যাসার্ধ ২১ সেমি বৃত্তের ক্ষেত্রফল কত? (π = ২২/৭)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৩৮৬ বর্গ সেমি"
+        },
+        {
+          "letter": "B",
+          "text": "১৫৪ বর্গ সেমি"
+        },
+        {
+          "letter": "C",
+          "text": "৬১৬ বর্গ সেমি"
+        },
+        {
+          "letter": "D",
+          "text": "৯২৪ বর্গ সেমি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ক্ষেত্রফল = πr² = ২২/৭ × ৪৪১ = ১৩৮৬ বর্গ সেমি।",
+      "topic": "পরিমিতি",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N666",
+      "questionText": "৪০° কোণের পূরক কোণ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪০°"
+        },
+        {
+          "letter": "B",
+          "text": "৫০°"
+        },
+        {
+          "letter": "C",
+          "text": "৬০°"
+        },
+        {
+          "letter": "D",
+          "text": "১৪০°"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "পূরক কোণের সমষ্টি ৯০°; ৯০ − ৪০ = ৫০°।",
+      "topic": "জ্যামিতি",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N667",
+      "questionText": "১২০° কোণের সম্পূরক কোণ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩০°"
+        },
+        {
+          "letter": "B",
+          "text": "৬০°"
+        },
+        {
+          "letter": "C",
+          "text": "৯০°"
+        },
+        {
+          "letter": "D",
+          "text": "১৫০°"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সম্পূরক কোণের সমষ্টি ১৮০°; ১৮০ − ১২০ = ৬০°।",
+      "topic": "জ্যামিতি",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N668",
+      "questionText": "একটি গাড়ি ৫ ঘণ্টায় ৩০০ কিমি গেলে গতিবেগ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫০ কিমি/ঘণ্টা"
+        },
+        {
+          "letter": "B",
+          "text": "৬০ কিমি/ঘণ্টা"
+        },
+        {
+          "letter": "C",
+          "text": "৭০ কিমি/ঘণ্টা"
+        },
+        {
+          "letter": "D",
+          "text": "৫৫ কিমি/ঘণ্টা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "গতিবেগ = ৩০০ ÷ ৫ = ৬০ কিমি/ঘণ্টা।",
+      "topic": "গতি",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N670",
+      "questionText": "মায়ের বয়স মেয়ের বয়সের ৩ গুণ। তাদের বয়সের যোগফল ৪০ হলে মেয়ের বয়স কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৮ বছর"
+        },
+        {
+          "letter": "B",
+          "text": "১০ বছর"
+        },
+        {
+          "letter": "C",
+          "text": "১২ বছর"
+        },
+        {
+          "letter": "D",
+          "text": "১৫ বছর"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "৩ + ১ = ৪ ভাগ; এক ভাগ ১০; মেয়ের বয়স ১০ বছর।",
+      "topic": "বয়স",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N671",
+      "questionText": "২০০০ টাকার পণ্যে ৩০% ছাড় দিলে দাম কত হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১২০০ টাকা"
+        },
+        {
+          "letter": "B",
+          "text": "১৪০০ টাকা"
+        },
+        {
+          "letter": "C",
+          "text": "১৫০০ টাকা"
+        },
+        {
+          "letter": "D",
+          "text": "১৭০০ টাকা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ছাড় ৬০০ টাকা; দাম ২০০০ − ৬০০ = ১৪০০ টাকা।",
+      "topic": "ছাড়",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N672",
+      "questionText": "১৬০-এর ৩/৪ অংশ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৮০"
+        },
+        {
+          "letter": "B",
+          "text": "১০০"
+        },
+        {
+          "letter": "C",
+          "text": "১২০"
+        },
+        {
+          "letter": "D",
+          "text": "১৪০"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "১৬০ × ৩/৪ = ১২০।",
+      "topic": "ভগ্নাংশ",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N673",
+      "questionText": "৯, ১৮, ৩৬, ৭২, … ধারার পরের সংখ্যাটি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১০৮"
+        },
+        {
+          "letter": "B",
+          "text": "১৪৪"
+        },
+        {
+          "letter": "C",
+          "text": "১২৬"
+        },
+        {
+          "letter": "D",
+          "text": "১৬২"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "প্রতিটি সংখ্যা আগেরটির দ্বিগুণ; ৭২ × ২ = ১৪৪।",
+      "topic": "ধারা",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N674",
+      "questionText": "একটি ছক্কা নিক্ষেপ করলে ৬ পাওয়ার সম্ভাবনা কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১/২"
+        },
+        {
+          "letter": "B",
+          "text": "১/৩"
+        },
+        {
+          "letter": "C",
+          "text": "১/৬"
+        },
+        {
+          "letter": "D",
+          "text": "১/৪"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ছক্কায় ৬টি ফলাফলের মধ্যে ৬ একটি; সম্ভাবনা = ১/৬।",
+      "topic": "সম্ভাবনা",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N675",
+      "questionText": "A = {২, ৪, ৬}, B = {১, ২, ৩} হলে A ∪ B = কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "{২}"
+        },
+        {
+          "letter": "B",
+          "text": "{১, ২, ৩, ৪, ৬}"
+        },
+        {
+          "letter": "C",
+          "text": "{১, ৩}"
+        },
+        {
+          "letter": "D",
+          "text": "{৪, ৬}"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সংযোগ সেটে উভয় সেটের সব উপাদান থাকে: {১, ২, ৩, ৪, ৬}।",
+      "topic": "সেট",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N676",
+      "questionText": "৯৬০-এর ৩৫% কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩২৬"
+        },
+        {
+          "letter": "B",
+          "text": "৩৪৬"
+        },
+        {
+          "letter": "C",
+          "text": "৩৩৬"
+        },
+        {
+          "letter": "D",
+          "text": "৩১৬"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "৯৬০-এর ৩৫% = ৯৬০ × ৩৫ ÷ ১০০ = ৩৩৬।",
+      "topic": "শতকরা",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N677",
+      "questionText": "১৫টি কলমের দাম ২২৫ টাকা হলে ১টি কলমের দাম কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১২ টাকা"
+        },
+        {
+          "letter": "B",
+          "text": "১৫ টাকা"
+        },
+        {
+          "letter": "C",
+          "text": "১৮ টাকা"
+        },
+        {
+          "letter": "D",
+          "text": "২০ টাকা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "২২৫ ÷ ১৫ = ১৫ টাকা।",
+      "topic": "ঐকিক নিয়ম",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N678",
+      "questionText": "২০০ থেকে ১৬০ হলে শতকরা হ্রাস কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৫%"
+        },
+        {
+          "letter": "B",
+          "text": "২০%"
+        },
+        {
+          "letter": "C",
+          "text": "২৫%"
+        },
+        {
+          "letter": "D",
+          "text": "৩০%"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "হ্রাস ৪০; হার = ৪০/২০০ × ১০০ = ২০%।",
+      "topic": "শতকরা",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N679",
+      "questionText": "০.২৫ × ৪০ = কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১"
+        },
+        {
+          "letter": "B",
+          "text": "১০"
+        },
+        {
+          "letter": "C",
+          "text": "৪"
+        },
+        {
+          "letter": "D",
+          "text": "০.১"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "০.২৫ × ৪০ = ১০।",
+      "topic": "দশমিক",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N680",
+      "questionText": "২০০-এর ৪/৫ অংশ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১২০"
+        },
+        {
+          "letter": "B",
+          "text": "১৪০"
+        },
+        {
+          "letter": "C",
+          "text": "১৬০"
+        },
+        {
+          "letter": "D",
+          "text": "১৮০"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "২০০ × ৪/৫ = ১৬০।",
+      "topic": "ভগ্নাংশ",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N681",
+      "questionText": "দৈর্ঘ্য ২০ সেমি ও প্রস্থ ১২ সেমি আয়তক্ষেত্রের পরিসীমা কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩২ সেমি"
+        },
+        {
+          "letter": "B",
+          "text": "৪০ সেমি"
+        },
+        {
+          "letter": "C",
+          "text": "৬৪ সেমি"
+        },
+        {
+          "letter": "D",
+          "text": "৪৮ সেমি"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "পরিসীমা = ২ × (২০ + ১২) = ৬৪ সেমি।",
+      "topic": "পরিসীমা",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N682",
+      "questionText": "এক বাহু ১৫ সেমি বর্গক্ষেত্রের ক্ষেত্রফল কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৫০ বর্গ সেমি"
+        },
+        {
+          "letter": "B",
+          "text": "২২৫ বর্গ সেমি"
+        },
+        {
+          "letter": "C",
+          "text": "২০০ বর্গ সেমি"
+        },
+        {
+          "letter": "D",
+          "text": "৩০০ বর্গ সেমি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ক্ষেত্রফল = ১৫ × ১৫ = ২২৫ বর্গ সেমি।",
+      "topic": "ক্ষেত্রফল",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N683",
+      "questionText": "৫³ = কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৫"
+        },
+        {
+          "letter": "B",
+          "text": "৭৫"
+        },
+        {
+          "letter": "C",
+          "text": "১২৫"
+        },
+        {
+          "letter": "D",
+          "text": "৬২৫"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "৫³ = ৫ × ৫ × ৫ = ১২৫।",
+      "topic": "ঘাত",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N684",
+      "questionText": "√৬২৫ = কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৫"
+        },
+        {
+          "letter": "B",
+          "text": "২০"
+        },
+        {
+          "letter": "C",
+          "text": "২৫"
+        },
+        {
+          "letter": "D",
+          "text": "৩৫"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "২৫ × ২৫ = ৬২৫, তাই √৬২৫ = ২৫।",
+      "topic": "বর্গমূল",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N685",
+      "questionText": "x² − ৭x + ১২ = ০ সমীকরণের মূলদ্বয় কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২ ও ৬"
+        },
+        {
+          "letter": "B",
+          "text": "৩ ও ৪"
+        },
+        {
+          "letter": "C",
+          "text": "১ ও ১২"
+        },
+        {
+          "letter": "D",
+          "text": "২ ও ৫"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "x² − ৭x + ১২ = (x − ৩)(x − ৪) = ০; x = ৩, ৪।",
+      "topic": "বীজগণিত",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N686",
+      "questionText": "২, ৪, ৬, ৮, ১০-এর গড় কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪"
+        },
+        {
+          "letter": "B",
+          "text": "৫"
+        },
+        {
+          "letter": "C",
+          "text": "৬"
+        },
+        {
+          "letter": "D",
+          "text": "৭"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "যোগফল ৩০; গড় = ৩০ ÷ ৫ = ৬।",
+      "topic": "গড়",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    }
+  ]
+}

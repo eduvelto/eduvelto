@@ -85,6 +85,14 @@ const NAV_SECTIONS: NavSection[] = [
     ],
   },
   {
+    bn: 'যোগাযোগ',
+    en: 'Communication',
+    icon: 'chat',
+    items: [
+      { to: '/admin/whatsapp', bn: 'WhatsApp ইনবক্স', en: 'WhatsApp Inbox' },
+    ],
+  },
+  {
     bn: 'সেটিংস',
     en: 'Settings',
     icon: 'gear',
@@ -182,6 +190,12 @@ function NavIcon({ icon }: { icon: string }) {
           <circle cx="12" cy="12" r="9" />
           <path d="M9.5 9a2.5 2.5 0 0 1 4.9.8c0 1.7-2.4 2-2.4 3.2" />
           <path d="M12 17h.01" />
+        </svg>
+      );
+    case 'chat':
+      return (
+        <svg {...p}>
+          <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z" />
         </svg>
       );
     default:

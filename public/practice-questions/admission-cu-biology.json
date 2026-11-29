@@ -1,0 +1,282 @@
+{
+  "slug": "admission-cu-biology",
+  "bank": "admission",
+  "kind": "practice",
+  "exam": "CU",
+  "examBn": "চট্টগ্রাম বিশ্ববিদ্যালয়",
+  "subject": "Biology",
+  "subjectBn": "জীববিজ্ঞান",
+  "count": 10,
+  "questions": [
+    {
+      "id": "ADMQ-CU106",
+      "questionText": "কোষের কোন অঙ্গাণুকে শক্তিঘর বলা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নিউক্লিয়াস"
+        },
+        {
+          "letter": "B",
+          "text": "মাইটোকন্ড্রিয়া"
+        },
+        {
+          "letter": "C",
+          "text": "ক্লোরোপ্লাস্ট"
+        },
+        {
+          "letter": "D",
+          "text": "গলগি বস্তু"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "মাইটোকন্ড্রিয়ায় শ্বসন প্রক্রিয়ায় শক্তি উৎপন্ন হয় বলে একে কোষের শক্তিঘর বলা হয়।",
+      "topic": "কোষ",
+      "difficulty": "easy",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    },
+    {
+      "id": "ADMQ-CU107",
+      "questionText": "সালোকসংশ্লেষণে কোন রঞ্জক আলোকশক্তি শোষণ করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জ্যান্থোফিল"
+        },
+        {
+          "letter": "B",
+          "text": "ক্লোরোফিল"
+        },
+        {
+          "letter": "C",
+          "text": "ক্যারোটিন"
+        },
+        {
+          "letter": "D",
+          "text": "অ্যান্থোসায়ানিন"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ক্লোরোফিল (সবুজ রঞ্জক) আলোকশক্তি শোষণ করে সালোকসংশ্লেষণ ঘটায়।",
+      "topic": "সালোকসংশ্লেষণ",
+      "difficulty": "easy",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    },
+    {
+      "id": "ADMQ-CU108",
+      "questionText": "মানবদেহে রক্তে অক্সিজেন পরিবহন করে কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্লাজমা"
+        },
+        {
+          "letter": "B",
+          "text": "অ্যালবুমিন"
+        },
+        {
+          "letter": "C",
+          "text": "হিমোগ্লোবিন"
+        },
+        {
+          "letter": "D",
+          "text": "প্লেটলেট"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "লোহিত রক্তকণিকার হিমোগ্লোবিন অক্সিজেনের সঙ্গে যুক্ত হয়ে তা পরিবহন করে।",
+      "topic": "মানবদেহ",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    },
+    {
+      "id": "ADMQ-CU109",
+      "questionText": "মানুষের দেহকোষে মোট ক্রোমোজোম কয়টি থাকে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪৬টি"
+        },
+        {
+          "letter": "B",
+          "text": "৪৪টি"
+        },
+        {
+          "letter": "C",
+          "text": "৪৮টি"
+        },
+        {
+          "letter": "D",
+          "text": "২৩টি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "মানুষের দেহকোষে ২৩ জোড়া অর্থাৎ মোট ৪৬টি ক্রোমোজোম থাকে।",
+      "topic": "জিনতত্ত্ব",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    },
+    {
+      "id": "ADMQ-CU110",
+      "questionText": "উদ্ভিদের খাদ্য তৈরি হয় কোন প্রক্রিয়ায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সালোকসংশ্লেষণ"
+        },
+        {
+          "letter": "B",
+          "text": "অভিস্রবণ"
+        },
+        {
+          "letter": "C",
+          "text": "বাষ্পোৎসর্জন"
+        },
+        {
+          "letter": "D",
+          "text": "শ্বসন"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সালোকসংশ্লেষণে উদ্ভিদ সূর্যের আলো, পানি ও CO2 দিয়ে গ্লুকোজ তৈরি করে।",
+      "topic": "উদ্ভিদবিজ্ঞান",
+      "difficulty": "easy",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    },
+    {
+      "id": "ADMQ-CU111",
+      "questionText": "হৃৎপিণ্ডের কোন প্রকোষ্ঠ থেকে সারা দেহে রক্ত যায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ডান নিলয়"
+        },
+        {
+          "letter": "B",
+          "text": "ডান অলিন্দ"
+        },
+        {
+          "letter": "C",
+          "text": "বাম অলিন্দ"
+        },
+        {
+          "letter": "D",
+          "text": "বাম নিলয়"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "বাম নিলয় থেকে সারা দেহে রক্ত পাঠানো হয়।",
+      "topic": "মানবদেহ",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    },
+    {
+      "id": "ADMQ-CU112",
+      "questionText": "খাদ্য শৃঙ্খলে উৎপাদক কারা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সবুজ উদ্ভিদ"
+        },
+        {
+          "letter": "B",
+          "text": "বিয়োজক"
+        },
+        {
+          "letter": "C",
+          "text": "তৃণভোজী প্রাণী"
+        },
+        {
+          "letter": "D",
+          "text": "মাংসাশী প্রাণী"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সবুজ উদ্ভিদ সালোকসংশ্লেষণে খাদ্য উৎপাদন করে বলে উৎপাদক।",
+      "topic": "বাস্তুতন্ত্র",
+      "difficulty": "easy",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    },
+    {
+      "id": "ADMQ-CU113",
+      "questionText": "দেহকোষের বিভাজনকে কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বাইনারি ফিশন"
+        },
+        {
+          "letter": "B",
+          "text": "অ্যামাইটোসিস"
+        },
+        {
+          "letter": "C",
+          "text": "মাইটোসিস"
+        },
+        {
+          "letter": "D",
+          "text": "মিয়োসিস"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "দেহকোষ মাইটোসিস বিভাজনে বিভক্ত হয়; মিয়োসিস জননকোষে ঘটে।",
+      "topic": "কোষ বিভাজন",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    },
+    {
+      "id": "ADMQ-CU114",
+      "questionText": "ফুলের কোন অংশ থেকে বীজ তৈরি হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পুংকেশর"
+        },
+        {
+          "letter": "B",
+          "text": "ডিম্বক"
+        },
+        {
+          "letter": "C",
+          "text": "বৃতি"
+        },
+        {
+          "letter": "D",
+          "text": "গর্ভাশয়"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ফুলের ডিম্বক থেকে বীজ তৈরি হয়।",
+      "topic": "উদ্ভিদ প্রজনন",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    },
+    {
+      "id": "ADMQ-CU115",
+      "questionText": "ইনসুলিন হরমোন কোন গ্রন্থি থেকে নিঃসৃত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "থাইরয়েড"
+        },
+        {
+          "letter": "B",
+          "text": "পিটুইটারি"
+        },
+        {
+          "letter": "C",
+          "text": "অ্যাড্রেনাল"
+        },
+        {
+          "letter": "D",
+          "text": "অগ্ন্যাশয়"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "অগ্ন্যাশয়ের বিটা কোষ থেকে ইনসুলিন নিঃসৃত হয়; এটি রক্তের গ্লুকোজ নিয়ন্ত্রণ করে।",
+      "topic": "মানবদেহ",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    }
+  ]
+}

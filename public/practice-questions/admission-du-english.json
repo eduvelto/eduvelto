@@ -1,0 +1,795 @@
+{
+  "slug": "admission-du-english",
+  "bank": "admission",
+  "kind": "practice",
+  "exam": "DU",
+  "examBn": "ঢাকা বিশ্ববিদ্যালয়",
+  "subject": "English",
+  "subjectBn": "ইংরেজি",
+  "count": 29,
+  "questions": [
+    {
+      "id": "ADMQ-DU032",
+      "questionText": "Choose the correct spelling.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ocurrence"
+        },
+        {
+          "letter": "B",
+          "text": "Occurence"
+        },
+        {
+          "letter": "C",
+          "text": "Occurrence"
+        },
+        {
+          "letter": "D",
+          "text": "Occurrance"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Correct spelling is 'occurrence' (double c, double r).",
+      "topic": "English — Spelling",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU033",
+      "questionText": "Which word means the same as 'rich'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "poor"
+        },
+        {
+          "letter": "B",
+          "text": "needy"
+        },
+        {
+          "letter": "C",
+          "text": "humble"
+        },
+        {
+          "letter": "D",
+          "text": "wealthy"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'Rich' means wealthy.",
+      "topic": "English — Vocabulary: Synonym",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU034",
+      "questionText": "The antonym of 'modern' is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ancient"
+        },
+        {
+          "letter": "B",
+          "text": "present"
+        },
+        {
+          "letter": "C",
+          "text": "new"
+        },
+        {
+          "letter": "D",
+          "text": "recent"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Modern' means new, so its antonym is 'ancient'.",
+      "topic": "English — Vocabulary: Antonym",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU035",
+      "questionText": "He said, 'I am ill.' (Indirect speech)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "He said that I was ill."
+        },
+        {
+          "letter": "B",
+          "text": "He said that he had been ill."
+        },
+        {
+          "letter": "C",
+          "text": "He said that he was ill."
+        },
+        {
+          "letter": "D",
+          "text": "He said that he is ill."
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Reporting verb in past → reported present simple becomes past simple.",
+      "topic": "English Grammar — Narration",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU036",
+      "questionText": "The passive form of 'He writes a letter.' is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A letter is being written by him."
+        },
+        {
+          "letter": "B",
+          "text": "A letter is written by him."
+        },
+        {
+          "letter": "C",
+          "text": "A letter was written by him."
+        },
+        {
+          "letter": "D",
+          "text": "A letter has been written by him."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Present simple passive: is + past participle.",
+      "topic": "English Grammar — Voice",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU037",
+      "questionText": "Choose the correctly spelled word.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Seprate"
+        },
+        {
+          "letter": "B",
+          "text": "Separate"
+        },
+        {
+          "letter": "C",
+          "text": "Seperate"
+        },
+        {
+          "letter": "D",
+          "text": "Saperate"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Separate' is the correct spelling.",
+      "topic": "English — Spelling",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU038",
+      "questionText": "Each of the boys ___ present.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "are"
+        },
+        {
+          "letter": "B",
+          "text": "have"
+        },
+        {
+          "letter": "C",
+          "text": "were"
+        },
+        {
+          "letter": "D",
+          "text": "is"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'Each' takes a singular verb, so 'is' is correct.",
+      "topic": "English Grammar — Subject-Verb Agreement",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU039",
+      "questionText": "I have been living here ___ 2015.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "since"
+        },
+        {
+          "letter": "B",
+          "text": "at"
+        },
+        {
+          "letter": "C",
+          "text": "from"
+        },
+        {
+          "letter": "D",
+          "text": "for"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Since' is used with a point of time; 'for' with a duration.",
+      "topic": "English Grammar — Preposition",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU040",
+      "questionText": "The word 'honest' is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "an adverb"
+        },
+        {
+          "letter": "B",
+          "text": "an adjective"
+        },
+        {
+          "letter": "C",
+          "text": "a verb"
+        },
+        {
+          "letter": "D",
+          "text": "a noun"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Honest describes a person/quality → adjective.",
+      "topic": "English Grammar — Parts of Speech",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU041",
+      "questionText": "Choose the one-word substitute for 'one who can use both hands equally well'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ambidextrous"
+        },
+        {
+          "letter": "B",
+          "text": "Versatile"
+        },
+        {
+          "letter": "C",
+          "text": "Ambiguous"
+        },
+        {
+          "letter": "D",
+          "text": "Bilingual"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Ambidextrous = able to use both hands equally well.",
+      "topic": "English — Vocabulary",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU042",
+      "questionText": "The idiom 'to beat around the bush' means —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "to hit a bush"
+        },
+        {
+          "letter": "B",
+          "text": "to work hard"
+        },
+        {
+          "letter": "C",
+          "text": "to avoid the main point"
+        },
+        {
+          "letter": "D",
+          "text": "to speak loudly"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Beat around the bush = avoid saying what you mean.",
+      "topic": "English — Idioms",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU043",
+      "questionText": "She is taller ___ her sister.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "to"
+        },
+        {
+          "letter": "B",
+          "text": "from"
+        },
+        {
+          "letter": "C",
+          "text": "than"
+        },
+        {
+          "letter": "D",
+          "text": "then"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Comparative adjective takes 'than'.",
+      "topic": "English Grammar — Degree",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU044",
+      "questionText": "If I ___ rich, I would travel the world.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "was"
+        },
+        {
+          "letter": "B",
+          "text": "were"
+        },
+        {
+          "letter": "C",
+          "text": "will be"
+        },
+        {
+          "letter": "D",
+          "text": "am"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Second conditional: If + past simple (were), would + verb.",
+      "topic": "English Grammar — Conditional",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU045",
+      "questionText": "The plural of 'child' is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "children"
+        },
+        {
+          "letter": "B",
+          "text": "childes"
+        },
+        {
+          "letter": "C",
+          "text": "childs"
+        },
+        {
+          "letter": "D",
+          "text": "childrens"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Irregular plural: child → children.",
+      "topic": "English Grammar — Number",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU046",
+      "questionText": "Choose the correct article: ___ honest man.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A"
+        },
+        {
+          "letter": "B",
+          "text": "No article"
+        },
+        {
+          "letter": "C",
+          "text": "The"
+        },
+        {
+          "letter": "D",
+          "text": "An"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'Honest' begins with a vowel sound (h is silent), so 'an'.",
+      "topic": "English Grammar — Article",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU047",
+      "questionText": "The synonym of 'generous' is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "selfish"
+        },
+        {
+          "letter": "B",
+          "text": "greedy"
+        },
+        {
+          "letter": "C",
+          "text": "cruel"
+        },
+        {
+          "letter": "D",
+          "text": "kind"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'Generous' means giving and kind, so its synonym is 'kind'.",
+      "topic": "English — Vocabulary: Synonym",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU048",
+      "questionText": "The antonym of 'wisdom' is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Knowledge"
+        },
+        {
+          "letter": "B",
+          "text": "Folly"
+        },
+        {
+          "letter": "C",
+          "text": "Intelligence"
+        },
+        {
+          "letter": "D",
+          "text": "Prudence"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The antonym of 'wisdom' is 'folly'.",
+      "topic": "English — Vocabulary: Antonym",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU049",
+      "questionText": "He ___ to school tomorrow.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "going"
+        },
+        {
+          "letter": "B",
+          "text": "went"
+        },
+        {
+          "letter": "C",
+          "text": "will go"
+        },
+        {
+          "letter": "D",
+          "text": "goes"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'Tomorrow' shows future tense, so 'will go' is correct.",
+      "topic": "English Grammar — Tense",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU050",
+      "questionText": "By this time tomorrow, I ___ my work.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "finish"
+        },
+        {
+          "letter": "B",
+          "text": "will have finished"
+        },
+        {
+          "letter": "C",
+          "text": "have finished"
+        },
+        {
+          "letter": "D",
+          "text": "will finish"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Future perfect: will have + past participle for an action completed by a future time.",
+      "topic": "English Grammar — Tense",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU051",
+      "questionText": "Choose the correct sentence.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The information is useful."
+        },
+        {
+          "letter": "B",
+          "text": "The informations is useful."
+        },
+        {
+          "letter": "C",
+          "text": "The informations are useful."
+        },
+        {
+          "letter": "D",
+          "text": "The information are useful."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Information' is uncountable; takes singular verb.",
+      "topic": "English Grammar — Agreement",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU052",
+      "questionText": "The word 'quickly' is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "an adverb"
+        },
+        {
+          "letter": "B",
+          "text": "a verb"
+        },
+        {
+          "letter": "C",
+          "text": "an adjective"
+        },
+        {
+          "letter": "D",
+          "text": "a noun"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Words ending in -ly formed from adjectives are usually adverbs.",
+      "topic": "English Grammar — Parts of Speech",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU053",
+      "questionText": "‘To read between the lines’ means —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "to read a book"
+        },
+        {
+          "letter": "B",
+          "text": "to read quickly"
+        },
+        {
+          "letter": "C",
+          "text": "to read aloud"
+        },
+        {
+          "letter": "D",
+          "text": "to understand the hidden meaning"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Read between the lines = understand what is implied, not stated.",
+      "topic": "English — Idioms",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU054",
+      "questionText": "Choose the correct preposition: He died ___ cholera.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "of"
+        },
+        {
+          "letter": "B",
+          "text": "by"
+        },
+        {
+          "letter": "C",
+          "text": "with"
+        },
+        {
+          "letter": "D",
+          "text": "from"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Die of (a disease); die by (violence/accident); die for (a cause).",
+      "topic": "English Grammar — Preposition",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU055",
+      "questionText": "The passive of 'They are building a bridge.' is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A bridge was built by them."
+        },
+        {
+          "letter": "B",
+          "text": "A bridge is being built by them."
+        },
+        {
+          "letter": "C",
+          "text": "A bridge is built by them."
+        },
+        {
+          "letter": "D",
+          "text": "A bridge has been built by them."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Present continuous passive: is being + past participle.",
+      "topic": "English Grammar — Voice",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU056",
+      "questionText": "She said that she ___ coming.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "are"
+        },
+        {
+          "letter": "B",
+          "text": "will"
+        },
+        {
+          "letter": "C",
+          "text": "was"
+        },
+        {
+          "letter": "D",
+          "text": "is"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Reported speech shifts present continuous to past continuous (was coming).",
+      "topic": "English Grammar — Narration",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU057",
+      "questionText": "The superlative degree of 'good' is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "goodest"
+        },
+        {
+          "letter": "B",
+          "text": "better"
+        },
+        {
+          "letter": "C",
+          "text": "best"
+        },
+        {
+          "letter": "D",
+          "text": "most good"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Good → better → best (irregular comparison).",
+      "topic": "English Grammar — Degree",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU058",
+      "questionText": "One who writes books is called —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "a publisher"
+        },
+        {
+          "letter": "B",
+          "text": "a librarian"
+        },
+        {
+          "letter": "C",
+          "text": "a reader"
+        },
+        {
+          "letter": "D",
+          "text": "an author"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "An author writes books.",
+      "topic": "English — Vocabulary",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU059",
+      "questionText": "Choose the correct spelling of the word meaning 'surroundings'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Environmant"
+        },
+        {
+          "letter": "B",
+          "text": "Envirnment"
+        },
+        {
+          "letter": "C",
+          "text": "Enviroment"
+        },
+        {
+          "letter": "D",
+          "text": "Environment"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "The correct spelling is 'Environment'.",
+      "topic": "English — Spelling",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU060",
+      "questionText": "It is high time we ___ home.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "went"
+        },
+        {
+          "letter": "B",
+          "text": "go"
+        },
+        {
+          "letter": "C",
+          "text": "going"
+        },
+        {
+          "letter": "D",
+          "text": "have gone"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'It is high time' is followed by past simple.",
+      "topic": "English Grammar — Subjunctive",
+      "difficulty": "hard",
+      "source": ""
+    }
+  ]
+}

@@ -1,0 +1,552 @@
+{
+  "slug": "admission-medical-physics",
+  "bank": "admission",
+  "kind": "practice",
+  "exam": "Medical",
+  "examBn": "মেডিকেল ভর্তি",
+  "subject": "Physics",
+  "subjectBn": "পদার্থবিজ্ঞান",
+  "count": 20,
+  "questions": [
+    {
+      "id": "ADMQ-MED071",
+      "questionText": "স্কেলার রাশি কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বল"
+        },
+        {
+          "letter": "B",
+          "text": "বেগ"
+        },
+        {
+          "letter": "C",
+          "text": "ত্বরণ"
+        },
+        {
+          "letter": "D",
+          "text": "তাপমাত্রা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "তাপমাত্রার শুধু মান আছে, দিক নেই; তাই স্কেলার।",
+      "topic": "ভেক্টর",
+      "difficulty": "easy",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED072",
+      "questionText": "স্থির অবস্থা থেকে 3 m/s² ত্বরণে 4 s চললে অতিক্রান্ত দূরত্ব কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "6 m"
+        },
+        {
+          "letter": "B",
+          "text": "24 m"
+        },
+        {
+          "letter": "C",
+          "text": "48 m"
+        },
+        {
+          "letter": "D",
+          "text": "12 m"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "s = ut + ½at² = 0 + ½×3×16 = 24 m।",
+      "topic": "গতিবিদ্যা",
+      "difficulty": "easy",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED073",
+      "questionText": "ক্রিয়া ও প্রতিক্রিয়া কোন সূত্রের বিষয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তৃতীয় সূত্র"
+        },
+        {
+          "letter": "B",
+          "text": "দ্বিতীয় সূত্র"
+        },
+        {
+          "letter": "C",
+          "text": "প্রথম সূত্র"
+        },
+        {
+          "letter": "D",
+          "text": "মহাকর্ষ সূত্র"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "নিউটনের তৃতীয় সূত্র: প্রত্যেক ক্রিয়ার সমান ও বিপরীত প্রতিক্রিয়া আছে।",
+      "topic": "নিউটনের সূত্র",
+      "difficulty": "easy",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED074",
+      "questionText": "5 kg ভরের বস্তুকে 2 m উপরে তুলতে কৃতকার্য কত? (g = 10 m/s²)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "100 J"
+        },
+        {
+          "letter": "B",
+          "text": "50 J"
+        },
+        {
+          "letter": "C",
+          "text": "20 J"
+        },
+        {
+          "letter": "D",
+          "text": "10 J"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "W = mgh = 5×10×2 = 100 J।",
+      "topic": "কাজ-শক্তি",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED075",
+      "questionText": "ভূ-স্থির উপগ্রহের পর্যায়কাল কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "12 ঘণ্টা"
+        },
+        {
+          "letter": "B",
+          "text": "365 দিন"
+        },
+        {
+          "letter": "C",
+          "text": "24 ঘণ্টা"
+        },
+        {
+          "letter": "D",
+          "text": "1 ঘণ্টা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ভূ-স্থির উপগ্রহ পৃথিবীর আবর্তনকালের সমান ২৪ ঘণ্টায় একবার ঘোরে।",
+      "topic": "মহাকর্ষ",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED076",
+      "questionText": "সরল দোলকের পর্যায়কাল কিসের ওপর নির্ভর করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দোলকের দৈর্ঘ্য"
+        },
+        {
+          "letter": "B",
+          "text": "বিস্তার"
+        },
+        {
+          "letter": "C",
+          "text": "দোলকের রং"
+        },
+        {
+          "letter": "D",
+          "text": "ববের ভর"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সরল দোলকের পর্যায়কাল T = 2π√(l/g); এটি দোলকের দৈর্ঘ্যের ওপর নির্ভর করে, ববের ভরের ওপর নয়।",
+      "topic": "সরল ছন্দিত গতি",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED077",
+      "questionText": "শব্দের বেগ সবচেয়ে বেশি কোন মাধ্যমে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তরল"
+        },
+        {
+          "letter": "B",
+          "text": "গ্যাস"
+        },
+        {
+          "letter": "C",
+          "text": "শূন্য"
+        },
+        {
+          "letter": "D",
+          "text": "কঠিন"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "কঠিন মাধ্যমে অণু ঘনবদ্ধ থাকায় শব্দের বেগ সবচেয়ে বেশি।",
+      "topic": "তরঙ্গ",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED078",
+      "questionText": "পরম শূন্য তাপমাত্রা কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "−100°C"
+        },
+        {
+          "letter": "B",
+          "text": "−373°C"
+        },
+        {
+          "letter": "C",
+          "text": "0°C"
+        },
+        {
+          "letter": "D",
+          "text": "−273°C"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "পরম শূন্য = 0 K = −273.15°C।",
+      "topic": "তাপগতিবিদ্যা",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED079",
+      "questionText": "ধারকের ধারকত্বের একক কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "হেনরি"
+        },
+        {
+          "letter": "B",
+          "text": "ভোল্ট"
+        },
+        {
+          "letter": "C",
+          "text": "ওহম"
+        },
+        {
+          "letter": "D",
+          "text": "ফ্যারাড"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "ধারকত্বের একক ফ্যারাড (F)।",
+      "topic": "স্থির তড়িৎ",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED080",
+      "questionText": "তড়িৎপ্রবাহের একক কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভোল্ট"
+        },
+        {
+          "letter": "B",
+          "text": "ওয়াট"
+        },
+        {
+          "letter": "C",
+          "text": "অ্যাম্পিয়ার"
+        },
+        {
+          "letter": "D",
+          "text": "ওহম"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "তড়িৎপ্রবাহের SI একক অ্যাম্পিয়ার (A)।",
+      "topic": "চল তড়িৎ",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED081",
+      "questionText": "শ্রেণি সমবায়ে তুল্য রোধ কেমন হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রোধগুলোর যোগফল"
+        },
+        {
+          "letter": "B",
+          "text": "সবচেয়ে ছোট রোধের সমান"
+        },
+        {
+          "letter": "C",
+          "text": "রোধগুলোর গুণফল"
+        },
+        {
+          "letter": "D",
+          "text": "সবচেয়ে বড় রোধের চেয়ে ছোট"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "শ্রেণিতে R = R1+R2+…।",
+      "topic": "চল তড়িৎ",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED082",
+      "questionText": "পৃথিবীর চুম্বক মেরু কোথায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মেরু অঞ্চলের বাইরে"
+        },
+        {
+          "letter": "B",
+          "text": "ভৌগোলিক মেরুর কাছাকাছি কিন্তু উল্টো"
+        },
+        {
+          "letter": "C",
+          "text": "বিষুবরেখায়"
+        },
+        {
+          "letter": "D",
+          "text": "ঠিক ভৌগোলিক মেরুতে"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "চুম্বক উত্তর মেরু ভৌগোলিক দক্ষিণ মেরুর কাছে অবস্থিত (প্রায়)।",
+      "topic": "চুম্বকত্ব",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED083",
+      "questionText": "আলোর বেগ শূন্য মাধ্যমে কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "3×10¹⁰ m/s"
+        },
+        {
+          "letter": "B",
+          "text": "3×10⁸ m/s"
+        },
+        {
+          "letter": "C",
+          "text": "1.5×10⁸ m/s"
+        },
+        {
+          "letter": "D",
+          "text": "3×10⁶ m/s"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "শূন্য মাধ্যমে আলোর বেগ c = 3×10⁸ m/s।",
+      "topic": "আলো",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED084",
+      "questionText": "কোন বর্ণের আলোর তরঙ্গদৈর্ঘ্য সবচেয়ে বেশি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "লাল"
+        },
+        {
+          "letter": "B",
+          "text": "সবুজ"
+        },
+        {
+          "letter": "C",
+          "text": "নীল"
+        },
+        {
+          "letter": "D",
+          "text": "বেগুনি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "দৃশ্যমান আলোয় লালের তরঙ্গদৈর্ঘ্য সর্বোচ্চ (~700 nm), বেগুনির সর্বনিম্ন।",
+      "topic": "আলো",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED085",
+      "questionText": "বায়ুতে শব্দের বেগ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৫০০ মিটার/সেকেন্ড"
+        },
+        {
+          "letter": "B",
+          "text": "৫০০০ মিটার/সেকেন্ড"
+        },
+        {
+          "letter": "C",
+          "text": "৩৩২ মিটার/সেকেন্ড"
+        },
+        {
+          "letter": "D",
+          "text": "৩×১০⁸ মিটার/সেকেন্ড"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "বায়ুতে শব্দের বেগ প্রায় ৩৩২ মিটার/সেকেন্ড।",
+      "topic": "আধুনিক পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED086",
+      "questionText": "রাদারফোর্ডের পরমাণু মডেলের মূল আবিষ্কার কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ইলেকট্রন কক্ষপথ"
+        },
+        {
+          "letter": "B",
+          "text": "নিউক্লিয়াসের অস্তিত্ব"
+        },
+        {
+          "letter": "C",
+          "text": "শক্তিস্তর"
+        },
+        {
+          "letter": "D",
+          "text": "নিউট্রন"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "আলফা কণা বিচ্ছুরণ পরীক্ষায় রাদারফোর্ড নিউক্লিয়াসের অস্তিত্ব প্রমাণ করেন।",
+      "topic": "পরমাণু",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED087",
+      "questionText": "ট্রান্সফরমার কোন নীতিতে কাজ করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জুলের সূত্র"
+        },
+        {
+          "letter": "B",
+          "text": "ওহমের সূত্র"
+        },
+        {
+          "letter": "C",
+          "text": "তড়িৎচুম্বকীয় আবেশ"
+        },
+        {
+          "letter": "D",
+          "text": "কুলম্বের সূত্র"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ট্রান্সফরমার পারস্পরিক আবেশের নীতিতে বিভব পরিবর্তন করে।",
+      "topic": "তড়িৎচুম্বকীয় আবেশ",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED088",
+      "questionText": "স্থির আয়তনে গ্যাসের চাপ তাপমাত্রার সমানুপাতিক — এটি কার সূত্র?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বয়েলের সূত্র"
+        },
+        {
+          "letter": "B",
+          "text": "চার্লসের সূত্র"
+        },
+        {
+          "letter": "C",
+          "text": "অ্যাভোগাড্রোর সূত্র"
+        },
+        {
+          "letter": "D",
+          "text": "চাপের সূত্র (গে-লুসাক)"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "স্থির আয়তনে P ∝ T — গে-লুসাকের চাপের সূত্র।",
+      "topic": "আদর্শ গ্যাস",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED089",
+      "questionText": "তরঙ্গদৈর্ঘ্য 2 m ও কম্পাঙ্ক 150 Hz হলে তরঙ্গের বেগ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "152 m/s"
+        },
+        {
+          "letter": "B",
+          "text": "148 m/s"
+        },
+        {
+          "letter": "C",
+          "text": "300 m/s"
+        },
+        {
+          "letter": "D",
+          "text": "75 m/s"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "v = fλ = 150×2 = 300 m/s।",
+      "topic": "তরঙ্গ",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED090",
+      "questionText": "স্থিতিশক্তি কোনটির ওপর নির্ভর করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ত্বরণ"
+        },
+        {
+          "letter": "B",
+          "text": "উচ্চতা"
+        },
+        {
+          "letter": "C",
+          "text": "বেগ"
+        },
+        {
+          "letter": "D",
+          "text": "ভরবেগ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "স্থিতিশক্তি U = mgh; ভর, উচ্চতা ও g-এর ওপর নির্ভর করে।",
+      "topic": "কাজ-শক্তি",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    }
+  ]
+}

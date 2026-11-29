@@ -1,0 +1,1578 @@
+{
+  "slug": "job-shared-pool-english",
+  "bank": "job",
+  "kind": "practice",
+  "exam": "shared-pool",
+  "examBn": "সাধারণ ভাণ্ডার",
+  "subject": "English",
+  "subjectBn": "ইংরেজি",
+  "count": 58,
+  "questions": [
+    {
+      "id": "JOBQ-R061",
+      "questionText": "Choose the correct sentence:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "He is good in English."
+        },
+        {
+          "letter": "B",
+          "text": "He is good at English."
+        },
+        {
+          "letter": "C",
+          "text": "He is good on English."
+        },
+        {
+          "letter": "D",
+          "text": "He is good for English."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The correct preposition after 'good' is 'at' when it means skilled.",
+      "topic": "Grammar — Parts of Speech",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R062",
+      "questionText": "Which word is an adjective in 'She is a beautiful girl'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "She"
+        },
+        {
+          "letter": "B",
+          "text": "is"
+        },
+        {
+          "letter": "C",
+          "text": "beautiful"
+        },
+        {
+          "letter": "D",
+          "text": "girl"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'Beautiful' describes the noun 'girl', so it is an adjective.",
+      "topic": "Grammar — Parts of Speech",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R063",
+      "questionText": "They ___ football every Friday.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "play"
+        },
+        {
+          "letter": "B",
+          "text": "plays"
+        },
+        {
+          "letter": "C",
+          "text": "playing"
+        },
+        {
+          "letter": "D",
+          "text": "played"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Third person plural present simple takes the base verb 'play'.",
+      "topic": "Grammar — Tense",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R064",
+      "questionText": "By the time you arrive, I ___ my work.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "finish"
+        },
+        {
+          "letter": "B",
+          "text": "will finish"
+        },
+        {
+          "letter": "C",
+          "text": "will have finished"
+        },
+        {
+          "letter": "D",
+          "text": "have finished"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'By the time' + future calls for the future perfect: 'will have finished'.",
+      "topic": "Grammar — Tense",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R065",
+      "questionText": "I have lived here ___ 2015.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "since"
+        },
+        {
+          "letter": "B",
+          "text": "for"
+        },
+        {
+          "letter": "C",
+          "text": "from"
+        },
+        {
+          "letter": "D",
+          "text": "in"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Since' is used with a point of time (2015); 'for' is used with a duration.",
+      "topic": "Grammar — Tense",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R066",
+      "questionText": "She ___ in Dhaka since 2020.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "lives"
+        },
+        {
+          "letter": "B",
+          "text": "has been living"
+        },
+        {
+          "letter": "C",
+          "text": "is living"
+        },
+        {
+          "letter": "D",
+          "text": "lived"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "An action continuing from a past point to now takes the present perfect continuous.",
+      "topic": "Grammar — Tense",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R067",
+      "questionText": "Change to passive: 'He wrote a letter.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A letter was written by him."
+        },
+        {
+          "letter": "B",
+          "text": "A letter is written by him."
+        },
+        {
+          "letter": "C",
+          "text": "A letter has been written by him."
+        },
+        {
+          "letter": "D",
+          "text": "A letter was wrote by him."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Past simple active becomes past simple passive: was + past participle.",
+      "topic": "Grammar — Voice",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R068",
+      "questionText": "Change to passive: 'Someone stole my pen.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "My pen was stolen."
+        },
+        {
+          "letter": "B",
+          "text": "My pen is stolen."
+        },
+        {
+          "letter": "C",
+          "text": "My pen was stole."
+        },
+        {
+          "letter": "D",
+          "text": "My pen had stolen."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Stole' is past simple, so the passive is 'was stolen'.",
+      "topic": "Grammar — Voice",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R069",
+      "questionText": "Change to active: 'The work is being done by them.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "They are doing the work."
+        },
+        {
+          "letter": "B",
+          "text": "They do the work."
+        },
+        {
+          "letter": "C",
+          "text": "They did the work."
+        },
+        {
+          "letter": "D",
+          "text": "They have done the work."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Present continuous passive 'is being done' becomes active 'are doing'.",
+      "topic": "Grammar — Voice",
+      "difficulty": "hard",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R070",
+      "questionText": "Change to indirect speech: He said, 'I am ill.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "He said that he is ill."
+        },
+        {
+          "letter": "B",
+          "text": "He said that he was ill."
+        },
+        {
+          "letter": "C",
+          "text": "He said that I was ill."
+        },
+        {
+          "letter": "D",
+          "text": "He said that he had been ill."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "In reported speech the present simple shifts back to the past simple.",
+      "topic": "Grammar — Narration",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R072",
+      "questionText": "He asked me, 'Where do you live?' Choose the correct indirect form.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "He asked me where do I live."
+        },
+        {
+          "letter": "B",
+          "text": "He asked me where I lived."
+        },
+        {
+          "letter": "C",
+          "text": "He asked me where did I live."
+        },
+        {
+          "letter": "D",
+          "text": "He asked me where I live."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "A wh-question in reported speech uses statement word order with the tense shifted back.",
+      "topic": "Grammar — Narration",
+      "difficulty": "hard",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R073",
+      "questionText": "___ umbrella is useful in the rain.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A"
+        },
+        {
+          "letter": "B",
+          "text": "An"
+        },
+        {
+          "letter": "C",
+          "text": "The"
+        },
+        {
+          "letter": "D",
+          "text": "No article"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Umbrella' begins with a vowel sound, so it takes 'an'.",
+      "topic": "Grammar — Articles",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R074",
+      "questionText": "She is ___ M.A. in English.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "a"
+        },
+        {
+          "letter": "B",
+          "text": "an"
+        },
+        {
+          "letter": "C",
+          "text": "the"
+        },
+        {
+          "letter": "D",
+          "text": "no article"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'M.A.' begins with a vowel sound (/em/), so it takes 'an'.",
+      "topic": "Grammar — Articles",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R075",
+      "questionText": "___ Himalayas are the highest mountains in the world.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A"
+        },
+        {
+          "letter": "B",
+          "text": "An"
+        },
+        {
+          "letter": "C",
+          "text": "The"
+        },
+        {
+          "letter": "D",
+          "text": "No article"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Mountain ranges take the definite article 'the'.",
+      "topic": "Grammar — Articles",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R077",
+      "questionText": "I am looking ___ my lost pen.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "at"
+        },
+        {
+          "letter": "B",
+          "text": "for"
+        },
+        {
+          "letter": "C",
+          "text": "after"
+        },
+        {
+          "letter": "D",
+          "text": "into"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Look for' means to search for something.",
+      "topic": "Grammar — Prepositions",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R078",
+      "questionText": "He died ___ a road accident.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "of"
+        },
+        {
+          "letter": "B",
+          "text": "from"
+        },
+        {
+          "letter": "C",
+          "text": "by"
+        },
+        {
+          "letter": "D",
+          "text": "in"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Die from' is used for an accident or external cause; 'die of' is used for a disease.",
+      "topic": "Grammar — Prepositions",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R079",
+      "questionText": "She is good ___ mathematics but weak ___ English.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "at, in"
+        },
+        {
+          "letter": "B",
+          "text": "in, at"
+        },
+        {
+          "letter": "C",
+          "text": "at, at"
+        },
+        {
+          "letter": "D",
+          "text": "in, in"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Good at' and 'weak in' are the standard collocations.",
+      "topic": "Grammar — Prepositions",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R080",
+      "questionText": "It is high time we ___ the work.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "start"
+        },
+        {
+          "letter": "B",
+          "text": "started"
+        },
+        {
+          "letter": "C",
+          "text": "starting"
+        },
+        {
+          "letter": "D",
+          "text": "have started"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "After 'it is high time', the past simple is used to express urgency.",
+      "topic": "Grammar — Right Form of Verb",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R081",
+      "questionText": "Had I been rich, I ___ the poor.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "help"
+        },
+        {
+          "letter": "B",
+          "text": "would help"
+        },
+        {
+          "letter": "C",
+          "text": "would have helped"
+        },
+        {
+          "letter": "D",
+          "text": "will help"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Third conditional: had + past participle, would have + past participle.",
+      "topic": "Grammar — Right Form of Verb",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R082",
+      "questionText": "He talks as if he ___ everything.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "knows"
+        },
+        {
+          "letter": "B",
+          "text": "knew"
+        },
+        {
+          "letter": "C",
+          "text": "had known"
+        },
+        {
+          "letter": "D",
+          "text": "know"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "After 'as if' referring to an unreal present, the past simple is used.",
+      "topic": "Grammar — Right Form of Verb",
+      "difficulty": "hard",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R083",
+      "questionText": "If you study hard, you ___ succeed.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "will"
+        },
+        {
+          "letter": "B",
+          "text": "would"
+        },
+        {
+          "letter": "C",
+          "text": "would have"
+        },
+        {
+          "letter": "D",
+          "text": "can have"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "First conditional: if + present simple, will + base verb.",
+      "topic": "Grammar — Conditional",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R084",
+      "questionText": "If I were you, I ___ the doctor.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "will see"
+        },
+        {
+          "letter": "B",
+          "text": "would see"
+        },
+        {
+          "letter": "C",
+          "text": "would have seen"
+        },
+        {
+          "letter": "D",
+          "text": "see"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Second conditional: if + past simple, would + base verb.",
+      "topic": "Grammar — Conditional",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R085",
+      "questionText": "What is the synonym of 'Diligent'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Lazy"
+        },
+        {
+          "letter": "B",
+          "text": "Hardworking"
+        },
+        {
+          "letter": "C",
+          "text": "Careless"
+        },
+        {
+          "letter": "D",
+          "text": "Slow"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Diligent means hardworking.",
+      "topic": "Vocabulary — Synonyms",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R086",
+      "questionText": "What is the synonym of 'Smart'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Dull"
+        },
+        {
+          "letter": "B",
+          "text": "Foolish"
+        },
+        {
+          "letter": "C",
+          "text": "Clever"
+        },
+        {
+          "letter": "D",
+          "text": "Slow"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Smart means clever.",
+      "topic": "Vocabulary — Synonyms",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R087",
+      "questionText": "Choose the synonym of 'Huge'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Tiny"
+        },
+        {
+          "letter": "B",
+          "text": "Enormous"
+        },
+        {
+          "letter": "C",
+          "text": "Small"
+        },
+        {
+          "letter": "D",
+          "text": "Little"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Enormous' means very large, like 'huge'.",
+      "topic": "Vocabulary — Synonyms",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R088",
+      "questionText": "The word 'Abundant' means —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Scarce"
+        },
+        {
+          "letter": "B",
+          "text": "Little"
+        },
+        {
+          "letter": "C",
+          "text": "Rare"
+        },
+        {
+          "letter": "D",
+          "text": "Plentiful"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Abundant means plentiful, existing in large quantities.",
+      "topic": "Vocabulary — Synonyms",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R089",
+      "questionText": "What is the antonym of 'Kind'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Cruel"
+        },
+        {
+          "letter": "B",
+          "text": "Gentle"
+        },
+        {
+          "letter": "C",
+          "text": "Nice"
+        },
+        {
+          "letter": "D",
+          "text": "Friendly"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The antonym of kind is cruel.",
+      "topic": "Vocabulary — Antonyms",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R090",
+      "questionText": "What is the antonym of 'Failure'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Defeat"
+        },
+        {
+          "letter": "B",
+          "text": "Loss"
+        },
+        {
+          "letter": "C",
+          "text": "Success"
+        },
+        {
+          "letter": "D",
+          "text": "Mistake"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "The antonym of failure is success.",
+      "topic": "Vocabulary — Antonyms",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R091",
+      "questionText": "What is the antonym of 'Cruel'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Harsh"
+        },
+        {
+          "letter": "B",
+          "text": "Kind"
+        },
+        {
+          "letter": "C",
+          "text": "Ruthless"
+        },
+        {
+          "letter": "D",
+          "text": "Unkind"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The antonym of cruel is kind.",
+      "topic": "Vocabulary — Antonyms",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R092",
+      "questionText": "What is the antonym of 'Patient'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Impatient"
+        },
+        {
+          "letter": "B",
+          "text": "Calm"
+        },
+        {
+          "letter": "C",
+          "text": "Tolerant"
+        },
+        {
+          "letter": "D",
+          "text": "Enduring"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Patient' means able to wait calmly; its opposite is 'impatient'.",
+      "topic": "Vocabulary — Antonyms",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R093",
+      "questionText": "Choose the correct spelling of 'receive'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Recieve"
+        },
+        {
+          "letter": "B",
+          "text": "Receive"
+        },
+        {
+          "letter": "C",
+          "text": "Receeve"
+        },
+        {
+          "letter": "D",
+          "text": "Recive"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The correct spelling is 'receive' (i before e except after c).",
+      "topic": "Vocabulary — Spelling",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R094",
+      "questionText": "Choose the correct spelling of 'separate'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Separate"
+        },
+        {
+          "letter": "B",
+          "text": "Seperate"
+        },
+        {
+          "letter": "C",
+          "text": "Separete"
+        },
+        {
+          "letter": "D",
+          "text": "Seperete"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The correct spelling is 'separate'.",
+      "topic": "Vocabulary — Spelling",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R095",
+      "questionText": "Choose the correct spelling of 'occurrence'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Occurence"
+        },
+        {
+          "letter": "B",
+          "text": "Occurrence"
+        },
+        {
+          "letter": "C",
+          "text": "Ocurrence"
+        },
+        {
+          "letter": "D",
+          "text": "Occurrance"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The correct spelling is 'occurrence' (double c, double r).",
+      "topic": "Vocabulary — Spelling",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R096",
+      "questionText": "Choose the correct spelling of 'millennium'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Millenium"
+        },
+        {
+          "letter": "B",
+          "text": "Millennium"
+        },
+        {
+          "letter": "C",
+          "text": "Milennium"
+        },
+        {
+          "letter": "D",
+          "text": "Milenium"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The correct spelling is 'millennium' (double l, double n).",
+      "topic": "Vocabulary — Spelling",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R097",
+      "questionText": "'To cry over spilt milk' means —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "to waste time on past mistakes"
+        },
+        {
+          "letter": "B",
+          "text": "to spill milk"
+        },
+        {
+          "letter": "C",
+          "text": "to cry loudly"
+        },
+        {
+          "letter": "D",
+          "text": "to clean the floor"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The idiom means to waste time regretting something that cannot be undone.",
+      "topic": "Vocabulary — Idioms",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R098",
+      "questionText": "'To take to heart' means —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "to be deeply affected"
+        },
+        {
+          "letter": "B",
+          "text": "to love someone"
+        },
+        {
+          "letter": "C",
+          "text": "to remember"
+        },
+        {
+          "letter": "D",
+          "text": "to take medicine"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'To take to heart' means to be deeply affected by something.",
+      "topic": "Vocabulary — Idioms",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R099",
+      "questionText": "'To look down upon' means —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "to despise"
+        },
+        {
+          "letter": "B",
+          "text": "to look below"
+        },
+        {
+          "letter": "C",
+          "text": "to search"
+        },
+        {
+          "letter": "D",
+          "text": "to admire"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'To look down upon' means to despise or regard with contempt.",
+      "topic": "Vocabulary — Idioms",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R100",
+      "questionText": "'To keep an eye on' means —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "to watch carefully"
+        },
+        {
+          "letter": "B",
+          "text": "to sleep"
+        },
+        {
+          "letter": "C",
+          "text": "to ignore"
+        },
+        {
+          "letter": "D",
+          "text": "to close eyes"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'To keep an eye on' means to watch someone or something carefully.",
+      "topic": "Vocabulary — Idioms",
+      "difficulty": "hard",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R101",
+      "questionText": "One who writes plays is called —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "playwright"
+        },
+        {
+          "letter": "B",
+          "text": "poet"
+        },
+        {
+          "letter": "C",
+          "text": "novelist"
+        },
+        {
+          "letter": "D",
+          "text": "actor"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "A 'playwright' is a person who writes plays.",
+      "topic": "Vocabulary — One Word",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R102",
+      "questionText": "A large cage for keeping birds is called —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Apiary"
+        },
+        {
+          "letter": "B",
+          "text": "Aquarium"
+        },
+        {
+          "letter": "C",
+          "text": "Aviary"
+        },
+        {
+          "letter": "D",
+          "text": "Stable"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "A large cage for keeping birds is called an aviary.",
+      "topic": "Vocabulary — One Word",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R103",
+      "questionText": "The study of the origin of words is called —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "etymology"
+        },
+        {
+          "letter": "B",
+          "text": "entomology"
+        },
+        {
+          "letter": "C",
+          "text": "epigraphy"
+        },
+        {
+          "letter": "D",
+          "text": "ethnology"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Etymology' is the study of the origin of words.",
+      "topic": "Vocabulary — One Word",
+      "difficulty": "hard",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R104",
+      "questionText": "The price of the mangoes ___ high.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "is"
+        },
+        {
+          "letter": "B",
+          "text": "are"
+        },
+        {
+          "letter": "C",
+          "text": "were"
+        },
+        {
+          "letter": "D",
+          "text": "have been"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The subject is 'price' (singular), so the verb is 'is'.",
+      "topic": "Grammar — Subject-Verb Agreement",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R105",
+      "questionText": "Either of the two boys ___ present in the class.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "was"
+        },
+        {
+          "letter": "B",
+          "text": "were"
+        },
+        {
+          "letter": "C",
+          "text": "are"
+        },
+        {
+          "letter": "D",
+          "text": "have been"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Either of' takes a singular verb, so 'was' is correct.",
+      "topic": "Grammar — Subject-Verb Agreement",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R106",
+      "questionText": "Each of the girls ___ a pen.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "has"
+        },
+        {
+          "letter": "B",
+          "text": "have"
+        },
+        {
+          "letter": "C",
+          "text": "are"
+        },
+        {
+          "letter": "D",
+          "text": "were"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Each' is singular and takes a singular verb.",
+      "topic": "Grammar — Subject-Verb Agreement",
+      "difficulty": "hard",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R107",
+      "questionText": "Choose the correct comparative: 'This book is ___ than that one.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "good"
+        },
+        {
+          "letter": "B",
+          "text": "better"
+        },
+        {
+          "letter": "C",
+          "text": "best"
+        },
+        {
+          "letter": "D",
+          "text": "well"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The comparative of 'good' is 'better'.",
+      "topic": "Grammar — Degree",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R108",
+      "questionText": "He is the ___ boy in the class.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "tall"
+        },
+        {
+          "letter": "B",
+          "text": "taller"
+        },
+        {
+          "letter": "C",
+          "text": "tallest"
+        },
+        {
+          "letter": "D",
+          "text": "more tall"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "The superlative 'tallest' is used with 'the' for one out of a group.",
+      "topic": "Grammar — Degree",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R109",
+      "questionText": "You are coming, ___?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "aren't you"
+        },
+        {
+          "letter": "B",
+          "text": "are you"
+        },
+        {
+          "letter": "C",
+          "text": "isn't you"
+        },
+        {
+          "letter": "D",
+          "text": "don't you"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "A positive statement takes a negative tag with the same auxiliary.",
+      "topic": "Grammar — Question Tag",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R110",
+      "questionText": "Let us go for a walk, ___?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "shall we"
+        },
+        {
+          "letter": "B",
+          "text": "will we"
+        },
+        {
+          "letter": "C",
+          "text": "do we"
+        },
+        {
+          "letter": "D",
+          "text": "can we"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The tag after 'let us' is 'shall we'.",
+      "topic": "Grammar — Question Tag",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R111",
+      "questionText": "Choose the correct sentence:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "I have visited Cox's Bazar last year."
+        },
+        {
+          "letter": "B",
+          "text": "I visited Cox's Bazar last year."
+        },
+        {
+          "letter": "C",
+          "text": "I had visited Cox's Bazar last year."
+        },
+        {
+          "letter": "D",
+          "text": "I visit Cox's Bazar last year."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "With a finished past time ('last year'), the past simple is used, not the present perfect.",
+      "topic": "Grammar — Correction",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R112",
+      "questionText": "Choose the correct sentence:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Each of the students have a book."
+        },
+        {
+          "letter": "B",
+          "text": "Each of the students has a book."
+        },
+        {
+          "letter": "C",
+          "text": "Each of the students are having a book."
+        },
+        {
+          "letter": "D",
+          "text": "Each of the students is have a book."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Each' is singular and takes a singular verb.",
+      "topic": "Grammar — Correction",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R113",
+      "questionText": "'Hard work is the key to success.' The word 'key' here means —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "a metal key"
+        },
+        {
+          "letter": "B",
+          "text": "the means to achieve"
+        },
+        {
+          "letter": "C",
+          "text": "a door lock"
+        },
+        {
+          "letter": "D",
+          "text": "a secret"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Here 'key' is used figuratively to mean the means to achieve success.",
+      "topic": "Vocabulary — Analogy/Meaning",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R114",
+      "questionText": "'Bring up' means —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "to raise a child or a topic"
+        },
+        {
+          "letter": "B",
+          "text": "to carry up"
+        },
+        {
+          "letter": "C",
+          "text": "to vomit"
+        },
+        {
+          "letter": "D",
+          "text": "to grow up"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Bring up' means to raise a child, or to mention a topic.",
+      "topic": "Vocabulary — Phrasal Verb",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R115",
+      "questionText": "'Look forward to' means —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "to await with pleasure"
+        },
+        {
+          "letter": "B",
+          "text": "to look ahead"
+        },
+        {
+          "letter": "C",
+          "text": "to search"
+        },
+        {
+          "letter": "D",
+          "text": "to expect sadly"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Look forward to' means to await something with pleasure.",
+      "topic": "Vocabulary — Phrasal Verb",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R116",
+      "questionText": "'Put off' means —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "to postpone"
+        },
+        {
+          "letter": "B",
+          "text": "to cancel"
+        },
+        {
+          "letter": "C",
+          "text": "to wear"
+        },
+        {
+          "letter": "D",
+          "text": "to switch off"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Put off' means to postpone something.",
+      "topic": "Vocabulary — Phrasal Verb",
+      "difficulty": "hard",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R117",
+      "questionText": "'Walking is good exercise.' The word 'walking' is a —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "gerund"
+        },
+        {
+          "letter": "B",
+          "text": "participle"
+        },
+        {
+          "letter": "C",
+          "text": "infinitive"
+        },
+        {
+          "letter": "D",
+          "text": "adjective"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "A verb form used as a noun is a gerund.",
+      "topic": "Grammar — Gerund/Participle",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R118",
+      "questionText": "'He came running.' The word 'running' is a —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "gerund"
+        },
+        {
+          "letter": "B",
+          "text": "participle"
+        },
+        {
+          "letter": "C",
+          "text": "infinitive"
+        },
+        {
+          "letter": "D",
+          "text": "noun"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Running' here describes how he came, so it is a participle.",
+      "topic": "Grammar — Gerund/Participle",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R119",
+      "questionText": "What is the past form of 'teach'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Teached"
+        },
+        {
+          "letter": "B",
+          "text": "Taught"
+        },
+        {
+          "letter": "C",
+          "text": "Teaching"
+        },
+        {
+          "letter": "D",
+          "text": "Teach"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Teach' is an irregular verb: teach–taught–taught.",
+      "topic": "Vocabulary — Irregular Verbs",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R120",
+      "questionText": "Who wrote 'The Call of the Wild'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Jack London"
+        },
+        {
+          "letter": "B",
+          "text": "Mark Twain"
+        },
+        {
+          "letter": "C",
+          "text": "Ernest Hemingway"
+        },
+        {
+          "letter": "D",
+          "text": "John Steinbeck"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'The Call of the Wild' (1903) is a novel written by Jack London.",
+      "topic": "Literature — English",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    }
+  ]
+}

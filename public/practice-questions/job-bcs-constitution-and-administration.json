@@ -1,0 +1,2874 @@
+{
+  "slug": "job-bcs-constitution-and-administration",
+  "bank": "job",
+  "kind": "practice",
+  "exam": "bcs",
+  "examBn": "বিসিএস",
+  "subject": "Constitution and Administration",
+  "subjectBn": "সংবিধান ও প্রশাসন",
+  "count": 106,
+  "questions": [
+    {
+      "id": "JOBQ-H923",
+      "questionText": "সংবিধানের ১ নং অনুচ্ছেদের বিষয় কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সুযোগের সমতা"
+        },
+        {
+          "letter": "B",
+          "text": "প্রজাতন্ত্র"
+        },
+        {
+          "letter": "C",
+          "text": "মন্ত্রিসভা"
+        },
+        {
+          "letter": "D",
+          "text": "নাগরিকের কর্তব্য"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সংবিধানের ১ নং অনুচ্ছেদের বিষয় প্রজাতন্ত্র।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H924",
+      "questionText": "'প্রজাতন্ত্র' সংবিধানের কত নং অনুচ্ছেদের বিষয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১"
+        },
+        {
+          "letter": "B",
+          "text": "৪৩"
+        },
+        {
+          "letter": "C",
+          "text": "৮"
+        },
+        {
+          "letter": "D",
+          "text": "১৪১ক"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'প্রজাতন্ত্র' সংবিধানের ১ নং অনুচ্ছেদের বিষয়।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "hard",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H925",
+      "questionText": "সংবিধানের ২ নং অনুচ্ছেদের বিষয় কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রাষ্ট্রপতি"
+        },
+        {
+          "letter": "B",
+          "text": "জাতীয় সংগীত, পতাকা ও প্রতীক"
+        },
+        {
+          "letter": "C",
+          "text": "গণতন্ত্র"
+        },
+        {
+          "letter": "D",
+          "text": "প্রজাতন্ত্রের এলাকা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সংবিধানের ২ নং অনুচ্ছেদের বিষয় প্রজাতন্ত্রের এলাকা।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H926",
+      "questionText": "'প্রজাতন্ত্রের এলাকা' সংবিধানের কত নং অনুচ্ছেদের বিষয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১০২"
+        },
+        {
+          "letter": "B",
+          "text": "৩১"
+        },
+        {
+          "letter": "C",
+          "text": "২"
+        },
+        {
+          "letter": "D",
+          "text": "১০"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'প্রজাতন্ত্রের এলাকা' সংবিধানের ২ নং অনুচ্ছেদের বিষয়।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "hard",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H927",
+      "questionText": "সংবিধানের ২ক নং অনুচ্ছেদের বিষয় কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জরুরি অবস্থা ঘোষণা"
+        },
+        {
+          "letter": "B",
+          "text": "রাষ্ট্রধর্ম ইসলাম"
+        },
+        {
+          "letter": "C",
+          "text": "স্থানীয় শাসন"
+        },
+        {
+          "letter": "D",
+          "text": "রাষ্ট্রপতি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সংবিধানের ২ক নং অনুচ্ছেদের বিষয় রাষ্ট্রধর্ম ইসলাম।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H928",
+      "questionText": "'রাষ্ট্রধর্ম ইসলাম' সংবিধানের কত নং অনুচ্ছেদের বিষয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২ক"
+        },
+        {
+          "letter": "B",
+          "text": "৪২"
+        },
+        {
+          "letter": "C",
+          "text": "৯৪"
+        },
+        {
+          "letter": "D",
+          "text": "১২৭"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'রাষ্ট্রধর্ম ইসলাম' সংবিধানের ২ক নং অনুচ্ছেদের বিষয়।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "hard",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H929",
+      "questionText": "সংবিধানের ৩ নং অনুচ্ছেদের বিষয় কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মৌলিক প্রয়োজনের ব্যবস্থা"
+        },
+        {
+          "letter": "B",
+          "text": "নির্বাচন কমিশন"
+        },
+        {
+          "letter": "C",
+          "text": "সংবিধান সংশোধন"
+        },
+        {
+          "letter": "D",
+          "text": "রাষ্ট্রভাষা বাংলা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সংবিধানের ৩ নং অনুচ্ছেদের বিষয় রাষ্ট্রভাষা বাংলা।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H930",
+      "questionText": "'রাষ্ট্রভাষা বাংলা' সংবিধানের কত নং অনুচ্ছেদের বিষয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪৮"
+        },
+        {
+          "letter": "B",
+          "text": "২"
+        },
+        {
+          "letter": "C",
+          "text": "৩"
+        },
+        {
+          "letter": "D",
+          "text": "৭"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'রাষ্ট্রভাষা বাংলা' সংবিধানের ৩ নং অনুচ্ছেদের বিষয়।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "hard",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H931",
+      "questionText": "সংবিধানের ৪ নং অনুচ্ছেদের বিষয় কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গণতন্ত্র"
+        },
+        {
+          "letter": "B",
+          "text": "জাতীয় সংগীত, পতাকা ও প্রতীক"
+        },
+        {
+          "letter": "C",
+          "text": "জরুরি অবস্থা ঘোষণা"
+        },
+        {
+          "letter": "D",
+          "text": "মৌলিক প্রয়োজনের ব্যবস্থা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সংবিধানের ৪ নং অনুচ্ছেদের বিষয় জাতীয় সংগীত, পতাকা ও প্রতীক।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H932",
+      "questionText": "'জাতীয় সংগীত, পতাকা ও প্রতীক' সংবিধানের কত নং অনুচ্ছেদের বিষয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪"
+        },
+        {
+          "letter": "B",
+          "text": "২৭"
+        },
+        {
+          "letter": "C",
+          "text": "৫৯"
+        },
+        {
+          "letter": "D",
+          "text": "৩৩"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'জাতীয় সংগীত, পতাকা ও প্রতীক' সংবিধানের ৪ নং অনুচ্ছেদের বিষয়।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "hard",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H933",
+      "questionText": "সংবিধানের ৫ নং অনুচ্ছেদের বিষয় কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নিজ গৃহে নিরাপত্তা"
+        },
+        {
+          "letter": "B",
+          "text": "ধর্মনিরপেক্ষতা"
+        },
+        {
+          "letter": "C",
+          "text": "রাষ্ট্রধর্ম ইসলাম"
+        },
+        {
+          "letter": "D",
+          "text": "রাজধানী ঢাকা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সংবিধানের ৫ নং অনুচ্ছেদের বিষয় রাজধানী ঢাকা।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H934",
+      "questionText": "'রাজধানী ঢাকা' সংবিধানের কত নং অনুচ্ছেদের বিষয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩৯"
+        },
+        {
+          "letter": "B",
+          "text": "১৩৩"
+        },
+        {
+          "letter": "C",
+          "text": "৫"
+        },
+        {
+          "letter": "D",
+          "text": "৩৩"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'রাজধানী ঢাকা' সংবিধানের ৫ নং অনুচ্ছেদের বিষয়।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "hard",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H935",
+      "questionText": "সংবিধানের ৬ নং অনুচ্ছেদের বিষয় কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নিজ গৃহে নিরাপত্তা"
+        },
+        {
+          "letter": "B",
+          "text": "নাগরিকত্ব"
+        },
+        {
+          "letter": "C",
+          "text": "সরকারি নিয়োগলাভে সুযোগের সমতা"
+        },
+        {
+          "letter": "D",
+          "text": "জনস্বাস্থ্য ও নৈতিকতা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সংবিধানের ৬ নং অনুচ্ছেদের বিষয় নাগরিকত্ব।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H936",
+      "questionText": "'নাগরিকত্ব' সংবিধানের কত নং অনুচ্ছেদের বিষয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৬"
+        },
+        {
+          "letter": "B",
+          "text": "৫৯"
+        },
+        {
+          "letter": "C",
+          "text": "৩৭"
+        },
+        {
+          "letter": "D",
+          "text": "৪৮"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'নাগরিকত্ব' সংবিধানের ৬ নং অনুচ্ছেদের বিষয়।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "hard",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H937",
+      "questionText": "সংবিধানের ৭ নং অনুচ্ছেদের বিষয় কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সুপ্রিম কোর্ট প্রতিষ্ঠা"
+        },
+        {
+          "letter": "B",
+          "text": "সরকারি কর্ম কমিশন"
+        },
+        {
+          "letter": "C",
+          "text": "মৌলিক অধিকার বলবৎকরণ"
+        },
+        {
+          "letter": "D",
+          "text": "সংবিধানের প্রাধান্য"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সংবিধানের ৭ নং অনুচ্ছেদের বিষয় সংবিধানের প্রাধান্য।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H938",
+      "questionText": "'সংবিধানের প্রাধান্য' সংবিধানের কত নং অনুচ্ছেদের বিষয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১০২"
+        },
+        {
+          "letter": "B",
+          "text": "৬"
+        },
+        {
+          "letter": "C",
+          "text": "৭"
+        },
+        {
+          "letter": "D",
+          "text": "৯৪"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'সংবিধানের প্রাধান্য' সংবিধানের ৭ নং অনুচ্ছেদের বিষয়।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "hard",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H939",
+      "questionText": "সংবিধানের ৮ নং অনুচ্ছেদের বিষয় কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রাষ্ট্রপতি"
+        },
+        {
+          "letter": "B",
+          "text": "রাষ্ট্র পরিচালনার মূলনীতিসমূহ"
+        },
+        {
+          "letter": "C",
+          "text": "মৌলিক প্রয়োজনের ব্যবস্থা"
+        },
+        {
+          "letter": "D",
+          "text": "চিন্তা ও বিবেকের স্বাধীনতা এবং বাক-স্বাধীনতা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সংবিধানের ৮ নং অনুচ্ছেদের বিষয় রাষ্ট্র পরিচালনার মূলনীতিসমূহ।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H940",
+      "questionText": "'রাষ্ট্র পরিচালনার মূলনীতিসমূহ' সংবিধানের কত নং অনুচ্ছেদের বিষয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৮"
+        },
+        {
+          "letter": "B",
+          "text": "৩৮"
+        },
+        {
+          "letter": "C",
+          "text": "৯"
+        },
+        {
+          "letter": "D",
+          "text": "৭০"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'রাষ্ট্র পরিচালনার মূলনীতিসমূহ' সংবিধানের ৮ নং অনুচ্ছেদের বিষয়।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "hard",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H941",
+      "questionText": "সংবিধানের ৯ নং অনুচ্ছেদের বিষয় কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গণতন্ত্র"
+        },
+        {
+          "letter": "B",
+          "text": "সরকারি কর্ম কমিশন"
+        },
+        {
+          "letter": "C",
+          "text": "সুপ্রিম কোর্ট প্রতিষ্ঠা"
+        },
+        {
+          "letter": "D",
+          "text": "জাতীয়তাবাদ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সংবিধানের ৯ নং অনুচ্ছেদের বিষয় জাতীয়তাবাদ।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H942",
+      "questionText": "'জাতীয়তাবাদ' সংবিধানের কত নং অনুচ্ছেদের বিষয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪৮"
+        },
+        {
+          "letter": "B",
+          "text": "৩২"
+        },
+        {
+          "letter": "C",
+          "text": "৯"
+        },
+        {
+          "letter": "D",
+          "text": "৩৯"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'জাতীয়তাবাদ' সংবিধানের ৯ নং অনুচ্ছেদের বিষয়।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "hard",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H943",
+      "questionText": "সংবিধানের ১০ নং অনুচ্ছেদের বিষয় কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নিজ গৃহে নিরাপত্তা"
+        },
+        {
+          "letter": "B",
+          "text": "সমাজতন্ত্র"
+        },
+        {
+          "letter": "C",
+          "text": "জাতীয় সংগীত, পতাকা ও প্রতীক"
+        },
+        {
+          "letter": "D",
+          "text": "জাতীয়তাবাদ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সংবিধানের ১০ নং অনুচ্ছেদের বিষয় সমাজতন্ত্র।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H944",
+      "questionText": "'সমাজতন্ত্র' সংবিধানের কত নং অনুচ্ছেদের বিষয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১০"
+        },
+        {
+          "letter": "B",
+          "text": "৪৩"
+        },
+        {
+          "letter": "C",
+          "text": "১০২"
+        },
+        {
+          "letter": "D",
+          "text": "৩৭"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'সমাজতন্ত্র' সংবিধানের ১০ নং অনুচ্ছেদের বিষয়।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "hard",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H945",
+      "questionText": "সংবিধানের ১১ নং অনুচ্ছেদের বিষয় কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মৌলিক অধিকার বলবৎকরণ"
+        },
+        {
+          "letter": "B",
+          "text": "নির্বাচন কমিশন"
+        },
+        {
+          "letter": "C",
+          "text": "আইনের দৃষ্টিতে সমতা"
+        },
+        {
+          "letter": "D",
+          "text": "গণতন্ত্র"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সংবিধানের ১১ নং অনুচ্ছেদের বিষয় গণতন্ত্র।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H946",
+      "questionText": "'গণতন্ত্র' সংবিধানের কত নং অনুচ্ছেদের বিষয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৮"
+        },
+        {
+          "letter": "B",
+          "text": "১০"
+        },
+        {
+          "letter": "C",
+          "text": "১১"
+        },
+        {
+          "letter": "D",
+          "text": "৩১"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'গণতন্ত্র' সংবিধানের ১১ নং অনুচ্ছেদের বিষয়।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "hard",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H947",
+      "questionText": "সংবিধানের ১২ নং অনুচ্ছেদের বিষয় কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চলাফেরার স্বাধীনতা"
+        },
+        {
+          "letter": "B",
+          "text": "ধর্মনিরপেক্ষতা"
+        },
+        {
+          "letter": "C",
+          "text": "ধর্মীয় স্বাধীনতা"
+        },
+        {
+          "letter": "D",
+          "text": "সুপ্রিম কোর্ট প্রতিষ্ঠা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সংবিধানের ১২ নং অনুচ্ছেদের বিষয় ধর্মনিরপেক্ষতা।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H948",
+      "questionText": "'ধর্মনিরপেক্ষতা' সংবিধানের কত নং অনুচ্ছেদের বিষয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১২"
+        },
+        {
+          "letter": "B",
+          "text": "৩১"
+        },
+        {
+          "letter": "C",
+          "text": "৩"
+        },
+        {
+          "letter": "D",
+          "text": "৬৫"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'ধর্মনিরপেক্ষতা' সংবিধানের ১২ নং অনুচ্ছেদের বিষয়।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "hard",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H949",
+      "questionText": "সংবিধানের ১৫ নং অনুচ্ছেদের বিষয় কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রজাতন্ত্র"
+        },
+        {
+          "letter": "B",
+          "text": "নাগরিকের কর্তব্য"
+        },
+        {
+          "letter": "C",
+          "text": "সরকারি কর্মচারীদের নিয়োগ"
+        },
+        {
+          "letter": "D",
+          "text": "মৌলিক প্রয়োজনের ব্যবস্থা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সংবিধানের ১৫ নং অনুচ্ছেদের বিষয় মৌলিক প্রয়োজনের ব্যবস্থা।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H950",
+      "questionText": "'মৌলিক প্রয়োজনের ব্যবস্থা' সংবিধানের কত নং অনুচ্ছেদের বিষয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩২"
+        },
+        {
+          "letter": "B",
+          "text": "৭৭"
+        },
+        {
+          "letter": "C",
+          "text": "১৫"
+        },
+        {
+          "letter": "D",
+          "text": "৫৯"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'মৌলিক প্রয়োজনের ব্যবস্থা' সংবিধানের ১৫ নং অনুচ্ছেদের বিষয়।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "hard",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H951",
+      "questionText": "সংবিধানের ১৭ নং অনুচ্ছেদের বিষয় কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সংবিধান সংশোধন"
+        },
+        {
+          "letter": "B",
+          "text": "অবৈতনিক ও বাধ্যতামূলক শিক্ষা"
+        },
+        {
+          "letter": "C",
+          "text": "রাজধানী ঢাকা"
+        },
+        {
+          "letter": "D",
+          "text": "সরকারি কর্ম কমিশন"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সংবিধানের ১৭ নং অনুচ্ছেদের বিষয় অবৈতনিক ও বাধ্যতামূলক শিক্ষা।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H952",
+      "questionText": "'অবৈতনিক ও বাধ্যতামূলক শিক্ষা' সংবিধানের কত নং অনুচ্ছেদের বিষয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৭"
+        },
+        {
+          "letter": "B",
+          "text": "২"
+        },
+        {
+          "letter": "C",
+          "text": "১৩৩"
+        },
+        {
+          "letter": "D",
+          "text": "৯৪"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'অবৈতনিক ও বাধ্যতামূলক শিক্ষা' সংবিধানের ১৭ নং অনুচ্ছেদের বিষয়।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "hard",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H953",
+      "questionText": "সংবিধানের ১৮ নং অনুচ্ছেদের বিষয় কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সংসদ প্রতিষ্ঠা"
+        },
+        {
+          "letter": "B",
+          "text": "ধর্ম প্রভৃতি কারণে বৈষম্য"
+        },
+        {
+          "letter": "C",
+          "text": "সম্পত্তির অধিকার"
+        },
+        {
+          "letter": "D",
+          "text": "জনস্বাস্থ্য ও নৈতিকতা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সংবিধানের ১৮ নং অনুচ্ছেদের বিষয় জনস্বাস্থ্য ও নৈতিকতা।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H954",
+      "questionText": "'জনস্বাস্থ্য ও নৈতিকতা' সংবিধানের কত নং অনুচ্ছেদের বিষয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫৫"
+        },
+        {
+          "letter": "B",
+          "text": "১২৭"
+        },
+        {
+          "letter": "C",
+          "text": "১৮"
+        },
+        {
+          "letter": "D",
+          "text": "৭০"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'জনস্বাস্থ্য ও নৈতিকতা' সংবিধানের ১৮ নং অনুচ্ছেদের বিষয়।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "hard",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H955",
+      "questionText": "সংবিধানের ১৯ নং অনুচ্ছেদের বিষয় কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সরকারি কর্মচারীদের নিয়োগ"
+        },
+        {
+          "letter": "B",
+          "text": "সুযোগের সমতা"
+        },
+        {
+          "letter": "C",
+          "text": "রাষ্ট্রধর্ম ইসলাম"
+        },
+        {
+          "letter": "D",
+          "text": "সংসদ প্রতিষ্ঠা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সংবিধানের ১৯ নং অনুচ্ছেদের বিষয় সুযোগের সমতা।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H956",
+      "questionText": "'সুযোগের সমতা' সংবিধানের কত নং অনুচ্ছেদের বিষয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯"
+        },
+        {
+          "letter": "B",
+          "text": "১০২"
+        },
+        {
+          "letter": "C",
+          "text": "১"
+        },
+        {
+          "letter": "D",
+          "text": "৪৪"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'সুযোগের সমতা' সংবিধানের ১৯ নং অনুচ্ছেদের বিষয়।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "hard",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H957",
+      "questionText": "সংবিধানের ২১ নং অনুচ্ছেদের বিষয় কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রজাতন্ত্রের এলাকা"
+        },
+        {
+          "letter": "B",
+          "text": "সরকারি নিয়োগলাভে সুযোগের সমতা"
+        },
+        {
+          "letter": "C",
+          "text": "রাজনৈতিক দলের বিরুদ্ধে ভোটদানে আসন শূন্য"
+        },
+        {
+          "letter": "D",
+          "text": "নাগরিকের কর্তব্য"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সংবিধানের ২১ নং অনুচ্ছেদের বিষয় নাগরিকের কর্তব্য।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H958",
+      "questionText": "'নাগরিকের কর্তব্য' সংবিধানের কত নং অনুচ্ছেদের বিষয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২ক"
+        },
+        {
+          "letter": "B",
+          "text": "৫৯"
+        },
+        {
+          "letter": "C",
+          "text": "২১"
+        },
+        {
+          "letter": "D",
+          "text": "৫"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'নাগরিকের কর্তব্য' সংবিধানের ২১ নং অনুচ্ছেদের বিষয়।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "hard",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H959",
+      "questionText": "সংবিধানের ২২ নং অনুচ্ছেদের বিষয় কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সরকারি কর্ম কমিশন"
+        },
+        {
+          "letter": "B",
+          "text": "বিচার বিভাগের পৃথকীকরণ"
+        },
+        {
+          "letter": "C",
+          "text": "নির্বাচন কমিশন"
+        },
+        {
+          "letter": "D",
+          "text": "গ্রেফতার ও আটক সম্পর্কে রক্ষাকবচ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সংবিধানের ২২ নং অনুচ্ছেদের বিষয় বিচার বিভাগের পৃথকীকরণ।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H960",
+      "questionText": "'বিচার বিভাগের পৃথকীকরণ' সংবিধানের কত নং অনুচ্ছেদের বিষয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২২"
+        },
+        {
+          "letter": "B",
+          "text": "৪৩"
+        },
+        {
+          "letter": "C",
+          "text": "১৩৩"
+        },
+        {
+          "letter": "D",
+          "text": "৬৫"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'বিচার বিভাগের পৃথকীকরণ' সংবিধানের ২২ নং অনুচ্ছেদের বিষয়।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "hard",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H961",
+      "questionText": "সংবিধানের ২৭ নং অনুচ্ছেদের বিষয় কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সরকারি কর্ম কমিশন"
+        },
+        {
+          "letter": "B",
+          "text": "সংবিধানের প্রাধান্য"
+        },
+        {
+          "letter": "C",
+          "text": "জরুরি অবস্থা ঘোষণা"
+        },
+        {
+          "letter": "D",
+          "text": "আইনের দৃষ্টিতে সমতা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সংবিধানের ২৭ নং অনুচ্ছেদের বিষয় আইনের দৃষ্টিতে সমতা।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H962",
+      "questionText": "'আইনের দৃষ্টিতে সমতা' সংবিধানের কত নং অনুচ্ছেদের বিষয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩৯"
+        },
+        {
+          "letter": "B",
+          "text": "১৭"
+        },
+        {
+          "letter": "C",
+          "text": "২৭"
+        },
+        {
+          "letter": "D",
+          "text": "৩৭"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'আইনের দৃষ্টিতে সমতা' সংবিধানের ২৭ নং অনুচ্ছেদের বিষয়।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "hard",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H963",
+      "questionText": "সংবিধানের ২৮ নং অনুচ্ছেদের বিষয় কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সুযোগের সমতা"
+        },
+        {
+          "letter": "B",
+          "text": "ধর্ম প্রভৃতি কারণে বৈষম্য"
+        },
+        {
+          "letter": "C",
+          "text": "রাজধানী ঢাকা"
+        },
+        {
+          "letter": "D",
+          "text": "গণতন্ত্র"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সংবিধানের ২৮ নং অনুচ্ছেদের বিষয় ধর্ম প্রভৃতি কারণে বৈষম্য।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H964",
+      "questionText": "'ধর্ম প্রভৃতি কারণে বৈষম্য' সংবিধানের কত নং অনুচ্ছেদের বিষয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৮"
+        },
+        {
+          "letter": "B",
+          "text": "১১"
+        },
+        {
+          "letter": "C",
+          "text": "১২৭"
+        },
+        {
+          "letter": "D",
+          "text": "৪২"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'ধর্ম প্রভৃতি কারণে বৈষম্য' সংবিধানের ২৮ নং অনুচ্ছেদের বিষয়।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "hard",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H965",
+      "questionText": "সংবিধানের ২৯ নং অনুচ্ছেদের বিষয় কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গণতন্ত্র"
+        },
+        {
+          "letter": "B",
+          "text": "রাজধানী ঢাকা"
+        },
+        {
+          "letter": "C",
+          "text": "জনস্বাস্থ্য ও নৈতিকতা"
+        },
+        {
+          "letter": "D",
+          "text": "সরকারি নিয়োগলাভে সুযোগের সমতা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সংবিধানের ২৯ নং অনুচ্ছেদের বিষয় সরকারি নিয়োগলাভে সুযোগের সমতা।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H966",
+      "questionText": "'সরকারি নিয়োগলাভে সুযোগের সমতা' সংবিধানের কত নং অনুচ্ছেদের বিষয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৭"
+        },
+        {
+          "letter": "B",
+          "text": "১৮"
+        },
+        {
+          "letter": "C",
+          "text": "২৯"
+        },
+        {
+          "letter": "D",
+          "text": "৭৭"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'সরকারি নিয়োগলাভে সুযোগের সমতা' সংবিধানের ২৯ নং অনুচ্ছেদের বিষয়।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "hard",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H967",
+      "questionText": "সংবিধানের ৩১ নং অনুচ্ছেদের বিষয় কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সরকারি কর্মচারীদের নিয়োগ"
+        },
+        {
+          "letter": "B",
+          "text": "আইনের আশ্রয় লাভের অধিকার"
+        },
+        {
+          "letter": "C",
+          "text": "সমাজতন্ত্র"
+        },
+        {
+          "letter": "D",
+          "text": "সংবিধান সংশোধন"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সংবিধানের ৩১ নং অনুচ্ছেদের বিষয় আইনের আশ্রয় লাভের অধিকার।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H968",
+      "questionText": "'আইনের আশ্রয় লাভের অধিকার' সংবিধানের কত নং অনুচ্ছেদের বিষয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩১"
+        },
+        {
+          "letter": "B",
+          "text": "৫৯"
+        },
+        {
+          "letter": "C",
+          "text": "৩৮"
+        },
+        {
+          "letter": "D",
+          "text": "৩৬"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'আইনের আশ্রয় লাভের অধিকার' সংবিধানের ৩১ নং অনুচ্ছেদের বিষয়।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "hard",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H969",
+      "questionText": "সংবিধানের ৩২ নং অনুচ্ছেদের বিষয় কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জনস্বাস্থ্য ও নৈতিকতা"
+        },
+        {
+          "letter": "B",
+          "text": "রাষ্ট্রধর্ম ইসলাম"
+        },
+        {
+          "letter": "C",
+          "text": "গণতন্ত্র"
+        },
+        {
+          "letter": "D",
+          "text": "জীবন ও ব্যক্তি-স্বাধীনতার অধিকার রক্ষণ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সংবিধানের ৩২ নং অনুচ্ছেদের বিষয় জীবন ও ব্যক্তি-স্বাধীনতার অধিকার রক্ষণ।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H970",
+      "questionText": "'জীবন ও ব্যক্তি-স্বাধীনতার অধিকার রক্ষণ' সংবিধানের কত নং অনুচ্ছেদের বিষয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২ক"
+        },
+        {
+          "letter": "B",
+          "text": "৯৪"
+        },
+        {
+          "letter": "C",
+          "text": "৩২"
+        },
+        {
+          "letter": "D",
+          "text": "১৮"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'জীবন ও ব্যক্তি-স্বাধীনতার অধিকার রক্ষণ' সংবিধানের ৩২ নং অনুচ্ছেদের বিষয়।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "hard",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H971",
+      "questionText": "সংবিধানের ৩৩ নং অনুচ্ছেদের বিষয় কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সরকারি কর্ম কমিশন"
+        },
+        {
+          "letter": "B",
+          "text": "গ্রেফতার ও আটক সম্পর্কে রক্ষাকবচ"
+        },
+        {
+          "letter": "C",
+          "text": "ধর্মনিরপেক্ষতা"
+        },
+        {
+          "letter": "D",
+          "text": "মহা হিসাব-নিরীক্ষক ও নিয়ন্ত্রক"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সংবিধানের ৩৩ নং অনুচ্ছেদের বিষয় গ্রেফতার ও আটক সম্পর্কে রক্ষাকবচ।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H972",
+      "questionText": "'গ্রেফতার ও আটক সম্পর্কে রক্ষাকবচ' সংবিধানের কত নং অনুচ্ছেদের বিষয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩৩"
+        },
+        {
+          "letter": "B",
+          "text": "১৭"
+        },
+        {
+          "letter": "C",
+          "text": "৮"
+        },
+        {
+          "letter": "D",
+          "text": "১৯"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'গ্রেফতার ও আটক সম্পর্কে রক্ষাকবচ' সংবিধানের ৩৩ নং অনুচ্ছেদের বিষয়।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "hard",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H973",
+      "questionText": "সংবিধানের ৩৬ নং অনুচ্ছেদের বিষয় কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সমাজতন্ত্র"
+        },
+        {
+          "letter": "B",
+          "text": "গণতন্ত্র"
+        },
+        {
+          "letter": "C",
+          "text": "রাষ্ট্র পরিচালনার মূলনীতিসমূহ"
+        },
+        {
+          "letter": "D",
+          "text": "চলাফেরার স্বাধীনতা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সংবিধানের ৩৬ নং অনুচ্ছেদের বিষয় চলাফেরার স্বাধীনতা।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H974",
+      "questionText": "'চলাফেরার স্বাধীনতা' সংবিধানের কত নং অনুচ্ছেদের বিষয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৮"
+        },
+        {
+          "letter": "B",
+          "text": "৪৪"
+        },
+        {
+          "letter": "C",
+          "text": "৩৬"
+        },
+        {
+          "letter": "D",
+          "text": "১৫"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'চলাফেরার স্বাধীনতা' সংবিধানের ৩৬ নং অনুচ্ছেদের বিষয়।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "hard",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H975",
+      "questionText": "সংবিধানের ৩৭ নং অনুচ্ছেদের বিষয় কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "স্থানীয় শাসন"
+        },
+        {
+          "letter": "B",
+          "text": "সমাবেশের স্বাধীনতা"
+        },
+        {
+          "letter": "C",
+          "text": "আইনের দৃষ্টিতে সমতা"
+        },
+        {
+          "letter": "D",
+          "text": "সুপ্রিম কোর্ট প্রতিষ্ঠা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সংবিধানের ৩৭ নং অনুচ্ছেদের বিষয় সমাবেশের স্বাধীনতা।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H976",
+      "questionText": "'সমাবেশের স্বাধীনতা' সংবিধানের কত নং অনুচ্ছেদের বিষয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩৭"
+        },
+        {
+          "letter": "B",
+          "text": "১২৭"
+        },
+        {
+          "letter": "C",
+          "text": "২৮"
+        },
+        {
+          "letter": "D",
+          "text": "৪"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'সমাবেশের স্বাধীনতা' সংবিধানের ৩৭ নং অনুচ্ছেদের বিষয়।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "hard",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H977",
+      "questionText": "সংবিধানের ৩৮ নং অনুচ্ছেদের বিষয় কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আইনের আশ্রয় লাভের অধিকার"
+        },
+        {
+          "letter": "B",
+          "text": "চিন্তা ও বিবেকের স্বাধীনতা এবং বাক-স্বাধীনতা"
+        },
+        {
+          "letter": "C",
+          "text": "নিজ গৃহে নিরাপত্তা"
+        },
+        {
+          "letter": "D",
+          "text": "সংগঠনের স্বাধীনতা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সংবিধানের ৩৮ নং অনুচ্ছেদের বিষয় সংগঠনের স্বাধীনতা।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H978",
+      "questionText": "'সংগঠনের স্বাধীনতা' সংবিধানের কত নং অনুচ্ছেদের বিষয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪২"
+        },
+        {
+          "letter": "B",
+          "text": "৯"
+        },
+        {
+          "letter": "C",
+          "text": "৩৮"
+        },
+        {
+          "letter": "D",
+          "text": "৩৬"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'সংগঠনের স্বাধীনতা' সংবিধানের ৩৮ নং অনুচ্ছেদের বিষয়।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "hard",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H979",
+      "questionText": "সংবিধানের ৩৯ নং অনুচ্ছেদের বিষয় কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "স্থানীয় শাসন"
+        },
+        {
+          "letter": "B",
+          "text": "চিন্তা ও বিবেকের স্বাধীনতা এবং বাক-স্বাধীনতা"
+        },
+        {
+          "letter": "C",
+          "text": "সুযোগের সমতা"
+        },
+        {
+          "letter": "D",
+          "text": "বিচার বিভাগের পৃথকীকরণ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সংবিধানের ৩৯ নং অনুচ্ছেদের বিষয় চিন্তা ও বিবেকের স্বাধীনতা এবং বাক-স্বাধীনতা।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H980",
+      "questionText": "'চিন্তা ও বিবেকের স্বাধীনতা এবং বাক-স্বাধীনতা' সংবিধানের কত নং অনুচ্ছেদের বিষয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩৯"
+        },
+        {
+          "letter": "B",
+          "text": "১২৭"
+        },
+        {
+          "letter": "C",
+          "text": "৭০"
+        },
+        {
+          "letter": "D",
+          "text": "২৭"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'চিন্তা ও বিবেকের স্বাধীনতা এবং বাক-স্বাধীনতা' সংবিধানের ৩৯ নং অনুচ্ছেদের বিষয়।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "hard",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H981",
+      "questionText": "সংবিধানের ৪১ নং অনুচ্ছেদের বিষয় কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সংবিধান সংশোধন"
+        },
+        {
+          "letter": "B",
+          "text": "ধর্ম প্রভৃতি কারণে বৈষম্য"
+        },
+        {
+          "letter": "C",
+          "text": "রাষ্ট্র পরিচালনার মূলনীতিসমূহ"
+        },
+        {
+          "letter": "D",
+          "text": "ধর্মীয় স্বাধীনতা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সংবিধানের ৪১ নং অনুচ্ছেদের বিষয় ধর্মীয় স্বাধীনতা।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H982",
+      "questionText": "'ধর্মীয় স্বাধীনতা' সংবিধানের কত নং অনুচ্ছেদের বিষয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৩৩"
+        },
+        {
+          "letter": "B",
+          "text": "৭৭"
+        },
+        {
+          "letter": "C",
+          "text": "৪১"
+        },
+        {
+          "letter": "D",
+          "text": "১০"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'ধর্মীয় স্বাধীনতা' সংবিধানের ৪১ নং অনুচ্ছেদের বিষয়।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "hard",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H983",
+      "questionText": "সংবিধানের ৪২ নং অনুচ্ছেদের বিষয় কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রাষ্ট্র পরিচালনার মূলনীতিসমূহ"
+        },
+        {
+          "letter": "B",
+          "text": "সম্পত্তির অধিকার"
+        },
+        {
+          "letter": "C",
+          "text": "রাষ্ট্রধর্ম ইসলাম"
+        },
+        {
+          "letter": "D",
+          "text": "চলাফেরার স্বাধীনতা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সংবিধানের ৪২ নং অনুচ্ছেদের বিষয় সম্পত্তির অধিকার।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H984",
+      "questionText": "'সম্পত্তির অধিকার' সংবিধানের কত নং অনুচ্ছেদের বিষয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪২"
+        },
+        {
+          "letter": "B",
+          "text": "৯৪"
+        },
+        {
+          "letter": "C",
+          "text": "৬"
+        },
+        {
+          "letter": "D",
+          "text": "৩"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'সম্পত্তির অধিকার' সংবিধানের ৪২ নং অনুচ্ছেদের বিষয়।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "hard",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H985",
+      "questionText": "সংবিধানের ৪৩ নং অনুচ্ছেদের বিষয় কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ধর্মীয় স্বাধীনতা"
+        },
+        {
+          "letter": "B",
+          "text": "মহা হিসাব-নিরীক্ষক ও নিয়ন্ত্রক"
+        },
+        {
+          "letter": "C",
+          "text": "প্রজাতন্ত্রের এলাকা"
+        },
+        {
+          "letter": "D",
+          "text": "নিজ গৃহে নিরাপত্তা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সংবিধানের ৪৩ নং অনুচ্ছেদের বিষয় নিজ গৃহে নিরাপত্তা।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H986",
+      "questionText": "'নিজ গৃহে নিরাপত্তা' সংবিধানের কত নং অনুচ্ছেদের বিষয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৩৩"
+        },
+        {
+          "letter": "B",
+          "text": "১৪১ক"
+        },
+        {
+          "letter": "C",
+          "text": "৪৩"
+        },
+        {
+          "letter": "D",
+          "text": "১"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'নিজ গৃহে নিরাপত্তা' সংবিধানের ৪৩ নং অনুচ্ছেদের বিষয়।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "hard",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H987",
+      "questionText": "সংবিধানের ৪৪ নং অনুচ্ছেদের বিষয় কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ন্যায়পাল"
+        },
+        {
+          "letter": "B",
+          "text": "মৌলিক অধিকার বলবৎকরণ"
+        },
+        {
+          "letter": "C",
+          "text": "সরকারি কর্মচারীদের নিয়োগ"
+        },
+        {
+          "letter": "D",
+          "text": "আইনের আশ্রয় লাভের অধিকার"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সংবিধানের ৪৪ নং অনুচ্ছেদের বিষয় মৌলিক অধিকার বলবৎকরণ।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H988",
+      "questionText": "'মৌলিক অধিকার বলবৎকরণ' সংবিধানের কত নং অনুচ্ছেদের বিষয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪৪"
+        },
+        {
+          "letter": "B",
+          "text": "৫"
+        },
+        {
+          "letter": "C",
+          "text": "২"
+        },
+        {
+          "letter": "D",
+          "text": "১৯"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'মৌলিক অধিকার বলবৎকরণ' সংবিধানের ৪৪ নং অনুচ্ছেদের বিষয়।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "hard",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H989",
+      "questionText": "সংবিধানের ৪৮ নং অনুচ্ছেদের বিষয় কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রাষ্ট্র পরিচালনার মূলনীতিসমূহ"
+        },
+        {
+          "letter": "B",
+          "text": "প্রজাতন্ত্র"
+        },
+        {
+          "letter": "C",
+          "text": "রাষ্ট্রভাষা বাংলা"
+        },
+        {
+          "letter": "D",
+          "text": "রাষ্ট্রপতি"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সংবিধানের ৪৮ নং অনুচ্ছেদের বিষয় রাষ্ট্রপতি।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H990",
+      "questionText": "'রাষ্ট্রপতি' সংবিধানের কত নং অনুচ্ছেদের বিষয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৩৩"
+        },
+        {
+          "letter": "B",
+          "text": "২৯"
+        },
+        {
+          "letter": "C",
+          "text": "৪৮"
+        },
+        {
+          "letter": "D",
+          "text": "১৯"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'রাষ্ট্রপতি' সংবিধানের ৪৮ নং অনুচ্ছেদের বিষয়।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "hard",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H991",
+      "questionText": "সংবিধানের ৫৫ নং অনুচ্ছেদের বিষয় কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রজাতন্ত্রের এলাকা"
+        },
+        {
+          "letter": "B",
+          "text": "মন্ত্রিসভা"
+        },
+        {
+          "letter": "C",
+          "text": "সমাবেশের স্বাধীনতা"
+        },
+        {
+          "letter": "D",
+          "text": "রাষ্ট্রপতি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সংবিধানের ৫৫ নং অনুচ্ছেদের বিষয় মন্ত্রিসভা।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H992",
+      "questionText": "'মন্ত্রিসভা' সংবিধানের কত নং অনুচ্ছেদের বিষয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫৫"
+        },
+        {
+          "letter": "B",
+          "text": "৩৭"
+        },
+        {
+          "letter": "C",
+          "text": "৩৬"
+        },
+        {
+          "letter": "D",
+          "text": "৮"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'মন্ত্রিসভা' সংবিধানের ৫৫ নং অনুচ্ছেদের বিষয়।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "hard",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H993",
+      "questionText": "সংবিধানের ৫৯ নং অনুচ্ছেদের বিষয় কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নিজ গৃহে নিরাপত্তা"
+        },
+        {
+          "letter": "B",
+          "text": "সরকারি নিয়োগলাভে সুযোগের সমতা"
+        },
+        {
+          "letter": "C",
+          "text": "প্রজাতন্ত্র"
+        },
+        {
+          "letter": "D",
+          "text": "স্থানীয় শাসন"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সংবিধানের ৫৯ নং অনুচ্ছেদের বিষয় স্থানীয় শাসন।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H994",
+      "questionText": "'স্থানীয় শাসন' সংবিধানের কত নং অনুচ্ছেদের বিষয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪২"
+        },
+        {
+          "letter": "B",
+          "text": "৩৯"
+        },
+        {
+          "letter": "C",
+          "text": "৫৯"
+        },
+        {
+          "letter": "D",
+          "text": "১১"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'স্থানীয় শাসন' সংবিধানের ৫৯ নং অনুচ্ছেদের বিষয়।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "hard",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H995",
+      "questionText": "সংবিধানের ৬৫ নং অনুচ্ছেদের বিষয় কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ধর্মনিরপেক্ষতা"
+        },
+        {
+          "letter": "B",
+          "text": "সংসদ প্রতিষ্ঠা"
+        },
+        {
+          "letter": "C",
+          "text": "রাজনৈতিক দলের বিরুদ্ধে ভোটদানে আসন শূন্য"
+        },
+        {
+          "letter": "D",
+          "text": "সংবিধানের প্রাধান্য"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সংবিধানের ৬৫ নং অনুচ্ছেদের বিষয় সংসদ প্রতিষ্ঠা।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H996",
+      "questionText": "'সংসদ প্রতিষ্ঠা' সংবিধানের কত নং অনুচ্ছেদের বিষয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৬৫"
+        },
+        {
+          "letter": "B",
+          "text": "২২"
+        },
+        {
+          "letter": "C",
+          "text": "৪৩"
+        },
+        {
+          "letter": "D",
+          "text": "১২৭"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'সংসদ প্রতিষ্ঠা' সংবিধানের ৬৫ নং অনুচ্ছেদের বিষয়।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "hard",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H997",
+      "questionText": "সংবিধানের ৭০ নং অনুচ্ছেদের বিষয় কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গ্রেফতার ও আটক সম্পর্কে রক্ষাকবচ"
+        },
+        {
+          "letter": "B",
+          "text": "মৌলিক প্রয়োজনের ব্যবস্থা"
+        },
+        {
+          "letter": "C",
+          "text": "হাইকোর্টের রিট এখতিয়ার"
+        },
+        {
+          "letter": "D",
+          "text": "রাজনৈতিক দলের বিরুদ্ধে ভোটদানে আসন শূন্য"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সংবিধানের ৭০ নং অনুচ্ছেদের বিষয় রাজনৈতিক দলের বিরুদ্ধে ভোটদানে আসন শূন্য।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H998",
+      "questionText": "'রাজনৈতিক দলের বিরুদ্ধে ভোটদানে আসন শূন্য' সংবিধানের কত নং অনুচ্ছেদের বিষয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৬৫"
+        },
+        {
+          "letter": "B",
+          "text": "৪৮"
+        },
+        {
+          "letter": "C",
+          "text": "৭০"
+        },
+        {
+          "letter": "D",
+          "text": "১৭"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'রাজনৈতিক দলের বিরুদ্ধে ভোটদানে আসন শূন্য' সংবিধানের ৭০ নং অনুচ্ছেদের বিষয়।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "hard",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H999",
+      "questionText": "সংবিধানের ৭৭ নং অনুচ্ছেদের বিষয় কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গ্রেফতার ও আটক সম্পর্কে রক্ষাকবচ"
+        },
+        {
+          "letter": "B",
+          "text": "ন্যায়পাল"
+        },
+        {
+          "letter": "C",
+          "text": "অবৈতনিক ও বাধ্যতামূলক শিক্ষা"
+        },
+        {
+          "letter": "D",
+          "text": "জাতীয়তাবাদ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সংবিধানের ৭৭ নং অনুচ্ছেদের বিষয় ন্যায়পাল।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H1000",
+      "questionText": "'ন্যায়পাল' সংবিধানের কত নং অনুচ্ছেদের বিষয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৭৭"
+        },
+        {
+          "letter": "B",
+          "text": "৪২"
+        },
+        {
+          "letter": "C",
+          "text": "৫৯"
+        },
+        {
+          "letter": "D",
+          "text": "৪৮"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'ন্যায়পাল' সংবিধানের ৭৭ নং অনুচ্ছেদের বিষয়।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "hard",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H1001",
+      "questionText": "সংবিধানের ৯৪ নং অনুচ্ছেদের বিষয় কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ধর্মনিরপেক্ষতা"
+        },
+        {
+          "letter": "B",
+          "text": "সমাবেশের স্বাধীনতা"
+        },
+        {
+          "letter": "C",
+          "text": "ধর্ম প্রভৃতি কারণে বৈষম্য"
+        },
+        {
+          "letter": "D",
+          "text": "সুপ্রিম কোর্ট প্রতিষ্ঠা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সংবিধানের ৯৪ নং অনুচ্ছেদের বিষয় সুপ্রিম কোর্ট প্রতিষ্ঠা।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H1002",
+      "questionText": "'সুপ্রিম কোর্ট প্রতিষ্ঠা' সংবিধানের কত নং অনুচ্ছেদের বিষয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৮"
+        },
+        {
+          "letter": "B",
+          "text": "১৪১ক"
+        },
+        {
+          "letter": "C",
+          "text": "৯৪"
+        },
+        {
+          "letter": "D",
+          "text": "১০২"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'সুপ্রিম কোর্ট প্রতিষ্ঠা' সংবিধানের ৯৪ নং অনুচ্ছেদের বিষয়।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "hard",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H1003",
+      "questionText": "সংবিধানের ১০২ নং অনুচ্ছেদের বিষয় কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সংবিধান সংশোধন"
+        },
+        {
+          "letter": "B",
+          "text": "হাইকোর্টের রিট এখতিয়ার"
+        },
+        {
+          "letter": "C",
+          "text": "নির্বাচন কমিশন"
+        },
+        {
+          "letter": "D",
+          "text": "চলাফেরার স্বাধীনতা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সংবিধানের ১০২ নং অনুচ্ছেদের বিষয় হাইকোর্টের রিট এখতিয়ার।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H1004",
+      "questionText": "'হাইকোর্টের রিট এখতিয়ার' সংবিধানের কত নং অনুচ্ছেদের বিষয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১০২"
+        },
+        {
+          "letter": "B",
+          "text": "৩৬"
+        },
+        {
+          "letter": "C",
+          "text": "১৪২"
+        },
+        {
+          "letter": "D",
+          "text": "৩৭"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'হাইকোর্টের রিট এখতিয়ার' সংবিধানের ১০২ নং অনুচ্ছেদের বিষয়।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "hard",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H1005",
+      "questionText": "সংবিধানের ১১৮ নং অনুচ্ছেদের বিষয় কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গ্রেফতার ও আটক সম্পর্কে রক্ষাকবচ"
+        },
+        {
+          "letter": "B",
+          "text": "প্রজাতন্ত্র"
+        },
+        {
+          "letter": "C",
+          "text": "মৌলিক অধিকার বলবৎকরণ"
+        },
+        {
+          "letter": "D",
+          "text": "নির্বাচন কমিশন"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সংবিধানের ১১৮ নং অনুচ্ছেদের বিষয় নির্বাচন কমিশন।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H1006",
+      "questionText": "'নির্বাচন কমিশন' সংবিধানের কত নং অনুচ্ছেদের বিষয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫৫"
+        },
+        {
+          "letter": "B",
+          "text": "৭৭"
+        },
+        {
+          "letter": "C",
+          "text": "১১৮"
+        },
+        {
+          "letter": "D",
+          "text": "৯"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'নির্বাচন কমিশন' সংবিধানের ১১৮ নং অনুচ্ছেদের বিষয়।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "hard",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H1007",
+      "questionText": "সংবিধানের ১২৭ নং অনুচ্ছেদের বিষয় কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চলাফেরার স্বাধীনতা"
+        },
+        {
+          "letter": "B",
+          "text": "মহা হিসাব-নিরীক্ষক ও নিয়ন্ত্রক"
+        },
+        {
+          "letter": "C",
+          "text": "সংগঠনের স্বাধীনতা"
+        },
+        {
+          "letter": "D",
+          "text": "ধর্ম প্রভৃতি কারণে বৈষম্য"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সংবিধানের ১২৭ নং অনুচ্ছেদের বিষয় মহা হিসাব-নিরীক্ষক ও নিয়ন্ত্রক।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H1008",
+      "questionText": "'মহা হিসাব-নিরীক্ষক ও নিয়ন্ত্রক' সংবিধানের কত নং অনুচ্ছেদের বিষয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১২৭"
+        },
+        {
+          "letter": "B",
+          "text": "৬"
+        },
+        {
+          "letter": "C",
+          "text": "৬৫"
+        },
+        {
+          "letter": "D",
+          "text": "৫"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'মহা হিসাব-নিরীক্ষক ও নিয়ন্ত্রক' সংবিধানের ১২৭ নং অনুচ্ছেদের বিষয়।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "hard",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H1009",
+      "questionText": "সংবিধানের ১৩৩ নং অনুচ্ছেদের বিষয় কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মৌলিক অধিকার বলবৎকরণ"
+        },
+        {
+          "letter": "B",
+          "text": "সুযোগের সমতা"
+        },
+        {
+          "letter": "C",
+          "text": "হাইকোর্টের রিট এখতিয়ার"
+        },
+        {
+          "letter": "D",
+          "text": "সরকারি কর্মচারীদের নিয়োগ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সংবিধানের ১৩৩ নং অনুচ্ছেদের বিষয় সরকারি কর্মচারীদের নিয়োগ।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H1010",
+      "questionText": "'সরকারি কর্মচারীদের নিয়োগ' সংবিধানের কত নং অনুচ্ছেদের বিষয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯"
+        },
+        {
+          "letter": "B",
+          "text": "১৫"
+        },
+        {
+          "letter": "C",
+          "text": "১৩৩"
+        },
+        {
+          "letter": "D",
+          "text": "৫৯"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'সরকারি কর্মচারীদের নিয়োগ' সংবিধানের ১৩৩ নং অনুচ্ছেদের বিষয়।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "hard",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H1011",
+      "questionText": "সংবিধানের ১৩৭ নং অনুচ্ছেদের বিষয় কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সংবিধানের প্রাধান্য"
+        },
+        {
+          "letter": "B",
+          "text": "সরকারি কর্ম কমিশন"
+        },
+        {
+          "letter": "C",
+          "text": "মহা হিসাব-নিরীক্ষক ও নিয়ন্ত্রক"
+        },
+        {
+          "letter": "D",
+          "text": "প্রজাতন্ত্রের এলাকা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সংবিধানের ১৩৭ নং অনুচ্ছেদের বিষয় সরকারি কর্ম কমিশন।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H1012",
+      "questionText": "'সরকারি কর্ম কমিশন' সংবিধানের কত নং অনুচ্ছেদের বিষয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৩৭"
+        },
+        {
+          "letter": "B",
+          "text": "১৯"
+        },
+        {
+          "letter": "C",
+          "text": "৩"
+        },
+        {
+          "letter": "D",
+          "text": "৫৯"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'সরকারি কর্ম কমিশন' সংবিধানের ১৩৭ নং অনুচ্ছেদের বিষয়।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "hard",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H1013",
+      "questionText": "সংবিধানের ১৪১ক নং অনুচ্ছেদের বিষয় কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জনস্বাস্থ্য ও নৈতিকতা"
+        },
+        {
+          "letter": "B",
+          "text": "সরকারি কর্ম কমিশন"
+        },
+        {
+          "letter": "C",
+          "text": "অবৈতনিক ও বাধ্যতামূলক শিক্ষা"
+        },
+        {
+          "letter": "D",
+          "text": "জরুরি অবস্থা ঘোষণা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সংবিধানের ১৪১ক নং অনুচ্ছেদের বিষয় জরুরি অবস্থা ঘোষণা।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H1014",
+      "questionText": "'জরুরি অবস্থা ঘোষণা' সংবিধানের কত নং অনুচ্ছেদের বিষয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৮"
+        },
+        {
+          "letter": "B",
+          "text": "৩৮"
+        },
+        {
+          "letter": "C",
+          "text": "১৪১ক"
+        },
+        {
+          "letter": "D",
+          "text": "১৫"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'জরুরি অবস্থা ঘোষণা' সংবিধানের ১৪১ক নং অনুচ্ছেদের বিষয়।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "hard",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H1015",
+      "questionText": "সংবিধানের ১৪২ নং অনুচ্ছেদের বিষয় কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মন্ত্রিসভা"
+        },
+        {
+          "letter": "B",
+          "text": "সংবিধান সংশোধন"
+        },
+        {
+          "letter": "C",
+          "text": "ধর্মনিরপেক্ষতা"
+        },
+        {
+          "letter": "D",
+          "text": "জরুরি অবস্থা ঘোষণা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সংবিধানের ১৪২ নং অনুচ্ছেদের বিষয় সংবিধান সংশোধন।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H1016",
+      "questionText": "'সংবিধান সংশোধন' সংবিধানের কত নং অনুচ্ছেদের বিষয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৪২"
+        },
+        {
+          "letter": "B",
+          "text": "৯৪"
+        },
+        {
+          "letter": "C",
+          "text": "৩৭"
+        },
+        {
+          "letter": "D",
+          "text": "৬৫"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'সংবিধান সংশোধন' সংবিধানের ১৪২ নং অনুচ্ছেদের বিষয়।",
+      "topic": "সংবিধান — অনুচ্ছেদ",
+      "difficulty": "hard",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H1017",
+      "questionText": "সংবিধানের প্রথম সংশোধনী কত সালে হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯৮৮"
+        },
+        {
+          "letter": "B",
+          "text": "২০১৪"
+        },
+        {
+          "letter": "C",
+          "text": "১৯৭৯"
+        },
+        {
+          "letter": "D",
+          "text": "১৯৭৩"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "প্রথম সংশোধনী (১৯৭৩) যুদ্ধাপরাধীদের বিচারের বিধান করে।",
+      "topic": "সংবিধান — সংশোধনী",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H1018",
+      "questionText": "সংবিধানের দ্বিতীয় সংশোধনী কত সালে হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯৭৪"
+        },
+        {
+          "letter": "B",
+          "text": "২০১১"
+        },
+        {
+          "letter": "C",
+          "text": "১৯৭৩"
+        },
+        {
+          "letter": "D",
+          "text": "১৯৮৮"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "দ্বিতীয় সংশোধনী (১৯৭৩) জরুরি অবস্থা ঘোষণার ক্ষমতা দেয়।",
+      "topic": "সংবিধান — সংশোধনী",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H1019",
+      "questionText": "সংবিধানের তৃতীয় সংশোধনী কত সালে হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২০১৪"
+        },
+        {
+          "letter": "B",
+          "text": "১৯৭৪"
+        },
+        {
+          "letter": "C",
+          "text": "১৯৮৮"
+        },
+        {
+          "letter": "D",
+          "text": "১৯৭৫"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "তৃতীয় সংশোধনী (১৯৭৪) ভারত-বাংলাদেশ সীমান্ত চুক্তি বৈধ করে।",
+      "topic": "সংবিধান — সংশোধনী",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H1020",
+      "questionText": "সংবিধানের চতুর্থ সংশোধনী কত সালে হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯৭৫"
+        },
+        {
+          "letter": "B",
+          "text": "১৯৮৮"
+        },
+        {
+          "letter": "C",
+          "text": "২০১১"
+        },
+        {
+          "letter": "D",
+          "text": "১৯৭৯"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "চতুর্থ সংশোধনী (১৯৭৫) রাষ্ট্রপতি শাসিত সরকার প্রবর্তন করে।",
+      "topic": "সংবিধান — সংশোধনী",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H1021",
+      "questionText": "সংবিধানের পঞ্চম সংশোধনী কত সালে হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯৭৪"
+        },
+        {
+          "letter": "B",
+          "text": "১৯৭৩"
+        },
+        {
+          "letter": "C",
+          "text": "১৯৮৮"
+        },
+        {
+          "letter": "D",
+          "text": "১৯৭৯"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "পঞ্চম সংশোধনী (১৯৭৯) সামরিক শাসনামলের কার্যাবলি বৈধ করে।",
+      "topic": "সংবিধান — সংশোধনী",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H1022",
+      "questionText": "সংবিধানের অষ্টম সংশোধনী কত সালে হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯৭৩"
+        },
+        {
+          "letter": "B",
+          "text": "১৯৯৬"
+        },
+        {
+          "letter": "C",
+          "text": "১৯৮৮"
+        },
+        {
+          "letter": "D",
+          "text": "২০১৪"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "অষ্টম সংশোধনী (১৯৮৮) ইসলামকে রাষ্ট্রধর্ম ঘোষণা করে।",
+      "topic": "সংবিধান — সংশোধনী",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H1023",
+      "questionText": "সংবিধানের দ্বাদশ সংশোধনী কত সালে হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯৯৬"
+        },
+        {
+          "letter": "B",
+          "text": "১৯৯১"
+        },
+        {
+          "letter": "C",
+          "text": "১৯৭৩"
+        },
+        {
+          "letter": "D",
+          "text": "১৯৭৫"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "দ্বাদশ সংশোধনী (১৯৯১) সংসদীয় সরকার ব্যবস্থা পুনঃপ্রবর্তন করে।",
+      "topic": "সংবিধান — সংশোধনী",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H1024",
+      "questionText": "সংবিধানের ত্রয়োদশ সংশোধনী কত সালে হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯৯৬"
+        },
+        {
+          "letter": "B",
+          "text": "১৯৭৫"
+        },
+        {
+          "letter": "C",
+          "text": "২০১৪"
+        },
+        {
+          "letter": "D",
+          "text": "১৯৭৩"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ত্রয়োদশ সংশোধনী (১৯৯৬) নির্দলীয় তত্ত্বাবধায়ক সরকারের বিধান করে।",
+      "topic": "সংবিধান — সংশোধনী",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H1025",
+      "questionText": "সংবিধানের পঞ্চদশ সংশোধনী কত সালে হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯৭৪"
+        },
+        {
+          "letter": "B",
+          "text": "১৯৮৮"
+        },
+        {
+          "letter": "C",
+          "text": "১৯৭৯"
+        },
+        {
+          "letter": "D",
+          "text": "২০১১"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "পঞ্চদশ সংশোধনী (২০১১) তত্ত্বাবধায়ক সরকারের বিধান বাতিল করে।",
+      "topic": "সংবিধান — সংশোধনী",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H1026",
+      "questionText": "সংবিধানের ষোড়শ সংশোধনী কত সালে হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯৭৩"
+        },
+        {
+          "letter": "B",
+          "text": "১৯৮৮"
+        },
+        {
+          "letter": "C",
+          "text": "২০১৪"
+        },
+        {
+          "letter": "D",
+          "text": "১৯৯১"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ষোড়শ সংশোধনী (২০১৪) বিচারপতি অপসারণের ক্ষমতা সংসদের হাতে দেয়।",
+      "topic": "সংবিধান — সংশোধনী",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H1027",
+      "questionText": "সংবিধান সংশোধনে সংসদের কত অংশের ভোট প্রয়োজন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তিন-চতুর্থাংশ"
+        },
+        {
+          "letter": "B",
+          "text": "দুই-তৃতীয়াংশ"
+        },
+        {
+          "letter": "C",
+          "text": "এক-তৃতীয়াংশ"
+        },
+        {
+          "letter": "D",
+          "text": "সাধারণ সংখ্যাগরিষ্ঠতা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "১৪২ অনুচ্ছেদ অনুযায়ী সংবিধান সংশোধনে সংসদের মোট সদস্যের দুই-তৃতীয়াংশের ভোট প্রয়োজন।",
+      "topic": "সংবিধান — সংশোধনী",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H1028",
+      "questionText": "সংবিধানের কোন অনুচ্ছেদে সংশোধনের বিধান আছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৪২ নং অনুচ্ছেদ"
+        },
+        {
+          "letter": "B",
+          "text": "১৪১ নং অনুচ্ছেদ"
+        },
+        {
+          "letter": "C",
+          "text": "১৩৭ নং অনুচ্ছেদ"
+        },
+        {
+          "letter": "D",
+          "text": "১১৮ নং অনুচ্ছেদ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "১৪২ নং অনুচ্ছেদে সংবিধান সংশোধনের বিধান আছে।",
+      "topic": "সংবিধান — সংশোধনী",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    }
+  ]
+}

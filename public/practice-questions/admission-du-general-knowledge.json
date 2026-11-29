@@ -1,0 +1,552 @@
+{
+  "slug": "admission-du-general-knowledge",
+  "bank": "admission",
+  "kind": "practice",
+  "exam": "DU",
+  "examBn": "ঢাকা বিশ্ববিদ্যালয়",
+  "subject": "General Knowledge",
+  "subjectBn": "সাধারণ জ্ঞান",
+  "count": 20,
+  "questions": [
+    {
+      "id": "ADMQ-DU166",
+      "questionText": "Bangladesh became independent in —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1972"
+        },
+        {
+          "letter": "B",
+          "text": "1952"
+        },
+        {
+          "letter": "C",
+          "text": "1971"
+        },
+        {
+          "letter": "D",
+          "text": "1947"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Bangladesh won independence in 1971 (Victory Day 16 December 1971).",
+      "topic": "GK — Bangladesh History",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU167",
+      "questionText": "The national anthem of Bangladesh is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Jana Gana Mana"
+        },
+        {
+          "letter": "B",
+          "text": "Ekusher Gaan"
+        },
+        {
+          "letter": "C",
+          "text": "Amar Sonar Bangla"
+        },
+        {
+          "letter": "D",
+          "text": "Vande Mataram"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'Amar Sonar Bangla', written by Rabindranath Tagore, is the national anthem.",
+      "topic": "GK — Bangladesh",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU168",
+      "questionText": "The Language Movement took place in —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1952"
+        },
+        {
+          "letter": "B",
+          "text": "1966"
+        },
+        {
+          "letter": "C",
+          "text": "1947"
+        },
+        {
+          "letter": "D",
+          "text": "1971"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The Language Movement reached its peak on 21 February 1952.",
+      "topic": "GK — Bangladesh History",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU169",
+      "questionText": "The capital of Bangladesh is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Chittagong"
+        },
+        {
+          "letter": "B",
+          "text": "Khulna"
+        },
+        {
+          "letter": "C",
+          "text": "Rajshahi"
+        },
+        {
+          "letter": "D",
+          "text": "Dhaka"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Dhaka is the capital of Bangladesh.",
+      "topic": "GK — Bangladesh",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU170",
+      "questionText": "The largest river of Bangladesh is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Brahmaputra"
+        },
+        {
+          "letter": "B",
+          "text": "Jamuna"
+        },
+        {
+          "letter": "C",
+          "text": "Padma"
+        },
+        {
+          "letter": "D",
+          "text": "Meghna"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "The Meghna is the widest/largest river of Bangladesh by discharge; Padma is also major. (Review note: verify wording before use.)",
+      "topic": "GK — Bangladesh Geography",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU171",
+      "questionText": "The largest island in the world is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Sumatra"
+        },
+        {
+          "letter": "B",
+          "text": "Borneo"
+        },
+        {
+          "letter": "C",
+          "text": "Madagascar"
+        },
+        {
+          "letter": "D",
+          "text": "Greenland"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Greenland is the largest island in the world.",
+      "topic": "GK — Bangladesh Geography",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU172",
+      "questionText": "The Red Cross was founded by —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Abraham Lincoln"
+        },
+        {
+          "letter": "B",
+          "text": "Henry Dunant"
+        },
+        {
+          "letter": "C",
+          "text": "Albert Einstein"
+        },
+        {
+          "letter": "D",
+          "text": "Florence Nightingale"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The Red Cross was founded by Henry Dunant.",
+      "topic": "GK — International",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU173",
+      "questionText": "The currency of Canada is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Canadian Dollar"
+        },
+        {
+          "letter": "B",
+          "text": "Pound Sterling"
+        },
+        {
+          "letter": "C",
+          "text": "Euro"
+        },
+        {
+          "letter": "D",
+          "text": "US Dollar"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The currency of Canada is the Canadian Dollar.",
+      "topic": "GK — International",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU174",
+      "questionText": "The currency of China is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Won"
+        },
+        {
+          "letter": "B",
+          "text": "Yen"
+        },
+        {
+          "letter": "C",
+          "text": "Ringgit"
+        },
+        {
+          "letter": "D",
+          "text": "Yuan"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "The currency of China is the Yuan (Renminbi).",
+      "topic": "GK — International",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU175",
+      "questionText": "The largest hot desert in the world is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Arabian Desert"
+        },
+        {
+          "letter": "B",
+          "text": "Kalahari Desert"
+        },
+        {
+          "letter": "C",
+          "text": "Sahara Desert"
+        },
+        {
+          "letter": "D",
+          "text": "Gobi Desert"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "The Sahara in North Africa is the world's largest hot desert.",
+      "topic": "GK — World Geography",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU176",
+      "questionText": "The largest lake in the world is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Lake Baikal"
+        },
+        {
+          "letter": "B",
+          "text": "Great Bear Lake"
+        },
+        {
+          "letter": "C",
+          "text": "Caspian Sea"
+        },
+        {
+          "letter": "D",
+          "text": "Lake Victoria"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "The Caspian Sea is the largest lake in the world.",
+      "topic": "GK — World Geography",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU177",
+      "questionText": "The national sport of Bangladesh is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Kabaddi"
+        },
+        {
+          "letter": "B",
+          "text": "Hockey"
+        },
+        {
+          "letter": "C",
+          "text": "Cricket"
+        },
+        {
+          "letter": "D",
+          "text": "Football"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Kabaddi is the national sport of Bangladesh.",
+      "topic": "GK — Bangladesh History",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU178",
+      "questionText": "Bangladesh is divided into how many districts?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "64"
+        },
+        {
+          "letter": "B",
+          "text": "66"
+        },
+        {
+          "letter": "C",
+          "text": "62"
+        },
+        {
+          "letter": "D",
+          "text": "60"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Bangladesh has 64 districts.",
+      "topic": "GK — Bangladesh",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU179",
+      "questionText": "The currency of Russia is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Lira"
+        },
+        {
+          "letter": "B",
+          "text": "Ruble"
+        },
+        {
+          "letter": "C",
+          "text": "Dinar"
+        },
+        {
+          "letter": "D",
+          "text": "Rupee"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The currency of Russia is the Ruble.",
+      "topic": "GK — Bangladesh",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU180",
+      "questionText": "ASEAN was founded in —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1985"
+        },
+        {
+          "letter": "B",
+          "text": "1945"
+        },
+        {
+          "letter": "C",
+          "text": "1967"
+        },
+        {
+          "letter": "D",
+          "text": "1971"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ASEAN was founded in 1967.",
+      "topic": "GK — International",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU181",
+      "questionText": "The World Bank headquarters is in —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Washington D.C."
+        },
+        {
+          "letter": "B",
+          "text": "London"
+        },
+        {
+          "letter": "C",
+          "text": "New York"
+        },
+        {
+          "letter": "D",
+          "text": "Paris"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The World Bank is headquartered in Washington D.C., USA.",
+      "topic": "GK — International",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU182",
+      "questionText": "The currency of France is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Pound"
+        },
+        {
+          "letter": "B",
+          "text": "Euro"
+        },
+        {
+          "letter": "C",
+          "text": "Franc"
+        },
+        {
+          "letter": "D",
+          "text": "Mark"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The currency of France is the Euro.",
+      "topic": "GK — International",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU183",
+      "questionText": "The Padma Bridge was opened in —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2023"
+        },
+        {
+          "letter": "B",
+          "text": "2022"
+        },
+        {
+          "letter": "C",
+          "text": "2021"
+        },
+        {
+          "letter": "D",
+          "text": "2020"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The Padma Multipurpose Bridge was inaugurated on 25 June 2022.",
+      "topic": "GK — Bangladesh Current",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU184",
+      "questionText": "The national parliament of Bangladesh is called —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Majlis"
+        },
+        {
+          "letter": "B",
+          "text": "Jatiya Sangsad"
+        },
+        {
+          "letter": "C",
+          "text": "Senate"
+        },
+        {
+          "letter": "D",
+          "text": "Lok Sabha"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The parliament of Bangladesh is the Jatiya Sangsad.",
+      "topic": "GK — Bangladesh Civics",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU185",
+      "questionText": "The largest division of Bangladesh by area is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Rajshahi"
+        },
+        {
+          "letter": "B",
+          "text": "Dhaka"
+        },
+        {
+          "letter": "C",
+          "text": "Khulna"
+        },
+        {
+          "letter": "D",
+          "text": "Chattogram"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Chattogram is the largest division of Bangladesh by area.",
+      "topic": "GK — Bangladesh Geography",
+      "difficulty": "medium",
+      "source": ""
+    }
+  ]
+}

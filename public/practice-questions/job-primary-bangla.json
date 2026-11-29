@@ -1,0 +1,6114 @@
+{
+  "slug": "job-primary-bangla",
+  "bank": "job",
+  "kind": "practice",
+  "exam": "primary",
+  "examBn": "প্রাথমিক শিক্ষক",
+  "subject": "Bangla",
+  "subjectBn": "বাংলা",
+  "count": 226,
+  "questions": [
+    {
+      "id": "JOBQ-I501",
+      "questionText": "'আগুন' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অনল"
+        },
+        {
+          "letter": "B",
+          "text": "সংগ্রাম"
+        },
+        {
+          "letter": "C",
+          "text": "ভ্রাতা"
+        },
+        {
+          "letter": "D",
+          "text": "তীর"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'আগুন' শব্দের সমার্থক শব্দ হলো 'অনল'।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I502",
+      "questionText": "'বাতাস' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সত্য"
+        },
+        {
+          "letter": "B",
+          "text": "অশান্তি"
+        },
+        {
+          "letter": "C",
+          "text": "ভূমি"
+        },
+        {
+          "letter": "D",
+          "text": "পবন"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'বাতাস' শব্দের সমার্থক শব্দ হলো 'পবন'।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I503",
+      "questionText": "'অরণ্য' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বন"
+        },
+        {
+          "letter": "B",
+          "text": "গাছ"
+        },
+        {
+          "letter": "C",
+          "text": "পাতা"
+        },
+        {
+          "letter": "D",
+          "text": "ফুল"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'অরণ্য' শব্দের সমার্থক শব্দ 'বন'।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I504",
+      "questionText": "'পাহাড়' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পর্বত"
+        },
+        {
+          "letter": "B",
+          "text": "ছোট"
+        },
+        {
+          "letter": "C",
+          "text": "পিতা"
+        },
+        {
+          "letter": "D",
+          "text": "পদ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'পাহাড়' শব্দের সমার্থক শব্দ হলো 'পর্বত'।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I505",
+      "questionText": "'বাবা' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পিতা"
+        },
+        {
+          "letter": "B",
+          "text": "সারমেয়"
+        },
+        {
+          "letter": "C",
+          "text": "পবন"
+        },
+        {
+          "letter": "D",
+          "text": "ভ্রাতা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'বাবা' শব্দের সমার্থক শব্দ হলো 'পিতা'।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I508",
+      "questionText": "'বই' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পুস্তক"
+        },
+        {
+          "letter": "B",
+          "text": "পবন"
+        },
+        {
+          "letter": "C",
+          "text": "তীর"
+        },
+        {
+          "letter": "D",
+          "text": "মন্দ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'বই' শব্দের সমার্থক শব্দ হলো 'পুস্তক'।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I509",
+      "questionText": "'পা' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শিখী"
+        },
+        {
+          "letter": "B",
+          "text": "পদ"
+        },
+        {
+          "letter": "C",
+          "text": "রৌপ্য"
+        },
+        {
+          "letter": "D",
+          "text": "মুলুক"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'পা' শব্দের সমার্থক শব্দ হলো 'পদ'।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I510",
+      "questionText": "'প্রভাত' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সকাল"
+        },
+        {
+          "letter": "B",
+          "text": "রাত"
+        },
+        {
+          "letter": "C",
+          "text": "দুপুর"
+        },
+        {
+          "letter": "D",
+          "text": "সন্ধ্যা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'প্রভাত' শব্দের সমার্থক শব্দ 'সকাল'।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I511",
+      "questionText": "'সন্ধ্যা' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ধনী"
+        },
+        {
+          "letter": "B",
+          "text": "মন্দ"
+        },
+        {
+          "letter": "C",
+          "text": "ছোট"
+        },
+        {
+          "letter": "D",
+          "text": "গোধূলি"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'সন্ধ্যা' শব্দের সমার্থক শব্দ হলো 'গোধূলি'।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I512",
+      "questionText": "'সোনা' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ডিঙি"
+        },
+        {
+          "letter": "B",
+          "text": "পিতা"
+        },
+        {
+          "letter": "C",
+          "text": "বড়"
+        },
+        {
+          "letter": "D",
+          "text": "কাঞ্চন"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'সোনা' শব্দের সমার্থক শব্দ হলো 'কাঞ্চন'।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I513",
+      "questionText": "'রূপা' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রৌপ্য"
+        },
+        {
+          "letter": "B",
+          "text": "বড়"
+        },
+        {
+          "letter": "C",
+          "text": "গাঁ"
+        },
+        {
+          "letter": "D",
+          "text": "সারমেয়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'রূপা' শব্দের সমার্থক শব্দ হলো 'রৌপ্য'।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I514",
+      "questionText": "'মাটি' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নগরী"
+        },
+        {
+          "letter": "B",
+          "text": "তীর"
+        },
+        {
+          "letter": "C",
+          "text": "ভূমি"
+        },
+        {
+          "letter": "D",
+          "text": "নারিকেল"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'মাটি' শব্দের সমার্থক শব্দ হলো 'ভূমি'।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I515",
+      "questionText": "'আম' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আম্র"
+        },
+        {
+          "letter": "B",
+          "text": "ভালো"
+        },
+        {
+          "letter": "C",
+          "text": "অন্ধকার"
+        },
+        {
+          "letter": "D",
+          "text": "কৌম"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'আম' শব্দের সমার্থক শব্দ হলো 'আম্র'।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I516",
+      "questionText": "'কলা' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জীবন"
+        },
+        {
+          "letter": "B",
+          "text": "বিষ"
+        },
+        {
+          "letter": "C",
+          "text": "ভগিনী"
+        },
+        {
+          "letter": "D",
+          "text": "কদলী"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'কলা' শব্দের সমার্থক শব্দ হলো 'কদলী'।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I517",
+      "questionText": "'নারকেল' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নারিকেল"
+        },
+        {
+          "letter": "B",
+          "text": "সত্য"
+        },
+        {
+          "letter": "C",
+          "text": "গজ"
+        },
+        {
+          "letter": "D",
+          "text": "পবন"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'নারকেল' শব্দের সমার্থক শব্দ হলো 'নারিকেল'।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I518",
+      "questionText": "'মাছ' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অশান্তি"
+        },
+        {
+          "letter": "B",
+          "text": "দরিদ্র"
+        },
+        {
+          "letter": "C",
+          "text": "মৎস্য"
+        },
+        {
+          "letter": "D",
+          "text": "দুঃখ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'মাছ' শব্দের সমার্থক শব্দ হলো 'মৎস্য'।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I520",
+      "questionText": "'ঘোড়া' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সারমেয়"
+        },
+        {
+          "letter": "B",
+          "text": "সত্য"
+        },
+        {
+          "letter": "C",
+          "text": "তুরঙ্গ"
+        },
+        {
+          "letter": "D",
+          "text": "কাকপক্ষী"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'ঘোড়া' শব্দের সমার্থক শব্দ হলো 'তুরঙ্গ'।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I521",
+      "questionText": "'সাপ' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তট"
+        },
+        {
+          "letter": "B",
+          "text": "তীর"
+        },
+        {
+          "letter": "C",
+          "text": "অন্ধকার"
+        },
+        {
+          "letter": "D",
+          "text": "ভুজঙ্গ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'সাপ' শব্দের সমার্থক শব্দ হলো 'ভুজঙ্গ'।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I522",
+      "questionText": "'বাঘ' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শার্দূল"
+        },
+        {
+          "letter": "B",
+          "text": "মধুকর"
+        },
+        {
+          "letter": "C",
+          "text": "গাঁ"
+        },
+        {
+          "letter": "D",
+          "text": "সুখ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'বাঘ' শব্দের সমার্থক শব্দ হলো 'শার্দূল'।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I523",
+      "questionText": "'হরিণ' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বিষ"
+        },
+        {
+          "letter": "B",
+          "text": "মধুকর"
+        },
+        {
+          "letter": "C",
+          "text": "কুরঙ্গ"
+        },
+        {
+          "letter": "D",
+          "text": "তুরঙ্গ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'হরিণ' শব্দের সমার্থক শব্দ হলো 'কুরঙ্গ'।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I524",
+      "questionText": "'কোকিল' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অন্ধকার"
+        },
+        {
+          "letter": "B",
+          "text": "ভগিনী"
+        },
+        {
+          "letter": "C",
+          "text": "কাকপক্ষী"
+        },
+        {
+          "letter": "D",
+          "text": "পিতা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'কোকিল' শব্দের সমার্থক শব্দ হলো 'কাকপক্ষী'।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I525",
+      "questionText": "'ময়ূর' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পতঙ্গ"
+        },
+        {
+          "letter": "B",
+          "text": "মন্দ"
+        },
+        {
+          "letter": "C",
+          "text": "ধনী"
+        },
+        {
+          "letter": "D",
+          "text": "শিখী"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'ময়ূর' শব্দের সমার্থক শব্দ হলো 'শিখী'।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I526",
+      "questionText": "'সিংহ' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পতঙ্গ"
+        },
+        {
+          "letter": "B",
+          "text": "কদলী"
+        },
+        {
+          "letter": "C",
+          "text": "গরল"
+        },
+        {
+          "letter": "D",
+          "text": "কেশরী"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'সিংহ' শব্দের সমার্থক শব্দ হলো 'কেশরী'।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I527",
+      "questionText": "'কুকুর' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শান্তি"
+        },
+        {
+          "letter": "B",
+          "text": "প্রভাত"
+        },
+        {
+          "letter": "C",
+          "text": "মার্জার"
+        },
+        {
+          "letter": "D",
+          "text": "সারমেয়"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'কুকুর' শব্দের সমার্থক শব্দ হলো 'সারমেয়'।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I528",
+      "questionText": "'বিড়াল' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ডিঙি"
+        },
+        {
+          "letter": "B",
+          "text": "গরল"
+        },
+        {
+          "letter": "C",
+          "text": "মার্জার"
+        },
+        {
+          "letter": "D",
+          "text": "নতুন"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'বিড়াল' শব্দের সমার্থক শব্দ হলো 'মার্জার'।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I529",
+      "questionText": "'ইঁদুর' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মূষিক"
+        },
+        {
+          "letter": "B",
+          "text": "সারমেয়"
+        },
+        {
+          "letter": "C",
+          "text": "গোধূলি"
+        },
+        {
+          "letter": "D",
+          "text": "ভূমি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'ইঁদুর' শব্দের সমার্থক শব্দ হলো 'মূষিক'।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I530",
+      "questionText": "'প্রজাপতি' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পতঙ্গ"
+        },
+        {
+          "letter": "B",
+          "text": "মিথ্যা"
+        },
+        {
+          "letter": "C",
+          "text": "মরণ"
+        },
+        {
+          "letter": "D",
+          "text": "দুঃখ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'প্রজাপতি' শব্দের সমার্থক শব্দ হলো 'পতঙ্গ'।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I531",
+      "questionText": "'মৌমাছি' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অন্ধকার"
+        },
+        {
+          "letter": "B",
+          "text": "সুখ"
+        },
+        {
+          "letter": "C",
+          "text": "অনল"
+        },
+        {
+          "letter": "D",
+          "text": "মধুকর"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'মৌমাছি' শব্দের সমার্থক শব্দ হলো 'মধুকর'।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I532",
+      "questionText": "'সাপের বিষ' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শিখী"
+        },
+        {
+          "letter": "B",
+          "text": "সড়ক"
+        },
+        {
+          "letter": "C",
+          "text": "বড়"
+        },
+        {
+          "letter": "D",
+          "text": "গরল"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'সাপের বিষ' শব্দের সমার্থক শব্দ হলো 'গরল'।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I533",
+      "questionText": "'নৌকা' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মার্জার"
+        },
+        {
+          "letter": "B",
+          "text": "শার্দূল"
+        },
+        {
+          "letter": "C",
+          "text": "ডিঙি"
+        },
+        {
+          "letter": "D",
+          "text": "গজ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'নৌকা' শব্দের সমার্থক শব্দ হলো 'ডিঙি'।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I534",
+      "questionText": "'তীর' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পর্বত"
+        },
+        {
+          "letter": "B",
+          "text": "তট"
+        },
+        {
+          "letter": "C",
+          "text": "আলো"
+        },
+        {
+          "letter": "D",
+          "text": "পদ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'তীর' শব্দের সমার্থক শব্দ হলো 'তট'।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I535",
+      "questionText": "'কূল' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দুঃখ"
+        },
+        {
+          "letter": "B",
+          "text": "কৌম"
+        },
+        {
+          "letter": "C",
+          "text": "গোধূলি"
+        },
+        {
+          "letter": "D",
+          "text": "তীর"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'কূল' শব্দের সমার্থক শব্দ হলো 'তীর'।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I536",
+      "questionText": "'রাস্তা' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কৌম"
+        },
+        {
+          "letter": "B",
+          "text": "সড়ক"
+        },
+        {
+          "letter": "C",
+          "text": "কদলী"
+        },
+        {
+          "letter": "D",
+          "text": "বিষ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'রাস্তা' শব্দের সমার্থক শব্দ হলো 'সড়ক'।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I537",
+      "questionText": "'শহর' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আলো"
+        },
+        {
+          "letter": "B",
+          "text": "গোধূলি"
+        },
+        {
+          "letter": "C",
+          "text": "ভয়"
+        },
+        {
+          "letter": "D",
+          "text": "নগরী"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'শহর' শব্দের সমার্থক শব্দ হলো 'নগরী'।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I538",
+      "questionText": "'গ্রাম' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নগরী"
+        },
+        {
+          "letter": "B",
+          "text": "গাঁ"
+        },
+        {
+          "letter": "C",
+          "text": "বিষ"
+        },
+        {
+          "letter": "D",
+          "text": "মরণ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'গ্রাম' শব্দের সমার্থক শব্দ হলো 'গাঁ'।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I539",
+      "questionText": "'দেশ' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভয়"
+        },
+        {
+          "letter": "B",
+          "text": "তুরঙ্গ"
+        },
+        {
+          "letter": "C",
+          "text": "দুঃখ"
+        },
+        {
+          "letter": "D",
+          "text": "মুলুক"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'দেশ' শব্দের সমার্থক শব্দ হলো 'মুলুক'।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I540",
+      "questionText": "'জাতি' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কদলী"
+        },
+        {
+          "letter": "B",
+          "text": "কৌম"
+        },
+        {
+          "letter": "C",
+          "text": "কেশরী"
+        },
+        {
+          "letter": "D",
+          "text": "গাঁ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'জাতি' শব্দের সমার্থক শব্দ হলো 'কৌম'।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I541",
+      "questionText": "'যুদ্ধ' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অনল"
+        },
+        {
+          "letter": "B",
+          "text": "সমুদ্র"
+        },
+        {
+          "letter": "C",
+          "text": "নগরী"
+        },
+        {
+          "letter": "D",
+          "text": "সংগ্রাম"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'যুদ্ধ' শব্দের সমার্থক শব্দ হলো 'সংগ্রাম'।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I542",
+      "questionText": "'হাসা' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কাঁদা"
+        },
+        {
+          "letter": "B",
+          "text": "আলো"
+        },
+        {
+          "letter": "C",
+          "text": "তিতা"
+        },
+        {
+          "letter": "D",
+          "text": "ভালো"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'হাসা' শব্দের বিপরীত শব্দ হলো 'কাঁদা'।",
+      "topic": "বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I543",
+      "questionText": "'সাহসী' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অশান্ত"
+        },
+        {
+          "letter": "B",
+          "text": "ভীতু"
+        },
+        {
+          "letter": "C",
+          "text": "ভয়"
+        },
+        {
+          "letter": "D",
+          "text": "বন্ধ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'সাহসী' শব্দের বিপরীত শব্দ হলো 'ভীতু'।",
+      "topic": "বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I544",
+      "questionText": "'পরিশ্রমী' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বেদনা"
+        },
+        {
+          "letter": "B",
+          "text": "মন্দ"
+        },
+        {
+          "letter": "C",
+          "text": "মরণ"
+        },
+        {
+          "letter": "D",
+          "text": "অলস"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'পরিশ্রমী' শব্দের বিপরীত শব্দ হলো 'অলস'।",
+      "topic": "বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I545",
+      "questionText": "'সৎ' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অসৎ"
+        },
+        {
+          "letter": "B",
+          "text": "বাইরে"
+        },
+        {
+          "letter": "C",
+          "text": "আলো"
+        },
+        {
+          "letter": "D",
+          "text": "পেছনে"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'সৎ' শব্দের বিপরীত শব্দ হলো 'অসৎ'।",
+      "topic": "বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I546",
+      "questionText": "'শান্ত' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অশান্ত"
+        },
+        {
+          "letter": "B",
+          "text": "বেদনা"
+        },
+        {
+          "letter": "C",
+          "text": "ধীরে"
+        },
+        {
+          "letter": "D",
+          "text": "দরিদ্র"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'শান্ত' শব্দের বিপরীত শব্দ হলো 'অশান্ত'।",
+      "topic": "বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I547",
+      "questionText": "'উপরে' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নিচে"
+        },
+        {
+          "letter": "B",
+          "text": "পুরনো"
+        },
+        {
+          "letter": "C",
+          "text": "খালি"
+        },
+        {
+          "letter": "D",
+          "text": "অশান্তি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'উপরে' শব্দের বিপরীত শব্দ হলো 'নিচে'।",
+      "topic": "বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I548",
+      "questionText": "'আগে' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বেদনা"
+        },
+        {
+          "letter": "B",
+          "text": "অশুদ্ধ"
+        },
+        {
+          "letter": "C",
+          "text": "দরিদ্র"
+        },
+        {
+          "letter": "D",
+          "text": "পরে"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'আগে' শব্দের বিপরীত শব্দ হলো 'পরে'।",
+      "topic": "বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I549",
+      "questionText": "'ভিতরে' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বাইরে"
+        },
+        {
+          "letter": "B",
+          "text": "অশুদ্ধ"
+        },
+        {
+          "letter": "C",
+          "text": "মৃত"
+        },
+        {
+          "letter": "D",
+          "text": "ধীরে"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'ভিতরে' শব্দের বিপরীত শব্দ হলো 'বাইরে'।",
+      "topic": "বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I550",
+      "questionText": "'ডানে' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বামে"
+        },
+        {
+          "letter": "B",
+          "text": "খালি"
+        },
+        {
+          "letter": "C",
+          "text": "দুঃখ"
+        },
+        {
+          "letter": "D",
+          "text": "ভালো"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'ডানে' শব্দের বিপরীত শব্দ হলো 'বামে'।",
+      "topic": "বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I551",
+      "questionText": "'সামনে' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অশুদ্ধ"
+        },
+        {
+          "letter": "B",
+          "text": "ভেজা"
+        },
+        {
+          "letter": "C",
+          "text": "পুরনো"
+        },
+        {
+          "letter": "D",
+          "text": "পেছনে"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'সামনে' শব্দের বিপরীত শব্দ হলো 'পেছনে'।",
+      "topic": "বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I552",
+      "questionText": "'জীবিত' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বড়"
+        },
+        {
+          "letter": "B",
+          "text": "দুঃখ"
+        },
+        {
+          "letter": "C",
+          "text": "মিথ্যা"
+        },
+        {
+          "letter": "D",
+          "text": "মৃত"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'জীবিত' শব্দের বিপরীত শব্দ হলো 'মৃত'।",
+      "topic": "বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I553",
+      "questionText": "'জাগা' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ঘুমানো"
+        },
+        {
+          "letter": "B",
+          "text": "তিতা"
+        },
+        {
+          "letter": "C",
+          "text": "ভীতু"
+        },
+        {
+          "letter": "D",
+          "text": "কাঁদা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'জাগা' শব্দের বিপরীত শব্দ হলো 'ঘুমানো'।",
+      "topic": "বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I554",
+      "questionText": "'খোলা' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অসৎ"
+        },
+        {
+          "letter": "B",
+          "text": "বন্ধ"
+        },
+        {
+          "letter": "C",
+          "text": "ভেজা"
+        },
+        {
+          "letter": "D",
+          "text": "সাহস"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'খোলা' শব্দের বিপরীত শব্দ হলো 'বন্ধ'।",
+      "topic": "বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I555",
+      "questionText": "'ভরা' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "খালি"
+        },
+        {
+          "letter": "B",
+          "text": "শান্তি"
+        },
+        {
+          "letter": "C",
+          "text": "দুঃখ"
+        },
+        {
+          "letter": "D",
+          "text": "নতুন"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'ভরা' শব্দের বিপরীত শব্দ হলো 'খালি'।",
+      "topic": "বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I556",
+      "questionText": "'শুকনো' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভেজা"
+        },
+        {
+          "letter": "B",
+          "text": "খালি"
+        },
+        {
+          "letter": "C",
+          "text": "বন্ধ"
+        },
+        {
+          "letter": "D",
+          "text": "নকল"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'শুকনো' শব্দের বিপরীত শব্দ হলো 'ভেজা'।",
+      "topic": "বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I557",
+      "questionText": "'ভারী' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বিফল"
+        },
+        {
+          "letter": "B",
+          "text": "নোংরা"
+        },
+        {
+          "letter": "C",
+          "text": "মরণ"
+        },
+        {
+          "letter": "D",
+          "text": "হালকা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'ভারী' শব্দের বিপরীত শব্দ হলো 'হালকা'।",
+      "topic": "বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I558",
+      "questionText": "'দ্রুত' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দরিদ্র"
+        },
+        {
+          "letter": "B",
+          "text": "কখনো না"
+        },
+        {
+          "letter": "C",
+          "text": "ধীরে"
+        },
+        {
+          "letter": "D",
+          "text": "নতুন"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'দ্রুত' শব্দের বিপরীত শব্দ হলো 'ধীরে'।",
+      "topic": "বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I559",
+      "questionText": "'সোজা' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বাঁকা"
+        },
+        {
+          "letter": "B",
+          "text": "আলো"
+        },
+        {
+          "letter": "C",
+          "text": "অশুদ্ধ"
+        },
+        {
+          "letter": "D",
+          "text": "পচা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'সোজা' শব্দের বিপরীত শব্দ হলো 'বাঁকা'।",
+      "topic": "বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I560",
+      "questionText": "'পরিষ্কার' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নতুন"
+        },
+        {
+          "letter": "B",
+          "text": "দামি"
+        },
+        {
+          "letter": "C",
+          "text": "শান্তি"
+        },
+        {
+          "letter": "D",
+          "text": "নোংরা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'পরিষ্কার' শব্দের বিপরীত শব্দ হলো 'নোংরা'।",
+      "topic": "বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I561",
+      "questionText": "'সুন্দর' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বাঁকা"
+        },
+        {
+          "letter": "B",
+          "text": "অশান্তি"
+        },
+        {
+          "letter": "C",
+          "text": "কুৎসিত"
+        },
+        {
+          "letter": "D",
+          "text": "দামি"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'সুন্দর' শব্দের বিপরীত শব্দ হলো 'কুৎসিত'।",
+      "topic": "বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I562",
+      "questionText": "'মিষ্টি' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তিতা"
+        },
+        {
+          "letter": "B",
+          "text": "কাঁদা"
+        },
+        {
+          "letter": "C",
+          "text": "অশুদ্ধ"
+        },
+        {
+          "letter": "D",
+          "text": "মন্দ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'মিষ্টি' শব্দের বিপরীত শব্দ হলো 'তিতা'।",
+      "topic": "বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I563",
+      "questionText": "'টক' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মিষ্টি"
+        },
+        {
+          "letter": "B",
+          "text": "ভীতু"
+        },
+        {
+          "letter": "C",
+          "text": "কাঁদা"
+        },
+        {
+          "letter": "D",
+          "text": "নতুন"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'টক' শব্দের বিপরীত শব্দ হলো 'মিষ্টি'।",
+      "topic": "বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I564",
+      "questionText": "'ঝাল' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মিষ্টি"
+        },
+        {
+          "letter": "B",
+          "text": "ধনী"
+        },
+        {
+          "letter": "C",
+          "text": "কিছুই না"
+        },
+        {
+          "letter": "D",
+          "text": "ঘুমানো"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'ঝাল' শব্দের বিপরীত শব্দ হলো 'মিষ্টি'।",
+      "topic": "বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I565",
+      "questionText": "'তাজা' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পচা"
+        },
+        {
+          "letter": "B",
+          "text": "খালি"
+        },
+        {
+          "letter": "C",
+          "text": "কিছুই না"
+        },
+        {
+          "letter": "D",
+          "text": "ছোট"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'তাজা' শব্দের বিপরীত শব্দ হলো 'পচা'।",
+      "topic": "বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I566",
+      "questionText": "'শুদ্ধ' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অশুদ্ধ"
+        },
+        {
+          "letter": "B",
+          "text": "ভয়"
+        },
+        {
+          "letter": "C",
+          "text": "পুরনো"
+        },
+        {
+          "letter": "D",
+          "text": "সুখ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'শুদ্ধ' শব্দের বিপরীত শব্দ হলো 'অশুদ্ধ'।",
+      "topic": "বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I567",
+      "questionText": "'পাকা' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভয়"
+        },
+        {
+          "letter": "B",
+          "text": "নতুন"
+        },
+        {
+          "letter": "C",
+          "text": "দরিদ্র"
+        },
+        {
+          "letter": "D",
+          "text": "কাঁচা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'পাকা' শব্দের বিপরীত শব্দ হলো 'কাঁচা'।",
+      "topic": "বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I568",
+      "questionText": "'সিদ্ধ' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "খালি"
+        },
+        {
+          "letter": "B",
+          "text": "মিথ্যা"
+        },
+        {
+          "letter": "C",
+          "text": "কাঁচা"
+        },
+        {
+          "letter": "D",
+          "text": "ভয়"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'সিদ্ধ' শব্দের বিপরীত শব্দ হলো 'কাঁচা'।",
+      "topic": "বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I569",
+      "questionText": "'আসল' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মৃত"
+        },
+        {
+          "letter": "B",
+          "text": "নতুন"
+        },
+        {
+          "letter": "C",
+          "text": "নকল"
+        },
+        {
+          "letter": "D",
+          "text": "পরে"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'আসল' শব্দের বিপরীত শব্দ হলো 'নকল'।",
+      "topic": "বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I570",
+      "questionText": "'সস্তা' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অশুদ্ধ"
+        },
+        {
+          "letter": "B",
+          "text": "অশান্ত"
+        },
+        {
+          "letter": "C",
+          "text": "দামি"
+        },
+        {
+          "letter": "D",
+          "text": "পেছনে"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'সস্তা' শব্দের বিপরীত শব্দ হলো 'দামি'।",
+      "topic": "বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I571",
+      "questionText": "'কাছে' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অন্ধকার"
+        },
+        {
+          "letter": "B",
+          "text": "বেদনা"
+        },
+        {
+          "letter": "C",
+          "text": "দামি"
+        },
+        {
+          "letter": "D",
+          "text": "দূরে"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'কাছে' শব্দের বিপরীত শব্দ হলো 'দূরে'।",
+      "topic": "বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I572",
+      "questionText": "'অনেক' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বাইরে"
+        },
+        {
+          "letter": "B",
+          "text": "অশুদ্ধ"
+        },
+        {
+          "letter": "C",
+          "text": "অল্প"
+        },
+        {
+          "letter": "D",
+          "text": "পচা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'অনেক' শব্দের বিপরীত শব্দ হলো 'অল্প'।",
+      "topic": "বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I573",
+      "questionText": "'সব' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দামি"
+        },
+        {
+          "letter": "B",
+          "text": "দুঃখ"
+        },
+        {
+          "letter": "C",
+          "text": "সাহস"
+        },
+        {
+          "letter": "D",
+          "text": "কিছুই না"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'সব' শব্দের বিপরীত শব্দ হলো 'কিছুই না'।",
+      "topic": "বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I574",
+      "questionText": "'সর্বদা' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কুৎসিত"
+        },
+        {
+          "letter": "B",
+          "text": "আলো"
+        },
+        {
+          "letter": "C",
+          "text": "কখনো না"
+        },
+        {
+          "letter": "D",
+          "text": "অল্প"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'সর্বদা' শব্দের বিপরীত শব্দ হলো 'কখনো না'।",
+      "topic": "বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I575",
+      "questionText": "'আনন্দ' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কুৎসিত"
+        },
+        {
+          "letter": "B",
+          "text": "বেদনা"
+        },
+        {
+          "letter": "C",
+          "text": "খালি"
+        },
+        {
+          "letter": "D",
+          "text": "অশান্তি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'আনন্দ' শব্দের বিপরীত শব্দ হলো 'বেদনা'।",
+      "topic": "বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I576",
+      "questionText": "'কান্না' শব্দটি কোন শব্দের বিপরীত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "হাসি"
+        },
+        {
+          "letter": "B",
+          "text": "আনন্দ"
+        },
+        {
+          "letter": "C",
+          "text": "উল্লাস"
+        },
+        {
+          "letter": "D",
+          "text": "খুশি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'কান্না' শব্দটি 'হাসি' শব্দের বিপরীত।",
+      "topic": "বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I577",
+      "questionText": "'মিল' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভেজা"
+        },
+        {
+          "letter": "B",
+          "text": "অমিল"
+        },
+        {
+          "letter": "C",
+          "text": "ধীরে"
+        },
+        {
+          "letter": "D",
+          "text": "পুরনো"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'মিল' শব্দের বিপরীত শব্দ হলো 'অমিল'।",
+      "topic": "বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I578",
+      "questionText": "'সফল' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বিফল"
+        },
+        {
+          "letter": "B",
+          "text": "ধীরে"
+        },
+        {
+          "letter": "C",
+          "text": "অশুদ্ধ"
+        },
+        {
+          "letter": "D",
+          "text": "মৃত"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'সফল' শব্দের বিপরীত শব্দ হলো 'বিফল'।",
+      "topic": "বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I579",
+      "questionText": "'লাভ' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বেদনা"
+        },
+        {
+          "letter": "B",
+          "text": "বামে"
+        },
+        {
+          "letter": "C",
+          "text": "ক্ষতি"
+        },
+        {
+          "letter": "D",
+          "text": "ধনী"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'লাভ' শব্দের বিপরীত শব্দ হলো 'ক্ষতি'।",
+      "topic": "বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I580",
+      "questionText": "'ডুবন্ত তরী' বাগধারাটির অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সর্বোচ্চ সম্মান"
+        },
+        {
+          "letter": "B",
+          "text": "অনধিকার চর্চা করা"
+        },
+        {
+          "letter": "C",
+          "text": "বিপদগ্রস্ত অবস্থা"
+        },
+        {
+          "letter": "D",
+          "text": "অকেজো জিনিস"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'ডুবন্ত তরী' বাগধারার অর্থ: বিপদগ্রস্ত অবস্থা।",
+      "topic": "বাগধারা",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I581",
+      "questionText": "'অকালকুষ্মাণ্ড' বাগধারাটির অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অপদার্থ ব্যক্তি"
+        },
+        {
+          "letter": "B",
+          "text": "বিনা পারিশ্রমিকে কাজ"
+        },
+        {
+          "letter": "C",
+          "text": "উত্তেজনা বাড়ানো"
+        },
+        {
+          "letter": "D",
+          "text": "কাজ থেকে সরে আসা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'অকালকুষ্মাণ্ড' বাগধারার অর্থ: অপদার্থ ব্যক্তি।",
+      "topic": "বাগধারা",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I582",
+      "questionText": "'কচ্ছপের কামড়' বাগধারাটির অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মারা যাওয়া"
+        },
+        {
+          "letter": "B",
+          "text": "শক্ত আঁকড়ে ধরা"
+        },
+        {
+          "letter": "C",
+          "text": "অকেজো জিনিস"
+        },
+        {
+          "letter": "D",
+          "text": "বিপদগ্রস্ত অবস্থা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'কচ্ছপের কামড়' বাগধারার অর্থ: শক্ত আঁকড়ে ধরা।",
+      "topic": "বাগধারা",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I583",
+      "questionText": "'তালগাছের আঁটি' বাগধারাটির অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অকেজো জিনিস"
+        },
+        {
+          "letter": "B",
+          "text": "ধীরে ধীরে"
+        },
+        {
+          "letter": "C",
+          "text": "অলীক কল্পনা"
+        },
+        {
+          "letter": "D",
+          "text": "বিনা পারিশ্রমিকে কাজ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'তালগাছের আঁটি' বাগধারার অর্থ: অকেজো জিনিস।",
+      "topic": "বাগধারা",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I584",
+      "questionText": "'ভূতের বেগার' বাগধারাটির অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "না শোনার ভান করা"
+        },
+        {
+          "letter": "B",
+          "text": "উত্তেজনা বাড়ানো"
+        },
+        {
+          "letter": "C",
+          "text": "বিনা পারিশ্রমিকে কাজ"
+        },
+        {
+          "letter": "D",
+          "text": "সর্বোচ্চ সম্মান"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'ভূতের বেগার' বাগধারার অর্থ: বিনা পারিশ্রমিকে কাজ।",
+      "topic": "বাগধারা",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I585",
+      "questionText": "'কুম্ভকর্ণের ঘুম' বাগধারাটির অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গভীর ঘুম"
+        },
+        {
+          "letter": "B",
+          "text": "অলসতা"
+        },
+        {
+          "letter": "C",
+          "text": "দীর্ঘ যাত্রা"
+        },
+        {
+          "letter": "D",
+          "text": "ভারী বোঝা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'কুম্ভকর্ণের ঘুম' বলতে গভীর ঘুম বোঝায়।",
+      "topic": "বাগধারা",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I586",
+      "questionText": "'গোঁফে তেল দেওয়া' বাগধারাটির অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শক্ত আঁকড়ে ধরা"
+        },
+        {
+          "letter": "B",
+          "text": "অহংকার করা"
+        },
+        {
+          "letter": "C",
+          "text": "অনধিকার চর্চা করা"
+        },
+        {
+          "letter": "D",
+          "text": "সর্বোচ্চ সম্মান"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'গোঁফে তেল দেওয়া' বাগধারার অর্থ: অহংকার করা।",
+      "topic": "বাগধারা",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I587",
+      "questionText": "'চুনোপুঁটি' বাগধারাটির অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অত্যন্ত প্রিয় সন্তান"
+        },
+        {
+          "letter": "B",
+          "text": "তুচ্ছ ব্যক্তি"
+        },
+        {
+          "letter": "C",
+          "text": "না শোনার ভান করা"
+        },
+        {
+          "letter": "D",
+          "text": "ধনী পরিবারে জন্ম"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'চুনোপুঁটি' বাগধারার অর্থ: তুচ্ছ ব্যক্তি।",
+      "topic": "বাগধারা",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I588",
+      "questionText": "'সাপের পাঁচ পা দেখা' বাগধারাটির অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অহংকারে মত্ত হওয়া"
+        },
+        {
+          "letter": "B",
+          "text": "খুব ভয় পাওয়া"
+        },
+        {
+          "letter": "C",
+          "text": "দ্রুত পালানো"
+        },
+        {
+          "letter": "D",
+          "text": "গভীর ঘুমানো"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'সাপের পাঁচ পা দেখা' বলতে অহংকারে মত্ত হওয়া বোঝায়।",
+      "topic": "বাগধারা",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I589",
+      "questionText": "'পটল তোলা' বাগধারাটির অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "না শোনার ভান করা"
+        },
+        {
+          "letter": "B",
+          "text": "মারা যাওয়া"
+        },
+        {
+          "letter": "C",
+          "text": "ধীরে ধীরে"
+        },
+        {
+          "letter": "D",
+          "text": "অপদার্থ ব্যক্তি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'পটল তোলা' বাগধারার অর্থ: মারা যাওয়া।",
+      "topic": "বাগধারা",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I590",
+      "questionText": "'কানে তুলো দেওয়া' বাগধারাটির অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "স্বার্থপর বন্ধু"
+        },
+        {
+          "letter": "B",
+          "text": "অহংকার করা"
+        },
+        {
+          "letter": "C",
+          "text": "না শোনার ভান করা"
+        },
+        {
+          "letter": "D",
+          "text": "অপদার্থ ব্যক্তি"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'কানে তুলো দেওয়া' বাগধারার অর্থ: না শোনার ভান করা।",
+      "topic": "বাগধারা",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I591",
+      "questionText": "'নাক গলানো' বাগধারাটির অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শক্ত আঁকড়ে ধরা"
+        },
+        {
+          "letter": "B",
+          "text": "বিপদগ্রস্ত অবস্থা"
+        },
+        {
+          "letter": "C",
+          "text": "অত্যন্ত প্রিয় সন্তান"
+        },
+        {
+          "letter": "D",
+          "text": "অনধিকার চর্চা করা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'নাক গলানো' বাগধারার অর্থ: অনধিকার চর্চা করা।",
+      "topic": "বাগধারা",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I592",
+      "questionText": "'হাত গুটানো' বাগধারাটির অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কাজ থেকে সরে আসা"
+        },
+        {
+          "letter": "B",
+          "text": "স্বার্থপর বন্ধু"
+        },
+        {
+          "letter": "C",
+          "text": "ঠিকঠাকভাবে"
+        },
+        {
+          "letter": "D",
+          "text": "অহংকার করা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'হাত গুটানো' বাগধারার অর্থ: কাজ থেকে সরে আসা।",
+      "topic": "বাগধারা",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I593",
+      "questionText": "'পায়ে পায়ে' বাগধারাটির অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অপদার্থ ব্যক্তি"
+        },
+        {
+          "letter": "B",
+          "text": "ধীরে ধীরে"
+        },
+        {
+          "letter": "C",
+          "text": "বিনা পারিশ্রমিকে কাজ"
+        },
+        {
+          "letter": "D",
+          "text": "স্বার্থপর বন্ধু"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'পায়ে পায়ে' বাগধারার অর্থ: ধীরে ধীরে।",
+      "topic": "বাগধারা",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I594",
+      "questionText": "'মনে মনে' বাগধারাটির অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অলীক কল্পনা"
+        },
+        {
+          "letter": "B",
+          "text": "বিনা পারিশ্রমিকে কাজ"
+        },
+        {
+          "letter": "C",
+          "text": "গোপনে"
+        },
+        {
+          "letter": "D",
+          "text": "অত্যন্ত প্রিয় সন্তান"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'মনে মনে' বাগধারার অর্থ: গোপনে।",
+      "topic": "বাগধারা",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I595",
+      "questionText": "'মণিকাঞ্চন যোগ' বাগধারাটির অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "উপযুক্ত মিলন"
+        },
+        {
+          "letter": "B",
+          "text": "মূল্যবান রত্ন"
+        },
+        {
+          "letter": "C",
+          "text": "সুন্দর দৃশ্য"
+        },
+        {
+          "letter": "D",
+          "text": "গভীর বন্ধুত্ব"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'মণিকাঞ্চন যোগ' বলতে উপযুক্ত মিলন বোঝায়।",
+      "topic": "বাগধারা",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I596",
+      "questionText": "'বুকের ধন' বাগধারাটির অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অত্যন্ত প্রিয় সন্তান"
+        },
+        {
+          "letter": "B",
+          "text": "স্বার্থপর বন্ধু"
+        },
+        {
+          "letter": "C",
+          "text": "কাজ থেকে সরে আসা"
+        },
+        {
+          "letter": "D",
+          "text": "ঠিকঠাকভাবে"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'বুকের ধন' বাগধারার অর্থ: অত্যন্ত প্রিয় সন্তান।",
+      "topic": "বাগধারা",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I597",
+      "questionText": "'মাথার মুকুট' বাগধারাটির অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বিপদে পড়া"
+        },
+        {
+          "letter": "B",
+          "text": "স্বার্থপর বন্ধু"
+        },
+        {
+          "letter": "C",
+          "text": "উত্তেজনা বাড়ানো"
+        },
+        {
+          "letter": "D",
+          "text": "সর্বোচ্চ সম্মান"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'মাথার মুকুট' বাগধারার অর্থ: সর্বোচ্চ সম্মান।",
+      "topic": "বাগধারা",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I598",
+      "questionText": "'সোনার চামচ মুখে নিয়ে জন্মানো' বাগধারাটির অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শক্ত আঁকড়ে ধরা"
+        },
+        {
+          "letter": "B",
+          "text": "ধনী পরিবারে জন্ম"
+        },
+        {
+          "letter": "C",
+          "text": "বিপদগ্রস্ত অবস্থা"
+        },
+        {
+          "letter": "D",
+          "text": "মারা যাওয়া"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'সোনার চামচ মুখে নিয়ে জন্মানো' বাগধারার অর্থ: ধনী পরিবারে জন্ম।",
+      "topic": "বাগধারা",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I599",
+      "questionText": "'আগুনে ঘি ঢালা' বাগধারাটির অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "উত্তেজনা বাড়ানো"
+        },
+        {
+          "letter": "B",
+          "text": "ঠিকঠাকভাবে"
+        },
+        {
+          "letter": "C",
+          "text": "বিপদগ্রস্ত অবস্থা"
+        },
+        {
+          "letter": "D",
+          "text": "স্বার্থপর বন্ধু"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'আগুনে ঘি ঢালা' বাগধারার অর্থ: উত্তেজনা বাড়ানো।",
+      "topic": "বাগধারা",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I600",
+      "questionText": "'পানিতে পড়া' বাগধারাটির অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অনধিকার চর্চা করা"
+        },
+        {
+          "letter": "B",
+          "text": "ঠিকঠাকভাবে"
+        },
+        {
+          "letter": "C",
+          "text": "বিপদে পড়া"
+        },
+        {
+          "letter": "D",
+          "text": "কাজ থেকে সরে আসা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'পানিতে পড়া' বাগধারার অর্থ: বিপদে পড়া।",
+      "topic": "বাগধারা",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I601",
+      "questionText": "'কাঁটায় কাঁটায়' বাগধারাটির অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ধীরে ধীরে"
+        },
+        {
+          "letter": "B",
+          "text": "উত্তেজনা বাড়ানো"
+        },
+        {
+          "letter": "C",
+          "text": "ঠিকঠাকভাবে"
+        },
+        {
+          "letter": "D",
+          "text": "বিপদে পড়া"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'কাঁটায় কাঁটায়' বাগধারার অর্থ: ঠিকঠাকভাবে।",
+      "topic": "বাগধারা",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I602",
+      "questionText": "যেখানে মৃতদেহ দাহ করা হয় — এক কথায় কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চিড়িয়াখানা"
+        },
+        {
+          "letter": "B",
+          "text": "পিতৃহীন"
+        },
+        {
+          "letter": "C",
+          "text": "শ্মশান"
+        },
+        {
+          "letter": "D",
+          "text": "ভূতপূর্ব"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এক কথায় প্রকাশ: 'শ্মশান'।",
+      "topic": "এক কথায় প্রকাশ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I603",
+      "questionText": "যেখানে বই রাখা হয় — এক কথায় কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মাতৃহীন"
+        },
+        {
+          "letter": "B",
+          "text": "চিড়িয়াখানা"
+        },
+        {
+          "letter": "C",
+          "text": "ভবিষ্যৎ"
+        },
+        {
+          "letter": "D",
+          "text": "গ্রন্থাগার"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এক কথায় প্রকাশ: 'গ্রন্থাগার'।",
+      "topic": "এক কথায় প্রকাশ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I604",
+      "questionText": "যেখানে পশুপাখি রাখা হয় — এক কথায় কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নির্ধন"
+        },
+        {
+          "letter": "B",
+          "text": "নিঃসন্তান"
+        },
+        {
+          "letter": "C",
+          "text": "নিরক্ষর"
+        },
+        {
+          "letter": "D",
+          "text": "চিড়িয়াখানা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এক কথায় প্রকাশ: 'চিড়িয়াখানা'।",
+      "topic": "এক কথায় প্রকাশ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I605",
+      "questionText": "যেখানে রোগীর চিকিৎসা হয় — এক কথায় কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চিড়িয়াখানা"
+        },
+        {
+          "letter": "B",
+          "text": "নিরক্ষর"
+        },
+        {
+          "letter": "C",
+          "text": "গ্রন্থাগার"
+        },
+        {
+          "letter": "D",
+          "text": "হাসপাতাল"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এক কথায় প্রকাশ: 'হাসপাতাল'।",
+      "topic": "এক কথায় প্রকাশ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I606",
+      "questionText": "যে পড়তে জানে না — এক কথায় কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভূতপূর্ব"
+        },
+        {
+          "letter": "B",
+          "text": "হাসপাতাল"
+        },
+        {
+          "letter": "C",
+          "text": "নিরক্ষর"
+        },
+        {
+          "letter": "D",
+          "text": "মাতৃহীন"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এক কথায় প্রকাশ: 'নিরক্ষর'।",
+      "topic": "এক কথায় প্রকাশ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I607",
+      "questionText": "যে লিখতে জানে না — এক কথায় কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পিতৃহীন"
+        },
+        {
+          "letter": "B",
+          "text": "নিরক্ষর"
+        },
+        {
+          "letter": "C",
+          "text": "শ্মশান"
+        },
+        {
+          "letter": "D",
+          "text": "নির্ধন"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এক কথায় প্রকাশ: 'নিরক্ষর'।",
+      "topic": "এক কথায় প্রকাশ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I608",
+      "questionText": "যার মা নেই — এক কথায় কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মাতৃহীন"
+        },
+        {
+          "letter": "B",
+          "text": "গ্রন্থাগার"
+        },
+        {
+          "letter": "C",
+          "text": "চিড়িয়াখানা"
+        },
+        {
+          "letter": "D",
+          "text": "হাসপাতাল"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এক কথায় প্রকাশ: 'মাতৃহীন'।",
+      "topic": "এক কথায় প্রকাশ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I609",
+      "questionText": "যার বাবা নেই — এক কথায় কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নিরক্ষর"
+        },
+        {
+          "letter": "B",
+          "text": "মাতৃহীন"
+        },
+        {
+          "letter": "C",
+          "text": "পিতৃহীন"
+        },
+        {
+          "letter": "D",
+          "text": "চিড়িয়াখানা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এক কথায় প্রকাশ: 'পিতৃহীন'।",
+      "topic": "এক কথায় প্রকাশ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I610",
+      "questionText": "যার ধন নেই — এক কথায় কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নির্ধন"
+        },
+        {
+          "letter": "B",
+          "text": "নিরক্ষর"
+        },
+        {
+          "letter": "C",
+          "text": "মাতৃহীন"
+        },
+        {
+          "letter": "D",
+          "text": "গ্রন্থাগার"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এক কথায় প্রকাশ: 'নির্ধন'।",
+      "topic": "এক কথায় প্রকাশ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I611",
+      "questionText": "যার কোনো সন্তান নেই — এক কথায় কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নিঃসন্তান"
+        },
+        {
+          "letter": "B",
+          "text": "নিরক্ষর"
+        },
+        {
+          "letter": "C",
+          "text": "চিড়িয়াখানা"
+        },
+        {
+          "letter": "D",
+          "text": "মাতৃহীন"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এক কথায় প্রকাশ: 'নিঃসন্তান'।",
+      "topic": "এক কথায় প্রকাশ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I612",
+      "questionText": "যা পূর্বে ঘটেছে — এক কথায় কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গ্রন্থাগার"
+        },
+        {
+          "letter": "B",
+          "text": "ভবিষ্যৎ"
+        },
+        {
+          "letter": "C",
+          "text": "ভূতপূর্ব"
+        },
+        {
+          "letter": "D",
+          "text": "পিতৃহীন"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এক কথায় প্রকাশ: 'ভূতপূর্ব'।",
+      "topic": "এক কথায় প্রকাশ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I613",
+      "questionText": "যা ভবিষ্যতে ঘটবে — এক কথায় কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভবিষ্যৎ"
+        },
+        {
+          "letter": "B",
+          "text": "ভূতপূর্ব"
+        },
+        {
+          "letter": "C",
+          "text": "চিড়িয়াখানা"
+        },
+        {
+          "letter": "D",
+          "text": "পিতৃহীন"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এক কথায় প্রকাশ: 'ভবিষ্যৎ'।",
+      "topic": "এক কথায় প্রকাশ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I614",
+      "questionText": "'স্ব + আগত' — সন্ধি বিচ্ছেদে সঠিক রূপ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বিদ্যার্থী"
+        },
+        {
+          "letter": "B",
+          "text": "চন্দ্রোদয়"
+        },
+        {
+          "letter": "C",
+          "text": "পরীক্ষা"
+        },
+        {
+          "letter": "D",
+          "text": "স্বাগত"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'স্ব + আগত' সন্ধিতে হয় 'স্বাগত'।",
+      "topic": "সন্ধি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I615",
+      "questionText": "'পরি + ঈক্ষা' — সন্ধি বিচ্ছেদে সঠিক রূপ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পরীক্ষা"
+        },
+        {
+          "letter": "B",
+          "text": "দুঃখ"
+        },
+        {
+          "letter": "C",
+          "text": "স্বাগত"
+        },
+        {
+          "letter": "D",
+          "text": "সূর্যোদয়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'পরি + ঈক্ষা' সন্ধিতে হয় 'পরীক্ষা'।",
+      "topic": "সন্ধি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I616",
+      "questionText": "'মহা + উৎসব' — সন্ধি বিচ্ছেদে সঠিক রূপ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সূর্যোদয়"
+        },
+        {
+          "letter": "B",
+          "text": "মহোৎসব"
+        },
+        {
+          "letter": "C",
+          "text": "নরাধম"
+        },
+        {
+          "letter": "D",
+          "text": "দুঃখ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'মহা + উৎসব' সন্ধিতে হয় 'মহোৎসব'।",
+      "topic": "সন্ধি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I617",
+      "questionText": "'বিদ্যা + অর্থী' — সন্ধি বিচ্ছেদে সঠিক রূপ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বিদ্যার্থী"
+        },
+        {
+          "letter": "B",
+          "text": "দুঃখ"
+        },
+        {
+          "letter": "C",
+          "text": "মহোৎসব"
+        },
+        {
+          "letter": "D",
+          "text": "চন্দ্রোদয়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'বিদ্যা + অর্থী' সন্ধিতে হয় 'বিদ্যার্থী'।",
+      "topic": "সন্ধি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I618",
+      "questionText": "'গঙ্গা + ঊর্মি' — সন্ধি বিচ্ছেদে সঠিক রূপ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "স্বাগত"
+        },
+        {
+          "letter": "B",
+          "text": "বিদ্যার্থী"
+        },
+        {
+          "letter": "C",
+          "text": "দুঃখ"
+        },
+        {
+          "letter": "D",
+          "text": "গঙ্গোর্মি"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'গঙ্গা + ঊর্মি' সন্ধিতে হয় 'গঙ্গোর্মি'।",
+      "topic": "সন্ধি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I619",
+      "questionText": "'তৎ + কাল' — সন্ধি বিচ্ছেদে সঠিক রূপ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দুঃখ"
+        },
+        {
+          "letter": "B",
+          "text": "স্বাগত"
+        },
+        {
+          "letter": "C",
+          "text": "পরীক্ষা"
+        },
+        {
+          "letter": "D",
+          "text": "তৎকাল"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'তৎ + কাল' সন্ধিতে হয় 'তৎকাল'।",
+      "topic": "সন্ধি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I620",
+      "questionText": "'দুঃ + খ' — সন্ধি বিচ্ছেদে সঠিক রূপ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দুঃখ"
+        },
+        {
+          "letter": "B",
+          "text": "স্বাগত"
+        },
+        {
+          "letter": "C",
+          "text": "সূর্যোদয়"
+        },
+        {
+          "letter": "D",
+          "text": "বিদ্যার্থী"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'দুঃ + খ' সন্ধিতে হয় 'দুঃখ'।",
+      "topic": "সন্ধি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I621",
+      "questionText": "'সূর্য + উদয়' — সন্ধি বিচ্ছেদে সঠিক রূপ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চন্দ্রোদয়"
+        },
+        {
+          "letter": "B",
+          "text": "পরীক্ষা"
+        },
+        {
+          "letter": "C",
+          "text": "মহোৎসব"
+        },
+        {
+          "letter": "D",
+          "text": "সূর্যোদয়"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'সূর্য + উদয়' সন্ধিতে হয় 'সূর্যোদয়'।",
+      "topic": "সন্ধি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I622",
+      "questionText": "'চন্দ্র + উদয়' — সন্ধি বিচ্ছেদে সঠিক রূপ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চন্দ্রোদয়"
+        },
+        {
+          "letter": "B",
+          "text": "স্বাগত"
+        },
+        {
+          "letter": "C",
+          "text": "পরীক্ষা"
+        },
+        {
+          "letter": "D",
+          "text": "দুঃখ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'চন্দ্র + উদয়' সন্ধিতে হয় 'চন্দ্রোদয়'।",
+      "topic": "সন্ধি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I623",
+      "questionText": "'নর + অধম' — সন্ধি বিচ্ছেদে সঠিক রূপ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গঙ্গোর্মি"
+        },
+        {
+          "letter": "B",
+          "text": "মহোৎসব"
+        },
+        {
+          "letter": "C",
+          "text": "নরাধম"
+        },
+        {
+          "letter": "D",
+          "text": "সূর্যোদয়"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'নর + অধম' সন্ধিতে হয় 'নরাধম'।",
+      "topic": "সন্ধি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I624",
+      "questionText": "'মেঘনাদ' — কোন সমাসের উদাহরণ ও ব্যাসবাক্য কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শশকের ন্যায় ব্যস্ত — উপমান কর্মধারয়"
+        },
+        {
+          "letter": "B",
+          "text": "চারটি ভুজ যার — বহুব্রীহি সমাস"
+        },
+        {
+          "letter": "C",
+          "text": "বীণা পাণিতে যার — বহুব্রীহি সমাস"
+        },
+        {
+          "letter": "D",
+          "text": "মেঘের ন্যায় নাদ যার — বহুব্রীহি সমাস"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'মেঘনাদ' হলো: মেঘের ন্যায় নাদ যার — বহুব্রীহি সমাস।",
+      "topic": "সমাস",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I625",
+      "questionText": "'শশব্যস্ত' — কোন সমাসের উদাহরণ ও ব্যাসবাক্য কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দশটি আনন যার — বহুব্রীহি সমাস"
+        },
+        {
+          "letter": "B",
+          "text": "বীণা পাণিতে যার — বহুব্রীহি সমাস"
+        },
+        {
+          "letter": "C",
+          "text": "শশকের ন্যায় ব্যস্ত — উপমান কর্মধারয়"
+        },
+        {
+          "letter": "D",
+          "text": "পীত অম্বর যার — বহুব্রীহি সমাস"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'শশব্যস্ত' হলো: শশকের ন্যায় ব্যস্ত — উপমান কর্মধারয়।",
+      "topic": "সমাস",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I626",
+      "questionText": "'বীণাপাণি' — কোন সমাসের উদাহরণ ও ব্যাসবাক্য কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পীত অম্বর যার — বহুব্রীহি সমাস"
+        },
+        {
+          "letter": "B",
+          "text": "তিন ভুবনের সমাহার — দ্বিগু সমাস"
+        },
+        {
+          "letter": "C",
+          "text": "সাতজন ঋষি — দ্বিগু সমাস"
+        },
+        {
+          "letter": "D",
+          "text": "বীণা পাণিতে যার — বহুব্রীহি সমাস"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'বীণাপাণি' হলো: বীণা পাণিতে যার — বহুব্রীহি সমাস।",
+      "topic": "সমাস",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I627",
+      "questionText": "'সপ্তর্ষি' — কোন সমাসের উদাহরণ ও ব্যাসবাক্য কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পীত অম্বর যার — বহুব্রীহি সমাস"
+        },
+        {
+          "letter": "B",
+          "text": "সাতজন ঋষি — দ্বিগু সমাস"
+        },
+        {
+          "letter": "C",
+          "text": "দশটি আনন যার — বহুব্রীহি সমাস"
+        },
+        {
+          "letter": "D",
+          "text": "তিন ভুবনের সমাহার — দ্বিগু সমাস"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'সপ্তর্ষি' হলো: সাতজন ঋষি — দ্বিগু সমাস।",
+      "topic": "সমাস",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I628",
+      "questionText": "'ত্রিভুবন' — কোন সমাসের উদাহরণ ও ব্যাসবাক্য কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মেঘের ন্যায় নাদ যার — বহুব্রীহি সমাস"
+        },
+        {
+          "letter": "B",
+          "text": "সাতজন ঋষি — দ্বিগু সমাস"
+        },
+        {
+          "letter": "C",
+          "text": "তিন ভুবনের সমাহার — দ্বিগু সমাস"
+        },
+        {
+          "letter": "D",
+          "text": "দশটি আনন যার — বহুব্রীহি সমাস"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'ত্রিভুবন' হলো: তিন ভুবনের সমাহার — দ্বিগু সমাস।",
+      "topic": "সমাস",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I629",
+      "questionText": "'চতুর্ভুজ' — কোন সমাসের উদাহরণ ও ব্যাসবাক্য কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তিন ভুবনের সমাহার — দ্বিগু সমাস"
+        },
+        {
+          "letter": "B",
+          "text": "চারটি ভুজ যার — বহুব্রীহি সমাস"
+        },
+        {
+          "letter": "C",
+          "text": "পীত অম্বর যার — বহুব্রীহি সমাস"
+        },
+        {
+          "letter": "D",
+          "text": "বীণা পাণিতে যার — বহুব্রীহি সমাস"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'চতুর্ভুজ' হলো: চারটি ভুজ যার — বহুব্রীহি সমাস।",
+      "topic": "সমাস",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I630",
+      "questionText": "'দশানন' — কোন সমাসের উদাহরণ ও ব্যাসবাক্য কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দশটি আনন যার — বহুব্রীহি সমাস"
+        },
+        {
+          "letter": "B",
+          "text": "তিন ভুবনের সমাহার — দ্বিগু সমাস"
+        },
+        {
+          "letter": "C",
+          "text": "বীণা পাণিতে যার — বহুব্রীহি সমাস"
+        },
+        {
+          "letter": "D",
+          "text": "মেঘের ন্যায় নাদ যার — বহুব্রীহি সমাস"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'দশানন' হলো: দশটি আনন যার — বহুব্রীহি সমাস।",
+      "topic": "সমাস",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I631",
+      "questionText": "'পীতাম্বর' — কোন সমাসের উদাহরণ ও ব্যাসবাক্য কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দশটি আনন যার — বহুব্রীহি সমাস"
+        },
+        {
+          "letter": "B",
+          "text": "পীত অম্বর যার — বহুব্রীহি সমাস"
+        },
+        {
+          "letter": "C",
+          "text": "মেঘের ন্যায় নাদ যার — বহুব্রীহি সমাস"
+        },
+        {
+          "letter": "D",
+          "text": "চারটি ভুজ যার — বহুব্রীহি সমাস"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'পীতাম্বর' হলো: পীত অম্বর যার — বহুব্রীহি সমাস।",
+      "topic": "সমাস",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I632",
+      "questionText": "'রাজা প্রজাকে শাসন করেন।' — 'প্রজাকে' কোন কারক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সম্প্রদান কারক"
+        },
+        {
+          "letter": "B",
+          "text": "অধিকরণ কারক"
+        },
+        {
+          "letter": "C",
+          "text": "করণ কারক"
+        },
+        {
+          "letter": "D",
+          "text": "কর্ম কারক"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "শাসন ক্রিয়ার কর্ম 'প্রজাকে'।",
+      "topic": "কারক",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I633",
+      "questionText": "'আমি ঢাকায় থাকি।' — 'ঢাকায়' কোন কারক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অধিকরণ কারক"
+        },
+        {
+          "letter": "B",
+          "text": "করণ কারক"
+        },
+        {
+          "letter": "C",
+          "text": "কর্ম কারক"
+        },
+        {
+          "letter": "D",
+          "text": "অপাদান কারক"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "স্থান বোঝালে অধিকরণ কারক হয়।",
+      "topic": "কারক",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I634",
+      "questionText": "'সে ছুরি দিয়ে আম কাটে।' — 'ছুরি দিয়ে' কোন কারক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সম্প্রদান কারক"
+        },
+        {
+          "letter": "B",
+          "text": "কর্ম কারক"
+        },
+        {
+          "letter": "C",
+          "text": "করণ কারক"
+        },
+        {
+          "letter": "D",
+          "text": "অপাদান কারক"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "যন্ত্র বা উপায় বোঝালে করণ কারক হয়।",
+      "topic": "কারক",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I635",
+      "questionText": "'বিপদে মোরে রক্ষা করো।' — 'বিপদে' কোন কারক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "করণ কারক"
+        },
+        {
+          "letter": "B",
+          "text": "অধিকরণ কারক"
+        },
+        {
+          "letter": "C",
+          "text": "কর্ম কারক"
+        },
+        {
+          "letter": "D",
+          "text": "অপাদান কারক"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "বিপদ থেকে রক্ষা — বিচ্যুতি অর্থে অপাদান কারক।",
+      "topic": "কারক",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I636",
+      "questionText": "'গরিবকে দান করো।' — 'গরিবকে' কোন কারক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "করণ কারক"
+        },
+        {
+          "letter": "B",
+          "text": "সম্প্রদান কারক"
+        },
+        {
+          "letter": "C",
+          "text": "কর্ম কারক"
+        },
+        {
+          "letter": "D",
+          "text": "অধিকরণ কারক"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "দান বোঝালে সম্প্রদান কারক হয়।",
+      "topic": "কারক",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I637",
+      "questionText": "'বইটি টেবিলের উপর আছে।' — 'টেবিলের উপর' কোন কারক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কর্ম কারক"
+        },
+        {
+          "letter": "B",
+          "text": "করণ কারক"
+        },
+        {
+          "letter": "C",
+          "text": "অধিকরণ কারক"
+        },
+        {
+          "letter": "D",
+          "text": "অপাদান কারক"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "স্থান বোঝালে অধিকরণ কারক হয়।",
+      "topic": "কারক",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I639",
+      "questionText": "'চল চল চল' রণসংগীতের রচয়িতা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রবীন্দ্রনাথ ঠাকুর"
+        },
+        {
+          "letter": "B",
+          "text": "জসীমউদ্দীন"
+        },
+        {
+          "letter": "C",
+          "text": "বেগম রোকেয়া"
+        },
+        {
+          "letter": "D",
+          "text": "কাজী নজরুল ইসলাম"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'চল চল চল' কাজী নজরুল ইসলামের রচনা।",
+      "topic": "বাংলা সাহিত্য",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I640",
+      "questionText": "'নকশী কাঁথার মাঠ' কাব্যগ্রন্থের রচয়িতা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সুকান্ত ভট্টাচার্য"
+        },
+        {
+          "letter": "B",
+          "text": "রবীন্দ্রনাথ ঠাকুর"
+        },
+        {
+          "letter": "C",
+          "text": "কাজী নজরুল ইসলাম"
+        },
+        {
+          "letter": "D",
+          "text": "জসীমউদ্দীন"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'নকশী কাঁথার মাঠ' জসীমউদ্দীনের রচনা।",
+      "topic": "বাংলা সাহিত্য",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I641",
+      "questionText": "'রাজর্ষি' উপন্যাসের রচয়িতা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রবীন্দ্রনাথ ঠাকুর"
+        },
+        {
+          "letter": "B",
+          "text": "শরৎচন্দ্র চট্টোপাধ্যায়"
+        },
+        {
+          "letter": "C",
+          "text": "মানিক বন্দ্যোপাধ্যায়"
+        },
+        {
+          "letter": "D",
+          "text": "বিভূতিভূষণ বন্দ্যোপাধ্যায়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'রাজর্ষি' উপন্যাসের রচয়িতা রবীন্দ্রনাথ ঠাকুর।",
+      "topic": "বাংলা সাহিত্য",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I642",
+      "questionText": "'পরিণীতা' উপন্যাসের রচয়িতা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শরৎচন্দ্র চট্টোপাধ্যায়"
+        },
+        {
+          "letter": "B",
+          "text": "রবীন্দ্রনাথ ঠাকুর"
+        },
+        {
+          "letter": "C",
+          "text": "তারাশঙ্কর বন্দ্যোপাধ্যায়"
+        },
+        {
+          "letter": "D",
+          "text": "মানিক বন্দ্যোপাধ্যায়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'পরিণীতা' উপন্যাসের রচয়িতা শরৎচন্দ্র চট্টোপাধ্যায়।",
+      "topic": "বাংলা সাহিত্য",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I643",
+      "questionText": "'যোগাযোগ' উপন্যাসের রচয়িতা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রবীন্দ্রনাথ ঠাকুর"
+        },
+        {
+          "letter": "B",
+          "text": "শরৎচন্দ্র চট্টোপাধ্যায়"
+        },
+        {
+          "letter": "C",
+          "text": "বঙ্কিমচন্দ্র চট্টোপাধ্যায়"
+        },
+        {
+          "letter": "D",
+          "text": "বিভূতিভূষণ বন্দ্যোপাধ্যায়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'যোগাযোগ' উপন্যাসের রচয়িতা রবীন্দ্রনাথ ঠাকুর।",
+      "topic": "বাংলা সাহিত্য",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I644",
+      "questionText": "'চন্দ্রশেখর' উপন্যাসের রচয়িতা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বঙ্কিমচন্দ্র চট্টোপাধ্যায়"
+        },
+        {
+          "letter": "B",
+          "text": "রবীন্দ্রনাথ ঠাকুর"
+        },
+        {
+          "letter": "C",
+          "text": "শরৎচন্দ্র চট্টোপাধ্যায়"
+        },
+        {
+          "letter": "D",
+          "text": "মাইকেল মধুসূদন দত্ত"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'চন্দ্রশেখর' উপন্যাসের রচয়িতা বঙ্কিমচন্দ্র চট্টোপাধ্যায়।",
+      "topic": "বাংলা সাহিত্য",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I645",
+      "questionText": "'মানসী' কাব্যগ্রন্থের রচয়িতা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রবীন্দ্রনাথ ঠাকুর"
+        },
+        {
+          "letter": "B",
+          "text": "কাজী নজরুল ইসলাম"
+        },
+        {
+          "letter": "C",
+          "text": "জীবনানন্দ দাশ"
+        },
+        {
+          "letter": "D",
+          "text": "সুকান্ত ভট্টাচার্য"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'মানসী' কাব্যগ্রন্থের রচয়িতা রবীন্দ্রনাথ ঠাকুর।",
+      "topic": "বাংলা সাহিত্য",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I646",
+      "questionText": "'সাম্যবাদী' কবিতার রচয়িতা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কাজী নজরুল ইসলাম"
+        },
+        {
+          "letter": "B",
+          "text": "রবীন্দ্রনাথ ঠাকুর"
+        },
+        {
+          "letter": "C",
+          "text": "জসীমউদ্দীন"
+        },
+        {
+          "letter": "D",
+          "text": "সুকান্ত ভট্টাচার্য"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'সাম্যবাদী' কবিতার রচয়িতা কাজী নজরুল ইসলাম।",
+      "topic": "বাংলা সাহিত্য",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I647",
+      "questionText": "'সূর্যদীঘল বাড়ী' উপন্যাসের রচয়িতা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আবু ইসহাক"
+        },
+        {
+          "letter": "B",
+          "text": "মানিক বন্দ্যোপাধ্যায়"
+        },
+        {
+          "letter": "C",
+          "text": "শরৎচন্দ্র চট্টোপাধ্যায়"
+        },
+        {
+          "letter": "D",
+          "text": "বিভূতিভূষণ বন্দ্যোপাধ্যায়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'সূর্যদীঘল বাড়ী' উপন্যাসের রচয়িতা আবু ইসহাক।",
+      "topic": "বাংলা সাহিত্য",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I649",
+      "questionText": "'একাত্তরের দিনগুলি' গ্রন্থের রচয়িতা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সুফিয়া কামাল"
+        },
+        {
+          "letter": "B",
+          "text": "সেলিনা হোসেন"
+        },
+        {
+          "letter": "C",
+          "text": "জাহানারা ইমাম"
+        },
+        {
+          "letter": "D",
+          "text": "বেগম রোকেয়া"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'একাত্তরের দিনগুলি' জাহানারা ইমামের রচনা।",
+      "topic": "বাংলা সাহিত্য",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-I650",
+      "questionText": "'রাগ' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কোপ"
+        },
+        {
+          "letter": "B",
+          "text": "জান্নাত"
+        },
+        {
+          "letter": "C",
+          "text": "অন্ধকার"
+        },
+        {
+          "letter": "D",
+          "text": "দোজখ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'রাগ' শব্দের সমার্থক শব্দ হলো 'কোপ'।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P001",
+      "questionText": "'চন্দ্রোদয়' শব্দের সন্ধি বিচ্ছেদ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চন্দ্র + উদয়"
+        },
+        {
+          "letter": "B",
+          "text": "চন্দ্রো + দয়"
+        },
+        {
+          "letter": "C",
+          "text": "চন্দ্র + দয়"
+        },
+        {
+          "letter": "D",
+          "text": "চন্দ্রো + উদয়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "চন্দ্র + উদয় = চন্দ্রোদয় (অ + উ = ও)।",
+      "topic": "সন্ধি",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P002",
+      "questionText": "'দেবালয়' শব্দের সন্ধি বিচ্ছেদ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দেব + আলয়"
+        },
+        {
+          "letter": "B",
+          "text": "দেবা + লয়"
+        },
+        {
+          "letter": "C",
+          "text": "দেব + লয়"
+        },
+        {
+          "letter": "D",
+          "text": "দেবা + আলয়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "দেব + আলয় = দেবালয় (অ + আ = আ)।",
+      "topic": "সন্ধি",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P003",
+      "questionText": "'সঞ্চয়' শব্দের সন্ধি বিচ্ছেদ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সন্ + চয়"
+        },
+        {
+          "letter": "B",
+          "text": "সম্ + চয়"
+        },
+        {
+          "letter": "C",
+          "text": "সঞ্চ + অয়"
+        },
+        {
+          "letter": "D",
+          "text": "স + ঞ্চয়"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সম্ + চয় = সঞ্চয় (ম্ স্থানে ঞ্ হয়)।",
+      "topic": "সন্ধি",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P004",
+      "questionText": "'তন্ময়' শব্দের সন্ধি বিচ্ছেদ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তন্ + ময়"
+        },
+        {
+          "letter": "B",
+          "text": "তৎ + ময়"
+        },
+        {
+          "letter": "C",
+          "text": "তন্ম + অয়"
+        },
+        {
+          "letter": "D",
+          "text": "ত + ন্ময়"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "তৎ + ময় = তন্ময় (ত্ স্থানে ন্ হয়)।",
+      "topic": "সন্ধি",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P005",
+      "questionText": "'মেঘনাদ' কোন সমাসের উদাহরণ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তৎপুরুষ"
+        },
+        {
+          "letter": "B",
+          "text": "বহুব্রীহি"
+        },
+        {
+          "letter": "C",
+          "text": "দ্বিগু"
+        },
+        {
+          "letter": "D",
+          "text": "দ্বন্দ্ব"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "মেঘের ন্যায় নাদ যার — অন্য অর্থ বোঝায় বলে বহুব্রীহি সমাস।",
+      "topic": "সমাস",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P006",
+      "questionText": "'রাজকুমার' কোন সমাস?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তৎপুরুষ"
+        },
+        {
+          "letter": "B",
+          "text": "কর্মধারয়"
+        },
+        {
+          "letter": "C",
+          "text": "দ্বিগু"
+        },
+        {
+          "letter": "D",
+          "text": "বহুব্রীহি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'রাজকুমার' তৎপুরুষ সমাস (রাজার কুমার)।",
+      "topic": "সমাস",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P007",
+      "questionText": "'প্রত্যক্ষ' কোন সমাস?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অব্যয়ীভাব"
+        },
+        {
+          "letter": "B",
+          "text": "দ্বন্দ্ব"
+        },
+        {
+          "letter": "C",
+          "text": "তৎপুরুষ"
+        },
+        {
+          "letter": "D",
+          "text": "বহুব্রীহি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'প্রত্যক্ষ' অব্যয়ীভাব সমাস (অক্ষির সম্মুখে)।",
+      "topic": "সমাস",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P008",
+      "questionText": "'উপকূল' কোন সমাসের উদাহরণ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তৎপুরুষ"
+        },
+        {
+          "letter": "B",
+          "text": "দ্বন্দ্ব"
+        },
+        {
+          "letter": "C",
+          "text": "অব্যয়ীভাব"
+        },
+        {
+          "letter": "D",
+          "text": "কর্মধারয়"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "কূলের সমীপে — অব্যয় (উপ) পূর্বপদ বলে অব্যয়ীভাব সমাস।",
+      "topic": "সমাস",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P009",
+      "questionText": "'মনমাঝি' কোন সমাসের উদাহরণ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "উপমান কর্মধারয়"
+        },
+        {
+          "letter": "B",
+          "text": "রূপক কর্মধারয়"
+        },
+        {
+          "letter": "C",
+          "text": "উপমিত কর্মধারয়"
+        },
+        {
+          "letter": "D",
+          "text": "মধ্যপদলোপী কর্মধারয়"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "মন রূপ মাঝি — রূপক কর্মধারয় সমাস।",
+      "topic": "সমাস",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P010",
+      "questionText": "'তিলে তৈল আছে' — 'তিলে' কোন কারক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "করণ"
+        },
+        {
+          "letter": "B",
+          "text": "অপাদান"
+        },
+        {
+          "letter": "C",
+          "text": "অধিকরণ"
+        },
+        {
+          "letter": "D",
+          "text": "সম্প্রদান"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "তিলের ভেতরে তৈল থাকা বোঝায় — আধার অর্থে অধিকরণ কারক।",
+      "topic": "কারক",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P011",
+      "questionText": "'গুরুকে ভক্তি কর' — 'গুরুকে' কোন কারক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কর্ম"
+        },
+        {
+          "letter": "B",
+          "text": "সম্প্রদান"
+        },
+        {
+          "letter": "C",
+          "text": "করণ"
+        },
+        {
+          "letter": "D",
+          "text": "অপাদান"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ভক্তি স্বত্ব ত্যাগ করে দেওয়া বোঝায় — সম্প্রদান কারক।",
+      "topic": "কারক",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P012",
+      "questionText": "'চোখে দেখেছি' — 'চোখে' কোন কারক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কর্তৃ"
+        },
+        {
+          "letter": "B",
+          "text": "করণ"
+        },
+        {
+          "letter": "C",
+          "text": "অধিকরণ"
+        },
+        {
+          "letter": "D",
+          "text": "অপাদান"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "দেখার উপায়/যন্ত্র চোখ — করণ কারক।",
+      "topic": "কারক",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P013",
+      "questionText": "'পাপে বিরত হও' — 'পাপে' কোন কারক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "করণ"
+        },
+        {
+          "letter": "B",
+          "text": "অপাদান"
+        },
+        {
+          "letter": "C",
+          "text": "অধিকরণ"
+        },
+        {
+          "letter": "D",
+          "text": "কর্ম"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "পাপ থেকে বিরত হওয়া — বিচ্ছিন্নতা অর্থে অপাদান কারক।",
+      "topic": "কারক",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P014",
+      "questionText": "নিচের কোন শব্দটির বানান শুদ্ধ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শুশ্রুষা"
+        },
+        {
+          "letter": "B",
+          "text": "শুশ্রূষা"
+        },
+        {
+          "letter": "C",
+          "text": "শুশ্রুশা"
+        },
+        {
+          "letter": "D",
+          "text": "সুশ্রূষা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'শুশ্রূষা' (সেবা-যত্ন) শব্দের শুদ্ধ বানান শু-শ্রূ-ষা।",
+      "topic": "বানান",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P016",
+      "questionText": "নিচের কোনটি ‘সূর্য’ শব্দের সমার্থক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চন্দ্র"
+        },
+        {
+          "letter": "B",
+          "text": "রবি"
+        },
+        {
+          "letter": "C",
+          "text": "তারা"
+        },
+        {
+          "letter": "D",
+          "text": "শশী"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'রবি' সূর্যের সমার্থক শব্দ।",
+      "topic": "সমার্থক শব্দ",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P017",
+      "questionText": "নিচের কোনটি 'বায়ু' শব্দের সমার্থক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পবন"
+        },
+        {
+          "letter": "B",
+          "text": "মেঘ"
+        },
+        {
+          "letter": "C",
+          "text": "বৃষ্টি"
+        },
+        {
+          "letter": "D",
+          "text": "ঝড়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'বায়ু' শব্দের সমার্থক শব্দ 'পবন'।",
+      "topic": "সমার্থক শব্দ",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P018",
+      "questionText": "নিচের কোনটি 'ময়ূর' শব্দের সমার্থক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শিখী"
+        },
+        {
+          "letter": "B",
+          "text": "কোকিল"
+        },
+        {
+          "letter": "C",
+          "text": "হংস"
+        },
+        {
+          "letter": "D",
+          "text": "শুক"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'ময়ূর' শব্দের সমার্থক শব্দ 'শিখী'।",
+      "topic": "সমার্থক শব্দ",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P019",
+      "questionText": "নিচের কোনটি ‘আলো’ শব্দের বিপরীতার্থক শব্দ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রোদ"
+        },
+        {
+          "letter": "B",
+          "text": "দীপ্তি"
+        },
+        {
+          "letter": "C",
+          "text": "উজ্জ্বল"
+        },
+        {
+          "letter": "D",
+          "text": "অন্ধকার"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'আলো'-র বিপরীতার্থক শব্দ 'অন্ধকার'।",
+      "topic": "বিপরীতার্থক শব্দ",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P020",
+      "questionText": "'স্বাধীনতা' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পরাধীনতা"
+        },
+        {
+          "letter": "B",
+          "text": "মুক্তি"
+        },
+        {
+          "letter": "C",
+          "text": "স্বাধীন"
+        },
+        {
+          "letter": "D",
+          "text": "বিজয়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'স্বাধীনতা' শব্দের বিপরীত শব্দ 'পরাধীনতা'।",
+      "topic": "বিপরীতার্থক শব্দ",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P021",
+      "questionText": "'গোঁফ খেজুরে' বলতে কী বোঝায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নিষ্কর্মা"
+        },
+        {
+          "letter": "B",
+          "text": "চালাক"
+        },
+        {
+          "letter": "C",
+          "text": "সাহসী"
+        },
+        {
+          "letter": "D",
+          "text": "বোকা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'গোঁফ খেজুরে' বলতে নিষ্কর্মা বা অলস ব্যক্তিকে বোঝায়।",
+      "topic": "বাগধারা",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P024",
+      "questionText": "'যা পাওয়া যায়' — এক কথায় কী হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অপ্রাপ্য"
+        },
+        {
+          "letter": "B",
+          "text": "প্রাপ্য"
+        },
+        {
+          "letter": "C",
+          "text": "দুষ্প্রাপ্য"
+        },
+        {
+          "letter": "D",
+          "text": "অলভ্য"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "যা পাওয়া যায় — প্রাপ্য।",
+      "topic": "এক কথায় প্রকাশ",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P025",
+      "questionText": "'মৃত্যু পর্যন্ত' — এক কথায় কী হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আমৃত্যু"
+        },
+        {
+          "letter": "B",
+          "text": "আজীবন"
+        },
+        {
+          "letter": "C",
+          "text": "চিরকাল"
+        },
+        {
+          "letter": "D",
+          "text": "মরণোত্তর"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "মৃত্যু পর্যন্ত — আমৃত্যু।",
+      "topic": "এক কথায় প্রকাশ",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P026",
+      "questionText": "'অগ্নিবীণা' কাব্যের রচয়িতা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রবীন্দ্রনাথ ঠাকুর"
+        },
+        {
+          "letter": "B",
+          "text": "কাজী নজরুল ইসলাম"
+        },
+        {
+          "letter": "C",
+          "text": "জসীমউদ্দীন"
+        },
+        {
+          "letter": "D",
+          "text": "সুকান্ত ভট্টাচার্য"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'অগ্নিবীণা' (১৯২২) কাজী নজরুল ইসলামের কাব্যগ্রন্থ।",
+      "topic": "বাংলা সাহিত্য",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P027",
+      "questionText": "'চিত্রা' কাব্যের রচয়িতা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রবীন্দ্রনাথ ঠাকুর"
+        },
+        {
+          "letter": "B",
+          "text": "কাজী নজরুল ইসলাম"
+        },
+        {
+          "letter": "C",
+          "text": "জসীমউদ্দীন"
+        },
+        {
+          "letter": "D",
+          "text": "সুকান্ত ভট্টাচার্য"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'চিত্রা' (১৮৯৬) রবীন্দ্রনাথ ঠাকুরের কাব্যগ্রন্থ।",
+      "topic": "বাংলা সাহিত্য",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P028",
+      "questionText": "'বিষবৃক্ষ' উপন্যাসের রচয়িতা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শরৎচন্দ্র চট্টোপাধ্যায়"
+        },
+        {
+          "letter": "B",
+          "text": "বিভূতিভূষণ বন্দ্যোপাধ্যায়"
+        },
+        {
+          "letter": "C",
+          "text": "বঙ্কিমচন্দ্র চট্টোপাধ্যায়"
+        },
+        {
+          "letter": "D",
+          "text": "তারাশঙ্কর বন্দ্যোপাধ্যায়"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'বিষবৃক্ষ' (১৮৭৩) বঙ্কিমচন্দ্র চট্টোপাধ্যায়ের উপন্যাস।",
+      "topic": "বাংলা সাহিত্য",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P029",
+      "questionText": "'নৌকাডুবি' উপন্যাসটি কার লেখা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রবীন্দ্রনাথ ঠাকুর"
+        },
+        {
+          "letter": "B",
+          "text": "বঙ্কিমচন্দ্র চট্টোপাধ্যায়"
+        },
+        {
+          "letter": "C",
+          "text": "শরৎচন্দ্র চট্টোপাধ্যায়"
+        },
+        {
+          "letter": "D",
+          "text": "বিভূতিভূষণ বন্দ্যোপাধ্যায়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'নৌকাডুবি' উপন্যাসটি রবীন্দ্রনাথ ঠাকুরের লেখা।",
+      "topic": "বাংলা সাহিত্য",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P030",
+      "questionText": "'পাঠক' শব্দে কোন প্রত্যয় যুক্ত হয়েছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অক"
+        },
+        {
+          "letter": "B",
+          "text": "আলু"
+        },
+        {
+          "letter": "C",
+          "text": "ইত"
+        },
+        {
+          "letter": "D",
+          "text": "আন"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'পাঠক' শব্দে পঠ্ ধাতুর সঙ্গে 'অক' প্রত্যয় যুক্ত হয়েছে।",
+      "topic": "প্রত্যয়",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P442",
+      "questionText": "'পরিষ্কার' শব্দের সন্ধি বিচ্ছেদ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পরি + কার"
+        },
+        {
+          "letter": "B",
+          "text": "পরী + কার"
+        },
+        {
+          "letter": "C",
+          "text": "পর + ষ্কার"
+        },
+        {
+          "letter": "D",
+          "text": "পরি + ষ্কার"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "পরি + কার = পরিষ্কার (ষ-ত্ব বিধান অনুযায়ী)।",
+      "topic": "সন্ধি",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P443",
+      "questionText": "'নিরাপদ' শব্দের সন্ধি বিচ্ছেদ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নির্ + আপদ"
+        },
+        {
+          "letter": "B",
+          "text": "নি + রাপদ"
+        },
+        {
+          "letter": "C",
+          "text": "নিরা + পদ"
+        },
+        {
+          "letter": "D",
+          "text": "নীর + আপদ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "নির্ + আপদ = নিরাপদ।",
+      "topic": "সন্ধি",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P444",
+      "questionText": "'বনৌষধি' শব্দের সন্ধি বিচ্ছেদ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বন + ঔষধি"
+        },
+        {
+          "letter": "B",
+          "text": "বনো + ঔষধি"
+        },
+        {
+          "letter": "C",
+          "text": "বন + ওষধি"
+        },
+        {
+          "letter": "D",
+          "text": "বনৌ + ষধি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বন + ঔষধি = বনৌষধি (অ + ঔ = ঔ)।",
+      "topic": "সন্ধি",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P445",
+      "questionText": "'উল্লেখ' শব্দের সন্ধি বিচ্ছেদ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "উৎ + লেখ"
+        },
+        {
+          "letter": "B",
+          "text": "উল্ + লেখ"
+        },
+        {
+          "letter": "C",
+          "text": "উ + ল্লেখ"
+        },
+        {
+          "letter": "D",
+          "text": "উৎ + ল্যাখ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "উৎ + লেখ = উল্লেখ।",
+      "topic": "সন্ধি",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P446",
+      "questionText": "'সিংহপুরুষ' কোন সমাসের উদাহরণ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দ্বিগু"
+        },
+        {
+          "letter": "B",
+          "text": "উপমান কর্মধারয়"
+        },
+        {
+          "letter": "C",
+          "text": "বহুব্রীহি"
+        },
+        {
+          "letter": "D",
+          "text": "তৎপুরুষ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সিংহের ন্যায় পুরুষ — উপমান কর্মধারয় সমাস।",
+      "topic": "সমাস",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P447",
+      "questionText": "'মহাজন' কোন সমাসের উদাহরণ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দ্বন্দ্ব"
+        },
+        {
+          "letter": "B",
+          "text": "কর্মধারয়"
+        },
+        {
+          "letter": "C",
+          "text": "দ্বিগু"
+        },
+        {
+          "letter": "D",
+          "text": "তৎপুরুষ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "মহান যে জন — কর্মধারয় সমাস।",
+      "topic": "সমাস",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P448",
+      "questionText": "'অনাদর' কোন সমাসের উদাহরণ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দ্বন্দ্ব"
+        },
+        {
+          "letter": "B",
+          "text": "নঞ তৎপুরুষ"
+        },
+        {
+          "letter": "C",
+          "text": "অব্যয়ীভাব"
+        },
+        {
+          "letter": "D",
+          "text": "দ্বিগু"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ন আদর = অনাদর — নঞ তৎপুরুষ সমাস।",
+      "topic": "সমাস",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P449",
+      "questionText": "'কাঁচামিঠা' কোন সমাসের উদাহরণ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দ্বন্দ্ব"
+        },
+        {
+          "letter": "B",
+          "text": "কর্মধারয়"
+        },
+        {
+          "letter": "C",
+          "text": "দ্বিগু"
+        },
+        {
+          "letter": "D",
+          "text": "বহুব্রীহি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "কাঁচা অথচ মিঠা — কর্মধারয় সমাস।",
+      "topic": "সমাস",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P450",
+      "questionText": "'মা শিশুকে দুধ খাওয়ান' — 'শিশুকে' কোন কারক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কর্তৃ"
+        },
+        {
+          "letter": "B",
+          "text": "কর্ম"
+        },
+        {
+          "letter": "C",
+          "text": "করণ"
+        },
+        {
+          "letter": "D",
+          "text": "সম্প্রদান"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "খাওয়ানোর কাজের বিষয় শিশু — কর্মকারক।",
+      "topic": "কারক",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P451",
+      "questionText": "'আমি ঢাকা যাব' — 'ঢাকা' কোন কারক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অধিকরণ"
+        },
+        {
+          "letter": "B",
+          "text": "কর্ম"
+        },
+        {
+          "letter": "C",
+          "text": "করণ"
+        },
+        {
+          "letter": "D",
+          "text": "অপাদান"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "গন্তব্য স্থান কর্মকারক হয়।",
+      "topic": "কারক",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P452",
+      "questionText": "'গাছে ফুল ফুটেছে' — 'গাছে' কোন কারক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "করণ"
+        },
+        {
+          "letter": "B",
+          "text": "অধিকরণ"
+        },
+        {
+          "letter": "C",
+          "text": "অপাদান"
+        },
+        {
+          "letter": "D",
+          "text": "সম্প্রদান"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ফোটার স্থান গাছ — অধিকরণ কারক।",
+      "topic": "কারক",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P453",
+      "questionText": "'তিলকে তাল করা' বাগধারাটির অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সামান্য বিষয়কে বড় করা"
+        },
+        {
+          "letter": "B",
+          "text": "তিল চাষ করা"
+        },
+        {
+          "letter": "C",
+          "text": "তাল গাছ লাগানো"
+        },
+        {
+          "letter": "D",
+          "text": "ছোট কাজ করা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "তিলকে তাল করা অর্থ সামান্য বিষয়কে বড় করে দেখানো।",
+      "topic": "বাগধারা",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P454",
+      "questionText": "'আকাশ পাতাল' বাগধারাটির অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অনেক দূর"
+        },
+        {
+          "letter": "B",
+          "text": "বিস্তর ব্যবধান"
+        },
+        {
+          "letter": "C",
+          "text": "উঁচু-নিচু"
+        },
+        {
+          "letter": "D",
+          "text": "আকাশ ও মাটি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "আকাশ পাতাল অর্থ বিস্তর ব্যবধান।",
+      "topic": "বাগধারা",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P455",
+      "questionText": "'চিনির বলদ' বাগধারাটির অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অন্যের জন্য পরিশ্রম করা"
+        },
+        {
+          "letter": "B",
+          "text": "মিষ্টি খেতে ভালোবাসা"
+        },
+        {
+          "letter": "C",
+          "text": "অলস বসে থাকা"
+        },
+        {
+          "letter": "D",
+          "text": "ধনী হওয়া"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'চিনির বলদ' বলতে অন্যের জন্য পরিশ্রম করা বোঝায়।",
+      "topic": "বাগধারা",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P456",
+      "questionText": "'দূরদর্শী' শব্দের শুদ্ধ বানান কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দূরদর্শী"
+        },
+        {
+          "letter": "B",
+          "text": "দুরদর্শী"
+        },
+        {
+          "letter": "C",
+          "text": "দূরদরশী"
+        },
+        {
+          "letter": "D",
+          "text": "দূরদর্শি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'দূরদর্শী' শব্দের শুদ্ধ বানান দূরদর্শী।",
+      "topic": "বানান",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P457",
+      "questionText": "'বিভীষিকা' শব্দের শুদ্ধ বানান কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বিভীষিকা"
+        },
+        {
+          "letter": "B",
+          "text": "বিভিষিকা"
+        },
+        {
+          "letter": "C",
+          "text": "বিবীষিকা"
+        },
+        {
+          "letter": "D",
+          "text": "বিভীষীকা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'বিভীষিকা' শব্দের শুদ্ধ বানান বিভীষিকা।",
+      "topic": "বানান",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P458",
+      "questionText": "'তারা' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নক্ষত্র"
+        },
+        {
+          "letter": "B",
+          "text": "চাঁদ"
+        },
+        {
+          "letter": "C",
+          "text": "সূর্য"
+        },
+        {
+          "letter": "D",
+          "text": "মেঘ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'তারা'-এর সমার্থক শব্দ নক্ষত্র।",
+      "topic": "সমার্থক শব্দ",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P459",
+      "questionText": "'পাতা' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পল্লব"
+        },
+        {
+          "letter": "B",
+          "text": "ফুল"
+        },
+        {
+          "letter": "C",
+          "text": "ডাল"
+        },
+        {
+          "letter": "D",
+          "text": "গাছ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'পাতা'-এর সমার্থক শব্দ পল্লব।",
+      "topic": "সমার্থক শব্দ",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P460",
+      "questionText": "'দুপুর' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মধ্যাহ্ন"
+        },
+        {
+          "letter": "B",
+          "text": "সকাল"
+        },
+        {
+          "letter": "C",
+          "text": "রাত"
+        },
+        {
+          "letter": "D",
+          "text": "সন্ধ্যা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'দুপুর'-এর সমার্থক শব্দ মধ্যাহ্ন।",
+      "topic": "সমার্থক শব্দ",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P461",
+      "questionText": "'মিলন' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বিচ্ছেদ"
+        },
+        {
+          "letter": "B",
+          "text": "সাক্ষাৎ"
+        },
+        {
+          "letter": "C",
+          "text": "সংযোগ"
+        },
+        {
+          "letter": "D",
+          "text": "একতা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'মিলন'-এর বিপরীত শব্দ 'বিচ্ছেদ'।",
+      "topic": "বিপরীতার্থক শব্দ",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P462",
+      "questionText": "'ঘৃণা' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভালোবাসা"
+        },
+        {
+          "letter": "B",
+          "text": "রাগ"
+        },
+        {
+          "letter": "C",
+          "text": "ভয়"
+        },
+        {
+          "letter": "D",
+          "text": "দুঃখ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'ঘৃণা'-এর বিপরীত শব্দ ভালোবাসা।",
+      "topic": "বিপরীতার্থক শব্দ",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P463",
+      "questionText": "'সকাল' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দুপুর"
+        },
+        {
+          "letter": "B",
+          "text": "সন্ধ্যা"
+        },
+        {
+          "letter": "C",
+          "text": "রাত"
+        },
+        {
+          "letter": "D",
+          "text": "বিকেল"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সকালের বিপরীত সন্ধ্যা।",
+      "topic": "বিপরীতার্থক শব্দ",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P464",
+      "questionText": "'যা সহজে ভাঙা যায়' — এক কথায় কী হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অভঙ্গুর"
+        },
+        {
+          "letter": "B",
+          "text": "ভঙ্গুর"
+        },
+        {
+          "letter": "C",
+          "text": "ভগ্ন"
+        },
+        {
+          "letter": "D",
+          "text": "নমনীয়"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "যা সহজে ভাঙা যায় — ভঙ্গুর।",
+      "topic": "এক কথায় প্রকাশ",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P465",
+      "questionText": "'যা চোখে দেখা যায়' — এক কথায় কী হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দৃশ্যমান"
+        },
+        {
+          "letter": "B",
+          "text": "অদৃশ্য"
+        },
+        {
+          "letter": "C",
+          "text": "অস্পষ্ট"
+        },
+        {
+          "letter": "D",
+          "text": "দূরবর্তী"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "যা চোখে দেখা যায় তাকে দৃশ্যমান বলে।",
+      "topic": "এক কথায় প্রকাশ",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P466",
+      "questionText": "'বিদ্রোহী কবি' উপাধি কার?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রবীন্দ্রনাথ ঠাকুর"
+        },
+        {
+          "letter": "B",
+          "text": "কাজী নজরুল ইসলাম"
+        },
+        {
+          "letter": "C",
+          "text": "জসীমউদ্দীন"
+        },
+        {
+          "letter": "D",
+          "text": "সুকান্ত ভট্টাচার্য"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "কাজী নজরুল ইসলাম 'বিদ্রোহী কবি' নামে পরিচিত।",
+      "topic": "বাংলা সাহিত্য",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P467",
+      "questionText": "সুকান্ত ভট্টাচার্যের 'ছাড়পত্র' কাব্য প্রকাশিত হয় কত সালে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯৪৫"
+        },
+        {
+          "letter": "B",
+          "text": "১৯৪৭"
+        },
+        {
+          "letter": "C",
+          "text": "১৯৪৮"
+        },
+        {
+          "letter": "D",
+          "text": "১৯৫০"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'ছাড়পত্র' সুকান্তের মৃত্যুর পর ১৯৪৮ সালে প্রকাশিত হয়।",
+      "topic": "বাংলা সাহিত্য",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P468",
+      "questionText": "'ইন্দিরা' উপন্যাসের রচয়িতা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বঙ্কিমচন্দ্র চট্টোপাধ্যায়"
+        },
+        {
+          "letter": "B",
+          "text": "দীনবন্ধু মিত্র"
+        },
+        {
+          "letter": "C",
+          "text": "মীর মশাররফ হোসেন"
+        },
+        {
+          "letter": "D",
+          "text": "প্যারীচাঁদ মিত্র"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'ইন্দিরা' উপন্যাসের রচয়িতা বঙ্কিমচন্দ্র চট্টোপাধ্যায়।",
+      "topic": "বাংলা সাহিত্য",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P470",
+      "questionText": "'আলালের ঘরের দুলাল' উপন্যাসের রচয়িতা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বঙ্কিমচন্দ্র চট্টোপাধ্যায়"
+        },
+        {
+          "letter": "B",
+          "text": "প্যারীচাঁদ মিত্র"
+        },
+        {
+          "letter": "C",
+          "text": "শরৎচন্দ্র চট্টোপাধ্যায়"
+        },
+        {
+          "letter": "D",
+          "text": "বিভূতিভূষণ বন্দ্যোপাধ্যায়"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'আলালের ঘরের দুলাল' (১৮৫৮) প্যারীচাঁদ মিত্রের উপন্যাস।",
+      "topic": "বাংলা সাহিত্য",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P471",
+      "questionText": "বাংলা বর্ণমালায় মাত্রাযুক্ত বর্ণ কয়টি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১০টি"
+        },
+        {
+          "letter": "B",
+          "text": "২৬টি"
+        },
+        {
+          "letter": "C",
+          "text": "৩২টি"
+        },
+        {
+          "letter": "D",
+          "text": "৮টি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বাংলা বর্ণমালায় মাত্রাযুক্ত বর্ণ ২৬টি, অর্ধমাত্রাযুক্ত ৮টি ও মাত্রাহীন ১০টি।",
+      "topic": "ধ্বনি",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P472",
+      "questionText": "বাংলা ভাষায় স্পর্শধ্বনি কয়টি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২০টি"
+        },
+        {
+          "letter": "B",
+          "text": "২৫টি"
+        },
+        {
+          "letter": "C",
+          "text": "৩০টি"
+        },
+        {
+          "letter": "D",
+          "text": "১৬টি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বাংলা ভাষায় স্পর্শধ্বনি ২৫টি (ক থেকে ম পর্যন্ত)।",
+      "topic": "ধ্বনি",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P473",
+      "questionText": "বাংলা ভাষায় যৌগিক স্বরধ্বনি কয়টি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১১টি"
+        },
+        {
+          "letter": "B",
+          "text": "১৫টি"
+        },
+        {
+          "letter": "C",
+          "text": "২৫টি"
+        },
+        {
+          "letter": "D",
+          "text": "৭টি"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "বাংলা ভাষায় যৌগিক স্বরধ্বনি ২৫টি।",
+      "topic": "ধ্বনি",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P474",
+      "questionText": "'পরাজয়' শব্দে কোন উপসর্গ যুক্ত হয়েছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পর"
+        },
+        {
+          "letter": "B",
+          "text": "পরা"
+        },
+        {
+          "letter": "C",
+          "text": "অ"
+        },
+        {
+          "letter": "D",
+          "text": "জয়"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "পরা + জয় = পরাজয় (পরা উপসর্গ)।",
+      "topic": "উপসর্গ",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P475",
+      "questionText": "'মানবী' শব্দে কোন প্রত্যয় যুক্ত হয়েছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ই"
+        },
+        {
+          "letter": "B",
+          "text": "ঈ"
+        },
+        {
+          "letter": "C",
+          "text": "আ"
+        },
+        {
+          "letter": "D",
+          "text": "অ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "মানব + ঈ = মানবী (ঈ প্রত্যয়)।",
+      "topic": "প্রত্যয়",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-P476",
+      "questionText": "'পুত্র' শব্দের স্ত্রীলিঙ্গ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পুত্রী"
+        },
+        {
+          "letter": "B",
+          "text": "কন্যা"
+        },
+        {
+          "letter": "C",
+          "text": "মেয়ে"
+        },
+        {
+          "letter": "D",
+          "text": "বালিকা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "পুত্রের স্ত্রীলিঙ্গ কন্যা।",
+      "topic": "লিঙ্গ",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-0383",
+      "questionText": "বাংলা বর্ণমালায় মোট কয়টি বর্ণ আছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫০টি"
+        },
+        {
+          "letter": "B",
+          "text": "৪৯টি"
+        },
+        {
+          "letter": "C",
+          "text": "৫২টি"
+        },
+        {
+          "letter": "D",
+          "text": "৪৫টি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বাংলা বর্ণমালায় স্বরবর্ণ ১১টি ও ব্যঞ্জনবর্ণ ৩৯টি — মোট ৫০টি।",
+      "topic": "বর্ণমালা",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-0384",
+      "questionText": "বাংলা স্বরবর্ণ কয়টি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৭টি"
+        },
+        {
+          "letter": "B",
+          "text": "১১টি"
+        },
+        {
+          "letter": "C",
+          "text": "১৩টি"
+        },
+        {
+          "letter": "D",
+          "text": "৯টি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বাংলা স্বরবর্ণ ১১টি: অ, আ, ই, ঈ, উ, ঊ, ঋ, এ, ঐ, ও, ঔ।",
+      "topic": "বর্ণমালা",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-0385",
+      "questionText": "বাংলা ব্যঞ্জনবর্ণ কয়টি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩৯টি"
+        },
+        {
+          "letter": "B",
+          "text": "৩৫টি"
+        },
+        {
+          "letter": "C",
+          "text": "৪০টি"
+        },
+        {
+          "letter": "D",
+          "text": "৩৩টি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বাংলা ব্যঞ্জনবর্ণ ৩৯টি।",
+      "topic": "বর্ণমালা",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-0386",
+      "questionText": "বাংলা ভাষার জন্ম কোন শতকে বলে ধরা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সপ্তম শতক"
+        },
+        {
+          "letter": "B",
+          "text": "দশম শতক"
+        },
+        {
+          "letter": "C",
+          "text": "পঞ্চদশ শতক"
+        },
+        {
+          "letter": "D",
+          "text": "অষ্টাদশ শতক"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বাংলা ভাষার জন্ম সপ্তম শতকের দিকে বলে ভাষাবিদরা মনে করেন।",
+      "topic": "বাংলা সাহিত্যের ইতিহাস",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-0387",
+      "questionText": "সূর্যোদয় শব্দের সন্ধি বিচ্ছেদ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সূর্যো+দয়"
+        },
+        {
+          "letter": "B",
+          "text": "সূর্য+ওদয়"
+        },
+        {
+          "letter": "C",
+          "text": "সূর্য+উদয়"
+        },
+        {
+          "letter": "D",
+          "text": "সূর্য্য+উদয়"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সূর্যোদয় শব্দের সন্ধি বিচ্ছেদ সূর্য+উদয়।",
+      "topic": "বাংলা ব্যাকরণ — সন্ধি",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-0388",
+      "questionText": "সপ্তর্ষি কোন সমাসের উদাহরণ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বহুব্রীহি"
+        },
+        {
+          "letter": "B",
+          "text": "কর্মধারয়"
+        },
+        {
+          "letter": "C",
+          "text": "দ্বিগু"
+        },
+        {
+          "letter": "D",
+          "text": "তৎপুরুষ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সপ্তর্ষি দ্বিগু সমাসের উদাহরণ।",
+      "topic": "বাংলা ব্যাকরণ — সমাস",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-0389",
+      "questionText": "'রহিম বই পড়ে।' — 'বই' কোন কারক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কর্ম কারক"
+        },
+        {
+          "letter": "B",
+          "text": "কর্তৃ কারক"
+        },
+        {
+          "letter": "C",
+          "text": "করণ কারক"
+        },
+        {
+          "letter": "D",
+          "text": "অধিকরণ কারক"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ক্রিয়ার কাজ যার ওপর করা হয় তা কর্ম কারক; এখানে পড়ার কাজ বইয়ের ওপর।",
+      "topic": "বাংলা ব্যাকরণ — কারক",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-0390",
+      "questionText": "সঠিক বানানটি বেছে নাও —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পরিষ্কার"
+        },
+        {
+          "letter": "B",
+          "text": "পরিস্কার"
+        },
+        {
+          "letter": "C",
+          "text": "পরিষকার"
+        },
+        {
+          "letter": "D",
+          "text": "পরিসকার"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "শুদ্ধ বানান 'পরিষ্কার'।",
+      "topic": "বাংলা ব্যাকরণ — বানান",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-0391",
+      "questionText": "'আকাশকুসুম' বাগধারাটির অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অসম্ভব কল্পনা"
+        },
+        {
+          "letter": "B",
+          "text": "আকাশের ফুল"
+        },
+        {
+          "letter": "C",
+          "text": "সুন্দর ফুল"
+        },
+        {
+          "letter": "D",
+          "text": "উঁচু আকাশ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'আকাশকুসুম' অর্থ অসম্ভব কল্পনা বা অবাস্তব আশা।",
+      "topic": "বাগধারা",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-0392",
+      "questionText": "'আলো' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আঁধার"
+        },
+        {
+          "letter": "B",
+          "text": "রোদ"
+        },
+        {
+          "letter": "C",
+          "text": "দিন"
+        },
+        {
+          "letter": "D",
+          "text": "সকাল"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "আলোর বিপরীত আঁধার (অন্ধকার)।",
+      "topic": "বিপরীতার্থক শব্দ",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-0393",
+      "questionText": "নিচের কোনটি 'চাঁদ' শব্দের সমার্থক নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শশী"
+        },
+        {
+          "letter": "B",
+          "text": "চন্দ্র"
+        },
+        {
+          "letter": "C",
+          "text": "সুধাকর"
+        },
+        {
+          "letter": "D",
+          "text": "তারা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "শশী, চন্দ্র ও সুধাকর 'চাঁদ' শব্দের সমার্থক; 'তারা' অর্থ নক্ষত্র, তাই এটি সমার্থক নয়।",
+      "topic": "সমার্থক শব্দ",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-0394",
+      "questionText": "'যা করা হয়নি' — এক কথায় কী হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অকৃত"
+        },
+        {
+          "letter": "B",
+          "text": "অকথ্য"
+        },
+        {
+          "letter": "C",
+          "text": "অসম্ভব"
+        },
+        {
+          "letter": "D",
+          "text": "অনন্ত"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'যা করা হয়নি' = অকৃত।",
+      "topic": "এক কথায় প্রকাশ",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-0395",
+      "questionText": "'ছাড়পত্র' কাব্যের রচয়িতা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সুকান্ত ভট্টাচার্য"
+        },
+        {
+          "letter": "B",
+          "text": "জসীমউদ্দীন"
+        },
+        {
+          "letter": "C",
+          "text": "কাজী নজরুল ইসলাম"
+        },
+        {
+          "letter": "D",
+          "text": "আহসান হাবীব"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ছাড়পত্র (১৯৪৮) কিশোর কবি সুকান্ত ভট্টাচার্যের কাব্যগ্রন্থ।",
+      "topic": "বাংলা সাহিত্য",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-0396",
+      "questionText": "'গীতাঞ্জলি' কত সালে প্রকাশিত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯১০"
+        },
+        {
+          "letter": "B",
+          "text": "১৯১৩"
+        },
+        {
+          "letter": "C",
+          "text": "১৯০৫"
+        },
+        {
+          "letter": "D",
+          "text": "১৯২২"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "গীতাঞ্জলি ১৯১০ সালে প্রকাশিত হয়; এর ইংরেজি অনুবাদের জন্য রবীন্দ্রনাথ ১৯১৩ সালে নোবেল পান।",
+      "topic": "বাংলা সাহিত্য",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-0397",
+      "questionText": "নিচের কোনটি তৎসম উপসর্গ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্র"
+        },
+        {
+          "letter": "B",
+          "text": "অ"
+        },
+        {
+          "letter": "C",
+          "text": "অজ"
+        },
+        {
+          "letter": "D",
+          "text": "অনা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'প্র' সংস্কৃত (তৎসম) উপসর্গ; অ, অজ, অনা বাংলা উপসর্গ।",
+      "topic": "বাংলা ব্যাকরণ — উপসর্গ",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-0398",
+      "questionText": "'সভাপতি' শব্দের স্ত্রীলিঙ্গ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সভানেত্রী"
+        },
+        {
+          "letter": "B",
+          "text": "সভাপত্নী"
+        },
+        {
+          "letter": "C",
+          "text": "সভাপতিনী"
+        },
+        {
+          "letter": "D",
+          "text": "সভানেতা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'সভাপতি' শব্দের স্ত্রীলিঙ্গ 'সভানেত্রী'।",
+      "topic": "বাংলা ব্যাকরণ — লিঙ্গ",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-0399",
+      "questionText": "'গরু' শব্দের বহুবচন কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গরুগুলো"
+        },
+        {
+          "letter": "B",
+          "text": "গরুটি"
+        },
+        {
+          "letter": "C",
+          "text": "গরুরা"
+        },
+        {
+          "letter": "D",
+          "text": "গরুগণ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "প্রাণীবাচক শব্দে বহুবচনে 'গুলো' ব্যবহৃত হয়: গরুগুলো।",
+      "topic": "বাংলা ব্যাকরণ — বচন",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-0400",
+      "questionText": "'বড়দিদি' উপন্যাসের রচয়িতা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শরৎচন্দ্র চট্টোপাধ্যায়"
+        },
+        {
+          "letter": "B",
+          "text": "বঙ্কিমচন্দ্র চট্টোপাধ্যায়"
+        },
+        {
+          "letter": "C",
+          "text": "বিভূতিভূষণ বন্দ্যোপাধ্যায়"
+        },
+        {
+          "letter": "D",
+          "text": "তারাশঙ্কর বন্দ্যোপাধ্যায়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বড়দিদি (১৯১৩) শরৎচন্দ্র চট্টোপাধ্যায়ের প্রথম উপন্যাস।",
+      "topic": "বাংলা সাহিত্য",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-0401",
+      "questionText": "মহেশ্বর শব্দের সন্ধি বিচ্ছেদ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মহ+ঈশ্বর"
+        },
+        {
+          "letter": "B",
+          "text": "মহে+শ্বর"
+        },
+        {
+          "letter": "C",
+          "text": "মহা+ঈশ্বর"
+        },
+        {
+          "letter": "D",
+          "text": "মহা+ইশ্বর"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "মহেশ্বর শব্দের সন্ধি বিচ্ছেদ মহা+ঈশ্বর।",
+      "topic": "বাংলা ব্যাকরণ — সন্ধি",
+      "difficulty": "medium",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-0402",
+      "questionText": "'সুখ' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দুঃখ"
+        },
+        {
+          "letter": "B",
+          "text": "আনন্দ"
+        },
+        {
+          "letter": "C",
+          "text": "শান্তি"
+        },
+        {
+          "letter": "D",
+          "text": "হাসি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সুখের বিপরীত দুঃখ।",
+      "topic": "বিপরীতার্থক শব্দ",
+      "difficulty": "easy",
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    }
+  ]
+}

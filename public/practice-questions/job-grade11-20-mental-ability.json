@@ -1,0 +1,714 @@
+{
+  "slug": "job-grade11-20-mental-ability",
+  "bank": "job",
+  "kind": "practice",
+  "exam": "grade11-20",
+  "examBn": "১১–২০ গ্রেড",
+  "subject": "Mental Ability",
+  "subjectBn": "মানসিক দক্ষতা",
+  "count": 26,
+  "questions": [
+    {
+      "id": "JOBQ-L291",
+      "questionText": "CPU বলতে কী বোঝায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Central Processing Unit"
+        },
+        {
+          "letter": "B",
+          "text": "Central Program Unit"
+        },
+        {
+          "letter": "C",
+          "text": "Computer Processing Unit"
+        },
+        {
+          "letter": "D",
+          "text": "Central Process Unit"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "CPU = Central Processing Unit — কম্পিউটারের মস্তিষ্ক।",
+      "topic": "কম্পিউটার পরিচিতি",
+      "difficulty": "easy",
+      "source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-L292",
+      "questionText": "কম্পিউটারের মস্তিষ্ক কাকে বলা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "CPU"
+        },
+        {
+          "letter": "B",
+          "text": "RAM"
+        },
+        {
+          "letter": "C",
+          "text": "ROM"
+        },
+        {
+          "letter": "D",
+          "text": "Hard Disk"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "CPU-কে কম্পিউটারের মস্তিষ্ক বলা হয়।",
+      "topic": "কম্পিউটার পরিচিতি",
+      "difficulty": "easy",
+      "source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-L293",
+      "questionText": "এক কিলোবাইটে কত বাইট থাকে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১০০ বাইট"
+        },
+        {
+          "letter": "B",
+          "text": "৫১২ বাইট"
+        },
+        {
+          "letter": "C",
+          "text": "১০০০ বাইট"
+        },
+        {
+          "letter": "D",
+          "text": "১০২৪ বাইট"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "১ KB = ১০২৪ বাইট।",
+      "topic": "কম্পিউটার পরিচিতি",
+      "difficulty": "easy",
+      "source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-L294",
+      "questionText": "১ গিগাবাইট (GB) সমান কত মেগাবাইট (MB)?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১০০ MB"
+        },
+        {
+          "letter": "B",
+          "text": "৫১২ MB"
+        },
+        {
+          "letter": "C",
+          "text": "১০০০ MB"
+        },
+        {
+          "letter": "D",
+          "text": "১০২৪ MB"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "১ GB = ১০২৪ MB।",
+      "topic": "কম্পিউটার পরিচিতি",
+      "difficulty": "easy",
+      "source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-L295",
+      "questionText": "কম্পিউটারে তথ্য প্রবেশ করাতে কোন যন্ত্রটি ব্যবহৃত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মনিটর"
+        },
+        {
+          "letter": "B",
+          "text": "প্রিন্টার"
+        },
+        {
+          "letter": "C",
+          "text": "কিবোর্ড"
+        },
+        {
+          "letter": "D",
+          "text": "স্পিকার"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "কিবোর্ড ইনপুট ডিভাইস; মনিটর, প্রিন্টার, স্পিকার আউটপুট ডিভাইস।",
+      "topic": "ইনপুট-আউটপুট",
+      "difficulty": "easy",
+      "source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-L296",
+      "questionText": "কম্পিউটারের ফলাফল ছাপাতে কোন যন্ত্রটি ব্যবহৃত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মাউস"
+        },
+        {
+          "letter": "B",
+          "text": "স্ক্যানার"
+        },
+        {
+          "letter": "C",
+          "text": "প্রিন্টার"
+        },
+        {
+          "letter": "D",
+          "text": "কিবোর্ড"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "প্রিন্টার আউটপুট ডিভাইস।",
+      "topic": "ইনপুট-আউটপুট",
+      "difficulty": "easy",
+      "source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-L297",
+      "questionText": "MS Word-এ তৈরি ফাইল কোন এক্সটেনশনে সংরক্ষিত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": ".xlsx"
+        },
+        {
+          "letter": "B",
+          "text": ".docx"
+        },
+        {
+          "letter": "C",
+          "text": ".pptx"
+        },
+        {
+          "letter": "D",
+          "text": ".txt"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "MS Word ফাইলের এক্সটেনশন .docx।",
+      "topic": "MS Office",
+      "difficulty": "easy",
+      "source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-L298",
+      "questionText": "MS Excel-এ তৈরি ফাইল কোন এক্সটেনশনে সংরক্ষিত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": ".docx"
+        },
+        {
+          "letter": "B",
+          "text": ".xlsx"
+        },
+        {
+          "letter": "C",
+          "text": ".pptx"
+        },
+        {
+          "letter": "D",
+          "text": ".pdf"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "MS Excel ফাইলের এক্সটেনশন .xlsx।",
+      "topic": "MS Office",
+      "difficulty": "easy",
+      "source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-L299",
+      "questionText": "PowerPoint ফাইলের এক্সটেনশন কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": ".docx"
+        },
+        {
+          "letter": "B",
+          "text": ".xlsx"
+        },
+        {
+          "letter": "C",
+          "text": ".pptx"
+        },
+        {
+          "letter": "D",
+          "text": ".jpg"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "PowerPoint ফাইলের এক্সটেনশন .pptx।",
+      "topic": "MS Office",
+      "difficulty": "easy",
+      "source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-L300",
+      "questionText": "কম্পিউটারে কপি করার শর্টকাট কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ctrl + V"
+        },
+        {
+          "letter": "B",
+          "text": "Ctrl + C"
+        },
+        {
+          "letter": "C",
+          "text": "Ctrl + X"
+        },
+        {
+          "letter": "D",
+          "text": "Ctrl + Z"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Ctrl + C = Copy।",
+      "topic": "শর্টকাট",
+      "difficulty": "easy",
+      "source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-L301",
+      "questionText": "কম্পিউটারে পেস্ট করার শর্টকাট কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ctrl + C"
+        },
+        {
+          "letter": "B",
+          "text": "Ctrl + V"
+        },
+        {
+          "letter": "C",
+          "text": "Ctrl + P"
+        },
+        {
+          "letter": "D",
+          "text": "Ctrl + S"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Ctrl + V = Paste।",
+      "topic": "শর্টকাট",
+      "difficulty": "easy",
+      "source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-L303",
+      "questionText": "কম্পিউটারে পূর্বের কাজ বাতিল (Undo) করার শর্টকাট কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ctrl + Y"
+        },
+        {
+          "letter": "B",
+          "text": "Ctrl + Z"
+        },
+        {
+          "letter": "C",
+          "text": "Ctrl + U"
+        },
+        {
+          "letter": "D",
+          "text": "Ctrl + R"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Ctrl + Z = Undo।",
+      "topic": "শর্টকাট",
+      "difficulty": "easy",
+      "source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-L304",
+      "questionText": "সব কিছু নির্বাচন (Select All) করার শর্টকাট কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ctrl + A"
+        },
+        {
+          "letter": "B",
+          "text": "Ctrl + S"
+        },
+        {
+          "letter": "C",
+          "text": "Ctrl + E"
+        },
+        {
+          "letter": "D",
+          "text": "Ctrl + L"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Ctrl + A = Select All।",
+      "topic": "শর্টকাট",
+      "difficulty": "easy",
+      "source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-L305",
+      "questionText": "প্রিন্ট করার শর্টকাট কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ctrl + P"
+        },
+        {
+          "letter": "B",
+          "text": "Ctrl + R"
+        },
+        {
+          "letter": "C",
+          "text": "Ctrl + T"
+        },
+        {
+          "letter": "D",
+          "text": "Ctrl + W"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Ctrl + P = Print।",
+      "topic": "শর্টকাট",
+      "difficulty": "easy",
+      "source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-L306",
+      "questionText": "WWW-এর উদ্ভাবক কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বিল গেটস"
+        },
+        {
+          "letter": "B",
+          "text": "টিম বার্নার্স-লি"
+        },
+        {
+          "letter": "C",
+          "text": "স্টিভ জবস"
+        },
+        {
+          "letter": "D",
+          "text": "চার্লস ব্যাবেজ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ওয়ার্ল্ড ওয়াইড ওয়েবের উদ্ভাবক টিম বার্নার্স-লি।",
+      "topic": "ইন্টারনেট",
+      "difficulty": "easy",
+      "source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-L310",
+      "questionText": "দশমিক ৫-এর বাইনারি মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১০১"
+        },
+        {
+          "letter": "B",
+          "text": "১১০"
+        },
+        {
+          "letter": "C",
+          "text": "১০০"
+        },
+        {
+          "letter": "D",
+          "text": "১১১"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "৫₁₀ = ১০১₂।",
+      "topic": "সংখ্যা পদ্ধতি",
+      "difficulty": "medium",
+      "source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-L311",
+      "questionText": "কম্পিউটারের মস্তিষ্ক বলা হয় কোনটিকে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মনিটর"
+        },
+        {
+          "letter": "B",
+          "text": "কিবোর্ড"
+        },
+        {
+          "letter": "C",
+          "text": "সিপিইউ"
+        },
+        {
+          "letter": "D",
+          "text": "হার্ডডিস্ক"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সিপিইউ (CPU) কম্পিউটারের মস্তিষ্ক।",
+      "topic": "কম্পিউটার পরিচিতি",
+      "difficulty": "easy",
+      "source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-L312",
+      "questionText": "কম্পিউটারে তথ্যের সবচেয়ে ছোট একক কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বিট"
+        },
+        {
+          "letter": "B",
+          "text": "বাইট"
+        },
+        {
+          "letter": "C",
+          "text": "কিলোবাইট"
+        },
+        {
+          "letter": "D",
+          "text": "মেগাবাইট"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বিট (binary digit, ০ বা ১) কম্পিউটারে তথ্যের সবচেয়ে ছোট একক; ৮ বিটে ১ বাইট হয়।",
+      "topic": "স্মৃতি",
+      "difficulty": "medium",
+      "source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-L313",
+      "questionText": "কম্পিউটার পরিচালনার মূল সফটওয়্যার কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "MS Word"
+        },
+        {
+          "letter": "B",
+          "text": "Windows"
+        },
+        {
+          "letter": "C",
+          "text": "Google Chrome"
+        },
+        {
+          "letter": "D",
+          "text": "MS Excel"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Windows একটি অপারেটিং সিস্টেম।",
+      "topic": "অপারেটিং সিস্টেম",
+      "difficulty": "easy",
+      "source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-L314",
+      "questionText": "ওয়েবসাইটের প্রথম পাতাকে কী বলা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Index page"
+        },
+        {
+          "letter": "B",
+          "text": "Home page"
+        },
+        {
+          "letter": "C",
+          "text": "Web page"
+        },
+        {
+          "letter": "D",
+          "text": "Main page"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ওয়েবসাইটের প্রথম পাতা Home page।",
+      "topic": "ইন্টারনেট",
+      "difficulty": "easy",
+      "source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-L315",
+      "questionText": "ইমেইলে CC-এর পূর্ণরূপ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Common Copy"
+        },
+        {
+          "letter": "B",
+          "text": "Carbon Copy"
+        },
+        {
+          "letter": "C",
+          "text": "Computer Copy"
+        },
+        {
+          "letter": "D",
+          "text": "Central Copy"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "CC = Carbon Copy।",
+      "topic": "ইমেইল",
+      "difficulty": "easy",
+      "source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-L316",
+      "questionText": "'স্প্যাম' বলতে কী বোঝায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গুরুত্বপূর্ণ মেইল"
+        },
+        {
+          "letter": "B",
+          "text": "অবাঞ্ছিত মেইল"
+        },
+        {
+          "letter": "C",
+          "text": "গোপন মেইল"
+        },
+        {
+          "letter": "D",
+          "text": "জরুরি মেইল"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "স্প্যাম হলো অবাঞ্ছিত/অনাকাঙ্ক্ষিত ইমেইল।",
+      "topic": "ইমেইল",
+      "difficulty": "easy",
+      "source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-L317",
+      "questionText": "MS Word-এ লেখা মোটা (Bold) করার শর্টকাট কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ctrl + I"
+        },
+        {
+          "letter": "B",
+          "text": "Ctrl + U"
+        },
+        {
+          "letter": "C",
+          "text": "Ctrl + B"
+        },
+        {
+          "letter": "D",
+          "text": "Ctrl + L"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Ctrl + B = Bold।",
+      "topic": "শর্টকাট",
+      "difficulty": "easy",
+      "source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-L318",
+      "questionText": "MS Word-এ লেখার নিচে দাগ (Underline) দেওয়ার শর্টকাট কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ctrl + U"
+        },
+        {
+          "letter": "B",
+          "text": "Ctrl + I"
+        },
+        {
+          "letter": "C",
+          "text": "Ctrl + B"
+        },
+        {
+          "letter": "D",
+          "text": "Ctrl + D"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Ctrl + U = Underline।",
+      "topic": "শর্টকাট",
+      "difficulty": "easy",
+      "source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-L319",
+      "questionText": "MS Word-এ লেখা বাঁকা (Italic) করার শর্টকাট কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ctrl + B"
+        },
+        {
+          "letter": "B",
+          "text": "Ctrl + I"
+        },
+        {
+          "letter": "C",
+          "text": "Ctrl + U"
+        },
+        {
+          "letter": "D",
+          "text": "Ctrl + T"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Ctrl + I = Italic।",
+      "topic": "শর্টকাট",
+      "difficulty": "easy",
+      "source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-L320",
+      "questionText": "MS Excel-এ C কলাম ও ৫ নম্বর সারির সেলের ঠিকানা কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "5C"
+        },
+        {
+          "letter": "B",
+          "text": "C5"
+        },
+        {
+          "letter": "C",
+          "text": "C-5"
+        },
+        {
+          "letter": "D",
+          "text": "5-C"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Excel-এ সেলের ঠিকানা কলাম + সারি: C5।",
+      "topic": "MS Excel",
+      "difficulty": "medium",
+      "source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    }
+  ]
+}

@@ -44,6 +44,7 @@
 import { PUBLIC_BCS_READING_PASSAGE } from './publicBcsEnglish';
 import {
   QPG_BORDER_CREDIT,
+  QPG_VERIFIED_CHAPTER_ID,
   QPG_WATERMARK_TEXT,
   qpgPaperSections,
   type QpgPaper,
@@ -174,6 +175,14 @@ function el(
  *  across pages. */
 export function buildPaperDom(paper: QpgPaper, opts: QpgPaperDomOptions): HTMLElement {
   const { setup } = paper;
+  // Empty-section wording splits per paper (29 Nov 2026): a paper built
+  // only from the owner-verified BCS English batch keeps "যাচাইকৃত";
+  // any paper touching the Academic practice pool reads "অনুশীলন".
+  // (An empty paper has no questions to judge by — it reads practice,
+  // the safe side: never claim verified without evidence.)
+  const paperVerified =
+    paper.questions.length > 0 &&
+    paper.questions.every((q) => q.chapterId === QPG_VERIFIED_CHAPTER_ID);
   const root = document.createElement('div');
   Object.assign(root.style, {
     width: `${QPG_PAPER_DOM_WIDTH}px`,
@@ -311,7 +320,7 @@ export function buildPaperDom(paper: QpgPaper, opts: QpgPaperDomOptions): HTMLEl
         el('div', item.section.headingBn, { fontSize: '15px', fontWeight: '700', marginBottom: '6px' }),
       );
       block.appendChild(
-        el('div', 'এই বিভাগের যাচাইকৃত প্রশ্ন এখনো তৈরি হয়নি।', {
+        el('div', paperVerified ? 'এই বিভাগের যাচাইকৃত প্রশ্ন এখনো তৈরি হয়নি।' : 'এই বিভাগের অনুশীলন প্রশ্ন এখনো তৈরি হয়নি।', {
           fontSize: '13px', color: '#555555',
         }),
       );

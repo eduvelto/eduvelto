@@ -1,0 +1,390 @@
+{
+  "slug": "admission-gst-general-knowledge",
+  "bank": "admission",
+  "kind": "practice",
+  "exam": "GST",
+  "examBn": "গুচ্ছ ভর্তি পরীক্ষা",
+  "subject": "General Knowledge",
+  "subjectBn": "সাধারণ জ্ঞান",
+  "count": 14,
+  "questions": [
+    {
+      "id": "ADMQ-GST121",
+      "questionText": "The first President of the USA was —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "George Washington"
+        },
+        {
+          "letter": "B",
+          "text": "Abraham Lincoln"
+        },
+        {
+          "letter": "C",
+          "text": "Thomas Jefferson"
+        },
+        {
+          "letter": "D",
+          "text": "John Adams"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "George Washington was the first President of the USA (1789).",
+      "topic": "GK — International",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST122",
+      "questionText": "The Eiffel Tower is in —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Berlin"
+        },
+        {
+          "letter": "B",
+          "text": "London"
+        },
+        {
+          "letter": "C",
+          "text": "Paris"
+        },
+        {
+          "letter": "D",
+          "text": "Rome"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "The Eiffel Tower is in Paris, France.",
+      "topic": "GK — World",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST123",
+      "questionText": "The Great Wall is in —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "China"
+        },
+        {
+          "letter": "B",
+          "text": "India"
+        },
+        {
+          "letter": "C",
+          "text": "Japan"
+        },
+        {
+          "letter": "D",
+          "text": "Egypt"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The Great Wall is in China.",
+      "topic": "GK — World",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST124",
+      "questionText": "The national emblem of Bangladesh has how many stars?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "5"
+        },
+        {
+          "letter": "B",
+          "text": "4"
+        },
+        {
+          "letter": "C",
+          "text": "3"
+        },
+        {
+          "letter": "D",
+          "text": "2"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The national emblem of Bangladesh has four stars, representing the four fundamental principles.",
+      "topic": "GK — Bangladesh",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST125",
+      "questionText": "Bangladesh is bordered by how many countries?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2"
+        },
+        {
+          "letter": "B",
+          "text": "4"
+        },
+        {
+          "letter": "C",
+          "text": "3"
+        },
+        {
+          "letter": "D",
+          "text": "1"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Bangladesh shares borders with only two countries: India and Myanmar.",
+      "topic": "GK — Bangladesh",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST126",
+      "questionText": "The Independence Day of Bangladesh is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "14 April"
+        },
+        {
+          "letter": "B",
+          "text": "21 February"
+        },
+        {
+          "letter": "C",
+          "text": "16 December"
+        },
+        {
+          "letter": "D",
+          "text": "26 March"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Independence Day: 26 March; Victory Day: 16 December.",
+      "topic": "GK — Bangladesh History",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST127",
+      "questionText": "The largest city of Bangladesh is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Sylhet"
+        },
+        {
+          "letter": "B",
+          "text": "Chittagong"
+        },
+        {
+          "letter": "C",
+          "text": "Dhaka"
+        },
+        {
+          "letter": "D",
+          "text": "Khulna"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Dhaka is the largest city of Bangladesh.",
+      "topic": "GK — Bangladesh",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST128",
+      "questionText": "The largest desert in Asia is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Gobi"
+        },
+        {
+          "letter": "B",
+          "text": "Thar"
+        },
+        {
+          "letter": "C",
+          "text": "Sahara"
+        },
+        {
+          "letter": "D",
+          "text": "Arabian"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The Gobi is the largest desert in Asia.",
+      "topic": "GK — World Geography",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST129",
+      "questionText": "The smallest continent is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Antarctica"
+        },
+        {
+          "letter": "B",
+          "text": "Australia"
+        },
+        {
+          "letter": "C",
+          "text": "Africa"
+        },
+        {
+          "letter": "D",
+          "text": "Europe"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Australia is the smallest continent.",
+      "topic": "GK — World Geography",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST130",
+      "questionText": "The headquarters of the World Trade Organization is in —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Paris"
+        },
+        {
+          "letter": "B",
+          "text": "London"
+        },
+        {
+          "letter": "C",
+          "text": "Geneva"
+        },
+        {
+          "letter": "D",
+          "text": "New York"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "The headquarters of the World Trade Organization is in Geneva.",
+      "topic": "GK — International",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST131",
+      "questionText": "The first woman Prime Minister of Bangladesh was —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Sheikh Hasina"
+        },
+        {
+          "letter": "B",
+          "text": "Sufia Kamal"
+        },
+        {
+          "letter": "C",
+          "text": "Begum Rokeya"
+        },
+        {
+          "letter": "D",
+          "text": "Khaleda Zia"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Khaleda Zia became Prime Minister in 1991; Sheikh Hasina first became PM in 1996.",
+      "topic": "GK — Bangladesh Politics",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST132",
+      "questionText": "The national animal of Bangladesh lives mainly in —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Chittagong Hill Tracts"
+        },
+        {
+          "letter": "B",
+          "text": "Cox's Bazar"
+        },
+        {
+          "letter": "C",
+          "text": "Madhupur forest"
+        },
+        {
+          "letter": "D",
+          "text": "Sundarbans"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "The Royal Bengal Tiger, the national animal of Bangladesh, lives mainly in the Sundarbans.",
+      "topic": "GK — Bangladesh",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST134",
+      "questionText": "The first satellite of Bangladesh is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Dhaka-1"
+        },
+        {
+          "letter": "B",
+          "text": "Bangabandhu-1"
+        },
+        {
+          "letter": "C",
+          "text": "Bangabandhu-2"
+        },
+        {
+          "letter": "D",
+          "text": "Padma-1"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Bangabandhu-1, launched in May 2018, is Bangladesh's first satellite.",
+      "topic": "GK — Bangladesh Current",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-GST135",
+      "questionText": "The World Health Organization (WHO) headquarters is in —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "New York"
+        },
+        {
+          "letter": "B",
+          "text": "Geneva"
+        },
+        {
+          "letter": "C",
+          "text": "Paris"
+        },
+        {
+          "letter": "D",
+          "text": "Vienna"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "WHO headquarters is in Geneva, Switzerland.",
+      "topic": "GK — International",
+      "difficulty": "medium",
+      "source": ""
+    }
+  ]
+}

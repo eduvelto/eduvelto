@@ -1,0 +1,822 @@
+{
+  "slug": "admission-du-physics",
+  "bank": "admission",
+  "kind": "practice",
+  "exam": "DU",
+  "examBn": "ঢাকা বিশ্ববিদ্যালয়",
+  "subject": "Physics",
+  "subjectBn": "পদার্থবিজ্ঞান",
+  "count": 30,
+  "questions": [
+    {
+      "id": "ADMQ-DU061",
+      "questionText": "The SI unit of force is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Watt"
+        },
+        {
+          "letter": "B",
+          "text": "Newton"
+        },
+        {
+          "letter": "C",
+          "text": "Pascal"
+        },
+        {
+          "letter": "D",
+          "text": "Joule"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Force = mass × acceleration; SI unit newton (N).",
+      "topic": "Physics 1st — Force",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU062",
+      "questionText": "The acceleration due to gravity (g) is approximately —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "8.9 m/s²"
+        },
+        {
+          "letter": "B",
+          "text": "6.8 m/s²"
+        },
+        {
+          "letter": "C",
+          "text": "10.8 m/s²"
+        },
+        {
+          "letter": "D",
+          "text": "9.8 m/s²"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "g ≈ 9.8 m/s² on Earth's surface.",
+      "topic": "Physics 1st — Gravitation",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU063",
+      "questionText": "Which quantity is a vector?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Velocity"
+        },
+        {
+          "letter": "B",
+          "text": "Work"
+        },
+        {
+          "letter": "C",
+          "text": "Speed"
+        },
+        {
+          "letter": "D",
+          "text": "Distance"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Velocity has both magnitude and direction; speed, distance and work are scalars.",
+      "topic": "Physics 1st — Vector",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU064",
+      "questionText": "Newton's second law states —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "F = m/a"
+        },
+        {
+          "letter": "B",
+          "text": "F = mv"
+        },
+        {
+          "letter": "C",
+          "text": "F = ma"
+        },
+        {
+          "letter": "D",
+          "text": "F = mgh"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "F = ma (force = mass × acceleration).",
+      "topic": "Physics 1st — Newton's Laws",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU065",
+      "questionText": "The work done by a force of 10 N moving an object 5 m in the direction of force is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "15 J"
+        },
+        {
+          "letter": "B",
+          "text": "500 J"
+        },
+        {
+          "letter": "C",
+          "text": "50 J"
+        },
+        {
+          "letter": "D",
+          "text": "2 J"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "W = F × s = 10 × 5 = 50 J.",
+      "topic": "Physics 1st — Work",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU066",
+      "questionText": "Kinetic energy of a body of mass 2 kg moving at 3 m/s is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "9 J"
+        },
+        {
+          "letter": "B",
+          "text": "18 J"
+        },
+        {
+          "letter": "C",
+          "text": "12 J"
+        },
+        {
+          "letter": "D",
+          "text": "6 J"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "KE = ½mv² = ½ × 2 × 9 = 9 J.",
+      "topic": "Physics 1st — Energy",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU067",
+      "questionText": "The SI unit of power is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Newton"
+        },
+        {
+          "letter": "B",
+          "text": "Volt"
+        },
+        {
+          "letter": "C",
+          "text": "Joule"
+        },
+        {
+          "letter": "D",
+          "text": "Watt"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Power = work/time; SI unit watt (W).",
+      "topic": "Physics 1st — Power",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU068",
+      "questionText": "Momentum is defined as —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "mass / velocity"
+        },
+        {
+          "letter": "B",
+          "text": "mass × velocity"
+        },
+        {
+          "letter": "C",
+          "text": "force × time"
+        },
+        {
+          "letter": "D",
+          "text": "mass × acceleration"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Momentum p = mv.",
+      "topic": "Physics 1st — Momentum",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU069",
+      "questionText": "Which of these is conserved in an elastic collision?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Only momentum"
+        },
+        {
+          "letter": "B",
+          "text": "Neither"
+        },
+        {
+          "letter": "C",
+          "text": "Both momentum and kinetic energy"
+        },
+        {
+          "letter": "D",
+          "text": "Only kinetic energy"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "In an elastic collision both momentum and kinetic energy are conserved.",
+      "topic": "Physics 1st — Collision",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU070",
+      "questionText": "The time period of a simple pendulum depends on —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "mass of bob"
+        },
+        {
+          "letter": "B",
+          "text": "length of pendulum"
+        },
+        {
+          "letter": "C",
+          "text": "both mass and amplitude"
+        },
+        {
+          "letter": "D",
+          "text": "amplitude (small)"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "T = 2π√(l/g); depends on length and g, not mass.",
+      "topic": "Physics 1st — Periodic Motion",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU071",
+      "questionText": "Frequency and time period are related by —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "f = T"
+        },
+        {
+          "letter": "B",
+          "text": "f = 1/T"
+        },
+        {
+          "letter": "C",
+          "text": "f = T²"
+        },
+        {
+          "letter": "D",
+          "text": "f = 2T"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "f = 1/T.",
+      "topic": "Physics 1st — Periodic Motion",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU072",
+      "questionText": "The unit of pressure is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Joule"
+        },
+        {
+          "letter": "B",
+          "text": "Watt"
+        },
+        {
+          "letter": "C",
+          "text": "Newton"
+        },
+        {
+          "letter": "D",
+          "text": "Pascal"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Pressure = force/area; SI unit pascal (Pa).",
+      "topic": "Physics 1st — Pressure",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU073",
+      "questionText": "Hooke's law states that stress is proportional to —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "strain"
+        },
+        {
+          "letter": "B",
+          "text": "force"
+        },
+        {
+          "letter": "C",
+          "text": "volume"
+        },
+        {
+          "letter": "D",
+          "text": "area"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Within elastic limit, stress ∝ strain.",
+      "topic": "Physics 1st — Elasticity",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU074",
+      "questionText": "The SI unit of electric current is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ampere"
+        },
+        {
+          "letter": "B",
+          "text": "Coulomb"
+        },
+        {
+          "letter": "C",
+          "text": "Volt"
+        },
+        {
+          "letter": "D",
+          "text": "Ohm"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Current is measured in ampere (A).",
+      "topic": "Physics 2nd — Current Electricity",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU075",
+      "questionText": "Ohm's law is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "V = R/I"
+        },
+        {
+          "letter": "B",
+          "text": "V = I/R"
+        },
+        {
+          "letter": "C",
+          "text": "V = IR"
+        },
+        {
+          "letter": "D",
+          "text": "V = I²R"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "V = IR (voltage = current × resistance).",
+      "topic": "Physics 2nd — Current Electricity",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU076",
+      "questionText": "Resistance of a 10 Ω and 20 Ω resistor in series is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "15 Ω"
+        },
+        {
+          "letter": "B",
+          "text": "200 Ω"
+        },
+        {
+          "letter": "C",
+          "text": "6.67 Ω"
+        },
+        {
+          "letter": "D",
+          "text": "30 Ω"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Series: R = R1 + R2 = 30 Ω.",
+      "topic": "Physics 2nd — Current Electricity",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU077",
+      "questionText": "Resistance of a 10 Ω and 10 Ω resistor in parallel is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "5 Ω"
+        },
+        {
+          "letter": "B",
+          "text": "20 Ω"
+        },
+        {
+          "letter": "C",
+          "text": "100 Ω"
+        },
+        {
+          "letter": "D",
+          "text": "10 Ω"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Parallel: 1/R = 1/10 + 1/10 → R = 5 Ω.",
+      "topic": "Physics 2nd — Current Electricity",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU078",
+      "questionText": "The SI unit of electric charge is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ampere"
+        },
+        {
+          "letter": "B",
+          "text": "Volt"
+        },
+        {
+          "letter": "C",
+          "text": "Ohm"
+        },
+        {
+          "letter": "D",
+          "text": "Coulomb"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Charge is measured in coulomb (C).",
+      "topic": "Physics 2nd — Electrostatics",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU079",
+      "questionText": "Coulomb's law: force between two charges is proportional to —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1/r"
+        },
+        {
+          "letter": "B",
+          "text": "r"
+        },
+        {
+          "letter": "C",
+          "text": "1/r²"
+        },
+        {
+          "letter": "D",
+          "text": "r²"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "F ∝ q1q2/r² (inverse-square law).",
+      "topic": "Physics 2nd — Electrostatics",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU080",
+      "questionText": "The speed of light in vacuum is approximately —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "3 × 10⁸ m/s"
+        },
+        {
+          "letter": "B",
+          "text": "3 × 10¹⁰ m/s"
+        },
+        {
+          "letter": "C",
+          "text": "1.5 × 10⁸ m/s"
+        },
+        {
+          "letter": "D",
+          "text": "3 × 10⁶ m/s"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "c ≈ 3 × 10⁸ m/s.",
+      "topic": "Physics 2nd — Light",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU081",
+      "questionText": "The phenomenon of bending of light at a surface is called —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "reflection"
+        },
+        {
+          "letter": "B",
+          "text": "diffraction"
+        },
+        {
+          "letter": "C",
+          "text": "refraction"
+        },
+        {
+          "letter": "D",
+          "text": "dispersion"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Refraction is the bending of light when it passes from one medium to another.",
+      "topic": "Physics 2nd — Light",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU082",
+      "questionText": "The unit of force is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Joule"
+        },
+        {
+          "letter": "B",
+          "text": "Pascal"
+        },
+        {
+          "letter": "C",
+          "text": "Watt"
+        },
+        {
+          "letter": "D",
+          "text": "Newton"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "The SI unit of force is the Newton.",
+      "topic": "Physics 1st — Wave",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU083",
+      "questionText": "Sound waves are —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "transverse"
+        },
+        {
+          "letter": "B",
+          "text": "longitudinal"
+        },
+        {
+          "letter": "C",
+          "text": "standing only"
+        },
+        {
+          "letter": "D",
+          "text": "electromagnetic"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Sound travels as longitudinal waves in air.",
+      "topic": "Physics 1st — Wave/Sound",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU084",
+      "questionText": "The wavelength of a wave with speed 340 m/s and frequency 170 Hz is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "510 m"
+        },
+        {
+          "letter": "B",
+          "text": "0.5 m"
+        },
+        {
+          "letter": "C",
+          "text": "2 m"
+        },
+        {
+          "letter": "D",
+          "text": "57800 m"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "λ = v/f = 340/170 = 2 m.",
+      "topic": "Physics 1st — Wave",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU085",
+      "questionText": "Which mirror forms a virtual, erect and diminished image?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Parabolic mirror"
+        },
+        {
+          "letter": "B",
+          "text": "Convex mirror"
+        },
+        {
+          "letter": "C",
+          "text": "Concave mirror"
+        },
+        {
+          "letter": "D",
+          "text": "Plane mirror"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "A convex mirror always forms virtual, erect, diminished images.",
+      "topic": "Physics 2nd — Light",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU086",
+      "questionText": "The power of a lens is measured in —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "dioptre"
+        },
+        {
+          "letter": "B",
+          "text": "metre"
+        },
+        {
+          "letter": "C",
+          "text": "joule"
+        },
+        {
+          "letter": "D",
+          "text": "watt"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Lens power P = 1/f (metre); unit dioptre (D).",
+      "topic": "Physics 2nd — Light",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU087",
+      "questionText": "1 kilowatt-hour equals —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "360 J"
+        },
+        {
+          "letter": "B",
+          "text": "3.6 × 10⁶ J"
+        },
+        {
+          "letter": "C",
+          "text": "1000 J"
+        },
+        {
+          "letter": "D",
+          "text": "3.6 × 10³ J"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "1 kWh = 1000 W × 3600 s = 3.6 × 10⁶ J.",
+      "topic": "Physics 2nd — Current Electricity",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU088",
+      "questionText": "The magnetic field inside a solenoid is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "non-uniform"
+        },
+        {
+          "letter": "B",
+          "text": "uniform"
+        },
+        {
+          "letter": "C",
+          "text": "zero"
+        },
+        {
+          "letter": "D",
+          "text": "infinite"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Inside a long solenoid the magnetic field is nearly uniform.",
+      "topic": "Physics 2nd — Magnetism",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU089",
+      "questionText": "Which particle has a negative charge?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Proton"
+        },
+        {
+          "letter": "B",
+          "text": "Neutron"
+        },
+        {
+          "letter": "C",
+          "text": "Photon"
+        },
+        {
+          "letter": "D",
+          "text": "Electron"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Electron carries negative charge; proton positive; neutron neutral.",
+      "topic": "Physics 2nd — Atomic Model",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU090",
+      "questionText": "The half-life is the time in which —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "half the atoms decay"
+        },
+        {
+          "letter": "B",
+          "text": "the sample doubles"
+        },
+        {
+          "letter": "C",
+          "text": "all atoms decay"
+        },
+        {
+          "letter": "D",
+          "text": "half the mass is lost by evaporation"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Half-life: time for half of a radioactive sample to decay.",
+      "topic": "Physics 2nd — Nuclear Physics",
+      "difficulty": "medium",
+      "source": ""
+    }
+  ]
+}

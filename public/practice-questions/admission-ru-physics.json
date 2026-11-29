@@ -1,0 +1,552 @@
+{
+  "slug": "admission-ru-physics",
+  "bank": "admission",
+  "kind": "practice",
+  "exam": "RU",
+  "examBn": "রাজশাহী বিশ্ববিদ্যালয়",
+  "subject": "Physics",
+  "subjectBn": "পদার্থবিজ্ঞান",
+  "count": 20,
+  "questions": [
+    {
+      "id": "ADMQ-RU071",
+      "questionText": "The dimension of force is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "[MLT⁻²]"
+        },
+        {
+          "letter": "B",
+          "text": "[M²LT⁻²]"
+        },
+        {
+          "letter": "C",
+          "text": "[MLT⁻¹]"
+        },
+        {
+          "letter": "D",
+          "text": "[ML²T⁻²]"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Force = mass × acceleration → [M][LT⁻²] = [MLT⁻²].",
+      "topic": "Physics 1st — Dimensions",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU072",
+      "questionText": "A car accelerates from 0 to 20 m/s in 5 s. Its acceleration is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "4 m/s²"
+        },
+        {
+          "letter": "B",
+          "text": "5 m/s²"
+        },
+        {
+          "letter": "C",
+          "text": "2 m/s²"
+        },
+        {
+          "letter": "D",
+          "text": "10 m/s²"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "a = (20 − 0)/5 = 4 m/s².",
+      "topic": "Physics 1st — Motion",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU073",
+      "questionText": "The momentum of a 5 kg body moving at 2 m/s is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2.5 kg·m/s"
+        },
+        {
+          "letter": "B",
+          "text": "7 kg·m/s"
+        },
+        {
+          "letter": "C",
+          "text": "20 kg·m/s"
+        },
+        {
+          "letter": "D",
+          "text": "10 kg·m/s"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "p = mv = 5 × 2 = 10 kg·m/s.",
+      "topic": "Physics 1st — Momentum",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU074",
+      "questionText": "The SI unit of impulse is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "J/s"
+        },
+        {
+          "letter": "B",
+          "text": "N·s"
+        },
+        {
+          "letter": "C",
+          "text": "N/m"
+        },
+        {
+          "letter": "D",
+          "text": "kg·m"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Impulse = force × time → N·s.",
+      "topic": "Physics 1st — Momentum",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU075",
+      "questionText": "The work-energy theorem states work done equals —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "change in potential energy only"
+        },
+        {
+          "letter": "B",
+          "text": "zero"
+        },
+        {
+          "letter": "C",
+          "text": "change in kinetic energy"
+        },
+        {
+          "letter": "D",
+          "text": "change in momentum"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Work done = change in kinetic energy.",
+      "topic": "Physics 1st — Work & Energy",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU076",
+      "questionText": "The escape velocity from Earth is about —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "11.2 km/s"
+        },
+        {
+          "letter": "B",
+          "text": "3.7 km/s"
+        },
+        {
+          "letter": "C",
+          "text": "7.9 km/s"
+        },
+        {
+          "letter": "D",
+          "text": "9.8 km/s"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Earth's escape velocity ≈ 11.2 km/s.",
+      "topic": "Physics 1st — Gravitation",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU077",
+      "questionText": "The value of g at the centre of the Earth is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "4.9 m/s²"
+        },
+        {
+          "letter": "B",
+          "text": "9.8 m/s²"
+        },
+        {
+          "letter": "C",
+          "text": "infinite"
+        },
+        {
+          "letter": "D",
+          "text": "zero"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "At Earth's centre g = 0 (mass above cancels).",
+      "topic": "Physics 1st — Gravitation",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU078",
+      "questionText": "The time period of a pendulum of length 1 m (g ≈ 10 m/s²) is about —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "3.14 s"
+        },
+        {
+          "letter": "B",
+          "text": "2 s"
+        },
+        {
+          "letter": "C",
+          "text": "0.5 s"
+        },
+        {
+          "letter": "D",
+          "text": "1 s"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "T = 2π√(l/g) ≈ 2 × 3.14 × √(0.1) ≈ 2 s.",
+      "topic": "Physics 1st — Periodic Motion",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU079",
+      "questionText": "The speed of sound in air at 0°C is about —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "343 m/s"
+        },
+        {
+          "letter": "B",
+          "text": "300 m/s"
+        },
+        {
+          "letter": "C",
+          "text": "332 m/s"
+        },
+        {
+          "letter": "D",
+          "text": "1500 m/s"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Speed of sound in air ≈ 332 m/s at 0°C (≈343 m/s at 20°C).",
+      "topic": "Physics 1st — Sound",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU080",
+      "questionText": "The SI unit of electric field strength is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Both N/C and V/m"
+        },
+        {
+          "letter": "B",
+          "text": "C/N"
+        },
+        {
+          "letter": "C",
+          "text": "N/C"
+        },
+        {
+          "letter": "D",
+          "text": "V/m only"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Electric field E = F/q → N/C, also equal to V/m.",
+      "topic": "Physics 2nd — Electrostatics",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU081",
+      "questionText": "The equivalent resistance of two 6 Ω resistors in parallel is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "12 Ω"
+        },
+        {
+          "letter": "B",
+          "text": "36 Ω"
+        },
+        {
+          "letter": "C",
+          "text": "6 Ω"
+        },
+        {
+          "letter": "D",
+          "text": "3 Ω"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "1/R = 1/6 + 1/6 = 1/3 → R = 3 Ω.",
+      "topic": "Physics 2nd — Current Electricity",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU082",
+      "questionText": "The power dissipated in a 10 Ω resistor carrying 2 A is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "20 W"
+        },
+        {
+          "letter": "B",
+          "text": "40 W"
+        },
+        {
+          "letter": "C",
+          "text": "200 W"
+        },
+        {
+          "letter": "D",
+          "text": "5 W"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "P = I²R = 4 × 10 = 40 W.",
+      "topic": "Physics 2nd — Current Electricity",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU083",
+      "questionText": "A convex lens of focal length 20 cm has power —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "+20 D"
+        },
+        {
+          "letter": "B",
+          "text": "+0.05 D"
+        },
+        {
+          "letter": "C",
+          "text": "−5 D"
+        },
+        {
+          "letter": "D",
+          "text": "+5 D"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "P = 1/f(m) = 1/0.20 = +5 D.",
+      "topic": "Physics 2nd — Light",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU084",
+      "questionText": "The phenomenon responsible for the blue colour of the sky is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "reflection"
+        },
+        {
+          "letter": "B",
+          "text": "diffraction"
+        },
+        {
+          "letter": "C",
+          "text": "refraction"
+        },
+        {
+          "letter": "D",
+          "text": "scattering"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Rayleigh scattering: blue light scatters most.",
+      "topic": "Physics 2nd — Light",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU085",
+      "questionText": "The SI unit of inductance is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Weber"
+        },
+        {
+          "letter": "B",
+          "text": "Farad"
+        },
+        {
+          "letter": "C",
+          "text": "Henry"
+        },
+        {
+          "letter": "D",
+          "text": "Tesla"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Inductance is measured in henry (H).",
+      "topic": "Physics 2nd — Electromagnetism",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU086",
+      "questionText": "The charge of an electron is about —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1.6 × 10⁻²⁷ C"
+        },
+        {
+          "letter": "B",
+          "text": "1.6 × 10⁻¹⁹ C"
+        },
+        {
+          "letter": "C",
+          "text": "1.6 × 10¹⁹ C"
+        },
+        {
+          "letter": "D",
+          "text": "9.1 × 10⁻³¹ C"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "e ≈ 1.6 × 10⁻¹⁹ C (negative).",
+      "topic": "Physics 2nd — Atomic Model",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU087",
+      "questionText": "The mass of an electron is about —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "9.1 × 10⁻³¹ kg"
+        },
+        {
+          "letter": "B",
+          "text": "1.6 × 10⁻¹⁹ kg"
+        },
+        {
+          "letter": "C",
+          "text": "9.1 × 10⁻²⁷ kg"
+        },
+        {
+          "letter": "D",
+          "text": "1.67 × 10⁻²⁷ kg"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Electron mass ≈ 9.1 × 10⁻³¹ kg.",
+      "topic": "Physics 2nd — Atomic Model",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU088",
+      "questionText": "Alpha particles are —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "photons"
+        },
+        {
+          "letter": "B",
+          "text": "helium nuclei"
+        },
+        {
+          "letter": "C",
+          "text": "electrons"
+        },
+        {
+          "letter": "D",
+          "text": "protons"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Alpha particles are helium nuclei (2 protons + 2 neutrons).",
+      "topic": "Physics 2nd — Nuclear Physics",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU089",
+      "questionText": "The unit of radioactivity is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Weber"
+        },
+        {
+          "letter": "B",
+          "text": "Henry"
+        },
+        {
+          "letter": "C",
+          "text": "Curie"
+        },
+        {
+          "letter": "D",
+          "text": "Roentgen only"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Radioactivity is measured in becquerel (SI) or curie.",
+      "topic": "Physics 2nd — Nuclear Physics",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU090",
+      "questionText": "The principle of a transformer is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Coulomb's law"
+        },
+        {
+          "letter": "B",
+          "text": "Hooke's law"
+        },
+        {
+          "letter": "C",
+          "text": "electromagnetic induction"
+        },
+        {
+          "letter": "D",
+          "text": "Ohm's law"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Transformers work by mutual electromagnetic induction.",
+      "topic": "Physics 2nd — Electromagnetism",
+      "difficulty": "easy",
+      "source": ""
+    }
+  ]
+}

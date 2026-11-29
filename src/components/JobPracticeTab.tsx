@@ -112,6 +112,16 @@ export default function JobPracticeTab({ def }: { def: JobExamDef }) {
               {t({ bn: 'মক টেস্ট দেখুন →', en: 'See mock tests →' })}
             </Link>
           </p>
+          {/* Practice drafts (owner order 29 Nov 2026, "sob live koro"):
+              the full Job draft bank as PRACTICE — the drafts page
+              preselects this exam when it has a draft bank (primary
+              bank exam is "primary", hub slug is "primary-teacher");
+              otherwise it opens on the first bank group. */}
+          <p style={{ margin: '12px 0 0' }}>
+            <Link to={`/jobs/practice-drafts?exam=${def.slug === 'primary-teacher' ? 'primary' : def.slug}`} style={{ fontWeight: 600 }}>
+              {t({ bn: 'খসড়া প্রশ্নে অনুশীলন করুন (যাচাই হয়নি) →', en: 'Practice draft questions (not verified) →' })}
+            </Link>
+          </p>
         </Card>
       </Reveal>
     </>

@@ -1,0 +1,795 @@
+{
+  "slug": "job-shared-pool-ict-and-computer",
+  "bank": "job",
+  "kind": "practice",
+  "exam": "shared-pool",
+  "examBn": "সাধারণ ভাণ্ডার",
+  "subject": "ICT and Computer",
+  "subjectBn": "আইসিটি ও কম্পিউটার",
+  "count": 29,
+  "questions": [
+    {
+      "id": "JOBQ-R332",
+      "questionText": "Which device is used to type text into a computer?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Keyboard"
+        },
+        {
+          "letter": "B",
+          "text": "Monitor"
+        },
+        {
+          "letter": "C",
+          "text": "Printer"
+        },
+        {
+          "letter": "D",
+          "text": "Speaker"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "A keyboard is used to type text into a computer.",
+      "topic": "ICT Basics",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R333",
+      "questionText": "Which of the following is a volatile memory?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "RAM"
+        },
+        {
+          "letter": "B",
+          "text": "ROM"
+        },
+        {
+          "letter": "C",
+          "text": "Hard disk"
+        },
+        {
+          "letter": "D",
+          "text": "Pen drive"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "RAM is a volatile memory because its data is lost when the power is switched off.",
+      "topic": "ICT Basics",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R334",
+      "questionText": "Which of the following is a storage device?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "RAM"
+        },
+        {
+          "letter": "B",
+          "text": "ROM"
+        },
+        {
+          "letter": "C",
+          "text": "Hard disk"
+        },
+        {
+          "letter": "D",
+          "text": "CPU"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "A hard disk is a storage device.",
+      "topic": "ICT Basics",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R335",
+      "questionText": "1 kilobyte (KB) equals how many bytes?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "100"
+        },
+        {
+          "letter": "B",
+          "text": "512"
+        },
+        {
+          "letter": "C",
+          "text": "1024"
+        },
+        {
+          "letter": "D",
+          "text": "2048"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "1 KB = 1024 bytes.",
+      "topic": "ICT Basics",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R336",
+      "questionText": "1 megabyte (MB) equals how many kilobytes?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "100"
+        },
+        {
+          "letter": "B",
+          "text": "512"
+        },
+        {
+          "letter": "C",
+          "text": "1000"
+        },
+        {
+          "letter": "D",
+          "text": "1024"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "1 MB = 1024 KB.",
+      "topic": "ICT Basics",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R337",
+      "questionText": "Which memory is known as volatile memory?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ROM"
+        },
+        {
+          "letter": "B",
+          "text": "RAM"
+        },
+        {
+          "letter": "C",
+          "text": "Hard disk"
+        },
+        {
+          "letter": "D",
+          "text": "CD"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "RAM is volatile — its contents are lost when power is switched off.",
+      "topic": "ICT Basics",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R338",
+      "questionText": "Which memory is known as non-volatile memory?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "RAM"
+        },
+        {
+          "letter": "B",
+          "text": "Cache"
+        },
+        {
+          "letter": "C",
+          "text": "ROM"
+        },
+        {
+          "letter": "D",
+          "text": "Register"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ROM is non-volatile — its contents remain when power is switched off.",
+      "topic": "ICT Basics",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R339",
+      "questionText": "What is the binary equivalent of the decimal number 10?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1010"
+        },
+        {
+          "letter": "B",
+          "text": "1001"
+        },
+        {
+          "letter": "C",
+          "text": "1100"
+        },
+        {
+          "letter": "D",
+          "text": "1110"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "10 in decimal = 1010 in binary.",
+      "topic": "Number Systems",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R340",
+      "questionText": "What is the decimal equivalent of binary 1011?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "9"
+        },
+        {
+          "letter": "B",
+          "text": "10"
+        },
+        {
+          "letter": "C",
+          "text": "11"
+        },
+        {
+          "letter": "D",
+          "text": "12"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "1011 binary = 8 + 2 + 1 = 11 decimal.",
+      "topic": "Number Systems",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R341",
+      "questionText": "What is the binary equivalent of the decimal number 25?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "11001"
+        },
+        {
+          "letter": "B",
+          "text": "10101"
+        },
+        {
+          "letter": "C",
+          "text": "11101"
+        },
+        {
+          "letter": "D",
+          "text": "10011"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "25 = 16 + 8 + 1 = 11001 in binary.",
+      "topic": "Number Systems",
+      "difficulty": "hard",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R342",
+      "questionText": "How many bits are there in 1 kilobyte?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1024 bits"
+        },
+        {
+          "letter": "B",
+          "text": "4096 bits"
+        },
+        {
+          "letter": "C",
+          "text": "8192 bits"
+        },
+        {
+          "letter": "D",
+          "text": "8000 bits"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "1 kilobyte = 1024 bytes, and each byte has 8 bits, so 1024 x 8 = 8192 bits.",
+      "topic": "Number Systems",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R343",
+      "questionText": "Which of the following is an application software?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "MS Word"
+        },
+        {
+          "letter": "B",
+          "text": "Windows"
+        },
+        {
+          "letter": "C",
+          "text": "Linux"
+        },
+        {
+          "letter": "D",
+          "text": "Android"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "MS Word is an application software, while Windows, Linux and Android are operating systems.",
+      "topic": "Software",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R344",
+      "questionText": "Which of the following is an example of system software?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "MS PowerPoint"
+        },
+        {
+          "letter": "B",
+          "text": "Operating system"
+        },
+        {
+          "letter": "C",
+          "text": "Adobe Photoshop"
+        },
+        {
+          "letter": "D",
+          "text": "Web browser"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "An operating system is system software; the others are application software.",
+      "topic": "Software",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R345",
+      "questionText": "Which of the following is a web browser?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Google Chrome"
+        },
+        {
+          "letter": "B",
+          "text": "MS Word"
+        },
+        {
+          "letter": "C",
+          "text": "Windows"
+        },
+        {
+          "letter": "D",
+          "text": "Linux"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Google Chrome is a web browser.",
+      "topic": "Software",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R349",
+      "questionText": "What does 'E-mail' stand for?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Electronic Mail"
+        },
+        {
+          "letter": "B",
+          "text": "Express Mail"
+        },
+        {
+          "letter": "C",
+          "text": "Electric Mail"
+        },
+        {
+          "letter": "D",
+          "text": "Efficient Mail"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "E-mail stands for Electronic Mail.",
+      "topic": "Internet & Network",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R350",
+      "questionText": "Which of the following is a search engine?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Google"
+        },
+        {
+          "letter": "B",
+          "text": "Facebook"
+        },
+        {
+          "letter": "C",
+          "text": "WhatsApp"
+        },
+        {
+          "letter": "D",
+          "text": "YouTube"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Google is a search engine.",
+      "topic": "Internet & Network",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R353",
+      "questionText": "What does 'IP' stand for in IP address?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Internet Protocol"
+        },
+        {
+          "letter": "B",
+          "text": "Internal Protocol"
+        },
+        {
+          "letter": "C",
+          "text": "Interface Protocol"
+        },
+        {
+          "letter": "D",
+          "text": "Information Protocol"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "IP stands for Internet Protocol.",
+      "topic": "Internet & Network",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R354",
+      "questionText": "Which shortcut key is used to copy selected text?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ctrl + V"
+        },
+        {
+          "letter": "B",
+          "text": "Ctrl + C"
+        },
+        {
+          "letter": "C",
+          "text": "Ctrl + X"
+        },
+        {
+          "letter": "D",
+          "text": "Ctrl + Z"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Ctrl + C copies; Ctrl + V pastes; Ctrl + X cuts; Ctrl + Z undoes.",
+      "topic": "MS Office",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R355",
+      "questionText": "Which shortcut key is used to paste copied text?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ctrl + C"
+        },
+        {
+          "letter": "B",
+          "text": "Ctrl + V"
+        },
+        {
+          "letter": "C",
+          "text": "Ctrl + P"
+        },
+        {
+          "letter": "D",
+          "text": "Ctrl + S"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Ctrl + V pastes copied text.",
+      "topic": "MS Office",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R356",
+      "questionText": "Which application is used for creating spreadsheets?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "MS Word"
+        },
+        {
+          "letter": "B",
+          "text": "MS Excel"
+        },
+        {
+          "letter": "C",
+          "text": "MS PowerPoint"
+        },
+        {
+          "letter": "D",
+          "text": "MS Access"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "MS Excel is used for spreadsheets.",
+      "topic": "MS Office",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R357",
+      "questionText": "Which application is used for creating presentations?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "MS Word"
+        },
+        {
+          "letter": "B",
+          "text": "MS Excel"
+        },
+        {
+          "letter": "C",
+          "text": "MS PowerPoint"
+        },
+        {
+          "letter": "D",
+          "text": "MS Outlook"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "MS PowerPoint is used for presentations.",
+      "topic": "MS Office",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R358",
+      "questionText": "The default file extension of an MS Word document is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": ".xlsx"
+        },
+        {
+          "letter": "B",
+          "text": ".pptx"
+        },
+        {
+          "letter": "C",
+          "text": ".docx"
+        },
+        {
+          "letter": "D",
+          "text": ".txt"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "The default extension of an MS Word document is .docx.",
+      "topic": "MS Office",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R359",
+      "questionText": "The default file extension of an MS Excel file is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": ".docx"
+        },
+        {
+          "letter": "B",
+          "text": ".xlsx"
+        },
+        {
+          "letter": "C",
+          "text": ".pptx"
+        },
+        {
+          "letter": "D",
+          "text": ".csv"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The default extension of an MS Excel file is .xlsx.",
+      "topic": "MS Office",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R360",
+      "questionText": "Who is known as the father of computer science?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Alan Turing"
+        },
+        {
+          "letter": "B",
+          "text": "Charles Babbage"
+        },
+        {
+          "letter": "C",
+          "text": "Bill Gates"
+        },
+        {
+          "letter": "D",
+          "text": "John von Neumann"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Alan Turing is known as the father of computer science.",
+      "topic": "Computer History",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R361",
+      "questionText": "Who is known as the first computer programmer?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ada Lovelace"
+        },
+        {
+          "letter": "B",
+          "text": "Grace Hopper"
+        },
+        {
+          "letter": "C",
+          "text": "Alan Turing"
+        },
+        {
+          "letter": "D",
+          "text": "Charles Babbage"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Ada Lovelace is regarded as the first computer programmer.",
+      "topic": "Computer History",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R362",
+      "questionText": "The first electronic computer 'ENIAC' was built in —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1940"
+        },
+        {
+          "letter": "B",
+          "text": "1945"
+        },
+        {
+          "letter": "C",
+          "text": "1950"
+        },
+        {
+          "letter": "D",
+          "text": "1960"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ENIAC was completed in 1945.",
+      "topic": "Computer History",
+      "difficulty": "hard",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R363",
+      "questionText": "What does 'VIRUS' stand for in computing?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Vital Information Resources Under Siege"
+        },
+        {
+          "letter": "B",
+          "text": "Virtual Information Resource Under System"
+        },
+        {
+          "letter": "C",
+          "text": "Vital Information Record Under Siege"
+        },
+        {
+          "letter": "D",
+          "text": "Virtual Intelligence Resource Under Siege"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "VIRUS is commonly expanded as Vital Information Resources Under Siege.",
+      "topic": "Security",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R364",
+      "questionText": "Which of the following is an antivirus software?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Avast"
+        },
+        {
+          "letter": "B",
+          "text": "MS Word"
+        },
+        {
+          "letter": "C",
+          "text": "Google Chrome"
+        },
+        {
+          "letter": "D",
+          "text": "Windows Media Player"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Avast is an antivirus software.",
+      "topic": "Security",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R365",
+      "questionText": "The ICT Division of Bangladesh was established under which ministry?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ministry of Education"
+        },
+        {
+          "letter": "B",
+          "text": "Ministry of Posts, Telecommunications and Information Technology"
+        },
+        {
+          "letter": "C",
+          "text": "Ministry of Science and Technology"
+        },
+        {
+          "letter": "D",
+          "text": "Ministry of Finance"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The ICT Division works under the Ministry of Posts, Telecommunications and Information Technology.",
+      "topic": "ICT in Bangladesh",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    }
+  ]
+}

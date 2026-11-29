@@ -545,6 +545,16 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
       '208 verified questions — BCS English Batch 1 (35) and 46th BCS Preliminary PYQs (173), with answers and explanations, by topic. Completely free.',
     crumbEn: 'Recent & Most Repeated',
   },
+  '/jobs/practice-drafts': {
+    title: 'চাকরি পরীক্ষার অনুশীলন প্রশ্ন — ৬,৩৪৮টি খসড়া প্রশ্ন | Eduvelto',
+    description:
+      'বিসিএস, ব্যাংক, প্রাথমিক শিক্ষক, এনটিআরসিএসহ ৬,৩৪৮টি অনুশীলন প্রশ্ন — উত্তর ও ব্যাখ্যাসহ, বিষয় অনুযায়ী। এগুলো খসড়া প্রশ্ন, এখনো যাচাই হয়নি; উত্তর ভুল হতে পারে। সম্পূর্ণ ফ্রি, লগইন ছাড়া।',
+    crumb: 'অনুশীলন প্রশ্ন (খসড়া)',
+    titleEn: 'Job Exam Practice Questions (Drafts) — 6,348 Practice Questions | Eduvelto',
+    descriptionEn:
+      '6,348 practice questions for BCS, Bank, Primary Teacher, NTRCA and more — with answers and explanations, by subject. These are draft questions, not yet verified; answers may be wrong. Completely free, no login.',
+    crumbEn: 'Practice Questions (Drafts)',
+  },
   '/jobs/syllabus-mock': {
     title: 'সিলেবাসভিত্তিক মক পরীক্ষা — চাকরি প্রস্তুতি | Eduvelto',
     description:
@@ -614,6 +624,16 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
     descriptionEn:
       'University admission preparation — patterns and syllabuses, including National University honours. Question patterns, marks and timing. Free on Eduvelto.',
     crumbEn: 'Admission Preparation',
+  },
+  '/admissions/practice-drafts': {
+    title: 'ভর্তি পরীক্ষার অনুশীলন প্রশ্ন — ৯৭৭টি খসড়া প্রশ্ন | Eduvelto',
+    description:
+      'ঢাকা, চট্টগ্রাম, রাজশাহী, জাহাঙ্গীরনগর, গুচ্ছ, মেডিকেল ও প্রকৌশল ভর্তি পরীক্ষার ৯৭৭টি অনুশীলন প্রশ্ন — উত্তর ও ব্যাখ্যাসহ, বিষয় অনুযায়ী। এগুলো খসড়া প্রশ্ন, এখনো যাচাই হয়নি; উত্তর ভুল হতে পারে। সম্পূর্ণ ফ্রি, লগইন ছাড়া।',
+    crumb: 'অনুশীলন প্রশ্ন (খসড়া)',
+    titleEn: 'Admission Practice Questions (Drafts) — 977 Practice Questions | Eduvelto',
+    descriptionEn:
+      '977 practice questions for DU, CU, RU, JU, GST, Medical and Engineering admission tests — with answers and explanations, by subject. These are draft questions, not yet verified; answers may be wrong. Completely free, no login.',
+    crumbEn: 'Practice Questions (Drafts)',
   },
   '/admissions/national-university': {
     title: 'জাতীয় বিশ্ববিদ্যালয় ভর্তি — অনার্স ১ম বর্ষ | Eduvelto',

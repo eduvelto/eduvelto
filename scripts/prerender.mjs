@@ -154,6 +154,10 @@ export const PRERENDER_STATIC_PATHS = [
   // the syllabus-mock pages (hub + one per exam) — real routes
   // that were missing from the sitemap.
   '/jobs/recent-repeated',
+  // Practice drafts (owner order 29 Nov 2026, "sob live koro"):
+  // the full Job + Admission draft banks as PRACTICE.
+  '/jobs/practice-drafts',
+  '/admissions/practice-drafts',
   '/jobs/syllabus-mock',
   '/jobs/syllabus-mock/bcs',
   '/jobs/syllabus-mock/bank',

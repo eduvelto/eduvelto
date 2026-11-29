@@ -31,6 +31,7 @@ import { useLanguage } from '../i18n/LanguageContext';
 import { db, storage } from '../firebase';
 import { QPG_PAYMENT_NUMBER } from '../lib/questionPaper';
 import { normalizeBkashNumber } from '../lib/referrals';
+import { requestStoreReceiptViaApi } from '../lib/whatsappReceipt';
 import {
   buildStoreReceiptWhatsAppUrl,
   COMPLAINT_TYPES,
@@ -282,6 +283,14 @@ function PaymentModal({
     // button) only appears after it has started.
     startDownload(product);
     saveStoreReceipt(receipt);
+    // WhatsApp API receipt (29 Nov 2026): DISABLED until the token +
+    // approved receipt template exist — requestStoreReceiptViaApi
+    // returns immediately without any network call while disabled,
+    // so the wa.me button below stays the only receipt path. When
+    // enabled it sends the receipt template to the buyer's mobile
+    // (fire-and-forget: never blocks the download, never fails the
+    // order).
+    void requestStoreReceiptViaApi(receipt);
     onSuccess(receipt);
   }
 

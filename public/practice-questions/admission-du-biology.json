@@ -1,0 +1,687 @@
+{
+  "slug": "admission-du-biology",
+  "bank": "admission",
+  "kind": "practice",
+  "exam": "DU",
+  "examBn": "ঢাকা বিশ্ববিদ্যালয়",
+  "subject": "Biology",
+  "subjectBn": "জীববিজ্ঞান",
+  "count": 25,
+  "questions": [
+    {
+      "id": "ADMQ-DU116",
+      "questionText": "The powerhouse of the cell is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Mitochondria"
+        },
+        {
+          "letter": "B",
+          "text": "Golgi body"
+        },
+        {
+          "letter": "C",
+          "text": "Nucleus"
+        },
+        {
+          "letter": "D",
+          "text": "Ribosome"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Mitochondria produce ATP, the cell's energy currency.",
+      "topic": "Biology 1st — Cell",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU117",
+      "questionText": "Photosynthesis takes place in —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Mitochondria"
+        },
+        {
+          "letter": "B",
+          "text": "Nucleus"
+        },
+        {
+          "letter": "C",
+          "text": "Chloroplast"
+        },
+        {
+          "letter": "D",
+          "text": "Vacuole"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Chloroplasts contain chlorophyll and carry out photosynthesis.",
+      "topic": "Biology 1st — Photosynthesis",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU118",
+      "questionText": "The chemical equation of photosynthesis uses —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "H₂O + O₂ → glucose"
+        },
+        {
+          "letter": "B",
+          "text": "CO₂ + H₂O → glucose + O₂"
+        },
+        {
+          "letter": "C",
+          "text": "CO₂ + O₂ → glucose"
+        },
+        {
+          "letter": "D",
+          "text": "O₂ + glucose → CO₂ + H₂O"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂ (in light).",
+      "topic": "Biology 1st — Photosynthesis",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU119",
+      "questionText": "The functional unit of the kidney is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Neuron"
+        },
+        {
+          "letter": "B",
+          "text": "Alveolus"
+        },
+        {
+          "letter": "C",
+          "text": "Glomerulus only"
+        },
+        {
+          "letter": "D",
+          "text": "Nephron"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "The nephron is the structural and functional unit of the kidney.",
+      "topic": "Biology 2nd — Excretion",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU120",
+      "questionText": "Human blood cells that carry oxygen are —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Platelets"
+        },
+        {
+          "letter": "B",
+          "text": "Red blood cells"
+        },
+        {
+          "letter": "C",
+          "text": "Plasma cells"
+        },
+        {
+          "letter": "D",
+          "text": "White blood cells"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "RBCs contain haemoglobin, which carries oxygen.",
+      "topic": "Biology 2nd — Circulation",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU121",
+      "questionText": "The normal human chromosome number is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "23"
+        },
+        {
+          "letter": "B",
+          "text": "48"
+        },
+        {
+          "letter": "C",
+          "text": "46"
+        },
+        {
+          "letter": "D",
+          "text": "44"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Humans have 46 chromosomes (23 pairs).",
+      "topic": "Biology 1st — Genetics",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU122",
+      "questionText": "DNA stands for —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Diribonucleic acid"
+        },
+        {
+          "letter": "B",
+          "text": "Deoxyribose nucleic atom"
+        },
+        {
+          "letter": "C",
+          "text": "Deoxyribonucleic acid"
+        },
+        {
+          "letter": "D",
+          "text": "Dinucleic acid"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "DNA = deoxyribonucleic acid.",
+      "topic": "Biology 1st — Genetics",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU123",
+      "questionText": "The double-helix model of DNA was proposed by —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Watson and Crick"
+        },
+        {
+          "letter": "B",
+          "text": "Lamarck and Wallace"
+        },
+        {
+          "letter": "C",
+          "text": "Hooke and Leeuwenhoek"
+        },
+        {
+          "letter": "D",
+          "text": "Mendel and Darwin"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Watson and Crick proposed the DNA double helix (1953).",
+      "topic": "Biology 1st — Genetics",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU124",
+      "questionText": "Which organelle is known as the 'suicide bag' of the cell?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ribosome"
+        },
+        {
+          "letter": "B",
+          "text": "Lysosome"
+        },
+        {
+          "letter": "C",
+          "text": "Endoplasmic reticulum"
+        },
+        {
+          "letter": "D",
+          "text": "Mitochondria"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Lysosomes contain digestive enzymes and are called suicide bags.",
+      "topic": "Biology 1st — Cell",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU125",
+      "questionText": "The site of protein synthesis in a cell is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ribosome"
+        },
+        {
+          "letter": "B",
+          "text": "Golgi body"
+        },
+        {
+          "letter": "C",
+          "text": "Nucleus"
+        },
+        {
+          "letter": "D",
+          "text": "Lysosome"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Ribosomes synthesise proteins.",
+      "topic": "Biology 1st — Cell",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU126",
+      "questionText": "Which blood group is the universal donor?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "B+"
+        },
+        {
+          "letter": "B",
+          "text": "A+"
+        },
+        {
+          "letter": "C",
+          "text": "O-"
+        },
+        {
+          "letter": "D",
+          "text": "AB+"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "O-negative blood can be given to any recipient (no A/B antigens, Rh-negative).",
+      "topic": "Biology 2nd — Blood",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU127",
+      "questionText": "Blood is carried away from the heart by —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Vein"
+        },
+        {
+          "letter": "B",
+          "text": "Vena cava"
+        },
+        {
+          "letter": "C",
+          "text": "Capillary"
+        },
+        {
+          "letter": "D",
+          "text": "Artery"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Arteries carry blood away from the heart to the body.",
+      "topic": "Biology 2nd — Circulation",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU128",
+      "questionText": "The exchange of gases in humans occurs in —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Alveoli"
+        },
+        {
+          "letter": "B",
+          "text": "Larynx"
+        },
+        {
+          "letter": "C",
+          "text": "Trachea"
+        },
+        {
+          "letter": "D",
+          "text": "Bronchi"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Gas exchange occurs in the alveoli of the lungs.",
+      "topic": "Biology 2nd — Respiration",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU129",
+      "questionText": "Which hormone lowers blood glucose?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Thyroxine"
+        },
+        {
+          "letter": "B",
+          "text": "Glucagon"
+        },
+        {
+          "letter": "C",
+          "text": "Insulin"
+        },
+        {
+          "letter": "D",
+          "text": "Adrenaline"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Insulin (from pancreatic beta cells) lowers blood glucose.",
+      "topic": "Biology 2nd — Coordination",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU130",
+      "questionText": "The largest organ of the human body is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Liver"
+        },
+        {
+          "letter": "B",
+          "text": "Lung"
+        },
+        {
+          "letter": "C",
+          "text": "Heart"
+        },
+        {
+          "letter": "D",
+          "text": "Skin"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Skin is the largest organ of the human body.",
+      "topic": "Biology 2nd — Human Body",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU131",
+      "questionText": "Which vitamin is important for blood clotting?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Vitamin A"
+        },
+        {
+          "letter": "B",
+          "text": "Vitamin D"
+        },
+        {
+          "letter": "C",
+          "text": "Vitamin C"
+        },
+        {
+          "letter": "D",
+          "text": "Vitamin K"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Vitamin K is essential for blood clotting.",
+      "topic": "Biology 2nd — Nutrition",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU132",
+      "questionText": "Mendel's law of segregation is also called —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Law of purity of gametes"
+        },
+        {
+          "letter": "B",
+          "text": "Law of independent assortment"
+        },
+        {
+          "letter": "C",
+          "text": "Law of dominance"
+        },
+        {
+          "letter": "D",
+          "text": "Law of linkage"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Segregation = purity of gametes: each gamete carries one allele.",
+      "topic": "Biology 1st — Genetics",
+      "difficulty": "hard",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU133",
+      "questionText": "The green pigment in plants is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Chlorophyll"
+        },
+        {
+          "letter": "B",
+          "text": "Carotene"
+        },
+        {
+          "letter": "C",
+          "text": "Xanthophyll"
+        },
+        {
+          "letter": "D",
+          "text": "Melanin"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Chlorophyll absorbs sunlight for photosynthesis.",
+      "topic": "Biology 1st — Plant Physiology",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU134",
+      "questionText": "The process by which plants lose water as vapour is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Guttation"
+        },
+        {
+          "letter": "B",
+          "text": "Transpiration"
+        },
+        {
+          "letter": "C",
+          "text": "Photosynthesis"
+        },
+        {
+          "letter": "D",
+          "text": "Respiration"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Transpiration is water loss from leaves, mainly through stomata.",
+      "topic": "Biology 1st — Plant Physiology",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU135",
+      "questionText": "Which part of the flower produces pollen?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ovary"
+        },
+        {
+          "letter": "B",
+          "text": "Anther"
+        },
+        {
+          "letter": "C",
+          "text": "Stigma"
+        },
+        {
+          "letter": "D",
+          "text": "Petal"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The anther (part of the stamen) produces pollen grains.",
+      "topic": "Biology 1st — Reproduction in Plants",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU136",
+      "questionText": "The structural and functional unit of the nervous system is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Alveolus"
+        },
+        {
+          "letter": "B",
+          "text": "Axon only"
+        },
+        {
+          "letter": "C",
+          "text": "Nephron"
+        },
+        {
+          "letter": "D",
+          "text": "Neuron"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "The neuron is the structural and functional unit of the nervous system.",
+      "topic": "Biology 2nd — Coordination",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU137",
+      "questionText": "Which of these is a viral disease?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Cholera"
+        },
+        {
+          "letter": "B",
+          "text": "Influenza"
+        },
+        {
+          "letter": "C",
+          "text": "Tuberculosis"
+        },
+        {
+          "letter": "D",
+          "text": "Malaria"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Influenza is caused by a virus; TB and cholera are bacterial, malaria is protozoan.",
+      "topic": "Biology 2nd — Disease",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU138",
+      "questionText": "The universal blood recipient group is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "AB+"
+        },
+        {
+          "letter": "B",
+          "text": "O-"
+        },
+        {
+          "letter": "C",
+          "text": "A-"
+        },
+        {
+          "letter": "D",
+          "text": "B-"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "AB+ can receive blood from all groups.",
+      "topic": "Biology 2nd — Blood",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU139",
+      "questionText": "The number of bones in an adult human is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "186"
+        },
+        {
+          "letter": "B",
+          "text": "216"
+        },
+        {
+          "letter": "C",
+          "text": "206"
+        },
+        {
+          "letter": "D",
+          "text": "196"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "An adult human has 206 bones.",
+      "topic": "Biology 2nd — Human Body",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU140",
+      "questionText": "Which plant tissue transports water from roots to leaves?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Epidermis"
+        },
+        {
+          "letter": "B",
+          "text": "Phloem"
+        },
+        {
+          "letter": "C",
+          "text": "Cambium"
+        },
+        {
+          "letter": "D",
+          "text": "Xylem"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Xylem transports water and minerals; phloem transports food.",
+      "topic": "Biology 1st — Plant Anatomy",
+      "difficulty": "easy",
+      "source": ""
+    }
+  ]
+}

@@ -118,13 +118,28 @@ describe('smart filters — honest zeros', () => {
   };
 
   it('board / repeated-board / test-exam sources are disabled with 0 verified', () => {
-    for (const opt of QPG_SOURCE_OPTIONS.filter((o) => o.id !== 'any' && o.id !== 'verified-batch')) {
+    for (const opt of QPG_SOURCE_OPTIONS.filter((o) => o.id !== 'any' && o.id !== 'verified-batch' && o.id !== 'practice-batch')) {
       expect(opt.disabled).toBe(true);
     }
     expect(selectQpgQuestions({ ...base, source: 'board' }).available).toBe(0);
     expect(selectQpgQuestions({ ...base, source: 'repeated-board' }).available).toBe(0);
     expect(selectQpgQuestions({ ...base, source: 'test-exam' }).available).toBe(0);
     expect(selectQpgQuestions({ ...base, source: 'verified-batch' }).available).toBe(35);
+  });
+
+  it('source filter splits verified vs practice (29 Nov 2026)', () => {
+    // Only the 35 owner-verified BCS English questions carry
+    // 'verified-batch'; the 2,201 Academic practice questions carry
+    // 'practice-batch' — the filter can no longer pass practice off
+    // as verified.
+    expect(QPG_VERIFIED_POOL.filter((q) => q.source === 'verified-batch')).toHaveLength(35);
+    expect(QPG_VERIFIED_POOL.filter((q) => q.source === 'practice-batch')).toHaveLength(2201);
+    const practiceOpt = QPG_SOURCE_OPTIONS.find((o) => o.id === 'practice-batch');
+    expect(practiceOpt?.disabled).toBe(false);
+    expect(practiceOpt?.nameBn).toBe('অনুশীলন প্রশ্ন (একাডেমিক)');
+    // The BCS chapter holds no Academic questions, so practice-batch
+    // selects 0 there — the split is by source, not by chapter.
+    expect(selectQpgQuestions({ ...base, source: 'practice-batch' }).available).toBe(0);
   });
 
   it('new question types honestly return zero (no verified packs yet)', () => {

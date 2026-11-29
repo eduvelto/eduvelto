@@ -1,0 +1,1794 @@
+{
+  "slug": "job-bank-analytical-skills",
+  "bank": "job",
+  "kind": "practice",
+  "exam": "bank",
+  "examBn": "ব্যাংক",
+  "subject": "Analytical Skills",
+  "subjectBn": "বিশ্লেষণী দক্ষতা",
+  "count": 66,
+  "questions": [
+    {
+      "id": "JOBQ-I466",
+      "questionText": "What is the next number in the series: 36, 49, 64, ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "71"
+        },
+        {
+          "letter": "B",
+          "text": "91"
+        },
+        {
+          "letter": "C",
+          "text": "76"
+        },
+        {
+          "letter": "D",
+          "text": "81"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "The terms are squares of 6, 7, 8; the next is 9² = 81.",
+      "topic": "Number series",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I467",
+      "questionText": "Find the odd one out: 11, 16, 22, 18.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "11"
+        },
+        {
+          "letter": "B",
+          "text": "16"
+        },
+        {
+          "letter": "C",
+          "text": "22"
+        },
+        {
+          "letter": "D",
+          "text": "18"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "11 is odd, while the others are even numbers.",
+      "topic": "Odd one out",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I468",
+      "questionText": "If A = 1, B = 2, C = 3 and so on, what is the value of 'C'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1"
+        },
+        {
+          "letter": "B",
+          "text": "3"
+        },
+        {
+          "letter": "C",
+          "text": "6"
+        },
+        {
+          "letter": "D",
+          "text": "5"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'C' is the 3th letter of the alphabet.",
+      "topic": "Coding",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I469",
+      "questionText": "What is the next number in the series: 8, 16, 32, 64, ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "112"
+        },
+        {
+          "letter": "B",
+          "text": "144"
+        },
+        {
+          "letter": "C",
+          "text": "120"
+        },
+        {
+          "letter": "D",
+          "text": "128"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Each term is double the previous one, so the next term is 64 × 2 = 128.",
+      "topic": "Number series",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I470",
+      "questionText": "What is the next number in the series: 11, 14, 17, 20, ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "23"
+        },
+        {
+          "letter": "B",
+          "text": "20"
+        },
+        {
+          "letter": "C",
+          "text": "21"
+        },
+        {
+          "letter": "D",
+          "text": "29"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Each term increases by 3, so the next term is 20 + 3 = 23.",
+      "topic": "Number series",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I471",
+      "questionText": "What is the next number in the series: 9, 16, 25, ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "51"
+        },
+        {
+          "letter": "B",
+          "text": "46"
+        },
+        {
+          "letter": "C",
+          "text": "36"
+        },
+        {
+          "letter": "D",
+          "text": "31"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "The terms are squares of 3, 4, 5; the next is 6² = 36.",
+      "topic": "Number series",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I472",
+      "questionText": "Find the odd one out: 10, 25, 8, 14.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "10"
+        },
+        {
+          "letter": "B",
+          "text": "25"
+        },
+        {
+          "letter": "C",
+          "text": "8"
+        },
+        {
+          "letter": "D",
+          "text": "14"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "25 is odd, while the others are even numbers.",
+      "topic": "Odd one out",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I473",
+      "questionText": "If A = 1, B = 2, C = 3 and so on, what is the value of 'U'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "23"
+        },
+        {
+          "letter": "B",
+          "text": "21"
+        },
+        {
+          "letter": "C",
+          "text": "16"
+        },
+        {
+          "letter": "D",
+          "text": "24"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'U' is the 21th letter of the alphabet.",
+      "topic": "Coding",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I474",
+      "questionText": "What is the next number in the series: 7, 14, 28, 56, ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "112"
+        },
+        {
+          "letter": "B",
+          "text": "144"
+        },
+        {
+          "letter": "C",
+          "text": "96"
+        },
+        {
+          "letter": "D",
+          "text": "104"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Each term is double the previous one, so the next term is 56 × 2 = 112.",
+      "topic": "Number series",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I475",
+      "questionText": "What is the next number in the series: 8, 13, 18, 23, ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "23"
+        },
+        {
+          "letter": "B",
+          "text": "38"
+        },
+        {
+          "letter": "C",
+          "text": "28"
+        },
+        {
+          "letter": "D",
+          "text": "26"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Each term increases by 5, so the next term is 23 + 5 = 28.",
+      "topic": "Number series",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I476",
+      "questionText": "What is the next number in the series: 25, 36, 49, ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "59"
+        },
+        {
+          "letter": "B",
+          "text": "64"
+        },
+        {
+          "letter": "C",
+          "text": "69"
+        },
+        {
+          "letter": "D",
+          "text": "79"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The terms are squares of 5, 6, 7; the next is 8² = 64.",
+      "topic": "Number series",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I477",
+      "questionText": "Find the odd one out: 14, 3, 2, 24.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "14"
+        },
+        {
+          "letter": "B",
+          "text": "3"
+        },
+        {
+          "letter": "C",
+          "text": "2"
+        },
+        {
+          "letter": "D",
+          "text": "24"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "3 is odd, while the others are even numbers.",
+      "topic": "Odd one out",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I478",
+      "questionText": "If A = 1, B = 2, C = 3 and so on, what is the value of 'P'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "18"
+        },
+        {
+          "letter": "B",
+          "text": "21"
+        },
+        {
+          "letter": "C",
+          "text": "14"
+        },
+        {
+          "letter": "D",
+          "text": "16"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'P' is the 16th letter of the alphabet.",
+      "topic": "Coding",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I479",
+      "questionText": "What is the next number in the series: 5, 10, 20, 40, ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "96"
+        },
+        {
+          "letter": "B",
+          "text": "80"
+        },
+        {
+          "letter": "C",
+          "text": "72"
+        },
+        {
+          "letter": "D",
+          "text": "88"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Each term is double the previous one, so the next term is 40 × 2 = 80.",
+      "topic": "Number series",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I480",
+      "questionText": "What is the next number in the series: 2, 11, 20, 29, ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "47"
+        },
+        {
+          "letter": "B",
+          "text": "56"
+        },
+        {
+          "letter": "C",
+          "text": "40"
+        },
+        {
+          "letter": "D",
+          "text": "38"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Each term increases by 9, so the next term is 29 + 9 = 38.",
+      "topic": "Number series",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I481",
+      "questionText": "Find the odd one out: 11, 18, 24, 6.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "11"
+        },
+        {
+          "letter": "B",
+          "text": "18"
+        },
+        {
+          "letter": "C",
+          "text": "24"
+        },
+        {
+          "letter": "D",
+          "text": "6"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "11 is odd, while the others are even numbers.",
+      "topic": "Odd one out",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I482",
+      "questionText": "If A = 1, B = 2, C = 3 and so on, what is the value of 'W'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "25"
+        },
+        {
+          "letter": "B",
+          "text": "23"
+        },
+        {
+          "letter": "C",
+          "text": "28"
+        },
+        {
+          "letter": "D",
+          "text": "18"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'W' is the 23th letter of the alphabet.",
+      "topic": "Coding",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I483",
+      "questionText": "What is the next number in the series: 9, 18, 27, 36, ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "45"
+        },
+        {
+          "letter": "B",
+          "text": "47"
+        },
+        {
+          "letter": "C",
+          "text": "43"
+        },
+        {
+          "letter": "D",
+          "text": "63"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Each term increases by 9, so the next term is 36 + 9 = 45.",
+      "topic": "Number series",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I484",
+      "questionText": "Find the odd one out: 14, 4, 22, 9.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "14"
+        },
+        {
+          "letter": "B",
+          "text": "4"
+        },
+        {
+          "letter": "C",
+          "text": "22"
+        },
+        {
+          "letter": "D",
+          "text": "9"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "9 is odd, while the others are even numbers.",
+      "topic": "Odd one out",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I485",
+      "questionText": "What is the next number in the series: 6, 12, 24, 48, ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "112"
+        },
+        {
+          "letter": "B",
+          "text": "96"
+        },
+        {
+          "letter": "C",
+          "text": "80"
+        },
+        {
+          "letter": "D",
+          "text": "88"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Each term is double the previous one, so the next term is 48 × 2 = 96.",
+      "topic": "Number series",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I486",
+      "questionText": "What is the next number in the series: 9, 13, 17, 21, ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "21"
+        },
+        {
+          "letter": "B",
+          "text": "25"
+        },
+        {
+          "letter": "C",
+          "text": "33"
+        },
+        {
+          "letter": "D",
+          "text": "29"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Each term increases by 4, so the next term is 21 + 4 = 25.",
+      "topic": "Number series",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I487",
+      "questionText": "Find the odd one out: 21, 24, 4, 10.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "21"
+        },
+        {
+          "letter": "B",
+          "text": "24"
+        },
+        {
+          "letter": "C",
+          "text": "4"
+        },
+        {
+          "letter": "D",
+          "text": "10"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "21 is odd, while the others are even numbers.",
+      "topic": "Odd one out",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I488",
+      "questionText": "If A = 1, B = 2, C = 3 and so on, what is the value of 'M'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "15"
+        },
+        {
+          "letter": "B",
+          "text": "11"
+        },
+        {
+          "letter": "C",
+          "text": "8"
+        },
+        {
+          "letter": "D",
+          "text": "13"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'M' is the 13th letter of the alphabet.",
+      "topic": "Coding",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I489",
+      "questionText": "What is the next number in the series: 4, 8, 16, 32, ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "64"
+        },
+        {
+          "letter": "B",
+          "text": "56"
+        },
+        {
+          "letter": "C",
+          "text": "80"
+        },
+        {
+          "letter": "D",
+          "text": "72"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Each term is double the previous one, so the next term is 32 × 2 = 64.",
+      "topic": "Number series",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I490",
+      "questionText": "What is the next number in the series: 5, 9, 13, 17, ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "25"
+        },
+        {
+          "letter": "B",
+          "text": "29"
+        },
+        {
+          "letter": "C",
+          "text": "19"
+        },
+        {
+          "letter": "D",
+          "text": "21"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Each term increases by 4, so the next term is 17 + 4 = 21.",
+      "topic": "Number series",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I491",
+      "questionText": "Find the odd one out: 15, 16, 4, 24.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "15"
+        },
+        {
+          "letter": "B",
+          "text": "16"
+        },
+        {
+          "letter": "C",
+          "text": "4"
+        },
+        {
+          "letter": "D",
+          "text": "24"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "15 is odd, while the others are even numbers.",
+      "topic": "Odd one out",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I492",
+      "questionText": "If A = 1, B = 2, C = 3 and so on, what is the value of 'I'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "14"
+        },
+        {
+          "letter": "B",
+          "text": "9"
+        },
+        {
+          "letter": "C",
+          "text": "11"
+        },
+        {
+          "letter": "D",
+          "text": "7"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'I' is the 9th letter of the alphabet.",
+      "topic": "Coding",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I493",
+      "questionText": "What is the next number in the series: 8, 14, 20, 26, ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "38"
+        },
+        {
+          "letter": "B",
+          "text": "44"
+        },
+        {
+          "letter": "C",
+          "text": "32"
+        },
+        {
+          "letter": "D",
+          "text": "34"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Each term increases by 6, so the next term is 26 + 6 = 32.",
+      "topic": "Number series",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I494",
+      "questionText": "What is the next number in the series: 16, 25, 36, ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "49"
+        },
+        {
+          "letter": "B",
+          "text": "44"
+        },
+        {
+          "letter": "C",
+          "text": "54"
+        },
+        {
+          "letter": "D",
+          "text": "64"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The terms are squares of 4, 5, 6; the next is 7² = 49.",
+      "topic": "Number series",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I495",
+      "questionText": "Find the odd one out: 6, 20, 14, 21.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "6"
+        },
+        {
+          "letter": "B",
+          "text": "20"
+        },
+        {
+          "letter": "C",
+          "text": "14"
+        },
+        {
+          "letter": "D",
+          "text": "21"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "21 is odd, while the others are even numbers.",
+      "topic": "Odd one out",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I496",
+      "questionText": "What is the next number in the series: 7, 15, 23, 31, ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "47"
+        },
+        {
+          "letter": "B",
+          "text": "31"
+        },
+        {
+          "letter": "C",
+          "text": "39"
+        },
+        {
+          "letter": "D",
+          "text": "37"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Each term increases by 8, so the next term is 31 + 8 = 39.",
+      "topic": "Number series",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I497",
+      "questionText": "Find the odd one out: 10, 3, 24, 14.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "10"
+        },
+        {
+          "letter": "B",
+          "text": "3"
+        },
+        {
+          "letter": "C",
+          "text": "24"
+        },
+        {
+          "letter": "D",
+          "text": "14"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "3 is odd, while the others are even numbers.",
+      "topic": "Odd one out",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I498",
+      "questionText": "If A = 1, B = 2, C = 3 and so on, what is the value of 'A'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "3"
+        },
+        {
+          "letter": "B",
+          "text": "4"
+        },
+        {
+          "letter": "C",
+          "text": "6"
+        },
+        {
+          "letter": "D",
+          "text": "1"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'A' is the 1th letter of the alphabet.",
+      "topic": "Coding",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I499",
+      "questionText": "What is the next number in the series: 3, 6, 12, 24, ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "40"
+        },
+        {
+          "letter": "B",
+          "text": "48"
+        },
+        {
+          "letter": "C",
+          "text": "80"
+        },
+        {
+          "letter": "D",
+          "text": "64"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Each term is double the previous one, so the next term is 24 × 2 = 48.",
+      "topic": "Number series",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I500",
+      "questionText": "What is the next number in the series: 5, 8, 11, 14, ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "19"
+        },
+        {
+          "letter": "B",
+          "text": "23"
+        },
+        {
+          "letter": "C",
+          "text": "14"
+        },
+        {
+          "letter": "D",
+          "text": "17"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Each term increases by 3, so the next term is 14 + 3 = 17.",
+      "topic": "Number series",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-D340",
+      "questionText": "১০, ২০, ৪০, ৮০, … ধারার পরের সংখ্যাটি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১২০"
+        },
+        {
+          "letter": "B",
+          "text": "১৪০"
+        },
+        {
+          "letter": "C",
+          "text": "১৬০"
+        },
+        {
+          "letter": "D",
+          "text": "২০০"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "প্রতিটি সংখ্যা আগেরটির দ্বিগুণ; ৮০ × ২ = ১৬০।",
+      "topic": "Analytical — ধারা",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D341",
+      "questionText": "২, ৫, ১০, ১৭, ২৬, … ধারার পরের সংখ্যাটি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩৫"
+        },
+        {
+          "letter": "B",
+          "text": "৩৭"
+        },
+        {
+          "letter": "C",
+          "text": "৩৯"
+        },
+        {
+          "letter": "D",
+          "text": "৪১"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "পার্থক্য ৩, ৫, ৭, ৯ — পরের পার্থক্য ১১; ২৬ + ১১ = ৩৭।",
+      "topic": "Analytical — ধারা",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D342",
+      "questionText": "৪, ৯, ১৬, ২৫, ৩৬, … ধারার পরের সংখ্যাটি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪২"
+        },
+        {
+          "letter": "B",
+          "text": "৪৯"
+        },
+        {
+          "letter": "C",
+          "text": "৪৫"
+        },
+        {
+          "letter": "D",
+          "text": "৬৪"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এটি বর্গ সংখ্যার ধারা; পরেরটি ৭² = ৪৯।",
+      "topic": "Analytical — ধারা",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D343",
+      "questionText": "কোনটি ব্যতিক্রম? ৮, ২৭, ৬৪, ১২৫, ২০০",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২০০"
+        },
+        {
+          "letter": "B",
+          "text": "৮"
+        },
+        {
+          "letter": "C",
+          "text": "২৭"
+        },
+        {
+          "letter": "D",
+          "text": "৬৪"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "৮ = ২³, ২৭ = ৩³, ৬৪ = ৪³, ১২৫ = ৫³; ২০০ কোনো সংখ্যার ঘন নয়।",
+      "topic": "Analytical — ব্যতিক্রম",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D344",
+      "questionText": "কলম : লেখা :: ছুরি : ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কাটা"
+        },
+        {
+          "letter": "B",
+          "text": "রান্না"
+        },
+        {
+          "letter": "C",
+          "text": "ধোয়া"
+        },
+        {
+          "letter": "D",
+          "text": "মাপা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "কলম দিয়ে লেখা হয়, ছুরি দিয়ে কাটা হয়।",
+      "topic": "Analytical — সাদৃশ্য",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D345",
+      "questionText": "৫ : ২৫ :: ৬ : ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩০"
+        },
+        {
+          "letter": "B",
+          "text": "৩৬"
+        },
+        {
+          "letter": "C",
+          "text": "৪২"
+        },
+        {
+          "letter": "D",
+          "text": "১২"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "৫² = ২৫; তাই ৬² = ৩৬।",
+      "topic": "Analytical — সাদৃশ্য",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D346",
+      "questionText": "A = ১ হলে CAT-এর সংখ্যাগত মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৪"
+        },
+        {
+          "letter": "B",
+          "text": "২৩"
+        },
+        {
+          "letter": "C",
+          "text": "২৫"
+        },
+        {
+          "letter": "D",
+          "text": "২৬"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "C=৩, A=১, T=২০; যোগফল ২৪।",
+      "topic": "Analytical — সাংকেতিকরণ",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D347",
+      "questionText": "একজন দক্ষিণ দিকে মুখ করে দাঁড়িয়ে ডান দিকে ঘুরলে কোন দিকে মুখ করবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পশ্চিম"
+        },
+        {
+          "letter": "B",
+          "text": "পূর্ব"
+        },
+        {
+          "letter": "C",
+          "text": "উত্তর"
+        },
+        {
+          "letter": "D",
+          "text": "দক্ষিণ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "দক্ষিণ দিকে মুখ করে ডানে ঘুরলে পশ্চিম দিকে মুখ হয়।",
+      "topic": "Analytical — দিক",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D348",
+      "questionText": "করিম রহিমের বাবা এবং রহিম সালমার ভাই হলে করিম সালমার কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বাবা"
+        },
+        {
+          "letter": "B",
+          "text": "চাচা"
+        },
+        {
+          "letter": "C",
+          "text": "মামা"
+        },
+        {
+          "letter": "D",
+          "text": "দাদা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "রহিম ও সালমা ভাই-বোন; করিম রহিমের বাবা, তাই সালমারও বাবা।",
+      "topic": "Analytical — সম্পর্ক",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D349",
+      "questionText": "'সব ব্যাংকই প্রতিষ্ঠান। X একটি ব্যাংক।' — তাহলে X সম্পর্কে কী বলা যায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "X একটি প্রতিষ্ঠান"
+        },
+        {
+          "letter": "B",
+          "text": "X একটি ব্যাংক নয়"
+        },
+        {
+          "letter": "C",
+          "text": "X একটি সরকারি অফিস"
+        },
+        {
+          "letter": "D",
+          "text": "কিছুই বলা যায় না"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সব ব্যাংক প্রতিষ্ঠান হলে এবং X ব্যাংক হলে X অবশ্যই একটি প্রতিষ্ঠান।",
+      "topic": "Analytical — যুক্তি",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D689",
+      "questionText": "১, ২, ৬, ২৪, ১২০, … ধারার পরের সংখ্যাটি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩৬০"
+        },
+        {
+          "letter": "B",
+          "text": "৪৮০"
+        },
+        {
+          "letter": "C",
+          "text": "৭২০"
+        },
+        {
+          "letter": "D",
+          "text": "৬০০"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "প্রতিটি সংখ্যা আগেরটির সঙ্গে ক্রমবর্ধমান সংখ্যার গুণফল (×১, ×২, ×৩, ×৪, ×৫); ১২০ × ৬ = ৭২০।",
+      "topic": "Analytical — ধারা",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D690",
+      "questionText": "২০, ১৮, ১৬, ১৪, … ধারার পরের সংখ্যাটি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১০"
+        },
+        {
+          "letter": "B",
+          "text": "১২"
+        },
+        {
+          "letter": "C",
+          "text": "৮"
+        },
+        {
+          "letter": "D",
+          "text": "১১"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "প্রতিবার ২ করে কমছে; ১৪ − ২ = ১২।",
+      "topic": "Analytical — ধারা",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D691",
+      "questionText": "কোনটি ব্যতিক্রম? ২, ৪, ৬, ৮, ১১",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১১"
+        },
+        {
+          "letter": "B",
+          "text": "২"
+        },
+        {
+          "letter": "C",
+          "text": "৪"
+        },
+        {
+          "letter": "D",
+          "text": "৬"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "২, ৪, ৬, ৮ জোড় সংখ্যা; ১১ বিজোড় সংখ্যা।",
+      "topic": "Analytical — ব্যতিক্রম",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D692",
+      "questionText": "পানি : তৃষ্ণা :: খাদ্য : ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ক্ষুধা"
+        },
+        {
+          "letter": "B",
+          "text": "স্বাদ"
+        },
+        {
+          "letter": "C",
+          "text": "রান্না"
+        },
+        {
+          "letter": "D",
+          "text": "পুষ্টি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "পানি তৃষ্ণা মেটায়, খাদ্য ক্ষুধা মেটায়।",
+      "topic": "Analytical — সাদৃশ্য",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D693",
+      "questionText": "৮ : ৬৪ :: ৯ : ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৭২"
+        },
+        {
+          "letter": "B",
+          "text": "৮১"
+        },
+        {
+          "letter": "C",
+          "text": "৯০"
+        },
+        {
+          "letter": "D",
+          "text": "১৮"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "৮² = ৬৪; তাই ৯² = ৮১।",
+      "topic": "Analytical — সাদৃশ্য",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D694",
+      "questionText": "A = ১ হলে DOG-এর সংখ্যাগত মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৬"
+        },
+        {
+          "letter": "B",
+          "text": "২৪"
+        },
+        {
+          "letter": "C",
+          "text": "২৫"
+        },
+        {
+          "letter": "D",
+          "text": "২৮"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "D=৪, O=১৫, G=৭; যোগফল ২৬।",
+      "topic": "Analytical — সাংকেতিকরণ",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D695",
+      "questionText": "একজন উত্তর দিকে মুখ করে দুবার ডান দিকে ঘুরলে কোন দিকে মুখ করবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দক্ষিণ"
+        },
+        {
+          "letter": "B",
+          "text": "উত্তর"
+        },
+        {
+          "letter": "C",
+          "text": "পূর্ব"
+        },
+        {
+          "letter": "D",
+          "text": "পশ্চিম"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "উত্তর থেকে ডানে ঘুরলে পূর্ব, আবার ডানে ঘুরলে দক্ষিণ।",
+      "topic": "Analytical — দিক",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D696",
+      "questionText": "মিতার ভাইয়ের মা মিতার কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মা"
+        },
+        {
+          "letter": "B",
+          "text": "খালা"
+        },
+        {
+          "letter": "C",
+          "text": "চাচি"
+        },
+        {
+          "letter": "D",
+          "text": "দাদি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "মিতার ভাইয়ের মা মিতারও মা।",
+      "topic": "Analytical — সম্পর্ক",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D697",
+      "questionText": "'সব গোলাপই ফুল। এটি একটি গোলাপ।' — তাহলে এটি কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "এটি একটি ফুল"
+        },
+        {
+          "letter": "B",
+          "text": "এটি একটি গাছ"
+        },
+        {
+          "letter": "C",
+          "text": "এটি একটি ফল"
+        },
+        {
+          "letter": "D",
+          "text": "কিছুই বলা যায় না"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সব গোলাপ ফুল হলে এই গোলাপটিও একটি ফুল।",
+      "topic": "Analytical — যুক্তি",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D698",
+      "questionText": "৩, ৭, ১৫, ৩১, … ধারার পরের সংখ্যাটি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৬১"
+        },
+        {
+          "letter": "B",
+          "text": "৬৩"
+        },
+        {
+          "letter": "C",
+          "text": "৬৫"
+        },
+        {
+          "letter": "D",
+          "text": "৪৭"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "প্রতিটি সংখ্যা = আগেরটি × ২ + ১; ৩১ × ২ + ১ = ৬৩।",
+      "topic": "Analytical — ধারা",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-0048",
+      "questionText": "১, ২, ৪, ৭, ১১, … ধারার পরের সংখ্যাটি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৪"
+        },
+        {
+          "letter": "B",
+          "text": "১৫"
+        },
+        {
+          "letter": "C",
+          "text": "১৬"
+        },
+        {
+          "letter": "D",
+          "text": "১৮"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "পার্থক্য: ১, ২, ৩, ৪ — পরের পার্থক্য ৫; ১১ + ৫ = ১৬।",
+      "topic": "ধারা",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-0049",
+      "questionText": "২, ৩, ৫, ৭, ৯, … সংখ্যাগুলোর মধ্যে কোনটি মৌলিক নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২"
+        },
+        {
+          "letter": "B",
+          "text": "৩"
+        },
+        {
+          "letter": "C",
+          "text": "৭"
+        },
+        {
+          "letter": "D",
+          "text": "৯"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "৯ = ৩ × ৩, তাই ৯ মৌলিক সংখ্যা নয়; ২, ৩, ৭ মৌলিক।",
+      "topic": "মৌলিক সংখ্যা",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-0050",
+      "questionText": "CAT-এর অক্ষরগুলোর অবস্থান যোগ করলে হয় ২৪ (C=৩, A=১, T=২০)। DOG-এর যোগফল কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৪"
+        },
+        {
+          "letter": "B",
+          "text": "২৫"
+        },
+        {
+          "letter": "C",
+          "text": "২৬"
+        },
+        {
+          "letter": "D",
+          "text": "২৭"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "D=৪, O=১৫, G=৭; ৪ + ১৫ + ৭ = ২৬।",
+      "topic": "কোডিং",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-0051",
+      "questionText": "আপনি পূর্ব দিকে মুখ করে আছেন। বাম দিকে ঘুরলে কোন দিকে মুখ হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "উত্তর"
+        },
+        {
+          "letter": "B",
+          "text": "দক্ষিণ"
+        },
+        {
+          "letter": "C",
+          "text": "পশ্চিম"
+        },
+        {
+          "letter": "D",
+          "text": "পূর্ব"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "পূর্বের বাম দিক উত্তর।",
+      "topic": "দিক নির্ণয়",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-0052",
+      "questionText": "সব বিড়াল প্রাণী। টমি একটি বিড়াল। তাহলে —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "টমি একটি প্রাণী"
+        },
+        {
+          "letter": "B",
+          "text": "টমি প্রাণী নয়"
+        },
+        {
+          "letter": "C",
+          "text": "সব প্রাণী বিড়াল"
+        },
+        {
+          "letter": "D",
+          "text": "টমি কুকুর"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সব বিড়াল প্রাণী হলে এবং টমি বিড়াল হলে টমি অবশ্যই প্রাণী।",
+      "topic": "যুক্তি",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-0053",
+      "questionText": "পিতার বয়স পুত্রের বয়সের ৩ গুণ। ১০ বছর পর পিতার বয়স পুত্রের বয়সের দ্বিগুণ হবে। পুত্রের বর্তমান বয়স কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৮ বছর"
+        },
+        {
+          "letter": "B",
+          "text": "১০ বছর"
+        },
+        {
+          "letter": "C",
+          "text": "১২ বছর"
+        },
+        {
+          "letter": "D",
+          "text": "১৫ বছর"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "পুত্রের বয়স x ধরলে পিতা ৩x; ৩x + ১০ = ২(x + ১০) ⇒ x = ১০।",
+      "topic": "বয়সের অঙ্ক",
+      "difficulty": "hard",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-0054",
+      "questionText": "১/২-এর ১/২ অংশ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১/৪"
+        },
+        {
+          "letter": "B",
+          "text": "১/২"
+        },
+        {
+          "letter": "C",
+          "text": "১"
+        },
+        {
+          "letter": "D",
+          "text": "১/৮"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "১/২ × ১/২ = ১/৪।",
+      "topic": "ভগ্নাংশ",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-0055",
+      "questionText": "কোন সংখ্যার ৪০% = ৩২?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৭০"
+        },
+        {
+          "letter": "B",
+          "text": "৭৫"
+        },
+        {
+          "letter": "C",
+          "text": "৮০"
+        },
+        {
+          "letter": "D",
+          "text": "৯০"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সংখ্যা = ৩২ ÷ ৪০% = ৩২ × ১০০/৪০ = ৮০।",
+      "topic": "শতকরা",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-0056",
+      "questionText": "ইংরেজি বর্ণমালার ৫ম বর্ণ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "D"
+        },
+        {
+          "letter": "B",
+          "text": "E"
+        },
+        {
+          "letter": "C",
+          "text": "F"
+        },
+        {
+          "letter": "D",
+          "text": "G"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "A, B, C, D, E — ৫ম বর্ণ E।",
+      "topic": "বর্ণমালা",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-0057",
+      "questionText": "ডাক্তার : হাসপাতাল :: শিক্ষক : ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বিদ্যালয়"
+        },
+        {
+          "letter": "B",
+          "text": "আদালত"
+        },
+        {
+          "letter": "C",
+          "text": "ব্যাংক"
+        },
+        {
+          "letter": "D",
+          "text": "কারখানা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ডাক্তার হাসপাতালে কাজ করেন, শিক্ষক বিদ্যালয়ে কাজ করেন।",
+      "topic": "সাদৃশ্য",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-0074",
+      "questionText": "৮, ১৬, ৩২, ৬৪, … ধারার পরের সংখ্যাটি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৯৬"
+        },
+        {
+          "letter": "B",
+          "text": "১১২"
+        },
+        {
+          "letter": "C",
+          "text": "১২৮"
+        },
+        {
+          "letter": "D",
+          "text": "১৪৪"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "প্রতিটি সংখ্যা আগেরটির দ্বিগুণ; ৬৪ × ২ = ১২৮।",
+      "topic": "ধারা",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+    }
+  ]
+}

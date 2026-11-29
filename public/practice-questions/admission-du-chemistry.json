@@ -1,0 +1,687 @@
+{
+  "slug": "admission-du-chemistry",
+  "bank": "admission",
+  "kind": "practice",
+  "exam": "DU",
+  "examBn": "ঢাকা বিশ্ববিদ্যালয়",
+  "subject": "Chemistry",
+  "subjectBn": "রসায়ন",
+  "count": 25,
+  "questions": [
+    {
+      "id": "ADMQ-DU091",
+      "questionText": "The chemical symbol of sodium is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "So"
+        },
+        {
+          "letter": "B",
+          "text": "Na"
+        },
+        {
+          "letter": "C",
+          "text": "N"
+        },
+        {
+          "letter": "D",
+          "text": "Sd"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Sodium: Na (from Latin natrium).",
+      "topic": "Chemistry 1st — Elements",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU092",
+      "questionText": "The atomic number of carbon is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "4"
+        },
+        {
+          "letter": "B",
+          "text": "6"
+        },
+        {
+          "letter": "C",
+          "text": "8"
+        },
+        {
+          "letter": "D",
+          "text": "12"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Carbon has 6 protons → atomic number 6.",
+      "topic": "Chemistry 1st — Atomic Structure",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU093",
+      "questionText": "The pH of a neutral solution at 25°C is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "14"
+        },
+        {
+          "letter": "B",
+          "text": "0"
+        },
+        {
+          "letter": "C",
+          "text": "7"
+        },
+        {
+          "letter": "D",
+          "text": "1"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Neutral pH = 7 at 25°C.",
+      "topic": "Chemistry 1st — pH",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU094",
+      "questionText": "Which gas is released when dilute HCl reacts with zinc?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Nitrogen"
+        },
+        {
+          "letter": "B",
+          "text": "Oxygen"
+        },
+        {
+          "letter": "C",
+          "text": "Hydrogen"
+        },
+        {
+          "letter": "D",
+          "text": "Carbon dioxide"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Zn + 2HCl → ZnCl₂ + H₂↑.",
+      "topic": "Chemistry 1st — Chemical Reaction",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU095",
+      "questionText": "The molecular formula of water is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "H₂O"
+        },
+        {
+          "letter": "B",
+          "text": "CO₂"
+        },
+        {
+          "letter": "C",
+          "text": "H₂O₂"
+        },
+        {
+          "letter": "D",
+          "text": "O₂"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Water is H₂O.",
+      "topic": "Chemistry 1st — Molecule",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU096",
+      "questionText": "Avogadro's number is approximately —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "3.011 × 10²³"
+        },
+        {
+          "letter": "B",
+          "text": "6.022 × 10²²"
+        },
+        {
+          "letter": "C",
+          "text": "6.022 × 10²³"
+        },
+        {
+          "letter": "D",
+          "text": "6.022 × 10²⁴"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "1 mole contains 6.022 × 10²³ particles.",
+      "topic": "Chemistry 1st — Mole Concept",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU097",
+      "questionText": "Which of these is a noble gas?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Argon"
+        },
+        {
+          "letter": "B",
+          "text": "Nitrogen"
+        },
+        {
+          "letter": "C",
+          "text": "Chlorine"
+        },
+        {
+          "letter": "D",
+          "text": "Oxygen"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Argon (group 18) is a noble gas.",
+      "topic": "Chemistry 1st — Periodic Table",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU098",
+      "questionText": "The valency of oxygen is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1"
+        },
+        {
+          "letter": "B",
+          "text": "2"
+        },
+        {
+          "letter": "C",
+          "text": "4"
+        },
+        {
+          "letter": "D",
+          "text": "3"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Oxygen has valency 2.",
+      "topic": "Chemistry 1st — Valency",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU099",
+      "questionText": "Common salt is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "CaCO₃"
+        },
+        {
+          "letter": "B",
+          "text": "NaOH"
+        },
+        {
+          "letter": "C",
+          "text": "KCl"
+        },
+        {
+          "letter": "D",
+          "text": "NaCl"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Common salt is sodium chloride, NaCl.",
+      "topic": "Chemistry 1st — Salts",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU100",
+      "questionText": "The chemical formula of sulfuric acid is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "HCl"
+        },
+        {
+          "letter": "B",
+          "text": "HNO₃"
+        },
+        {
+          "letter": "C",
+          "text": "H₃PO₄"
+        },
+        {
+          "letter": "D",
+          "text": "H₂SO₄"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Sulfuric acid is H₂SO₄.",
+      "topic": "Chemistry 1st — Acids",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU101",
+      "questionText": "Which acid is present in lemon?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Acetic acid"
+        },
+        {
+          "letter": "B",
+          "text": "Sulphuric acid"
+        },
+        {
+          "letter": "C",
+          "text": "Hydrochloric acid"
+        },
+        {
+          "letter": "D",
+          "text": "Citric acid"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Lemon contains citric acid, which gives it a sour taste.",
+      "topic": "Chemistry 1st — Acids",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU102",
+      "questionText": "The oxidation number of oxygen in most compounds is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "+2"
+        },
+        {
+          "letter": "B",
+          "text": "-1"
+        },
+        {
+          "letter": "C",
+          "text": "-2"
+        },
+        {
+          "letter": "D",
+          "text": "+1"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Oxygen is usually -2 (except peroxides -1, OF₂ +2).",
+      "topic": "Chemistry 2nd — Oxidation",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU103",
+      "questionText": "Which metal is the best conductor of electricity?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Zinc"
+        },
+        {
+          "letter": "B",
+          "text": "Aluminium"
+        },
+        {
+          "letter": "C",
+          "text": "Iron"
+        },
+        {
+          "letter": "D",
+          "text": "Silver"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Silver is the best conductor of electricity among metals.",
+      "topic": "Chemistry 1st — Metals",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU104",
+      "questionText": "The gas evolved when limestone is heated is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Hydrogen"
+        },
+        {
+          "letter": "B",
+          "text": "Nitrogen"
+        },
+        {
+          "letter": "C",
+          "text": "Oxygen"
+        },
+        {
+          "letter": "D",
+          "text": "Carbon dioxide"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "CaCO₃ → CaO + CO₂↑.",
+      "topic": "Chemistry 1st — Chemical Reaction",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU105",
+      "questionText": "Molar mass of CO₂ is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "44 g/mol"
+        },
+        {
+          "letter": "B",
+          "text": "32 g/mol"
+        },
+        {
+          "letter": "C",
+          "text": "28 g/mol"
+        },
+        {
+          "letter": "D",
+          "text": "12 g/mol"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "12 + 2×16 = 44 g/mol.",
+      "topic": "Chemistry 1st — Mole Concept",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU106",
+      "questionText": "Which of these is an exothermic process?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Combustion of fuel"
+        },
+        {
+          "letter": "B",
+          "text": "Evaporation of water"
+        },
+        {
+          "letter": "C",
+          "text": "Melting of ice"
+        },
+        {
+          "letter": "D",
+          "text": "Dissolving NH₄Cl in water"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Combustion releases heat → exothermic.",
+      "topic": "Chemistry 1st — Thermochemistry",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU107",
+      "questionText": "The functional group -OH belongs to —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Aldehyde"
+        },
+        {
+          "letter": "B",
+          "text": "Carboxylic acid"
+        },
+        {
+          "letter": "C",
+          "text": "Alcohol"
+        },
+        {
+          "letter": "D",
+          "text": "Ketone"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "-OH attached to carbon chain is an alcohol.",
+      "topic": "Chemistry 2nd — Organic",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU108",
+      "questionText": "Methane's molecular formula is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "CH₄"
+        },
+        {
+          "letter": "B",
+          "text": "C₃H₈"
+        },
+        {
+          "letter": "C",
+          "text": "C₂H₆"
+        },
+        {
+          "letter": "D",
+          "text": "C₂H₄"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Methane is CH₄.",
+      "topic": "Chemistry 2nd — Organic",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU109",
+      "questionText": "The hardest naturally occurring substance is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Diamond"
+        },
+        {
+          "letter": "B",
+          "text": "Quartz"
+        },
+        {
+          "letter": "C",
+          "text": "Gold"
+        },
+        {
+          "letter": "D",
+          "text": "Iron"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Diamond (carbon) is the hardest natural substance.",
+      "topic": "Chemistry 1st — Carbon",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU110",
+      "questionText": "Which solution turns blue litmus red?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Basic"
+        },
+        {
+          "letter": "B",
+          "text": "Acidic"
+        },
+        {
+          "letter": "C",
+          "text": "Saline"
+        },
+        {
+          "letter": "D",
+          "text": "Neutral"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Acids turn blue litmus red; bases turn red litmus blue.",
+      "topic": "Chemistry 1st — Acids & Bases",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU111",
+      "questionText": "Electrolysis of water produces hydrogen and oxygen in the volume ratio —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1:1"
+        },
+        {
+          "letter": "B",
+          "text": "1:8"
+        },
+        {
+          "letter": "C",
+          "text": "2:1"
+        },
+        {
+          "letter": "D",
+          "text": "1:2"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "2H₂O → 2H₂ + O₂; H₂:O₂ = 2:1 by volume.",
+      "topic": "Chemistry 1st — Electrolysis",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU112",
+      "questionText": "The isotope of hydrogen with one neutron is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Protium"
+        },
+        {
+          "letter": "B",
+          "text": "Tritium"
+        },
+        {
+          "letter": "C",
+          "text": "Helium"
+        },
+        {
+          "letter": "D",
+          "text": "Deuterium"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Deuterium (²H) has 1 proton + 1 neutron.",
+      "topic": "Chemistry 1st — Isotopes",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU113",
+      "questionText": "Which element is the most abundant in Earth's crust?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Aluminium"
+        },
+        {
+          "letter": "B",
+          "text": "Oxygen"
+        },
+        {
+          "letter": "C",
+          "text": "Iron"
+        },
+        {
+          "letter": "D",
+          "text": "Silicon"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Oxygen (~46%) is the most abundant element in Earth's crust.",
+      "topic": "Chemistry 1st — Elements",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU114",
+      "questionText": "The catalyst used in the Haber process is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Iron"
+        },
+        {
+          "letter": "B",
+          "text": "Vanadium pentoxide"
+        },
+        {
+          "letter": "C",
+          "text": "Nickel"
+        },
+        {
+          "letter": "D",
+          "text": "Platinum"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Haber process (NH₃ synthesis) uses an iron catalyst.",
+      "topic": "Chemistry 2nd — Industrial Chemistry",
+      "difficulty": "hard",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-DU115",
+      "questionText": "Sodium hydroxide is commonly known as —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Baking soda"
+        },
+        {
+          "letter": "B",
+          "text": "Caustic soda"
+        },
+        {
+          "letter": "C",
+          "text": "Washing soda"
+        },
+        {
+          "letter": "D",
+          "text": "Lime"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "NaOH is caustic soda.",
+      "topic": "Chemistry 1st — Bases",
+      "difficulty": "easy",
+      "source": ""
+    }
+  ]
+}

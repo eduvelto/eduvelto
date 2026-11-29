@@ -1,0 +1,417 @@
+{
+  "slug": "admission-ju-physics",
+  "bank": "admission",
+  "kind": "practice",
+  "exam": "JU",
+  "examBn": "জাহাঙ্গীরনগর বিশ্ববিদ্যালয়",
+  "subject": "Physics",
+  "subjectBn": "পদার্থবিজ্ঞান",
+  "count": 15,
+  "questions": [
+    {
+      "id": "ADMQ-JU061",
+      "questionText": "কোনটি ভেক্টর রাশি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সময়"
+        },
+        {
+          "letter": "B",
+          "text": "দ্রুতি"
+        },
+        {
+          "letter": "C",
+          "text": "দূরত্ব"
+        },
+        {
+          "letter": "D",
+          "text": "বেগ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "বেগের মান ও দিক দুটোই আছে; দ্রুতি, দূরত্ব, সময় স্কেলার।",
+      "topic": "ভেক্টর",
+      "difficulty": "easy",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90, 55 min; A: Math 22, Physics 22, Chemistry 22, ICT 8, Bangla 3, English 3; B: Bangla 20, English 20, Gen Math 20, GK 15, Analytical 5; D: Bangla 4, English 4, IQ 4, Chemistry 24, Biology 44"
+    },
+    {
+      "id": "ADMQ-JU062",
+      "questionText": "প্রাসের সর্বোচ্চ উচ্চতায় ত্বরণ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৯.৮ m/s²"
+        },
+        {
+          "letter": "B",
+          "text": "১৯.৬ m/s²"
+        },
+        {
+          "letter": "C",
+          "text": "০"
+        },
+        {
+          "letter": "D",
+          "text": "৪.৯ m/s²"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সর্বোচ্চ উচ্চতায় বেগের উল্লম্ব উপাংশ শূন্য হলেও অভিকর্ষজ ত্বরণ g কাজ করে।",
+      "topic": "গতিবিদ্যা",
+      "difficulty": "easy",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90, 55 min; A: Math 22, Physics 22, Chemistry 22, ICT 8, Bangla 3, English 3; B: Bangla 20, English 20, Gen Math 20, GK 15, Analytical 5; D: Bangla 4, English 4, IQ 4, Chemistry 24, Biology 44"
+    },
+    {
+      "id": "ADMQ-JU063",
+      "questionText": "10 N বল 2 kg ভরের বস্তুতে কত ত্বরণ সৃষ্টি করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "20 m/s²"
+        },
+        {
+          "letter": "B",
+          "text": "0.2 m/s²"
+        },
+        {
+          "letter": "C",
+          "text": "5 m/s²"
+        },
+        {
+          "letter": "D",
+          "text": "2 m/s²"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "a = F/m = 10/2 = 5 m/s²।",
+      "topic": "নিউটনের সূত্র",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90, 55 min; A: Math 22, Physics 22, Chemistry 22, ICT 8, Bangla 3, English 3; B: Bangla 20, English 20, Gen Math 20, GK 15, Analytical 5; D: Bangla 4, English 4, IQ 4, Chemistry 24, Biology 44"
+    },
+    {
+      "id": "ADMQ-JU064",
+      "questionText": "100 W ক্ষমতার বাল্ব 10 s-এ কত কাজ করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "100 J"
+        },
+        {
+          "letter": "B",
+          "text": "1000 J"
+        },
+        {
+          "letter": "C",
+          "text": "10 J"
+        },
+        {
+          "letter": "D",
+          "text": "10000 J"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "W = P×t = 100×10 = 1000 J।",
+      "topic": "কাজ-শক্তি",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90, 55 min; A: Math 22, Physics 22, Chemistry 22, ICT 8, Bangla 3, English 3; B: Bangla 20, English 20, Gen Math 20, GK 15, Analytical 5; D: Bangla 4, English 4, IQ 4, Chemistry 24, Biology 44"
+    },
+    {
+      "id": "ADMQ-JU065",
+      "questionText": "পৃথিবীর পৃষ্ঠ থেকে উচ্চতা বাড়লে g-এর মান কেমন হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কমে"
+        },
+        {
+          "letter": "B",
+          "text": "বাড়ে"
+        },
+        {
+          "letter": "C",
+          "text": "শূন্য হয়"
+        },
+        {
+          "letter": "D",
+          "text": "একই থাকে"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "পৃথিবীর পৃষ্ঠ থেকে উচ্চতা বাড়লে অভিকর্ষজ ত্বরণ g-এর মান কমে।",
+      "topic": "মহাকর্ষ",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90, 55 min; A: Math 22, Physics 22, Chemistry 22, ICT 8, Bangla 3, English 3; B: Bangla 20, English 20, Gen Math 20, GK 15, Analytical 5; D: Bangla 4, English 4, IQ 4, Chemistry 24, Biology 44"
+    },
+    {
+      "id": "ADMQ-JU066",
+      "questionText": "সরল দোলকের দৈর্ঘ্য 4 গুণ করলে পর্যায়কাল কত গুণ হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "4 গুণ"
+        },
+        {
+          "letter": "B",
+          "text": "16 গুণ"
+        },
+        {
+          "letter": "C",
+          "text": "1/2 গুণ"
+        },
+        {
+          "letter": "D",
+          "text": "2 গুণ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "T ∝ √l; l ৪ গুণ হলে T √৪ = ২ গুণ।",
+      "topic": "সরল ছন্দিত গতি",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90, 55 min; A: Math 22, Physics 22, Chemistry 22, ICT 8, Bangla 3, English 3; B: Bangla 20, English 20, Gen Math 20, GK 15, Analytical 5; D: Bangla 4, English 4, IQ 4, Chemistry 24, Biology 44"
+    },
+    {
+      "id": "ADMQ-JU067",
+      "questionText": "তরঙ্গদৈর্ঘ্য λ ও কম্পাঙ্ক f হলে পর্যায়কাল T কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "fλ"
+        },
+        {
+          "letter": "B",
+          "text": "1/f"
+        },
+        {
+          "letter": "C",
+          "text": "f"
+        },
+        {
+          "letter": "D",
+          "text": "λ/f"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "পর্যায়কাল কম্পাঙ্কের বিপরীত, অর্থাৎ T = 1/f।",
+      "topic": "তরঙ্গ",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90, 55 min; A: Math 22, Physics 22, Chemistry 22, ICT 8, Bangla 3, English 3; B: Bangla 20, English 20, Gen Math 20, GK 15, Analytical 5; D: Bangla 4, English 4, IQ 4, Chemistry 24, Biology 44"
+    },
+    {
+      "id": "ADMQ-JU068",
+      "questionText": "আদর্শ গ্যাসের অভ্যন্তরীণ শক্তি কিসের ওপর নির্ভর করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চাপের"
+        },
+        {
+          "letter": "B",
+          "text": "আয়তনের"
+        },
+        {
+          "letter": "C",
+          "text": "শুধু তাপমাত্রার"
+        },
+        {
+          "letter": "D",
+          "text": "ঘনত্বের"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "আদর্শ গ্যাসের অভ্যন্তরীণ শক্তি শুধু তাপমাত্রার ফাংশন।",
+      "topic": "আদর্শ গ্যাস",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90, 55 min; A: Math 22, Physics 22, Chemistry 22, ICT 8, Bangla 3, English 3; B: Bangla 20, English 20, Gen Math 20, GK 15, Analytical 5; D: Bangla 4, English 4, IQ 4, Chemistry 24, Biology 44"
+    },
+    {
+      "id": "ADMQ-JU069",
+      "questionText": "তড়িৎ বিভবের একক কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কুলম্ব"
+        },
+        {
+          "letter": "B",
+          "text": "অ্যাম্পিয়ার"
+        },
+        {
+          "letter": "C",
+          "text": "ভোল্ট"
+        },
+        {
+          "letter": "D",
+          "text": "ওহম"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "বিভবের একক ভোল্ট (V)।",
+      "topic": "স্থির তড়িৎ",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90, 55 min; A: Math 22, Physics 22, Chemistry 22, ICT 8, Bangla 3, English 3; B: Bangla 20, English 20, Gen Math 20, GK 15, Analytical 5; D: Bangla 4, English 4, IQ 4, Chemistry 24, Biology 44"
+    },
+    {
+      "id": "ADMQ-JU070",
+      "questionText": "দুটি 10 Ω রোধ সমান্তরালে যুক্ত করলে তুল্য রোধ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "10 Ω"
+        },
+        {
+          "letter": "B",
+          "text": "2 Ω"
+        },
+        {
+          "letter": "C",
+          "text": "20 Ω"
+        },
+        {
+          "letter": "D",
+          "text": "5 Ω"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "1/R = 1/10 + 1/10 = 1/5 ⇒ R = 5 Ω।",
+      "topic": "চল তড়িৎ",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90, 55 min; A: Math 22, Physics 22, Chemistry 22, ICT 8, Bangla 3, English 3; B: Bangla 20, English 20, Gen Math 20, GK 15, Analytical 5; D: Bangla 4, English 4, IQ 4, Chemistry 24, Biology 44"
+    },
+    {
+      "id": "ADMQ-JU071",
+      "questionText": "চুম্বক ক্ষেত্রের একক কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "টেসলা"
+        },
+        {
+          "letter": "B",
+          "text": "ওয়েবার"
+        },
+        {
+          "letter": "C",
+          "text": "ফ্যারাড"
+        },
+        {
+          "letter": "D",
+          "text": "হেনরি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "চুম্বক ক্ষেত্র B-এর একক টেসলা (T)।",
+      "topic": "চুম্বকত্ব",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90, 55 min; A: Math 22, Physics 22, Chemistry 22, ICT 8, Bangla 3, English 3; B: Bangla 20, English 20, Gen Math 20, GK 15, Analytical 5; D: Bangla 4, English 4, IQ 4, Chemistry 24, Biology 44"
+    },
+    {
+      "id": "ADMQ-JU072",
+      "questionText": "আবিষ্ট তড়িৎচালক বলের অভিমুখ নির্ণয় করে কোন সূত্র?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কুলম্বের সূত্র"
+        },
+        {
+          "letter": "B",
+          "text": "লেঞ্জের সূত্র"
+        },
+        {
+          "letter": "C",
+          "text": "ওহমের সূত্র"
+        },
+        {
+          "letter": "D",
+          "text": "ফ্যারাডের প্রথম সূত্র"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "লেঞ্জের সূত্র আবিষ্ট তড়িৎপ্রবাহের অভিমুখ দেয় (শক্তির সংরক্ষণ)।",
+      "topic": "তড়িৎচুম্বকীয় আবেশ",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90, 55 min; A: Math 22, Physics 22, Chemistry 22, ICT 8, Bangla 3, English 3; B: Bangla 20, English 20, Gen Math 20, GK 15, Analytical 5; D: Bangla 4, English 4, IQ 4, Chemistry 24, Biology 44"
+    },
+    {
+      "id": "ADMQ-JU073",
+      "questionText": "সংকট কোণ কাকে বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "যে কোণে আলো প্রতিফলিত হয় না"
+        },
+        {
+          "letter": "B",
+          "text": "৪৫° কোণ"
+        },
+        {
+          "letter": "C",
+          "text": "যে আপতন কোণের জন্য প্রতিসরণ কোণ ৯০° হয়"
+        },
+        {
+          "letter": "D",
+          "text": "আপতন কোণ প্রতিসরণ কোণের সমান হলে যে কোণ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "যে আপতন কোণের জন্য প্রতিসরণ কোণ ৯০° হয় তাকে সংকট কোণ বলে।",
+      "topic": "আলো",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90, 55 min; A: Math 22, Physics 22, Chemistry 22, ICT 8, Bangla 3, English 3; B: Bangla 20, English 20, Gen Math 20, GK 15, Analytical 5; D: Bangla 4, English 4, IQ 4, Chemistry 24, Biology 44"
+    },
+    {
+      "id": "ADMQ-JU074",
+      "questionText": "E = mc² সমীকরণটি কার?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নিউটন"
+        },
+        {
+          "letter": "B",
+          "text": "আইনস্টাইন"
+        },
+        {
+          "letter": "C",
+          "text": "হাইজেনবার্গ"
+        },
+        {
+          "letter": "D",
+          "text": "বোর"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ভর-শক্তি সমতা E = mc² আইনস্টাইনের বিশেষ আপেক্ষিকতার ফল।",
+      "topic": "আধুনিক পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90, 55 min; A: Math 22, Physics 22, Chemistry 22, ICT 8, Bangla 3, English 3; B: Bangla 20, English 20, Gen Math 20, GK 15, Analytical 5; D: Bangla 4, English 4, IQ 4, Chemistry 24, Biology 44"
+    },
+    {
+      "id": "ADMQ-JU075",
+      "questionText": "হাইড্রোজেন পরমাণুর ভূমি অবস্থার শক্তি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "−13.6 eV"
+        },
+        {
+          "letter": "B",
+          "text": "13.6 eV"
+        },
+        {
+          "letter": "C",
+          "text": "0 eV"
+        },
+        {
+          "letter": "D",
+          "text": "−3.4 eV"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বোর মডেলে হাইড্রোজেনের ভূমি অবস্থার শক্তি −13.6 eV।",
+      "topic": "পরমাণু",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90, 55 min; A: Math 22, Physics 22, Chemistry 22, ICT 8, Bangla 3, English 3; B: Bangla 20, English 20, Gen Math 20, GK 15, Analytical 5; D: Bangla 4, English 4, IQ 4, Chemistry 24, Biology 44"
+    }
+  ]
+}

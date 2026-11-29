@@ -27,6 +27,7 @@ import { ProtectedContentWrapper } from '../components/ProtectedContentWrapper';
 import { QuestionPaperDownloadDialog } from '../components/QuestionPaperDownloadDialog';
 import {
   QPG_STREAMS,
+  QPG_VERIFIED_CHAPTER_ID,
   buildQpgPaper,
   clearQpgFlowPrefill,
   defaultPaperSetup,
@@ -175,7 +176,7 @@ export default function SheetBuilderPage() {
       }
       const picked = result.questions.slice(0, Math.max(1, count));
       if (picked.length === 0) {
-        setBuildError('এই নির্বাচনে যাচাইকৃত প্রশ্ন পাওয়া যায়নি।');
+        setBuildError('এই নির্বাচনে অনুশীলন প্রশ্ন পাওয়া যায়নি।');
         setPaper(null);
         setPreviewUrls([]);
         return;
@@ -265,7 +266,7 @@ export default function SheetBuilderPage() {
         ) : null}
         {chapters.length === 0 ? (
           <p style={{ fontSize: 13, margin: 0 }}>
-            এই ক্লাস/বিষয়ের যাচাইকৃত অধ্যায় এখনো নেই — Class 3–8 + মাদ্রাসার বই সংগ্রহ ও যাচাই চলছে।
+            এই ক্লাস/বিষয়ের অনুশীলন অধ্যায় এখনো নেই — Class 3–8 + মাদ্রাসার বইয়ের প্রশ্ন তৈরি হচ্ছে।
           </p>
         ) : (
           chapters.map((chapter) => {
@@ -275,7 +276,10 @@ export default function SheetBuilderPage() {
               <div key={chapter.id} style={{ borderTop: '1px solid #eee', padding: '12px 0' }}>
                 <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
                   <strong style={{ fontSize: 14 }}>{chapter.nameBn}</strong>
-                  <span style={{ fontSize: 12, color: '#666' }}>যাচাইকৃত প্রশ্ন: {chapter.verifiedCount}টি</span>
+                  {/* Per-chapter wording (29 Nov 2026): only the BCS
+                      English batch chapter is owner-verified; every
+                      Academic chapter is practice. */}
+                  <span style={{ fontSize: 12, color: '#666' }}>{chapter.id === QPG_VERIFIED_CHAPTER_ID ? 'যাচাইকৃত' : 'অনুশীলন'} প্রশ্ন: {chapter.verifiedCount}টি</span>
                   {entry ? (
                     <Button
                       variant="outline"
@@ -319,7 +323,7 @@ export default function SheetBuilderPage() {
                   </div>
                 ) : (
                   <p style={{ fontSize: 13, color: '#666', margin: '8px 0 0' }}>
-                    {QPG_EXERCISE_UNAVAILABLE_BN} — অনুশীলনী ম্যাপিং (Phase B) এখনো হয়নি। যাচাইকৃত প্রশ্ন
+                    {QPG_EXERCISE_UNAVAILABLE_BN} — অনুশীলনী ম্যাপিং (Phase B) এখনো হয়নি। অনুশীলন প্রশ্ন
                     থাকলে উপরের "পুরো অধ্যায়ের শিট" দিয়ে শিট বানাতে পারবেন।
                   </p>
                 )}

@@ -1,0 +1,444 @@
+{
+  "slug": "admission-ju-bangla",
+  "bank": "admission",
+  "kind": "practice",
+  "exam": "JU",
+  "examBn": "জাহাঙ্গীরনগর বিশ্ববিদ্যালয়",
+  "subject": "Bangla",
+  "subjectBn": "বাংলা",
+  "count": 16,
+  "questions": [
+    {
+      "id": "ADMQ-JU001",
+      "questionText": "‘গায়ক’ শব্দের সন্ধি বিচ্ছেদ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গাই + অক"
+        },
+        {
+          "letter": "B",
+          "text": "গৈ + অক"
+        },
+        {
+          "letter": "C",
+          "text": "গা + অক"
+        },
+        {
+          "letter": "D",
+          "text": "গা + য়ক"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘গায়ক’ শব্দের সন্ধি বিচ্ছেদ গৈ + অক (ঐ + অ = আয় নিয়মে গৈ + অক = গায়ক)।",
+      "topic": "সন্ধি",
+      "difficulty": "easy",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU002",
+      "questionText": "‘নীলকণ্ঠ’ শব্দের ব্যাসবাক্য কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নীল কণ্ঠের মতো"
+        },
+        {
+          "letter": "B",
+          "text": "নীলের কণ্ঠ"
+        },
+        {
+          "letter": "C",
+          "text": "নীল ও কণ্ঠ"
+        },
+        {
+          "letter": "D",
+          "text": "নীল কণ্ঠ যার"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘নীলকণ্ঠ’ বহুব্রীহি সমাস; এর ব্যাসবাক্য ‘নীল কণ্ঠ যার’ (শিব)।",
+      "topic": "সমাস",
+      "difficulty": "easy",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU003",
+      "questionText": "‘বুলবুলিতে ধান খেয়েছে’ — ‘বুলবুলিতে’ কোন কারক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অপাদানকারক"
+        },
+        {
+          "letter": "B",
+          "text": "কর্তৃকারক"
+        },
+        {
+          "letter": "C",
+          "text": "করণকারক"
+        },
+        {
+          "letter": "D",
+          "text": "কর্মকারক"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "যে কাজ করে সে কর্তা; বুলবুলি ধান খাওয়ার কর্তা।",
+      "topic": "কারক",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU004",
+      "questionText": "‘প্রতিদ্বন্দ্বিতা’ শব্দের শুদ্ধ বানান কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রতিদ্বন্দ্বীতা"
+        },
+        {
+          "letter": "B",
+          "text": "প্রতিদন্দ্বিতা"
+        },
+        {
+          "letter": "C",
+          "text": "প্রতিদ্বন্দিতা"
+        },
+        {
+          "letter": "D",
+          "text": "প্রতিদ্বন্দ্বিতা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "শুদ্ধ বানান ‘প্রতিদ্বন্দ্বিতা’; অন্য রূপগুলো ভুল।",
+      "topic": "বানান",
+      "difficulty": "easy",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU005",
+      "questionText": "‘পর্বত’ শব্দের সমার্থক কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মরু"
+        },
+        {
+          "letter": "B",
+          "text": "অরণ্য"
+        },
+        {
+          "letter": "C",
+          "text": "সাগর"
+        },
+        {
+          "letter": "D",
+          "text": "শৈল"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "শৈল = পর্বত।",
+      "topic": "সমার্থক শব্দ",
+      "difficulty": "easy",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU006",
+      "questionText": "‘জাগরণ’ শব্দের বিপরীতার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নিদ্রা"
+        },
+        {
+          "letter": "B",
+          "text": "জাগ্রত"
+        },
+        {
+          "letter": "C",
+          "text": "উত্থান"
+        },
+        {
+          "letter": "D",
+          "text": "সচেতন"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "জাগরণের বিপরীত নিদ্রা।",
+      "topic": "বিপরীতার্থক শব্দ",
+      "difficulty": "easy",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU007",
+      "questionText": "‘কান কাটা’ বাগধারার অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চতুর"
+        },
+        {
+          "letter": "B",
+          "text": "অপমানিত"
+        },
+        {
+          "letter": "C",
+          "text": "শ্রবণশক্তিহীন"
+        },
+        {
+          "letter": "D",
+          "text": "বেহায়া"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘কান কাটা’ অর্থ বেহায়া বা নির্লজ্জ।",
+      "topic": "বাগধারা",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU008",
+      "questionText": "‘যা কখনো নষ্ট হয় না’ — এক কথায় কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চিরন্তন"
+        },
+        {
+          "letter": "B",
+          "text": "অবিনশ্বর"
+        },
+        {
+          "letter": "C",
+          "text": "অক্ষয়"
+        },
+        {
+          "letter": "D",
+          "text": "অবিনাশী"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "যা কখনো নষ্ট হয় না = অক্ষয়।",
+      "topic": "এক কথায় প্রকাশ",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU012",
+      "questionText": "‘সাম্যবাদী’ কবিতার কবি কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কাজী নজরুল ইসলাম"
+        },
+        {
+          "letter": "B",
+          "text": "সুকান্ত ভট্টাচার্য"
+        },
+        {
+          "letter": "C",
+          "text": "জীবনানন্দ দাশ"
+        },
+        {
+          "letter": "D",
+          "text": "রবীন্দ্রনাথ ঠাকুর"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘সাম্যবাদী’ নজরুলের কবিতা; ‘সাম্যের গান গাই’ পঙ্‌ক্তি বিখ্যাত।",
+      "topic": "HSC বাংলা ১ম: কবিতা",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU013",
+      "questionText": "‘চোখের বালি’ উপন্যাসের রচয়িতা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বঙ্কিমচন্দ্র চট্টোপাধ্যায়"
+        },
+        {
+          "letter": "B",
+          "text": "রবীন্দ্রনাথ ঠাকুর"
+        },
+        {
+          "letter": "C",
+          "text": "শরৎচন্দ্র চট্টোপাধ্যায়"
+        },
+        {
+          "letter": "D",
+          "text": "মানিক বন্দ্যোপাধ্যায়"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘চোখের বালি’ উপন্যাসের রচয়িতা রবীন্দ্রনাথ ঠাকুর।",
+      "topic": "HSC বাংলা ১ম: কবিতা",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU014",
+      "questionText": "‘নেকলেস’ গল্পের মূল লেখক কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আলবেয়ার কামু"
+        },
+        {
+          "letter": "B",
+          "text": "ও হেনরি"
+        },
+        {
+          "letter": "C",
+          "text": "গি দ্য মোপাসাঁ"
+        },
+        {
+          "letter": "D",
+          "text": "আন্তন চেখভ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘নেকলেস’ (The Necklace) ফরাসি লেখক গি দ্য মোপাসাঁর গল্প; বাংলায় অনূদিত পাঠ।",
+      "topic": "HSC বাংলা ১ম: গদ্য",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU015",
+      "questionText": "‘পাকা’ থেকে ‘পাক্কা’ হওয়া ধ্বনি পরিবর্তনের কোন উদাহরণ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "স্বরভক্তি"
+        },
+        {
+          "letter": "B",
+          "text": "দ্বিত্ব"
+        },
+        {
+          "letter": "C",
+          "text": "অপিনিহিতি"
+        },
+        {
+          "letter": "D",
+          "text": "অভিশ্রুতি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "একই ধ্বনির দুবার উচ্চারণ = দ্বিত্ব (পাকা → পাক্কা)।",
+      "topic": "ধ্বনি পরিবর্তন",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU016",
+      "questionText": "জসীমউদ্দীন কোন জেলায় জন্মগ্রহণ করেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কুষ্টিয়া"
+        },
+        {
+          "letter": "B",
+          "text": "ঢাকা"
+        },
+        {
+          "letter": "C",
+          "text": "ফরিদপুর"
+        },
+        {
+          "letter": "D",
+          "text": "যশোর"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "জসীমউদ্দীন ১৯০৩ সালে ফরিদপুর জেলার তাম্বুলখানা গ্রামে জন্মগ্রহণ করেন।",
+      "topic": "সাহিত্য: জসীমউদ্দীন",
+      "difficulty": "easy",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU017",
+      "questionText": "‘মহাজাগতিক কিউরেটর’ গল্পের রচয়িতা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মুহম্মদ জাফর ইকবাল"
+        },
+        {
+          "letter": "B",
+          "text": "শওকত ওসমান"
+        },
+        {
+          "letter": "C",
+          "text": "আখতারুজ্জামান ইলিয়াস"
+        },
+        {
+          "letter": "D",
+          "text": "হুমায়ূন আহমেদ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘মহাজাগতিক কিউরেটর’ মুহম্মদ জাফর ইকবালের বিজ্ঞান-কল্পকাহিনি।",
+      "topic": "HSC বাংলা ১ম: গদ্য",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU018",
+      "questionText": "‘নূরলদীনের কথা মনে পড়ে যায়’ কবিতার কবি কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সৈয়দ শামসুল হক"
+        },
+        {
+          "letter": "B",
+          "text": "আল মাহমুদ"
+        },
+        {
+          "letter": "C",
+          "text": "নির্মলেন্দু গুণ"
+        },
+        {
+          "letter": "D",
+          "text": "শামসুর রাহমান"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘নূরলদীনের কথা মনে পড়ে যায়’ সৈয়দ শামসুল হকের কবিতা।",
+      "topic": "HSC বাংলা ১ম: কবিতা",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU019",
+      "questionText": "‘নি’ উপসর্গযুক্ত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রতিদিন"
+        },
+        {
+          "letter": "B",
+          "text": "অজানা"
+        },
+        {
+          "letter": "C",
+          "text": "নির্ভয়"
+        },
+        {
+          "letter": "D",
+          "text": "সুখবর"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘নির্ভয়’ শব্দে ‘নি’ উপসর্গ ব্যবহৃত হয়েছে।",
+      "topic": "উপসর্গ",
+      "difficulty": "easy",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    }
+  ]
+}

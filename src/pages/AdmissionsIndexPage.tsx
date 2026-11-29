@@ -59,6 +59,12 @@ export default function AdmissionsIndexPage() {
             admission hub too, not just from /jobs. */}
         <LinkButton to="/free-quiz" variant="accent">
           {t({ bn: 'ফ্রি কুইজ প্রতিযোগিতা →', en: 'Free quiz competition →' })}
+        </LinkButton>{' '}
+        {/* Practice drafts (owner order 29 Nov 2026, "sob live koro"):
+            the full Admission draft bank (977) as PRACTICE — login-free,
+            never Verified. */}
+        <LinkButton to="/admissions/practice-drafts" variant="primary">
+          {t({ bn: 'অনুশীলন প্রশ্ন (খসড়া) →', en: 'Practice questions (drafts) →' })}
         </LinkButton>
       </p>
 

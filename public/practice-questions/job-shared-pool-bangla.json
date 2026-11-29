@@ -1,0 +1,1470 @@
+{
+  "slug": "job-shared-pool-bangla",
+  "bank": "job",
+  "kind": "practice",
+  "exam": "shared-pool",
+  "examBn": "সাধারণ ভাণ্ডার",
+  "subject": "Bangla",
+  "subjectBn": "বাংলা",
+  "count": 54,
+  "questions": [
+    {
+      "id": "JOBQ-R001",
+      "questionText": "বাংলা ভাষায় যৌগিক স্বরধ্বনি কোন দুটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অ, আ"
+        },
+        {
+          "letter": "B",
+          "text": "ঐ, ঔ"
+        },
+        {
+          "letter": "C",
+          "text": "ই, উ"
+        },
+        {
+          "letter": "D",
+          "text": "এ, ও"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বাংলা ভাষায় যৌগিক স্বরধ্বনি দুটি: ঐ ও ঔ।",
+      "topic": "ব্যাকরণ — ধ্বনি ও বর্ণ",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R003",
+      "questionText": "নিচের কোনটি তালব্য বর্ণ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ক"
+        },
+        {
+          "letter": "B",
+          "text": "চ"
+        },
+        {
+          "letter": "C",
+          "text": "ট"
+        },
+        {
+          "letter": "D",
+          "text": "প"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "চ, ছ, জ, ঝ, ঞ — তালব্য বর্ণ; ক-বর্গ কণ্ঠ্য, ট-বর্গ মূর্ধন্য, প-বর্গ ওষ্ঠ্য।",
+      "topic": "ব্যাকরণ — ধ্বনি ও বর্ণ",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R004",
+      "questionText": "'মহাশয়' শব্দের সন্ধি বিচ্ছেদ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মহা + আশয়"
+        },
+        {
+          "letter": "B",
+          "text": "মহ + আশয়"
+        },
+        {
+          "letter": "C",
+          "text": "মহা + শয়"
+        },
+        {
+          "letter": "D",
+          "text": "মহা + আসয়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "মহা + আশয় = মহাশয় (আ + আ = আ, স্বরসন্ধি)।",
+      "topic": "ব্যাকরণ — সন্ধি",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R005",
+      "questionText": "'অন্বেষণ' শব্দের সন্ধি বিচ্ছেদ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অনু + এষণ"
+        },
+        {
+          "letter": "B",
+          "text": "অন্ব + এষণ"
+        },
+        {
+          "letter": "C",
+          "text": "অনু + ষণ"
+        },
+        {
+          "letter": "D",
+          "text": "অন + এষণ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "অনু + এষণ = অন্বেষণ (উ + এ = ব্বে-র মতো য-ফলা, স্বরসন্ধি)।",
+      "topic": "ব্যাকরণ — সন্ধি",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R006",
+      "questionText": "'হিমালয়' শব্দের সন্ধি বিচ্ছেদ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "হিম + আলয়"
+        },
+        {
+          "letter": "B",
+          "text": "হিমা + লয়"
+        },
+        {
+          "letter": "C",
+          "text": "হি + মালয়"
+        },
+        {
+          "letter": "D",
+          "text": "হিম + অলয়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "হিম + আলয় = হিমালয় (অ + আ = আ)।",
+      "topic": "ব্যাকরণ — সন্ধি",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R007",
+      "questionText": "'ষড়যন্ত্র' শব্দের সন্ধি বিচ্ছেদ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ষট্ + যন্ত্র"
+        },
+        {
+          "letter": "B",
+          "text": "ষড় + যন্ত্র"
+        },
+        {
+          "letter": "C",
+          "text": "ষট + যন্ত্র"
+        },
+        {
+          "letter": "D",
+          "text": "ষড়্ + যন্ত্র"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ষট্ + যন্ত্র = ষড়যন্ত্র (ট্ + য = ড়, ব্যঞ্জনসন্ধি)।",
+      "topic": "ব্যাকরণ — সন্ধি",
+      "difficulty": "hard",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R008",
+      "questionText": "'চন্দ্রচূড়' কোন সমাস?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কর্মধারয়"
+        },
+        {
+          "letter": "B",
+          "text": "বহুব্রীহি"
+        },
+        {
+          "letter": "C",
+          "text": "দ্বিগু"
+        },
+        {
+          "letter": "D",
+          "text": "তৎপুরুষ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "চন্দ্র চূড়ায় যার — বহুব্রীহি সমাস (অন্য পদ প্রধান)।",
+      "topic": "ব্যাকরণ — সমাস",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R009",
+      "questionText": "'চৌরাস্তা' কোন সমাস?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দ্বিগু"
+        },
+        {
+          "letter": "B",
+          "text": "দ্বন্দ্ব"
+        },
+        {
+          "letter": "C",
+          "text": "কর্মধারয়"
+        },
+        {
+          "letter": "D",
+          "text": "অব্যয়ীভাব"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "চার রাস্তার সমাহার — দ্বিগু সমাস (সংখ্যাবাচক পূর্বপদ)।",
+      "topic": "ব্যাকরণ — সমাস",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R010",
+      "questionText": "'মা-বাবা' কোন সমাস?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দ্বন্দ্ব"
+        },
+        {
+          "letter": "B",
+          "text": "দ্বিগু"
+        },
+        {
+          "letter": "C",
+          "text": "তৎপুরুষ"
+        },
+        {
+          "letter": "D",
+          "text": "কর্মধারয়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "মা ও বাবা — দ্বন্দ্ব সমাস (উভয় পদ প্রধান)।",
+      "topic": "ব্যাকরণ — সমাস",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R011",
+      "questionText": "'উপকূল' কোন সমাস?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অব্যয়ীভাব"
+        },
+        {
+          "letter": "B",
+          "text": "তৎপুরুষ"
+        },
+        {
+          "letter": "C",
+          "text": "কর্মধারয়"
+        },
+        {
+          "letter": "D",
+          "text": "বহুব্রীহি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "কূলের সমীপে — অব্যয়ীভাব সমাস (অব্যয় পূর্বপদ)।",
+      "topic": "ব্যাকরণ — সমাস",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R012",
+      "questionText": "'মধুমাখা' কোন সমাস?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তৃতীয়া তৎপুরুষ"
+        },
+        {
+          "letter": "B",
+          "text": "কর্মধারয়"
+        },
+        {
+          "letter": "C",
+          "text": "দ্বিগু"
+        },
+        {
+          "letter": "D",
+          "text": "বহুব্রীহি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "মধু দিয়ে মাখা — তৃতীয়া তৎপুরুষ সমাস।",
+      "topic": "ব্যাকরণ — সমাস",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R013",
+      "questionText": "'আমাকে যেতে হবে' — 'আমাকে' কোন কারক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কর্তৃকারক"
+        },
+        {
+          "letter": "B",
+          "text": "কর্মকারক"
+        },
+        {
+          "letter": "C",
+          "text": "করণ কারক"
+        },
+        {
+          "letter": "D",
+          "text": "অধিকরণ কারক"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "যাকে যেতে হবে তা কর্ম — 'আমাকে' কর্মকারক।",
+      "topic": "ব্যাকরণ — কারক",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R015",
+      "questionText": "'ডাক্তার ডাক' — 'ডাক্তার' কোন কারক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কর্তৃকারক"
+        },
+        {
+          "letter": "B",
+          "text": "কর্মকারক"
+        },
+        {
+          "letter": "C",
+          "text": "সম্বোধন পদ"
+        },
+        {
+          "letter": "D",
+          "text": "করণ কারক"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "যাকে ডাকা হয় তা কর্ম — 'ডাক্তার' কর্মকারক।",
+      "topic": "ব্যাকরণ — কারক",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R016",
+      "questionText": "'দর্শন' শব্দে কোন প্রত্যয় যুক্ত হয়েছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অন"
+        },
+        {
+          "letter": "B",
+          "text": "অনট"
+        },
+        {
+          "letter": "C",
+          "text": "তব্য"
+        },
+        {
+          "letter": "D",
+          "text": "ক্ত"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "দৃশ্ + অন = দর্শন — 'অন' কৃৎ প্রত্যয়।",
+      "topic": "ব্যাকরণ — প্রত্যয় ও উপসর্গ",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R017",
+      "questionText": "নিচের কোনটি বিদেশি উপসর্গ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্র"
+        },
+        {
+          "letter": "B",
+          "text": "অপ"
+        },
+        {
+          "letter": "C",
+          "text": "গর"
+        },
+        {
+          "letter": "D",
+          "text": "সম্"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'গর' ফারসি উপসর্গ (যেমন: গরমিল, গরহাজির); প্র, অপ, সম্ তৎসম উপসর্গ।",
+      "topic": "ব্যাকরণ — প্রত্যয় ও উপসর্গ",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R018",
+      "questionText": "'অপমান' শব্দের 'অপ' কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রত্যয়"
+        },
+        {
+          "letter": "B",
+          "text": "উপসর্গ"
+        },
+        {
+          "letter": "C",
+          "text": "অনুসর্গ"
+        },
+        {
+          "letter": "D",
+          "text": "বিভক্তি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'অপ' ধাতুর আগে বসে নতুন অর্থ দেয় — উপসর্গ।",
+      "topic": "ব্যাকরণ — প্রত্যয় ও উপসর্গ",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R019",
+      "questionText": "'সন্ধি' শব্দের সন্ধি বিচ্ছেদ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সন্ + ধি"
+        },
+        {
+          "letter": "B",
+          "text": "সম্ + ধি"
+        },
+        {
+          "letter": "C",
+          "text": "স + ন্ধি"
+        },
+        {
+          "letter": "D",
+          "text": "সন্ + দ্ধি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘সন্ধি’ শব্দের সন্ধি বিচ্ছেদ সম্ + ধি।",
+      "topic": "ব্যাকরণ — সন্ধি",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R020",
+      "questionText": "'গাছপালা' কোন সমাস?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দ্বন্দ্ব"
+        },
+        {
+          "letter": "B",
+          "text": "দ্বিগু"
+        },
+        {
+          "letter": "C",
+          "text": "কর্মধারয়"
+        },
+        {
+          "letter": "D",
+          "text": "বহুব্রীহি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "গাছ ও পালা — দ্বন্দ্ব সমাস (উভয় পদ প্রধান)।",
+      "topic": "ব্যাকরণ — সমাস",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R021",
+      "questionText": "'যা ভাবা যায় না' — এক কথায় কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অচিন্তনীয়"
+        },
+        {
+          "letter": "B",
+          "text": "অকল্পনীয়"
+        },
+        {
+          "letter": "C",
+          "text": "অভাবনীয়"
+        },
+        {
+          "letter": "D",
+          "text": "অনির্বচনীয়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "যা ভাবা যায় না — অচিন্তনীয়।",
+      "topic": "ব্যাকরণ — এক কথায় প্রকাশ",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R023",
+      "questionText": "'ঐশ্বর্য' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দারিদ্র্য"
+        },
+        {
+          "letter": "B",
+          "text": "সম্পদ"
+        },
+        {
+          "letter": "C",
+          "text": "বিভব"
+        },
+        {
+          "letter": "D",
+          "text": "ধন"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ঐশ্বর্যের বিপরীত দারিদ্র্য।",
+      "topic": "ব্যাকরণ — বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R024",
+      "questionText": "'উৎকর্ষ' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অপকর্ষ"
+        },
+        {
+          "letter": "B",
+          "text": "উন্নতি"
+        },
+        {
+          "letter": "C",
+          "text": "শ্রেষ্ঠত্ব"
+        },
+        {
+          "letter": "D",
+          "text": "বিকাশ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "উৎকর্ষের বিপরীত অপকর্ষ।",
+      "topic": "ব্যাকরণ — বিপরীত শব্দ",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R025",
+      "questionText": "'কূপমণ্ডূক' বাগধারাটির অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সংকীর্ণমনা ব্যক্তি"
+        },
+        {
+          "letter": "B",
+          "text": "কুয়ার ব্যাঙ"
+        },
+        {
+          "letter": "C",
+          "text": "অজ্ঞ ব্যক্তি"
+        },
+        {
+          "letter": "D",
+          "text": "অন্ধ ব্যক্তি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'কূপমণ্ডূক' অর্থ সংকীর্ণমনা ব্যক্তি — যে কুয়ার ব্যাঙের মতো নিজের গণ্ডির বাইরে জানে না।",
+      "topic": "ব্যাকরণ — বাগধারা",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R026",
+      "questionText": "'কাঁঠালের আমসত্ত্ব' বাগধারাটির অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অসম্ভব বস্তু"
+        },
+        {
+          "letter": "B",
+          "text": "মিষ্টি খাবার"
+        },
+        {
+          "letter": "C",
+          "text": "সহজলভ্য বস্তু"
+        },
+        {
+          "letter": "D",
+          "text": "ফলের রাজা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'কাঁঠালের আমসত্ত্ব' অর্থ অসম্ভব বস্তু।",
+      "topic": "ব্যাকরণ — বাগধারা",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R027",
+      "questionText": "'মাথার মণি' বাগধারাটির অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মাথার অলংকার"
+        },
+        {
+          "letter": "B",
+          "text": "অত্যন্ত প্রিয় ব্যক্তি"
+        },
+        {
+          "letter": "C",
+          "text": "মাথা ব্যথা"
+        },
+        {
+          "letter": "D",
+          "text": "বুদ্ধিমান ব্যক্তি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘মাথার মণি’ অর্থ অত্যন্ত প্রিয় ব্যক্তি।",
+      "topic": "ব্যাকরণ — বাগধারা",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R028",
+      "questionText": "'যা কখনো হয়নি' — এক কথায় কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অভূতপূর্ব"
+        },
+        {
+          "letter": "B",
+          "text": "অসম্ভব"
+        },
+        {
+          "letter": "C",
+          "text": "অকল্পনীয়"
+        },
+        {
+          "letter": "D",
+          "text": "অতীত"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "যা কখনো হয়নি — অভূতপূর্ব।",
+      "topic": "ব্যাকরণ — এক কথায় প্রকাশ",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R029",
+      "questionText": "'যা শোনা যায় না' — এক কথায় কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অশ্রাব্য"
+        },
+        {
+          "letter": "B",
+          "text": "অদৃশ্য"
+        },
+        {
+          "letter": "C",
+          "text": "নীরব"
+        },
+        {
+          "letter": "D",
+          "text": "মৌন"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "যা শোনা যায় না — অশ্রাব্য।",
+      "topic": "ব্যাকরণ — এক কথায় প্রকাশ",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R030",
+      "questionText": "'যে নারী প্রিয় কথা বলে' — এক কথায় কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রিয়ংবদা"
+        },
+        {
+          "letter": "B",
+          "text": "প্রিয়ভাষিণী"
+        },
+        {
+          "letter": "C",
+          "text": "মধুরভাষিণী"
+        },
+        {
+          "letter": "D",
+          "text": "সুভাষিণী"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "যে নারী প্রিয় কথা বলে — প্রিয়ংবদা।",
+      "topic": "ব্যাকরণ — এক কথায় প্রকাশ",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R031",
+      "questionText": "'ক্ষণিক' শব্দের শুদ্ধ বানান কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ক্ষণিক"
+        },
+        {
+          "letter": "B",
+          "text": "ক্ষনিক"
+        },
+        {
+          "letter": "C",
+          "text": "ক্ষণীক"
+        },
+        {
+          "letter": "D",
+          "text": "খনিক"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "শুদ্ধ বানান: ক্ষণিক।",
+      "topic": "ব্যাকরণ — শুদ্ধ বানান",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R032",
+      "questionText": "'মনীষী' শব্দের শুদ্ধ বানান কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মনিষী"
+        },
+        {
+          "letter": "B",
+          "text": "মনীষী"
+        },
+        {
+          "letter": "C",
+          "text": "মনীষি"
+        },
+        {
+          "letter": "D",
+          "text": "মণীষী"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "শুদ্ধ বানান: মনীষী।",
+      "topic": "ব্যাকরণ — শুদ্ধ বানান",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R033",
+      "questionText": "'স্বায়ত্তশাসন' শব্দের শুদ্ধ বানান কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "স্বায়ত্তশাসন"
+        },
+        {
+          "letter": "B",
+          "text": "স্বায়ত্বশাসন"
+        },
+        {
+          "letter": "C",
+          "text": "সায়ত্তশাসন"
+        },
+        {
+          "letter": "D",
+          "text": "স্বায়ত্ত্বশাসন"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "শুদ্ধ বানান: স্বায়ত্তশাসন।",
+      "topic": "ব্যাকরণ — শুদ্ধ বানান",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R034",
+      "questionText": "'চণ্ডীমঙ্গল' কাব্যের শ্রেষ্ঠ কবি কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মুকুন্দরাম চক্রবর্তী"
+        },
+        {
+          "letter": "B",
+          "text": "বিজয়গুপ্ত"
+        },
+        {
+          "letter": "C",
+          "text": "কেতকাদাস ক্ষেমানন্দ"
+        },
+        {
+          "letter": "D",
+          "text": "ঘনরাম চক্রবর্তী"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "কবিকঙ্কণ মুকুন্দরাম চক্রবর্তী চণ্ডীমঙ্গল কাব্যের শ্রেষ্ঠ কবি।",
+      "topic": "সাহিত্য — মধ্যযুগ",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R035",
+      "questionText": "বাংলা সাহিত্যের প্রথম মহিলা কবি কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চন্দ্রাবতী"
+        },
+        {
+          "letter": "B",
+          "text": "চন্দ্রমুখী"
+        },
+        {
+          "letter": "C",
+          "text": "স্বর্ণকুমারী দেবী"
+        },
+        {
+          "letter": "D",
+          "text": "কামিনী রায়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "চন্দ্রাবতী (ষোড়শ শতক) বাংলা সাহিত্যের প্রথম মহিলা কবি হিসেবে পরিচিত।",
+      "topic": "সাহিত্য — মধ্যযুগ",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R036",
+      "questionText": "বাংলা গদ্যের জনক কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ঈশ্বরচন্দ্র বিদ্যাসাগর"
+        },
+        {
+          "letter": "B",
+          "text": "বঙ্কিমচন্দ্র চট্টোপাধ্যায়"
+        },
+        {
+          "letter": "C",
+          "text": "রাজা রামমোহন রায়"
+        },
+        {
+          "letter": "D",
+          "text": "মাইকেল মধুসূদন দত্ত"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ঈশ্বরচন্দ্র বিদ্যাসাগরকে বাংলা গদ্যের জনক বলা হয়।",
+      "topic": "সাহিত্য — আধুনিক যুগ",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R038",
+      "questionText": "রবীন্দ্রনাথ ঠাকুর কোন সালে নোবেল পুরস্কার পান?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯১১"
+        },
+        {
+          "letter": "B",
+          "text": "১৯১৩"
+        },
+        {
+          "letter": "C",
+          "text": "১৯১৫"
+        },
+        {
+          "letter": "D",
+          "text": "১৯২১"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "রবীন্দ্রনাথ ঠাকুর ১৯১৩ সালে সাহিত্যে নোবেল পুরস্কার পান।",
+      "topic": "সাহিত্য — রবীন্দ্রনাথ",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R039",
+      "questionText": "'মানসী' কাব্যের রচয়িতা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রবীন্দ্রনাথ ঠাকুর"
+        },
+        {
+          "letter": "B",
+          "text": "কাজী নজরুল ইসলাম"
+        },
+        {
+          "letter": "C",
+          "text": "সত্যেন্দ্রনাথ দত্ত"
+        },
+        {
+          "letter": "D",
+          "text": "জীবনানন্দ দাশ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'মানসী' (১৮৯০) রবীন্দ্রনাথ ঠাকুরের কাব্যগ্রন্থ।",
+      "topic": "সাহিত্য — রবীন্দ্রনাথ",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R040",
+      "questionText": "'বাঁধনহারা' নজরুলের কোন ধরনের রচনা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কাব্যগ্রন্থ"
+        },
+        {
+          "letter": "B",
+          "text": "উপন্যাস"
+        },
+        {
+          "letter": "C",
+          "text": "নাটক"
+        },
+        {
+          "letter": "D",
+          "text": "প্রবন্ধ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'বাঁধনহারা' (১৯২৭) কাজী নজরুল ইসলামের প্রথম উপন্যাস।",
+      "topic": "সাহিত্য — নজরুল",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R041",
+      "questionText": "'বিদ্রোহী' কবিতা কোন পত্রিকায় প্রথম প্রকাশিত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সাপ্তাহিক বিজলী"
+        },
+        {
+          "letter": "B",
+          "text": "মোসলেম ভারত"
+        },
+        {
+          "letter": "C",
+          "text": "ধূমকেতু"
+        },
+        {
+          "letter": "D",
+          "text": "নবযুগ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'বিদ্রোহী' ১৯২২ সালে সাপ্তাহিক 'বিজলী' পত্রিকায় প্রকাশিত হয়।",
+      "topic": "সাহিত্য — নজরুল",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R042",
+      "questionText": "'ভানুসিংহ' কার ছদ্মনাম?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রবীন্দ্রনাথ ঠাকুর"
+        },
+        {
+          "letter": "B",
+          "text": "সত্যেন্দ্রনাথ দত্ত"
+        },
+        {
+          "letter": "C",
+          "text": "কাজী নজরুল ইসলাম"
+        },
+        {
+          "letter": "D",
+          "text": "মাইকেল মধুসূদন দত্ত"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'ভানুসিংহ' রবীন্দ্রনাথ ঠাকুরের ছদ্মনাম (ভানুসিংহ ঠাকুরের পদাবলী)।",
+      "topic": "সাহিত্য — ছদ্মনাম",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R043",
+      "questionText": "'কবি কঙ্কণ' কার উপাধি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মুকুন্দরাম চক্রবর্তী"
+        },
+        {
+          "letter": "B",
+          "text": "বিজয়গুপ্ত"
+        },
+        {
+          "letter": "C",
+          "text": "কেতকাদাস ক্ষেমানন্দ"
+        },
+        {
+          "letter": "D",
+          "text": "ভারতচন্দ্র রায়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "চণ্ডীমঙ্গলের কবি মুকুন্দরাম চক্রবর্তী 'কবি কঙ্কণ' উপাধিতে পরিচিত।",
+      "topic": "সাহিত্য — মধ্যযুগ",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R044",
+      "questionText": "'সিরাজউদ্দৌলা' নাটকের রচয়িতা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সিকান্দার আবু জাফর"
+        },
+        {
+          "letter": "B",
+          "text": "নূরুল মোমেন"
+        },
+        {
+          "letter": "C",
+          "text": "মুনীর চৌধুরী"
+        },
+        {
+          "letter": "D",
+          "text": "আবদুল্লাহ আল-মামুন"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'সিরাজউদ্দৌলা' (১৯৬৫) সিকান্দার আবু জাফরের ঐতিহাসিক নাটক।",
+      "topic": "সাহিত্য — নাটক",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R046",
+      "questionText": "'চাঁদের অমাবস্যা' উপন্যাসের লেখক কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সৈয়দ ওয়ালীউল্লাহ"
+        },
+        {
+          "letter": "B",
+          "text": "শহীদুল্লা কায়সার"
+        },
+        {
+          "letter": "C",
+          "text": "আবু ইসহাক"
+        },
+        {
+          "letter": "D",
+          "text": "জহির রায়হান"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'চাঁদের অমাবস্যা' (১৯৬৪) সৈয়দ ওয়ালীউল্লাহর উপন্যাস।",
+      "topic": "সাহিত্য — উপন্যাস",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R048",
+      "questionText": "'সোনার তরী' কাব্যের রচয়িতা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রবীন্দ্রনাথ ঠাকুর"
+        },
+        {
+          "letter": "B",
+          "text": "জীবনানন্দ দাশ"
+        },
+        {
+          "letter": "C",
+          "text": "সত্যেন্দ্রনাথ দত্ত"
+        },
+        {
+          "letter": "D",
+          "text": "কাজী নজরুল ইসলাম"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'সোনার তরী' (১৮৯৪) রবীন্দ্রনাথ ঠাকুরের কাব্যগ্রন্থ।",
+      "topic": "সাহিত্য — কবিতা",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R049",
+      "questionText": "'বলাকা' কাব্যের রচয়িতা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কাজী নজরুল ইসলাম"
+        },
+        {
+          "letter": "B",
+          "text": "জীবনানন্দ দাশ"
+        },
+        {
+          "letter": "C",
+          "text": "রবীন্দ্রনাথ ঠাকুর"
+        },
+        {
+          "letter": "D",
+          "text": "সুকান্ত ভট্টাচার্য"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘বলাকা’ কাব্যের রচয়িতা রবীন্দ্রনাথ ঠাকুর।",
+      "topic": "সাহিত্য — কবিতা",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R050",
+      "questionText": "'ছন্দের জাদুকর' উপাধি কার?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সত্যেন্দ্রনাথ দত্ত"
+        },
+        {
+          "letter": "B",
+          "text": "কাজী নজরুল ইসলাম"
+        },
+        {
+          "letter": "C",
+          "text": "জসীমউদ্দীন"
+        },
+        {
+          "letter": "D",
+          "text": "গোলাম মোস্তফা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সত্যেন্দ্রনাথ দত্ত 'ছন্দের জাদুকর' নামে পরিচিত।",
+      "topic": "সাহিত্য — পল্লীকবি",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R051",
+      "questionText": "'সমাচার দর্পণ' পত্রিকা প্রথম প্রকাশিত হয় কত সালে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৮১৮"
+        },
+        {
+          "letter": "B",
+          "text": "১৮২২"
+        },
+        {
+          "letter": "C",
+          "text": "১৮৩১"
+        },
+        {
+          "letter": "D",
+          "text": "১৮৫৩"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'সমাচার দর্পণ' ১৮১৮ সালে শ্রীরামপুর থেকে প্রকাশিত হয়।",
+      "topic": "সাহিত্য — পত্রিকা",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R052",
+      "questionText": "'তত্ত্ববোধিনী' পত্রিকার সম্পাদক কে ছিলেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অক্ষয়কুমার দত্ত"
+        },
+        {
+          "letter": "B",
+          "text": "ঈশ্বরচন্দ্র বিদ্যাসাগর"
+        },
+        {
+          "letter": "C",
+          "text": "দেবেন্দ্রনাথ ঠাকুর"
+        },
+        {
+          "letter": "D",
+          "text": "রাজা রামমোহন রায়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'তত্ত্ববোধিনী' পত্রিকার সম্পাদক ছিলেন অক্ষয়কুমার দত্ত।",
+      "topic": "সাহিত্য — পত্রিকা",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R053",
+      "questionText": "'একুশে ফেব্রুয়ারি' কবিতার রচয়িতা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আল মাহমুদ"
+        },
+        {
+          "letter": "B",
+          "text": "শামসুর রাহমান"
+        },
+        {
+          "letter": "C",
+          "text": "আলাউদ্দিন আল আজাদ"
+        },
+        {
+          "letter": "D",
+          "text": "হাসান হাফিজুর রহমান"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'একুশে ফেব্রুয়ারি' (১৯৫২) কবিতার রচয়িতা আল মাহমুদ।",
+      "topic": "সাহিত্য — ভাষা আন্দোলন",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R054",
+      "questionText": "'আরেক ফাল্গুন' উপন্যাসের লেখক কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জহির রায়হান"
+        },
+        {
+          "letter": "B",
+          "text": "শহীদুল্লা কায়সার"
+        },
+        {
+          "letter": "C",
+          "text": "শওকত ওসমান"
+        },
+        {
+          "letter": "D",
+          "text": "আনোয়ার পাশা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ভাষা আন্দোলনের পটভূমিতে লেখা 'আরেক ফাল্গুন' (১৯৬৮) জহির রায়হানের উপন্যাস।",
+      "topic": "সাহিত্য — মুক্তিযুদ্ধ",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R055",
+      "questionText": "'ভালো' শব্দটি কোন পদ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বিশেষ্য"
+        },
+        {
+          "letter": "B",
+          "text": "বিশেষণ"
+        },
+        {
+          "letter": "C",
+          "text": "সর্বনাম"
+        },
+        {
+          "letter": "D",
+          "text": "ক্রিয়া"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'ভালো' গুণ বোঝায় — বিশেষণ পদ।",
+      "topic": "ব্যাকরণ — পদ",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R056",
+      "questionText": "'তিনি' শব্দটি কোন সর্বনাম?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ব্যক্তিবাচক"
+        },
+        {
+          "letter": "B",
+          "text": "নির্দেশক"
+        },
+        {
+          "letter": "C",
+          "text": "প্রশ্নবাচক"
+        },
+        {
+          "letter": "D",
+          "text": "আত্মবাচক"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'তিনি' ব্যক্তিকে নির্দেশ করে — ব্যক্তিবাচক সর্বনাম।",
+      "topic": "ব্যাকরণ — পদ",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R057",
+      "questionText": "'আমি বই পড়ি' — এটি কোন ধরনের বাক্য?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সরল বাক্য"
+        },
+        {
+          "letter": "B",
+          "text": "জটিল বাক্য"
+        },
+        {
+          "letter": "C",
+          "text": "যৌগিক বাক্য"
+        },
+        {
+          "letter": "D",
+          "text": "মিশ্র বাক্য"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "একটি মাত্র সমাপিকা ক্রিয়াযুক্ত বাক্য — সরল বাক্য।",
+      "topic": "ব্যাকরণ — বাক্য",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R058",
+      "questionText": "'যদি তুমি আস, তবে আমি যাব' — এটি কোন ধরনের বাক্য?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সরল বাক্য"
+        },
+        {
+          "letter": "B",
+          "text": "জটিল বাক্য"
+        },
+        {
+          "letter": "C",
+          "text": "যৌগিক বাক্য"
+        },
+        {
+          "letter": "D",
+          "text": "খণ্ড বাক্য"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "শর্তসূচক আশ্রিত খণ্ডবাক্য থাকায় এটি জটিল বাক্য।",
+      "topic": "ব্যাকরণ — বাক্য",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R059",
+      "questionText": "'বীর' শব্দের স্ত্রীলিঙ্গ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বীরাঙ্গনা"
+        },
+        {
+          "letter": "B",
+          "text": "বীরা"
+        },
+        {
+          "letter": "C",
+          "text": "বীরী"
+        },
+        {
+          "letter": "D",
+          "text": "বীরণী"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'বীর'-এর স্ত্রীলিঙ্গ 'বীরাঙ্গনা'।",
+      "topic": "ব্যাকরণ — লিঙ্গ ও বচন",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R060",
+      "questionText": "'বালক' শব্দের বহুবচন কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বালকগণ"
+        },
+        {
+          "letter": "B",
+          "text": "বালকেরা"
+        },
+        {
+          "letter": "C",
+          "text": "বালকসমূহ"
+        },
+        {
+          "letter": "D",
+          "text": "বালকবৃন্দ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "প্রাণিবাচক শব্দের বহুবচনে 'রা/এরা' যুক্ত হয় — 'বালকেরা'।",
+      "topic": "ব্যাকরণ — লিঙ্গ ও বচন",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    }
+  ]
+}

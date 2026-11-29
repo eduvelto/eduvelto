@@ -1,0 +1,417 @@
+{
+  "slug": "admission-ju-general-knowledge",
+  "bank": "admission",
+  "kind": "practice",
+  "exam": "JU",
+  "examBn": "জাহাঙ্গীরনগর বিশ্ববিদ্যালয়",
+  "subject": "General Knowledge",
+  "subjectBn": "সাধারণ জ্ঞান",
+  "count": 15,
+  "questions": [
+    {
+      "id": "ADMQ-JU106",
+      "questionText": "বাংলাদেশ স্বাধীন হয় কবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৬ মার্চ ১৯৭১"
+        },
+        {
+          "letter": "B",
+          "text": "৭ মার্চ ১৯৭১"
+        },
+        {
+          "letter": "C",
+          "text": "১০ এপ্রিল ১৯৭১"
+        },
+        {
+          "letter": "D",
+          "text": "১৬ ডিসেম্বর ১৯৭১"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "১৬ ডিসেম্বর ১৯৭১ বিজয় দিবস; স্বাধীনতা ঘোষণা ২৬ মার্চ ১৯৭১।",
+      "topic": "বাংলাদেশের ইতিহাস",
+      "difficulty": "easy",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU107",
+      "questionText": "মুক্তিযুদ্ধে বীরশ্রেষ্ঠ খেতাবপ্রাপ্ত কতজন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪২৬"
+        },
+        {
+          "letter": "B",
+          "text": "১৭৫"
+        },
+        {
+          "letter": "C",
+          "text": "৭"
+        },
+        {
+          "letter": "D",
+          "text": "৬৮"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "মুক্তিযুদ্ধে বীরশ্রেষ্ঠ খেতাবপ্রাপ্ত ৭ জন।",
+      "topic": "মুক্তিযুদ্ধ",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU108",
+      "questionText": "বাংলাদেশের বৃহত্তম বিভাগ কোনটি (আয়তনে)?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চট্টগ্রাম"
+        },
+        {
+          "letter": "B",
+          "text": "খুলনা"
+        },
+        {
+          "letter": "C",
+          "text": "ঢাকা"
+        },
+        {
+          "letter": "D",
+          "text": "রাজশাহী"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "চট্টগ্রাম বিভাগ আয়তনে বৃহত্তম (প্রায় ৩৩,৭৭১ বর্গকিমি)।",
+      "topic": "বাংলাদেশের ভূগোল",
+      "difficulty": "easy",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU109",
+      "questionText": "জাতিসংঘের সদস্য সংখ্যা কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯২"
+        },
+        {
+          "letter": "B",
+          "text": "১৯৩"
+        },
+        {
+          "letter": "C",
+          "text": "১৯৫"
+        },
+        {
+          "letter": "D",
+          "text": "১৮৫"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "জাতিসংঘের সদস্য সংখ্যা ১৯৩।",
+      "topic": "আন্তর্জাতিক",
+      "difficulty": "easy",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU110",
+      "questionText": "সংবিধানের কত নম্বর অনুচ্ছেদে ধর্মনিরপেক্ষতা রাষ্ট্রীয় মূলনীতি হিসেবে আছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১২ নম্বর"
+        },
+        {
+          "letter": "B",
+          "text": "৮ নম্বর"
+        },
+        {
+          "letter": "C",
+          "text": "১৫ নম্বর"
+        },
+        {
+          "letter": "D",
+          "text": "১০ নম্বর"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "১২ নম্বর অনুচ্ছেদে ধর্মনিরপেক্ষতা ও ধর্মীয় স্বাধীনতার কথা আছে।",
+      "topic": "বাংলাদেশের সংবিধান",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU111",
+      "questionText": "ফরাসি বিপ্লব কবে শুরু হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৭৭৬ সালে"
+        },
+        {
+          "letter": "B",
+          "text": "১৭৮৯ সালে"
+        },
+        {
+          "letter": "C",
+          "text": "১৮৪৮ সালে"
+        },
+        {
+          "letter": "D",
+          "text": "১৯১৭ সালে"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ফরাসি বিপ্লব ১৭৮৯ সালে শুরু হয়।",
+      "topic": "বিশ্ব ইতিহাস",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU112",
+      "questionText": "কোন মুদ্রা বাংলাদেশে প্রচলিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ডলার"
+        },
+        {
+          "letter": "B",
+          "text": "টাকা"
+        },
+        {
+          "letter": "C",
+          "text": "দিনার"
+        },
+        {
+          "letter": "D",
+          "text": "রুপি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বাংলাদেশের মুদ্রার নাম টাকা।",
+      "topic": "বাংলাদেশের অর্থনীতি",
+      "difficulty": "easy",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU113",
+      "questionText": "সূর্যের সবচেয়ে দূরবর্তী গ্রহ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শনি"
+        },
+        {
+          "letter": "B",
+          "text": "বৃহস্পতি"
+        },
+        {
+          "letter": "C",
+          "text": "নেপচুন"
+        },
+        {
+          "letter": "D",
+          "text": "ইউরেনাস"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সূর্যের সবচেয়ে দূরবর্তী গ্রহ নেপচুন।",
+      "topic": "বিজ্ঞান",
+      "difficulty": "easy",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU114",
+      "questionText": "আসিয়ান (ASEAN) প্রতিষ্ঠিত হয় কবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯৬৭ সালে"
+        },
+        {
+          "letter": "B",
+          "text": "১৯৮৫ সালে"
+        },
+        {
+          "letter": "C",
+          "text": "১৯৯১ সালে"
+        },
+        {
+          "letter": "D",
+          "text": "১৯৪৫ সালে"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "আসিয়ান ১৯৬৭ সালে ব্যাংকক ঘোষণার মাধ্যমে প্রতিষ্ঠিত হয়।",
+      "topic": "আন্তর্জাতিক সংস্থা",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU115",
+      "questionText": "অসহযোগ আন্দোলন কে শুরু করেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বঙ্গবন্ধু শেখ মুজিবুর রহমান"
+        },
+        {
+          "letter": "B",
+          "text": "এ কে ফজলুল হক"
+        },
+        {
+          "letter": "C",
+          "text": "মাওলানা ভাসানী"
+        },
+        {
+          "letter": "D",
+          "text": "তাজউদ্দীন আহমদ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "১৯৭১ সালের মার্চে বঙ্গবন্ধুর ডাকে অসহযোগ আন্দোলন শুরু হয়।",
+      "topic": "বাংলাদেশের ইতিহাস",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU116",
+      "questionText": "পদ্মা নদী বাংলাদেশে প্রবেশের সময় কী নামে পরিচিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মেঘনা"
+        },
+        {
+          "letter": "B",
+          "text": "ব্রহ্মপুত্র"
+        },
+        {
+          "letter": "C",
+          "text": "যমুনা"
+        },
+        {
+          "letter": "D",
+          "text": "গঙ্গা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "গঙ্গা নদী বাংলাদেশে প্রবেশ করে পদ্মা নাম ধারণ করে।",
+      "topic": "বাংলাদেশের ভূগোল",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU117",
+      "questionText": "বিশ্বের গভীরতম মহাসাগরীয় খাত কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পুয়ের্তো রিকো খাত"
+        },
+        {
+          "letter": "B",
+          "text": "জাভা খাত"
+        },
+        {
+          "letter": "C",
+          "text": "টোঙ্গা খাত"
+        },
+        {
+          "letter": "D",
+          "text": "মারিয়ানা খাত"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "বিশ্বের গভীরতম মহাসাগরীয় খাত মারিয়ানা খাত।",
+      "topic": "বিশ্ব ভূগোল",
+      "difficulty": "easy",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU118",
+      "questionText": "‘পালা গান’-এর বিখ্যাত শিল্পী কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আব্বাসউদ্দীন"
+        },
+        {
+          "letter": "B",
+          "text": "আবদুল আলীম"
+        },
+        {
+          "letter": "C",
+          "text": "আবদুল লতিফ"
+        },
+        {
+          "letter": "D",
+          "text": "কাঙালিনী সুফিয়া"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "আবদুল আলীম ভাটিয়ালি ও পালা গানের প্রখ্যাত শিল্পী।",
+      "topic": "বাংলাদেশের সংস্কৃতি",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU119",
+      "questionText": "ইউরোপীয় ইউনিয়নের মুদ্রার নাম কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ডলার"
+        },
+        {
+          "letter": "B",
+          "text": "পাউন্ড"
+        },
+        {
+          "letter": "C",
+          "text": "ইউরো"
+        },
+        {
+          "letter": "D",
+          "text": "ফ্রাঁ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ইউরো ইউরোপীয় ইউনিয়নের অধিকাংশ দেশের মুদ্রা।",
+      "topic": "আন্তর্জাতিক",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU120",
+      "questionText": "ঐতিহাসিক লাহোর প্রস্তাব কবে গৃহীত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯৫২ সালে"
+        },
+        {
+          "letter": "B",
+          "text": "১৯৩৭ সালে"
+        },
+        {
+          "letter": "C",
+          "text": "১৯৪০ সালে"
+        },
+        {
+          "letter": "D",
+          "text": "১৯৪৭ সালে"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "লাহোর প্রস্তাব ১৯৪০ সালের ২৩ মার্চ গৃহীত হয়।",
+      "topic": "বাংলাদেশের ইতিহাস",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    }
+  ]
+}

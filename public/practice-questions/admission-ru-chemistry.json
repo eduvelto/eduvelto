@@ -1,0 +1,552 @@
+{
+  "slug": "admission-ru-chemistry",
+  "bank": "admission",
+  "kind": "practice",
+  "exam": "RU",
+  "examBn": "রাজশাহী বিশ্ববিদ্যালয়",
+  "subject": "Chemistry",
+  "subjectBn": "রসায়ন",
+  "count": 20,
+  "questions": [
+    {
+      "id": "ADMQ-RU091",
+      "questionText": "The electronic configuration of sodium (Z=11) is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2,8,2"
+        },
+        {
+          "letter": "B",
+          "text": "2,7,2"
+        },
+        {
+          "letter": "C",
+          "text": "2,8,3"
+        },
+        {
+          "letter": "D",
+          "text": "2,8,1"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Na: 2, 8, 1.",
+      "topic": "Chemistry 1st — Atomic Structure",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU092",
+      "questionText": "The number of neutrons in ¹⁴C is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "6"
+        },
+        {
+          "letter": "B",
+          "text": "12"
+        },
+        {
+          "letter": "C",
+          "text": "8"
+        },
+        {
+          "letter": "D",
+          "text": "14"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Neutrons = mass number − atomic number = 14 − 6 = 8.",
+      "topic": "Chemistry 1st — Atomic Structure",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU093",
+      "questionText": "Which of these is a covalent compound?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "KCl"
+        },
+        {
+          "letter": "B",
+          "text": "NaCl"
+        },
+        {
+          "letter": "C",
+          "text": "MgO"
+        },
+        {
+          "letter": "D",
+          "text": "H₂O"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "H₂O is covalent; NaCl, KCl, MgO are ionic.",
+      "topic": "Chemistry 1st — Chemical Bond",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU094",
+      "questionText": "The bond in NaCl is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ionic"
+        },
+        {
+          "letter": "B",
+          "text": "metallic"
+        },
+        {
+          "letter": "C",
+          "text": "hydrogen"
+        },
+        {
+          "letter": "D",
+          "text": "covalent"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "NaCl is held by ionic bonds.",
+      "topic": "Chemistry 1st — Chemical Bond",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU095",
+      "questionText": "The pH of a solution with [H⁺] = 10⁻³ mol/L is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "3"
+        },
+        {
+          "letter": "B",
+          "text": "13"
+        },
+        {
+          "letter": "C",
+          "text": "10"
+        },
+        {
+          "letter": "D",
+          "text": "1"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "pH = −log[H⁺] = 3.",
+      "topic": "Chemistry 1st — pH",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU096",
+      "questionText": "A solution with pH 9 is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "strongly acidic"
+        },
+        {
+          "letter": "B",
+          "text": "basic"
+        },
+        {
+          "letter": "C",
+          "text": "weakly acidic"
+        },
+        {
+          "letter": "D",
+          "text": "neutral"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "pH > 7 → basic.",
+      "topic": "Chemistry 1st — pH",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU097",
+      "questionText": "The chemical formula of quicklime is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "CaCl₂"
+        },
+        {
+          "letter": "B",
+          "text": "Ca(OH)₂"
+        },
+        {
+          "letter": "C",
+          "text": "CaO"
+        },
+        {
+          "letter": "D",
+          "text": "CaCO₃"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Quicklime is calcium oxide, CaO.",
+      "topic": "Chemistry 1st — Compounds",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU098",
+      "questionText": "Slaked lime is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ca(OH)₂"
+        },
+        {
+          "letter": "B",
+          "text": "CaCO₃"
+        },
+        {
+          "letter": "C",
+          "text": "CaSO₄"
+        },
+        {
+          "letter": "D",
+          "text": "CaO"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Slaked lime is calcium hydroxide, Ca(OH)₂.",
+      "topic": "Chemistry 1st — Compounds",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU099",
+      "questionText": "Which gas is used in the manufacture of urea fertiliser?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Nitrogen only"
+        },
+        {
+          "letter": "B",
+          "text": "Oxygen"
+        },
+        {
+          "letter": "C",
+          "text": "Ammonia"
+        },
+        {
+          "letter": "D",
+          "text": "Carbon monoxide"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Urea is made from ammonia and carbon dioxide.",
+      "topic": "Chemistry 2nd — Industrial Chemistry",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU100",
+      "questionText": "The catalyst in the Contact process (sulfuric acid) is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Platinum"
+        },
+        {
+          "letter": "B",
+          "text": "Vanadium pentoxide"
+        },
+        {
+          "letter": "C",
+          "text": "Nickel"
+        },
+        {
+          "letter": "D",
+          "text": "Iron"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Contact process uses V₂O₅ catalyst.",
+      "topic": "Chemistry 2nd — Industrial Chemistry",
+      "difficulty": "hard",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU101",
+      "questionText": "Which of these is an alkali?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "CO₂"
+        },
+        {
+          "letter": "B",
+          "text": "NaCl"
+        },
+        {
+          "letter": "C",
+          "text": "CuSO₄"
+        },
+        {
+          "letter": "D",
+          "text": "NaOH"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "NaOH is a soluble base → alkali.",
+      "topic": "Chemistry 1st — Acids & Bases",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU102",
+      "questionText": "The functional group of aldehydes is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "-OH"
+        },
+        {
+          "letter": "B",
+          "text": "-COOH"
+        },
+        {
+          "letter": "C",
+          "text": "-NH₂"
+        },
+        {
+          "letter": "D",
+          "text": "-CHO"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Aldehydes contain -CHO.",
+      "topic": "Chemistry 2nd — Organic",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU103",
+      "questionText": "The functional group of carboxylic acids is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "-COOH"
+        },
+        {
+          "letter": "B",
+          "text": "-CHO"
+        },
+        {
+          "letter": "C",
+          "text": "-CO-"
+        },
+        {
+          "letter": "D",
+          "text": "-OH"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Carboxylic acids contain -COOH.",
+      "topic": "Chemistry 2nd — Organic",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU104",
+      "questionText": "Benzene has the molecular formula —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "C₅H₅"
+        },
+        {
+          "letter": "B",
+          "text": "C₆H₁₂"
+        },
+        {
+          "letter": "C",
+          "text": "C₆H₆"
+        },
+        {
+          "letter": "D",
+          "text": "C₆H₁₄"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Benzene is C₆H₆.",
+      "topic": "Chemistry 2nd — Organic",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU105",
+      "questionText": "The number of hydrogen atoms in ethane (C₂H₆) is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "8"
+        },
+        {
+          "letter": "B",
+          "text": "6"
+        },
+        {
+          "letter": "C",
+          "text": "2"
+        },
+        {
+          "letter": "D",
+          "text": "4"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Ethane C₂H₆ has 6 hydrogen atoms.",
+      "topic": "Chemistry 2nd — Organic",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU106",
+      "questionText": "Which of these is a reducing agent?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Oxygen"
+        },
+        {
+          "letter": "B",
+          "text": "Nitric acid"
+        },
+        {
+          "letter": "C",
+          "text": "Hydrogen"
+        },
+        {
+          "letter": "D",
+          "text": "Chlorine"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Hydrogen acts as a reducing agent (donates electrons / removes oxygen).",
+      "topic": "Chemistry 2nd — Oxidation",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU107",
+      "questionText": "The gas liberated at the cathode during electrolysis of brine is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Chlorine"
+        },
+        {
+          "letter": "B",
+          "text": "Hydrogen"
+        },
+        {
+          "letter": "C",
+          "text": "Oxygen"
+        },
+        {
+          "letter": "D",
+          "text": "Carbon dioxide"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "At the cathode, H⁺ is reduced → hydrogen gas.",
+      "topic": "Chemistry 1st — Electrolysis",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU108",
+      "questionText": "Which metal is extracted by electrolysis of its molten chloride?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Zinc"
+        },
+        {
+          "letter": "B",
+          "text": "Copper"
+        },
+        {
+          "letter": "C",
+          "text": "Iron"
+        },
+        {
+          "letter": "D",
+          "text": "Aluminium"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Aluminium is extracted by electrolysis of molten alumina (Hall-Héroult).",
+      "topic": "Chemistry 2nd — Metallurgy",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU109",
+      "questionText": "The hardest form of carbon is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Coal"
+        },
+        {
+          "letter": "B",
+          "text": "Diamond"
+        },
+        {
+          "letter": "C",
+          "text": "Charcoal"
+        },
+        {
+          "letter": "D",
+          "text": "Graphite"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Diamond is the hardest form of carbon.",
+      "topic": "Chemistry 1st — Carbon",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU110",
+      "questionText": "Which of these conducts electricity in molten state?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "NaCl"
+        },
+        {
+          "letter": "B",
+          "text": "Diamond"
+        },
+        {
+          "letter": "C",
+          "text": "Glucose"
+        },
+        {
+          "letter": "D",
+          "text": "Sugar"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Molten NaCl conducts (free ions); sugar/glucose do not.",
+      "topic": "Chemistry 1st — Electrolysis",
+      "difficulty": "medium",
+      "source": ""
+    }
+  ]
+}

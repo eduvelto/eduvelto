@@ -1,0 +1,2226 @@
+{
+  "slug": "job-grade11-20-general-knowledge",
+  "bank": "job",
+  "kind": "practice",
+  "exam": "grade11-20",
+  "examBn": "১১–২০ গ্রেড",
+  "subject": "General Knowledge",
+  "subjectBn": "সাধারণ জ্ঞান",
+  "count": 82,
+  "questions": [
+    {
+      "id": "JOBQ-0261",
+      "questionText": "বাংলাদেশের জাতীয় পাখি কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ময়না"
+        },
+        {
+          "letter": "B",
+          "text": "শালিক"
+        },
+        {
+          "letter": "C",
+          "text": "দোয়েল"
+        },
+        {
+          "letter": "D",
+          "text": "কাক"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "দোয়েল বাংলাদেশের জাতীয় পাখি।",
+      "topic": "জাতীয় প্রতীক",
+      "difficulty": "easy",
+      "source": "Ministry/Department 11-20 grade recruitment circulars (per-post; Teletalk) — common written pattern: Bangla, English, Mathematics, General Knowledge (e.g. DGFood Office Assistant-cum-Computer Typist MCQ 100: Bangla 30, English 30, Math 20, GK 20 + viva 10); practical typing test for computer posts"
+    },
+    {
+      "id": "JOBQ-0262",
+      "questionText": "বাংলাদেশের জাতীয় বৃক্ষ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বট গাছ"
+        },
+        {
+          "letter": "B",
+          "text": "কাঁঠাল গাছ"
+        },
+        {
+          "letter": "C",
+          "text": "নারকেল গাছ"
+        },
+        {
+          "letter": "D",
+          "text": "আম গাছ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "আম গাছ বাংলাদেশের জাতীয় বৃক্ষ।",
+      "topic": "জাতীয় প্রতীক",
+      "difficulty": "easy",
+      "source": "Ministry/Department 11-20 grade recruitment circulars (per-post; Teletalk) — common written pattern: Bangla, English, Mathematics, General Knowledge (e.g. DGFood Office Assistant-cum-Computer Typist MCQ 100: Bangla 30, English 30, Math 20, GK 20 + viva 10); practical typing test for computer posts"
+    },
+    {
+      "id": "JOBQ-0263",
+      "questionText": "বাংলাদেশের সংবিধান দিবস কোন তারিখে পালিত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৬ ডিসেম্বর"
+        },
+        {
+          "letter": "B",
+          "text": "১০ এপ্রিল"
+        },
+        {
+          "letter": "C",
+          "text": "২৬ মার্চ"
+        },
+        {
+          "letter": "D",
+          "text": "৪ নভেম্বর"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "৪ নভেম্বর ১৯৭২ সংবিধান গৃহীত হয়; দিনটি সংবিধান দিবস।",
+      "topic": "সংবিধান",
+      "difficulty": "medium",
+      "source": "Ministry/Department 11-20 grade recruitment circulars (per-post; Teletalk) — common written pattern: Bangla, English, Mathematics, General Knowledge (e.g. DGFood Office Assistant-cum-Computer Typist MCQ 100: Bangla 30, English 30, Math 20, GK 20 + viva 10); practical typing test for computer posts"
+    },
+    {
+      "id": "JOBQ-0264",
+      "questionText": "বাংলাদেশের রাষ্ট্রধর্ম কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বৌদ্ধধর্ম"
+        },
+        {
+          "letter": "B",
+          "text": "ইসলাম"
+        },
+        {
+          "letter": "C",
+          "text": "হিন্দুধর্ম"
+        },
+        {
+          "letter": "D",
+          "text": "খ্রিষ্টধর্ম"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সংবিধানের ২(ক) অনুচ্ছেদ অনুযায়ী ইসলাম প্রজাতন্ত্রের রাষ্ট্রধর্ম।",
+      "topic": "সংবিধান",
+      "difficulty": "medium",
+      "source": "Ministry/Department 11-20 grade recruitment circulars (per-post; Teletalk) — common written pattern: Bangla, English, Mathematics, General Knowledge (e.g. DGFood Office Assistant-cum-Computer Typist MCQ 100: Bangla 30, English 30, Math 20, GK 20 + viva 10); practical typing test for computer posts"
+    },
+    {
+      "id": "JOBQ-0265",
+      "questionText": "বাংলাদেশের প্রথম স্পিকার কে ছিলেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শাহেদ আলী"
+        },
+        {
+          "letter": "B",
+          "text": "মোহাম্মদ উল্লাহ"
+        },
+        {
+          "letter": "C",
+          "text": "হুমায়ুন রশীদ চৌধুরী"
+        },
+        {
+          "letter": "D",
+          "text": "আবদুল হামিদ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "মোহাম্মদ উল্লাহ বাংলাদেশের প্রথম স্পিকার ছিলেন।",
+      "topic": "বাংলাদেশের ইতিহাস",
+      "difficulty": "medium",
+      "source": "Ministry/Department 11-20 grade recruitment circulars (per-post; Teletalk) — common written pattern: Bangla, English, Mathematics, General Knowledge (e.g. DGFood Office Assistant-cum-Computer Typist MCQ 100: Bangla 30, English 30, Math 20, GK 20 + viva 10); practical typing test for computer posts"
+    },
+    {
+      "id": "JOBQ-0266",
+      "questionText": "ঢাকা শহরের পুরনো নাম কী ছিল?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জাহাঙ্গীরনগর"
+        },
+        {
+          "letter": "B",
+          "text": "লক্ষণাবতী"
+        },
+        {
+          "letter": "C",
+          "text": "গৌড়"
+        },
+        {
+          "letter": "D",
+          "text": "সোনারগাঁও"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "মুঘল আমলে ঢাকার নাম ছিল জাহাঙ্গীরনগর।",
+      "topic": "বাংলাদেশের ইতিহাস",
+      "difficulty": "medium",
+      "source": "Ministry/Department 11-20 grade recruitment circulars (per-post; Teletalk) — common written pattern: Bangla, English, Mathematics, General Knowledge (e.g. DGFood Office Assistant-cum-Computer Typist MCQ 100: Bangla 30, English 30, Math 20, GK 20 + viva 10); practical typing test for computer posts"
+    },
+    {
+      "id": "JOBQ-0267",
+      "questionText": "মেঘনা নদীর উৎপত্তি কোন নদী থেকে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তিস্তা"
+        },
+        {
+          "letter": "B",
+          "text": "বরাক"
+        },
+        {
+          "letter": "C",
+          "text": "ব্রহ্মপুত্র"
+        },
+        {
+          "letter": "D",
+          "text": "গঙ্গা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বরাক নদী সুরমা ও কুশিয়ারা নামে প্রবাহিত হয়ে মেঘনা নাম ধারণ করে।",
+      "topic": "ভূগোল — নদী",
+      "difficulty": "medium",
+      "source": "Ministry/Department 11-20 grade recruitment circulars (per-post; Teletalk) — common written pattern: Bangla, English, Mathematics, General Knowledge (e.g. DGFood Office Assistant-cum-Computer Typist MCQ 100: Bangla 30, English 30, Math 20, GK 20 + viva 10); practical typing test for computer posts"
+    },
+    {
+      "id": "JOBQ-0268",
+      "questionText": "বাংলাদেশের সর্বোচ্চ আদালত কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আপিল বিভাগ"
+        },
+        {
+          "letter": "B",
+          "text": "হাইকোর্ট"
+        },
+        {
+          "letter": "C",
+          "text": "জেলা আদালত"
+        },
+        {
+          "letter": "D",
+          "text": "সুপ্রিম কোর্ট"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সুপ্রিম কোর্ট বাংলাদেশের সর্বোচ্চ আদালত; এর দুটি বিভাগ হাইকোর্ট ও আপিল বিভাগ।",
+      "topic": "বিচার বিভাগ",
+      "difficulty": "easy",
+      "source": "Ministry/Department 11-20 grade recruitment circulars (per-post; Teletalk) — common written pattern: Bangla, English, Mathematics, General Knowledge (e.g. DGFood Office Assistant-cum-Computer Typist MCQ 100: Bangla 30, English 30, Math 20, GK 20 + viva 10); practical typing test for computer posts"
+    },
+    {
+      "id": "JOBQ-0269",
+      "questionText": "বাংলাদেশের জাতীয় সংসদের মেয়াদ কত বছর?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪ বছর"
+        },
+        {
+          "letter": "B",
+          "text": "৭ বছর"
+        },
+        {
+          "letter": "C",
+          "text": "৫ বছর"
+        },
+        {
+          "letter": "D",
+          "text": "৬ বছর"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "জাতীয় সংসদের মেয়াদ ৫ বছর।",
+      "topic": "সংসদ",
+      "difficulty": "easy",
+      "source": "Ministry/Department 11-20 grade recruitment circulars (per-post; Teletalk) — common written pattern: Bangla, English, Mathematics, General Knowledge (e.g. DGFood Office Assistant-cum-Computer Typist MCQ 100: Bangla 30, English 30, Math 20, GK 20 + viva 10); practical typing test for computer posts"
+    },
+    {
+      "id": "JOBQ-0270",
+      "questionText": "বাংলাদেশে মুদ্রা ইস্যু করে কোন প্রতিষ্ঠান?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অর্থ মন্ত্রণালয়"
+        },
+        {
+          "letter": "B",
+          "text": "বাংলাদেশ সিকিউরিটিজ অ্যান্ড এক্সচেঞ্জ কমিশন"
+        },
+        {
+          "letter": "C",
+          "text": "বাংলাদেশ ব্যাংক"
+        },
+        {
+          "letter": "D",
+          "text": "সোনালী ব্যাংক"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "বাংলাদেশ ব্যাংক দেশের মুদ্রা ইস্যুকারী প্রতিষ্ঠান।",
+      "topic": "মুদ্রা",
+      "difficulty": "easy",
+      "source": "Ministry/Department 11-20 grade recruitment circulars (per-post; Teletalk) — common written pattern: Bangla, English, Mathematics, General Knowledge (e.g. DGFood Office Assistant-cum-Computer Typist MCQ 100: Bangla 30, English 30, Math 20, GK 20 + viva 10); practical typing test for computer posts"
+    },
+    {
+      "id": "JOBQ-0271",
+      "questionText": "বিশ্বের বৃহত্তম জনসংখ্যার মুসলিম দেশ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পাকিস্তান"
+        },
+        {
+          "letter": "B",
+          "text": "বাংলাদেশ"
+        },
+        {
+          "letter": "C",
+          "text": "ভারত"
+        },
+        {
+          "letter": "D",
+          "text": "ইন্দোনেশিয়া"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "ইন্দোনেশিয়া বিশ্বের বৃহত্তম জনসংখ্যার মুসলিম দেশ।",
+      "topic": "বিশ্ব ভূগোল",
+      "difficulty": "medium",
+      "source": "Ministry/Department 11-20 grade recruitment circulars (per-post; Teletalk) — common written pattern: Bangla, English, Mathematics, General Knowledge (e.g. DGFood Office Assistant-cum-Computer Typist MCQ 100: Bangla 30, English 30, Math 20, GK 20 + viva 10); practical typing test for computer posts"
+    },
+    {
+      "id": "JOBQ-0272",
+      "questionText": "বিশ্বের ক্ষুদ্রতম মহাদেশ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অস্ট্রেলিয়া"
+        },
+        {
+          "letter": "B",
+          "text": "দক্ষিণ আমেরিকা"
+        },
+        {
+          "letter": "C",
+          "text": "ইউরোপ"
+        },
+        {
+          "letter": "D",
+          "text": "আফ্রিকা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "অস্ট্রেলিয়া বিশ্বের ক্ষুদ্রতম মহাদেশ।",
+      "topic": "বিশ্ব ভূগোল",
+      "difficulty": "easy",
+      "source": "Ministry/Department 11-20 grade recruitment circulars (per-post; Teletalk) — common written pattern: Bangla, English, Mathematics, General Knowledge (e.g. DGFood Office Assistant-cum-Computer Typist MCQ 100: Bangla 30, English 30, Math 20, GK 20 + viva 10); practical typing test for computer posts"
+    },
+    {
+      "id": "JOBQ-0273",
+      "questionText": "সূর্যের নিকটতম গ্রহ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শুক্র"
+        },
+        {
+          "letter": "B",
+          "text": "বুধ"
+        },
+        {
+          "letter": "C",
+          "text": "মঙ্গল"
+        },
+        {
+          "letter": "D",
+          "text": "পৃথিবী"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বুধ সূর্যের নিকটতম গ্রহ।",
+      "topic": "মহাকাশ",
+      "difficulty": "easy",
+      "source": "Ministry/Department 11-20 grade recruitment circulars (per-post; Teletalk) — common written pattern: Bangla, English, Mathematics, General Knowledge (e.g. DGFood Office Assistant-cum-Computer Typist MCQ 100: Bangla 30, English 30, Math 20, GK 20 + viva 10); practical typing test for computer posts"
+    },
+    {
+      "id": "JOBQ-0274",
+      "questionText": "বিশ্বের বৃহত্তম ব-দ্বীপ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মিসিসিপি ব-দ্বীপ"
+        },
+        {
+          "letter": "B",
+          "text": "নীল ব-দ্বীপ"
+        },
+        {
+          "letter": "C",
+          "text": "আমাজন ব-দ্বীপ"
+        },
+        {
+          "letter": "D",
+          "text": "গঙ্গা-ব্রহ্মপুত্র ব-দ্বীপ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "গঙ্গা-ব্রহ্মপুত্র ব-দ্বীপ বিশ্বের বৃহত্তম ব-দ্বীপ; এর বেশির ভাগ বাংলাদেশে।",
+      "topic": "বিশ্ব ভূগোল",
+      "difficulty": "medium",
+      "source": "Ministry/Department 11-20 grade recruitment circulars (per-post; Teletalk) — common written pattern: Bangla, English, Mathematics, General Knowledge (e.g. DGFood Office Assistant-cum-Computer Typist MCQ 100: Bangla 30, English 30, Math 20, GK 20 + viva 10); practical typing test for computer posts"
+    },
+    {
+      "id": "JOBQ-0275",
+      "questionText": "বাংলাদেশের প্রথম টেলিভিশন কেন্দ্র কোথায় স্থাপিত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রাজশাহী"
+        },
+        {
+          "letter": "B",
+          "text": "ঢাকা"
+        },
+        {
+          "letter": "C",
+          "text": "খুলনা"
+        },
+        {
+          "letter": "D",
+          "text": "চট্টগ্রাম"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বাংলাদেশের প্রথম টেলিভিশন কেন্দ্র ১৯৬৪ সালে ঢাকায় স্থাপিত হয়।",
+      "topic": "গণমাধ্যম",
+      "difficulty": "medium",
+      "source": "Ministry/Department 11-20 grade recruitment circulars (per-post; Teletalk) — common written pattern: Bangla, English, Mathematics, General Knowledge (e.g. DGFood Office Assistant-cum-Computer Typist MCQ 100: Bangla 30, English 30, Math 20, GK 20 + viva 10); practical typing test for computer posts"
+    },
+    {
+      "id": "JOBQ-0276",
+      "questionText": "বাংলাদেশ জাতীয় জাদুঘর কোথায় অবস্থিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ঢাকার শাহবাগ"
+        },
+        {
+          "letter": "B",
+          "text": "চট্টগ্রাম"
+        },
+        {
+          "letter": "C",
+          "text": "খুলনা"
+        },
+        {
+          "letter": "D",
+          "text": "রাজশাহী"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বাংলাদেশ জাতীয় জাদুঘর ঢাকার শাহবাগে অবস্থিত।",
+      "topic": "জাদুঘর",
+      "difficulty": "easy",
+      "source": "Ministry/Department 11-20 grade recruitment circulars (per-post; Teletalk) — common written pattern: Bangla, English, Mathematics, General Knowledge (e.g. DGFood Office Assistant-cum-Computer Typist MCQ 100: Bangla 30, English 30, Math 20, GK 20 + viva 10); practical typing test for computer posts"
+    },
+    {
+      "id": "JOBQ-0277",
+      "questionText": "কক্সবাজার কোন বিভাগে অবস্থিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চট্টগ্রাম"
+        },
+        {
+          "letter": "B",
+          "text": "ঢাকা"
+        },
+        {
+          "letter": "C",
+          "text": "খুলনা"
+        },
+        {
+          "letter": "D",
+          "text": "বরিশাল"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "কক্সবাজার চট্টগ্রাম বিভাগের একটি জেলা।",
+      "topic": "ভূগোল",
+      "difficulty": "easy",
+      "source": "Ministry/Department 11-20 grade recruitment circulars (per-post; Teletalk) — common written pattern: Bangla, English, Mathematics, General Knowledge (e.g. DGFood Office Assistant-cum-Computer Typist MCQ 100: Bangla 30, English 30, Math 20, GK 20 + viva 10); practical typing test for computer posts"
+    },
+    {
+      "id": "JOBQ-0278",
+      "questionText": "বাংলাদেশের সীমান্তবর্তী ভারতের রাজ্য কয়টি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৬টি"
+        },
+        {
+          "letter": "B",
+          "text": "৩টি"
+        },
+        {
+          "letter": "C",
+          "text": "৫টি"
+        },
+        {
+          "letter": "D",
+          "text": "৪টি"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "বাংলাদেশের সীমান্তে ভারতের ৫টি রাজ্য: পশ্চিমবঙ্গ, আসাম, মেঘালয়, ত্রিপুরা ও মিজোরাম।",
+      "topic": "সীমান্ত",
+      "difficulty": "medium",
+      "source": "Ministry/Department 11-20 grade recruitment circulars (per-post; Teletalk) — common written pattern: Bangla, English, Mathematics, General Knowledge (e.g. DGFood Office Assistant-cum-Computer Typist MCQ 100: Bangla 30, English 30, Math 20, GK 20 + viva 10); practical typing test for computer posts"
+    },
+    {
+      "id": "JOBQ-0279",
+      "questionText": "বাংলাদেশের বিজয় দিবস কোন তারিখে পালিত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৬ মার্চ"
+        },
+        {
+          "letter": "B",
+          "text": "৭ মার্চ"
+        },
+        {
+          "letter": "C",
+          "text": "১৬ ডিসেম্বর"
+        },
+        {
+          "letter": "D",
+          "text": "১৭ এপ্রিল"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "১৬ ডিসেম্বর ১৯৭১ পাকিস্তানি বাহিনী আত্মসমর্পণ করে; দিনটি বিজয় দিবস।",
+      "topic": "মুক্তিযুদ্ধ",
+      "difficulty": "easy",
+      "source": "Ministry/Department 11-20 grade recruitment circulars (per-post; Teletalk) — common written pattern: Bangla, English, Mathematics, General Knowledge (e.g. DGFood Office Assistant-cum-Computer Typist MCQ 100: Bangla 30, English 30, Math 20, GK 20 + viva 10); practical typing test for computer posts"
+    },
+    {
+      "id": "JOBQ-0280",
+      "questionText": "বাংলাদেশের জাতীয় সংগীতের সুরকার কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রবীন্দ্রনাথ ঠাকুর"
+        },
+        {
+          "letter": "B",
+          "text": "আবদুল গাফফার চৌধুরী"
+        },
+        {
+          "letter": "C",
+          "text": "কাজী নজরুল ইসলাম"
+        },
+        {
+          "letter": "D",
+          "text": "আলতাফ মাহমুদ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'আমার সোনার বাংলা' গানের কথা ও সুর রবীন্দ্রনাথ ঠাকুরের।",
+      "topic": "বাংলাদেশ — সাধারণ",
+      "difficulty": "easy",
+      "source": "Ministry/Department 11-20 grade recruitment circulars (per-post; Teletalk) — common written pattern: Bangla, English, Mathematics, General Knowledge (e.g. DGFood Office Assistant-cum-Computer Typist MCQ 100: Bangla 30, English 30, Math 20, GK 20 + viva 10); practical typing test for computer posts"
+    },
+    {
+      "id": "JOBQ-0281",
+      "questionText": "বাংলাদেশের প্রথম জাতীয় উদ্যান কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভাওয়াল জাতীয় উদ্যান"
+        },
+        {
+          "letter": "B",
+          "text": "লাউয়াছড়া"
+        },
+        {
+          "letter": "C",
+          "text": "মধুপুর জাতীয় উদ্যান"
+        },
+        {
+          "letter": "D",
+          "text": "সুন্দরবন"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ভাওয়াল জাতীয় উদ্যান (গাজীপুর) বাংলাদেশের প্রথম জাতীয় উদ্যান।",
+      "topic": "বাংলাদেশ — সাধারণ",
+      "difficulty": "medium",
+      "source": "Ministry/Department 11-20 grade recruitment circulars (per-post; Teletalk) — common written pattern: Bangla, English, Mathematics, General Knowledge (e.g. DGFood Office Assistant-cum-Computer Typist MCQ 100: Bangla 30, English 30, Math 20, GK 20 + viva 10); practical typing test for computer posts"
+    },
+    {
+      "id": "JOBQ-0282",
+      "questionText": "১৯৫২ সালের ভাষা আন্দোলনের শহীদদের স্মরণে নির্মিত স্মৃতিস্তম্ভের নাম কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মুজিবনগর স্মৃতিসৌধ"
+        },
+        {
+          "letter": "B",
+          "text": "শহীদ মিনার"
+        },
+        {
+          "letter": "C",
+          "text": "জাতীয় স্মৃতিসৌধ"
+        },
+        {
+          "letter": "D",
+          "text": "স্বাধীনতা স্তম্ভ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ভাষা শহীদদের স্মরণে ঢাকায় কেন্দ্রীয় শহীদ মিনার নির্মিত হয়েছে।",
+      "topic": "ভাষা আন্দোলন",
+      "difficulty": "easy",
+      "source": "Ministry/Department 11-20 grade recruitment circulars (per-post; Teletalk) — common written pattern: Bangla, English, Mathematics, General Knowledge (e.g. DGFood Office Assistant-cum-Computer Typist MCQ 100: Bangla 30, English 30, Math 20, GK 20 + viva 10); practical typing test for computer posts"
+    },
+    {
+      "id": "JOBQ-J881",
+      "questionText": "বাংলাদেশের জাতীয় পতাকায় বৃত্তের রং কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সাদা"
+        },
+        {
+          "letter": "B",
+          "text": "সবুজ"
+        },
+        {
+          "letter": "C",
+          "text": "হলুদ"
+        },
+        {
+          "letter": "D",
+          "text": "লাল"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "জাতীয় পতাকা সবুজ আয়তক্ষেত্রের মধ্যে লাল বৃত্ত।",
+      "topic": "বাংলাদেশ",
+      "difficulty": "medium",
+      "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern, grades and typing speeds vary by post/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J882",
+      "questionText": "বাংলাদেশের জাতীয় পতাকার দৈর্ঘ্য ও প্রস্থের অনুপাত কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫:৩"
+        },
+        {
+          "letter": "B",
+          "text": "২:১"
+        },
+        {
+          "letter": "C",
+          "text": "৫:৪"
+        },
+        {
+          "letter": "D",
+          "text": "৩:২"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "জাতীয় পতাকার দৈর্ঘ্য ও প্রস্থের অনুপাত ৫:৩।",
+      "topic": "বাংলাদেশ",
+      "difficulty": "medium",
+      "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern, grades and typing speeds vary by post/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J883",
+      "questionText": "বাংলাদেশের জাতীয় সংগীতের কত চরণ গ্রহণ করা হয়েছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রথম ৫ চরণ"
+        },
+        {
+          "letter": "B",
+          "text": "প্রথম ১০ চরণ"
+        },
+        {
+          "letter": "C",
+          "text": "প্রথম ১৫ চরণ"
+        },
+        {
+          "letter": "D",
+          "text": "সম্পূর্ণ গান"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "জাতীয় সংগীত হিসেবে 'আমার সোনার বাংলা' গানের প্রথম ১০ চরণ গ্রহণ করা হয়েছে।",
+      "topic": "বাংলাদেশ",
+      "difficulty": "medium",
+      "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern, grades and typing speeds vary by post/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J884",
+      "questionText": "বাংলাদেশের জাতীয় প্রতীকে কী আছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শাপলা ফুল"
+        },
+        {
+          "letter": "B",
+          "text": "রয়েল বেঙ্গল টাইগার"
+        },
+        {
+          "letter": "C",
+          "text": "কাঁঠাল"
+        },
+        {
+          "letter": "D",
+          "text": "দোয়েল পাখি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বাংলাদেশের জাতীয় প্রতীকে শাপলা ফুল আছে (উভয় পাশে ধানের শীষ, উপরে পাট পাতা)।",
+      "topic": "বাংলাদেশ",
+      "difficulty": "medium",
+      "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern, grades and typing speeds vary by post/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J885",
+      "questionText": "'আমার সোনার বাংলা' গানটি রবীন্দ্রনাথ ঠাকুর কত সালে রচনা করেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯১১ সালে"
+        },
+        {
+          "letter": "B",
+          "text": "১৯০৫ সালে"
+        },
+        {
+          "letter": "C",
+          "text": "১৯৪৭ সালে"
+        },
+        {
+          "letter": "D",
+          "text": "১৯৭১ সালে"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "রবীন্দ্রনাথ ঠাকুর 'আমার সোনার বাংলা' গানটি ১৯০৫ সালে রচনা করেন।",
+      "topic": "বাংলাদেশ",
+      "difficulty": "medium",
+      "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern, grades and typing speeds vary by post/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J886",
+      "questionText": "'আমার সোনার বাংলা' গানটি প্রথম প্রকাশিত হয় কত সালে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯০৫"
+        },
+        {
+          "letter": "B",
+          "text": "১৯৪৭"
+        },
+        {
+          "letter": "C",
+          "text": "১৯৫২"
+        },
+        {
+          "letter": "D",
+          "text": "১৯৭১"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'আমার সোনার বাংলা' ১৯০৫ সালে বঙ্গদর্শন পত্রিকায় প্রকাশিত হয়।",
+      "topic": "বাংলাদেশ",
+      "difficulty": "medium",
+      "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern, grades and typing speeds vary by post/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J887",
+      "questionText": "আয়তনে বাংলাদেশের দ্বিতীয় বৃহত্তম বিভাগ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "খুলনা"
+        },
+        {
+          "letter": "B",
+          "text": "রাজশাহী"
+        },
+        {
+          "letter": "C",
+          "text": "রংপুর"
+        },
+        {
+          "letter": "D",
+          "text": "ঢাকা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "খুলনা আয়তনে বাংলাদেশের দ্বিতীয় বৃহত্তম বিভাগ।",
+      "topic": "বাংলাদেশ",
+      "difficulty": "medium",
+      "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern, grades and typing speeds vary by post/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J888",
+      "questionText": "আয়তনে বাংলাদেশের ক্ষুদ্রতম বিভাগ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বরিশাল"
+        },
+        {
+          "letter": "B",
+          "text": "সিলেট"
+        },
+        {
+          "letter": "C",
+          "text": "ময়মনসিংহ"
+        },
+        {
+          "letter": "D",
+          "text": "রংপুর"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "আয়তনে ক্ষুদ্রতম বিভাগ ময়মনসিংহ।",
+      "topic": "বাংলাদেশ",
+      "difficulty": "medium",
+      "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern, grades and typing speeds vary by post/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J889",
+      "questionText": "বাংলাদেশের দীর্ঘতম সেতু কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "লালন শাহ সেতু"
+        },
+        {
+          "letter": "B",
+          "text": "পদ্মা সেতু"
+        },
+        {
+          "letter": "C",
+          "text": "যমুনা সেতু"
+        },
+        {
+          "letter": "D",
+          "text": "হার্ডিঞ্জ ব্রিজ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বাংলাদেশের দীর্ঘতম সেতু পদ্মা সেতু (৬.১৫ কিলোমিটার)।",
+      "topic": "বাংলাদেশ",
+      "difficulty": "medium",
+      "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern, grades and typing speeds vary by post/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J890",
+      "questionText": "বাংলাদেশের বৃহত্তম দ্বীপ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সন্দ্বীপ"
+        },
+        {
+          "letter": "B",
+          "text": "হাতিয়া"
+        },
+        {
+          "letter": "C",
+          "text": "ভোলা"
+        },
+        {
+          "letter": "D",
+          "text": "সেন্টমার্টিন"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "বাংলাদেশের বৃহত্তম দ্বীপ ভোলা।",
+      "topic": "বাংলাদেশ",
+      "difficulty": "medium",
+      "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern, grades and typing speeds vary by post/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J891",
+      "questionText": "কাপ্তাই হ্রদ কোন নদীতে বাঁধ দিয়ে তৈরি করা হয়েছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মেঘনা নদী"
+        },
+        {
+          "letter": "B",
+          "text": "যমুনা নদী"
+        },
+        {
+          "letter": "C",
+          "text": "কর্ণফুলী নদী"
+        },
+        {
+          "letter": "D",
+          "text": "পদ্মা নদী"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "কর্ণফুলী নদীতে বাঁধ দিয়ে কাপ্তাই হ্রদ তৈরি করা হয়েছে।",
+      "topic": "বাংলাদেশ",
+      "difficulty": "medium",
+      "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern, grades and typing speeds vary by post/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J892",
+      "questionText": "বাংলাদেশের বৃহত্তম বিল কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চলনবিল"
+        },
+        {
+          "letter": "B",
+          "text": "আড়িয়াল বিল"
+        },
+        {
+          "letter": "C",
+          "text": "বিল ডাকাতিয়া"
+        },
+        {
+          "letter": "D",
+          "text": "বিল ভেলামিয়া"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বাংলাদেশের বৃহত্তম বিল চলনবিল।",
+      "topic": "বাংলাদেশ",
+      "difficulty": "medium",
+      "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern, grades and typing speeds vary by post/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J893",
+      "questionText": "বাংলাদেশের উচ্চতম পাহাড় কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কেওক্রাডং"
+        },
+        {
+          "letter": "B",
+          "text": "সাকা হাফং"
+        },
+        {
+          "letter": "C",
+          "text": "চিম্বুক"
+        },
+        {
+          "letter": "D",
+          "text": "তাজিংডং"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "বাংলাদেশের উচ্চতম পাহাড় তাজিংডং (বিজয়)।",
+      "topic": "বাংলাদেশ",
+      "difficulty": "medium",
+      "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern, grades and typing speeds vary by post/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J894",
+      "questionText": "বাংলাদেশের বৃহত্তম জলপ্রপাত কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শুভলং"
+        },
+        {
+          "letter": "B",
+          "text": "মাধবকুণ্ড"
+        },
+        {
+          "letter": "C",
+          "text": "রিছাং"
+        },
+        {
+          "letter": "D",
+          "text": "হামহাম"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বাংলাদেশের বৃহত্তম জলপ্রপাত মাধবকুণ্ড।",
+      "topic": "বাংলাদেশ",
+      "difficulty": "medium",
+      "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern, grades and typing speeds vary by post/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J895",
+      "questionText": "বাংলাদেশের প্রথম নারী প্রধানমন্ত্রী কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শেখ হাসিনা"
+        },
+        {
+          "letter": "B",
+          "text": "সাজেদা চৌধুরী"
+        },
+        {
+          "letter": "C",
+          "text": "শিরীন শারমিন চৌধুরী"
+        },
+        {
+          "letter": "D",
+          "text": "বেগম খালেদা জিয়া"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "বাংলাদেশের প্রথম নারী প্রধানমন্ত্রী বেগম খালেদা জিয়া।",
+      "topic": "বাংলাদেশ",
+      "difficulty": "medium",
+      "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern, grades and typing speeds vary by post/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J896",
+      "questionText": "বাংলাদেশের প্রথম নারী স্পিকার কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মতিয়া চৌধুরী"
+        },
+        {
+          "letter": "B",
+          "text": "বেগম খালেদা জিয়া"
+        },
+        {
+          "letter": "C",
+          "text": "সাজেদা চৌধুরী"
+        },
+        {
+          "letter": "D",
+          "text": "শিরীন শারমিন চৌধুরী"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "বাংলাদেশের প্রথম নারী স্পিকার শিরীন শারমিন চৌধুরী।",
+      "topic": "বাংলাদেশ",
+      "difficulty": "medium",
+      "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern, grades and typing speeds vary by post/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J897",
+      "questionText": "স্বাধীন বাংলাদেশের প্রথম প্রধান বিচারপতি কে ছিলেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আবু সাঈদ চৌধুরী"
+        },
+        {
+          "letter": "B",
+          "text": "মোহাম্মদ উল্লাহ"
+        },
+        {
+          "letter": "C",
+          "text": "কামাল হোসেন"
+        },
+        {
+          "letter": "D",
+          "text": "এ এস এম সায়েম"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "বাংলাদেশের প্রথম প্রধান বিচারপতি ছিলেন এ এস এম সায়েম।",
+      "topic": "বাংলাদেশ",
+      "difficulty": "medium",
+      "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern, grades and typing speeds vary by post/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J898",
+      "questionText": "মুক্তিযুদ্ধে যৌথ বাহিনীর প্রধান কে ছিলেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "স্যাম মানেকশ"
+        },
+        {
+          "letter": "B",
+          "text": "জিয়াউর রহমান"
+        },
+        {
+          "letter": "C",
+          "text": "জগজিৎ সিং অরোরা"
+        },
+        {
+          "letter": "D",
+          "text": "এম এ জি ওসমানী"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "মুক্তিযুদ্ধে যৌথ বাহিনীর প্রধান ছিলেন লেফটেন্যান্ট জেনারেল জগজিৎ সিং অরোরা।",
+      "topic": "বাংলাদেশ",
+      "difficulty": "medium",
+      "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern, grades and typing speeds vary by post/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J899",
+      "questionText": "পাকিস্তানি বাহিনী আত্মসমর্পণ করে কত তারিখে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৬ মার্চ ১৯৭১"
+        },
+        {
+          "letter": "B",
+          "text": "১৭ এপ্রিল ১৯৭১"
+        },
+        {
+          "letter": "C",
+          "text": "১৪ ডিসেম্বর ১৯৭১"
+        },
+        {
+          "letter": "D",
+          "text": "১৬ ডিসেম্বর ১৯৭১"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "পাকিস্তানি বাহিনী ১৬ ডিসেম্বর ১৯৭১ আত্মসমর্পণ করে।",
+      "topic": "বাংলাদেশ",
+      "difficulty": "medium",
+      "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern, grades and typing speeds vary by post/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J900",
+      "questionText": "পাকিস্তানি বাহিনীর আত্মসমর্পণ অনুষ্ঠানে পাকিস্তানের পক্ষে কে স্বাক্ষর করেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "টিক্কা খান"
+        },
+        {
+          "letter": "B",
+          "text": "এ এ কে নিয়াজি"
+        },
+        {
+          "letter": "C",
+          "text": "রাও ফরমান আলী"
+        },
+        {
+          "letter": "D",
+          "text": "ইয়াহিয়া খান"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "আত্মসমর্পণ দলিলে পাকিস্তানের পক্ষে স্বাক্ষর করেন লেফটেন্যান্ট জেনারেল এ এ কে নিয়াজি।",
+      "topic": "বাংলাদেশ",
+      "difficulty": "medium",
+      "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern, grades and typing speeds vary by post/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J901",
+      "questionText": "বাংলাদেশের প্রথম জাতীয় পতাকা উত্তোলন করা হয় কত তারিখে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৭ মার্চ ১৯৭১"
+        },
+        {
+          "letter": "B",
+          "text": "২৩ মার্চ ১৯৭১"
+        },
+        {
+          "letter": "C",
+          "text": "২ মার্চ ১৯৭১"
+        },
+        {
+          "letter": "D",
+          "text": "২৬ মার্চ ১৯৭১"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "প্রথম জাতীয় পতাকা উত্তোলন করা হয় ২ মার্চ ১৯৭১ ঢাকা বিশ্ববিদ্যালয়ে।",
+      "topic": "বাংলাদেশ",
+      "difficulty": "medium",
+      "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern, grades and typing speeds vary by post/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J902",
+      "questionText": "বাংলাদেশের স্বাধীনতার ঘোষণাপত্র মুজিবনগরে পাঠ করেন কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অধ্যাপক এম ইউসুফ আলী"
+        },
+        {
+          "letter": "B",
+          "text": "কামাল হোসেন"
+        },
+        {
+          "letter": "C",
+          "text": "তাজউদ্দীন আহমদ"
+        },
+        {
+          "letter": "D",
+          "text": "সৈয়দ নজরুল ইসলাম"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "স্বাধীনতার ঘোষণাপত্র পাঠ করেন অধ্যাপক এম ইউসুফ আলী।",
+      "topic": "বাংলাদেশ",
+      "difficulty": "medium",
+      "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern, grades and typing speeds vary by post/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J903",
+      "questionText": "বাংলাদেশের প্রধান খাদ্যশস্য কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ধান"
+        },
+        {
+          "letter": "B",
+          "text": "গম"
+        },
+        {
+          "letter": "C",
+          "text": "আলু"
+        },
+        {
+          "letter": "D",
+          "text": "ভুট্টা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বাংলাদেশের প্রধান খাদ্যশস্য ধান।",
+      "topic": "বাংলাদেশ",
+      "difficulty": "easy",
+      "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern, grades and typing speeds vary by post/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J904",
+      "questionText": "বাংলাদেশের প্রধান অর্থকরী ফসল কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পাট"
+        },
+        {
+          "letter": "B",
+          "text": "চা"
+        },
+        {
+          "letter": "C",
+          "text": "আখ"
+        },
+        {
+          "letter": "D",
+          "text": "ধান"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বাংলাদেশের প্রধান অর্থকরী ফসল পাট।",
+      "topic": "বাংলাদেশ",
+      "difficulty": "easy",
+      "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern, grades and typing speeds vary by post/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J905",
+      "questionText": "বাংলাদেশের প্রথম শহীদ মিনার নির্মিত হয় কত সালে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯৫২"
+        },
+        {
+          "letter": "B",
+          "text": "১৯৭২"
+        },
+        {
+          "letter": "C",
+          "text": "১৯৫৪"
+        },
+        {
+          "letter": "D",
+          "text": "১৯৫৬"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "প্রথম শহীদ মিনার নির্মিত হয় ১৯৫২ সালের ২৩ ফেব্রুয়ারি।",
+      "topic": "বাংলাদেশ",
+      "difficulty": "medium",
+      "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern, grades and typing speeds vary by post/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J906",
+      "questionText": "ঢাকা বিশ্ববিদ্যালয়ের প্রথম উপাচার্য কে ছিলেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "স্যার এ এফ রহমান"
+        },
+        {
+          "letter": "B",
+          "text": "ড. মুহম্মদ শহীদুল্লাহ"
+        },
+        {
+          "letter": "C",
+          "text": "স্যার পি জে হার্টগ"
+        },
+        {
+          "letter": "D",
+          "text": "ড. আর সি মজুমদার"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ঢাকা বিশ্ববিদ্যালয়ের প্রথম উপাচার্য ছিলেন স্যার পি জে হার্টগ।",
+      "topic": "বাংলাদেশ",
+      "difficulty": "medium",
+      "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern, grades and typing speeds vary by post/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J907",
+      "questionText": "বাংলাদেশের জাতীয় বিশ্ববিদ্যালয় প্রতিষ্ঠিত হয় কত সালে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২০০০"
+        },
+        {
+          "letter": "B",
+          "text": "১৯৭২"
+        },
+        {
+          "letter": "C",
+          "text": "১৯৯২"
+        },
+        {
+          "letter": "D",
+          "text": "১৯৮৫"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "জাতীয় বিশ্ববিদ্যালয় প্রতিষ্ঠিত হয় ১৯৯২ সালে।",
+      "topic": "বাংলাদেশ",
+      "difficulty": "medium",
+      "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern, grades and typing speeds vary by post/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J908",
+      "questionText": "জাতিসংঘের নিরাপত্তা পরিষদের স্থায়ী সদস্য কয়টি দেশ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৫টি"
+        },
+        {
+          "letter": "B",
+          "text": "৩টি"
+        },
+        {
+          "letter": "C",
+          "text": "৫টি"
+        },
+        {
+          "letter": "D",
+          "text": "১০টি"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "নিরাপত্তা পরিষদের স্থায়ী সদস্য ৫টি দেশ।",
+      "topic": "আন্তর্জাতিক",
+      "difficulty": "medium",
+      "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern, grades and typing speeds vary by post/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J909",
+      "questionText": "জাতিসংঘের প্রথম মহাসচিব কে ছিলেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কফি আনান"
+        },
+        {
+          "letter": "B",
+          "text": "ট্রিগভে লি"
+        },
+        {
+          "letter": "C",
+          "text": "বান কি মুন"
+        },
+        {
+          "letter": "D",
+          "text": "উ থান্ট"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "জাতিসংঘের প্রথম মহাসচিব ছিলেন ট্রিগভে লি।",
+      "topic": "আন্তর্জাতিক",
+      "difficulty": "medium",
+      "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern, grades and typing speeds vary by post/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J910",
+      "questionText": "বিশ্বের বৃহত্তম মহাদেশ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আফ্রিকা"
+        },
+        {
+          "letter": "B",
+          "text": "উত্তর আমেরিকা"
+        },
+        {
+          "letter": "C",
+          "text": "এশিয়া"
+        },
+        {
+          "letter": "D",
+          "text": "ইউরোপ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "বিশ্বের বৃহত্তম মহাদেশ এশিয়া।",
+      "topic": "আন্তর্জাতিক",
+      "difficulty": "medium",
+      "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern, grades and typing speeds vary by post/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J911",
+      "questionText": "বিশ্বের বৃহত্তম মহাসাগর কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আটলান্টিক মহাসাগর"
+        },
+        {
+          "letter": "B",
+          "text": "প্রশান্ত মহাসাগর"
+        },
+        {
+          "letter": "C",
+          "text": "ভারত মহাসাগর"
+        },
+        {
+          "letter": "D",
+          "text": "উত্তর মেরু মহাসাগর"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বিশ্বের বৃহত্তম মহাসাগর প্রশান্ত মহাসাগর।",
+      "topic": "আন্তর্জাতিক",
+      "difficulty": "medium",
+      "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern, grades and typing speeds vary by post/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J912",
+      "questionText": "বিশ্বের বৃহত্তম মরুভূমি কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "থর"
+        },
+        {
+          "letter": "B",
+          "text": "গোবি"
+        },
+        {
+          "letter": "C",
+          "text": "সাহারা"
+        },
+        {
+          "letter": "D",
+          "text": "আরব"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "বিশ্বের বৃহত্তম উষ্ণ মরুভূমি সাহারা।",
+      "topic": "আন্তর্জাতিক",
+      "difficulty": "medium",
+      "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern, grades and typing speeds vary by post/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J913",
+      "questionText": "বিশ্বের দীর্ঘতম প্রাচীর কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চীনের মহাপ্রাচীর"
+        },
+        {
+          "letter": "B",
+          "text": "লাল কেল্লা"
+        },
+        {
+          "letter": "C",
+          "text": "বার্লিন প্রাচীর"
+        },
+        {
+          "letter": "D",
+          "text": "হ্যাড্রিয়ান প্রাচীর"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বিশ্বের দীর্ঘতম প্রাচীর চীনের মহাপ্রাচীর।",
+      "topic": "আন্তর্জাতিক",
+      "difficulty": "medium",
+      "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern, grades and typing speeds vary by post/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J914",
+      "questionText": "বিশ্বের বৃহত্তম দ্বীপ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সুমাত্রা"
+        },
+        {
+          "letter": "B",
+          "text": "মাদাগাস্কার"
+        },
+        {
+          "letter": "C",
+          "text": "বোর্নিও"
+        },
+        {
+          "letter": "D",
+          "text": "গ্রিনল্যান্ড"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "বিশ্বের বৃহত্তম দ্বীপ গ্রিনল্যান্ড।",
+      "topic": "আন্তর্জাতিক",
+      "difficulty": "medium",
+      "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern, grades and typing speeds vary by post/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J915",
+      "questionText": "আয়তনে বিশ্বের দ্বিতীয় বৃহত্তম দেশ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চীন"
+        },
+        {
+          "letter": "B",
+          "text": "যুক্তরাষ্ট্র"
+        },
+        {
+          "letter": "C",
+          "text": "ব্রাজিল"
+        },
+        {
+          "letter": "D",
+          "text": "কানাডা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "আয়তনে বিশ্বের দ্বিতীয় বৃহত্তম দেশ কানাডা।",
+      "topic": "আন্তর্জাতিক",
+      "difficulty": "medium",
+      "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern, grades and typing speeds vary by post/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J916",
+      "questionText": "মিয়ানমারের রাজধানী কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মান্দালয়"
+        },
+        {
+          "letter": "B",
+          "text": "নেপিডো"
+        },
+        {
+          "letter": "C",
+          "text": "ইয়াঙ্গুন"
+        },
+        {
+          "letter": "D",
+          "text": "বাগান"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "মিয়ানমারের রাজধানী নেপিডো।",
+      "topic": "আন্তর্জাতিক",
+      "difficulty": "easy",
+      "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern, grades and typing speeds vary by post/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J917",
+      "questionText": "থাইল্যান্ডের রাজধানী কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পাতায়া"
+        },
+        {
+          "letter": "B",
+          "text": "চিয়াং মাই"
+        },
+        {
+          "letter": "C",
+          "text": "ব্যাংকক"
+        },
+        {
+          "letter": "D",
+          "text": "ফুকেট"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "থাইল্যান্ডের রাজধানী ব্যাংকক।",
+      "topic": "আন্তর্জাতিক",
+      "difficulty": "easy",
+      "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern, grades and typing speeds vary by post/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J918",
+      "questionText": "ভিয়েতনামের রাজধানী কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "হুয়ে"
+        },
+        {
+          "letter": "B",
+          "text": "দা নাং"
+        },
+        {
+          "letter": "C",
+          "text": "হো চি মিন সিটি"
+        },
+        {
+          "letter": "D",
+          "text": "হ্যানয়"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "ভিয়েতনামের রাজধানী হ্যানয়।",
+      "topic": "আন্তর্জাতিক",
+      "difficulty": "easy",
+      "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern, grades and typing speeds vary by post/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J919",
+      "questionText": "ইন্দোনেশিয়ার রাজধানী কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মেদান"
+        },
+        {
+          "letter": "B",
+          "text": "জাকার্তা"
+        },
+        {
+          "letter": "C",
+          "text": "সুরাবায়া"
+        },
+        {
+          "letter": "D",
+          "text": "বালি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ইন্দোনেশিয়ার রাজধানী জাকার্তা।",
+      "topic": "আন্তর্জাতিক",
+      "difficulty": "easy",
+      "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern, grades and typing speeds vary by post/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J920",
+      "questionText": "মালয়েশিয়ার রাজধানী কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মালাক্কা"
+        },
+        {
+          "letter": "B",
+          "text": "পেনাং"
+        },
+        {
+          "letter": "C",
+          "text": "জোহর বাহরু"
+        },
+        {
+          "letter": "D",
+          "text": "কুয়ালালামপুর"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "মালয়েশিয়ার রাজধানী কুয়ালালামপুর।",
+      "topic": "আন্তর্জাতিক",
+      "difficulty": "easy",
+      "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern, grades and typing speeds vary by post/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J921",
+      "questionText": "আফগানিস্তানের রাজধানী কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "হেরাত"
+        },
+        {
+          "letter": "B",
+          "text": "মাজার-ই-শরিফ"
+        },
+        {
+          "letter": "C",
+          "text": "কাবুল"
+        },
+        {
+          "letter": "D",
+          "text": "কান্দাহার"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "আফগানিস্তানের রাজধানী কাবুল।",
+      "topic": "আন্তর্জাতিক",
+      "difficulty": "easy",
+      "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern, grades and typing speeds vary by post/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J922",
+      "questionText": "ইউরোপীয় ইউনিয়নের সদর দপ্তর কোথায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ব্রাসেলস"
+        },
+        {
+          "letter": "B",
+          "text": "প্যারিস"
+        },
+        {
+          "letter": "C",
+          "text": "লন্ডন"
+        },
+        {
+          "letter": "D",
+          "text": "বার্লিন"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ইউরোপীয় ইউনিয়নের সদর দপ্তর ব্রাসেলসে।",
+      "topic": "আন্তর্জাতিক",
+      "difficulty": "medium",
+      "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern, grades and typing speeds vary by post/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J923",
+      "questionText": "মানবদেহের সবচেয়ে ছোট হাড় কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ইনকাস"
+        },
+        {
+          "letter": "B",
+          "text": "স্টেপিস"
+        },
+        {
+          "letter": "C",
+          "text": "ফিমার"
+        },
+        {
+          "letter": "D",
+          "text": "ম্যালিয়াস"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "মানবদেহের সবচেয়ে ছোট হাড় স্টেপিস (কানের হাড়)।",
+      "topic": "বিজ্ঞান",
+      "difficulty": "medium",
+      "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern, grades and typing speeds vary by post/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J924",
+      "questionText": "রক্তের লাল কণিকা কোথায় তৈরি হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ফুসফুসে"
+        },
+        {
+          "letter": "B",
+          "text": "হৃৎপিণ্ডে"
+        },
+        {
+          "letter": "C",
+          "text": "যকৃতে"
+        },
+        {
+          "letter": "D",
+          "text": "অস্থিমজ্জায়"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "রক্তের লাল কণিকা অস্থিমজ্জায় তৈরি হয়।",
+      "topic": "বিজ্ঞান",
+      "difficulty": "medium",
+      "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern, grades and typing speeds vary by post/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J925",
+      "questionText": "প্রাপ্তবয়স্ক মানুষের দেহে রক্তের পরিমাণ প্রায় কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫-৬ লিটার"
+        },
+        {
+          "letter": "B",
+          "text": "১০-১২ লিটার"
+        },
+        {
+          "letter": "C",
+          "text": "৩-৪ লিটার"
+        },
+        {
+          "letter": "D",
+          "text": "৮-৯ লিটার"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "প্রাপ্তবয়স্ক মানুষের দেহে রক্তের পরিমাণ প্রায় ৫-৬ লিটার।",
+      "topic": "বিজ্ঞান",
+      "difficulty": "medium",
+      "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern, grades and typing speeds vary by post/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J926",
+      "questionText": "মানব হৃৎপিণ্ড প্রতি মিনিটে প্রায় কতবার স্পন্দিত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৯০ বার"
+        },
+        {
+          "letter": "B",
+          "text": "৭২ বার"
+        },
+        {
+          "letter": "C",
+          "text": "১০০ বার"
+        },
+        {
+          "letter": "D",
+          "text": "৬০ বার"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "মানব হৃৎপিণ্ড প্রতি মিনিটে প্রায় ৭২ বার স্পন্দিত হয়।",
+      "topic": "বিজ্ঞান",
+      "difficulty": "medium",
+      "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern, grades and typing speeds vary by post/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J927",
+      "questionText": "মস্তিষ্কের কোন অংশ দেহের তাপমাত্রা নিয়ন্ত্রণ করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মেডুলা"
+        },
+        {
+          "letter": "B",
+          "text": "সেরিব্রাম"
+        },
+        {
+          "letter": "C",
+          "text": "হাইপোথ্যালামাস"
+        },
+        {
+          "letter": "D",
+          "text": "সেরিবেলাম"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "হাইপোথ্যালামাস দেহের তাপমাত্রা নিয়ন্ত্রণ করে।",
+      "topic": "বিজ্ঞান",
+      "difficulty": "medium",
+      "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern, grades and typing speeds vary by post/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J928",
+      "questionText": "উদ্ভিদ খাদ্য তৈরি করে কোন প্রক্রিয়ায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পরাগায়ণ"
+        },
+        {
+          "letter": "B",
+          "text": "শ্বসন"
+        },
+        {
+          "letter": "C",
+          "text": "সালোকসংশ্লেষণ"
+        },
+        {
+          "letter": "D",
+          "text": "বাষ্পোৎসর্জন"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "উদ্ভিদ সালোকসংশ্লেষণ প্রক্রিয়ায় খাদ্য তৈরি করে।",
+      "topic": "বিজ্ঞান",
+      "difficulty": "easy",
+      "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern, grades and typing speeds vary by post/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J929",
+      "questionText": "উদ্ভিদের সবুজ রঙের জন্য দায়ী কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ক্লোরোফিল"
+        },
+        {
+          "letter": "B",
+          "text": "ক্যারোটিন"
+        },
+        {
+          "letter": "C",
+          "text": "মেলানিন"
+        },
+        {
+          "letter": "D",
+          "text": "জ্যান্থোফিল"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "উদ্ভিদের সবুজ রঙের জন্য দায়ী ক্লোরোফিল।",
+      "topic": "বিজ্ঞান",
+      "difficulty": "easy",
+      "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern, grades and typing speeds vary by post/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J930",
+      "questionText": "ভিটামিন 'বি'-এর অভাবে কোন রোগ হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রিকেট"
+        },
+        {
+          "letter": "B",
+          "text": "রাতকানা"
+        },
+        {
+          "letter": "C",
+          "text": "স্কার্ভি"
+        },
+        {
+          "letter": "D",
+          "text": "বেরিবেরি"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "ভিটামিন বি-এর অভাবে বেরিবেরি রোগ হয়।",
+      "topic": "বিজ্ঞান",
+      "difficulty": "medium",
+      "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern, grades and typing speeds vary by post/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J931",
+      "questionText": "গাজরে কোন ভিটামিন বেশি থাকে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভিটামিন এ"
+        },
+        {
+          "letter": "B",
+          "text": "ভিটামিন সি"
+        },
+        {
+          "letter": "C",
+          "text": "ভিটামিন বি"
+        },
+        {
+          "letter": "D",
+          "text": "ভিটামিন ডি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "গাজরে ভিটামিন এ বেশি থাকে।",
+      "topic": "বিজ্ঞান",
+      "difficulty": "medium",
+      "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern, grades and typing speeds vary by post/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J932",
+      "questionText": "কোন ভিটামিন পানিতে দ্রবণীয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভিটামিন এ ও কে"
+        },
+        {
+          "letter": "B",
+          "text": "ভিটামিন বি ও সি"
+        },
+        {
+          "letter": "C",
+          "text": "ভিটামিন এ ও ডি"
+        },
+        {
+          "letter": "D",
+          "text": "ভিটামিন ডি ও ই"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ভিটামিন বি ও সি পানিতে দ্রবণীয়।",
+      "topic": "বিজ্ঞান",
+      "difficulty": "medium",
+      "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern, grades and typing speeds vary by post/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J933",
+      "questionText": "কম্পিউটারের অস্থায়ী স্মৃতি কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রম (ROM)"
+        },
+        {
+          "letter": "B",
+          "text": "র‍্যাম (RAM)"
+        },
+        {
+          "letter": "C",
+          "text": "সিডি"
+        },
+        {
+          "letter": "D",
+          "text": "হার্ড ডিস্ক"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "র‍্যাম (RAM) কম্পিউটারের অস্থায়ী স্মৃতি।",
+      "topic": "প্রযুক্তি",
+      "difficulty": "easy",
+      "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern, grades and typing speeds vary by post/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J934",
+      "questionText": "MS Excel কী ধরনের সফটওয়্যার?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ওয়ার্ড প্রসেসিং"
+        },
+        {
+          "letter": "B",
+          "text": "ডেটাবেজ"
+        },
+        {
+          "letter": "C",
+          "text": "প্রেজেন্টেশন"
+        },
+        {
+          "letter": "D",
+          "text": "স্প্রেডশিট"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "MS Excel একটি স্প্রেডশিট সফটওয়্যার।",
+      "topic": "প্রযুক্তি",
+      "difficulty": "easy",
+      "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern, grades and typing speeds vary by post/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J935",
+      "questionText": "MS PowerPoint কীসের জন্য ব্যবহৃত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ছবি আঁকা"
+        },
+        {
+          "letter": "B",
+          "text": "চিঠি লেখা"
+        },
+        {
+          "letter": "C",
+          "text": "হিসাব-নিকাশ"
+        },
+        {
+          "letter": "D",
+          "text": "প্রেজেন্টেশন"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "MS PowerPoint প্রেজেন্টেশন তৈরির জন্য ব্যবহৃত হয়।",
+      "topic": "প্রযুক্তি",
+      "difficulty": "easy",
+      "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern, grades and typing speeds vary by post/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J936",
+      "questionText": "ইন্টারনেটে তথ্য খোঁজার জন্য কী ব্যবহৃত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ই-মেইল"
+        },
+        {
+          "letter": "B",
+          "text": "সার্চ ইঞ্জিন"
+        },
+        {
+          "letter": "C",
+          "text": "সোশ্যাল মিডিয়া"
+        },
+        {
+          "letter": "D",
+          "text": "ব্রাউজার"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ইন্টারনেটে তথ্য খোঁজার জন্য সার্চ ইঞ্জিন ব্যবহৃত হয়।",
+      "topic": "প্রযুক্তি",
+      "difficulty": "easy",
+      "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern, grades and typing speeds vary by post/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J937",
+      "questionText": "কম্পিউটারে ডেটা সংরক্ষণের একক কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভোল্ট"
+        },
+        {
+          "letter": "B",
+          "text": "বিট"
+        },
+        {
+          "letter": "C",
+          "text": "বাইট"
+        },
+        {
+          "letter": "D",
+          "text": "হার্টজ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "কম্পিউটারে ডেটা সংরক্ষণের একক বাইট।",
+      "topic": "প্রযুক্তি",
+      "difficulty": "easy",
+      "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern, grades and typing speeds vary by post/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J938",
+      "questionText": "কিবোর্ড কী ধরনের ডিভাইস?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ইনপুট ডিভাইস"
+        },
+        {
+          "letter": "B",
+          "text": "প্রসেসিং ডিভাইস"
+        },
+        {
+          "letter": "C",
+          "text": "স্টোরেজ ডিভাইস"
+        },
+        {
+          "letter": "D",
+          "text": "আউটপুট ডিভাইস"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "কিবোর্ড একটি ইনপুট ডিভাইস।",
+      "topic": "প্রযুক্তি",
+      "difficulty": "easy",
+      "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern, grades and typing speeds vary by post/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J939",
+      "questionText": "মনিটর কী ধরনের ডিভাইস?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রসেসিং ডিভাইস"
+        },
+        {
+          "letter": "B",
+          "text": "স্টোরেজ ডিভাইস"
+        },
+        {
+          "letter": "C",
+          "text": "ইনপুট ডিভাইস"
+        },
+        {
+          "letter": "D",
+          "text": "আউটপুট ডিভাইস"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "মনিটর একটি আউটপুট ডিভাইস।",
+      "topic": "প্রযুক্তি",
+      "difficulty": "easy",
+      "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern, grades and typing speeds vary by post/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J940",
+      "questionText": "প্রিন্টার কী ধরনের ডিভাইস?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "স্টোরেজ ডিভাইস"
+        },
+        {
+          "letter": "B",
+          "text": "আউটপুট ডিভাইস"
+        },
+        {
+          "letter": "C",
+          "text": "প্রসেসিং ডিভাইস"
+        },
+        {
+          "letter": "D",
+          "text": "ইনপুট ডিভাইস"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "প্রিন্টার একটি আউটপুট ডিভাইস।",
+      "topic": "প্রযুক্তি",
+      "difficulty": "easy",
+      "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern, grades and typing speeds vary by post/circular — check the specific circular."
+    }
+  ]
+}

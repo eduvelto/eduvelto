@@ -1,0 +1,1065 @@
+{
+  "slug": "admission-medical-biology",
+  "bank": "admission",
+  "kind": "practice",
+  "exam": "Medical",
+  "examBn": "মেডিকেল ভর্তি",
+  "subject": "Biology",
+  "subjectBn": "জীববিজ্ঞান",
+  "count": 39,
+  "questions": [
+    {
+      "id": "ADMQ-MED001",
+      "questionText": "উদ্ভিদ কোষের পাওয়ার হাউস কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নিউক্লিয়াস"
+        },
+        {
+          "letter": "B",
+          "text": "রাইবোসোম"
+        },
+        {
+          "letter": "C",
+          "text": "মাইটোকন্ড্রিয়া"
+        },
+        {
+          "letter": "D",
+          "text": "ক্লোরোপ্লাস্ট"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "মাইটোকন্ড্রিয়ায় শ্বসনে ATP তৈরি হয়; তাই কোষের শক্তিঘর।",
+      "topic": "কোষ",
+      "difficulty": "easy",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED002",
+      "questionText": "কোষপ্রাচীরের প্রধান উপাদান কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সেলুলোজ"
+        },
+        {
+          "letter": "B",
+          "text": "পেকটিন"
+        },
+        {
+          "letter": "C",
+          "text": "কাইটিন"
+        },
+        {
+          "letter": "D",
+          "text": "লিগনিন"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "উদ্ভিদ কোষপ্রাচীর মূলত সেলুলোজ নির্মিত।",
+      "topic": "কোষ",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED003",
+      "questionText": "সালোকসংশ্লেষণের কাঁচামাল কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "O2 ও গ্লুকোজ"
+        },
+        {
+          "letter": "B",
+          "text": "পানি ও গ্লুকোজ"
+        },
+        {
+          "letter": "C",
+          "text": "CO2 ও পানি"
+        },
+        {
+          "letter": "D",
+          "text": "CO2 ও O2"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "6CO2 + 6H2O → C6H12O6 + 6O2; কাঁচামাল CO2 ও পানি।",
+      "topic": "সালোকসংশ্লেষণ",
+      "difficulty": "easy",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED004",
+      "questionText": "সালোকসংশ্লেষণের অন্ধকার পর্যায় কোথায় ঘটে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "স্ট্রোমায়"
+        },
+        {
+          "letter": "B",
+          "text": "গ্রানায়"
+        },
+        {
+          "letter": "C",
+          "text": "সাইটোপ্লাজমে"
+        },
+        {
+          "letter": "D",
+          "text": "থাইলাকয়েডে"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ক্যালভিন চক্র (অন্ধকার পর্যায়) ক্লোরোপ্লাস্টের স্ট্রোমায় ঘটে।",
+      "topic": "সালোকসংশ্লেষণ",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED005",
+      "questionText": "শ্বসনের প্রথম পর্যায় গ্লাইকোলাইসিস কোথায় ঘটে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নিউক্লিয়াসে"
+        },
+        {
+          "letter": "B",
+          "text": "ক্লোরোপ্লাস্টে"
+        },
+        {
+          "letter": "C",
+          "text": "মাইটোকন্ড্রিয়ায়"
+        },
+        {
+          "letter": "D",
+          "text": "সাইটোপ্লাজমে"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "গ্লাইকোলাইসিস সাইটোপ্লাজমে ঘটে; ক্রেবস চক্র মাইটোকন্ড্রিয়ায়।",
+      "topic": "শ্বসন",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED006",
+      "questionText": "শ্বসনে এক অণু গ্লুকোজ থেকে নিট কত ATP পাওয়া যায় (সাধারণ হিসাবে)?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৮ ATP"
+        },
+        {
+          "letter": "B",
+          "text": "২ ATP"
+        },
+        {
+          "letter": "C",
+          "text": "১২ ATP"
+        },
+        {
+          "letter": "D",
+          "text": "৩৬-৩৮ ATP"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সবাত শ্বসনে এক অণু গ্লুকোজ থেকে নিট ৩৬–৩৮ ATP পাওয়া যায়।",
+      "topic": "শ্বসন",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED007",
+      "questionText": "পত্ররন্ধ্র খোলা ও বন্ধ হওয়া নিয়ন্ত্রণ করে কোন কোষ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রক্ষীকোষ"
+        },
+        {
+          "letter": "B",
+          "text": "জাইলেম"
+        },
+        {
+          "letter": "C",
+          "text": "প্যারেনকাইমা"
+        },
+        {
+          "letter": "D",
+          "text": "সহকারী কোষ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "রক্ষীকোষের (guard cell) স্ফীতির পরিবর্তনে পত্ররন্ধ্র খোলে ও বন্ধ হয়।",
+      "topic": "উদ্ভিদ শারীরবিদ্যা",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED008",
+      "questionText": "পরাগায়ণ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ডিম্বাণুর নিষেক"
+        },
+        {
+          "letter": "B",
+          "text": "ফলের সৃষ্টি"
+        },
+        {
+          "letter": "C",
+          "text": "পরাগরেণুর গর্ভমুণ্ডে স্থানান্তর"
+        },
+        {
+          "letter": "D",
+          "text": "বীজের অঙ্কুরোদগম"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "পরাগরেণু পুংকেশর থেকে গর্ভমুণ্ডে পৌঁছানোই পরাগায়ণ।",
+      "topic": "উদ্ভিদ প্রজনন",
+      "difficulty": "easy",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED009",
+      "questionText": "দ্বিনিষেকের ফলে কী তৈরি হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মূল ও কাণ্ড"
+        },
+        {
+          "letter": "B",
+          "text": "ভ্রূণ ও শস্য (এন্ডোস্পার্ম)"
+        },
+        {
+          "letter": "C",
+          "text": "ফুল ও পাতা"
+        },
+        {
+          "letter": "D",
+          "text": "বীজ ও ফল"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "দ্বিনিষেকের ফলে ভ্রূণ ও শস্য (এন্ডোস্পার্ম) তৈরি হয়।",
+      "topic": "উদ্ভিদ প্রজনন",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED010",
+      "questionText": "DNA-র পরিপূরক ক্ষারক কোন জোড়া?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A–U ও G–C"
+        },
+        {
+          "letter": "B",
+          "text": "A–T ও G–C"
+        },
+        {
+          "letter": "C",
+          "text": "A–C ও G–T"
+        },
+        {
+          "letter": "D",
+          "text": "A–G ও T–C"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "DNA-তে অ্যাডেনিন–থাইমিন (২টি H-বন্ধন) ও গুয়ানিন–সাইটোসিন (৩টি H-বন্ধন) জোড়া বাঁধে।",
+      "topic": "জিনতত্ত্ব",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED011",
+      "questionText": "RNA-তে থাইমিনের বদলে কোন ক্ষারক থাকে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গুয়ানিন"
+        },
+        {
+          "letter": "B",
+          "text": "সাইটোসিন"
+        },
+        {
+          "letter": "C",
+          "text": "অ্যাডেনিন"
+        },
+        {
+          "letter": "D",
+          "text": "ইউরাসিল"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "RNA-তে থাইমিনের পরিবর্তে ইউরাসিল (U) থাকে।",
+      "topic": "জিনতত্ত্ব",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED012",
+      "questionText": "ব্যাকটেরিয়া অধ্যয়নকে কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ব্যাকটেরিওলজি"
+        },
+        {
+          "letter": "B",
+          "text": "ফাইকোলজি"
+        },
+        {
+          "letter": "C",
+          "text": "ভাইরোলজি"
+        },
+        {
+          "letter": "D",
+          "text": "মাইকোলজি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ব্যাকটেরিয়া অধ্যয়ন ব্যাকটেরিওলজি; ছত্রাক মাইকোলজি, শৈবাল ফাইকোলজি।",
+      "topic": "অণুজীববিজ্ঞান",
+      "difficulty": "easy",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED013",
+      "questionText": "ভাইরাসের আবিষ্কারক কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ফ্লেমিং"
+        },
+        {
+          "letter": "B",
+          "text": "ইভানোস্কি"
+        },
+        {
+          "letter": "C",
+          "text": "লিউয়েনহুক"
+        },
+        {
+          "letter": "D",
+          "text": "পাস্তুর"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ইভানোস্কি ১৮৯২ সালে তামাক মোজাইক রোগ নিয়ে কাজ করে ভাইরাস আবিষ্কার করেন।",
+      "topic": "অণুজীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED014",
+      "questionText": "বাস্তুতন্ত্রের শক্তির প্রধান উৎস কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মাটি"
+        },
+        {
+          "letter": "B",
+          "text": "পানি"
+        },
+        {
+          "letter": "C",
+          "text": "সূর্য"
+        },
+        {
+          "letter": "D",
+          "text": "চাঁদ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সূর্যের আলো বাস্তুতন্ত্রের প্রায় সব শক্তির উৎস।",
+      "topic": "বাস্তুতন্ত্র",
+      "difficulty": "easy",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED015",
+      "questionText": "খাদ্য শৃঙ্খলে দ্বিতীয় পুষ্টিস্তরে কারা থাকে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তৃণভোজী প্রাণী"
+        },
+        {
+          "letter": "B",
+          "text": "উৎপাদক"
+        },
+        {
+          "letter": "C",
+          "text": "মাংসাশী প্রাণী"
+        },
+        {
+          "letter": "D",
+          "text": "বিয়োজক"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "প্রথম স্তর উৎপাদক (উদ্ভিদ); দ্বিতীয় স্তর প্রাথমিক খাদক — তৃণভোজী।",
+      "topic": "বাস্তুতন্ত্র",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED016",
+      "questionText": "উদ্ভিদের ফল পাকাতে কোন হরমোন ব্যবহৃত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জিব্বেরেলিন"
+        },
+        {
+          "letter": "B",
+          "text": "অক্সিন"
+        },
+        {
+          "letter": "C",
+          "text": "সাইটোকাইনিন"
+        },
+        {
+          "letter": "D",
+          "text": "ইথিলিন"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "ইথিলিন গ্যাসীয় হরমোন; ফল পাকানো ও পাতা ঝরাতে ভূমিকা রাখে।",
+      "topic": "উদ্ভিদ হরমোন",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED017",
+      "questionText": "ক্রসিং ওভার কোন ধাপে ঘটে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মেটাফেজ-১"
+        },
+        {
+          "letter": "B",
+          "text": "টেলোফেজ-১"
+        },
+        {
+          "letter": "C",
+          "text": "অ্যানাফেজ-১"
+        },
+        {
+          "letter": "D",
+          "text": "প্রোফেজ-১"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "ক্রসিং ওভার মিয়োসিসের প্রোফেজ-১ ধাপে ঘটে।",
+      "topic": "কোষ বিভাজন",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED018",
+      "questionText": "জাইলেমের কাজ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "খাদ্য পরিবহন"
+        },
+        {
+          "letter": "B",
+          "text": "পানি ও খনিজ লবণ পরিবহন"
+        },
+        {
+          "letter": "C",
+          "text": "শ্বসন"
+        },
+        {
+          "letter": "D",
+          "text": "সালোকসংশ্লেষণ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "জাইলেম মূল থেকে পানি ও খনিজ লবণ পাতায় পরিবহন করে; ফ্লোয়েম খাদ্য পরিবহন করে।",
+      "topic": "উদ্ভিদবিজ্ঞান",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED019",
+      "questionText": "কোন উদ্ভিদে ফুল হয় না?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গোলাপ"
+        },
+        {
+          "letter": "B",
+          "text": "ফার্ন"
+        },
+        {
+          "letter": "C",
+          "text": "ধান"
+        },
+        {
+          "letter": "D",
+          "text": "আম"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ফার্ন অপুষ্পক উদ্ভিদ; রেণু দিয়ে বংশবিস্তার করে।",
+      "topic": "উদ্ভিদবিজ্ঞান",
+      "difficulty": "easy",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED020",
+      "questionText": "জিন প্রকৌশলে DNA কাটতে কোন এনজাইম ব্যবহৃত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "লাইগেজ"
+        },
+        {
+          "letter": "B",
+          "text": "অ্যামাইলেজ"
+        },
+        {
+          "letter": "C",
+          "text": "রেস্ট্রিকশন এনজাইম"
+        },
+        {
+          "letter": "D",
+          "text": "পলিমারেজ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "রেস্ট্রিকশন এনজাইম নির্দিষ্ট স্থানে DNA কাটে; লাইগেজ জোড়া লাগায়।",
+      "topic": "জীবপ্রযুক্তি",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED021",
+      "questionText": "মানুষের মস্তিষ্কের বৃহত্তম অংশ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পনস"
+        },
+        {
+          "letter": "B",
+          "text": "সেরিব্রাম"
+        },
+        {
+          "letter": "C",
+          "text": "মেডুলা"
+        },
+        {
+          "letter": "D",
+          "text": "সেরিবেলাম"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "মানুষের মস্তিষ্কের বৃহত্তম অংশ সেরিব্রাম।",
+      "topic": "মানবদেহ",
+      "difficulty": "easy",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED022",
+      "questionText": "রক্ত জমাট বাঁধতে সাহায্য করে কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অণুচক্রিকা"
+        },
+        {
+          "letter": "B",
+          "text": "প্লাজমা প্রোটিন অ্যালবুমিন"
+        },
+        {
+          "letter": "C",
+          "text": "শ্বেত কণিকা"
+        },
+        {
+          "letter": "D",
+          "text": "লোহিত কণিকা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "অণুচক্রিকা (প্লেটলেট) রক্ত জমাট বাঁধার প্রক্রিয়া শুরু করে।",
+      "topic": "রক্ত",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED023",
+      "questionText": "মানুষের শ্বাস-প্রশ্বাসের হার নিয়ন্ত্রণ করে কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মেডুলা অবলংগাটা"
+        },
+        {
+          "letter": "B",
+          "text": "হাইপোথ্যালামাস"
+        },
+        {
+          "letter": "C",
+          "text": "সেরিবেলাম"
+        },
+        {
+          "letter": "D",
+          "text": "সেরিব্রাম"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "মস্তিষ্কের মেডুলা অবলংগাটায় শ্বসন কেন্দ্র থাকে।",
+      "topic": "শ্বসনতন্ত্র",
+      "difficulty": "easy",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED024",
+      "questionText": "মানুষের পাকস্থলীতে কোন অম্ল নিঃসৃত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সালফিউরিক অম্ল"
+        },
+        {
+          "letter": "B",
+          "text": "ল্যাকটিক অম্ল"
+        },
+        {
+          "letter": "C",
+          "text": "অ্যাসিটিক অম্ল"
+        },
+        {
+          "letter": "D",
+          "text": "হাইড্রোক্লোরিক অম্ল"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "পাকস্থলীর প্যারাইটাল কোষ HCl নিঃসরণ করে; এটি পেপসিনকে সক্রিয় করে।",
+      "topic": "পরিপাকতন্ত্র",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED025",
+      "questionText": "অ্যাড্রেনালিন হরমোন কোন গ্রন্থি থেকে নিঃসৃত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "থাইরয়েড"
+        },
+        {
+          "letter": "B",
+          "text": "অ্যাড্রেনাল গ্রন্থি"
+        },
+        {
+          "letter": "C",
+          "text": "পিটুইটারি"
+        },
+        {
+          "letter": "D",
+          "text": "অগ্ন্যাশয়"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "অ্যাড্রেনালিন হরমোন অ্যাড্রেনাল গ্রন্থি থেকে নিঃসৃত হয়।",
+      "topic": "পরিপাকতন্ত্র",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED026",
+      "questionText": "প্রাপ্তবয়স্ক মানুষের মস্তিষ্কের ওজন প্রায় কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২.৫ কিলোগ্রাম"
+        },
+        {
+          "letter": "B",
+          "text": "১.৪ কিলোগ্রাম"
+        },
+        {
+          "letter": "C",
+          "text": "৩ কিলোগ্রাম"
+        },
+        {
+          "letter": "D",
+          "text": "০.৫ কিলোগ্রাম"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "প্রাপ্তবয়স্ক মানুষের মস্তিষ্কের ওজন প্রায় ১.৩–১.৪ কিলোগ্রাম।",
+      "topic": "স্নায়ুতন্ত্র",
+      "difficulty": "easy",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED028",
+      "questionText": "রক্তে শর্করার মাত্রা বাড়লে কোন হরমোন নিঃসৃত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ইনসুলিন"
+        },
+        {
+          "letter": "B",
+          "text": "অ্যাড্রেনালিন"
+        },
+        {
+          "letter": "C",
+          "text": "থাইরক্সিন"
+        },
+        {
+          "letter": "D",
+          "text": "গ্লুকাগন"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ইনসুলিন রক্তের গ্লুকোজ কমায়; গ্লুকাগন বাড়ায়।",
+      "topic": "অন্তঃক্ষরা তন্ত্র",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED029",
+      "questionText": "থাইরক্সিন হরমোন কোন গ্রন্থি থেকে নিঃসৃত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পিটুইটারি"
+        },
+        {
+          "letter": "B",
+          "text": "অ্যাড্রেনাল"
+        },
+        {
+          "letter": "C",
+          "text": "অগ্ন্যাশয়"
+        },
+        {
+          "letter": "D",
+          "text": "থাইরয়েড"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "থাইরয়েড গ্রন্থি থেকে থাইরক্সিন নিঃসৃত হয়; এটি বিপাক নিয়ন্ত্রণ করে।",
+      "topic": "অন্তঃক্ষরা তন্ত্র",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED030",
+      "questionText": "মানুষের রেচনতন্ত্রের প্রধান অঙ্গ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "যকৃৎ"
+        },
+        {
+          "letter": "B",
+          "text": "ত্বক"
+        },
+        {
+          "letter": "C",
+          "text": "বৃক্ক"
+        },
+        {
+          "letter": "D",
+          "text": "ফুসফুস"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "বৃক্ক (কিডনি) রক্ত ছেঁকে মূত্র তৈরি করে।",
+      "topic": "রেচনতন্ত্র",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED031",
+      "questionText": "মূত্রে প্রধান বর্জ্য পদার্থ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ক্রিয়েটিনিন"
+        },
+        {
+          "letter": "B",
+          "text": "অ্যামোনিয়া"
+        },
+        {
+          "letter": "C",
+          "text": "ইউরিক অম্ল"
+        },
+        {
+          "letter": "D",
+          "text": "ইউরিয়া"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "মানুষ ইউরিওটেলিক প্রাণী; প্রধান নাইট্রোজেন বর্জ্য ইউরিয়া।",
+      "topic": "রেচনতন্ত্র",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED032",
+      "questionText": "মানুষের শুক্রাণু কোথায় তৈরি হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মূত্রথলিতে"
+        },
+        {
+          "letter": "B",
+          "text": "এপিডিডাইমিসে"
+        },
+        {
+          "letter": "C",
+          "text": "শুক্রাশয়ে"
+        },
+        {
+          "letter": "D",
+          "text": "প্রস্টেট গ্রন্থিতে"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "শুক্রাশয়ের সেমিনিফেরাস নালিকায় শুক্রাণু তৈরি হয়।",
+      "topic": "প্রজননতন্ত্র",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED033",
+      "questionText": "মানুষের লিঙ্গ নির্ধারণ করে কোন ক্রোমোজোম জোড়া?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "XO (পুরুষ) / XX (নারী)"
+        },
+        {
+          "letter": "B",
+          "text": "YY (পুরুষ) / XX (নারী)"
+        },
+        {
+          "letter": "C",
+          "text": "XY (পুরুষ) / XX (নারী)"
+        },
+        {
+          "letter": "D",
+          "text": "XX (পুরুষ) / XY (নারী)"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "নারী XX, পুরুষ XY; পিতার শুক্রাণুর Y ক্রোমোজোম পুত্রসন্তান নির্ধারণ করে।",
+      "topic": "জিনতত্ত্ব",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED034",
+      "questionText": "বর্ণান্ধতা কোন ধরনের বংশগত রোগ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Y-সংযুক্ত"
+        },
+        {
+          "letter": "B",
+          "text": "X-সংযুক্ত প্রচ্ছন্ন"
+        },
+        {
+          "letter": "C",
+          "text": "অটোজোমাল প্রকট"
+        },
+        {
+          "letter": "D",
+          "text": "মাইটোকন্ড্রিয়াল"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বর্ণান্ধতা X ক্রোমোজোম-সংযুক্ত প্রচ্ছন্ন বৈশিষ্ট্য; পুরুষে বেশি দেখা যায়।",
+      "topic": "জিনতত্ত্ব",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED035",
+      "questionText": "দেহের রোগপ্রতিরোধ ব্যবস্থার প্রধান কোষ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "লিম্ফোসাইট"
+        },
+        {
+          "letter": "B",
+          "text": "অণুচক্রিকা"
+        },
+        {
+          "letter": "C",
+          "text": "লোহিত রক্তকণিকা"
+        },
+        {
+          "letter": "D",
+          "text": "নিউরন"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "লিম্ফোসাইট (B ও T কোষ) অভিযোজিত রোগপ্রতিরোধের প্রধান কোষ।",
+      "topic": "রোগপ্রতিরোধ",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED036",
+      "questionText": "মানুষের দেহে মোট হাড়ের সংখ্যা কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২২৬"
+        },
+        {
+          "letter": "B",
+          "text": "২১৪"
+        },
+        {
+          "letter": "C",
+          "text": "২০০"
+        },
+        {
+          "letter": "D",
+          "text": "২০৬"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "প্রাপ্তবয়স্ক মানুষের দেহে ২০৬টি হাড় থাকে।",
+      "topic": "মানবদেহ",
+      "difficulty": "easy",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED037",
+      "questionText": "মানুষের সবচেয়ে বড় হাড় কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রেডিয়াস"
+        },
+        {
+          "letter": "B",
+          "text": "হিউমেরাস"
+        },
+        {
+          "letter": "C",
+          "text": "ফিমার"
+        },
+        {
+          "letter": "D",
+          "text": "টিবিয়া"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ফিমার (ঊরুর হাড়) দেহের দীর্ঘতম ও শক্তিশালী হাড়।",
+      "topic": "মানবদেহ",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED038",
+      "questionText": "কোন প্রাণীটি স্তন্যপায়ী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "হাঙর"
+        },
+        {
+          "letter": "B",
+          "text": "তিমি"
+        },
+        {
+          "letter": "C",
+          "text": "অক্টোপাস"
+        },
+        {
+          "letter": "D",
+          "text": "কুমির"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "তিমি স্তন্যপায়ী (বাচ্চাকে দুধ খাওয়ায়, ফুসফুসে শ্বাস নেয়)।",
+      "topic": "প্রাণিবিজ্ঞান",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED039",
+      "questionText": "মেন্ডেলের সূত্র কোন বিষয়ের সঙ্গে সম্পর্কিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বংশগতি"
+        },
+        {
+          "letter": "B",
+          "text": "শারীরবিদ্যা"
+        },
+        {
+          "letter": "C",
+          "text": "বিবর্তন"
+        },
+        {
+          "letter": "D",
+          "text": "বাস্তুবিদ্যা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "মেন্ডেলের সূত্র বংশগতির সঙ্গে সম্পর্কিত।",
+      "topic": "বিবর্তন",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED040",
+      "questionText": "মানুষের রক্তের pH কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৬.৮"
+        },
+        {
+          "letter": "B",
+          "text": "৮.০"
+        },
+        {
+          "letter": "C",
+          "text": "৭.৪"
+        },
+        {
+          "letter": "D",
+          "text": "৭.০"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "মানুষের ধমনি রক্তের pH প্রায় ৭.৪ (সামান্য ক্ষারীয়)।",
+      "topic": "মানবদেহ",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    }
+  ]
+}

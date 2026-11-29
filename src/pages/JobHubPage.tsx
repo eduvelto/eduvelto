@@ -56,6 +56,8 @@ import {
   type JobTabSlug,
 } from '../lib/jobExams';
 import { jobSubjectsForExam } from '../lib/jobContent';
+import { bnDigits } from '../lib/jobAdmissionPrep';
+import { PRACTICE_LIVE } from '../lib/practiceQuestionChunks';
 
 /** Honest empty copy per content tab — no fake readiness anywhere. */
 const TAB_EMPTY: Record<Exclude<JobTabSlug, 'home'>, { bn: string; en: string; noteBn: string; noteEn: string }> = {
@@ -587,6 +589,28 @@ export default function JobHubPage() {
                         </Link>
                       </>
                     ) : null}
+                  </Card>
+                </Reveal>
+                {/* Practice drafts (owner order 29 Nov 2026, "sob live koro"):
+                    the full Job draft bank as PRACTICE — login-free, never
+                    Verified. The count comes from the generated manifest
+                    (PRACTICE_LIVE), so the hub can never drift from the live
+                    chunks. */}
+                <Reveal delayMs={240}>
+                  <Card>
+                    <span className="ev-step-num" aria-hidden="true">{t({ bn: '৪', en: '4' })}</span>
+                    <div style={{ fontWeight: 700, color: 'var(--heading)', marginTop: 10 }}>
+                      {t({ bn: 'খসড়া প্রশ্নে অনুশীলন', en: 'Practice with draft questions' })}
+                    </div>
+                    <p style={{ margin: '6px 0 10px', color: 'var(--muted)', fontSize: 14, lineHeight: 1.7 }}>
+                      {t({
+                        bn: `${bnDigits(PRACTICE_LIVE.job)}টি খসড়া প্রশ্ন — উত্তর ও ব্যাখ্যাসহ, লগইন ছাড়া। এগুলো এখনো যাচাই হয়নি; উত্তর ভুল হতে পারে।`,
+                        en: `${PRACTICE_LIVE.job} draft questions — with answers and explanations, no login. They are not verified yet; answers may be wrong.`,
+                      })}
+                    </p>
+                    <Link to="/jobs/practice-drafts" style={{ fontWeight: 600 }}>
+                      {t({ bn: 'অনুশীলন শুরু করুন →', en: 'Start practice →' })}
+                    </Link>
                   </Card>
                 </Reveal>
               </div>

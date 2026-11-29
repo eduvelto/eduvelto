@@ -1,0 +1,147 @@
+{
+  "slug": "admission-ju-analytical-ability",
+  "bank": "admission",
+  "kind": "practice",
+  "exam": "JU",
+  "examBn": "জাহাঙ্গীরনগর বিশ্ববিদ্যালয়",
+  "subject": "Analytical Ability",
+  "subjectBn": "বিশ্লেষণী দক্ষতা",
+  "count": 5,
+  "questions": [
+    {
+      "id": "ADMQ-JU121",
+      "questionText": "৩, ৮, ১৫, ২৪, ৩৫, … ধারার পরের সংখ্যাটি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪৮"
+        },
+        {
+          "letter": "B",
+          "text": "৫০"
+        },
+        {
+          "letter": "C",
+          "text": "৪৬"
+        },
+        {
+          "letter": "D",
+          "text": "৪৪"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ধারাটি n² − ১ অনুসরণ করে: ২²−১=৩, ৩²−১=৮, ৪²−১=১৫, ৫²−১=২৪, ৬²−১=৩৫, ৭²−১=৪৮।",
+      "topic": "ধারা",
+      "difficulty": "easy",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU122",
+      "questionText": "সব ফুল সুন্দর। গোলাপ একটি ফুল। তাহলে গোলাপ কেমন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সুন্দর"
+        },
+        {
+          "letter": "B",
+          "text": "অসুন্দর"
+        },
+        {
+          "letter": "C",
+          "text": "লাল"
+        },
+        {
+          "letter": "D",
+          "text": "কাঁটাযুক্ত"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সাধারণ যুক্তি: সব ফুল সুন্দর হলে গোলাপও সুন্দর।",
+      "topic": "যুক্তি",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU123",
+      "questionText": "CAT = 24 হলে (C=3, A=1, T=20), DOG = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "30"
+        },
+        {
+          "letter": "B",
+          "text": "24"
+        },
+        {
+          "letter": "C",
+          "text": "28"
+        },
+        {
+          "letter": "D",
+          "text": "26"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "D=4, O=15, G=7; যোগফল ৪+১৫+৭=২৬।",
+      "topic": "কোডিং",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU124",
+      "questionText": "উত্তর দিকে মুখ করে ডান দিকে ঘুরলে কোন দিকে মুখ হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পশ্চিম"
+        },
+        {
+          "letter": "B",
+          "text": "উত্তর"
+        },
+        {
+          "letter": "C",
+          "text": "পূর্ব"
+        },
+        {
+          "letter": "D",
+          "text": "দক্ষিণ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "উত্তর থেকে ডানে ঘুরলে পূর্ব দিকে মুখ হয়।",
+      "topic": "দিক নির্ণয়",
+      "difficulty": "easy",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU125",
+      "questionText": "১ থেকে ১০০ পর্যন্ত কতটি সংখ্যা ৫ দ্বারা বিভাজ্য?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৫"
+        },
+        {
+          "letter": "B",
+          "text": "২০"
+        },
+        {
+          "letter": "C",
+          "text": "১৫"
+        },
+        {
+          "letter": "D",
+          "text": "১০"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "১০০/৫ = ২০টি সংখ্যা ৫ দ্বারা বিভাজ্য।",
+      "topic": "সংখ্যা",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    }
+  ]
+}

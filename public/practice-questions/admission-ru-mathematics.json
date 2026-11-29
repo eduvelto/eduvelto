@@ -1,0 +1,417 @@
+{
+  "slug": "admission-ru-mathematics",
+  "bank": "admission",
+  "kind": "practice",
+  "exam": "RU",
+  "examBn": "রাজশাহী বিশ্ববিদ্যালয়",
+  "subject": "Mathematics",
+  "subjectBn": "গণিত",
+  "count": 15,
+  "questions": [
+    {
+      "id": "ADMQ-RU126",
+      "questionText": "The value of 7² − 5² is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "24"
+        },
+        {
+          "letter": "B",
+          "text": "12"
+        },
+        {
+          "letter": "C",
+          "text": "25"
+        },
+        {
+          "letter": "D",
+          "text": "49"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "49 − 25 = 24.",
+      "topic": "Math 1st — Number",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU127",
+      "questionText": "If x² = 49, then x = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "−7 only"
+        },
+        {
+          "letter": "B",
+          "text": "±7"
+        },
+        {
+          "letter": "C",
+          "text": "7 only"
+        },
+        {
+          "letter": "D",
+          "text": "49"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "x = ±7.",
+      "topic": "Math 1st — Equation",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU128",
+      "questionText": "The value of 2⁰ is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2"
+        },
+        {
+          "letter": "B",
+          "text": "0"
+        },
+        {
+          "letter": "C",
+          "text": "undefined"
+        },
+        {
+          "letter": "D",
+          "text": "1"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Any non-zero number to the power 0 is 1.",
+      "topic": "Math 1st — Indices",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU129",
+      "questionText": "The value of tan 0° is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0"
+        },
+        {
+          "letter": "B",
+          "text": "∞"
+        },
+        {
+          "letter": "C",
+          "text": "1"
+        },
+        {
+          "letter": "D",
+          "text": "1/2"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "tan 0° = 0.",
+      "topic": "Math 1st — Trigonometry",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU130",
+      "questionText": "The value of sin 45° is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1/2"
+        },
+        {
+          "letter": "B",
+          "text": "√3/2"
+        },
+        {
+          "letter": "C",
+          "text": "1/√2"
+        },
+        {
+          "letter": "D",
+          "text": "1"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "sin 45° = 1/√2.",
+      "topic": "Math 1st — Trigonometry",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU131",
+      "questionText": "The derivative of cos x is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "tan x"
+        },
+        {
+          "letter": "B",
+          "text": "−sin x"
+        },
+        {
+          "letter": "C",
+          "text": "−cos x"
+        },
+        {
+          "letter": "D",
+          "text": "sin x"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "d/dx(cos x) = −sin x.",
+      "topic": "Math 1st — Differentiation",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU132",
+      "questionText": "The integral of cos x dx is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "−cos x + C"
+        },
+        {
+          "letter": "B",
+          "text": "−sin x + C"
+        },
+        {
+          "letter": "C",
+          "text": "sin x + C"
+        },
+        {
+          "letter": "D",
+          "text": "cos x + C"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "∫cos x dx = sin x + C.",
+      "topic": "Math 1st — Integration",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU133",
+      "questionText": "The slope of a line perpendicular to y = 2x + 1 is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2"
+        },
+        {
+          "letter": "B",
+          "text": "1/2"
+        },
+        {
+          "letter": "C",
+          "text": "−1/2"
+        },
+        {
+          "letter": "D",
+          "text": "−2"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Perpendicular slopes multiply to −1; m₂ = −1/2.",
+      "topic": "Math 1st — Straight Line",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU134",
+      "questionText": "The area of a rectangle with length 12 cm and width 5 cm is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "60 sq cm"
+        },
+        {
+          "letter": "B",
+          "text": "34 sq cm"
+        },
+        {
+          "letter": "C",
+          "text": "17 sq cm"
+        },
+        {
+          "letter": "D",
+          "text": "70 sq cm"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Area of a rectangle = length × width = 12 × 5 = 60 sq cm.",
+      "topic": "Math 1st — Geometry",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU135",
+      "questionText": "The value of ⁴C₂ is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "12"
+        },
+        {
+          "letter": "B",
+          "text": "8"
+        },
+        {
+          "letter": "C",
+          "text": "4"
+        },
+        {
+          "letter": "D",
+          "text": "6"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "⁴C₂ = 4!/(2!·2!) = 6.",
+      "topic": "Math 1st — Combination",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU136",
+      "questionText": "The mode of 2, 3, 3, 4, 5 is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "4"
+        },
+        {
+          "letter": "B",
+          "text": "3"
+        },
+        {
+          "letter": "C",
+          "text": "2"
+        },
+        {
+          "letter": "D",
+          "text": "5"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Mode = most frequent value = 3.",
+      "topic": "Math 1st — Statistics",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU137",
+      "questionText": "The median of 3, 7, 9 is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "3"
+        },
+        {
+          "letter": "B",
+          "text": "6"
+        },
+        {
+          "letter": "C",
+          "text": "9"
+        },
+        {
+          "letter": "D",
+          "text": "7"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Middle value of ordered data = 7.",
+      "topic": "Math 1st — Statistics",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU138",
+      "questionText": "If A = [[1,2],[3,4]], then det(A) is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "−10"
+        },
+        {
+          "letter": "B",
+          "text": "10"
+        },
+        {
+          "letter": "C",
+          "text": "−2"
+        },
+        {
+          "letter": "D",
+          "text": "2"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "det = 1×4 − 2×3 = −2.",
+      "topic": "Math 1st — Matrix",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU139",
+      "questionText": "The value of log 1 (any base) is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0"
+        },
+        {
+          "letter": "B",
+          "text": "undefined"
+        },
+        {
+          "letter": "C",
+          "text": "1"
+        },
+        {
+          "letter": "D",
+          "text": "10"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "log 1 = 0.",
+      "topic": "Math 1st — Logarithm",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU140",
+      "questionText": "The 5th term of the geometric sequence 2, 4, 8, ... is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "24"
+        },
+        {
+          "letter": "B",
+          "text": "32"
+        },
+        {
+          "letter": "C",
+          "text": "16"
+        },
+        {
+          "letter": "D",
+          "text": "64"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "aₙ = 2 × 2ⁿ⁻¹; 5th term = 2 × 16 = 32.",
+      "topic": "Math 1st — Series",
+      "difficulty": "medium",
+      "source": ""
+    }
+  ]
+}

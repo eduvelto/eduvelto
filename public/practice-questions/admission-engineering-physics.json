@@ -1,0 +1,1092 @@
+{
+  "slug": "admission-engineering-physics",
+  "bank": "admission",
+  "kind": "practice",
+  "exam": "Engineering",
+  "examBn": "প্রকৌশল ভর্তি",
+  "subject": "Physics",
+  "subjectBn": "পদার্থবিজ্ঞান",
+  "count": 40,
+  "questions": [
+    {
+      "id": "ADMQ-ENG046",
+      "questionText": "দুটি সমান ভেক্টর বিপরীত দিকে থাকলে লব্ধি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অসীম"
+        },
+        {
+          "letter": "B",
+          "text": "দ্বিগুণ"
+        },
+        {
+          "letter": "C",
+          "text": "শূন্য"
+        },
+        {
+          "letter": "D",
+          "text": "একটি ভেক্টরের সমান"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "বিপরীত দিকে সমান মানের ভেক্টরের লব্ধি শূন্য।",
+      "topic": "ভেক্টর",
+      "difficulty": "easy",
+      "source": "BUET pre-admission (buet.ac.bd): 100 MCQ, Math 34, Physics 33, Chemistry 33, -0.25 per wrong answer; CKRUET MCQ: Math/Physics/Chemistry + English"
+    },
+    {
+      "id": "ADMQ-ENG047",
+      "questionText": "A⃗·B⃗ = AB cos θ; θ = 90° হলে ডট গুণফল কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "AB/2"
+        },
+        {
+          "letter": "B",
+          "text": "AB"
+        },
+        {
+          "letter": "C",
+          "text": "−AB"
+        },
+        {
+          "letter": "D",
+          "text": "0"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "cos 90° = 0 ⇒ ডট গুণফল 0।",
+      "topic": "ভেক্টর",
+      "difficulty": "medium",
+      "source": "BUET pre-admission (buet.ac.bd): 100 MCQ, Math 34, Physics 33, Chemistry 33, -0.25 per wrong answer; CKRUET MCQ: Math/Physics/Chemistry + English"
+    },
+    {
+      "id": "ADMQ-ENG048",
+      "questionText": "সমবেগে চলমান বস্তুর ত্বরণ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বেগের সমান"
+        },
+        {
+          "letter": "B",
+          "text": "g"
+        },
+        {
+          "letter": "C",
+          "text": "অসীম"
+        },
+        {
+          "letter": "D",
+          "text": "শূন্য"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সমবেগে বেগের পরিবর্তন নেই, তাই ত্বরণ শূন্য।",
+      "topic": "গতিবিদ্যা",
+      "difficulty": "easy",
+      "source": "BUET pre-admission (buet.ac.bd): 100 MCQ, Math 34, Physics 33, Chemistry 33, -0.25 per wrong answer; CKRUET MCQ: Math/Physics/Chemistry + English"
+    },
+    {
+      "id": "ADMQ-ENG049",
+      "questionText": "একটি বস্তু 20 m/s বেগে উপরে নিক্ষেপ করা হলো। সর্বোচ্চ উচ্চতা কত? (g = 10 m/s²)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "40 m"
+        },
+        {
+          "letter": "B",
+          "text": "20 m"
+        },
+        {
+          "letter": "C",
+          "text": "30 m"
+        },
+        {
+          "letter": "D",
+          "text": "10 m"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "h = u²/2g = 400/20 = 20 m।",
+      "topic": "গতিবিদ্যা",
+      "difficulty": "medium",
+      "source": "BUET pre-admission (buet.ac.bd): 100 MCQ, Math 34, Physics 33, Chemistry 33, -0.25 per wrong answer; CKRUET MCQ: Math/Physics/Chemistry + English"
+    },
+    {
+      "id": "ADMQ-ENG050",
+      "questionText": "ভরবেগ p = mv; 2 kg ভর 3 m/s বেগে চললে ভরবেগ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "5 kg·m/s"
+        },
+        {
+          "letter": "B",
+          "text": "1.5 kg·m/s"
+        },
+        {
+          "letter": "C",
+          "text": "9 kg·m/s"
+        },
+        {
+          "letter": "D",
+          "text": "6 kg·m/s"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "p = 2×3 = 6 kg·m/s।",
+      "topic": "নিউটনের সূত্র",
+      "difficulty": "medium",
+      "source": "BUET pre-admission (buet.ac.bd): 100 MCQ, Math 34, Physics 33, Chemistry 33, -0.25 per wrong answer; CKRUET MCQ: Math/Physics/Chemistry + English"
+    },
+    {
+      "id": "ADMQ-ENG051",
+      "questionText": "ঘর্ষণ বল কোন দিকে ক্রিয়া করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গতির দিকে"
+        },
+        {
+          "letter": "B",
+          "text": "উল্লম্ব দিকে"
+        },
+        {
+          "letter": "C",
+          "text": "নিচের দিকে"
+        },
+        {
+          "letter": "D",
+          "text": "গতির বিপরীত দিকে"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "ঘর্ষণ বল সবসময় আপেক্ষিক গতির বিপরীত দিকে ক্রিয়া করে।",
+      "topic": "নিউটনের সূত্র",
+      "difficulty": "medium",
+      "source": "BUET pre-admission (buet.ac.bd): 100 MCQ, Math 34, Physics 33, Chemistry 33, -0.25 per wrong answer; CKRUET MCQ: Math/Physics/Chemistry + English"
+    },
+    {
+      "id": "ADMQ-ENG052",
+      "questionText": "4 kg ভরের বস্তু 5 m/s বেগে চললে গতিশক্তি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "10 J"
+        },
+        {
+          "letter": "B",
+          "text": "100 J"
+        },
+        {
+          "letter": "C",
+          "text": "50 J"
+        },
+        {
+          "letter": "D",
+          "text": "20 J"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "K = ½×4×25 = 50 J।",
+      "topic": "কাজ-শক্তি",
+      "difficulty": "medium",
+      "source": "BUET pre-admission (buet.ac.bd): 100 MCQ, Math 34, Physics 33, Chemistry 33, -0.25 per wrong answer; CKRUET MCQ: Math/Physics/Chemistry + English"
+    },
+    {
+      "id": "ADMQ-ENG053",
+      "questionText": "এক অশ্বক্ষমতা কত ওয়াটের সমান?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪৪০ ওয়াট"
+        },
+        {
+          "letter": "B",
+          "text": "৫৫০ ওয়াট"
+        },
+        {
+          "letter": "C",
+          "text": "৭৪৬ ওয়াট"
+        },
+        {
+          "letter": "D",
+          "text": "১০০০ ওয়াট"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "১ হর্সপাওয়ার = ৭৪৬ ওয়াট।",
+      "topic": "কাজ-শক্তি",
+      "difficulty": "medium",
+      "source": "BUET pre-admission (buet.ac.bd): 100 MCQ, Math 34, Physics 33, Chemistry 33, -0.25 per wrong answer; CKRUET MCQ: Math/Physics/Chemistry + English"
+    },
+    {
+      "id": "ADMQ-ENG054",
+      "questionText": "মুক্তিবেগের মান পৃথিবীতে কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "7.9 km/s"
+        },
+        {
+          "letter": "B",
+          "text": "9.8 km/s"
+        },
+        {
+          "letter": "C",
+          "text": "11.2 km/s"
+        },
+        {
+          "letter": "D",
+          "text": "3.0 km/s"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "পৃথিবীর মুক্তিবেগ ≈ 11.2 km/s।",
+      "topic": "মহাকর্ষ",
+      "difficulty": "medium",
+      "source": "BUET pre-admission (buet.ac.bd): 100 MCQ, Math 34, Physics 33, Chemistry 33, -0.25 per wrong answer; CKRUET MCQ: Math/Physics/Chemistry + English"
+    },
+    {
+      "id": "ADMQ-ENG055",
+      "questionText": "কৃত্রিম উপগ্রহের কক্ষীয় বেগ কত (পৃথিবীর কাছাকাছি)?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "3.0 km/s"
+        },
+        {
+          "letter": "B",
+          "text": "7.9 km/s"
+        },
+        {
+          "letter": "C",
+          "text": "9.8 km/s"
+        },
+        {
+          "letter": "D",
+          "text": "11.2 km/s"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "নিম্ন কক্ষপথে কক্ষীয় বেগ ≈ 7.9 km/s।",
+      "topic": "মহাকর্ষ",
+      "difficulty": "medium",
+      "source": "BUET pre-admission (buet.ac.bd): 100 MCQ, Math 34, Physics 33, Chemistry 33, -0.25 per wrong answer; CKRUET MCQ: Math/Physics/Chemistry + English"
+    },
+    {
+      "id": "ADMQ-ENG056",
+      "questionText": "ইয়ংয়ের গুণাঙ্কের একক কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "N·m"
+        },
+        {
+          "letter": "B",
+          "text": "N/m"
+        },
+        {
+          "letter": "C",
+          "text": "N·s"
+        },
+        {
+          "letter": "D",
+          "text": "N/m²"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "পীড়ন/বিকৃতির একক N/m² (প্যাসকেল)।",
+      "topic": "স্থিতিস্থাপকতা",
+      "difficulty": "medium",
+      "source": "BUET pre-admission (buet.ac.bd): 100 MCQ, Math 34, Physics 33, Chemistry 33, -0.25 per wrong answer; CKRUET MCQ: Math/Physics/Chemistry + English"
+    },
+    {
+      "id": "ADMQ-ENG057",
+      "questionText": "সরল দোলকের পর্যায়কাল T = 2π√(l/g); দৈর্ঘ্য দ্বিগুণ করলে T কত গুণ হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2 গুণ"
+        },
+        {
+          "letter": "B",
+          "text": "1/2 গুণ"
+        },
+        {
+          "letter": "C",
+          "text": "√2 গুণ"
+        },
+        {
+          "letter": "D",
+          "text": "4 গুণ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "T ∝ √l; l দ্বিগুণ হলে T √2 গুণ।",
+      "topic": "সরল ছন্দিত গতি",
+      "difficulty": "medium",
+      "source": "BUET pre-admission (buet.ac.bd): 100 MCQ, Math 34, Physics 33, Chemistry 33, -0.25 per wrong answer; CKRUET MCQ: Math/Physics/Chemistry + English"
+    },
+    {
+      "id": "ADMQ-ENG058",
+      "questionText": "সরল ছন্দিত গতিতে বেগ সর্বোচ্চ হয় কোথায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সাম্যাবস্থানে"
+        },
+        {
+          "letter": "B",
+          "text": "মধ্যবর্তী অবস্থানে"
+        },
+        {
+          "letter": "C",
+          "text": "প্রান্তে"
+        },
+        {
+          "letter": "D",
+          "text": "যেকোনো অবস্থানে"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সরল ছন্দিত গতিতে সাম্যাবস্থানে বেগ সর্বোচ্চ হয়।",
+      "topic": "সরল ছন্দিত গতি",
+      "difficulty": "medium",
+      "source": "BUET pre-admission (buet.ac.bd): 100 MCQ, Math 34, Physics 33, Chemistry 33, -0.25 per wrong answer; CKRUET MCQ: Math/Physics/Chemistry + English"
+    },
+    {
+      "id": "ADMQ-ENG059",
+      "questionText": "কম্পাঙ্ক 50 Hz, তরঙ্গদৈর্ঘ্য 4 m হলে বেগ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "54 m/s"
+        },
+        {
+          "letter": "B",
+          "text": "46 m/s"
+        },
+        {
+          "letter": "C",
+          "text": "12.5 m/s"
+        },
+        {
+          "letter": "D",
+          "text": "200 m/s"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "v = fλ = 50×4 = 200 m/s।",
+      "topic": "তরঙ্গ",
+      "difficulty": "medium",
+      "source": "BUET pre-admission (buet.ac.bd): 100 MCQ, Math 34, Physics 33, Chemistry 33, -0.25 per wrong answer; CKRUET MCQ: Math/Physics/Chemistry + English"
+    },
+    {
+      "id": "ADMQ-ENG060",
+      "questionText": "শব্দের তীব্রতার একক কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জুল"
+        },
+        {
+          "letter": "B",
+          "text": "ডেসিবেল"
+        },
+        {
+          "letter": "C",
+          "text": "ওয়াট"
+        },
+        {
+          "letter": "D",
+          "text": "হার্টজ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "শব্দের তীব্রতা স্তর ডেসিবেল (dB) এককে মাপা হয়।",
+      "topic": "তরঙ্গ",
+      "difficulty": "medium",
+      "source": "BUET pre-admission (buet.ac.bd): 100 MCQ, Math 34, Physics 33, Chemistry 33, -0.25 per wrong answer; CKRUET MCQ: Math/Physics/Chemistry + English"
+    },
+    {
+      "id": "ADMQ-ENG061",
+      "questionText": "PV = nRT সমীকরণে T কোন স্কেলে নিতে হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কেলভিন"
+        },
+        {
+          "letter": "B",
+          "text": "র‍্যাংকিন"
+        },
+        {
+          "letter": "C",
+          "text": "সেলসিয়াস"
+        },
+        {
+          "letter": "D",
+          "text": "ফারেনহাইট"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "আদর্শ গ্যাস সমীকরণে তাপমাত্রা কেলভিন স্কেলে নিতে হয়।",
+      "topic": "আদর্শ গ্যাস",
+      "difficulty": "medium",
+      "source": "BUET pre-admission (buet.ac.bd): 100 MCQ, Math 34, Physics 33, Chemistry 33, -0.25 per wrong answer; CKRUET MCQ: Math/Physics/Chemistry + English"
+    },
+    {
+      "id": "ADMQ-ENG062",
+      "questionText": "রুদ্ধতাপীয় প্রক্রিয়ায় কী স্থির থাকে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চাপ"
+        },
+        {
+          "letter": "B",
+          "text": "তাপ (ΔQ = 0)"
+        },
+        {
+          "letter": "C",
+          "text": "আয়তন"
+        },
+        {
+          "letter": "D",
+          "text": "তাপমাত্রা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "রুদ্ধতাপীয় প্রক্রিয়ায় তাপের আদান-প্রদান হয় না (ΔQ = 0)।",
+      "topic": "তাপগতিবিদ্যা",
+      "difficulty": "medium",
+      "source": "BUET pre-admission (buet.ac.bd): 100 MCQ, Math 34, Physics 33, Chemistry 33, -0.25 per wrong answer; CKRUET MCQ: Math/Physics/Chemistry + English"
+    },
+    {
+      "id": "ADMQ-ENG063",
+      "questionText": "কার্নো চক্রের দক্ষতা কিসের ওপর নির্ভর করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কার্যকরী পদার্থের ওপর"
+        },
+        {
+          "letter": "B",
+          "text": "উৎস ও গ্রাহকের তাপমাত্রার ওপর"
+        },
+        {
+          "letter": "C",
+          "text": "আয়তনের ওপর"
+        },
+        {
+          "letter": "D",
+          "text": "চাপের ওপর"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "কার্নো দক্ষতা η = 1 − Tc/Th; শুধু তাপমাত্রার ওপর নির্ভর করে।",
+      "topic": "তাপগতিবিদ্যা",
+      "difficulty": "medium",
+      "source": "BUET pre-admission (buet.ac.bd): 100 MCQ, Math 34, Physics 33, Chemistry 33, -0.25 per wrong answer; CKRUET MCQ: Math/Physics/Chemistry + English"
+    },
+    {
+      "id": "ADMQ-ENG064",
+      "questionText": "দুটি আধানের মধ্যে দূরত্ব দ্বিগুণ করলে বল কত গুণ হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1/4 গুণ"
+        },
+        {
+          "letter": "B",
+          "text": "2 গুণ"
+        },
+        {
+          "letter": "C",
+          "text": "1/2 গুণ"
+        },
+        {
+          "letter": "D",
+          "text": "4 গুণ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "F ∝ 1/r²; r দ্বিগুণ হলে F ১/৪ গুণ।",
+      "topic": "স্থির তড়িৎ",
+      "difficulty": "medium",
+      "source": "BUET pre-admission (buet.ac.bd): 100 MCQ, Math 34, Physics 33, Chemistry 33, -0.25 per wrong answer; CKRUET MCQ: Math/Physics/Chemistry + English"
+    },
+    {
+      "id": "ADMQ-ENG065",
+      "questionText": "সমান্তরাল পাত ধারকের ধারকত্ব C = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ε₀A/d"
+        },
+        {
+          "letter": "B",
+          "text": "ε₀d/A"
+        },
+        {
+          "letter": "C",
+          "text": "ε₀A·d"
+        },
+        {
+          "letter": "D",
+          "text": "A/(ε₀d)"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "C = ε₀A/d।",
+      "topic": "স্থির তড়িৎ",
+      "difficulty": "medium",
+      "source": "BUET pre-admission (buet.ac.bd): 100 MCQ, Math 34, Physics 33, Chemistry 33, -0.25 per wrong answer; CKRUET MCQ: Math/Physics/Chemistry + English"
+    },
+    {
+      "id": "ADMQ-ENG066",
+      "questionText": "তড়িৎপ্রবাহ 5 A, রোধ 4 Ω হলে ক্ষমতা কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "9 W"
+        },
+        {
+          "letter": "B",
+          "text": "20 W"
+        },
+        {
+          "letter": "C",
+          "text": "100 W"
+        },
+        {
+          "letter": "D",
+          "text": "1.25 W"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "P = I²R = 25×4 = 100 W।",
+      "topic": "চল তড়িৎ",
+      "difficulty": "medium",
+      "source": "BUET pre-admission (buet.ac.bd): 100 MCQ, Math 34, Physics 33, Chemistry 33, -0.25 per wrong answer; CKRUET MCQ: Math/Physics/Chemistry + English"
+    },
+    {
+      "id": "ADMQ-ENG067",
+      "questionText": "তিনটি 6 Ω রোধ শ্রেণিতে যুক্ত করলে তুল্য রোধ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "18 Ω"
+        },
+        {
+          "letter": "B",
+          "text": "12 Ω"
+        },
+        {
+          "letter": "C",
+          "text": "6 Ω"
+        },
+        {
+          "letter": "D",
+          "text": "2 Ω"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "শ্রেণিতে R = 6+6+6 = 18 Ω।",
+      "topic": "চল তড়িৎ",
+      "difficulty": "medium",
+      "source": "BUET pre-admission (buet.ac.bd): 100 MCQ, Math 34, Physics 33, Chemistry 33, -0.25 per wrong answer; CKRUET MCQ: Math/Physics/Chemistry + English"
+    },
+    {
+      "id": "ADMQ-ENG068",
+      "questionText": "তড়িৎবাহী সোজা তারের চারপাশে চুম্বক ক্ষেত্ররেখা কেমন হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বৃত্তাকার"
+        },
+        {
+          "letter": "B",
+          "text": "অনিয়মিত"
+        },
+        {
+          "letter": "C",
+          "text": "উপবৃত্তাকার"
+        },
+        {
+          "letter": "D",
+          "text": "সরলরৈখিক"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সোজা তারের চারপাশে চুম্বক ক্ষেত্ররেখা তারকে কেন্দ্র করে বৃত্তাকার হয়।",
+      "topic": "চুম্বকত্ব",
+      "difficulty": "medium",
+      "source": "BUET pre-admission (buet.ac.bd): 100 MCQ, Math 34, Physics 33, Chemistry 33, -0.25 per wrong answer; CKRUET MCQ: Math/Physics/Chemistry + English"
+    },
+    {
+      "id": "ADMQ-ENG069",
+      "questionText": "চুম্বক ফ্লাক্সের একক কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ওয়েবার"
+        },
+        {
+          "letter": "B",
+          "text": "টেসলা"
+        },
+        {
+          "letter": "C",
+          "text": "হেনরি"
+        },
+        {
+          "letter": "D",
+          "text": "ফ্যারাড"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "চুম্বক ফ্লাক্সের একক ওয়েবার (Wb)।",
+      "topic": "তড়িৎচুম্বকীয় আবেশ",
+      "difficulty": "medium",
+      "source": "BUET pre-admission (buet.ac.bd): 100 MCQ, Math 34, Physics 33, Chemistry 33, -0.25 per wrong answer; CKRUET MCQ: Math/Physics/Chemistry + English"
+    },
+    {
+      "id": "ADMQ-ENG070",
+      "questionText": "ফ্যারাডের আবেশ সূত্রে আবিষ্ট emf কিসের সমানুপাতিক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ফ্লাক্সের"
+        },
+        {
+          "letter": "B",
+          "text": "রোধের"
+        },
+        {
+          "letter": "C",
+          "text": "ফ্লাক্স পরিবর্তনের হারের"
+        },
+        {
+          "letter": "D",
+          "text": "তড়িৎপ্রবাহের"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ε = −dΦ/dt; ফ্লাক্স পরিবর্তনের হারের সমানুপাতিক।",
+      "topic": "তড়িৎচুম্বকীয় আবেশ",
+      "difficulty": "medium",
+      "source": "BUET pre-admission (buet.ac.bd): 100 MCQ, Math 34, Physics 33, Chemistry 33, -0.25 per wrong answer; CKRUET MCQ: Math/Physics/Chemistry + English"
+    },
+    {
+      "id": "ADMQ-ENG071",
+      "questionText": "প্রতিসরাঙ্ক n = c/v; পানির প্রতিসরাঙ্ক কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1.33"
+        },
+        {
+          "letter": "B",
+          "text": "1.5"
+        },
+        {
+          "letter": "C",
+          "text": "2.42"
+        },
+        {
+          "letter": "D",
+          "text": "1.0"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "পানির প্রতিসরাঙ্ক ≈ 1.33; কাচের ≈ 1.5; হীরার 2.42।",
+      "topic": "আলো",
+      "difficulty": "medium",
+      "source": "BUET pre-admission (buet.ac.bd): 100 MCQ, Math 34, Physics 33, Chemistry 33, -0.25 per wrong answer; CKRUET MCQ: Math/Physics/Chemistry + English"
+    },
+    {
+      "id": "ADMQ-ENG072",
+      "questionText": "অবতল দর্পণের ফোকাস দূরত্ব f ও বক্রতা ব্যাসার্ধ R-এর সম্পর্ক কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "f = R/4"
+        },
+        {
+          "letter": "B",
+          "text": "f = 2R"
+        },
+        {
+          "letter": "C",
+          "text": "f = R"
+        },
+        {
+          "letter": "D",
+          "text": "f = R/2"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "গোলীয় দর্পণে f = R/2।",
+      "topic": "আলো",
+      "difficulty": "medium",
+      "source": "BUET pre-admission (buet.ac.bd): 100 MCQ, Math 34, Physics 33, Chemistry 33, -0.25 per wrong answer; CKRUET MCQ: Math/Physics/Chemistry + English"
+    },
+    {
+      "id": "ADMQ-ENG073",
+      "questionText": "ইয়ংয়ের দ্বি-চির পরীক্ষায় কী প্রমাণিত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আলোর বেগ"
+        },
+        {
+          "letter": "B",
+          "text": "আলোর তরঙ্গ ধর্ম"
+        },
+        {
+          "letter": "C",
+          "text": "আলোর প্রতিফলন"
+        },
+        {
+          "letter": "D",
+          "text": "আলোর কণা ধর্ম"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ব্যতিচার (interference) আলোর তরঙ্গ ধর্ম প্রমাণ করে।",
+      "topic": "আলো",
+      "difficulty": "medium",
+      "source": "BUET pre-admission (buet.ac.bd): 100 MCQ, Math 34, Physics 33, Chemistry 33, -0.25 per wrong answer; CKRUET MCQ: Math/Physics/Chemistry + English"
+    },
+    {
+      "id": "ADMQ-ENG074",
+      "questionText": "আলোক তড়িৎ ক্রিয়ায় নির্গত ইলেকট্রনের গতিশক্তি কিসের ওপর নির্ভর করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আলোর তীব্রতার"
+        },
+        {
+          "letter": "B",
+          "text": "আপতিত আলোর কম্পাঙ্কের"
+        },
+        {
+          "letter": "C",
+          "text": "ধাতুর ভরের"
+        },
+        {
+          "letter": "D",
+          "text": "সময়ের"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "আইনস্টাইনের সমীকরণ: K_max = hf − φ; কম্পাঙ্কের ওপর নির্ভর করে, তীব্রতার ওপর নয়।",
+      "topic": "আধুনিক পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": "BUET pre-admission (buet.ac.bd): 100 MCQ, Math 34, Physics 33, Chemistry 33, -0.25 per wrong answer; CKRUET MCQ: Math/Physics/Chemistry + English"
+    },
+    {
+      "id": "ADMQ-ENG075",
+      "questionText": "ডি-ব্রগলি তরঙ্গদৈর্ঘ্য λ = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "h/p"
+        },
+        {
+          "letter": "B",
+          "text": "h·p"
+        },
+        {
+          "letter": "C",
+          "text": "h·v"
+        },
+        {
+          "letter": "D",
+          "text": "p/h"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "λ = h/p = h/(mv)।",
+      "topic": "আধুনিক পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": "BUET pre-admission (buet.ac.bd): 100 MCQ, Math 34, Physics 33, Chemistry 33, -0.25 per wrong answer; CKRUET MCQ: Math/Physics/Chemistry + English"
+    },
+    {
+      "id": "ADMQ-ENG076",
+      "questionText": "হাইড্রোজেন বর্ণালির দৃশ্যমান সারি কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "লাইম্যান সারি"
+        },
+        {
+          "letter": "B",
+          "text": "বামার সারি"
+        },
+        {
+          "letter": "C",
+          "text": "ব্র্যাকেট সারি"
+        },
+        {
+          "letter": "D",
+          "text": "প্যাশেন সারি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বামার সারি (n=2-এ পতন) দৃশ্যমান অঞ্চলে পড়ে।",
+      "topic": "পরমাণু",
+      "difficulty": "medium",
+      "source": "BUET pre-admission (buet.ac.bd): 100 MCQ, Math 34, Physics 33, Chemistry 33, -0.25 per wrong answer; CKRUET MCQ: Math/Physics/Chemistry + English"
+    },
+    {
+      "id": "ADMQ-ENG077",
+      "questionText": "নিউক্লিয়াসের ব্যাসার্ধের ক্রম কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "10⁻¹⁵ m"
+        },
+        {
+          "letter": "B",
+          "text": "10⁻⁵ m"
+        },
+        {
+          "letter": "C",
+          "text": "10⁻¹⁰ m"
+        },
+        {
+          "letter": "D",
+          "text": "10⁻⁸ m"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "নিউক্লিয়াসের ব্যাসার্ধ ~10⁻¹⁵ m (ফেমটোমিটার); পরমাণু ~10⁻¹⁰ m।",
+      "topic": "পরমাণু",
+      "difficulty": "medium",
+      "source": "BUET pre-admission (buet.ac.bd): 100 MCQ, Math 34, Physics 33, Chemistry 33, -0.25 per wrong answer; CKRUET MCQ: Math/Physics/Chemistry + English"
+    },
+    {
+      "id": "ADMQ-ENG078",
+      "questionText": "ডায়োডে তড়িৎপ্রবাহ কোন দিকে হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কোনো দিকে নয়"
+        },
+        {
+          "letter": "B",
+          "text": "ক্যাথোড থেকে অ্যানোডে"
+        },
+        {
+          "letter": "C",
+          "text": "উভয় দিকে সমান"
+        },
+        {
+          "letter": "D",
+          "text": "অ্যানোড থেকে ক্যাথোডে (ফরওয়ার্ড বায়াসে)"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "p-n জাংশন ডায়োড ফরওয়ার্ড বায়াসে অ্যানোড (p) থেকে ক্যাথোড (n)-এর দিকে তড়িৎ প্রবাহিত করে।",
+      "topic": "অর্ধপরিবাহী",
+      "difficulty": "medium",
+      "source": "BUET pre-admission (buet.ac.bd): 100 MCQ, Math 34, Physics 33, Chemistry 33, -0.25 per wrong answer; CKRUET MCQ: Math/Physics/Chemistry + English"
+    },
+    {
+      "id": "ADMQ-ENG079",
+      "questionText": "ট্রানজিস্টরের কয়টি প্রান্ত থাকে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "5"
+        },
+        {
+          "letter": "B",
+          "text": "3"
+        },
+        {
+          "letter": "C",
+          "text": "4"
+        },
+        {
+          "letter": "D",
+          "text": "2"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ট্রানজিস্টরের তিনটি প্রান্ত: এমিটার, বেস, কালেক্টর।",
+      "topic": "অর্ধপরিবাহী",
+      "difficulty": "medium",
+      "source": "BUET pre-admission (buet.ac.bd): 100 MCQ, Math 34, Physics 33, Chemistry 33, -0.25 per wrong answer; CKRUET MCQ: Math/Physics/Chemistry + English"
+    },
+    {
+      "id": "ADMQ-ENG080",
+      "questionText": "সূর্যের পৃষ্ঠের তাপমাত্রা কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রায় 1500 K"
+        },
+        {
+          "letter": "B",
+          "text": "প্রায় 3000 K"
+        },
+        {
+          "letter": "C",
+          "text": "প্রায় 10000 K"
+        },
+        {
+          "letter": "D",
+          "text": "প্রায় 6000 K"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সূর্যের পৃষ্ঠ (ফটোস্ফিয়ার) তাপমাত্রা ≈ 5800–6000 K।",
+      "topic": "জ্যোতির্বিজ্ঞান",
+      "difficulty": "medium",
+      "source": "BUET pre-admission (buet.ac.bd): 100 MCQ, Math 34, Physics 33, Chemistry 33, -0.25 per wrong answer; CKRUET MCQ: Math/Physics/Chemistry + English"
+    },
+    {
+      "id": "ADMQ-ENG081",
+      "questionText": "অনুপ্রস্থ তরঙ্গের উদাহরণ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভূমিকম্পের P তরঙ্গ"
+        },
+        {
+          "letter": "B",
+          "text": "শব্দ তরঙ্গ"
+        },
+        {
+          "letter": "C",
+          "text": "আলোক তরঙ্গ"
+        },
+        {
+          "letter": "D",
+          "text": "জলতরঙ্গের অনুদৈর্ঘ্য উপাংশ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "আলোক তরঙ্গ অনুপ্রস্থ তড়িৎচুম্বকীয় তরঙ্গ; শব্দ অনুদৈর্ঘ্য।",
+      "topic": "তরঙ্গ",
+      "difficulty": "medium",
+      "source": "BUET pre-admission (buet.ac.bd): 100 MCQ, Math 34, Physics 33, Chemistry 33, -0.25 per wrong answer; CKRUET MCQ: Math/Physics/Chemistry + English"
+    },
+    {
+      "id": "ADMQ-ENG082",
+      "questionText": "10 kg ভরের বস্তু 5 m উচ্চতায় স্থিতিশক্তি কত? (g = 10 m/s²)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "250 J"
+        },
+        {
+          "letter": "B",
+          "text": "500 J"
+        },
+        {
+          "letter": "C",
+          "text": "100 J"
+        },
+        {
+          "letter": "D",
+          "text": "50 J"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "U = mgh = 10×10×5 = 500 J।",
+      "topic": "কাজ-শক্তি",
+      "difficulty": "medium",
+      "source": "BUET pre-admission (buet.ac.bd): 100 MCQ, Math 34, Physics 33, Chemistry 33, -0.25 per wrong answer; CKRUET MCQ: Math/Physics/Chemistry + English"
+    },
+    {
+      "id": "ADMQ-ENG083",
+      "questionText": "স্থির অবস্থা থেকে 2 m/s² ত্বরণে 10 s-এ অতিক্রান্ত দূরত্ব কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "200 m"
+        },
+        {
+          "letter": "B",
+          "text": "50 m"
+        },
+        {
+          "letter": "C",
+          "text": "20 m"
+        },
+        {
+          "letter": "D",
+          "text": "100 m"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "s = ½at² = ½×2×100 = 100 m।",
+      "topic": "গতিবিদ্যা",
+      "difficulty": "medium",
+      "source": "BUET pre-admission (buet.ac.bd): 100 MCQ, Math 34, Physics 33, Chemistry 33, -0.25 per wrong answer; CKRUET MCQ: Math/Physics/Chemistry + English"
+    },
+    {
+      "id": "ADMQ-ENG084",
+      "questionText": "12 V ব্যাটারি 3 Ω রোধে সংযুক্ত করলে তড়িৎপ্রবাহ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "36 A"
+        },
+        {
+          "letter": "B",
+          "text": "15 A"
+        },
+        {
+          "letter": "C",
+          "text": "4 A"
+        },
+        {
+          "letter": "D",
+          "text": "9 A"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "I = V/R = 12/3 = 4 A।",
+      "topic": "চল তড়িৎ",
+      "difficulty": "medium",
+      "source": "BUET pre-admission (buet.ac.bd): 100 MCQ, Math 34, Physics 33, Chemistry 33, -0.25 per wrong answer; CKRUET MCQ: Math/Physics/Chemistry + English"
+    },
+    {
+      "id": "ADMQ-ENG085",
+      "questionText": "1 μF ধারকে 10 V বিভব প্রয়োগ করলে সঞ্চিত আধান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "100 μC"
+        },
+        {
+          "letter": "B",
+          "text": "0.1 μC"
+        },
+        {
+          "letter": "C",
+          "text": "10 μC"
+        },
+        {
+          "letter": "D",
+          "text": "1 μC"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Q = CV = 1×10⁻⁶ × 10 = 10×10⁻⁶ C = 10 μC।",
+      "topic": "স্থির তড়িৎ",
+      "difficulty": "medium",
+      "source": "BUET pre-admission (buet.ac.bd): 100 MCQ, Math 34, Physics 33, Chemistry 33, -0.25 per wrong answer; CKRUET MCQ: Math/Physics/Chemistry + English"
+    }
+  ]
+}

@@ -1,0 +1,930 @@
+{
+  "slug": "job-shared-pool-general-science",
+  "bank": "job",
+  "kind": "practice",
+  "exam": "shared-pool",
+  "examBn": "সাধারণ ভাণ্ডার",
+  "subject": "General Science",
+  "subjectBn": "সাধারণ বিজ্ঞান",
+  "count": 34,
+  "questions": [
+    {
+      "id": "JOBQ-R366",
+      "questionText": "What is the SI unit of force?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Joule"
+        },
+        {
+          "letter": "B",
+          "text": "Newton"
+        },
+        {
+          "letter": "C",
+          "text": "Watt"
+        },
+        {
+          "letter": "D",
+          "text": "Pascal"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The SI unit of force is the Newton (N).",
+      "topic": "Physics",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R367",
+      "questionText": "What is the SI unit of energy?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Watt"
+        },
+        {
+          "letter": "B",
+          "text": "Newton"
+        },
+        {
+          "letter": "C",
+          "text": "Joule"
+        },
+        {
+          "letter": "D",
+          "text": "Volt"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "The SI unit of energy is the Joule (J).",
+      "topic": "Physics",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R368",
+      "questionText": "What is the SI unit of power?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Joule"
+        },
+        {
+          "letter": "B",
+          "text": "Watt"
+        },
+        {
+          "letter": "C",
+          "text": "Newton"
+        },
+        {
+          "letter": "D",
+          "text": "Ohm"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The SI unit of power is the Watt (W).",
+      "topic": "Physics",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R369",
+      "questionText": "What is the SI unit of electric current?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Volt"
+        },
+        {
+          "letter": "B",
+          "text": "Ohm"
+        },
+        {
+          "letter": "C",
+          "text": "Ampere"
+        },
+        {
+          "letter": "D",
+          "text": "Watt"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "The SI unit of electric current is the Ampere (A).",
+      "topic": "Physics",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R370",
+      "questionText": "The speed of light in a vacuum is about —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "3 × 10^8 m/s"
+        },
+        {
+          "letter": "B",
+          "text": "3 × 10^6 m/s"
+        },
+        {
+          "letter": "C",
+          "text": "3 × 10^5 m/s"
+        },
+        {
+          "letter": "D",
+          "text": "3 × 10^10 m/s"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The speed of light in a vacuum is about 3 × 10^8 m/s.",
+      "topic": "Physics",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R371",
+      "questionText": "Which instrument is used to measure electric current?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Voltmeter"
+        },
+        {
+          "letter": "B",
+          "text": "Ammeter"
+        },
+        {
+          "letter": "C",
+          "text": "Barometer"
+        },
+        {
+          "letter": "D",
+          "text": "Thermometer"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "An ammeter is used to measure electric current, in amperes.",
+      "topic": "Physics",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R372",
+      "questionText": "Which instrument is used to measure humidity?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Hygrometer"
+        },
+        {
+          "letter": "B",
+          "text": "Barometer"
+        },
+        {
+          "letter": "C",
+          "text": "Altimeter"
+        },
+        {
+          "letter": "D",
+          "text": "Speedometer"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "A hygrometer measures the humidity of air.",
+      "topic": "Physics",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R373",
+      "questionText": "Sound travels fastest in —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "vacuum"
+        },
+        {
+          "letter": "B",
+          "text": "air"
+        },
+        {
+          "letter": "C",
+          "text": "water"
+        },
+        {
+          "letter": "D",
+          "text": "steel"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Sound travels fastest in solids (steel), slower in liquids, and slowest in gases; it cannot travel in a vacuum.",
+      "topic": "Physics",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R374",
+      "questionText": "The unit of frequency is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Hertz"
+        },
+        {
+          "letter": "B",
+          "text": "Newton"
+        },
+        {
+          "letter": "C",
+          "text": "Joule"
+        },
+        {
+          "letter": "D",
+          "text": "Watt"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The unit of frequency is the Hertz (Hz).",
+      "topic": "Physics",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R375",
+      "questionText": "Which law states that every action has an equal and opposite reaction?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Newton's first law"
+        },
+        {
+          "letter": "B",
+          "text": "Newton's second law"
+        },
+        {
+          "letter": "C",
+          "text": "Newton's third law"
+        },
+        {
+          "letter": "D",
+          "text": "Law of gravitation"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Newton's third law of motion states that every action has an equal and opposite reaction.",
+      "topic": "Physics",
+      "difficulty": "hard",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R376",
+      "questionText": "What is the chemical symbol of water?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "CO2"
+        },
+        {
+          "letter": "B",
+          "text": "O2"
+        },
+        {
+          "letter": "C",
+          "text": "H2O"
+        },
+        {
+          "letter": "D",
+          "text": "NaCl"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "The chemical formula of water is H2O.",
+      "topic": "Chemistry",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R377",
+      "questionText": "What is the chemical symbol of gold?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ag"
+        },
+        {
+          "letter": "B",
+          "text": "Au"
+        },
+        {
+          "letter": "C",
+          "text": "Gd"
+        },
+        {
+          "letter": "D",
+          "text": "Go"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The chemical symbol of gold is Au (from Latin 'aurum').",
+      "topic": "Chemistry",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R378",
+      "questionText": "What is the chemical symbol of iron?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ir"
+        },
+        {
+          "letter": "B",
+          "text": "Fe"
+        },
+        {
+          "letter": "C",
+          "text": "In"
+        },
+        {
+          "letter": "D",
+          "text": "Io"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The chemical symbol of iron is Fe (from Latin 'ferrum').",
+      "topic": "Chemistry",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R379",
+      "questionText": "What is the pH of pure water at 25°C?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "5"
+        },
+        {
+          "letter": "B",
+          "text": "6"
+        },
+        {
+          "letter": "C",
+          "text": "7"
+        },
+        {
+          "letter": "D",
+          "text": "8"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Pure water is neutral with pH 7.",
+      "topic": "Chemistry",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R380",
+      "questionText": "Which gas is released by plants during photosynthesis?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Carbon dioxide"
+        },
+        {
+          "letter": "B",
+          "text": "Oxygen"
+        },
+        {
+          "letter": "C",
+          "text": "Nitrogen"
+        },
+        {
+          "letter": "D",
+          "text": "Hydrogen"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Plants release oxygen during photosynthesis.",
+      "topic": "Chemistry",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R381",
+      "questionText": "Which gas do plants absorb for photosynthesis?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Oxygen"
+        },
+        {
+          "letter": "B",
+          "text": "Carbon dioxide"
+        },
+        {
+          "letter": "C",
+          "text": "Nitrogen"
+        },
+        {
+          "letter": "D",
+          "text": "Hydrogen"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Plants absorb carbon dioxide for photosynthesis and release oxygen.",
+      "topic": "Chemistry",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R382",
+      "questionText": "The chemical formula of common salt is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "KCl"
+        },
+        {
+          "letter": "B",
+          "text": "NaCl"
+        },
+        {
+          "letter": "C",
+          "text": "CaCO3"
+        },
+        {
+          "letter": "D",
+          "text": "NaOH"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Common salt is sodium chloride, NaCl.",
+      "topic": "Chemistry",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R383",
+      "questionText": "Which acid is present in vinegar?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Citric acid"
+        },
+        {
+          "letter": "B",
+          "text": "Acetic acid"
+        },
+        {
+          "letter": "C",
+          "text": "Sulphuric acid"
+        },
+        {
+          "letter": "D",
+          "text": "Hydrochloric acid"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Vinegar contains acetic acid.",
+      "topic": "Chemistry",
+      "difficulty": "hard",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R384",
+      "questionText": "Which organ filters blood in the human body?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Liver"
+        },
+        {
+          "letter": "B",
+          "text": "Kidney"
+        },
+        {
+          "letter": "C",
+          "text": "Lung"
+        },
+        {
+          "letter": "D",
+          "text": "Heart"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The kidneys filter waste from the blood and produce urine.",
+      "topic": "Biology",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R385",
+      "questionText": "How many chambers does the human heart have?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2"
+        },
+        {
+          "letter": "B",
+          "text": "3"
+        },
+        {
+          "letter": "C",
+          "text": "4"
+        },
+        {
+          "letter": "D",
+          "text": "5"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "The human heart has four chambers: two atria and two ventricles.",
+      "topic": "Biology",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R386",
+      "questionText": "Which vitamin helps blood to clot?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Vitamin A"
+        },
+        {
+          "letter": "B",
+          "text": "Vitamin C"
+        },
+        {
+          "letter": "C",
+          "text": "Vitamin K"
+        },
+        {
+          "letter": "D",
+          "text": "Vitamin B"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Vitamin K is needed for blood clotting.",
+      "topic": "Biology",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R387",
+      "questionText": "Deficiency of Vitamin C causes —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Rickets"
+        },
+        {
+          "letter": "B",
+          "text": "Scurvy"
+        },
+        {
+          "letter": "C",
+          "text": "Night blindness"
+        },
+        {
+          "letter": "D",
+          "text": "Anaemia"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Deficiency of Vitamin C causes scurvy.",
+      "topic": "Biology",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R388",
+      "questionText": "Deficiency of Vitamin D causes —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Scurvy"
+        },
+        {
+          "letter": "B",
+          "text": "Rickets"
+        },
+        {
+          "letter": "C",
+          "text": "Beri-beri"
+        },
+        {
+          "letter": "D",
+          "text": "Night blindness"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Deficiency of Vitamin D causes rickets in children.",
+      "topic": "Biology",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R389",
+      "questionText": "Night blindness is caused by the deficiency of —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Vitamin A"
+        },
+        {
+          "letter": "B",
+          "text": "Vitamin B"
+        },
+        {
+          "letter": "C",
+          "text": "Vitamin C"
+        },
+        {
+          "letter": "D",
+          "text": "Vitamin D"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Night blindness is caused by Vitamin A deficiency.",
+      "topic": "Biology",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R390",
+      "questionText": "Which part of the human body produces insulin?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Liver"
+        },
+        {
+          "letter": "B",
+          "text": "Pancreas"
+        },
+        {
+          "letter": "C",
+          "text": "Kidney"
+        },
+        {
+          "letter": "D",
+          "text": "Spleen"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Insulin is produced by the pancreas.",
+      "topic": "Biology",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R391",
+      "questionText": "The normal human body temperature is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "36.5°C"
+        },
+        {
+          "letter": "B",
+          "text": "37°C"
+        },
+        {
+          "letter": "C",
+          "text": "38°C"
+        },
+        {
+          "letter": "D",
+          "text": "39°C"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The normal human body temperature is about 37°C (98.6°F).",
+      "topic": "Biology",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R392",
+      "questionText": "Which blood group is known as the universal donor?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A"
+        },
+        {
+          "letter": "B",
+          "text": "B"
+        },
+        {
+          "letter": "C",
+          "text": "AB"
+        },
+        {
+          "letter": "D",
+          "text": "O"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Blood group O (negative) is the universal donor.",
+      "topic": "Biology",
+      "difficulty": "hard",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R393",
+      "questionText": "Which blood group is known as the universal recipient?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A"
+        },
+        {
+          "letter": "B",
+          "text": "B"
+        },
+        {
+          "letter": "C",
+          "text": "AB"
+        },
+        {
+          "letter": "D",
+          "text": "O"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Blood group AB is the universal recipient.",
+      "topic": "Biology",
+      "difficulty": "hard",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R394",
+      "questionText": "Photosynthesis takes place in which part of a plant?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Root"
+        },
+        {
+          "letter": "B",
+          "text": "Stem"
+        },
+        {
+          "letter": "C",
+          "text": "Leaf"
+        },
+        {
+          "letter": "D",
+          "text": "Flower"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Photosynthesis takes place mainly in the leaves, in the chlorophyll.",
+      "topic": "Biology",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R395",
+      "questionText": "Bile is produced by which organ of the human body?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Liver"
+        },
+        {
+          "letter": "B",
+          "text": "Kidney"
+        },
+        {
+          "letter": "C",
+          "text": "Pancreas"
+        },
+        {
+          "letter": "D",
+          "text": "Spleen"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The liver produces bile, which helps digest fats.",
+      "topic": "Biology",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R396",
+      "questionText": "Which planet is the hottest in the solar system?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Mercury"
+        },
+        {
+          "letter": "B",
+          "text": "Venus"
+        },
+        {
+          "letter": "C",
+          "text": "Mars"
+        },
+        {
+          "letter": "D",
+          "text": "Jupiter"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Venus is the hottest planet in the solar system because of its thick atmosphere.",
+      "topic": "Everyday Science",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R397",
+      "questionText": "Which planet is known as the Morning Star?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Mars"
+        },
+        {
+          "letter": "B",
+          "text": "Venus"
+        },
+        {
+          "letter": "C",
+          "text": "Mercury"
+        },
+        {
+          "letter": "D",
+          "text": "Jupiter"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Venus is known as the Morning Star (and the Evening Star).",
+      "topic": "Everyday Science",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R399",
+      "questionText": "The nearest star to the Earth is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Proxima Centauri"
+        },
+        {
+          "letter": "B",
+          "text": "The Sun"
+        },
+        {
+          "letter": "C",
+          "text": "Sirius"
+        },
+        {
+          "letter": "D",
+          "text": "Alpha Centauri"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The Sun is the nearest star to the Earth.",
+      "topic": "Everyday Science",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R400",
+      "questionText": "Which disease is caused by the bite of a mosquito?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Cholera"
+        },
+        {
+          "letter": "B",
+          "text": "Malaria"
+        },
+        {
+          "letter": "C",
+          "text": "Tuberculosis"
+        },
+        {
+          "letter": "D",
+          "text": "Typhoid"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Malaria is caused by the bite of an infected female Anopheles mosquito.",
+      "topic": "Everyday Science",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    }
+  ]
+}

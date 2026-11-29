@@ -58,10 +58,10 @@ describe('sheet questions (honest empty state)', () => {
     expect(r.reasonsBn.length).toBeGreaterThan(0);
   });
 
-  it('reports honestly when no verified question maps to the exercises', () => {
+  it('reports honestly when no practice question maps to the exercises', () => {
     const r = qpgSheetQuestionsFor({ 'ch-2': ['ex-2-2'] }, []);
     expect(r.questions).toEqual([]);
     expect(r.available).toBe(0);
-    expect(r.reasonsBn.join(' ')).toContain('যাচাইকৃত প্রশ্ন এখনো তৈরি হয়নি');
+    expect(r.reasonsBn.join(' ')).toContain('অনুশীলন প্রশ্ন এখনো তৈরি হয়নি');
   });
 });

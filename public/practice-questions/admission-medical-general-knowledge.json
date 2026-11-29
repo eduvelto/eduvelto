@@ -1,0 +1,417 @@
+{
+  "slug": "admission-medical-general-knowledge",
+  "bank": "admission",
+  "kind": "practice",
+  "exam": "Medical",
+  "examBn": "মেডিকেল ভর্তি",
+  "subject": "General Knowledge",
+  "subjectBn": "সাধারণ জ্ঞান",
+  "count": 15,
+  "questions": [
+    {
+      "id": "ADMQ-MED111",
+      "questionText": "বাংলাদেশের জাতীয় সংগীত কোন সালে গৃহীত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯৭৩ সালে"
+        },
+        {
+          "letter": "B",
+          "text": "১৯৭১ সালে"
+        },
+        {
+          "letter": "C",
+          "text": "১৯৭২ সালে"
+        },
+        {
+          "letter": "D",
+          "text": "১৯৭৫ সালে"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "বাংলাদেশের জাতীয় সংগীত ১৯৭২ সালে গৃহীত হয়।",
+      "topic": "বাংলাদেশের ইতিহাস",
+      "difficulty": "easy",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED112",
+      "questionText": "মুক্তিযুদ্ধে বীরশ্রেষ্ঠ কতজন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪ জন"
+        },
+        {
+          "letter": "B",
+          "text": "১১ জন"
+        },
+        {
+          "letter": "C",
+          "text": "৭ জন"
+        },
+        {
+          "letter": "D",
+          "text": "৬৮ জন"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "বীরশ্রেষ্ঠ ৭ জন; বীর উত্তম ৬৮ জন, বীর বিক্রম ১৭৫ জন, বীর প্রতীক ৪২৬ জন।",
+      "topic": "মুক্তিযুদ্ধ",
+      "difficulty": "easy",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED113",
+      "questionText": "রয়েল বেঙ্গল টাইগার কোথায় বেশি দেখা যায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সিলেটের চা বাগানে"
+        },
+        {
+          "letter": "B",
+          "text": "মধুপুর বনে"
+        },
+        {
+          "letter": "C",
+          "text": "কক্সবাজারে"
+        },
+        {
+          "letter": "D",
+          "text": "সুন্দরবনে"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "রয়েল বেঙ্গল টাইগার সুন্দরবনে বেশি দেখা যায়।",
+      "topic": "বাংলাদেশের ভূগোল",
+      "difficulty": "easy",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED114",
+      "questionText": "বাংলাদেশ কবে স্বাধীনতা ঘোষণা করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৬ মার্চ ১৯৭১"
+        },
+        {
+          "letter": "B",
+          "text": "১৬ ডিসেম্বর ১৯৭১"
+        },
+        {
+          "letter": "C",
+          "text": "১৭ এপ্রিল ১৯৭১"
+        },
+        {
+          "letter": "D",
+          "text": "৭ মার্চ ১৯৭১"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বাংলাদেশ ২৬ মার্চ ১৯৭১ সালে স্বাধীনতা ঘোষণা করে।",
+      "topic": "বাংলাদেশের ইতিহাস",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED115",
+      "questionText": "সংবিধানের কত নম্বর অনুচ্ছেদে ‘জনগণের সার্বভৌমত্ব’ বলা হয়েছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৭ নম্বর"
+        },
+        {
+          "letter": "B",
+          "text": "১১ নম্বর"
+        },
+        {
+          "letter": "C",
+          "text": "১০ নম্বর"
+        },
+        {
+          "letter": "D",
+          "text": "৮ নম্বর"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "৭ নম্বর অনুচ্ছেদ: প্রজাতন্ত্রের সকল ক্ষমতার মালিক জনগণ।",
+      "topic": "বাংলাদেশের সংবিধান",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED116",
+      "questionText": "বিশ্ব পরিবেশ দিবস প্রতি বছর কোন তারিখে পালিত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫ সেপ্টেম্বর"
+        },
+        {
+          "letter": "B",
+          "text": "৫ জুন"
+        },
+        {
+          "letter": "C",
+          "text": "১৬ অক্টোবর"
+        },
+        {
+          "letter": "D",
+          "text": "২২ এপ্রিল"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "১৯৭২ সাল থেকে প্রতি বছর ৫ জুন বিশ্ব পরিবেশ দিবস পালিত হয়।",
+      "topic": "আন্তর্জাতিক",
+      "difficulty": "easy",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED117",
+      "questionText": "ঐতিহাসিক ‘আগরতলা ষড়যন্ত্র মামলা’ কবে প্রত্যাহার করা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯৭১ সালে"
+        },
+        {
+          "letter": "B",
+          "text": "১৯৬৯ সালে"
+        },
+        {
+          "letter": "C",
+          "text": "১৯৭০ সালে"
+        },
+        {
+          "letter": "D",
+          "text": "১৯৬৮ সালে"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "গণঅভ্যুত্থানের চাপে ১৯৬৯ সালের ২২ ফেব্রুয়ারি মামলা প্রত্যাহার করা হয়।",
+      "topic": "বাংলাদেশের ইতিহাস",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED118",
+      "questionText": "বাংলাদেশের সবচেয়ে বড় দ্বীপ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সন্দ্বীপ"
+        },
+        {
+          "letter": "B",
+          "text": "ভোলা"
+        },
+        {
+          "letter": "C",
+          "text": "সেন্টমার্টিন"
+        },
+        {
+          "letter": "D",
+          "text": "মহেশখালী"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ভোলা বাংলাদেশের বৃহত্তম দ্বীপ।",
+      "topic": "বাংলাদেশের ভূগোল",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED119",
+      "questionText": "সুস্থ মানুষের দেহের স্বাভাবিক তাপমাত্রা কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩৯° সেলসিয়াস"
+        },
+        {
+          "letter": "B",
+          "text": "৩৫° সেলসিয়াস"
+        },
+        {
+          "letter": "C",
+          "text": "৩৭° সেলসিয়াস"
+        },
+        {
+          "letter": "D",
+          "text": "৪০° সেলসিয়াস"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সুস্থ মানুষের দেহের স্বাভাবিক তাপমাত্রা প্রায় ৩৭° সেলসিয়াস (৯৮.৪° ফারেনহাইট)।",
+      "topic": "বিজ্ঞান",
+      "difficulty": "easy",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED120",
+      "questionText": "রেড ক্রসের প্রতিষ্ঠাতা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "হেনরি ডুনান্ট"
+        },
+        {
+          "letter": "B",
+          "text": "ফ্লোরেন্স নাইটিঙ্গেল"
+        },
+        {
+          "letter": "C",
+          "text": "আলফ্রেড নোবেল"
+        },
+        {
+          "letter": "D",
+          "text": "লুই পাস্তুর"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "হেনরি ডুনান্ট ১৮৬৩ সালে রেড ক্রস প্রতিষ্ঠা করেন।",
+      "topic": "আন্তর্জাতিক সংস্থা",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED121",
+      "questionText": "‘অপারেশন সার্চলাইট’ কবে শুরু হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৬ মার্চ ১৯৭১"
+        },
+        {
+          "letter": "B",
+          "text": "২৫ মার্চ ১৯৭১"
+        },
+        {
+          "letter": "C",
+          "text": "৭ মার্চ ১৯৭১"
+        },
+        {
+          "letter": "D",
+          "text": "১৭ এপ্রিল ১৯৭১"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "পাকিস্তানি সেনাবাহিনী ২৫ মার্চ ১৯৭১ রাতে ‘অপারেশন সার্চলাইট’ শুরু করে।",
+      "topic": "বাংলাদেশের ইতিহাস",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED122",
+      "questionText": "বাংলাদেশের প্রথম পঞ্চবার্ষিক পরিকল্পনা কবে গৃহীত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯৮০ সালে"
+        },
+        {
+          "letter": "B",
+          "text": "১৯৭২ সালে"
+        },
+        {
+          "letter": "C",
+          "text": "১৯৭৩ সালে"
+        },
+        {
+          "letter": "D",
+          "text": "১৯৭৫ সালে"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "প্রথম পঞ্চবার্ষিক পরিকল্পনা (১৯৭৩–৭৮) ১৯৭৩ সালে গৃহীত হয়।",
+      "topic": "বাংলাদেশের অর্থনীতি",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED123",
+      "questionText": "নোবেল শান্তি পুরস্কার কোন দেশ থেকে দেওয়া হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ফিনল্যান্ড"
+        },
+        {
+          "letter": "B",
+          "text": "সুইডেন"
+        },
+        {
+          "letter": "C",
+          "text": "ডেনমার্ক"
+        },
+        {
+          "letter": "D",
+          "text": "নরওয়ে"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "নোবেল শান্তি পুরস্কার নরওয়ের অসলো থেকে দেওয়া হয়; অন্য পুরস্কারগুলো সুইডেন থেকে।",
+      "topic": "আন্তর্জাতিক",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED124",
+      "questionText": "কোন ফলটি বাংলাদেশের জাতীয় ফল হিসেবে স্বীকৃত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কাঁঠাল"
+        },
+        {
+          "letter": "B",
+          "text": "লিচু"
+        },
+        {
+          "letter": "C",
+          "text": "কলা"
+        },
+        {
+          "letter": "D",
+          "text": "আম"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "কাঁঠাল বাংলাদেশের জাতীয় ফল।",
+      "topic": "বাংলাদেশের সংস্কৃতি",
+      "difficulty": "easy",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED125",
+      "questionText": "চিকিৎসকের প্রধান নৈতিক দায়িত্ব কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রোগীর কাছ থেকে বেশি ফি নেওয়া"
+        },
+        {
+          "letter": "B",
+          "text": "রোগ নির্ণয় গোপন রাখা"
+        },
+        {
+          "letter": "C",
+          "text": "চিকিৎসা দ্রুত শেষ করা"
+        },
+        {
+          "letter": "D",
+          "text": "রোগীর কল্যাণ ও গোপনীয়তা রক্ষা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "চিকিৎসা নীতিশাস্ত্রে রোগীর কল্যাণ, গোপনীয়তা ও সম্মতি রক্ষা প্রধান দায়িত্ব।",
+      "topic": "মানবিক গুণাবলি",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    }
+  ]
+}

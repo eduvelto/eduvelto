@@ -1,0 +1,3387 @@
+{
+  "slug": "job-ministries-bangla",
+  "bank": "job",
+  "kind": "practice",
+  "exam": "ministries",
+  "examBn": "মন্ত্রণালয়",
+  "subject": "Bangla",
+  "subjectBn": "বাংলা",
+  "count": 125,
+  "questions": [
+    {
+      "id": "JOBQ-M221",
+      "questionText": "তৎসম (সংস্কৃত) উপসর্গ কয়টি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১০টি"
+        },
+        {
+          "letter": "B",
+          "text": "১৫টি"
+        },
+        {
+          "letter": "C",
+          "text": "২০টি"
+        },
+        {
+          "letter": "D",
+          "text": "২১টি"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "তৎসম উপসর্গ ২০টি (প্র, পরা, অপ, সম, নি ইত্যাদি)।",
+      "topic": "উপসর্গ",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M222",
+      "questionText": "'সদাচার' শব্দের সন্ধি বিচ্ছেদ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সৎ + আচার"
+        },
+        {
+          "letter": "B",
+          "text": "সদ + আচার"
+        },
+        {
+          "letter": "C",
+          "text": "সৎ + চার"
+        },
+        {
+          "letter": "D",
+          "text": "সদা + চার"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'সদাচার' = সৎ + আচার।",
+      "topic": "সন্ধি",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M223",
+      "questionText": "'উচ্ছ্বাস' শব্দের সন্ধি বিচ্ছেদ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "উৎ + শ্বাস"
+        },
+        {
+          "letter": "B",
+          "text": "উচ্ছ + আস"
+        },
+        {
+          "letter": "C",
+          "text": "উ + চ্ছ্বাস"
+        },
+        {
+          "letter": "D",
+          "text": "উৎ + ছ্বাস"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "উৎ + শ্বাস = উচ্ছ্বাস (ত্ স্থানে চ্ হয়)।",
+      "topic": "সন্ধি",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M224",
+      "questionText": "'রাজপথ' কোন সমাসের উদাহরণ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দ্বন্দ্ব"
+        },
+        {
+          "letter": "B",
+          "text": "ষষ্ঠী তৎপুরুষ"
+        },
+        {
+          "letter": "C",
+          "text": "কর্মধারয়"
+        },
+        {
+          "letter": "D",
+          "text": "দ্বিগু"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "রাজার পথ — ষষ্ঠী তৎপুরুষ সমাস।",
+      "topic": "সমাস",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M225",
+      "questionText": "'বীণাপাণি' কোন সমাসের উদাহরণ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তৎপুরুষ"
+        },
+        {
+          "letter": "B",
+          "text": "বহুব্রীহি"
+        },
+        {
+          "letter": "C",
+          "text": "দ্বিগু"
+        },
+        {
+          "letter": "D",
+          "text": "কর্মধারয়"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বীণা পাণিতে যার (সরস্বতী) — বহুব্রীহি সমাস।",
+      "topic": "সমাস",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M226",
+      "questionText": "'আমাকে এক গ্লাস পানি দাও' — 'পানি' কোন কারক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কর্তৃ"
+        },
+        {
+          "letter": "B",
+          "text": "কর্ম"
+        },
+        {
+          "letter": "C",
+          "text": "করণ"
+        },
+        {
+          "letter": "D",
+          "text": "সম্প্রদান"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "দেওয়ার কাজের বিষয় পানি — কর্মকারক।",
+      "topic": "কারক",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M227",
+      "questionText": "'কলুর বলদ' বাগধারাটির অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শক্তিশালী লোক"
+        },
+        {
+          "letter": "B",
+          "text": "একটানা খাটা লোক"
+        },
+        {
+          "letter": "C",
+          "text": "অলস লোক"
+        },
+        {
+          "letter": "D",
+          "text": "চতুর লোক"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "কলুর বলদ অর্থ একটানা খাটা লোক।",
+      "topic": "বাগধারা",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M228",
+      "questionText": "'দূষণ' শব্দের শুদ্ধ বানান কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দুষণ"
+        },
+        {
+          "letter": "B",
+          "text": "দূষণ"
+        },
+        {
+          "letter": "C",
+          "text": "দূশণ"
+        },
+        {
+          "letter": "D",
+          "text": "দুশণ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "শুদ্ধ বানান 'দূষণ'।",
+      "topic": "বানান",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M229",
+      "questionText": "'ধোঁয়া' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ধূম"
+        },
+        {
+          "letter": "B",
+          "text": "আগুন"
+        },
+        {
+          "letter": "C",
+          "text": "বাতাস"
+        },
+        {
+          "letter": "D",
+          "text": "মেঘ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'ধোঁয়া'-এর সমার্থক শব্দ ধূম।",
+      "topic": "সমার্থক শব্দ",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M230",
+      "questionText": "'সরল' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সহজ"
+        },
+        {
+          "letter": "B",
+          "text": "জটিল"
+        },
+        {
+          "letter": "C",
+          "text": "সোজা"
+        },
+        {
+          "letter": "D",
+          "text": "সাধারণ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সরলের বিপরীত জটিল (কঠিন)।",
+      "topic": "বিপরীতার্থক শব্দ",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M231",
+      "questionText": "'বনলতা সেন' কবিতার রচয়িতা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রবীন্দ্রনাথ ঠাকুর"
+        },
+        {
+          "letter": "B",
+          "text": "জীবনানন্দ দাশ"
+        },
+        {
+          "letter": "C",
+          "text": "সুকান্ত ভট্টাচার্য"
+        },
+        {
+          "letter": "D",
+          "text": "বুদ্ধদেব বসু"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'বনলতা সেন' জীবনানন্দ দাশের কবিতা।",
+      "topic": "বাংলা সাহিত্য",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M232",
+      "questionText": "'গোরা' উপন্যাসের রচয়িতা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রবীন্দ্রনাথ ঠাকুর"
+        },
+        {
+          "letter": "B",
+          "text": "বঙ্কিমচন্দ্র চট্টোপাধ্যায়"
+        },
+        {
+          "letter": "C",
+          "text": "শরৎচন্দ্র চট্টোপাধ্যায়"
+        },
+        {
+          "letter": "D",
+          "text": "তারাশঙ্কর বন্দ্যোপাধ্যায়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'গোরা' উপন্যাসের রচয়িতা রবীন্দ্রনাথ ঠাকুর।",
+      "topic": "বাংলা সাহিত্য",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M233",
+      "questionText": "'যা সহজে লাভ করা যায়' — এক কথায় কী হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দুর্লভ"
+        },
+        {
+          "letter": "B",
+          "text": "সুলভ"
+        },
+        {
+          "letter": "C",
+          "text": "সহজলভ্য"
+        },
+        {
+          "letter": "D",
+          "text": "সহজ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "যা সহজে লাভ করা যায় — সুলভ।",
+      "topic": "এক কথায় প্রকাশ",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M234",
+      "questionText": "'অপমান' শব্দে কোন উপসর্গ যুক্ত হয়েছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অপ"
+        },
+        {
+          "letter": "B",
+          "text": "অ"
+        },
+        {
+          "letter": "C",
+          "text": "মান"
+        },
+        {
+          "letter": "D",
+          "text": "অপি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "অপ + মান = অপমান (অপ উপসর্গ)।",
+      "topic": "উপসর্গ",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M235",
+      "questionText": "'সোনালি' শব্দে কোন প্রত্যয় যুক্ত হয়েছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ই"
+        },
+        {
+          "letter": "B",
+          "text": "আলি"
+        },
+        {
+          "letter": "C",
+          "text": "লি"
+        },
+        {
+          "letter": "D",
+          "text": "আ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সোনা + আলি = সোনালি (আলি প্রত্যয়)।",
+      "topic": "প্রত্যয়",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M236",
+      "questionText": "'দাদা' শব্দের স্ত্রীলিঙ্গ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দিদি"
+        },
+        {
+          "letter": "B",
+          "text": "দাদী"
+        },
+        {
+          "letter": "C",
+          "text": "ঠাকুরমা"
+        },
+        {
+          "letter": "D",
+          "text": "মা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'দাদা' শব্দের স্ত্রীলিঙ্গ দিদি।",
+      "topic": "লিঙ্গ",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M237",
+      "questionText": "'পর্বত' শব্দের বহুবচন কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পর্বতগণ"
+        },
+        {
+          "letter": "B",
+          "text": "পর্বতমালা"
+        },
+        {
+          "letter": "C",
+          "text": "পর্বতরা"
+        },
+        {
+          "letter": "D",
+          "text": "পর্বতসমূহ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "পর্বতের বহুবচন পর্বতমালা (সমষ্টিবাচক)।",
+      "topic": "বচন",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M238",
+      "questionText": "বাংলা ভাষার প্রথম ব্যাকরণ গ্রন্থের নাম কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বর্ণপরিচয়"
+        },
+        {
+          "letter": "B",
+          "text": "গৌড়ীয় ব্যাকরণ"
+        },
+        {
+          "letter": "C",
+          "text": "ভোকাবুলারিও এম ইদিওমা বেঙ্গালা এ পর্তুগুয়েজ"
+        },
+        {
+          "letter": "D",
+          "text": "বাংলা ব্যাকরণ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ম্যানোএল দা আসসুম্পসাঁউ রচিত 'ভোকাবুলারিও এম ইদিওমা বেঙ্গালা এ পর্তুগুয়েজ' (১৭৪৩) বাংলা ভাষার প্রথম ব্যাকরণ।",
+      "topic": "বাংলা সাহিত্যের ইতিহাস",
+      "difficulty": "hard",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M239",
+      "questionText": "'সংবাদ' শব্দের সন্ধি বিচ্ছেদ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সন্ + বাদ"
+        },
+        {
+          "letter": "B",
+          "text": "সম্ + বাদ"
+        },
+        {
+          "letter": "C",
+          "text": "সং + বাদ"
+        },
+        {
+          "letter": "D",
+          "text": "স + ংবাদ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সম্ + বাদ = সংবাদ (ম্ স্থানে ং হয়)।",
+      "topic": "সন্ধি",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M240",
+      "questionText": "'ত্রিভুজ' কোন সমাসের উদাহরণ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দ্বন্দ্ব"
+        },
+        {
+          "letter": "B",
+          "text": "কর্মধারয়"
+        },
+        {
+          "letter": "C",
+          "text": "দ্বিগু"
+        },
+        {
+          "letter": "D",
+          "text": "তৎপুরুষ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "তিন ভুজের সমাহার — সংখ্যাবাচক পূর্বপদ বলে দ্বিগু সমাস।",
+      "topic": "সমাস",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M722",
+      "questionText": "'অন্তঃস্থ' শব্দের সন্ধি বিচ্ছেদ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অন্তঃ + স্থ"
+        },
+        {
+          "letter": "B",
+          "text": "অন্ত + স্থ"
+        },
+        {
+          "letter": "C",
+          "text": "অন্তঃ + অস্থ"
+        },
+        {
+          "letter": "D",
+          "text": "অন্ত + অস্থ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "অন্তঃ + স্থ = অন্তঃস্থ (বিসর্গ সন্ধি)।",
+      "topic": "সন্ধি",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M723",
+      "questionText": "'মনোহর' শব্দের সন্ধি বিচ্ছেদ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মন + হর"
+        },
+        {
+          "letter": "B",
+          "text": "মনঃ + হর"
+        },
+        {
+          "letter": "C",
+          "text": "মনো + হর"
+        },
+        {
+          "letter": "D",
+          "text": "ম + নোহর"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "মনঃ + হর = মনোহর (বিসর্গ সন্ধি)।",
+      "topic": "সন্ধি",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M724",
+      "questionText": "'নীলাম্বর' কোন সমাসের উদাহরণ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তৎপুরুষ"
+        },
+        {
+          "letter": "B",
+          "text": "বহুব্রীহি"
+        },
+        {
+          "letter": "C",
+          "text": "দ্বিগু"
+        },
+        {
+          "letter": "D",
+          "text": "কর্মধারয়"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "নীল অম্বর যার — অন্য অর্থ বোঝায় বলে বহুব্রীহি সমাস।",
+      "topic": "সমাস",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M725",
+      "questionText": "'কুম্ভকর্ণ' কোন সমাসের উদাহরণ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তৎপুরুষ"
+        },
+        {
+          "letter": "B",
+          "text": "বহুব্রীহি"
+        },
+        {
+          "letter": "C",
+          "text": "দ্বিগু"
+        },
+        {
+          "letter": "D",
+          "text": "দ্বন্দ্ব"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "কুম্ভের ন্যায় কর্ণ যার — বহুব্রীহি সমাস।",
+      "topic": "সমাস",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M726",
+      "questionText": "'বৃষ্টি পড়ছে' — 'বৃষ্টি' কোন কারক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কর্তৃ"
+        },
+        {
+          "letter": "B",
+          "text": "কর্ম"
+        },
+        {
+          "letter": "C",
+          "text": "করণ"
+        },
+        {
+          "letter": "D",
+          "text": "অপাদান"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "পড়ার কাজটি বৃষ্টি করছে — কর্তৃকারক।",
+      "topic": "কারক",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M727",
+      "questionText": "'সে আমাকে দেখেছে' — 'আমাকে' কোন কারক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কর্তৃ"
+        },
+        {
+          "letter": "B",
+          "text": "কর্ম"
+        },
+        {
+          "letter": "C",
+          "text": "করণ"
+        },
+        {
+          "letter": "D",
+          "text": "সম্প্রদান"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "দেখার কাজের বিষয় আমাকে — কর্মকারক।",
+      "topic": "কারক",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M728",
+      "questionText": "'উড়ো খবর' বাগধারাটির অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বিমানের খবর"
+        },
+        {
+          "letter": "B",
+          "text": "ভিত্তিহীন খবর"
+        },
+        {
+          "letter": "C",
+          "text": "দ্রুত খবর"
+        },
+        {
+          "letter": "D",
+          "text": "গোপন খবর"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "উড়ো খবর অর্থ ভিত্তিহীন খবর বা গুজব।",
+      "topic": "বাগধারা",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M729",
+      "questionText": "'উলুবনে মুক্তো ছড়ানো' বাগধারাটির অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অযোগ্য লোকের কাছে মূল্যবান জিনিস দেওয়া"
+        },
+        {
+          "letter": "B",
+          "text": "বনে মুক্তো খোঁজা"
+        },
+        {
+          "letter": "C",
+          "text": "অন্ধকারে হাঁটা"
+        },
+        {
+          "letter": "D",
+          "text": "মূল্যবান জিনিস লুকানো"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'উলুবনে মুক্তো ছড়ানো' বাগধারা দিয়ে অযোগ্য লোকের কাছে মূল্যবান জিনিস দেওয়া বোঝায়।",
+      "topic": "বাগধারা",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M730",
+      "questionText": "'আকাঙ্ক্ষা' শব্দের শুদ্ধ বানান কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আকাঙ্খা"
+        },
+        {
+          "letter": "B",
+          "text": "আকাঙ্ক্ষা"
+        },
+        {
+          "letter": "C",
+          "text": "আকাঙ্কা"
+        },
+        {
+          "letter": "D",
+          "text": "আকাংখা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "শুদ্ধ বানান 'আকাঙ্ক্ষা'।",
+      "topic": "বানান",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M731",
+      "questionText": "'ব্যবহারিক' শব্দের শুদ্ধ বানান কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ব্যাবহারিক"
+        },
+        {
+          "letter": "B",
+          "text": "ব্যবহারিক"
+        },
+        {
+          "letter": "C",
+          "text": "ব্যাবহারীক"
+        },
+        {
+          "letter": "D",
+          "text": "ব্যবহারীক"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "শুদ্ধ বানান 'ব্যবহারিক'।",
+      "topic": "বানান",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M732",
+      "questionText": "'নক্ষত্র' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তারা"
+        },
+        {
+          "letter": "B",
+          "text": "চন্দ্র"
+        },
+        {
+          "letter": "C",
+          "text": "সূর্য"
+        },
+        {
+          "letter": "D",
+          "text": "গ্রহ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'নক্ষত্র'-এর সমার্থক শব্দ 'তারা'।",
+      "topic": "সমার্থক শব্দ",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M733",
+      "questionText": "'পুষ্প' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ফুল"
+        },
+        {
+          "letter": "B",
+          "text": "ফল"
+        },
+        {
+          "letter": "C",
+          "text": "পাতা"
+        },
+        {
+          "letter": "D",
+          "text": "গাছ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'পুষ্প'-এর সমার্থক শব্দ 'ফুল'।",
+      "topic": "সমার্থক শব্দ",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M734",
+      "questionText": "'নিরক্ষর' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সাক্ষর"
+        },
+        {
+          "letter": "B",
+          "text": "অশিক্ষিত"
+        },
+        {
+          "letter": "C",
+          "text": "মূর্খ"
+        },
+        {
+          "letter": "D",
+          "text": "অজ্ঞ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'নিরক্ষর'-এর বিপরীত শব্দ 'সাক্ষর'।",
+      "topic": "বিপরীতার্থক শব্দ",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M735",
+      "questionText": "'অহংকার' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বিনয়"
+        },
+        {
+          "letter": "B",
+          "text": "গর্ব"
+        },
+        {
+          "letter": "C",
+          "text": "অহমিকা"
+        },
+        {
+          "letter": "D",
+          "text": "দম্ভ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'অহংকার'-এর বিপরীত শব্দ 'বিনয়'।",
+      "topic": "বিপরীতার্থক শব্দ",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M736",
+      "questionText": "'যা শোনা যায়' — এক কথায় কী হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অশ্রুত"
+        },
+        {
+          "letter": "B",
+          "text": "শ্রুত"
+        },
+        {
+          "letter": "C",
+          "text": "শ্রবণীয়"
+        },
+        {
+          "letter": "D",
+          "text": "শ্রুতিমধুর"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "যা শোনা যায় — শ্রুত।",
+      "topic": "এক কথায় প্রকাশ",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M737",
+      "questionText": "'যা লেখা যায়' — এক কথায় কী হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অলেখ্য"
+        },
+        {
+          "letter": "B",
+          "text": "লেখ্য"
+        },
+        {
+          "letter": "C",
+          "text": "লিখিত"
+        },
+        {
+          "letter": "D",
+          "text": "লেখনীয়"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "যা লেখা যায় — লেখ্য।",
+      "topic": "এক কথায় প্রকাশ",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M738",
+      "questionText": "সাহিত্যে নোবেল পুরস্কার পাওয়া প্রথম এশীয় কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রবীন্দ্রনাথ ঠাকুর"
+        },
+        {
+          "letter": "B",
+          "text": "কাজী নজরুল ইসলাম"
+        },
+        {
+          "letter": "C",
+          "text": "অমর্ত্য সেন"
+        },
+        {
+          "letter": "D",
+          "text": "মাদার তেরেসা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "রবীন্দ্রনাথ ঠাকুর (১৯১৩) সাহিত্যে নোবেল পাওয়া প্রথম এশীয়।",
+      "topic": "বাংলা সাহিত্য",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M739",
+      "questionText": "বাংলা সাহিত্যের প্রথম মহিলা ঔপন্যাসিক কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "স্বর্ণকুমারী দেবী"
+        },
+        {
+          "letter": "B",
+          "text": "বেগম রোকেয়া"
+        },
+        {
+          "letter": "C",
+          "text": "আশাপূর্ণা দেবী"
+        },
+        {
+          "letter": "D",
+          "text": "চন্দ্রাবতী"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "স্বর্ণকুমারী দেবী ('দীপনির্বাণ', ১৮৭৬) বাংলা সাহিত্যের প্রথম মহিলা ঔপন্যাসিক।",
+      "topic": "বাংলা সাহিত্য",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M740",
+      "questionText": "'নিরাকার' শব্দের সন্ধি বিচ্ছেদ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নিঃ + আকার"
+        },
+        {
+          "letter": "B",
+          "text": "নি + রাকার"
+        },
+        {
+          "letter": "C",
+          "text": "নির + আকার"
+        },
+        {
+          "letter": "D",
+          "text": "নিঃ + কার"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "নিঃ + আকার = নিরাকার (বিসর্গ সন্ধি)।",
+      "topic": "সন্ধি",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-M741",
+      "questionText": "'ত্রিলোক' কোন সমাসের উদাহরণ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দ্বন্দ্ব"
+        },
+        {
+          "letter": "B",
+          "text": "কর্মধারয়"
+        },
+        {
+          "letter": "C",
+          "text": "দ্বিগু"
+        },
+        {
+          "letter": "D",
+          "text": "তৎপুরুষ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "তিন লোকের সমাহার — সংখ্যাবাচক পূর্বপদ বলে দ্বিগু সমাস।",
+      "topic": "সমাস",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (11-20 grade) — written/MCQ: Bangla, English, Mathematics, General Knowledge; practical typing test + viva per circular (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-0343",
+      "questionText": "বাংলা উপসর্গ কয়টি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২১টি"
+        },
+        {
+          "letter": "B",
+          "text": "১৮টি"
+        },
+        {
+          "letter": "C",
+          "text": "২৫টি"
+        },
+        {
+          "letter": "D",
+          "text": "২০টি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বাংলা উপসর্গ ২১টি (অ, অঘা, অজ, অনা, আ, আড়, আন, আব, ইতি, উন, কদ, কু, নি, পাতি, বি, ভর, রাম, স, সা, সু, হা)।",
+      "topic": "বাংলা ব্যাকরণ — উপসর্গ",
+      "difficulty": "medium",
+      "source": "Ministry/Department recruitment circulars (per-post) — common pattern DGFood Office Assistant-cum-Computer Typist (notice 20 Sep 2025): MCQ 100 (Bangla 30, English 30, Math 20, GK 20) + viva 10; 90 min"
+    },
+    {
+      "id": "JOBQ-0344",
+      "questionText": "'মহেশ' শব্দের সন্ধি বিচ্ছেদ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মহ + এশ"
+        },
+        {
+          "letter": "B",
+          "text": "মহা + ঈশ"
+        },
+        {
+          "letter": "C",
+          "text": "মহা + ইশ"
+        },
+        {
+          "letter": "D",
+          "text": "মহে + শ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "মহা + ঈশ = মহেশ (আ + ঈ = এ)।",
+      "topic": "বাংলা ব্যাকরণ — সন্ধি",
+      "difficulty": "medium",
+      "source": "Ministry/Department recruitment circulars (per-post) — common pattern DGFood Office Assistant-cum-Computer Typist (notice 20 Sep 2025): MCQ 100 (Bangla 30, English 30, Math 20, GK 20) + viva 10; 90 min"
+    },
+    {
+      "id": "JOBQ-0345",
+      "questionText": "'সিংহাসন' কোন সমাসের উদাহরণ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দ্বন্দ্ব"
+        },
+        {
+          "letter": "B",
+          "text": "তৎপুরুষ"
+        },
+        {
+          "letter": "C",
+          "text": "মধ্যপদলোপী কর্মধারয়"
+        },
+        {
+          "letter": "D",
+          "text": "দ্বিগু"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সিংহাসন = সিংহ চিহ্নিত আসন; মধ্যপদ লোপ পেয়েছে, তাই মধ্যপদলোপী কর্মধারয়।",
+      "topic": "বাংলা ব্যাকরণ — সমাস",
+      "difficulty": "medium",
+      "source": "Ministry/Department recruitment circulars (per-post) — common pattern DGFood Office Assistant-cum-Computer Typist (notice 20 Sep 2025): MCQ 100 (Bangla 30, English 30, Math 20, GK 20) + viva 10; 90 min"
+    },
+    {
+      "id": "JOBQ-0346",
+      "questionText": "'বৃষ্টিতে ভিজলাম।' — 'বৃষ্টিতে' কোন কারক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "করণ কারক"
+        },
+        {
+          "letter": "B",
+          "text": "অপাদান কারক"
+        },
+        {
+          "letter": "C",
+          "text": "কর্তৃ কারক"
+        },
+        {
+          "letter": "D",
+          "text": "অধিকরণ কারক"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বৃষ্টির দ্বারা ভেজা হয়েছে; যা দিয়ে ক্রিয়া সম্পন্ন হয় তা করণ কারক।",
+      "topic": "বাংলা ব্যাকরণ — কারক",
+      "difficulty": "medium",
+      "source": "Ministry/Department recruitment circulars (per-post) — common pattern DGFood Office Assistant-cum-Computer Typist (notice 20 Sep 2025): MCQ 100 (Bangla 30, English 30, Math 20, GK 20) + viva 10; 90 min"
+    },
+    {
+      "id": "JOBQ-0347",
+      "questionText": "'হাতের পাঁচ' বাগধারাটির অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "হাতের আঙুল"
+        },
+        {
+          "letter": "B",
+          "text": "হাতের লেখা"
+        },
+        {
+          "letter": "C",
+          "text": "শেষ সম্বল"
+        },
+        {
+          "letter": "D",
+          "text": "পাঁচ টাকা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'হাতের পাঁচ' অর্থ শেষ সম্বল বা শেষ ভরসা।",
+      "topic": "বাগধারা",
+      "difficulty": "medium",
+      "source": "Ministry/Department recruitment circulars (per-post) — common pattern DGFood Office Assistant-cum-Computer Typist (notice 20 Sep 2025): MCQ 100 (Bangla 30, English 30, Math 20, GK 20) + viva 10; 90 min"
+    },
+    {
+      "id": "JOBQ-0348",
+      "questionText": "কোন বানানটি শুদ্ধ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "স্বাগত"
+        },
+        {
+          "letter": "B",
+          "text": "স্বাগতম"
+        },
+        {
+          "letter": "C",
+          "text": "সুস্বাগতম"
+        },
+        {
+          "letter": "D",
+          "text": "স্বাগতম্"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "শুদ্ধ বানান 'স্বাগতম'।",
+      "topic": "বাংলা ব্যাকরণ — বানান",
+      "difficulty": "medium",
+      "source": "Ministry/Department recruitment circulars (per-post) — common pattern DGFood Office Assistant-cum-Computer Typist (notice 20 Sep 2025): MCQ 100 (Bangla 30, English 30, Math 20, GK 20) + viva 10; 90 min"
+    },
+    {
+      "id": "JOBQ-0349",
+      "questionText": "'পৃথিবী' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ধরণী"
+        },
+        {
+          "letter": "B",
+          "text": "অম্বর"
+        },
+        {
+          "letter": "C",
+          "text": "নভঃ"
+        },
+        {
+          "letter": "D",
+          "text": "গগন"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ধরণী অর্থ পৃথিবী; গগন, অম্বর অর্থ আকাশ।",
+      "topic": "সমার্থক শব্দ",
+      "difficulty": "easy",
+      "source": "Ministry/Department recruitment circulars (per-post) — common pattern DGFood Office Assistant-cum-Computer Typist (notice 20 Sep 2025): MCQ 100 (Bangla 30, English 30, Math 20, GK 20) + viva 10; 90 min"
+    },
+    {
+      "id": "JOBQ-0350",
+      "questionText": "'আদর' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "স্নেহ"
+        },
+        {
+          "letter": "B",
+          "text": "ভালোবাসা"
+        },
+        {
+          "letter": "C",
+          "text": "মমতা"
+        },
+        {
+          "letter": "D",
+          "text": "অনাদর"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "আদরের বিপরীত অনাদর।",
+      "topic": "বিপরীতার্থক শব্দ",
+      "difficulty": "easy",
+      "source": "Ministry/Department recruitment circulars (per-post) — common pattern DGFood Office Assistant-cum-Computer Typist (notice 20 Sep 2025): MCQ 100 (Bangla 30, English 30, Math 20, GK 20) + viva 10; 90 min"
+    },
+    {
+      "id": "JOBQ-0351",
+      "questionText": "'কবর' কবিতার রচয়িতা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আহসান হাবীব"
+        },
+        {
+          "letter": "B",
+          "text": "সুকান্ত ভট্টাচার্য"
+        },
+        {
+          "letter": "C",
+          "text": "কাজী নজরুল ইসলাম"
+        },
+        {
+          "letter": "D",
+          "text": "জসীমউদ্দীন"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'কবর' (১৯২৫) জসীমউদ্দীনের বিখ্যাত কবিতা।",
+      "topic": "বাংলা সাহিত্য",
+      "difficulty": "medium",
+      "source": "Ministry/Department recruitment circulars (per-post) — common pattern DGFood Office Assistant-cum-Computer Typist (notice 20 Sep 2025): MCQ 100 (Bangla 30, English 30, Math 20, GK 20) + viva 10; 90 min"
+    },
+    {
+      "id": "JOBQ-0352",
+      "questionText": "'যা দেখা যায় না' — এক কথায় কী হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অদ্ভুত"
+        },
+        {
+          "letter": "B",
+          "text": "অদৃশ্য"
+        },
+        {
+          "letter": "C",
+          "text": "অগোচর"
+        },
+        {
+          "letter": "D",
+          "text": "দুর্লভ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'যা দেখা যায় না' = অদৃশ্য।",
+      "topic": "এক কথায় প্রকাশ",
+      "difficulty": "easy",
+      "source": "Ministry/Department recruitment circulars (per-post) — common pattern DGFood Office Assistant-cum-Computer Typist (notice 20 Sep 2025): MCQ 100 (Bangla 30, English 30, Math 20, GK 20) + viva 10; 90 min"
+    },
+    {
+      "id": "JOBQ-J401",
+      "questionText": "'পর্যন্ত' শব্দের সন্ধি বিচ্ছেদ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পরি + অন্ত"
+        },
+        {
+          "letter": "B",
+          "text": "পরী + অন্ত"
+        },
+        {
+          "letter": "C",
+          "text": "পর + যন্ত"
+        },
+        {
+          "letter": "D",
+          "text": "পর্য + অন্ত"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "পরি + অন্ত = পর্যন্ত।",
+      "topic": "সন্ধি",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J402",
+      "questionText": "'অভ্যুদয়' শব্দের সন্ধি বিচ্ছেদ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অভি + উদয়"
+        },
+        {
+          "letter": "B",
+          "text": "অভ্য + উদয়"
+        },
+        {
+          "letter": "C",
+          "text": "অভি + দয়"
+        },
+        {
+          "letter": "D",
+          "text": "অভ + উদয়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "অভি + উদয় = অভ্যুদয়।",
+      "topic": "সন্ধি",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J403",
+      "questionText": "'প্রত্যেক' শব্দের সন্ধি বিচ্ছেদ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রত্য + এক"
+        },
+        {
+          "letter": "B",
+          "text": "প্রতি + ক"
+        },
+        {
+          "letter": "C",
+          "text": "প্রতি + এক"
+        },
+        {
+          "letter": "D",
+          "text": "প্র + ত্যেক"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "প্রতি + এক = প্রত্যেক।",
+      "topic": "সন্ধি",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J404",
+      "questionText": "'সূর্যোদয়' শব্দের সন্ধি বিচ্ছেদ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সূর্য + ওদয়"
+        },
+        {
+          "letter": "B",
+          "text": "সূর্য + উদয়"
+        },
+        {
+          "letter": "C",
+          "text": "সূ + র্যোদয়"
+        },
+        {
+          "letter": "D",
+          "text": "সূর্যো + দয়"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সূর্য + উদয় = সূর্যোদয়।",
+      "topic": "সন্ধি",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J405",
+      "questionText": "'মহৌষধি' শব্দের সন্ধি বিচ্ছেদ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মহৌ + ষধি"
+        },
+        {
+          "letter": "B",
+          "text": "মহা + ঔষধি"
+        },
+        {
+          "letter": "C",
+          "text": "মহ + ঔষধি"
+        },
+        {
+          "letter": "D",
+          "text": "মহা + ওষধি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "মহা + ঔষধি = মহৌষধি।",
+      "topic": "সন্ধি",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J406",
+      "questionText": "'নরেন্দ্র' শব্দের সন্ধি বিচ্ছেদ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নরেন + দ্র"
+        },
+        {
+          "letter": "B",
+          "text": "নর + এন্দ্র"
+        },
+        {
+          "letter": "C",
+          "text": "নর + ইন্দ্র"
+        },
+        {
+          "letter": "D",
+          "text": "নরো + ইন্দ্র"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "নর + ইন্দ্র = নরেন্দ্র।",
+      "topic": "সন্ধি",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J407",
+      "questionText": "'মহেন্দ্র' শব্দের সন্ধি বিচ্ছেদ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মহ + ইন্দ্র"
+        },
+        {
+          "letter": "B",
+          "text": "মহেন + দ্র"
+        },
+        {
+          "letter": "C",
+          "text": "মহা + ঈন্দ্র"
+        },
+        {
+          "letter": "D",
+          "text": "মহা + ইন্দ্র"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'মহেন্দ্র' = মহা + ইন্দ্র (আ + ই = এ)।",
+      "topic": "সন্ধি",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J408",
+      "questionText": "'রাজেন্দ্র' শব্দের সন্ধি বিচ্ছেদ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রাজা + অন্দ্র"
+        },
+        {
+          "letter": "B",
+          "text": "রাজ + এন্দ্র"
+        },
+        {
+          "letter": "C",
+          "text": "রাজেন + দ্র"
+        },
+        {
+          "letter": "D",
+          "text": "রাজা + ইন্দ্র"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "রাজা + ইন্দ্র = রাজেন্দ্র।",
+      "topic": "সন্ধি",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J409",
+      "questionText": "'ত্রিভুবন' কোন সমাসের উদাহরণ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দ্বন্দ্ব"
+        },
+        {
+          "letter": "B",
+          "text": "তৎপুরুষ"
+        },
+        {
+          "letter": "C",
+          "text": "বহুব্রীহি"
+        },
+        {
+          "letter": "D",
+          "text": "দ্বিগু"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "তিন ভুবনের সমাহার — দ্বিগু সমাস।",
+      "topic": "সমাস",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J410",
+      "questionText": "'নবগ্রহ' কোন সমাসের উদাহরণ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দ্বিগু"
+        },
+        {
+          "letter": "B",
+          "text": "বহুব্রীহি"
+        },
+        {
+          "letter": "C",
+          "text": "দ্বন্দ্ব"
+        },
+        {
+          "letter": "D",
+          "text": "কর্মধারয়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "নয় গ্রহের সমাহার — দ্বিগু সমাস।",
+      "topic": "সমাস",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J411",
+      "questionText": "'সপ্তাহ' কোন সমাসের উদাহরণ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দ্বন্দ্ব"
+        },
+        {
+          "letter": "B",
+          "text": "তৎপুরুষ"
+        },
+        {
+          "letter": "C",
+          "text": "দ্বিগু"
+        },
+        {
+          "letter": "D",
+          "text": "অব্যয়ীভাব"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সাত অহের সমাহার — দ্বিগু সমাস।",
+      "topic": "সমাস",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J412",
+      "questionText": "'ছেলেমেয়ে' কোন সমাসের উদাহরণ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দ্বিগু"
+        },
+        {
+          "letter": "B",
+          "text": "কর্মধারয়"
+        },
+        {
+          "letter": "C",
+          "text": "দ্বন্দ্ব"
+        },
+        {
+          "letter": "D",
+          "text": "বহুব্রীহি"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ছেলে ও মেয়ে — দ্বন্দ্ব সমাস।",
+      "topic": "সমাস",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J413",
+      "questionText": "'মেঘাচ্ছন্ন' কোন সমাসের উদাহরণ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "করণ তৎপুরুষ"
+        },
+        {
+          "letter": "B",
+          "text": "অধিকরণ তৎপুরুষ"
+        },
+        {
+          "letter": "C",
+          "text": "কর্ম তৎপুরুষ"
+        },
+        {
+          "letter": "D",
+          "text": "বহুব্রীহি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "মেঘে আচ্ছন্ন — অধিকরণ তৎপুরুষ।",
+      "topic": "সমাস",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J414",
+      "questionText": "'শোকাহত' কোন সমাসের উদাহরণ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অপাদান তৎপুরুষ"
+        },
+        {
+          "letter": "B",
+          "text": "কর্ম তৎপুরুষ"
+        },
+        {
+          "letter": "C",
+          "text": "করণ তৎপুরুষ"
+        },
+        {
+          "letter": "D",
+          "text": "দ্বন্দ্ব"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "শোকে আহত — করণ তৎপুরুষ।",
+      "topic": "সমাস",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J415",
+      "questionText": "'জলচর' কোন সমাসের উদাহরণ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বহুব্রীহি"
+        },
+        {
+          "letter": "B",
+          "text": "দ্বিগু"
+        },
+        {
+          "letter": "C",
+          "text": "কর্মধারয়"
+        },
+        {
+          "letter": "D",
+          "text": "উপপদ তৎপুরুষ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "জলে চরে যে — উপপদ তৎপুরুষ।",
+      "topic": "সমাস",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J416",
+      "questionText": "'পীতাম্বর' কোন সমাসের উদাহরণ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কর্মধারয়"
+        },
+        {
+          "letter": "B",
+          "text": "বহুব্রীহি"
+        },
+        {
+          "letter": "C",
+          "text": "দ্বিগু"
+        },
+        {
+          "letter": "D",
+          "text": "তৎপুরুষ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "পীত অম্বর যার — বহুব্রীহি সমাস।",
+      "topic": "সমাস",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J417",
+      "questionText": "'রামকে ডাকো।' — 'রামকে' কোন কারক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কর্তৃকারক"
+        },
+        {
+          "letter": "B",
+          "text": "কর্মকারক"
+        },
+        {
+          "letter": "C",
+          "text": "সম্প্রদান কারক"
+        },
+        {
+          "letter": "D",
+          "text": "করণকারক"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ডাকার কর্ম — কর্মকারক।",
+      "topic": "কারক",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J418",
+      "questionText": "'আমি চোখে দেখেছি।' — 'চোখে' কোন কারক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অধিকরণ কারক"
+        },
+        {
+          "letter": "B",
+          "text": "কর্মকারক"
+        },
+        {
+          "letter": "C",
+          "text": "করণকারক"
+        },
+        {
+          "letter": "D",
+          "text": "অপাদান কারক"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "দেখার মাধ্যম — করণকারক।",
+      "topic": "কারক",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J419",
+      "questionText": "'সে ঘরে আছে।' — 'ঘরে' কোন কারক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কর্মকারক"
+        },
+        {
+          "letter": "B",
+          "text": "করণকারক"
+        },
+        {
+          "letter": "C",
+          "text": "অধিকরণ কারক"
+        },
+        {
+          "letter": "D",
+          "text": "অপাদান কারক"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "স্থান বোঝায় — অধিকরণ কারক।",
+      "topic": "কারক",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J420",
+      "questionText": "'দোকান থেকে চাল কিনলাম।' — 'দোকান থেকে' কোন কারক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অপাদান কারক"
+        },
+        {
+          "letter": "B",
+          "text": "অধিকরণ কারক"
+        },
+        {
+          "letter": "C",
+          "text": "কর্মকারক"
+        },
+        {
+          "letter": "D",
+          "text": "করণকারক"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "উৎস/বিচ্যুতি বোঝায় — অপাদান কারক।",
+      "topic": "কারক",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J421",
+      "questionText": "'সে অস্ত্র দিয়ে শত্রুকে আঘাত করল।' — 'অস্ত্র দিয়ে' কোন কারক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সম্প্রদান কারক"
+        },
+        {
+          "letter": "B",
+          "text": "করণকারক"
+        },
+        {
+          "letter": "C",
+          "text": "কর্মকারক"
+        },
+        {
+          "letter": "D",
+          "text": "অধিকরণ কারক"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "আঘাতের উপকরণ — করণকারক।",
+      "topic": "কারক",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J422",
+      "questionText": "'গুরুকে প্রণাম করো।' — 'গুরুকে' কোন কারক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কর্তৃকারক"
+        },
+        {
+          "letter": "B",
+          "text": "সম্প্রদান কারক"
+        },
+        {
+          "letter": "C",
+          "text": "কর্মকারক"
+        },
+        {
+          "letter": "D",
+          "text": "অপাদান কারক"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "নিঃস্বার্থ সম্মান প্রদান — সম্প্রদান কারক।",
+      "topic": "কারক",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J423",
+      "questionText": "'ঠোঁট কাটা' বাগধারাটির অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভীরু"
+        },
+        {
+          "letter": "B",
+          "text": "স্পষ্টবাদী"
+        },
+        {
+          "letter": "C",
+          "text": "মিথ্যাবাদী"
+        },
+        {
+          "letter": "D",
+          "text": "অলস"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'ঠোঁট কাটা' বাগধারা দিয়ে স্পষ্টবাদী ব্যক্তি বোঝায়।",
+      "topic": "বাগধারা",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J424",
+      "questionText": "'ইচড়ে পাকা' বাগধারাটির অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তাড়াতাড়ি পাকা"
+        },
+        {
+          "letter": "B",
+          "text": "পাকা ফল"
+        },
+        {
+          "letter": "C",
+          "text": "অল্প বয়সে বুড়ো"
+        },
+        {
+          "letter": "D",
+          "text": "অকালপক্ব"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "ইচড়ে পাকা = অকালপক্ব।",
+      "topic": "বাগধারা",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J425",
+      "questionText": "'খয়ের খাঁ' বাগধারাটির অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "খয়ের ব্যবসায়ী"
+        },
+        {
+          "letter": "B",
+          "text": "চাটুকার"
+        },
+        {
+          "letter": "C",
+          "text": "ধনী ব্যক্তি"
+        },
+        {
+          "letter": "D",
+          "text": "লাল রঙের লোক"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "খয়ের খাঁ = চাটুকার, তোষামোদকারী।",
+      "topic": "বাগধারা",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J426",
+      "questionText": "'তুলসী বনের বাঘ' বাগধারাটির অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পবিত্র ব্যক্তি"
+        },
+        {
+          "letter": "B",
+          "text": "সাহসী লোক"
+        },
+        {
+          "letter": "C",
+          "text": "ভণ্ড সাধু"
+        },
+        {
+          "letter": "D",
+          "text": "বনের বাঘ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "তুলসী বনের বাঘ = ভণ্ড সাধু।",
+      "topic": "বাগধারা",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J427",
+      "questionText": "'দুধের মাছি' বাগধারাটির অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দুধের পোকা"
+        },
+        {
+          "letter": "B",
+          "text": "মিষ্টি খাবার"
+        },
+        {
+          "letter": "C",
+          "text": "স্বার্থপর শত্রু"
+        },
+        {
+          "letter": "D",
+          "text": "সুখের বন্ধু"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "দুধের মাছি = সুখের বন্ধু, স্বার্থপর বন্ধু।",
+      "topic": "বাগধারা",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J428",
+      "questionText": "'নুন আনতে পান্তা ফুরায়' বাগধারাটির অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চরম দারিদ্র্য"
+        },
+        {
+          "letter": "B",
+          "text": "অল্প আয়"
+        },
+        {
+          "letter": "C",
+          "text": "খাবারের অভাব"
+        },
+        {
+          "letter": "D",
+          "text": "লবণের অভাব"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "নুন আনতে পান্তা ফুরায় = চরম দারিদ্র্য।",
+      "topic": "বাগধারা",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J429",
+      "questionText": "'তেলে বেগুনে জ্বলা' বাগধারাটির অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গরম হওয়া"
+        },
+        {
+          "letter": "B",
+          "text": "তেলে ভাজা"
+        },
+        {
+          "letter": "C",
+          "text": "অত্যন্ত রাগ করা"
+        },
+        {
+          "letter": "D",
+          "text": "রান্না করা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "তেলে বেগুনে জ্বলা = অত্যন্ত রাগ করা।",
+      "topic": "বাগধারা",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J430",
+      "questionText": "'অকাল কুষ্মাণ্ড' বাগধারাটির অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অকালে ফল"
+        },
+        {
+          "letter": "B",
+          "text": "অকেজো জিনিস"
+        },
+        {
+          "letter": "C",
+          "text": "অপদার্থ"
+        },
+        {
+          "letter": "D",
+          "text": "কাঁচা কুমড়া"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "অকাল কুষ্মাণ্ড = অপদার্থ ব্যক্তি।",
+      "topic": "বাগধারা",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J431",
+      "questionText": "'আনন্দ' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "হর্ষ"
+        },
+        {
+          "letter": "B",
+          "text": "শোক"
+        },
+        {
+          "letter": "C",
+          "text": "বেদনা"
+        },
+        {
+          "letter": "D",
+          "text": "কষ্ট"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "আনন্দের সমার্থক: হর্ষ, উল্লাস।",
+      "topic": "সমার্থক শব্দ",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J432",
+      "questionText": "'বন্ধু' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শত্রু"
+        },
+        {
+          "letter": "B",
+          "text": "বৈরী"
+        },
+        {
+          "letter": "C",
+          "text": "অরি"
+        },
+        {
+          "letter": "D",
+          "text": "মিত্র"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "বন্ধুর সমার্থক: মিত্র, সখা।",
+      "topic": "সমার্থক শব্দ",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J433",
+      "questionText": "'শত্রু' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অরি"
+        },
+        {
+          "letter": "B",
+          "text": "মিত্র"
+        },
+        {
+          "letter": "C",
+          "text": "বন্ধু"
+        },
+        {
+          "letter": "D",
+          "text": "সখা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "শত্রুর সমার্থক: অরি, বৈরী।",
+      "topic": "সমার্থক শব্দ",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J434",
+      "questionText": "'ধন' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ঋণ"
+        },
+        {
+          "letter": "B",
+          "text": "ক্ষতি"
+        },
+        {
+          "letter": "C",
+          "text": "দারিদ্র্য"
+        },
+        {
+          "letter": "D",
+          "text": "সম্পদ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "ধনের সমার্থক: সম্পদ, অর্থ।",
+      "topic": "সমার্থক শব্দ",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J435",
+      "questionText": "'গৃহ' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মাঠ"
+        },
+        {
+          "letter": "B",
+          "text": "বন"
+        },
+        {
+          "letter": "C",
+          "text": "নদী"
+        },
+        {
+          "letter": "D",
+          "text": "আলয়"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "গৃহের সমার্থক: আলয়, ঘর।",
+      "topic": "সমার্থক শব্দ",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J436",
+      "questionText": "'মা' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পত্নী"
+        },
+        {
+          "letter": "B",
+          "text": "কন্যা"
+        },
+        {
+          "letter": "C",
+          "text": "ভগিনী"
+        },
+        {
+          "letter": "D",
+          "text": "জননী"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "মায়ের সমার্থক: জননী, মাতা।",
+      "topic": "সমার্থক শব্দ",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J437",
+      "questionText": "'সন্তান' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভ্রাতা"
+        },
+        {
+          "letter": "B",
+          "text": "তনয়"
+        },
+        {
+          "letter": "C",
+          "text": "পিতা"
+        },
+        {
+          "letter": "D",
+          "text": "জনক"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সন্তানের সমার্থক: তনয়, অপত্য।",
+      "topic": "সমার্থক শব্দ",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J438",
+      "questionText": "'স্ত্রী' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পত্নী"
+        },
+        {
+          "letter": "B",
+          "text": "কন্যা"
+        },
+        {
+          "letter": "C",
+          "text": "ভগিনী"
+        },
+        {
+          "letter": "D",
+          "text": "মাতা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "স্ত্রীর সমার্থক: পত্নী, ভার্যা।",
+      "topic": "সমার্থক শব্দ",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J439",
+      "questionText": "'আশা' শব্দের বিপরীতার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রত্যাশা"
+        },
+        {
+          "letter": "B",
+          "text": "কামনা"
+        },
+        {
+          "letter": "C",
+          "text": "আকাঙ্ক্ষা"
+        },
+        {
+          "letter": "D",
+          "text": "নিরাশা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "আশার বিপরীত নিরাশা।",
+      "topic": "বিপরীতার্থক শব্দ",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J440",
+      "questionText": "'বিশ্বাস' শব্দের বিপরীতার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভরসা"
+        },
+        {
+          "letter": "B",
+          "text": "অবিশ্বাস"
+        },
+        {
+          "letter": "C",
+          "text": "আস্থা"
+        },
+        {
+          "letter": "D",
+          "text": "শ্রদ্ধা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বিশ্বাসের বিপরীত অবিশ্বাস।",
+      "topic": "বিপরীতার্থক শব্দ",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J441",
+      "questionText": "'সম্মান' শব্দের বিপরীতার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অসম্মান"
+        },
+        {
+          "letter": "B",
+          "text": "মর্যাদা"
+        },
+        {
+          "letter": "C",
+          "text": "গৌরব"
+        },
+        {
+          "letter": "D",
+          "text": "শ্রদ্ধা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সম্মানের বিপরীত অসম্মান।",
+      "topic": "বিপরীতার্থক শব্দ",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J442",
+      "questionText": "'সফল' শব্দের বিপরীতার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বিফল"
+        },
+        {
+          "letter": "B",
+          "text": "সার্থক"
+        },
+        {
+          "letter": "C",
+          "text": "জয়ী"
+        },
+        {
+          "letter": "D",
+          "text": "কৃতকার্য"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সফলের বিপরীত বিফল।",
+      "topic": "বিপরীতার্থক শব্দ",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J443",
+      "questionText": "'উদয়' শব্দের বিপরীতার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অস্ত"
+        },
+        {
+          "letter": "B",
+          "text": "আবির্ভাব"
+        },
+        {
+          "letter": "C",
+          "text": "উত্থান"
+        },
+        {
+          "letter": "D",
+          "text": "প্রকাশ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "উদয়ের বিপরীত অস্ত।",
+      "topic": "বিপরীতার্থক শব্দ",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J444",
+      "questionText": "'চঞ্চল' শব্দের বিপরীতার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অস্থির"
+        },
+        {
+          "letter": "B",
+          "text": "চপল"
+        },
+        {
+          "letter": "C",
+          "text": "শান্ত"
+        },
+        {
+          "letter": "D",
+          "text": "দুরন্ত"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "চঞ্চলের বিপরীত শান্ত।",
+      "topic": "বিপরীতার্থক শব্দ",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J445",
+      "questionText": "'কোমল' শব্দের বিপরীতার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নরম"
+        },
+        {
+          "letter": "B",
+          "text": "মসৃণ"
+        },
+        {
+          "letter": "C",
+          "text": "কঠোর"
+        },
+        {
+          "letter": "D",
+          "text": "মৃদু"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "কোমলের বিপরীত কঠোর।",
+      "topic": "বিপরীতার্থক শব্দ",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J446",
+      "questionText": "'উজ্জ্বল' শব্দের বিপরীতার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "উজ্জ্বলতর"
+        },
+        {
+          "letter": "B",
+          "text": "দীপ্ত"
+        },
+        {
+          "letter": "C",
+          "text": "প্রখর"
+        },
+        {
+          "letter": "D",
+          "text": "ম্লান"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "উজ্জ্বলের বিপরীত ম্লান।",
+      "topic": "বিপরীতার্থক শব্দ",
+      "difficulty": "easy",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J447",
+      "questionText": "'সমীচীন' শব্দের শুদ্ধ বানান কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সোমীচীন"
+        },
+        {
+          "letter": "B",
+          "text": "সমিচীন"
+        },
+        {
+          "letter": "C",
+          "text": "সমীচীন"
+        },
+        {
+          "letter": "D",
+          "text": "সমীচিন"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "শুদ্ধ বানান 'সমীচীন'।",
+      "topic": "শুদ্ধ বানান",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J448",
+      "questionText": "'শ্রদ্ধাঞ্জলি' শব্দের শুদ্ধ বানান কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শ্রদ্ধাঞ্জলি"
+        },
+        {
+          "letter": "B",
+          "text": "শ্রদ্ধান্জলি"
+        },
+        {
+          "letter": "C",
+          "text": "স্রদ্ধাঞ্জলি"
+        },
+        {
+          "letter": "D",
+          "text": "শ্রদ্ধাঞ্জলী"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "শুদ্ধ বানান 'শ্রদ্ধাঞ্জলি'।",
+      "topic": "শুদ্ধ বানান",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J449",
+      "questionText": "'জ্যোৎস্না' শব্দের শুদ্ধ বানান কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জ্যোৎস্না"
+        },
+        {
+          "letter": "B",
+          "text": "জ্যোত্স্না"
+        },
+        {
+          "letter": "C",
+          "text": "জোৎস্না"
+        },
+        {
+          "letter": "D",
+          "text": "জ্যোস্না"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "শুদ্ধ বানান 'জ্যোৎস্না'।",
+      "topic": "শুদ্ধ বানান",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J450",
+      "questionText": "'সন্ন্যাসী' শব্দের শুদ্ধ বানান কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সন্ন্যাসি"
+        },
+        {
+          "letter": "B",
+          "text": "সন্যাসী"
+        },
+        {
+          "letter": "C",
+          "text": "সন্নাসী"
+        },
+        {
+          "letter": "D",
+          "text": "সন্ন্যাসী"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "শুদ্ধ বানান 'সন্ন্যাসী'।",
+      "topic": "শুদ্ধ বানান",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J451",
+      "questionText": "'অধ্যবসায়' শব্দের শুদ্ধ বানান কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অধ্যবসাই"
+        },
+        {
+          "letter": "B",
+          "text": "অধ্যবসায়া"
+        },
+        {
+          "letter": "C",
+          "text": "অধ্যবসায়"
+        },
+        {
+          "letter": "D",
+          "text": "অধ্যাবসায়"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "শুদ্ধ বানান 'অধ্যবসায়'।",
+      "topic": "শুদ্ধ বানান",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J452",
+      "questionText": "'নৈপুণ্য' শব্দের শুদ্ধ বানান কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নৈপুণ্য"
+        },
+        {
+          "letter": "B",
+          "text": "নইপুণ্য"
+        },
+        {
+          "letter": "C",
+          "text": "নৈপূণ্য"
+        },
+        {
+          "letter": "D",
+          "text": "নৈপুন্য"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "শুদ্ধ বানান 'নৈপুণ্য'।",
+      "topic": "শুদ্ধ বানান",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J453",
+      "questionText": "'স্বাধীনতা' শব্দের শুদ্ধ বানান কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "স্বাধীনতা"
+        },
+        {
+          "letter": "B",
+          "text": "স্বাধিনতা"
+        },
+        {
+          "letter": "C",
+          "text": "স্বাধীনত"
+        },
+        {
+          "letter": "D",
+          "text": "স্বধীনতা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "শুদ্ধ বানান 'স্বাধীনতা'।",
+      "topic": "শুদ্ধ বানান",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J454",
+      "questionText": "'প্রত্যাশা' শব্দের শুদ্ধ বানান কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রত্যাশা"
+        },
+        {
+          "letter": "B",
+          "text": "প্রত্যাশ্যা"
+        },
+        {
+          "letter": "C",
+          "text": "প্রত্যাষা"
+        },
+        {
+          "letter": "D",
+          "text": "প্রত্যশা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "শুদ্ধ বানান 'প্রত্যাশা'।",
+      "topic": "শুদ্ধ বানান",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J455",
+      "questionText": "'যা কখনো মরে না' — এক কথায় কী হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অবিনশ্বর"
+        },
+        {
+          "letter": "B",
+          "text": "চিরঞ্জীব"
+        },
+        {
+          "letter": "C",
+          "text": "অমৃত"
+        },
+        {
+          "letter": "D",
+          "text": "অমর"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "যা কখনো মরে না = অমর।",
+      "topic": "বাক্য সংকোচন",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J456",
+      "questionText": "'যা করা যায় না' — এক কথায় কী হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অসম্ভব"
+        },
+        {
+          "letter": "B",
+          "text": "দুঃসাধ্য"
+        },
+        {
+          "letter": "C",
+          "text": "অসাধ্য"
+        },
+        {
+          "letter": "D",
+          "text": "অকরণীয়"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "যা করা যায় না = অসাধ্য।",
+      "topic": "বাক্য সংকোচন",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J457",
+      "questionText": "'যা দেখা হয়নি' — এক কথায় কী হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অজানা"
+        },
+        {
+          "letter": "B",
+          "text": "অদৃশ্য"
+        },
+        {
+          "letter": "C",
+          "text": "অদেখা"
+        },
+        {
+          "letter": "D",
+          "text": "অদৃষ্ট"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "যা দেখা হয়নি = অদৃষ্ট।",
+      "topic": "বাক্য সংকোচন",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J458",
+      "questionText": "'যা ভাবা যায় না' — এক কথায় কী হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সম্ভব"
+        },
+        {
+          "letter": "B",
+          "text": "অভাবনীয়"
+        },
+        {
+          "letter": "C",
+          "text": "কল্পনীয়"
+        },
+        {
+          "letter": "D",
+          "text": "ভাবনীয়"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "যা ভাবা যায় না তাকে অভাবনীয় বলে।",
+      "topic": "বাক্য সংকোচন",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J459",
+      "questionText": "'যা লেখা হয়নি' — এক কথায় কী হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অলেখ্য"
+        },
+        {
+          "letter": "B",
+          "text": "অলিখিত"
+        },
+        {
+          "letter": "C",
+          "text": "অদৃশ্য"
+        },
+        {
+          "letter": "D",
+          "text": "অজ্ঞাত"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "যা লেখা হয়নি = অলিখিত।",
+      "topic": "বাক্য সংকোচন",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J460",
+      "questionText": "'যা জানা যায় না' — এক কথায় কী হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অজ্ঞাত"
+        },
+        {
+          "letter": "B",
+          "text": "অদৃশ্য"
+        },
+        {
+          "letter": "C",
+          "text": "অবোধ্য"
+        },
+        {
+          "letter": "D",
+          "text": "অজানা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "যা জানা যায় না = অজ্ঞাত।",
+      "topic": "বাক্য সংকোচন",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J461",
+      "questionText": "'সুন্দরী' শব্দে কোন প্রত্যয় যুক্ত হয়েছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আ"
+        },
+        {
+          "letter": "B",
+          "text": "ই"
+        },
+        {
+          "letter": "C",
+          "text": "ঈ"
+        },
+        {
+          "letter": "D",
+          "text": "অ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সুন্দর + ঈ = সুন্দরী।",
+      "topic": "প্রত্যয়",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J462",
+      "questionText": "'অনাচার' শব্দে কোন উপসর্গ আছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আচার"
+        },
+        {
+          "letter": "B",
+          "text": "অন্"
+        },
+        {
+          "letter": "C",
+          "text": "অ"
+        },
+        {
+          "letter": "D",
+          "text": "না"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "অন্ + আচার = অনাচার; 'অন্' উপসর্গ।",
+      "topic": "উপসর্গ",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J463",
+      "questionText": "'নিরাকার' শব্দে কোন উপসর্গ আছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নি"
+        },
+        {
+          "letter": "B",
+          "text": "আকার"
+        },
+        {
+          "letter": "C",
+          "text": "নির্"
+        },
+        {
+          "letter": "D",
+          "text": "রা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "নির্ + আকার = নিরাকার; 'নির্' উপসর্গ।",
+      "topic": "উপসর্গ",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J464",
+      "questionText": "'প্রত্যাগমন' শব্দে কোন উপসর্গ আছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ত্যা"
+        },
+        {
+          "letter": "B",
+          "text": "প্রতি"
+        },
+        {
+          "letter": "C",
+          "text": "গমন"
+        },
+        {
+          "letter": "D",
+          "text": "প্র"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "প্রতি + আগমন = প্রত্যাগমন; 'প্রতি' উপসর্গ।",
+      "topic": "উপসর্গ",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J465",
+      "questionText": "'উপকার' শব্দে কোন উপসর্গ আছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "উ"
+        },
+        {
+          "letter": "B",
+          "text": "উপ"
+        },
+        {
+          "letter": "C",
+          "text": "প"
+        },
+        {
+          "letter": "D",
+          "text": "কার"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "উপ + কার = উপকার; 'উপ' উপসর্গ।",
+      "topic": "উপসর্গ",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J466",
+      "questionText": "'আনন্দমঠ' উপন্যাসের রচয়িতা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রবীন্দ্রনাথ ঠাকুর"
+        },
+        {
+          "letter": "B",
+          "text": "শরৎচন্দ্র চট্টোপাধ্যায়"
+        },
+        {
+          "letter": "C",
+          "text": "মাইকেল মধুসূদন দত্ত"
+        },
+        {
+          "letter": "D",
+          "text": "বঙ্কিমচন্দ্র চট্টোপাধ্যায়"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'আনন্দমঠ' বঙ্কিমচন্দ্র চট্টোপাধ্যায়ের রচনা।",
+      "topic": "সাহিত্য",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J467",
+      "questionText": "'দুর্গেশনন্দিনী' উপন্যাসের রচয়িতা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তারাশঙ্কর বন্দ্যোপাধ্যায়"
+        },
+        {
+          "letter": "B",
+          "text": "বিভূতিভূষণ বন্দ্যোপাধ্যায়"
+        },
+        {
+          "letter": "C",
+          "text": "বঙ্কিমচন্দ্র চট্টোপাধ্যায়"
+        },
+        {
+          "letter": "D",
+          "text": "শরৎচন্দ্র চট্টোপাধ্যায়"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'দুর্গেশনন্দিনী' বঙ্কিমচন্দ্র চট্টোপাধ্যায়ের রচনা।",
+      "topic": "সাহিত্য",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J468",
+      "questionText": "'চোখের বালি' উপন্যাসের রচয়িতা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মানিক বন্দ্যোপাধ্যায়"
+        },
+        {
+          "letter": "B",
+          "text": "শরৎচন্দ্র চট্টোপাধ্যায়"
+        },
+        {
+          "letter": "C",
+          "text": "বঙ্কিমচন্দ্র চট্টোপাধ্যায়"
+        },
+        {
+          "letter": "D",
+          "text": "রবীন্দ্রনাথ ঠাকুর"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'চোখের বালি' রবীন্দ্রনাথ ঠাকুরের রচনা।",
+      "topic": "সাহিত্য",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J469",
+      "questionText": "'সোনার তরী' কাব্যগ্রন্থের রচয়িতা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রবীন্দ্রনাথ ঠাকুর"
+        },
+        {
+          "letter": "B",
+          "text": "কাজী নজরুল ইসলাম"
+        },
+        {
+          "letter": "C",
+          "text": "জসীমউদ্দীন"
+        },
+        {
+          "letter": "D",
+          "text": "জীবনানন্দ দাশ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'সোনার তরী' রবীন্দ্রনাথ ঠাকুরের রচনা।",
+      "topic": "সাহিত্য",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J470",
+      "questionText": "'অগ্নিবীণা' কাব্যগ্রন্থের রচয়িতা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সুকান্ত ভট্টাচার্য"
+        },
+        {
+          "letter": "B",
+          "text": "রবীন্দ্রনাথ ঠাকুর"
+        },
+        {
+          "letter": "C",
+          "text": "কাজী নজরুল ইসলাম"
+        },
+        {
+          "letter": "D",
+          "text": "জসীমউদ্দীন"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'অগ্নিবীণা' কাজী নজরুল ইসলামের রচনা।",
+      "topic": "সাহিত্য",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J471",
+      "questionText": "'ছাড়পত্র' কাব্যগ্রন্থের রচয়িতা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ফররুখ আহমদ"
+        },
+        {
+          "letter": "B",
+          "text": "সুকান্ত ভট্টাচার্য"
+        },
+        {
+          "letter": "C",
+          "text": "জীবনানন্দ দাশ"
+        },
+        {
+          "letter": "D",
+          "text": "কাজী নজরুল ইসলাম"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'ছাড়পত্র' সুকান্ত ভট্টাচার্যের রচনা।",
+      "topic": "সাহিত্য",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J472",
+      "questionText": "'রাজসিংহ' উপন্যাসের রচয়িতা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বঙ্কিমচন্দ্র চট্টোপাধ্যায়"
+        },
+        {
+          "letter": "B",
+          "text": "মাইকেল মধুসূদন দত্ত"
+        },
+        {
+          "letter": "C",
+          "text": "রবীন্দ্রনাথ ঠাকুর"
+        },
+        {
+          "letter": "D",
+          "text": "শরৎচন্দ্র চট্টোপাধ্যায়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'রাজসিংহ' উপন্যাসের রচয়িতা বঙ্কিমচন্দ্র চট্টোপাধ্যায়।",
+      "topic": "সাহিত্য",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J473",
+      "questionText": "'পদ্মা নদীর মাঝি' উপন্যাসের রচয়িতা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বিভূতিভূষণ বন্দ্যোপাধ্যায়"
+        },
+        {
+          "letter": "B",
+          "text": "মানিক বন্দ্যোপাধ্যায়"
+        },
+        {
+          "letter": "C",
+          "text": "তারাশঙ্কর বন্দ্যোপাধ্যায়"
+        },
+        {
+          "letter": "D",
+          "text": "শরৎচন্দ্র চট্টোপাধ্যায়"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'পদ্মা নদীর মাঝি' মানিক বন্দ্যোপাধ্যায়ের রচনা।",
+      "topic": "সাহিত্য",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J474",
+      "questionText": "বাংলা সাহিত্যের প্রথম নাটক কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শর্মিষ্ঠা"
+        },
+        {
+          "letter": "B",
+          "text": "ভদ্রার্জুন"
+        },
+        {
+          "letter": "C",
+          "text": "কৃষ্ণকুমারী"
+        },
+        {
+          "letter": "D",
+          "text": "নীলদর্পণ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "তারাচরণ শিকদারের 'ভদ্রার্জুন' বাংলা সাহিত্যের প্রথম নাটক।",
+      "topic": "সাহিত্য",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    },
+    {
+      "id": "JOBQ-J475",
+      "questionText": "রবীন্দ্রনাথ ঠাকুর জন্মগ্রহণ করেন কত সালে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৮২৪"
+        },
+        {
+          "letter": "B",
+          "text": "১৮৯৯"
+        },
+        {
+          "letter": "C",
+          "text": "১৮৬০"
+        },
+        {
+          "letter": "D",
+          "text": "১৮৬১"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "রবীন্দ্রনাথ ঠাকুর ১৮৬১ সালে জন্মগ্রহণ করেন।",
+      "topic": "সাহিত্য",
+      "difficulty": "medium",
+      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
+    }
+  ]
+}

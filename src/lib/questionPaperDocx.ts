@@ -17,7 +17,7 @@
 //
 // ZERO SERVER STORAGE: generation is 100% client-side; the .docx is
 // built in memory and downloaded via a blob URL. No server cost.
-import { QPG_BORDER_CREDIT, qpgPaperSections, type QpgPaper } from './questionPaper';
+import { QPG_BORDER_CREDIT, QPG_VERIFIED_CHAPTER_ID, qpgPaperSections, type QpgPaper } from './questionPaper';
 
 export interface QpgDocxOptions {
   /** Pro gate — must be true or the export throws. */
@@ -56,6 +56,12 @@ export async function buildPaperDocxDocument(
   }
   const { AlignmentType, Document, HeadingLevel, Paragraph, TextRun } = await import('docx');
   const s = paper.setup;
+  // Empty-section wording splits per paper (29 Nov 2026) — same rule
+  // as buildPaperDom in ./questionPaperPdf: verified only when every
+  // question in the paper comes from the BCS English batch.
+  const paperVerified =
+    paper.questions.length > 0 &&
+    paper.questions.every((q) => q.chapterId === QPG_VERIFIED_CHAPTER_ID);
   const children: import('docx').Paragraph[] = [];
 
   children.push(
@@ -149,7 +155,7 @@ export async function buildPaperDocxDocument(
     }
     if (section.questionIds.length === 0) {
       children.push(
-        new Paragraph({ text: 'এই বিভাগের যাচাইকৃত প্রশ্ন এখনো তৈরি হয়নি।' }),
+        new Paragraph({ text: paperVerified ? 'এই বিভাগের যাচাইকৃত প্রশ্ন এখনো তৈরি হয়নি।' : 'এই বিভাগের অনুশীলন প্রশ্ন এখনো তৈরি হয়নি।' }),
       );
     }
   }

@@ -1,0 +1,5250 @@
+{
+  "slug": "job-bank-bangla",
+  "bank": "job",
+  "kind": "practice",
+  "exam": "bank",
+  "examBn": "ব্যাংক",
+  "subject": "Bangla",
+  "subjectBn": "বাংলা",
+  "count": 194,
+  "questions": [
+    {
+      "id": "JOBQ-D235",
+      "questionText": "'পরমেশ্বর' শব্দের সন্ধি বিচ্ছেদ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পরম + ঈশ্বর"
+        },
+        {
+          "letter": "B",
+          "text": "পর + মেশ্বর"
+        },
+        {
+          "letter": "C",
+          "text": "পরম + ইশ্বর"
+        },
+        {
+          "letter": "D",
+          "text": "পরমা + ঈশ্বর"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "পরম + ঈশ্বর = পরমেশ্বর (অ + ঈ = এ)।",
+      "topic": "ব্যাকরণ — সন্ধি",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D236",
+      "questionText": "'রবীন্দ্র' শব্দের সন্ধি বিচ্ছেদ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রব + ইন্দ্র"
+        },
+        {
+          "letter": "B",
+          "text": "রবি + ঈন্দ্র"
+        },
+        {
+          "letter": "C",
+          "text": "রবী + ইন্দ্র"
+        },
+        {
+          "letter": "D",
+          "text": "রবি + ইন্দ্র"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "রবি + ইন্দ্র = রবীন্দ্র (ই + ই = ঈ)।",
+      "topic": "ব্যাকরণ — সন্ধি",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D237",
+      "questionText": "'উদয়' শব্দের সন্ধি বিচ্ছেদ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "উদ + অয়"
+        },
+        {
+          "letter": "B",
+          "text": "উৎ + অয়"
+        },
+        {
+          "letter": "C",
+          "text": "উৎ + আয়"
+        },
+        {
+          "letter": "D",
+          "text": "উ + দয়"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'উদয়' = উৎ + অয় (ৎ + অ = দ)।",
+      "topic": "ব্যাকরণ — সন্ধি",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D238",
+      "questionText": "'নীলকণ্ঠ' কোন সমাস?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দ্বিগু"
+        },
+        {
+          "letter": "B",
+          "text": "বহুব্রীহি"
+        },
+        {
+          "letter": "C",
+          "text": "তৎপুরুষ"
+        },
+        {
+          "letter": "D",
+          "text": "কর্মধারয়"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'নীলকণ্ঠ' = নীল কণ্ঠ যার (শিব) — বহুব্রীহি সমাস।",
+      "topic": "ব্যাকরণ — সমাস",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D239",
+      "questionText": "'সিংহাসন' কোন সমাস?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দ্বন্দ্ব"
+        },
+        {
+          "letter": "B",
+          "text": "বহুব্রীহি"
+        },
+        {
+          "letter": "C",
+          "text": "মধ্যপদলোপী কর্মধারয়"
+        },
+        {
+          "letter": "D",
+          "text": "দ্বিগু"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'সিংহাসন' = সিংহ চিহ্নিত আসন — মধ্যপদলোপী কর্মধারয়।",
+      "topic": "ব্যাকরণ — সমাস",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D240",
+      "questionText": "'দম্পতি' কোন সমাস?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দ্বন্দ্ব"
+        },
+        {
+          "letter": "B",
+          "text": "দ্বিগু"
+        },
+        {
+          "letter": "C",
+          "text": "অব্যয়ীভাব"
+        },
+        {
+          "letter": "D",
+          "text": "তৎপুরুষ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'দম্পতি' = জায়া ও পতি — দ্বন্দ্ব সমাস।",
+      "topic": "ব্যাকরণ — সমাস",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D242",
+      "questionText": "'তাসের ঘর' বাগধারার অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জুয়ার আড্ডা"
+        },
+        {
+          "letter": "B",
+          "text": "শক্ত ঘর"
+        },
+        {
+          "letter": "C",
+          "text": "বড় বাড়ি"
+        },
+        {
+          "letter": "D",
+          "text": "ক্ষণস্থায়ী বস্তু"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'তাসের ঘর' অর্থ ক্ষণস্থায়ী বস্তু — যা সহজেই ভেঙে যায়।",
+      "topic": "ব্যাকরণ — বাগধারা",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D243",
+      "questionText": "'যা শোনা যায়নি' — এক কথায় কী হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শ্রবণীয়"
+        },
+        {
+          "letter": "B",
+          "text": "অশ্রুত"
+        },
+        {
+          "letter": "C",
+          "text": "শ্রুত"
+        },
+        {
+          "letter": "D",
+          "text": "ধ্বনি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "যা শোনা যায়নি তাকে অশ্রুত বলে।",
+      "topic": "ব্যাকরণ — এক কথায় প্রকাশ",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D244",
+      "questionText": "'একই গুরুর শিষ্য' — এক কথায় কী হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শিষ্য"
+        },
+        {
+          "letter": "B",
+          "text": "সতীর্থ"
+        },
+        {
+          "letter": "C",
+          "text": "সহপাঠী"
+        },
+        {
+          "letter": "D",
+          "text": "গুরুভাই"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "একই গুরুর শিষ্যকে 'সতীর্থ' বলে।",
+      "topic": "ব্যাকরণ — এক কথায় প্রকাশ",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D245",
+      "questionText": "'আবির্ভাব'-এর বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "স্বভাব"
+        },
+        {
+          "letter": "B",
+          "text": "তিরোভাব"
+        },
+        {
+          "letter": "C",
+          "text": "প্রভাব"
+        },
+        {
+          "letter": "D",
+          "text": "অভাব"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'আবির্ভাব'-এর বিপরীত 'তিরোভাব'।",
+      "topic": "ব্যাকরণ — বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D246",
+      "questionText": "'পরাজয়' শব্দে উপসর্গ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পরা"
+        },
+        {
+          "letter": "B",
+          "text": "জয়"
+        },
+        {
+          "letter": "C",
+          "text": "পর"
+        },
+        {
+          "letter": "D",
+          "text": "অ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'পরাজয়' = পরা + জয়; 'পরা' উপসর্গ।",
+      "topic": "ব্যাকরণ — উপসর্গ",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D247",
+      "questionText": "কোনটি 'সমীচীন' শব্দের শুদ্ধ বানান?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সমীচীন"
+        },
+        {
+          "letter": "B",
+          "text": "সমীচিন"
+        },
+        {
+          "letter": "C",
+          "text": "সমিচীন"
+        },
+        {
+          "letter": "D",
+          "text": "সোমীচীন"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'সমীচীন' শব্দের শুদ্ধ বানান 'সমীচীন'।",
+      "topic": "ব্যাকরণ — শুদ্ধ বানান",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D249",
+      "questionText": "বাংলা ভাষার উৎপত্তি কোন ভাষা থেকে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সংস্কৃত"
+        },
+        {
+          "letter": "B",
+          "text": "অর্ধমাগধী"
+        },
+        {
+          "letter": "C",
+          "text": "পালি"
+        },
+        {
+          "letter": "D",
+          "text": "মাগধী প্রাকৃত"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "বাংলা ভাষার উৎপত্তি মাগধী প্রাকৃত থেকে বলে ধরা হয়।",
+      "topic": "বাংলা ভাষার ইতিহাস",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D250",
+      "questionText": "'মেঘনাদবধ কাব্য' কে রচনা করেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বঙ্কিমচন্দ্র চট্টোপাধ্যায়"
+        },
+        {
+          "letter": "B",
+          "text": "ঈশ্বরচন্দ্র বিদ্যাসাগর"
+        },
+        {
+          "letter": "C",
+          "text": "মাইকেল মধুসূদন দত্ত"
+        },
+        {
+          "letter": "D",
+          "text": "রবীন্দ্রনাথ ঠাকুর"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'মেঘনাদবধ কাব্য' (১৮৬১) মাইকেল মধুসূদন দত্তের অমিত্রাক্ষর ছন্দের মহাকাব্য।",
+      "topic": "বাংলা সাহিত্য — কাব্য",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D251",
+      "questionText": "'কপালকুণ্ডলা' উপন্যাসের লেখক কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শরৎচন্দ্র চট্টোপাধ্যায়"
+        },
+        {
+          "letter": "B",
+          "text": "রবীন্দ্রনাথ ঠাকুর"
+        },
+        {
+          "letter": "C",
+          "text": "বঙ্কিমচন্দ্র চট্টোপাধ্যায়"
+        },
+        {
+          "letter": "D",
+          "text": "তারাশঙ্কর বন্দ্যোপাধ্যায়"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'কপালকুণ্ডলা' (১৮৬৬) বঙ্কিমচন্দ্র চট্টোপাধ্যায়ের উপন্যাস।",
+      "topic": "বাংলা সাহিত্য — উপন্যাস",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D253",
+      "questionText": "'গোরা' উপন্যাসের লেখক কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মানিক বন্দ্যোপাধ্যায়"
+        },
+        {
+          "letter": "B",
+          "text": "শরৎচন্দ্র চট্টোপাধ্যায়"
+        },
+        {
+          "letter": "C",
+          "text": "রবীন্দ্রনাথ ঠাকুর"
+        },
+        {
+          "letter": "D",
+          "text": "বঙ্কিমচন্দ্র চট্টোপাধ্যায়"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'গোরা' (১৯১০) রবীন্দ্রনাথ ঠাকুরের উপন্যাস।",
+      "topic": "বাংলা সাহিত্য — উপন্যাস",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D255",
+      "questionText": "'আরণ্যক' উপন্যাসের লেখক কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মানিক বন্দ্যোপাধ্যায়"
+        },
+        {
+          "letter": "B",
+          "text": "তারাশঙ্কর বন্দ্যোপাধ্যায়"
+        },
+        {
+          "letter": "C",
+          "text": "শরৎচন্দ্র চট্টোপাধ্যায়"
+        },
+        {
+          "letter": "D",
+          "text": "বিভূতিভূষণ বন্দ্যোপাধ্যায়"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'আরণ্যক' (১৯৩৯) বিভূতিভূষণ বন্দ্যোপাধ্যায়ের উপন্যাস।",
+      "topic": "বাংলা সাহিত্য — উপন্যাস",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D257",
+      "questionText": "'সংসপ্তক' উপন্যাসের লেখক কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শওকত ওসমান"
+        },
+        {
+          "letter": "B",
+          "text": "সৈয়দ ওয়ালীউল্লাহ"
+        },
+        {
+          "letter": "C",
+          "text": "শহীদুল্লা কায়সার"
+        },
+        {
+          "letter": "D",
+          "text": "আখতারুজ্জামান ইলিয়াস"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'সংসপ্তক' (১৯৬৫) শহীদুল্লা কায়সারের উপন্যাস।",
+      "topic": "বাংলা সাহিত্য — উপন্যাস",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D259",
+      "questionText": "'বন্দী শিবির থেকে' কাব্যগ্রন্থের কবি কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শামসুর রাহমান"
+        },
+        {
+          "letter": "B",
+          "text": "আল মাহমুদ"
+        },
+        {
+          "letter": "C",
+          "text": "নির্মলেন্দু গুণ"
+        },
+        {
+          "letter": "D",
+          "text": "আহসান হাবীব"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'বন্দী শিবির থেকে' (১৯৭২) শামসুর রাহমানের মুক্তিযুদ্ধভিত্তিক কাব্যগ্রন্থ।",
+      "topic": "বাংলা সাহিত্য — কবিতা",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D584",
+      "questionText": "'উল্লাস' শব্দের সন্ধি বিচ্ছেদ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "উ + ল্লাস"
+        },
+        {
+          "letter": "B",
+          "text": "উল্ + লাস"
+        },
+        {
+          "letter": "C",
+          "text": "উৎ + লাস"
+        },
+        {
+          "letter": "D",
+          "text": "উল + লাস"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "উৎ + লাস = উল্লাস।",
+      "topic": "ব্যাকরণ — সন্ধি",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D585",
+      "questionText": "'দুর্নীতি' শব্দের সন্ধি বিচ্ছেদ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দু + র্নীতি"
+        },
+        {
+          "letter": "B",
+          "text": "দুর্ন + নীতি"
+        },
+        {
+          "letter": "C",
+          "text": "দুর + নীতি"
+        },
+        {
+          "letter": "D",
+          "text": "দুঃ + নীতি"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "দুঃ + নীতি = দুর্নীতি।",
+      "topic": "ব্যাকরণ — সন্ধি",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D586",
+      "questionText": "'দশানন' কোন সমাস?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বহুব্রীহি"
+        },
+        {
+          "letter": "B",
+          "text": "দ্বিগু"
+        },
+        {
+          "letter": "C",
+          "text": "তৎপুরুষ"
+        },
+        {
+          "letter": "D",
+          "text": "কর্মধারয়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'দশানন' = দশ আনন যার (রাবণ) — বহুব্রীহি সমাস।",
+      "topic": "ব্যাকরণ — সমাস",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D587",
+      "questionText": "'আমরণ' কোন সমাস?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দ্বন্দ্ব"
+        },
+        {
+          "letter": "B",
+          "text": "তৎপুরুষ"
+        },
+        {
+          "letter": "C",
+          "text": "অব্যয়ীভাব"
+        },
+        {
+          "letter": "D",
+          "text": "কর্মধারয়"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'আমরণ' = মরণ পর্যন্ত — অব্যয়ীভাব সমাস।",
+      "topic": "ব্যাকরণ — সমাস",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D588",
+      "questionText": "'টাকায় কী না হয়' — 'টাকায়' কোন কারক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অধিকরণ"
+        },
+        {
+          "letter": "B",
+          "text": "কর্ম"
+        },
+        {
+          "letter": "C",
+          "text": "করণ"
+        },
+        {
+          "letter": "D",
+          "text": "অপাদান"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "যার সাহায্যে ক্রিয়া সম্পন্ন হয় তা করণ কারক; 'টাকায়' করণ কারক।",
+      "topic": "ব্যাকরণ — কারক",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D589",
+      "questionText": "'ভিক্ষুককে ভিক্ষা দাও' — 'ভিক্ষুককে' কোন কারক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সম্প্রদান"
+        },
+        {
+          "letter": "B",
+          "text": "কর্ম"
+        },
+        {
+          "letter": "C",
+          "text": "করণ"
+        },
+        {
+          "letter": "D",
+          "text": "অপাদান"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "যাকে স্বত্ব ত্যাগ করে কিছু দেওয়া হয় তা সম্প্রদান কারক।",
+      "topic": "ব্যাকরণ — কারক",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D590",
+      "questionText": "'কানকাটা' বাগধারার অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বধির"
+        },
+        {
+          "letter": "B",
+          "text": "সাহসী"
+        },
+        {
+          "letter": "C",
+          "text": "চালাক"
+        },
+        {
+          "letter": "D",
+          "text": "নির্লজ্জ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'কানকাটা' অর্থ নির্লজ্জ ব্যক্তি।",
+      "topic": "ব্যাকরণ — বাগধারা",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D592",
+      "questionText": "'যা পূর্বে ছিল এখন নেই' — এক কথায় কী হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রাক্তন"
+        },
+        {
+          "letter": "B",
+          "text": "ভূতপূর্ব"
+        },
+        {
+          "letter": "C",
+          "text": "সাবেক"
+        },
+        {
+          "letter": "D",
+          "text": "অতীত"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "যা পূর্বে ছিল এখন নেই তাকে 'ভূতপূর্ব' বলে।",
+      "topic": "ব্যাকরণ — এক কথায় প্রকাশ",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D593",
+      "questionText": "'যা আগে শোনা যায়নি' — এক কথায় কী হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অশ্রুত"
+        },
+        {
+          "letter": "B",
+          "text": "অজানা"
+        },
+        {
+          "letter": "C",
+          "text": "অশ্রুতপূর্ব"
+        },
+        {
+          "letter": "D",
+          "text": "নতুন"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "যা আগে শোনা যায়নি তাকে এক কথায় 'অশ্রুতপূর্ব' বলে।",
+      "topic": "ব্যাকরণ — এক কথায় প্রকাশ",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D594",
+      "questionText": "'উদয়'-এর বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অবনতি"
+        },
+        {
+          "letter": "B",
+          "text": "সূর্যাস্ত"
+        },
+        {
+          "letter": "C",
+          "text": "অস্ত"
+        },
+        {
+          "letter": "D",
+          "text": "অন্ধকার"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'উদয়'-এর বিপরীত 'অস্ত'।",
+      "topic": "ব্যাকরণ — বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D595",
+      "questionText": "'সুখ্যাতি' শব্দে উপসর্গ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সুখ"
+        },
+        {
+          "letter": "B",
+          "text": "খ্যাতি"
+        },
+        {
+          "letter": "C",
+          "text": "তি"
+        },
+        {
+          "letter": "D",
+          "text": "সু"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'সুখ্যাতি' = সু + খ্যাতি; 'সু' উপসর্গ।",
+      "topic": "ব্যাকরণ — উপসর্গ",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D596",
+      "questionText": "'ঢাকাই' শব্দে প্রত্যয় কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আই"
+        },
+        {
+          "letter": "B",
+          "text": "ঢাকা"
+        },
+        {
+          "letter": "C",
+          "text": "কাই"
+        },
+        {
+          "letter": "D",
+          "text": "ই"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ঢাকা + আই = ঢাকাই; 'আই' প্রত্যয়।",
+      "topic": "ব্যাকরণ — প্রত্যয়",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D597",
+      "questionText": "'ডাকঘর' নাটকের রচয়িতা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দীনবন্ধু মিত্র"
+        },
+        {
+          "letter": "B",
+          "text": "রবীন্দ্রনাথ ঠাকুর"
+        },
+        {
+          "letter": "C",
+          "text": "দ্বিজেন্দ্রলাল রায়"
+        },
+        {
+          "letter": "D",
+          "text": "শরৎচন্দ্র চট্টোপাধ্যায়"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'ডাকঘর' (১৯১২) রবীন্দ্রনাথ ঠাকুরের নাটক।",
+      "topic": "বাংলা সাহিত্য — নাটক",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D598",
+      "questionText": "'চতুরঙ্গ' উপন্যাসের লেখক কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রবীন্দ্রনাথ ঠাকুর"
+        },
+        {
+          "letter": "B",
+          "text": "শরৎচন্দ্র চট্টোপাধ্যায়"
+        },
+        {
+          "letter": "C",
+          "text": "মানিক বন্দ্যোপাধ্যায়"
+        },
+        {
+          "letter": "D",
+          "text": "বিভূতিভূষণ বন্দ্যোপাধ্যায়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'চতুরঙ্গ' (১৯১৬) রবীন্দ্রনাথ ঠাকুরের উপন্যাস।",
+      "topic": "বাংলা সাহিত্য — উপন্যাস",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D599",
+      "questionText": "'যোগাযোগ' উপন্যাসের লেখক কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তারাশঙ্কর বন্দ্যোপাধ্যায়"
+        },
+        {
+          "letter": "B",
+          "text": "শরৎচন্দ্র চট্টোপাধ্যায়"
+        },
+        {
+          "letter": "C",
+          "text": "রবীন্দ্রনাথ ঠাকুর"
+        },
+        {
+          "letter": "D",
+          "text": "বঙ্কিমচন্দ্র চট্টোপাধ্যায়"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'যোগাযোগ' (১৯২৯) রবীন্দ্রনাথ ঠাকুরের উপন্যাস।",
+      "topic": "বাংলা সাহিত্য — উপন্যাস",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D600",
+      "questionText": "'রাখালী' কাব্যগ্রন্থের কবি কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গোলাম মোস্তফা"
+        },
+        {
+          "letter": "B",
+          "text": "জসীমউদ্দীন"
+        },
+        {
+          "letter": "C",
+          "text": "ফররুখ আহমদ"
+        },
+        {
+          "letter": "D",
+          "text": "কাজী নজরুল ইসলাম"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'রাখালী' (১৯২৭) জসীমউদ্দীনের কাব্যগ্রন্থ।",
+      "topic": "বাংলা সাহিত্য — কবিতা",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D601",
+      "questionText": "'বালুচর' কাব্যগ্রন্থের কবি কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জসীমউদ্দীন"
+        },
+        {
+          "letter": "B",
+          "text": "কাজী নজরুল ইসলাম"
+        },
+        {
+          "letter": "C",
+          "text": "আল মাহমুদ"
+        },
+        {
+          "letter": "D",
+          "text": "শামসুর রাহমান"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'বালুচর' (১৯৩০) জসীমউদ্দীনের কাব্যগ্রন্থ।",
+      "topic": "বাংলা সাহিত্য — কবিতা",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D602",
+      "questionText": "'দোলনচাঁপা' কাব্যগ্রন্থের কবি কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সত্যেন্দ্রনাথ দত্ত"
+        },
+        {
+          "letter": "B",
+          "text": "কাজী নজরুল ইসলাম"
+        },
+        {
+          "letter": "C",
+          "text": "জসীমউদ্দীন"
+        },
+        {
+          "letter": "D",
+          "text": "রবীন্দ্রনাথ ঠাকুর"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'দোলনচাঁপা' (১৯২৩) কাজী নজরুল ইসলামের কাব্যগ্রন্থ।",
+      "topic": "বাংলা সাহিত্য — কবিতা",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D603",
+      "questionText": "'চক্রবাক' কাব্যগ্রন্থের কবি কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রবীন্দ্রনাথ ঠাকুর"
+        },
+        {
+          "letter": "B",
+          "text": "কাজী নজরুল ইসলাম"
+        },
+        {
+          "letter": "C",
+          "text": "ফররুখ আহমদ"
+        },
+        {
+          "letter": "D",
+          "text": "জসীমউদ্দীন"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'চক্রবাক' (১৯২৯) কাজী নজরুল ইসলামের কাব্যগ্রন্থ।",
+      "topic": "বাংলা সাহিত্য — কবিতা",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D604",
+      "questionText": "'বিষের বাঁশী' কাব্যগ্রন্থের কবি কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রবীন্দ্রনাথ ঠাকুর"
+        },
+        {
+          "letter": "B",
+          "text": "গোলাম মোস্তফা"
+        },
+        {
+          "letter": "C",
+          "text": "জসীমউদ্দীন"
+        },
+        {
+          "letter": "D",
+          "text": "কাজী নজরুল ইসলাম"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'বিষের বাঁশী' (১৯২৪) কাজী নজরুল ইসলামের কাব্যগ্রন্থ।",
+      "topic": "বাংলা সাহিত্য — কবিতা",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D605",
+      "questionText": "'চিত্রা' কাব্যগ্রন্থের কবি কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সত্যেন্দ্রনাথ দত্ত"
+        },
+        {
+          "letter": "B",
+          "text": "রবীন্দ্রনাথ ঠাকুর"
+        },
+        {
+          "letter": "C",
+          "text": "কাজী নজরুল ইসলাম"
+        },
+        {
+          "letter": "D",
+          "text": "জসীমউদ্দীন"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'চিত্রা' (১৮৯৬) রবীন্দ্রনাথ ঠাকুরের কাব্যগ্রন্থ।",
+      "topic": "বাংলা সাহিত্য — কবিতা",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D606",
+      "questionText": "'মানসী' কাব্যগ্রন্থের কবি কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রবীন্দ্রনাথ ঠাকুর"
+        },
+        {
+          "letter": "B",
+          "text": "মাইকেল মধুসূদন দত্ত"
+        },
+        {
+          "letter": "C",
+          "text": "কাজী নজরুল ইসলাম"
+        },
+        {
+          "letter": "D",
+          "text": "সত্যেন্দ্রনাথ দত্ত"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'মানসী' (১৮৯০) রবীন্দ্রনাথ ঠাকুরের কাব্যগ্রন্থ।",
+      "topic": "বাংলা সাহিত্য — কবিতা",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D607",
+      "questionText": "'ইছামতী' উপন্যাসের লেখক কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মানিক বন্দ্যোপাধ্যায়"
+        },
+        {
+          "letter": "B",
+          "text": "তারাশঙ্কর বন্দ্যোপাধ্যায়"
+        },
+        {
+          "letter": "C",
+          "text": "শরৎচন্দ্র চট্টোপাধ্যায়"
+        },
+        {
+          "letter": "D",
+          "text": "বিভূতিভূষণ বন্দ্যোপাধ্যায়"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'ইছামতী' (১৯৫০) বিভূতিভূষণ বন্দ্যোপাধ্যায়ের উপন্যাস।",
+      "topic": "বাংলা সাহিত্য — উপন্যাস",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D608",
+      "questionText": "'হাঁসুলী বাঁকের উপকথা' উপন্যাসের লেখক কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বিভূতিভূষণ বন্দ্যোপাধ্যায়"
+        },
+        {
+          "letter": "B",
+          "text": "জহির রায়হান"
+        },
+        {
+          "letter": "C",
+          "text": "মানিক বন্দ্যোপাধ্যায়"
+        },
+        {
+          "letter": "D",
+          "text": "তারাশঙ্কর বন্দ্যোপাধ্যায়"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'হাঁসুলী বাঁকের উপকথা' (১৯৪৭) তারাশঙ্কর বন্দ্যোপাধ্যায়ের উপন্যাস।",
+      "topic": "বাংলা সাহিত্য — উপন্যাস",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D731",
+      "questionText": "'সংশয়' শব্দের সন্ধি বিচ্ছেদ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সম্ + শয়"
+        },
+        {
+          "letter": "B",
+          "text": "সং + শয়"
+        },
+        {
+          "letter": "C",
+          "text": "সম + শয়"
+        },
+        {
+          "letter": "D",
+          "text": "স + ংশয়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সম্ + শয় = সংশয়।",
+      "topic": "ব্যাকরণ — সন্ধি",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D732",
+      "questionText": "'দুঃখ' শব্দের সন্ধি বিচ্ছেদ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দুঃ + খ"
+        },
+        {
+          "letter": "B",
+          "text": "দুঃখ + অ"
+        },
+        {
+          "letter": "C",
+          "text": "দু + খ"
+        },
+        {
+          "letter": "D",
+          "text": "দু + ঃখ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "দুঃ + খ = দুঃখ।",
+      "topic": "ব্যাকরণ — সন্ধি",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D733",
+      "questionText": "'পঞ্চবটী' কোন সমাস?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দ্বন্দ্ব"
+        },
+        {
+          "letter": "B",
+          "text": "বহুব্রীহি"
+        },
+        {
+          "letter": "C",
+          "text": "তৎপুরুষ"
+        },
+        {
+          "letter": "D",
+          "text": "দ্বিগু"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'পঞ্চবটী' = পাঁচ বটের সমাহার — দ্বিগু সমাস।",
+      "topic": "ব্যাকরণ — সমাস",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D734",
+      "questionText": "'সহোদর' কোন সমাস?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বহুব্রীহি"
+        },
+        {
+          "letter": "B",
+          "text": "দ্বিগু"
+        },
+        {
+          "letter": "C",
+          "text": "কর্মধারয়"
+        },
+        {
+          "letter": "D",
+          "text": "তৎপুরুষ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'সহোদর' = সহ উদর যার (একই মায়ের সন্তান) — বহুব্রীহি সমাস।",
+      "topic": "ব্যাকরণ — সমাস",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D735",
+      "questionText": "'মেঘে বৃষ্টি হয়' — 'মেঘে' কোন কারক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কর্ম"
+        },
+        {
+          "letter": "B",
+          "text": "অধিকরণ"
+        },
+        {
+          "letter": "C",
+          "text": "অপাদান"
+        },
+        {
+          "letter": "D",
+          "text": "করণ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "যেখানে ক্রিয়া সম্পন্ন হয় তা অধিকরণ কারক; 'মেঘে' অধিকরণ কারক।",
+      "topic": "ব্যাকরণ — কারক",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D736",
+      "questionText": "'সাপে কামড়াল' — 'সাপে' কোন কারক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "করণ"
+        },
+        {
+          "letter": "B",
+          "text": "অপাদান"
+        },
+        {
+          "letter": "C",
+          "text": "কর্ম"
+        },
+        {
+          "letter": "D",
+          "text": "কর্তৃ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "যে ক্রিয়া সম্পন্ন করে তা কর্তৃকারক; 'সাপে' কর্তৃকারক।",
+      "topic": "ব্যাকরণ — কারক",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D737",
+      "questionText": "'চোখের বালি' বাগধারার অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অন্ধ ব্যক্তি"
+        },
+        {
+          "letter": "B",
+          "text": "চতুর ব্যক্তি"
+        },
+        {
+          "letter": "C",
+          "text": "অপ্রিয় ব্যক্তি"
+        },
+        {
+          "letter": "D",
+          "text": "প্রিয় ব্যক্তি"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'চোখের বালি' অর্থ অপ্রিয় বা অসহ্য ব্যক্তি।",
+      "topic": "ব্যাকরণ — বাগধারা",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D738",
+      "questionText": "'অগ্নিপরীক্ষা' বাগধারার অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কঠিন পরীক্ষা"
+        },
+        {
+          "letter": "B",
+          "text": "মৌখিক পরীক্ষা"
+        },
+        {
+          "letter": "C",
+          "text": "সহজ পরীক্ষা"
+        },
+        {
+          "letter": "D",
+          "text": "আগুনের পরীক্ষা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'অগ্নিপরীক্ষা' অর্থ কঠিন পরীক্ষা।",
+      "topic": "ব্যাকরণ — বাগধারা",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D739",
+      "questionText": "'যা জলে চরে' — এক কথায় কী হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জলচর"
+        },
+        {
+          "letter": "B",
+          "text": "সাঁতারু"
+        },
+        {
+          "letter": "C",
+          "text": "জলজ"
+        },
+        {
+          "letter": "D",
+          "text": "জলজীব"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "যা জলে চরে তাকে 'জলচর' বলে।",
+      "topic": "ব্যাকরণ — এক কথায় প্রকাশ",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D740",
+      "questionText": "'অক্ষির সম্মুখে' — এক কথায় কী হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সাক্ষাৎ"
+        },
+        {
+          "letter": "B",
+          "text": "প্রত্যক্ষ"
+        },
+        {
+          "letter": "C",
+          "text": "দৃশ্যমান"
+        },
+        {
+          "letter": "D",
+          "text": "পরোক্ষ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "অক্ষির সম্মুখে যা আছে তাকে 'প্রত্যক্ষ' বলে।",
+      "topic": "ব্যাকরণ — এক কথায় প্রকাশ",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D741",
+      "questionText": "'জাগরণ'-এর বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ঘুম"
+        },
+        {
+          "letter": "B",
+          "text": "অলসতা"
+        },
+        {
+          "letter": "C",
+          "text": "স্বপ্ন"
+        },
+        {
+          "letter": "D",
+          "text": "নিদ্রা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'জাগরণ'-এর বিপরীত 'নিদ্রা'।",
+      "topic": "ব্যাকরণ — বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D742",
+      "questionText": "'আদর'-এর বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভালোবাসা"
+        },
+        {
+          "letter": "B",
+          "text": "মমতা"
+        },
+        {
+          "letter": "C",
+          "text": "অনাদর"
+        },
+        {
+          "letter": "D",
+          "text": "স্নেহ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'আদর'-এর বিপরীত 'অনাদর'।",
+      "topic": "ব্যাকরণ — বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D743",
+      "questionText": "'প্রত্যাশা' শব্দে উপসর্গ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আশা"
+        },
+        {
+          "letter": "B",
+          "text": "প্রতি"
+        },
+        {
+          "letter": "C",
+          "text": "প্র"
+        },
+        {
+          "letter": "D",
+          "text": "প্রত্য"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'প্রত্যাশা' = প্রতি + আশা; 'প্রতি' উপসর্গ।",
+      "topic": "ব্যাকরণ — উপসর্গ",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D744",
+      "questionText": "'মানবতা' শব্দে প্রত্যয় কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ত্ব"
+        },
+        {
+          "letter": "B",
+          "text": "বতা"
+        },
+        {
+          "letter": "C",
+          "text": "মানব"
+        },
+        {
+          "letter": "D",
+          "text": "তা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "মানব + তা = মানবতা; 'তা' প্রত্যয়।",
+      "topic": "ব্যাকরণ — প্রত্যয়",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D745",
+      "questionText": "'অগ্নিবীণা' কাব্যগ্রন্থের কবি কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সত্যেন্দ্রনাথ দত্ত"
+        },
+        {
+          "letter": "B",
+          "text": "জসীমউদ্দীন"
+        },
+        {
+          "letter": "C",
+          "text": "কাজী নজরুল ইসলাম"
+        },
+        {
+          "letter": "D",
+          "text": "রবীন্দ্রনাথ ঠাকুর"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'অগ্নিবীণা' (১৯২২) কাজী নজরুল ইসলামের প্রথম কাব্যগ্রন্থ।",
+      "topic": "বাংলা সাহিত্য — কবিতা",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D746",
+      "questionText": "'সাম্যবাদী' কাব্যগ্রন্থের কবি কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ফররুখ আহমদ"
+        },
+        {
+          "letter": "B",
+          "text": "জসীমউদ্দীন"
+        },
+        {
+          "letter": "C",
+          "text": "কাজী নজরুল ইসলাম"
+        },
+        {
+          "letter": "D",
+          "text": "রবীন্দ্রনাথ ঠাকুর"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'সাম্যবাদী' (১৯২৫) কাজী নজরুল ইসলামের কাব্যগ্রন্থ।",
+      "topic": "বাংলা সাহিত্য — কবিতা",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D747",
+      "questionText": "'রূপসী বাংলা' কাব্যগ্রন্থের কবি কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বিষ্ণু দে"
+        },
+        {
+          "letter": "B",
+          "text": "জীবনানন্দ দাশ"
+        },
+        {
+          "letter": "C",
+          "text": "বুদ্ধদেব বসু"
+        },
+        {
+          "letter": "D",
+          "text": "সুধীন্দ্রনাথ দত্ত"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'রূপসী বাংলা' জীবনানন্দ দাশের মরণোত্তর কাব্যগ্রন্থ (১৯৫৭)।",
+      "topic": "বাংলা সাহিত্য — কবিতা",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D748",
+      "questionText": "'ঝরা পালক' কাব্যগ্রন্থের কবি কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সুধীন্দ্রনাথ দত্ত"
+        },
+        {
+          "letter": "B",
+          "text": "জীবনানন্দ দাশ"
+        },
+        {
+          "letter": "C",
+          "text": "বিষ্ণু দে"
+        },
+        {
+          "letter": "D",
+          "text": "অমিয় চক্রবর্তী"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'ঝরা পালক' (১৯২৭) জীবনানন্দ দাশের প্রথম কাব্যগ্রন্থ।",
+      "topic": "বাংলা সাহিত্য — কবিতা",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D749",
+      "questionText": "'সোনালি কাবিন' কাব্যগ্রন্থের কবি কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শামসুর রাহমান"
+        },
+        {
+          "letter": "B",
+          "text": "নির্মলেন্দু গুণ"
+        },
+        {
+          "letter": "C",
+          "text": "আল মাহমুদ"
+        },
+        {
+          "letter": "D",
+          "text": "আহসান হাবীব"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'সোনালি কাবিন' (১৯৭৩) আল মাহমুদের কাব্যগ্রন্থ।",
+      "topic": "বাংলা সাহিত্য — কবিতা",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D750",
+      "questionText": "'কাঁদতে আসিনি ফাঁসির দাবি নিয়ে এসেছি' কবিতাটির রচয়িতা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আল মাহমুদ"
+        },
+        {
+          "letter": "B",
+          "text": "আবদুল গাফফার চৌধুরী"
+        },
+        {
+          "letter": "C",
+          "text": "শামসুর রাহমান"
+        },
+        {
+          "letter": "D",
+          "text": "মাহবুব উল আলম চৌধুরী"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'কাঁদতে আসিনি ফাঁসির দাবি নিয়ে এসেছি' (১৯৫২) কবিতাটি লিখেছেন মাহবুব উল আলম চৌধুরী।",
+      "topic": "বাংলা সাহিত্য — কবিতা",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-I001",
+      "questionText": "'তরঙ্গ' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পাহাড়"
+        },
+        {
+          "letter": "B",
+          "text": "ঢেউ"
+        },
+        {
+          "letter": "C",
+          "text": "নদী"
+        },
+        {
+          "letter": "D",
+          "text": "বাতাস"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "তরঙ্গের সমার্থক শব্দ ঢেউ।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I002",
+      "questionText": "'জল' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আগুন"
+        },
+        {
+          "letter": "B",
+          "text": "জীবন"
+        },
+        {
+          "letter": "C",
+          "text": "ছোট"
+        },
+        {
+          "letter": "D",
+          "text": "পানি"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'জল' শব্দের সমার্থক শব্দ হলো 'পানি'।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I003",
+      "questionText": "'রবি' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চাঁদ"
+        },
+        {
+          "letter": "B",
+          "text": "তারা"
+        },
+        {
+          "letter": "C",
+          "text": "সূর্য"
+        },
+        {
+          "letter": "D",
+          "text": "মেঘ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "রবি সূর্যের সমার্থক শব্দ।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I004",
+      "questionText": "'শশী' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চাঁদ"
+        },
+        {
+          "letter": "B",
+          "text": "সূর্য"
+        },
+        {
+          "letter": "C",
+          "text": "তারা"
+        },
+        {
+          "letter": "D",
+          "text": "আকাশ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "শশী চাঁদের সমার্থক শব্দ।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I005",
+      "questionText": "'ধরা' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আকাশ"
+        },
+        {
+          "letter": "B",
+          "text": "সাগর"
+        },
+        {
+          "letter": "C",
+          "text": "পাহাড়"
+        },
+        {
+          "letter": "D",
+          "text": "পৃথিবী"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "ধরা পৃথিবীর সমার্থক শব্দ।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I006",
+      "questionText": "'গগন' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মাটি"
+        },
+        {
+          "letter": "B",
+          "text": "আকাশ"
+        },
+        {
+          "letter": "C",
+          "text": "পানি"
+        },
+        {
+          "letter": "D",
+          "text": "বাতাস"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "গগন আকাশের সমার্থক শব্দ।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I007",
+      "questionText": "নিচের কোনটি ‘জল’ শব্দের সমার্থক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অগ্নি"
+        },
+        {
+          "letter": "B",
+          "text": "বায়ু"
+        },
+        {
+          "letter": "C",
+          "text": "পানি"
+        },
+        {
+          "letter": "D",
+          "text": "মাটি"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'পানি' জলের সমার্থক শব্দ।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I008",
+      "questionText": "'তরু' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "লতা"
+        },
+        {
+          "letter": "B",
+          "text": "ফুল"
+        },
+        {
+          "letter": "C",
+          "text": "বৃক্ষ"
+        },
+        {
+          "letter": "D",
+          "text": "পাতা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "তরু বৃক্ষের সমার্থক শব্দ।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I009",
+      "questionText": "'তটিনী' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সাগর"
+        },
+        {
+          "letter": "B",
+          "text": "পুকুর"
+        },
+        {
+          "letter": "C",
+          "text": "খাল"
+        },
+        {
+          "letter": "D",
+          "text": "নদী"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "তটিনী নদীর সমার্থক শব্দ।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I010",
+      "questionText": "'সমুদ্র' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সাগর"
+        },
+        {
+          "letter": "B",
+          "text": "সড়ক"
+        },
+        {
+          "letter": "C",
+          "text": "নিশি"
+        },
+        {
+          "letter": "D",
+          "text": "শান্তি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'সমুদ্র' শব্দের সমার্থক শব্দ হলো 'সাগর'।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I011",
+      "questionText": "'শৈল' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পর্বত"
+        },
+        {
+          "letter": "B",
+          "text": "নদী"
+        },
+        {
+          "letter": "C",
+          "text": "বন"
+        },
+        {
+          "letter": "D",
+          "text": "মাঠ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "শৈল পর্বতের সমার্থক শব্দ।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I012",
+      "questionText": "'কুসুম' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পাতা"
+        },
+        {
+          "letter": "B",
+          "text": "ফুল"
+        },
+        {
+          "letter": "C",
+          "text": "ফল"
+        },
+        {
+          "letter": "D",
+          "text": "ডাল"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "কুসুম ফুলের সমার্থক শব্দ।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I013",
+      "questionText": "'বিহগ' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মাছ"
+        },
+        {
+          "letter": "B",
+          "text": "হাতি"
+        },
+        {
+          "letter": "C",
+          "text": "ঘোড়া"
+        },
+        {
+          "letter": "D",
+          "text": "পাখি"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "বিহগ পাখির সমার্থক শব্দ।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I014",
+      "questionText": "'জলদ' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বৃষ্টি"
+        },
+        {
+          "letter": "B",
+          "text": "মেঘ"
+        },
+        {
+          "letter": "C",
+          "text": "বিদ্যুৎ"
+        },
+        {
+          "letter": "D",
+          "text": "ঝড়"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "জলদ মেঘের সমার্থক শব্দ।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I015",
+      "questionText": "'নিশা' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দিন"
+        },
+        {
+          "letter": "B",
+          "text": "সকাল"
+        },
+        {
+          "letter": "C",
+          "text": "রাত"
+        },
+        {
+          "letter": "D",
+          "text": "সন্ধ্যা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "নিশা রাতের সমার্থক শব্দ।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I016",
+      "questionText": "'দিন' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দিবস"
+        },
+        {
+          "letter": "B",
+          "text": "নয়ন"
+        },
+        {
+          "letter": "C",
+          "text": "কর্ণ"
+        },
+        {
+          "letter": "D",
+          "text": "গগন"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'দিন' শব্দের সমার্থক শব্দ হলো 'দিবস'।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I017",
+      "questionText": "'জননী' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বোন"
+        },
+        {
+          "letter": "B",
+          "text": "মাসি"
+        },
+        {
+          "letter": "C",
+          "text": "মা"
+        },
+        {
+          "letter": "D",
+          "text": "দিদি"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "জননী মায়ের সমার্থক শব্দ।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I018",
+      "questionText": "'সখা' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শত্রু"
+        },
+        {
+          "letter": "B",
+          "text": "বন্ধু"
+        },
+        {
+          "letter": "C",
+          "text": "ভাই"
+        },
+        {
+          "letter": "D",
+          "text": "পিতা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সখা বন্ধুর সমার্থক শব্দ।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I019",
+      "questionText": "নিচের কোনটি ‘চাঁদ’ শব্দের সমার্থক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সূর্য"
+        },
+        {
+          "letter": "B",
+          "text": "রবি"
+        },
+        {
+          "letter": "C",
+          "text": "শশী"
+        },
+        {
+          "letter": "D",
+          "text": "দিবাকর"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'শশী' চাঁদের সমার্থক শব্দ।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I020",
+      "questionText": "'বিদ্যা' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দরিদ্র"
+        },
+        {
+          "letter": "B",
+          "text": "জ্ঞান"
+        },
+        {
+          "letter": "C",
+          "text": "শশী"
+        },
+        {
+          "letter": "D",
+          "text": "অশান্তি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'বিদ্যা' শব্দের সমার্থক শব্দ হলো 'জ্ঞান'।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I021",
+      "questionText": "'অর্থ' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গরিব"
+        },
+        {
+          "letter": "B",
+          "text": "ঋণ"
+        },
+        {
+          "letter": "C",
+          "text": "ধন"
+        },
+        {
+          "letter": "D",
+          "text": "ক্ষতি"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "অর্থ ধনের সমার্থক শব্দ।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I022",
+      "questionText": "'সুখ' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পাহাড়"
+        },
+        {
+          "letter": "B",
+          "text": "অর্থ"
+        },
+        {
+          "letter": "C",
+          "text": "আনন্দ"
+        },
+        {
+          "letter": "D",
+          "text": "জলদ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'সুখ' শব্দের সমার্থক শব্দ হলো 'আনন্দ'।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I023",
+      "questionText": "'জ্যোতি' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অন্ধকার"
+        },
+        {
+          "letter": "B",
+          "text": "ছায়া"
+        },
+        {
+          "letter": "C",
+          "text": "আগুন"
+        },
+        {
+          "letter": "D",
+          "text": "আলো"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "জ্যোতি আলোর সমার্থক শব্দ।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I024",
+      "questionText": "'ঘর' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অশান্তি"
+        },
+        {
+          "letter": "B",
+          "text": "সুখ"
+        },
+        {
+          "letter": "C",
+          "text": "ভয়"
+        },
+        {
+          "letter": "D",
+          "text": "গৃহ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'ঘর' শব্দের সমার্থক শব্দ হলো 'গৃহ'।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I025",
+      "questionText": "'পথ' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আনন্দ"
+        },
+        {
+          "letter": "B",
+          "text": "সড়ক"
+        },
+        {
+          "letter": "C",
+          "text": "সখা"
+        },
+        {
+          "letter": "D",
+          "text": "সুখ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'পথ' শব্দের সমার্থক শব্দ হলো 'সড়ক'।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I026",
+      "questionText": "'মন' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দিবস"
+        },
+        {
+          "letter": "B",
+          "text": "স্রোতস্বিনী"
+        },
+        {
+          "letter": "C",
+          "text": "চিত্ত"
+        },
+        {
+          "letter": "D",
+          "text": "নাসিকা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'মন' শব্দের সমার্থক শব্দ হলো 'চিত্ত'।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I027",
+      "questionText": "'চোখ' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নয়ন"
+        },
+        {
+          "letter": "B",
+          "text": "জ্ঞান"
+        },
+        {
+          "letter": "C",
+          "text": "জীবন"
+        },
+        {
+          "letter": "D",
+          "text": "শান্তি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'চোখ' শব্দের সমার্থক শব্দ হলো 'নয়ন'।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I028",
+      "questionText": "'মুখ' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গগন"
+        },
+        {
+          "letter": "B",
+          "text": "বদন"
+        },
+        {
+          "letter": "C",
+          "text": "জলদ"
+        },
+        {
+          "letter": "D",
+          "text": "দিবস"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'মুখ' শব্দের সমার্থক শব্দ হলো 'বদন'।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I029",
+      "questionText": "'হাত' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কর"
+        },
+        {
+          "letter": "B",
+          "text": "নাসিকা"
+        },
+        {
+          "letter": "C",
+          "text": "গৃহ"
+        },
+        {
+          "letter": "D",
+          "text": "নতুন"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'হাত' শব্দের সমার্থক শব্দ হলো 'কর'।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I030",
+      "questionText": "'কান' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কর্ণ"
+        },
+        {
+          "letter": "B",
+          "text": "নয়ন"
+        },
+        {
+          "letter": "C",
+          "text": "জ্ঞান"
+        },
+        {
+          "letter": "D",
+          "text": "আলো"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'কান' শব্দের সমার্থক শব্দ হলো 'কর্ণ'।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I031",
+      "questionText": "'নাক' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পাহাড়"
+        },
+        {
+          "letter": "B",
+          "text": "জ্যোতি"
+        },
+        {
+          "letter": "C",
+          "text": "নাসিকা"
+        },
+        {
+          "letter": "D",
+          "text": "বিহঙ্গ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'নাক' শব্দের সমার্থক শব্দ হলো 'নাসিকা'।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I032",
+      "questionText": "'দাঁত' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পুরনো"
+        },
+        {
+          "letter": "B",
+          "text": "দন্ত"
+        },
+        {
+          "letter": "C",
+          "text": "জননী"
+        },
+        {
+          "letter": "D",
+          "text": "দরিদ্র"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'দাঁত' শব্দের সমার্থক শব্দ হলো 'দন্ত'।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I033",
+      "questionText": "'চুল' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কেশ"
+        },
+        {
+          "letter": "B",
+          "text": "শান্তি"
+        },
+        {
+          "letter": "C",
+          "text": "শির"
+        },
+        {
+          "letter": "D",
+          "text": "দন্ত"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'চুল' শব্দের সমার্থক শব্দ হলো 'কেশ'।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I034",
+      "questionText": "'মাথা' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সখা"
+        },
+        {
+          "letter": "B",
+          "text": "শির"
+        },
+        {
+          "letter": "C",
+          "text": "বিহঙ্গ"
+        },
+        {
+          "letter": "D",
+          "text": "কুসুম"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'মাথা' শব্দের সমার্থক শব্দ হলো 'শির'।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I035",
+      "questionText": "'গাছ' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কর"
+        },
+        {
+          "letter": "B",
+          "text": "তমসা"
+        },
+        {
+          "letter": "C",
+          "text": "বৃক্ষ"
+        },
+        {
+          "letter": "D",
+          "text": "দন্ত"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'গাছ' শব্দের সমার্থক শব্দ হলো 'বৃক্ষ'।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I036",
+      "questionText": "'ফল' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ফলমূল"
+        },
+        {
+          "letter": "B",
+          "text": "গৃহ"
+        },
+        {
+          "letter": "C",
+          "text": "মন্দ"
+        },
+        {
+          "letter": "D",
+          "text": "ধরিত্রী"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'ফল' শব্দের সমার্থক শব্দ হলো 'ফলমূল'।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I037",
+      "questionText": "'সৈনিক' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জীবন"
+        },
+        {
+          "letter": "B",
+          "text": "মরণ"
+        },
+        {
+          "letter": "C",
+          "text": "যোদ্ধা"
+        },
+        {
+          "letter": "D",
+          "text": "সুখ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'সৈনিক' শব্দের সমার্থক শব্দ হলো 'যোদ্ধা'।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I038",
+      "questionText": "'অন্ধকার' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সত্য"
+        },
+        {
+          "letter": "B",
+          "text": "তমসা"
+        },
+        {
+          "letter": "C",
+          "text": "সখা"
+        },
+        {
+          "letter": "D",
+          "text": "আগুন"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'অন্ধকার' শব্দের সমার্থক শব্দ হলো 'তমসা'।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I039",
+      "questionText": "'দুঃখ' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জীবন"
+        },
+        {
+          "letter": "B",
+          "text": "কষ্ট"
+        },
+        {
+          "letter": "C",
+          "text": "পানি"
+        },
+        {
+          "letter": "D",
+          "text": "আলো"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'দুঃখ' শব্দের সমার্থক শব্দ হলো 'কষ্ট'।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I040",
+      "questionText": "'কিরণ' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শির"
+        },
+        {
+          "letter": "B",
+          "text": "নিশি"
+        },
+        {
+          "letter": "C",
+          "text": "বৃক্ষ"
+        },
+        {
+          "letter": "D",
+          "text": "রশ্মি"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'কিরণ' শব্দের সমার্থক শব্দ হলো 'রশ্মি'।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I041",
+      "questionText": "'ভালো' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মন্দ"
+        },
+        {
+          "letter": "B",
+          "text": "সহজ"
+        },
+        {
+          "letter": "C",
+          "text": "পুরনো"
+        },
+        {
+          "letter": "D",
+          "text": "জীবন"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'ভালো' শব্দের বিপরীত শব্দ হলো 'মন্দ'।",
+      "topic": "বিপরীত শব্দ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I042",
+      "questionText": "'জ্ঞানী' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বুদ্ধিমান"
+        },
+        {
+          "letter": "B",
+          "text": "পণ্ডিত"
+        },
+        {
+          "letter": "C",
+          "text": "মূর্খ"
+        },
+        {
+          "letter": "D",
+          "text": "শিক্ষিত"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "জ্ঞানীর বিপরীত শব্দ মূর্খ।",
+      "topic": "বিপরীত শব্দ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I043",
+      "questionText": "'কৃপণ' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "লোভী"
+        },
+        {
+          "letter": "B",
+          "text": "কঞ্জুস"
+        },
+        {
+          "letter": "C",
+          "text": "দানশীল"
+        },
+        {
+          "letter": "D",
+          "text": "অর্থলোভী"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "কৃপণের বিপরীত শব্দ দানশীল।",
+      "topic": "বিপরীত শব্দ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I044",
+      "questionText": "'ধনী' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অন্ধকার"
+        },
+        {
+          "letter": "B",
+          "text": "অন্যায়"
+        },
+        {
+          "letter": "C",
+          "text": "মরণ"
+        },
+        {
+          "letter": "D",
+          "text": "দরিদ্র"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'ধনী' শব্দের বিপরীত শব্দ হলো 'দরিদ্র'।",
+      "topic": "বিপরীত শব্দ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I045",
+      "questionText": "'জীবন' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মরণ"
+        },
+        {
+          "letter": "B",
+          "text": "দরিদ্র"
+        },
+        {
+          "letter": "C",
+          "text": "অন্যায়"
+        },
+        {
+          "letter": "D",
+          "text": "নরম"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'জীবন' শব্দের বিপরীত শব্দ হলো 'মরণ'।",
+      "topic": "বিপরীত শব্দ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I046",
+      "questionText": "'সত্য' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মিথ্যা"
+        },
+        {
+          "letter": "B",
+          "text": "শেষ"
+        },
+        {
+          "letter": "C",
+          "text": "শান্তি"
+        },
+        {
+          "letter": "D",
+          "text": "রাত"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'সত্য' শব্দের বিপরীত শব্দ হলো 'মিথ্যা'।",
+      "topic": "বিপরীত শব্দ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I047",
+      "questionText": "'জয়' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মরণ"
+        },
+        {
+          "letter": "B",
+          "text": "পরাজয়"
+        },
+        {
+          "letter": "C",
+          "text": "মৃত্যু"
+        },
+        {
+          "letter": "D",
+          "text": "রাত"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'জয়' শব্দের বিপরীত শব্দ হলো 'পরাজয়'।",
+      "topic": "বিপরীত শব্দ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I048",
+      "questionText": "'শুরু' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ধনী"
+        },
+        {
+          "letter": "B",
+          "text": "মিথ্যা"
+        },
+        {
+          "letter": "C",
+          "text": "সাহস"
+        },
+        {
+          "letter": "D",
+          "text": "শেষ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'শুরু' শব্দের বিপরীত শব্দ হলো 'শেষ'।",
+      "topic": "বিপরীত শব্দ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I049",
+      "questionText": "'উঁচু' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দরিদ্র"
+        },
+        {
+          "letter": "B",
+          "text": "সত্য"
+        },
+        {
+          "letter": "C",
+          "text": "ছোট"
+        },
+        {
+          "letter": "D",
+          "text": "নিচু"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'উঁচু' শব্দের বিপরীত শব্দ হলো 'নিচু'।",
+      "topic": "বিপরীত শব্দ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I050",
+      "questionText": "'গরম' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ঠান্ডা"
+        },
+        {
+          "letter": "B",
+          "text": "খাটো"
+        },
+        {
+          "letter": "C",
+          "text": "নরম"
+        },
+        {
+          "letter": "D",
+          "text": "শান্তি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'গরম' শব্দের বিপরীত শব্দ হলো 'ঠান্ডা'।",
+      "topic": "বিপরীত শব্দ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I051",
+      "questionText": "'দিন' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রাত"
+        },
+        {
+          "letter": "B",
+          "text": "অধর্ম"
+        },
+        {
+          "letter": "C",
+          "text": "পরাধীন"
+        },
+        {
+          "letter": "D",
+          "text": "মন্দ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'দিন' শব্দের বিপরীত শব্দ হলো 'রাত'।",
+      "topic": "বিপরীত শব্দ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I052",
+      "questionText": "'সাদা' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অন্যায়"
+        },
+        {
+          "letter": "B",
+          "text": "সাহস"
+        },
+        {
+          "letter": "C",
+          "text": "সুখ"
+        },
+        {
+          "letter": "D",
+          "text": "কালো"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'সাদা' শব্দের বিপরীত শব্দ হলো 'কালো'।",
+      "topic": "বিপরীত শব্দ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I053",
+      "questionText": "'বড়' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অন্ধকার"
+        },
+        {
+          "letter": "B",
+          "text": "সত্য"
+        },
+        {
+          "letter": "C",
+          "text": "দরিদ্র"
+        },
+        {
+          "letter": "D",
+          "text": "ছোট"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'বড়' শব্দের বিপরীত শব্দ হলো 'ছোট'।",
+      "topic": "বিপরীত শব্দ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I054",
+      "questionText": "'লম্বা' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "খাটো"
+        },
+        {
+          "letter": "B",
+          "text": "মন্দ"
+        },
+        {
+          "letter": "C",
+          "text": "দুঃখ"
+        },
+        {
+          "letter": "D",
+          "text": "নিচু"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'লম্বা' শব্দের বিপরীত শব্দ হলো 'খাটো'।",
+      "topic": "বিপরীত শব্দ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I055",
+      "questionText": "'মোটা' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মন্দ"
+        },
+        {
+          "letter": "B",
+          "text": "বড়"
+        },
+        {
+          "letter": "C",
+          "text": "পাতলা"
+        },
+        {
+          "letter": "D",
+          "text": "দরিদ্র"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'মোটা' শব্দের বিপরীত শব্দ হলো 'পাতলা'।",
+      "topic": "বিপরীত শব্দ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I056",
+      "questionText": "'শক্ত' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নরম"
+        },
+        {
+          "letter": "B",
+          "text": "বড়"
+        },
+        {
+          "letter": "C",
+          "text": "সুখ"
+        },
+        {
+          "letter": "D",
+          "text": "কালো"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'শক্ত' শব্দের বিপরীত শব্দ হলো 'নরম'।",
+      "topic": "বিপরীত শব্দ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I057",
+      "questionText": "'কঠিন' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অজ্ঞতা"
+        },
+        {
+          "letter": "B",
+          "text": "সহজ"
+        },
+        {
+          "letter": "C",
+          "text": "মরণ"
+        },
+        {
+          "letter": "D",
+          "text": "শান্তি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'কঠিন' শব্দের বিপরীত শব্দ হলো 'সহজ'।",
+      "topic": "বিপরীত শব্দ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I058",
+      "questionText": "'নতুন' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পুরনো"
+        },
+        {
+          "letter": "B",
+          "text": "পরাজয়"
+        },
+        {
+          "letter": "C",
+          "text": "দরিদ্র"
+        },
+        {
+          "letter": "D",
+          "text": "পাতলা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'নতুন' শব্দের বিপরীত শব্দ হলো 'পুরনো'।",
+      "topic": "বিপরীত শব্দ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I059",
+      "questionText": "'আসা' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নতুন"
+        },
+        {
+          "letter": "B",
+          "text": "মিথ্যা"
+        },
+        {
+          "letter": "C",
+          "text": "খাটো"
+        },
+        {
+          "letter": "D",
+          "text": "যাওয়া"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'আসা' শব্দের বিপরীত শব্দ হলো 'যাওয়া'।",
+      "topic": "বিপরীত শব্দ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I060",
+      "questionText": "'হাসি' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সাহস"
+        },
+        {
+          "letter": "B",
+          "text": "দরিদ্র"
+        },
+        {
+          "letter": "C",
+          "text": "ধনী"
+        },
+        {
+          "letter": "D",
+          "text": "কান্না"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'হাসি' শব্দের বিপরীত শব্দ হলো 'কান্না'।",
+      "topic": "বিপরীত শব্দ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I061",
+      "questionText": "'প্রেম' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ছোট"
+        },
+        {
+          "letter": "B",
+          "text": "যাওয়া"
+        },
+        {
+          "letter": "C",
+          "text": "ঘৃণা"
+        },
+        {
+          "letter": "D",
+          "text": "ধনী"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'প্রেম' শব্দের বিপরীত শব্দ হলো 'ঘৃণা'।",
+      "topic": "বিপরীত শব্দ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I062",
+      "questionText": "'শান্তি' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সুখ"
+        },
+        {
+          "letter": "B",
+          "text": "অশান্তি"
+        },
+        {
+          "letter": "C",
+          "text": "অবনতি"
+        },
+        {
+          "letter": "D",
+          "text": "রাত"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'শান্তি' শব্দের বিপরীত শব্দ হলো 'অশান্তি'।",
+      "topic": "বিপরীত শব্দ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I063",
+      "questionText": "'স্বাধীন' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আলো"
+        },
+        {
+          "letter": "B",
+          "text": "সাহস"
+        },
+        {
+          "letter": "C",
+          "text": "পরাধীন"
+        },
+        {
+          "letter": "D",
+          "text": "অন্ধকার"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'স্বাধীন' শব্দের বিপরীত শব্দ হলো 'পরাধীন'।",
+      "topic": "বিপরীত শব্দ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I064",
+      "questionText": "'উন্নতি' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রস্থান"
+        },
+        {
+          "letter": "B",
+          "text": "অবনতি"
+        },
+        {
+          "letter": "C",
+          "text": "নিচু"
+        },
+        {
+          "letter": "D",
+          "text": "কালো"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'উন্নতি' শব্দের বিপরীত শব্দ হলো 'অবনতি'।",
+      "topic": "বিপরীত শব্দ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I065",
+      "questionText": "'আগমন' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অন্ধকার"
+        },
+        {
+          "letter": "B",
+          "text": "মরণ"
+        },
+        {
+          "letter": "C",
+          "text": "নতুন"
+        },
+        {
+          "letter": "D",
+          "text": "প্রস্থান"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'আগমন' শব্দের বিপরীত শব্দ হলো 'প্রস্থান'।",
+      "topic": "বিপরীত শব্দ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I066",
+      "questionText": "'অলস' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অকর্মণ্য"
+        },
+        {
+          "letter": "B",
+          "text": "নিষ্ক্রিয়"
+        },
+        {
+          "letter": "C",
+          "text": "পরিশ্রমী"
+        },
+        {
+          "letter": "D",
+          "text": "ঘুমন্ত"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "অলসের বিপরীত শব্দ পরিশ্রমী।",
+      "topic": "বিপরীত শব্দ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I067",
+      "questionText": "'সাহস' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভয়"
+        },
+        {
+          "letter": "B",
+          "text": "দুঃখ"
+        },
+        {
+          "letter": "C",
+          "text": "অশান্তি"
+        },
+        {
+          "letter": "D",
+          "text": "শেষ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'সাহস' শব্দের বিপরীত শব্দ হলো 'ভয়'।",
+      "topic": "বিপরীত শব্দ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I068",
+      "questionText": "'জ্ঞান' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শেষ"
+        },
+        {
+          "letter": "B",
+          "text": "অজ্ঞতা"
+        },
+        {
+          "letter": "C",
+          "text": "সহজ"
+        },
+        {
+          "letter": "D",
+          "text": "ঠান্ডা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'জ্ঞান' শব্দের বিপরীত শব্দ হলো 'অজ্ঞতা'।",
+      "topic": "বিপরীত শব্দ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I069",
+      "questionText": "'ন্যায়' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কালো"
+        },
+        {
+          "letter": "B",
+          "text": "নরম"
+        },
+        {
+          "letter": "C",
+          "text": "শেষ"
+        },
+        {
+          "letter": "D",
+          "text": "অন্যায়"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'ন্যায়' শব্দের বিপরীত শব্দ হলো 'অন্যায়'।",
+      "topic": "বিপরীত শব্দ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I070",
+      "questionText": "'ধর্ম' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রাত"
+        },
+        {
+          "letter": "B",
+          "text": "অধর্ম"
+        },
+        {
+          "letter": "C",
+          "text": "অন্ধকার"
+        },
+        {
+          "letter": "D",
+          "text": "অন্যায়"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'ধর্ম' শব্দের বিপরীত শব্দ হলো 'অধর্ম'।",
+      "topic": "বিপরীত শব্দ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I071",
+      "questionText": "'অন্ধকারে ঢিল ছোঁড়া' বাগধারাটির অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গভীর বন্ধুত্ব"
+        },
+        {
+          "letter": "B",
+          "text": "আন্দাজে কাজ করা"
+        },
+        {
+          "letter": "C",
+          "text": "সম্পূর্ণভাবে"
+        },
+        {
+          "letter": "D",
+          "text": "কঠোর পরিশ্রম করা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'অন্ধকারে ঢিল ছোঁড়া' বাগধারার অর্থ: আন্দাজে কাজ করা।",
+      "topic": "বাগধারা",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I072",
+      "questionText": "'কাঁটা দিয়ে কাঁটা তোলা' বাগধারাটির অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নিজের কাজ নিজে করা"
+        },
+        {
+          "letter": "B",
+          "text": "শত্রু দিয়ে শত্রু দমন করা"
+        },
+        {
+          "letter": "C",
+          "text": "কাঁটা দিয়ে ফুল তোলা"
+        },
+        {
+          "letter": "D",
+          "text": "বিপদে পড়ে সাহায্য চাওয়া"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘কাঁটা দিয়ে কাঁটা তোলা’ অর্থ শত্রু দিয়ে শত্রু দমন করা।",
+      "topic": "বাগধারা",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I073",
+      "questionText": "'গোড়ায় গলদ' বাগধারাটির অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অগ্রিম আশা করা"
+        },
+        {
+          "letter": "B",
+          "text": "শুরুতেই ভুল"
+        },
+        {
+          "letter": "C",
+          "text": "গভীর বন্ধুত্ব"
+        },
+        {
+          "letter": "D",
+          "text": "বিড়াল"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'গোড়ায় গলদ' বাগধারার অর্থ: শুরুতেই ভুল।",
+      "topic": "বাগধারা",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I075",
+      "questionText": "'মাথার ঘাম পায়ে ফেলা' বাগধারাটির অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শেষ সম্বল"
+        },
+        {
+          "letter": "B",
+          "text": "বিড়াল"
+        },
+        {
+          "letter": "C",
+          "text": "দুর্লভ বস্তু"
+        },
+        {
+          "letter": "D",
+          "text": "কঠোর পরিশ্রম করা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'মাথার ঘাম পায়ে ফেলা' বাগধারার অর্থ: কঠোর পরিশ্রম করা।",
+      "topic": "বাগধারা",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I076",
+      "questionText": "'বিড়াল তপস্বী' বাগধারাটির অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সত্যিকারের সাধু"
+        },
+        {
+          "letter": "B",
+          "text": "বিড়াল পোষা লোক"
+        },
+        {
+          "letter": "C",
+          "text": "তপস্যা করা ব্যক্তি"
+        },
+        {
+          "letter": "D",
+          "text": "ভণ্ড সাধু"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘বিড়াল তপস্বী’ অর্থ ভণ্ড সাধু।",
+      "topic": "বাগধারা",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I077",
+      "questionText": "'কান পাতলা' বাগধারাটির অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সহজে অন্যের কথায় প্রভাবিত হওয়া"
+        },
+        {
+          "letter": "B",
+          "text": "অপ্রিয় ব্যক্তি"
+        },
+        {
+          "letter": "C",
+          "text": "সতর্ক দৃষ্টি রাখা"
+        },
+        {
+          "letter": "D",
+          "text": "নিরহংকারী মানুষ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'কান পাতলা' বাগধারার অর্থ: সহজে অন্যের কথায় প্রভাবিত হওয়া।",
+      "topic": "বাগধারা",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I078",
+      "questionText": "'পাকা ধানে মই দেওয়া' বাগধারাটির অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সহজে অন্যের কথায় প্রভাবিত হওয়া"
+        },
+        {
+          "letter": "B",
+          "text": "কঠোর পরিশ্রম করা"
+        },
+        {
+          "letter": "C",
+          "text": "সতর্ক দৃষ্টি রাখা"
+        },
+        {
+          "letter": "D",
+          "text": "কারও ক্ষতি করা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'পাকা ধানে মই দেওয়া' বাগধারার অর্থ: কারও ক্ষতি করা।",
+      "topic": "বাগধারা",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I079",
+      "questionText": "'দা-কুমড়া সম্পর্ক' বাগধারাটির অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভীষণ শত্রুতা"
+        },
+        {
+          "letter": "B",
+          "text": "ঘনিষ্ঠ বন্ধুত্ব"
+        },
+        {
+          "letter": "C",
+          "text": "পারিবারিক সম্পর্ক"
+        },
+        {
+          "letter": "D",
+          "text": "সাধারণ পরিচয়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘দা-কুমড়া সম্পর্ক’ অর্থ ভীষণ শত্রুতা।",
+      "topic": "বাগধারা",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I080",
+      "questionText": "'অকূল পাথার' বাগধারাটির অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নিরহংকারী মানুষ"
+        },
+        {
+          "letter": "B",
+          "text": "অনভিজ্ঞতা"
+        },
+        {
+          "letter": "C",
+          "text": "গভীর সংকট"
+        },
+        {
+          "letter": "D",
+          "text": "দুর্ভাগ্য"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'অকূল পাথার' বাগধারার অর্থ: গভীর সংকট।",
+      "topic": "বাগধারা",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I081",
+      "questionText": "'কপাল পোড়া' বাগধারাটির অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "খুব কাছে"
+        },
+        {
+          "letter": "B",
+          "text": "কঠোর পরিশ্রম করা"
+        },
+        {
+          "letter": "C",
+          "text": "দুর্লভ বস্তু"
+        },
+        {
+          "letter": "D",
+          "text": "দুর্ভাগ্য"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'কপাল পোড়া' বাগধারার অর্থ: দুর্ভাগ্য।",
+      "topic": "বাগধারা",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I082",
+      "questionText": "'নাকের ডগায়' বাগধারাটির অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দুর্ভাগ্য"
+        },
+        {
+          "letter": "B",
+          "text": "অগ্রিম আশা করা"
+        },
+        {
+          "letter": "C",
+          "text": "খুব কাছে"
+        },
+        {
+          "letter": "D",
+          "text": "সম্পূর্ণভাবে"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'নাকের ডগায়' বাগধারার অর্থ: খুব কাছে।",
+      "topic": "বাগধারা",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I083",
+      "questionText": "'মাটির মানুষ' বাগধারাটির অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নিরহংকারী মানুষ"
+        },
+        {
+          "letter": "B",
+          "text": "শুরুতেই ভুল"
+        },
+        {
+          "letter": "C",
+          "text": "কঠোর পরিশ্রম করা"
+        },
+        {
+          "letter": "D",
+          "text": "সম্পূর্ণভাবে"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'মাটির মানুষ' বাগধারার অর্থ: নিরহংকারী মানুষ।",
+      "topic": "বাগধারা",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I084",
+      "questionText": "'সোনার হরিণ' বাগধারাটির অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আনন্দের সমাবেশ"
+        },
+        {
+          "letter": "B",
+          "text": "দুর্লভ বস্তু"
+        },
+        {
+          "letter": "C",
+          "text": "সতর্ক দৃষ্টি রাখা"
+        },
+        {
+          "letter": "D",
+          "text": "শুরুতেই ভুল"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'সোনার হরিণ' বাগধারার অর্থ: দুর্লভ বস্তু।",
+      "topic": "বাগধারা",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I085",
+      "questionText": "'পাকা ধানে মই' বাগধারাটির অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ধান কাটা"
+        },
+        {
+          "letter": "B",
+          "text": "ফসল তোলা"
+        },
+        {
+          "letter": "C",
+          "text": "সর্বনাশ করা"
+        },
+        {
+          "letter": "D",
+          "text": "জমি চাষ করা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘পাকা ধানে মই’ অর্থ সর্বনাশ করা।",
+      "topic": "বাগধারা",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I086",
+      "questionText": "'বাঘের মাসি' বাগধারাটির অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গভীর সংকট"
+        },
+        {
+          "letter": "B",
+          "text": "বিড়াল"
+        },
+        {
+          "letter": "C",
+          "text": "সহজে অন্যের কথায় প্রভাবিত হওয়া"
+        },
+        {
+          "letter": "D",
+          "text": "গভীর বন্ধুত্ব"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'বাঘের মাসি' বাগধারার অর্থ: বিড়াল।",
+      "topic": "বাগধারা",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I087",
+      "questionText": "'হাড়ে হাড়ে' বাগধারাটির অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অনভিজ্ঞতা"
+        },
+        {
+          "letter": "B",
+          "text": "সম্পূর্ণভাবে"
+        },
+        {
+          "letter": "C",
+          "text": "শুরুতেই ভুল"
+        },
+        {
+          "letter": "D",
+          "text": "বিড়াল"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'হাড়ে হাড়ে' বাগধারার অর্থ: সম্পূর্ণভাবে।",
+      "topic": "বাগধারা",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I088",
+      "questionText": "'গলায় গলায়' বাগধারাটির অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গভীর বন্ধুত্ব"
+        },
+        {
+          "letter": "B",
+          "text": "সতর্ক দৃষ্টি রাখা"
+        },
+        {
+          "letter": "C",
+          "text": "কারও ক্ষতি করা"
+        },
+        {
+          "letter": "D",
+          "text": "সহজে অন্যের কথায় প্রভাবিত হওয়া"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'গলায় গলায়' বাগধারার অর্থ: গভীর বন্ধুত্ব।",
+      "topic": "বাগধারা",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I089",
+      "questionText": "'চোখে চোখে রাখা' বাগধারাটির অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দুর্ভাগ্য"
+        },
+        {
+          "letter": "B",
+          "text": "আন্দাজে কাজ করা"
+        },
+        {
+          "letter": "C",
+          "text": "বিড়াল"
+        },
+        {
+          "letter": "D",
+          "text": "সতর্ক দৃষ্টি রাখা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'চোখে চোখে রাখা' বাগধারার অর্থ: সতর্ক দৃষ্টি রাখা।",
+      "topic": "বাগধারা",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I090",
+      "questionText": "'মুখে মুখে' বাগধারাটির অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আন্দাজে কাজ করা"
+        },
+        {
+          "letter": "B",
+          "text": "গভীর সংকট"
+        },
+        {
+          "letter": "C",
+          "text": "কথায় কথায়"
+        },
+        {
+          "letter": "D",
+          "text": "কঠোর পরিশ্রম করা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'মুখে মুখে' বাগধারার অর্থ: কথায় কথায়।",
+      "topic": "বাগধারা",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I091",
+      "questionText": "যা বলা যায় না — এক কথায় কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অসম্ভব"
+        },
+        {
+          "letter": "B",
+          "text": "অনির্বচনীয়"
+        },
+        {
+          "letter": "C",
+          "text": "ভূতপূর্ব"
+        },
+        {
+          "letter": "D",
+          "text": "অজ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এক কথায় প্রকাশ: 'অনির্বচনীয়'।",
+      "topic": "এক কথায় প্রকাশ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I092",
+      "questionText": "যা দেখা যায় না — এক কথায় কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অনন্ত"
+        },
+        {
+          "letter": "B",
+          "text": "অদৃশ্য"
+        },
+        {
+          "letter": "C",
+          "text": "শাশ্বত"
+        },
+        {
+          "letter": "D",
+          "text": "বহুজ্ঞ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এক কথায় প্রকাশ: 'অদৃশ্য'।",
+      "topic": "এক কথায় প্রকাশ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I093",
+      "questionText": "যার তুলনা নেই — এক কথায় কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অতুলনীয়"
+        },
+        {
+          "letter": "B",
+          "text": "নিরুপায়"
+        },
+        {
+          "letter": "C",
+          "text": "অজ"
+        },
+        {
+          "letter": "D",
+          "text": "শাশ্বত"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এক কথায় প্রকাশ: 'অতুলনীয়'।",
+      "topic": "এক কথায় প্রকাশ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I094",
+      "questionText": "যা পূর্বে ছিল — এক কথায় কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অতুলনীয়"
+        },
+        {
+          "letter": "B",
+          "text": "ভূতপূর্ব"
+        },
+        {
+          "letter": "C",
+          "text": "অনন্ত"
+        },
+        {
+          "letter": "D",
+          "text": "শাশ্বত"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এক কথায় প্রকাশ: 'ভূতপূর্ব'।",
+      "topic": "এক কথায় প্রকাশ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I095",
+      "questionText": "যার শেষ নেই — এক কথায় কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দুর্ভেদ্য"
+        },
+        {
+          "letter": "B",
+          "text": "শাশ্বত"
+        },
+        {
+          "letter": "C",
+          "text": "বহুজ্ঞ"
+        },
+        {
+          "letter": "D",
+          "text": "অনন্ত"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এক কথায় প্রকাশ: 'অনন্ত'।",
+      "topic": "এক কথায় প্রকাশ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I096",
+      "questionText": "যা চিরকাল থাকে — এক কথায় কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শাশ্বত"
+        },
+        {
+          "letter": "B",
+          "text": "নিরুপায়"
+        },
+        {
+          "letter": "C",
+          "text": "অতুলনীয়"
+        },
+        {
+          "letter": "D",
+          "text": "দুর্ভেদ্য"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এক কথায় প্রকাশ: 'শাশ্বত'।",
+      "topic": "এক কথায় প্রকাশ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I097",
+      "questionText": "যিনি অনেক জানেন — এক কথায় কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভূতপূর্ব"
+        },
+        {
+          "letter": "B",
+          "text": "বহুজ্ঞ"
+        },
+        {
+          "letter": "C",
+          "text": "দুর্ভেদ্য"
+        },
+        {
+          "letter": "D",
+          "text": "অসম্ভব"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এক কথায় প্রকাশ: 'বহুজ্ঞ'।",
+      "topic": "এক কথায় প্রকাশ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I098",
+      "questionText": "যার জন্ম হয়নি — এক কথায় কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অজ"
+        },
+        {
+          "letter": "B",
+          "text": "দুর্ভেদ্য"
+        },
+        {
+          "letter": "C",
+          "text": "ভূতপূর্ব"
+        },
+        {
+          "letter": "D",
+          "text": "অদৃশ্য"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এক কথায় প্রকাশ: 'অজ'।",
+      "topic": "এক কথায় প্রকাশ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I099",
+      "questionText": "যা সহজে ভাঙে না — এক কথায় কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নিরুপায়"
+        },
+        {
+          "letter": "B",
+          "text": "দুর্ভেদ্য"
+        },
+        {
+          "letter": "C",
+          "text": "অতুলনীয়"
+        },
+        {
+          "letter": "D",
+          "text": "বহুজ্ঞ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এক কথায় প্রকাশ: 'দুর্ভেদ্য'।",
+      "topic": "এক কথায় প্রকাশ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I100",
+      "questionText": "যে নিজের ইচ্ছায় চলে — এক কথায় কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভূতপূর্ব"
+        },
+        {
+          "letter": "B",
+          "text": "শাশ্বত"
+        },
+        {
+          "letter": "C",
+          "text": "অদৃশ্য"
+        },
+        {
+          "letter": "D",
+          "text": "স্বেচ্ছাচারী"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এক কথায় প্রকাশ: 'স্বেচ্ছাচারী'।",
+      "topic": "এক কথায় প্রকাশ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I101",
+      "questionText": "যা কখনো হয় না — এক কথায় কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অনন্ত"
+        },
+        {
+          "letter": "B",
+          "text": "স্বেচ্ছাচারী"
+        },
+        {
+          "letter": "C",
+          "text": "অসম্ভব"
+        },
+        {
+          "letter": "D",
+          "text": "অদৃশ্য"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এক কথায় প্রকাশ: 'অসম্ভব'।",
+      "topic": "এক কথায় প্রকাশ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I102",
+      "questionText": "যার কোনো উপায় নেই — এক কথায় কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অসম্ভব"
+        },
+        {
+          "letter": "B",
+          "text": "নিরুপায়"
+        },
+        {
+          "letter": "C",
+          "text": "শাশ্বত"
+        },
+        {
+          "letter": "D",
+          "text": "অনির্বচনীয়"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এক কথায় প্রকাশ: 'নিরুপায়'।",
+      "topic": "এক কথায় প্রকাশ",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I103",
+      "questionText": "'বিদ্যা + আলয়' — সন্ধি বিচ্ছেদে সঠিক রূপ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পরমেশ্বর"
+        },
+        {
+          "letter": "B",
+          "text": "রাজর্ষি"
+        },
+        {
+          "letter": "C",
+          "text": "নবান্ন"
+        },
+        {
+          "letter": "D",
+          "text": "বিদ্যালয়"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'বিদ্যা + আলয়' সন্ধিতে হয় 'বিদ্যালয়'।",
+      "topic": "সন্ধি",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I104",
+      "questionText": "'মহা + ঈশ' — সন্ধি বিচ্ছেদে সঠিক রূপ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পরমেশ্বর"
+        },
+        {
+          "letter": "B",
+          "text": "নীরব"
+        },
+        {
+          "letter": "C",
+          "text": "বিদ্যালয়"
+        },
+        {
+          "letter": "D",
+          "text": "মহেশ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'মহা + ঈশ' সন্ধিতে হয় 'মহেশ'।",
+      "topic": "সন্ধি",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I105",
+      "questionText": "'নব + অন্ন' — সন্ধি বিচ্ছেদে সঠিক রূপ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সজ্জন"
+        },
+        {
+          "letter": "B",
+          "text": "নবান্ন"
+        },
+        {
+          "letter": "C",
+          "text": "বিদ্যালয়"
+        },
+        {
+          "letter": "D",
+          "text": "রাজর্ষি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'নব + অন্ন' সন্ধিতে হয় 'নবান্ন'।",
+      "topic": "সন্ধি",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I106",
+      "questionText": "'রাজা + ঋষি' — সন্ধি বিচ্ছেদে সঠিক রূপ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সজ্জন"
+        },
+        {
+          "letter": "B",
+          "text": "রাজর্ষি"
+        },
+        {
+          "letter": "C",
+          "text": "পরমেশ্বর"
+        },
+        {
+          "letter": "D",
+          "text": "বিদ্যালয়"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'রাজা + ঋষি' সন্ধিতে হয় 'রাজর্ষি'।",
+      "topic": "সন্ধি",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I107",
+      "questionText": "'পরম + ঈশ্বর' — সন্ধি বিচ্ছেদে সঠিক রূপ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সজ্জন"
+        },
+        {
+          "letter": "B",
+          "text": "নীরব"
+        },
+        {
+          "letter": "C",
+          "text": "মহেশ"
+        },
+        {
+          "letter": "D",
+          "text": "পরমেশ্বর"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'পরম + ঈশ্বর' সন্ধিতে হয় 'পরমেশ্বর'।",
+      "topic": "সন্ধি",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I108",
+      "questionText": "'সৎ + জন' — সন্ধি বিচ্ছেদে সঠিক রূপ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সজ্জন"
+        },
+        {
+          "letter": "B",
+          "text": "পরমেশ্বর"
+        },
+        {
+          "letter": "C",
+          "text": "নবান্ন"
+        },
+        {
+          "letter": "D",
+          "text": "নীরব"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'সৎ + জন' সন্ধিতে হয় 'সজ্জন'।",
+      "topic": "সন্ধি",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I109",
+      "questionText": "'নিঃ + রব' — সন্ধি বিচ্ছেদে সঠিক রূপ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পরমেশ্বর"
+        },
+        {
+          "letter": "B",
+          "text": "বিদ্যালয়"
+        },
+        {
+          "letter": "C",
+          "text": "নীরব"
+        },
+        {
+          "letter": "D",
+          "text": "মহেশ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'নিঃ + রব' সন্ধিতে হয় 'নীরব'।",
+      "topic": "সন্ধি",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I110",
+      "questionText": "'মনঃ + যোগ' — সন্ধি বিচ্ছেদে সঠিক রূপ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বিদ্যালয়"
+        },
+        {
+          "letter": "B",
+          "text": "রাজর্ষি"
+        },
+        {
+          "letter": "C",
+          "text": "মনোযোগ"
+        },
+        {
+          "letter": "D",
+          "text": "পরমেশ্বর"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'মনঃ + যোগ' সন্ধিতে হয় 'মনোযোগ'।",
+      "topic": "সন্ধি",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I111",
+      "questionText": "'রাজপুত্র' — কোন সমাসের উদাহরণ ও ব্যাসবাক্য কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রাজার পুত্র — তৎপুরুষ সমাস"
+        },
+        {
+          "letter": "B",
+          "text": "নীল কণ্ঠ যার — বহুব্রীহি সমাস"
+        },
+        {
+          "letter": "C",
+          "text": "পাঁচটি বটের সমাহার — দ্বিগু সমাস"
+        },
+        {
+          "letter": "D",
+          "text": "জায়া ও পতি — দ্বন্দ্ব সমাস"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'রাজপুত্র' হলো: রাজার পুত্র — তৎপুরুষ সমাস।",
+      "topic": "সমাস",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I112",
+      "questionText": "'নীলকণ্ঠ' — কোন সমাসের উদাহরণ ও ব্যাসবাক্য কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পাঁচটি বটের সমাহার — দ্বিগু সমাস"
+        },
+        {
+          "letter": "B",
+          "text": "চন্দ্রের ন্যায় মুখ — উপমিত কর্মধারয়"
+        },
+        {
+          "letter": "C",
+          "text": "রাজার পুত্র — তৎপুরুষ সমাস"
+        },
+        {
+          "letter": "D",
+          "text": "নীল কণ্ঠ যার — বহুব্রীহি সমাস"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'নীলকণ্ঠ' হলো: নীল কণ্ঠ যার — বহুব্রীহি সমাস।",
+      "topic": "সমাস",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I113",
+      "questionText": "'দম্পতি' — কোন সমাসের উদাহরণ ও ব্যাসবাক্য কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পাঁচটি বটের সমাহার — দ্বিগু সমাস"
+        },
+        {
+          "letter": "B",
+          "text": "জায়া ও পতি — দ্বন্দ্ব সমাস"
+        },
+        {
+          "letter": "C",
+          "text": "রাজার পুত্র — তৎপুরুষ সমাস"
+        },
+        {
+          "letter": "D",
+          "text": "চন্দ্রের ন্যায় মুখ — উপমিত কর্মধারয়"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'দম্পতি' হলো: জায়া ও পতি — দ্বন্দ্ব সমাস।",
+      "topic": "সমাস",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I114",
+      "questionText": "'চন্দ্রমুখ' — কোন সমাসের উদাহরণ ও ব্যাসবাক্য কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চন্দ্রের ন্যায় মুখ — উপমিত কর্মধারয়"
+        },
+        {
+          "letter": "B",
+          "text": "জায়া ও পতি — দ্বন্দ্ব সমাস"
+        },
+        {
+          "letter": "C",
+          "text": "রাজার পুত্র — তৎপুরুষ সমাস"
+        },
+        {
+          "letter": "D",
+          "text": "পাঁচটি বটের সমাহার — দ্বিগু সমাস"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'চন্দ্রমুখ' হলো: চন্দ্রের ন্যায় মুখ — উপমিত কর্মধারয়।",
+      "topic": "সমাস",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I115",
+      "questionText": "'পঞ্চবটী' — কোন সমাসের উদাহরণ ও ব্যাসবাক্য কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নীল কণ্ঠ যার — বহুব্রীহি সমাস"
+        },
+        {
+          "letter": "B",
+          "text": "জায়া ও পতি — দ্বন্দ্ব সমাস"
+        },
+        {
+          "letter": "C",
+          "text": "পাঁচটি বটের সমাহার — দ্বিগু সমাস"
+        },
+        {
+          "letter": "D",
+          "text": "চন্দ্রের ন্যায় মুখ — উপমিত কর্মধারয়"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'পঞ্চবটী' হলো: পাঁচটি বটের সমাহার — দ্বিগু সমাস।",
+      "topic": "সমাস",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I116",
+      "questionText": "'সে চোখে দেখে।' — 'চোখে' কোন কারক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কর্ম কারক"
+        },
+        {
+          "letter": "B",
+          "text": "করণ কারক"
+        },
+        {
+          "letter": "C",
+          "text": "অপাদান কারক"
+        },
+        {
+          "letter": "D",
+          "text": "অধিকরণ কারক"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "যে উপায়ে কাজ সম্পন্ন হয় তা করণ কারক; এখানে চোখ দেখার উপায়।",
+      "topic": "কারক",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I117",
+      "questionText": "'তিনি ঢাকা থেকে এলেন।' — 'ঢাকা থেকে' কোন কারক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "করণ কারক"
+        },
+        {
+          "letter": "B",
+          "text": "সম্প্রদান কারক"
+        },
+        {
+          "letter": "C",
+          "text": "অপাদান কারক"
+        },
+        {
+          "letter": "D",
+          "text": "কর্তৃকারক"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "যেখান থেকে কিছু আসে বা বিচ্যুত হয় তা অপাদান কারক।",
+      "topic": "কারক",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I118",
+      "questionText": "'রাজা প্রজাকে দান করলেন।' — 'প্রজাকে' কোন কারক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কর্ম কারক"
+        },
+        {
+          "letter": "B",
+          "text": "করণ কারক"
+        },
+        {
+          "letter": "C",
+          "text": "অপাদান কারক"
+        },
+        {
+          "letter": "D",
+          "text": "সম্প্রদান কারক"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "দান গ্রহণকারী সম্প্রদান কারক হয়।",
+      "topic": "কারক",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I119",
+      "questionText": "'সে স্কুলে যায়।' — 'স্কুলে' কোন কারক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অধিকরণ কারক"
+        },
+        {
+          "letter": "B",
+          "text": "করণ কারক"
+        },
+        {
+          "letter": "C",
+          "text": "অপাদান কারক"
+        },
+        {
+          "letter": "D",
+          "text": "কর্ম কারক"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "স্থান বোঝালে অধিকরণ কারক হয়।",
+      "topic": "কারক",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I120",
+      "questionText": "'মা শিশুকে ভাত খাওয়ান।' — 'শিশুকে' কোন কারক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অপাদান কারক"
+        },
+        {
+          "letter": "B",
+          "text": "অধিকরণ কারক"
+        },
+        {
+          "letter": "C",
+          "text": "করণ কারক"
+        },
+        {
+          "letter": "D",
+          "text": "কর্ম কারক"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "ক্রিয়ার কাজ যার ওপর পড়ে তা কর্ম কারক।",
+      "topic": "কারক",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-0001",
+      "questionText": "বঙ্কিমচন্দ্র চট্টোপাধ্যায়ের প্রথম উপন্যাস কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দুর্গেশনন্দিনী"
+        },
+        {
+          "letter": "B",
+          "text": "কপালকুণ্ডলা"
+        },
+        {
+          "letter": "C",
+          "text": "বিষবৃক্ষ"
+        },
+        {
+          "letter": "D",
+          "text": "আনন্দমঠ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "দুর্গেশনন্দিনী (১৮৬৫) বঙ্কিমচন্দ্রের প্রথম উপন্যাস।",
+      "topic": "বাংলা সাহিত্যের ইতিহাস",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-0002",
+      "questionText": "'নীলদর্পণ' নাটকের রচয়িতা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গিরিশচন্দ্র ঘোষ"
+        },
+        {
+          "letter": "B",
+          "text": "মাইকেল মধুসূদন দত্ত"
+        },
+        {
+          "letter": "C",
+          "text": "দ্বিজেন্দ্রলাল রায়"
+        },
+        {
+          "letter": "D",
+          "text": "দীনবন্ধু মিত্র"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "নীলদর্পণ (১৮৬০) দীনবন্ধু মিত্রের রচনা; নীলকরদের অত্যাচার এর বিষয়।",
+      "topic": "বাংলা সাহিত্যের ইতিহাস",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-0003",
+      "questionText": "'বর্ণপরিচয়' গ্রন্থের রচয়িতা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ঈশ্বরচন্দ্র বিদ্যাসাগর"
+        },
+        {
+          "letter": "B",
+          "text": "প্যারীচাঁদ মিত্র"
+        },
+        {
+          "letter": "C",
+          "text": "অক্ষয়কুমার দত্ত"
+        },
+        {
+          "letter": "D",
+          "text": "রাজা রামমোহন রায়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বর্ণপরিচয় (১৮৫৫) ঈশ্বরচন্দ্র বিদ্যাসাগরের রচনা; বাংলা শিশুশিক্ষার ভিত্তি গ্রন্থ।",
+      "topic": "বাংলা সাহিত্যের ইতিহাস",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-0004",
+      "questionText": "'নকশী কাঁথার মাঠ' কাব্যের রচয়িতা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সুকান্ত ভট্টাচার্য"
+        },
+        {
+          "letter": "B",
+          "text": "আহসান হাবীব"
+        },
+        {
+          "letter": "C",
+          "text": "ফররুখ আহমদ"
+        },
+        {
+          "letter": "D",
+          "text": "জসীমউদ্দীন"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "নকশী কাঁথার মাঠ (১৯২৯) পল্লীকবি জসীমউদ্দীনের বিখ্যাত কাব্য।",
+      "topic": "বাংলা সাহিত্যের ইতিহাস",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-0005",
+      "questionText": "'নবান্ন' শব্দের সন্ধি বিচ্ছেদ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নব + আন্ন"
+        },
+        {
+          "letter": "B",
+          "text": "নব + অন্ন"
+        },
+        {
+          "letter": "C",
+          "text": "নবা + অন্ন"
+        },
+        {
+          "letter": "D",
+          "text": "ন + বান্ন"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "নব + অন্ন = নবান্ন (অ + অ = আ)।",
+      "topic": "বাংলা ব্যাকরণ — সন্ধি",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-0006",
+      "questionText": "'চৌরাস্তা' কোন সমাসের উদাহরণ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দ্বন্দ্ব"
+        },
+        {
+          "letter": "B",
+          "text": "কর্মধারয়"
+        },
+        {
+          "letter": "C",
+          "text": "তৎপুরুষ"
+        },
+        {
+          "letter": "D",
+          "text": "দ্বিগু"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "চৌরাস্তা = চার রাস্তার সমাহার; সংখ্যাবাচক পূর্বপদে সমাহার বোঝালে দ্বিগু সমাস।",
+      "topic": "বাংলা ব্যাকরণ — সমাস",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-0007",
+      "questionText": "নিচের কোন বানানটি শুদ্ধ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দুর্যোগ"
+        },
+        {
+          "letter": "B",
+          "text": "দুর্যোগ্"
+        },
+        {
+          "letter": "C",
+          "text": "দূর্যোগ্"
+        },
+        {
+          "letter": "D",
+          "text": "দূর্যোগ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "শুদ্ধ বানান 'দুর্যোগ' (দুর্ + যোগ)।",
+      "topic": "বাংলা ব্যাকরণ — বানান",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-0008",
+      "questionText": "'কাঁচা হাত' বাগধারাটির অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ছোট হাত"
+        },
+        {
+          "letter": "B",
+          "text": "কাঁচা ফল"
+        },
+        {
+          "letter": "C",
+          "text": "অপটু"
+        },
+        {
+          "letter": "D",
+          "text": "দুর্বল হাত"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'কাঁচা হাত' অর্থ অপটু বা অনভিজ্ঞ; বিপরীত 'পাকা হাত'।",
+      "topic": "বাগধারা",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-0009",
+      "questionText": "'উদার' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সহৃদয়"
+        },
+        {
+          "letter": "B",
+          "text": "মহৎ"
+        },
+        {
+          "letter": "C",
+          "text": "কৃপণ"
+        },
+        {
+          "letter": "D",
+          "text": "দয়ালু"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "উদার অর্থ দানশীল/বড় মনের; এর বিপরীত কৃপণ।",
+      "topic": "বিপরীতার্থক শব্দ",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-0010",
+      "questionText": "'চাঁদ' শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রবি"
+        },
+        {
+          "letter": "B",
+          "text": "শশী"
+        },
+        {
+          "letter": "C",
+          "text": "ভানু"
+        },
+        {
+          "letter": "D",
+          "text": "দিবাকর"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "শশী অর্থ চাঁদ; রবি, দিবাকর, ভানু সূর্যের সমার্থক।",
+      "topic": "সমার্থক শব্দ",
+      "difficulty": "easy",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-0011",
+      "questionText": "'তাকে বইটি দাও।' — 'তাকে' কোন কারক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "করণ কারক"
+        },
+        {
+          "letter": "B",
+          "text": "কর্ম কারক"
+        },
+        {
+          "letter": "C",
+          "text": "কর্তৃ কারক"
+        },
+        {
+          "letter": "D",
+          "text": "অপাদান কারক"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "যাকে উদ্দেশ্য করে ক্রিয়া করা হয়, তা কর্ম কারক; এখানে বই দেওয়ার কাজের উদ্দেশ্য 'তাকে'।",
+      "topic": "বাংলা ব্যাকরণ — কারক",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+    },
+    {
+      "id": "JOBQ-0012",
+      "questionText": "'যার কোনো উপায় নেই' — এক কথায় কী হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নিরাশ্রয়"
+        },
+        {
+          "letter": "B",
+          "text": "অসহায়"
+        },
+        {
+          "letter": "C",
+          "text": "নিরুপায়"
+        },
+        {
+          "letter": "D",
+          "text": "নিরর্থক"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'যার কোনো উপায় নেই' = নিরুপায়।",
+      "topic": "এক কথায় প্রকাশ",
+      "difficulty": "medium",
+      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+    }
+  ]
+}

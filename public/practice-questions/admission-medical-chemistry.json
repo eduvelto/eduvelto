@@ -1,0 +1,822 @@
+{
+  "slug": "admission-medical-chemistry",
+  "bank": "admission",
+  "kind": "practice",
+  "exam": "Medical",
+  "examBn": "মেডিকেল ভর্তি",
+  "subject": "Chemistry",
+  "subjectBn": "রসায়ন",
+  "count": 30,
+  "questions": [
+    {
+      "id": "ADMQ-MED041",
+      "questionText": "নিউট্রনের আধান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পরিবর্তনশীল"
+        },
+        {
+          "letter": "B",
+          "text": "শূন্য"
+        },
+        {
+          "letter": "C",
+          "text": "ধনাত্মক"
+        },
+        {
+          "letter": "D",
+          "text": "ঋণাত্মক"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "নিউট্রন আধানহীন (নিরপেক্ষ) কণা।",
+      "topic": "পরমাণুর গঠন",
+      "difficulty": "easy",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED042",
+      "questionText": "পর্যায় সারণির শ্রেণি ১৮-এর মৌলগুলো কী নামে পরিচিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মৃৎক্ষার ধাতু"
+        },
+        {
+          "letter": "B",
+          "text": "ক্ষার ধাতু"
+        },
+        {
+          "letter": "C",
+          "text": "হ্যালোজেন"
+        },
+        {
+          "letter": "D",
+          "text": "নোবেল গ্যাস"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "শ্রেণি ১৮ = নোবেল গ্যাস (He, Ne, Ar, Kr, Xe, Rn)।",
+      "topic": "পর্যায় সারণি",
+      "difficulty": "easy",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED043",
+      "questionText": "CO2 অণুর আকৃতি কেমন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সরলরৈখিক"
+        },
+        {
+          "letter": "B",
+          "text": "কৌণিক"
+        },
+        {
+          "letter": "C",
+          "text": "চতুস্তলকীয়"
+        },
+        {
+          "letter": "D",
+          "text": "ত্রিকোণীয়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "CO2 সরলরৈখিক (O=C=O, বন্ধন কোণ ১৮০°)।",
+      "topic": "রাসায়নিক বন্ধন",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED044",
+      "questionText": "পানির অণুর বন্ধন কোণ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১০৪.৫°"
+        },
+        {
+          "letter": "B",
+          "text": "১৮০°"
+        },
+        {
+          "letter": "C",
+          "text": "১০৯.৫°"
+        },
+        {
+          "letter": "D",
+          "text": "১২০°"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "H2O কৌণিক; বন্ধন কোণ প্রায় ১০৪.৫°।",
+      "topic": "রাসায়নিক বন্ধন",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED045",
+      "questionText": "pH 3 দ্রবণের [H⁺] কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "10³ M"
+        },
+        {
+          "letter": "B",
+          "text": "10⁻³ M"
+        },
+        {
+          "letter": "C",
+          "text": "3 M"
+        },
+        {
+          "letter": "D",
+          "text": "10⁻¹¹ M"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "pH = −log[H⁺]; pH ৩ হলে [H⁺] = ১০⁻³ M।",
+      "topic": "অম্ল-ক্ষারক",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED046",
+      "questionText": "কোনটি উভধর্মী অক্সাইড?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Na2O"
+        },
+        {
+          "letter": "B",
+          "text": "SO2"
+        },
+        {
+          "letter": "C",
+          "text": "CO2"
+        },
+        {
+          "letter": "D",
+          "text": "ZnO"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "ZnO অম্ল ও ক্ষার উভয়ের সঙ্গে বিক্রিয়া করে; তাই উভধর্মী।",
+      "topic": "অম্ল-ক্ষারক",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED047",
+      "questionText": "KMnO4-এ Mn-এর জারণ সংখ্যা কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "+4"
+        },
+        {
+          "letter": "B",
+          "text": "+6"
+        },
+        {
+          "letter": "C",
+          "text": "+7"
+        },
+        {
+          "letter": "D",
+          "text": " +5"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "K(+1) + Mn(x) + 4O(−2) = 0 ⇒ x = +7।",
+      "topic": "জারণ-বিজারণ",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED048",
+      "questionText": "0.5 মোল NaCl-এর ভর কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "14.6 g"
+        },
+        {
+          "letter": "B",
+          "text": "117 g"
+        },
+        {
+          "letter": "C",
+          "text": "58.5 g"
+        },
+        {
+          "letter": "D",
+          "text": "29.25 g"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "NaCl-র আণবিক ভর ৫৮.৫; ০.৫ মোল = ২৯.২৫ g।",
+      "topic": "মোল",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED049",
+      "questionText": "PV = nRT সমীকরণে R-এর মান কত (L·atm/mol·K)?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0.082"
+        },
+        {
+          "letter": "B",
+          "text": "0.0821"
+        },
+        {
+          "letter": "C",
+          "text": "1.987"
+        },
+        {
+          "letter": "D",
+          "text": "8.314"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "R = 0.0821 L·atm·mol⁻¹·K⁻¹ (SI এককে 8.314 J/mol·K)।",
+      "topic": "গ্যাসের সূত্র",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED050",
+      "questionText": "তড়িৎকোষে রাসায়নিক শক্তি কী শক্তিতে রূপান্তরিত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শব্দ শক্তিতে"
+        },
+        {
+          "letter": "B",
+          "text": "তাপ শক্তিতে"
+        },
+        {
+          "letter": "C",
+          "text": "তড়িৎ শক্তিতে"
+        },
+        {
+          "letter": "D",
+          "text": "আলোক শক্তিতে"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "তড়িৎকোষে রাসায়নিক শক্তি তড়িৎ শক্তিতে রূপান্তরিত হয়।",
+      "topic": "তড়িৎ রসায়ন",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED051",
+      "questionText": "লে-শাতেলিয়ার নীতি কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তাপমাত্রা বাড়ালে সবসময় উৎপাদ বাড়ে"
+        },
+        {
+          "letter": "B",
+          "text": "সাম্য ব্যবস্থায় চাপ দিলে সাম্য চাপ কমানোর দিকে সরে"
+        },
+        {
+          "letter": "C",
+          "text": "সাম্য কখনো সরে না"
+        },
+        {
+          "letter": "D",
+          "text": "প্রভাবক সাম্য ধ্রুবক বদলায়"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "লে-শাতেলিয়ার নীতি: বাহ্যিক চাপের বিরুদ্ধে সাম্য সরে যায়।",
+      "topic": "রাসায়নিক সাম্য",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED052",
+      "questionText": "অ্যালকোহলের কার্যকরী মূলক কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "−OH"
+        },
+        {
+          "letter": "B",
+          "text": "−COOH"
+        },
+        {
+          "letter": "C",
+          "text": "−CHO"
+        },
+        {
+          "letter": "D",
+          "text": "−NH2"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "অ্যালকোহলের কার্যকরী মূলক হাইড্রক্সিল (−OH)।",
+      "topic": "জৈব রসায়ন",
+      "difficulty": "easy",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED053",
+      "questionText": "অ্যাসিটিক অম্লের সংকেত কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "HCOOH"
+        },
+        {
+          "letter": "B",
+          "text": "CH3COOH"
+        },
+        {
+          "letter": "C",
+          "text": "CH3CHO"
+        },
+        {
+          "letter": "D",
+          "text": "C2H5OH"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "অ্যাসিটিক অম্ল CH3COOH।",
+      "topic": "জৈব রসায়ন",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED054",
+      "questionText": "ইথিনের অসম্পৃক্ততার কারণ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দ্বিবন্ধন"
+        },
+        {
+          "letter": "B",
+          "text": "একবন্ধন"
+        },
+        {
+          "letter": "C",
+          "text": "বলয় গঠন"
+        },
+        {
+          "letter": "D",
+          "text": "ত্রিবন্ধন"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ইথিনে C=C দ্বিবন্ধন আছে; তাই অসম্পৃক্ত।",
+      "topic": "জৈব রসায়ন",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED055",
+      "questionText": "কোনটি অ্যারোমেটিক যৌগ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ইথেন"
+        },
+        {
+          "letter": "B",
+          "text": "সাইক্লোহেক্সেন"
+        },
+        {
+          "letter": "C",
+          "text": "বেনজিন"
+        },
+        {
+          "letter": "D",
+          "text": "প্রোপেন"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "বেনজিন অ্যারোমেটিক (৪n+২ π ইলেকট্রন, হাকেল নিয়ম)।",
+      "topic": "জৈব রসায়ন",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED056",
+      "questionText": "কোন মৌলের তড়িৎঋণাত্মকতা সবচেয়ে বেশি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ক্লোরিন"
+        },
+        {
+          "letter": "B",
+          "text": "ফ্লোরিন"
+        },
+        {
+          "letter": "C",
+          "text": "নাইট্রোজেন"
+        },
+        {
+          "letter": "D",
+          "text": "অক্সিজেন"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ফ্লোরিনের তড়িৎঋণাত্মকতা সবচেয়ে বেশি (৩.৯৮, পলিং স্কেল)।",
+      "topic": "পর্যায় সারণি",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED057",
+      "questionText": "হাইড্রোজেন বন্ধন সবচেয়ে শক্তিশালী হয় কোন যৌগে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "HI"
+        },
+        {
+          "letter": "B",
+          "text": "HF"
+        },
+        {
+          "letter": "C",
+          "text": "HBr"
+        },
+        {
+          "letter": "D",
+          "text": "HCl"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "F-এর তড়িৎঋণাত্মকতা সর্বোচ্চ বলে HF-এ H-বন্ধন সবচেয়ে শক্তিশালী।",
+      "topic": "রাসায়নিক বন্ধন",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED058",
+      "questionText": "বাফার দ্রবণ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শুধু অম্লীয় দ্রবণ"
+        },
+        {
+          "letter": "B",
+          "text": "pH দ্রুত বদলায় এমন দ্রবণ"
+        },
+        {
+          "letter": "C",
+          "text": "pH প্রায় অপরিবর্তিত রাখে এমন দ্রবণ"
+        },
+        {
+          "letter": "D",
+          "text": "শুধু ক্ষারীয় দ্রবণ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "বাফার দ্রবণে সামান্য অম্ল/ক্ষার যোগ করলেও pH প্রায় একই থাকে।",
+      "topic": "অম্ল-ক্ষারক",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED059",
+      "questionText": "গ্লুকোজের আণবিক সংকেত কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "C5H10O5"
+        },
+        {
+          "letter": "B",
+          "text": "C6H10O5"
+        },
+        {
+          "letter": "C",
+          "text": "C6H12O6"
+        },
+        {
+          "letter": "D",
+          "text": "C12H22O11"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "গ্লুকোজ C6H12O6; সুক্রোজ C12H22O11।",
+      "topic": "জৈব রসায়ন",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED060",
+      "questionText": "সাবান তৈরির প্রক্রিয়াকে কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "এস্টারিফিকেশন"
+        },
+        {
+          "letter": "B",
+          "text": "হাইড্রোজেনেশন"
+        },
+        {
+          "letter": "C",
+          "text": "পলিমারাইজেশন"
+        },
+        {
+          "letter": "D",
+          "text": "স্যাপোনিফিকেশন"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "চর্বি + ক্ষার → সাবান + গ্লিসারল; প্রক্রিয়াটি স্যাপোনিফিকেশন।",
+      "topic": "জৈব রসায়ন",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED061",
+      "questionText": "ইলেকট্রনের আধান কেমন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ঋণাত্মক"
+        },
+        {
+          "letter": "B",
+          "text": "ধনাত্মক"
+        },
+        {
+          "letter": "C",
+          "text": "নিরপেক্ষ"
+        },
+        {
+          "letter": "D",
+          "text": "শূন্য"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ইলেকট্রনের আধান ঋণাত্মক।",
+      "topic": "পরমাণুর গঠন",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED062",
+      "questionText": "CaCO3-কে উত্তপ্ত করলে কী উৎপন্ন হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "CaO + CO"
+        },
+        {
+          "letter": "B",
+          "text": "Ca(OH)2 + CO"
+        },
+        {
+          "letter": "C",
+          "text": "Ca + CO2"
+        },
+        {
+          "letter": "D",
+          "text": "CaO + CO2"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "CaCO3 → CaO + CO2 (তাপীয় বিয়োজন)।",
+      "topic": "রাসায়নিক বিক্রিয়া",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED063",
+      "questionText": "অ্যালডিহাইডের কার্যকরী মূলক কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "−OH"
+        },
+        {
+          "letter": "B",
+          "text": "−COOH"
+        },
+        {
+          "letter": "C",
+          "text": "−CO−"
+        },
+        {
+          "letter": "D",
+          "text": "−CHO"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "অ্যালডিহাইডের কার্যকরী মূলক −CHO।",
+      "topic": "জৈব রসায়ন",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED064",
+      "questionText": "d-ব্লক মৌলগুলোকে কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ক্ষার ধাতু"
+        },
+        {
+          "letter": "B",
+          "text": "নোবেল গ্যাস"
+        },
+        {
+          "letter": "C",
+          "text": "অবস্থান্তর মৌল"
+        },
+        {
+          "letter": "D",
+          "text": "অন্তঃস্থান্তর মৌল"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "d-ব্লক (অসম্পূর্ণ d অরবিটাল) মৌল = অবস্থান্তর মৌল।",
+      "topic": "পর্যায় সারণি",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED065",
+      "questionText": "মানক হাইড্রোজেন তড়িৎদ্বারের বিভব কত ধরা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0.00 V"
+        },
+        {
+          "letter": "B",
+          "text": "−1.00 V"
+        },
+        {
+          "letter": "C",
+          "text": "+1.00 V"
+        },
+        {
+          "letter": "D",
+          "text": "+0.76 V"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "মানক হাইড্রোজেন তড়িৎদ্বারের (SHE) বিভব ০.০০ V ধরা হয়।",
+      "topic": "তড়িৎ রসায়ন",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED066",
+      "questionText": "তেঁতুলে কোন অম্ল থাকে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ল্যাকটিক অম্ল"
+        },
+        {
+          "letter": "B",
+          "text": "অ্যাসিটিক অম্ল"
+        },
+        {
+          "letter": "C",
+          "text": "টারটারিক অম্ল"
+        },
+        {
+          "letter": "D",
+          "text": "সাইট্রিক অম্ল"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "তেঁতুলে টারটারিক অম্ল থাকে।",
+      "topic": "অম্ল-ক্ষারক",
+      "difficulty": "easy",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED067",
+      "questionText": "বয়েলের সূত্রে কোনটি স্থির থাকে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মোল সংখ্যা"
+        },
+        {
+          "letter": "B",
+          "text": "আয়তন"
+        },
+        {
+          "letter": "C",
+          "text": "চাপ"
+        },
+        {
+          "letter": "D",
+          "text": "তাপমাত্রা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "বয়েলের সূত্রে তাপমাত্রা স্থির রেখে P ∝ 1/V।",
+      "topic": "গ্যাসের সূত্র",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED068",
+      "questionText": "কোনটি প্রাকৃতিক পলিমার?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সেলুলোজ"
+        },
+        {
+          "letter": "B",
+          "text": "নাইলন"
+        },
+        {
+          "letter": "C",
+          "text": "পলিথিন"
+        },
+        {
+          "letter": "D",
+          "text": "পিভিসি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সেলুলোজ প্রাকৃতিক পলিমার (গ্লুকোজের পলিমার); পলিথিন কৃত্রিম।",
+      "topic": "জৈব রসায়ন",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED069",
+      "questionText": "NH3 অণুর আকৃতি কেমন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সরলরৈখিক"
+        },
+        {
+          "letter": "B",
+          "text": "ত্রিকোণীয় পিরামিডীয়"
+        },
+        {
+          "letter": "C",
+          "text": "চতুস্তলকীয়"
+        },
+        {
+          "letter": "D",
+          "text": "সমতল ত্রিকোণীয়"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "NH3-তে নিঃসঙ্গ ইলেকট্রন জোড় থাকায় আকৃতি ত্রিকোণীয় পিরামিডীয়।",
+      "topic": "রাসায়নিক বন্ধন",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "ADMQ-MED070",
+      "questionText": "জারণ প্রক্রিয়ায় কী ঘটে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ইলেকট্রন ত্যাগ"
+        },
+        {
+          "letter": "B",
+          "text": "ইলেকট্রন গ্রহণ"
+        },
+        {
+          "letter": "C",
+          "text": "প্রোটন ত্যাগ"
+        },
+        {
+          "letter": "D",
+          "text": "নিউট্রন গ্রহণ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "জারণ = ইলেকট্রন ত্যাগ; বিজারণ = ইলেকট্রন গ্রহণ।",
+      "topic": "জারণ-বিজারণ",
+      "difficulty": "medium",
+      "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    }
+  ]
+}

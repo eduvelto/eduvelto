@@ -1,0 +1,660 @@
+{
+  "slug": "admission-ru-bangla",
+  "bank": "admission",
+  "kind": "practice",
+  "exam": "RU",
+  "examBn": "রাজশাহী বিশ্ববিদ্যালয়",
+  "subject": "Bangla",
+  "subjectBn": "বাংলা",
+  "count": 24,
+  "questions": [
+    {
+      "id": "ADMQ-RU001",
+      "questionText": "‘বাংলা ভাষা’ প্রবন্ধের লেখক কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রমথ চৌধুরী"
+        },
+        {
+          "letter": "B",
+          "text": "রবীন্দ্রনাথ ঠাকুর"
+        },
+        {
+          "letter": "C",
+          "text": "কাজী নজরুল ইসলাম"
+        },
+        {
+          "letter": "D",
+          "text": "বঙ্কিমচন্দ্র চট্টোপাধ্যায়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "প্রমথ চৌধুরী ‘বাংলা ভাষা’ প্রবন্ধের লেখক; তিনি চলিত ভাষার প্রবক্তা।",
+      "topic": "বাংলা ১ম পত্র — প্রবন্ধ",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU002",
+      "questionText": "‘জীবন ও বৃক্ষ’ প্রবন্ধটি কার লেখা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আবুল ফজল"
+        },
+        {
+          "letter": "B",
+          "text": "প্রমথ চৌধুরী"
+        },
+        {
+          "letter": "C",
+          "text": "মোতাহের হোসেন চৌধুরী"
+        },
+        {
+          "letter": "D",
+          "text": "বঙ্কিমচন্দ্র চট্টোপাধ্যায়"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘জীবন ও বৃক্ষ’ মোতাহের হোসেন চৌধুরীর প্রবন্ধ।",
+      "topic": "বাংলা ১ম পত্র — প্রবন্ধ",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU004",
+      "questionText": "‘আঠারো বছর বয়স’ কবিতার কবি কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শামসুর রাহমান"
+        },
+        {
+          "letter": "B",
+          "text": "সুকান্ত ভট্টাচার্য"
+        },
+        {
+          "letter": "C",
+          "text": "জসীমউদ্দীন"
+        },
+        {
+          "letter": "D",
+          "text": "কাজী নজরুল ইসলাম"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘আঠারো বছর বয়স’ সুকান্ত ভট্টাচার্যের কবিতা।",
+      "topic": "বাংলা ১ম পত্র — কবিতা",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU005",
+      "questionText": "‘পল্লিজননী’ কবিতাটি কার লেখা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কাজী নজরুল ইসলাম"
+        },
+        {
+          "letter": "B",
+          "text": "জসীমউদ্দীন"
+        },
+        {
+          "letter": "C",
+          "text": "জীবনানন্দ দাশ"
+        },
+        {
+          "letter": "D",
+          "text": "সুকান্ত ভট্টাচার্য"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘পল্লিজননী’ জসীমউদ্দীনের কবিতা।",
+      "topic": "বাংলা ১ম পত্র — কবিতা",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU006",
+      "questionText": "'বনলতা সেন' কবিতার কবি জীবনানন্দ দাশের জন্মস্থান কোথায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ঢাকা"
+        },
+        {
+          "letter": "B",
+          "text": "খুলনা"
+        },
+        {
+          "letter": "C",
+          "text": "কলকাতা"
+        },
+        {
+          "letter": "D",
+          "text": "বরিশাল"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "জীবনানন্দ দাশের জন্মস্থান বরিশাল।",
+      "topic": "বাংলা ১ম পত্র — কবিতা",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU007",
+      "questionText": "‘আমার সোনার বাংলা’ গানটি কত সালে রচিত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯০৫"
+        },
+        {
+          "letter": "B",
+          "text": "১৯৪৭"
+        },
+        {
+          "letter": "C",
+          "text": "১৯১০"
+        },
+        {
+          "letter": "D",
+          "text": "১৯৭১"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘আমার সোনার বাংলা’ গানটি ১৯০৫ সালে রচিত হয়।",
+      "topic": "বাংলা ১ম পত্র — সংগীত",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU008",
+      "questionText": "‘একুশের গান’ (আমার ভাইয়ের রক্তে রাঙানো) এর রচয়িতা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "হাসান হাফিজুর রহমান"
+        },
+        {
+          "letter": "B",
+          "text": "শামসুর রাহমান"
+        },
+        {
+          "letter": "C",
+          "text": "আলতাফ মাহমুদ"
+        },
+        {
+          "letter": "D",
+          "text": "আবদুল গাফফার চৌধুরী"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘আমার ভাইয়ের রক্তে রাঙানো একুশে ফেব্রুয়ারি’ গানটি আবদুল গাফফার চৌধুরীর লেখা।",
+      "topic": "বাংলা ১ম পত্র — সংগীত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU009",
+      "questionText": "‘কপোতাক্ষ নদ’ কবিতার কবি কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দীনবন্ধু মিত্র"
+        },
+        {
+          "letter": "B",
+          "text": "মাইকেল মধুসূদন দত্ত"
+        },
+        {
+          "letter": "C",
+          "text": "রবীন্দ্রনাথ ঠাকুর"
+        },
+        {
+          "letter": "D",
+          "text": "বঙ্কিমচন্দ্র চট্টোপাধ্যায়"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘কপোতাক্ষ নদ’ মাইকেল মধুসূদন দত্তের সনেট।",
+      "topic": "বাংলা ১ম পত্র — কবিতা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU010",
+      "questionText": "‘নকশী কাঁথার মাঠ’ কাব্যের প্রধান নায়কের নাম কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কানাই"
+        },
+        {
+          "letter": "B",
+          "text": "মধু"
+        },
+        {
+          "letter": "C",
+          "text": "রূপাই"
+        },
+        {
+          "letter": "D",
+          "text": "সাজু"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘নকশী কাঁথার মাঠ’ কাব্যের প্রধান নায়ক রূপাই।",
+      "topic": "বাংলা ১ম পত্র — কাব্য",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU011",
+      "questionText": "‘চাষার দুক্ষু’ প্রবন্ধের লেখক কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বেগম সুফিয়া কামাল"
+        },
+        {
+          "letter": "B",
+          "text": "সুফিয়া কামাল"
+        },
+        {
+          "letter": "C",
+          "text": "বেগম রোকেয়া"
+        },
+        {
+          "letter": "D",
+          "text": "আশাপূর্ণা দেবী"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘চাষার দুক্ষু’ বেগম রোকেয়ার প্রবন্ধ।",
+      "topic": "বাংলা ১ম পত্র — প্রবন্ধ",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU012",
+      "questionText": "‘সুলতানার স্বপ্ন’ গ্রন্থের লেখক কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সুফিয়া কামাল"
+        },
+        {
+          "letter": "B",
+          "text": "সেলিনা হোসেন"
+        },
+        {
+          "letter": "C",
+          "text": "নীলিমা ইব্রাহিম"
+        },
+        {
+          "letter": "D",
+          "text": "বেগম রোকেয়া"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘সুলতানার স্বপ্ন’ (Sultana's Dream) বেগম রোকেয়ার রচনা।",
+      "topic": "বাংলা ১ম পত্র — প্রবন্ধ",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU013",
+      "questionText": "‘গীতাঞ্জলি’ কাব্যের জন্য নোবেল পান কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অমর্ত্য সেন"
+        },
+        {
+          "letter": "B",
+          "text": "কাজী নজরুল ইসলাম"
+        },
+        {
+          "letter": "C",
+          "text": "মুহম্মদ ইউনূস"
+        },
+        {
+          "letter": "D",
+          "text": "রবীন্দ্রনাথ ঠাকুর"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "রবীন্দ্রনাথ ঠাকুর ১৯১৩ সালে ‘গীতাঞ্জলি’র জন্য নোবেল পুরস্কার পান।",
+      "topic": "বাংলা ১ম পত্র — সাহিত্য ইতিহাস",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU014",
+      "questionText": "‘শেষের কবিতা’ উপন্যাসের লেখক কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রবীন্দ্রনাথ ঠাকুর"
+        },
+        {
+          "letter": "B",
+          "text": "বঙ্কিমচন্দ্র চট্টোপাধ্যায়"
+        },
+        {
+          "letter": "C",
+          "text": "মানিক বন্দ্যোপাধ্যায়"
+        },
+        {
+          "letter": "D",
+          "text": "শরৎচন্দ্র চট্টোপাধ্যায়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘শেষের কবিতা’ রবীন্দ্রনাথ ঠাকুরের উপন্যাস।",
+      "topic": "বাংলা ১ম পত্র — উপন্যাস",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU015",
+      "questionText": "‘দেবদাস’ উপন্যাসের নায়িকার নাম কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সুমতি"
+        },
+        {
+          "letter": "B",
+          "text": "পার্বতী"
+        },
+        {
+          "letter": "C",
+          "text": "মালতী"
+        },
+        {
+          "letter": "D",
+          "text": "চন্দ্রমুখী"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘দেবদাস’ উপন্যাসের নায়িকা পার্বতী (পারু)।",
+      "topic": "বাংলা ১ম পত্র — উপন্যাস",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU016",
+      "questionText": "‘পথের পাঁচালী’ উপন্যাসের প্রধান চরিত্রদের বাড়ি কোন গ্রামে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নিশ্চিন্দিপুর"
+        },
+        {
+          "letter": "B",
+          "text": "শান্তিনিকেতন"
+        },
+        {
+          "letter": "C",
+          "text": "বীরভূম"
+        },
+        {
+          "letter": "D",
+          "text": "কাশী"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘পথের পাঁচালী’ উপন্যাসে অপু-দুর্গার বাড়ি নিশ্চিন্দিপুর গ্রামে।",
+      "topic": "বাংলা ১ম পত্র — উপন্যাস",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU017",
+      "questionText": "বাংলা সাহিত্যের প্রথম সার্থক উপন্যাস কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বিষবৃক্ষ"
+        },
+        {
+          "letter": "B",
+          "text": "আলালের ঘরের দুলাল"
+        },
+        {
+          "letter": "C",
+          "text": "দুর্গেশনন্দিনী"
+        },
+        {
+          "letter": "D",
+          "text": "কপালকুণ্ডলা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "বঙ্কিমচন্দ্রের ‘দুর্গেশনন্দিনী’ বাংলা সাহিত্যের প্রথম সার্থক উপন্যাস হিসেবে গণ্য হয়।",
+      "topic": "বাংলা ১ম পত্র — সাহিত্য ইতিহাস",
+      "difficulty": "hard",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU018",
+      "questionText": "‘দুর্গেশনন্দিনী’ উপন্যাসটি কত সালে প্রকাশিত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৮৬৫"
+        },
+        {
+          "letter": "B",
+          "text": "১৮৭২"
+        },
+        {
+          "letter": "C",
+          "text": "১৮৫৮"
+        },
+        {
+          "letter": "D",
+          "text": "১৮৭৭"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘দুর্গেশনন্দিনী’ উপন্যাসটি ১৮৬৫ সালে প্রকাশিত হয়।",
+      "topic": "বাংলা ১ম পত্র — উপন্যাস",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU019",
+      "questionText": "‘অগ্নিবীণা’ কাব্যগ্রন্থের কবি কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রবীন্দ্রনাথ ঠাকুর"
+        },
+        {
+          "letter": "B",
+          "text": "কাজী নজরুল ইসলাম"
+        },
+        {
+          "letter": "C",
+          "text": "জসীমউদ্দীন"
+        },
+        {
+          "letter": "D",
+          "text": "সুকান্ত ভট্টাচার্য"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘অগ্নিবীণা’ (১৯২২) কাজী নজরুল ইসলামের কাব্যগ্রন্থ।",
+      "topic": "বাংলা ১ম পত্র — কাব্য",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU020",
+      "questionText": "‘ছাড়পত্র’ কাব্যের কবি কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শামসুর রাহমান"
+        },
+        {
+          "letter": "B",
+          "text": "আল মাহমুদ"
+        },
+        {
+          "letter": "C",
+          "text": "সুকান্ত ভট্টাচার্য"
+        },
+        {
+          "letter": "D",
+          "text": "কাজী নজরুল ইসলাম"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘ছাড়পত্র’ সুকান্ত ভট্টাচার্যের কাব্যগ্রন্থ।",
+      "topic": "বাংলা ১ম পত্র — কাব্য",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU021",
+      "questionText": "‘বাংলা বর্ণমালায়’ স্বরবর্ণ কয়টি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১০টি"
+        },
+        {
+          "letter": "B",
+          "text": "৭টি"
+        },
+        {
+          "letter": "C",
+          "text": "১২টি"
+        },
+        {
+          "letter": "D",
+          "text": "১১টি"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "বাংলা বর্ণমালায় স্বরবর্ণ ১১টি ও ব্যঞ্জনবর্ণ ৩৯টি।",
+      "topic": "বাংলা ২য় পত্র — বর্ণমালা",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU022",
+      "questionText": "‘বাংলা বর্ণমালায়’ ব্যঞ্জনবর্ণ কয়টি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩৫টি"
+        },
+        {
+          "letter": "B",
+          "text": "৪০টি"
+        },
+        {
+          "letter": "C",
+          "text": "৩৯টি"
+        },
+        {
+          "letter": "D",
+          "text": "৩৩টি"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "বাংলা বর্ণমালায় ব্যঞ্জনবর্ণ ৩৯টি।",
+      "topic": "বাংলা ২য় পত্র — বর্ণমালা",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU023",
+      "questionText": "‘অর্ধমাত্রা’ বর্ণ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "এ"
+        },
+        {
+          "letter": "B",
+          "text": "অ"
+        },
+        {
+          "letter": "C",
+          "text": "আ"
+        },
+        {
+          "letter": "D",
+          "text": "ঋ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "ঋ অর্ধমাত্রার বর্ণ; অ মাত্রাহীন, আ পূর্ণমাত্রার বর্ণ।",
+      "topic": "বাংলা ২য় পত্র — বর্ণমালা",
+      "difficulty": "hard",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU024",
+      "questionText": "‘যা বলা হয়নি’ — এককথায় কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অকথিত"
+        },
+        {
+          "letter": "B",
+          "text": "অনুক্ত"
+        },
+        {
+          "letter": "C",
+          "text": "অব্যক্ত"
+        },
+        {
+          "letter": "D",
+          "text": "অনুচ্চারিত"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "যা বলা হয়নি — ‘অনুক্ত’।",
+      "topic": "বাংলা ২য় পত্র — এককথায় প্রকাশ",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU025",
+      "questionText": "‘পবন’ কোন শব্দের সমার্থক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বাতাস"
+        },
+        {
+          "letter": "B",
+          "text": "আগুন"
+        },
+        {
+          "letter": "C",
+          "text": "মাটি"
+        },
+        {
+          "letter": "D",
+          "text": "জল"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘পবন’ শব্দের সমার্থক ‘বাতাস’।",
+      "topic": "বাংলা ২য় পত্র — সমার্থক শব্দ",
+      "difficulty": "easy",
+      "source": ""
+    }
+  ]
+}

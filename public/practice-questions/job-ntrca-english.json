@@ -1,0 +1,5250 @@
+{
+  "slug": "job-ntrca-english",
+  "bank": "job",
+  "kind": "practice",
+  "exam": "ntrca",
+  "examBn": "এনটিআরসিএ",
+  "subject": "English",
+  "subjectBn": "ইংরেজি",
+  "count": 194,
+  "questions": [
+    {
+      "id": "JOBQ-N146",
+      "questionText": "She ___ a song now. (sing)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "sings"
+        },
+        {
+          "letter": "B",
+          "text": "is singing"
+        },
+        {
+          "letter": "C",
+          "text": "sang"
+        },
+        {
+          "letter": "D",
+          "text": "sung"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এখন চলমান কাজ — present continuous is singing।",
+      "topic": "Right form of verbs",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N147",
+      "questionText": "They ___ football when I arrived. (play)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "are playing"
+        },
+        {
+          "letter": "B",
+          "text": "were playing"
+        },
+        {
+          "letter": "C",
+          "text": "played"
+        },
+        {
+          "letter": "D",
+          "text": "play"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "অতীতে চলমান কাজ — past continuous were playing।",
+      "topic": "Right form of verbs",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N148",
+      "questionText": "I am waiting ___ my friend.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "to"
+        },
+        {
+          "letter": "B",
+          "text": "for"
+        },
+        {
+          "letter": "C",
+          "text": "at"
+        },
+        {
+          "letter": "D",
+          "text": "with"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "অপেক্ষা করা অর্থে wait for ব্যবহৃত হয়।",
+      "topic": "Preposition",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N149",
+      "questionText": "He died ___ 1971.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "at"
+        },
+        {
+          "letter": "B",
+          "text": "on"
+        },
+        {
+          "letter": "C",
+          "text": "in"
+        },
+        {
+          "letter": "D",
+          "text": "by"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সালের আগে in বসে।",
+      "topic": "Preposition",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N150",
+      "questionText": "He is ___ M.A.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "a"
+        },
+        {
+          "letter": "B",
+          "text": "an"
+        },
+        {
+          "letter": "C",
+          "text": "the"
+        },
+        {
+          "letter": "D",
+          "text": "no article"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "M.A. উচ্চারণে স্বরধ্বনি (এম) দিয়ে শুরু — an।",
+      "topic": "Article",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N151",
+      "questionText": "The synonym of 'Wealthy' is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Poor"
+        },
+        {
+          "letter": "B",
+          "text": "Rich"
+        },
+        {
+          "letter": "C",
+          "text": "Healthy"
+        },
+        {
+          "letter": "D",
+          "text": "Wise"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Wealthy অর্থ ধনী — synonym Rich।",
+      "topic": "Synonym",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N152",
+      "questionText": "The synonym of 'Quick' is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Slow"
+        },
+        {
+          "letter": "B",
+          "text": "Fast"
+        },
+        {
+          "letter": "C",
+          "text": "Late"
+        },
+        {
+          "letter": "D",
+          "text": "Lazy"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Quick-এর synonym Fast।",
+      "topic": "Synonym",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N153",
+      "questionText": "The antonym of 'Accept' is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Receive"
+        },
+        {
+          "letter": "B",
+          "text": "Reject"
+        },
+        {
+          "letter": "C",
+          "text": "Agree"
+        },
+        {
+          "letter": "D",
+          "text": "Take"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Accept-এর antonym Reject।",
+      "topic": "Antonym",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N154",
+      "questionText": "The antonym of 'Bitter' is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Sour"
+        },
+        {
+          "letter": "B",
+          "text": "Sweet"
+        },
+        {
+          "letter": "C",
+          "text": "Salty"
+        },
+        {
+          "letter": "D",
+          "text": "Hot"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Bitter-এর antonym Sweet।",
+      "topic": "Antonym",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N155",
+      "questionText": "'To break the ice' means —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "to break something cold"
+        },
+        {
+          "letter": "B",
+          "text": "to start a conversation"
+        },
+        {
+          "letter": "C",
+          "text": "to feel very cold"
+        },
+        {
+          "letter": "D",
+          "text": "to stop talking"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "To break the ice অর্থ আলাপ শুরু করা / জড়তা ভাঙা।",
+      "topic": "Idioms",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N156",
+      "questionText": "'At home' means —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "at one's house"
+        },
+        {
+          "letter": "B",
+          "text": "comfortable and at ease"
+        },
+        {
+          "letter": "C",
+          "text": "at work"
+        },
+        {
+          "letter": "D",
+          "text": "at school"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "At home অর্থ স্বচ্ছন্দে / স্বস্তিতে থাকা।",
+      "topic": "Idioms",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N157",
+      "questionText": "Choose the passive form of: 'He did the work.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The work is done by him."
+        },
+        {
+          "letter": "B",
+          "text": "The work was done by him."
+        },
+        {
+          "letter": "C",
+          "text": "The work has been done by him."
+        },
+        {
+          "letter": "D",
+          "text": "The work is being done by him."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Past indefinite-এর passive: was + past participle।",
+      "topic": "Voice",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N158",
+      "questionText": "He said, 'I will go home.' The indirect speech is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "He said that he will go home."
+        },
+        {
+          "letter": "B",
+          "text": "He said that he would go home."
+        },
+        {
+          "letter": "C",
+          "text": "He said that I would go home."
+        },
+        {
+          "letter": "D",
+          "text": "He said that he had gone home."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "will → would হয় indirect speech-এ।",
+      "topic": "Narration",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N159",
+      "questionText": "The correct spelling of the word 'occurrence' is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Occurence"
+        },
+        {
+          "letter": "B",
+          "text": "Occurrence"
+        },
+        {
+          "letter": "C",
+          "text": "Occurrance"
+        },
+        {
+          "letter": "D",
+          "text": "Ocurrence"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক বানান Occurrence।",
+      "topic": "Spelling",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N160",
+      "questionText": "One who eats both plants and animals is called —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Omnivore"
+        },
+        {
+          "letter": "B",
+          "text": "Herbivore"
+        },
+        {
+          "letter": "C",
+          "text": "Carnivore"
+        },
+        {
+          "letter": "D",
+          "text": "Frugivore"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "An omnivore is an animal or person that eats both plants and animals.",
+      "topic": "One-word substitution",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N162",
+      "questionText": "She is ___ than her sister. (tall)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "tall"
+        },
+        {
+          "letter": "B",
+          "text": "taller"
+        },
+        {
+          "letter": "C",
+          "text": "tallest"
+        },
+        {
+          "letter": "D",
+          "text": "more tall"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Comparative degree: taller than।",
+      "topic": "Degree",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N163",
+      "questionText": "He is too weak to walk. (Make it complex)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "He is so weak that he cannot walk."
+        },
+        {
+          "letter": "B",
+          "text": "He is weak and cannot walk."
+        },
+        {
+          "letter": "C",
+          "text": "He cannot walk because he is weak."
+        },
+        {
+          "letter": "D",
+          "text": "He is very weak to walk."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "too...to-এর complex রূপ: so...that + cannot।",
+      "topic": "Transformation",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N165",
+      "questionText": "Who wrote 'A Midsummer Night's Dream'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "William Shakespeare"
+        },
+        {
+          "letter": "B",
+          "text": "Christopher Marlowe"
+        },
+        {
+          "letter": "C",
+          "text": "John Milton"
+        },
+        {
+          "letter": "D",
+          "text": "Geoffrey Chaucer"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'A Midsummer Night's Dream' is a comedy by William Shakespeare.",
+      "topic": "English literature",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N166",
+      "questionText": "Who wrote 'Twelfth Night'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "William Shakespeare"
+        },
+        {
+          "letter": "B",
+          "text": "Christopher Marlowe"
+        },
+        {
+          "letter": "C",
+          "text": "Ben Jonson"
+        },
+        {
+          "letter": "D",
+          "text": "John Milton"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Twelfth Night' is a comedy by William Shakespeare.",
+      "topic": "English literature",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N167",
+      "questionText": "The English translation of 'Gitanjali' earned the Nobel Prize for Tagore in —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1910"
+        },
+        {
+          "letter": "B",
+          "text": "1913"
+        },
+        {
+          "letter": "C",
+          "text": "1915"
+        },
+        {
+          "letter": "D",
+          "text": "1921"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "রবীন্দ্রনাথ ঠাকুর ১৯১৩ সালে গীতাঞ্জলির জন্য নোবেল পুরস্কার পান।",
+      "topic": "English literature",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N168",
+      "questionText": "He as well as I ___ present.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "are"
+        },
+        {
+          "letter": "B",
+          "text": "is"
+        },
+        {
+          "letter": "C",
+          "text": "were"
+        },
+        {
+          "letter": "D",
+          "text": "am"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "as well as-এর ক্ষেত্রে verb প্রথম subject (He) অনুযায়ী হয় — is।",
+      "topic": "Subject-verb agreement",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N169",
+      "questionText": "The quality of mangoes ___ good.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "are"
+        },
+        {
+          "letter": "B",
+          "text": "is"
+        },
+        {
+          "letter": "C",
+          "text": "were"
+        },
+        {
+          "letter": "D",
+          "text": "have been"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "মূল subject The quality (singular) — verb is।",
+      "topic": "Subject-verb agreement",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N170",
+      "questionText": "He is weak ___ mathematics.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "in"
+        },
+        {
+          "letter": "B",
+          "text": "at"
+        },
+        {
+          "letter": "C",
+          "text": "on"
+        },
+        {
+          "letter": "D",
+          "text": "of"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The adjective 'weak' is followed by the preposition 'in' before a subject.",
+      "topic": "Preposition",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N612",
+      "questionText": "We ___ Cox's Bazar last year. (visit)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "visit"
+        },
+        {
+          "letter": "B",
+          "text": "visited"
+        },
+        {
+          "letter": "C",
+          "text": "visiting"
+        },
+        {
+          "letter": "D",
+          "text": "visits"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "last year অতীত — visited।",
+      "topic": "Right form of verbs",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N613",
+      "questionText": "She ___ now. (cook)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "cooks"
+        },
+        {
+          "letter": "B",
+          "text": "is cooking"
+        },
+        {
+          "letter": "C",
+          "text": "cooked"
+        },
+        {
+          "letter": "D",
+          "text": "cook"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এখন চলমান কাজ — present continuous is cooking।",
+      "topic": "Right form of verbs",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N614",
+      "questionText": "I ___ here since 2010. (live)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "live"
+        },
+        {
+          "letter": "B",
+          "text": "am living"
+        },
+        {
+          "letter": "C",
+          "text": "have been living"
+        },
+        {
+          "letter": "D",
+          "text": "lived"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "since + সময়কাল — present perfect continuous have been living।",
+      "topic": "Right form of verbs",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N615",
+      "questionText": "If you ___, I will go. (come)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "came"
+        },
+        {
+          "letter": "B",
+          "text": "come"
+        },
+        {
+          "letter": "C",
+          "text": "will come"
+        },
+        {
+          "letter": "D",
+          "text": "comes"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "First conditional: If + present, will + verb।",
+      "topic": "Right form of verbs",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N616",
+      "questionText": "The bird is flying ___ the sky.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "in"
+        },
+        {
+          "letter": "B",
+          "text": "above"
+        },
+        {
+          "letter": "C",
+          "text": "under"
+        },
+        {
+          "letter": "D",
+          "text": "beside"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "A bird flying within the sky takes the preposition 'in'.",
+      "topic": "Preposition",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N618",
+      "questionText": "He deals ___ his customers politely.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "in"
+        },
+        {
+          "letter": "B",
+          "text": "on"
+        },
+        {
+          "letter": "C",
+          "text": "with"
+        },
+        {
+          "letter": "D",
+          "text": "at"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Deal with means to behave towards someone.",
+      "topic": "Preposition",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N619",
+      "questionText": "She is sorry ___ being late.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "for"
+        },
+        {
+          "letter": "B",
+          "text": "of"
+        },
+        {
+          "letter": "C",
+          "text": "about"
+        },
+        {
+          "letter": "D",
+          "text": "at"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Sorry for' is used before the reason for the apology.",
+      "topic": "Preposition",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N620",
+      "questionText": "___ honesty is the best policy.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A"
+        },
+        {
+          "letter": "B",
+          "text": "An"
+        },
+        {
+          "letter": "C",
+          "text": "The"
+        },
+        {
+          "letter": "D",
+          "text": "No article"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সাধারণ গুণবাচক বিশেষ্য honesty-এর আগে কোনো article বসে না।",
+      "topic": "Article",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N621",
+      "questionText": "___ Bible is a holy book.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A"
+        },
+        {
+          "letter": "B",
+          "text": "An"
+        },
+        {
+          "letter": "C",
+          "text": "The"
+        },
+        {
+          "letter": "D",
+          "text": "No article"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ধর্মগ্রন্থের নামের আগে The বসে।",
+      "topic": "Article",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N622",
+      "questionText": "The synonym of 'Gentle' is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Rude"
+        },
+        {
+          "letter": "B",
+          "text": "Mild"
+        },
+        {
+          "letter": "C",
+          "text": "Harsh"
+        },
+        {
+          "letter": "D",
+          "text": "Cruel"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Gentle-এর synonym Mild।",
+      "topic": "Synonym",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N623",
+      "questionText": "The synonym of 'Hard' is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Easy"
+        },
+        {
+          "letter": "B",
+          "text": "Difficult"
+        },
+        {
+          "letter": "C",
+          "text": "Soft"
+        },
+        {
+          "letter": "D",
+          "text": "Simple"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Hard-এর synonym Difficult।",
+      "topic": "Synonym",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N624",
+      "questionText": "The synonym of 'Rich' is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Poor"
+        },
+        {
+          "letter": "B",
+          "text": "Wealthy"
+        },
+        {
+          "letter": "C",
+          "text": "Needy"
+        },
+        {
+          "letter": "D",
+          "text": "Wise"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Rich-এর synonym Wealthy।",
+      "topic": "Synonym",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N625",
+      "questionText": "The antonym of 'Early' is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Soon"
+        },
+        {
+          "letter": "B",
+          "text": "Late"
+        },
+        {
+          "letter": "C",
+          "text": "Quick"
+        },
+        {
+          "letter": "D",
+          "text": "First"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Early-এর antonym Late।",
+      "topic": "Antonym",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N626",
+      "questionText": "The antonym of 'Remember' is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Recall"
+        },
+        {
+          "letter": "B",
+          "text": "Forget"
+        },
+        {
+          "letter": "C",
+          "text": "Remind"
+        },
+        {
+          "letter": "D",
+          "text": "Think"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Remember-এর antonym Forget।",
+      "topic": "Antonym",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N627",
+      "questionText": "The antonym of 'Win' is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Victory"
+        },
+        {
+          "letter": "B",
+          "text": "Lose"
+        },
+        {
+          "letter": "C",
+          "text": "Gain"
+        },
+        {
+          "letter": "D",
+          "text": "Beat"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Win-এর antonym Lose।",
+      "topic": "Antonym",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N628",
+      "questionText": "Choose the passive form of: 'She will write a letter.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A letter will be written by her."
+        },
+        {
+          "letter": "B",
+          "text": "A letter is written by her."
+        },
+        {
+          "letter": "C",
+          "text": "A letter was written by her."
+        },
+        {
+          "letter": "D",
+          "text": "A letter will be writing by her."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Future indefinite-এর passive: will be + past participle।",
+      "topic": "Voice",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N629",
+      "questionText": "Choose the passive form of: 'Do the work.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Let the work be done."
+        },
+        {
+          "letter": "B",
+          "text": "The work is done."
+        },
+        {
+          "letter": "C",
+          "text": "Let the work do."
+        },
+        {
+          "letter": "D",
+          "text": "Do the work be done."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Imperative sentence-এর passive: Let + object + be + past participle।",
+      "topic": "Voice",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N630",
+      "questionText": "He said, 'I went to Dhaka yesterday.' The indirect speech is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "He said that he went to Dhaka yesterday."
+        },
+        {
+          "letter": "B",
+          "text": "He said that he had gone to Dhaka the previous day."
+        },
+        {
+          "letter": "C",
+          "text": "He said that I had gone to Dhaka yesterday."
+        },
+        {
+          "letter": "D",
+          "text": "He said that he goes to Dhaka the next day."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Past indefinite → past perfect; yesterday → the previous day।",
+      "topic": "Narration",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N631",
+      "questionText": "She said, 'I will help you.' The indirect speech is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "She said that she will help you."
+        },
+        {
+          "letter": "B",
+          "text": "She said that she would help me."
+        },
+        {
+          "letter": "C",
+          "text": "She said that I would help you."
+        },
+        {
+          "letter": "D",
+          "text": "She said that she helped me."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "will → would; you → me।",
+      "topic": "Narration",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N632",
+      "questionText": "The correct spelling of the word 'committee' is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Comittee"
+        },
+        {
+          "letter": "B",
+          "text": "Committee"
+        },
+        {
+          "letter": "C",
+          "text": "Commite"
+        },
+        {
+          "letter": "D",
+          "text": "Commitee"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক বানান Committee।",
+      "topic": "Spelling",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N633",
+      "questionText": "The correct spelling of the word 'grammar' is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Grammer"
+        },
+        {
+          "letter": "B",
+          "text": "Grammar"
+        },
+        {
+          "letter": "C",
+          "text": "Gramar"
+        },
+        {
+          "letter": "D",
+          "text": "Grammaer"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক বানান Grammar।",
+      "topic": "Spelling",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N634",
+      "questionText": "This is the ___ film I have seen. (bad)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "bad"
+        },
+        {
+          "letter": "B",
+          "text": "worse"
+        },
+        {
+          "letter": "C",
+          "text": "worst"
+        },
+        {
+          "letter": "D",
+          "text": "more bad"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Superlative degree: the worst।",
+      "topic": "Degree",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N635",
+      "questionText": "He is ___ than you. (good)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "good"
+        },
+        {
+          "letter": "B",
+          "text": "better"
+        },
+        {
+          "letter": "C",
+          "text": "best"
+        },
+        {
+          "letter": "D",
+          "text": "more good"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Comparative degree: better than।",
+      "topic": "Degree",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N636",
+      "questionText": "'Once bitten, twice shy' means —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "to bite twice"
+        },
+        {
+          "letter": "B",
+          "text": "a bad experience makes one cautious"
+        },
+        {
+          "letter": "C",
+          "text": "to be shy"
+        },
+        {
+          "letter": "D",
+          "text": "to bite once"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Once bitten, twice shy অর্থ খারাপ অভিজ্ঞতা মানুষকে সতর্ক করে।",
+      "topic": "Idioms",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N637",
+      "questionText": "'By and large' means —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "mostly"
+        },
+        {
+          "letter": "B",
+          "text": "completely"
+        },
+        {
+          "letter": "C",
+          "text": "rarely"
+        },
+        {
+          "letter": "D",
+          "text": "suddenly"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "By and large অর্থ মোটামুটি / বেশিরভাগ ক্ষেত্রে।",
+      "topic": "Idioms",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N639",
+      "questionText": "A place where animals are kept is called —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Aquarium"
+        },
+        {
+          "letter": "B",
+          "text": "Aviary"
+        },
+        {
+          "letter": "C",
+          "text": "Zoo"
+        },
+        {
+          "letter": "D",
+          "text": "Apiary"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "পশুপাখি রাখার স্থান Zoo।",
+      "topic": "One-word substitution",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N640",
+      "questionText": "Choose the correct English of: 'তিনি একজন ডাক্তার।'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "He is a doctor."
+        },
+        {
+          "letter": "B",
+          "text": "He is doctor."
+        },
+        {
+          "letter": "C",
+          "text": "He are a doctor."
+        },
+        {
+          "letter": "D",
+          "text": "He is an doctor."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক অনুবাদ: He is a doctor।",
+      "topic": "Translation",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N641",
+      "questionText": "Choose the correct English of: 'সে বই পড়ে।'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "He read a book."
+        },
+        {
+          "letter": "B",
+          "text": "He reads a book."
+        },
+        {
+          "letter": "C",
+          "text": "He reading a book."
+        },
+        {
+          "letter": "D",
+          "text": "He is read a book."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক অনুবাদ: He reads a book।",
+      "topic": "Translation",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N642",
+      "questionText": "The man with his sons ___ present.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "are"
+        },
+        {
+          "letter": "B",
+          "text": "is"
+        },
+        {
+          "letter": "C",
+          "text": "were"
+        },
+        {
+          "letter": "D",
+          "text": "have been"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "মূল subject The man (singular) — verb is।",
+      "topic": "Subject-verb agreement",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N643",
+      "questionText": "One of my friends ___ a teacher.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "is"
+        },
+        {
+          "letter": "B",
+          "text": "are"
+        },
+        {
+          "letter": "C",
+          "text": "were"
+        },
+        {
+          "letter": "D",
+          "text": "have"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'One of my friends' is singular, so it takes the singular verb 'is'.",
+      "topic": "Subject-verb agreement",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N644",
+      "questionText": "Who wrote 'Alice's Adventures in Wonderland'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Mark Twain"
+        },
+        {
+          "letter": "B",
+          "text": "Charles Dickens"
+        },
+        {
+          "letter": "C",
+          "text": "Lewis Carroll"
+        },
+        {
+          "letter": "D",
+          "text": "Jane Austen"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Alice's Adventures in Wonderland was written by Lewis Carroll.",
+      "topic": "English literature",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N645",
+      "questionText": "Who wrote 'The Time Machine'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "H. G. Wells"
+        },
+        {
+          "letter": "B",
+          "text": "Jules Verne"
+        },
+        {
+          "letter": "C",
+          "text": "George Orwell"
+        },
+        {
+          "letter": "D",
+          "text": "Aldous Huxley"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'The Time Machine' (১৮৯৫) এইচ. জি. ওয়েলসের উপন্যাস।",
+      "topic": "English literature",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N646",
+      "questionText": "Who wrote 'Treasure Island'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Robert Louis Stevenson"
+        },
+        {
+          "letter": "B",
+          "text": "Charles Dickens"
+        },
+        {
+          "letter": "C",
+          "text": "Mark Twain"
+        },
+        {
+          "letter": "D",
+          "text": "Daniel Defoe"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Treasure Island' (১৮৮৩) রবার্ট লুই স্টিভেনসনের উপন্যাস।",
+      "topic": "English literature",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N647",
+      "questionText": "Who is the author of 'Animal Farm'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Aldous Huxley"
+        },
+        {
+          "letter": "B",
+          "text": "George Orwell"
+        },
+        {
+          "letter": "C",
+          "text": "E. M. Forster"
+        },
+        {
+          "letter": "D",
+          "text": "Graham Greene"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Animal Farm' (১৯৪৫) জর্জ অরওয়েলের উপন্যাস।",
+      "topic": "English literature",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N648",
+      "questionText": "What is the feminine form of 'Actor'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Actress"
+        },
+        {
+          "letter": "B",
+          "text": "Actoress"
+        },
+        {
+          "letter": "C",
+          "text": "Actrice"
+        },
+        {
+          "letter": "D",
+          "text": "Female actor"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Actor-এর feminine Actress।",
+      "topic": "Gender",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N649",
+      "questionText": "What is the feminine form of 'Poet'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Poetess"
+        },
+        {
+          "letter": "B",
+          "text": "Poet"
+        },
+        {
+          "letter": "C",
+          "text": "Poetress"
+        },
+        {
+          "letter": "D",
+          "text": "Female poet"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Poet-এর feminine Poetess।",
+      "topic": "Gender",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N650",
+      "questionText": "What is the plural form of 'Phenomenon'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Phenomenons"
+        },
+        {
+          "letter": "B",
+          "text": "Phenomena"
+        },
+        {
+          "letter": "C",
+          "text": "Phenomenae"
+        },
+        {
+          "letter": "D",
+          "text": "Phenomenon"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Phenomenon-এর plural Phenomena।",
+      "topic": "Plural number",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-N651",
+      "questionText": "What is the plural form of 'Thesis'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Thesises"
+        },
+        {
+          "letter": "B",
+          "text": "Theses"
+        },
+        {
+          "letter": "C",
+          "text": "Thesis"
+        },
+        {
+          "letter": "D",
+          "text": "Thesiss"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Thesis-এর plural Theses।",
+      "topic": "Plural number",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
+    },
+    {
+      "id": "JOBQ-0298",
+      "questionText": "If you work hard, ___",
+      "options": [
+        {
+          "letter": "A",
+          "text": "you will succeed"
+        },
+        {
+          "letter": "B",
+          "text": "you would succeed"
+        },
+        {
+          "letter": "C",
+          "text": "you succeeded"
+        },
+        {
+          "letter": "D",
+          "text": "you succeed in past"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "First conditional: if + present simple, will + base verb — 'you will succeed'.",
+      "topic": "Completing sentences",
+      "difficulty": "easy",
+      "source": "NTRCA 18th Teacher Registration Preliminary Syllabus (ntrca.gov.bd) — 100 MCQ, 1 hr: Bangla 25, English 25, General Mathematics 25, General Knowledge 25; pass 40%"
+    },
+    {
+      "id": "JOBQ-0299",
+      "questionText": "Choose the correct English of: 'সে ঢাকায় থাকে।'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "He lives in Dhaka."
+        },
+        {
+          "letter": "B",
+          "text": "He live in Dhaka."
+        },
+        {
+          "letter": "C",
+          "text": "He is live in Dhaka."
+        },
+        {
+          "letter": "D",
+          "text": "He lived in Dhaka."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'He lives in Dhaka' is the correct present-simple translation.",
+      "topic": "Translation",
+      "difficulty": "easy",
+      "source": "NTRCA 18th Teacher Registration Preliminary Syllabus (ntrca.gov.bd) — 100 MCQ, 1 hr: Bangla 25, English 25, General Mathematics 25, General Knowledge 25; pass 40%"
+    },
+    {
+      "id": "JOBQ-0300",
+      "questionText": "The adjective form of 'Beauty' is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Beautiful"
+        },
+        {
+          "letter": "B",
+          "text": "Beautify"
+        },
+        {
+          "letter": "C",
+          "text": "Beautifully"
+        },
+        {
+          "letter": "D",
+          "text": "Beautician"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Beauty' (noun) becomes the adjective 'beautiful'; 'beautify' is a verb.",
+      "topic": "Change of parts of speech",
+      "difficulty": "easy",
+      "source": "NTRCA 18th Teacher Registration Preliminary Syllabus (ntrca.gov.bd) — 100 MCQ, 1 hr: Bangla 25, English 25, General Mathematics 25, General Knowledge 25; pass 40%"
+    },
+    {
+      "id": "JOBQ-0301",
+      "questionText": "She ___ to school yesterday.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "go"
+        },
+        {
+          "letter": "B",
+          "text": "goes"
+        },
+        {
+          "letter": "C",
+          "text": "went"
+        },
+        {
+          "letter": "D",
+          "text": "gone"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "With 'yesterday', past simple is needed: 'went'.",
+      "topic": "Right form of verbs",
+      "difficulty": "easy",
+      "source": "NTRCA 18th Teacher Registration Preliminary Syllabus (ntrca.gov.bd) — 100 MCQ, 1 hr: Bangla 25, English 25, General Mathematics 25, General Knowledge 25; pass 40%"
+    },
+    {
+      "id": "JOBQ-0302",
+      "questionText": "He is interested ___ music.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "in"
+        },
+        {
+          "letter": "B",
+          "text": "on"
+        },
+        {
+          "letter": "C",
+          "text": "at"
+        },
+        {
+          "letter": "D",
+          "text": "for"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Interested in' is the correct collocation.",
+      "topic": "Preposition",
+      "difficulty": "easy",
+      "source": "NTRCA 18th Teacher Registration Preliminary Syllabus (ntrca.gov.bd) — 100 MCQ, 1 hr: Bangla 25, English 25, General Mathematics 25, General Knowledge 25; pass 40%"
+    },
+    {
+      "id": "JOBQ-0303",
+      "questionText": "Wait for ___ hour.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "a"
+        },
+        {
+          "letter": "B",
+          "text": "an"
+        },
+        {
+          "letter": "C",
+          "text": "the"
+        },
+        {
+          "letter": "D",
+          "text": "no article"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Hour' begins with a vowel sound (silent 'h'), so 'an' is used.",
+      "topic": "Article",
+      "difficulty": "easy",
+      "source": "NTRCA 18th Teacher Registration Preliminary Syllabus (ntrca.gov.bd) — 100 MCQ, 1 hr: Bangla 25, English 25, General Mathematics 25, General Knowledge 25; pass 40%"
+    },
+    {
+      "id": "JOBQ-0304",
+      "questionText": "He is taller than I. (Positive degree)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "I am not as tall as he."
+        },
+        {
+          "letter": "B",
+          "text": "I am taller than he."
+        },
+        {
+          "letter": "C",
+          "text": "He is not as tall as I."
+        },
+        {
+          "letter": "D",
+          "text": "I am as tall as he."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Comparative 'taller than' becomes positive 'not as tall as'.",
+      "topic": "Transformation of sentences",
+      "difficulty": "medium",
+      "source": "NTRCA 18th Teacher Registration Preliminary Syllabus (ntrca.gov.bd) — 100 MCQ, 1 hr: Bangla 25, English 25, General Mathematics 25, General Knowledge 25; pass 40%"
+    },
+    {
+      "id": "JOBQ-0305",
+      "questionText": "The synonym of 'Brave' is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Cowardly"
+        },
+        {
+          "letter": "B",
+          "text": "Courageous"
+        },
+        {
+          "letter": "C",
+          "text": "Timid"
+        },
+        {
+          "letter": "D",
+          "text": "Weak"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Brave' means courageous.",
+      "topic": "Synonym",
+      "difficulty": "easy",
+      "source": "NTRCA 18th Teacher Registration Preliminary Syllabus (ntrca.gov.bd) — 100 MCQ, 1 hr: Bangla 25, English 25, General Mathematics 25, General Knowledge 25; pass 40%"
+    },
+    {
+      "id": "JOBQ-0306",
+      "questionText": "The antonym of 'Victory' is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Triumph"
+        },
+        {
+          "letter": "B",
+          "text": "Success"
+        },
+        {
+          "letter": "C",
+          "text": "Defeat"
+        },
+        {
+          "letter": "D",
+          "text": "Glory"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'Victory' means winning; its opposite is 'defeat'.",
+      "topic": "Antonym",
+      "difficulty": "easy",
+      "source": "NTRCA 18th Teacher Registration Preliminary Syllabus (ntrca.gov.bd) — 100 MCQ, 1 hr: Bangla 25, English 25, General Mathematics 25, General Knowledge 25; pass 40%"
+    },
+    {
+      "id": "JOBQ-0307",
+      "questionText": "'A piece of cake' means —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Something very easy"
+        },
+        {
+          "letter": "B",
+          "text": "A sweet food"
+        },
+        {
+          "letter": "C",
+          "text": "A small cake"
+        },
+        {
+          "letter": "D",
+          "text": "A difficult task"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The idiom 'a piece of cake' means something very easy to do.",
+      "topic": "Idioms and phrases",
+      "difficulty": "easy",
+      "source": "NTRCA 18th Teacher Registration Preliminary Syllabus (ntrca.gov.bd) — 100 MCQ, 1 hr: Bangla 25, English 25, General Mathematics 25, General Knowledge 25; pass 40%"
+    },
+    {
+      "id": "JOBQ-0308",
+      "questionText": "Choose the passive form of: 'The cat killed the mouse.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The mouse was killed by the cat."
+        },
+        {
+          "letter": "B",
+          "text": "The mouse is killed by the cat."
+        },
+        {
+          "letter": "C",
+          "text": "The mouse has been killed by the cat."
+        },
+        {
+          "letter": "D",
+          "text": "The mouse killed by the cat."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Past simple active becomes past simple passive: 'was killed'.",
+      "topic": "Voice",
+      "difficulty": "easy",
+      "source": "NTRCA 18th Teacher Registration Preliminary Syllabus (ntrca.gov.bd) — 100 MCQ, 1 hr: Bangla 25, English 25, General Mathematics 25, General Knowledge 25; pass 40%"
+    },
+    {
+      "id": "JOBQ-0309",
+      "questionText": "She said, 'I am ill.' The indirect speech is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "She said that she was ill."
+        },
+        {
+          "letter": "B",
+          "text": "She said that she is ill."
+        },
+        {
+          "letter": "C",
+          "text": "She said that I was ill."
+        },
+        {
+          "letter": "D",
+          "text": "She said that she had been ill."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Present simple shifts to past simple in indirect speech: 'was ill'.",
+      "topic": "Narration",
+      "difficulty": "medium",
+      "source": "NTRCA 18th Teacher Registration Preliminary Syllabus (ntrca.gov.bd) — 100 MCQ, 1 hr: Bangla 25, English 25, General Mathematics 25, General Knowledge 25; pass 40%"
+    },
+    {
+      "id": "JOBQ-0311",
+      "questionText": "A place where birds are kept is called a/an —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Aviary"
+        },
+        {
+          "letter": "B",
+          "text": "Apiary"
+        },
+        {
+          "letter": "C",
+          "text": "Aquarium"
+        },
+        {
+          "letter": "D",
+          "text": "Stable"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "An aviary is a place where birds are kept; an apiary keeps bees.",
+      "topic": "One-word substitution",
+      "difficulty": "medium",
+      "source": "NTRCA 18th Teacher Registration Preliminary Syllabus (ntrca.gov.bd) — 100 MCQ, 1 hr: Bangla 25, English 25, General Mathematics 25, General Knowledge 25; pass 40%"
+    },
+    {
+      "id": "JOBQ-0312",
+      "questionText": "She is fond ___ sweets.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "of"
+        },
+        {
+          "letter": "B",
+          "text": "in"
+        },
+        {
+          "letter": "C",
+          "text": "at"
+        },
+        {
+          "letter": "D",
+          "text": "with"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Fond of' is the correct collocation.",
+      "topic": "Preposition",
+      "difficulty": "easy",
+      "source": "NTRCA 18th Teacher Registration Preliminary Syllabus (ntrca.gov.bd) — 100 MCQ, 1 hr: Bangla 25, English 25, General Mathematics 25, General Knowledge 25; pass 40%"
+    },
+    {
+      "id": "JOBQ-J121",
+      "questionText": "Choose the synonym of 'Abundant'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Plentiful"
+        },
+        {
+          "letter": "B",
+          "text": "Scarce"
+        },
+        {
+          "letter": "C",
+          "text": "Rare"
+        },
+        {
+          "letter": "D",
+          "text": "Little"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Abundant' means plentiful — existing in large quantities.",
+      "topic": "Synonyms",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J122",
+      "questionText": "Choose the synonym of 'Brave'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Courageous"
+        },
+        {
+          "letter": "B",
+          "text": "Fearful"
+        },
+        {
+          "letter": "C",
+          "text": "Weak"
+        },
+        {
+          "letter": "D",
+          "text": "Timid"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Brave' means courageous.",
+      "topic": "Synonyms",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J123",
+      "questionText": "Choose the synonym of 'Angry'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Pleased"
+        },
+        {
+          "letter": "B",
+          "text": "Calm"
+        },
+        {
+          "letter": "C",
+          "text": "Quiet"
+        },
+        {
+          "letter": "D",
+          "text": "Furious"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'Angry' means furious — very annoyed.",
+      "topic": "Synonyms",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J124",
+      "questionText": "Choose the synonym of 'Honest'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Dishonest"
+        },
+        {
+          "letter": "B",
+          "text": "False"
+        },
+        {
+          "letter": "C",
+          "text": "Truthful"
+        },
+        {
+          "letter": "D",
+          "text": "Cunning"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'Honest' means truthful.",
+      "topic": "Synonyms",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J125",
+      "questionText": "Choose the synonym of 'Rapid'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Swift"
+        },
+        {
+          "letter": "B",
+          "text": "Late"
+        },
+        {
+          "letter": "C",
+          "text": "Steady"
+        },
+        {
+          "letter": "D",
+          "text": "Slow"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Rapid' means swift — happening quickly.",
+      "topic": "Synonyms",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J126",
+      "questionText": "Choose the synonym of 'Wealthy'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Needy"
+        },
+        {
+          "letter": "B",
+          "text": "Broke"
+        },
+        {
+          "letter": "C",
+          "text": "Rich"
+        },
+        {
+          "letter": "D",
+          "text": "Poor"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'Wealthy' means rich.",
+      "topic": "Synonyms",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J127",
+      "questionText": "Choose the synonym of 'Ancient'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "New"
+        },
+        {
+          "letter": "B",
+          "text": "Modern"
+        },
+        {
+          "letter": "C",
+          "text": "Recent"
+        },
+        {
+          "letter": "D",
+          "text": "Old"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'Ancient' means very old.",
+      "topic": "Synonyms",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J128",
+      "questionText": "Choose the synonym of 'Clever'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Foolish"
+        },
+        {
+          "letter": "B",
+          "text": "Slow"
+        },
+        {
+          "letter": "C",
+          "text": "Dull"
+        },
+        {
+          "letter": "D",
+          "text": "Intelligent"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'Clever' means intelligent.",
+      "topic": "Synonyms",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J129",
+      "questionText": "Choose the synonym of 'Begin'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Finish"
+        },
+        {
+          "letter": "B",
+          "text": "Stop"
+        },
+        {
+          "letter": "C",
+          "text": "Commence"
+        },
+        {
+          "letter": "D",
+          "text": "End"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'Begin' means commence — to start.",
+      "topic": "Synonyms",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J130",
+      "questionText": "Choose the synonym of 'Allow'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Forbid"
+        },
+        {
+          "letter": "B",
+          "text": "Prevent"
+        },
+        {
+          "letter": "C",
+          "text": "Permit"
+        },
+        {
+          "letter": "D",
+          "text": "Refuse"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'Allow' means permit.",
+      "topic": "Synonyms",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J131",
+      "questionText": "Choose the synonym of 'Forbid'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Allow"
+        },
+        {
+          "letter": "B",
+          "text": "Approve"
+        },
+        {
+          "letter": "C",
+          "text": "Prohibit"
+        },
+        {
+          "letter": "D",
+          "text": "Permit"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'Forbid' means prohibit.",
+      "topic": "Synonyms",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J132",
+      "questionText": "Choose the synonym of 'Difficult'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Easy"
+        },
+        {
+          "letter": "B",
+          "text": "Simple"
+        },
+        {
+          "letter": "C",
+          "text": "Plain"
+        },
+        {
+          "letter": "D",
+          "text": "Hard"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'Difficult' means hard.",
+      "topic": "Synonyms",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J133",
+      "questionText": "Choose the synonym of 'Beautiful'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ugly"
+        },
+        {
+          "letter": "B",
+          "text": "Dull"
+        },
+        {
+          "letter": "C",
+          "text": "Plain"
+        },
+        {
+          "letter": "D",
+          "text": "Lovely"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'Beautiful' means lovely.",
+      "topic": "Synonyms",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J134",
+      "questionText": "Choose the synonym of 'Happy'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Sad"
+        },
+        {
+          "letter": "B",
+          "text": "Joyful"
+        },
+        {
+          "letter": "C",
+          "text": "Angry"
+        },
+        {
+          "letter": "D",
+          "text": "Gloomy"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Happy' means joyful.",
+      "topic": "Synonyms",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J135",
+      "questionText": "Choose the synonym of 'End'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Begin"
+        },
+        {
+          "letter": "B",
+          "text": "Start"
+        },
+        {
+          "letter": "C",
+          "text": "Conclude"
+        },
+        {
+          "letter": "D",
+          "text": "Open"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'End' means conclude — to finish.",
+      "topic": "Synonyms",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J136",
+      "questionText": "Choose the antonym of 'Accept'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Take"
+        },
+        {
+          "letter": "B",
+          "text": "Receive"
+        },
+        {
+          "letter": "C",
+          "text": "Reject"
+        },
+        {
+          "letter": "D",
+          "text": "Agree"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "The antonym of 'accept' is 'reject'.",
+      "topic": "Antonyms",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J137",
+      "questionText": "Choose the antonym of 'Arrive'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Reach"
+        },
+        {
+          "letter": "B",
+          "text": "Come"
+        },
+        {
+          "letter": "C",
+          "text": "Depart"
+        },
+        {
+          "letter": "D",
+          "text": "Enter"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "The antonym of 'arrive' is 'depart'.",
+      "topic": "Antonyms",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J138",
+      "questionText": "Choose the antonym of 'Victory'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Defeat"
+        },
+        {
+          "letter": "B",
+          "text": "Win"
+        },
+        {
+          "letter": "C",
+          "text": "Success"
+        },
+        {
+          "letter": "D",
+          "text": "Triumph"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The antonym of 'victory' is 'defeat'.",
+      "topic": "Antonyms",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J139",
+      "questionText": "Choose the antonym of 'Increase'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Grow"
+        },
+        {
+          "letter": "B",
+          "text": "Rise"
+        },
+        {
+          "letter": "C",
+          "text": "Decrease"
+        },
+        {
+          "letter": "D",
+          "text": "Expand"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "The antonym of 'increase' is 'decrease'.",
+      "topic": "Antonyms",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J140",
+      "questionText": "Choose the antonym of 'Remember'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Forget"
+        },
+        {
+          "letter": "B",
+          "text": "Recall"
+        },
+        {
+          "letter": "C",
+          "text": "Remind"
+        },
+        {
+          "letter": "D",
+          "text": "Retain"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The antonym of 'remember' is 'forget'.",
+      "topic": "Antonyms",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J141",
+      "questionText": "Choose the antonym of 'Honest'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Fair"
+        },
+        {
+          "letter": "B",
+          "text": "Sincere"
+        },
+        {
+          "letter": "C",
+          "text": "Dishonest"
+        },
+        {
+          "letter": "D",
+          "text": "Truthful"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "The antonym of 'honest' is 'dishonest'.",
+      "topic": "Antonyms",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J142",
+      "questionText": "Choose the antonym of 'Brave'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Valiant"
+        },
+        {
+          "letter": "B",
+          "text": "Fearless"
+        },
+        {
+          "letter": "C",
+          "text": "Bold"
+        },
+        {
+          "letter": "D",
+          "text": "Cowardly"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "The antonym of 'brave' is 'cowardly'.",
+      "topic": "Antonyms",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J143",
+      "questionText": "Choose the antonym of 'Success'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Victory"
+        },
+        {
+          "letter": "B",
+          "text": "Achievement"
+        },
+        {
+          "letter": "C",
+          "text": "Failure"
+        },
+        {
+          "letter": "D",
+          "text": "Triumph"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "The antonym of 'success' is 'failure'.",
+      "topic": "Antonyms",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J144",
+      "questionText": "Choose the antonym of 'Early'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Late"
+        },
+        {
+          "letter": "B",
+          "text": "Timely"
+        },
+        {
+          "letter": "C",
+          "text": "Soon"
+        },
+        {
+          "letter": "D",
+          "text": "Prompt"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The antonym of 'early' is 'late'.",
+      "topic": "Antonyms",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J145",
+      "questionText": "Choose the antonym of 'Strong'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Sturdy"
+        },
+        {
+          "letter": "B",
+          "text": "Powerful"
+        },
+        {
+          "letter": "C",
+          "text": "Mighty"
+        },
+        {
+          "letter": "D",
+          "text": "Weak"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "The antonym of 'strong' is 'weak'.",
+      "topic": "Antonyms",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J146",
+      "questionText": "Choose the antonym of 'Truth'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Fact"
+        },
+        {
+          "letter": "B",
+          "text": "Falsehood"
+        },
+        {
+          "letter": "C",
+          "text": "Honesty"
+        },
+        {
+          "letter": "D",
+          "text": "Reality"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The antonym of 'truth' is 'falsehood'.",
+      "topic": "Antonyms",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J147",
+      "questionText": "Choose the antonym of 'Create'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Build"
+        },
+        {
+          "letter": "B",
+          "text": "Form"
+        },
+        {
+          "letter": "C",
+          "text": "Make"
+        },
+        {
+          "letter": "D",
+          "text": "Destroy"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "The antonym of 'create' is 'destroy'.",
+      "topic": "Antonyms",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J148",
+      "questionText": "Choose the antonym of 'Love'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Affection"
+        },
+        {
+          "letter": "B",
+          "text": "Hatred"
+        },
+        {
+          "letter": "C",
+          "text": "Liking"
+        },
+        {
+          "letter": "D",
+          "text": "Fondness"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The antonym of 'love' is 'hatred'.",
+      "topic": "Antonyms",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J149",
+      "questionText": "Choose the antonym of 'Rich'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Opulent"
+        },
+        {
+          "letter": "B",
+          "text": "Affluent"
+        },
+        {
+          "letter": "C",
+          "text": "Wealthy"
+        },
+        {
+          "letter": "D",
+          "text": "Poor"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "The antonym of 'rich' is 'poor'.",
+      "topic": "Antonyms",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J150",
+      "questionText": "Choose the antonym of 'Ancient'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Modern"
+        },
+        {
+          "letter": "B",
+          "text": "Antique"
+        },
+        {
+          "letter": "C",
+          "text": "Aged"
+        },
+        {
+          "letter": "D",
+          "text": "Old"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The antonym of 'ancient' is 'modern'.",
+      "topic": "Antonyms",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J151",
+      "questionText": "Choose the correctly spelt word — 'separate'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Separete"
+        },
+        {
+          "letter": "B",
+          "text": "Saparate"
+        },
+        {
+          "letter": "C",
+          "text": "Seperate"
+        },
+        {
+          "letter": "D",
+          "text": "Separate"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "The correct spelling is 'separate'.",
+      "topic": "Spelling",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J152",
+      "questionText": "Choose the correctly spelt word — 'necessary'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Neccessary"
+        },
+        {
+          "letter": "B",
+          "text": "Necessary"
+        },
+        {
+          "letter": "C",
+          "text": "Necassary"
+        },
+        {
+          "letter": "D",
+          "text": "Necesary"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The correct spelling is 'necessary'.",
+      "topic": "Spelling",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J153",
+      "questionText": "Choose the correctly spelt word — 'occurrence'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Occurance"
+        },
+        {
+          "letter": "B",
+          "text": "Occurrence"
+        },
+        {
+          "letter": "C",
+          "text": "Occurence"
+        },
+        {
+          "letter": "D",
+          "text": "Ocurrence"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The correct spelling is 'occurrence'.",
+      "topic": "Spelling",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J154",
+      "questionText": "Choose the correctly spelt word — 'embarrass'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Embarrass"
+        },
+        {
+          "letter": "B",
+          "text": "Embarras"
+        },
+        {
+          "letter": "C",
+          "text": "Embarrasss"
+        },
+        {
+          "letter": "D",
+          "text": "Embarass"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The correct spelling is 'embarrass'.",
+      "topic": "Spelling",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J155",
+      "questionText": "Choose the correctly spelt word — 'accommodation'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Accomodation"
+        },
+        {
+          "letter": "B",
+          "text": "Accommodation"
+        },
+        {
+          "letter": "C",
+          "text": "Acommodation"
+        },
+        {
+          "letter": "D",
+          "text": "Accommodetion"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The correct spelling is 'accommodation'.",
+      "topic": "Spelling",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J156",
+      "questionText": "Choose the correctly spelt word — 'recommend'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Recomend"
+        },
+        {
+          "letter": "B",
+          "text": "Reccommend"
+        },
+        {
+          "letter": "C",
+          "text": "Recommand"
+        },
+        {
+          "letter": "D",
+          "text": "Recommend"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "The correct spelling is 'recommend'.",
+      "topic": "Spelling",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J157",
+      "questionText": "Choose the correctly spelt word — 'environment'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Enviroment"
+        },
+        {
+          "letter": "B",
+          "text": "Enviornment"
+        },
+        {
+          "letter": "C",
+          "text": "Environment"
+        },
+        {
+          "letter": "D",
+          "text": "Envirnment"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "The correct spelling is 'environment'.",
+      "topic": "Spelling",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J158",
+      "questionText": "Choose the correctly spelt word — 'government'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Goverment"
+        },
+        {
+          "letter": "B",
+          "text": "Governmant"
+        },
+        {
+          "letter": "C",
+          "text": "Govermant"
+        },
+        {
+          "letter": "D",
+          "text": "Government"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "The correct spelling is 'government'.",
+      "topic": "Spelling",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J159",
+      "questionText": "Choose the correctly spelt word — 'successful'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Successful"
+        },
+        {
+          "letter": "B",
+          "text": "Successfull"
+        },
+        {
+          "letter": "C",
+          "text": "Sucessful"
+        },
+        {
+          "letter": "D",
+          "text": "Succesful"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The correct spelling is 'successful'.",
+      "topic": "Spelling",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J160",
+      "questionText": "Choose the correctly spelt word — 'beginning'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Begining"
+        },
+        {
+          "letter": "B",
+          "text": "Beggining"
+        },
+        {
+          "letter": "C",
+          "text": "Beginning"
+        },
+        {
+          "letter": "D",
+          "text": "Biginning"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "The correct spelling is 'beginning'.",
+      "topic": "Spelling",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J161",
+      "questionText": "Choose the correctly spelt word — 'committee'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Commitee"
+        },
+        {
+          "letter": "B",
+          "text": "Committee"
+        },
+        {
+          "letter": "C",
+          "text": "Commettee"
+        },
+        {
+          "letter": "D",
+          "text": "Comittee"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The correct spelling is 'committee'.",
+      "topic": "Spelling",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J162",
+      "questionText": "Choose the correctly spelt word — 'independent'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Independend"
+        },
+        {
+          "letter": "B",
+          "text": "Independent"
+        },
+        {
+          "letter": "C",
+          "text": "Independnt"
+        },
+        {
+          "letter": "D",
+          "text": "Independant"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The correct spelling is 'independent'.",
+      "topic": "Spelling",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J163",
+      "questionText": "She is interested ___ books.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "at"
+        },
+        {
+          "letter": "B",
+          "text": "in"
+        },
+        {
+          "letter": "C",
+          "text": "of"
+        },
+        {
+          "letter": "D",
+          "text": "on"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The correct preposition after interested is in.",
+      "topic": "Preposition",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J164",
+      "questionText": "She is afraid ___ dogs.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "of"
+        },
+        {
+          "letter": "B",
+          "text": "from"
+        },
+        {
+          "letter": "C",
+          "text": "with"
+        },
+        {
+          "letter": "D",
+          "text": "by"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Afraid of' is the correct use.",
+      "topic": "Preposition",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J165",
+      "questionText": "I am interested ___ music.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "on"
+        },
+        {
+          "letter": "B",
+          "text": "in"
+        },
+        {
+          "letter": "C",
+          "text": "at"
+        },
+        {
+          "letter": "D",
+          "text": "to"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Interested in' is the correct use.",
+      "topic": "Preposition",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J166",
+      "questionText": "He died ___ cholera.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "of"
+        },
+        {
+          "letter": "B",
+          "text": "in"
+        },
+        {
+          "letter": "C",
+          "text": "from"
+        },
+        {
+          "letter": "D",
+          "text": "by"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Die of' a disease.",
+      "topic": "Preposition",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J167",
+      "questionText": "He is afraid ___ the dark.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "from"
+        },
+        {
+          "letter": "B",
+          "text": "with"
+        },
+        {
+          "letter": "C",
+          "text": "of"
+        },
+        {
+          "letter": "D",
+          "text": "by"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "The correct preposition after afraid is of.",
+      "topic": "Preposition",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J168",
+      "questionText": "He deals ___ rice.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "in"
+        },
+        {
+          "letter": "B",
+          "text": "on"
+        },
+        {
+          "letter": "C",
+          "text": "at"
+        },
+        {
+          "letter": "D",
+          "text": "with"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Deal in' goods; 'deal with' people.",
+      "topic": "Preposition",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J169",
+      "questionText": "I agree ___ you.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "with"
+        },
+        {
+          "letter": "B",
+          "text": "to"
+        },
+        {
+          "letter": "C",
+          "text": "in"
+        },
+        {
+          "letter": "D",
+          "text": "on"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Agree with' a person; 'agree to' a proposal.",
+      "topic": "Preposition",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J170",
+      "questionText": "He is blind ___ one eye.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "to"
+        },
+        {
+          "letter": "B",
+          "text": "by"
+        },
+        {
+          "letter": "C",
+          "text": "of"
+        },
+        {
+          "letter": "D",
+          "text": "in"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'Blind in one eye' is the correct use.",
+      "topic": "Preposition",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J171",
+      "questionText": "She is married ___ a doctor.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "to"
+        },
+        {
+          "letter": "B",
+          "text": "in"
+        },
+        {
+          "letter": "C",
+          "text": "with"
+        },
+        {
+          "letter": "D",
+          "text": "by"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Married to' is the correct use.",
+      "topic": "Preposition",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J172",
+      "questionText": "He is proud ___ his son.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "for"
+        },
+        {
+          "letter": "B",
+          "text": "of"
+        },
+        {
+          "letter": "C",
+          "text": "on"
+        },
+        {
+          "letter": "D",
+          "text": "in"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Proud of' is the correct use.",
+      "topic": "Preposition",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J173",
+      "questionText": "He is capable ___ doing it.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "in"
+        },
+        {
+          "letter": "B",
+          "text": "of"
+        },
+        {
+          "letter": "C",
+          "text": "to"
+        },
+        {
+          "letter": "D",
+          "text": "on"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Capable of' is the correct use.",
+      "topic": "Preposition",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J174",
+      "questionText": "He abstains ___ smoking.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "of"
+        },
+        {
+          "letter": "B",
+          "text": "from"
+        },
+        {
+          "letter": "C",
+          "text": "by"
+        },
+        {
+          "letter": "D",
+          "text": "in"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Abstain from' is the correct use.",
+      "topic": "Preposition",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J175",
+      "questionText": "He ___ (go) to school every day.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "went"
+        },
+        {
+          "letter": "B",
+          "text": "go"
+        },
+        {
+          "letter": "C",
+          "text": "going"
+        },
+        {
+          "letter": "D",
+          "text": "goes"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Habitual present — 'goes' (third person singular).",
+      "topic": "Right forms of verb",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J176",
+      "questionText": "They ___ (play) now.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "play"
+        },
+        {
+          "letter": "B",
+          "text": "played"
+        },
+        {
+          "letter": "C",
+          "text": "have played"
+        },
+        {
+          "letter": "D",
+          "text": "are playing"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'Now' signals present continuous — 'are playing'.",
+      "topic": "Right forms of verb",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J177",
+      "questionText": "She ___ (write) a letter yesterday.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "has written"
+        },
+        {
+          "letter": "B",
+          "text": "wrote"
+        },
+        {
+          "letter": "C",
+          "text": "writes"
+        },
+        {
+          "letter": "D",
+          "text": "write"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Yesterday' signals past indefinite — 'wrote'.",
+      "topic": "Right forms of verb",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J178",
+      "questionText": "I ___ (see) him last week.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "have seen"
+        },
+        {
+          "letter": "B",
+          "text": "saw"
+        },
+        {
+          "letter": "C",
+          "text": "seen"
+        },
+        {
+          "letter": "D",
+          "text": "see"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Last week' signals past indefinite — 'saw'.",
+      "topic": "Right forms of verb",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J179",
+      "questionText": "He ___ (come) here tomorrow.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "will come"
+        },
+        {
+          "letter": "B",
+          "text": "comes"
+        },
+        {
+          "letter": "C",
+          "text": "came"
+        },
+        {
+          "letter": "D",
+          "text": "has come"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Tomorrow' signals future — 'will come'.",
+      "topic": "Right forms of verb",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J180",
+      "questionText": "It ___ (rain) since morning.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "is raining"
+        },
+        {
+          "letter": "B",
+          "text": "rains"
+        },
+        {
+          "letter": "C",
+          "text": "has been raining"
+        },
+        {
+          "letter": "D",
+          "text": "rained"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'Since morning' signals present perfect continuous — 'has been raining'.",
+      "topic": "Right forms of verb",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J181",
+      "questionText": "She ___ (live) here for ten years.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "has lived"
+        },
+        {
+          "letter": "B",
+          "text": "is living"
+        },
+        {
+          "letter": "C",
+          "text": "lived"
+        },
+        {
+          "letter": "D",
+          "text": "lives"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'For ten years' signals present perfect — 'has lived'.",
+      "topic": "Right forms of verb",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J182",
+      "questionText": "If he ___ (come), I shall go.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "came"
+        },
+        {
+          "letter": "B",
+          "text": "will come"
+        },
+        {
+          "letter": "C",
+          "text": "comes"
+        },
+        {
+          "letter": "D",
+          "text": "come"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "First conditional — 'if he comes, I shall go'.",
+      "topic": "Right forms of verb",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J183",
+      "questionText": "He ___ (finish) the work before I came.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "finishes"
+        },
+        {
+          "letter": "B",
+          "text": "has finished"
+        },
+        {
+          "letter": "C",
+          "text": "finished"
+        },
+        {
+          "letter": "D",
+          "text": "had finished"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Earlier past action — past perfect 'had finished'.",
+      "topic": "Right forms of verb",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J184",
+      "questionText": "The sun ___ (rise) in the east.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "rose"
+        },
+        {
+          "letter": "B",
+          "text": "rise"
+        },
+        {
+          "letter": "C",
+          "text": "rising"
+        },
+        {
+          "letter": "D",
+          "text": "rises"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Universal truth — present indefinite 'rises'.",
+      "topic": "Right forms of verb",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J185",
+      "questionText": "He ___ (be) ill yesterday.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "is"
+        },
+        {
+          "letter": "B",
+          "text": "were"
+        },
+        {
+          "letter": "C",
+          "text": "has been"
+        },
+        {
+          "letter": "D",
+          "text": "was"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'Yesterday' signals past — 'was'.",
+      "topic": "Right forms of verb",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J186",
+      "questionText": "They ___ (go) to Dhaka next week.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "go"
+        },
+        {
+          "letter": "B",
+          "text": "will go"
+        },
+        {
+          "letter": "C",
+          "text": "have gone"
+        },
+        {
+          "letter": "D",
+          "text": "went"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Next week' signals future — 'will go'.",
+      "topic": "Right forms of verb",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J187",
+      "questionText": "Choose the passive form: 'He writes a letter.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A letter is being written by him."
+        },
+        {
+          "letter": "B",
+          "text": "A letter has been written by him."
+        },
+        {
+          "letter": "C",
+          "text": "A letter is written by him."
+        },
+        {
+          "letter": "D",
+          "text": "A letter was written by him."
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Present indefinite passive: is + past participle.",
+      "topic": "Voice",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J188",
+      "questionText": "Choose the passive form: 'She cooks rice.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Rice is cooked by her."
+        },
+        {
+          "letter": "B",
+          "text": "Rice was cooked by her."
+        },
+        {
+          "letter": "C",
+          "text": "Rice has been cooked by her."
+        },
+        {
+          "letter": "D",
+          "text": "Rice is being cooked by her."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Present indefinite passive: is + past participle.",
+      "topic": "Voice",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J189",
+      "questionText": "Choose the passive form: 'They play football.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Football has been played by them."
+        },
+        {
+          "letter": "B",
+          "text": "Football is played by them."
+        },
+        {
+          "letter": "C",
+          "text": "Football was played by them."
+        },
+        {
+          "letter": "D",
+          "text": "Football is being played by them."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Present indefinite passive: is + past participle.",
+      "topic": "Voice",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J190",
+      "questionText": "Choose the passive form: 'He did the work.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The work has been done by him."
+        },
+        {
+          "letter": "B",
+          "text": "The work is done by him."
+        },
+        {
+          "letter": "C",
+          "text": "The work is being done by him."
+        },
+        {
+          "letter": "D",
+          "text": "The work was done by him."
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Past indefinite passive: was + past participle.",
+      "topic": "Voice",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J191",
+      "questionText": "Choose the passive form: 'She is reading a book.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A book is read by her."
+        },
+        {
+          "letter": "B",
+          "text": "A book is being read by her."
+        },
+        {
+          "letter": "C",
+          "text": "A book has been read by her."
+        },
+        {
+          "letter": "D",
+          "text": "A book was read by her."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Present continuous passive: is being + past participle.",
+      "topic": "Voice",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J192",
+      "questionText": "Choose the passive form: 'He has eaten rice.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Rice is eaten by him."
+        },
+        {
+          "letter": "B",
+          "text": "Rice was eaten by him."
+        },
+        {
+          "letter": "C",
+          "text": "Rice is being eaten by him."
+        },
+        {
+          "letter": "D",
+          "text": "Rice has been eaten by him."
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Present perfect passive: has been + past participle.",
+      "topic": "Voice",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J193",
+      "questionText": "Choose the passive form: 'Open the door.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The door is opened."
+        },
+        {
+          "letter": "B",
+          "text": "Let the door be opened."
+        },
+        {
+          "letter": "C",
+          "text": "The door be opened."
+        },
+        {
+          "letter": "D",
+          "text": "Let the door open."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Imperative passive: 'Let the door be opened.'",
+      "topic": "Voice",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J194",
+      "questionText": "Choose the passive form: 'Who broke the glass?'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Who was the glass broken by?"
+        },
+        {
+          "letter": "B",
+          "text": "Whom was the glass broken by?"
+        },
+        {
+          "letter": "C",
+          "text": "By whom was the glass broken?"
+        },
+        {
+          "letter": "D",
+          "text": "By whom is the glass broken?"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Interrogative passive: 'By whom was the glass broken?'",
+      "topic": "Voice",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J195",
+      "questionText": "Choose the indirect speech: He said, \"I am ill.\"",
+      "options": [
+        {
+          "letter": "A",
+          "text": "He said that he is ill."
+        },
+        {
+          "letter": "B",
+          "text": "He said that I was ill."
+        },
+        {
+          "letter": "C",
+          "text": "He said that he had been ill."
+        },
+        {
+          "letter": "D",
+          "text": "He said that he was ill."
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Present becomes past in indirect speech.",
+      "topic": "Narration",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J196",
+      "questionText": "Choose the indirect speech: She said, \"I will go.\"",
+      "options": [
+        {
+          "letter": "A",
+          "text": "She said that she would go."
+        },
+        {
+          "letter": "B",
+          "text": "She said that she will go."
+        },
+        {
+          "letter": "C",
+          "text": "She said that she goes."
+        },
+        {
+          "letter": "D",
+          "text": "She said that she shall go."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Will' becomes 'would' in indirect speech.",
+      "topic": "Narration",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J197",
+      "questionText": "Choose the indirect speech: He said to me, \"You are wrong.\"",
+      "options": [
+        {
+          "letter": "A",
+          "text": "He said to me that you are wrong."
+        },
+        {
+          "letter": "B",
+          "text": "He told me that I was wrong."
+        },
+        {
+          "letter": "C",
+          "text": "He said me that I am wrong."
+        },
+        {
+          "letter": "D",
+          "text": "He told me that you were wrong."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Said to' becomes 'told'; 'you' becomes 'I'.",
+      "topic": "Narration",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J198",
+      "questionText": "Choose the indirect speech: She said, \"I have done it.\"",
+      "options": [
+        {
+          "letter": "A",
+          "text": "She said that she had done it."
+        },
+        {
+          "letter": "B",
+          "text": "She said that she does it."
+        },
+        {
+          "letter": "C",
+          "text": "She said that she has done it."
+        },
+        {
+          "letter": "D",
+          "text": "She said that she did it."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Present perfect becomes past perfect.",
+      "topic": "Narration",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J199",
+      "questionText": "Choose the indirect speech: The teacher said, \"The earth moves round the sun.\"",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The teacher said that the earth moved round the sun."
+        },
+        {
+          "letter": "B",
+          "text": "The teacher said that the earth move round the sun."
+        },
+        {
+          "letter": "C",
+          "text": "The teacher said that the earth moves round the sun."
+        },
+        {
+          "letter": "D",
+          "text": "The teacher said that the earth had moved round the sun."
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Universal truth — tense does not change.",
+      "topic": "Narration",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J200",
+      "questionText": "Choose the indirect speech: He said to her, \"Are you well?\"",
+      "options": [
+        {
+          "letter": "A",
+          "text": "He said to her if she is well."
+        },
+        {
+          "letter": "B",
+          "text": "He asked her are you well."
+        },
+        {
+          "letter": "C",
+          "text": "He asked her that she was well."
+        },
+        {
+          "letter": "D",
+          "text": "He asked her if she was well."
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Yes/no question — 'if' + assertive, past tense.",
+      "topic": "Narration",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J201",
+      "questionText": "Choose the indirect speech: She said, \"Please help me.\"",
+      "options": [
+        {
+          "letter": "A",
+          "text": "She requested me to help her."
+        },
+        {
+          "letter": "B",
+          "text": "She said me to help her."
+        },
+        {
+          "letter": "C",
+          "text": "She ordered me to help her."
+        },
+        {
+          "letter": "D",
+          "text": "She requested me that help her."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Please' signals a request — 'requested ... to'.",
+      "topic": "Narration",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J202",
+      "questionText": "Choose the indirect speech: He said, \"I am going home.\"",
+      "options": [
+        {
+          "letter": "A",
+          "text": "He said that he was going home."
+        },
+        {
+          "letter": "B",
+          "text": "He said that he had gone home."
+        },
+        {
+          "letter": "C",
+          "text": "He said that he is going home."
+        },
+        {
+          "letter": "D",
+          "text": "He said that he goes home."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Present continuous becomes past continuous.",
+      "topic": "Narration",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J203",
+      "questionText": "What does 'to cry for the moon' mean?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "To ask for something impossible"
+        },
+        {
+          "letter": "B",
+          "text": "To weep at night"
+        },
+        {
+          "letter": "C",
+          "text": "To wish for the moon"
+        },
+        {
+          "letter": "D",
+          "text": "To cry loudly"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'To cry for the moon' means to ask for something impossible.",
+      "topic": "Idioms and phrases",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J204",
+      "questionText": "What does 'to call a spade a spade' mean?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "To speak plainly"
+        },
+        {
+          "letter": "B",
+          "text": "To name a tool"
+        },
+        {
+          "letter": "C",
+          "text": "To insult someone"
+        },
+        {
+          "letter": "D",
+          "text": "To dig a hole"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'To call a spade a spade' means to speak plainly.",
+      "topic": "Idioms and phrases",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J205",
+      "questionText": "What does 'to take to one's heels' mean?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "To stand firm"
+        },
+        {
+          "letter": "B",
+          "text": "To wear shoes"
+        },
+        {
+          "letter": "C",
+          "text": "To run away"
+        },
+        {
+          "letter": "D",
+          "text": "To walk slowly"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'To take to one's heels' means to run away.",
+      "topic": "Idioms and phrases",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J206",
+      "questionText": "What does 'to look down upon' mean?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "To fall down"
+        },
+        {
+          "letter": "B",
+          "text": "To despise"
+        },
+        {
+          "letter": "C",
+          "text": "To look below"
+        },
+        {
+          "letter": "D",
+          "text": "To watch carefully"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'To look down upon' means to despise.",
+      "topic": "Idioms and phrases",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J207",
+      "questionText": "What does 'to bring to light' mean?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "To switch on a lamp"
+        },
+        {
+          "letter": "B",
+          "text": "To publish a book"
+        },
+        {
+          "letter": "C",
+          "text": "To make bright"
+        },
+        {
+          "letter": "D",
+          "text": "To reveal"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'To bring to light' means to reveal.",
+      "topic": "Idioms and phrases",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J208",
+      "questionText": "What does 'to take after' mean?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "To follow behind"
+        },
+        {
+          "letter": "B",
+          "text": "To resemble"
+        },
+        {
+          "letter": "C",
+          "text": "To adopt a child"
+        },
+        {
+          "letter": "D",
+          "text": "To chase"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'To take after' means to resemble (a parent).",
+      "topic": "Idioms and phrases",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J209",
+      "questionText": "What does 'to put up with' mean?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "To accept a gift"
+        },
+        {
+          "letter": "B",
+          "text": "To tolerate"
+        },
+        {
+          "letter": "C",
+          "text": "To build a house"
+        },
+        {
+          "letter": "D",
+          "text": "To hang up"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'To put up with' means to tolerate.",
+      "topic": "Idioms and phrases",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J210",
+      "questionText": "What does 'to get rid of' mean?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "To throw away"
+        },
+        {
+          "letter": "B",
+          "text": "To be free from"
+        },
+        {
+          "letter": "C",
+          "text": "To remove a stain"
+        },
+        {
+          "letter": "D",
+          "text": "To buy something"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'To get rid of' means to be free from.",
+      "topic": "Idioms and phrases",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J211",
+      "questionText": "What does 'to break down' mean?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "To fall asleep"
+        },
+        {
+          "letter": "B",
+          "text": "To break a wall"
+        },
+        {
+          "letter": "C",
+          "text": "To collapse"
+        },
+        {
+          "letter": "D",
+          "text": "To divide into parts"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'To break down' means to collapse or fail.",
+      "topic": "Idioms and phrases",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J212",
+      "questionText": "What does 'to come to light' mean?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "To become famous"
+        },
+        {
+          "letter": "B",
+          "text": "To appear in the morning"
+        },
+        {
+          "letter": "C",
+          "text": "To be revealed"
+        },
+        {
+          "letter": "D",
+          "text": "To shine brightly"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'To come to light' means to be revealed.",
+      "topic": "Idioms and phrases",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J213",
+      "questionText": "Fill in the blank: ___ honest man",
+      "options": [
+        {
+          "letter": "A",
+          "text": "No article"
+        },
+        {
+          "letter": "B",
+          "text": "A"
+        },
+        {
+          "letter": "C",
+          "text": "The"
+        },
+        {
+          "letter": "D",
+          "text": "An"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'An' before a vowel sound — 'honest' begins with a vowel sound.",
+      "topic": "Articles",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J214",
+      "questionText": "Fill in the blank: ___ university",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The"
+        },
+        {
+          "letter": "B",
+          "text": "No article"
+        },
+        {
+          "letter": "C",
+          "text": "A"
+        },
+        {
+          "letter": "D",
+          "text": "An"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'A' before 'university' — it begins with a consonant sound (yu).",
+      "topic": "Articles",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J215",
+      "questionText": "Fill in the blank: ___ hour",
+      "options": [
+        {
+          "letter": "A",
+          "text": "No article"
+        },
+        {
+          "letter": "B",
+          "text": "An"
+        },
+        {
+          "letter": "C",
+          "text": "A"
+        },
+        {
+          "letter": "D",
+          "text": "The"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'An' before 'hour' — the 'h' is silent, vowel sound.",
+      "topic": "Articles",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J216",
+      "questionText": "Fill in the blank: ___ one-eyed man",
+      "options": [
+        {
+          "letter": "A",
+          "text": "No article"
+        },
+        {
+          "letter": "B",
+          "text": "The"
+        },
+        {
+          "letter": "C",
+          "text": "A"
+        },
+        {
+          "letter": "D",
+          "text": "An"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'A' before 'one-eyed' — it begins with a consonant sound (w).",
+      "topic": "Articles",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J217",
+      "questionText": "Fill in the blank: ___ European",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A"
+        },
+        {
+          "letter": "B",
+          "text": "An"
+        },
+        {
+          "letter": "C",
+          "text": "No article"
+        },
+        {
+          "letter": "D",
+          "text": "The"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'A' before 'European' — begins with a consonant sound (yu).",
+      "topic": "Articles",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J218",
+      "questionText": "Fill in the blank: ___ umbrella",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A"
+        },
+        {
+          "letter": "B",
+          "text": "An"
+        },
+        {
+          "letter": "C",
+          "text": "The"
+        },
+        {
+          "letter": "D",
+          "text": "No article"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'An' before a vowel sound.",
+      "topic": "Articles",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J219",
+      "questionText": "Fill in the blank: ___ sun rises in the east.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A"
+        },
+        {
+          "letter": "B",
+          "text": "An"
+        },
+        {
+          "letter": "C",
+          "text": "No article"
+        },
+        {
+          "letter": "D",
+          "text": "The"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'The' before unique natural objects — the sun.",
+      "topic": "Articles",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J220",
+      "questionText": "Fill in the blank: ___ Ganges is a river.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "No article"
+        },
+        {
+          "letter": "B",
+          "text": "An"
+        },
+        {
+          "letter": "C",
+          "text": "The"
+        },
+        {
+          "letter": "D",
+          "text": "A"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'The' before river names.",
+      "topic": "Articles",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J221",
+      "questionText": "Choose the negative form: 'He is too weak to walk.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "He is not too weak to walk."
+        },
+        {
+          "letter": "B",
+          "text": "He is so weak that he cannot walk."
+        },
+        {
+          "letter": "C",
+          "text": "He is so weak that he can walk."
+        },
+        {
+          "letter": "D",
+          "text": "He is weak and cannot walk."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Too ... to' becomes 'so ... that ... cannot'.",
+      "topic": "Transformation",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J222",
+      "questionText": "Choose the negative form: 'Everybody loves him.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "There is nobody who does not love him."
+        },
+        {
+          "letter": "B",
+          "text": "Everybody hates him."
+        },
+        {
+          "letter": "C",
+          "text": "Everybody does not love him."
+        },
+        {
+          "letter": "D",
+          "text": "Nobody loves him."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Everybody loves him' = 'There is nobody who does not love him.'",
+      "topic": "Transformation",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J223",
+      "questionText": "Choose the positive degree: 'He is the best boy.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "No boy is better than he."
+        },
+        {
+          "letter": "B",
+          "text": "He is good as any boy."
+        },
+        {
+          "letter": "C",
+          "text": "No other boy is as good as he."
+        },
+        {
+          "letter": "D",
+          "text": "He is better than any other boy."
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Superlative to positive: 'No other boy is as good as he.'",
+      "topic": "Transformation",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J224",
+      "questionText": "Choose the comparative degree: 'Iron is the most useful metal.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Iron is the more useful metal."
+        },
+        {
+          "letter": "B",
+          "text": "Iron is more useful than all metals."
+        },
+        {
+          "letter": "C",
+          "text": "Iron is useful than any metal."
+        },
+        {
+          "letter": "D",
+          "text": "Iron is more useful than any other metal."
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Superlative to comparative: 'more useful than any other metal'.",
+      "topic": "Transformation",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J225",
+      "questionText": "Choose the negative form: 'He is honest.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "He is dishonest."
+        },
+        {
+          "letter": "B",
+          "text": "He is not honest."
+        },
+        {
+          "letter": "C",
+          "text": "He is not dishonest."
+        },
+        {
+          "letter": "D",
+          "text": "He is never honest."
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'Honest' becomes 'not dishonest'.",
+      "topic": "Transformation",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J226",
+      "questionText": "Choose the negative form: 'Only he can do it.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "None but he can do it."
+        },
+        {
+          "letter": "B",
+          "text": "He alone can do it."
+        },
+        {
+          "letter": "C",
+          "text": "Nobody can do it."
+        },
+        {
+          "letter": "D",
+          "text": "Only he cannot do it."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Only' becomes 'none but'.",
+      "topic": "Transformation",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J227",
+      "questionText": "Choose the negative form: 'As soon as he came, I left.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "As soon as he came, I did not leave."
+        },
+        {
+          "letter": "B",
+          "text": "No sooner he came than I left."
+        },
+        {
+          "letter": "C",
+          "text": "No sooner had he come than I left."
+        },
+        {
+          "letter": "D",
+          "text": "As soon as he did not come, I left."
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'As soon as' becomes 'no sooner ... than'.",
+      "topic": "Transformation",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J228",
+      "questionText": "Choose the comparative degree: 'She is as tall as her sister.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Her sister is not taller than she."
+        },
+        {
+          "letter": "B",
+          "text": "Her sister is taller than she."
+        },
+        {
+          "letter": "C",
+          "text": "Her sister is as tall as she."
+        },
+        {
+          "letter": "D",
+          "text": "She is taller than her sister."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Positive 'as tall as' — the comparative negative form is 'not taller than'.",
+      "topic": "Transformation",
+      "difficulty": "medium",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J229",
+      "questionText": "Choose the correct English of: 'সে গান গায়।'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "He sings songs."
+        },
+        {
+          "letter": "B",
+          "text": "He sings song."
+        },
+        {
+          "letter": "C",
+          "text": "He sing songs."
+        },
+        {
+          "letter": "D",
+          "text": "He singing songs."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Third person singular takes 'sings', so 'He sings songs.' is correct.",
+      "topic": "Translation",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J230",
+      "questionText": "Choose the correct English of: 'আমি বই পড়ি।'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "I reading books."
+        },
+        {
+          "letter": "B",
+          "text": "I read book."
+        },
+        {
+          "letter": "C",
+          "text": "I reads books."
+        },
+        {
+          "letter": "D",
+          "text": "I read books."
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "With 'I', the verb is 'read' and the plural object is 'books'.",
+      "topic": "Translation",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J231",
+      "questionText": "Choose the correct English of: 'সে একজন শিক্ষক।'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "He a teacher."
+        },
+        {
+          "letter": "B",
+          "text": "He is an teacher."
+        },
+        {
+          "letter": "C",
+          "text": "He is a teacher."
+        },
+        {
+          "letter": "D",
+          "text": "He is teacher."
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'সে একজন শিক্ষক।' = 'He is a teacher.'",
+      "topic": "Translation",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J232",
+      "questionText": "Choose the correct English of: 'আমি গতকাল স্কুলে গিয়েছিলাম।'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "I have gone to school yesterday."
+        },
+        {
+          "letter": "B",
+          "text": "I go to school yesterday."
+        },
+        {
+          "letter": "C",
+          "text": "I went to school yesterday."
+        },
+        {
+          "letter": "D",
+          "text": "I went school yesterday."
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'আমি গতকাল স্কুলে গিয়েছিলাম।' = 'I went to school yesterday.'",
+      "topic": "Translation",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J233",
+      "questionText": "Choose the correct English of: 'সূর্য পূর্বদিকে ওঠে।'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The sun rises in the east."
+        },
+        {
+          "letter": "B",
+          "text": "The sun rise in the east."
+        },
+        {
+          "letter": "C",
+          "text": "The sun rises at the east."
+        },
+        {
+          "letter": "D",
+          "text": "Sun rises in east."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'সূর্য পূর্বদিকে ওঠে।' = 'The sun rises in the east.'",
+      "topic": "Translation",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J234",
+      "questionText": "Choose the correct English of: 'সে প্রতিদিন সকালে হাঁটে।'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "He walk every morning."
+        },
+        {
+          "letter": "B",
+          "text": "He is walks every morning."
+        },
+        {
+          "letter": "C",
+          "text": "He walking every morning."
+        },
+        {
+          "letter": "D",
+          "text": "He walks every morning."
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'সে প্রতিদিন সকালে হাঁটে।' = 'He walks every morning.'",
+      "topic": "Translation",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J235",
+      "questionText": "The word 'beauty' is a —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Noun"
+        },
+        {
+          "letter": "B",
+          "text": "Verb"
+        },
+        {
+          "letter": "C",
+          "text": "Adjective"
+        },
+        {
+          "letter": "D",
+          "text": "Adverb"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Beauty' is a noun.",
+      "topic": "Parts of speech",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J237",
+      "questionText": "The word 'quickly' is an —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Verb"
+        },
+        {
+          "letter": "B",
+          "text": "Adverb"
+        },
+        {
+          "letter": "C",
+          "text": "Noun"
+        },
+        {
+          "letter": "D",
+          "text": "Adjective"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Quickly' is an adverb.",
+      "topic": "Parts of speech",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J238",
+      "questionText": "The word 'honestly' is an —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Adjective"
+        },
+        {
+          "letter": "B",
+          "text": "Adverb"
+        },
+        {
+          "letter": "C",
+          "text": "Pronoun"
+        },
+        {
+          "letter": "D",
+          "text": "Noun"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Honestly' is an adverb.",
+      "topic": "Parts of speech",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J239",
+      "questionText": "The word 'he' is a —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Adjective"
+        },
+        {
+          "letter": "B",
+          "text": "Pronoun"
+        },
+        {
+          "letter": "C",
+          "text": "Verb"
+        },
+        {
+          "letter": "D",
+          "text": "Noun"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'He' is a pronoun.",
+      "topic": "Parts of speech",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    },
+    {
+      "id": "JOBQ-J240",
+      "questionText": "The word 'and' is a —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Interjection"
+        },
+        {
+          "letter": "B",
+          "text": "Adverb"
+        },
+        {
+          "letter": "C",
+          "text": "Preposition"
+        },
+        {
+          "letter": "D",
+          "text": "Conjunction"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'And' is a conjunction.",
+      "topic": "Parts of speech",
+      "difficulty": "easy",
+      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
+    }
+  ]
+}

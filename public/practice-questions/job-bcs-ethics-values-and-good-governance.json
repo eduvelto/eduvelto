@@ -1,0 +1,2550 @@
+{
+  "slug": "job-bcs-ethics-values-and-good-governance",
+  "bank": "job",
+  "kind": "practice",
+  "exam": "bcs",
+  "examBn": "বিসিএস",
+  "subject": "Ethics, Values and Good Governance",
+  "subjectBn": "নৈতিকতা, মূল্যবোধ ও সুশাসন",
+  "count": 94,
+  "questions": [
+    {
+      "id": "JOBQ-D162",
+      "questionText": "সুশাসন প্রতিষ্ঠায় সবচেয়ে গুরুত্বপূর্ণ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কঠোর শাসন"
+        },
+        {
+          "letter": "B",
+          "text": "কেন্দ্রীকরণ"
+        },
+        {
+          "letter": "C",
+          "text": "গোপনীয়তা"
+        },
+        {
+          "letter": "D",
+          "text": "জনগণের অংশগ্রহণ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "জনগণের অংশগ্রহণ ছাড়া সুশাসন প্রতিষ্ঠা সম্ভব নয়; অংশগ্রহণ সুশাসনের মূল স্তম্ভ।",
+      "topic": "সুশাসন — ধারণা",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D163",
+      "questionText": "সুশাসনের অন্যতম স্তম্ভ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "স্বেচ্ছাচারিতা"
+        },
+        {
+          "letter": "B",
+          "text": "গোপনীয়তা"
+        },
+        {
+          "letter": "C",
+          "text": "স্বচ্ছতা"
+        },
+        {
+          "letter": "D",
+          "text": "কেন্দ্রীকরণ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "স্বচ্ছতা (transparency) সুশাসনের একটি মূল স্তম্ভ।",
+      "topic": "সুশাসন — স্তম্ভ",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D164",
+      "questionText": "'Accountability'-এর বাংলা অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জবাবদিহিতা"
+        },
+        {
+          "letter": "B",
+          "text": "সততা"
+        },
+        {
+          "letter": "C",
+          "text": "নিরপেক্ষতা"
+        },
+        {
+          "letter": "D",
+          "text": "দায়িত্ব"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Accountability অর্থ জবাবদিহিতা — নিজের কাজের জন্য উত্তর দেওয়ার বাধ্যবাধকতা।",
+      "topic": "সুশাসন — জবাবদিহি",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D165",
+      "questionText": "'Rule of Law'-এর বাংলা অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আদালতের শাসন"
+        },
+        {
+          "letter": "B",
+          "text": "বিচারকের শাসন"
+        },
+        {
+          "letter": "C",
+          "text": "আইনের প্রণয়ন"
+        },
+        {
+          "letter": "D",
+          "text": "আইনের শাসন"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Rule of Law অর্থ আইনের শাসন — আইন সবার ঊর্ধ্বে এবং সবার জন্য সমান।",
+      "topic": "সুশাসন — আইনের শাসন",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D166",
+      "questionText": "UNDP-এর মতে সুশাসনের বৈশিষ্ট্য কয়টি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১০টি"
+        },
+        {
+          "letter": "B",
+          "text": "৫টি"
+        },
+        {
+          "letter": "C",
+          "text": "৮টি"
+        },
+        {
+          "letter": "D",
+          "text": "৬টি"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "UNDP সুশাসনের ৮টি বৈশিষ্ট্য চিহ্নিত করেছে: অংশগ্রহণ, আইনের শাসন, স্বচ্ছতা, সাড়াদান, ঐকমত্য, ন্যায়, কার্যকারিতা ও জবাবদিহি।",
+      "topic": "সুশাসন — বৈশিষ্ট্য",
+      "difficulty": "hard",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D167",
+      "questionText": "'Integrity'-এর বাংলা অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সাহস"
+        },
+        {
+          "letter": "B",
+          "text": "দক্ষতা"
+        },
+        {
+          "letter": "C",
+          "text": "সততা"
+        },
+        {
+          "letter": "D",
+          "text": "আনুগত্য"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Integrity অর্থ সততা ও নৈতিক দৃঢ়তা।",
+      "topic": "নৈতিকতা — সততা",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D168",
+      "questionText": "মূল্যবোধ বলতে সাধারণত কী বোঝায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আইনের বিধান"
+        },
+        {
+          "letter": "B",
+          "text": "অর্থনৈতিক নীতি"
+        },
+        {
+          "letter": "C",
+          "text": "প্রশাসনিক নিয়ম"
+        },
+        {
+          "letter": "D",
+          "text": "ভালো-মন্দ বিচারের মানদণ্ড"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "মূল্যবোধ হলো ভালো-মন্দ, উচিত-অনুচিত বিচারের মানদণ্ড যা আচরণকে পথ দেখায়।",
+      "topic": "নৈতিকতা — মূল্যবোধ",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D169",
+      "questionText": "'Conflict of Interest' বলতে কী বোঝায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আইনের সঙ্গে বিরোধ"
+        },
+        {
+          "letter": "B",
+          "text": "ব্যক্তিগত স্বার্থ ও দায়িত্বের মধ্যে সংঘাত"
+        },
+        {
+          "letter": "C",
+          "text": "দুটি প্রতিষ্ঠানের প্রতিযোগিতা"
+        },
+        {
+          "letter": "D",
+          "text": "দুই ব্যক্তির ঝগড়া"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ব্যক্তিগত স্বার্থ যখন সরকারি দায়িত্ব পালনে বাধা দেয়, তখন তাকে স্বার্থের সংঘাত বলে।",
+      "topic": "নৈতিকতা — স্বার্থের সংঘাত",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D170",
+      "questionText": "বাংলাদেশে তথ্য অধিকার আইন কত সালে প্রণীত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২০০৪"
+        },
+        {
+          "letter": "B",
+          "text": "২০০৬"
+        },
+        {
+          "letter": "C",
+          "text": "২০০৯"
+        },
+        {
+          "letter": "D",
+          "text": "২০১৩"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "তথ্য অধিকার আইন, ২০০৯ নাগরিকের তথ্য পাওয়ার অধিকার নিশ্চিত করে।",
+      "topic": "তথ্য অধিকার",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D171",
+      "questionText": "বাংলাদেশে দুর্নীতি দমন কমিশন (দুদক) কত সালে প্রতিষ্ঠিত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২০০৪"
+        },
+        {
+          "letter": "B",
+          "text": "১৯৯৮"
+        },
+        {
+          "letter": "C",
+          "text": "২০০৯"
+        },
+        {
+          "letter": "D",
+          "text": "২০০০"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "দুর্নীতি দমন কমিশন আইন, ২০০৪-এর অধীনে দুদক প্রতিষ্ঠিত হয়।",
+      "topic": "দুর্নীতি দমন",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D172",
+      "questionText": "বাংলাদেশের সংবিধানের কোন অনুচ্ছেদে ন্যায়পাল (Ombudsman) নিয়োগের বিধান আছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অনুচ্ছেদ ৭০"
+        },
+        {
+          "letter": "B",
+          "text": "অনুচ্ছেদ ৭৭"
+        },
+        {
+          "letter": "C",
+          "text": "অনুচ্ছেদ ১০২"
+        },
+        {
+          "letter": "D",
+          "text": "অনুচ্ছেদ ৪৮"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সংবিধানের ৭৭ নম্বর অনুচ্ছেদে ন্যায়পালের পদ সৃষ্টির বিধান রয়েছে।",
+      "topic": "সংবিধান — ন্যায়পাল",
+      "difficulty": "hard",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D173",
+      "questionText": "সার্বজনীন মানবাধিকার ঘোষণা (UDHR) গৃহীত হয় কবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৪ অক্টোবর ১৯৪৫"
+        },
+        {
+          "letter": "B",
+          "text": "১০ ডিসেম্বর ১৯৪৮"
+        },
+        {
+          "letter": "C",
+          "text": "১ জানুয়ারি ১৯৪৮"
+        },
+        {
+          "letter": "D",
+          "text": "৮ মার্চ ১৯৪৯"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "জাতিসংঘ সাধারণ পরিষদ ১৯৪৮ সালের ১০ ডিসেম্বর UDHR গ্রহণ করে।",
+      "topic": "মানবাধিকার",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D174",
+      "questionText": "'Government of the people, by the people, for the people' — উক্তিটি কার?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জর্জ ওয়াশিংটন"
+        },
+        {
+          "letter": "B",
+          "text": "মহাত্মা গান্ধী"
+        },
+        {
+          "letter": "C",
+          "text": "উইনস্টন চার্চিল"
+        },
+        {
+          "letter": "D",
+          "text": "আব্রাহাম লিংকন"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "মার্কিন প্রেসিডেন্ট আব্রাহাম লিংকন ১৮৬৩ সালে গেটিসবার্গ ভাষণে এ কথা বলেন।",
+      "topic": "গণতন্ত্র",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D175",
+      "questionText": "উপযোগবাদ (Utilitarianism) তত্ত্বের প্রবক্তা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জেরেমি বেনথাম"
+        },
+        {
+          "letter": "B",
+          "text": "ইমানুয়েল কান্ট"
+        },
+        {
+          "letter": "C",
+          "text": "জন লক"
+        },
+        {
+          "letter": "D",
+          "text": "অ্যারিস্টটল"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "উপযোগবাদের প্রধান প্রবক্তা জেরেমি বেনথাম; পরে জন স্টুয়ার্ট মিল একে বিকশিত করেন।",
+      "topic": "নৈতিক তত্ত্ব",
+      "difficulty": "hard",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D176",
+      "questionText": "'Categorical Imperative' ধারণাটি কার সঙ্গে যুক্ত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ইমানুয়েল কান্ট"
+        },
+        {
+          "letter": "B",
+          "text": "জন স্টুয়ার্ট মিল"
+        },
+        {
+          "letter": "C",
+          "text": "জেরেমি বেনথাম"
+        },
+        {
+          "letter": "D",
+          "text": "প্লেটো"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Categorical Imperative' ইমানুয়েল কান্টের নৈতিক দর্শনের কেন্দ্রীয় ধারণা।",
+      "topic": "নৈতিক তত্ত্ব",
+      "difficulty": "hard",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D177",
+      "questionText": "ই-গভর্ন্যান্স বলতে কী বোঝায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তথ্যপ্রযুক্তি ব্যবহার করে সরকারি সেবা প্রদান"
+        },
+        {
+          "letter": "B",
+          "text": "ইন্টারনেটে ভোট দেওয়া"
+        },
+        {
+          "letter": "C",
+          "text": "অনলাইনে কর আদায়"
+        },
+        {
+          "letter": "D",
+          "text": "ডিজিটাল সংবাদপত্র"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ই-গভর্ন্যান্স হলো তথ্য ও যোগাযোগ প্রযুক্তি ব্যবহার করে সরকারি সেবা দ্রুত, স্বচ্ছ ও জবাবদিহিমূলকভাবে দেওয়া।",
+      "topic": "ই-গভর্ন্যান্স",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D178",
+      "questionText": "টেকসই উন্নয়ন লক্ষ্য (SDG) কয়টি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২১টি"
+        },
+        {
+          "letter": "B",
+          "text": "১৭টি"
+        },
+        {
+          "letter": "C",
+          "text": "১৫টি"
+        },
+        {
+          "letter": "D",
+          "text": "৮টি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "জাতিসংঘের টেকসই উন্নয়ন লক্ষ্য ১৭টি; ২০৩০ সালের মধ্যে অর্জনের লক্ষ্য নির্ধারিত।",
+      "topic": "টেকসই উন্নয়ন",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D179",
+      "questionText": "'Citizen Charter' বলতে কী বোঝায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নাগরিকদের ভোটার তালিকা"
+        },
+        {
+          "letter": "B",
+          "text": "সরকারি সেবার মান ও সময়সীমার লিখিত অঙ্গীকার"
+        },
+        {
+          "letter": "C",
+          "text": "নাগরিকত্বের সনদ"
+        },
+        {
+          "letter": "D",
+          "text": "সরকারি কর্মচারীদের তালিকা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "নাগরিক সনদ হলো কোন সেবা, কত দিনে, কীভাবে পাওয়া যাবে — সে বিষয়ে প্রতিষ্ঠানের লিখিত অঙ্গীকার।",
+      "topic": "সেবা — নাগরিক সনদ",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D511",
+      "questionText": "নিচের কোনটি সুশাসনের স্তম্ভ নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জবাবদিহি"
+        },
+        {
+          "letter": "B",
+          "text": "স্বচ্ছতা"
+        },
+        {
+          "letter": "C",
+          "text": "অংশগ্রহণ"
+        },
+        {
+          "letter": "D",
+          "text": "গোপনীয়তা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "স্বচ্ছতা, জবাবদিহি ও অংশগ্রহণ সুশাসনের স্তম্ভ; গোপনীয়তা এর বিপরীত।",
+      "topic": "সুশাসন — স্তম্ভ",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D512",
+      "questionText": "ট্রান্সপারেন্সি ইন্টারন্যাশনালের সদর দপ্তর কোথায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "লন্ডন"
+        },
+        {
+          "letter": "B",
+          "text": "বার্লিন"
+        },
+        {
+          "letter": "C",
+          "text": "জেনেভা"
+        },
+        {
+          "letter": "D",
+          "text": "নিউইয়র্ক"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ট্রান্সপারেন্সি ইন্টারন্যাশনালের সদর দপ্তর জার্মানির বার্লিনে।",
+      "topic": "দুর্নীতি — স্বচ্ছতা",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D513",
+      "questionText": "দুর্নীতি ধারণা সূচক (CPI) প্রকাশ করে কোন সংস্থা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জাতিসংঘ"
+        },
+        {
+          "letter": "B",
+          "text": "ট্রান্সপারেন্সি ইন্টারন্যাশনাল"
+        },
+        {
+          "letter": "C",
+          "text": "IMF"
+        },
+        {
+          "letter": "D",
+          "text": "বিশ্বব্যাংক"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ট্রান্সপারেন্সি ইন্টারন্যাশনাল প্রতি বছর দুর্নীতি ধারণা সূচক প্রকাশ করে।",
+      "topic": "দুর্নীতি — সূচক",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D514",
+      "questionText": "'হুইসেল ব্লোয়ার' বলতে কাকে বোঝায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বাঁশি বাজানো ব্যক্তি"
+        },
+        {
+          "letter": "B",
+          "text": "বিচারক"
+        },
+        {
+          "letter": "C",
+          "text": "সাংবাদিক"
+        },
+        {
+          "letter": "D",
+          "text": "অনিয়ম প্রকাশকারী ব্যক্তি"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "হুইসেল ব্লোয়ার হলেন সেই ব্যক্তি যিনি প্রতিষ্ঠানের অনিয়ম বা দুর্নীতি প্রকাশ করেন।",
+      "topic": "নৈতিকতা — হুইসেল ব্লোয়ার",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D515",
+      "questionText": "সরকারি কর্মচারীদের আচরণবিধি কোন আইনে নির্ধারিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দুর্নীতি দমন কমিশন আইন, ২০০৪"
+        },
+        {
+          "letter": "B",
+          "text": "সরকারি কর্মচারী (আচরণ) বিধিমালা, ১৯৭৯"
+        },
+        {
+          "letter": "C",
+          "text": "তথ্য অধিকার আইন, ২০০৯"
+        },
+        {
+          "letter": "D",
+          "text": "সরকারি কর্মচারী আইন, ২০১৮"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সরকারি কর্মচারীদের আচরণ সরকারি কর্মচারী (আচরণ) বিধিমালা, ১৯৭৯ দ্বারা নিয়ন্ত্রিত।",
+      "topic": "প্রশাসন — আচরণবিধি",
+      "difficulty": "hard",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D516",
+      "questionText": "সরকারি কর্মচারীর কাছ থেকে কী প্রত্যাশা করা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দলীয় আনুগত্য"
+        },
+        {
+          "letter": "B",
+          "text": "ব্যক্তিগত স্বার্থ"
+        },
+        {
+          "letter": "C",
+          "text": "গোপনীয়তা"
+        },
+        {
+          "letter": "D",
+          "text": "রাজনৈতিক নিরপেক্ষতা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সরকারি কর্মচারীকে রাজনৈতিকভাবে নিরপেক্ষ থেকে সবার সেবা করতে হয়।",
+      "topic": "প্রশাসন — নিরপেক্ষতা",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D517",
+      "questionText": "'ডিজিটাল বাংলাদেশ' রূপকল্পের লক্ষ্য বছর কোনটি ছিল?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২০২০"
+        },
+        {
+          "letter": "B",
+          "text": "২০৪১"
+        },
+        {
+          "letter": "C",
+          "text": "২০২১"
+        },
+        {
+          "letter": "D",
+          "text": "২০৩০"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ডিজিটাল বাংলাদেশ রূপকল্পের লক্ষ্য ছিল ২০২১ সালের মধ্যে ডিজিটাল বাংলাদেশ গড়া।",
+      "topic": "ই-গভর্ন্যান্স",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D518",
+      "questionText": "বাংলাদেশে তথ্য কমিশন গঠিত হয় কবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২০০৯"
+        },
+        {
+          "letter": "B",
+          "text": "২০০৪"
+        },
+        {
+          "letter": "C",
+          "text": "২০০৬"
+        },
+        {
+          "letter": "D",
+          "text": "২০১৩"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "তথ্য অধিকার আইন, ২০০৯-এর অধীনে তথ্য কমিশন গঠিত হয়।",
+      "topic": "তথ্য অধিকার",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D519",
+      "questionText": "দুর্নীতি দমন কমিশনের চেয়ারম্যান নিয়োগ দেন কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "স্পিকার"
+        },
+        {
+          "letter": "B",
+          "text": "প্রধানমন্ত্রী"
+        },
+        {
+          "letter": "C",
+          "text": "রাষ্ট্রপতি"
+        },
+        {
+          "letter": "D",
+          "text": "প্রধান বিচারপতি"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "দুর্নীতি দমন কমিশনের চেয়ারম্যান ও কমিশনারদের রাষ্ট্রপতি নিয়োগ দেন।",
+      "topic": "দুর্নীতি দমন",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D520",
+      "questionText": "সংবিধান অনুযায়ী ন্যায়পাল নিয়োগ দেন কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রাষ্ট্রপতি"
+        },
+        {
+          "letter": "B",
+          "text": "জাতীয় সংসদ"
+        },
+        {
+          "letter": "C",
+          "text": "প্রধান বিচারপতি"
+        },
+        {
+          "letter": "D",
+          "text": "প্রধানমন্ত্রী"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সংবিধানের ৭৭ অনুচ্ছেদ অনুযায়ী রাষ্ট্রপতি ন্যায়পাল নিয়োগ দেন।",
+      "topic": "সংবিধান — ন্যায়পাল",
+      "difficulty": "hard",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D521",
+      "questionText": "সার্বজনীন মানবাধিকার ঘোষণায় মোট কতটি অনুচ্ছেদ আছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৫টি"
+        },
+        {
+          "letter": "B",
+          "text": "৩৫টি"
+        },
+        {
+          "letter": "C",
+          "text": "৩০টি"
+        },
+        {
+          "letter": "D",
+          "text": "২০টি"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সার্বজনীন মানবাধিকার ঘোষণায় ৩০টি অনুচ্ছেদ রয়েছে।",
+      "topic": "মানবাধিকার",
+      "difficulty": "hard",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D522",
+      "questionText": "গণতন্ত্রের মূল ভিত্তি কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রাজতন্ত্র"
+        },
+        {
+          "letter": "B",
+          "text": "সামরিক শাসন"
+        },
+        {
+          "letter": "C",
+          "text": "একদলীয় শাসন"
+        },
+        {
+          "letter": "D",
+          "text": "অবাধ ও সুষ্ঠু নির্বাচন"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "অবাধ, সুষ্ঠু ও নিরপেক্ষ নির্বাচন গণতন্ত্রের মূল ভিত্তি।",
+      "topic": "গণতন্ত্র",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D523",
+      "questionText": "সংবিধানের ৩১ নম্বর অনুচ্ছেদে কী বলা হয়েছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ধর্মীয় স্বাধীনতা"
+        },
+        {
+          "letter": "B",
+          "text": "মত প্রকাশের স্বাধীনতা"
+        },
+        {
+          "letter": "C",
+          "text": "আইনের আশ্রয় লাভের অধিকার"
+        },
+        {
+          "letter": "D",
+          "text": "শিক্ষার অধিকার"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "৩১ নম্বর অনুচ্ছেদে আইনের আশ্রয় লাভের অধিকার নিশ্চিত করা হয়েছে।",
+      "topic": "সংবিধান — অধিকার",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D524",
+      "questionText": "দুর্নীতির একটি প্রধান কারণ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "স্বচ্ছতার অভাব"
+        },
+        {
+          "letter": "B",
+          "text": "শিক্ষার অভাব"
+        },
+        {
+          "letter": "C",
+          "text": "দারিদ্র্য"
+        },
+        {
+          "letter": "D",
+          "text": "জনসংখ্যা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "স্বচ্ছতা ও জবাবদিহির অভাব দুর্নীতির অন্যতম প্রধান কারণ।",
+      "topic": "দুর্নীতি — কারণ",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D525",
+      "questionText": "টেকসই উন্নয়নের ধারণা প্রথম কোন কমিশনের প্রতিবেদনে আসে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ব্রান্ডটল্যান্ড কমিশন"
+        },
+        {
+          "letter": "B",
+          "text": "বিশ্বব্যাংক কমিশন"
+        },
+        {
+          "letter": "C",
+          "text": "জাতিসংঘ কমিশন"
+        },
+        {
+          "letter": "D",
+          "text": "ইউনেস্কো কমিশন"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "১৯৮৭ সালে ব্রান্ডটল্যান্ড কমিশনের 'আওয়ার কমন ফিউচার' প্রতিবেদনে টেকসই উন্নয়নের ধারণা দেওয়া হয়।",
+      "topic": "টেকসই উন্নয়ন",
+      "difficulty": "hard",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D526",
+      "questionText": "সংবিধানের ১৯ নম্বর অনুচ্ছেদে কী নিশ্চিত করা হয়েছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মত প্রকাশের স্বাধীনতা"
+        },
+        {
+          "letter": "B",
+          "text": "সুযোগের সমতা"
+        },
+        {
+          "letter": "C",
+          "text": "সম্পত্তির অধিকার"
+        },
+        {
+          "letter": "D",
+          "text": "ধর্মীয় স্বাধীনতা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "১৯ নম্বর অনুচ্ছেদে সব নাগরিকের জন্য সুযোগের সমতা নিশ্চিত করা হয়েছে।",
+      "topic": "সংবিধান — সামাজিক ন্যায়",
+      "difficulty": "hard",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D527",
+      "questionText": "মূল্যবোধ প্রধানত কোথা থেকে গড়ে ওঠে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পরিবার"
+        },
+        {
+          "letter": "B",
+          "text": "আদালত"
+        },
+        {
+          "letter": "C",
+          "text": "বাজার"
+        },
+        {
+          "letter": "D",
+          "text": "ব্যাংক"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "মূল্যবোধ প্রধানত পরিবার, শিক্ষা, ধর্ম ও সংস্কৃতি থেকে গড়ে ওঠে।",
+      "topic": "নৈতিকতা — মূল্যবোধের উৎস",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-D528",
+      "questionText": "সরকারি হিসাব নিরীক্ষার দায়িত্বে থাকেন কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গভর্নর"
+        },
+        {
+          "letter": "B",
+          "text": "মহা হিসাব নিরীক্ষক ও নিয়ন্ত্রক"
+        },
+        {
+          "letter": "C",
+          "text": "অ্যাটর্নি জেনারেল"
+        },
+        {
+          "letter": "D",
+          "text": "অর্থমন্ত্রী"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "মহা হিসাব নিরীক্ষক ও নিয়ন্ত্রক (CAG) সরকারি হিসাব নিরীক্ষা করেন।",
+      "topic": "জবাবদিহি — নিরীক্ষা",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H1029",
+      "questionText": "সততা (Integrity) বলতে কী বোঝায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আইন ভঙ্গ করা"
+        },
+        {
+          "letter": "B",
+          "text": "গোপনীয়তা রক্ষা না করা"
+        },
+        {
+          "letter": "C",
+          "text": "স্বার্থপরতা"
+        },
+        {
+          "letter": "D",
+          "text": "নৈতিক নীতির প্রতি অবিচল থাকা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সততা হলো নৈতিক নীতি ও সত্যের প্রতি অবিচল থাকা।",
+      "topic": "নৈতিকতা — সততা",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H1030",
+      "questionText": "কোন প্রতিষ্ঠানটি সরকারি হিসাব পরীক্ষা করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বাংলাদেশ ব্যাংক"
+        },
+        {
+          "letter": "B",
+          "text": "মহা হিসাব নিরীক্ষক ও নিয়ন্ত্রক"
+        },
+        {
+          "letter": "C",
+          "text": "দুর্নীতি দমন কমিশন"
+        },
+        {
+          "letter": "D",
+          "text": "নির্বাচন কমিশন"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "মহা হিসাব নিরীক্ষক ও নিয়ন্ত্রক (CAG) সরকারি হিসাব পরীক্ষা করেন, যা জবাবদিহিতার একটি গুরুত্বপূর্ণ উপায়।",
+      "topic": "সুশাসন — জবাবদিহিতা",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H1031",
+      "questionText": "তথ্য অধিকার আইন অনুযায়ী তথ্য চাইলে কত দিনের মধ্যে দিতে হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১০ দিন"
+        },
+        {
+          "letter": "B",
+          "text": "২০ দিন"
+        },
+        {
+          "letter": "C",
+          "text": "৩০ দিন"
+        },
+        {
+          "letter": "D",
+          "text": "৬০ দিন"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "তথ্য অধিকার আইন অনুযায়ী তথ্য চাইলে ২০ কর্মদিবসের মধ্যে দিতে হয়।",
+      "topic": "সুশাসন — স্বচ্ছতা",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H1032",
+      "questionText": "নিরপেক্ষতা (Impartiality) বলতে কী বোঝায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পক্ষপাতহীনভাবে সবার প্রতি সমান আচরণ"
+        },
+        {
+          "letter": "B",
+          "text": "নিজের পক্ষে সিদ্ধান্ত"
+        },
+        {
+          "letter": "C",
+          "text": "স্বজনপ্রীতি"
+        },
+        {
+          "letter": "D",
+          "text": "ঘুষ গ্রহণ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "নিরপেক্ষতা হলো কোনো পক্ষপাত ছাড়া সবার প্রতি সমান আচরণ করা।",
+      "topic": "নৈতিকতা — নিরপেক্ষতা",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H1033",
+      "questionText": "সুশাসনের প্রধান বৈশিষ্ট্য কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গোপনীয়তা"
+        },
+        {
+          "letter": "B",
+          "text": "স্বেচ্ছাচারিতা"
+        },
+        {
+          "letter": "C",
+          "text": "পক্ষপাত"
+        },
+        {
+          "letter": "D",
+          "text": "অংশগ্রহণ, আইনের শাসন, স্বচ্ছতা ও জবাবদিহিতা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সুশাসনের বৈশিষ্ট্য: অংশগ্রহণ, আইনের শাসন, স্বচ্ছতা, জবাবদিহিতা, সাড়াদানশীলতা, সমতা ও কার্যকারিতা।",
+      "topic": "সুশাসন — বৈশিষ্ট্য",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H1034",
+      "questionText": "আইনের শাসন (Rule of Law) বলতে কী বোঝায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আইন শুধু সাধারণ মানুষের জন্য"
+        },
+        {
+          "letter": "B",
+          "text": "আইন ছাড়া শাসন"
+        },
+        {
+          "letter": "C",
+          "text": "আইন সবার জন্য সমানভাবে প্রযোজ্য"
+        },
+        {
+          "letter": "D",
+          "text": "শাসকের ইচ্ছাই আইন"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "আইনের শাসন মানে আইন সবার জন্য সমানভাবে প্রযোজ্য, কেউ আইনের ঊর্ধ্বে নয়।",
+      "topic": "সুশাসন — আইনের শাসন",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H1035",
+      "questionText": "দুর্নীতি বলতে কী বোঝায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জবাবদিহিতা"
+        },
+        {
+          "letter": "B",
+          "text": "ব্যক্তিগত লাভের জন্য সরকারি ক্ষমতার অপব্যবহার"
+        },
+        {
+          "letter": "C",
+          "text": "আইন মেনে চলা"
+        },
+        {
+          "letter": "D",
+          "text": "স্বচ্ছতা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "দুর্নীতি হলো ব্যক্তিগত লাভের জন্য সরকারি ক্ষমতা বা পদের অপব্যবহার।",
+      "topic": "নৈতিকতা — দুর্নীতি",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H1036",
+      "questionText": "স্বজনপ্রীতি (Nepotism) কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আত্মীয়দের অযোগ্য হলেও সুবিধা দেওয়া"
+        },
+        {
+          "letter": "B",
+          "text": "যোগ্যতার ভিত্তিতে নিয়োগ"
+        },
+        {
+          "letter": "C",
+          "text": "স্বচ্ছ নিয়োগ"
+        },
+        {
+          "letter": "D",
+          "text": "মেধার মূল্যায়ন"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "স্বজনপ্রীতি হলো আত্মীয়স্বজনকে অযোগ্য হলেও সুবিধা দেওয়া।",
+      "topic": "নৈতিকতা — দুর্নীতি",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H1037",
+      "questionText": "স্বার্থের সংঘাত (Conflict of Interest) কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "স্বচ্ছ সিদ্ধান্ত"
+        },
+        {
+          "letter": "B",
+          "text": "নিরপেক্ষতা"
+        },
+        {
+          "letter": "C",
+          "text": "জবাবদিহিতা"
+        },
+        {
+          "letter": "D",
+          "text": "ব্যক্তিগত স্বার্থ ও দায়িত্বের মধ্যে বিরোধ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "স্বার্থের সংঘাত হলো ব্যক্তিগত স্বার্থ দায়িত্ব পালনে বাধা দেওয়ার পরিস্থিতি।",
+      "topic": "নৈতিকতা — স্বার্থের সংঘাত",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H1038",
+      "questionText": "হুইসেলব্লোয়িং (Whistleblowing) কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অনিয়ম লুকানো"
+        },
+        {
+          "letter": "B",
+          "text": "ঘুষ দেওয়া"
+        },
+        {
+          "letter": "C",
+          "text": "অনিয়মের তথ্য কর্তৃপক্ষকে জানানো"
+        },
+        {
+          "letter": "D",
+          "text": "গোপন তথ্য ফাঁস করে লাভ করা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "হুইসেলব্লোয়িং হলো প্রতিষ্ঠানের অনিয়মের তথ্য কর্তৃপক্ষের কাছে প্রকাশ করা।",
+      "topic": "নৈতিকতা — হুইসেলব্লোয়িং",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H1039",
+      "questionText": "আচরণবিধি (Code of Conduct) কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ছুটির নিয়ম"
+        },
+        {
+          "letter": "B",
+          "text": "কর্মচারীদের আচরণের লিখিত নীতিমালা"
+        },
+        {
+          "letter": "C",
+          "text": "আইনের বই"
+        },
+        {
+          "letter": "D",
+          "text": "বেতন তালিকা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "আচরণবিধি হলো কর্মচারীদের আচরণের জন্য লিখিত নীতিমালা।",
+      "topic": "নৈতিকতা — আচরণবিধি",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H1040",
+      "questionText": "মূল্যবোধ (Values) কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভালো-মন্দ বিচারের মানদণ্ড"
+        },
+        {
+          "letter": "B",
+          "text": "আইন"
+        },
+        {
+          "letter": "C",
+          "text": "নিয়ম"
+        },
+        {
+          "letter": "D",
+          "text": "শাস্তি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "মূল্যবোধ হলো ভালো-মন্দ, উচিত-অনুচিত বিচারের মানদণ্ড।",
+      "topic": "নৈতিকতা — মূল্যবোধ",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H1041",
+      "questionText": "নৈতিকতা (Ethics) কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আইন"
+        },
+        {
+          "letter": "B",
+          "text": "ধর্ম"
+        },
+        {
+          "letter": "C",
+          "text": "প্রথা"
+        },
+        {
+          "letter": "D",
+          "text": "সঠিক-ভুল আচরণের নীতিশাস্ত্র"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "নৈতিকতা হলো সঠিক ও ভুল আচরণের নীতিশাস্ত্র।",
+      "topic": "নৈতিকতা — সংজ্ঞা",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H1042",
+      "questionText": "সুশাসন (Good Governance) কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গোপন শাসন"
+        },
+        {
+          "letter": "B",
+          "text": "একনায়কতন্ত্র"
+        },
+        {
+          "letter": "C",
+          "text": "স্বচ্ছ, জবাবদিহিমূলক ও অংশগ্রহণমূলক শাসন"
+        },
+        {
+          "letter": "D",
+          "text": "স্বেচ্ছাচারী শাসন"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সুশাসন হলো স্বচ্ছ, জবাবদিহিমূলক, অংশগ্রহণমূলক ও আইনের শাসনভিত্তিক শাসন।",
+      "topic": "সুশাসন — সংজ্ঞা",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H1043",
+      "questionText": "নাগরিক সেবায় সাড়াদানশীলতা (Responsiveness) কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সেবা বন্ধ করা"
+        },
+        {
+          "letter": "B",
+          "text": "নাগরিকের প্রয়োজনে দ্রুত সাড়া দেওয়া"
+        },
+        {
+          "letter": "C",
+          "text": "নাগরিককে উপেক্ষা করা"
+        },
+        {
+          "letter": "D",
+          "text": "দেরিতে সেবা দেওয়া"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সাড়াদানশীলতা হলো নাগরিকের প্রয়োজনে দ্রুত ও যথাযথ সাড়া দেওয়া।",
+      "topic": "সুশাসন — সাড়াদানশীলতা",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H1044",
+      "questionText": "সমতা (Equity) বলতে কী বোঝায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সবার জন্য ন্যায্য সুযোগ"
+        },
+        {
+          "letter": "B",
+          "text": "সবার জন্য একই সুবিধা"
+        },
+        {
+          "letter": "C",
+          "text": "ধনীদের অগ্রাধিকার"
+        },
+        {
+          "letter": "D",
+          "text": "পক্ষপাত"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সমতা হলো সবার জন্য ন্যায্য সুযোগ নিশ্চিত করা।",
+      "topic": "সুশাসন — সমতা",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H1045",
+      "questionText": "কার্যকারিতা (Effectiveness) বলতে কী বোঝায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অপচয়"
+        },
+        {
+          "letter": "B",
+          "text": "দেরি"
+        },
+        {
+          "letter": "C",
+          "text": "অদক্ষতা"
+        },
+        {
+          "letter": "D",
+          "text": "লক্ষ্য অর্জনে সক্ষমতা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "কার্যকারিতা হলো নির্ধারিত লক্ষ্য অর্জনের সক্ষমতা।",
+      "topic": "সুশাসন — কার্যকারিতা",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H1046",
+      "questionText": "দক্ষতা (Efficiency) বলতে কী বোঝায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অপচয়"
+        },
+        {
+          "letter": "B",
+          "text": "দেরি"
+        },
+        {
+          "letter": "C",
+          "text": "কম সম্পদে বেশি ফল অর্জন"
+        },
+        {
+          "letter": "D",
+          "text": "বেশি খরচ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "দক্ষতা হলো কম সময় ও সম্পদে বেশি ফল অর্জন।",
+      "topic": "সুশাসন — দক্ষতা",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H1047",
+      "questionText": "অংশগ্রহণ (Participation) সুশাসনে কেন গুরুত্বপূর্ণ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জনগণ দূরে থাকে"
+        },
+        {
+          "letter": "B",
+          "text": "সিদ্ধান্তে জনগণের মতামত প্রতিফলিত হয়"
+        },
+        {
+          "letter": "C",
+          "text": "সিদ্ধান্ত গোপন থাকে"
+        },
+        {
+          "letter": "D",
+          "text": "শাসক একা সিদ্ধান্ত নেয়"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "অংশগ্রহণ সিদ্ধান্তে জনগণের মতামত প্রতিফলিত করে ও বৈধতা দেয়।",
+      "topic": "সুশাসন — অংশগ্রহণ",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H1049",
+      "questionText": "তথ্য অধিকার আইনের উদ্দেশ্য কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তথ্য গোপন রাখা"
+        },
+        {
+          "letter": "B",
+          "text": "সরকারি গোপনীয়তা বাড়ানো"
+        },
+        {
+          "letter": "C",
+          "text": "সংবাদমাধ্যম নিয়ন্ত্রণ"
+        },
+        {
+          "letter": "D",
+          "text": "জনগণের তথ্য পাওয়ার অধিকার নিশ্চিত করা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "তথ্য অধিকার আইন জনগণের তথ্য পাওয়ার অধিকার নিশ্চিত করে।",
+      "topic": "সুশাসন — তথ্য অধিকার",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H1050",
+      "questionText": "দুর্নীতি দমন কমিশন (দুদক) কত সালে প্রতিষ্ঠিত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২০০৯"
+        },
+        {
+          "letter": "B",
+          "text": "২০১০"
+        },
+        {
+          "letter": "C",
+          "text": "২০০৪"
+        },
+        {
+          "letter": "D",
+          "text": "২০০০"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "দুর্নীতি দমন কমিশন ২০০৪ সালে প্রতিষ্ঠিত হয়।",
+      "topic": "সুশাসন — দুর্নীতি দমন",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H1051",
+      "questionText": "দুদকের পূর্ণরূপ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দুর্নীতি দমন কর্তৃপক্ষ"
+        },
+        {
+          "letter": "B",
+          "text": "দুর্নীতি দমন কমিশন"
+        },
+        {
+          "letter": "C",
+          "text": "দুর্নীতি দমন কেন্দ্র"
+        },
+        {
+          "letter": "D",
+          "text": "দুর্নীতি নিয়ন্ত্রণ কমিশন"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "দুদক = দুর্নীতি দমন কমিশন।",
+      "topic": "সুশাসন — দুর্নীতি দমন",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H1052",
+      "questionText": "সরকারি কর্মচারীদের জন্য আচরণবিধি কেন প্রয়োজন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সততা ও নিরপেক্ষতা নিশ্চিত করতে"
+        },
+        {
+          "letter": "B",
+          "text": "ঘুষ নিতে"
+        },
+        {
+          "letter": "C",
+          "text": "পক্ষপাত করতে"
+        },
+        {
+          "letter": "D",
+          "text": "দায় এড়াতে"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "আচরণবিধি সরকারি কর্মচারীদের সততা ও নিরপেক্ষতা নিশ্চিত করে।",
+      "topic": "নৈতিকতা — আচরণবিধি",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H1053",
+      "questionText": "একজন সরকারি কর্মকর্তা ঘুষের প্রস্তাব পেলে কী করা উচিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ঘুষ গ্রহণ করা"
+        },
+        {
+          "letter": "B",
+          "text": "চুপ থাকা"
+        },
+        {
+          "letter": "C",
+          "text": "সহকর্মীকে দেওয়া"
+        },
+        {
+          "letter": "D",
+          "text": "প্রস্তাব প্রত্যাখ্যান করে ঊর্ধ্বতনকে জানানো"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "ঘুষের প্রস্তাব প্রত্যাখ্যান করে ঊর্ধ্বতন কর্তৃপক্ষকে জানানোই নৈতিক আচরণ।",
+      "topic": "নৈতিকতা — পরিস্থিতি",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H1054",
+      "questionText": "একজন কর্মকর্তা আত্মীয়কে অযোগ্য হলেও চাকরি দিলে তা কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নিরপেক্ষতা"
+        },
+        {
+          "letter": "B",
+          "text": "দক্ষতা"
+        },
+        {
+          "letter": "C",
+          "text": "স্বজনপ্রীতি ও দুর্নীতি"
+        },
+        {
+          "letter": "D",
+          "text": "সততা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "অযোগ্য আত্মীয়কে সুবিধা দেওয়া স্বজনপ্রীতি ও দুর্নীতি।",
+      "topic": "নৈতিকতা — পরিস্থিতি",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H1055",
+      "questionText": "সরকারি তথ্য গোপন রাখা কখন উচিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সুবিধা পেতে"
+        },
+        {
+          "letter": "B",
+          "text": "জাতীয় নিরাপত্তা ও ব্যক্তিগত গোপনীয়তার স্বার্থে"
+        },
+        {
+          "letter": "C",
+          "text": "সবসময়"
+        },
+        {
+          "letter": "D",
+          "text": "দুর্নীতি ঢাকতে"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "জাতীয় নিরাপত্তা ও ব্যক্তিগত গোপনীয়তা ছাড়া সরকারি তথ্য উন্মুক্ত রাখা উচিত।",
+      "topic": "সুশাসন — স্বচ্ছতা",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H1056",
+      "questionText": "নাগরিক সনদ (Citizen's Charter) কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সেবার মান ও সময়ের লিখিত অঙ্গীকার"
+        },
+        {
+          "letter": "B",
+          "text": "নাগরিকত্বের সনদ"
+        },
+        {
+          "letter": "C",
+          "text": "জন্ম সনদ"
+        },
+        {
+          "letter": "D",
+          "text": "ভোটার তালিকা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "নাগরিক সনদ হলো সেবার মান, সময় ও অভিযোগের উপায় সম্পর্কে লিখিত অঙ্গীকার।",
+      "topic": "সুশাসন — নাগরিক সনদ",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H1057",
+      "questionText": "সেবা প্রদানে হয়রানি রোধে কী প্রয়োজন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গোপনীয়তা"
+        },
+        {
+          "letter": "B",
+          "text": "দেরি"
+        },
+        {
+          "letter": "C",
+          "text": "পক্ষপাত"
+        },
+        {
+          "letter": "D",
+          "text": "স্বচ্ছতা, জবাবদিহিতা ও অভিযোগ ব্যবস্থা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "স্বচ্ছতা, জবাবদিহিতা ও কার্যকর অভিযোগ ব্যবস্থা হয়রানি রোধ করে।",
+      "topic": "সুশাসন — সেবা",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H1058",
+      "questionText": "সুশাসনের জন্য কোনটি সবচেয়ে গুরুত্বপূর্ণ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গোপনীয়তা"
+        },
+        {
+          "letter": "B",
+          "text": "পক্ষপাত"
+        },
+        {
+          "letter": "C",
+          "text": "আইনের শাসন"
+        },
+        {
+          "letter": "D",
+          "text": "স্বেচ্ছাচারিতা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "আইনের শাসন সুশাসনের ভিত্তি।",
+      "topic": "সুশাসন — ভিত্তি",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H1059",
+      "questionText": "গণতন্ত্রে জনগণের সার্বভৌমত্ব বলতে কী বোঝায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ক্ষমতার উৎস ধনী"
+        },
+        {
+          "letter": "B",
+          "text": "ক্ষমতার উৎস জনগণ"
+        },
+        {
+          "letter": "C",
+          "text": "ক্ষমতার উৎস শাসক"
+        },
+        {
+          "letter": "D",
+          "text": "ক্ষমতার উৎস সেনাবাহিনী"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "গণতন্ত্রে ক্ষমতার উৎস জনগণ।",
+      "topic": "সুশাসন — গণতন্ত্র",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H1060",
+      "questionText": "মতপ্রকাশের স্বাধীনতা কেন গুরুত্বপূর্ণ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গণতন্ত্র ও জবাবদিহিতার জন্য"
+        },
+        {
+          "letter": "B",
+          "text": "দুর্নীতির জন্য"
+        },
+        {
+          "letter": "C",
+          "text": "গোপনীয়তার জন্য"
+        },
+        {
+          "letter": "D",
+          "text": "স্বেচ্ছাচারিতার জন্য"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "মতপ্রকাশের স্বাধীনতা গণতন্ত্র ও জবাবদিহিতার জন্য অপরিহার্য।",
+      "topic": "সুশাসন — অধিকার",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H1061",
+      "questionText": "সংবাদমাধ্যমের স্বাধীনতা সুশাসনে কী ভূমিকা রাখে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দুর্নীতি বাড়ায়"
+        },
+        {
+          "letter": "B",
+          "text": "গোপনীয়তা বাড়ায়"
+        },
+        {
+          "letter": "C",
+          "text": "কোনো ভূমিকা নেই"
+        },
+        {
+          "letter": "D",
+          "text": "অনিয়ম উন্মোচন ও জবাবদিহিতা নিশ্চিত করে"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "স্বাধীন সংবাদমাধ্যম অনিয়ম উন্মোচন করে জবাবদিহিতা নিশ্চিত করে।",
+      "topic": "সুশাসন — সংবাদমাধ্যম",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H1062",
+      "questionText": "নির্বাচন সুষ্ঠু হওয়া সুশাসনের জন্য কেন প্রয়োজন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বিরোধী দল দমন হয়"
+        },
+        {
+          "letter": "B",
+          "text": "ভোটার কমে"
+        },
+        {
+          "letter": "C",
+          "text": "জনগণের রায় প্রতিফলিত হয়"
+        },
+        {
+          "letter": "D",
+          "text": "শাসক ক্ষমতায় থাকে"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সুষ্ঠু নির্বাচন জনগণের রায় প্রতিফলিত করে।",
+      "topic": "সুশাসন — নির্বাচন",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H1063",
+      "questionText": "বিচার বিভাগের স্বাধীনতা কেন প্রয়োজন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আইন ভাঙতে"
+        },
+        {
+          "letter": "B",
+          "text": "নিরপেক্ষ বিচার নিশ্চিত করতে"
+        },
+        {
+          "letter": "C",
+          "text": "শাসকের পক্ষে রায় দিতে"
+        },
+        {
+          "letter": "D",
+          "text": "বিচার দেরি করতে"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বিচার বিভাগের স্বাধীনতা নিরপেক্ষ বিচার নিশ্চিত করে।",
+      "topic": "সুশাসন — বিচার বিভাগ",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H1064",
+      "questionText": "মানবাধিকার কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মানুষ হিসেবে জন্মগত অধিকার"
+        },
+        {
+          "letter": "B",
+          "text": "সরকারের দেওয়া সুবিধা"
+        },
+        {
+          "letter": "C",
+          "text": "ধনীদের অধিকার"
+        },
+        {
+          "letter": "D",
+          "text": "শাসকের অধিকার"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "মানবাধিকার মানুষ হিসেবে জন্মগতভাবে প্রাপ্ত অধিকার।",
+      "topic": "নৈতিকতা — মানবাধিকার",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H1065",
+      "questionText": "শিশুশ্রম কেন অনৈতিক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শিশু কাজ করতে পারে"
+        },
+        {
+          "letter": "B",
+          "text": "শিশুদের অধিকার নেই"
+        },
+        {
+          "letter": "C",
+          "text": "শিশুশ্রম বৈধ"
+        },
+        {
+          "letter": "D",
+          "text": "শিশুর শিক্ষা ও বিকাশ ব্যাহত হয়"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "শিশুশ্রম শিশুর শিক্ষা, স্বাস্থ্য ও বিকাশ ব্যাহত করে।",
+      "topic": "নৈতিকতা — শিশু অধিকার",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H1066",
+      "questionText": "পরিবেশ রক্ষা নৈতিক দায়িত্ব কেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পরিবেশ ধ্বংস বৈধ"
+        },
+        {
+          "letter": "B",
+          "text": "শুধু বর্তমানের স্বার্থ"
+        },
+        {
+          "letter": "C",
+          "text": "ভবিষ্যৎ প্রজন্মের অধিকার রক্ষা করে"
+        },
+        {
+          "letter": "D",
+          "text": "পরিবেশের কোনো মূল্য নেই"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "পরিবেশ রক্ষা ভবিষ্যৎ প্রজন্মের অধিকার রক্ষা করে।",
+      "topic": "নৈতিকতা — পরিবেশ",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H1067",
+      "questionText": "সরকারি সম্পদের অপব্যবহার কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "স্বচ্ছতা"
+        },
+        {
+          "letter": "B",
+          "text": "দুর্নীতি"
+        },
+        {
+          "letter": "C",
+          "text": "সততা"
+        },
+        {
+          "letter": "D",
+          "text": "দক্ষতা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সরকারি সম্পদের ব্যক্তিগত ব্যবহার দুর্নীতি।",
+      "topic": "নৈতিকতা — দুর্নীতি",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H1068",
+      "questionText": "সরকারি কর্মচারীর উপহার গ্রহণ কেন সমস্যাজনক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "স্বার্থের সংঘাত সৃষ্টি করে"
+        },
+        {
+          "letter": "B",
+          "text": "উপহার বৈধ"
+        },
+        {
+          "letter": "C",
+          "text": "উপহার সততা বাড়ায়"
+        },
+        {
+          "letter": "D",
+          "text": "কোনো সমস্যা নেই"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "উপহার গ্রহণ স্বার্থের সংঘাত সৃষ্টি করতে পারে।",
+      "topic": "নৈতিকতা — স্বার্থের সংঘাত",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H1069",
+      "questionText": "সততার পুরস্কার হিসেবে কী দেওয়া যায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ঘুষ"
+        },
+        {
+          "letter": "B",
+          "text": "পক্ষপাত"
+        },
+        {
+          "letter": "C",
+          "text": "শাস্তি"
+        },
+        {
+          "letter": "D",
+          "text": "স্বীকৃতি ও পদোন্নতিতে অগ্রাধিকার"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সততার স্বীকৃতি সৎ আচরণকে উৎসাহিত করে।",
+      "topic": "নৈতিকতা — প্রণোদনা",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H1070",
+      "questionText": "দুর্নীতির সামাজিক ক্ষতি কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সমতা"
+        },
+        {
+          "letter": "B",
+          "text": "স্বচ্ছতা"
+        },
+        {
+          "letter": "C",
+          "text": "আস্থা নষ্ট ও বৈষম্য বৃদ্ধি"
+        },
+        {
+          "letter": "D",
+          "text": "উন্নয়ন"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "দুর্নীতি জনআস্থা নষ্ট করে ও বৈষম্য বাড়ায়।",
+      "topic": "নৈতিকতা — দুর্নীতি",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H1071",
+      "questionText": "সুশাসনে ই-গভর্ন্যান্সের ভূমিকা কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সেবা বন্ধ করা"
+        },
+        {
+          "letter": "B",
+          "text": "সেবা দ্রুত, স্বচ্ছ ও সহজলভ্য করা"
+        },
+        {
+          "letter": "C",
+          "text": "সেবা গোপন করা"
+        },
+        {
+          "letter": "D",
+          "text": "দুর্নীতি বাড়ানো"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ই-গভর্ন্যান্স সেবা দ্রুত, স্বচ্ছ ও সহজলভ্য করে।",
+      "topic": "সুশাসন — ই-গভর্ন্যান্স",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H1072",
+      "questionText": "অভিযোগ নিষ্পত্তির ব্যবস্থা সুশাসনে কেন প্রয়োজন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নাগরিকের প্রতিকার নিশ্চিত করে"
+        },
+        {
+          "letter": "B",
+          "text": "অভিযোগ বাড়ায়"
+        },
+        {
+          "letter": "C",
+          "text": "সেবা কমায়"
+        },
+        {
+          "letter": "D",
+          "text": "কোনো প্রয়োজন নেই"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "অভিযোগ নিষ্পত্তির ব্যবস্থা নাগরিকের প্রতিকার নিশ্চিত করে।",
+      "topic": "সুশাসন — অভিযোগ",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H1073",
+      "questionText": "নৈতিক নেতৃত্বের বৈশিষ্ট্য কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "স্বার্থপরতা"
+        },
+        {
+          "letter": "B",
+          "text": "পক্ষপাত"
+        },
+        {
+          "letter": "C",
+          "text": "গোপনীয়তা"
+        },
+        {
+          "letter": "D",
+          "text": "সততা, ন্যায়পরায়ণতা ও দায়িত্বশীলতা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "নৈতিক নেতৃত্বের বৈশিষ্ট্য সততা, ন্যায়পরায়ণতা ও দায়িত্বশীলতা।",
+      "topic": "নৈতিকতা — নেতৃত্ব",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H1074",
+      "questionText": "সহনশীলতা (Tolerance) কেন মূল্যবোধ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সংঘাত বাড়ায়"
+        },
+        {
+          "letter": "B",
+          "text": "অসহিষ্ণুতা বাড়ায়"
+        },
+        {
+          "letter": "C",
+          "text": "বৈচিত্র্যের প্রতি শ্রদ্ধা বাড়ায়"
+        },
+        {
+          "letter": "D",
+          "text": "বিভেদ বাড়ায়"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সহনশীলতা বৈচিত্র্যের প্রতি শ্রদ্ধা বাড়ায়।",
+      "topic": "নৈতিকতা — মূল্যবোধ",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H1075",
+      "questionText": "দেশপ্রেম কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দেশ ছেড়ে যাওয়া"
+        },
+        {
+          "letter": "B",
+          "text": "দেশের প্রতি ভালোবাসা ও দায়িত্ববোধ"
+        },
+        {
+          "letter": "C",
+          "text": "দেশের ক্ষতি করা"
+        },
+        {
+          "letter": "D",
+          "text": "স্বার্থপরতা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "দেশপ্রেম হলো দেশের প্রতি ভালোবাসা ও দায়িত্ববোধ।",
+      "topic": "নৈতিকতা — মূল্যবোধ",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H1076",
+      "questionText": "সামাজিক দায়বদ্ধতা (Social Responsibility) কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সমাজের প্রতি দায়িত্ব পালন"
+        },
+        {
+          "letter": "B",
+          "text": "শুধু নিজের স্বার্থ"
+        },
+        {
+          "letter": "C",
+          "text": "সমাজকে উপেক্ষা করা"
+        },
+        {
+          "letter": "D",
+          "text": "লাভই একমাত্র লক্ষ্য"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সামাজিক দায়বদ্ধতা হলো সমাজের প্রতি দায়িত্ব পালন।",
+      "topic": "নৈতিকতা — দায়বদ্ধতা",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H1077",
+      "questionText": "সুশাসনের আটটি বৈশিষ্ট্যের মধ্যে একটি নয় কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অংশগ্রহণ"
+        },
+        {
+          "letter": "B",
+          "text": "আইনের শাসন"
+        },
+        {
+          "letter": "C",
+          "text": "স্বচ্ছতা"
+        },
+        {
+          "letter": "D",
+          "text": "গোপনীয়তা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "জাতিসংঘের সুশাসনের আট বৈশিষ্ট্যে গোপনীয়তা নেই; আছে অংশগ্রহণ, আইনের শাসন, স্বচ্ছতা, সাড়াদানশীলতা, ঐকমত্য, সমতা, কার্যকারিতা ও জবাবদিহিতা।",
+      "topic": "সুশাসন — বৈশিষ্ট্য",
+      "difficulty": "hard",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-H1078",
+      "questionText": "ঐকমত্য (Consensus Orientation) সুশাসনে কী বোঝায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সংখ্যাগরিষ্ঠের জোর"
+        },
+        {
+          "letter": "B",
+          "text": "বিরোধ"
+        },
+        {
+          "letter": "C",
+          "text": "বিভিন্ন স্বার্থের মধ্যে সমঝোতা"
+        },
+        {
+          "letter": "D",
+          "text": "একজনের সিদ্ধান্ত"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ঐকমত্য হলো বিভিন্ন স্বার্থের মধ্যে সমঝোতার মাধ্যমে সিদ্ধান্ত।",
+      "topic": "সুশাসন — বৈশিষ্ট্য",
+      "difficulty": "hard",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-0181",
+      "questionText": "'Good Governance' শব্দের বাংলা অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সুশৃঙ্খল সরকার"
+        },
+        {
+          "letter": "B",
+          "text": "সুশাসন"
+        },
+        {
+          "letter": "C",
+          "text": "জনপ্রশাসন"
+        },
+        {
+          "letter": "D",
+          "text": "সুন্দর শাসন"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Good Governance'-এর বাংলা প্রতিশব্দ সুশাসন।",
+      "topic": "সুশাসন",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Ethics, Values and Good Governance 15 of 200"
+    },
+    {
+      "id": "JOBQ-0182",
+      "questionText": "সংবিধানের কোন অনুচ্ছেদে গণতন্ত্র ও মানবাধিকারের কথা বলা হয়েছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১১ নং অনুচ্ছেদ"
+        },
+        {
+          "letter": "B",
+          "text": "১৯ নং অনুচ্ছেদ"
+        },
+        {
+          "letter": "C",
+          "text": "৩ নং অনুচ্ছেদ"
+        },
+        {
+          "letter": "D",
+          "text": "৭ নং অনুচ্ছেদ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "১১ নং অনুচ্ছেদে বলা হয়েছে প্রজাতন্ত্র হবে একটি গণতন্ত্র, যেখানে মৌলিক মানবাধিকার ও স্বাধীনতার নিশ্চয়তা থাকবে।",
+      "topic": "সংবিধান",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Ethics, Values and Good Governance 15 of 200"
+    },
+    {
+      "id": "JOBQ-0183",
+      "questionText": "স্বচ্ছতা (Transparency) বলতে কী বোঝায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দ্রুত কাজ করা"
+        },
+        {
+          "letter": "B",
+          "text": "কঠোর নিয়ম মানা"
+        },
+        {
+          "letter": "C",
+          "text": "তথ্য ও সিদ্ধান্ত সবার কাছে উন্মুক্ত থাকা"
+        },
+        {
+          "letter": "D",
+          "text": "গোপনে সিদ্ধান্ত নেওয়া"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "স্বচ্ছতা মানে সরকারি তথ্য ও সিদ্ধান্ত প্রক্রিয়া জনগণের কাছে উন্মুক্ত ও বোধগম্য থাকা।",
+      "topic": "সুশাসন",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Ethics, Values and Good Governance 15 of 200"
+    },
+    {
+      "id": "JOBQ-0184",
+      "questionText": "জবাবদিহিতা (Accountability) বলতে কী বোঝায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নিজের কাজের জন্য দায় স্বীকার করা"
+        },
+        {
+          "letter": "B",
+          "text": "নিয়ম ভাঙা"
+        },
+        {
+          "letter": "C",
+          "text": "অন্যকে দোষ দেওয়া"
+        },
+        {
+          "letter": "D",
+          "text": "আদেশ মানা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "জবাবদিহিতা মানে নিজের সিদ্ধান্ত ও কাজের জন্য দায় স্বীকার করা এবং ব্যাখ্যা দিতে প্রস্তুত থাকা।",
+      "topic": "সুশাসন",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Ethics, Values and Good Governance 15 of 200"
+    },
+    {
+      "id": "JOBQ-0185",
+      "questionText": "নিচের কোনটি সুশাসনের অন্যতম স্তম্ভ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দুর্নীতি"
+        },
+        {
+          "letter": "B",
+          "text": "গোপনীয়তা"
+        },
+        {
+          "letter": "C",
+          "text": "জবাবদিহিতা"
+        },
+        {
+          "letter": "D",
+          "text": "স্বেচ্ছাচারিতা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সুশাসনের স্তম্ভগুলোর মধ্যে জবাবদিহিতা, স্বচ্ছতা, অংশগ্রহণ ও আইনের শাসন অন্যতম।",
+      "topic": "সুশাসন",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Ethics, Values and Good Governance 15 of 200"
+    },
+    {
+      "id": "JOBQ-0186",
+      "questionText": "সংবিধানের কোন অনুচ্ছেদে আইনের দৃষ্টিতে সমতার কথা বলা হয়েছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৭ নং অনুচ্ছেদ"
+        },
+        {
+          "letter": "B",
+          "text": "৩৯ নং অনুচ্ছেদ"
+        },
+        {
+          "letter": "C",
+          "text": "১১ নং অনুচ্ছেদ"
+        },
+        {
+          "letter": "D",
+          "text": "২৭ নং অনুচ্ছেদ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "২৭ নং অনুচ্ছেদে বলা হয়েছে সকল নাগরিক আইনের দৃষ্টিতে সমান।",
+      "topic": "সংবিধান",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Ethics, Values and Good Governance 15 of 200"
+    },
+    {
+      "id": "JOBQ-0187",
+      "questionText": "সংবিধানের কোন অনুচ্ছেদে চিন্তা, বিবেক ও বাক-স্বাধীনতার কথা বলা হয়েছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৭ নং অনুচ্ছেদ"
+        },
+        {
+          "letter": "B",
+          "text": "১৯ নং অনুচ্ছেদ"
+        },
+        {
+          "letter": "C",
+          "text": "২৮ নং অনুচ্ছেদ"
+        },
+        {
+          "letter": "D",
+          "text": "৩৯ নং অনুচ্ছেদ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "৩৯ নং অনুচ্ছেদে চিন্তা ও বিবেকের স্বাধীনতা এবং বাক ও ভাবপ্রকাশের স্বাধীনতার নিশ্চয়তা দেওয়া হয়েছে।",
+      "topic": "সংবিধান",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Ethics, Values and Good Governance 15 of 200"
+    },
+    {
+      "id": "JOBQ-0188",
+      "questionText": "নিচের কোনটি একজন সরকারি কর্মচারীর জন্য গুরুত্বপূর্ণ নৈতিক গুণ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গোপনীয়তা রক্ষা না করা"
+        },
+        {
+          "letter": "B",
+          "text": "সততা"
+        },
+        {
+          "letter": "C",
+          "text": "পক্ষপাত"
+        },
+        {
+          "letter": "D",
+          "text": "স্বজনপ্রীতি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সততা সরকারি কর্মচারীর মৌলিক নৈতিক গুণ; পক্ষপাত ও স্বজনপ্রীতি নৈতিকতার পরিপন্থী।",
+      "topic": "মূল্যবোধ",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Ethics, Values and Good Governance 15 of 200"
+    },
+    {
+      "id": "JOBQ-0189",
+      "questionText": "দুর্নীতি প্রতিরোধে নিচের কোনটি সবচেয়ে কার্যকর?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "স্বচ্ছতা ও জবাবদিহিতা নিশ্চিত করা"
+        },
+        {
+          "letter": "B",
+          "text": "একক সিদ্ধান্ত নেওয়া"
+        },
+        {
+          "letter": "C",
+          "text": "তদারকি কমানো"
+        },
+        {
+          "letter": "D",
+          "text": "তথ্য গোপন রাখা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "স্বচ্ছতা ও জবাবদিহিতা দুর্নীতির সুযোগ কমায়; তথ্য গোপন রাখলে দুর্নীতি বাড়ে।",
+      "topic": "দুর্নীতি প্রতিরোধ",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Ethics, Values and Good Governance 15 of 200"
+    }
+  ]
+}
