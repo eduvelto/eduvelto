@@ -160,6 +160,7 @@ const RecentRepeatedPage = lazy(() => import('./pages/RecentRepeatedPage'));
 const PracticeDraftsPage = lazy(() => import('./pages/PracticeDraftsPage'));
 const SyllabusMockPage = lazy(() => import('./pages/SyllabusMockPage'));
 const AdmissionUnitPage = lazy(() => import('./pages/AdmissionUnitPage'));
+const NursingMockPage = lazy(() => import('./pages/NursingMockPage'));
 const VerifyCertificatePage = lazy(() => import('./pages/VerifyCertificatePage'));
 const AdminPage = lazy(() => import('./pages/AdminPage'));
 const AdminAds = lazy(() => import('./pages/AdminAds'));
@@ -616,9 +617,15 @@ export default function App() {
             the dashboard is `/admissions/dashboard`. */}
         <Route path="admissions" element={<AdmissionsIndexPage />} />
         {/* Practice drafts (owner order 29 Nov 2026, "sob live koro"):
-            the full Admission draft bank (977) as PRACTICE — login-free,
-            static chunks, never Verified. */}
+            the full Admission draft bank (1,097 incl. 120 Nursing) as
+            PRACTICE — login-free, static chunks, never Verified. */}
         <Route path="admissions/practice-drafts" element={<PracticeDraftsPage bank="admission" />} />
+        {/* Nursing practice mock (BNMC pattern, owner order 29 Nov
+            2026, 22:50): /admissions/nursing/mock?course=bsc|diploma.
+            Static route ranks above the :institution/:unit param
+            route below, so /admissions/nursing/mock never renders as
+            a unit page. */}
+        <Route path="admissions/nursing/mock" element={<NursingMockPage />} />
         {/* Job & Admission Prep (owner order 28 Nov 2026, 10:23):
             admission unit hubs — structure only, patterns unverified.
             One param route: static NU routes above rank higher, so

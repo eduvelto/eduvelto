@@ -119,6 +119,7 @@ export const ADMISSION_EXAM_SLUGS: readonly string[] = [
   'nu-admission',
   'du-admission',
   'medical-admission',
+  'nursing-admission',
   'engineering-admission',
   'gst-admission',
   'cu-admission',

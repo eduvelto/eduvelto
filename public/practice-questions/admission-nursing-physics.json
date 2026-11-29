@@ -1,0 +1,417 @@
+{
+  "slug": "admission-nursing-physics",
+  "bank": "admission",
+  "kind": "practice",
+  "exam": "Nursing",
+  "examBn": "নার্সিং ভর্তি",
+  "subject": "Physics",
+  "subjectBn": "পদার্থবিজ্ঞান",
+  "count": 15,
+  "questions": [
+    {
+      "id": "ADMQ-NUR061",
+      "questionText": "শূন্য মাধ্যমে আলোর বেগ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩ × ১০⁶ মি/সে"
+        },
+        {
+          "letter": "B",
+          "text": "৩ × ১০⁸ মি/সে"
+        },
+        {
+          "letter": "C",
+          "text": "৩ × ১০⁵ মি/সে"
+        },
+        {
+          "letter": "D",
+          "text": "৩ × ১০¹⁰ মি/সে"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "শূন্য মাধ্যমে আলোর বেগ প্রায় ৩ × ১০⁸ মি/সেকেন্ড।",
+      "topic": "আলো",
+      "difficulty": "easy",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR062",
+      "questionText": "নিউটনের দ্বিতীয় সূত্রটি কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "F = mv"
+        },
+        {
+          "letter": "B",
+          "text": "F = ma"
+        },
+        {
+          "letter": "C",
+          "text": "F = m/a"
+        },
+        {
+          "letter": "D",
+          "text": "F = v/t"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বল = ভর × ত্বরণ (F = ma)।",
+      "topic": "বলবিদ্যা",
+      "difficulty": "easy",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR063",
+      "questionText": "পৃথিবীতে অভিকর্ষজ ত্বরণ g-এর মান প্রায় কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৮.৯ মি/সে²"
+        },
+        {
+          "letter": "B",
+          "text": "৯.৮ মি/সে²"
+        },
+        {
+          "letter": "C",
+          "text": "১০.৮ মি/সে²"
+        },
+        {
+          "letter": "D",
+          "text": "৬.৮ মি/সে²"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "পৃথিবীতে g ≈ ৯.৮ মি/সে²।",
+      "topic": "বলবিদ্যা",
+      "difficulty": "easy",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR064",
+      "questionText": "কাজের SI একক কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ওয়াট"
+        },
+        {
+          "letter": "B",
+          "text": "নিউটন"
+        },
+        {
+          "letter": "C",
+          "text": "জুল"
+        },
+        {
+          "letter": "D",
+          "text": "প্যাসকেল"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "কাজের SI একক জুল (J)।",
+      "topic": "কাজ ও শক্তি",
+      "difficulty": "easy",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR065",
+      "questionText": "ক্ষমতার SI একক কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জুল"
+        },
+        {
+          "letter": "B",
+          "text": "ওয়াট"
+        },
+        {
+          "letter": "C",
+          "text": "নিউটন"
+        },
+        {
+          "letter": "D",
+          "text": "ভোল্ট"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ক্ষমতার SI একক ওয়াট (W)।",
+      "topic": "কাজ ও শক্তি",
+      "difficulty": "easy",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR066",
+      "questionText": "ওহমের সূত্রটি কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "V = IR"
+        },
+        {
+          "letter": "B",
+          "text": "V = I/R"
+        },
+        {
+          "letter": "C",
+          "text": "V = R/I"
+        },
+        {
+          "letter": "D",
+          "text": "V = I²R"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ওহমের সূত্র: V = IR (বিভব = প্রবাহ × রোধ)।",
+      "topic": "তড়িৎ",
+      "difficulty": "easy",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR067",
+      "questionText": "২০°C তাপমাত্রায় বায়ুতে শব্দের বেগ প্রায় কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৫০ মি/সে"
+        },
+        {
+          "letter": "B",
+          "text": "২৫০ মি/সে"
+        },
+        {
+          "letter": "C",
+          "text": "৩৪৩ মি/সে"
+        },
+        {
+          "letter": "D",
+          "text": "৫০০ মি/সে"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "২০°C-এ বায়ুতে শব্দের বেগ প্রায় ৩৪৩ মি/সেকেন্ড।",
+      "topic": "শব্দ",
+      "difficulty": "medium",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR068",
+      "questionText": "তড়িৎ প্রবাহের SI একক কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভোল্ট"
+        },
+        {
+          "letter": "B",
+          "text": "ওহম"
+        },
+        {
+          "letter": "C",
+          "text": "অ্যাম্পিয়ার"
+        },
+        {
+          "letter": "D",
+          "text": "ওয়াট"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "তড়িৎ প্রবাহের SI একক অ্যাম্পিয়ার (A)।",
+      "topic": "তড়িৎ",
+      "difficulty": "easy",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR069",
+      "questionText": "লেন্সের ক্ষমতার একক কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মিটার"
+        },
+        {
+          "letter": "B",
+          "text": "ডায়প্টার"
+        },
+        {
+          "letter": "C",
+          "text": "সেন্টিমিটার"
+        },
+        {
+          "letter": "D",
+          "text": "হার্টজ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "লেন্সের ক্ষমতার একক ডায়প্টার (D)।",
+      "topic": "আলোকবিদ্যা",
+      "difficulty": "medium",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR070",
+      "questionText": "ভরবেগের সূত্রটি কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "p = mv"
+        },
+        {
+          "letter": "B",
+          "text": "p = m/v"
+        },
+        {
+          "letter": "C",
+          "text": "p = ma"
+        },
+        {
+          "letter": "D",
+          "text": "p = v/t"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ভরবেগ p = ভর × বেগ (p = mv)।",
+      "topic": "বলবিদ্যা",
+      "difficulty": "easy",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR071",
+      "questionText": "১ কিলোওয়াট-ঘণ্টা (kWh) = কত জুল?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩.৬ × ১০⁴ জুল"
+        },
+        {
+          "letter": "B",
+          "text": "৩.৬ × ১০⁵ জুল"
+        },
+        {
+          "letter": "C",
+          "text": "৩.৬ × ১০⁶ জুল"
+        },
+        {
+          "letter": "D",
+          "text": "৩.৬ × ১০⁷ জুল"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "১ kWh = ১০০০ × ৩৬০০ = ৩.৬ × ১০⁶ জুল।",
+      "topic": "কাজ ও শক্তি",
+      "difficulty": "medium",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR072",
+      "questionText": "পানির ঘনত্ব কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫০০ কেজি/মি³"
+        },
+        {
+          "letter": "B",
+          "text": "৮০০ কেজি/মি³"
+        },
+        {
+          "letter": "C",
+          "text": "১০০০ কেজি/মি³"
+        },
+        {
+          "letter": "D",
+          "text": "১২০০ কেজি/মি³"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "৪°C-এ পানির ঘনত্ব ১০০০ কেজি/ঘনমিটার।",
+      "topic": "পদার্থের ধর্ম",
+      "difficulty": "easy",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR073",
+      "questionText": "তাপমাত্রার SI একক কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সেলসিয়াস"
+        },
+        {
+          "letter": "B",
+          "text": "ফারেনহাইট"
+        },
+        {
+          "letter": "C",
+          "text": "কেলভিন"
+        },
+        {
+          "letter": "D",
+          "text": "জুল"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "তাপমাত্রার SI একক কেলভিন (K)।",
+      "topic": "তাপ",
+      "difficulty": "easy",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR074",
+      "questionText": "আলোর প্রতিসরণের সূত্রটি কার নামে পরিচিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নিউটনের সূত্র"
+        },
+        {
+          "letter": "B",
+          "text": "স্নেলের সূত্র"
+        },
+        {
+          "letter": "C",
+          "text": "হুকের সূত্র"
+        },
+        {
+          "letter": "D",
+          "text": "ওহমের সূত্র"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "প্রতিসরণের সূত্র স্নেলের সূত্র নামে পরিচিত।",
+      "topic": "আলোকবিদ্যা",
+      "difficulty": "medium",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR075",
+      "questionText": "কম্পাঙ্কের SI একক কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মিটার"
+        },
+        {
+          "letter": "B",
+          "text": "সেকেন্ড"
+        },
+        {
+          "letter": "C",
+          "text": "হার্টজ"
+        },
+        {
+          "letter": "D",
+          "text": "ডেসিবেল"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "কম্পাঙ্কের SI একক হার্টজ (Hz)।",
+      "topic": "তরঙ্গ",
+      "difficulty": "easy",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    }
+  ]
+}

@@ -17,7 +17,8 @@
 // (src/lib/verifiedQuestionChunks.ts) and the 309-question quiz pool.
 // Live counts (pinned by test against the manifest): Job 7,768
 // (7,878 bank − 110 mirror drafts still with no explanation),
-// Admission 977 — 8,745 practice questions in 97 groups.
+// Admission 1,097 (977 + 120 Nursing drafts, BNMC 29 Nov 2026) —
+// 8,865 practice questions in 105 groups.
 export interface PracticeChunkQuestion {
   id: string;
   questionText: string;
@@ -68,10 +69,10 @@ export interface PracticeManifest {
 /** Pinned live counts — must match the generated manifest exactly. */
 export const PRACTICE_LIVE = {
   job: 7768,
-  admission: 977,
-  total: 8745,
+  admission: 1097,
+  total: 8865,
   jobGroups: 49,
-  admissionGroups: 48,
+  admissionGroups: 56,
 } as const;
 
 let manifestPromise: Promise<PracticeManifest> | null = null;

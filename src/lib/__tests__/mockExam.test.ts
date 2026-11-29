@@ -72,7 +72,7 @@ describe('isVerifiedBundle — only verified questions', () => {
     expect(isVerifiedBundle(base)).toBe(true);
     expect(isVerifiedBundle({ ...base, kind: 'previous' })).toBe(true);
   });
-  it('rejects drafts — the 6,349 Job + 977 Admission NEEDS-REVIEW pool', () => {
+  it('rejects drafts — the 6,349 Job + 1,097 Admission NEEDS-REVIEW pool', () => {
     expect(isVerifiedBundle({ ...base, status: 'draft' })).toBe(false);
     expect(isVerifiedBundle({ ...base, reviewStatus: 'Not Started' })).toBe(false);
     expect(isVerifiedBundle({ ...base, reviewStatus: 'Under Review' })).toBe(false);

@@ -1,0 +1,417 @@
+{
+  "slug": "admission-nursing-mathematics",
+  "bank": "admission",
+  "kind": "practice",
+  "exam": "Nursing",
+  "examBn": "নার্সিং ভর্তি",
+  "subject": "Mathematics",
+  "subjectBn": "গণিত",
+  "count": 15,
+  "questions": [
+    {
+      "id": "ADMQ-NUR031",
+      "questionText": "২০০-এর ১৫% কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২০"
+        },
+        {
+          "letter": "B",
+          "text": "২৫"
+        },
+        {
+          "letter": "C",
+          "text": "৩০"
+        },
+        {
+          "letter": "D",
+          "text": "৩৫"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "২০০ × ১৫% = ২০০ × ১৫/১০০ = ৩০।",
+      "topic": "শতকরা",
+      "difficulty": "easy",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR032",
+      "questionText": "x + ৫ = ১২ হলে x-এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫"
+        },
+        {
+          "letter": "B",
+          "text": "৬"
+        },
+        {
+          "letter": "C",
+          "text": "৭"
+        },
+        {
+          "letter": "D",
+          "text": "৮"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "x = ১২ − ৫ = ৭।",
+      "topic": "সমীকরণ",
+      "difficulty": "easy",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR033",
+      "questionText": "√১৪৪ = কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১২"
+        },
+        {
+          "letter": "B",
+          "text": "১৪"
+        },
+        {
+          "letter": "C",
+          "text": "২৪"
+        },
+        {
+          "letter": "D",
+          "text": "৭২"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "১২ × ১২ = ১৪৪, তাই √১৪৪ = ১২।",
+      "topic": "বর্গমূল",
+      "difficulty": "easy",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR034",
+      "questionText": "২⁵ = কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১০"
+        },
+        {
+          "letter": "B",
+          "text": "১৬"
+        },
+        {
+          "letter": "C",
+          "text": "২৫"
+        },
+        {
+          "letter": "D",
+          "text": "৩২"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "২⁵ = ২ × ২ × ২ × ২ × ২ = ৩২।",
+      "topic": "সূচক",
+      "difficulty": "easy",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR035",
+      "questionText": "৬ ও ৮-এর লসাগু কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১২"
+        },
+        {
+          "letter": "B",
+          "text": "২৪"
+        },
+        {
+          "letter": "C",
+          "text": "৩২"
+        },
+        {
+          "letter": "D",
+          "text": "৪৮"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "৬-এর গুণিতক: ৬, ১২, ১৮, ২৪…; ৮-এর গুণিতক: ৮, ১৬, ২৪… — সাধারণ ক্ষুদ্রতম গুণিতক ২৪।",
+      "topic": "লসাগু",
+      "difficulty": "easy",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR036",
+      "questionText": "১২ ও ১৮-এর গসাগু কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২"
+        },
+        {
+          "letter": "B",
+          "text": "৩"
+        },
+        {
+          "letter": "C",
+          "text": "৬"
+        },
+        {
+          "letter": "D",
+          "text": "৯"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "১২ = ২ × ২ × ৩; ১৮ = ২ × ৩ × ৩ — সাধারণ গুণনীয়ক ২ × ৩ = ৬।",
+      "topic": "গসাগু",
+      "difficulty": "easy",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR037",
+      "questionText": "১০০-এর ৩/৪ অংশ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৫"
+        },
+        {
+          "letter": "B",
+          "text": "৫০"
+        },
+        {
+          "letter": "C",
+          "text": "৭৫"
+        },
+        {
+          "letter": "D",
+          "text": "৮০"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "১০০ × ৩/৪ = ৭৫।",
+      "topic": "ভগ্নাংশ",
+      "difficulty": "easy",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR038",
+      "questionText": "আসল ১০০০ টাকা, সুদের হার ১০%, সময় ২ বছর হলে সুদ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১০০ টাকা"
+        },
+        {
+          "letter": "B",
+          "text": "১৫০ টাকা"
+        },
+        {
+          "letter": "C",
+          "text": "২০০ টাকা"
+        },
+        {
+          "letter": "D",
+          "text": "২৫০ টাকা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সুদ = আসল × হার × সময় / ১০০ = ১০০০ × ১০ × ২ / ১০০ = ২০০ টাকা।",
+      "topic": "সরল সুদ",
+      "difficulty": "medium",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR039",
+      "questionText": "১০, ২০ ও ৩০-এর গড় কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৫"
+        },
+        {
+          "letter": "B",
+          "text": "২০"
+        },
+        {
+          "letter": "C",
+          "text": "২৫"
+        },
+        {
+          "letter": "D",
+          "text": "৩০"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "গড় = (১০ + ২০ + ৩০) / ৩ = ৬০ / ৩ = ২০।",
+      "topic": "গড়",
+      "difficulty": "easy",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR040",
+      "questionText": "৭ × ৮ + ৬ = কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫৬"
+        },
+        {
+          "letter": "B",
+          "text": "৬২"
+        },
+        {
+          "letter": "C",
+          "text": "৯৮"
+        },
+        {
+          "letter": "D",
+          "text": "১০৪"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "গুণ আগে: ৭ × ৮ = ৫৬; ৫৬ + ৬ = ৬২।",
+      "topic": "পাটিগণিত",
+      "difficulty": "easy",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR041",
+      "questionText": "a = ২, b = ৩ হলে (a + b)² = কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৩"
+        },
+        {
+          "letter": "B",
+          "text": "১৯"
+        },
+        {
+          "letter": "C",
+          "text": "২৫"
+        },
+        {
+          "letter": "D",
+          "text": "৩৬"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "(২ + ৩)² = ৫² = ২৫।",
+      "topic": "বীজগণিত",
+      "difficulty": "medium",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR042",
+      "questionText": "৪০০-এর ২৫% কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫০"
+        },
+        {
+          "letter": "B",
+          "text": "৭৫"
+        },
+        {
+          "letter": "C",
+          "text": "১০০"
+        },
+        {
+          "letter": "D",
+          "text": "১২৫"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "৪০০ × ২৫% = ৪০০ × ১/৪ = ১০০।",
+      "topic": "শতকরা",
+      "difficulty": "easy",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR043",
+      "questionText": "৭-এর পরের মৌলিক সংখ্যা কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৯"
+        },
+        {
+          "letter": "B",
+          "text": "১০"
+        },
+        {
+          "letter": "C",
+          "text": "১১"
+        },
+        {
+          "letter": "D",
+          "text": "১৩"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "৭-এর পরে মৌলিক সংখ্যা ১১ (৮, ৯, ১০ মৌলিক নয়)।",
+      "topic": "মৌলিক সংখ্যা",
+      "difficulty": "easy",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR044",
+      "questionText": "১ ঘণ্টায় কত সেকেন্ড?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৬০"
+        },
+        {
+          "letter": "B",
+          "text": "৩৬০"
+        },
+        {
+          "letter": "C",
+          "text": "৩৬০০"
+        },
+        {
+          "letter": "D",
+          "text": "৩৬০০০"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "১ ঘণ্টা = ৬০ মিনিট; ৬০ × ৬০ = ৩৬০০ সেকেন্ড।",
+      "topic": "পরিমাপ",
+      "difficulty": "easy",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR045",
+      "questionText": "একটি ট্রেন ১ ঘণ্টায় ৬০ কিমি যায়। ট্রেনটির গতিবেগ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩০ কিমি/ঘণ্টা"
+        },
+        {
+          "letter": "B",
+          "text": "৪০ কিমি/ঘণ্টা"
+        },
+        {
+          "letter": "C",
+          "text": "৫০ কিমি/ঘণ্টা"
+        },
+        {
+          "letter": "D",
+          "text": "৬০ কিমি/ঘণ্টা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "গতিবেগ = দূরত্ব / সময় = ৬০ কিমি / ১ ঘণ্টা = ৬০ কিমি/ঘণ্টা।",
+      "topic": "গতি",
+      "difficulty": "easy",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    }
+  ]
+}

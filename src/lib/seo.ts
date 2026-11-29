@@ -730,6 +730,36 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
       'Dental admission BDS preparation — syllabus, question pattern and verified-question coverage, shown honestly.',
     crumbEn: 'BDS Admission',
   },
+  '/admissions/nursing/bsc': {
+    title: 'নার্সিং ভর্তি বিএসসি — নার্সিং ও মিডওয়াইফারি | Eduvelto',
+    description:
+      'বিএসসি ইন নার্সিং ভর্তি পরীক্ষার যাচাইকৃত ধরন — BNMC ২০২৫-২৬ সার্কুলার অনুযায়ী ১০০ MCQ, ৭৫ মিনিট, নম্বর-বণ্টন, যোগ্যতা ও অনুশীলন মক।',
+    crumb: 'বিএসসি নার্সিং ভর্তি',
+    titleEn: 'Nursing Admission BSc — Nursing & Midwifery | Eduvelto',
+    descriptionEn:
+      'BSc in Nursing admission test — verified pattern per the BNMC 2025-26 circular: 100 MCQs, 75 minutes, marks, eligibility and practice mock.',
+    crumbEn: 'BSc Nursing Admission',
+  },
+  '/admissions/nursing/diploma': {
+    title: 'নার্সিং ভর্তি ডিপ্লোমা — নার্সিং ও মিডওয়াইফারি | Eduvelto',
+    description:
+      'ডিপ্লোমা ইন নার্সিং ও মিডওয়াইফারি ভর্তি পরীক্ষার যাচাইকৃত ধরন — BNMC ২০২৫-২৬ সার্কুলার অনুযায়ী ১০০ MCQ, ৭৫ মিনিট, নম্বর-বণ্টন, যোগ্যতা ও অনুশীলন মক।',
+    crumb: 'ডিপ্লোমা নার্সিং ভর্তি',
+    titleEn: 'Nursing Admission Diploma — Nursing & Midwifery | Eduvelto',
+    descriptionEn:
+      'Diploma in Nursing & Midwifery admission test — verified pattern per the BNMC 2025-26 circular: 100 MCQs, 75 minutes, marks, eligibility and practice mock.',
+    crumbEn: 'Diploma Nursing Admission',
+  },
+  '/admissions/nursing/mock': {
+    title: 'নার্সিং অনুশীলন মক — BNMC ধরন অনুযায়ী | Eduvelto',
+    description:
+      'নার্সিং ভর্তি অনুশীলন মক — বিএসসি ও ডিপ্লোমা, ৫০ প্রশ্ন, অফিসিয়াল অনুপাতে। সব প্রশ্ন অনুশীলন-খসড়া, যাচাই হয়নি।',
+    crumb: 'নার্সিং মক',
+    titleEn: 'Nursing Practice Mock — Per the BNMC Pattern | Eduvelto',
+    descriptionEn:
+      'Nursing admission practice mock — BSc and Diploma, 50 questions in the official proportions. All questions are practice drafts, not verified.',
+    crumbEn: 'Nursing Mock',
+  },
   '/admissions/engineering/buet': {
     title: 'বুয়েট ভর্তি — প্রকৌশল ভর্তি | Eduvelto',
     description:

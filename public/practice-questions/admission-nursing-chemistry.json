@@ -1,0 +1,417 @@
+{
+  "slug": "admission-nursing-chemistry",
+  "bank": "admission",
+  "kind": "practice",
+  "exam": "Nursing",
+  "examBn": "নার্সিং ভর্তি",
+  "subject": "Chemistry",
+  "subjectBn": "রসায়ন",
+  "count": 15,
+  "questions": [
+    {
+      "id": "ADMQ-NUR076",
+      "questionText": "পানির রাসায়নিক সংকেত কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "CO₂"
+        },
+        {
+          "letter": "B",
+          "text": "H₂O"
+        },
+        {
+          "letter": "C",
+          "text": "O₂"
+        },
+        {
+          "letter": "D",
+          "text": "H₂SO₄"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "পানি = H₂O (দুটি হাইড্রোজেন + একটি অক্সিজেন)।",
+      "topic": "রাসায়নিক সংকেত",
+      "difficulty": "easy",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR077",
+      "questionText": "সাধারণ লবণের (খাবার লবণ) সংকেত কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "KCl"
+        },
+        {
+          "letter": "B",
+          "text": "NaCl"
+        },
+        {
+          "letter": "C",
+          "text": "CaCl₂"
+        },
+        {
+          "letter": "D",
+          "text": "NaOH"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সাধারণ লবণ = সোডিয়াম ক্লোরাইড (NaCl)।",
+      "topic": "রাসায়নিক সংকেত",
+      "difficulty": "easy",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR078",
+      "questionText": "pH ৭ মানে দ্রবণটি কেমন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অম্লীয়"
+        },
+        {
+          "letter": "B",
+          "text": "ক্ষারীয়"
+        },
+        {
+          "letter": "C",
+          "text": "প্রশম (নিরপেক্ষ)"
+        },
+        {
+          "letter": "D",
+          "text": "তীব্র অম্লীয়"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "pH ৭ = প্রশম; ৭-এর কম অম্লীয়, ৭-এর বেশি ক্ষারীয়।",
+      "topic": "pH",
+      "difficulty": "easy",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR079",
+      "questionText": "অক্সিজেনের পারমাণবিক সংখ্যা কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৬"
+        },
+        {
+          "letter": "B",
+          "text": "৭"
+        },
+        {
+          "letter": "C",
+          "text": "৮"
+        },
+        {
+          "letter": "D",
+          "text": "১৬"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "অক্সিজেনের পারমাণবিক সংখ্যা ৮।",
+      "topic": "পরমাণু",
+      "difficulty": "easy",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR080",
+      "questionText": "কার্বনের পারমাণবিক সংখ্যা কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪"
+        },
+        {
+          "letter": "B",
+          "text": "৫"
+        },
+        {
+          "letter": "C",
+          "text": "৬"
+        },
+        {
+          "letter": "D",
+          "text": "১২"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "কার্বনের পারমাণবিক সংখ্যা ৬।",
+      "topic": "পরমাণু",
+      "difficulty": "easy",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR081",
+      "questionText": "সালফিউরিক এসিডের সংকেত কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "HCl"
+        },
+        {
+          "letter": "B",
+          "text": "HNO₃"
+        },
+        {
+          "letter": "C",
+          "text": "H₂SO₄"
+        },
+        {
+          "letter": "D",
+          "text": "CH₃COOH"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সালফিউরিক এসিড = H₂SO₄।",
+      "topic": "এসিড",
+      "difficulty": "easy",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR082",
+      "questionText": "চুনাপাথরের রাসায়নিক সংকেত কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "CaO"
+        },
+        {
+          "letter": "B",
+          "text": "CaCO₃"
+        },
+        {
+          "letter": "C",
+          "text": "Ca(OH)₂"
+        },
+        {
+          "letter": "D",
+          "text": "CaSO₄"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "চুনাপাথর = ক্যালসিয়াম কার্বনেট (CaCO₃)।",
+      "topic": "যৌগ",
+      "difficulty": "medium",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR083",
+      "questionText": "আধুনিক পর্যায় সারণির জনক কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নিউটন"
+        },
+        {
+          "letter": "B",
+          "text": "মেন্ডেলিফ"
+        },
+        {
+          "letter": "C",
+          "text": "ডাল্টন"
+        },
+        {
+          "letter": "D",
+          "text": "বোর"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "দিমিত্রি মেন্ডেলিফ পর্যায় সারণির জনক হিসেবে পরিচিত।",
+      "topic": "পর্যায় সারণি",
+      "difficulty": "medium",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR084",
+      "questionText": "সোডিয়ামের রাসায়নিক প্রতীক কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "So"
+        },
+        {
+          "letter": "B",
+          "text": "Sd"
+        },
+        {
+          "letter": "C",
+          "text": "Na"
+        },
+        {
+          "letter": "D",
+          "text": "S"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সোডিয়ামের প্রতীক Na (ল্যাটিন Natrium থেকে)।",
+      "topic": "মৌল",
+      "difficulty": "easy",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR085",
+      "questionText": "লোহার রাসায়নিক প্রতীক কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Lo"
+        },
+        {
+          "letter": "B",
+          "text": "Ir"
+        },
+        {
+          "letter": "C",
+          "text": "Fe"
+        },
+        {
+          "letter": "D",
+          "text": "Pb"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "লোহার প্রতীক Fe (ল্যাটিন Ferrum থেকে)।",
+      "topic": "মৌল",
+      "difficulty": "easy",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR086",
+      "questionText": "এসিড নীল লিটমাস কাগজকে কী রং করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নীলই থাকে"
+        },
+        {
+          "letter": "B",
+          "text": "লাল"
+        },
+        {
+          "letter": "C",
+          "text": "সবুজ"
+        },
+        {
+          "letter": "D",
+          "text": "হলুদ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এসিড নীল লিটমাসকে লাল করে।",
+      "topic": "এসিড-ক্ষার",
+      "difficulty": "easy",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR087",
+      "questionText": "মিথেনের সংকেত কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "C₂H₆"
+        },
+        {
+          "letter": "B",
+          "text": "CH₄"
+        },
+        {
+          "letter": "C",
+          "text": "C₂H₄"
+        },
+        {
+          "letter": "D",
+          "text": "CH₃OH"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "মিথেন = CH₄।",
+      "topic": "জৈব যৌগ",
+      "difficulty": "medium",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR088",
+      "questionText": "হাইড্রোজেনের পারমাণবিক ভর কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১"
+        },
+        {
+          "letter": "B",
+          "text": "২"
+        },
+        {
+          "letter": "C",
+          "text": "৪"
+        },
+        {
+          "letter": "D",
+          "text": "১২"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "হাইড্রোজেনের পারমাণবিক ভর প্রায় ১।",
+      "topic": "পরমাণু",
+      "difficulty": "easy",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR089",
+      "questionText": "বেকিং সোডার রাসায়নিক সংকেত কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Na₂CO₃"
+        },
+        {
+          "letter": "B",
+          "text": "NaHCO₃"
+        },
+        {
+          "letter": "C",
+          "text": "NaOH"
+        },
+        {
+          "letter": "D",
+          "text": "NaCl"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বেকিং সোডা = সোডিয়াম বাইকার্বনেট (NaHCO₃)।",
+      "topic": "যৌগ",
+      "difficulty": "medium",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR090",
+      "questionText": "অ্যামোনিয়ার সংকেত কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "NH₃"
+        },
+        {
+          "letter": "B",
+          "text": "NO₂"
+        },
+        {
+          "letter": "C",
+          "text": "N₂O"
+        },
+        {
+          "letter": "D",
+          "text": "HNO₃"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "অ্যামোনিয়া = NH₃।",
+      "topic": "যৌগ",
+      "difficulty": "easy",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    }
+  ]
+}

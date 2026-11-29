@@ -217,6 +217,27 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/admissions/practice-drafts" />
   </url>
   <url>
+    <loc>https://eduvelto.com/bn/admissions/nursing/bsc</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/admissions/nursing/bsc" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/admissions/nursing/bsc" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/admissions/nursing/bsc" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/admissions/nursing/diploma</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/admissions/nursing/diploma" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/admissions/nursing/diploma" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/admissions/nursing/diploma" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/admissions/nursing/mock</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/admissions/nursing/mock" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/admissions/nursing/mock" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/admissions/nursing/mock" />
+  </url>
+  <url>
     <loc>https://eduvelto.com/bn/jobs/syllabus-mock</loc>
     <lastmod>2026-11-29</lastmod>
     <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/jobs/syllabus-mock" />

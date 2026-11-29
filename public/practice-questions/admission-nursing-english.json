@@ -1,0 +1,417 @@
+{
+  "slug": "admission-nursing-english",
+  "bank": "admission",
+  "kind": "practice",
+  "exam": "Nursing",
+  "examBn": "নার্সিং ভর্তি",
+  "subject": "English",
+  "subjectBn": "ইংরেজি",
+  "count": 15,
+  "questions": [
+    {
+      "id": "ADMQ-NUR016",
+      "questionText": "Choose the correct passive form: 'He opens the door.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The door is opened by him."
+        },
+        {
+          "letter": "B",
+          "text": "The door was opened by him."
+        },
+        {
+          "letter": "C",
+          "text": "The door is being opened by him."
+        },
+        {
+          "letter": "D",
+          "text": "The door has been opened by him."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Present indefinite → am/is/are + past participle.",
+      "topic": "Voice",
+      "difficulty": "easy",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR017",
+      "questionText": "Choose the correct passive form: 'She wrote a letter.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A letter is written by her."
+        },
+        {
+          "letter": "B",
+          "text": "A letter was written by her."
+        },
+        {
+          "letter": "C",
+          "text": "A letter has been written by her."
+        },
+        {
+          "letter": "D",
+          "text": "A letter is being written by her."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Past indefinite → was/were + past participle.",
+      "topic": "Voice",
+      "difficulty": "easy",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR018",
+      "questionText": "Choose the correct active form: 'The book was read by him.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "He reads the book."
+        },
+        {
+          "letter": "B",
+          "text": "He read the book."
+        },
+        {
+          "letter": "C",
+          "text": "He has read the book."
+        },
+        {
+          "letter": "D",
+          "text": "He is reading the book."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Was read' (past passive) → past active 'read'.",
+      "topic": "Voice",
+      "difficulty": "medium",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR019",
+      "questionText": "Fill in the blank: 'He is ___ honest man.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "a"
+        },
+        {
+          "letter": "B",
+          "text": "an"
+        },
+        {
+          "letter": "C",
+          "text": "the"
+        },
+        {
+          "letter": "D",
+          "text": "no article"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Honest' starts with a vowel sound (h is silent), so 'an'.",
+      "topic": "Article",
+      "difficulty": "easy",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR020",
+      "questionText": "Fill in the blank: 'He is good ___ English.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "in"
+        },
+        {
+          "letter": "B",
+          "text": "at"
+        },
+        {
+          "letter": "C",
+          "text": "on"
+        },
+        {
+          "letter": "D",
+          "text": "for"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Good at' is the correct collocation.",
+      "topic": "Preposition",
+      "difficulty": "easy",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR021",
+      "questionText": "Fill in the blank: 'She is afraid ___ dogs.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "from"
+        },
+        {
+          "letter": "B",
+          "text": "of"
+        },
+        {
+          "letter": "C",
+          "text": "with"
+        },
+        {
+          "letter": "D",
+          "text": "by"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Afraid of' is the correct collocation.",
+      "topic": "Preposition",
+      "difficulty": "easy",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR022",
+      "questionText": "Fill in the blank: 'I ___ (go) to school yesterday.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "go"
+        },
+        {
+          "letter": "B",
+          "text": "went"
+        },
+        {
+          "letter": "C",
+          "text": "gone"
+        },
+        {
+          "letter": "D",
+          "text": "going"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Yesterday' signals past indefinite → 'went'.",
+      "topic": "Tense",
+      "difficulty": "easy",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR023",
+      "questionText": "Choose the correct sentence: 'Neither of the answers ___ correct.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "are"
+        },
+        {
+          "letter": "B",
+          "text": "is"
+        },
+        {
+          "letter": "C",
+          "text": "were"
+        },
+        {
+          "letter": "D",
+          "text": "have been"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Neither' is singular → singular verb 'is'.",
+      "topic": "Subject-verb agreement",
+      "difficulty": "medium",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR024",
+      "questionText": "Choose the synonym of 'Honest'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "truthful"
+        },
+        {
+          "letter": "B",
+          "text": "cunning"
+        },
+        {
+          "letter": "C",
+          "text": "dishonest"
+        },
+        {
+          "letter": "D",
+          "text": "clever"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Honest' means truthful.",
+      "topic": "Synonym",
+      "difficulty": "easy",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR025",
+      "questionText": "Choose the antonym of 'Brave'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "bold"
+        },
+        {
+          "letter": "B",
+          "text": "cowardly"
+        },
+        {
+          "letter": "C",
+          "text": "heroic"
+        },
+        {
+          "letter": "D",
+          "text": "fearless"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Brave' means fearless; its opposite is 'cowardly'.",
+      "topic": "Antonym",
+      "difficulty": "easy",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR026",
+      "questionText": "Choose the correctly spelt word.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Separate"
+        },
+        {
+          "letter": "B",
+          "text": "Seperate"
+        },
+        {
+          "letter": "C",
+          "text": "Saprate"
+        },
+        {
+          "letter": "D",
+          "text": "Seprate"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Separate' is the correct spelling.",
+      "topic": "Spelling",
+      "difficulty": "easy",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR027",
+      "questionText": "Choose the correctly spelt word.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Occurence"
+        },
+        {
+          "letter": "B",
+          "text": "Occurrence"
+        },
+        {
+          "letter": "C",
+          "text": "Ocurrence"
+        },
+        {
+          "letter": "D",
+          "text": "Occurrance"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Occurrence' is the correct spelling (double c, double r).",
+      "topic": "Spelling",
+      "difficulty": "medium",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR028",
+      "questionText": "Fill in the blank: 'The boy ___ to school every day.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "go"
+        },
+        {
+          "letter": "B",
+          "text": "goes"
+        },
+        {
+          "letter": "C",
+          "text": "going"
+        },
+        {
+          "letter": "D",
+          "text": "gone"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Habitual present with third-person singular → 'goes'.",
+      "topic": "Tense",
+      "difficulty": "easy",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR029",
+      "questionText": "Fill in the blank: 'If I had money, I ___ travel.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "will"
+        },
+        {
+          "letter": "B",
+          "text": "would"
+        },
+        {
+          "letter": "C",
+          "text": "shall"
+        },
+        {
+          "letter": "D",
+          "text": "can"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Second conditional (if + past) takes 'would'.",
+      "topic": "Conditional",
+      "difficulty": "medium",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR030",
+      "questionText": "Choose the correct indirect speech: He said, 'I am ill.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "He said that he is ill."
+        },
+        {
+          "letter": "B",
+          "text": "He said that he was ill."
+        },
+        {
+          "letter": "C",
+          "text": "He said that I was ill."
+        },
+        {
+          "letter": "D",
+          "text": "He said that he had been ill."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Reporting verb in the past → reported clause shifts to past: 'was'.",
+      "topic": "Narration",
+      "difficulty": "medium",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    }
+  ]
+}

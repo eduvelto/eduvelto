@@ -66,6 +66,7 @@ mirror gives one (45th BCS: 1–200 minus the 3 image questions).
 | `ADMQ-JU###` | L — JU | `admission-questions-drafts/ju-*.json` | JU001–JU125 | done |
 | `ADMQ-MED###` | L — Medical | `admission-questions-drafts/med-*.json` | MED001–MED125 | done |
 | `ADMQ-ENG###` | L — Engineering | `admission-questions-drafts/eng-*.json` | ENG001–ENG125 | done |
+| `ADMQ-NUR###` | Muse — Nursing (BNMC) | `admission-questions-drafts/nur-*.json` | NUR001–NUR120 | done 29 Nov 2026 |
 
 Note: "Worker K" and "Worker L" are the **admission** workers. They do NOT use
 `JOBQ-K` / `JOBQ-L` — `JOBQ-L###` is Worker B's grade 11–20 depth (see above).

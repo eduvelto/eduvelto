@@ -12,11 +12,14 @@
 //     (src/lib/jobExams.ts: BCS, Bank, Primary, NTRCA, grades 11–20,
 //     ministries, defence incl. Police/Army). The gap was ADMISSION:
 //     ADMISSION_STRUCTURE below adds DU (Ka/Kha/Ga), Medical &
-//     Dental, Engineering (BUET, CKRUET), GST cluster and the
+//     Dental, Nursing & Midwifery (BNMC — the first VERIFIED pattern,
+//     29 Nov 2026, circular 7 Jan 2026; see src/lib/nursingAdmission.ts),
+//     Engineering (BUET, CKRUET), GST cluster and the
 //     Agriculture cluster, unit- and subject-wise. Units + subjects
 //     are NAVIGATION LABELS ONLY — no marks, no timing, no questions
 //     are invented for them; every unit's patternStatus is
-//     'unverified' until checked against the official circular.
+//     'unverified' until checked against the official circular
+//     (Nursing is the exception: verified, see above).
 //     (NU keeps its own verified hub and is NOT in this structure.)
 //  3. RECENT & MOST REPEATED — from the bank ONLY, and only what is
 //     already published in the public bundle: the 35 owner-verified
@@ -74,7 +77,7 @@ import type { PublicBcsPyqQuestion } from './publicBcsPyq';
 /* Admission structure (navigation only — no patterns, no questions)   */
 /* ------------------------------------------------------------------ */
 
-export type AdmissionPatternStatus = 'unverified';
+export type AdmissionPatternStatus = 'unverified' | 'verified';
 
 export interface AdmissionUnit {
   /** URL slug: /admissions/<institution>/<unit>. */
@@ -95,6 +98,7 @@ export interface AdmissionInstitution {
 }
 
 const UNVERIFIED: AdmissionPatternStatus = 'unverified';
+const VERIFIED: AdmissionPatternStatus = 'verified';
 
 export const ADMISSION_STRUCTURE: AdmissionInstitution[] = [
   {
@@ -148,6 +152,29 @@ export const ADMISSION_STRUCTURE: AdmissionInstitution[] = [
         subjectsBn: ['পদার্থবিজ্ঞান', 'রসায়ন', 'জীববিজ্ঞান', 'ইংরেজি', 'সাধারণ জ্ঞান'],
         subjectsEn: ['Physics', 'Chemistry', 'Biology', 'English', 'General Knowledge'],
         patternStatus: UNVERIFIED,
+      },
+    ],
+  },
+  {
+    slug: 'nursing',
+    bn: 'নার্সিং ও মিডওয়াইফারি',
+    en: 'Nursing & Midwifery',
+    units: [
+      {
+        slug: 'bsc',
+        bn: 'বিএসসি ইন নার্সিং ভর্তি পরীক্ষা',
+        en: 'BSc in Nursing Admission Test',
+        subjectsBn: ['বাংলা', 'ইংরেজি', 'গণিত', 'জীববিজ্ঞান', 'পদার্থবিজ্ঞান', 'রসায়ন', 'সাধারণ জ্ঞান'],
+        subjectsEn: ['Bangla', 'English', 'Mathematics', 'Biology', 'Physics', 'Chemistry', 'General Knowledge'],
+        patternStatus: VERIFIED,
+      },
+      {
+        slug: 'diploma',
+        bn: 'ডিপ্লোমা ইন নার্সিং ও মিডওয়াইফারি ভর্তি পরীক্ষা',
+        en: 'Diploma in Nursing & Midwifery Admission Test',
+        subjectsBn: ['বাংলা', 'ইংরেজি', 'গণিত', 'সাধারণ বিজ্ঞান', 'সাধারণ জ্ঞান'],
+        subjectsEn: ['Bangla', 'English', 'Mathematics', 'General Science', 'General Knowledge'],
+        patternStatus: VERIFIED,
       },
     ],
   },
@@ -443,10 +470,10 @@ export const RECENT_REPEATED_COUNT = 208;
 
 /** Bank state, recounted 29 Nov 2026 from the cleaned bank
  *  (banks/job-questions-drafts, 7,878; banks/admission-
- *  questions-drafts, 977) — supersedes the 28 Nov owner-brief
- *  figures, which predate the landing shuffle fixes. The bundle
- *  serves far less (see BUNDLED_VERIFIED_BY_SUBJECT): that gap is
- *  the honest story. */
+ *  questions-drafts, 977 + 120 Nursing drafts = 1,097) — supersedes
+ *  the 28 Nov owner-brief figures, which predate the landing shuffle
+ *  fixes. The bundle serves far less (see
+ *  BUNDLED_VERIFIED_BY_SUBJECT): that gap is the honest story. */
 export const BANK_STATE = {
   jobVerified: 1208,
   jobFixed: 130,
@@ -464,7 +491,7 @@ export const BANK_STATE = {
    *  those 110 out until explanations are added during
    *  verification. */
   jobPyqMirrorDrafts: 1534,
-  admissionReviewed: 977,
+  admissionReviewed: 1097,
   admissionVerified: 0,
   admissionPyq: 0,
   /** Verified 46th BCS Preliminary PYQs in the Firestore bank —

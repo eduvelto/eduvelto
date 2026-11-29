@@ -20,7 +20,6 @@ import { NU_DASHBOARD_ROUTE, NU_HUB_ROUTE } from '../lib/nuStructure';
 import { ADMISSION_STRUCTURE } from '../lib/jobAdmissionPrep';
 
 const LATER_INSTITUTIONS: { bn: string; en: string }[] = [
-  { bn: 'নার্সিং', en: 'Nursing' },
   { bn: 'প্রাইভেট বিশ্ববিদ্যালয়', en: 'Private universities' },
 ];
 
@@ -107,7 +106,9 @@ export default function AdmissionsIndexPage() {
                     })}
                   </p>
                   <p style={{ margin: '2px 0 0', fontSize: 13, color: 'var(--muted-ivory)' }}>
-                    {t({ bn: 'ধরন এখনো যাচাই হয়নি', en: 'Pattern not verified yet' })}
+                    {unit.patternStatus === 'verified'
+                      ? t({ bn: 'ধরন যাচাইকৃত ✓ — অফিসিয়াল সার্কুলার অনুযায়ী', en: 'Pattern verified ✓ — per the official circular' })
+                      : t({ bn: 'ধরন এখনো যাচাই হয়নি', en: 'Pattern not verified yet' })}
                   </p>
                 </div>
               ))}

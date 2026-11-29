@@ -1,0 +1,417 @@
+{
+  "slug": "admission-nursing-general-science",
+  "bank": "admission",
+  "kind": "practice",
+  "exam": "Nursing",
+  "examBn": "নার্সিং ভর্তি",
+  "subject": "General Science",
+  "subjectBn": "সাধারণ বিজ্ঞান",
+  "count": 15,
+  "questions": [
+    {
+      "id": "ADMQ-NUR091",
+      "questionText": "পানি কত ডিগ্রি সেলসিয়াস তাপমাত্রায় ফুটতে শুরু করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৯০°C"
+        },
+        {
+          "letter": "B",
+          "text": "৯৫°C"
+        },
+        {
+          "letter": "C",
+          "text": "১০০°C"
+        },
+        {
+          "letter": "D",
+          "text": "১১০°C"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "স্বাভাবিক বায়ুচাপে পানি ১০০°C-এ ফোটে।",
+      "topic": "তাপ",
+      "difficulty": "easy",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR092",
+      "questionText": "বরফ কত ডিগ্রি সেলসিয়াস তাপমাত্রায় গলতে শুরু করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "০°C"
+        },
+        {
+          "letter": "B",
+          "text": "৫°C"
+        },
+        {
+          "letter": "C",
+          "text": "১০°C"
+        },
+        {
+          "letter": "D",
+          "text": "−৫°C"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বরফ ০°C-এ গলতে শুরু করে।",
+      "topic": "তাপ",
+      "difficulty": "easy",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR093",
+      "questionText": "সুস্থ মানুষের দেহের স্বাভাবিক তাপমাত্রা কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৯৬.৪°F"
+        },
+        {
+          "letter": "B",
+          "text": "৯৮.৪°F"
+        },
+        {
+          "letter": "C",
+          "text": "১০০°F"
+        },
+        {
+          "letter": "D",
+          "text": "১০২°F"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সুস্থ মানুষের দেহের তাপমাত্রা প্রায় ৯৮.৪°F (৩৭°C)।",
+      "topic": "মানবদেহ",
+      "difficulty": "easy",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR094",
+      "questionText": "ভিটামিন D-এর প্রধান উৎস কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ডিম"
+        },
+        {
+          "letter": "B",
+          "text": "দুধ"
+        },
+        {
+          "letter": "C",
+          "text": "সূর্যের আলো"
+        },
+        {
+          "letter": "D",
+          "text": "মাছ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সূর্যের আলোতে ত্বকে ভিটামিন D তৈরি হয়।",
+      "topic": "ভিটামিন",
+      "difficulty": "easy",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR095",
+      "questionText": "আয়োডিনের অভাবে কোন রোগ হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "স্কার্ভি"
+        },
+        {
+          "letter": "B",
+          "text": "রিকেট"
+        },
+        {
+          "letter": "C",
+          "text": "গলগণ্ড"
+        },
+        {
+          "letter": "D",
+          "text": "বেরিবেরি"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "আয়োডিনের অভাবে গলগণ্ড (ঘ্যাগ) রোগ হয়।",
+      "topic": "রোগ",
+      "difficulty": "easy",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR096",
+      "questionText": "রক্তের গ্রুপ আবিষ্কার করেন কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রবার্ট কখ"
+        },
+        {
+          "letter": "B",
+          "text": "কার্ল ল্যান্ডস্টাইনার"
+        },
+        {
+          "letter": "C",
+          "text": "লুই পাস্তুর"
+        },
+        {
+          "letter": "D",
+          "text": "আলেকজান্ডার ফ্লেমিং"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "কার্ল ল্যান্ডস্টাইনার ১৯০০ সালে রক্তের গ্রুপ (A, B, O) আবিষ্কার করেন।",
+      "topic": "চিকিৎসাবিজ্ঞান",
+      "difficulty": "medium",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR097",
+      "questionText": "পেনিসিলিন আবিষ্কার করেন কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "লুই পাস্তুর"
+        },
+        {
+          "letter": "B",
+          "text": "রবার্ট কখ"
+        },
+        {
+          "letter": "C",
+          "text": "আলেকজান্ডার ফ্লেমিং"
+        },
+        {
+          "letter": "D",
+          "text": "এডওয়ার্ড জেনার"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "আলেকজান্ডার ফ্লেমিং ১৯২৮ সালে পেনিসিলিন আবিষ্কার করেন।",
+      "topic": "চিকিৎসাবিজ্ঞান",
+      "difficulty": "medium",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR098",
+      "questionText": "বৈদ্যুতিক বাল্ব আবিষ্কার করেন কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নিউটন"
+        },
+        {
+          "letter": "B",
+          "text": "টমাস আলভা এডিসন"
+        },
+        {
+          "letter": "C",
+          "text": "ফ্যারাডে"
+        },
+        {
+          "letter": "D",
+          "text": "আইনস্টাইন"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "টমাস আলভা এডিসন ১৮৭৯ সালে ব্যবহারযোগ্য বৈদ্যুতিক বাল্ব আবিষ্কার করেন।",
+      "topic": "আবিষ্কার",
+      "difficulty": "easy",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR099",
+      "questionText": "পৃথিবীর নিকটতম নক্ষত্র কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রক্সিমা সেন্টরাই"
+        },
+        {
+          "letter": "B",
+          "text": "সূর্য"
+        },
+        {
+          "letter": "C",
+          "text": "সিরিয়াস"
+        },
+        {
+          "letter": "D",
+          "text": "আলফা সেন্টরাই"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সূর্য পৃথিবীর নিকটতম নক্ষত্র।",
+      "topic": "জ্যোতির্বিজ্ঞান",
+      "difficulty": "easy",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR100",
+      "questionText": "চাঁদে অভিকর্ষ পৃথিবীর অভিকর্ষের প্রায় কত ভাগ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১/২"
+        },
+        {
+          "letter": "B",
+          "text": "১/৪"
+        },
+        {
+          "letter": "C",
+          "text": "১/৬"
+        },
+        {
+          "letter": "D",
+          "text": "১/১০"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "চাঁদের অভিকর্ষ পৃথিবীর প্রায় ১/৬ ভাগ।",
+      "topic": "জ্যোতির্বিজ্ঞান",
+      "difficulty": "medium",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR101",
+      "questionText": "উদ্ভিদ অক্সিজেন ছাড়ে কোন প্রক্রিয়ায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শ্বসন"
+        },
+        {
+          "letter": "B",
+          "text": "সালোকসংশ্লেষণ"
+        },
+        {
+          "letter": "C",
+          "text": "বাষ্পোৎসর্জন"
+        },
+        {
+          "letter": "D",
+          "text": "পরাগায়ণ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সালোকসংশ্লেষণে উদ্ভিদ কার্বন ডাই-অক্সাইড নিয়ে অক্সিজেন ছাড়ে।",
+      "topic": "উদ্ভিদবিজ্ঞান",
+      "difficulty": "easy",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR102",
+      "questionText": "মানবদেহে পানির পরিমাণ প্রায় কত ভাগ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩০–৪০%"
+        },
+        {
+          "letter": "B",
+          "text": "৬০–৭০%"
+        },
+        {
+          "letter": "C",
+          "text": "৮০–৯০%"
+        },
+        {
+          "letter": "D",
+          "text": "১০–২০%"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "প্রাপ্তবয়স্ক মানবদেহের প্রায় ৬০–৭০% পানি।",
+      "topic": "মানবদেহ",
+      "difficulty": "medium",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR103",
+      "questionText": "ডায়াবেটিস রোগ হয় কিসের অভাবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "থাইরক্সিন"
+        },
+        {
+          "letter": "B",
+          "text": "ইনসুলিন"
+        },
+        {
+          "letter": "C",
+          "text": "অ্যাড্রেনালিন"
+        },
+        {
+          "letter": "D",
+          "text": "গ্রোথ হরমোন"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ইনসুলিনের অভাব বা অকার্যকারিতায় ডায়াবেটিস হয়।",
+      "topic": "রোগ",
+      "difficulty": "easy",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR104",
+      "questionText": "যক্ষ্মা রোগের জীবাণু আবিষ্কার করেন কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "লুই পাস্তুর"
+        },
+        {
+          "letter": "B",
+          "text": "রবার্ট কখ"
+        },
+        {
+          "letter": "C",
+          "text": "আলেকজান্ডার ফ্লেমিং"
+        },
+        {
+          "letter": "D",
+          "text": "জোসেফ লিস্টার"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "রবার্ট কখ ১৮৮২ সালে যক্ষ্মার জীবাণু (Mycobacterium tuberculosis) আবিষ্কার করেন।",
+      "topic": "চিকিৎসাবিজ্ঞান",
+      "difficulty": "medium",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR105",
+      "questionText": "হিমোগ্লোবিন থাকে কোথায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শ্বেত রক্তকণিকায়"
+        },
+        {
+          "letter": "B",
+          "text": "লোহিত রক্তকণিকায়"
+        },
+        {
+          "letter": "C",
+          "text": "অণুচক্রিকায়"
+        },
+        {
+          "letter": "D",
+          "text": "প্লাজমায়"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "হিমোগ্লোবিন লোহিত রক্তকণিকায় থাকে — এটি অক্সিজেন বহন করে।",
+      "topic": "মানবদেহ",
+      "difficulty": "easy",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    }
+  ]
+}

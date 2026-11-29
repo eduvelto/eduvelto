@@ -37,9 +37,10 @@ const outDir = join(root, 'public', 'practice-questions');
 
 // Pinned live counts (29 Nov 2026 cleanup — owner order "sob live
 // koro" + audit-fix order 11:52): Job = 7,878 bank items − 110
-// mirror drafts still with no explanation = 7,768. Admission = 977,
-// all with keys + explanations.
-const EXPECTED = { job: 7768, admission: 977, mirrorDropped: 110 };
+// mirror drafts still with no explanation = 7,768. Admission = 977
+// + 120 Nursing drafts (BNMC, 29 Nov 2026) = 1,097, all with keys
+// + explanations.
+const EXPECTED = { job: 7768, admission: 1097, mirrorDropped: 110 };
 
 const EXAM_BN = {
   bcs: 'বিসিএস',
@@ -55,6 +56,7 @@ const EXAM_BN = {
   ju: 'জাহাঙ্গীরনগর বিশ্ববিদ্যালয়',
   gst: 'গুচ্ছ ভর্তি পরীক্ষা',
   medical: 'মেডিকেল ভর্তি',
+  nursing: 'নার্সিং ভর্তি',
   engineering: 'প্রকৌশল ভর্তি',
 };
 

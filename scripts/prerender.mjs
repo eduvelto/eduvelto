@@ -158,6 +158,13 @@ export const PRERENDER_STATIC_PATHS = [
   // the full Job + Admission draft banks as PRACTICE.
   '/jobs/practice-drafts',
   '/admissions/practice-drafts',
+  // Nursing (BNMC, owner order 29 Nov 2026, 22:50): the first
+  // VERIFIED admission unit pages — real content, so they belong in
+  // the sitemap (unlike the unverified medical/DU unit stubs, which
+  // stay out until their patterns are verified).
+  '/admissions/nursing/bsc',
+  '/admissions/nursing/diploma',
+  '/admissions/nursing/mock',
   '/jobs/syllabus-mock',
   '/jobs/syllabus-mock/bcs',
   '/jobs/syllabus-mock/bank',

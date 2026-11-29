@@ -1,0 +1,417 @@
+{
+  "slug": "admission-nursing-bangla",
+  "bank": "admission",
+  "kind": "practice",
+  "exam": "Nursing",
+  "examBn": "নার্সিং ভর্তি",
+  "subject": "Bangla",
+  "subjectBn": "বাংলা",
+  "count": 15,
+  "questions": [
+    {
+      "id": "ADMQ-NUR001",
+      "questionText": "বাংলা ভাষার উদ্ভব হয়েছে কোন প্রাকৃত থেকে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মাগধী প্রাকৃত"
+        },
+        {
+          "letter": "B",
+          "text": "শৌরসেনী প্রাকৃত"
+        },
+        {
+          "letter": "C",
+          "text": "পৈশাচী প্রাকৃত"
+        },
+        {
+          "letter": "D",
+          "text": "মহারাষ্ট্রী প্রাকৃত"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বাংলা ভাষার উদ্ভব মাগধী প্রাকৃত থেকে।",
+      "topic": "ভাষার উদ্ভব",
+      "difficulty": "easy",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR002",
+      "questionText": "‘নবান্ন’ শব্দের সন্ধি বিচ্ছেদ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নব + অন্ন"
+        },
+        {
+          "letter": "B",
+          "text": "নবা + অন্ন"
+        },
+        {
+          "letter": "C",
+          "text": "নব + আন্ন"
+        },
+        {
+          "letter": "D",
+          "text": "ন + বান্ন"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "নব + অন্ন = নবান্ন (স্বরসন্ধি)।",
+      "topic": "সন্ধি",
+      "difficulty": "easy",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR003",
+      "questionText": "‘ষড়যন্ত্র’ শব্দের সন্ধি বিচ্ছেদ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ষট্ + যন্ত্র"
+        },
+        {
+          "letter": "B",
+          "text": "ষড় + যন্ত্র"
+        },
+        {
+          "letter": "C",
+          "text": "ষ + ড়যন্ত্র"
+        },
+        {
+          "letter": "D",
+          "text": "ষট + যন্ত্র"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ষট্ + যন্ত্র = ষড়যন্ত্র (ব্যঞ্জনসন্ধি)।",
+      "topic": "সন্ধি",
+      "difficulty": "medium",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR004",
+      "questionText": "‘নীলদর্পণ’ নাটকের রচয়িতা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দীনবন্ধু মিত্র"
+        },
+        {
+          "letter": "B",
+          "text": "মধুসূদন দত্ত"
+        },
+        {
+          "letter": "C",
+          "text": "বঙ্কিমচন্দ্র চট্টোপাধ্যায়"
+        },
+        {
+          "letter": "D",
+          "text": "রবীন্দ্রনাথ ঠাকুর"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘নীলদর্পণ’ (১৮৬০) দীনবন্ধু মিত্রের বিখ্যাত নাটক।",
+      "topic": "সাহিত্য",
+      "difficulty": "easy",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR005",
+      "questionText": "বঙ্কিমচন্দ্র চট্টোপাধ্যায়ের প্রথম উপন্যাস কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দুর্গেশনন্দিনী"
+        },
+        {
+          "letter": "B",
+          "text": "কপালকুণ্ডলা"
+        },
+        {
+          "letter": "C",
+          "text": "আনন্দমঠ"
+        },
+        {
+          "letter": "D",
+          "text": "বিষবৃক্ষ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘দুর্গেশনন্দিনী’ (১৮৬৫) বঙ্কিমচন্দ্রের প্রথম উপন্যাস।",
+      "topic": "সাহিত্য",
+      "difficulty": "medium",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR006",
+      "questionText": "বাংলা সাহিত্যের প্রথম মহিলা কবি কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চন্দ্রাবতী"
+        },
+        {
+          "letter": "B",
+          "text": "স্বর্ণকুমারী দেবী"
+        },
+        {
+          "letter": "C",
+          "text": "বেগম রোকেয়া"
+        },
+        {
+          "letter": "D",
+          "text": "কামিনী রায়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "চন্দ্রাবতী (১৫৫০–১৬০০) বাংলা সাহিত্যের প্রথম মহিলা কবি হিসেবে পরিচিত।",
+      "topic": "সাহিত্য",
+      "difficulty": "medium",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR007",
+      "questionText": "‘বিদ্যাসাগর’ উপাধি পেয়েছিলেন কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ঈশ্বরচন্দ্র চট্টোপাধ্যায়"
+        },
+        {
+          "letter": "B",
+          "text": "বঙ্কিমচন্দ্র চট্টোপাধ্যায়"
+        },
+        {
+          "letter": "C",
+          "text": "রবীন্দ্রনাথ ঠাকুর"
+        },
+        {
+          "letter": "D",
+          "text": "মধুসূদন দত্ত"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সংস্কৃত কলেজ থেকে পাণ্ডিত্যের স্বীকৃতি হিসেবে ঈশ্বরচন্দ্র ‘বিদ্যাসাগর’ উপাধি পান।",
+      "topic": "সাহিত্য",
+      "difficulty": "easy",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR008",
+      "questionText": "‘তাকে বইটি দাও।’ — ‘তাকে’ কোন কারক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "করণ কারক"
+        },
+        {
+          "letter": "B",
+          "text": "সম্প্রদান কারক"
+        },
+        {
+          "letter": "C",
+          "text": "কর্তৃ কারক"
+        },
+        {
+          "letter": "D",
+          "text": "অপাদান কারক"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "যাকে কিছু দেওয়া হয়, তা সম্প্রদান কারক; এখানে বইটি দেওয়া হচ্ছে ‘তাকে’।",
+      "topic": "কারক",
+      "difficulty": "medium",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR009",
+      "questionText": "‘অপটু’-এর বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পটু"
+        },
+        {
+          "letter": "B",
+          "text": "অদক্ষ"
+        },
+        {
+          "letter": "C",
+          "text": "অপারগ"
+        },
+        {
+          "letter": "D",
+          "text": "অযোগ্য"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘অপটু’ মানে অদক্ষ; এর বিপরীত ‘পটু’ (দক্ষ)।",
+      "topic": "বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR010",
+      "questionText": "‘কৃপণ’-এর বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দানশীল"
+        },
+        {
+          "letter": "B",
+          "text": "কঞ্জুস"
+        },
+        {
+          "letter": "C",
+          "text": "ব্যয়কুণ্ঠ"
+        },
+        {
+          "letter": "D",
+          "text": "লোভী"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘কৃপণ’ মানে ব্যয়ে কুণ্ঠিত; এর বিপরীত ‘দানশীল’।",
+      "topic": "বিপরীত শব্দ",
+      "difficulty": "easy",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR011",
+      "questionText": "‘শশী’ শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চাঁদ"
+        },
+        {
+          "letter": "B",
+          "text": "সূর্য"
+        },
+        {
+          "letter": "C",
+          "text": "তারা"
+        },
+        {
+          "letter": "D",
+          "text": "আকাশ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘শশী’ মানে চাঁদ।",
+      "topic": "সমার্থক শব্দ",
+      "difficulty": "easy",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR012",
+      "questionText": "‘বিদ্যালয়’ শব্দের সন্ধি বিচ্ছেদ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বিদ্যা + আলয়"
+        },
+        {
+          "letter": "B",
+          "text": "বিদ্য + আলয়"
+        },
+        {
+          "letter": "C",
+          "text": "বিদ্যা + লয়"
+        },
+        {
+          "letter": "D",
+          "text": "বি + দ্যালয়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বিদ্যা + আলয় = বিদ্যালয় (স্বরসন্ধি)।",
+      "topic": "সন্ধি",
+      "difficulty": "easy",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR013",
+      "questionText": "‘দুর্যোগ’ শব্দের সন্ধি বিচ্ছেদ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দুঃ + যোগ"
+        },
+        {
+          "letter": "B",
+          "text": "দুর + যোগ"
+        },
+        {
+          "letter": "C",
+          "text": "দু + র্যোগ"
+        },
+        {
+          "letter": "D",
+          "text": "দুঃ + যোেগ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "দুঃ + যোগ = দুর্যোগ (বিসর্গ সন্ধি)।",
+      "topic": "সন্ধি",
+      "difficulty": "medium",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR014",
+      "questionText": "‘নিরুপায়’ শব্দের সন্ধি বিচ্ছেদ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নির্ + উপায়"
+        },
+        {
+          "letter": "B",
+          "text": "নি + রুপায়"
+        },
+        {
+          "letter": "C",
+          "text": "নির + উপায়"
+        },
+        {
+          "letter": "D",
+          "text": "নিরু + পায়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "নির্ + উপায় = নিরুপায়।",
+      "topic": "সন্ধি",
+      "difficulty": "medium",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR015",
+      "questionText": "‘পরাজয়’ শব্দে কোন উপসর্গ আছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পরা"
+        },
+        {
+          "letter": "B",
+          "text": "পরি"
+        },
+        {
+          "letter": "C",
+          "text": "প্র"
+        },
+        {
+          "letter": "D",
+          "text": "অপ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘পরাজয়’ = পরা + জয়; ‘পরা’ উপসর্গ।",
+      "topic": "উপসর্গ",
+      "difficulty": "easy",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    }
+  ]
+}

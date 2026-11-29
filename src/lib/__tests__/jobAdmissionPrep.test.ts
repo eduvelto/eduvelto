@@ -27,10 +27,11 @@ import {
 } from '../publicBcsPyq';
 
 describe('admission structure (28 Nov 2026)', () => {
-  it('covers DU Ka/Kha/Ga, Medical & Dental, BUET/CKRUET, GST A/B/C and Agriculture', () => {
+  it('covers DU Ka/Kha/Ga, Medical & Dental, Nursing (BNMC), BUET/CKRUET, GST A/B/C and Agriculture', () => {
     expect(ADMISSION_STRUCTURE.map((i) => i.slug)).toEqual([
       'du',
       'medical',
+      'nursing',
       'engineering',
       'gst',
       'agriculture',
@@ -38,17 +39,25 @@ describe('admission structure (28 Nov 2026)', () => {
     const du = ADMISSION_STRUCTURE[0];
     expect(du.units.map((u) => u.slug)).toEqual(['ka', 'kha', 'ga']);
     expect(ADMISSION_STRUCTURE[1].units.map((u) => u.slug)).toEqual(['mbbs', 'bds']);
-    expect(ADMISSION_STRUCTURE[2].units.map((u) => u.slug)).toEqual(['buet', 'ckruet']);
-    expect(ADMISSION_STRUCTURE[3].units.map((u) => u.slug)).toEqual(['a', 'b', 'c']);
-    expect(ADMISSION_STRUCTURE[4].units.map((u) => u.slug)).toEqual(['agriculture']);
+    expect(ADMISSION_STRUCTURE[2].units.map((u) => u.slug)).toEqual(['bsc', 'diploma']);
+    expect(ADMISSION_STRUCTURE[3].units.map((u) => u.slug)).toEqual(['buet', 'ckruet']);
+    expect(ADMISSION_STRUCTURE[4].units.map((u) => u.slug)).toEqual(['a', 'b', 'c']);
+    expect(ADMISSION_STRUCTURE[5].units.map((u) => u.slug)).toEqual(['agriculture']);
   });
 
-  it('every unit is subject-wise and its pattern is unverified — no marks, no timing, no questions invented', () => {
+  it('every unit is subject-wise and its pattern is unverified — except Nursing (BNMC, verified 29 Nov 2026); no marks, no timing, no questions invented on the structure itself', () => {
     for (const inst of ADMISSION_STRUCTURE) {
       for (const unit of inst.units) {
         expect(unit.subjectsBn.length).toBeGreaterThan(0);
         expect(unit.subjectsEn.length).toBe(unit.subjectsBn.length);
-        expect(unit.patternStatus).toBe('unverified');
+        // Nursing is the ONLY verified pattern (BNMC circular 7 Jan
+        // 2026 — see src/lib/nursingAdmission.ts); everything else
+        // stays unverified until checked against its own circular.
+        if (inst.slug === 'nursing') {
+          expect(unit.patternStatus).toBe('verified');
+        } else {
+          expect(unit.patternStatus).toBe('unverified');
+        }
         expect(unit).not.toHaveProperty('marks');
         expect(unit).not.toHaveProperty('timeMinutes');
         expect(unit).not.toHaveProperty('questionCount');
@@ -57,6 +66,8 @@ describe('admission structure (28 Nov 2026)', () => {
     expect(admissionUnitByRoute('du', 'ka')?.unit.bn).toContain('ক ইউনিট');
     expect(admissionUnitByRoute('engineering', 'buet')?.unit.en).toContain('BUET');
     expect(admissionUnitByRoute('gst', 'b')?.unit.bn).toContain('B ইউনিট');
+    expect(admissionUnitByRoute('nursing', 'bsc')?.unit.bn).toContain('বিএসসি');
+    expect(admissionUnitByRoute('nursing', 'diploma')?.unit.bn).toContain('ডিপ্লোমা');
     expect(admissionUnitByRoute('nope', 'ka')).toBeNull();
     expect(admissionUnitByRoute('du', 'nope')).toBeNull();
   });

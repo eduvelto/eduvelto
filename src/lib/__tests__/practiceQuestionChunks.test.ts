@@ -12,7 +12,7 @@
 // PRACTICE, NEVER VERIFIED: these tests pin the honest labelling —
 // every chunk carries kind:'practice' only, no verdict/status field,
 // no "যাচাইকৃত" string anywhere, and the pinned totals (Job 7,768 /
-// Admission 977) exclude the 110 mirror PYQ drafts still with no
+// Admission 1,097) exclude the 110 mirror PYQ drafts still with no
 // explanation that stay out until owner/teacher verification.
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -41,18 +41,18 @@ function readChunk(slug: string): PracticeChunk {
 }
 
 describe('practice question chunks (29 Nov 2026)', () => {
-  it('manifest pins the live totals: Job 7,768 + Admission 977 = 8,745 in 97 groups', () => {
+  it('manifest pins the live totals: Job 7,768 + Admission 1,097 = 8,865 in 105 groups', () => {
     const manifest = readManifest();
     expect(manifest.jobTotal).toBe(7768);
-    expect(manifest.admissionTotal).toBe(977);
-    expect(manifest.total).toBe(8745);
+    expect(manifest.admissionTotal).toBe(1097);
+    expect(manifest.total).toBe(8865);
     expect(manifest.jobGroups).toBe(49);
-    expect(manifest.admissionGroups).toBe(48);
-    expect(manifest.groups).toHaveLength(97);
+    expect(manifest.admissionGroups).toBe(56);
+    expect(manifest.groups).toHaveLength(105);
     expect(manifest.groups.filter((g) => g.bank === 'job')).toHaveLength(49);
-    expect(manifest.groups.filter((g) => g.bank === 'admission')).toHaveLength(48);
+    expect(manifest.groups.filter((g) => g.bank === 'admission')).toHaveLength(56);
     const slugs = manifest.groups.map((g) => g.slug);
-    expect(new Set(slugs).size).toBe(97);
+    expect(new Set(slugs).size).toBe(105);
     for (const g of manifest.groups) {
       expect(g.file).toBe(`${g.slug}.json`);
       expect(g.count).toBeGreaterThan(0);
@@ -66,11 +66,11 @@ describe('practice question chunks (29 Nov 2026)', () => {
     expect(PRACTICE_LIVE.admissionGroups).toBe(manifest.admissionGroups);
   });
 
-  it('97 chunk files exist, parse, and sum to the manifest totals', () => {
+  it('105 chunk files exist, parse, and sum to the manifest totals', () => {
     const manifest = readManifest();
     const files = readdirSync(CHUNKS_DIR.pathname).filter((f) => f.endsWith('.json')).sort();
-    // 97 chunks + manifest.json
-    expect(files).toHaveLength(98);
+    // 105 chunks + manifest.json
+    expect(files).toHaveLength(106);
     let jobTotal = 0;
     let admissionTotal = 0;
     for (const g of manifest.groups) {
@@ -87,7 +87,7 @@ describe('practice question chunks (29 Nov 2026)', () => {
       else admissionTotal += g.count;
     }
     expect(jobTotal).toBe(7768);
-    expect(admissionTotal).toBe(977);
+    expect(admissionTotal).toBe(1097);
   });
 
   it('every question has the practice schema, a unique id, and a real key + explanation', () => {
@@ -121,8 +121,8 @@ describe('practice question chunks (29 Nov 2026)', () => {
         seenContent.add(contentKey);
       }
     }
-    expect(seenIds.size).toBe(8745);
-    expect(seenContent.size).toBe(8745);
+    expect(seenIds.size).toBe(8865);
+    expect(seenContent.size).toBe(8865);
   });
 
   it('no chunk labels a draft verified: no "যাচাইকৃত", no verdict field, no Verified label', () => {
@@ -146,7 +146,7 @@ describe('practice question chunks (29 Nov 2026)', () => {
   it('practiceGroupsFor filters by bank', () => {
     const manifest = readManifest();
     expect(practiceGroupsFor(manifest, 'job')).toHaveLength(49);
-    expect(practiceGroupsFor(manifest, 'admission')).toHaveLength(48);
+    expect(practiceGroupsFor(manifest, 'admission')).toHaveLength(56);
     expect(practiceGroupsFor(manifest, 'job').every((g) => g.bank === 'job')).toBe(true);
     expect(practiceGroupsFor(manifest, 'admission').every((g) => g.bank === 'admission')).toBe(true);
   });

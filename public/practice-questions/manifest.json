@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-11-29T06:20:20.801Z",
+  "generatedAt": "2026-11-29T17:04:42.236Z",
   "generator": "scripts/generate-practice-question-chunks.mjs",
   "jobTotal": 7768,
-  "admissionTotal": 977,
-  "total": 8745,
+  "admissionTotal": 1097,
+  "total": 8865,
   "jobGroups": 49,
-  "admissionGroups": 48,
+  "admissionGroups": 56,
   "groups": [
     {
       "slug": "admission-cu-bangla",
@@ -406,6 +406,86 @@
       "subjectBn": "পদার্থবিজ্ঞান",
       "count": 20,
       "file": "admission-medical-physics.json"
+    },
+    {
+      "slug": "admission-nursing-bangla",
+      "bank": "admission",
+      "exam": "Nursing",
+      "examBn": "নার্সিং ভর্তি",
+      "subject": "Bangla",
+      "subjectBn": "বাংলা",
+      "count": 15,
+      "file": "admission-nursing-bangla.json"
+    },
+    {
+      "slug": "admission-nursing-biology",
+      "bank": "admission",
+      "exam": "Nursing",
+      "examBn": "নার্সিং ভর্তি",
+      "subject": "Biology",
+      "subjectBn": "জীববিজ্ঞান",
+      "count": 15,
+      "file": "admission-nursing-biology.json"
+    },
+    {
+      "slug": "admission-nursing-chemistry",
+      "bank": "admission",
+      "exam": "Nursing",
+      "examBn": "নার্সিং ভর্তি",
+      "subject": "Chemistry",
+      "subjectBn": "রসায়ন",
+      "count": 15,
+      "file": "admission-nursing-chemistry.json"
+    },
+    {
+      "slug": "admission-nursing-english",
+      "bank": "admission",
+      "exam": "Nursing",
+      "examBn": "নার্সিং ভর্তি",
+      "subject": "English",
+      "subjectBn": "ইংরেজি",
+      "count": 15,
+      "file": "admission-nursing-english.json"
+    },
+    {
+      "slug": "admission-nursing-general-knowledge",
+      "bank": "admission",
+      "exam": "Nursing",
+      "examBn": "নার্সিং ভর্তি",
+      "subject": "General Knowledge",
+      "subjectBn": "সাধারণ জ্ঞান",
+      "count": 15,
+      "file": "admission-nursing-general-knowledge.json"
+    },
+    {
+      "slug": "admission-nursing-general-science",
+      "bank": "admission",
+      "exam": "Nursing",
+      "examBn": "নার্সিং ভর্তি",
+      "subject": "General Science",
+      "subjectBn": "সাধারণ বিজ্ঞান",
+      "count": 15,
+      "file": "admission-nursing-general-science.json"
+    },
+    {
+      "slug": "admission-nursing-mathematics",
+      "bank": "admission",
+      "exam": "Nursing",
+      "examBn": "নার্সিং ভর্তি",
+      "subject": "Mathematics",
+      "subjectBn": "গণিত",
+      "count": 15,
+      "file": "admission-nursing-mathematics.json"
+    },
+    {
+      "slug": "admission-nursing-physics",
+      "bank": "admission",
+      "exam": "Nursing",
+      "examBn": "নার্সিং ভর্তি",
+      "subject": "Physics",
+      "subjectBn": "পদার্থবিজ্ঞান",
+      "count": 15,
+      "file": "admission-nursing-physics.json"
     },
     {
       "slug": "admission-ru-accounting",

@@ -1,0 +1,417 @@
+{
+  "slug": "admission-nursing-general-knowledge",
+  "bank": "admission",
+  "kind": "practice",
+  "exam": "Nursing",
+  "examBn": "নার্সিং ভর্তি",
+  "subject": "General Knowledge",
+  "subjectBn": "সাধারণ জ্ঞান",
+  "count": 15,
+  "questions": [
+    {
+      "id": "ADMQ-NUR106",
+      "questionText": "বাংলাদেশের জাতীয় সংগীতের রচয়িতা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কাজী নজরুল ইসলাম"
+        },
+        {
+          "letter": "B",
+          "text": "রবীন্দ্রনাথ ঠাকুর"
+        },
+        {
+          "letter": "C",
+          "text": "জসীমউদ্দীন"
+        },
+        {
+          "letter": "D",
+          "text": "সুকান্ত ভট্টাচার্য"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘আমার সোনার বাংলা’ রচনা করেন রবীন্দ্রনাথ ঠাকুর।",
+      "topic": "জাতীয়",
+      "difficulty": "easy",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR107",
+      "questionText": "বাংলাদেশের জাতীয় ফল কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আম"
+        },
+        {
+          "letter": "B",
+          "text": "কাঁঠাল"
+        },
+        {
+          "letter": "C",
+          "text": "কলা"
+        },
+        {
+          "letter": "D",
+          "text": "লিচু"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বাংলাদেশের জাতীয় ফল কাঁঠাল।",
+      "topic": "জাতীয়",
+      "difficulty": "easy",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR108",
+      "questionText": "বাংলাদেশের মুদ্রার নাম কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রুপি"
+        },
+        {
+          "letter": "B",
+          "text": "টাকা"
+        },
+        {
+          "letter": "C",
+          "text": "দিনার"
+        },
+        {
+          "letter": "D",
+          "text": "ডলার"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বাংলাদেশের মুদ্রার নাম টাকা।",
+      "topic": "জাতীয়",
+      "difficulty": "easy",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR109",
+      "questionText": "বাংলাদেশের রাজধানী কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চট্টগ্রাম"
+        },
+        {
+          "letter": "B",
+          "text": "খুলনা"
+        },
+        {
+          "letter": "C",
+          "text": "ঢাকা"
+        },
+        {
+          "letter": "D",
+          "text": "সিলেট"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "বাংলাদেশের রাজধানী ঢাকা।",
+      "topic": "জাতীয়",
+      "difficulty": "easy",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR110",
+      "questionText": "জাতিসংঘ (UN) প্রতিষ্ঠিত হয় কত সালে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯১৯"
+        },
+        {
+          "letter": "B",
+          "text": "১৯৪৫"
+        },
+        {
+          "letter": "C",
+          "text": "১৯৪৭"
+        },
+        {
+          "letter": "D",
+          "text": "১৯৫০"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "জাতিসংঘ ১৯৪৫ সালের ২৪ অক্টোবর প্রতিষ্ঠিত হয়।",
+      "topic": "আন্তর্জাতিক",
+      "difficulty": "easy",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR111",
+      "questionText": "বিশ্ব স্বাস্থ্য দিবস কবে পালিত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৭ এপ্রিল"
+        },
+        {
+          "letter": "B",
+          "text": "৭ মার্চ"
+        },
+        {
+          "letter": "C",
+          "text": "১ ডিসেম্বর"
+        },
+        {
+          "letter": "D",
+          "text": "১৪ জুন"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বিশ্ব স্বাস্থ্য দিবস প্রতিবছর ৭ এপ্রিল পালিত হয়।",
+      "topic": "স্বাস্থ্য",
+      "difficulty": "easy",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR112",
+      "questionText": "বাংলাদেশের জাতীয় মাছ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রুই"
+        },
+        {
+          "letter": "B",
+          "text": "কাতলা"
+        },
+        {
+          "letter": "C",
+          "text": "ইলিশ"
+        },
+        {
+          "letter": "D",
+          "text": "পাবদা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "বাংলাদেশের জাতীয় মাছ ইলিশ।",
+      "topic": "জাতীয়",
+      "difficulty": "easy",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR113",
+      "questionText": "পদ্মা সেতুর মূল সেতুর দৈর্ঘ্য কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪.৮ কিমি"
+        },
+        {
+          "letter": "B",
+          "text": "৫.৫ কিমি"
+        },
+        {
+          "letter": "C",
+          "text": "৬.১৫ কিমি"
+        },
+        {
+          "letter": "D",
+          "text": "৭.২ কিমি"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "পদ্মা সেতুর মূল সেতুর দৈর্ঘ্য ৬.১৫ কিলোমিটার।",
+      "topic": "জাতীয়",
+      "difficulty": "medium",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR114",
+      "questionText": "বাংলাদেশের প্রথম প্রধানমন্ত্রী কে ছিলেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শেখ মুজিবুর রহমান"
+        },
+        {
+          "letter": "B",
+          "text": "তাজউদ্দীন আহমদ"
+        },
+        {
+          "letter": "C",
+          "text": "সৈয়দ নজরুল ইসলাম"
+        },
+        {
+          "letter": "D",
+          "text": "এম মনসুর আলী"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "তাজউদ্দীন আহমদ স্বাধীন বাংলাদেশের প্রথম প্রধানমন্ত্রী ছিলেন।",
+      "topic": "ইতিহাস",
+      "difficulty": "medium",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR115",
+      "questionText": "সুন্দরবন মূলত কোন বিভাগে অবস্থিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ঢাকা"
+        },
+        {
+          "letter": "B",
+          "text": "চট্টগ্রাম"
+        },
+        {
+          "letter": "C",
+          "text": "খুলনা"
+        },
+        {
+          "letter": "D",
+          "text": "বরিশাল"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সুন্দরবন খুলনা বিভাগে (খুলনা, বাগেরহাট ও সাতক্ষীরা জেলায়) অবস্থিত।",
+      "topic": "ভূগোল",
+      "difficulty": "easy",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR116",
+      "questionText": "বাংলাদেশের জাতীয় পাখি কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ময়না"
+        },
+        {
+          "letter": "B",
+          "text": "দোয়েল"
+        },
+        {
+          "letter": "C",
+          "text": "কাক"
+        },
+        {
+          "letter": "D",
+          "text": "শালিক"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বাংলাদেশের জাতীয় পাখি দোয়েল।",
+      "topic": "জাতীয়",
+      "difficulty": "easy",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR117",
+      "questionText": "বাংলাদেশের মুক্তিযুদ্ধ শুরু হয় কবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯৭১ সালের ২৬ মার্চ"
+        },
+        {
+          "letter": "B",
+          "text": "১৯৭১ সালের ১৬ ডিসেম্বর"
+        },
+        {
+          "letter": "C",
+          "text": "১৯৭২ সালের ১০ জানুয়ারি"
+        },
+        {
+          "letter": "D",
+          "text": "১৯৭০ সালের ৭ মার্চ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "১৯৭১ সালের ২৬ মার্চ স্বাধীনতা ঘোষণার মধ্য দিয়ে মুক্তিযুদ্ধ শুরু হয়।",
+      "topic": "ইতিহাস",
+      "difficulty": "easy",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR118",
+      "questionText": "বিশ্বের বৃহত্তম মহাদেশ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আফ্রিকা"
+        },
+        {
+          "letter": "B",
+          "text": "ইউরোপ"
+        },
+        {
+          "letter": "C",
+          "text": "এশিয়া"
+        },
+        {
+          "letter": "D",
+          "text": "উত্তর আমেরিকা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এশিয়া বিশ্বের বৃহত্তম মহাদেশ।",
+      "topic": "আন্তর্জাতিক",
+      "difficulty": "easy",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR119",
+      "questionText": "বিশ্ব স্বাস্থ্য সংস্থার (WHO) সদর দপ্তর কোথায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নিউইয়র্ক"
+        },
+        {
+          "letter": "B",
+          "text": "প্যারিস"
+        },
+        {
+          "letter": "C",
+          "text": "জেনেভা"
+        },
+        {
+          "letter": "D",
+          "text": "লন্ডন"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "WHO-এর সদর দপ্তর সুইজারল্যান্ডের জেনেভায়।",
+      "topic": "আন্তর্জাতিক",
+      "difficulty": "medium",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "ADMQ-NUR120",
+      "questionText": "ঢাকায় অবস্থিত বাংলাদেশের জাতীয় মসজিদের নাম কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বায়তুল মুকাররম"
+        },
+        {
+          "letter": "B",
+          "text": "বায়তুল আমান"
+        },
+        {
+          "letter": "C",
+          "text": "চকবাজার শাহী মসজিদ"
+        },
+        {
+          "letter": "D",
+          "text": "খানকাহ মসজিদ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বায়তুল মুকাররম মসজিদ (ঢাকা) বাংলাদেশের জাতীয় মসজিদ।",
+      "topic": "জাতীয়",
+      "difficulty": "medium",
+      "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    }
+  ]
+}
