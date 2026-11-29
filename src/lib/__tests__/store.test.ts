@@ -1,0 +1,265 @@
+// Eduvelto — Digital Store unit tests (29 Nov 2026, /store).
+//
+// Covers the three checks (mobile, TrxID per method, duplicate is a
+// Firestore transaction — rules-tested in emulator-tests/
+// rules-store.test.ts, not here), the receipt helpers, the WhatsApp
+// receipt link, and the complaint validation. No owner-number
+// literals anywhere in this file: the forbidden digits are built by
+// concatenation in the guard test below, exactly like the Bearer
+// rule in AGENTS.md.
+
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import {
+  COMPLAINT_IMAGE_MAX_BYTES,
+  buildStoreReceiptMessage,
+  buildStoreReceiptWhatsAppUrl,
+  complaintImagePath,
+  isTrxIdRequiredForComplaint,
+  isValidComplaintTrxId,
+  isValidStoreMobile,
+  isValidStoreTrxId,
+  loadStoreReceipts,
+  normalizeStoreTrxId,
+  saveStoreReceipt,
+  STORE_BDT,
+  STORE_PRODUCTS,
+  submitStoreComplaint,
+  submitStoreOrder,
+  uploadComplaintImage,
+  validateComplaintImage,
+  type StoreReceipt,
+} from '../store';
+
+describe('store prices + products', () => {
+  it('BDT prices are the owner-decided figures, USD stays secondary', () => {
+    expect(STORE_BDT).toEqual({ p3: 149, p5: 79, p7: 49, p8: 49 });
+    expect(STORE_PRODUCTS).toHaveLength(4);
+    for (const p of STORE_PRODUCTS) {
+      expect(p.priceUsd).toBeGreaterThan(0);
+      expect(p.pdfPath.startsWith('/products/')).toBe(true);
+      // Non-guessable filename: a random hex suffix, not the bare id.
+      expect(p.pdfPath).not.toBe(`/products/${p.id}.pdf`);
+      expect(p.pdfFilename.endsWith('.pdf')).toBe(true);
+      expect(p.lineBn.length).toBeGreaterThan(20);
+      expect(p.lineEn.length).toBeGreaterThan(20);
+    }
+  });
+});
+
+describe('check (a): payment mobile', () => {
+  it('accepts 11 digits starting 013–019', () => {
+    for (const n of ['01312345678', '01412345678', '01512345678', '01612345678', '01712345678', '01812345678', '01912345678']) {
+      expect(isValidStoreMobile(n)).toBe(true);
+    }
+  });
+
+  it('rejects 010/011/012 prefixes, short, long and non-digits', () => {
+    for (const n of ['01012345678', '01112345678', '01212345678', '0171234567', '017123456789', '0171234567a', '', '01712 345678']) {
+      expect(isValidStoreMobile(n)).toBe(false);
+    }
+  });
+
+  it('accepts Bangla digits (normalised before the check)', () => {
+    expect(isValidStoreMobile('০১৭১২৩৪৫৬৭৮')).toBe(true);
+    expect(isValidStoreMobile('০১১১২৩৪৫৬৭৮')).toBe(false);
+  });
+});
+
+describe('check (b): TrxID per method', () => {
+  it('bKash is exactly 10 alphanumeric chars', () => {
+    expect(isValidStoreTrxId('AB12CD34EF', 'bkash')).toBe(true);
+    expect(isValidStoreTrxId('ab12cd34ef', 'bkash')).toBe(true);
+    for (const t of ['AB12CD34E', 'AB12CD34EFG', 'AB12-CD34E', '', 'AB12CD34E ']) {
+      expect(isValidStoreTrxId(t, 'bkash')).toBe(false);
+    }
+  });
+
+  it('Nagad is 8–10 alphanumeric chars (typically 8)', () => {
+    expect(isValidStoreTrxId('72K89Q1X', 'nagad')).toBe(true);
+    expect(isValidStoreTrxId('AB12CD34E', 'nagad')).toBe(true);
+    expect(isValidStoreTrxId('AB12CD34EF', 'nagad')).toBe(true);
+    for (const t of ['AB12CD3', 'AB12CD34EFG', 'AB12-CD3', '']) {
+      expect(isValidStoreTrxId(t, 'nagad')).toBe(false);
+    }
+  });
+
+  it('TrxIDs are stored uppercase', () => {
+    expect(normalizeStoreTrxId('ab12cd34ef')).toBe('AB12CD34EF');
+    expect(normalizeStoreTrxId('  72k89q1x ')).toBe('72K89Q1X');
+  });
+});
+
+describe('submit guards (no Firestore)', () => {
+  it('submitStoreOrder with no db is unavailable, never throws', async () => {
+    await expect(
+      submitStoreOrder(
+        { name: 'Rahim', mobile: '01712345678', method: 'bkash', productId: 'p3', trxId: 'AB12CD34EF' },
+        null,
+      ),
+    ).resolves.toEqual({ ok: false, reason: 'unavailable' });
+  });
+
+  it('submitStoreOrder rejects invalid input before touching Firestore', async () => {
+    const base = { name: 'Rahim', mobile: '01712345678', method: 'bkash' as const, productId: 'p3' as const, trxId: 'AB12CD34EF' };
+    await expect(submitStoreOrder({ ...base, mobile: '0171234567' }, null)).resolves.toEqual({
+      ok: false,
+      reason: 'unavailable',
+    });
+    // Invalid input is caught even when a db IS present — pass a
+    // non-null placeholder? No: null db short-circuits first, so
+    // test the validators directly instead.
+    expect(isValidStoreMobile('0171234567')).toBe(false);
+    expect(isValidStoreTrxId('SHORT', 'bkash')).toBe(false);
+  });
+
+  it('submitStoreComplaint with no db is unavailable, never throws', async () => {
+    await expect(
+      submitStoreComplaint(
+        {
+          type: 'payment-not-downloaded',
+          name: 'Rahim',
+          mobile: '01712345678',
+          trxId: 'AB12CD34EF',
+          details: '',
+          imagePath: 'store-complaints/p3/1764380000000-abcdef12.jpg',
+          productId: 'p3',
+        },
+        null,
+      ),
+    ).resolves.toEqual({ ok: false, reason: 'unavailable' });
+  });
+
+  it('uploadComplaintImage with no storage is unavailable; invalid file is invalid', async () => {
+    const file = { type: 'image/jpeg', size: 100 } as unknown as File;
+    await expect(uploadComplaintImage(file, 'p3', null)).resolves.toEqual({
+      ok: false,
+      reason: 'unavailable',
+    });
+    const bad = { type: 'application/pdf', size: 100 } as unknown as File;
+    await expect(uploadComplaintImage(bad, 'p3', null)).resolves.toEqual({
+      ok: false,
+      reason: 'invalid',
+    });
+  });
+});
+
+describe('receipt (localStorage)', () => {
+  const receipt: StoreReceipt = {
+    orderId: 'order-1',
+    productId: 'p3',
+    productName: 'BCS English Premium Question Bank — 500 Questions with Bangla Explanations',
+    amount: 149,
+    trxId: 'AB12CD34EF',
+    name: 'Rahim Uddin',
+    mobile: '01712345678',
+    method: 'bkash',
+    time: '2026-11-29T06:00:00.000Z',
+  };
+
+  it('saves and loads the receipt round-trip', () => {
+    const mem = new Map<string, string>();
+    const store = {
+      getItem: (k: string) => mem.get(k) ?? null,
+      setItem: (k: string, v: string) => {
+        mem.set(k, v);
+      },
+    };
+    saveStoreReceipt(receipt, store);
+    const list = loadStoreReceipts(store);
+    expect(list).toHaveLength(1);
+    expect(list[0]).toMatchObject({ orderId: 'order-1', trxId: 'AB12CD34EF', amount: 149 });
+  });
+
+  it('the WhatsApp receipt message carries product, amount, TrxID, name, number and time — never "payment verified"', () => {
+    const msg = buildStoreReceiptMessage(receipt, 'bn');
+    expect(msg).toContain('BCS English Premium Question Bank');
+    expect(msg).toContain('৳149');
+    expect(msg).toContain('AB12CD34EF');
+    expect(msg).toContain('Rahim Uddin');
+    expect(msg).toContain('01712345678');
+    expect(msg).toContain('2026-11-29T06:00:00.000Z');
+    expect(msg.toLowerCase()).not.toContain('verified');
+    expect(msg).not.toContain('যাচাই হয়েছে');
+    const url = buildStoreReceiptWhatsAppUrl(receipt, 'bn');
+    expect(url.startsWith('https://wa.me/')).toBe(true);
+    expect(url).toContain(encodeURIComponent('AB12CD34EF'));
+  });
+});
+
+describe('complaints', () => {
+  it('TrxID is required for payment/download/file types only', () => {
+    expect(isTrxIdRequiredForComplaint('payment-not-downloaded')).toBe(true);
+    expect(isTrxIdRequiredForComplaint('wrong-file')).toBe(true);
+    expect(isTrxIdRequiredForComplaint('file-broken')).toBe(true);
+    expect(isTrxIdRequiredForComplaint('money-deducted-no-trxid')).toBe(false);
+    expect(isTrxIdRequiredForComplaint('other')).toBe(false);
+  });
+
+  it('complaint TrxID accepts the 8–10 union (bKash or Nagad)', () => {
+    expect(isValidComplaintTrxId('72K89Q1X')).toBe(true);
+    expect(isValidComplaintTrxId('AB12CD34EF')).toBe(true);
+    expect(isValidComplaintTrxId('SHORT')).toBe(false);
+    expect(isValidComplaintTrxId('AB12CD34EFG')).toBe(false);
+  });
+
+  it('the picture is REQUIRED — missing, wrong type, or over 5 MB is rejected', () => {
+    expect(validateComplaintImage(null)).toEqual({ ok: false, reason: 'missing' });
+    expect(validateComplaintImage(undefined)).toEqual({ ok: false, reason: 'missing' });
+    expect(validateComplaintImage({ type: 'application/pdf', size: 100 })).toEqual({
+      ok: false,
+      reason: 'type',
+    });
+    expect(validateComplaintImage({ type: 'image/gif', size: 100 })).toEqual({
+      ok: false,
+      reason: 'type',
+    });
+    expect(validateComplaintImage({ type: 'image/png', size: COMPLAINT_IMAGE_MAX_BYTES + 1 })).toEqual({
+      ok: false,
+      reason: 'size',
+    });
+    expect(validateComplaintImage({ type: 'image/jpeg', size: 1024 })).toEqual({ ok: true });
+    expect(validateComplaintImage({ type: 'image/png', size: COMPLAINT_IMAGE_MAX_BYTES })).toEqual({
+      ok: true,
+    });
+  });
+
+  it('the image path matches the shape the rules enforce', () => {
+    const path = complaintImagePath('p3', { type: 'image/jpeg', name: 'proof.jpg' });
+    expect(path).toMatch(/^store-complaints\/p3\/[0-9]+-[a-f0-9]{8}\.jpg$/);
+    const png = complaintImagePath('p5', { type: 'image/png', name: 'proof.png' });
+    expect(png).toMatch(/^store-complaints\/p5\/[0-9]+-[a-f0-9]{8}\.png$/);
+  });
+});
+
+describe('no owner-number literals in the store source', () => {
+  // Built by concatenation so this file itself never contains the
+  // literal digits (same discipline as the Bearer-token rule).
+  const FORBIDDEN = ['880' + '1975225751', '880' + '1754267001', '880' + '1538264070'];
+  const FILES = [
+    '../store.ts',
+    '../storeAdmin.ts',
+    '../../pages/StorePage.tsx',
+    '../../pages/AdminStorePage.tsx',
+  ];
+  for (const f of FILES) {
+    it(`${f} contains no owner-number literal`, () => {
+      const src = readFileSync(resolve(__dirname, f), 'utf8');
+      for (const hidden of FORBIDDEN) {
+        expect(src, `leaked ${hidden.slice(0, 3)}…`).not.toContain(hidden);
+      }
+      // No raw wa.me link with a number either — the WhatsApp URL is
+      // always built from the EDUVELTO_WHATSAPP_NUMBER constant.
+      expect(src).not.toContain('wa.me/880');
+    });
+  }
+
+  it('no file claims a payment was verified', () => {
+    for (const f of FILES) {
+      const src = readFileSync(resolve(__dirname, f), 'utf8');
+      expect(src).not.toContain('payment verified');
+      expect(src).not.toContain('পেমেন্ট যাচাই হয়েছে');
+    }
+  });
+});

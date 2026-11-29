@@ -1,0 +1,897 @@
+// Eduvelto — Digital Store (owner order 29 Nov 2026, 06:32).
+//
+// The 4 Gumroad products, sold in BDT for Bangladeshi buyers.
+// Two honest paths, labelled distinctly:
+//   (1) bKash/Nagad (BDT): pay by Send Money, enter the TrxID —
+//       the system checks the mobile format, the TrxID format
+//       (bKash 10 chars, Nagad 8–10) and that the TrxID was not
+//       used before, then the PDF downloads immediately. The
+//       receipt is saved in the buyer's browser and shown on
+//       screen; an OPTIONAL one-tap button sends the receipt to
+//       Eduvelto WhatsApp AFTER the download has started (never
+//       before, never blocking it).
+//   (2) Gumroad (USD): the international option — instant download
+//       on Gumroad, small secondary link only.
+// HONESTY: the TrxID checks are format + duplicate ONLY. They do
+// NOT verify that a payment was made — a fresh, correctly
+// formatted TrxID still downloads. The real payment check is the
+// owner matching orders against the bKash/Nagad statement (admin
+// CSV). The page says this plainly, in both languages.
+// Complaints (owner addition 29 Nov 2026, 06:34): an "অভিযোগ
+// করুন" button on every card and on the receipt opens a form
+// (type, name, mobile, TrxID when payment/download-related,
+// details, REQUIRED payment-proof picture jpg/png max 5 MB).
+// Eduvelto's own tools, questions and lessons stay FREE — these
+// products are separate paid digital products.
+
+import { useEffect, useState } from 'react';
+import { PageShell } from '../components/PageShell';
+import { CopyNumberButton } from '../components/DonationMethods';
+import { useLanguage } from '../i18n/LanguageContext';
+import { db, storage } from '../firebase';
+import { QPG_PAYMENT_NUMBER } from '../lib/questionPaper';
+import { normalizeBkashNumber } from '../lib/referrals';
+import {
+  buildStoreReceiptWhatsAppUrl,
+  COMPLAINT_TYPES,
+  COMPLAINT_TYPE_LABELS,
+  isTrxIdRequiredForComplaint,
+  isValidComplaintTrxId,
+  isValidStoreMobile,
+  isValidStoreTrxId,
+  loadStoreReceipts,
+  normalizeStoreTrxId,
+  saveStoreReceipt,
+  STORE_BDT,
+  STORE_PRODUCTS,
+  submitStoreComplaint,
+  submitStoreOrder,
+  uploadComplaintImage,
+  validateComplaintImage,
+  type ComplaintType,
+  type PaymentMethod,
+  type StoreProduct,
+  type StoreReceipt,
+} from '../lib/store';
+
+function bnNum(n: number): string {
+  return String(n)
+    .split('')
+    .map((d) => '০১২৩৪৫৬৭৮৯'[Number(d)])
+    .join('');
+}
+
+/** bKash / Nagad method card — the SAME presentation as the approved
+ *  support modal (compact): name, Personal • Send Money, the number
+ *  shown directly, one-click copy. */
+function PayMethodCard({ nameBn, nameEn }: { nameBn: string; nameEn: string }) {
+  const { t } = useLanguage();
+  return (
+    <div
+      data-method={nameEn.toLowerCase()}
+      style={{
+        border: '1px solid var(--line)',
+        borderRadius: 12,
+        padding: '12px 14px',
+        background: 'var(--teal-soft)',
+      }}
+    >
+      <p style={{ margin: '0 0 4px', fontWeight: 700, fontSize: 16 }}>
+        {t({ bn: nameBn, en: nameEn })}
+      </p>
+      <p style={{ margin: '0 0 6px', color: 'var(--muted)', fontSize: 14 }}>
+        Personal • Send Money
+      </p>
+      <p
+        style={{
+          margin: '0 0 10px',
+          fontWeight: 700,
+          fontSize: 17,
+          letterSpacing: 0.5,
+          wordBreak: 'break-all',
+        }}
+      >
+        {QPG_PAYMENT_NUMBER}
+      </p>
+      <CopyNumberButton number={QPG_PAYMENT_NUMBER} />
+    </div>
+  );
+}
+
+/** Modal shell — same pattern as SupportModal: renders nothing while
+ *  closed (SSR/prerender-safe), closes on Escape, on the overlay
+ *  click, or on the close button. */
+function StoreModal({
+  label,
+  onClose,
+  children,
+}: {
+  label: string;
+  onClose: () => void;
+  children: React.ReactNode;
+}) {
+  const { t } = useLanguage();
+  useEffect(() => {
+    function onKey(e: KeyboardEvent) {
+      if (e.key === 'Escape') onClose();
+    }
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [onClose]);
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={label}
+      onClick={onClose}
+      style={{
+        position: 'fixed',
+        inset: 0,
+        background: 'rgba(0,0,0,0.55)',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        padding: 16,
+        zIndex: 1000,
+      }}
+    >
+      <div
+        onClick={(e) => e.stopPropagation()}
+        style={{
+          background: 'var(--surface, #fff)',
+          color: 'var(--ink, #1a2b1a)',
+          borderRadius: 16,
+          padding: '20px 20px 16px',
+          maxWidth: 560,
+          width: '100%',
+          maxHeight: '88vh',
+          overflowY: 'auto',
+          boxShadow: '0 12px 40px rgba(0,0,0,0.3)',
+        }}
+      >
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 12 }}>
+          <h2 style={{ margin: 0, fontSize: 20, fontFamily: "'Poppins','Hind Siliguri',system-ui,sans-serif" }}>
+            {label}
+          </h2>
+          <button
+            type="button"
+            className="ev-btn ev-btn-sm"
+            aria-label={t({ bn: 'বন্ধ করুন', en: 'Close' })}
+            onClick={onClose}
+          >
+            ✕
+          </button>
+        </div>
+        {children}
+      </div>
+    </div>
+  );
+}
+
+function startDownload(product: StoreProduct): void {
+  const a = document.createElement('a');
+  a.href = product.pdfPath;
+  a.download = product.pdfFilename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+}
+
+const inputStyle: React.CSSProperties = {
+  width: '100%',
+  padding: '10px 12px',
+  border: '1px solid var(--line)',
+  borderRadius: 10,
+  fontSize: 16,
+  background: 'var(--surface, #fff)',
+  color: 'var(--ink, #1a2b1a)',
+  boxSizing: 'border-box',
+};
+
+function PaymentModal({
+  product,
+  onClose,
+  onSuccess,
+}: {
+  product: StoreProduct;
+  onClose: () => void;
+  onSuccess: (receipt: StoreReceipt) => void;
+}) {
+  const { t, lang } = useLanguage();
+  const priceBdt = STORE_BDT[product.id];
+  const [method, setMethod] = useState<PaymentMethod>('bkash');
+  const [name, setName] = useState('');
+  const [mobile, setMobile] = useState('');
+  const [trxId, setTrxId] = useState('');
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+  const priceShown = lang === 'bn' ? `৳${bnNum(priceBdt)}` : `৳${priceBdt}`;
+
+  async function handleSubmit() {
+    setError('');
+    if (name.trim().length === 0) {
+      setError(t({ bn: 'নাম লিখুন।', en: 'Please enter your name.' }));
+      return;
+    }
+    if (!isValidStoreMobile(mobile)) {
+      setError(
+        t({
+          bn: 'সঠিক মোবাইল নম্বর দিন — ১১ সংখ্যা, ০১৩–০১৯ দিয়ে শুরু।',
+          en: 'Enter a valid mobile number — 11 digits, starting 013–019.',
+        }),
+      );
+      return;
+    }
+    if (!isValidStoreTrxId(trxId, method)) {
+      setError(
+        method === 'bkash'
+          ? t({
+              bn: 'বিকাশ TrxID ১০ অক্ষরের হয় — অ্যাপ/SMS থেকে ঠিকভাবে কপি করুন।',
+              en: 'A bKash TrxID is 10 characters — copy it exactly from the app/SMS.',
+            })
+          : t({
+              bn: 'নগদ TrxID ৮–১০ অক্ষরের হয় — অ্যাপ/SMS থেকে ঠিকভাবে কপি করুন।',
+              en: 'A Nagad TrxID is 8–10 characters — copy it exactly from the app/SMS.',
+            }),
+      );
+      return;
+    }
+    setBusy(true);
+    const res = await submitStoreOrder(
+      { name: name.trim(), mobile, method, productId: product.id, trxId },
+      db,
+    );
+    setBusy(false);
+    if (!res.ok) {
+      if (res.reason === 'duplicate') {
+        setError(
+          t({
+            bn: 'এই TrxID দিয়ে আগেই ডাউনলোড হয়েছে — অন্য TrxID ব্যবহার করুন।',
+            en: 'This TrxID was already used for a download — please use another TrxID.',
+          }),
+        );
+      } else if (res.reason === 'invalid') {
+        setError(
+          t({
+            bn: 'তথ্যগুলো আবার যাচাই করে দিন।',
+            en: 'Please check the details and try again.',
+          }),
+        );
+      } else {
+        setError(
+          t({
+            bn: 'এখন অর্ডার নেওয়া যাচ্ছে না — একটু পরে আবার চেষ্টা করুন।',
+            en: 'Orders cannot be placed right now — please try again shortly.',
+          }),
+        );
+      }
+      return;
+    }
+    const receipt: StoreReceipt = {
+      orderId: res.orderId,
+      productId: product.id,
+      productName: product.nameEn,
+      amount: priceBdt,
+      trxId: normalizeStoreTrxId(trxId),
+      name: name.trim(),
+      mobile: normalizeBkashNumber(mobile),
+      method,
+      time: new Date().toISOString(),
+    };
+    // The download starts FIRST — the receipt (and its WhatsApp
+    // button) only appears after it has started.
+    startDownload(product);
+    saveStoreReceipt(receipt);
+    onSuccess(receipt);
+  }
+
+  return (
+    <StoreModal
+      label={t({ bn: 'বিকাশ/নগদে কিনুন', en: 'Buy with bKash/Nagad' })}
+      onClose={onClose}
+    >
+      <div data-payment-modal={product.id}>
+        <p style={{ margin: '12px 0 4px', fontWeight: 700 }}>{product.nameEn}</p>
+        <p style={{ margin: '0 0 14px', color: 'var(--muted)' }}>
+          {t({ bn: `মূল্য: ${priceShown} — PDF ডাউনলোড`, en: `Price: ${priceShown} — PDF download` })}
+        </p>
+        <p style={{ margin: '0 0 8px', fontWeight: 700 }}>
+          {t({ bn: '১. এই নম্বরে Send Money করুন', en: '1. Send Money to this number' })}
+        </p>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginBottom: 14 }}>
+          <PayMethodCard nameBn="বিকাশ" nameEn="bKash" />
+          <PayMethodCard nameBn="নগদ" nameEn="Nagad" />
+        </div>
+        <p style={{ margin: '0 0 8px', fontWeight: 700 }}>
+          {t({ bn: '২. পেমেন্টের তথ্য দিন', en: '2. Enter the payment details' })}
+        </p>
+        <div style={{ display: 'flex', gap: 16, marginBottom: 10 }}>
+          <label style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
+            <input
+              type="radio"
+              name="pay-method"
+              data-method="bkash"
+              checked={method === 'bkash'}
+              onChange={() => setMethod('bkash')}
+            />
+            bKash
+          </label>
+          <label style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
+            <input
+              type="radio"
+              name="pay-method"
+              data-method="nagad"
+              checked={method === 'nagad'}
+              onChange={() => setMethod('nagad')}
+            />
+            Nagad
+          </label>
+        </div>
+        <label style={{ display: 'block', marginBottom: 10 }}>
+          <span style={{ display: 'block', marginBottom: 4 }}>{t({ bn: 'আপনার নাম', en: 'Your name' })}</span>
+          <input
+            data-field="name"
+            type="text"
+            value={name}
+            maxLength={100}
+            onChange={(e) => setName(e.target.value)}
+            placeholder={t({ bn: 'যেমন: রহিম উদ্দিন', en: 'e.g. Rahim Uddin' })}
+            style={inputStyle}
+          />
+        </label>
+        <label style={{ display: 'block', marginBottom: 10 }}>
+          <span style={{ display: 'block', marginBottom: 4 }}>
+            {t({ bn: 'পেমেন্টের মোবাইল নম্বর (১১ সংখ্যা)', en: 'Payment mobile number (11 digits)' })}
+          </span>
+          <input
+            data-field="mobile"
+            type="tel"
+            value={mobile}
+            maxLength={11}
+            inputMode="numeric"
+            onChange={(e) => setMobile(e.target.value)}
+            placeholder="01712345678"
+            style={inputStyle}
+          />
+        </label>
+        <label style={{ display: 'block', marginBottom: 12 }}>
+          <span style={{ display: 'block', marginBottom: 4 }}>
+            {method === 'bkash'
+              ? t({ bn: 'বিকাশ TrxID (১০ অক্ষর)', en: 'bKash TrxID (10 characters)' })
+              : t({ bn: 'নগদ TrxID (৮–১০ অক্ষর)', en: 'Nagad TrxID (8–10 characters)' })}
+          </span>
+          <input
+            data-field="trxid"
+            type="text"
+            value={trxId}
+            maxLength={10}
+            autoCapitalize="characters"
+            onChange={(e) => setTrxId(e.target.value)}
+            placeholder={method === 'bkash' ? 'AB12CD34EF' : '72K89Q1X'}
+            style={inputStyle}
+          />
+        </label>
+        {error ? (
+          <p data-form-error style={{ color: '#b00020', margin: '0 0 12px', lineHeight: 1.6 }}>
+            {error}
+          </p>
+        ) : null}
+        <button
+          type="button"
+          className="ev-btn"
+          data-submit-order
+          disabled={busy}
+          onClick={() => void handleSubmit()}
+          style={{ width: '100%', fontWeight: 700 }}
+        >
+          {busy
+            ? t({ bn: 'যাচাই হচ্ছে…', en: 'Verifying…' })
+            : t({ bn: 'ভেরিফাই ও ডাউনলোড করুন', en: 'Verify & Download' })}
+        </button>
+        <p style={{ margin: '12px 0 0', color: 'var(--muted)', fontSize: 14, lineHeight: 1.7 }}>
+          {t({
+            bn: 'TrxID যাচাই শুধু ফরম্যাট ও আগের ব্যবহার পরীক্ষা করে — এটি পেমেন্টের প্রমাণ নয়। পেমেন্ট যাচাই হয় মালিকের বিকাশ/নগদ স্টেটমেন্ট মিলিয়ে। আপনার TrxID সংরক্ষণ করা হয়।',
+            en: 'The TrxID check only verifies the format and that it has not been used before — it is not proof of payment. Payments are verified by the owner against the bKash/Nagad statement. Your TrxID is saved.',
+          })}
+        </p>
+      </div>
+    </StoreModal>
+  );
+}
+
+function ComplaintModal({
+  product,
+  onClose,
+}: {
+  product: StoreProduct;
+  onClose: () => void;
+}) {
+  const { t } = useLanguage();
+  const [type, setType] = useState<ComplaintType>('payment-not-downloaded');
+  const [name, setName] = useState('');
+  const [mobile, setMobile] = useState('');
+  const [trxId, setTrxId] = useState('');
+  const [details, setDetails] = useState('');
+  const [file, setFile] = useState<File | null>(null);
+  const [previewUrl, setPreviewUrl] = useState('');
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [done, setDone] = useState(false);
+  const trxRequired = isTrxIdRequiredForComplaint(type);
+
+  function onFileChange(f: File | null) {
+    setFile(f);
+    if (previewUrl) URL.revokeObjectURL(previewUrl);
+    setPreviewUrl(f ? URL.createObjectURL(f) : '');
+  }
+
+  async function handleSubmit() {
+    setError('');
+    const img = validateComplaintImage(file);
+    if (!img.ok) {
+      setError(
+        img.reason === 'missing'
+          ? t({
+              bn: 'পেমেন্টের প্রমাণের ছবি দিন — ছবি ছাড়া অভিযোগ জমা হয় না।',
+              en: 'Attach a picture of the payment proof — a complaint cannot be submitted without a picture.',
+            })
+          : img.reason === 'type'
+            ? t({ bn: 'শুধু JPG বা PNG ছবি দেওয়া যায়।', en: 'Only JPG or PNG pictures are accepted.' })
+            : t({ bn: 'ছবি ৫ MB-এর বেশি হলে চলবে না।', en: 'The picture must be 5 MB or smaller.' }),
+      );
+      return;
+    }
+    if (name.trim().length === 0) {
+      setError(t({ bn: 'নাম লিখুন।', en: 'Please enter your name.' }));
+      return;
+    }
+    if (!isValidStoreMobile(mobile)) {
+      setError(
+        t({
+          bn: 'সঠিক মোবাইল নম্বর দিন — ১১ সংখ্যা, ০১৩–০১৯ দিয়ে শুরু।',
+          en: 'Enter a valid mobile number — 11 digits, starting 013–019.',
+        }),
+      );
+      return;
+    }
+    if (trxRequired && !isValidComplaintTrxId(trxId)) {
+      setError(
+        t({
+          bn: 'এই অভিযোগের জন্য TrxID দিতে হবে (৮–১০ অক্ষর) — অ্যাপ/SMS থেকে কপি করুন।',
+          en: 'A TrxID (8–10 characters) is required for this complaint — copy it from the app/SMS.',
+        }),
+      );
+      return;
+    }
+    if (!trxRequired && trxId.trim() !== '' && !isValidComplaintTrxId(trxId)) {
+      setError(
+        t({
+          bn: 'TrxID ৮–১০ অক্ষরের হয় — ঠিকভাবে কপি করুন, বা খালি রাখুন।',
+          en: 'A TrxID is 8–10 characters — copy it exactly, or leave it blank.',
+        }),
+      );
+      return;
+    }
+    if (!file) return;
+    setBusy(true);
+    const up = await uploadComplaintImage(file, product.id, storage);
+    if (!up.ok) {
+      setBusy(false);
+      setError(
+        t({
+          bn: 'ছবি আপলোড করা যায়নি — একটু পরে আবার চেষ্টা করুন।',
+          en: 'The picture could not be uploaded — please try again shortly.',
+        }),
+      );
+      return;
+    }
+    const res = await submitStoreComplaint(
+      {
+        type,
+        name: name.trim(),
+        mobile,
+        trxId,
+        details,
+        imagePath: up.path,
+        productId: product.id,
+      },
+      db,
+    );
+    setBusy(false);
+    if (!res.ok) {
+      setError(
+        t({
+          bn: 'অভিযোগ জমা করা যায়নি — একটু পরে আবার চেষ্টা করুন।',
+          en: 'The complaint could not be submitted — please try again shortly.',
+        }),
+      );
+      return;
+    }
+    // Console handle for the live-verify probe (to delete the test
+    // complaint afterwards) — not shown to the buyer.
+    if (typeof console !== 'undefined') console.info('[store] complaint submitted', res.complaintId);
+    setDone(true);
+  }
+
+  if (done) {
+    return (
+      <StoreModal label={t({ bn: 'অভিযোগ করুন', en: 'File a Complaint' })} onClose={onClose}>
+        <p style={{ margin: '14px 0 0', lineHeight: 1.8 }}>
+          {t({
+            bn: 'অভিযোগ জমা হয়েছে — মালিক দেখে জানাবেন।',
+            en: 'Your complaint has been submitted — the owner will look into it and get back to you.',
+          })}
+        </p>
+        <button type="button" className="ev-btn" onClick={onClose} style={{ marginTop: 14 }}>
+          {t({ bn: 'ঠিক আছে', en: 'OK' })}
+        </button>
+      </StoreModal>
+    );
+  }
+
+  return (
+    <StoreModal label={t({ bn: 'অভিযোগ করুন', en: 'File a Complaint' })} onClose={onClose}>
+      <div data-complaint-modal={product.id}>
+        <p style={{ margin: '12px 0 14px', fontWeight: 700 }}>{product.nameEn}</p>
+        <label style={{ display: 'block', marginBottom: 10 }}>
+          <span style={{ display: 'block', marginBottom: 4 }}>
+            {t({ bn: 'অভিযোগের ধরন', en: 'Complaint type' })}
+          </span>
+          <select
+            data-field="type"
+            value={type}
+            onChange={(e) => setType(e.target.value as ComplaintType)}
+            style={inputStyle}
+          >
+            {COMPLAINT_TYPES.map((ct) => (
+              <option key={ct} value={ct}>
+                {t(COMPLAINT_TYPE_LABELS[ct])}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label style={{ display: 'block', marginBottom: 10 }}>
+          <span style={{ display: 'block', marginBottom: 4 }}>{t({ bn: 'আপনার নাম', en: 'Your name' })}</span>
+          <input
+            data-field="name"
+            type="text"
+            value={name}
+            maxLength={100}
+            onChange={(e) => setName(e.target.value)}
+            style={inputStyle}
+          />
+        </label>
+        <label style={{ display: 'block', marginBottom: 10 }}>
+          <span style={{ display: 'block', marginBottom: 4 }}>
+            {t({ bn: 'মোবাইল নম্বর (১১ সংখ্যা)', en: 'Mobile number (11 digits)' })}
+          </span>
+          <input
+            data-field="mobile"
+            type="tel"
+            value={mobile}
+            maxLength={11}
+            inputMode="numeric"
+            onChange={(e) => setMobile(e.target.value)}
+            placeholder="01712345678"
+            style={inputStyle}
+          />
+        </label>
+        <label style={{ display: 'block', marginBottom: 10 }}>
+          <span style={{ display: 'block', marginBottom: 4 }}>
+            {t({ bn: 'TrxID', en: 'TrxID' })}
+            {trxRequired
+              ? t({ bn: ' (আবশ্যক)', en: ' (required)' })
+              : t({ bn: ' (যদি থাকে)', en: ' (if you have one)' })}
+          </span>
+          <input
+            data-field="trxid"
+            type="text"
+            value={trxId}
+            maxLength={10}
+            autoCapitalize="characters"
+            onChange={(e) => setTrxId(e.target.value)}
+            placeholder="AB12CD34EF"
+            style={inputStyle}
+          />
+        </label>
+        <label style={{ display: 'block', marginBottom: 10 }}>
+          <span style={{ display: 'block', marginBottom: 4 }}>
+            {t({ bn: 'বিস্তারিত (ঐচ্ছিক)', en: 'Details (optional)' })}
+          </span>
+          <textarea
+            data-field="details"
+            value={details}
+            maxLength={2000}
+            rows={3}
+            onChange={(e) => setDetails(e.target.value)}
+            style={{ ...inputStyle, resize: 'vertical' }}
+          />
+        </label>
+        <label style={{ display: 'block', marginBottom: 6 }}>
+          <span style={{ display: 'block', marginBottom: 4 }}>
+            {t({ bn: 'পেমেন্টের প্রমাণের ছবি — আবশ্যক (JPG/PNG, সর্বোচ্চ ৫ MB)', en: 'Payment-proof picture — required (JPG/PNG, max 5 MB)' })}
+          </span>
+          <input
+            data-field="picture"
+            type="file"
+            accept="image/jpeg,image/png"
+            onChange={(e) => onFileChange(e.target.files?.[0] ?? null)}
+            style={inputStyle}
+          />
+        </label>
+        {file ? (
+          <p style={{ margin: '0 0 10px', color: 'var(--muted)', fontSize: 14 }}>
+            {file.name} — {(file.size / 1024).toFixed(0)} KB
+          </p>
+        ) : null}
+        {previewUrl ? (
+          <img
+            src={previewUrl}
+            alt=""
+            style={{ maxWidth: '100%', maxHeight: 220, borderRadius: 10, marginBottom: 10 }}
+          />
+        ) : null}
+        {error ? (
+          <p data-form-error style={{ color: '#b00020', margin: '0 0 12px', lineHeight: 1.6 }}>
+            {error}
+          </p>
+        ) : null}
+        <button
+          type="button"
+          className="ev-btn"
+          data-submit-complaint
+          disabled={busy}
+          onClick={() => void handleSubmit()}
+          style={{ width: '100%', fontWeight: 700 }}
+        >
+          {busy
+            ? t({ bn: 'জমা হচ্ছে…', en: 'Submitting…' })
+            : t({ bn: 'অভিযোগ জমা দিন', en: 'Submit Complaint' })}
+        </button>
+      </div>
+    </StoreModal>
+  );
+}
+
+function ReceiptCard({
+  receipt,
+  onComplaint,
+}: {
+  receipt: StoreReceipt;
+  onComplaint: (product: StoreProduct) => void;
+}) {
+  const { t, lang } = useLanguage();
+  const product = STORE_PRODUCTS.find((p) => p.id === receipt.productId) ?? STORE_PRODUCTS[0];
+  const priceShown = lang === 'bn' ? `৳${bnNum(receipt.amount)}` : `৳${receipt.amount}`;
+  const when = new Date(receipt.time).toLocaleString(lang === 'bn' ? 'bn-BD' : 'en-GB', {
+    dateStyle: 'medium',
+    timeStyle: 'short',
+  });
+  return (
+    <div
+      data-receipt
+      style={{
+        border: '2px solid var(--teal)',
+        borderRadius: 14,
+        padding: 16,
+        marginBottom: 20,
+        background: 'var(--teal-soft)',
+      }}
+    >
+      <h2 style={{ margin: '0 0 8px', fontSize: 18 }}>
+        {t({ bn: 'ডাউনলোড হয়েছে — আপনার রিসিপ্ট', en: 'Downloaded — your receipt' })}
+      </h2>
+      <dl style={{ margin: 0, lineHeight: 1.9 }}>
+        <div><dt style={{ display: 'inline', fontWeight: 700 }}>{t({ bn: 'প্রোডাক্ট: ', en: 'Product: ' })}</dt><dd style={{ display: 'inline', margin: 0 }}>{receipt.productName}</dd></div>
+        <div><dt style={{ display: 'inline', fontWeight: 700 }}>{t({ bn: 'মূল্য: ', en: 'Price: ' })}</dt><dd style={{ display: 'inline', margin: 0 }}>{priceShown}</dd></div>
+        <div><dt style={{ display: 'inline', fontWeight: 700 }}>TrxID: </dt><dd style={{ display: 'inline', margin: 0 }}><code>{receipt.trxId}</code></dd></div>
+        <div><dt style={{ display: 'inline', fontWeight: 700 }}>{t({ bn: 'নাম: ', en: 'Name: ' })}</dt><dd style={{ display: 'inline', margin: 0 }}>{receipt.name}</dd></div>
+        <div><dt style={{ display: 'inline', fontWeight: 700 }}>{t({ bn: 'মোবাইল: ', en: 'Mobile: ' })}</dt><dd style={{ display: 'inline', margin: 0 }}>{receipt.mobile}</dd></div>
+        <div><dt style={{ display: 'inline', fontWeight: 700 }}>{t({ bn: 'সময়: ', en: 'Time: ' })}</dt><dd style={{ display: 'inline', margin: 0 }}>{when}</dd></div>
+      </dl>
+      <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 14 }}>
+        <button
+          type="button"
+          className="ev-btn ev-btn-sm"
+          data-redownload
+          onClick={() => startDownload(product)}
+        >
+          {t({ bn: 'আবার ডাউনলোড করুন', en: 'Download again' })}
+        </button>
+        <a
+          className="ev-btn ev-btn-sm"
+          data-whatsapp-receipt
+          href={buildStoreReceiptWhatsAppUrl(receipt, lang === 'bn' ? 'bn' : 'en')}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {t({ bn: 'রিসিপ্ট WhatsApp-এ পাঠান', en: 'Send receipt on WhatsApp' })}
+        </a>
+        <button
+          type="button"
+          className="ev-btn ev-btn-sm"
+          data-complaint={receipt.productId}
+          onClick={() => onComplaint(product)}
+        >
+          {t({ bn: 'অভিযোগ করুন', en: 'File a Complaint' })}
+        </button>
+      </div>
+      <p style={{ margin: '10px 0 0', color: 'var(--muted)', fontSize: 14, lineHeight: 1.7 }}>
+        {t({
+          bn: 'রিসিপ্ট পাঠানো ঐচ্ছিক — না পাঠালেও ডাউনলোড সম্পূর্ণ। রিসিপ্টটি আপনার ব্রাউজারে সংরক্ষিত আছে।',
+          en: 'Sending the receipt is optional — the download is complete either way. The receipt is saved in your browser.',
+        })}
+      </p>
+    </div>
+  );
+}
+
+function ProductCard({
+  product,
+  onBuy,
+  onComplaint,
+}: {
+  product: StoreProduct;
+  onBuy: (product: StoreProduct) => void;
+  onComplaint: (product: StoreProduct) => void;
+}) {
+  const { t, lang } = useLanguage();
+  const priceBdt = STORE_BDT[product.id];
+  const priceShown = lang === 'bn' ? `৳${bnNum(priceBdt)}` : `৳${priceBdt}`;
+  return (
+    <article
+      data-product={product.id}
+      style={{
+        border: '1px solid var(--line)',
+        borderRadius: 14,
+        padding: 16,
+        display: 'flex',
+        flexDirection: 'column',
+        gap: 8,
+        background: 'var(--surface, #fff)',
+      }}
+    >
+      <h2 style={{ margin: 0, fontSize: 17, lineHeight: 1.5 }}>{product.nameEn}</h2>
+      <p style={{ margin: 0, lineHeight: 1.7, color: 'var(--muted)' }}>
+        {t({ bn: product.lineBn, en: product.lineEn })}
+      </p>
+      <p style={{ margin: '4px 0 0', fontSize: 22, fontWeight: 800 }}>
+        {priceShown}
+        <span style={{ fontSize: 14, fontWeight: 400, color: 'var(--muted)' }}>
+          {t({ bn: ' — PDF ডাউনলোড', en: ' — PDF download' })}
+        </span>
+      </p>
+      <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 6 }}>
+        <button
+          type="button"
+          className="ev-btn"
+          data-buy={product.id}
+          onClick={() => onBuy(product)}
+          style={{ fontWeight: 700 }}
+        >
+          {t({ bn: 'বিকাশ/নগদে কিনুন', en: 'Buy with bKash/Nagad' })}
+        </button>
+        <button
+          type="button"
+          className="ev-btn ev-btn-sm"
+          data-complaint={product.id}
+          onClick={() => onComplaint(product)}
+        >
+          {t({ bn: 'অভিযোগ করুন', en: 'File a Complaint' })}
+        </button>
+      </div>
+      <p style={{ margin: '6px 0 0', fontSize: 14 }}>
+        <a href={product.gumroadUrl} target="_blank" rel="noopener noreferrer">
+          {t({
+            bn: `আন্তর্জাতিক ক্রেতাদের জন্য: তৎক্ষণাৎ ডাউনলোড (USD) — $${product.priceUsd}`,
+            en: `For international buyers: Instant download (USD) — $${product.priceUsd}`,
+          })}
+        </a>
+      </p>
+    </article>
+  );
+}
+
+export default function StorePage() {
+  const { t, lang } = useLanguage();
+  const [receipts, setReceipts] = useState<StoreReceipt[]>([]);
+  const [buyProduct, setBuyProduct] = useState<StoreProduct | null>(null);
+  const [complaintProduct, setComplaintProduct] = useState<StoreProduct | null>(null);
+
+  useEffect(() => {
+    setReceipts(loadStoreReceipts());
+  }, []);
+
+  function onOrderSuccess(receipt: StoreReceipt) {
+    setBuyProduct(null);
+    setReceipts((prev) => [receipt, ...prev]);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  return (
+    <PageShell titleBn="ডিজিটাল স্টোর" titleEn="Digital Store">
+      <p style={{ lineHeight: 1.8 }}>
+        {t({
+          bn: 'বিসিএস, ব্যাংক ও ভর্তি প্রস্তুতির পেইড ডিজিটাল প্রোডাক্ট — বিকাশ/নগদে টাকায় কিনুন। Eduvelto-র টুল, প্রশ্ন ও পড়াশোনার সবকিছু সম্পূর্ণ ফ্রি — এই প্রোডাক্টগুলো আলাদা পেইড ডিজিটাল প্রোডাক্ট।',
+          en: 'Paid digital products for BCS, Bank and admission preparation — buy in taka with bKash/Nagad. Eduvelto’s tools, questions and lessons are completely free — these products are separate paid digital products.',
+        })}
+      </p>
+      <p style={{ lineHeight: 1.8 }}>
+        {t({
+          bn: 'দুটি উপায়ে কিনুন: (১) বিকাশ/নগদে পেমেন্ট করে TrxID দিন — যাচাই শেষে PDF ডাউনলোড করুন; (২) আন্তর্জাতিক ক্রেতারা Gumroad-এ USD-তে কিনে তৎক্ষণাৎ ডাউনলোড করতে পারেন।',
+          en: 'Two ways to buy: (1) pay with bKash/Nagad and enter the TrxID — the PDF downloads after the check; (2) international buyers can pay in USD on Gumroad for instant download.',
+        })}
+      </p>
+      <p
+        style={{
+          lineHeight: 1.8,
+          border: '1px solid var(--line)',
+          borderLeft: '4px solid var(--teal)',
+          borderRadius: 10,
+          padding: '10px 12px',
+          background: 'var(--teal-soft)',
+        }}
+      >
+        {t({
+          bn: 'TrxID যাচাই শুধু ফরম্যাট ও আগের ব্যবহার পরীক্ষা করে — এটি পেমেন্টের প্রমাণ নয়। পেমেন্ট যাচাই হয় মালিকের বিকাশ/নগদ স্টেটমেন্ট মিলিয়ে। কোনো সমস্যা হলে প্রতিটি প্রোডাক্টের পাশের “অভিযোগ করুন” বোতামে জানান।',
+          en: 'The TrxID check only verifies the format and that it has not been used before — it is not proof of payment. Payments are verified by the owner against the bKash/Nagad statement. If anything goes wrong, use the “File a Complaint” button beside each product.',
+        })}
+      </p>
+
+      {receipts.length > 0 ? (
+        <section aria-label={t({ bn: 'আপনার রিসিপ্ট', en: 'Your receipts' })}>
+          <ReceiptCard receipt={receipts[0]} onComplaint={setComplaintProduct} />
+          {receipts.length > 1 ? (
+            <details style={{ marginBottom: 20 }}>
+              <summary style={{ cursor: 'pointer' }}>
+                {t({
+                  bn: `আগের রিসিপ্ট (${lang === 'bn' ? bnNum(receipts.length - 1) : receipts.length - 1}টি)`,
+                  en: `Previous receipts (${receipts.length - 1})`,
+                })}
+              </summary>
+              <ul style={{ lineHeight: 1.9, marginTop: 8 }}>
+                {receipts.slice(1).map((r) => (
+                  <li key={r.orderId}>
+                    {r.productName} — {r.trxId} —{' '}
+                    {new Date(r.time).toLocaleString(lang === 'bn' ? 'bn-BD' : 'en-GB', {
+                      dateStyle: 'medium',
+                      timeStyle: 'short',
+                    })}
+                  </li>
+                ))}
+              </ul>
+            </details>
+          ) : null}
+        </section>
+      ) : null}
+
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))',
+          gap: 16,
+        }}
+      >
+        {STORE_PRODUCTS.map((p) => (
+          <ProductCard
+            key={p.id}
+            product={p}
+            onBuy={setBuyProduct}
+            onComplaint={setComplaintProduct}
+          />
+        ))}
+      </div>
+
+      {buyProduct ? (
+        <PaymentModal
+          product={buyProduct}
+          onClose={() => setBuyProduct(null)}
+          onSuccess={onOrderSuccess}
+        />
+      ) : null}
+      {complaintProduct ? (
+        <ComplaintModal product={complaintProduct} onClose={() => setComplaintProduct(null)} />
+      ) : null}
+    </PageShell>
+  );
+}

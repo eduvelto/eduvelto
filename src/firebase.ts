@@ -1,6 +1,7 @@
 import { initializeApp, getApps, type FirebaseApp } from 'firebase/app';
 import { getAuth, connectAuthEmulator, type Auth } from 'firebase/auth';
 import { getFirestore, connectFirestoreEmulator, type Firestore } from 'firebase/firestore';
+import { getStorage, type FirebaseStorage } from 'firebase/storage';
 import { firebaseConfig, isFirebaseConfigured } from './firebase-config';
 
 // Single Firebase app instance. If the owner has not pasted the real config
@@ -10,11 +11,18 @@ import { firebaseConfig, isFirebaseConfigured } from './firebase-config';
 let app: FirebaseApp | null = null;
 let auth: Auth | null = null;
 let db: Firestore | null = null;
+let storage: FirebaseStorage | null = null;
 
 if (isFirebaseConfigured) {
   app = getApps().length > 0 ? getApps()[0] : initializeApp(firebaseConfig);
   auth = getAuth(app);
   db = getFirestore(app);
+  // Firebase Storage (29 Nov 2026, Digital Store complaints): buyers
+  // upload ONE payment-proof picture (jpg/png, max 5 MB) with a
+  // complaint. The bucket is eduvelto.firebasestorage.app (see
+  // firebase-config.ts). No emulator is wired for Storage — the
+  // rules are verified by a live upload test after deploy.
+  storage = getStorage(app);
   // DEV/STAGING ONLY: point the app at the local Firebase emulators so
   // dashboards can be screenshotted and tested without touching the
   // live project. Enabled ONLY by the explicit build flag
@@ -41,5 +49,5 @@ if (isFirebaseConfigured) {
   );
 }
 
-export { app, auth, db, isFirebaseConfigured };
+export { app, auth, db, storage, isFirebaseConfigured };
 export { firebaseConfig };

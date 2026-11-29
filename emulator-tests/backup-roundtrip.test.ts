@@ -285,9 +285,13 @@ describe('Step 18 — backup / recovery (emulator)', () => {
     // studyPlans STAYS: its owner-only rules block is live.)
     // Referral tracking 28 Nov 2026: 91 → 92 — the `quizReferrals`
     // collection joined BACKUP_COLLECTIONS with the /free-quiz share.
-    expect(preflight.total).toBe(92);
+    // Digital Store 29 Nov 2026: 92 → 95 — the `usedTrxIds`,
+    // `storeOrders` and `storeComplaints` collections joined
+    // BACKUP_COLLECTIONS with /store (preflight total = collections
+    // + 3: users +2, settings +1 — see seedOnePerCollection).
+    expect(preflight.total).toBe(95);
     expect(preflight.perCollection).toHaveLength(BACKUP_COLLECTIONS.length);
-    expect(preflight.readsPercent).toBeCloseTo(92 / 500, 5);
+    expect(preflight.readsPercent).toBeCloseTo(95 / 500, 5);
     const backup = await buildBackup(db, OWNER_UID);
     expect(validateBackup(backup).ok).toBe(true);
     expect(Object.keys(backup.data).sort()).toEqual([...BACKUP_COLLECTIONS].sort());

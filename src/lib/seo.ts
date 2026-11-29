@@ -936,19 +936,20 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
       'Exam suggestion and model test PDFs — content verification is in progress. No PDF is for sale yet; once verified, you will be able to order from here.',
     crumbEn: 'Suggestion PDFs',
   },
-  // Digital Products (owner order 29 Nov 2026, 05:51): the 4 Gumroad
-  // products — BCS English bank $15, 1,000 words $12, 90-day planner
-  // $9, 100 ChatGPT prompts $7. Paid, sold on Gumroad; Eduvelto's
+  // Digital Store (owner order 29 Nov 2026, 06:32): the 4 Gumroad
+  // products sold in BDT — bKash/Nagad TrxID verify + download
+  // (PDF only; the CSVs stay on Gumroad). /digital-products
+  // 301-redirects here (see functions/[[path]].js). Eduvelto's
   // own tools and questions stay free.
-  '/digital-products': {
-    title: 'ডিজিটাল প্রোডাক্ট — BCS, ব্যাংক ও ভর্তি প্রস্তুতি | Eduvelto',
+  '/store': {
+    title: 'ডিজিটাল স্টোর — BCS, ব্যাংক ও ভর্তি প্রস্তুতি | Eduvelto',
     description:
-      'পেইড ডিজিটাল প্রোডাক্ট — বিসিএস ইংরেজি প্রশ্নব্যাংক $15, ১,০০০ ইংরেজি শব্দ $12, ৯০ দিনের স্টাডি প্ল্যানার $9, ১০০ ChatGPT প্রম্পট $7। Gumroad-এ বিক্রি হয়; Eduvelto-র টুল ও প্রশ্ন সম্পূর্ণ ফ্রি।',
-    crumb: 'ডিজিটাল প্রোডাক্ট',
-    titleEn: 'Digital Products — BCS, Bank & Admission Prep | Eduvelto',
+      'পেইড ডিজিটাল প্রোডাক্ট — বিসিএস ইংরেজি প্রশ্নব্যাংক ৳১৪৯, ১,০০০ ইংরেজি শব্দ ৳৭৯, ৯০ দিনের স্টাডি প্ল্যানার ৳৪৯, ১০০ ChatGPT প্রম্পট ৳৪৯। বিকাশ/নগদে টাকায় কিনুন — পেমেন্ট করে TrxID দিন, PDF ডাউনলোড করুন; আন্তর্জাতিক ক্রেতাদের জন্য Gumroad (USD)। Eduvelto-র টুল ও প্রশ্ন সম্পূর্ণ ফ্রি।',
+    crumb: 'ডিজিটাল স্টোর',
+    titleEn: 'Digital Store — BCS, Bank & Admission Prep | Eduvelto',
     descriptionEn:
-      'Paid digital products — BCS English question bank $15, 1,000 English words $12, 90-day study planner $9, 100 ChatGPT prompts $7. Sold on Gumroad; Eduvelto’s tools and questions are completely free.',
-    crumbEn: 'Digital Products',
+      'Paid digital products — BCS English question bank ৳149, 1,000 English words ৳79, 90-day study planner ৳49, 100 ChatGPT prompts ৳49. Pay in taka with bKash/Nagad — pay, enter the TrxID, download the PDF; international buyers pay in USD on Gumroad. Eduvelto’s tools and questions are completely free.',
+    crumbEn: 'Digital Store',
   },
   // Phase 2 (25 Nov 2026): canonical URL is /privacy-policy; the old
   // /privacy URL 301-redirects to it (see langRouting.ts).

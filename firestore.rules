@@ -2372,6 +2372,81 @@ service cloud.firestore {
       allow delete: if false;
     }
 
+    // ---------- store (29 Nov 2026 — Digital Store /store)
+    // usedTrxIds: one doc per TrxID ever submitted, ID = the
+    // UPPERCASE TrxID, doc contains only {usedAt, product}. The
+    // duplicate check is a single-doc get by ID — anyone may get one
+    // doc (that IS the check). List is admin-only: a client must
+    // never enumerate TrxIDs. Admin list is needed for the daily
+    // backup (this collection is in BACKUP_COLLECTIONS) and for the
+    // owner to audit claims. Create is format-checked (8–10 uppercase
+    // alphanumeric — bKash 10, Nagad 8–10); update/delete never.
+    match /usedTrxIds/{trxId} {
+      allow get: if true;
+      allow list: if isAdmin();
+      allow create: if onlyKeys(['usedAt', 'product'])
+        && trxId.matches('^[A-Z0-9]{8,10}$')
+        && request.resource.data.product in ['p3', 'p5', 'p7', 'p8']
+        && request.resource.data.usedAt is timestamp;
+      allow update, delete: if false;
+    }
+
+    // storeOrders: one doc per paid-product order. Create-only from
+    // the client (exact keys, mobile 013–019, per-method TrxID length
+    // — bKash exactly 10, Nagad 8–10 — amount positive). Read is
+    // owner/admin only (the admin view + daily backup); the client
+    // never reads orders back. The TrxID checks are format +
+    // duplicate ONLY — they do NOT verify that a payment was made;
+    // the owner matches orders against the bKash/Nagad statement
+    // (see the admin CSV). Never claim otherwise.
+    match /storeOrders/{orderId} {
+      allow read: if isAdmin();
+      allow create: if onlyKeys(['name', 'mobile', 'method', 'productId', 'productName', 'trxId', 'amount', 'createdAt'])
+        && isStr(request.resource.data.name, 100)
+        && isStr(request.resource.data.mobile, 11)
+        && request.resource.data.mobile.matches('^01[3-9][0-9]{8}$')
+        && request.resource.data.method in ['bkash', 'nagad']
+        && request.resource.data.productId in ['p3', 'p5', 'p7', 'p8']
+        && isStr(request.resource.data.productName, 200)
+        && ((request.resource.data.method == 'bkash'
+          && request.resource.data.trxId.matches('^[A-Z0-9]{10}$'))
+          || (request.resource.data.method == 'nagad'
+          && request.resource.data.trxId.matches('^[A-Z0-9]{8,10}$')))
+        && request.resource.data.amount is number
+        && request.resource.data.amount > 0
+        && request.resource.data.amount <= 100000
+        && request.resource.data.createdAt is timestamp;
+      allow update, delete: if false;
+    }
+
+    // storeComplaints: one doc per store complaint, with the
+    // payment-proof image stored in Firebase Storage (path in
+    // imagePath, never the raw file). Create-only from the client:
+    // type is one of five codes, TrxID is REQUIRED for the three
+    // payment/download/file types and optional ('' or 8–10 alnum)
+    // for the other two, imagePath must be a store-complaints path.
+    // Read is owner/admin only. The picture itself is required by
+    // the client form AND by this rule (imagePath is a required key).
+    match /storeComplaints/{complaintId} {
+      allow read: if isAdmin();
+      allow create: if onlyKeys(['type', 'name', 'mobile', 'trxId', 'details', 'imagePath', 'productId', 'productName', 'createdAt'])
+        && request.resource.data.type in ['payment-not-downloaded', 'wrong-file', 'file-broken', 'money-deducted-no-trxid', 'other']
+        && isStr(request.resource.data.name, 100)
+        && isStr(request.resource.data.mobile, 11)
+        && request.resource.data.mobile.matches('^01[3-9][0-9]{8}$')
+        && ((request.resource.data.type in ['payment-not-downloaded', 'wrong-file', 'file-broken']
+          && request.resource.data.trxId.matches('^[A-Z0-9]{8,10}$'))
+          || (request.resource.data.type in ['money-deducted-no-trxid', 'other']
+          && (request.resource.data.trxId == '' || request.resource.data.trxId.matches('^[A-Z0-9]{8,10}$'))))
+        && isStr(request.resource.data.details, 2000)
+        && isStr(request.resource.data.imagePath, 300)
+        && request.resource.data.imagePath.matches('^store-complaints/[a-z0-9]+/[0-9]+-[a-f0-9]+\\.(jpg|jpeg|png)$')
+        && request.resource.data.productId in ['p3', 'p5', 'p7', 'p8']
+        && isStr(request.resource.data.productName, 200)
+        && request.resource.data.createdAt is timestamp;
+      allow update, delete: if false;
+    }
+
     // ---------- donations (Phase 3, 25 Nov 2026 — "Support Eduvelto")
     // Anyone (signed out included) may record a donation with
     // exactly {name, amount, trxId, createdAt} — name 1–100 chars,

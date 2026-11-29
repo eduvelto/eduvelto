@@ -1,0 +1,493 @@
+// Eduvelto — Digital Store (/store, owner order 29 Nov 2026, 06:32).
+//
+// The store sells the same 4 Gumroad products in BDT, for Bangladeshi
+// buyers. Gumroad stays ONLY as the international/USD option (instant
+// download there). The BDT path is a TrxID verify + download flow:
+//
+//   1. The buyer pays by bKash/Nagad Send Money to the SAME number
+//      the support modal shows (QPG_PAYMENT_NUMBER — never invent a
+//      payment number; the literal digits live only in
+//      lib/questionPaper.ts).
+//   2. The buyer enters name + payment mobile + TrxID. The system
+//      checks, in order: (a) mobile is 11 digits starting 013–019;
+//      (b) TrxID format — bKash exactly 10 alphanumeric chars,
+//      Nagad 8–10 (web check 29 Nov 2026: bKash issues 10-char
+//      TrxIDs, Nagad 8–10, typically 8 — so the form asks which
+//      method was used and validates per method); (c) the TrxID
+//      was NOT used before (single-doc get on usedTrxIds/<TRXID>).
+//   3. If all three pass, the order + the usedTrxIds doc are written
+//      in one Firestore transaction (the transaction re-checks the
+//      TrxID inside, so two same-second submissions cannot both
+//      pass), then the PDF download starts immediately.
+//   4. The receipt is saved in the buyer's browser localStorage and
+//      shown on screen; an optional one-tap button sends the receipt
+//      to Eduvelto WhatsApp (the buyer taps it — nothing is sent
+//      automatically; a fully automatic website-to-WhatsApp message
+//      needs the WhatsApp Business API, not part of this build).
+//
+// HONESTY — never claim payment was verified: the three checks are
+// FORMAT + DUPLICATE ONLY. A fresh, correctly formatted TrxID still
+// downloads free. The real payment check is the owner matching
+// orders against the bKash/Nagad statement — the admin CSV
+// (see storeAdmin.ts) exists for exactly that. The page and the
+// admin view both say this plainly.
+//
+// Complaints (owner addition 29 Nov 2026, 06:34): a buyer can file
+// a complaint with a REQUIRED payment-proof picture (jpg/png,
+// max 5 MB, uploaded to Firebase Storage) + the complaint record
+// in `storeComplaints`. TrxID is required for payment/download/
+// file complaints, optional for the other two types.
+
+import {
+  addDoc,
+  collection,
+  doc,
+  getDoc,
+  runTransaction,
+  serverTimestamp,
+  type Firestore,
+} from 'firebase/firestore';
+import {
+  ref,
+  uploadBytes,
+  type FirebaseStorage,
+} from 'firebase/storage';
+import { db, storage } from '../firebase';
+import {
+  EDUVELTO_WHATSAPP_NUMBER,
+  normalizeBkashNumber,
+} from './referrals';
+
+/** Minimal key/value store (localStorage shape) — the receipt
+ *  helpers take one so tests can pass an in-memory store. */
+export interface StringStorage {
+  getItem(key: string): string | null;
+  setItem(key: string, value: string): void;
+}
+
+export type StoreProductId = 'p3' | 'p5' | 'p7' | 'p8';
+export type PaymentMethod = 'bkash' | 'nagad';
+
+export const STORE_ORDERS_COLLECTION = 'storeOrders';
+export const USED_TRX_IDS_COLLECTION = 'usedTrxIds';
+export const STORE_COMPLAINTS_COLLECTION = 'storeComplaints';
+
+/** BDT prices — owner's 70%-off local model (29 Nov 2026). These
+ *  are the MAIN prices on the store; the USD/Gumroad price is only
+ *  the secondary international option. */
+export const STORE_BDT: Record<StoreProductId, number> = {
+  p3: 149,
+  p5: 79,
+  p7: 49,
+  p8: 49,
+};
+
+export interface StoreProduct {
+  id: StoreProductId;
+  /** Product name — English on both languages (the Gumroad title). */
+  nameEn: string;
+  /** USD price exactly as listed on Gumroad (international only). */
+  priceUsd: number;
+  gumroadUrl: string;
+  /** The file the BDT flow downloads — PDF only (the CSVs stay on
+   *  Gumroad; they are NOT part of this flow). */
+  pdfPath: string;
+  pdfFilename: string;
+  lineBn: string;
+  lineEn: string;
+}
+
+/** The 4 product PDFs live in public/products/ under non-guessable
+ *  names (copied 29 Nov 2026 from the Gumroad files; md5-verified
+ *  identical to the sources). */
+export const STORE_PRODUCTS: StoreProduct[] = [
+  {
+    id: 'p3',
+    nameEn: 'BCS English Premium Question Bank — 500 Questions with Bangla Explanations',
+    priceUsd: 15,
+    gumroadUrl: 'https://bindoorah.gumroad.com/l/gvtniz',
+    pdfPath: '/products/p3-28ea08fda1bb4bdb.pdf',
+    pdfFilename: 'BCS-English-Premium-Question-Bank.pdf',
+    lineBn:
+      'বিসিএস ইংরেজির ৫০০টি নতুন লেখা অনুশীলন প্রশ্ন — প্রতিটি উত্তরের বাংলা ব্যাখ্যাসহ। গ্রামার, ভোকাবুলারি, ইডিয়ম ও প্রিপজিশন।',
+    lineEn:
+      '500 newly written BCS English practice questions with a Bangla explanation for every answer. Covers grammar, vocabulary, idioms & phrases, prepositions.',
+  },
+  {
+    id: 'p5',
+    nameEn: '1,000 Essential English Words for IELTS, BCS & Bank Jobs',
+    priceUsd: 12,
+    gumroadUrl: 'https://bindoorah.gumroad.com/l/tiiohd',
+    pdfPath: '/products/p5-bf36e5ac9070277e.pdf',
+    pdfFilename: '1000-Essential-English-Words.pdf',
+    lineBn:
+      'IELTS, বিসিএস, ব্যাংক ও ভর্তি পরীক্ষার জন্য বাছাই করা ১,০০০টি ইংরেজি শব্দ — বাংলা অর্থ, উচ্চারণের ইঙ্গিত ও ব্যবহারসহ।',
+    lineEn:
+      '1,000 English words chosen for IELTS, BCS, Bank and admission exams — each with Bangla meaning, pronunciation hint and a common collocation.',
+  },
+  {
+    id: 'p7',
+    nameEn: '90-Day Study Planner for BCS, Bank & Admission Aspirants',
+    priceUsd: 9,
+    gumroadUrl: 'https://bindoorah.gumroad.com/l/qbmea',
+    pdfPath: '/products/p7-df0a3de4e7aa1b9c.pdf',
+    pdfFilename: '90-Day-Study-Planner.pdf',
+    lineBn:
+      'বিসিএস, ব্যাংক, প্রাইমারি, NTRCA ও জাতীয় বিশ্ববিদ্যালয় ভর্তি প্রস্তুতির জন্য ৯০ দিনের পূর্ণাঙ্গ পড়ার পরিকল্পনা — ১২ সপ্তাহের দিন-দিন কাজ ও রিভিশনসহ।',
+    lineEn:
+      'A complete 90-day study plan for BCS, Bank, Primary, NTRCA and National University admission preparation — day-by-day tasks for 12 weeks, with revision.',
+  },
+  {
+    id: 'p8',
+    nameEn: '100 ChatGPT Prompts for BCS, Bank & Admission Aspirants',
+    priceUsd: 7,
+    gumroadUrl: 'https://bindoorah.gumroad.com/l/nlhmet',
+    pdfPath: '/products/p8-783a1d1820760ce8.pdf',
+    pdfFilename: '100-ChatGPT-Prompts.pdf',
+    lineBn:
+      '১০০টি কপি-পেস্ট ChatGPT প্রম্পট — MCQ অনুশীলন সেট বানানো, কঠিন বিষয় বোঝা, ভোকাবুলারি তালিকা ও ধাপে ধাপে গণিত।',
+    lineEn:
+      '100 copy-paste prompts that turn ChatGPT into a study partner: generate MCQ practice sets, explain hard concepts, build vocab lists, solve math step by step.',
+  },
+];
+
+export function storeProductById(id: StoreProductId): StoreProduct {
+  return STORE_PRODUCTS.find((p) => p.id === id) ?? STORE_PRODUCTS[0];
+}
+
+// ---------------------------------------------------------------------------
+// Check (a): payment mobile number — 11 digits, starting 013–019.
+// Bangla digits are normalised first (same helper as the referral
+// bKash check). The looser referrals.validateBkashNumber (01 + any
+// 9 digits) is NOT enough here — the brief requires 013–019.
+// ---------------------------------------------------------------------------
+
+export function isValidStoreMobile(mobile: string): boolean {
+  const n = normalizeBkashNumber(mobile);
+  return /^01[3-9]\d{8}$/.test(n);
+}
+
+// ---------------------------------------------------------------------------
+// Check (b): TrxID format, per payment method. bKash issues exactly
+// 10 alphanumeric chars; Nagad 8–10 (typically 8). The doc ID in
+// usedTrxIds is the UPPERCASE TrxID, so the check is case-insensitive
+// and the stored value is always uppercase.
+// ---------------------------------------------------------------------------
+
+export function normalizeStoreTrxId(trxId: string): string {
+  return trxId.trim().toUpperCase();
+}
+
+export function isValidStoreTrxId(trxId: string, method: PaymentMethod): boolean {
+  const t = trxId.trim();
+  if (method === 'bkash') return /^[A-Za-z0-9]{10}$/.test(t);
+  return /^[A-Za-z0-9]{8,10}$/.test(t);
+}
+
+// ---------------------------------------------------------------------------
+// Check (c) + write: the duplicate check is a single-doc get on
+// usedTrxIds/<TRXID-UPPERCASE>. The write is one transaction: the
+// TrxID is re-checked inside the transaction, then the order doc +
+// the usedTrxIds doc are written together. If the TrxID is already
+// used, nothing is written and the caller gets reason 'duplicate'.
+// The amount is always the product's canonical BDT price — the
+// buyer cannot set it.
+// ---------------------------------------------------------------------------
+
+export interface StoreOrderInput {
+  name: string;
+  mobile: string;
+  method: PaymentMethod;
+  productId: StoreProductId;
+  trxId: string;
+}
+
+export type SubmitStoreOrderResult =
+  | { ok: true; orderId: string }
+  | { ok: false; reason: 'duplicate' | 'invalid' | 'unavailable' };
+
+export async function submitStoreOrder(
+  input: StoreOrderInput,
+  firestoreDb: Firestore | null = db,
+): Promise<SubmitStoreOrderResult> {
+  if (!firestoreDb) return { ok: false, reason: 'unavailable' };
+  const name = input.name.trim();
+  if (name.length === 0 || name.length > 100) return { ok: false, reason: 'invalid' };
+  if (!isValidStoreMobile(input.mobile)) return { ok: false, reason: 'invalid' };
+  if (!isValidStoreTrxId(input.trxId, input.method)) return { ok: false, reason: 'invalid' };
+  const product = STORE_PRODUCTS.find((p) => p.id === input.productId);
+  if (!product) return { ok: false, reason: 'invalid' };
+  const trxId = normalizeStoreTrxId(input.trxId);
+  const mobile = normalizeBkashNumber(input.mobile);
+  try {
+    const orderId = await runTransaction(firestoreDb, async (tx) => {
+      const trxRef = doc(firestoreDb, USED_TRX_IDS_COLLECTION, trxId);
+      const existing = await tx.get(trxRef);
+      if (existing.exists()) return null;
+      const orderRef = doc(collection(firestoreDb, STORE_ORDERS_COLLECTION));
+      tx.set(orderRef, {
+        name,
+        mobile,
+        method: input.method,
+        productId: product.id,
+        productName: product.nameEn,
+        trxId,
+        amount: STORE_BDT[product.id],
+        createdAt: serverTimestamp(),
+      });
+      tx.set(trxRef, { usedAt: serverTimestamp(), product: product.id });
+      return orderRef.id;
+    });
+    if (orderId === null) return { ok: false, reason: 'duplicate' };
+    return { ok: true, orderId };
+  } catch {
+    return { ok: false, reason: 'unavailable' };
+  }
+}
+
+/** Single-doc duplicate check (read-only, no write). Used by the
+ *  page to show the "already used" error before the submit runs. */
+export async function isTrxIdUnused(
+  trxId: string,
+  firestoreDb: Firestore | null = db,
+): Promise<boolean | null> {
+  if (!firestoreDb) return null;
+  try {
+    const snap = await getDoc(doc(firestoreDb, USED_TRX_IDS_COLLECTION, normalizeStoreTrxId(trxId)));
+    return !snap.exists();
+  } catch {
+    return null;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Receipt: saved in the buyer's browser localStorage after a
+// successful order, shown on screen. The receipt is the buyer's
+// proof — it is NOT sent anywhere automatically.
+// ---------------------------------------------------------------------------
+
+export interface StoreReceipt {
+  orderId: string;
+  productId: StoreProductId;
+  productName: string;
+  amount: number;
+  trxId: string;
+  name: string;
+  mobile: string;
+  method: PaymentMethod;
+  /** ISO timestamp of the order. */
+  time: string;
+}
+
+const STORE_RECEIPTS_KEY = 'eduvelto-store-receipts-v1';
+const STORE_RECEIPTS_MAX = 20;
+
+function receiptStorage(): StringStorage | null {
+  try {
+    if (typeof localStorage !== 'undefined') return localStorage;
+  } catch {
+    // Private mode / SSR — no receipt persistence.
+  }
+  return null;
+}
+
+export function saveStoreReceipt(receipt: StoreReceipt, store: StringStorage | null = receiptStorage()): void {
+  if (!store) return;
+  try {
+    const raw = store.getItem(STORE_RECEIPTS_KEY);
+    const list: StoreReceipt[] = raw ? (JSON.parse(raw) as StoreReceipt[]) : [];
+    list.unshift(receipt);
+    store.setItem(STORE_RECEIPTS_KEY, JSON.stringify(list.slice(0, STORE_RECEIPTS_MAX)));
+  } catch {
+    // Receipt persistence is best-effort — the download already happened.
+  }
+}
+
+export function loadStoreReceipts(store: StringStorage | null = receiptStorage()): StoreReceipt[] {
+  if (!store) return [];
+  try {
+    const raw = store.getItem(STORE_RECEIPTS_KEY);
+    if (!raw) return [];
+    const list = JSON.parse(raw) as StoreReceipt[];
+    return Array.isArray(list) ? list : [];
+  } catch {
+    return [];
+  }
+}
+
+/** Optional one-tap receipt-to-WhatsApp link (buyer taps it AFTER
+ *  the download has started — it never blocks or delays the
+ *  download). Western digits throughout so TrxID/amount copy
+ *  cleanly. The message is prefilled; the buyer still has to press
+ *  Send in WhatsApp — nothing reaches the owner automatically. */
+export function buildStoreReceiptMessage(receipt: StoreReceipt, lang: 'bn' | 'en'): string {
+  const method = receipt.method === 'bkash' ? 'bKash' : 'Nagad';
+  if (lang === 'bn') {
+    return (
+      'আসসালামু আলাইকুম! Eduvelto ডিজিটাল স্টোর থেকে কিনেছি।\n' +
+      `প্রোডাক্ট: ${receipt.productName}\n` +
+      `মূল্য: ৳${receipt.amount}\n` +
+      `পেমেন্ট মাধ্যম: ${method}\n` +
+      `TrxID: ${receipt.trxId}\n` +
+      `নাম: ${receipt.name}\n` +
+      `মোবাইল: ${receipt.mobile}\n` +
+      `সময়: ${receipt.time}`
+    );
+  }
+  return (
+    'Assalamu Alaikum! I bought from the Eduvelto Digital Store.\n' +
+    `Product: ${receipt.productName}\n` +
+    `Price: ৳${receipt.amount}\n` +
+    `Payment method: ${method}\n` +
+    `TrxID: ${receipt.trxId}\n` +
+    `Name: ${receipt.name}\n` +
+    `Mobile: ${receipt.mobile}\n` +
+    `Time: ${receipt.time}`
+  );
+}
+
+export function buildStoreReceiptWhatsAppUrl(receipt: StoreReceipt, lang: 'bn' | 'en'): string {
+  const text = encodeURIComponent(buildStoreReceiptMessage(receipt, lang));
+  return `https://wa.me/${EDUVELTO_WHATSAPP_NUMBER}?text=${text}`;
+}
+
+// ---------------------------------------------------------------------------
+// Complaints (owner addition 29 Nov 2026, 06:34).
+// ---------------------------------------------------------------------------
+
+export const COMPLAINT_TYPES = [
+  'payment-not-downloaded',
+  'wrong-file',
+  'file-broken',
+  'money-deducted-no-trxid',
+  'other',
+] as const;
+
+export type ComplaintType = (typeof COMPLAINT_TYPES)[number];
+
+export const COMPLAINT_TYPE_LABELS: Record<ComplaintType, { bn: string; en: string }> = {
+  'payment-not-downloaded': { bn: 'পেমেন্ট করেছি, ডাউনলোড হয়নি', en: 'I paid, but the download did not happen' },
+  'wrong-file': { bn: 'ভুল ফাইল পেয়েছি', en: 'I received the wrong file' },
+  'file-broken': { bn: 'ফাইল খুলছে না বা নষ্ট', en: 'The file does not open or is damaged' },
+  'money-deducted-no-trxid': { bn: 'টাকা কেটেছে, TrxID পাইনি', en: 'Money was deducted, but I did not get a TrxID' },
+  other: { bn: 'অন্য সমস্যা', en: 'Other problem' },
+};
+
+/** TrxID is required for the payment/download/file types. For
+ *  "money deducted, no TrxID" the buyer BY DEFINITION has no TrxID,
+ *  and for "other" it is optional. */
+export function isTrxIdRequiredForComplaint(type: ComplaintType): boolean {
+  return type === 'payment-not-downloaded' || type === 'wrong-file' || type === 'file-broken';
+}
+
+/** A complaint TrxID may be bKash (10) or Nagad (8–10) — the form
+ *  has no method selector, so the union 8–10 is accepted. */
+export function isValidComplaintTrxId(trxId: string): boolean {
+  return /^[A-Za-z0-9]{8,10}$/.test(trxId.trim());
+}
+
+export const COMPLAINT_IMAGE_MAX_BYTES = 5 * 1024 * 1024;
+export const COMPLAINT_IMAGE_TYPES = ['image/jpeg', 'image/png'] as const;
+
+export type ComplaintImageError = 'missing' | 'type' | 'size';
+
+/** The picture is REQUIRED — the form must not submit without one.
+ *  Validates type (jpg/png) and size (max 5 MB) before any upload. */
+export function validateComplaintImage(
+  file: { type: string; size: number } | null | undefined,
+): { ok: true } | { ok: false; reason: ComplaintImageError } {
+  if (!file) return { ok: false, reason: 'missing' };
+  if (!COMPLAINT_IMAGE_TYPES.includes(file.type as (typeof COMPLAINT_IMAGE_TYPES)[number])) {
+    return { ok: false, reason: 'type' };
+  }
+  if (file.size > COMPLAINT_IMAGE_MAX_BYTES) return { ok: false, reason: 'size' };
+  return { ok: true };
+}
+
+/** Storage path for a complaint picture: store-complaints/<product>/
+ *  <epoch-ms>-<8 hex>.jpg|png. Random suffix so two complaints never
+ *  collide; the shape is enforced by the Storage + Firestore rules. */
+export function complaintImagePath(
+  productId: StoreProductId,
+  file: { type: string; name: string },
+): string {
+  const ext = file.type === 'image/png' ? 'png' : 'jpg';
+  const rand = Array.from({ length: 8 }, () =>
+    '0123456789abcdef'[Math.floor(Math.random() * 16)],
+  ).join('');
+  return `store-complaints/${productId}/${Date.now()}-${rand}.${ext}`;
+}
+
+export type UploadComplaintImageResult =
+  | { ok: true; path: string }
+  | { ok: false; reason: 'invalid' | 'unavailable' };
+
+export async function uploadComplaintImage(
+  file: File,
+  productId: StoreProductId,
+  storageInstance: FirebaseStorage | null = storage,
+): Promise<UploadComplaintImageResult> {
+  if (!validateComplaintImage(file).ok) return { ok: false, reason: 'invalid' };
+  if (!storageInstance) return { ok: false, reason: 'unavailable' };
+  const path = complaintImagePath(productId, file);
+  try {
+    await uploadBytes(ref(storageInstance, path), file, { contentType: file.type });
+    return { ok: true, path };
+  } catch {
+    return { ok: false, reason: 'unavailable' };
+  }
+}
+
+export interface StoreComplaintInput {
+  type: ComplaintType;
+  name: string;
+  mobile: string;
+  /** '' when the buyer has none (allowed only for the two types
+   *  where TrxID is optional). */
+  trxId: string;
+  details: string;
+  imagePath: string;
+  productId: StoreProductId;
+}
+
+export type SubmitStoreComplaintResult =
+  | { ok: true; complaintId: string }
+  | { ok: false; reason: 'invalid' | 'unavailable' };
+
+export async function submitStoreComplaint(
+  input: StoreComplaintInput,
+  firestoreDb: Firestore | null = db,
+): Promise<SubmitStoreComplaintResult> {
+  if (!firestoreDb) return { ok: false, reason: 'unavailable' };
+  const name = input.name.trim();
+  if (name.length === 0 || name.length > 100) return { ok: false, reason: 'invalid' };
+  if (!isValidStoreMobile(input.mobile)) return { ok: false, reason: 'invalid' };
+  const trxId = normalizeStoreTrxId(input.trxId);
+  if (isTrxIdRequiredForComplaint(input.type)) {
+    if (!isValidComplaintTrxId(trxId)) return { ok: false, reason: 'invalid' };
+  } else if (trxId !== '' && !isValidComplaintTrxId(trxId)) {
+    return { ok: false, reason: 'invalid' };
+  }
+  if (input.details.trim().length > 2000) return { ok: false, reason: 'invalid' };
+  if (!/^store-complaints\/[a-z0-9]+\/[0-9]+-[a-f0-9]+\.(jpg|jpeg|png)$/.test(input.imagePath)) {
+    return { ok: false, reason: 'invalid' };
+  }
+  const product = STORE_PRODUCTS.find((p) => p.id === input.productId);
+  if (!product) return { ok: false, reason: 'invalid' };
+  try {
+    const refDoc = await addDoc(collection(firestoreDb, STORE_COMPLAINTS_COLLECTION), {
+      type: input.type,
+      name,
+      mobile: normalizeBkashNumber(input.mobile),
+      trxId,
+      details: input.details.trim(),
+      imagePath: input.imagePath,
+      productId: product.id,
+      productName: product.nameEn,
+      createdAt: serverTimestamp(),
+    });
+    return { ok: true, complaintId: refDoc.id };
+  } catch {
+    return { ok: false, reason: 'unavailable' };
+  }
+}

@@ -43,6 +43,12 @@ export async function onRequest(context) {
     '/en/tools/pdf-page-extractor': '/en/tools/pdf-splitter',
     '/bn/tools/jpg-to-pdf': '/bn/tools/image-to-pdf',
     '/en/tools/jpg-to-pdf': '/en/tools/image-to-pdf',
+    // 29 Nov 2026 (Digital Store): /digital-products is replaced by
+    // /store — the old URL 301s to the canonical store (bare + both
+    // languages). Same map, same 301, query preserved.
+    '/digital-products': '/store',
+    '/bn/digital-products': '/bn/store',
+    '/en/digital-products': '/en/store',
   };
   const cleanPath = path.length > 1 && path.endsWith('/') ? path.slice(0, -1) : path;
   if (TOOL_REDIRECTS[cleanPath]) {

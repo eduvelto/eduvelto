@@ -185,6 +185,7 @@ const AdminJobDomainsPage = lazy(() => import('./pages/AdminJobDomainsPage'));
 const AdminAdmissionsPage = lazy(() => import('./pages/AdminAdmissionsPage'));
 const AdminAnalyticsPage = lazy(() => import('./pages/AdminAnalyticsPage'));
 const AdminReferralsPage = lazy(() => import('./pages/AdminReferralsPage'));
+const AdminStorePage = lazy(() => import('./pages/AdminStorePage'));
 const AdminSettingsPage = lazy(() => import('./pages/AdminSettingsPage'));
 const OwnerSecurityPage = lazy(() => import('./pages/OwnerSecurityPage'));
 const AdminContentPage = lazy(() => import('./pages/AdminContentPage'));
@@ -241,9 +242,10 @@ const SupportPage = lazy(() => import('./pages/SupportPage'));
 // gate in lib/orders.ts stays off); same /:lang pattern as
 // /support. */
 const SuggestionsPage = lazy(() => import('./pages/SuggestionsPage'));
-// Digital Products (owner order 29 Nov 2026, 05:51: "bosaw") — the
-// 4 Gumroad products in front of buyers; paid, links out to Gumroad.
-const DigitalProductsPage = lazy(() => import('./pages/DigitalProductsPage'));
+// Digital Store (owner order 29 Nov 2026, 06:32) — the 4 Gumroad
+// products sold in BDT via bKash/Nagad TrxID verify + download;
+// /digital-products 301-redirects here (see functions/[[path]].js).
+const StorePage = lazy(() => import('./pages/StorePage'));
 // STAGING MERGE (scale #4): FounderPage added as lazy — the scale branch
 // was based on f112b5c (pre-founder) and had no /founder route at all;
 // main 054c230 + the live site do, so the route is restored here.
@@ -894,9 +896,10 @@ export default function App() {
             honest coming-soon page (no verified PDF yet); same
             /:lang duplicate-routes pattern as /support. */}
         <Route path="suggestions" element={<SuggestionsPage />} />
-        {/* Digital Products (owner order 29 Nov 2026, 05:51): the 4
-            Gumroad products — paid, buy links go out to Gumroad. */}
-        <Route path="digital-products" element={<DigitalProductsPage />} />
+        {/* Digital Store (owner order 29 Nov 2026, 06:32): the 4
+            Gumroad products sold in BDT — bKash/Nagad TrxID verify +
+            download. /digital-products 301-redirects here. */}
+        <Route path="store" element={<StorePage />} />
         <Route path="privacy-policy" element={<PrivacyPage />} />
         <Route path="terms" element={<TermsPage />} />
         {/* Brand-SEO wave 1 (24 Nov 2026, F-08): trust/policy pages
@@ -1056,6 +1059,9 @@ export default function App() {
           <Route path="admissions/questions" element={<NuQuestionWorkbenchGuard><AdminNuQuestionsPage /></NuQuestionWorkbenchGuard>} />
           <Route path="analytics" element={<AdminAnalyticsPage />} />
           <Route path="referrals" element={<AdminReferralsPage />} />
+          {/* Digital Store admin (29 Nov 2026): order log + CSV for
+              statement-matching, complaint list with picture preview. */}
+          <Route path="store" element={<AdminStorePage />} />
           <Route path="settings" element={<AdminSettingsPage />} />
           <Route path="security" element={<OwnerSecurityPage />} />
           <Route path="content" element={<AdminContentPage />} />

@@ -41,8 +41,10 @@
  *     merge (`appVersion` + `config`), +1 at the homepage-redesign
  *     merge (`newsletterSubscribers`), 24 Nov 2026; the count has
  *     since grown past 84 through later merges (bank, Job Prep,
- *     Phase 3, QPG) to 88, +1 on 28 Nov 2026 (`quizReferrals`) = 89
- *     — see BACKUP_COLLECTIONS for the live list).
+ *     Phase 3, QPG) to 88, +1 on 28 Nov 2026 (`quizReferrals`) = 89,
+ *     +3 on 29 Nov 2026 (`usedTrxIds`, `storeOrders`,
+ *     `storeComplaints`) = 92 — see BACKUP_COLLECTIONS for the live
+ *     list).
  *     `settings` is read doc-by-doc (features + ads) because the rules
  *     have no collection-level match for it (Step 18, F-2). `config` is
  *     read doc-by-doc too (appVersion): its read rule is
@@ -276,6 +278,13 @@ export const BACKUP_COLLECTIONS: string[] = [
   // referral codes + visitor counts must be backed up or the
   // leaderboard history is lost. Read is owner/admin only.)
   'quizReferrals',
+  // Added 29 Nov 2026 (Digital Store — the TrxID duplicate-check
+  // index, the paid-product orders and the buyer complaints must be
+  // backed up or the owner loses the payment-matching audit trail.
+  // Read is owner/admin only for all three.)
+  'usedTrxIds',
+  'storeOrders',
+  'storeComplaints',
 ];
 
 /**
