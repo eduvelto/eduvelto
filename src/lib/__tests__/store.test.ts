@@ -13,6 +13,7 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
   COMPLAINT_IMAGE_MAX_BYTES,
+  COMPLAINT_UPLOAD_TIMEOUT_MS,
   buildStoreReceiptMessage,
   buildStoreReceiptWhatsAppUrl,
   complaintImagePath,
@@ -29,6 +30,7 @@ import {
   submitStoreOrder,
   uploadComplaintImage,
   validateComplaintImage,
+  withTimeout,
   type StoreReceipt,
 } from '../store';
 
@@ -185,6 +187,14 @@ describe('receipt (localStorage)', () => {
     const url = buildStoreReceiptWhatsAppUrl(receipt, 'bn');
     expect(url.startsWith('https://wa.me/')).toBe(true);
     expect(url).toContain(encodeURIComponent('AB12CD34EF'));
+  });
+  it('withTimeout resolves a fast promise and rejects a slow one', async () => {
+    await expect(withTimeout(Promise.resolve('ok'), 1000)).resolves.toBe('ok');
+    await expect(withTimeout(new Promise(() => {}), 10)).rejects.toThrow('timeout');
+  });
+
+  it('the complaint upload fails fast (30s), never hangs on retries', () => {
+    expect(COMPLAINT_UPLOAD_TIMEOUT_MS).toBe(30_000);
   });
 });
 

@@ -388,6 +388,22 @@ export function isValidComplaintTrxId(trxId: string): boolean {
 
 export const COMPLAINT_IMAGE_MAX_BYTES = 5 * 1024 * 1024;
 export const COMPLAINT_IMAGE_TYPES = ['image/jpeg', 'image/png'] as const;
+/** Upload timeout: the Storage SDK retries a failed upload for
+ *  minutes by default — when Storage is unreachable (e.g. not yet
+ *  enabled in the project) the buyer would stare at a spinner
+ *  instead of getting the plain error. Fail fast instead. */
+export const COMPLAINT_UPLOAD_TIMEOUT_MS = 30_000;
+
+/** Race a promise against a timeout (exported for unit tests). */
+export function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const timeout = new Promise<T>((_, reject) => {
+    timer = setTimeout(() => reject(new Error('timeout')), ms);
+  });
+  return Promise.race([promise, timeout]).finally(() => {
+    if (timer !== undefined) clearTimeout(timer);
+  });
+}
 
 export type ComplaintImageError = 'missing' | 'type' | 'size';
 
@@ -431,7 +447,12 @@ export async function uploadComplaintImage(
   if (!storageInstance) return { ok: false, reason: 'unavailable' };
   const path = complaintImagePath(productId, file);
   try {
-    await uploadBytes(ref(storageInstance, path), file, { contentType: file.type });
+    // Fail fast: without this the SDK retries an unreachable
+    // Storage backend for minutes and the form hangs on its spinner.
+    await withTimeout(
+      uploadBytes(ref(storageInstance, path), file, { contentType: file.type }),
+      COMPLAINT_UPLOAD_TIMEOUT_MS,
+    );
     return { ok: true, path };
   } catch {
     return { ok: false, reason: 'unavailable' };
