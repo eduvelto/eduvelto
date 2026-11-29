@@ -236,7 +236,7 @@ export function nursingMockPlan(courseSlug: string): NursingMockPlan | null {
       sections: [
         { chunkSlug: 'admission-nursing-bangla', subjectBn: 'বাংলা', subjectEn: 'Bangla', count: 8 },
         { chunkSlug: 'admission-nursing-english', subjectBn: 'ইংরেজি', subjectEn: 'English', count: 10 },
-        { chunkSlug: 'admission-nursing-math', subjectBn: 'গণিত', subjectEn: 'Mathematics', count: 5 },
+        { chunkSlug: 'admission-nursing-mathematics', subjectBn: 'গণিত', subjectEn: 'Mathematics', count: 5 },
         { chunkSlug: 'admission-nursing-biology', subjectBn: 'জীববিজ্ঞান', subjectEn: 'Biology', count: 7 },
         { chunkSlug: 'admission-nursing-physics', subjectBn: 'পদার্থবিজ্ঞান', subjectEn: 'Physics', count: 7 },
         { chunkSlug: 'admission-nursing-chemistry', subjectBn: 'রসায়ন', subjectEn: 'Chemistry', count: 6 },
@@ -255,7 +255,7 @@ export function nursingMockPlan(courseSlug: string): NursingMockPlan | null {
     sections: [
       { chunkSlug: 'admission-nursing-bangla', subjectBn: 'বাংলা', subjectEn: 'Bangla', count: 10 },
       { chunkSlug: 'admission-nursing-english', subjectBn: 'ইংরেজি', subjectEn: 'English', count: 10 },
-      { chunkSlug: 'admission-nursing-math', subjectBn: 'গণিত', subjectEn: 'Mathematics', count: 5 },
+      { chunkSlug: 'admission-nursing-mathematics', subjectBn: 'গণিত', subjectEn: 'Mathematics', count: 5 },
       { chunkSlug: 'admission-nursing-general-science', subjectBn: 'সাধারণ বিজ্ঞান', subjectEn: 'General Science', count: 15 },
       { chunkSlug: 'admission-nursing-general-knowledge', subjectBn: 'সাধারণ জ্ঞান', subjectEn: 'General Knowledge', count: 10 },
     ],

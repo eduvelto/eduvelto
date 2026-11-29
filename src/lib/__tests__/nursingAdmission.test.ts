@@ -2,6 +2,8 @@
 // Pins the verified 2025-26 circular figures so a future edit cannot
 // silently swap in the OLD (pre-2025-26) pattern: BSc GPA 7.00 /
 // Biology 3.00 / Science 30 / GK 20 / GPA SSCx4 + HSCx6 / -0.25.
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import {
   NURSING_COURSES,
@@ -86,7 +88,7 @@ describe('nursingAdmission — practice mock plan', () => {
     const byChunk = new Map(plan.sections.map((s) => [s.chunkSlug, s.count]));
     expect(byChunk.get('admission-nursing-bangla')).toBe(8);
     expect(byChunk.get('admission-nursing-english')).toBe(10);
-    expect(byChunk.get('admission-nursing-math')).toBe(5);
+    expect(byChunk.get('admission-nursing-mathematics')).toBe(5);
     expect(byChunk.get('admission-nursing-biology')).toBe(7);
     expect(byChunk.get('admission-nursing-physics')).toBe(7);
     expect(byChunk.get('admission-nursing-chemistry')).toBe(6);
@@ -103,12 +105,36 @@ describe('nursingAdmission — practice mock plan', () => {
     const byChunk = new Map(plan.sections.map((s) => [s.chunkSlug, s.count]));
     expect(byChunk.get('admission-nursing-bangla')).toBe(10);
     expect(byChunk.get('admission-nursing-english')).toBe(10);
-    expect(byChunk.get('admission-nursing-math')).toBe(5);
+    expect(byChunk.get('admission-nursing-mathematics')).toBe(5);
     expect(byChunk.get('admission-nursing-general-science')).toBe(15);
     expect(byChunk.get('admission-nursing-general-knowledge')).toBe(10);
   });
 
   it('returns null for an unknown course', () => {
     expect(nursingMockPlan('unknown')).toBeNull();
+  });
+
+  it('every mock section chunkSlug exists in the generated manifest with enough questions (29 Nov 2026 — caught live: the plan used admission-nursing-math but the generated chunk is admission-nursing-mathematics, so the mock 404d and showed the load error)', () => {
+    const manifest = JSON.parse(
+      readFileSync(
+        fileURLToPath(
+          new URL('../../../public/practice-questions/manifest.json', import.meta.url),
+        ),
+        'utf8',
+      ),
+    ) as {
+      groups: { slug: string; count: number }[];
+    };
+    const bySlug = new Map(manifest.groups.map((g) => [g.slug, g.count]));
+    for (const courseSlug of ['bsc', 'diploma'] as const) {
+      const plan = nursingMockPlan(courseSlug)!;
+      for (const section of plan.sections) {
+        expect(
+          bySlug.has(section.chunkSlug),
+          `${courseSlug}: chunk ${section.chunkSlug} must exist in the manifest`,
+        ).toBe(true);
+        expect(bySlug.get(section.chunkSlug)).toBeGreaterThanOrEqual(section.count);
+      }
+    }
   });
 });
