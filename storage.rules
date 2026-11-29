@@ -1,0 +1,39 @@
+rules_version = '2';
+
+// Eduvelto — Firebase Storage rules (29 Nov 2026, Digital Store
+// complaints).
+//
+// One writable path only: store-complaints/<product>/<file>. A buyer
+// uploads ONE payment-proof picture with a complaint — jpg/png,
+// max 5 MB, create-only. The picture is read back only by the
+// owner/admin (the admin page mints a download URL; the URL carries
+// its own token, so the <img> works without further auth). No client
+// update/delete. Everything else is denied.
+//
+// The admin check mirrors the Firestore isAdmin() role check (role
+// admin/owner + isActive on the caller's users doc). Storage rules
+// can read Firestore docs with get() — one read per admin fetch,
+// only ever used from the admin page.
+
+service firebase.storage {
+  function isStoreAdmin() {
+    return request.auth != null
+      && get(/databases/(default)/documents/users/$(request.auth.uid)).data.role in ['admin', 'owner']
+      && get(/databases/(default)/documents/users/$(request.auth.uid)).data.isActive == true;
+  }
+
+  match /b/{bucket}/o {
+    match /store-complaints/{productId}/{fileName} {
+      allow create: if request.resource.contentType in ['image/jpeg', 'image/png']
+        && request.resource.size <= 5 * 1024 * 1024
+        && productId in ['p3', 'p5', 'p7', 'p8']
+        && fileName.matches('^[0-9]+-[a-f0-9]+\\.(jpg|jpeg|png)$');
+      allow read: if isStoreAdmin();
+      allow update, delete: if false;
+    }
+
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}
