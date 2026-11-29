@@ -43,8 +43,8 @@
  *     since grown past 84 through later merges (bank, Job Prep,
  *     Phase 3, QPG) to 88, +1 on 28 Nov 2026 (`quizReferrals`) = 89,
  *     +3 on 29 Nov 2026 (`usedTrxIds`, `storeOrders`,
- *     `storeComplaints`) = 92 — see BACKUP_COLLECTIONS for the live
- *     list).
+ *     `storeComplaints`) = 92, +1 on 29 Nov 2026 (`dailyStats`)
+ *     = 93 — see BACKUP_COLLECTIONS for the live list).
  *     `settings` is read doc-by-doc (features + ads) because the rules
  *     have no collection-level match for it (Step 18, F-2). `config` is
  *     read doc-by-doc too (appVersion): its read rule is
@@ -285,6 +285,10 @@ export const BACKUP_COLLECTIONS: string[] = [
   'usedTrxIds',
   'storeOrders',
   'storeComplaints',
+  // Added 29 Nov 2026 (free visitor counter — the per-day unique-
+  // visitor counts must be backed up or the daily history is lost.
+  // Single-doc read is public; list is owner/admin only.)
+  'dailyStats',
 ];
 
 /**

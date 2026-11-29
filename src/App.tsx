@@ -25,6 +25,7 @@ import {
 import { AdminGuard } from './components/AdminGuard';
 import { AppLoadingScreen } from './components/AppLoadingScreen';
 import { RouteSeo } from './components/RouteSeo';
+import { VisitCounter } from './components/VisitCounter';
 import { NuQuestionWorkbenchGuard } from './components/NuQuestionWorkbenchGuard';
 import { T, getStoredLanguage, useLanguage } from './i18n/LanguageContext';
 import { isSupportedLang, legacyRedirectTarget, resolveRootLang } from './lib/langRouting';
@@ -549,6 +550,9 @@ export default function App() {
           meta description, Open Graph, canonical + JSON-LD per public
           route. Renders nothing on auth/admin/founder routes. */}
       <RouteSeo />
+      {/* Free visitor counter (29 Nov 2026): one write per unique
+          browser per day, guarded by localStorage. Renders nothing. */}
+      <VisitCounter />
       {suspended ? (
         <main style={{ maxWidth: 720, margin: '0 auto', padding: '24px 16px', fontFamily: 'system-ui, sans-serif' }}>
           <div style={{ border: '1px solid var(--error)', borderRadius: 8, padding: '20px 16px', background: 'var(--error-bg)' }}>

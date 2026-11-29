@@ -10,6 +10,12 @@
 import { useEffect, useState } from 'react';
 import { getCeoCounts, LAST_VERIFIED_INVENTORY, type CeoCounts } from '../lib/ceo';
 import { formatBnNumber } from '../lib/admin';
+import {
+  dhakaDateKey,
+  getTodayUniqueVisitors,
+  getYesterdayUniqueVisitors,
+  yesterdayDateKey,
+} from '../lib/visitCounter';
 import { useLanguage } from '../i18n/LanguageContext';
 import { EmptyAdminBox, requireDb } from '../components/AdminShared';
 import { CeoEmpty, CeoSectionHead, CeoStatTile, CEO_ICON } from '../components/CeoShared';
@@ -21,6 +27,9 @@ export default function AdminAnalyticsPage() {
   const [period, setPeriod] = useState<Period>('30d');
   const [counts, setCounts] = useState<CeoCounts | null>(null);
   const [error, setError] = useState('');
+  // Free visitor counter (29 Nov 2026): unique browsers per Dhaka
+  // day. Null = not loaded yet; a loaded day with no doc is 0.
+  const [visits, setVisits] = useState<{ today: number; yesterday: number } | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -30,6 +39,19 @@ export default function AdminAnalyticsPage() {
         if (!cancelled) setCounts(c);
       } catch {
         if (!cancelled) setError(t({ bn: 'সংখ্যা লোড করা যায়নি — পরে আবার চেষ্টা করুন।', en: 'Counts could not be loaded — please try again later.' }));
+      }
+    })();
+    void (async () => {
+      try {
+        const db = requireDb();
+        const [today, yesterday] = await Promise.all([
+          getTodayUniqueVisitors(db),
+          getYesterdayUniqueVisitors(db),
+        ]);
+        if (!cancelled) setVisits({ today: today ?? 0, yesterday: yesterday ?? 0 });
+      } catch {
+        // Visits stay null → the tiles show '—' (never a fake 0).
+        if (!cancelled) setVisits(null);
       }
     })();
     return () => {
@@ -97,6 +119,34 @@ export default function AdminAnalyticsPage() {
           labelEn="Total Books"
           subBn={counts && !counts.booksLive ? LAST_VERIFIED_INVENTORY.checkedBn : undefined}
           subEn={counts && !counts.booksLive ? LAST_VERIFIED_INVENTORY.checkedEn : undefined}
+        />
+      </div>
+
+      <CeoSectionHead bn="দর্শক" en="Visitors" />
+      <p className="ev-admin-note">
+        {t({
+          bn: 'প্রতিদিনের অনন্য দর্শক (ঢাকা সময় অনুযায়ী) — একজন দর্শক একদিনে একবারই গোনা হয়, প্রথম ভিজিটে। ক্রলার/বট গোনা হয় না। গতকালের সংখ্যাটিই দৈনিক বার্তায় যায়।',
+          en: 'Unique visitors per day (Dhaka time) — each visitor is counted once per day, on the first visit. Crawlers/bots are not counted. Yesterday’s count is the one the daily message reports.',
+        })}
+      </p>
+      <div className="ev-ceo-stats">
+        <CeoStatTile
+          icon={<svg {...CEO_ICON}><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z" /><circle cx="12" cy="12" r="3" /></svg>}
+          iconBg="#E3F2F0"
+          value={visits === null ? '—' : lang === 'bn' ? formatBnNumber(visits.today) : String(visits.today)}
+          labelBn="আজকের দর্শক"
+          labelEn="Today's Visitors"
+          subBn={dhakaDateKey()}
+          subEn={dhakaDateKey()}
+        />
+        <CeoStatTile
+          icon={<svg {...CEO_ICON}><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z" /><circle cx="12" cy="12" r="3" /></svg>}
+          iconBg="#F1EAFB"
+          value={visits === null ? '—' : lang === 'bn' ? formatBnNumber(visits.yesterday) : String(visits.yesterday)}
+          labelBn="গতকালের দর্শক"
+          labelEn="Yesterday's Visitors"
+          subBn={yesterdayDateKey()}
+          subEn={yesterdayDateKey()}
         />
       </div>
 
