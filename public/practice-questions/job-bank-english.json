@@ -6,7 +6,7 @@
   "examBn": "ব্যাংক",
   "subject": "English",
   "subjectBn": "ইংরেজি",
-  "count": 199,
+  "count": 287,
   "questions": [
     {
       "id": "JOBQ-D260",
@@ -4275,33 +4275,6 @@
       "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
     },
     {
-      "id": "JOBQ-I211",
-      "questionText": "What does the idiom 'To spill the beans' mean?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "To stop working"
-        },
-        {
-          "letter": "B",
-          "text": "To be defeated"
-        },
-        {
-          "letter": "C",
-          "text": "To reveal a secret"
-        },
-        {
-          "letter": "D",
-          "text": "To say exactly the right thing"
-        }
-      ],
-      "correctLetter": "C",
-      "explanation": "'To spill the beans' means: To reveal a secret.",
-      "topic": "Idioms and phrases",
-      "difficulty": "medium",
-      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
-    },
-    {
       "id": "JOBQ-I212",
       "questionText": "What does the idiom 'Under the weather' mean?",
       "options": [
@@ -5058,6 +5031,2409 @@
       "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
     },
     {
+      "id": "PYQ-BANK-2024-025",
+      "questionText": "Which of the following is not an adjective?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "humble"
+        },
+        {
+          "letter": "B",
+          "text": "humor"
+        },
+        {
+          "letter": "C",
+          "text": "human"
+        },
+        {
+          "letter": "D",
+          "text": "humid"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "humble, human ও humid বিশেষণ; humor বিশেষ্য (হাস্যরস), তাই এটি বিশেষণ নয়।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-026",
+      "questionText": "Which of the following is an adverb phrase?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The exams were extremely tough"
+        },
+        {
+          "letter": "B",
+          "text": "After the sunset"
+        },
+        {
+          "letter": "C",
+          "text": "Her eyes were mesmerizing"
+        },
+        {
+          "letter": "D",
+          "text": "He loves to walk in the park"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘After the sunset’ একটি prepositional phrase যা ক্রিয়াকে সময় দিয়ে বিশেষিত করে, তাই adverb phrase।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-027",
+      "questionText": "Pick the appropriate option and complete the sentence: “We asked him why he—–telephoned earlier.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "did not"
+        },
+        {
+          "letter": "B",
+          "text": "has not"
+        },
+        {
+          "letter": "C",
+          "text": "had not"
+        },
+        {
+          "letter": "D",
+          "text": "would not"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "মূল বাক্য অতীতকালে (asked) এবং টেলিফোন করা তারও আগের ঘটনা, তাই past perfect ‘had not’ বসে।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-028",
+      "questionText": "Choose the correct preposition to complete the sentence: ‘He should be ashamed ——his misconduct.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "of"
+        },
+        {
+          "letter": "B",
+          "text": "to"
+        },
+        {
+          "letter": "C",
+          "text": "at"
+        },
+        {
+          "letter": "D",
+          "text": "in"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘ashamed’ শব্দের সঙ্গে সবসময় ‘of’ বসে—ashamed of something।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-029",
+      "questionText": "Pick the appropriate word and complete the sentence: “I have a passion—-art and music.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "about"
+        },
+        {
+          "letter": "B",
+          "text": "of"
+        },
+        {
+          "letter": "C",
+          "text": "in"
+        },
+        {
+          "letter": "D",
+          "text": "for"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘passion’ শব্দের সঙ্গে ‘for’ বসে—passion for art and music।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-030",
+      "questionText": "“One who believes that all things and events in life are predetermined” can be expressed as",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Egoist"
+        },
+        {
+          "letter": "B",
+          "text": "Puritan"
+        },
+        {
+          "letter": "C",
+          "text": "Tyrant"
+        },
+        {
+          "letter": "D",
+          "text": "Fatalist"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Fatalist মানে ভাগ্যবাদী—যে বিশ্বাস করে জীবনের সবকিছু পূর্বনির্ধারিত।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-031",
+      "questionText": "What is the best substitute for the sentence: “An inclination to do kind or charitable acts”",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Deference"
+        },
+        {
+          "letter": "B",
+          "text": "Besmirch"
+        },
+        {
+          "letter": "C",
+          "text": "Benevolence"
+        },
+        {
+          "letter": "D",
+          "text": "Honorary"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Benevolence অর্থ পরোপকার বা দয়াশীলতা—সদয় ও দানশীল কাজের প্রবণতা।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-032",
+      "questionText": "The phrase “Capital punishment’ means –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "imprisonment"
+        },
+        {
+          "letter": "B",
+          "text": "death penalty"
+        },
+        {
+          "letter": "C",
+          "text": "freedom"
+        },
+        {
+          "letter": "D",
+          "text": "misery"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Capital punishment অর্থ মৃত্যুদণ্ড, অর্থাৎ death penalty।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-033",
+      "questionText": "Which of the following words is a verb?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "interest"
+        },
+        {
+          "letter": "B",
+          "text": "intellect"
+        },
+        {
+          "letter": "C",
+          "text": "interim"
+        },
+        {
+          "letter": "D",
+          "text": "intention"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "interest ক্রিয়া হিসেবে ব্যবহৃত হয় (to interest someone); বাকি তিনটি বিশেষ্য।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-034",
+      "questionText": "Pick the appropriate word and complete the sentence: One of my friends——coming today.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "are"
+        },
+        {
+          "letter": "B",
+          "text": "is"
+        },
+        {
+          "letter": "C",
+          "text": "will"
+        },
+        {
+          "letter": "D",
+          "text": "was"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘One of my friends’—এখানে কর্তা one, একবচন, তাই ‘is’ বসে।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-035",
+      "questionText": "Choose the correct sentence.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "He is junior than me."
+        },
+        {
+          "letter": "B",
+          "text": "He is junior from me."
+        },
+        {
+          "letter": "C",
+          "text": "He is junior to me."
+        },
+        {
+          "letter": "D",
+          "text": "He is junior then me."
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘junior’ শব্দের সঙ্গে ‘to’ বসে, ‘than’ নয়—junior to me।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-036",
+      "questionText": "Find the correct option to complete the sentence: She did not know the answer, and——-.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "I did not neither."
+        },
+        {
+          "letter": "B",
+          "text": "I did neither."
+        },
+        {
+          "letter": "C",
+          "text": "Neither did I."
+        },
+        {
+          "letter": "D",
+          "text": "Neither I did."
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "নেতিবাচক বাক্যের উত্তরে ‘Neither did I’—সঠিক inversion রূপ।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-037",
+      "questionText": "Correct the underlined parts of the following sentence. “It is always better to make people realize the importance of discipline than to impose them on it.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "impose it with them."
+        },
+        {
+          "letter": "B",
+          "text": "impose them with it."
+        },
+        {
+          "letter": "C",
+          "text": "imposing them on it."
+        },
+        {
+          "letter": "D",
+          "text": "impose it on them."
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "শৃঙ্খলা (it) চাপিয়ে দেওয়া হয় মানুষের (them) ওপর, তাই ‘impose it on them’ সঠিক।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-038",
+      "questionText": "Which one is the correct idiom and phrase for ‘Break the ice”?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "To do something with courage"
+        },
+        {
+          "letter": "B",
+          "text": "To win a prize"
+        },
+        {
+          "letter": "C",
+          "text": "To speak first after long silence"
+        },
+        {
+          "letter": "D",
+          "text": "To win some one heart"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘Break the ice’ অর্থ দীর্ঘ নীরবতার পর প্রথম কথা বলে পরিবেশ সহজ করা।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-039",
+      "questionText": "Find the correctly spelt word.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Sattellite"
+        },
+        {
+          "letter": "B",
+          "text": "Satellite"
+        },
+        {
+          "letter": "C",
+          "text": "Sattelite"
+        },
+        {
+          "letter": "D",
+          "text": "Satelite"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘Satellite’ সঠিক বানান; বাকিগুলোতে অক্ষরের ক্রম ভুল আছে।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-040",
+      "questionText": "Which one of the following spelling is correct?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Greivance"
+        },
+        {
+          "letter": "B",
+          "text": "Griveance"
+        },
+        {
+          "letter": "C",
+          "text": "Grievance"
+        },
+        {
+          "letter": "D",
+          "text": "Grieveance"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘Grievance’ সঠিক বানান; i-এর আগে e বসে (grievance)।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-041",
+      "questionText": "Select the term that contrasts Equilibrium ——",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Imbalance"
+        },
+        {
+          "letter": "B",
+          "text": "Unequal"
+        },
+        {
+          "letter": "C",
+          "text": "Chaos"
+        },
+        {
+          "letter": "D",
+          "text": "Disorder"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Equilibrium অর্থ ভারসাম্য; এর বিপরীত Imbalance, অর্থাৎ ভারসাম্যহীনতা।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-042",
+      "questionText": "The antonym for ‘Mimic’ is –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Similar"
+        },
+        {
+          "letter": "B",
+          "text": "Real"
+        },
+        {
+          "letter": "C",
+          "text": "Replica"
+        },
+        {
+          "letter": "D",
+          "text": "Exact"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Mimic অর্থ নকল করা; এর বিপরীত আসল বা খাঁটি, অর্থাৎ Real।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-043",
+      "questionText": "Which one of the following is the nearest in the meaning of the word DORMANT?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Inactive"
+        },
+        {
+          "letter": "B",
+          "text": "Craven"
+        },
+        {
+          "letter": "C",
+          "text": "Suspicious"
+        },
+        {
+          "letter": "D",
+          "text": "Brittle"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Dormant অর্থ সুপ্ত বা নিষ্ক্রিয়, অর্থাৎ Inactive।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-044",
+      "questionText": "Which of the following is the analogy of WINGS: AEROPLANE?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Flowers: Atmosphere"
+        },
+        {
+          "letter": "B",
+          "text": "Wind: Direction"
+        },
+        {
+          "letter": "C",
+          "text": "Wheels: Bicycle"
+        },
+        {
+          "letter": "D",
+          "text": "Book: Reader"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ডানা যেমন বিমানের অংশ, চাকাও তেমনি সাইকেলের অংশ—অংশ ও সমগ্রের সম্পর্ক।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-046",
+      "questionText": "Which underlined part of the sentence is incorrect: He is not the kind of a person who accepts such treatment passively.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "kind of a person"
+        },
+        {
+          "letter": "B",
+          "text": "accepts"
+        },
+        {
+          "letter": "C",
+          "text": "such"
+        },
+        {
+          "letter": "D",
+          "text": "passively"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘kind of’ এর পরে সরাসরি বিশেষ্য বসে, ‘a’ বসে না—সঠিক রূপ ‘kind of person’।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-047",
+      "questionText": "Find the underlined part that is incorrect: We can’t hardly believe that the situation is so serious as to justify such precaution.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "can't hardly"
+        },
+        {
+          "letter": "B",
+          "text": "serious as"
+        },
+        {
+          "letter": "C",
+          "text": "justify"
+        },
+        {
+          "letter": "D",
+          "text": "precaution"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘can't’ ও ‘hardly’ দুটোই নেতিবাচক, একসঙ্গে বসলে double negative হয়; সঠিক রূপ ‘can hardly’।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-001",
+      "questionText": "Audacious",
+      "options": [
+        {
+          "letter": "A",
+          "text": "bold"
+        },
+        {
+          "letter": "B",
+          "text": "timid"
+        },
+        {
+          "letter": "C",
+          "text": "fearless"
+        },
+        {
+          "letter": "D",
+          "text": "daring"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Audacious অর্থ দুঃসাহসী; এর বিপরীত timid, অর্থাৎ ভীরু।",
+      "topic": "antonyms",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-002",
+      "questionText": "Frivolous",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Serious"
+        },
+        {
+          "letter": "B",
+          "text": "trivial"
+        },
+        {
+          "letter": "C",
+          "text": "fun"
+        },
+        {
+          "letter": "D",
+          "text": "silly"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Frivolous অর্থ তুচ্ছ বা হালকা; এর বিপরীত Serious, অর্থাৎ গুরুতর।",
+      "topic": "antonyms",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-003",
+      "questionText": "Contrite",
+      "options": [
+        {
+          "letter": "A",
+          "text": "angry"
+        },
+        {
+          "letter": "B",
+          "text": "protracted"
+        },
+        {
+          "letter": "C",
+          "text": "unrepentant"
+        },
+        {
+          "letter": "D",
+          "text": "surfeit"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Contrite অর্থ অনুতপ্ত; এর বিপরীত unrepentant, অর্থাৎ অনুতাপহীন।",
+      "topic": "antonyms",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-004",
+      "questionText": "Mollify",
+      "options": [
+        {
+          "letter": "A",
+          "text": "stultify"
+        },
+        {
+          "letter": "B",
+          "text": "infuriate"
+        },
+        {
+          "letter": "C",
+          "text": "placale"
+        },
+        {
+          "letter": "D",
+          "text": "squander"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Mollify অর্থ শান্ত করা; এর বিপরীত infuriate, অর্থাৎ রাগিয়ে দেওয়া।",
+      "topic": "antonyms",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-005",
+      "questionText": "Innocuous",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Harmless"
+        },
+        {
+          "letter": "B",
+          "text": "dangerous"
+        },
+        {
+          "letter": "C",
+          "text": "insignificant"
+        },
+        {
+          "letter": "D",
+          "text": "gentle"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Innocuous অর্থ ক্ষতিকর নয়; এর বিপরীত dangerous, অর্থাৎ বিপজ্জনক।",
+      "topic": "antonyms",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-006",
+      "questionText": "Ubiquitous",
+      "options": [
+        {
+          "letter": "A",
+          "text": "rare"
+        },
+        {
+          "letter": "B",
+          "text": "widespread"
+        },
+        {
+          "letter": "C",
+          "text": "local"
+        },
+        {
+          "letter": "D",
+          "text": "invislble"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Ubiquitous অর্থ সর্বত্র বিদ্যমান; এর সমার্থক widespread, অর্থাৎ ব্যাপক।",
+      "topic": "synonyms",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-007",
+      "questionText": "Perfunctory",
+      "options": [
+        {
+          "letter": "A",
+          "text": "thorough"
+        },
+        {
+          "letter": "B",
+          "text": "superficial"
+        },
+        {
+          "letter": "C",
+          "text": "passionate"
+        },
+        {
+          "letter": "D",
+          "text": "careful"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Perfunctory অর্থ দায়সারা; এর সমার্থক superficial, অর্থাৎ উপরিভাগের।",
+      "topic": "synonyms",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-008",
+      "questionText": "Ameliorate",
+      "options": [
+        {
+          "letter": "A",
+          "text": "worsen"
+        },
+        {
+          "letter": "B",
+          "text": "improve"
+        },
+        {
+          "letter": "C",
+          "text": "neglect"
+        },
+        {
+          "letter": "D",
+          "text": "reject"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Ameliorate অর্থ উন্নত করা; এর সমার্থক improve।",
+      "topic": "synonyms",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-009",
+      "questionText": "Auspicious",
+      "options": [
+        {
+          "letter": "A",
+          "text": "tenacious"
+        },
+        {
+          "letter": "B",
+          "text": "prolific"
+        },
+        {
+          "letter": "C",
+          "text": "propitous"
+        },
+        {
+          "letter": "D",
+          "text": "dubious"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Auspicious অর্থ শুভ বা অনুকূল; এর সমার্থক propitious।",
+      "topic": "synonyms",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-010",
+      "questionText": "Jingoism",
+      "options": [
+        {
+          "letter": "A",
+          "text": "nepotism"
+        },
+        {
+          "letter": "B",
+          "text": "aitruism"
+        },
+        {
+          "letter": "C",
+          "text": "chauvinism"
+        },
+        {
+          "letter": "D",
+          "text": "solecism"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Jingoism অর্থ উগ্র জাতীয়তাবাদ; এর সমার্থক chauvinism।",
+      "topic": "synonyms",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-011",
+      "questionText": "Choose the word that is correctly spelt: (questions 11-12)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ridiculous"
+        },
+        {
+          "letter": "B",
+          "text": "rediculous"
+        },
+        {
+          "letter": "C",
+          "text": "ridiculus"
+        },
+        {
+          "letter": "D",
+          "text": "ridiculas"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘ridiculous’ সঠিক বানান; বাকিগুলোতে স্বরবর্ণের ক্রম ভুল আছে।",
+      "topic": "spelling",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-013",
+      "questionText": "I prefer coffee________tea.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Rather than"
+        },
+        {
+          "letter": "B",
+          "text": "rather more that"
+        },
+        {
+          "letter": "C",
+          "text": "relative than"
+        },
+        {
+          "letter": "D",
+          "text": "to"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘prefer’ শব্দের সঙ্গে ‘to’ বসে—prefer coffee to tea।",
+      "topic": "fill-in-the-blank",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-015",
+      "questionText": "You should not___back with your teachers.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "talk"
+        },
+        {
+          "letter": "B",
+          "text": "talks"
+        },
+        {
+          "letter": "C",
+          "text": "had talked"
+        },
+        {
+          "letter": "D",
+          "text": "had"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘should’ একটি modal; এর পরে মূল ক্রিয়ার base form বসে, তাই ‘talk’।",
+      "topic": "fill-in-the-blank",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-016",
+      "questionText": "___summer, I get up early___Sunday mornings.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "In/in"
+        },
+        {
+          "letter": "B",
+          "text": "At/on"
+        },
+        {
+          "letter": "C",
+          "text": "In/on"
+        },
+        {
+          "letter": "D",
+          "text": "On/in"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ঋতুর আগে ‘in’ ও দিনের নামের আগে ‘on’ বসে—In summer, on Sunday mornings।",
+      "topic": "fill-in-the-blank",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-017",
+      "questionText": "___sugar do you want in your tea?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "How much"
+        },
+        {
+          "letter": "B",
+          "text": "How many"
+        },
+        {
+          "letter": "C",
+          "text": "What many"
+        },
+        {
+          "letter": "D",
+          "text": "What"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "sugar অগণনীয় বিশেষ্য, তাই পরিমাণ জানতে ‘How much’ বসে।",
+      "topic": "fill-in-the-blank",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-018",
+      "questionText": "I sat___on the couch and watched a documentary.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "comfortable"
+        },
+        {
+          "letter": "B",
+          "text": "quiet"
+        },
+        {
+          "letter": "C",
+          "text": "comfortably"
+        },
+        {
+          "letter": "D",
+          "text": "silent"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘sat’ ক্রিয়াকে বিশেষিত করতে adverb দরকার; তাই ‘comfortably’।",
+      "topic": "fill-in-the-blank",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-019",
+      "questionText": "Karim displayed an air of___when the officer asked him knew the speed limit.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "omniscience"
+        },
+        {
+          "letter": "B",
+          "text": "obstinacy"
+        },
+        {
+          "letter": "C",
+          "text": "nescience"
+        },
+        {
+          "letter": "D",
+          "text": "platitude"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Nescience অর্থ অজ্ঞতা; কর্মকর্তার প্রশ্নে করিম অজ্ঞতার ভাব দেখিয়েছিলেন।",
+      "topic": "fill-in-the-blank",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-020",
+      "questionText": "They reached the cinema early so as they might get a good seat.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "so that they might"
+        },
+        {
+          "letter": "B",
+          "text": "for as they may"
+        },
+        {
+          "letter": "C",
+          "text": "in order to they might"
+        },
+        {
+          "letter": "D",
+          "text": "so as they"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "উদ্দেশ্য বোঝাতে ‘so that’ বসে—so that they might get a good seat।",
+      "topic": "correct-sentence",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-022",
+      "questionText": "The committee, along with the CEO, have decided to postpone the meeting until next week.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "have decided"
+        },
+        {
+          "letter": "B",
+          "text": "has decided"
+        },
+        {
+          "letter": "C",
+          "text": "are deciding"
+        },
+        {
+          "letter": "D",
+          "text": "were deciding"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘along with the CEO’ বাক্যাংশটি কর্তাকে বদলায় না; কর্তা committee একবচন, তাই ‘has decided’।",
+      "topic": "correct-sentence",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-023",
+      "questionText": "The prices of essentials has risen unexpectedly, causing a lot of hardship to the common people.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "has risen"
+        },
+        {
+          "letter": "B",
+          "text": "has been rising"
+        },
+        {
+          "letter": "C",
+          "text": "have risen"
+        },
+        {
+          "letter": "D",
+          "text": "have rose"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "কর্তা ‘prices’ বহুবচন, তাই ‘have risen’ বসে।",
+      "topic": "correct-sentence",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-024",
+      "questionText": "Call it a day",
+      "options": [
+        {
+          "letter": "A",
+          "text": "start working"
+        },
+        {
+          "letter": "B",
+          "text": "finish working"
+        },
+        {
+          "letter": "C",
+          "text": "take a break"
+        },
+        {
+          "letter": "D",
+          "text": "work overtime"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘Call it a day’ অর্থ দিনের কাজ শেষ করা।",
+      "topic": "idioms-and-phrases",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-025",
+      "questionText": "Elephant in the room",
+      "options": [
+        {
+          "letter": "A",
+          "text": "large company"
+        },
+        {
+          "letter": "B",
+          "text": "big investment"
+        },
+        {
+          "letter": "C",
+          "text": "obvious issue"
+        },
+        {
+          "letter": "D",
+          "text": "negotiation"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘Elephant in the room’ অর্থ সবার চোখে পড়া কিন্তু এড়িয়ে যাওয়া সুস্পষ্ট সমস্যা।",
+      "topic": "idioms-and-phrases",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-026",
+      "questionText": "What does ‘take someone to task’ mean?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "to scold someone"
+        },
+        {
+          "letter": "B",
+          "text": "to give someone an activity"
+        },
+        {
+          "letter": "C",
+          "text": "to praise someone"
+        },
+        {
+          "letter": "D",
+          "text": "to take revenge on someone"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘Take someone to task’ idiom-টির অর্থ কাউকে তিরস্কার করা বা ভর্ৎসনা করা।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-027",
+      "questionText": "Choose the correct sentence:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Where have you been born?"
+        },
+        {
+          "letter": "B",
+          "text": "Where had you been born?"
+        },
+        {
+          "letter": "C",
+          "text": "Where were you born?"
+        },
+        {
+          "letter": "D",
+          "text": "Where was your birth?"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "জন্মের স্থান জানতে অতীতকালের প্রশ্নে ‘Where were you born?’—এই বাক্যটিই শুদ্ধ।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-028",
+      "questionText": "What is the synonym of ‘lament’?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Delight"
+        },
+        {
+          "letter": "B",
+          "text": "Bemoan"
+        },
+        {
+          "letter": "C",
+          "text": "Exult"
+        },
+        {
+          "letter": "D",
+          "text": "Rejoice"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘Lament’ অর্থ বিলাপ করা; এর সমার্থক শব্দ ‘bemoan’।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-029",
+      "questionText": "If you dilly-dally, you____.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "do your work dlllgently"
+        },
+        {
+          "letter": "B",
+          "text": "do your work slowly"
+        },
+        {
+          "letter": "C",
+          "text": "hesitate to do your work"
+        },
+        {
+          "letter": "D",
+          "text": "do your work quickly"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘Dilly-dally’ অর্থ সময় নষ্ট করে ধীরে ধীরে কাজ করা।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-030",
+      "questionText": "The scouts in my school were sure to visit the flooded town, the condition___was not known.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "In which"
+        },
+        {
+          "letter": "B",
+          "text": "whose"
+        },
+        {
+          "letter": "C",
+          "text": "that"
+        },
+        {
+          "letter": "D",
+          "text": "of which"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘The condition of which was not known’—এখানে ‘of which’ দিয়ে শর্তটির সঙ্গে সম্পর্ক বোঝানো হয়েছে।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-031",
+      "questionText": "I________newspapers every day.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "used to reading"
+        },
+        {
+          "letter": "B",
+          "text": "use to read"
+        },
+        {
+          "letter": "C",
+          "text": "am used to reading"
+        },
+        {
+          "letter": "D",
+          "text": "am used to read"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘Be used to’ অভ্যাস বোঝায় এবং এর পরে verb-এর -ing রূপ বসে, তাই ‘am used to reading’ শুদ্ধ।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-032",
+      "questionText": "I wish I_______all the questions correctly.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "answer"
+        },
+        {
+          "letter": "B",
+          "text": "answered"
+        },
+        {
+          "letter": "C",
+          "text": "will answer"
+        },
+        {
+          "letter": "D",
+          "text": "have answered"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘I wish’ দিয়ে অতীতের আকাঙ্ক্ষা বোঝাতে past simple বসে, তাই ‘answered’ সঠিক।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-033",
+      "questionText": "There is a breakthrough in the negotiation between the rebel group and the government. What is the meaning of ‘breakthrough’ here?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "an important development"
+        },
+        {
+          "letter": "B",
+          "text": "an interval"
+        },
+        {
+          "letter": "C",
+          "text": "a deadlock"
+        },
+        {
+          "letter": "D",
+          "text": "an interruption"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এখানে ‘breakthrough’ অর্থ আলোচনায় গুরুত্বপূর্ণ অগ্রগতি বা সাফল্য।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-034",
+      "questionText": "What does ‘rule of thumb’ mean?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "To complain with angry emotion"
+        },
+        {
+          "letter": "B",
+          "text": "To give approval"
+        },
+        {
+          "letter": "C",
+          "text": "To measure something"
+        },
+        {
+          "letter": "D",
+          "text": "A general guidance for making a decision"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘Rule of thumb’ অর্থ সিদ্ধান্ত নেওয়ার জন্য সাধারণ নিয়ম বা মোটামুটি নির্দেশনা।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-035",
+      "questionText": "There is strong friendship _____ Taskia and Naziha.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "within."
+        },
+        {
+          "letter": "B",
+          "text": "between"
+        },
+        {
+          "letter": "C",
+          "text": "with"
+        },
+        {
+          "letter": "D",
+          "text": "in"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "দুজনের মধ্যে বন্ধুত্ব বোঝাতে ‘between’ ব্যবহৃত হয়।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-036",
+      "questionText": "Which word is plural?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Criteria"
+        },
+        {
+          "letter": "B",
+          "text": "index"
+        },
+        {
+          "letter": "C",
+          "text": "Analysis"
+        },
+        {
+          "letter": "D",
+          "text": "Crisis"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘Criteria’ হলো ‘criterion’-এর plural রূপ; বাকি তিনটি singular।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-037",
+      "questionText": "Which of the following options is the closest in meaning to the sentence, “He enjoyed himself immensely at the party”",
+      "options": [
+        {
+          "letter": "A",
+          "text": "He had a horrible time at the party."
+        },
+        {
+          "letter": "B",
+          "text": "He had a terrible time at the party."
+        },
+        {
+          "letter": "C",
+          "text": "He had a terrific time at the party."
+        },
+        {
+          "letter": "D",
+          "text": "He had a terrifying time at the party."
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘Enjoyed himself immensely’ অর্থ দারুণ আনন্দ পাওয়া, যার কাছাকাছি অর্থ ‘had a terrific time’।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-038",
+      "questionText": "He vowed to______his father’s death.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "revenge"
+        },
+        {
+          "letter": "B",
+          "text": "avenge"
+        },
+        {
+          "letter": "C",
+          "text": "take revenge"
+        },
+        {
+          "letter": "D",
+          "text": "avenge for"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘Avenge’ অর্থ কারও মৃত্যুর প্রতিশোধ নেওয়া; ‘revenge’ এখানে verb হিসেবে বসে না।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-039",
+      "questionText": "Choose the correct sentence,",
+      "options": [
+        {
+          "letter": "A",
+          "text": "What are your parent?"
+        },
+        {
+          "letter": "B",
+          "text": "What does your parent do?"
+        },
+        {
+          "letter": "C",
+          "text": "What is your parents?"
+        },
+        {
+          "letter": "D",
+          "text": "What do your parent do?"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘Parent’ singular বলে ‘does’ বসে—‘What does your parent do?’ শুদ্ধ বাক্য।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-040",
+      "questionText": "“If you want the job, you need to strike while the iron is hot” means",
+      "options": [
+        {
+          "letter": "A",
+          "text": "You need to complain to the supervisor"
+        },
+        {
+          "letter": "B",
+          "text": "You need to decide what you want to become in life"
+        },
+        {
+          "letter": "C",
+          "text": "You need to keep preparing for the job"
+        },
+        {
+          "letter": "D",
+          "text": "You need to act quickly while the opportunity is still available."
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘Strike while the iron is hot’ অর্থ সুযোগ থাকতে দ্রুত কাজে লাগানো।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-041",
+      "questionText": "What is the antonym of ‘sacred’?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Invlolable"
+        },
+        {
+          "letter": "B",
+          "text": "Exempt"
+        },
+        {
+          "letter": "C",
+          "text": "Blasphemous"
+        },
+        {
+          "letter": "D",
+          "text": "Pure"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘Sacred’ অর্থ পবিত্র; এর বিপরীতার্থক শব্দ ‘blasphemous’, অর্থ ধর্মদ্রোহী বা অপবিত্র।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-042",
+      "questionText": "He said that he______abroad last month.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "had been to"
+        },
+        {
+          "letter": "B",
+          "text": "had been in"
+        },
+        {
+          "letter": "C",
+          "text": "went to"
+        },
+        {
+          "letter": "D",
+          "text": "Would have gone"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Indirect speech-এ past simple ‘went’ বদলে past perfect হয়, তাই ‘had been to’ সঠিক।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-043",
+      "questionText": "A K Fazlul Haque was the ‘Tiger of Bengal’. The sentence in an example of a/an_____.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A smile"
+        },
+        {
+          "letter": "B",
+          "text": "Metaphor"
+        },
+        {
+          "letter": "C",
+          "text": "Allusion"
+        },
+        {
+          "letter": "D",
+          "text": "Personification"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘Tiger of Bengal’ বলে ফজলুল হককে সরাসরি বাঘের সঙ্গে তুলনা করা হয়েছে, যা metaphor-এর উদাহরণ।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-044",
+      "questionText": "I cannot hear what you_______ because everybody is talking so loudly.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "said"
+        },
+        {
+          "letter": "B",
+          "text": "saying"
+        },
+        {
+          "letter": "C",
+          "text": "will be saying"
+        },
+        {
+          "letter": "D",
+          "text": "are saying"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "বর্তমানে চলমান কথা বোঝাতে present continuous ‘are saying’ বসে।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-045",
+      "questionText": "Three-fourths of the Earth’s surface___water.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "are covered by"
+        },
+        {
+          "letter": "B",
+          "text": "covers by"
+        },
+        {
+          "letter": "C",
+          "text": "Is covered by"
+        },
+        {
+          "letter": "D",
+          "text": "have been covered by"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘Three-fourths’ এখানে পৃথিবীর পৃষ্ঠকে একক হিসেবে ধরে singular verb ‘is covered by’ নেয়।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-046",
+      "questionText": "Would you mind_____me your pen?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "In lending"
+        },
+        {
+          "letter": "B",
+          "text": "lending"
+        },
+        {
+          "letter": "C",
+          "text": "borrowing"
+        },
+        {
+          "letter": "D",
+          "text": "leng"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘Would you mind’ এর পরে verb-এর -ing রূপ বসে, তাই ‘lending’ সঠিক।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-047",
+      "questionText": "What is the antonym of the word ‘indifferent’?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "dissimilar"
+        },
+        {
+          "letter": "B",
+          "text": "apathetie"
+        },
+        {
+          "letter": "C",
+          "text": "different"
+        },
+        {
+          "letter": "D",
+          "text": "caring"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘Indifferent’ অর্থ উদাসীন; এর বিপরীত ‘caring’, অর্থ যত্নশীল।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-048",
+      "questionText": "Choose the correct spelling.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "dessimination"
+        },
+        {
+          "letter": "B",
+          "text": "dissemination"
+        },
+        {
+          "letter": "C",
+          "text": "Disemination"
+        },
+        {
+          "letter": "D",
+          "text": "Dissamenation"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘Dissemination’ বানানটিই শুদ্ধ।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-049",
+      "questionText": "What is the meaning of the word ‘suffrage’?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "fundamcntal rights"
+        },
+        {
+          "letter": "B",
+          "text": "right to vote"
+        },
+        {
+          "letter": "C",
+          "text": "freedom of press"
+        },
+        {
+          "letter": "D",
+          "text": "suffcrings of people"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘Suffrage’ অর্থ ভোটাধিকার।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-050",
+      "questionText": "Neither Rana nor his friends_____guilty.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "is"
+        },
+        {
+          "letter": "B",
+          "text": "has been found"
+        },
+        {
+          "letter": "C",
+          "text": "have been found"
+        },
+        {
+          "letter": "D",
+          "text": "was found"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘Neither…nor’ যুক্ত বাক্যে verb নিকটতম subject অনুযায়ী বসে; ‘friends’ plural বলে ‘have been found’ সঠিক।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-001",
+      "questionText": "The financial crisis could have been averted ………. the regulatory authorities acted promptly upon receiving the preliminary warnings.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "unless"
+        },
+        {
+          "letter": "B",
+          "text": "had"
+        },
+        {
+          "letter": "C",
+          "text": "should"
+        },
+        {
+          "letter": "D",
+          "text": "were"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "শর্তসূচক বাক্যে ‘had’ দিয়ে inversion হয়—‘could have been averted had the authorities acted’ অর্থ কর্তৃপক্ষ ব্যবস্থা নিলে সংকট এড়ানো যেত।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-002",
+      "questionText": "Had the researchers anticipated the methodological limitations of their initial design, they …….।.. a more comprehensive sampling strategy before commencing data collection.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "would adopt"
+        },
+        {
+          "letter": "B",
+          "text": "would have adopted"
+        },
+        {
+          "letter": "C",
+          "text": "had adopted"
+        },
+        {
+          "letter": "D",
+          "text": "will have adopted"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "অতীতের অনুমানমূলক শর্তে would have + past participle বসে, তাই ‘would have adopted’ সঠিক।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-003",
+      "questionText": "The committee’s recommendations were predicated ………… the assumption that the institution would receive substantial financial assistance from external agencies.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "upon"
+        },
+        {
+          "letter": "B",
+          "text": "with"
+        },
+        {
+          "letter": "C",
+          "text": "at"
+        },
+        {
+          "letter": "D",
+          "text": "for"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘Predicated on/upon’ একটি fixed phrase—‘be predicated upon’ অর্থ কোনো ধারণার ওপর ভিত্তি করে গড়ে ওঠা।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-004",
+      "questionText": "The criteria by which the applications …………evaluated ……….. clearly specified in the official guidelines.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "is; are"
+        },
+        {
+          "letter": "B",
+          "text": "are; is"
+        },
+        {
+          "letter": "C",
+          "text": "is; is"
+        },
+        {
+          "letter": "D",
+          "text": "are; are"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘Criteria’ plural noun, তাই দুই জায়গাতেই plural verb ‘are’ বসে।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-005",
+      "questionText": "Choose the correct passive form: The authorities ought to have informed the affected residents about the potential environmental hazards.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The affected residents ought to be informed about the potential environmental hazards."
+        },
+        {
+          "letter": "B",
+          "text": "The affected residents ought to have informed about the potential environmental hazards."
+        },
+        {
+          "letter": "C",
+          "text": "The affected residents ought to have been informed about the potential environmental hazards."
+        },
+        {
+          "letter": "D",
+          "text": "The affected residents ought to have being informed about the potential environmental hazards."
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Passive-এ ‘ought to have’ এর পরে ‘been’ + past participle বসে—‘ought to have been informed’।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-006",
+      "questionText": "The professor remarked that he had never encountered such an inconsistency in his previous research. Choose the most appropriate direct speech.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The professor remarked, “I never encountered such an inconsistency in my previous research.”"
+        },
+        {
+          "letter": "B",
+          "text": "The professor remarked, “I have never encountered such an inconsistency in my previous research.”"
+        },
+        {
+          "letter": "C",
+          "text": "The professor remarked, “I had never encountered such an inconsistency in my previous research.”"
+        },
+        {
+          "letter": "D",
+          "text": "The professor remarked, “I would never have encountered such an inconsistency in my previous research.”"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Reported speech-এর past perfect ‘had never encountered’ direct speech-এ present perfect ‘have never encountered’ থেকে আসে।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-007",
+      "questionText": "Choose the correct use of despite: Although the investigators were under considerable political pressure, they refused to alter their findings.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Despite being under considerable political pressure, the investigators refused to alter their findings."
+        },
+        {
+          "letter": "B",
+          "text": "Despite they were under considerable political pressure, the investigators refused to alter their findings."
+        },
+        {
+          "letter": "C",
+          "text": "Despite of being under considerable political pressure, the investigators refused to alter their findings."
+        },
+        {
+          "letter": "D",
+          "text": "Despite having been under considerable political pressure, the investigators had refused to alter their findings."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘Despite’ এর পরে noun বা -ing রূপ বসে, ‘of’ বসে না; তাই ‘Despite being under…’ শুদ্ধ।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-008",
+      "questionText": "The independent commission recommended that the findings of the preliminary investigation … publicly disclosed until the identities of the confidential informants had been adequately protected.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "are not"
+        },
+        {
+          "letter": "B",
+          "text": "not be"
+        },
+        {
+          "letter": "C",
+          "text": "were not"
+        },
+        {
+          "letter": "D",
+          "text": "not being"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘Recommend that’ এর পরে subjunctive বসে—‘not be’ (bare infinitive) সঠিক রূপ।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-009",
+      "questionText": "The supervisor would rather the researchers … the preliminary findings at yesterday’s conference, given the unresolved methodological concerns.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "did not present"
+        },
+        {
+          "letter": "B",
+          "text": "had not presented"
+        },
+        {
+          "letter": "C",
+          "text": "would not present"
+        },
+        {
+          "letter": "D",
+          "text": "have not presented"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "অতীতের বিষয়ে ‘would rather’ এর পরে past perfect বসে—‘had not presented’ দিয়ে অনুতাপ বোঝানো হয়েছে।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-010",
+      "questionText": "Choose the appropriate noun form of Feasible:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Feasible"
+        },
+        {
+          "letter": "B",
+          "text": "Feasibility"
+        },
+        {
+          "letter": "C",
+          "text": "Feasibilization"
+        },
+        {
+          "letter": "D",
+          "text": "Feasibly"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘Feasible’ adjective-এর noun রূপ ‘feasibility’।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-011",
+      "questionText": "What is the closet antonym of the word Exacerbate?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Alleviate"
+        },
+        {
+          "letter": "B",
+          "text": "Suppress"
+        },
+        {
+          "letter": "C",
+          "text": "Neutralize"
+        },
+        {
+          "letter": "D",
+          "text": "Prevent"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘Exacerbate’ অর্থ আরও খারাপ করা; এর বিপরীত ‘alleviate’, অর্থ উপশম করা।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-012",
+      "questionText": "The neighbors were … by the noise from the construction.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "aggravated"
+        },
+        {
+          "letter": "B",
+          "text": "invigorated"
+        },
+        {
+          "letter": "C",
+          "text": "castigated"
+        },
+        {
+          "letter": "D",
+          "text": "incarcerated"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "শব্দদূষণে প্রতিবেশীরা বিরক্ত হয়েছিল—এ অর্থে ‘aggravated’ (বিরক্ত/ক্ষুব্ধ) সঠিক শব্দ।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-013",
+      "questionText": "His short stories …….. the political tensions prevalent in his contemporary times.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "abound in"
+        },
+        {
+          "letter": "B",
+          "text": "partake of"
+        },
+        {
+          "letter": "C",
+          "text": "steeped in"
+        },
+        {
+          "letter": "D",
+          "text": "sparked off"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘Abound in’ অর্থ কোনো কিছুতে পরিপূর্ণ থাকা; গল্পগুলো রাজনৈতিক উত্তেজনায় ভরপুর ছিল।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-014",
+      "questionText": "The new high-speed rail service encouraged thousands of passengers to … from bus travel.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "switch off"
+        },
+        {
+          "letter": "B",
+          "text": "switch over"
+        },
+        {
+          "letter": "C",
+          "text": "switch around"
+        },
+        {
+          "letter": "D",
+          "text": "be switched on"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এক মাধ্যম থেকে অন্য মাধ্যমে বদল বোঝাতে ‘switch over’ ব্যবহৃত হয়।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-015",
+      "questionText": "He is infamous for poking fun at students’ weaknesses with ………. remarks.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "sarcastic"
+        },
+        {
+          "letter": "B",
+          "text": "constructive"
+        },
+        {
+          "letter": "C",
+          "text": "uncynical"
+        },
+        {
+          "letter": "D",
+          "text": "optimistic"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "দুর্বলতা নিয়ে ঠাট্টা করা বিদ্রূপাত্মক মন্তব্য—‘sarcastic remarks’ সঠিক।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-016",
+      "questionText": "Which of the following is correct?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "That he was foreign made it difficult for him to get the job."
+        },
+        {
+          "letter": "B",
+          "text": "I realized the importance that we should be there in time."
+        },
+        {
+          "letter": "C",
+          "text": "They insisted that he leave the room at once."
+        },
+        {
+          "letter": "D",
+          "text": "I am sending you the book, as it was agreed."
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘Insist that’ এর পরে subjunctive (bare infinitive) বসে, তাই ‘that he leave’ শুদ্ধ।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-017",
+      "questionText": "Which of the following is correct?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "I am feeling they should not start now."
+        },
+        {
+          "letter": "B",
+          "text": "We will be happy for her to help him."
+        },
+        {
+          "letter": "C",
+          "text": "May everybody apply for this post?"
+        },
+        {
+          "letter": "D",
+          "text": "It is probable for him to be in good temper."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘We will be happy for her to help him’—‘happy for + object + to-infinitive’ গঠনটি শুদ্ধ।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-018",
+      "questionText": "It was the first time that they … to Cox’s Bazaar.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "had been"
+        },
+        {
+          "letter": "B",
+          "text": "have been"
+        },
+        {
+          "letter": "C",
+          "text": "were"
+        },
+        {
+          "letter": "D",
+          "text": "visited"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘It was the first time’ এর পরে past perfect বসে, তাই ‘had been’ সঠিক।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-019",
+      "questionText": "I tried two shirts, ………. fitted me.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "neither of them"
+        },
+        {
+          "letter": "B",
+          "text": "none of these"
+        },
+        {
+          "letter": "C",
+          "text": "neither of which"
+        },
+        {
+          "letter": "D",
+          "text": "both of them"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "দুটি শার্টের কোনোটিই ফিট করেনি—relative clause-এ ‘neither of which’ ব্যবহৃত হয়।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-020",
+      "questionText": "We haven’t met you for …",
+      "options": [
+        {
+          "letter": "A",
+          "text": "such a long time"
+        },
+        {
+          "letter": "B",
+          "text": "so long time"
+        },
+        {
+          "letter": "C",
+          "text": "such long time"
+        },
+        {
+          "letter": "D",
+          "text": "so many times"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘Such a long time’ হলো সঠিক idiomatic গঠন; ‘so long time’ ভুল।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
       "id": "JOBQ-0013",
       "questionText": "He arrived ___ Dhaka yesterday.",
       "options": [
@@ -5082,7 +7458,7 @@
       "explanation": "'Arrive in' is used for large places (cities, countries); 'arrive at' for small places.",
       "topic": "Preposition",
       "difficulty": "easy",
-      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+      "source": "অনুশীলন প্রশ্নব্যাংক"
     },
     {
       "id": "JOBQ-0014",
@@ -5109,7 +7485,7 @@
       "explanation": "Past simple active becomes past simple passive: 'was built'.",
       "topic": "Voice",
       "difficulty": "medium",
-      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+      "source": "অনুশীলন প্রশ্নব্যাংক"
     },
     {
       "id": "JOBQ-0015",
@@ -5136,7 +7512,7 @@
       "explanation": "'Candid' means truthful and straightforward; 'frank' is its synonym.",
       "topic": "Synonym",
       "difficulty": "medium",
-      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+      "source": "অনুশীলন প্রশ্নব্যাংক"
     },
     {
       "id": "JOBQ-0016",
@@ -5163,7 +7539,7 @@
       "explanation": "'Transparent' means allowing light through; its opposite is 'opaque'.",
       "topic": "Antonym",
       "difficulty": "medium",
-      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+      "source": "অনুশীলন প্রশ্নব্যাংক"
     },
     {
       "id": "JOBQ-0017",
@@ -5190,7 +7566,7 @@
       "explanation": "The idiom means to work or study late into the night.",
       "topic": "Idioms and phrases",
       "difficulty": "medium",
-      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+      "source": "অনুশীলন প্রশ্নব্যাংক"
     },
     {
       "id": "JOBQ-0018",
@@ -5217,7 +7593,7 @@
       "explanation": "'Separate' is the correct spelling (remember: 'a rat' in sep-a-rat-e).",
       "topic": "Spelling",
       "difficulty": "medium",
-      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+      "source": "অনুশীলন প্রশ্নব্যাংক"
     },
     {
       "id": "JOBQ-0019",
@@ -5244,7 +7620,7 @@
       "explanation": "'University' begins with a consonant sound (/ju:/), so 'a' is used.",
       "topic": "Article",
       "difficulty": "medium",
-      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+      "source": "অনুশীলন প্রশ্নব্যাংক"
     },
     {
       "id": "JOBQ-0020",
@@ -5271,7 +7647,7 @@
       "explanation": "First conditional (real future): if + present simple, will + base verb.",
       "topic": "Conditional sentence",
       "difficulty": "medium",
-      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+      "source": "অনুশীলন প্রশ্নব্যাংক"
     },
     {
       "id": "JOBQ-0021",
@@ -5298,7 +7674,7 @@
       "explanation": "With 'than', the comparative form is needed: 'better'.",
       "topic": "Comparative degree",
       "difficulty": "easy",
-      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+      "source": "অনুশীলন প্রশ্নব্যাংক"
     },
     {
       "id": "JOBQ-0022",
@@ -5325,7 +7701,7 @@
       "explanation": "'Look after' means to take care of someone or something.",
       "topic": "Phrasal verb",
       "difficulty": "medium",
-      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+      "source": "অনুশীলন প্রশ্নব্যাংক"
     },
     {
       "id": "JOBQ-0023",
@@ -5352,7 +7728,7 @@
       "explanation": "'Pride and Prejudice' (1813) is a novel by Jane Austen.",
       "topic": "English literature",
       "difficulty": "medium",
-      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+      "source": "অনুশীলন প্রশ্নব্যাংক"
     },
     {
       "id": "JOBQ-0024",
@@ -5379,7 +7755,7 @@
       "explanation": "Milton's epic poem 'Paradise Lost' was published in 1667.",
       "topic": "English literature",
       "difficulty": "medium",
-      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+      "source": "অনুশীলন প্রশ্নব্যাংক"
     }
   ]
 }

@@ -4,10 +4,1819 @@
   "kind": "practice",
   "exam": "ntrca",
   "examBn": "এনটিআরসিএ",
-  "subject": "Mathematics",
-  "subjectBn": "গণিত",
-  "count": 153,
+  "subject": "mathematics",
+  "subjectBn": "mathematics",
+  "count": 220,
   "questions": [
+    {
+      "id": "PYQ-NTRCA18-COL-051",
+      "questionText": "৯ জন শ্রমিক ৪ দিনে ১৮০০ টাকা আয় করেন। ৬ জন শ্রমিক কত দিনে সমপরিমাণ অর্থ আয় করবেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫"
+        },
+        {
+          "letter": "B",
+          "text": "৬"
+        },
+        {
+          "letter": "C",
+          "text": "৯"
+        },
+        {
+          "letter": "D",
+          "text": "১৮"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "একজন শ্রমিক এক দিনে আয় করে ১৮০০ ÷ (৯×৪) = ৫০ টাকা; ৬ জন এক দিনে ৩০০ টাকা আয় করলে ১৮০০ টাকা আয় করতে ১৮০০ ÷ ৩০০ = ৬ দিন লাগবে।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-052",
+      "questionText": "পুত্র ও পিতার বর্তমান বয়সের পার্থক্য ২০। ৮ বছর পর তাদের বয়সের সমষ্টি ৭২ বছর হলে পুত্রের বর্তমান বয়স-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৮ বছর"
+        },
+        {
+          "letter": "B",
+          "text": "১৬ বছর"
+        },
+        {
+          "letter": "C",
+          "text": "১২ বছর"
+        },
+        {
+          "letter": "D",
+          "text": "৮ বছর"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "৮ বছর পর বয়সের সমষ্টি ৭২ হলে বর্তমান সমষ্টি ৭২ − ১৬ = ৫৬; পার্থক্য ২০ হলে পুত্রের বয়স (৫৬ − ২০) ÷ ২ = ১৮ বছর।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-053",
+      "questionText": "৬৩০০ সংখ্যাটিকে কত দ্বারা গুণ করলে সংখ্যাটি পূর্ণবর্গ হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২"
+        },
+        {
+          "letter": "B",
+          "text": "৩"
+        },
+        {
+          "letter": "C",
+          "text": "৫"
+        },
+        {
+          "letter": "D",
+          "text": "৭"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "৬৩০০ = ২² × ৩² × ৫² × ৭; ৭ দিয়ে গুণ করলে ৭² হয়ে পূর্ণবর্গ হয়।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-054",
+      "questionText": "একটি সমিতিতে যতজন সদস্য আছে প্রত্যেকে তত ১৫.০০ টাক করে চাঁদা দেওয়ায় মোট ৭৩৫ টাকা হলো। সদস্য সংখ্যা কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩ জন"
+        },
+        {
+          "letter": "B",
+          "text": "৫ জন"
+        },
+        {
+          "letter": "C",
+          "text": "৭ জন"
+        },
+        {
+          "letter": "D",
+          "text": "১৫ জন"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সদস্য সংখ্যা n হলে মোট চাঁদা ১৫n² = ৭৩৫, অর্থাৎ n² = ৪৯, তাই n = ৭ জন।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-055",
+      "questionText": "সরল সুদে কোনো আসলে ১২ বছরে সুদে- আসলে চার গুণ হলে সুদের হার কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫%"
+        },
+        {
+          "letter": "B",
+          "text": "১০%"
+        },
+        {
+          "letter": "C",
+          "text": "১২%"
+        },
+        {
+          "letter": "D",
+          "text": "২৫%"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "১২ বছরে সুদে-আসলে ৪ গুণ হলে সুদ ৩ গুণ; হার = (৩ × ১০০) ÷ ১২ = ২৫%।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-056",
+      "questionText": "২৪০ টাকায় ১২টি কমলা ক্রয় করে ২০০ টাকায় ৮টি কমলা বিক্রয় করলে শতকরা কত লাভ বা ক্ষতি হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৫% লাভ"
+        },
+        {
+          "letter": "B",
+          "text": "২৫% ক্ষতি"
+        },
+        {
+          "letter": "C",
+          "text": "২০% লাভ"
+        },
+        {
+          "letter": "D",
+          "text": "২০% ক্ষতি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "একটি কমলার ক্রয়মূল্য ২০ টাকা ও বিক্রয়মূল্য ২৫ টাকা; লাভ ৫ ÷ ২০ = ২৫%।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-057",
+      "questionText": "দুইটি সংখ্যার অনুপাত ৪ঃ৫ এবং তাদের ল.সা.গু ১৬০ হলে ক্ষুদ্রতর সংখ্যাটি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩২"
+        },
+        {
+          "letter": "B",
+          "text": "৪০"
+        },
+        {
+          "letter": "C",
+          "text": "৪২"
+        },
+        {
+          "letter": "D",
+          "text": "৪৫"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সংখ্যা দুটি ৪x ও ৫x হলে ল.সা.গু. ২০x = ১৬০, অর্থাৎ x = ৮; ক্ষুদ্রতর সংখ্যা ৪ × ৮ = ৩২।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-058",
+      "questionText": "কোনো একটি শ্রেণিতে ১১ জন শিক্ষার্থীর বয়সের গড় ১৩ বছর। ৩ শিক্ষার্থী নতুন ভর্তি হওয়ায় বয়সের গড় হলো ১২ বছর। নতুন ৩ জন শিক্ষার্থীর বয়সের সমষ্টি কত বছর?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৫"
+        },
+        {
+          "letter": "B",
+          "text": "৩৫"
+        },
+        {
+          "letter": "C",
+          "text": "৪৫"
+        },
+        {
+          "letter": "D",
+          "text": "৫২"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "১১ জনের মোট বয়স ১৪৩ ও ১৪ জনের মোট বয়স ১৬৮; নতুন ৩ জনের মোট বয়স ১৬৮ − ১৪৩ = ২৫।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-059",
+      "questionText": "৫০ ও ১০০ এর মধ্যবর্তী বৃহত্তম ও ক্ষুদ্রতম মৌলিক সংখ্যাদ্বয়ের গড় কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৭৪"
+        },
+        {
+          "letter": "B",
+          "text": "৭৫"
+        },
+        {
+          "letter": "C",
+          "text": "৭৬"
+        },
+        {
+          "letter": "D",
+          "text": "৭৭"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "৫০ ও ১০০-এর মধ্যে ক্ষুদ্রতম মৌলিক সংখ্যা ৫৩ ও বৃহত্তম ৯৭; গড় (৫৩ + ৯৭) ÷ ২ = ৭৫।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-060",
+      "questionText": "secθ= 2 হলে cotθ",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1/√5"
+        },
+        {
+          "letter": "B",
+          "text": "1/√3"
+        },
+        {
+          "letter": "C",
+          "text": "√3"
+        },
+        {
+          "letter": "D",
+          "text": "√5"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "secθ = ২ হলে cosθ = ১/২, অর্থাৎ θ = ৬০°; cot ৬০° = ১/√৩।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-061",
+      "questionText": "x + y + z = 7 এবং xy + yz + zx =10 হলে x^2 +y^2 + z² এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "29"
+        },
+        {
+          "letter": "B",
+          "text": "32"
+        },
+        {
+          "letter": "C",
+          "text": "35"
+        },
+        {
+          "letter": "D",
+          "text": "45"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "x² + y² + z² = (x + y + z)² − ২(xy + yz + zx) = ৪৯ − ২০ = ২৯।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-062",
+      "questionText": "2x 4 ^(3x – 5) = 512 হলে x এর মান-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2"
+        },
+        {
+          "letter": "B",
+          "text": "3"
+        },
+        {
+          "letter": "C",
+          "text": "4"
+        },
+        {
+          "letter": "D",
+          "text": "5"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "২ × ৪^(৩x−৫) = ৫১২ হলে ৪^(৩x−৫) = ২৫৬ = ৪⁴, তাই ৩x − ৫ = ৪, অর্থাৎ x = ৩।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-063",
+      "questionText": "x2- 3x+1= 0 হলে (x – 1/x)^4 এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "3"
+        },
+        {
+          "letter": "B",
+          "text": "7"
+        },
+        {
+          "letter": "C",
+          "text": "25"
+        },
+        {
+          "letter": "D",
+          "text": "52"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "x² − ৩x + ১ = ০ থেকে x + ১/x = ৩; (x − ১/x)² = ৯ − ৪ = ৫, তাই (x − ১/x)⁴ = ২৫।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-064",
+      "questionText": "a + b = √7, a – b = √3 হলে 5ab এর মান-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "√3"
+        },
+        {
+          "letter": "B",
+          "text": "√7"
+        },
+        {
+          "letter": "C",
+          "text": "5"
+        },
+        {
+          "letter": "D",
+          "text": "7"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "(a + b)² − (a − b)² = ৪ab = ৭ − ৩ = ৪, তাই ab = ১ এবং ৫ab = ৫।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-065",
+      "questionText": "হলে x এর মান- ^3√x = 1/10 হলে x এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0.00001"
+        },
+        {
+          "letter": "B",
+          "text": "0.0001"
+        },
+        {
+          "letter": "C",
+          "text": "0.001"
+        },
+        {
+          "letter": "D",
+          "text": "0.01"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "∛x = ১/১০ হলে x = (১/১০)³ = ১/১০০০ = ০.০০১।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-066",
+      "questionText": "log 2√2^ x= 4 হলে x এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "16"
+        },
+        {
+          "letter": "B",
+          "text": "32"
+        },
+        {
+          "letter": "C",
+          "text": "48"
+        },
+        {
+          "letter": "D",
+          "text": "64"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "ভিত্তি ২√২ হলে (২√২)⁴ = ৬৪, তাই log-এর মান ৪ হলে x = ৬৪।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-067",
+      "questionText": "হলে x – 1/x = 6 হলে x /x²+7x-1 এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1/7"
+        },
+        {
+          "letter": "B",
+          "text": "1/9"
+        },
+        {
+          "letter": "C",
+          "text": "1/11"
+        },
+        {
+          "letter": "D",
+          "text": "1/13"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "x/(x² + ৭x − ১)-কে x দিয়ে ভাগ করলে ১/(x + ৭ − ১/x) = ১/(৬ + ৭) = ১/১৩।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-068",
+      "questionText": "x – y = 3 হলে x^3 – y^3 – 9xy এর মান-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "27"
+        },
+        {
+          "letter": "B",
+          "text": "18"
+        },
+        {
+          "letter": "C",
+          "text": "9"
+        },
+        {
+          "letter": "D",
+          "text": "6"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "x³ − y³ = (x − y)³ + ৩xy(x − y) = ২৭ + ৯xy, তাই x³ − y³ − ৯xy = ২৭।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-069",
+      "questionText": "একটি খুঁটির ছায়ার দৈর্ঘ্য তার উচ্চতার √3 গুণ হলে সূর্যের উন্নতি কোণ-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "30°"
+        },
+        {
+          "letter": "B",
+          "text": "45°"
+        },
+        {
+          "letter": "C",
+          "text": "60°"
+        },
+        {
+          "letter": "D",
+          "text": "90°"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "tanθ = উচ্চতা ÷ ছায়া = ১/√৩, তাই θ = ৩০°।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-070",
+      "questionText": "একটি বর্গক্ষেত্রের কর্ণের দৈর্ঘ্য 4√2 একক হলে বর্গক্ষেত্রের পরিসীমা কত একক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "4"
+        },
+        {
+          "letter": "B",
+          "text": "৪"
+        },
+        {
+          "letter": "C",
+          "text": "16"
+        },
+        {
+          "letter": "D",
+          "text": "32"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "কর্ণ ৪√২ হলে বাহু ৪ একক; পরিসীমা ৪ × ৪ = ১৬।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-071",
+      "questionText": "একটি আয়তক্ষেত্রের পরিসীমা 44 মিটার। এর দৈর্ঘ্য প্রস্থ অপেক্ষা 4 মিটার বেশি। উহার দৈর্ঘ্য ও প্রস্থের অনুপাত কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2:3"
+        },
+        {
+          "letter": "B",
+          "text": "5:6"
+        },
+        {
+          "letter": "C",
+          "text": "6:5"
+        },
+        {
+          "letter": "D",
+          "text": "13:9"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "দৈর্ঘ্য + প্রস্থ = ৪৪ ÷ ২ = ২২ এবং দৈর্ঘ্য = প্রস্থ + ৪ হলে দৈর্ঘ্য ১৩ ও প্রস্থ ৯; অনুপাত ১৩:৯।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-072",
+      "questionText": "একটি ট্রাপিজিয়ামের সমান্তরাল বাহুদ্বয়ের দৈর্ঘ্য 10 সে.মি. ও ৪ সেমি.। উহার ক্ষেত্রফল 63 বর্গ সেমি. হলে, সমান্তরাল বাহুদ্বয়ের মধ্যবর্তী দূরত্ব কত সেমি.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "7"
+        },
+        {
+          "letter": "B",
+          "text": "14"
+        },
+        {
+          "letter": "C",
+          "text": "21"
+        },
+        {
+          "letter": "D",
+          "text": "63"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ট্রাপিজিয়ামের ক্ষেত্রফল ½ × (১০ + ৮) × উচ্চতা = ৬৩, তাই উচ্চতা = ৭ সেমি।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-073",
+      "questionText": "একটি বৃত্তের ক্ষেত্রফলের দ্বিগুণের সাথে পরিধির অনুপাত হলো-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জ্যা"
+        },
+        {
+          "letter": "B",
+          "text": "ব্যাস"
+        },
+        {
+          "letter": "C",
+          "text": "ব্যাসার্ধ"
+        },
+        {
+          "letter": "D",
+          "text": "বৃত্তকলা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "বৃত্তের ক্ষেত্রফলের দ্বিগুণ ÷ পরিধি = ২πr² ÷ ২πr = r, অর্থাৎ ব্যাসার্ধ।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-074",
+      "questionText": "একটি বৃত্তের একই চাপের উপর অবস্থিত কেন্দ্রস্থ কোণ 140° হলে, উক্ত চাপের উপর অবস্থিত বৃত্তস্থ কোণের মান-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "10°"
+        },
+        {
+          "letter": "B",
+          "text": "60°"
+        },
+        {
+          "letter": "C",
+          "text": "70°"
+        },
+        {
+          "letter": "D",
+          "text": "280°"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "একই চাপের উপর বৃত্তস্থ কোণ কেন্দ্রস্থ কোণের অর্ধেক; ১৪০° ÷ ২ = ৭০°।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-075",
+      "questionText": "ABCD রম্বসের < ABC =120° এবং কর্ণদ্বয়ের ছেদবিন্দু ০। OE⊥AB হলে, <BOE = কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "30°"
+        },
+        {
+          "letter": "B",
+          "text": "45°"
+        },
+        {
+          "letter": "C",
+          "text": "60°"
+        },
+        {
+          "letter": "D",
+          "text": "120°"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "রম্বসের কর্ণ ∠ABC-কে সমদ্বিখণ্ডিত করে, তাই ∠ABO = ৬০°; OE⊥AB বলে সমকোণী ত্রিভুজে ∠BOE = ৯০° − ৬০° = ৩০°।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-050",
+      "questionText": "দুইটি সংখ্যার অনুপাত ৫ ৬ এবং তাদের গ.সা.গু ৪ হলে সংখ্যা দুটির ল. সা.গু কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৯০"
+        },
+        {
+          "letter": "B",
+          "text": "১১০"
+        },
+        {
+          "letter": "C",
+          "text": "১২০"
+        },
+        {
+          "letter": "D",
+          "text": "১৩০"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সংখ্যা দুটি ৫×৪=২০ ও ৬×৪=২৪; এদের ল.সা.গু ১২০।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-051",
+      "questionText": "10 টি সংখ্যার যোগফল 380 এদের প্রথম 4 টির গড় 40 এবং শেষ 5 টির গড় 30 হলে; ৫ম সংখ্যাটি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "50"
+        },
+        {
+          "letter": "B",
+          "text": "60"
+        },
+        {
+          "letter": "C",
+          "text": "70"
+        },
+        {
+          "letter": "D",
+          "text": "80"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "প্রথম ৪টির যোগফল ১৬০ ও শেষ ৫টির যোগফল ১৫০; ৫ম সংখ্যা = ৩৮০−১৬০−১৫০ = ৭০।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-052",
+      "questionText": "রিতু ও সিতু একটি কাজ একত্রে ৮ দিনে করতে পারে। তারা ৬ দিন কাজ করার পর সিতু চলে গেল। কাজটির কত অংশ বাকি থাকবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১/৪"
+        },
+        {
+          "letter": "B",
+          "text": "১/২"
+        },
+        {
+          "letter": "C",
+          "text": "১/৩"
+        },
+        {
+          "letter": "D",
+          "text": "১/৫"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "৬ দিনে কাজ হয় ৬/৮ = ৩/৪ অংশ; বাকি থাকে ১−৩/৪ = ১/৪ অংশ।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-053",
+      "questionText": "পিতার বর্তমান বয়স পুত্রের বয়সের তিন গুণ। 5 বছর পূর্বে পিতার বয়স, পুত্রের বয়সের চারগুণ ছিল। পিতা ও পুত্রের বর্তমান বয়স কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "54 ও 18"
+        },
+        {
+          "letter": "B",
+          "text": "42 ও 14"
+        },
+        {
+          "letter": "C",
+          "text": "45 ও 15"
+        },
+        {
+          "letter": "D",
+          "text": "39 ও 13"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "পুত্রের বয়স x হলে ৩x−৫ = ৪(x−৫); সমাধানে x = ১৫, পিতা ৪৫।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-054",
+      "questionText": "একটি গাড়ির চাকা প্রতি মিনিটে 10 বার ঘুরে। চাকাটি 5 সেকেন্ডে কত ডিগ্রী ঘুরে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "50"
+        },
+        {
+          "letter": "B",
+          "text": "300"
+        },
+        {
+          "letter": "C",
+          "text": "360"
+        },
+        {
+          "letter": "D",
+          "text": "3000"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "প্রতি মিনিটে ১০ বার ঘুরলে ৫ সেকেন্ডে ঘোরে ১০×৫/৬০ = ৫/৬ বার; ৫/৬×৩৬০° = ৩০০°।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-055",
+      "questionText": "৪ টি আপেল ২০ টাকায় কিনে ৩০ টাকায় বিক্রি করলে কত শতাংশ লাভ হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩৫%"
+        },
+        {
+          "letter": "B",
+          "text": "৫০%"
+        },
+        {
+          "letter": "C",
+          "text": "২০%"
+        },
+        {
+          "letter": "D",
+          "text": "৫৫%"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "লাভ = ৩০−২০ = ১০ টাকা; ক্রয়মূল্যের ওপর (১০/২০)×১০০ = ৫০%।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-057",
+      "questionText": "a^3 + 3√3 এর উৎপাদক নিচের কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "a² + √3"
+        },
+        {
+          "letter": "B",
+          "text": "a + √3"
+        },
+        {
+          "letter": "C",
+          "text": "a² – √3"
+        },
+        {
+          "letter": "D",
+          "text": "a – √3"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "a³+৩√৩ = a³+(√৩)³; a³+b³ এর উৎপাদকে (a+b) থাকে, এখানে (a+√৩)।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-058",
+      "questionText": "x/y এর সাথে কত যোগ করলে যোগফল x(1 + y)/y হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "x"
+        },
+        {
+          "letter": "B",
+          "text": "y"
+        },
+        {
+          "letter": "C",
+          "text": "x(1 – y)/y"
+        },
+        {
+          "letter": "D",
+          "text": "1/x"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "x(১+y)/y − x/y = x; তাই x/y এর সঙ্গে x যোগ করতে হবে।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-059",
+      "questionText": "log_49(7) + log_√7(7) এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1/2"
+        },
+        {
+          "letter": "B",
+          "text": "1"
+        },
+        {
+          "letter": "C",
+          "text": "2"
+        },
+        {
+          "letter": "D",
+          "text": "5/2"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "log₄₉7 = ১/২ ও log_√₇7 = ২; যোগফল ১/২+২ = ৫/২।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-061",
+      "questionText": "4(a + b), 10(a – b) এবং 12( a^2 – b^2 এর গ. সা.গু কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "a-b"
+        },
+        {
+          "letter": "B",
+          "text": "a + b"
+        },
+        {
+          "letter": "C",
+          "text": "12(a^2 – b^2)"
+        },
+        {
+          "letter": "D",
+          "text": "2"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সহগ ৪, ১০ ও ১২-এর গ.সা.গু ২; (a+b) ও (a−b) তিনটিতে সাধারণ নয়, তাই গ.সা.গু ২।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-062",
+      "questionText": "দুটি সংখ্যার যোগফল, তাদের বিয়োগফলের দ্বিগুণ। সংখ্যা দুটির অনুপাত কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2:1"
+        },
+        {
+          "letter": "B",
+          "text": "3:1"
+        },
+        {
+          "letter": "C",
+          "text": "4:3"
+        },
+        {
+          "letter": "D",
+          "text": "3:2"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "x+y = ২(x−y) হলে x = ৩y; অনুপাত x:y = ৩:১।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-063",
+      "questionText": "একটি বৃত্তের ব্যাসার্ধ 17 সে.মি. হলে এর পরিধি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "17 π"
+        },
+        {
+          "letter": "B",
+          "text": "34 π"
+        },
+        {
+          "letter": "C",
+          "text": "26 π"
+        },
+        {
+          "letter": "D",
+          "text": "51 π"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "পরিধি = ২πr = ২×π×১৭ = ৩৪π সে.মি.।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-064",
+      "questionText": "p + q = √3 এবং p – q = √2 হলে, pq = কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1/4"
+        },
+        {
+          "letter": "B",
+          "text": "3/4"
+        },
+        {
+          "letter": "C",
+          "text": "2/3"
+        },
+        {
+          "letter": "D",
+          "text": "3/2"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "pq = [(p+q)²−(p−q)²]/৪ = (৩−২)/৪ = ১/৪।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-065",
+      "questionText": "35 বর্গ সে. মি. ক্ষেত্রফল বিশিষ্ট একটি আয়তক্ষেত্রের দৈর্ঘ্য x সে.মি. এবং প্রস্থ (x-2) সে.মি. হলে, x এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "7"
+        },
+        {
+          "letter": "B",
+          "text": "5"
+        },
+        {
+          "letter": "C",
+          "text": "-5"
+        },
+        {
+          "letter": "D",
+          "text": "-7"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "x(x−২) = ৩৫; x = ৭ হলে ৭×৫ = ৩৫ মেলে।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-067",
+      "questionText": "দুটি ক্রমিক সংখ্যার বর্গের অন্তর 119 হলে, ছোট সংখ্যাটি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "38"
+        },
+        {
+          "letter": "B",
+          "text": "59"
+        },
+        {
+          "letter": "C",
+          "text": "60"
+        },
+        {
+          "letter": "D",
+          "text": "78"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "(n+১)²−n² = ২n+১ = ১১৯ হলে n = ৫৯।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-068",
+      "questionText": "একটি রেখাংশের উপর অঙ্কিত বর্গক্ষেত্র ঐ রেখাংশের এক তৃতীয়াংশের উপর অঙ্কিত বর্গক্ষত্রের কত গুণ।",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩ গুণ"
+        },
+        {
+          "letter": "B",
+          "text": "৬গুণ"
+        },
+        {
+          "letter": "C",
+          "text": "৯ গুণ"
+        },
+        {
+          "letter": "D",
+          "text": "দ্বিগুণ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "বাহু ৩ গুণ হলে ক্ষেত্রফল ৩² = ৯ গুণ হয়।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-069",
+      "questionText": "(x/5)^P = 1 হলে P এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0"
+        },
+        {
+          "letter": "B",
+          "text": "1"
+        },
+        {
+          "letter": "C",
+          "text": "-5"
+        },
+        {
+          "letter": "D",
+          "text": "5"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "কোনো সংখ্যার শূন্য ঘাত ১ হয়, তাই P = ০।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-070",
+      "questionText": "একটি খাড়া খুঁটি মাটি থেকে 5 মিটার উপরে ভেঙ্গে বিচ্ছিন্ন না হয়ে অন্যপ্রান্ত ভূমিতে 5 মিটার দূরত্বে স্পর্শ করলে খুঁটিটির উচ্চতা কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2√5"
+        },
+        {
+          "letter": "B",
+          "text": "10"
+        },
+        {
+          "letter": "C",
+          "text": "5(1 + √2)"
+        },
+        {
+          "letter": "D",
+          "text": "5 + 2√5"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ভাঙা অংশ অতিভুজ = √(৫²+৫²) = ৫√২ মিটার; মোট উচ্চতা ৫+৫√২ = ৫(১+√২) মিটার।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-071",
+      "questionText": "একটি বর্গক্ষেত্রের এক বাহুর দৈর্ঘ্যের দ্বিগুণ 6 একক হলে, এর কর্ণের দৈর্ঘ্যের দ্বিগুণ কত একক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "3"
+        },
+        {
+          "letter": "B",
+          "text": "3√2"
+        },
+        {
+          "letter": "C",
+          "text": "6√2"
+        },
+        {
+          "letter": "D",
+          "text": "8√2"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "বাহু = ৬/২ = ৩; কর্ণ = ৩√২; এর দ্বিগুণ ৬√২।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-072",
+      "questionText": "কোনো ত্রিভুজের তিনটি বাহুকে বর্ধিত করলে উৎপন্ন বহিঃস্থ কোন তিনটির সমষ্টি কত হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "180°"
+        },
+        {
+          "letter": "B",
+          "text": "270°"
+        },
+        {
+          "letter": "C",
+          "text": "360°"
+        },
+        {
+          "letter": "D",
+          "text": "580°"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "যেকোনো বহুভুজের বহিঃস্থ কোণগুলোর সমষ্টি ৩৬০°।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-073",
+      "questionText": "নাজিম ২ বছরের জন্য ৩০০ টাকা এবং ৫ বছরের জন্য ৫০০ টাকা ঋণ নিল এবং মোট ১৫৫ টাকা সুদ দিল। উভয় ক্ষেত্রে সুদের হার সমান হলে, সুদের হার কত ছিল?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪%"
+        },
+        {
+          "letter": "B",
+          "text": "৫%"
+        },
+        {
+          "letter": "C",
+          "text": "৫.৫%"
+        },
+        {
+          "letter": "D",
+          "text": "৬%"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সুদ = (৩০০×২+৫০০×৫)r/১০০ = ৩১r/১০০ = ১৫৫ হলে r = ৫%।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-074",
+      "questionText": "x+y=3, x^2 + y^2 =5 হলে x^3 + y^3 = কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "34"
+        },
+        {
+          "letter": "B",
+          "text": "9"
+        },
+        {
+          "letter": "C",
+          "text": "45"
+        },
+        {
+          "letter": "D",
+          "text": "54"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "xy = [(x+y)²−(x²+y²)]/২ = ২; x³+y³ = (x+y)³−৩xy(x+y) = ২৭−১৮ = ৯।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-003",
+      "questionText": "কাফি ও খলিল একটি কাজ যথাক্রমে ১০ দিনে ও ১৫ দিনে করতে পারে। তারা একত্রে কাজটি কত দিনে করতে পারবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪"
+        },
+        {
+          "letter": "B",
+          "text": "৫"
+        },
+        {
+          "letter": "C",
+          "text": "৬"
+        },
+        {
+          "letter": "D",
+          "text": "৭"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "একত্রে এক দিনে কাজ হয় ১/১০ + ১/১৫ = ১/৬ অংশ; তাই পুরো কাজ শেষ হবে ৬ দিনে।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-004",
+      "questionText": "একটি লঠির মোট দৈর্ঘোর ৪০% এর সাথে ৪৫ মিটার যোগ করলে সম্পূর্ণ লাঠির দৈর্ঘ্য পাওয়া যায়। লাঠির দৈর্ঘ্য কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৬৫ মিটার"
+        },
+        {
+          "letter": "B",
+          "text": "৭০ মিটার"
+        },
+        {
+          "letter": "C",
+          "text": "৭৫ মিটার"
+        },
+        {
+          "letter": "D",
+          "text": "৮০ মিটার"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "লাঠির ৬০% = ৪৫ মিটার, তাই পুরো লাঠি ৪৫ ÷ ০.৬ = ৭৫ মিটার।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-005",
+      "questionText": "বার্ষিক শতকরা ১২.১/২% সুদে কত টাকার ৪ বছরের সুদ ১০০ টাক হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১০০"
+        },
+        {
+          "letter": "B",
+          "text": "২০০"
+        },
+        {
+          "letter": "C",
+          "text": "৩০০"
+        },
+        {
+          "letter": "D",
+          "text": "৪০০"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সুদ = আসল × ১২.৫% × ৪ = আসলের অর্ধেক; সুদ ১০০ টাকা হলে আসল ২০০ টাকা।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-006",
+      "questionText": "৫ টাকায় ৮ টি কলা ক্রয় করে ৫ টাকায় ৬ টি কলা বিক্রি করলে শতকরা কত টাকা লাভ হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩০.১/৩%"
+        },
+        {
+          "letter": "B",
+          "text": "৩১.১/৩%"
+        },
+        {
+          "letter": "C",
+          "text": "৩২.১/৩%"
+        },
+        {
+          "letter": "D",
+          "text": "৩৩.১/৩%"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "একটি কলার ক্রয়মূল্য ৫/৮ ও বিক্রয়মূল্য ৫/৬ টাকা; লাভ (৫/৬ − ৫/৮) ÷ (৫/৮) = ১/৩, অর্থাৎ ৩৩⅓%।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-007",
+      "questionText": "একটি জারে দুধ ও পানির অনুপাত ৫: ১। দুধের পরিমাণ যদি পানি অপেক্ষা ৮ লিটার বেশি হয় তবে পানির পরিমাণ কত লিটার?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২"
+        },
+        {
+          "letter": "B",
+          "text": "৩"
+        },
+        {
+          "letter": "C",
+          "text": "৪"
+        },
+        {
+          "letter": "D",
+          "text": "৬"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "অনুপাত ৫:১-এ পার্থক্য ৪ অংশ = ৮ লিটার, তাই ১ অংশ = ২ লিটার; পানির পরিমাণ ২ লিটার।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-008",
+      "questionText": "x^3 + 6x ^2y + 11x y^2 + 6y^2 এর উৎপাদক নিচের কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "(x + y)(x + 2y)(x + 3y)"
+        },
+        {
+          "letter": "B",
+          "text": "(x + y)(x – 2y)(x – 3y)"
+        },
+        {
+          "letter": "C",
+          "text": "(x – y)(x – 2y)(x + 3y)"
+        },
+        {
+          "letter": "D",
+          "text": "(x – y)(x + 2y)(x – 3y)"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "(x + y)(x + ২y)(x + ৩y) গুণ করলে x³ + ৬x²y + ১১xy² + ৬y³ পাওয়া যায়।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-009",
+      "questionText": "x = √5 + √4 হলে x2 + 1/x2 এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "36"
+        },
+        {
+          "letter": "B",
+          "text": "27"
+        },
+        {
+          "letter": "C",
+          "text": "18"
+        },
+        {
+          "letter": "D",
+          "text": "9"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "x = √৫ + ২ হলে x² = ৯ + ৪√৫ ও ১/x² = ৯ − ৪√৫; যোগফল ১৮।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-010",
+      "questionText": "18(x + y)^3, 24(x + y)^2 এবং 32 (x ^2 – y ^2) এর গ.সা.গু. কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2(x + y)"
+        },
+        {
+          "letter": "B",
+          "text": "x-y"
+        },
+        {
+          "letter": "C",
+          "text": "( x + y"
+        },
+        {
+          "letter": "D",
+          "text": "2(x – y)"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "১৮, ২৪ ও ৩২-এর গ.সা.গু. ২ এবং (x + y)³, (x + y)² ও (x² − y²)-এর সাধারণ উৎপাদক (x + y); তাই গ.সা.গু. ২(x + y)।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-011",
+      "questionText": "(- 27)^(4/3) এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "– 81"
+        },
+        {
+          "letter": "B",
+          "text": "81"
+        },
+        {
+          "letter": "C",
+          "text": "+- 81"
+        },
+        {
+          "letter": "D",
+          "text": "+- 27"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "(−২৭)^(৪/৩)-এ প্রথমে ঘনমূল −৩, তারপর (−৩)⁴ = ৮১।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-012",
+      "questionText": "(x^ p – q ) )^ p+q (x^ q-r) )^ q+r ( x^ r – p ) )^ r+p = কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": ".0"
+        },
+        {
+          "letter": "B",
+          "text": "p + q"
+        },
+        {
+          "letter": "C",
+          "text": "q + r"
+        },
+        {
+          "letter": "D",
+          "text": "1"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সূচকের যোগফল (p² − q²) + (q² − r²) + (r² − p²) = ০, তাই গুণফল x⁰ = ১।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-013",
+      "questionText": "log_10(x) = – 2 হলে x এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0.01"
+        },
+        {
+          "letter": "B",
+          "text": "0.001"
+        },
+        {
+          "letter": "C",
+          "text": "0.05"
+        },
+        {
+          "letter": "D",
+          "text": "0.005"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "log₁₀x = −২ হলে x = ১০^(−২) = ০.০১।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-014",
+      "questionText": "(log_10(x))^2 = log_10(x ^ 2) হলে x এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1,0"
+        },
+        {
+          "letter": "B",
+          "text": "1,10"
+        },
+        {
+          "letter": "C",
+          "text": "1, 100"
+        },
+        {
+          "letter": "D",
+          "text": "10, 100"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "log x = t ধরলে t² = ২t, অর্থাৎ t = ০ বা ২; তাই x = ১ বা ১০০।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-015",
+      "questionText": "একটি আয়তক্ষেত্রের পরিসীমা 40 মিটার। এর প্রস্থ 5 মিটার হলে দৈর্ঘ্য কত মিটার হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "15"
+        },
+        {
+          "letter": "B",
+          "text": "20"
+        },
+        {
+          "letter": "C",
+          "text": "25"
+        },
+        {
+          "letter": "D",
+          "text": "30"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "পরিসীমা ৪০ হলে দৈর্ঘ্য + প্রস্থ = ২০; প্রস্থ ৫ হলে দৈর্ঘ্য ১৫ মিটার।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-016",
+      "questionText": "একটি সমকোণী ত্রিভুজের সুক্ষ্মকোণ দুইটি 30° ও 60° ত্রিভুজটির বাহু তিনটির অনুপাত কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1: √3:2"
+        },
+        {
+          "letter": "B",
+          "text": "1:3: √2"
+        },
+        {
+          "letter": "C",
+          "text": "1: 2/3"
+        },
+        {
+          "letter": "D",
+          "text": "1:3:2"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "৩০°-৬০°-৯০° ত্রিভুজে বাহুগুলোর অনুপাত ১ : √৩ : ২।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-017",
+      "questionText": "কোন বৃত্তের যে কোন একটি চাপের কেন্দ্রস্থ কোণ 30° হলে ঐ বৃত্তচাপের বৃত্তস্থ কোণের পূরক কোণের মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "15°"
+        },
+        {
+          "letter": "B",
+          "text": "45°"
+        },
+        {
+          "letter": "C",
+          "text": "60°"
+        },
+        {
+          "letter": "D",
+          "text": "75°"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "কেন্দ্রস্থ কোণ ৩০° হলে বৃত্তস্থ কোণ ১৫°; এর পূরক কোণ ৯০° − ১৫° = ৭৫°।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-018",
+      "questionText": "1 সে.মি. 2 সে.মি. 3 সে.মি. ও 4 সে.মি. দৈর্ঘ্যবিশিষ্ট চারটি রেখাংশ দ্বারা কয়টি ত্রিভুজ অংকন করা যাবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1"
+        },
+        {
+          "letter": "B",
+          "text": "2"
+        },
+        {
+          "letter": "C",
+          "text": "3"
+        },
+        {
+          "letter": "D",
+          "text": "4"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ত্রিভুজের দুই বাহুর যোগফল তৃতীয় বাহুর চেয়ে বড় হতে হয়; ১, ২, ৩, ৪ দিয়ে কেবল ২, ৩, ৪ দিয়েই ত্রিভুজ হয়।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-019",
+      "questionText": "5 সে.মি. ব্যাসার্ধ বিশিষ্ট বৃত্তের কেন্দ্র থেকে 4 সে.মি. দুরবর্তী জ্যা এর দৈর্ঘ্য কত সে.মি.?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "4"
+        },
+        {
+          "letter": "B",
+          "text": "5"
+        },
+        {
+          "letter": "C",
+          "text": "6"
+        },
+        {
+          "letter": "D",
+          "text": "7"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ব্যাসার্ধ ৫ ও কেন্দ্র থেকে দূরত্ব ৪ হলে অর্ধ-জ্যা √(২৫ − ১৬) = ৩; জ্যা ৬ সেমি।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-021",
+      "questionText": "বৃত্তের কোন উপচাপে অন্তলিখিতি কোণটি-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সূক্ষ্মকোণ"
+        },
+        {
+          "letter": "B",
+          "text": "স্থূলকোণ"
+        },
+        {
+          "letter": "C",
+          "text": "সমকোণ"
+        },
+        {
+          "letter": "D",
+          "text": "সরলকোণ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "উপচাপের উপর অন্তর্লিখিত কোণ ৯০°-এর বেশি হয়, অর্থাৎ স্থূলকোণ।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-022",
+      "questionText": "একটি আয়তক্ষেত্রের দৈর্ঘ্য প্রস্থের দেড়গুণ। ক্ষেত্রফল 216 বর্গমিটার হলে পরিসীমা কত মিটার?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "20"
+        },
+        {
+          "letter": "B",
+          "text": "40"
+        },
+        {
+          "letter": "C",
+          "text": "60"
+        },
+        {
+          "letter": "D",
+          "text": "80"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "দৈর্ঘ্য = ১.৫ × প্রস্থ হলে ১.৫ × প্রস্থ² = ২১৬, অর্থাৎ প্রস্থ ১২ ও দৈর্ঘ্য ১৮; পরিসীমা ২ × (১৮ + ১২) = ৬০ মিটার।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-023",
+      "questionText": "ক: খ ৪ : ৫ এবং খঃগ ৭: ৮ হলে কঃগ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১ঃ ২"
+        },
+        {
+          "letter": "B",
+          "text": "৪:৮"
+        },
+        {
+          "letter": "C",
+          "text": "৭ঃ১০"
+        },
+        {
+          "letter": "D",
+          "text": "৫:৮"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ক:খ = ৪:৫ ও খ:গ = ৭:৮ হলে ক:গ = (৪ × ৭):(৫ × ৮) = ২৮:৪০ = ৭:১০।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
     {
       "id": "JOBQ-0313",
       "questionText": "১০, ২০, ৩০-এর গড় কত?",

@@ -6,7 +6,7 @@
   "examBn": "বিসিএস",
   "subject": "General Science",
   "subjectBn": "সাধারণ বিজ্ঞান",
-  "count": 242,
+  "count": 299,
   "questions": [
     {
       "id": "JOBQ-D182",
@@ -6298,6 +6298,1545 @@
       "topic": "বাংলাদেশ — শক্তি",
       "difficulty": "medium",
       "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "PYQ-BCS43-132",
+      "questionText": "RFID বলতে বোঝায়",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Random Frequency Identification"
+        },
+        {
+          "letter": "B",
+          "text": "Random Frequency Information"
+        },
+        {
+          "letter": "C",
+          "text": "Radio Frequency Information"
+        },
+        {
+          "letter": "D",
+          "text": "Radio Frequency Identification"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "RFID-এর পূর্ণরূপ Radio Frequency Identification।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-133",
+      "questionText": "কোন মাধ্যমে আলোর পালস ব্যবহৃত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তামার তার"
+        },
+        {
+          "letter": "B",
+          "text": "কো-অক্সিয়াল ক্যাবল"
+        },
+        {
+          "letter": "C",
+          "text": "অপটিক্যাল ফাইবার"
+        },
+        {
+          "letter": "D",
+          "text": "ওয়্যারলেস মিডিয়া"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "অপটিক্যাল ফাইবারে আলোর পালস (light pulse) দিয়ে তথ্য পাঠানো হয়।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-134",
+      "questionText": "কোন চিহ্নটি ই–মেইল ঠিকানায় অবশ্যই থাকবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "$"
+        },
+        {
+          "letter": "B",
+          "text": "#"
+        },
+        {
+          "letter": "C",
+          "text": "&"
+        },
+        {
+          "letter": "D",
+          "text": "@"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "প্রতিটি ই-মেইল ঠিকানায় ‘@’ চিহ্ন থাকতেই হয়।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-135",
+      "questionText": "প্রাকৃতিক গ্যাসের প্রধান উপাদান হলো–",
+      "options": [
+        {
+          "letter": "A",
+          "text": "হাইড্রোজেন"
+        },
+        {
+          "letter": "B",
+          "text": "নাইট্রোজেন"
+        },
+        {
+          "letter": "C",
+          "text": "মিথেন"
+        },
+        {
+          "letter": "D",
+          "text": "ইথেন"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "প্রাকৃতিক গ্যাসের প্রধান উপাদান মিথেন (CH₄)।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-136",
+      "questionText": "ট্রপিক্যাল সাইক্লোন সৃষ্টির জন্য সাগরপৃষ্ঠের ন্যূনতম তাপমাত্রা কত হওয়া প্রয়োজন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৬.৫° সে."
+        },
+        {
+          "letter": "B",
+          "text": "৩৫° সে."
+        },
+        {
+          "letter": "C",
+          "text": "৩৭.৫° সে."
+        },
+        {
+          "letter": "D",
+          "text": "৪০.৫° সে."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ট্রপিক্যাল সাইক্লোন সৃষ্টিতে সাগরপৃষ্ঠের তাপমাত্রা কমপক্ষে ২৬.৫° সেলসিয়াস হতে হয়।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-137",
+      "questionText": "নিচের কোনটি anti-virus সফটওয়্যার নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Oracle"
+        },
+        {
+          "letter": "B",
+          "text": "McAfee"
+        },
+        {
+          "letter": "C",
+          "text": "Norton"
+        },
+        {
+          "letter": "D",
+          "text": "Kaspersky"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Oracle একটি ডেটাবেস সফটওয়্যার, অ্যান্টি-ভাইরাস নয়; বাকি তিনটি অ্যান্টি-ভাইরাস।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-138",
+      "questionText": "সালোকসংশ্লেষণে সূর্যের আলোর রাসায়নিক শক্তিতে পরিণত করার কর্মদক্ষতা হলো–",
+      "options": [
+        {
+          "letter": "A",
+          "text": "০%"
+        },
+        {
+          "letter": "B",
+          "text": "১০-১৫%"
+        },
+        {
+          "letter": "C",
+          "text": "৩-৬%"
+        },
+        {
+          "letter": "D",
+          "text": "১০০%"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সালোকসংশ্লেষণে সূর্যের আলোর মাত্র ৩–৬% রাসায়নিক শক্তিতে রূপান্তরিত হয়।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-139",
+      "questionText": "জারণ প্রক্রিয়া সম্পন্ন হয়–",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অ্যানোডে"
+        },
+        {
+          "letter": "B",
+          "text": "ক্যাথোড়ে"
+        },
+        {
+          "letter": "C",
+          "text": "অ্যানোড এবং ক্যাথোড উভয়টিতে"
+        },
+        {
+          "letter": "D",
+          "text": "বর্ণিত কোনটিতেই নয়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "তড়িৎ-রাসায়নিক কোষে জারণ (ইলেকট্রন ত্যাগ) অ্যানোডে ঘটে।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-140",
+      "questionText": "পানির অণু একটি–",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্যারাচুম্বক"
+        },
+        {
+          "letter": "B",
+          "text": "ডায়াচুম্বক"
+        },
+        {
+          "letter": "C",
+          "text": "ফেরোচুম্বক"
+        },
+        {
+          "letter": "D",
+          "text": "অ্যান্টিফেরোচুম্বক"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "পানির অণু চুম্বকক্ষেত্রে দুর্বলভাবে বিকর্ষিত হয়, অর্থাৎ এটি ডায়াচুম্বক পদার্থ।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-141",
+      "questionText": "১৭৮o আইসোটোপের নিউট্রন সংখ্যা কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৮"
+        },
+        {
+          "letter": "B",
+          "text": "১৭"
+        },
+        {
+          "letter": "C",
+          "text": "৯"
+        },
+        {
+          "letter": "D",
+          "text": "২৫"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "¹⁷₈O আইসোটোপে প্রোটন ৮টি, তাই নিউট্রন = ১৭ − ৮ = ৯টি।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-142",
+      "questionText": "নিম্নের কোন রোগটি DNA ভাইরাসঘটিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ডেঙ্গুজর"
+        },
+        {
+          "letter": "B",
+          "text": "স্মলপক্স"
+        },
+        {
+          "letter": "C",
+          "text": "কোভিড-১৯"
+        },
+        {
+          "letter": "D",
+          "text": "পোলিও"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "স্মলপক্সের ভাইরাস (ভ্যারিওলা) DNA ভাইরাস; ডেঙ্গু, কোভিড-১৯ ও পোলিও RNA ভাইরাস।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-143",
+      "questionText": "প্রোটিন তৈরি হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ফ্যাটি এসিড দিয়ে"
+        },
+        {
+          "letter": "B",
+          "text": "সাইট্রিক এসিড দিয়ে"
+        },
+        {
+          "letter": "C",
+          "text": "অ্যামিনো এসিড দিয়ে"
+        },
+        {
+          "letter": "D",
+          "text": "অক্সালিক এসিড দিয়ে"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "প্রোটিন অ্যামিনো এসিডের শৃঙ্খল দিয়ে তৈরি হয়।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-144",
+      "questionText": "কোভিড–১৯ যে ধরনের ভাইরাস",
+      "options": [
+        {
+          "letter": "A",
+          "text": "DNA"
+        },
+        {
+          "letter": "B",
+          "text": "DNA+RNA"
+        },
+        {
+          "letter": "C",
+          "text": "mRNA"
+        },
+        {
+          "letter": "D",
+          "text": "RNA"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "কোভিড-১৯-এর ভাইরাসের জিনোম পজিটিভ-সেন্স RNA, যা কোষে সরাসরি mRNA হিসেবে কাজ করে।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-145",
+      "questionText": "হৃদযন্ত্রের সংকোচন হওয়াকে বলা হয়–",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ডায়াস্টল"
+        },
+        {
+          "letter": "B",
+          "text": "সিস্টোল"
+        },
+        {
+          "letter": "C",
+          "text": "ডায়াসিস্টল"
+        },
+        {
+          "letter": "D",
+          "text": "উপরের কোনটিই নয়"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "হৃৎপিণ্ডের সংকোচনকে সিস্টোল এবং প্রসারণকে ডায়াস্টোল বলে।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS44-116",
+      "questionText": "সুপরিবাহী পদার্থে valence band এবং conduction band —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আলাদা থাকে"
+        },
+        {
+          "letter": "B",
+          "text": "ওভারল্যাপ থাকে"
+        },
+        {
+          "letter": "C",
+          "text": "অনেক দূরে থাকে"
+        },
+        {
+          "letter": "D",
+          "text": "কোনটিই নয়"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সুপরিবাহীতে valence band ও conduction band পরস্পরকে ওভারল্যাপ করে থাকে, তাই ইলেকট্রন সহজে চলাচল করতে পারে।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-117",
+      "questionText": "ফটোগ্রাফিক প্লেটে আবরণ থাকে—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সিলভার ব্রোমাইডের"
+        },
+        {
+          "letter": "B",
+          "text": "সিলভার ক্লোরাইডের"
+        },
+        {
+          "letter": "C",
+          "text": "অ্যামােনিয়াম ক্লোরাইডের"
+        },
+        {
+          "letter": "D",
+          "text": "সিলভার ফ্লোরাইডের"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ফটোগ্রাফিক প্লেটে আলোকসংবেদী সিলভার ব্রোমাইডের আবরণ থাকে।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-118",
+      "questionText": "বজ্রবৃষ্টির ফলে মাটিতে উন্নিদের কোন খাদ্য উপাদান বৃদ্ধি পায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নাইট্রোজেন"
+        },
+        {
+          "letter": "B",
+          "text": "পটাশিয়াম"
+        },
+        {
+          "letter": "C",
+          "text": "অক্সিজেন"
+        },
+        {
+          "letter": "D",
+          "text": "ফসফরাস"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বজ্রপাতের সময় বাতাসের নাইট্রোজেন বৃষ্টির পানির সঙ্গে মিশে মাটিতে নাইট্রোজেনের পরিমাণ বাড়ায়।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-119",
+      "questionText": "ফলিক এসিডের অন্য নাম কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভিটামিন বি ১২"
+        },
+        {
+          "letter": "B",
+          "text": "ভিটামিন বি ৬"
+        },
+        {
+          "letter": "C",
+          "text": "ভিটামিন বি ১"
+        },
+        {
+          "letter": "D",
+          "text": "ভিটামিন বি ৯"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "ফলিক এসিড ভিটামিন বি ৯ নামেও পরিচিত।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-120",
+      "questionText": "যে কারণে শৈশব-অন্ধত্ব হাতে পারে তা হলাে",
+      "options": [
+        {
+          "letter": "A",
+          "text": "এইচআইভি/এইডস"
+        },
+        {
+          "letter": "B",
+          "text": "ম্যালেরিয়া"
+        },
+        {
+          "letter": "C",
+          "text": "হাম"
+        },
+        {
+          "letter": "D",
+          "text": "যক্ষ্মা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "হাম রোগে ভিটামিন এ-এর ঘাটতি ও চোখের ক্ষতি থেকে শৈশব-অন্ধত্ব হতে পারে।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-121",
+      "questionText": "শিশুদের ভিটামিন এ ক্যাপসুল দিতে হয়—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বছরে একবার"
+        },
+        {
+          "letter": "B",
+          "text": "বছরে দুইবার"
+        },
+        {
+          "letter": "C",
+          "text": "বছরে তিনবার"
+        },
+        {
+          "letter": "D",
+          "text": "এর কোনটিই নয়"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বাংলাদেশে শিশুদের বছরে দুইবার ভিটামিন এ ক্যাপসুল দেওয়া হয়।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-122",
+      "questionText": "ব্যাকটেরিয়ার গতিশীলতার জন্য তার যে গঠন দায়ী তা হলাে",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পিল্লি"
+        },
+        {
+          "letter": "B",
+          "text": "ফ্ল্যাজেলা"
+        },
+        {
+          "letter": "C",
+          "text": "শীথ"
+        },
+        {
+          "letter": "D",
+          "text": "ক্যাপসুলস"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ব্যাকটেরিয়া ফ্ল্যাজেলার সাহায্যে চলাচল করে।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-123",
+      "questionText": "‘কেপলার-৪৫২বি’ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "একটি মহাকাশযান"
+        },
+        {
+          "letter": "B",
+          "text": "পৃথিবীর মতাে একটি গ্রহ"
+        },
+        {
+          "letter": "C",
+          "text": "সূর্যের মতাে একটি নক্ষত্র"
+        },
+        {
+          "letter": "D",
+          "text": "NASA – এর অত্যাধুনিক টেলিস্কোপ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "কেপলার-৪৫২বি সূর্যের মতো নক্ষত্রের চারপাশে ঘোরা পৃথিবীর মতো একটি গ্রহ।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-124",
+      "questionText": "ধারালাে যন্ত্রপাতি জীবাণুমুক্ত করার ভাল পদ্ধতি—-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বয়লিং"
+        },
+        {
+          "letter": "B",
+          "text": "বেনজিন ওয়াশ"
+        },
+        {
+          "letter": "C",
+          "text": "ফরমালিন ওয়াশ"
+        },
+        {
+          "letter": "D",
+          "text": "কেমিক্যাল স্টেরিলাইজেশন"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "ধারালো যন্ত্রপাতি গরমে বা ফুটিয়ে নষ্ট হতে পারে বলে রাসায়নিক পদ্ধতিতে জীবাণুমুক্ত করা ভালো।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-125",
+      "questionText": "সাবানের আয়নিক  গ্রুপ হলাে—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "R3NH+"
+        },
+        {
+          "letter": "B",
+          "text": "SO3- Na"
+        },
+        {
+          "letter": "C",
+          "text": "R2 NH2+"
+        },
+        {
+          "letter": "D",
+          "text": "C00 – Na+"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সাবান সোডিয়াম লবণ, যার আয়নিক গ্রুপ COO⁻Na⁺।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-126",
+      "questionText": "কোন জোড়াটি বেমানান?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "যক্ষ্মার জীবাণু : রবার্ট কচ"
+        },
+        {
+          "letter": "B",
+          "text": "হােমিওপ্যাথি : হ্যানিম্যান"
+        },
+        {
+          "letter": "C",
+          "text": "ব্যাকটেরিয়া : রবার্ট হুক"
+        },
+        {
+          "letter": "D",
+          "text": "এনাটমি ; ভেসলিয়াস"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ব্যাকটেরিয়া আবিষ্কার করেন লিউয়েনহুক, রবার্ট হুক নন; হুক 'কোষ' নামটি দেন। তাই জোড়াটি বেমানান।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-127",
+      "questionText": "এনজাইম, অ্যান্টিবড়ি এবং হরমােন-এর মৌলিক উপাদান—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রোটিন"
+        },
+        {
+          "letter": "B",
+          "text": "ক্যালসিয়াম"
+        },
+        {
+          "letter": "C",
+          "text": "ভিটামিন"
+        },
+        {
+          "letter": "D",
+          "text": "লবণ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এনজাইম, অ্যান্টিবডি ও হরমোনের মৌলিক উপাদান প্রোটিন।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-128",
+      "questionText": "মকরক্রান্তি রেখা কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৩°৩০’ ‘দক্ষিণ অক্ষাংশ"
+        },
+        {
+          "letter": "B",
+          "text": "২৩°৩০’ উত্তর অক্ষাংশ"
+        },
+        {
+          "letter": "C",
+          "text": "২৩°৩০’ পূর্ব দ্রাঘিমাংশ"
+        },
+        {
+          "letter": "D",
+          "text": "২৩°৩০ পশ্চিম দ্রাঘিমাংশ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "মকরক্রান্তি রেখা দক্ষিণ গোলার্ধে ২৩°৩০′ দক্ষিণ অক্ষাংশে অবস্থিত।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-129",
+      "questionText": "পরম শূন্য তাপমাত্রা কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৭৩° সেন্টিগ্রেড"
+        },
+        {
+          "letter": "B",
+          "text": "-২৭৩° ফারেনহাইট"
+        },
+        {
+          "letter": "C",
+          "text": "0° সেন্টিগ্রেড"
+        },
+        {
+          "letter": "D",
+          "text": "0° কেলভিন"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "পরম শূন্য তাপমাত্রা 0 কেলভিন, যা −২৭৩.১৫° সেলসিয়াসের সমান।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-130",
+      "questionText": "আদর্শ ভােল্টেজ উৎসের অভ্যন্তরীণ রোধ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অসীম"
+        },
+        {
+          "letter": "B",
+          "text": "শূন্য"
+        },
+        {
+          "letter": "C",
+          "text": "অতি ক্ষুদ্র"
+        },
+        {
+          "letter": "D",
+          "text": "অনেক বড়"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "আদর্শ ভোল্টেজ উৎসে কোনো ভোল্টেজ পতন হয় না বলে এর অভ্যন্তরীণ রোধ শূন্য ধরা হয়।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS45-142",
+      "questionText": "টেলিভিশনে যে তরঙ্গ ব্যবহৃত হয় -",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রেডিও ওয়েভ"
+        },
+        {
+          "letter": "B",
+          "text": "অবলোহিত রশ্মি"
+        },
+        {
+          "letter": "C",
+          "text": "আল্ট্রা ভায়োলেট"
+        },
+        {
+          "letter": "D",
+          "text": "দৃশ্যমান রশ্মি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "টেলিভিশন সম্প্রচারে রেডিও তরঙ্গ ব্যবহৃত হয়।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-145",
+      "questionText": "বিশ্বব্রহ্মাণ্ডের সবচেয়ে বেশি গ্যাসটি হল-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অক্সিজেন"
+        },
+        {
+          "letter": "B",
+          "text": "কার্বন-ডাইঅক্সাইড"
+        },
+        {
+          "letter": "C",
+          "text": "নাইট্রোজেন"
+        },
+        {
+          "letter": "D",
+          "text": "হাইড্রোজেন"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "বিশ্বব্রহ্মাণ্ডে সবচেয়ে বেশি পাওয়া গ্যাস হাইড্রোজেন।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-143",
+      "questionText": "অণুজীব বিজ্ঞানের জনক কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বার্ট কক্‌"
+        },
+        {
+          "letter": "B",
+          "text": "লুইস পান্তুর"
+        },
+        {
+          "letter": "C",
+          "text": "এডওয়ার্ড জেনার"
+        },
+        {
+          "letter": "D",
+          "text": "এন্টনি ভন লিউয়েনহুক"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "অণুবীক্ষণ যন্ত্রে প্রথম অণুজীব দেখেন অ্যান্টনি ভন লিউয়েনহুক, তাই তাঁকে অণুজীববিজ্ঞানের জনক বলা হয়।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-144",
+      "questionText": "বাতাস একটি-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ডায়াচুম্বকীয় পদার্থ"
+        },
+        {
+          "letter": "B",
+          "text": "প্যারাচুম্বকীয় পদার্থ"
+        },
+        {
+          "letter": "C",
+          "text": "ফেরো চুম্বকীয় পদার্থ"
+        },
+        {
+          "letter": "D",
+          "text": "অ্যান্টিফেরো চুম্বকীয় পদার্থ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বাতাসে থাকা অক্সিজেনের কারণে বাতাস প্যারাচুম্বকীয় ধর্ম দেখায়।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-134",
+      "questionText": "HPLC এর পূর্ণরূপ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "High pressure liquid chromatography"
+        },
+        {
+          "letter": "B",
+          "text": "High power liquid chromatography"
+        },
+        {
+          "letter": "C",
+          "text": "High plant liquid chromatography"
+        },
+        {
+          "letter": "D",
+          "text": "High performance liquid chromatography"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "HPLC-এর পূর্ণরূপ High Performance Liquid Chromatography।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-140",
+      "questionText": "আর্সেনিকের পারমাণবিক সংখ্যা কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩৩"
+        },
+        {
+          "letter": "B",
+          "text": "৩৮"
+        },
+        {
+          "letter": "C",
+          "text": "৩৬"
+        },
+        {
+          "letter": "D",
+          "text": "৪৪"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "আর্সেনিকের পারমাণবিক সংখ্যা ৩৩।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-139",
+      "questionText": "মানুষের শরীরের রক্তের গ্রুপ কয়টি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চারটি"
+        },
+        {
+          "letter": "B",
+          "text": "পাঁচটি"
+        },
+        {
+          "letter": "C",
+          "text": "তিনটি"
+        },
+        {
+          "letter": "D",
+          "text": "দুইটি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "মানুষের রক্তের গ্রুপ চারটি: A, B, AB ও O।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-138",
+      "questionText": "সুষম খাদ্যে শর্করা, আমিষ ও চর্বিজাতীয় খাদ্যের অনুপাত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪ : ১ : ১"
+        },
+        {
+          "letter": "B",
+          "text": "৪ : ২ : ২"
+        },
+        {
+          "letter": "C",
+          "text": "৪: ২ : ৩"
+        },
+        {
+          "letter": "D",
+          "text": "৪ : ৩ : ২"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সুষম খাদ্যে শর্করা, আমিষ ও চর্বির অনুপাত ৪ : ১ : ১ ধরা হয়।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-137",
+      "questionText": "মানুষের দেহকোষে ক্রোমোজমের সংখ্যা-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪৪টি"
+        },
+        {
+          "letter": "B",
+          "text": "৪২ টি"
+        },
+        {
+          "letter": "C",
+          "text": "৪৬ টি"
+        },
+        {
+          "letter": "D",
+          "text": "৪৮ টি"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "মানুষের দেহকোষে ২৩ জোড়া, অর্থাৎ মোট ৪৬টি ক্রোমোজোম থাকে।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-136",
+      "questionText": "সানস্ক্রিন লোশন তৈরিতে কোন ন্যানো পার্টিকেল ব্যবহৃত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Na2O"
+        },
+        {
+          "letter": "B",
+          "text": "Al2O3"
+        },
+        {
+          "letter": "C",
+          "text": "ZnO"
+        },
+        {
+          "letter": "D",
+          "text": "Cuo"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সানস্ক্রিনে অতিবেগুনি রশ্মি প্রতিফলিত করতে জিংক অক্সাইড (ZnO) ন্যানো পার্টিকেল ব্যবহৃত হয়।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-135",
+      "questionText": "নিচের কোনটি সিরামিক উপাদানের প্রধান কাঁচামাল?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "SiO2"
+        },
+        {
+          "letter": "B",
+          "text": "NaNO3"
+        },
+        {
+          "letter": "C",
+          "text": "Na2CO3"
+        },
+        {
+          "letter": "D",
+          "text": "Fe2O3"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সিরামিকের প্রধান কাঁচামাল সিলিকা (SiO₂), যা কাদামাটি ও বালিতে থাকে।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-133",
+      "questionText": "নিচের কোনটি প্রাইমারি দূষক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "so3"
+        },
+        {
+          "letter": "B",
+          "text": "NO"
+        },
+        {
+          "letter": "C",
+          "text": "N2O5"
+        },
+        {
+          "letter": "D",
+          "text": "HNO3"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "NO সরাসরি উৎস থেকে নির্গত হয় বলে প্রাইমারি দূষক; SO₃, N₂O₅ ও HNO₃ বায়ুমণ্ডলে বিক্রিয়ায় তৈরি হয়।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-132",
+      "questionText": "সোডিয়াম ক্লোরাইড (NaCl) কেলাসের গঠন কীরূপ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পৃষ্ঠতল কেন্দ্রিক ঘনকাকৃতির"
+        },
+        {
+          "letter": "B",
+          "text": "দেহ-কেন্দ্রিক ঘনকাকার"
+        },
+        {
+          "letter": "C",
+          "text": "সংঘবন্ধ-ঘনকাকার"
+        },
+        {
+          "letter": "D",
+          "text": "সংঘবন্ধ ষড়কৌণিক আকার"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "NaCl কেলাসে Na⁺ ও Cl⁻ আয়ন পৃষ্ঠতল-কেন্দ্রিক ঘনকাকার (FCC) সজ্জায় থাকে।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-131",
+      "questionText": "নিচের কোনটি চার্লসের সূত্র?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "V ∝ T"
+        },
+        {
+          "letter": "B",
+          "text": "PV=K"
+        },
+        {
+          "letter": "C",
+          "text": "V ∝ n"
+        },
+        {
+          "letter": "D",
+          "text": "P ∝ T"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "স্থির চাপে গ্যাসের আয়তন পরম তাপমাত্রার সমানুপাতিক—এটিই চার্লসের সূত্র (V ∝ T)।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS47-131",
+      "questionText": "তরঙ্গের বেলায় কোনটি সত্য?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তড়িৎ চৌম্বকতরঙ্গ আলোর বেগে গমন করে"
+        },
+        {
+          "letter": "B",
+          "text": "শব্দতরঙ্গ একধরনের তড়িৎ চৌম্বকতরঙ্গ"
+        },
+        {
+          "letter": "C",
+          "text": "সকল তরঙ্গই প্রতিসরণ-প্রতিফলন হয় না"
+        },
+        {
+          "letter": "D",
+          "text": "তরঙ্গবেগ হলো এর কম্পাঙ্ক ও তরঙ্গ দৈর্ঘ্যের অনুপাত"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "তড়িৎচুম্বক তরঙ্গ শূন্য মাধ্যমে আলোর বেগে (প্রায় ৩×১০⁸ মি/সে) গমন করে।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-132",
+      "questionText": "হিগস কণার (Higgs Particle) প্রকৃতির সাথে কোন বাংলাদেশি বিজ্ঞানীর নাম জড়িয়ে আছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "স্যার জগদীশ চন্দ্র বসু"
+        },
+        {
+          "letter": "B",
+          "text": "সত্যেন্দ্র নাথ বসু"
+        },
+        {
+          "letter": "C",
+          "text": "প্রফেসর জামাল নজরুল ইসলাম"
+        },
+        {
+          "letter": "D",
+          "text": "ড. কুদরত-ই-খুদা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "হিগস বোসন নামকরণে সত্যেন্দ্র নাথ বসুর নাম জড়িত—বোস-আইনস্টাইন পরিসংখ্যান থেকেই ‘বোসন’ নামটি এসেছে।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-133",
+      "questionText": "কোন গ্যাস গ্রিন হাউস ইফেক্ট ঘটায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "হাইড্রোজেন"
+        },
+        {
+          "letter": "B",
+          "text": "নাইট্রোজেন"
+        },
+        {
+          "letter": "C",
+          "text": "অক্সিজেন"
+        },
+        {
+          "letter": "D",
+          "text": "মিথেন"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "মিথেন একটি শক্তিশালী গ্রিন হাউস গ্যাস।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-134",
+      "questionText": "বিরল মৃত্তিকা খনিজ (Rare-Earth Minerals) সম্পর্কিত কোন তথ্যটি সঠিক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "এর মধ্যে ১৫টি ধাতু রয়েছে"
+        },
+        {
+          "letter": "B",
+          "text": "লিথিয়াম এই খনিজের মধ্যে অন্যতম সদস্য"
+        },
+        {
+          "letter": "C",
+          "text": "এর অসাধারণ চৌম্বক ধর্ম রয়েছে"
+        },
+        {
+          "letter": "D",
+          "text": "ইউক্রেন এ খনিজ উৎপাদনে শীর্ষ অবস্থানে আছে"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "বিরল মৃত্তিকা খনিজগুলোর অসাধারণ চৌম্বক ধর্ম রয়েছে, যা শক্তিশালী চুম্বক তৈরিতে ব্যবহৃত হয়।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-135",
+      "questionText": "কোন্ ধাতু পানিতে ফেললে আগুন ধরে যায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সোডিয়াম"
+        },
+        {
+          "letter": "B",
+          "text": "ম্যাগনেসিয়াম"
+        },
+        {
+          "letter": "C",
+          "text": "রেডিয়াম"
+        },
+        {
+          "letter": "D",
+          "text": "ইউরেনিয়াম"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সোডিয়াম পানির সঙ্গে তীব্র বিক্রিয়া করে হাইড্রোজেন গ্যাস ও তাপ উৎপন্ন করে, তাই আগুন ধরে যায়।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-136",
+      "questionText": "EPI-এর পূর্ণরূপ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Extended Program on immunization"
+        },
+        {
+          "letter": "B",
+          "text": "Expanded program on immunization"
+        },
+        {
+          "letter": "C",
+          "text": "Essential polio immunization"
+        },
+        {
+          "letter": "D",
+          "text": "Extended pediatric immunization"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "EPI-এর পূর্ণরূপ Expanded Program on Immunization (সম্প্রসারিত টিকাদান কর্মসূচি)।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-137",
+      "questionText": "কোন স্পেস টেলিস্কোপ ২০২১ সালে হাবল টেলিস্কোপের স্থলাভিষিক্ত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জেমস ওয়েব"
+        },
+        {
+          "letter": "B",
+          "text": "পাথ ফাইন্ডার"
+        },
+        {
+          "letter": "C",
+          "text": "স্পিটজার"
+        },
+        {
+          "letter": "D",
+          "text": "জন কেপলার"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "২০২১ সালে উৎক্ষেপিত জেমস ওয়েব স্পেস টেলিস্কোপ হাবলের স্থলাভিষিক্ত হয়।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-138",
+      "questionText": "QR কোডে ব্যবহৃত হয়—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তড়িৎ চৌম্বকত্ব"
+        },
+        {
+          "letter": "B",
+          "text": "রেডিও ফ্রিকোয়েন্সি"
+        },
+        {
+          "letter": "C",
+          "text": "কোয়ান্টাম কম্পিউটিং"
+        },
+        {
+          "letter": "D",
+          "text": "অপটিক্যাল রিডিং"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "QR কোড অপটিক্যাল রিডিং পদ্ধতিতে পড়া হয়—ক্যামেরা এর সাদা-কালো প্যাটার্ন স্ক্যান করে।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-140",
+      "questionText": "আল্ট্রাসনোগ্রাফিতে ব্যবহৃত শব্দের কম্পাঙ্ক কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "০.০১-০১ মেগাহার্জ"
+        },
+        {
+          "letter": "B",
+          "text": "০১-১০ মেগাহার্জ"
+        },
+        {
+          "letter": "C",
+          "text": "১০-২০ মেগাহার্জ"
+        },
+        {
+          "letter": "D",
+          "text": "২০-৩০ মেগাহার্জ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "আল্ট্রাসনোগ্রাফিতে সাধারণত ১–১০ মেগাহার্জ কম্পাঙ্কের শব্দতরঙ্গ ব্যবহৃত হয়।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-141",
+      "questionText": "কোন্ টি শরীরে নাইট্রোজেন সরবরাহ করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "খনিজ লবণ"
+        },
+        {
+          "letter": "B",
+          "text": "ভিটামিন"
+        },
+        {
+          "letter": "C",
+          "text": "স্নেহ"
+        },
+        {
+          "letter": "D",
+          "text": "আমিষ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "আমিষে নাইট্রোজেন থাকে, তাই আমিষই শরীরে নাইট্রোজেন সরবরাহ করে।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-142",
+      "questionText": "হাইড্রোজেন বোমায় ক্রিয়া করে—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ফিশন বিক্রিয়া"
+        },
+        {
+          "letter": "B",
+          "text": "ফিউশন বিক্রিয়া"
+        },
+        {
+          "letter": "C",
+          "text": "ফিশন ও ফিউশন উভয়টিই"
+        },
+        {
+          "letter": "D",
+          "text": "সাধারণ রাসায়নিক বিক্রিয়া"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "হাইড্রোজেন বোমার মূল শক্তি আসে ফিউশন বিক্রিয়া থেকে—হালকা নিউক্লিয়াস জোড়া লেগে ভারী নিউক্লিয়াস হয়।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-143",
+      "questionText": "কোন গ্রহে ‘Curiosity’ মহাকাশযানটি প্রেরণ করা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শনি"
+        },
+        {
+          "letter": "B",
+          "text": "মঙ্গল"
+        },
+        {
+          "letter": "C",
+          "text": "বৃহস্পতি"
+        },
+        {
+          "letter": "D",
+          "text": "ইউরেনাস"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "নাসার Curiosity রোভার মঙ্গল গ্রহে পাঠানো হয়।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-144",
+      "questionText": "ফিটকিরিতে কত অণু পানি থাকে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৪"
+        },
+        {
+          "letter": "B",
+          "text": "১৫"
+        },
+        {
+          "letter": "C",
+          "text": "০৭"
+        },
+        {
+          "letter": "D",
+          "text": "০৫"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ফিটকিরির সংকেতে ২৪ অণু পানি থাকে—K₂SO₄·Al₂(SO₄)₃·24H₂O।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-145",
+      "questionText": "‘Necessary evil’ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রস্বেদন"
+        },
+        {
+          "letter": "B",
+          "text": "অভিস্রবণ"
+        },
+        {
+          "letter": "C",
+          "text": "ব্যাপন"
+        },
+        {
+          "letter": "D",
+          "text": "শোষণ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "প্রস্বেদনকে ‘necessary evil’ বলা হয়, কারণ এটি উদ্ভিদের জন্য ক্ষতিকর হলেও অপরিহার্য।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
     },
     {
       "id": "JOBQ-0154",

@@ -9,8 +9,10 @@
 // served here is PRACTICE, never Verified. The generator enforces the
 // owner's honesty rules at build time:
 //
-//   * Mirror PYQ drafts (1,560) stay OUT: they carry no explanation
-//     (and 6 carry no key either) — none is invented here.
+//   * Mirror PYQ drafts that still carry no explanation (110 after
+//     the 29 Nov 2026 cleanup — 1,450 of the original 1,560 mirrors
+//     gained an AI-drafted explanation and now join the live set)
+//     stay OUT — none is invented here.
 //   * Only questions with a real key AND a non-empty explanation are
 //     served. Invalid shape (missing text, != 4 options, key outside
 //     0–3, empty explanation) is dropped and counted, never fixed up.
@@ -33,10 +35,11 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const banksDir = join(root, 'banks');
 const outDir = join(root, 'public', 'practice-questions');
 
-// Pinned live counts (owner order "sob live koro", 29 Nov 2026):
-// Job = 7,908 bank items − 1,560 mirror drafts with no explanation
-// (1,554 keyed + 6 key-less) = 6,348. Admission = 977, all with keys.
-const EXPECTED = { job: 6348, admission: 977, mirrorDropped: 1560 };
+// Pinned live counts (29 Nov 2026 cleanup — owner order "sob live
+// koro" + audit-fix order 11:52): Job = 7,878 bank items − 110
+// mirror drafts still with no explanation = 7,768. Admission = 977,
+// all with keys + explanations.
+const EXPECTED = { job: 7768, admission: 977, mirrorDropped: 110 };
 
 const EXAM_BN = {
   bcs: 'বিসিএস',

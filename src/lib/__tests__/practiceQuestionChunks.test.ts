@@ -1,6 +1,6 @@
 // Eduvelto — lazy PRACTICE-question chunks tests (29 Nov 2026,
 // owner order "sob live koro").
-// Guards the delivery contract: the 92 generated JSON chunks in
+// Guards the delivery contract: the 97 generated JSON chunks in
 // public/practice-questions/ must match the Job + Admission draft
 // banks EXACTLY (same ids, text, options in STORED order, keys,
 // explanations) — a generator drift would serve students wrong
@@ -11,9 +11,9 @@
 //
 // PRACTICE, NEVER VERIFIED: these tests pin the honest labelling —
 // every chunk carries kind:'practice' only, no verdict/status field,
-// no "যাচাইকৃত" string anywhere, and the pinned totals (Job 6,348 /
-// Admission 977) exclude the 1,560 mirror PYQ drafts (no
-// explanation) that stay out until owner/teacher verification.
+// no "যাচাইকৃত" string anywhere, and the pinned totals (Job 7,768 /
+// Admission 977) exclude the 110 mirror PYQ drafts still with no
+// explanation that stay out until owner/teacher verification.
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -41,18 +41,18 @@ function readChunk(slug: string): PracticeChunk {
 }
 
 describe('practice question chunks (29 Nov 2026)', () => {
-  it('manifest pins the live totals: Job 6,348 + Admission 977 = 7,325 in 92 groups', () => {
+  it('manifest pins the live totals: Job 7,768 + Admission 977 = 8,745 in 97 groups', () => {
     const manifest = readManifest();
-    expect(manifest.jobTotal).toBe(6348);
+    expect(manifest.jobTotal).toBe(7768);
     expect(manifest.admissionTotal).toBe(977);
-    expect(manifest.total).toBe(7325);
-    expect(manifest.jobGroups).toBe(44);
+    expect(manifest.total).toBe(8745);
+    expect(manifest.jobGroups).toBe(49);
     expect(manifest.admissionGroups).toBe(48);
-    expect(manifest.groups).toHaveLength(92);
-    expect(manifest.groups.filter((g) => g.bank === 'job')).toHaveLength(44);
+    expect(manifest.groups).toHaveLength(97);
+    expect(manifest.groups.filter((g) => g.bank === 'job')).toHaveLength(49);
     expect(manifest.groups.filter((g) => g.bank === 'admission')).toHaveLength(48);
     const slugs = manifest.groups.map((g) => g.slug);
-    expect(new Set(slugs).size).toBe(92);
+    expect(new Set(slugs).size).toBe(97);
     for (const g of manifest.groups) {
       expect(g.file).toBe(`${g.slug}.json`);
       expect(g.count).toBeGreaterThan(0);
@@ -66,11 +66,11 @@ describe('practice question chunks (29 Nov 2026)', () => {
     expect(PRACTICE_LIVE.admissionGroups).toBe(manifest.admissionGroups);
   });
 
-  it('92 chunk files exist, parse, and sum to the manifest totals', () => {
+  it('97 chunk files exist, parse, and sum to the manifest totals', () => {
     const manifest = readManifest();
     const files = readdirSync(CHUNKS_DIR.pathname).filter((f) => f.endsWith('.json')).sort();
-    // 92 chunks + manifest.json
-    expect(files).toHaveLength(93);
+    // 97 chunks + manifest.json
+    expect(files).toHaveLength(98);
     let jobTotal = 0;
     let admissionTotal = 0;
     for (const g of manifest.groups) {
@@ -86,7 +86,7 @@ describe('practice question chunks (29 Nov 2026)', () => {
       if (g.bank === 'job') jobTotal += g.count;
       else admissionTotal += g.count;
     }
-    expect(jobTotal).toBe(6348);
+    expect(jobTotal).toBe(7768);
     expect(admissionTotal).toBe(977);
   });
 
@@ -121,8 +121,8 @@ describe('practice question chunks (29 Nov 2026)', () => {
         seenContent.add(contentKey);
       }
     }
-    expect(seenIds.size).toBe(7325);
-    expect(seenContent.size).toBe(7325);
+    expect(seenIds.size).toBe(8745);
+    expect(seenContent.size).toBe(8745);
   });
 
   it('no chunk labels a draft verified: no "যাচাইকৃত", no verdict field, no Verified label', () => {
@@ -145,7 +145,7 @@ describe('practice question chunks (29 Nov 2026)', () => {
 
   it('practiceGroupsFor filters by bank', () => {
     const manifest = readManifest();
-    expect(practiceGroupsFor(manifest, 'job')).toHaveLength(44);
+    expect(practiceGroupsFor(manifest, 'job')).toHaveLength(49);
     expect(practiceGroupsFor(manifest, 'admission')).toHaveLength(48);
     expect(practiceGroupsFor(manifest, 'job').every((g) => g.bank === 'job')).toBe(true);
     expect(practiceGroupsFor(manifest, 'admission').every((g) => g.bank === 'admission')).toBe(true);
@@ -162,10 +162,10 @@ describe('practice chunk loader (29 Nov 2026)', () => {
     const fake: PracticeManifest = {
       generatedAt: '2026-11-29T00:00:00.000Z',
       generator: 'test',
-      jobTotal: 6348,
+      jobTotal: 7768,
       admissionTotal: 977,
-      total: 7325,
-      jobGroups: 44,
+      total: 8745,
+      jobGroups: 49,
       admissionGroups: 48,
       groups: [],
     };

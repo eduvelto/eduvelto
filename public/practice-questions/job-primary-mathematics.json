@@ -6,7 +6,7 @@
   "examBn": "প্রাথমিক শিক্ষক",
   "subject": "Mathematics",
   "subjectBn": "গণিত",
-  "count": 99,
+  "count": 117,
   "questions": [
     {
       "id": "JOBQ-I801",
@@ -2680,6 +2680,492 @@
       "topic": "Arithmetic",
       "difficulty": "easy",
       "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "PYQ-PRIMARY-2023-002",
+      "questionText": "১ কে দুই ভাগে ভাগ করলে কত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "০.৫০"
+        },
+        {
+          "letter": "B",
+          "text": "০.৫০০"
+        },
+        {
+          "letter": "C",
+          "text": "সবগুলোই"
+        },
+        {
+          "letter": "D",
+          "text": "১/২"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "১/২ = ০.৫ = ০.৫০ = ০.৫০০; সবগুলোই একই মান, তাই সবগুলোই সঠিক।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Primary Assistant Teacher MCQ Exam, 1st Phase, 8 December 2023 (DPE)"
+    },
+    {
+      "id": "PYQ-PRIMARY-2023-003",
+      "questionText": "কত মিলিয়ন ১০ কোটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১০"
+        },
+        {
+          "letter": "B",
+          "text": "১০০"
+        },
+        {
+          "letter": "C",
+          "text": "১০০০"
+        },
+        {
+          "letter": "D",
+          "text": "৫০"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "১ কোটি = ১০ মিলিয়ন; তাই ১০ কোটি = ১০০ মিলিয়ন।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Primary Assistant Teacher MCQ Exam, 1st Phase, 8 December 2023 (DPE)"
+    },
+    {
+      "id": "PYQ-PRIMARY-2023-009",
+      "questionText": "০.৪ × ০.০২ × ০.০৮ = কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "০.০০০০৬"
+        },
+        {
+          "letter": "B",
+          "text": "০.০০৬৪"
+        },
+        {
+          "letter": "C",
+          "text": "০.০০০৬৪"
+        },
+        {
+          "letter": "D",
+          "text": "০.০০৬৪০৪"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "০.৪×০.০২ = ০.০০৮; ০.০০৮×০.০৮ = ০.০০০৬৪।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Primary Assistant Teacher MCQ Exam, 1st Phase, 8 December 2023 (DPE)"
+    },
+    {
+      "id": "PYQ-PRIMARY-2023-013",
+      "questionText": "শতকরা বার্ষিক ৫ টাকা হার সুদে কোন আসল কত বছরে সুদে আসলে দ্বিগুণ হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১০"
+        },
+        {
+          "letter": "B",
+          "text": "১৫"
+        },
+        {
+          "letter": "C",
+          "text": "২০"
+        },
+        {
+          "letter": "D",
+          "text": "৫"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সুদ আসলের সমান হলে সময় = ১০০/সুদের হার = ১০০/৫ = ২০ বছর।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Primary Assistant Teacher MCQ Exam, 1st Phase, 8 December 2023 (DPE)"
+    },
+    {
+      "id": "PYQ-PRIMARY-2023-015",
+      "questionText": "১ থেকে ১১ পর্যন্ত ক্রমিক এর স্বাভাবিক সংখ্যার গড় কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪"
+        },
+        {
+          "letter": "B",
+          "text": "৫"
+        },
+        {
+          "letter": "C",
+          "text": "৬"
+        },
+        {
+          "letter": "D",
+          "text": "৭"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "১ থেকে ১১ পর্যন্ত সংখ্যার গড় = (১+১১)/২ = ৬।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Primary Assistant Teacher MCQ Exam, 1st Phase, 8 December 2023 (DPE)"
+    },
+    {
+      "id": "PYQ-PRIMARY-2023-016",
+      "questionText": "১০% হার মুনাফায় ২০০০ টাকায় ২ বছরের চক্রবৃদ্ধি মূলধন নিচের কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৪২০ টাকা"
+        },
+        {
+          "letter": "B",
+          "text": "২৪০০ টাকা"
+        },
+        {
+          "letter": "C",
+          "text": "২২০০ টাকা"
+        },
+        {
+          "letter": "D",
+          "text": "২৪৪০ টাকা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "চক্রবৃদ্ধি মূলধন = ২০০০×(১.১)² = ২০০০×১.২১ = ২৪২০ টাকা।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Primary Assistant Teacher MCQ Exam, 1st Phase, 8 December 2023 (DPE)"
+    },
+    {
+      "id": "PYQ-PRIMARY-2023-018",
+      "questionText": "একটি সমকোণী ত্রিভুজের সমকোণ ছাড়া অন্য দুটি কোণ হবে –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সরল কোণ"
+        },
+        {
+          "letter": "B",
+          "text": "সম্পূরক কোণ"
+        },
+        {
+          "letter": "C",
+          "text": "সূক্ষ্ম কোণ"
+        },
+        {
+          "letter": "D",
+          "text": "সন্নিহিত কোণ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সমকোণী ত্রিভুজে একটি কোণ ৯০° হলে বাকি দুটির যোগফল ৯০°, তাই দুটিই সূক্ষ্মকোণ।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Primary Assistant Teacher MCQ Exam, 1st Phase, 8 December 2023 (DPE)"
+    },
+    {
+      "id": "PYQ-PRIMARY-2023-019",
+      "questionText": "√২৮৯ এর বর্গমূল হল-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "স্বাভাবিক"
+        },
+        {
+          "letter": "B",
+          "text": "পূর্ণসংখ্যা"
+        },
+        {
+          "letter": "C",
+          "text": "মূলদ"
+        },
+        {
+          "letter": "D",
+          "text": "অমূলদ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "√২৮৯ = ১৭; ১৭-এর বর্গমূল √১৭, যা অমূলদ সংখ্যা।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Primary Assistant Teacher MCQ Exam, 1st Phase, 8 December 2023 (DPE)"
+    },
+    {
+      "id": "PYQ-PRIMARY-2023-025",
+      "questionText": "১ থেকে ৪৪০ পর্যন্ত সংখ্যাগুলিকে একটি দৈবচরন পদ্ধতিতে নেওয়া হলে সংখ্যাটি বর্গ সংখ্যা হওয়ার সম্ভাবনা-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১/৬৪"
+        },
+        {
+          "letter": "B",
+          "text": "১/৬০"
+        },
+        {
+          "letter": "C",
+          "text": "১/৬৫"
+        },
+        {
+          "letter": "D",
+          "text": "১/২২"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "১ থেকে ৪৪০-এর মধ্যে বর্গসংখ্যা ২০টি (১² থেকে ২০²); সম্ভাবনা ২০/৪৪০ = ১/২২।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Primary Assistant Teacher MCQ Exam, 1st Phase, 8 December 2023 (DPE)"
+    },
+    {
+      "id": "PYQ-PRIMARY-2023-029",
+      "questionText": "১ হতে ১০০ পর্যন্ত সংখ্যাসমূহের যোগফল কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪৯৯৯"
+        },
+        {
+          "letter": "B",
+          "text": "৫০০১"
+        },
+        {
+          "letter": "C",
+          "text": "৫০৫০"
+        },
+        {
+          "letter": "D",
+          "text": "৫৫০১"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "১ থেকে ১০০-এর যোগফল = ১০০×১০১/২ = ৫০৫০।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Primary Assistant Teacher MCQ Exam, 1st Phase, 8 December 2023 (DPE)"
+    },
+    {
+      "id": "PYQ-PRIMARY-2023-033",
+      "questionText": "অজানা সংখ্যাটি কত? ৪, ৬, ৯, ৬, ১৪, ৬, ……….?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯"
+        },
+        {
+          "letter": "B",
+          "text": "২০"
+        },
+        {
+          "letter": "C",
+          "text": "১৭"
+        },
+        {
+          "letter": "D",
+          "text": "১৮"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বিজোড় স্থানের সংখ্যাগুলো ৪, ৯, ১৪,... ৫ করে বাড়ছে; পরেরটি ১৯।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Primary Assistant Teacher MCQ Exam, 1st Phase, 8 December 2023 (DPE)"
+    },
+    {
+      "id": "PYQ-PRIMARY-2023-044",
+      "questionText": "৩,০০,০০০ টাকা ব্যাংকে রাখার ৭ ১/২ বছর পর আসল টাকার ১ ১/৪ অংশ মুনাফা পেলে বার্ষিক সুদের হার কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৮ ২/৩%"
+        },
+        {
+          "letter": "B",
+          "text": "১১ ১/৯%"
+        },
+        {
+          "letter": "C",
+          "text": "১২ ১/২%"
+        },
+        {
+          "letter": "D",
+          "text": "১৬ ২/৩%"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "মুনাফা = ৩,০০,০০০×১.২৫ = ৩,৭৫,০০০ টাকা; হার = ৩,৭৫,০০০×১০০/(৩,০০,০০০×৭.৫) = ১৬ ২/৩%।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Primary Assistant Teacher MCQ Exam, 1st Phase, 8 December 2023 (DPE)"
+    },
+    {
+      "id": "PYQ-PRIMARY-2023-045",
+      "questionText": "কোন সংখ্যার ২/৭ অংশ ৬৪ এর সমান?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৫৪"
+        },
+        {
+          "letter": "B",
+          "text": "২৭২"
+        },
+        {
+          "letter": "C",
+          "text": "২৪৯"
+        },
+        {
+          "letter": "D",
+          "text": "২২৪"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সংখ্যাটি x হলে (২/৭)x = ৬৪; x = ৬৪×৭/২ = ২২৪।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Primary Assistant Teacher MCQ Exam, 1st Phase, 8 December 2023 (DPE)"
+    },
+    {
+      "id": "PYQ-PRIMARY-2023-050",
+      "questionText": "(2 + x) + 3 = 3 (x + 2) হলে x এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৩"
+        },
+        {
+          "letter": "B",
+          "text": "-১/৩"
+        },
+        {
+          "letter": "C",
+          "text": "১/২"
+        },
+        {
+          "letter": "D",
+          "text": "-১/২"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "(২+x)+৩ = ৩(x+২) থেকে x+৫ = ৩x+৬; সমাধানে x = −১/২।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Primary Assistant Teacher MCQ Exam, 1st Phase, 8 December 2023 (DPE)"
+    },
+    {
+      "id": "PYQ-PRIMARY-2023-052",
+      "questionText": "০.০০০১ এর বর্গমূল কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "০.০০১"
+        },
+        {
+          "letter": "B",
+          "text": "১"
+        },
+        {
+          "letter": "C",
+          "text": "০.১‘"
+        },
+        {
+          "letter": "D",
+          "text": "০.০১"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "√০.০০০১ = ০.০১, কারণ ০.০১×০.০১ = ০.০০০১।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Primary Assistant Teacher MCQ Exam, 1st Phase, 8 December 2023 (DPE)"
+    },
+    {
+      "id": "PYQ-PRIMARY-2023-055",
+      "questionText": "০.১ এর বর্গমূল কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "০.২৫"
+        },
+        {
+          "letter": "B",
+          "text": "০.৩১"
+        },
+        {
+          "letter": "C",
+          "text": "০.১"
+        },
+        {
+          "letter": "D",
+          "text": "০.০১"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "√০.১ ≈ ০.৩১৬; অপশনে সবচেয়ে কাছের মান ০.৩১।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Primary Assistant Teacher MCQ Exam, 1st Phase, 8 December 2023 (DPE)"
+    },
+    {
+      "id": "PYQ-PRIMARY-2023-066",
+      "questionText": "একটি গাড়ির চাকা প্রতি মিনিটে ১২ বার ঘুরে। চাকাটি ৫ সেকেন্ডে কত ডিগ্রী ঘুরে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩০০ ডিগ্রী"
+        },
+        {
+          "letter": "B",
+          "text": "২৭০ ডিগ্রী"
+        },
+        {
+          "letter": "C",
+          "text": "১৮০ ডিগ্রী"
+        },
+        {
+          "letter": "D",
+          "text": "৩৬০ ডিগ্রী"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "প্রতি মিনিটে ১২ বার ঘুরলে ৫ সেকেন্ডে ঘোরে ১ বার; একবার ঘোরা মানে ৩৬০°।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Primary Assistant Teacher MCQ Exam, 1st Phase, 8 December 2023 (DPE)"
+    },
+    {
+      "id": "PYQ-PRIMARY-2023-075",
+      "questionText": "লুপ্ত সংখ্যাটি কত? ৮১, ২৭ ….. . . . .. ৩, ১",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৬"
+        },
+        {
+          "letter": "B",
+          "text": "৯"
+        },
+        {
+          "letter": "C",
+          "text": "১২"
+        },
+        {
+          "letter": "D",
+          "text": "১৫"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ধারাটি ৩ দিয়ে ভাগ হচ্ছে—৮১, ২৭, ৯, ৩, ১; তাই লুপ্ত সংখ্যা ৯।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Primary Assistant Teacher MCQ Exam, 1st Phase, 8 December 2023 (DPE)"
     }
   ]
 }

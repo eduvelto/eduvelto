@@ -6,7 +6,7 @@
   "examBn": "ব্যাংক",
   "subject": "Mathematics",
   "subjectBn": "গণিত",
-  "count": 199,
+  "count": 292,
   "questions": [
     {
       "id": "JOBQ-I241",
@@ -5004,6 +5004,2517 @@
       "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer"
     },
     {
+      "id": "PYQ-BANK-2024-048",
+      "questionText": "A school has only three classes having 20, 30 and 40 students respectively. The percentages of students passed are 30%, 50% and 60% respectively. The percentage of passed students in the entire school is –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "35"
+        },
+        {
+          "letter": "B",
+          "text": "40"
+        },
+        {
+          "letter": "C",
+          "text": "45"
+        },
+        {
+          "letter": "D",
+          "text": "50"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "পাস করেছে ৬+১৫+২৪=৪৫ জন; মোট ৯০ জনের মধ্যে ৪৫ জন, অর্থাৎ ৫০%।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-049",
+      "questionText": "A plane traveling at 600 miles per hour is heading for Chittagong airport. At 3.58 pm it was 30 miles from the airport. At what time it will arrive at the airport?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "4.01 pm"
+        },
+        {
+          "letter": "B",
+          "text": "4.02 pm"
+        },
+        {
+          "letter": "C",
+          "text": "4.18 pm"
+        },
+        {
+          "letter": "D",
+          "text": "4.20 pm"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "৩০ মাইল যেতে সময় লাগে ৩০/৬০০ ঘণ্টা = ৩ মিনিট; ৩:৫৮ + ৩ মিনিট = ৪:০১।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-050",
+      "questionText": "If a 240-metre-long metro rail passes a pole in 24 seconds, how long will it take to pass a 650-meter-long platform?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "60 seconds"
+        },
+        {
+          "letter": "B",
+          "text": "75 seconds"
+        },
+        {
+          "letter": "C",
+          "text": "89 seconds"
+        },
+        {
+          "letter": "D",
+          "text": "130 seconds"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ট্রেনের গতি ২৪০/২৪ = ১০ মি/সে; প্ল্যাটফর্ম পেরোতে (২৪০+৬৫০)/১০ = ৮৯ সেকেন্ড লাগে।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-051",
+      "questionText": "The daily rate for a hotel room that sleeps 4 people is Tk. 390 for one person and X taka for each additional person. If 3 people take the room for one day and each pays Tk 210 for the room, then what is the value of X?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "60"
+        },
+        {
+          "letter": "B",
+          "text": "120"
+        },
+        {
+          "letter": "C",
+          "text": "80"
+        },
+        {
+          "letter": "D",
+          "text": "240"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "তিনজনে মোট দিয়েছে ৩×২১০=৬৩০ টাকা; ৩৯০+২X=৬৩০ হলে X=১২০।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-052",
+      "questionText": "The value of a machine is Tk.6250. Its value decreases by 10% during the first year, 20% during the second year and 30% during the third year. What will be the value of the machine after 3 years?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2650"
+        },
+        {
+          "letter": "B",
+          "text": "3050"
+        },
+        {
+          "letter": "C",
+          "text": "3150"
+        },
+        {
+          "letter": "D",
+          "text": "3750"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "৬২৫০×০.৯=৫৬২৫; ×০.৮=৪৫০০; ×০.৭=৩১৫০ টাকা।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-054",
+      "questionText": "If the radius of a circle is increased by 100%, by what % is the area of the circle increased?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "100%"
+        },
+        {
+          "letter": "B",
+          "text": "200%"
+        },
+        {
+          "letter": "C",
+          "text": "300%"
+        },
+        {
+          "letter": "D",
+          "text": "400%"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ব্যাসার্ধ দ্বিগুণ হলে ক্ষেত্রফল হয় ৪ গুণ; বৃদ্ধি ৩ গুণ, অর্থাৎ ৩০০%।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-055",
+      "questionText": "What would be the measure of the perimeter of a square whose area is equal to 256 square cm?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "16 cm"
+        },
+        {
+          "letter": "B",
+          "text": "36 cm"
+        },
+        {
+          "letter": "C",
+          "text": "64 cm"
+        },
+        {
+          "letter": "D",
+          "text": "128 cm"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ক্ষেত্রফল ২৫৬ হলে বাহু √২৫৬=১৬ সেমি; পরিসীমা ৪×১৬=৬৪ সেমি।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-056",
+      "questionText": "If a, b, and c are the lengths of the three sides of a triangle, then which of the following is true? (b",
+      "options": [
+        {
+          "letter": "A",
+          "text": "a + b < c"
+        },
+        {
+          "letter": "B",
+          "text": "a – b < c"
+        },
+        {
+          "letter": "C",
+          "text": "a + b = c"
+        },
+        {
+          "letter": "D",
+          "text": "a – b ≥ c"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ত্রিভুজের যেকোনো দুই বাহুর অন্তর তৃতীয় বাহু অপেক্ষা ছোট হয়, তাই a − b < c সত্য।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-057",
+      "questionText": "The area of a rectangle R with width 4 feet is equal to the area of a square S, which has a perimeter of 24 feet. The perimeter of the rectangular R is—-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "9 ft"
+        },
+        {
+          "letter": "B",
+          "text": "16 ft"
+        },
+        {
+          "letter": "C",
+          "text": "24 ft"
+        },
+        {
+          "letter": "D",
+          "text": "26 ft"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "বর্গের পরিসীমা ২৪ হলে বাহু ৬, ক্ষেত্রফল ৩৬; আয়তের দৈর্ঘ্য ৩৬/৪=৯, পরিসীমা ২×(৯+৪)=২৬ ফুট।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-058",
+      "questionText": "x = a + 1/a and y = a – 1/a then x^4 + y^4 – 2x^2y^2 =?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "4"
+        },
+        {
+          "letter": "B",
+          "text": "8"
+        },
+        {
+          "letter": "C",
+          "text": "16"
+        },
+        {
+          "letter": "D",
+          "text": "None of these"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "x⁴+y⁴−2x²y²=(x²−y²)²; x²−y²=৪, তাই উত্তর ৪²=১৬।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-059",
+      "questionText": "The difference between two numbers is 5 and the difference between their square is 65. What is the smaller number?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "4"
+        },
+        {
+          "letter": "B",
+          "text": "5"
+        },
+        {
+          "letter": "C",
+          "text": "11"
+        },
+        {
+          "letter": "D",
+          "text": "13"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "x−y=৫ ও x²−y²=৬৫ হলে x+y=৬৫/৫=১৩; ছোট সংখ্যা (১৩−৫)/২=৪।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-060",
+      "questionText": "Six years ago, Hena was 1 /4th of the age she will be after 12 years from now. How old is she now?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "6 years"
+        },
+        {
+          "letter": "B",
+          "text": "8 years"
+        },
+        {
+          "letter": "C",
+          "text": "12 years"
+        },
+        {
+          "letter": "D",
+          "text": "24 years"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "বর্তমান বয়স x ধরলে x−৬=(x+১২)/৪; সমাধানে x=১২ বছর।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-061",
+      "questionText": "In a class of 60, 32 studied English, 28 studied Bengali and 6 did not study either. How many of the students studied both?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "6"
+        },
+        {
+          "letter": "B",
+          "text": "4"
+        },
+        {
+          "letter": "C",
+          "text": "12"
+        },
+        {
+          "letter": "D",
+          "text": "16"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "মোট ৬০ জনের মধ্যে ৬ জন কোনোটিই পড়ে না, অর্থাৎ অন্তত একটি বিষয় পড়ে ৫৪ জন। ইংরেজি ৩২ + বাংলা ২৮ = ৬০; তাই উভয় বিষয়ই পড়ে ৬০ − ৫৪ = ৬ জন।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-062",
+      "questionText": "If Masud can do a job in P days, while Minhaz can do the same job in Q days separately, how long will it take to finish the job if they work together?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "(P + Q) / P * Q days"
+        },
+        {
+          "letter": "B",
+          "text": "PQ / (P + Q) days"
+        },
+        {
+          "letter": "C",
+          "text": "(P + Q) days"
+        },
+        {
+          "letter": "D",
+          "text": "(1 / P + 1 / Q) days"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "দুজনে একদিনে করে ১/P+১/Q = (P+Q)/PQ অংশ; পুরো কাজে সময় লাগে PQ/(P+Q) দিন।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-063",
+      "questionText": "A motorcyclist completes a certain journey in 5 hours. He covers one-third distance at 60 km/hour and the rest 80 km/hour. The length of the journey is –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "240 km"
+        },
+        {
+          "letter": "B",
+          "text": "270 km"
+        },
+        {
+          "letter": "C",
+          "text": "300 km"
+        },
+        {
+          "letter": "D",
+          "text": "360 km"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "দূরত্ব D ধরলে D/(৩×৬০)+২D/(৩×৮০)=৫; সমাধানে D=৩৬০ কিমি।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-064",
+      "questionText": "How many ways the letters of the word ‘BANKS’ can be arranged?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "24"
+        },
+        {
+          "letter": "B",
+          "text": "120"
+        },
+        {
+          "letter": "C",
+          "text": "90"
+        },
+        {
+          "letter": "D",
+          "text": "30"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "BANKS-এর ৫টি অক্ষরই আলাদা; সাজানো যায় ৫!=১২০ ভাবে।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-065",
+      "questionText": "The average of five consecutive integers is X. If the next two numbers are added, how shall the average vary?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "It shall increase by I"
+        },
+        {
+          "letter": "B",
+          "text": "It shall increase by 1.4"
+        },
+        {
+          "letter": "C",
+          "text": "It shall increase by 2"
+        },
+        {
+          "letter": "D",
+          "text": "It shall remain the same"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "পাঁচটি ক্রমিক সংখ্যার গড় X হলে পরের দুটি সংখ্যা X+৩ ও X+৪; নতুন গড় হয় X+১, অর্থাৎ গড় ১ বাড়ে।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-066",
+      "questionText": "A clock seen through a mirror, shows quarter past three. What is the correct time shown by the clock?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "3:15"
+        },
+        {
+          "letter": "B",
+          "text": "7:15"
+        },
+        {
+          "letter": "C",
+          "text": "8:45"
+        },
+        {
+          "letter": "D",
+          "text": "9:45"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "আয়নায় দেখা সময়ের সঠিক সময় পেতে ১২:০০ থেকে বিয়োগ করতে হয়; ১২:০০−৩:১৫=৮:৪৫।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-051",
+      "questionText": "In a class of 78 students, 41 are taking French, 22 are taking German and 9 are taking both courses. How many students are not enrolled in either course?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "6"
+        },
+        {
+          "letter": "B",
+          "text": "15"
+        },
+        {
+          "letter": "C",
+          "text": "24"
+        },
+        {
+          "letter": "D",
+          "text": "33"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ফরাসি বা জার্মান নিচ্ছে ৪১+২২−৯=৫৪ জন; কোনোটিই নিচ্ছে না ৭৮−৫৪=২৪ জন।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-052",
+      "questionText": "If measures of the angles in a triangle are in the ratio of 1:26, then the degree in the largest angle:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "20 ডিগ্রি"
+        },
+        {
+          "letter": "B",
+          "text": "40 ডিগ্রি"
+        },
+        {
+          "letter": "C",
+          "text": "90 ডিগ্রি"
+        },
+        {
+          "letter": "D",
+          "text": "120 ডিগ্রি"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "কোণগুলোর অনুপাত ১:২:৬ ধরলে মোট ৯ ভাগ; এক ভাগ ১৮০/৯=২০°, বৃহত্তম কোণ ৬×২০°=১২০°।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-053",
+      "questionText": "A can do a work in 20 days, and B in 30 days. They work together for 6 days. How much of the work is left?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "⅓"
+        },
+        {
+          "letter": "B",
+          "text": "¼"
+        },
+        {
+          "letter": "C",
+          "text": "½"
+        },
+        {
+          "letter": "D",
+          "text": "⅖"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "দুজনে ৬ দিনে করে ৬×(১/২০+১/৩০)=১/২ অংশ; বাকি থাকে ১−১/২=১/২।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-054",
+      "questionText": "What is the LCM of 12, 15 and 20?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "60"
+        },
+        {
+          "letter": "B",
+          "text": "120"
+        },
+        {
+          "letter": "C",
+          "text": "180"
+        },
+        {
+          "letter": "D",
+          "text": "240"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "১২, ১৫ ও ২০-এর লসাগু ৬০।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-055",
+      "questionText": "If x2+2xy+y2 = 25 and xy = 6, then x + y is:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "+-5"
+        },
+        {
+          "letter": "B",
+          "text": "+-10"
+        },
+        {
+          "letter": "C",
+          "text": "+-13"
+        },
+        {
+          "letter": "D",
+          "text": "+-4"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "(x+y)²=x²+2xy+y²=২৫, তাই x+y=±৫।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-056",
+      "questionText": "If a right-angled isosceles triangle has base 4cm, then height is:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2cm"
+        },
+        {
+          "letter": "B",
+          "text": "4cm"
+        },
+        {
+          "letter": "C",
+          "text": "6cm"
+        },
+        {
+          "letter": "D",
+          "text": "8cm"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সমকোণী সমদ্বিবাহু ত্রিভুজের দুই বাহু সমান; ভূমি ৪ সেমি হলে উচ্চতাও ৪ সেমি।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-057",
+      "questionText": "If Px = Qy = Rz and Q/P = R/Q, then 2z/(x+z)= ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "x/y"
+        },
+        {
+          "letter": "B",
+          "text": "z/y"
+        },
+        {
+          "letter": "C",
+          "text": "y/x"
+        },
+        {
+          "letter": "D",
+          "text": "y/z"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Q/P=R/Q হলে Q²=PR; এই শর্ত থেকে 2z/(x+z)=y/x প্রমাণিত হয়।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-058",
+      "questionText": "Karim weight 65.7 kg. If he reduces his weight in the ratio 5:4 find his reduced weight in kg.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "55.25"
+        },
+        {
+          "letter": "B",
+          "text": "52.56"
+        },
+        {
+          "letter": "C",
+          "text": "57.20"
+        },
+        {
+          "letter": "D",
+          "text": "61.25"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "৬৫.৭×৪/৫=৫২.৫৬ কেজি।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-059",
+      "questionText": "What is the slope of a line perpendicular to the line whose equation is 20x -2y = 6?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "-10"
+        },
+        {
+          "letter": "B",
+          "text": "-1/10"
+        },
+        {
+          "letter": "C",
+          "text": "10"
+        },
+        {
+          "letter": "D",
+          "text": "1/10"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "20x−2y=৬ হলে y=10x−৩, ঢাল ১০; লম্ব রেখার ঢাল −১/১০।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-060",
+      "questionText": "A mango kept in a basket doubles in every one minute. If the basket gets completely filled in 3o minutes, then in how many minutes will half of the basket be filled?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "15"
+        },
+        {
+          "letter": "B",
+          "text": "25"
+        },
+        {
+          "letter": "C",
+          "text": "27"
+        },
+        {
+          "letter": "D",
+          "text": "29"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "প্রতি মিনিটে দ্বিগুণ হয় বলে পূর্ণ হওয়ার ঠিক এক মিনিট আগে ঝুড়ি অর্ধেক ভরা থাকে; ৩০−১=২৯ মিনিট।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-061",
+      "questionText": "If an exponent or index has base 25 and power zero, then which of the following will be its value?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "25"
+        },
+        {
+          "letter": "B",
+          "text": "5"
+        },
+        {
+          "letter": "C",
+          "text": "1"
+        },
+        {
+          "letter": "D",
+          "text": "250"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "শূন্য ঘাতের সূচকের মান ১ হয়; ২৫⁰=১।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-062",
+      "questionText": "How many years will it take for an investment of tk. 5000 to earn Tk. 1200 in simple interest rate of 6%?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "4"
+        },
+        {
+          "letter": "B",
+          "text": "3"
+        },
+        {
+          "letter": "C",
+          "text": "5"
+        },
+        {
+          "letter": "D",
+          "text": "2.5"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সরল সুদ ১২০০=৫০০০×৬%×t হলে t=৪ বছর।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-063",
+      "questionText": "Solve for x: √(2x-3) = 5",
+      "options": [
+        {
+          "letter": "A",
+          "text": "x = 4"
+        },
+        {
+          "letter": "B",
+          "text": "x = 5.5"
+        },
+        {
+          "letter": "C",
+          "text": "x = 14"
+        },
+        {
+          "letter": "D",
+          "text": "x = 28"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "√(2x−3)=৫ হলে 2x−3=২৫, তাই x=১৪।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-064",
+      "questionText": "Solve for x: log2 (x + 3) = 4",
+      "options": [
+        {
+          "letter": "A",
+          "text": "x = 1"
+        },
+        {
+          "letter": "B",
+          "text": "x = 19"
+        },
+        {
+          "letter": "C",
+          "text": "x = 13"
+        },
+        {
+          "letter": "D",
+          "text": "x = 8"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "log₂(x+3)=৪ হলে x+3=১৬, তাই x=১৩।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-065",
+      "questionText": "What is the probability of rolling an even number on a standard six-sided die?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1/6"
+        },
+        {
+          "letter": "B",
+          "text": "1/3"
+        },
+        {
+          "letter": "C",
+          "text": "1/2"
+        },
+        {
+          "letter": "D",
+          "text": "2/3"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ছক্কায় জোড় সংখ্যা ২, ৪, ৬—তিনটি; সম্ভাবনা ৩/৬=১/২।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-066",
+      "questionText": "If p × q = p + q + p/q, then according to this the value of 8 × 2 is?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "6"
+        },
+        {
+          "letter": "B",
+          "text": "10"
+        },
+        {
+          "letter": "C",
+          "text": "14"
+        },
+        {
+          "letter": "D",
+          "text": "16"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "নিয়মে ৮×২=৮+২+৮/২=১৪।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-067",
+      "questionText": "The volume of a cuboid with lengeth, breadth and height as 5x, 3x2 and 7x4 respectively is:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "105x7"
+        },
+        {
+          "letter": "B",
+          "text": "105x2"
+        },
+        {
+          "letter": "C",
+          "text": "105x4"
+        },
+        {
+          "letter": "D",
+          "text": "105x"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "আয়তন=৫x×৩x²×৭x⁴=১০৫x⁷।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-068",
+      "questionText": "The area of a rectangle that has length = 2a2b and breadth= 3ab2 is:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "6a3b3"
+        },
+        {
+          "letter": "B",
+          "text": "a2b3"
+        },
+        {
+          "letter": "C",
+          "text": "2a2b3"
+        },
+        {
+          "letter": "D",
+          "text": "4a2b3"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ক্ষেত্রফল=২a²b×৩ab²=৬a³b³।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-069",
+      "questionText": "Triangle PQR has angles in the ratio of 2 : 3: 5. Which type of triangle is PQR?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "acute"
+        },
+        {
+          "letter": "B",
+          "text": "isosceles"
+        },
+        {
+          "letter": "C",
+          "text": "obtuse"
+        },
+        {
+          "letter": "D",
+          "text": "right"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "কোণগুলো ২:৩:৫ অনুপাতে হলে ৩৬°, ৫৪° ও ৯০°; একটি কোণ ৯০° বলে এটি সমকোণী ত্রিভুজ।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-070",
+      "questionText": "If sum of two consecutive numbers is multiplied by 5, then the result is 105. What are the numbers?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "15,16"
+        },
+        {
+          "letter": "B",
+          "text": "20,21"
+        },
+        {
+          "letter": "C",
+          "text": "8,9"
+        },
+        {
+          "letter": "D",
+          "text": "10,11"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "পরপর দুটি সংখ্যার যোগফলকে ৫ দিয়ে গুণ করলে ১০৫ হয়; যোগফল ২১, তাই সংখ্যা দুটি ১০ ও ১১।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-051",
+      "questionText": "What conies next in the series: 2, 6, 12, 20, 30….?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "36"
+        },
+        {
+          "letter": "B",
+          "text": "42"
+        },
+        {
+          "letter": "C",
+          "text": "44"
+        },
+        {
+          "letter": "D",
+          "text": "48"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "পার্থক্য ৪, ৬, ৮, ১০—পরের পার্থক্য ১২, তাই ৩০ + ১২ = ৪২।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-052",
+      "questionText": "The Value of lim_(x->0) sinx/x",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0"
+        },
+        {
+          "letter": "B",
+          "text": "1"
+        },
+        {
+          "letter": "C",
+          "text": "Underfined"
+        },
+        {
+          "letter": "D",
+          "text": "Infinity"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সীমা নির্ণয়ের মানক সূত্র অনুযায়ী lim(x→0) sin x / x = 1।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-053",
+      "questionText": "Find an equation of the horizontal line eontaining the point (3,2).",
+      "options": [
+        {
+          "letter": "A",
+          "text": "x = 3"
+        },
+        {
+          "letter": "B",
+          "text": "y = 3"
+        },
+        {
+          "letter": "C",
+          "text": "y = 2"
+        },
+        {
+          "letter": "D",
+          "text": "x = 2"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "অনুভূমিক রেখার y-মান সব বিন্দুতে সমান; (3, 2) বিন্দু দিয়ে যায় বলে সমীকরণ y = 2।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-054",
+      "questionText": "Which of the following is irrational?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1/5"
+        },
+        {
+          "letter": "B",
+          "text": "√2"
+        },
+        {
+          "letter": "C",
+          "text": "0.75"
+        },
+        {
+          "letter": "D",
+          "text": "1.2"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "√2-কে ভগ্নাংশ আকারে লেখা যায় না, তাই এটি অমূলদ; বাকিগুলো মূলদ সংখ্যা।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-055",
+      "questionText": "The solution in log2 x = 5 is:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "10"
+        },
+        {
+          "letter": "B",
+          "text": "25"
+        },
+        {
+          "letter": "C",
+          "text": "15"
+        },
+        {
+          "letter": "D",
+          "text": "32"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "log₂x = 5 হলে x = 2⁵ = ৩২।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-057",
+      "questionText": "Find an equation for the line with x…..intercept = 2, y – intercept= -1.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2x – y = 1"
+        },
+        {
+          "letter": "B",
+          "text": "x – 2y = 2"
+        },
+        {
+          "letter": "C",
+          "text": "y = -1"
+        },
+        {
+          "letter": "D",
+          "text": "x = 2"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "x-অক্ষের ছেদবিন্দু ২ ও y-অক্ষের ছেদবিন্দু −১ হলে সমীকরণ x/2 + y/(−1) = 1, অর্থাৎ x − 2y = 2।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-060",
+      "questionText": "The solution to the system x + y = 5, x – y = 1 is.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "x = 3, y = 1"
+        },
+        {
+          "letter": "B",
+          "text": "x = 3, y = 2"
+        },
+        {
+          "letter": "C",
+          "text": "x = 2, y = 3"
+        },
+        {
+          "letter": "D",
+          "text": "x = 4 y = 1"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "দুটি সমীকরণ যোগ করলে 2x = 6, অর্থাৎ x = 3; তখন y = 5 − 3 = 2।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-061",
+      "questionText": "A person spends 80% of his income. If he earns $5000, what is his savings?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "$400"
+        },
+        {
+          "letter": "B",
+          "text": "$1000"
+        },
+        {
+          "letter": "C",
+          "text": "$4000"
+        },
+        {
+          "letter": "D",
+          "text": "$500"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "আয়ের ৮০% খরচ করলে সঞ্চয় ২০%; ৫০০০ টাকার ২০% = ১০০০ টাকা।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-062",
+      "questionText": "The value of cos 60° is:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1"
+        },
+        {
+          "letter": "B",
+          "text": "1/2"
+        },
+        {
+          "letter": "C",
+          "text": "√3/2"
+        },
+        {
+          "letter": "D",
+          "text": "0"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ত্রিকোণমিতির মানক মান অনুযায়ী cos 60° = 1/2।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-063",
+      "questionText": "The slope of a line perpendicular to one with slope 2 is:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2"
+        },
+        {
+          "letter": "B",
+          "text": "-1/2"
+        },
+        {
+          "letter": "C",
+          "text": "1/2"
+        },
+        {
+          "letter": "D",
+          "text": "-2"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "লম্ব রেখার ঢাল মূল ঢালের ঋণাত্মক বিপরীত; ২-এর ক্ষেত্রে তা −1/2।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-064",
+      "questionText": "If tan A = ¾, Then sec A=:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "5/4"
+        },
+        {
+          "letter": "B",
+          "text": "4/5"
+        },
+        {
+          "letter": "C",
+          "text": "3/5"
+        },
+        {
+          "letter": "D",
+          "text": "5/3"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "tan A = ৩/৪ হলে লম্ব ৩, ভূমি ৪ ও অতিভুজ ৫; তাই sec A = অতিভুজ/ভূমি = ৫/৪।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-065",
+      "questionText": "A train travels. 180 in 3 hours. What is its average speed?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "80 km/h"
+        },
+        {
+          "letter": "B",
+          "text": "60 km/h"
+        },
+        {
+          "letter": "C",
+          "text": "70 km/h"
+        },
+        {
+          "letter": "D",
+          "text": "50 km/h"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "গড় গতি = মোট দূরত্ব ÷ মোট সময় = ১৮০ ÷ ৩ = ৬০ কিমি/ঘণ্টা।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-066",
+      "questionText": "Find the midpoint of the line segment joining the points P1 = (4, -3), P2 = (6, 1),",
+      "options": [
+        {
+          "letter": "A",
+          "text": "(5, – 1)"
+        },
+        {
+          "letter": "B",
+          "text": "(5, 1)"
+        },
+        {
+          "letter": "C",
+          "text": "(-1, 5)"
+        },
+        {
+          "letter": "D",
+          "text": "(0, 1)"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "মধ্যবিন্দু = ((৪+৬)/২, (−৩+১)/২) = (৫, −১)।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-067",
+      "questionText": "The number of subsets of a set with 5 elements is:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "10"
+        },
+        {
+          "letter": "B",
+          "text": "25"
+        },
+        {
+          "letter": "C",
+          "text": "30"
+        },
+        {
+          "letter": "D",
+          "text": "32"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "nটি উপাদানের সেটের উপসেটের সংখ্যা 2ⁿ; 2⁵ = ৩২।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-068",
+      "questionText": "If x2 + 4x + 4 = 0 then the value of x is:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "-2"
+        },
+        {
+          "letter": "B",
+          "text": "-2 (repeated root)"
+        },
+        {
+          "letter": "C",
+          "text": "2"
+        },
+        {
+          "letter": "D",
+          "text": "None of these"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "x² + 4x + 4 = (x + 2)² = 0, তাই x = −2; এটি পুনরাবৃত্ত মূল।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-070",
+      "questionText": "Which of the following is a perfect square?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "45"
+        },
+        {
+          "letter": "B",
+          "text": "72"
+        },
+        {
+          "letter": "C",
+          "text": "49"
+        },
+        {
+          "letter": "D",
+          "text": "81.5"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "৪৯ = ৭², তাই এটি পূর্ণবর্গ সংখ্যা।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-041",
+      "questionText": "In a triangle, the second angle is three times the first angle, and the third angle is 20° more than the first angle. Find the first angle.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "28°"
+        },
+        {
+          "letter": "B",
+          "text": "32°"
+        },
+        {
+          "letter": "C",
+          "text": "36°"
+        },
+        {
+          "letter": "D",
+          "text": "40°"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "প্রথম কোণ x হলে x + 3x + (x + 20°) = 180°, অর্থাৎ 5x = 160°, তাই x = 32°।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-043",
+      "questionText": "A student who scores 40% fails by 30 marks. Another student who scores 60% gets 30 marks more than the pass mark. What is the total marks of the examination?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "100"
+        },
+        {
+          "letter": "B",
+          "text": "150"
+        },
+        {
+          "letter": "C",
+          "text": "300"
+        },
+        {
+          "letter": "D",
+          "text": "600"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "৪০% নম্বর পেয়ে ৩০ নম্বর কম, আর ৬০% পেয়ে ৩০ নম্বর বেশি—অর্থাৎ ২০% = ৬০ নম্বর, তাই মোট নম্বর ৩০০।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-044",
+      "questionText": "Two numbers are in the ratio 4: 7, and their sum is 220. What is the smaller number?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "80"
+        },
+        {
+          "letter": "B",
+          "text": "84"
+        },
+        {
+          "letter": "C",
+          "text": "88"
+        },
+        {
+          "letter": "D",
+          "text": "96"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "৪ : ৭ অনুপাতে মোট ১১ ভাগ = ২২০, তাই এক ভাগ ২০; ছোট সংখ্যাটি ৪ × ২০ = ৮০।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-045",
+      "questionText": "A man sold a watch at a 5% loss. If he had received Tk. 50 more, he would have sold it at no profit and no loss. Find the cost price.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Tk. 400"
+        },
+        {
+          "letter": "B",
+          "text": "Tk. 600"
+        },
+        {
+          "letter": "C",
+          "text": "Tk. 800"
+        },
+        {
+          "letter": "D",
+          "text": "Tk. 1000"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "৫% ক্ষতি ৫০ টাকার সমান, তাই ক্রয়মূল্য = ৫০ ÷ ০.০৫ = ১০০০ টাকা।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-046",
+      "questionText": "Find the value of lim x→0 sin3x/x .",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1"
+        },
+        {
+          "letter": "B",
+          "text": "3"
+        },
+        {
+          "letter": "C",
+          "text": "1/3"
+        },
+        {
+          "letter": "D",
+          "text": "0"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "lim(x→0) sin 3x / x = 3 × lim sin 3x / 3x = ৩ × ১ = ৩।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-047",
+      "questionText": "Find the value of (1 + i)^8, Where i = √-1.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "8"
+        },
+        {
+          "letter": "B",
+          "text": "16"
+        },
+        {
+          "letter": "C",
+          "text": "-16"
+        },
+        {
+          "letter": "D",
+          "text": "8i"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "(1 + i)² = 2i, তাই (1 + i)⁸ = (2i)⁴ = ১৬।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-048",
+      "questionText": "Two fair dice are rolled. What is the probability that the sum of the numbers is 7?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1/6"
+        },
+        {
+          "letter": "B",
+          "text": "5/36"
+        },
+        {
+          "letter": "C",
+          "text": "1/12"
+        },
+        {
+          "letter": "D",
+          "text": "7/36"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "দুটি ছক্কায় যোগফল ৭ হওয়ার উপায় ৬টি, মোট ফলাফল ৩৬টি; সম্ভাবনা ৬/৩৬ = ১/৬।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-049",
+      "questionText": "Find the remainder when 2^10 is divided by 7.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1"
+        },
+        {
+          "letter": "B",
+          "text": "2"
+        },
+        {
+          "letter": "C",
+          "text": "4"
+        },
+        {
+          "letter": "D",
+          "text": "6"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "2¹⁰ = ১০২৪; ১০২৪ ÷ ৭ করলে ভাগশেষ ২ থাকে।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-050",
+      "questionText": "Solve log2(x) + log2(x – 2) = 3 for x > 2.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2"
+        },
+        {
+          "letter": "B",
+          "text": "4"
+        },
+        {
+          "letter": "C",
+          "text": "-2"
+        },
+        {
+          "letter": "D",
+          "text": "8"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "log₂x + log₂(x − 2) = 3 হলে x(x − 2) = ৮, অর্থাৎ x² − 2x − 8 = 0; x > 2 বলে x = ৪।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-051",
+      "questionText": "Find the average value of f(x) = x² on the interval [0,3].",
+      "options": [
+        {
+          "letter": "A",
+          "text": "3"
+        },
+        {
+          "letter": "B",
+          "text": "9/2"
+        },
+        {
+          "letter": "C",
+          "text": "9"
+        },
+        {
+          "letter": "D",
+          "text": "2"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "[0, 3] ব্যবধানে x²-এর গড় মান = (1/3) × ∫₀³ x² dx = (1/3) × ৯ = ৩।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-052",
+      "questionText": "How many distinct arrangements are there of the letters of the word “LEVEL”?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "30"
+        },
+        {
+          "letter": "B",
+          "text": "60"
+        },
+        {
+          "letter": "C",
+          "text": "120"
+        },
+        {
+          "letter": "D",
+          "text": "20"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "LEVEL-এ ৫টি অক্ষরের মধ্যে L ও E দুবার করে আছে; বিন্যাস = 5! ÷ (2! × 2!) = ৩০।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-053",
+      "questionText": "Tk 12,600 is divided among X, Y and Z. X gets 2/3 of what Y gets, and Y gets 3/4 of what Z gets. Find each person’s share.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "X Tk 3,000; Y Tk 4,000; Z Tk. 5,600"
+        },
+        {
+          "letter": "B",
+          "text": "X Tk 2,800; Y Tk 4,200; Z Tk. 5,600"
+        },
+        {
+          "letter": "C",
+          "text": "X Tk 2,600; Y Tk 4,200; Z Tk. 5,800"
+        },
+        {
+          "letter": "D",
+          "text": "X Tk 2,400; Y Tk 4,600; Z Tk. 5,600"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "X : Y : Z = ১ : ১.৫ : ২ ধরে মোট ৪.৫ ভাগ = ১২,৬০০ টাকা; তাই X ২,৮০০, Y ৪,২০০ ও Z ৫,৬০০ টাকা পায়।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-054",
+      "questionText": "A customer pays Tk. 41, 400 for a refrigerator, including 15% VAT, after a 10% discount on the list price. Find the list price.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Tk. 45,000"
+        },
+        {
+          "letter": "B",
+          "text": "Tk. 40,000"
+        },
+        {
+          "letter": "C",
+          "text": "Tk. 36,000"
+        },
+        {
+          "letter": "D",
+          "text": "Tk. 38,000"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "তালিকা মূল্য ৪০,০০০ টাকায় ১০% ছাড়ে দাম ৩৬,০০০ টাকা; এর ওপর ১৫% ভ্যাট যোগ করলে হয় ৪১,৪০০ টাকা।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-055",
+      "questionText": "Two articles are sold at Tk. 1,200 each. One is sold at a 20% profit and the other at a 20% loss. Find the overall gain or loss percentage.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "4% loss"
+        },
+        {
+          "letter": "B",
+          "text": "4% gain"
+        },
+        {
+          "letter": "C",
+          "text": "No gain, no loss"
+        },
+        {
+          "letter": "D",
+          "text": "2% loss"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "২০% লাভের জিনিসটির ক্রয়মূল্য ১,০০০ টাকা ও ২০% ক্ষতিরটির ১,৫০০ টাকা; মোট ক্রয়মূল্য ২,৫০০ টাকার বিপরীতে বিক্রি ২,৪০০ টাকা, অর্থাৎ ৪% ক্ষতি।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-056",
+      "questionText": "The difference between the compound interest and the simple interest on a sum for 2 years at 8% per annum is Tk. 96. Find the sum.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Tk. 12,000"
+        },
+        {
+          "letter": "B",
+          "text": "Tk. 18,000"
+        },
+        {
+          "letter": "C",
+          "text": "Tk. 20,000"
+        },
+        {
+          "letter": "D",
+          "text": "Tk. 15,000"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "২ বছরে চক্রবৃদ্ধি ও সরল সুদের পার্থক্য = P × (0.08)² = ৯৬ টাকা, তাই P = ১৫,০০০ টাকা।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-057",
+      "questionText": "Find the smallest number which leaves a remainder of 7 when divided by 12, 15, or 20, and is exactly divisible by 11.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "187"
+        },
+        {
+          "letter": "B",
+          "text": "127"
+        },
+        {
+          "letter": "C",
+          "text": "247"
+        },
+        {
+          "letter": "D",
+          "text": "307"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "১২, ১৫ ও ২০-এর লসাগু ৬০; ৬০k + ৭ আকারের সংখ্যার মধ্যে ১১ দিয়ে বিভাজ্য ক্ষুদ্রতমটি ১৮৭ (k = ৩)।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-058",
+      "questionText": "Two kinds of tea cost Tk 120 and Tk 150 per kg. In what ratio should they be mixed so that selling the mixture at Tk 156 per kg gives a 20% profit?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1 : 2"
+        },
+        {
+          "letter": "B",
+          "text": "3 : 2"
+        },
+        {
+          "letter": "C",
+          "text": "1 : 1"
+        },
+        {
+          "letter": "D",
+          "text": "2 : 1"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "২০% লাভে বিক্রয়মূল্য ১৫৬ টাকা হলে ক্রয়মূল্য ১৩০ টাকা; মিশ্রণ-নিয়মে ১২০ ও ১৫০ টাকার চায়ের অনুপাত (১৫০−১৩০) : (১৩০−১২০) = ২ : ১।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-059",
+      "questionText": "A machine loses 10% of its value every year. Its value after 2 years is Tk 48,600. What was its original value?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Tk. 58,320"
+        },
+        {
+          "letter": "B",
+          "text": "Tk. 54, 000"
+        },
+        {
+          "letter": "C",
+          "text": "Tk. 60,000"
+        },
+        {
+          "letter": "D",
+          "text": "Tk. 64, 000"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "দুই বছরে মূল্য ০.৯² = ০.৮১ গুণ হয়; ৪৮,৬০০ ÷ ০.৮১ = ৬০,০০০ টাকা।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-060",
+      "questionText": "A rectangular field is 120 m long and 80 m wide. A path 4 m wide runs all around the outside it. Find the cost of paving the path at Tk. 150 per square metre.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Tk 192,000"
+        },
+        {
+          "letter": "B",
+          "text": "Tk. 249, 600"
+        },
+        {
+          "letter": "C",
+          "text": "Tk. 240, 000"
+        },
+        {
+          "letter": "D",
+          "text": "Tk. 260, 400"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বাইরের মাপ ১২৮ মি × ৮৮ মি; পথের ক্ষেত্রফল = ১২৮×৮৮ − ১২০×৮০ = ১,৬৬৪ বর্গমিটার; খরচ = ১,৬৬৪ × ১৫০ = ২,৪৯,৬০০ টাকা।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-071",
+      "questionText": "What comes next in the series: 3, 7, 15, 31, 63, …?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "126"
+        },
+        {
+          "letter": "B",
+          "text": "127"
+        },
+        {
+          "letter": "C",
+          "text": "128"
+        },
+        {
+          "letter": "D",
+          "text": "129"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "প্রতিটি পদ আগের পদের দ্বিগুণ যোগ ১: ৩, ৭, ১৫, ৩১, ৬৩—পরের পদ ৬৩×২ + ১ = ১২৭।",
+      "topic": "analytical-skill",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-072",
+      "questionText": "Which letter comes next in the series: A, C, F, J, O, …?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "R"
+        },
+        {
+          "letter": "B",
+          "text": "S"
+        },
+        {
+          "letter": "C",
+          "text": "T"
+        },
+        {
+          "letter": "D",
+          "text": "U"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "ব্যবধান বাড়ছে ২, ৩, ৪, ৫—পরের ব্যবধান ৬, তাই O-এর ৬ ধাপ পরে U আসে।",
+      "topic": "analytical-skill",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-073",
+      "questionText": "Statements: All doctors are graduates. Some graduates are teachers. Conclusions: (I) Some doctors are teachers. (II) Some teachers are graduates. Which of the following logically follows?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Only conclusion II follows"
+        },
+        {
+          "letter": "B",
+          "text": "Only conclusion I follow"
+        },
+        {
+          "letter": "C",
+          "text": "Both conclusions follow"
+        },
+        {
+          "letter": "D",
+          "text": "Neither conclusion follows"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘কিছু স্নাতক শিক্ষক’ বলা যায়, কিন্তু ‘কিছু ডাক্তার শিক্ষক’ নিশ্চিতভাবে বলা যায় না; তাই শুধু দ্বিতীয় সিদ্ধান্তটি অনুসরণ করে।",
+      "topic": "analytical-skill",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-074",
+      "questionText": "Statements: No cat is a dog. Some dogs are animals. Conclusions: (I) Some animals are not cats. (II) No animal is a cat. Which of the following logically follows?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Only conclusion II follows"
+        },
+        {
+          "letter": "B",
+          "text": "Both conclusions follow"
+        },
+        {
+          "letter": "C",
+          "text": "Only conclusion I follows"
+        },
+        {
+          "letter": "D",
+          "text": "Neither conclusion follows"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "কিছু কুকুর প্রাণী এবং কোনো কুকুর বিড়াল নয়—তাই কিছু প্রাণী বিড়াল নয়; কিন্তু ‘কোনো প্রাণীই বিড়াল নয়’ বলা যায় না।",
+      "topic": "analytical-skill",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-075",
+      "questionText": "A man walks 10 km north, turns right and walks 6 km, then turns right again and walks 10 km. How far is he from his starting point and in which direction?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "6 km east"
+        },
+        {
+          "letter": "B",
+          "text": "6 km west"
+        },
+        {
+          "letter": "C",
+          "text": "10 km south"
+        },
+        {
+          "letter": "D",
+          "text": "16 km north-east"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "উত্তরে ১০ কিমি গিয়ে ডানে ৬ কিমি পূর্বে, আবার ডানে ১০ কিমি দক্ষিণে—উত্তর-দক্ষিণ মিলে যায়, ফলে শুরুর বিন্দু থেকে ৬ কিমি পূর্বে থাকে।",
+      "topic": "analytical-skill",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-076",
+      "questionText": "In a certain code, LOGIC is written as MQJMH. How would MIND be written in the same code?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "NJQH"
+        },
+        {
+          "letter": "B",
+          "text": "NKPH"
+        },
+        {
+          "letter": "C",
+          "text": "OKQH"
+        },
+        {
+          "letter": "D",
+          "text": "NKQH"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "LOGIC-এ প্রতিটি অক্ষর ১, ২, ৩, ৪, ৫ করে এগিয়েছে (L→M, O→Q, G→J, I→M, C→H); একই নিয়মে MIND হয় NKQH।",
+      "topic": "analytical-skill",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-077",
+      "questionText": "Among five friends, Tania is taller than Rina but shorter than Mitu. Sabbir is taller than Mitu but shorter than Nabil. Who is the second tallest?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Mitu"
+        },
+        {
+          "letter": "B",
+          "text": "Sabbir"
+        },
+        {
+          "letter": "C",
+          "text": "Nabil"
+        },
+        {
+          "letter": "D",
+          "text": "Tania"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ক্রমটি: নাবিল > সাব্বির > মিতু > তানিয়া > রিনা; তাই দ্বিতীয় লম্বা সাব্বির।",
+      "topic": "analytical-skill",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-078",
+      "questionText": "In a group of 100 people, 60 like tea, 45 like coffee, and 15 like neither. How many people like both tea and coffee?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "20"
+        },
+        {
+          "letter": "B",
+          "text": "25"
+        },
+        {
+          "letter": "C",
+          "text": "30"
+        },
+        {
+          "letter": "D",
+          "text": "35"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "চা ও কফি দুটোই পছন্দ করে = ৬০ + ৪৫ − (১০০ − ১৫) = ২০ জন।",
+      "topic": "analytical-skill",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-079",
+      "questionText": "A company’s annual sales (in thousand units) were 40 in 2021, 50 in 2022, 45 in 2023 and 63 in 2024. What was the percentage increase in sales from 2023 to 2024?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "18%"
+        },
+        {
+          "letter": "B",
+          "text": "28.6%"
+        },
+        {
+          "letter": "C",
+          "text": "40%"
+        },
+        {
+          "letter": "D",
+          "text": "45%"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "বৃদ্ধি = (৬৩ − ৪৫) ÷ ৪৫ × ১০০% = ৪০%।",
+      "topic": "analytical-skill",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-080",
+      "questionText": "Statement I: 2x + y = 10. Statement II: y = 4. To find the value of x. Which of the following is correct?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Statements I and II together are sufficient, but neither alone is sufficient."
+        },
+        {
+          "letter": "B",
+          "text": "Statement I alone is sufficient."
+        },
+        {
+          "letter": "C",
+          "text": "Statement II alone is sufficient."
+        },
+        {
+          "letter": "D",
+          "text": "Statements I and II together are not sufficient."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "প্রথম বিবৃতি থেকে x-এর মান বের করতে y দরকার, আর দ্বিতীয় বিবৃতিতে y আছে—দুটো একসঙ্গে দরকার, আলাদা করে কোনোটিই যথেষ্ট নয়।",
+      "topic": "analytical-skill",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-081",
+      "questionText": "A manager argues, “We should move all staff to remote work, because it will cut out office rental costs.” Which of the following is an assumption underlying this argument?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Most employees prefer working from home."
+        },
+        {
+          "letter": "B",
+          "text": "Competing firms have already adopted remote work."
+        },
+        {
+          "letter": "C",
+          "text": "Remote work will not create costs or productivity losses large enough to cancel out the rent savings."
+        },
+        {
+          "letter": "D",
+          "text": "Office rent is the company’s largest single expense."
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "যুক্তিটির ভিত্তি এই অনুমান যে দূরবর্তী কাজে এমন খরচ বা উৎপাদনশীলতা-ক্ষতি হবে না, যা ভাড়া বাঁচানোর সুবিধাকে নষ্ট করে দেয়।",
+      "topic": "analytical-skill",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-082",
+      "questionText": "A city council argues that building a new flyover will ease traffic congestion in the city center. Which of the following, if true, most weakens this argument?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The flyover will take about two years to build."
+        },
+        {
+          "letter": "B",
+          "text": "The flyover will be built with locally sourced materials."
+        },
+        {
+          "letter": "C",
+          "text": "A majority of residents support the project."
+        },
+        {
+          "letter": "D",
+          "text": "In comparable cities, new flyovers attracted additional vehicles and congestion returned within a year."
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "তুলনীয় শহরে নতুন ফ্লাইওভার আরও গাড়ি টেনে এনে যানজট ফিরিয়ে এনেছে—এ তথ্য ফ্লাইওভারের উপকারিতার দাবিকে দুর্বল করে।",
+      "topic": "analytical-skill",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-083",
+      "questionText": "In a survey of 500 employees at a firm, 80% said flexible working hours improve their job satisfaction. After the firm introduced flexible hours, its staff turnover fell by 15% over the next year. Which conclusion is best supported by this information?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Flexible hours were the only reason turnover fell."
+        },
+        {
+          "letter": "B",
+          "text": "Flexible hours may have contributed to the fall in turnover."
+        },
+        {
+          "letter": "C",
+          "text": "Every employee became more satisfied with their job."
+        },
+        {
+          "letter": "D",
+          "text": "The firm’s productivity rose by 15%."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "তথ্য শুধু দেখায় যে নমনীয় সময়ের পর কর্মী-চলে-যাওয়া কমেছে; তাই সবচেয়ে নিরাপদ সিদ্ধান্ত—এটি কমাতে অবদান রেখে থাকতে পারে।",
+      "topic": "analytical-skill",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-084",
+      "questionText": "If the day after the day after tomorrow is Sunday, what day was it the day before yesterday?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Sunday"
+        },
+        {
+          "letter": "B",
+          "text": "Tuesday"
+        },
+        {
+          "letter": "C",
+          "text": "Wednesday"
+        },
+        {
+          "letter": "D",
+          "text": "Monday"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "পরশুর পরের দিন রোববার হলে আজ বৃহস্পতিবার; গত পরশু ছিল মঙ্গলবার।",
+      "topic": "analytical-skill",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-085",
+      "questionText": "Which of the following numbers does not belong with the other three?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "13"
+        },
+        {
+          "letter": "B",
+          "text": "17"
+        },
+        {
+          "letter": "C",
+          "text": "19"
+        },
+        {
+          "letter": "D",
+          "text": "21"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "১৩, ১৭ ও ১৯ মৌলিক সংখ্যা, কিন্তু ২১ মৌলিক নয় (৩ × ৭)।",
+      "topic": "analytical-skill",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-086",
+      "questionText": "A boy, looking at a person in a photograph, says, “He is the son of my paternal grandfather’s only daughter.” How is the person in the photograph related to the boy?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "He is his cousin (specifically, his paternal aunt’s son)"
+        },
+        {
+          "letter": "B",
+          "text": "He is his brother"
+        },
+        {
+          "letter": "C",
+          "text": "He is not related to him"
+        },
+        {
+          "letter": "D",
+          "text": "He is his uncle"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "দাদার একমাত্র মেয়ে ছেলেটির ফুফু; ফুফুর ছেলে ছেলেটির মামাতো/ফুফাতো ভাই—অর্থাৎ cousin।",
+      "topic": "analytical-skill",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-087",
+      "questionText": "When a wall clock shows the time as 6:30, what is the angle (in degrees) between the hour hand and the minute hand?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0°"
+        },
+        {
+          "letter": "B",
+          "text": "25°"
+        },
+        {
+          "letter": "C",
+          "text": "15°"
+        },
+        {
+          "letter": "D",
+          "text": "30°"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "৬:৩০-এ মিনিটের কাঁটা ৬-এ (১৮০°) ও ঘণ্টার কাঁটা ৬ ও ৭-এর মাঝে ১৯৫°-এ থাকে; পার্থক্য ১৫°।",
+      "topic": "analytical-skill",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-088",
+      "questionText": "A 30% solution and a 50% solution are mixed to produce 40 liters of a 42% solution. How many liters of the 50% solution are required?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "20"
+        },
+        {
+          "letter": "B",
+          "text": "24"
+        },
+        {
+          "letter": "C",
+          "text": "28"
+        },
+        {
+          "letter": "D",
+          "text": "32"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "মিশ্রণ-নিয়মে ৫০% দ্রবণের পরিমাণ = (৪২ − ৩০) ÷ (৫০ − ৩০) × ৪০ = ২৪ লিটার।",
+      "topic": "analytical-skill",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-089",
+      "questionText": "A committee of 4 people is to be selected from 5 men and 6 women. How many different committees can be formed if at least two women must be included?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "220"
+        },
+        {
+          "letter": "B",
+          "text": "235"
+        },
+        {
+          "letter": "C",
+          "text": "250"
+        },
+        {
+          "letter": "D",
+          "text": "265"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "কমপক্ষে ২ জন নারীসহ কমিটি = C(6,2)×C(5,2) + C(6,3)×C(5,1) + C(6,4)×C(5,0) = ১৫০ + ১০০ + ১৫ = ২৬৫।",
+      "topic": "analytical-skill",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-090",
+      "questionText": "In a survey of 180 customers, 90 use mobile banking. 80 use internet banking and 70 use card services. Of these, 40 use both mobile and internet banking, 35 use both mobile banking and card services, 30 use both internet banking and card services, and 20 use all three. How many customers use none of these services?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "15"
+        },
+        {
+          "letter": "B",
+          "text": "20"
+        },
+        {
+          "letter": "C",
+          "text": "25"
+        },
+        {
+          "letter": "D",
+          "text": "30"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "তিনটি সেবার অন্তত একটি ব্যবহার করে ৯০+৮০+৭০−৪০−৩৫−৩০+২০ = ১৫৫ জন; তাই কোনোটিই ব্যবহার করে না ১৮০−১৫৫ = ২৫ জন।",
+      "topic": "analytical-skill",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
       "id": "JOBQ-0025",
       "questionText": "৫০০-এর ১২% কত?",
       "options": [
@@ -5028,7 +7539,7 @@
       "explanation": "৫০০ × ১২/১০০ = ৬০।",
       "topic": "শতকরা",
       "difficulty": "easy",
-      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+      "source": "অনুশীলন প্রশ্নব্যাংক"
     },
     {
       "id": "JOBQ-0026",
@@ -5055,7 +7566,7 @@
       "explanation": "৮ ও ১২ উভয়ের গুণিতকগুলোর মধ্যে ক্ষুদ্রতম ২৪।",
       "topic": "লসাগু",
       "difficulty": "easy",
-      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+      "source": "অনুশীলন প্রশ্নব্যাংক"
     },
     {
       "id": "JOBQ-0027",
@@ -5082,7 +7593,7 @@
       "explanation": "১৮ ও ২৪ উভয়কে ভাগ করে এমন বৃহত্তম সংখ্যা ৬।",
       "topic": "গসাগু",
       "difficulty": "easy",
-      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+      "source": "অনুশীলন প্রশ্নব্যাংক"
     },
     {
       "id": "JOBQ-0028",
@@ -5109,7 +7620,7 @@
       "explanation": "যোগফল ৫৪; ৫৪ ÷ ৩ = ১৮।",
       "topic": "গড়",
       "difficulty": "easy",
-      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+      "source": "অনুশীলন প্রশ্নব্যাংক"
     },
     {
       "id": "JOBQ-0029",
@@ -5136,7 +7647,7 @@
       "explanation": "সুদ = ৪০০০ × ৫ × ৩ ÷ ১০০ = ৬০০ টাকা।",
       "topic": "সরল সুদ",
       "difficulty": "medium",
-      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+      "source": "অনুশীলন প্রশ্নব্যাংক"
     },
     {
       "id": "JOBQ-0030",
@@ -5163,7 +7674,7 @@
       "explanation": "৭ × ৭ = ৪৯, তাই x = ৭।",
       "topic": "বীজগণিত",
       "difficulty": "easy",
-      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+      "source": "অনুশীলন প্রশ্নব্যাংক"
     },
     {
       "id": "JOBQ-0031",
@@ -5190,7 +7701,7 @@
       "explanation": "মোট অংশ ৮; এক অংশ = ৬৪ ÷ ৮ = ৮; বড় সংখ্যা = ৫ × ৮ = ৪০।",
       "topic": "অনুপাত",
       "difficulty": "medium",
-      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+      "source": "অনুশীলন প্রশ্নব্যাংক"
     },
     {
       "id": "JOBQ-0032",
@@ -5217,7 +7728,7 @@
       "explanation": "লাভ = ২০০ × ৩০% = ৬০ টাকা; বিক্রয়মূল্য = ২০০ + ৬০ = ২৬০ টাকা।",
       "topic": "লাভ-ক্ষতি",
       "difficulty": "easy",
-      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+      "source": "অনুশীলন প্রশ্নব্যাংক"
     },
     {
       "id": "JOBQ-0033",
@@ -5244,7 +7755,7 @@
       "explanation": "গতিবেগ = ৯০ ÷ ১.৫ = ৬০ কিমি/ঘণ্টা।",
       "topic": "গতি",
       "difficulty": "easy",
-      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+      "source": "অনুশীলন প্রশ্নব্যাংক"
     },
     {
       "id": "JOBQ-0034",
@@ -5271,7 +7782,7 @@
       "explanation": "১২ × ১২ = ১৪৪, তাই √১৪৪ = ১২।",
       "topic": "বর্গমূল",
       "difficulty": "easy",
-      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+      "source": "অনুশীলন প্রশ্নব্যাংক"
     },
     {
       "id": "JOBQ-0035",
@@ -5298,7 +7809,7 @@
       "explanation": "পার্থক্য: ২, ৩, ৪, ৫ — পরের পার্থক্য ৬; ১৫ + ৬ = ২১।",
       "topic": "ধারা",
       "difficulty": "medium",
-      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+      "source": "অনুশীলন প্রশ্নব্যাংক"
     },
     {
       "id": "JOBQ-0036",
@@ -5325,7 +7836,7 @@
       "explanation": "ছাড় = ১৫০০ × ১০% = ১৫০ টাকা; দাম = ১৫০০ − ১৫০ = ১৩৫০ টাকা।",
       "topic": "ছাড়",
       "difficulty": "easy",
-      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+      "source": "অনুশীলন প্রশ্নব্যাংক"
     },
     {
       "id": "JOBQ-0037",
@@ -5352,7 +7863,7 @@
       "explanation": "২৫০ × ২/৫ = ১০০।",
       "topic": "ভগ্নাংশ",
       "difficulty": "easy",
-      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+      "source": "অনুশীলন প্রশ্নব্যাংক"
     },
     {
       "id": "JOBQ-0038",
@@ -5379,7 +7890,7 @@
       "explanation": "গুণ আগে: ৭ × ৮ = ৫৬; ৫৬ + ৬ = ৬২।",
       "topic": "সরল অঙ্ক",
       "difficulty": "easy",
-      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+      "source": "অনুশীলন প্রশ্নব্যাংক"
     }
   ]
 }

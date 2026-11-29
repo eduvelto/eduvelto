@@ -546,13 +546,13 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
     crumbEn: 'Recent & Most Repeated',
   },
   '/jobs/practice-drafts': {
-    title: 'চাকরি পরীক্ষার অনুশীলন প্রশ্ন — ৬,৩৪৮টি খসড়া প্রশ্ন | Eduvelto',
+    title: 'চাকরি পরীক্ষার অনুশীলন প্রশ্ন — ৭,৭৬৮টি খসড়া প্রশ্ন | Eduvelto',
     description:
-      'বিসিএস, ব্যাংক, প্রাথমিক শিক্ষক, এনটিআরসিএসহ ৬,৩৪৮টি অনুশীলন প্রশ্ন — উত্তর ও ব্যাখ্যাসহ, বিষয় অনুযায়ী। এগুলো খসড়া প্রশ্ন, এখনো যাচাই হয়নি; উত্তর ভুল হতে পারে। সম্পূর্ণ ফ্রি, লগইন ছাড়া।',
+      'বিসিএস, ব্যাংক, প্রাথমিক শিক্ষক, এনটিআরসিএসহ ৭,৭৬৮টি অনুশীলন প্রশ্ন — উত্তর ও ব্যাখ্যাসহ, বিষয় অনুযায়ী। এগুলো খসড়া প্রশ্ন, এখনো যাচাই হয়নি; উত্তর ভুল হতে পারে। সম্পূর্ণ ফ্রি, লগইন ছাড়া।',
     crumb: 'অনুশীলন প্রশ্ন (খসড়া)',
-    titleEn: 'Job Exam Practice Questions (Drafts) — 6,348 Practice Questions | Eduvelto',
+    titleEn: 'Job Exam Practice Questions (Drafts) — 7,768 Practice Questions | Eduvelto',
     descriptionEn:
-      '6,348 practice questions for BCS, Bank, Primary Teacher, NTRCA and more — with answers and explanations, by subject. These are draft questions, not yet verified; answers may be wrong. Completely free, no login.',
+      '7,768 practice questions for BCS, Bank, Primary Teacher, NTRCA and more — with answers and explanations, by subject. These are draft questions, not yet verified; answers may be wrong. Completely free, no login.',
     crumbEn: 'Practice Questions (Drafts)',
   },
   '/jobs/syllabus-mock': {

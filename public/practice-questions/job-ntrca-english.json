@@ -4,10 +4,1846 @@
   "kind": "practice",
   "exam": "ntrca",
   "examBn": "এনটিআরসিএ",
-  "subject": "English",
-  "subjectBn": "ইংরেজি",
-  "count": 194,
+  "subject": "english",
+  "subjectBn": "english",
+  "count": 262,
   "questions": [
+    {
+      "id": "PYQ-NTRCA18-COL-026",
+      "questionText": "To read between the lines’ means-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "To Concrete"
+        },
+        {
+          "letter": "B",
+          "text": "To read leaving space"
+        },
+        {
+          "letter": "C",
+          "text": "To grasp the hidden meaning"
+        },
+        {
+          "letter": "D",
+          "text": "To read quickly"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "To read between the lines মানে লেখার আড়ালে লুকানো অর্থ বোঝা।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-027",
+      "questionText": "———–mother rose in her.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "the"
+        },
+        {
+          "letter": "B",
+          "text": "a"
+        },
+        {
+          "letter": "C",
+          "text": "an"
+        },
+        {
+          "letter": "D",
+          "text": "no article"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘mother’ এখানে মাতৃস্নেহ বা মাতৃত্বের ভাব বোঝাচ্ছে, নির্দিষ্ট অর্থে the বসে—The mother rose in her।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-028",
+      "questionText": "……. I would have called her.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "If I saw him"
+        },
+        {
+          "letter": "B",
+          "text": "If Rana had seen me"
+        },
+        {
+          "letter": "C",
+          "text": "If Rana sees me"
+        },
+        {
+          "letter": "D",
+          "text": "If Rana would see me"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Third conditional-এ if-খণ্ডে past perfect (had seen) এবং মূল খণ্ডে would have + past participle হয়।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-029",
+      "questionText": "Do you enjoy teaching. The underlined word is-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Noun"
+        },
+        {
+          "letter": "B",
+          "text": "Participle"
+        },
+        {
+          "letter": "C",
+          "text": "Gerund"
+        },
+        {
+          "letter": "D",
+          "text": "pronoun"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Enjoy-এর পর verb+ing বসে; teaching এখানে gerund হিসেবে enjoy-এর object।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-030",
+      "questionText": "English across the world.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Speaks"
+        },
+        {
+          "letter": "B",
+          "text": "is speaking"
+        },
+        {
+          "letter": "C",
+          "text": "is spoken"
+        },
+        {
+          "letter": "D",
+          "text": "has been spoken"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "English সারা বিশ্বে বলা হয়—passive voice-এ is spoken হয়।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-031",
+      "questionText": "Who will help you? The passive form is –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "By whom will you be helped?"
+        },
+        {
+          "letter": "B",
+          "text": "By whom you will be helped?"
+        },
+        {
+          "letter": "C",
+          "text": "By whom will you helped?"
+        },
+        {
+          "letter": "D",
+          "text": "By whom would be helped?"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Who-যুক্ত প্রশ্নের passive-এ By whom দিয়ে শুরু হয় এবং will be helped বসে।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-033",
+      "questionText": "A speech full of many word is",
+      "options": [
+        {
+          "letter": "A",
+          "text": "a large speech"
+        },
+        {
+          "letter": "B",
+          "text": "an ornamental speech"
+        },
+        {
+          "letter": "C",
+          "text": "maiden speech"
+        },
+        {
+          "letter": "D",
+          "text": "a verbose speech"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "অনেক শব্দের বক্তৃতা (verbose speech) মানে অপ্রয়োজনীয় অনেক শব্দে ভরা বক্তৃতা।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-034",
+      "questionText": "The enemy give in the last. Here give in means-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Friday"
+        },
+        {
+          "letter": "B",
+          "text": "fainted"
+        },
+        {
+          "letter": "C",
+          "text": "yielded"
+        },
+        {
+          "letter": "D",
+          "text": "Moved back"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Give in মানে হার মানা বা আত্মসমর্পণ করা, অর্থাৎ yielded।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-035",
+      "questionText": "The phrase “get the axe” means-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "get a new job"
+        },
+        {
+          "letter": "B",
+          "text": "lost the job"
+        },
+        {
+          "letter": "C",
+          "text": "cut off relationship"
+        },
+        {
+          "letter": "D",
+          "text": "get an opportunity"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Get the axe মানে চাকরি হারানো।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-036",
+      "questionText": "The spectator was a lady. –?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "isn’t she"
+        },
+        {
+          "letter": "B",
+          "text": "was she"
+        },
+        {
+          "letter": "C",
+          "text": "wasn’t she"
+        },
+        {
+          "letter": "D",
+          "text": "was she not"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "বাক্যটি past tense (was) বলে tag-এ wasn't she হয়।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-037",
+      "questionText": "Now many women are working ———home with men.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "out"
+        },
+        {
+          "letter": "B",
+          "text": "off"
+        },
+        {
+          "letter": "C",
+          "text": "staying out"
+        },
+        {
+          "letter": "D",
+          "text": "outside"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "ঘরের বাইরে কাজ করা বোঝাতে outside home ব্যবহৃত হয়।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-038",
+      "questionText": "The verb form of ‘deceit’ is –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "deceive"
+        },
+        {
+          "letter": "B",
+          "text": "decisive"
+        },
+        {
+          "letter": "C",
+          "text": "deceiving"
+        },
+        {
+          "letter": "D",
+          "text": "deceitful"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Deceit-এর verb form deceive।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-039",
+      "questionText": "the singular form of criteria is-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "criterium"
+        },
+        {
+          "letter": "B",
+          "text": "criterion"
+        },
+        {
+          "letter": "C",
+          "text": "criteri"
+        },
+        {
+          "letter": "D",
+          "text": "criterius"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Criteria-এর singular form criterion।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-041",
+      "questionText": "Move and die. Make it simple:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "If you move, you will die"
+        },
+        {
+          "letter": "B",
+          "text": "By moving you will die"
+        },
+        {
+          "letter": "C",
+          "text": "Without moving you will die"
+        },
+        {
+          "letter": "D",
+          "text": "If you do not move, you will die"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "দুটি imperative and দিয়ে যুক্ত হলে simple sentence-এ By + verb-ing দিয়ে শুরু হয়—By moving you will die।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-042",
+      "questionText": "The synonym of ‘intimidate’ is-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "weaken"
+        },
+        {
+          "letter": "B",
+          "text": "depress"
+        },
+        {
+          "letter": "C",
+          "text": "encourage"
+        },
+        {
+          "letter": "D",
+          "text": "frighten"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Intimidate মানে ভয় দেখানো, তাই synonym frighten।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-044",
+      "questionText": "The antonym of of the word ‘delete’ is-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "start"
+        },
+        {
+          "letter": "B",
+          "text": "delay"
+        },
+        {
+          "letter": "C",
+          "text": "insert"
+        },
+        {
+          "letter": "D",
+          "text": "hide"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Delete (মুছে ফেলা)-এর বিপরীত insert (ঢোকানো/যোগ করা)।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-045",
+      "questionText": "A letter is going to be written by me”- Make it active:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "I am going to write a letter"
+        },
+        {
+          "letter": "B",
+          "text": "I will write to letter."
+        },
+        {
+          "letter": "C",
+          "text": "I am writing a letter"
+        },
+        {
+          "letter": "D",
+          "text": "I will be going to write a letter."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Going to be written-এর active form I am going to write a letter।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-048",
+      "questionText": "He visits the school off and on. “Offand on ” means:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "regularly"
+        },
+        {
+          "letter": "B",
+          "text": "frequently"
+        },
+        {
+          "letter": "C",
+          "text": "never at all"
+        },
+        {
+          "letter": "D",
+          "text": "occasionally"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Off and on মানে মাঝে মাঝে, অর্থাৎ occasionally।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-049",
+      "questionText": "I have left the room but he (enter) the room.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "enters"
+        },
+        {
+          "letter": "B",
+          "text": "entered"
+        },
+        {
+          "letter": "C",
+          "text": "has entered"
+        },
+        {
+          "letter": "D",
+          "text": "is entering"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "I have left (present perfect)-এর সঙ্গে মিলিয়ে he has entered হয়।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-050",
+      "questionText": "What is the time …. your watch?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "in"
+        },
+        {
+          "letter": "B",
+          "text": "at"
+        },
+        {
+          "letter": "C",
+          "text": "by"
+        },
+        {
+          "letter": "D",
+          "text": "to"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ঘড়ি দেখে সময় বলা বোঝাতে by your watch ব্যবহৃত হয়।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-025",
+      "questionText": "Translate the sentence into English- “তার সব চেষ্টাই ব্যর্থ হলো”",
+      "options": [
+        {
+          "letter": "A",
+          "text": "All his efforts ended in smoke."
+        },
+        {
+          "letter": "B",
+          "text": "All his efforts ended in the smoke."
+        },
+        {
+          "letter": "C",
+          "text": "All his efforts ended in a smoke."
+        },
+        {
+          "letter": "D",
+          "text": "All his efforts ended in smoking."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘End in smoke’ idiom-এর অর্থ ব্যর্থ হওয়া; smoke-এর আগে কোনো article বসে না।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-026",
+      "questionText": "Being “down to earth” means-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "close to nature"
+        },
+        {
+          "letter": "B",
+          "text": "thrown to ground"
+        },
+        {
+          "letter": "C",
+          "text": "hopeful"
+        },
+        {
+          "letter": "D",
+          "text": "realistic"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘Down to earth’ মানে বাস্তববাদী ও বাস্তব জীবনঘনিষ্ঠ।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-027",
+      "questionText": "We should respect our teacher. (Imperative)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Respect our teacher."
+        },
+        {
+          "letter": "B",
+          "text": "Let us respect our teacher."
+        },
+        {
+          "letter": "C",
+          "text": "We may not hate our teacher."
+        },
+        {
+          "letter": "D",
+          "text": "Our teacher should be respected."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘Should’ যুক্ত বাক্যের imperative রূপ ‘Let us + মূল verb’ হয়।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-028",
+      "questionText": "Man hardly believes a liar, —–?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "does he"
+        },
+        {
+          "letter": "B",
+          "text": "doesn’t he"
+        },
+        {
+          "letter": "C",
+          "text": "are they"
+        },
+        {
+          "letter": "D",
+          "text": "aren’t they"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘Hardly’ নেতিবাচক অর্থ দেয়, তাই question tag হ্যাঁ-বাচক হয়—does he।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-029",
+      "questionText": "Verb from of the word ‘apology’ is-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "apological"
+        },
+        {
+          "letter": "B",
+          "text": "apologise"
+        },
+        {
+          "letter": "C",
+          "text": "apologify"
+        },
+        {
+          "letter": "D",
+          "text": "enapology"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘Apology’ (noun)-এর verb রূপ ‘apologise’।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-030",
+      "questionText": "A person whose head is on the clouds is-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "proud"
+        },
+        {
+          "letter": "B",
+          "text": "a day dreamer"
+        },
+        {
+          "letter": "C",
+          "text": "an aviator"
+        },
+        {
+          "letter": "D",
+          "text": "a philanthropist"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘Head in the clouds’ বলতে দিবাস্বপ্নে বিভোর ব্যক্তিকে বোঝায়।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-032",
+      "questionText": "It is high time we (change) our food habit. Here the correct form of verb is-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "change"
+        },
+        {
+          "letter": "B",
+          "text": "will change"
+        },
+        {
+          "letter": "C",
+          "text": "changed"
+        },
+        {
+          "letter": "D",
+          "text": "should changed"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘It is high time’ এর পরে past tense বসে, তাই ‘changed’ সঠিক।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-033",
+      "questionText": "The idiom `bring to book” means-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Book written by a famous writer."
+        },
+        {
+          "letter": "B",
+          "text": "Punish"
+        },
+        {
+          "letter": "C",
+          "text": "Valueless person"
+        },
+        {
+          "letter": "D",
+          "text": "Impose"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘Bring to book’ idiom-এর অর্থ শাস্তি দেওয়া বা জবাবদিহি করানো।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-034",
+      "questionText": "We eat to live. (complex)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "We eat and want to live."
+        },
+        {
+          "letter": "B",
+          "text": "We eat so that we may live."
+        },
+        {
+          "letter": "C",
+          "text": "We eat so that we could live."
+        },
+        {
+          "letter": "D",
+          "text": "Although we eat, we live."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘To + verb’ এর উদ্দেশ্য বোঝাতে complex বাক্যে ‘so that’ যুক্ত হয়—We eat so that we may live।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-035",
+      "questionText": "He behaved as though he ——-everything.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "knows"
+        },
+        {
+          "letter": "B",
+          "text": "knew"
+        },
+        {
+          "letter": "C",
+          "text": "has known"
+        },
+        {
+          "letter": "D",
+          "text": "had known"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘As though’ এর পরে unreal past বসে, তাই ‘knew’ সঠিক।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-036",
+      "questionText": "Too many cooks spoil the —-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "lunch"
+        },
+        {
+          "letter": "B",
+          "text": "juice"
+        },
+        {
+          "letter": "C",
+          "text": "broth"
+        },
+        {
+          "letter": "D",
+          "text": "food"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "প্রবাদটি ‘Too many cooks spoil the broth’—অতিরিক্ত পাচক ঝোল নষ্ট করে।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-037",
+      "questionText": "The antonym of ‘Honorary’ is",
+      "options": [
+        {
+          "letter": "A",
+          "text": "honour"
+        },
+        {
+          "letter": "B",
+          "text": "paid"
+        },
+        {
+          "letter": "C",
+          "text": "monetary"
+        },
+        {
+          "letter": "D",
+          "text": "respect"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘Honorary’ মানে বিনা বেতনে সম্মানসূচক পদ; এর বিপরীত ‘paid’ বা বেতনভুক্ত।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-038",
+      "questionText": "Put the right word in the blank. “He reached the ——of his literary career.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "abattoir"
+        },
+        {
+          "letter": "B",
+          "text": "acme"
+        },
+        {
+          "letter": "C",
+          "text": "admonish"
+        },
+        {
+          "letter": "D",
+          "text": "penury"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘Acme’ অর্থ শীর্ষ বা চূড়ান্ত পর্যায়, সাহিত্য জীবনের শিখর বোঝাতে ব্যবহৃত হয়।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-039",
+      "questionText": "No one can ………that he is clever.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "defy"
+        },
+        {
+          "letter": "B",
+          "text": "denounce"
+        },
+        {
+          "letter": "C",
+          "text": "admire"
+        },
+        {
+          "letter": "D",
+          "text": "deny"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘Deny’ অর্থ অস্বীকার করা—নিজে চালাক বলে কেউ তা অস্বীকার করতে পারে না।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-040",
+      "questionText": "‘ভাসা ভাসা পড়ায় কাজ হবে না’। The correct English translation of the sentence is",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Reading by fits and starts will not do."
+        },
+        {
+          "letter": "B",
+          "text": "Reading by a bird’s eye view will not do."
+        },
+        {
+          "letter": "C",
+          "text": "Reading at a glance will not do"
+        },
+        {
+          "letter": "D",
+          "text": "Reading intermittently will not do"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘ভাসা ভাসা পড়া’ মানে উপর উপর পড়া; ‘bird’s eye view’ মানেও উপর থেকে দেখা বা ভাসা ভাসা ধারণা।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-041",
+      "questionText": "Tooth and nail’ means?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "get by heart"
+        },
+        {
+          "letter": "B",
+          "text": "go with heart"
+        },
+        {
+          "letter": "C",
+          "text": "try hard"
+        },
+        {
+          "letter": "D",
+          "text": "get hard"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘Tooth and nail’ idiom-এর অর্থ প্রাণপণে বা কঠোর পরিশ্রমে চেষ্টা করা।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-042",
+      "questionText": "Antonym for ‘Adieu’ is",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Farewell"
+        },
+        {
+          "letter": "B",
+          "text": "Good bye"
+        },
+        {
+          "letter": "C",
+          "text": "hello"
+        },
+        {
+          "letter": "D",
+          "text": "valediction"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘Adieu’ মানে বিদায়; এর বিপরীত সম্ভাষণ ‘hello’।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-043",
+      "questionText": "Which poet is known as the ‘Poet of nature’?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "John Keats"
+        },
+        {
+          "letter": "B",
+          "text": "William Wordsworth"
+        },
+        {
+          "letter": "C",
+          "text": "W.B Yeats"
+        },
+        {
+          "letter": "D",
+          "text": "John Milton"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "প্রকৃতির কবি হিসেবে খ্যাত উইলিয়াম ওয়ার্ডসওয়ার্থ।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-044",
+      "questionText": "He said that he was innocent (Simple)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "He said and he was innocent"
+        },
+        {
+          "letter": "B",
+          "text": "He was innocent so he said it"
+        },
+        {
+          "letter": "C",
+          "text": "That he was innocent was said by him"
+        },
+        {
+          "letter": "D",
+          "text": "He declared his innocence"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘He said that he was innocent’ বাক্যের simple রূপ ‘He declared his innocence’।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-045",
+      "questionText": "I am looking forward to………you.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "meet"
+        },
+        {
+          "letter": "B",
+          "text": "meeting"
+        },
+        {
+          "letter": "C",
+          "text": "met"
+        },
+        {
+          "letter": "D",
+          "text": "meets"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘Look forward to’ এর পরে gerund বসে, তাই ‘meeting’ সঠিক।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-046",
+      "questionText": "He lives……….honest means.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "on"
+        },
+        {
+          "letter": "B",
+          "text": "with"
+        },
+        {
+          "letter": "C",
+          "text": "by"
+        },
+        {
+          "letter": "D",
+          "text": "for"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘Live by honest means’ সঠিক phrase—‘by means’ দিয়ে জীবিকা নির্বাহের উপায় বোঝায়।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-047",
+      "questionText": "The new job offer was alluring. Here alluring means-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Unexpected"
+        },
+        {
+          "letter": "B",
+          "text": "Tempting"
+        },
+        {
+          "letter": "C",
+          "text": "Ordinary"
+        },
+        {
+          "letter": "D",
+          "text": "Dreary"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘Alluring’ অর্থ লোভনীয় বা আকর্ষণীয়, অর্থাৎ tempting।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-048",
+      "questionText": "The main objective of a ‘conjunction’ is",
+      "options": [
+        {
+          "letter": "A",
+          "text": "to separate"
+        },
+        {
+          "letter": "B",
+          "text": "to connect"
+        },
+        {
+          "letter": "C",
+          "text": "to improve"
+        },
+        {
+          "letter": "D",
+          "text": "to degrade"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Conjunction-এর কাজ দুটি শব্দ, বাক্যাংশ বা বাক্যকে যুক্ত করা।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-049",
+      "questionText": "Reza ran fast lest he ….. the train.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "miss"
+        },
+        {
+          "letter": "B",
+          "text": "missed"
+        },
+        {
+          "letter": "C",
+          "text": "should miss"
+        },
+        {
+          "letter": "D",
+          "text": "will miss"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘Lest’ এর পরে ‘should + মূল verb’ বসে, তাই ‘should miss’ সঠিক।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-026",
+      "questionText": "‘Pass out’ means-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "die"
+        },
+        {
+          "letter": "B",
+          "text": "faint"
+        },
+        {
+          "letter": "C",
+          "text": "disappear"
+        },
+        {
+          "letter": "D",
+          "text": "cross"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Pass out মানে অজ্ঞান হয়ে যাওয়া, অর্থাৎ faint।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-027",
+      "questionText": "The police is looking ——-the mother.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "into"
+        },
+        {
+          "letter": "B",
+          "text": "on"
+        },
+        {
+          "letter": "C",
+          "text": "to"
+        },
+        {
+          "letter": "D",
+          "text": "at"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Look into মানে তদন্ত করা; পুলিশ তদন্ত করছে বোঝাতে into বসে।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-028",
+      "questionText": "The phrase ‘Man of parts’ means-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "honest"
+        },
+        {
+          "letter": "B",
+          "text": "sincere"
+        },
+        {
+          "letter": "C",
+          "text": "talented"
+        },
+        {
+          "letter": "D",
+          "text": "worthless"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Man of parts মানে বহু গুণের অধিকারী, অর্থাৎ talented।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-029",
+      "questionText": "Select the same meaning – pragmatic.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "wasteful"
+        },
+        {
+          "letter": "B",
+          "text": "productive"
+        },
+        {
+          "letter": "C",
+          "text": "practical"
+        },
+        {
+          "letter": "D",
+          "text": "fussy"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Pragmatic মানে বাস্তববাদী, অর্থাৎ practical।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-030",
+      "questionText": "Antonym of ‘Ally’ is-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "friend"
+        },
+        {
+          "letter": "B",
+          "text": "child"
+        },
+        {
+          "letter": "C",
+          "text": "congested"
+        },
+        {
+          "letter": "D",
+          "text": "enemy"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Ally (মিত্র)-এর বিপরীত enemy (শত্রু)।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-031",
+      "questionText": "Had I the wings of a bird! (make it assertive)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "I wish I had the wings of a bird."
+        },
+        {
+          "letter": "B",
+          "text": "I had the wings of a bird."
+        },
+        {
+          "letter": "C",
+          "text": "I should have the wings of a bird."
+        },
+        {
+          "letter": "D",
+          "text": "May I have the wings of a bird."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ইচ্ছাসূচক exclamatory বাক্যকে assertive করতে I wish দিয়ে শুরু করা হয়।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-032",
+      "questionText": "He got his illness in two weeks",
+      "options": [
+        {
+          "letter": "A",
+          "text": "on"
+        },
+        {
+          "letter": "B",
+          "text": "by"
+        },
+        {
+          "letter": "C",
+          "text": "with"
+        },
+        {
+          "letter": "D",
+          "text": "over"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Get over an illness মানে অসুখ থেকে সেরে ওঠা; তাই get over বসে।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-033",
+      "questionText": "My uncle arrived while I (cook) the dinner.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "would cook"
+        },
+        {
+          "letter": "B",
+          "text": "had cooked"
+        },
+        {
+          "letter": "C",
+          "text": "cook"
+        },
+        {
+          "letter": "D",
+          "text": "was cooking"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "While-এর পর অতীতের চলমান কাজ বোঝাতে past continuous (was cooking) হয়।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-034",
+      "questionText": "He advised me (give) smoking.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "giving up"
+        },
+        {
+          "letter": "B",
+          "text": "to give up"
+        },
+        {
+          "letter": "C",
+          "text": "in giving up"
+        },
+        {
+          "letter": "D",
+          "text": "from giving up"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Advise-এর পর to + verb বসে; give up smoking মানে ধূমপান ছেড়ে দেওয়া।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-035",
+      "questionText": "There is —–tea in the cup.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "very little"
+        },
+        {
+          "letter": "B",
+          "text": "any"
+        },
+        {
+          "letter": "C",
+          "text": "very"
+        },
+        {
+          "letter": "D",
+          "text": "many"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Tea অগণনীয় বিশেষ্য, তাই খুব অল্প বোঝাতে very little বসে।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-036",
+      "questionText": "The old lady cannot help _ a cup of tea.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "to drink"
+        },
+        {
+          "letter": "B",
+          "text": "take"
+        },
+        {
+          "letter": "C",
+          "text": "to taking"
+        },
+        {
+          "letter": "D",
+          "text": "having"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Cannot help-এর পর verb+ing বসে; তাই having।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-037",
+      "questionText": "A true patriot can die—— his country.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "for"
+        },
+        {
+          "letter": "B",
+          "text": "of"
+        },
+        {
+          "letter": "C",
+          "text": "in"
+        },
+        {
+          "letter": "D",
+          "text": "by"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "দেশের জন্য প্রাণ দেওয়া বোঝাতে die for বসে।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-039",
+      "questionText": "Lingua franca means-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Common language"
+        },
+        {
+          "letter": "B",
+          "text": "maiden speech"
+        },
+        {
+          "letter": "C",
+          "text": "second language"
+        },
+        {
+          "letter": "D",
+          "text": "mother tongue"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Lingua franca মানে বিভিন্ন ভাষাভাষীর মধ্যে যোগাযোগের সাধারণ ভাষা।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-040",
+      "questionText": "The work is to be——- immediately.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "do"
+        },
+        {
+          "letter": "B",
+          "text": "done"
+        },
+        {
+          "letter": "C",
+          "text": "doing"
+        },
+        {
+          "letter": "D",
+          "text": "did"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "To be-এর পর passive-এ past participle বসে; তাই done।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-041",
+      "questionText": "The word ‘Garrulous’ means-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "word less"
+        },
+        {
+          "letter": "B",
+          "text": "talking less"
+        },
+        {
+          "letter": "C",
+          "text": "speechless"
+        },
+        {
+          "letter": "D",
+          "text": "talking too much"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Garrulous মানে অতিরিক্ত কথা বলা স্বভাবের।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-042",
+      "questionText": "কিছু করার আগে ভালো করে ভেবে নাও।",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Think before you leap."
+        },
+        {
+          "letter": "B",
+          "text": "Look before you do."
+        },
+        {
+          "letter": "C",
+          "text": "Think before you do anything"
+        },
+        {
+          "letter": "D",
+          "text": "Look before you leap."
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘কিছু করার আগে ভালো করে ভেবে নাও’—ইংরেজি প্রবাদ Look before you leap।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-043",
+      "questionText": "What parts of speech is the word ‘Fatherly’?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "adjective"
+        },
+        {
+          "letter": "B",
+          "text": "verb"
+        },
+        {
+          "letter": "C",
+          "text": "adverb"
+        },
+        {
+          "letter": "D",
+          "text": "noun"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Fatherly শব্দটি father বিশেষ্য থেকে গঠিত বিশেষণ।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-044",
+      "questionText": "Your clock has Run——-.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "short"
+        },
+        {
+          "letter": "B",
+          "text": "good"
+        },
+        {
+          "letter": "C",
+          "text": "down"
+        },
+        {
+          "letter": "D",
+          "text": "up"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Run down মানে ঘড়ির দম ফুরিয়ে যাওয়া।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-045",
+      "questionText": "The noun from of approve is –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "approof"
+        },
+        {
+          "letter": "B",
+          "text": "Approveness"
+        },
+        {
+          "letter": "C",
+          "text": "approvalty"
+        },
+        {
+          "letter": "D",
+          "text": "approval"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Approve-এর noun form approval।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-046",
+      "questionText": "লাইনটি কেটে দাও –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Cut the line"
+        },
+        {
+          "letter": "B",
+          "text": "Cross the line"
+        },
+        {
+          "letter": "C",
+          "text": "Give up the line"
+        },
+        {
+          "letter": "D",
+          "text": "pen through the line"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Pen through মানে কলম দিয়ে কেটে দেওয়া।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-047",
+      "questionText": "Metro rail is one of the greatest achievements of Bangladesh. Find out the correct sentence.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Metro rail is a very great achievement of Bangladesh."
+        },
+        {
+          "letter": "B",
+          "text": "Very few achievements of Bangladesh are as great as Metro rail."
+        },
+        {
+          "letter": "C",
+          "text": "Metro rail is greater than any other achievement of Bangladesh."
+        },
+        {
+          "letter": "D",
+          "text": "No other achievement of Bangladesh is as great as Metro rail."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "One of the greatest-এর positive degree-এ Very few ... are as great as ... হয়।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-048",
+      "questionText": "The synonym of ‘Franchise’ is –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Charter"
+        },
+        {
+          "letter": "B",
+          "text": "licence"
+        },
+        {
+          "letter": "C",
+          "text": "privilege"
+        },
+        {
+          "letter": "D",
+          "text": "all of the above"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Franchise মানে বিশেষ অধিকার বা লাইসেন্স; charter, licence ও privilege—তিনটিই এর সমার্থক।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-049",
+      "questionText": "Choose the direct speech of the sentence: She told me to stand up.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "She said, “Do stand up”."
+        },
+        {
+          "letter": "B",
+          "text": "She told, “Stand up”."
+        },
+        {
+          "letter": "C",
+          "text": "She said me, “Stand up”."
+        },
+        {
+          "letter": "D",
+          "text": "She said to me, “Stand up”."
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Indirect-এর told me to stand up-এর direct form She said to me, “Stand up”।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-050",
+      "questionText": "He said that he ——-the previous day.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "has come"
+        },
+        {
+          "letter": "B",
+          "text": "came"
+        },
+        {
+          "letter": "C",
+          "text": "arrived"
+        },
+        {
+          "letter": "D",
+          "text": "had come"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Reported speech-এ previous day থাকলে মূল ক্রিয়া past perfect (had come) হয়।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
     {
       "id": "JOBQ-N146",
       "questionText": "She ___ a song now. (sing)",

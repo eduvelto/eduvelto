@@ -6,7 +6,7 @@
   "examBn": "প্রাথমিক শিক্ষক",
   "subject": "English",
   "subjectBn": "ইংরেজি",
-  "count": 230,
+  "count": 250,
   "questions": [
     {
       "id": "JOBQ-I651",
@@ -4003,6 +4003,546 @@
       "topic": "Idioms and phrases",
       "difficulty": "easy",
       "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "PYQ-PRIMARY-2023-001",
+      "questionText": "A drowning man catches ___ a straw.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "for"
+        },
+        {
+          "letter": "B",
+          "text": "on"
+        },
+        {
+          "letter": "C",
+          "text": "at"
+        },
+        {
+          "letter": "D",
+          "text": "to"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘Catch at a straw’ সঠিক idiom—ডুবন্ত মানুষ খড়কুটো আঁকড়ে ধরে; এখানে at বসে।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Primary Assistant Teacher MCQ Exam, 1st Phase, 8 December 2023 (DPE)"
+    },
+    {
+      "id": "PYQ-PRIMARY-2023-005",
+      "questionText": "Identify the correct spelling.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Perlament"
+        },
+        {
+          "letter": "B",
+          "text": "Parlament"
+        },
+        {
+          "letter": "C",
+          "text": "Perliament"
+        },
+        {
+          "letter": "D",
+          "text": "Parliament"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Parliament-ই সঠিক বানান; বাকিগুলোতে i ও a-র স্থান ভুল।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Primary Assistant Teacher MCQ Exam, 1st Phase, 8 December 2023 (DPE)"
+    },
+    {
+      "id": "PYQ-PRIMARY-2023-006",
+      "questionText": "BROCHURE means-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Pamphlet"
+        },
+        {
+          "letter": "B",
+          "text": "Bureau"
+        },
+        {
+          "letter": "C",
+          "text": "Censor"
+        },
+        {
+          "letter": "D",
+          "text": "Opening"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Brochure মানে ছোট প্রচারপত্র বা প্যামফলেট (pamphlet)।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Primary Assistant Teacher MCQ Exam, 1st Phase, 8 December 2023 (DPE)"
+    },
+    {
+      "id": "PYQ-PRIMARY-2023-010",
+      "questionText": "He ___ here since Christmas.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Has not been"
+        },
+        {
+          "letter": "B",
+          "text": "Has not"
+        },
+        {
+          "letter": "C",
+          "text": "Has"
+        },
+        {
+          "letter": "D",
+          "text": "had"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘Since’ যুক্ত বাক্যে present perfect বসে—He has not been here since Christmas।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Primary Assistant Teacher MCQ Exam, 1st Phase, 8 December 2023 (DPE)"
+    },
+    {
+      "id": "PYQ-PRIMARY-2023-022",
+      "questionText": "The word ‘respond’ is",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A noun"
+        },
+        {
+          "letter": "B",
+          "text": "An adverb"
+        },
+        {
+          "letter": "C",
+          "text": "An adjective"
+        },
+        {
+          "letter": "D",
+          "text": "A verb"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘Respond’ কাজ বোঝায়, তাই এটি verb।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Primary Assistant Teacher MCQ Exam, 1st Phase, 8 December 2023 (DPE)"
+    },
+    {
+      "id": "PYQ-PRIMARY-2023-035",
+      "questionText": "The French refers to-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The French Language"
+        },
+        {
+          "letter": "B",
+          "text": "The French Manners"
+        },
+        {
+          "letter": "C",
+          "text": "The French Society"
+        },
+        {
+          "letter": "D",
+          "text": "The French People"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘The French’ বলতে ফরাসি জনগণকে বোঝায়—জাতিবাচক নামের আগে the বসে।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Primary Assistant Teacher MCQ Exam, 1st Phase, 8 December 2023 (DPE)"
+    },
+    {
+      "id": "PYQ-PRIMARY-2023-037",
+      "questionText": "He had a ____ headache.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "bad"
+        },
+        {
+          "letter": "B",
+          "text": "strong"
+        },
+        {
+          "letter": "C",
+          "text": "acute"
+        },
+        {
+          "letter": "D",
+          "text": "serious"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "মাথাব্যথার সঙ্গে ‘bad’ বিশেষণটি ব্যবহৃত হয়—a bad headache সঠিক প্রয়োগ।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Primary Assistant Teacher MCQ Exam, 1st Phase, 8 December 2023 (DPE)"
+    },
+    {
+      "id": "PYQ-PRIMARY-2023-041",
+      "questionText": "The correct spelling is",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Perceive"
+        },
+        {
+          "letter": "B",
+          "text": "Percive"
+        },
+        {
+          "letter": "C",
+          "text": "Percieve"
+        },
+        {
+          "letter": "D",
+          "text": "Perceve"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘Perceive’-এর সঠিক বানানে ‘cei’ থাকে; i before e except after c নিয়মে perceive শুদ্ধ।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Primary Assistant Teacher MCQ Exam, 1st Phase, 8 December 2023 (DPE)"
+    },
+    {
+      "id": "PYQ-PRIMARY-2023-042",
+      "questionText": "Which one is singular ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Agenda"
+        },
+        {
+          "letter": "B",
+          "text": "Hypothesis"
+        },
+        {
+          "letter": "C",
+          "text": "Data"
+        },
+        {
+          "letter": "D",
+          "text": "Media"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘Hypothesis’ একবচন; agenda, data ও media বহুবচন শব্দ।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Primary Assistant Teacher MCQ Exam, 1st Phase, 8 December 2023 (DPE)"
+    },
+    {
+      "id": "PYQ-PRIMARY-2023-043",
+      "questionText": "Salt of life stands for –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Valuable things"
+        },
+        {
+          "letter": "B",
+          "text": "Sorrows of life"
+        },
+        {
+          "letter": "C",
+          "text": "saline water"
+        },
+        {
+          "letter": "D",
+          "text": "Sodium chloride"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘Salt of life’ বলতে জীবনের মূল্যবান জিনিস বোঝায়।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Primary Assistant Teacher MCQ Exam, 1st Phase, 8 December 2023 (DPE)"
+    },
+    {
+      "id": "PYQ-PRIMARY-2023-046",
+      "questionText": "Who is the author of ‘A farewell to Arms’?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ernest Hemingway"
+        },
+        {
+          "letter": "B",
+          "text": "T. S. Eliot"
+        },
+        {
+          "letter": "C",
+          "text": "John Milton"
+        },
+        {
+          "letter": "D",
+          "text": "Plato"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘A Farewell to Arms’ উপন্যাসের লেখক আর্নেস্ট হেমিংওয়ে।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Primary Assistant Teacher MCQ Exam, 1st Phase, 8 December 2023 (DPE)"
+    },
+    {
+      "id": "PYQ-PRIMARY-2023-051",
+      "questionText": "He died ___ the injury.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "By"
+        },
+        {
+          "letter": "B",
+          "text": "from"
+        },
+        {
+          "letter": "C",
+          "text": "for"
+        },
+        {
+          "letter": "D",
+          "text": "over"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘Die from’ সঠিক প্রয়োগ—আঘাতের কারণে মৃত্যু বোঝাতে from বসে।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Primary Assistant Teacher MCQ Exam, 1st Phase, 8 December 2023 (DPE)"
+    },
+    {
+      "id": "PYQ-PRIMARY-2023-053",
+      "questionText": "‘Duck’ is the feminine gender of –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Duck"
+        },
+        {
+          "letter": "B",
+          "text": "Drone"
+        },
+        {
+          "letter": "C",
+          "text": "Drear"
+        },
+        {
+          "letter": "D",
+          "text": "Drake"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "হাঁসের স্ত্রীবাচক রূপ duck; পুরুষ হাঁসকে drake বলে—প্রশ্নে duck-ই drake-এর স্ত্রীবাচক রূপ।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Primary Assistant Teacher MCQ Exam, 1st Phase, 8 December 2023 (DPE)"
+    },
+    {
+      "id": "PYQ-PRIMARY-2023-054",
+      "questionText": "What type of noun is kindness?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Material"
+        },
+        {
+          "letter": "B",
+          "text": "Proper"
+        },
+        {
+          "letter": "C",
+          "text": "Common"
+        },
+        {
+          "letter": "D",
+          "text": "Abstract"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘Kindness’ গুণ বোঝায়, ছোঁয়া বা দেখা যায় না; তাই এটি abstract noun।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Primary Assistant Teacher MCQ Exam, 1st Phase, 8 December 2023 (DPE)"
+    },
+    {
+      "id": "PYQ-PRIMARY-2023-056",
+      "questionText": "If you read you will learn. The sentence is a",
+      "options": [
+        {
+          "letter": "A",
+          "text": "negative"
+        },
+        {
+          "letter": "B",
+          "text": "Simple"
+        },
+        {
+          "letter": "C",
+          "text": "Complex"
+        },
+        {
+          "letter": "D",
+          "text": "compound"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘If’ যুক্ত শর্তবাক্যে দুটি clause থাকে, তাই এটি complex sentence।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Primary Assistant Teacher MCQ Exam, 1st Phase, 8 December 2023 (DPE)"
+    },
+    {
+      "id": "PYQ-PRIMARY-2023-057",
+      "questionText": "An ordinance is –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A law"
+        },
+        {
+          "letter": "B",
+          "text": "a newspaper"
+        },
+        {
+          "letter": "C",
+          "text": "a manuscript"
+        },
+        {
+          "letter": "D",
+          "text": "a book"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Ordinance অর্থ অধ্যাদেশ—সরকার প্রণীত আইন।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Primary Assistant Teacher MCQ Exam, 1st Phase, 8 December 2023 (DPE)"
+    },
+    {
+      "id": "PYQ-PRIMARY-2023-059",
+      "questionText": "A synonym for ‘synergy’ is –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "antagonism"
+        },
+        {
+          "letter": "B",
+          "text": "alliance"
+        },
+        {
+          "letter": "C",
+          "text": "conflict"
+        },
+        {
+          "letter": "D",
+          "text": "autonomy"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘Synergy’ মানে মিলিত প্রচেষ্টা; এর কাছাকাছি প্রতিশব্দ ‘alliance’ (জোট/মৈত্রী)।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Primary Assistant Teacher MCQ Exam, 1st Phase, 8 December 2023 (DPE)"
+    },
+    {
+      "id": "PYQ-PRIMARY-2023-067",
+      "questionText": "I will write down the phone number ____ I forget.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "unless"
+        },
+        {
+          "letter": "B",
+          "text": "ever though"
+        },
+        {
+          "letter": "C",
+          "text": "in case"
+        },
+        {
+          "letter": "D",
+          "text": "if"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘In case’ অর্থ ‘যদি…হয়’—ভুলে যাওয়ার আশঙ্কা বোঝাতে এটিই বসে।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Primary Assistant Teacher MCQ Exam, 1st Phase, 8 December 2023 (DPE)"
+    },
+    {
+      "id": "PYQ-PRIMARY-2023-072",
+      "questionText": "What is the bengali meaning of ‘time is up’",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সময়সীমা"
+        },
+        {
+          "letter": "B",
+          "text": "মূল্যহীন"
+        },
+        {
+          "letter": "C",
+          "text": "সময় আছে"
+        },
+        {
+          "letter": "D",
+          "text": "সময় শেষ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘Time is up’ অর্থ নির্ধারিত সময় শেষ হয়ে গেছে—সময় শেষ।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Primary Assistant Teacher MCQ Exam, 1st Phase, 8 December 2023 (DPE)"
+    },
+    {
+      "id": "PYQ-PRIMARY-2023-074",
+      "questionText": "Cat’s sleep means",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Sleep frequently"
+        },
+        {
+          "letter": "B",
+          "text": "Be dismissed"
+        },
+        {
+          "letter": "C",
+          "text": "pretension of sleep"
+        },
+        {
+          "letter": "D",
+          "text": "Sleep at night"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘Cat’s sleep’ বলতে ঘুমের ভান বোঝায়—জেগে থেকেও ঘুমানোর অভিনয়।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Primary Assistant Teacher MCQ Exam, 1st Phase, 8 December 2023 (DPE)"
     },
     {
       "id": "JOBQ-P031",

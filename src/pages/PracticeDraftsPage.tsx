@@ -2,13 +2,13 @@
 // owner order "sob live koro").
 //
 // PUBLIC, login-free, zero Firestore reads. Serves the full Job
-// (6,348) + Admission (977) draft banks as PRACTICE from the lazy
+// (7,768) + Admission (977) draft banks as PRACTICE from the lazy
 // per-group JSON chunks (public/practice-questions/), loaded on
 // demand — the page never bundles the banks up front.
 //
 // PRACTICE, NEVER VERIFIED: every question here is a draft — the
-// owner has NOT verified it, and the mirror PYQ drafts (1,560, no
-// explanation) are NOT served at all. Each card carries a Practice
+// owner has NOT verified it, and the mirror PYQ drafts still with
+// no explanation (110) are NOT served at all. Each card carries a Practice
 // chip ("অনুশীলন • যাচাই হয়নি"), the page header states the caveat
 // plainly, and every revealed answer repeats it: the key may be
 // wrong. No card, chip, title, or count ever says "যাচাইকৃত" or

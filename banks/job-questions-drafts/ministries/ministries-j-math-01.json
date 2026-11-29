@@ -1248,45 +1248,6 @@
     "_landing_shuffled": "eduvelto-landing-2026-11-27-v1"
   },
   {
-    "id": "JOBQ-J583",
-    "exam_canonical": "ministries",
-    "subject_canonical": "Mathematics",
-    "subject_slug": "mathematics",
-    "topic": "শতকরা",
-    "difficulty": "easy",
-    "question": "৬৫০-এর ১২% কত?",
-    "options": [
-      "৮৯",
-      "৬৭",
-      "৭৮",
-      "১০০"
-    ],
-    "correct_index": 2,
-    "correct_answer": "৭৮",
-    "explanation": "৬৫০ × ১২/১০০ = ৭৮।",
-    "source_status": "generic-textbook-mention-only",
-    "source_detail": "NCTB গণিত (ষষ্ঠ–দশম শ্রেণি) — সূত্র ও নিয়মাবলি",
-    "syllabus_source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular.",
-    "tags": [
-      "mathematics",
-      "ministries",
-      "পাটিগণিত",
-      "শতকরা"
-    ],
-    "source_stream": "ministries",
-    "source_file": "ministries/ministries-j-math-01.json",
-    "applies_to": [
-      "ministries"
-    ],
-    "review_verdict": "NEEDS-REVIEW",
-    "review_reason": "Answer-position bias fixed by seeded shuffle (landing 27 Nov 2026, seed eduvelto-landing-2026-11-27-v1); options now ~25% per position. Content not yet substantively reviewed.",
-    "review_batch": null,
-    "shuffle_required": false,
-    "is_previous_year": false,
-    "exam_year": null,
-    "_landing_shuffled": "eduvelto-landing-2026-11-27-v1"
-  },
-  {
     "id": "JOBQ-J584",
     "exam_canonical": "ministries",
     "subject_canonical": "Mathematics",

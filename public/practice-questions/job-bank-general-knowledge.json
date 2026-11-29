@@ -6,7 +6,7 @@
   "examBn": "ব্যাংক",
   "subject": "General Knowledge",
   "subjectBn": "সাধারণ জ্ঞান",
-  "count": 64,
+  "count": 129,
   "questions": [
     {
       "id": "JOBQ-D323",
@@ -1521,6 +1521,1761 @@
       "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
     },
     {
+      "id": "PYQ-BANK-2024-067",
+      "questionText": "When did Pakistan officially recognize Bangladesh?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "December 16, 1971"
+        },
+        {
+          "letter": "B",
+          "text": "December 16, 1972"
+        },
+        {
+          "letter": "C",
+          "text": "February 22, 1974"
+        },
+        {
+          "letter": "D",
+          "text": "February 22, 1975"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "পাকিস্তান ১৯৭৪ সালের ২২ ফেব্রুয়ারি বাংলাদেশকে স্বীকৃতি দেয়।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-068",
+      "questionText": "Which is the first central bank in the world?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Bank of England"
+        },
+        {
+          "letter": "B",
+          "text": "Sveriges Riksbank"
+        },
+        {
+          "letter": "C",
+          "text": "The Federal Reserve System"
+        },
+        {
+          "letter": "D",
+          "text": "Bank of France"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বিশ্বের প্রথম কেন্দ্রীয় ব্যাংক সুইডেনের Sveriges Riksbank, প্রতিষ্ঠিত ১৬৬৮ সালে।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-070",
+      "questionText": "What is the name of a shape with nine sides?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Heptagon"
+        },
+        {
+          "letter": "B",
+          "text": "Nonagon"
+        },
+        {
+          "letter": "C",
+          "text": "Octagon"
+        },
+        {
+          "letter": "D",
+          "text": "None of the above"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "নয় বাহুবিশিষ্ট বহুভুজকে Nonagon বলে।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-071",
+      "questionText": "According to the history of the Ruppur Nuclear Power Station, Bangladesh first conceived of building a nuclear power plant in",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1961"
+        },
+        {
+          "letter": "B",
+          "text": "1981"
+        },
+        {
+          "letter": "C",
+          "text": "1996"
+        },
+        {
+          "letter": "D",
+          "text": "2013"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "রূপপুর পারমাণবিক বিদ্যুৎকেন্দ্রের ধারণা প্রথম নেওয়া হয় ১৯৬১ সালে।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-072",
+      "questionText": "Begum Rokeya Day is observed in",
+      "options": [
+        {
+          "letter": "A",
+          "text": "10 January"
+        },
+        {
+          "letter": "B",
+          "text": "10 April"
+        },
+        {
+          "letter": "C",
+          "text": "9 December"
+        },
+        {
+          "letter": "D",
+          "text": "15 February"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "বেগম রোকেয়া দিবস পালিত হয় ৯ ডিসেম্বর, তাঁর জন্ম ও মৃত্যুদিনে।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-073",
+      "questionText": "Carrot is a good source of",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Vitamin A"
+        },
+        {
+          "letter": "B",
+          "text": "Vitamin C"
+        },
+        {
+          "letter": "C",
+          "text": "Vitamin B"
+        },
+        {
+          "letter": "D",
+          "text": "Vitamin K"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "গাজরে প্রচুর বিটা-ক্যারোটিন থাকে, যা শরীরে ভিটামিন A-তে রূপান্তরিত হয়।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-074",
+      "questionText": "UN Environment Program (UNEP) releases “Road Map to Reduce Plastic Pollution by 80% by?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2025"
+        },
+        {
+          "letter": "B",
+          "text": "2030"
+        },
+        {
+          "letter": "C",
+          "text": "2040"
+        },
+        {
+          "letter": "D",
+          "text": "2050"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "UNEP-এর রোডম্যাপ অনুযায়ী ২০৪০ সালের মধ্যে প্লাস্টিক দূষণ ৮০% কমানোর লক্ষ্য ধরা হয়েছে।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-075",
+      "questionText": "Manat is the currency of which country?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ethiopia"
+        },
+        {
+          "letter": "B",
+          "text": "Benin"
+        },
+        {
+          "letter": "C",
+          "text": "Gambia"
+        },
+        {
+          "letter": "D",
+          "text": "Azerbaijan"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Manat আজারবাইজানের মুদ্রা।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-076",
+      "questionText": "East Timor was a colony of",
+      "options": [
+        {
+          "letter": "A",
+          "text": "England"
+        },
+        {
+          "letter": "B",
+          "text": "Portugal"
+        },
+        {
+          "letter": "C",
+          "text": "Netherlands"
+        },
+        {
+          "letter": "D",
+          "text": "Indonesia"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "পূর্ব তিমুর পর্তুগালের উপনিবেশ ছিল।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-077",
+      "questionText": "Which of the following is the second-highest rice producer in the world?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "China"
+        },
+        {
+          "letter": "B",
+          "text": "Russia"
+        },
+        {
+          "letter": "C",
+          "text": "India"
+        },
+        {
+          "letter": "D",
+          "text": "Bangladesh"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ধান উৎপাদনে বিশ্বে প্রথম চীন, দ্বিতীয় ভারত।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-078",
+      "questionText": "The 2024 Summer Olympics will be hosted in –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "China"
+        },
+        {
+          "letter": "B",
+          "text": "France"
+        },
+        {
+          "letter": "C",
+          "text": "United Kingdom"
+        },
+        {
+          "letter": "D",
+          "text": "United States"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "২০২৪ গ্রীষ্মকালীন অলিম্পিক অনুষ্ঠিত হয় ফ্রান্সের প্যারিসে।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-079",
+      "questionText": "Cricket is the national game of which country?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Australia"
+        },
+        {
+          "letter": "B",
+          "text": "Bermuda"
+        },
+        {
+          "letter": "C",
+          "text": "Barbados"
+        },
+        {
+          "letter": "D",
+          "text": "All of these"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "অস্ট্রেলিয়া, বারমুডা ও বার্বাডোস—তিন দেশেরই জাতীয় খেলা ক্রিকেট হিসেবে ধরা হয়।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-080",
+      "questionText": "Who is known as the ‘Poet of Brahmaputra?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Shamol Mitra"
+        },
+        {
+          "letter": "B",
+          "text": "Bhupen Hazarika"
+        },
+        {
+          "letter": "C",
+          "text": "Abbas Uddin"
+        },
+        {
+          "letter": "D",
+          "text": "Manna Dey"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ভূপেন হাজারিকাকে ‘ব্রহ্মপুত্রের কবি’ বলা হয়।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-081",
+      "questionText": "The Bangladesh Delta Plan (BDP) 2100 was approved by the government on –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "September 30, 2018"
+        },
+        {
+          "letter": "B",
+          "text": "September 04, 2018"
+        },
+        {
+          "letter": "C",
+          "text": "September 24, 2018?"
+        },
+        {
+          "letter": "D",
+          "text": "September 14, 2018"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ডেল্টা প্ল্যান ২১০০ সরকার অনুমোদন করে ২০১৮ সালের ৪ সেপ্টেম্বর।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-082",
+      "questionText": "In which year did Bangladesh become a member of the Commonwealth?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1972"
+        },
+        {
+          "letter": "B",
+          "text": "1973"
+        },
+        {
+          "letter": "C",
+          "text": "1974"
+        },
+        {
+          "letter": "D",
+          "text": "1975"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বাংলাদেশ ১৯৭২ সালে কমনওয়েলথের সদস্য হয়।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-083",
+      "questionText": "Where is the headquarters of Rotary International?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "New York"
+        },
+        {
+          "letter": "B",
+          "text": "Washington"
+        },
+        {
+          "letter": "C",
+          "text": "Arizona"
+        },
+        {
+          "letter": "D",
+          "text": "Illinois"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Rotary International-এর সদর দপ্তর যুক্তরাষ্ট্রের ইলিনয় অঙ্গরাজ্যের ইভানস্টনে।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-084",
+      "questionText": "HDI is an index that represents the development of a country by considering",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Income, education, & health"
+        },
+        {
+          "letter": "B",
+          "text": "Income, growth, & Inflation"
+        },
+        {
+          "letter": "C",
+          "text": "Income, education, & corruption"
+        },
+        {
+          "letter": "D",
+          "text": "Income, education, & child mortality"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "HDI পরিমাপ করে আয়, শিক্ষা ও স্বাস্থ্য—এই তিনটি মাত্রা।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-085",
+      "questionText": "The first tribal cultural academy of Bangladesh is located in",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Netrokona"
+        },
+        {
+          "letter": "B",
+          "text": "Rangamati"
+        },
+        {
+          "letter": "C",
+          "text": "Chattogram"
+        },
+        {
+          "letter": "D",
+          "text": "Rangpur"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "দেশের প্রথম উপজাতীয় সাংস্কৃতিক একাডেমি নেত্রকোনায় (বিরিশিরি) অবস্থিত।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-086",
+      "questionText": "In which year was “Kabaddi’ adopted as the national game of Bangladesh?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1971"
+        },
+        {
+          "letter": "B",
+          "text": "1973"
+        },
+        {
+          "letter": "C",
+          "text": "1975"
+        },
+        {
+          "letter": "D",
+          "text": "1972"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "কাবাডি ১৯৭২ সালে বাংলাদেশের জাতীয় খেলা হিসেবে গৃহীত হয়।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-071",
+      "questionText": "What is the height from ground of each cricket stump?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "28 inches"
+        },
+        {
+          "letter": "B",
+          "text": "32 inches"
+        },
+        {
+          "letter": "C",
+          "text": "2 feet"
+        },
+        {
+          "letter": "D",
+          "text": "4 feet"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ক্রিকেট স্টাম্পের মাটি থেকে উচ্চতা ২৮ ইঞ্চি।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-072",
+      "questionText": "How many countries are members of the ASEAN?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "10"
+        },
+        {
+          "letter": "B",
+          "text": "15"
+        },
+        {
+          "letter": "C",
+          "text": "7"
+        },
+        {
+          "letter": "D",
+          "text": "9"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "পরীক্ষার সময় আসিয়ানের সদস্য দেশ ছিল ১০টি।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-073",
+      "questionText": "Which city is known as the ‘Big Apple’?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Los Angeles"
+        },
+        {
+          "letter": "B",
+          "text": "New York"
+        },
+        {
+          "letter": "C",
+          "text": "Oklahoma"
+        },
+        {
+          "letter": "D",
+          "text": "San Francisco"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "নিউইয়র্ককে ‘Big Apple’ বলা হয়।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-074",
+      "questionText": "‘C’ in CAMELS stands for:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Capital adequacy"
+        },
+        {
+          "letter": "B",
+          "text": "Capital ratio"
+        },
+        {
+          "letter": "C",
+          "text": "Capital rate"
+        },
+        {
+          "letter": "D",
+          "text": "Capital yield"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "CAMELS-এ C = Capital adequacy, অর্থাৎ মূলধন পর্যাপ্ততা।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-075",
+      "questionText": "Which is the oldest city center of Bangladesh?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Moynamoti"
+        },
+        {
+          "letter": "B",
+          "text": "Paharpur"
+        },
+        {
+          "letter": "C",
+          "text": "Mahasthangarh"
+        },
+        {
+          "letter": "D",
+          "text": "Sonargaon"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "মহাস্থানগড় বাংলাদেশের প্রাচীনতম নগরকেন্দ্র।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-076",
+      "questionText": "Which of the following is not a function of the central bank?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "credit control"
+        },
+        {
+          "letter": "B",
+          "text": "clearing"
+        },
+        {
+          "letter": "C",
+          "text": "supervision"
+        },
+        {
+          "letter": "D",
+          "text": "capital formation"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "ঋণ নিয়ন্ত্রণ, ক্লিয়ারিং ও তদারকি কেন্দ্রীয় ব্যাংকের কাজ; মূলধন গঠন তার কাজ নয়।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-077",
+      "questionText": "What is the area of Bangladesh in square kilometers?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "56,977"
+        },
+        {
+          "letter": "B",
+          "text": "96,497"
+        },
+        {
+          "letter": "C",
+          "text": "137,274"
+        },
+        {
+          "letter": "D",
+          "text": "147,570"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "বাংলাদেশের আয়তন ১,৪৭,৫৭০ বর্গকিলোমিটার।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-078",
+      "questionText": "Which is the largest division in Bangladesh in terms of area?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Chittagong"
+        },
+        {
+          "letter": "B",
+          "text": "Dhaka"
+        },
+        {
+          "letter": "C",
+          "text": "Sylhet"
+        },
+        {
+          "letter": "D",
+          "text": "Rajshahi"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "আয়তনে বাংলাদেশের বৃহত্তম বিভাগ চট্টগ্রাম।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-079",
+      "questionText": "How many scheduled banks are there in Bangladesh?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "45"
+        },
+        {
+          "letter": "B",
+          "text": "56"
+        },
+        {
+          "letter": "C",
+          "text": "62"
+        },
+        {
+          "letter": "D",
+          "text": "79"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "বাংলাদেশ ব্যাংকের তালিকায় তফসিলি ব্যাংক ৬২টি।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-080",
+      "questionText": "What is the chemical symbol for gold?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Au"
+        },
+        {
+          "letter": "B",
+          "text": "Ag"
+        },
+        {
+          "letter": "C",
+          "text": "Ga"
+        },
+        {
+          "letter": "D",
+          "text": "Ge"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সোনার রাসায়নিক প্রতীক Au (লাতিন Aurum থেকে)।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-081",
+      "questionText": "What is the size of ADP in the national budget 2025-26 in crore taka?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "250,000"
+        },
+        {
+          "letter": "B",
+          "text": "230,000"
+        },
+        {
+          "letter": "C",
+          "text": "412,000"
+        },
+        {
+          "letter": "D",
+          "text": "316,000"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "২০২৫-২৬ অর্থবছরের এডিপির আকার ২,৩০,০০০ কোটি টাকা।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-083",
+      "questionText": "A bridge bank is a:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "islamic bank"
+        },
+        {
+          "letter": "B",
+          "text": "green bank"
+        },
+        {
+          "letter": "C",
+          "text": "SDG bank"
+        },
+        {
+          "letter": "D",
+          "text": "Temporary bank"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Bridge bank হলো ব্যর্থ ব্যাংক সামলাতে সাময়িকভাবে গঠিত অস্থায়ী ব্যাংক।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-084",
+      "questionText": "Which type of deposit is least costly to the bank?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Pension"
+        },
+        {
+          "letter": "B",
+          "text": "STD"
+        },
+        {
+          "letter": "C",
+          "text": "Saving"
+        },
+        {
+          "letter": "D",
+          "text": "Term"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঞ্চয়ী আমানতে সুদের হার মেয়াদি আমানতের চেয়ে কম, তাই ব্যাংকের জন্য এটি সবচেয়ে কম খরচের আমানত।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-085",
+      "questionText": "Which of the following is not a scheduled bank in Bangladesh?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Rupali Bank"
+        },
+        {
+          "letter": "B",
+          "text": "Agrani Bank"
+        },
+        {
+          "letter": "C",
+          "text": "AB Bank"
+        },
+        {
+          "letter": "D",
+          "text": "Bangladesh Bank"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "বাংলাদেশ ব্যাংক দেশের কেন্দ্রীয় ব্যাংক; এটি তফসিলি ব্যাংক নয়।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-086",
+      "questionText": "Which company owns ChatGPT?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Open AI"
+        },
+        {
+          "letter": "B",
+          "text": "nVIDIA"
+        },
+        {
+          "letter": "C",
+          "text": "Meta"
+        },
+        {
+          "letter": "D",
+          "text": "Palantir"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ChatGPT তৈরি করেছে OpenAI।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-087",
+      "questionText": "In Fintech, what is the primary purpose of Robo-adviscrs?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ATM transaction"
+        },
+        {
+          "letter": "B",
+          "text": "financial planning"
+        },
+        {
+          "letter": "C",
+          "text": "mining"
+        },
+        {
+          "letter": "D",
+          "text": "cybersecurity"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Robo-advisor অ্যালগরিদম দিয়ে স্বয়ংক্রিয়ভাবে আর্থিক পরিকল্পনা ও বিনিয়োগ পরামর্শ দেয়।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-088",
+      "questionText": "Using algorithms to analyze financial data for investment decision making purpose is:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ai computing"
+        },
+        {
+          "letter": "B",
+          "text": "wealthtech"
+        },
+        {
+          "letter": "C",
+          "text": "algorithmic"
+        },
+        {
+          "letter": "D",
+          "text": "sourcing"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "অ্যালগরিদম দিয়ে আর্থিক তথ্য বিশ্লেষণ করে বিনিয়োগ সিদ্ধান্ত নেওয়াকে algorithmic trading বলে।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-089",
+      "questionText": "787 Dreamliner is an American wide-bodied airliner developed and manufactured by:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Boeing"
+        },
+        {
+          "letter": "B",
+          "text": "Airbus"
+        },
+        {
+          "letter": "C",
+          "text": "Bombardier"
+        },
+        {
+          "letter": "D",
+          "text": "Lockheed Martin"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "787 Dreamliner তৈরি করে মার্কিন প্রতিষ্ঠান Boeing।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-090",
+      "questionText": "In the 2024-25 season, the champion of the French Ligue 1 is:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Paris Saint-Germain"
+        },
+        {
+          "letter": "B",
+          "text": "Marseille"
+        },
+        {
+          "letter": "C",
+          "text": "Saint-E’tienne"
+        },
+        {
+          "letter": "D",
+          "text": "Strasbourg"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "২০২৪-২৫ মৌসুমে ফরাসি লিগ ১-এর চ্যাম্পিয়ন প্যারিস সাঁ-জেরমাঁ (PSG)।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-071",
+      "questionText": "Who is the author of the book ‘The World After Gaza’?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Pankaj Mishra"
+        },
+        {
+          "letter": "B",
+          "text": "Fareed Zakarin"
+        },
+        {
+          "letter": "C",
+          "text": "Noam Chomsky"
+        },
+        {
+          "letter": "D",
+          "text": "Tarek Cherkaoui"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘The World After Gaza’ বইটির লেখক পঙ্কজ মিশ্র।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-072",
+      "questionText": "Which method is currently used to collect fares in the Dhaka Metro Rail?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Open loop"
+        },
+        {
+          "letter": "B",
+          "text": "Closed loop"
+        },
+        {
+          "letter": "C",
+          "text": "UTS"
+        },
+        {
+          "letter": "D",
+          "text": "Mobile banking"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ঢাকা মেট্রোরেলের ভাড়া আদায়ে closed loop ব্যবস্থা ব্যবহৃত হয়, যেখানে MRT/Rapid Pass কার্ডেই ভাড়া সংরক্ষিত থাকে।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-073",
+      "questionText": "Which organization formulated the ‘Green Deal’ policy?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "United Nations"
+        },
+        {
+          "letter": "B",
+          "text": "European Union"
+        },
+        {
+          "letter": "C",
+          "text": "NATO"
+        },
+        {
+          "letter": "D",
+          "text": "World Bank"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘Green Deal’ নীতি প্রণয়ন করেছে ইউরোপীয় ইউনিয়ন।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-074",
+      "questionText": "The Melji Restoration is associated with the modernization of which country?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "China"
+        },
+        {
+          "letter": "B",
+          "text": "South Korea"
+        },
+        {
+          "letter": "C",
+          "text": "Japan"
+        },
+        {
+          "letter": "D",
+          "text": "Singapore"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "মেইজি পুনরুদ্ধার জাপানের আধুনিকায়নের সঙ্গে যুক্ত।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-075",
+      "questionText": "‘Dasiar Chara’ is-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A former Indian enclave within Bangladesh"
+        },
+        {
+          "letter": "B",
+          "text": "A canal flowing through Shahparir Island"
+        },
+        {
+          "letter": "C",
+          "text": "Traditional Folk Music of Garo Women"
+        },
+        {
+          "letter": "D",
+          "text": "A type of folk poetry of the Sylhet region"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘দাসিয়ার ছড়া’ বাংলাদেশের অভ্যন্তরে অবস্থিত ভারতের সাবেক একটি ছিটমহল ছিল।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-076",
+      "questionText": "Which of the following is not an ecologically critical area of Bangladesh?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Hakaluki"
+        },
+        {
+          "letter": "B",
+          "text": "Sundarbans"
+        },
+        {
+          "letter": "C",
+          "text": "Chalanbil"
+        },
+        {
+          "letter": "D",
+          "text": "Sonadia Island"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "হাকালুকি, সুন্দরবন ও সোনাদিয়া দ্বীপ পরিবেশগত সংকটাপন্ন এলাকা; চলনবিল এই তালিকায় নেই।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-078",
+      "questionText": "What was the most important feature of the Indus Valley Civilization?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Religious discipline"
+        },
+        {
+          "letter": "B",
+          "text": "Urban planning"
+        },
+        {
+          "letter": "C",
+          "text": "Military power"
+        },
+        {
+          "letter": "D",
+          "text": "Slavery"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সিন্ধু সভ্যতার সবচেয়ে গুরুত্বপূর্ণ বৈশিষ্ট্য ছিল পরিকল্পিত নগরায়ণ—সুশৃঙ্খল রাস্তা ও পয়ঃনিষ্কাশন ব্যবস্থা।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-079",
+      "questionText": "Which of the following countries is a member of both the European Union and NATO?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ireland"
+        },
+        {
+          "letter": "B",
+          "text": "Austria"
+        },
+        {
+          "letter": "C",
+          "text": "Spain"
+        },
+        {
+          "letter": "D",
+          "text": "Switzerland"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "স্পেন ইউরোপীয় ইউনিয়ন ও ন্যাটো—দুটোরই সদস্য; আয়ারল্যান্ড ও অস্ট্রিয়া ন্যাটোর সদস্য নয়, সুইজারল্যান্ড কোনোটারই নয়।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-080",
+      "questionText": "Which Organization released the Global Risk Report 2025?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "World Economic Forum"
+        },
+        {
+          "letter": "B",
+          "text": "World Trade Organization"
+        },
+        {
+          "letter": "C",
+          "text": "The Nature Conservancy"
+        },
+        {
+          "letter": "D",
+          "text": "UNESCO"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Global Risk Report প্রকাশ করে World Economic Forum।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-081",
+      "questionText": "The North Stream Pipeline is constructed under which sea?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Black Sea"
+        },
+        {
+          "letter": "B",
+          "text": "Persian Gulf"
+        },
+        {
+          "letter": "C",
+          "text": "Red Sea"
+        },
+        {
+          "letter": "D",
+          "text": "Baltic Sea"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "নর্ড স্ট্রিম পাইপলাইন বাল্টিক সাগরের তলদেশ দিয়ে নির্মিত।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-082",
+      "questionText": "In European politics, the ‘Meloni Doctrine’ is associated with which country?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Italy"
+        },
+        {
+          "letter": "B",
+          "text": "Germany"
+        },
+        {
+          "letter": "C",
+          "text": "Greece"
+        },
+        {
+          "letter": "D",
+          "text": "Norway"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘মেলোনি ডকট্রিন’ ইতালির প্রধানমন্ত্রী জর্জিয়া মেলোনির নীতির সঙ্গে যুক্ত।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-083",
+      "questionText": "Which US military base in Qatar did Iran attack during the recent Iran-Israel conflict?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Al Udeid Air Base"
+        },
+        {
+          "letter": "B",
+          "text": "Al Asad Air Base"
+        },
+        {
+          "letter": "C",
+          "text": "Al Dhafra Air Base"
+        },
+        {
+          "letter": "D",
+          "text": "Al Muhafaza Air Base"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ইরান-ইসরায়েল সংঘাতের সময় ইরান কাতারে অবস্থিত মার্কিন আল উদেইদ বিমানঘাঁটিতে হামলা চালায়।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-084",
+      "questionText": "What is the full form of NBFI?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "National Bank for Finance and Investment"
+        },
+        {
+          "letter": "B",
+          "text": "Non-Bank Financial Institution"
+        },
+        {
+          "letter": "C",
+          "text": "New Banking Fund of Investment"
+        },
+        {
+          "letter": "D",
+          "text": "National Budget and Finance Institution"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "NBFI-এর পূর্ণরূপ Non-Bank Financial Institution।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-085",
+      "questionText": "Which type of account is primarily used for international trade settlement?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Saving Account"
+        },
+        {
+          "letter": "B",
+          "text": "Current Account"
+        },
+        {
+          "letter": "C",
+          "text": "Escrow Account"
+        },
+        {
+          "letter": "D",
+          "text": "Nostro Account"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "আন্তর্জাতিক বাণিজ্য নিষ্পত্তিতে ব্যাংকের বিদেশি ব্যাংকে রাখা হিসাব Nostro Account ব্যবহৃত হয়।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-086",
+      "questionText": "Devaluation of currency is likely to increase-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Impart"
+        },
+        {
+          "letter": "B",
+          "text": "Duty"
+        },
+        {
+          "letter": "C",
+          "text": "Tariff"
+        },
+        {
+          "letter": "D",
+          "text": "Export"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "মুদ্রার অবমূল্যায়নে দেশের পণ্য বিদেশে সস্তা হয়, ফলে রপ্তানি বাড়ে।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-087",
+      "questionText": "Which of the following is not a tool to control inflation?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Increase in bank rate"
+        },
+        {
+          "letter": "B",
+          "text": "Sale of open market debt"
+        },
+        {
+          "letter": "C",
+          "text": "Increase in cash deposit ratio"
+        },
+        {
+          "letter": "D",
+          "text": "Increase in money supply"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "মুদ্রাসরবরাহ বাড়ালে মুদ্রাস্ফীতি বাড়ে; তাই এটি মুদ্রাস্ফীতি নিয়ন্ত্রণের হাতিয়ার নয়, বরং উল্টো।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-089",
+      "questionText": "In which field/fields is ‘Blockchain’ technology mainly used?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Web design"
+        },
+        {
+          "letter": "B",
+          "text": "Digital transactions and cryptocurrency"
+        },
+        {
+          "letter": "C",
+          "text": "Gaming"
+        },
+        {
+          "letter": "D",
+          "text": "Software development"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ব্লকচেইন প্রযুক্তি প্রধানত ডিজিটাল লেনদেন ও ক্রিপ্টোকারেন্সিতে ব্যবহৃত হয়।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-090",
+      "questionText": "The builder of the ‘Sat Gamvuj” mosque in Dhaka was-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Islam Khan"
+        },
+        {
+          "letter": "B",
+          "text": "Musa Khan"
+        },
+        {
+          "letter": "C",
+          "text": "Buzorg Umid Khan"
+        },
+        {
+          "letter": "D",
+          "text": "Mir Jumla"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ঢাকার সাত গম্বুজ মসজিদ নির্মাণ করেন বুজুর্গ উমিদ খান।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-061",
+      "questionText": "Under Bangladesh Bank’s revised rule effective from April 2025, a loan becomes classified (non-performing) once it is overdue for:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "30 days"
+        },
+        {
+          "letter": "B",
+          "text": "90 days"
+        },
+        {
+          "letter": "C",
+          "text": "180 days"
+        },
+        {
+          "letter": "D",
+          "text": "270 days"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বাংলাদেশ ব্যাংকের সংশোধিত নিয়মে ৯০ দিন মেয়াদোত্তীর্ণ হলেই ঋণ শ্রেণিকৃত (খেলাপি) হয়।",
+      "topic": "financial-and-banking",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-062",
+      "questionText": "Which DSE index tracks Shariah-compliant listed companies?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "DS30"
+        },
+        {
+          "letter": "B",
+          "text": "DSEX"
+        },
+        {
+          "letter": "C",
+          "text": "DSES"
+        },
+        {
+          "letter": "D",
+          "text": "CDSET"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "DSES হলো ঢাকা স্টক এক্সচেঞ্জের শরিয়াহ সূচক, যা শরিয়াহসম্মত কোম্পানিগুলোকে অনুসরণ করে।",
+      "topic": "financial-and-banking",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-063",
+      "questionText": "In Bangladesh Bank’s interest rate corridor, the floor is set by the;",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Repo rate"
+        },
+        {
+          "letter": "B",
+          "text": "Standing Lending Facility"
+        },
+        {
+          "letter": "C",
+          "text": "Bank rate"
+        },
+        {
+          "letter": "D",
+          "text": "Standing Deposit Facility"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সুদের হারের করিডরে Standing Deposit Facility-ই নিম্নসীমা (floor) নির্ধারণ করে।",
+      "topic": "financial-and-banking",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-064",
+      "questionText": "Under Basel III in Bangladesh, the minimum total capital requirement, including the capital conservation buffer, is:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "8%"
+        },
+        {
+          "letter": "B",
+          "text": "10%"
+        },
+        {
+          "letter": "C",
+          "text": "10.5%"
+        },
+        {
+          "letter": "D",
+          "text": "12.5%"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "ব্যাসেল ৩-এ ন্যূনতম মোট মূলধন ১০% ও মূলধন সংরক্ষণ বাফার ২.৫%—মিলিয়ে ১২.৫%।",
+      "topic": "financial-and-banking",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-065",
+      "questionText": "Which risk cannot be eliminated through diversification?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Business Risk"
+        },
+        {
+          "letter": "B",
+          "text": "Financial Risk"
+        },
+        {
+          "letter": "C",
+          "text": "Unsystematic Risk"
+        },
+        {
+          "letter": "D",
+          "text": "Systematic Risk"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "বৈচিত্র্যায়নে (diversification) অনিয়মিত ঝুঁকি দূর করা যায়, কিন্তু বাজারগত নিয়মতান্ত্রিক ঝুঁকি দূর করা যায় না।",
+      "topic": "financial-and-banking",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-066",
+      "questionText": "Which of the following is a money market instrument?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ordinary Share"
+        },
+        {
+          "letter": "B",
+          "text": "Preference Share"
+        },
+        {
+          "letter": "C",
+          "text": "Treasury Bill"
+        },
+        {
+          "letter": "D",
+          "text": "Long-term Corporate Bond"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ট্রেজারি বিল স্বল্পমেয়াদি সরকারি ঋণপত্র, তাই এটি অর্থবাজারের উপকরণ।",
+      "topic": "financial-and-banking",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-067",
+      "questionText": "Which international framework establishes capital adequacy and liquidity standards for banks?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "IFRS"
+        },
+        {
+          "letter": "B",
+          "text": "Basel III"
+        },
+        {
+          "letter": "C",
+          "text": "UCP 600"
+        },
+        {
+          "letter": "D",
+          "text": "ISO 9001"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ব্যাংকের মূলধন পর্যাপ্ততা ও তারল্য মান নির্ধারণ করে ব্যাসেল ৩ কাঠামো।",
+      "topic": "financial-and-banking",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-069",
+      "questionText": "Which Shariah principle is used for mobilizing current deposits by Islamic banks in Bangladesh?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Mudaraba"
+        },
+        {
+          "letter": "B",
+          "text": "Musharaka"
+        },
+        {
+          "letter": "C",
+          "text": "Al-Wadiah"
+        },
+        {
+          "letter": "D",
+          "text": "Bi-Salam"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "বাংলাদেশের ইসলামী ব্যাংকগুলো চলতি আমানত সংগ্রহে আল-ওয়াদিয়াহ নীতি ব্যবহার করে।",
+      "topic": "financial-and-banking",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-070",
+      "questionText": "Which of the following best describes the RTGS system?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Batch processing of low-value transactions."
+        },
+        {
+          "letter": "B",
+          "text": "Real-time settlement of individual transactions on a gross basis."
+        },
+        {
+          "letter": "C",
+          "text": "Settlement of transactions only at the end of each month."
+        },
+        {
+          "letter": "D",
+          "text": "Processing of cheque images."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "RTGS-এ প্রতিটি লেনদেন আলাদাভাবে, তাৎক্ষণিকভাবে ও মোট অঙ্কে নিষ্পত্তি হয়।",
+      "topic": "financial-and-banking",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
       "id": "JOBQ-0066",
       "questionText": "বাংলাদেশের জাতীয় সংগীতের রচয়িতা কে?",
       "options": [
@@ -1545,11 +3300,11 @@
       "explanation": "'আমার সোনার বাংলা' গানটি রবীন্দ্রনাথ ঠাকুরের রচনা।",
       "topic": "জাতীয় প্রতীক",
       "difficulty": "easy",
-      "source": "BSCS Combined Bank Officer (General/Cash) MCQ pattern — Bangla 25, English 25, Math 20, GK 20, Computer 10; total 100"
+      "source": "অনুশীলন প্রশ্নব্যাংক"
     },
     {
       "id": "JOBQ-0067",
-      "questionText": "বাংলাদেশের জাতীয় পতাকার নকশাকার কে?",
+      "questionText": "বাংলাদেশের মূল (আদি) জাতীয় পতাকার নকশাকার কে?",
       "options": [
         {
           "letter": "A",
@@ -1569,10 +3324,10 @@
         }
       ],
       "correctLetter": "A",
-      "explanation": "জাতীয় পতাকার নকশা করেন শিব নারায়ণ দাশ।",
+      "explanation": "মূল (আদি) জাতীয় পতাকার নকশা করেন শিব নারায়ণ দাশ — ১৯৭০ সালের ৬–৭ জুন ঢাকা বিশ্ববিদ্যালয়ে মানচিত্রসহ প্রথম পতাকাটি আঁকেন তিনি; ১৯৭২ সালে কামরুল হাসান মানচিত্রটি সরিয়ে বর্তমান রূপ দেন।",
       "topic": "জাতীয় প্রতীক",
       "difficulty": "medium",
-      "source": "BSCS Combined Bank Officer (General/Cash) MCQ pattern — Bangla 25, English 25, Math 20, GK 20, Computer 10; total 100"
+      "source": "অনুশীলন প্রশ্নব্যাংক"
     },
     {
       "id": "JOBQ-0068",
@@ -1599,7 +3354,7 @@
       "explanation": "বঙ্গবন্ধু শেখ মুজিবুর রহমান বাংলাদেশের প্রথম রাষ্ট্রপতি ছিলেন।",
       "topic": "বাংলাদেশের ইতিহাস",
       "difficulty": "easy",
-      "source": "BSCS Combined Bank Officer (General/Cash) MCQ pattern — Bangla 25, English 25, Math 20, GK 20, Computer 10; total 100"
+      "source": "অনুশীলন প্রশ্নব্যাংক"
     },
     {
       "id": "JOBQ-0069",
@@ -1626,7 +3381,7 @@
       "explanation": "জাতীয় স্মৃতিসৌধ ঢাকার কাছে সাভারে অবস্থিত।",
       "topic": "জাতীয় স্থাপনা",
       "difficulty": "easy",
-      "source": "BSCS Combined Bank Officer (General/Cash) MCQ pattern — Bangla 25, English 25, Math 20, GK 20, Computer 10; total 100"
+      "source": "অনুশীলন প্রশ্নব্যাংক"
     },
     {
       "id": "JOBQ-0070",
@@ -1653,7 +3408,7 @@
       "explanation": "আয়তনে চট্টগ্রাম বিভাগ বাংলাদেশের বৃহত্তম বিভাগ।",
       "topic": "ভূগোল",
       "difficulty": "medium",
-      "source": "BSCS Combined Bank Officer (General/Cash) MCQ pattern — Bangla 25, English 25, Math 20, GK 20, Computer 10; total 100"
+      "source": "অনুশীলন প্রশ্নব্যাংক"
     },
     {
       "id": "JOBQ-0071",
@@ -1680,7 +3435,7 @@
       "explanation": "পদ্মা সেতুর দৈর্ঘ্য ৬.১৫ কিলোমিটার।",
       "topic": "অবকাঠামো",
       "difficulty": "easy",
-      "source": "BSCS Combined Bank Officer (General/Cash) MCQ pattern — Bangla 25, English 25, Math 20, GK 20, Computer 10; total 100"
+      "source": "অনুশীলন প্রশ্নব্যাংক"
     },
     {
       "id": "JOBQ-0072",
@@ -1707,7 +3462,7 @@
       "explanation": "রয়েল বেঙ্গল টাইগার বাংলাদেশের জাতীয় পশু।",
       "topic": "জাতীয় প্রতীক",
       "difficulty": "easy",
-      "source": "BSCS Combined Bank Officer (General/Cash) MCQ pattern — Bangla 25, English 25, Math 20, GK 20, Computer 10; total 100"
+      "source": "অনুশীলন প্রশ্নব্যাংক"
     },
     {
       "id": "JOBQ-0073",
@@ -1734,7 +3489,7 @@
       "explanation": "তৈরি পোশাক বাংলাদেশের প্রধান রপ্তানি পণ্য।",
       "topic": "অর্থনীতি",
       "difficulty": "medium",
-      "source": "BSCS Combined Bank Officer (General/Cash) MCQ pattern — Bangla 25, English 25, Math 20, GK 20, Computer 10; total 100"
+      "source": "অনুশীলন প্রশ্নব্যাংক"
     }
   ]
 }

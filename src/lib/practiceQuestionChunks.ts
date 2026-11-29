@@ -15,9 +15,9 @@
 // Practice badge + "যাচাই হয়নি" caveat. The Verified badge stays
 // ONLY on the 208-question verified pool
 // (src/lib/verifiedQuestionChunks.ts) and the 309-question quiz pool.
-// Live counts (pinned by test against the manifest): Job 6,348
-// (7,908 bank − 1,560 mirror drafts with no explanation), Admission
-// 977 — 7,325 practice questions in 92 groups.
+// Live counts (pinned by test against the manifest): Job 7,768
+// (7,878 bank − 110 mirror drafts still with no explanation),
+// Admission 977 — 8,745 practice questions in 97 groups.
 export interface PracticeChunkQuestion {
   id: string;
   questionText: string;
@@ -67,10 +67,10 @@ export interface PracticeManifest {
 
 /** Pinned live counts — must match the generated manifest exactly. */
 export const PRACTICE_LIVE = {
-  job: 6348,
+  job: 7768,
   admission: 977,
-  total: 7325,
-  jobGroups: 44,
+  total: 8745,
+  jobGroups: 49,
   admissionGroups: 48,
 } as const;
 

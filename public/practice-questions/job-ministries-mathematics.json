@@ -6,7 +6,7 @@
   "examBn": "মন্ত্রণালয়",
   "subject": "Mathematics",
   "subjectBn": "গণিত",
-  "count": 119,
+  "count": 118,
   "questions": [
     {
       "id": "JOBQ-0363",
@@ -1138,33 +1138,6 @@
       ],
       "correctLetter": "B",
       "explanation": "৯৫০ × ৩০/১০০ = ২৮৫।",
-      "topic": "শতকরা",
-      "difficulty": "easy",
-      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
-    },
-    {
-      "id": "JOBQ-J583",
-      "questionText": "৬৫০-এর ১২% কত?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "৮৯"
-        },
-        {
-          "letter": "B",
-          "text": "৬৭"
-        },
-        {
-          "letter": "C",
-          "text": "৭৮"
-        },
-        {
-          "letter": "D",
-          "text": "১০০"
-        }
-      ],
-      "correctLetter": "C",
-      "explanation": "৬৫০ × ১২/১০০ = ৭৮।",
       "topic": "শতকরা",
       "difficulty": "easy",
       "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."

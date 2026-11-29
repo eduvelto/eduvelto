@@ -6,7 +6,7 @@
   "examBn": "বিসিএস",
   "subject": "Mathematics",
   "subjectBn": "গণিত",
-  "count": 267,
+  "count": 311,
   "questions": [
     {
       "id": "JOBQ-G001",
@@ -6892,6 +6892,1194 @@
       "topic": "গড়",
       "difficulty": "easy",
       "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "PYQ-BCS43-164",
+      "questionText": "একটি অনুষ্ঠানে কিছু লোক উপস্থিত ছিল। তারা কেবল একজন মাত্র একজনের সাথে একবার করমর্দন করতে পারবে। যদি করমর্দনের সংখ্যা ৩০০ হয়, তাহলে ঐ অনুষ্ঠানে কতজন লোক ছিল?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৪"
+        },
+        {
+          "letter": "B",
+          "text": "২৫"
+        },
+        {
+          "letter": "C",
+          "text": "৩০"
+        },
+        {
+          "letter": "D",
+          "text": "৬০"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "n জনের মধ্যে প্রত্যেকে একবার করে করমর্দন করলে মোট n(n−1)/2 = ৩০০; n = ২৫ হলে ২৫×২৪/২ = ৩০০ মেলে।",
+      "topic": "Mathematics",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-165",
+      "questionText": "একদল গরু প্রতিবার সমান সংখ্যায় ভাগ হয়ে তিনপথে গমন করে, সাত ঘাটে পানি পান করে, নয়টি বৃক্ষের নিচে  ঘুমায় এবং বারো জন গোয়ালা সমান সংখ্যাক গরুন দুধ দোয়ায়; তাহলে গরুর সংখ্যা কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "522"
+        },
+        {
+          "letter": "B",
+          "text": "252"
+        },
+        {
+          "letter": "C",
+          "text": "225"
+        },
+        {
+          "letter": "D",
+          "text": "155"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "গরুর সংখ্যা ৩, ৭, ৯ ও ১২—সব দিয়ে বিভাজ্য হতে হবে; এদের ল.সা.গু. ২৫২।",
+      "topic": "Mathematics",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-166",
+      "questionText": "5x – x2 – 6 > 0 হলে, নিচের কোনটি সঠিক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "x > 3, x < 2"
+        },
+        {
+          "letter": "B",
+          "text": "2 > x > 3"
+        },
+        {
+          "letter": "C",
+          "text": "x < 2"
+        },
+        {
+          "letter": "D",
+          "text": "2 < x < 3"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "5x − x² − 6 > 0 থেকে x² − 5x + 6 < 0, অর্থাৎ (x−2)(x−3) < 0; তাই 2 < x < 3।",
+      "topic": "Mathematics",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-167",
+      "questionText": "4x + 41-x = 4 হলে, x = কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1/4"
+        },
+        {
+          "letter": "B",
+          "text": "1/3"
+        },
+        {
+          "letter": "C",
+          "text": "1/2"
+        },
+        {
+          "letter": "D",
+          "text": "1"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "4ˣ ধরে y বসালে y + 4/y = 4 থেকে y² − 4y + 4 = 0, অর্থাৎ y = 2; তাই 4ˣ = 2, x = 1/2।",
+      "topic": "Mathematics",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-168",
+      "questionText": "1/4 – 1/6 + 1/9 – 2/7 + … ধারাটির অসীম পদের সমষ্টি",
+      "options": [
+        {
+          "letter": "A",
+          "text": "S∞ = 20/3"
+        },
+        {
+          "letter": "B",
+          "text": "S∞ = 3/20"
+        },
+        {
+          "letter": "C",
+          "text": "S∞ = 20"
+        },
+        {
+          "letter": "D",
+          "text": "S∞ = 3"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ধারাটির প্রথম পদ 1/4 ও সাধারণ অনুপাত −2/3; অসীম সমষ্টি = (1/4) ÷ (1 + 2/3) = 3/20।",
+      "topic": "Mathematics",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-169",
+      "questionText": "{(x-2)/(x-1)} + {1/(x-1)} – 2 = 0 এর সমাধান সেট কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "{φ}"
+        },
+        {
+          "letter": "B",
+          "text": "{1}"
+        },
+        {
+          "letter": "C",
+          "text": "{-1}"
+        },
+        {
+          "letter": "D",
+          "text": "{2}"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "(x−2)/(x−1) + 1/(x−1) = 1 (x ≠ 1), তাই সমীকরণটি হয় 1 − 2 = 0, যা অসম্ভব; সুতরাং সমাধান সেট ফাঁকা {φ}।",
+      "topic": "Mathematics",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-170",
+      "questionText": "A এবং B দুটি ঘটনা যেন, P(A) = 1/2, P(A∪B) = 3/4 এবং P(B°) = 5/8। P(A°∩B°) = কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1/8"
+        },
+        {
+          "letter": "B",
+          "text": "1/6"
+        },
+        {
+          "letter": "C",
+          "text": "1/4"
+        },
+        {
+          "letter": "D",
+          "text": "1/2"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "P(A°∩B°) = 1 − P(A∪B) = 1 − 3/4 = 1/4।",
+      "topic": "Mathematics",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-173",
+      "questionText": "x = √4 + √3 হলে, x3 + 1/x3 এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "5√3"
+        },
+        {
+          "letter": "B",
+          "text": "52"
+        },
+        {
+          "letter": "C",
+          "text": "5√2"
+        },
+        {
+          "letter": "D",
+          "text": "2√5"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "x = 2 + √3 হলে 1/x = 2 − √3; x + 1/x = 4, তাই x³ + 1/x³ = 4³ − 3×4 = 52।",
+      "topic": "Mathematics",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-175",
+      "questionText": "একটি কোণের মান তার সম্পূরক কোণের মানের অর্ধেকের সমান। কোণটির মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩০°"
+        },
+        {
+          "letter": "B",
+          "text": "৬০°"
+        },
+        {
+          "letter": "C",
+          "text": "৯০°"
+        },
+        {
+          "letter": "D",
+          "text": "১২০°"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "কোণটি x হলে সম্পূরক কোণ 180° − x; শর্তমতে x = (180° − x)/2, তাই x = 60°।",
+      "topic": "Mathematics",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS44-091",
+      "questionText": "2 log 10 5 + log 10 36 – log 10 9 =?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2"
+        },
+        {
+          "letter": "B",
+          "text": "100"
+        },
+        {
+          "letter": "C",
+          "text": "37"
+        },
+        {
+          "letter": "D",
+          "text": "4.6"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "2log₁₀5 + log₁₀36 − log₁₀9 = log₁₀(25×36÷9) = log₁₀100 = 2।",
+      "topic": "Mathematics",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-092",
+      "questionText": "ক্রয়মূল্য বিক্রয়মূল্যের দ্বিগুণ হলে শতকরা লাভ বা ক্ষতির পরিমাণ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "লাভ ২৫%"
+        },
+        {
+          "letter": "B",
+          "text": "ক্ষতি ২৫%"
+        },
+        {
+          "letter": "C",
+          "text": "লাভ ১০%"
+        },
+        {
+          "letter": "D",
+          "text": "ক্ষতি ৫০%"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "ক্রয়মূল্য বিক্রয়মূল্যের দ্বিগুণ হলে ক্ষতি = (ক্রয়মূল্য − বিক্রয়মূল্য) ÷ ক্রয়মূল্য = ৫০%।",
+      "topic": "Mathematics",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-093",
+      "questionText": "একটি ফাংশন f: R R, f (x) = 2x + 1 দ্বারা সংজ্ঞায়িত হলে f -1 (2) এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0"
+        },
+        {
+          "letter": "B",
+          "text": " 1/ 2"
+        },
+        {
+          "letter": "C",
+          "text": "5"
+        },
+        {
+          "letter": "D",
+          "text": "1"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "f(x)=2 হলে 2x+1=2, তাই x=১/২; অর্থাৎ f⁻¹(2)=১/২।",
+      "topic": "Mathematics",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-094",
+      "questionText": "ABC ত্রিভুজে B কোণের পরিমাণ ৪৮ ০ এবং AB = AC। যদি E এবং F AB এবং AC কে এমনভাবে ছেদ করে যেন EF II BC হয়, তাহলে <A + <AFE =?",
+      "options": [
+        {
+          "letter": "A",
+          "text": " ১৩২°"
+        },
+        {
+          "letter": "B",
+          "text": " ১৮০°"
+        },
+        {
+          "letter": "C",
+          "text": " ১০৮°"
+        },
+        {
+          "letter": "D",
+          "text": " ১৬০°"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "AB=AC হলে ∠B=∠C=৪৮°, তাই ∠A=৮৪°; EF∥BC হলে ∠AFE=∠C=৪৮°, সুতরাং ∠A+∠AFE=১৩২°।",
+      "topic": "Mathematics",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-095",
+      "questionText": "যদি log 10 x = – 1 হয়, তাহলে নিচের কোনটি x এর মান?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0.1"
+        },
+        {
+          "letter": "B",
+          "text": "0.01"
+        },
+        {
+          "letter": "C",
+          "text": " 1 10000"
+        },
+        {
+          "letter": "D",
+          "text": "0.001"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "log₁₀x=−1 হলে x=10⁻¹=0.1।",
+      "topic": "Mathematics",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-096",
+      "questionText": "যদি -5, p,q,16 সমান্তর অনুক্রমে থাকে, তাহলে p ও q এর মান হবে যথাক্রমে–",
+      "options": [
+        {
+          "letter": "A",
+          "text": "-2, 9"
+        },
+        {
+          "letter": "B",
+          "text": "2, 9"
+        },
+        {
+          "letter": "C",
+          "text": "-2, -9"
+        },
+        {
+          "letter": "D",
+          "text": "2, -9"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সমান্তর অনুক্রমে সাধারণ অন্তর (16−(−5))÷3=7, তাই p=−5+7=2 এবং q=2+7=9।",
+      "topic": "Mathematics",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-097",
+      "questionText": "i -49 এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "-1"
+        },
+        {
+          "letter": "B",
+          "text": "i"
+        },
+        {
+          "letter": "C",
+          "text": "1"
+        },
+        {
+          "letter": "D",
+          "text": "-i"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "i⁻⁴⁹ = i⁻¹ = −i, কারণ i⁴=1।",
+      "topic": "Mathematics",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-098",
+      "questionText": "১৮ এবং ৭২ এর গুণোত্তর গড় কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪৫"
+        },
+        {
+          "letter": "B",
+          "text": "১২৯৬"
+        },
+        {
+          "letter": "C",
+          "text": "৩৬"
+        },
+        {
+          "letter": "D",
+          "text": "৪"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "গুণোত্তর গড় = √(18×72) = √1296 = 36।",
+      "topic": "Mathematics",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-099",
+      "questionText": "1 – 1 + 1 – 1 + 1 – 1 + …. + n সংখ্যক পদের যোগফল হবে—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0"
+        },
+        {
+          "letter": "B",
+          "text": "1"
+        },
+        {
+          "letter": "C",
+          "text": "[1 + (-1) n ]"
+        },
+        {
+          "letter": "D",
+          "text": " 1/ 2 [ 1-(-1) n ]"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "ধারাটির n পদের যোগফল (1−(−1)ⁿ)/2; n জোড় হলে 0, বিজোড় হলে 1 হয়।",
+      "topic": "Mathematics",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-100",
+      "questionText": "একটি সুষম বহুভূজের প্রত্যেকটি কোণ ১৬৮ ০ । এর বাহুসংখ্যা কতগুলো হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩০"
+        },
+        {
+          "letter": "B",
+          "text": "২০"
+        },
+        {
+          "letter": "C",
+          "text": "১৮"
+        },
+        {
+          "letter": "D",
+          "text": "১০"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "প্রতিটি অন্তঃকোণ ১৬৮° হলে বহিঃকোণ ১২°, তাই বাহুসংখ্যা 360÷12=30।",
+      "topic": "Mathematics",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-102",
+      "questionText": "যদি 4√ x^ 3 = 2 হয়, তাহলে x^ 3/ 2 =?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "8"
+        },
+        {
+          "letter": "B",
+          "text": "16"
+        },
+        {
+          "letter": "C",
+          "text": "4"
+        },
+        {
+          "letter": "D",
+          "text": "64"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "x³-এর চতুর্থ মূল 2 হলে x³=16, তাই x^(3/2)=√16=4।",
+      "topic": "Mathematics",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-103",
+      "questionText": "P(A) = 1/ 3 , P(B) = 3/ 4 , A ও B স্বাধীন হলে, P(AUB)- এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": " 3/ 4"
+        },
+        {
+          "letter": "B",
+          "text": " 1/ 3"
+        },
+        {
+          "letter": "C",
+          "text": " 5/ 6"
+        },
+        {
+          "letter": "D",
+          "text": "এর কোনটিই নয়"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "স্বাধীন ঘটনার ক্ষেত্রে P(A∪B)=P(A)+P(B)−P(A)P(B)=১/৩+৩/৪−১/৪=৫/৬।",
+      "topic": "Mathematics",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-104",
+      "questionText": "বাস্তব সংখ্যায় |3x + 2| < 7 অসমতাটির সমাধান:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "– 3 < x < 3"
+        },
+        {
+          "letter": "B",
+          "text": "– 5/ 3 < x < 5/ 3"
+        },
+        {
+          "letter": "C",
+          "text": "– 3 < x < 5/ 3"
+        },
+        {
+          "letter": "D",
+          "text": " 5/ 3 < x < – 5/ 3"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "|3x+2|<7 হলে −7<3x+2<7, অর্থাৎ −9<3x<5, তাই −3<x<৫/৩।",
+      "topic": "Mathematics",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-105",
+      "questionText": "6 a 2 bc এবং 4 a 3 b 2 c 2 এর সংখ্যা সহগের গ. সা. গু নিচের কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": " a 2 bc"
+        },
+        {
+          "letter": "B",
+          "text": "2 a 2 bc"
+        },
+        {
+          "letter": "C",
+          "text": " 2 a 2 b 2 c 2"
+        },
+        {
+          "letter": "D",
+          "text": "কোনটিই নয়"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "রাশি দুটির সংখ্যা-সহগ ৬ ও ৪, এদের গ.সা.গু. ২; ২ অপশনে নেই বলে উত্তর 'কোনটিই নয়'।",
+      "topic": "Mathematics",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS45-175",
+      "questionText": "A={x∈N:x2-5x-14=0} হলে A= ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "{6,1}"
+        },
+        {
+          "letter": "B",
+          "text": "{-2,7}"
+        },
+        {
+          "letter": "C",
+          "text": "{2,7}"
+        },
+        {
+          "letter": "D",
+          "text": "{7}"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "x²−৫x−১৪ = (x−৭)(x+২) = ০ হলে x = ৭ বা −২; স্বাভাবিক সংখ্যায় শুধু ৭ থাকে, তাই A = {৭}।",
+      "topic": "Mathematics",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-174",
+      "questionText": "0, 1, 2, 3, 4 অংকগুলি দ্বারা কতগুলি পাঁচ অংকের অর্থপূর্ণ সংখ্যা গঠন করা যাবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "96"
+        },
+        {
+          "letter": "B",
+          "text": "120"
+        },
+        {
+          "letter": "C",
+          "text": "24"
+        },
+        {
+          "letter": "D",
+          "text": "144"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "প্রথম অঙ্ক শূন্য ছাড়া ৪ভাবে, বাকি ৪টি অঙ্ক ৪! = ২৪ ভাবে সাজানো যায়; মোট ৪ × ২৪ = ৯৬।",
+      "topic": "Mathematics",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-173",
+      "questionText": "29 থেকে 38 পর্যন্ত সংখ্যা হতে যে কোনো একটিকে ইচ্ছামত বেছে নিলে সেটি মৌলিক হওয়ার সম্ভাবনা কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "12"
+        },
+        {
+          "letter": "B",
+          "text": "13"
+        },
+        {
+          "letter": "C",
+          "text": "310"
+        },
+        {
+          "letter": "D",
+          "text": "710"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "২৯ থেকে ৩৮ পর্যন্ত মোট ১০টি সংখ্যার মধ্যে মৌলিক ৩টি (২৯, ৩১, ৩৭); সম্ভাবনা ৩/১০।",
+      "topic": "Mathematics",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-172",
+      "questionText": "একটি ত্রিভুজের বাহুগুলোর অনুপাত 1:22 :3 হলে এর বৃহত্তম কোণটির মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "30°"
+        },
+        {
+          "letter": "B",
+          "text": "60°"
+        },
+        {
+          "letter": "C",
+          "text": "80°"
+        },
+        {
+          "letter": "D",
+          "text": "90°"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "বাহুগুলোর বর্গের যোগফল ১² + (২√২)² = ৯ = ৩², তাই পিথাগোরাসের উপপাদ্য অনুযায়ী বৃহত্তম কোণ ৯০°।",
+      "topic": "Mathematics",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-171",
+      "questionText": "একটি বৃত্তচাপ কেন্দ্রে 60° কোণ উৎপন্ন করে। বৃত্তের ব্যাস 12 cm হলে বৃত্তচাপের দৈর্ঘ্য কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "4π"
+        },
+        {
+          "letter": "B",
+          "text": "3π"
+        },
+        {
+          "letter": "C",
+          "text": "2π"
+        },
+        {
+          "letter": "D",
+          "text": "π"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ব্যাস ১২ cm হলে ব্যাসার্ধ ৬ cm; চাপের দৈর্ঘ্য = ৬ × (৬০°-এর রেডিয়ান π/৩) = ২π cm।",
+      "topic": "Mathematics",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-170",
+      "questionText": "যদি 1+tan2θ=4 এবং θ =<90° হয়, θ = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "30°"
+        },
+        {
+          "letter": "B",
+          "text": "45°"
+        },
+        {
+          "letter": "C",
+          "text": "60°"
+        },
+        {
+          "letter": "D",
+          "text": "0°"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "১+tan²θ = sec²θ = ৪ হলে cosθ = ১/২, তাই θ = ৬০°।",
+      "topic": "Mathematics",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-166",
+      "questionText": "p+q=5 এবং p-q =3 হলে p2+q2 এর মান কত ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "8"
+        },
+        {
+          "letter": "B",
+          "text": "17"
+        },
+        {
+          "letter": "C",
+          "text": "19"
+        },
+        {
+          "letter": "D",
+          "text": "34"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "p=(৫+৩)/২=৪, q=(৫−৩)/২=১; তাই p²+q²=১৬+১=১৭।",
+      "topic": "Mathematics",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-164",
+      "questionText": "(x+5)2=x2+bx+c সমীকরণে b ও c এর মান কত হলে সমীকরণটি অভেদ হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "3, 10"
+        },
+        {
+          "letter": "B",
+          "text": "10, 15"
+        },
+        {
+          "letter": "C",
+          "text": "15, 25"
+        },
+        {
+          "letter": "D",
+          "text": "10, 25"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "(x+৫)² = x²+১০x+২৫; তাই b=১০ ও c=২৫।",
+      "topic": "Mathematics",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-163",
+      "questionText": "জাহিদ সাহেবের বেতন 10% কমানোর পর হ্রাসকৃত বেতন 10% বাড়ানো হলে তার কতটুকু ক্ষতি হল?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0%"
+        },
+        {
+          "letter": "B",
+          "text": "1%"
+        },
+        {
+          "letter": "C",
+          "text": "5%"
+        },
+        {
+          "letter": "D",
+          "text": "10%"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "১০০ টাকা বেতন ১০% কমে হয় ৯০ টাকা, আবার ১০% বাড়লে হয় ৯৯ টাকা; ক্ষতি ১ টাকা, অর্থাৎ ১%।",
+      "topic": "Mathematics",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-162",
+      "questionText": "যদি x:y=2:3 এবং y:z=5:7 হয় , x:y:z= ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "6 : 9 : 14"
+        },
+        {
+          "letter": "B",
+          "text": "10 : 15 : 21"
+        },
+        {
+          "letter": "C",
+          "text": "2 : 5 : 7"
+        },
+        {
+          "letter": "D",
+          "text": "3 : 5 : 7"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "y-কে সমান করতে প্রথম অনুপাতকে ৫ দিয়ে ও দ্বিতীয়কে ৩ দিয়ে গুণ করলে পাওয়া যায় x:y:z = ১০:১৫:২১।",
+      "topic": "Mathematics",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS47-162",
+      "questionText": "যদি কোনো বর্গক্ষেত্রের প্রত্যেক বাহু পরিমাণ ১০% বৃদ্ধি করা হয়, তবে তার ক্ষেত্রফল শতকরা কত বৃদ্ধি পাবে",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২০%"
+        },
+        {
+          "letter": "B",
+          "text": "২৫%"
+        },
+        {
+          "letter": "C",
+          "text": "২১%"
+        },
+        {
+          "letter": "D",
+          "text": "১৬%"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "বাহু ১০% বাড়লে ক্ষেত্রফল বাড়ে (১.১² − ১) = ২১%।",
+      "topic": "Mathematics",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-163",
+      "questionText": "১০০ টাকা ১০% হারে ৫ বছরের জন্য বিনিয়োগ করা হলে, সরল ও চক্রবৃদ্ধি মুনাফার পার্থক্য কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১০.০৫ টাকা"
+        },
+        {
+          "letter": "B",
+          "text": "১১.০৫ টাকা"
+        },
+        {
+          "letter": "C",
+          "text": "১২.০৫ টাকা"
+        },
+        {
+          "letter": "D",
+          "text": "১৩.০৫ টাকা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সরল মুনাফা ১০০×১০%×৫ = ৫০ টাকা; চক্রবৃদ্ধি মুনাফা ১০০×(১.১⁵ − ১) ≈ ৬১.০৫ টাকা; পার্থক্য ≈ ১১.০৫ টাকা।",
+      "topic": "Mathematics",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-166",
+      "questionText": "যদি 5x³ – 2x² + x + k = 0 এর একটি উৎপাদক (x – 3) হয়, তাহলে k এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "50"
+        },
+        {
+          "letter": "B",
+          "text": "60"
+        },
+        {
+          "letter": "C",
+          "text": "-120"
+        },
+        {
+          "letter": "D",
+          "text": "-60"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "x = 3 বসালে ৫×২৭ − ২×৯ + ৩ + k = ১২০ + k = ০, তাই k = −১২০।",
+      "topic": "Mathematics",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-167",
+      "questionText": "নিচের সিরিজের ফাঁকা জায়গায় কোন সংখ্যা হবে? 243, 81, ___, 9, 3, 1",
+      "options": [
+        {
+          "letter": "A",
+          "text": "9"
+        },
+        {
+          "letter": "B",
+          "text": "27"
+        },
+        {
+          "letter": "C",
+          "text": "12"
+        },
+        {
+          "letter": "D",
+          "text": "6"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "প্রতিটি পদ আগেরটির এক-তৃতীয়াংশ—২৪৩, ৮১, ২৭, ৯, ৩, ১।",
+      "topic": "Mathematics",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-168",
+      "questionText": "যদি logₓ 324 = 4 হয়, তবে x এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "3√2"
+        },
+        {
+          "letter": "B",
+          "text": "4√2"
+        },
+        {
+          "letter": "C",
+          "text": "5√2"
+        },
+        {
+          "letter": "D",
+          "text": "√2"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "logₓ 324 = 4 মানে x⁴ = 324, তাই x = 324-এর চতুর্থ মূল = 3√2।",
+      "topic": "Mathematics",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-169",
+      "questionText": "একটি গুণোত্তর ধারার প্রথম ও দ্বিতীয় পদ যথাক্রমে 27 এবং 9, তাহলে ধারাটির দশম পদ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1/3"
+        },
+        {
+          "letter": "B",
+          "text": "1/525"
+        },
+        {
+          "letter": "C",
+          "text": "1/729"
+        },
+        {
+          "letter": "D",
+          "text": "1/615"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সাধারণ অনুপাত ৯/২৭ = ১/৩; দশম পদ ২৭×(১/৩)⁹ = ১/৭২৯।",
+      "topic": "Mathematics",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-171",
+      "questionText": "4 জন উটটি 4 দিনে 4টি মাদুর তৈরি করতে পারে। একই হারে 8 জন উটটি 8 দিনে কতটি মাদুর তৈরি করতে পারবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "4টি"
+        },
+        {
+          "letter": "B",
+          "text": "12টি"
+        },
+        {
+          "letter": "C",
+          "text": "16টি ("
+        },
+        {
+          "letter": "D",
+          "text": "20টি"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "১ জন ১ দিনে ১/৪টি মাদুর বানায়; ৮ জন ৮ দিনে ৮×৮×১/৪ = ১৬টি বানায়।",
+      "topic": "Mathematics",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-172",
+      "questionText": "(0, 0) এবং (3, 3) বিন্দুগামী সরলরেখার সমীকরণ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "y = x"
+        },
+        {
+          "letter": "B",
+          "text": "y = 3x"
+        },
+        {
+          "letter": "C",
+          "text": "y = x + 3"
+        },
+        {
+          "letter": "D",
+          "text": "y = 3x + 3"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "(0,0) ও (3,3) দিয়ে যাওয়া রেখার ঢাল ১, তাই সমীকরণ y = x।",
+      "topic": "Mathematics",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-173",
+      "questionText": "যদি ⁿC₁₂ = ⁿC₈ হয়, তবে 22Cn এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "230"
+        },
+        {
+          "letter": "B",
+          "text": "231"
+        },
+        {
+          "letter": "C",
+          "text": "232"
+        },
+        {
+          "letter": "D",
+          "text": "233"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ⁿC₁₂ = ⁿC₈ হলে n = ১২ + ৮ = ২০; তাই ²²C₂₀ = ²²C₂ = ২৩১।",
+      "topic": "Mathematics",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-174",
+      "questionText": "A = {x ∈ IN : 2 < x ≤ 6} এবং B = {x ∈ IN : x ≤ 8} জোর সংখ্যা এবং x ≤ 8 হলে A ∩ B এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "{3, 2}"
+        },
+        {
+          "letter": "B",
+          "text": "{4, 6}"
+        },
+        {
+          "letter": "C",
+          "text": "{5, 6}"
+        },
+        {
+          "letter": "D",
+          "text": "{4, 8}"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "A = {৩, ৪, ৫, ৬} এবং B-এর জোড় সংখ্যা {২, ৪, ৬, ৮}; সাধারণ উপাদান {৪, ৬}।",
+      "topic": "Mathematics",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-175",
+      "questionText": "একটি বাগে 2টি লাল, 3টি সবুজ এবং 2টি নীল বল আছে। যদি দৈবভাবে 2টি বল নেওয়া হয়, তাহলে বল দুটি কোনটী নীল না হওয়ার সম্ভাবনা কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "10/21"
+        },
+        {
+          "letter": "B",
+          "text": "11/21"
+        },
+        {
+          "letter": "C",
+          "text": "2/7"
+        },
+        {
+          "letter": "D",
+          "text": "5/7"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "নীল নয় এমন বল ৫টি; ২টি নেওয়ার মোট উপায় C(7,2) = ২১, অনুকূল C(5,2) = ১০; সম্ভাবনা ১০/২১।",
+      "topic": "Mathematics",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
     },
     {
       "id": "JOBQ-0142",

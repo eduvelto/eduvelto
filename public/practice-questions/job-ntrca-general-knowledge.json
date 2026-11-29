@@ -4,10 +4,1819 @@
   "kind": "practice",
   "exam": "ntrca",
   "examBn": "এনটিআরসিএ",
-  "subject": "General Knowledge",
-  "subjectBn": "সাধারণ জ্ঞান",
-  "count": 145,
+  "subject": "general-knowledge",
+  "subjectBn": "general-knowledge",
+  "count": 212,
   "questions": [
+    {
+      "id": "PYQ-NTRCA18-COL-076",
+      "questionText": "পুন্ড্রনগর কোন জেলায় অবস্থিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কুমিল্লা"
+        },
+        {
+          "letter": "B",
+          "text": "নওগাঁ"
+        },
+        {
+          "letter": "C",
+          "text": "বগুড়া"
+        },
+        {
+          "letter": "D",
+          "text": "দিনাজপুর"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "পুণ্ড্রনগর (মহাস্থানগড়) বগুড়া জেলায় অবস্থিত।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-077",
+      "questionText": "বাংলাদেশের সর্ববৃহৎ বায়ু বিদ্যুৎ কেন্দ্র কোথায় অবস্থিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কক্সবাজার"
+        },
+        {
+          "letter": "B",
+          "text": "নোয়াখালী"
+        },
+        {
+          "letter": "C",
+          "text": "বরগুনা"
+        },
+        {
+          "letter": "D",
+          "text": "ভোলা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বাংলাদেশের সর্ববৃহৎ বায়ু বিদ্যুৎকেন্দ্র কক্সবাজারের খুরুশকুলে অবস্থিত।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-078",
+      "questionText": "পুলিশী সাহায্য পাওয়ার শর্টকোড কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১০৬"
+        },
+        {
+          "letter": "B",
+          "text": "৩৩৩"
+        },
+        {
+          "letter": "C",
+          "text": "৯৯৯"
+        },
+        {
+          "letter": "D",
+          "text": "১২১"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "জরুরি পুলিশি সাহায্যের জাতীয় শর্টকোড ৯৯৯।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-079",
+      "questionText": "দেশের প্রথম ট্যানেলের দৈর্ঘ্য কত কিলোমিটার?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২.৪৫"
+        },
+        {
+          "letter": "B",
+          "text": "৩.৩২"
+        },
+        {
+          "letter": "C",
+          "text": "৩.৪০"
+        },
+        {
+          "letter": "D",
+          "text": "৩.৪৩"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বঙ্গবন্ধু শেখ মুজিবুর রহমান টানেলের (কর্ণফুলী টানেল) দৈর্ঘ্য ৩.৩২ কিলোমিটার।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-080",
+      "questionText": "বাংলাদেশের সর্ববৃহৎ গণহত্যাটি কোথায় হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আসামদিয়া"
+        },
+        {
+          "letter": "B",
+          "text": "মোহাম্মদপুর বিধবা পল্লী"
+        },
+        {
+          "letter": "C",
+          "text": "চুকনগর"
+        },
+        {
+          "letter": "D",
+          "text": "রায়েরবাজার"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "১৯৭১ সালের ২০ মে খুলনার চুকনগরে সংঘটিত হয় দেশের সর্ববৃহৎ গণহত্যা।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-081",
+      "questionText": "ভারত কর্তৃক সম্প্রতি চাঁদে প্রেরিত চন্দ্রযানের নাম কি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চন্দ্রযান-৩"
+        },
+        {
+          "letter": "B",
+          "text": "চন্দ্রযান-২"
+        },
+        {
+          "letter": "C",
+          "text": "বিক্রম"
+        },
+        {
+          "letter": "D",
+          "text": "অশোক"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ভারতের চন্দ্রযান-৩ ২০২৩ সালে চাঁদে অবতরণ করে।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-083",
+      "questionText": "‘সিন্দুরী’ বাংলাদেশের কৃষিক্ষেত্রে কিসের নাম?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বেগম"
+        },
+        {
+          "letter": "B",
+          "text": "আম"
+        },
+        {
+          "letter": "C",
+          "text": "আলু"
+        },
+        {
+          "letter": "D",
+          "text": "টমেটো"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘সিন্দুরী’ বাংলাদেশে উদ্ভাবিত আলুর একটি জাতের নাম।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-084",
+      "questionText": "জাতীয় পতাকা ১৯৭১ সালের কোন তারিখে প্রথম উত্তোলিত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৬ মার্চ"
+        },
+        {
+          "letter": "B",
+          "text": "২৫ মার্চ"
+        },
+        {
+          "letter": "C",
+          "text": "৭ মার্চ"
+        },
+        {
+          "letter": "D",
+          "text": "২ মার্চ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "১৯৭১ সালের ২ মার্চ ঢাকা বিশ্ববিদ্যালয়ে প্রথম জাতীয় পতাকা উত্তোলিত হয়।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-085",
+      "questionText": "২০২৩ সালে শান্তিতে নোবেল পুরস্কার লাভ করেন কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নার্গিস মোহাম্মদী"
+        },
+        {
+          "letter": "B",
+          "text": "শিরিন এবাদি"
+        },
+        {
+          "letter": "C",
+          "text": "নাগিব মাহফুজ"
+        },
+        {
+          "letter": "D",
+          "text": "প্রফেসর আব্দুস সালাম"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "২০২৩ সালের শান্তি নোবেল পান ইরানের নার্গিস মোহাম্মদী।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-086",
+      "questionText": "বান্দুং শহরটি কোন দেশে অবস্থিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চীন"
+        },
+        {
+          "letter": "B",
+          "text": "ইন্দোনেশিয়া"
+        },
+        {
+          "letter": "C",
+          "text": "মালয়েশিয়া"
+        },
+        {
+          "letter": "D",
+          "text": "যুগোস্লাভিয়া"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বান্দুং ইন্দোনেশিয়ার পশ্চিম জাভার একটি শহর।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-087",
+      "questionText": "গ্রিন পিস কি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জাতীয়তাবাদী সংগঠন"
+        },
+        {
+          "letter": "B",
+          "text": "রাজনৈতিক সংগঠন"
+        },
+        {
+          "letter": "C",
+          "text": "মানবতাবাদী সংগঠন"
+        },
+        {
+          "letter": "D",
+          "text": "পরিবেশবাদী সংগঠন"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "গ্রিনপিস একটি আন্তর্জাতিক পরিবেশবাদী সংগঠন।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-088",
+      "questionText": "খাদ্যশক্তি কিসের মাধ্যমে পরিমাপ করা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জুল"
+        },
+        {
+          "letter": "B",
+          "text": "কিলো জুল"
+        },
+        {
+          "letter": "C",
+          "text": "ক্যালরি"
+        },
+        {
+          "letter": "D",
+          "text": "কিলো ক্যালরি"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "খাদ্যের শক্তি কিলো ক্যালরিতে পরিমাপ করা হয়।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-089",
+      "questionText": "অতি বেগুনি রশ্মি কোথা থেকে আসে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চন্দ্র"
+        },
+        {
+          "letter": "B",
+          "text": "তারকা"
+        },
+        {
+          "letter": "C",
+          "text": "সূর্য"
+        },
+        {
+          "letter": "D",
+          "text": "ব্ল‍্যাক হোল"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "অতিবেগুনি রশ্মি সূর্য থেকে আসে।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-091",
+      "questionText": "বৌদ্ধ ধর্মের বিখ্যাত নিদর্শন তক্ষশীলা কোথায় অবস্থিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নেপাল"
+        },
+        {
+          "letter": "B",
+          "text": "শ্রীলংকা"
+        },
+        {
+          "letter": "C",
+          "text": "পাকিস্তান"
+        },
+        {
+          "letter": "D",
+          "text": "থাইল্যান্ড"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "তক্ষশীলা প্রাচীন বৌদ্ধ শিক্ষাকেন্দ্র, বর্তমান পাকিস্তানে অবস্থিত।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-092",
+      "questionText": "কোথায় বস্তুর ওজন সবচেয়ে কম?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভূ-পৃষ্ঠে"
+        },
+        {
+          "letter": "B",
+          "text": "মেরু অঞ্চলে"
+        },
+        {
+          "letter": "C",
+          "text": "নিরক্ষীয় অঞ্চলে"
+        },
+        {
+          "letter": "D",
+          "text": "পৃথিবীর কেন্দ্রে"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "মেরু অঞ্চলের তুলনায় নিরক্ষীয় অঞ্চলে অভিকর্ষজ ত্বরণ কম ও পৃথিবীর ব্যাসার্ধ বেশি বলে ভূপৃষ্ঠে সেখানে বস্তুর ওজন সবচেয়ে কম।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-093",
+      "questionText": "জাতীয় সংবিধান দিবস কত তারিখে পালিত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩ ডিসেম্বর"
+        },
+        {
+          "letter": "B",
+          "text": "৩ নভেম্বর"
+        },
+        {
+          "letter": "C",
+          "text": "৪ ডিসেম্বর"
+        },
+        {
+          "letter": "D",
+          "text": "৪ নভেম্বর"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "বাংলাদেশের সংবিধান গৃহীত হয় ১৯৭২ সালের ৪ নভেম্বর; এই দিনটি জাতীয় সংবিধান দিবস।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-095",
+      "questionText": "ব্যাকটেরিয়া কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জড় বস্তু"
+        },
+        {
+          "letter": "B",
+          "text": "প্রাণী"
+        },
+        {
+          "letter": "C",
+          "text": "উদ্ভিদ"
+        },
+        {
+          "letter": "D",
+          "text": "অণুজীব"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "ব্যাকটেরিয়া এককোষী অণুজীব।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-096",
+      "questionText": "গ্রিনিচ মান সময় অপেক্ষা বাংলাদেশের সময় কত ঘন্টা আগে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৬ ঘন্টা"
+        },
+        {
+          "letter": "B",
+          "text": "৫ ঘন্টা"
+        },
+        {
+          "letter": "C",
+          "text": "৪ ঘন্টা"
+        },
+        {
+          "letter": "D",
+          "text": "৩ ঘন্টা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বাংলাদেশের সময় গ্রিনিচ মান সময়ের চেয়ে ৬ ঘণ্টা এগিয়ে (UTC+৬)।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-097",
+      "questionText": "বিশ্ব অটিজম দিবস কবে পালিত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২ এপ্রিল"
+        },
+        {
+          "letter": "B",
+          "text": "২ ফেব্রুয়ারি"
+        },
+        {
+          "letter": "C",
+          "text": "২ জুন"
+        },
+        {
+          "letter": "D",
+          "text": "২ জুলাই"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বিশ্ব অটিজম সচেতনতা দিবস পালিত হয় ২ এপ্রিল।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-098",
+      "questionText": "বর্তমান বৃহত্তম ঢাকা জেলা প্রাচীনকালে কোন জনপদের অন্তর্ভুক্ত ছিল?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সমতট"
+        },
+        {
+          "letter": "B",
+          "text": "পুণ্ড্র"
+        },
+        {
+          "letter": "C",
+          "text": "বঙ্গ"
+        },
+        {
+          "letter": "D",
+          "text": "হরিকেল"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "প্রাচীনকালে বৃহত্তর ঢাকা অঞ্চল বঙ্গ জনপদের অন্তর্ভুক্ত ছিল।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-099",
+      "questionText": "লোহিত সাগর কোন দুটি মহাদেশকে আলাদা করেছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ইউরোপ ও আফ্রিকা"
+        },
+        {
+          "letter": "B",
+          "text": "এশিয়া ও ইউরোপ"
+        },
+        {
+          "letter": "C",
+          "text": "এশিয়া ও অস্ট্রেলিয়া"
+        },
+        {
+          "letter": "D",
+          "text": "আফ্রিকা ও এশিয়া"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "লোহিত সাগরের এক পাশে আফ্রিকা ও অন্য পাশে এশিয়া।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-075",
+      "questionText": "বাংলাদেশের একমাত্র পাহাড় বিশিষ্ট দ্বীপ –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পাহাড়পুর"
+        },
+        {
+          "letter": "B",
+          "text": "সেন্টমার্টিন"
+        },
+        {
+          "letter": "C",
+          "text": "নিঝুম দ্বীপ"
+        },
+        {
+          "letter": "D",
+          "text": "মহেশখালী"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "মহেশখালী বাংলাদেশের একমাত্র পাহাড়বিশিষ্ট দ্বীপ।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-076",
+      "questionText": "বন-জঙ্গল ধ্বংস করার ফলে বায়ুমণ্ডলে কোন গ্যাসের পরিমাণ বৃদ্ধি পাচ্ছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "CO"
+        },
+        {
+          "letter": "B",
+          "text": "CO₂"
+        },
+        {
+          "letter": "C",
+          "text": "১২০"
+        },
+        {
+          "letter": "D",
+          "text": "CFC"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "গাছপালা ধ্বংস হলে কার্বন ডাই-অক্সাইড শোষণ কমে যায়, ফলে বায়ুমণ্ডলে CO₂ বাড়ে।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-077",
+      "questionText": "বাংলাদেশের আবাদী জমির কতটুকুতে ধানের চাষ হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫০%"
+        },
+        {
+          "letter": "B",
+          "text": "৬০%"
+        },
+        {
+          "letter": "C",
+          "text": "৭০%"
+        },
+        {
+          "letter": "D",
+          "text": "৮০%"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "দেশের আবাদি জমির প্রায় ৭০% জুড়ে ধান চাষ হয়; ধান বাংলাদেশের প্রধান ফসল।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-078",
+      "questionText": "নিম্নলিখিত কোন জেলায় জনসংখ্যার ঘনত্ব সবচেয়ে কম?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পটুয়াখালী"
+        },
+        {
+          "letter": "B",
+          "text": "খাগড়াছড়ি"
+        },
+        {
+          "letter": "C",
+          "text": "রাঙ্গামাটি"
+        },
+        {
+          "letter": "D",
+          "text": "বান্দরবান"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "পার্বত্য জেলাগুলোর মধ্যে বান্দরবানের জনসংখ্যার ঘনত্ব সবচেয়ে কম।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-079",
+      "questionText": "বাঙালি জাতীয়তাবাদের মূল ভিত্তি হল?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভাষা ও সংস্কৃতি"
+        },
+        {
+          "letter": "B",
+          "text": "ধর্ম"
+        },
+        {
+          "letter": "C",
+          "text": "আঞ্চলিকতা"
+        },
+        {
+          "letter": "D",
+          "text": "রাজনীতি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বাঙালি জাতীয়তাবাদের ভিত্তি ভাষা ও সংস্কৃতি—১৯৫২-এর ভাষা আন্দোলন থেকেই এর সূচনা।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-080",
+      "questionText": "রাষ্ট্রের সর্বাপেক্ষা গুরুত্বপূর্ণ উপাদান হলো –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নির্দিষ্ট ভূখণ্ড"
+        },
+        {
+          "letter": "B",
+          "text": "জনসংখ্যা"
+        },
+        {
+          "letter": "C",
+          "text": "সরকার"
+        },
+        {
+          "letter": "D",
+          "text": "সার্বভৌমত্ব"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সার্বভৌমত্ব ছাড়া রাষ্ট্র হয় না; তাই এটি রাষ্ট্রের সর্বাপেক্ষা গুরুত্বপূর্ণ উপাদান।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-081",
+      "questionText": "প্রথম ডিজিটাল জনশুমারি ও গৃহগণনা অনুযায়ী দেশের মোট উপজেলা কয়টি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪৮০"
+        },
+        {
+          "letter": "B",
+          "text": "৪৮৬"
+        },
+        {
+          "letter": "C",
+          "text": "৪৯০"
+        },
+        {
+          "letter": "D",
+          "text": "৪৯৫"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "প্রথম ডিজিটাল জনশুমারি ও গৃহগণনা অনুযায়ী দেশে মোট উপজেলা ৪৯৫টি।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-082",
+      "questionText": "পদ্মা সেতু দিয়ে যাত্রীবাহী ট্রেনের বাণিজ্যিক চলাচল শুরু হয় কবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১০ অক্টোবর, ২০২৩"
+        },
+        {
+          "letter": "B",
+          "text": "২৮ অক্টোবর, ২০২৩"
+        },
+        {
+          "letter": "C",
+          "text": "১ নভেম্বর, ২০২৩"
+        },
+        {
+          "letter": "D",
+          "text": "৪ নভেম্বর, ২০২৩"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "পদ্মা সেতু দিয়ে যাত্রীবাহী ট্রেনের বাণিজ্যিক চলাচল শুরু হয় ১ নভেম্বর, ২০২৩।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-083",
+      "questionText": "দেশের প্রথম এলিফ্যান্ট ওভারপাস কোথায় অবস্থিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "লাংলোক, বান্দরবান"
+        },
+        {
+          "letter": "B",
+          "text": "লোহাগাড়া, চট্টগ্রাম"
+        },
+        {
+          "letter": "C",
+          "text": "সীতাকুণ্ড, চট্টগ্রাম"
+        },
+        {
+          "letter": "D",
+          "text": "নালিতাবাড়ি, শেরপুর"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "দেশের প্রথম এলিফ্যান্ট ওভারপাস চট্টগ্রামের লোহাগাড়ায় অবস্থিত।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-084",
+      "questionText": "২০২৩ সালের বিশ্বকাপ ক্রিকেটে বাংলাদেশের হয়ে প্রথম সেঞ্চুরি করেন কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সাকিব আল হাসান"
+        },
+        {
+          "letter": "B",
+          "text": "মাহমুদুল্লাহ রিয়াদ"
+        },
+        {
+          "letter": "C",
+          "text": "মুশফিকুর রহিম"
+        },
+        {
+          "letter": "D",
+          "text": "লিটন দাস"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "২০২৩ বিশ্বকাপে বাংলাদেশের হয়ে প্রথম সেঞ্চুরি করেন মাহমুদুল্লাহ রিয়াদ (দক্ষিণ আফ্রিকার বিপক্ষে)।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-085",
+      "questionText": "একাদশ জাতীয় সংসদের শেষ অধিবেশন শুরু হয় কখন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯ অক্টোবর, ২০২৩"
+        },
+        {
+          "letter": "B",
+          "text": "২০ অক্টোবর, ২০২৩"
+        },
+        {
+          "letter": "C",
+          "text": "২২ অক্টোবর, ২০২৩"
+        },
+        {
+          "letter": "D",
+          "text": "৩০ অক্টোবর, ২০২৩"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "একাদশ জাতীয় সংসদের শেষ অধিবেশন শুরু হয় ২২ অক্টোবর, ২০২৩।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-086",
+      "questionText": "জন্ম ও মৃত্যু নিবন্ধনের শর্টকোড কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৬১৫২"
+        },
+        {
+          "letter": "B",
+          "text": "১৬১০৬"
+        },
+        {
+          "letter": "C",
+          "text": "৯৯৯"
+        },
+        {
+          "letter": "D",
+          "text": "৩৩৩"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "জন্ম ও মৃত্যু নিবন্ধনের তথ্য ও সেবার শর্টকোড ১৬১৫২।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-087",
+      "questionText": "শেখ মুজিবুর রহমান ‘বঙ্গবন্ধু’ উপাধিতে ভূষিত হন কবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২ মার্চ, ১৯৭০"
+        },
+        {
+          "letter": "B",
+          "text": "২৩ ফেব্রুয়ারি, ১৯৬৯"
+        },
+        {
+          "letter": "C",
+          "text": "২৬ মার্চ, ১৯৭১"
+        },
+        {
+          "letter": "D",
+          "text": "২৩ মার্চ, ১৯৭১"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "১৯৬৯ সালের ২৩ ফেব্রুয়ারি রেসকোর্স ময়দানে শেখ মুজিবুর রহমানকে ‘বঙ্গবন্ধু’ উপাধি দেওয়া হয়।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-088",
+      "questionText": "“প্রজাতন্ত্রের রাষ্ট্রভাষা বাংলা” বাংলাদেশের সংবিধানে কত নম্বর অনুচ্ছেদে উল্লেখ করা হয়েছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অনুচ্ছেদ-৭"
+        },
+        {
+          "letter": "B",
+          "text": "অনুচ্ছেদ-৫"
+        },
+        {
+          "letter": "C",
+          "text": "অনুচ্ছেদ-৩"
+        },
+        {
+          "letter": "D",
+          "text": "অনুচ্ছেদ-১৩"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সংবিধানের ৩ নম্বর অনুচ্ছেদে বলা হয়েছে, প্রজাতন্ত্রের রাষ্ট্রভাষা বাংলা।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-089",
+      "questionText": "দেশের প্রথম বায়ু বিদ্যুৎ কেন্দ্র কোন জেলায় অবস্থিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ফেনী"
+        },
+        {
+          "letter": "B",
+          "text": "কক্সবাজার"
+        },
+        {
+          "letter": "C",
+          "text": "চাঁদপুর"
+        },
+        {
+          "letter": "D",
+          "text": "পটুয়াখালী"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "দেশের প্রথম বায়ু বিদ্যুৎ কেন্দ্র ফেনীর সোনাগাজীতে (মুহুরী বাঁধ এলাকায়) স্থাপিত হয়।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-090",
+      "questionText": "কোনটি নবায়নযোগ্য সম্পদ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রাকৃতিক গ্যাস"
+        },
+        {
+          "letter": "B",
+          "text": "বায়ু"
+        },
+        {
+          "letter": "C",
+          "text": "চুনাপাথর"
+        },
+        {
+          "letter": "D",
+          "text": "কয়লা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বায়ু শেষ হয় না, প্রকৃতি থেকে বারবার পাওয়া যায়; তাই এটি নবায়নযোগ্য সম্পদ।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-091",
+      "questionText": "কোন প্রযুক্তিটি চতুর্থ শিল্প বিপ্লবের সাথে সম্পৃক্ত নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "টেলিগ্রাফ"
+        },
+        {
+          "letter": "B",
+          "text": "রোবোটিক্স"
+        },
+        {
+          "letter": "C",
+          "text": "থ্রি-ডি প্রিন্টিং"
+        },
+        {
+          "letter": "D",
+          "text": "আইওটি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "রোবোটিক্স, থ্রি-ডি প্রিন্টিং ও আইওটি চতুর্থ শিল্প বিপ্লবের প্রযুক্তি; টেলিগ্রাফ অনেক আগের প্রযুক্তি।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-092",
+      "questionText": "বজ্রবৃষ্টির ফলে মাটিতে উদ্ভিদের কোন খাদ্য উপাদান বৃদ্ধি পায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পটাশিয়াম"
+        },
+        {
+          "letter": "B",
+          "text": "অক্সিজেন"
+        },
+        {
+          "letter": "C",
+          "text": "নাইট্রোজেন"
+        },
+        {
+          "letter": "D",
+          "text": "ফসফরাস"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "বজ্রপাতে বায়ুর নাইট্রোজেন মাটিতে নাইট্রেট হিসেবে মিশে যায়, ফলে মাটিতে নাইট্রোজেন বাড়ে।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-093",
+      "questionText": "‘V-20’ গ্রুপ কীসের সাথে সম্পর্কিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জলবায়ু পরিবর্তন"
+        },
+        {
+          "letter": "B",
+          "text": "কৃষি উন্নয়ন"
+        },
+        {
+          "letter": "C",
+          "text": "দারিদ্র বিমোচন"
+        },
+        {
+          "letter": "D",
+          "text": "মানবাধিকার"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "V-20 জলবায়ু পরিবর্তনে সবচেয়ে ঝুঁকিপূর্ণ দেশগুলোর জোট।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-094",
+      "questionText": "কোন দেশটি এশিয়া মহাদেশের অন্তর্ভুক্ত নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সিরিয়া"
+        },
+        {
+          "letter": "B",
+          "text": "লিবিয়া"
+        },
+        {
+          "letter": "C",
+          "text": "ইরাক"
+        },
+        {
+          "letter": "D",
+          "text": "জর্দান"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "লিবিয়া আফ্রিকা মহাদেশের দেশ; সিরিয়া, ইরাক ও জর্ডান এশিয়ায়।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-095",
+      "questionText": "‘পালাউ’ দেশটি কোন মহাদেশে অবস্থিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "এশিয়া"
+        },
+        {
+          "letter": "B",
+          "text": "ইউরোপ"
+        },
+        {
+          "letter": "C",
+          "text": "আফ্রিকা"
+        },
+        {
+          "letter": "D",
+          "text": "ওশেনিয়া"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "পালাউ প্রশান্ত মহাসাগরীয় দ্বীপরাষ্ট্র, ওশেনিয়া মহাদেশের অন্তর্ভুক্ত।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-098",
+      "questionText": "টেকসই উন্নয়ন লক্ষ্যমাত্রা (SDGs) কয়টি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৭"
+        },
+        {
+          "letter": "B",
+          "text": "১৮"
+        },
+        {
+          "letter": "C",
+          "text": "১৯"
+        },
+        {
+          "letter": "D",
+          "text": "২১"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "জাতিসংঘের টেকসই উন্নয়ন লক্ষ্য (SDG) মোট ১৭টি।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-099",
+      "questionText": "বাংলাদেশ স্কয়ার কোথায় অবস্থিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সিয়েরালিওন"
+        },
+        {
+          "letter": "B",
+          "text": "সুদান"
+        },
+        {
+          "letter": "C",
+          "text": "লাইবেরিয়া"
+        },
+        {
+          "letter": "D",
+          "text": "নাইজেরিয়া"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "লাইবেরিয়ার রাজধানী মনরোভিয়ায় ‘বাংলাদেশ স্কয়ার’ অবস্থিত—বাংলাদেশি শান্তিরক্ষীদের নামে নামকরণ।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-076",
+      "questionText": "বঙ্গবন্ধু টানেলের দৈর্ঘ্য কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩.৩০ কি.মি."
+        },
+        {
+          "letter": "B",
+          "text": "৩.৩১ কি.মি."
+        },
+        {
+          "letter": "C",
+          "text": "৩.৩২ কি.মি."
+        },
+        {
+          "letter": "D",
+          "text": "৩.৩৩ কি.মি."
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "বঙ্গবন্ধু টানেলের দৈর্ঘ্য ৩.৩২ কিলোমিটার।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-077",
+      "questionText": "বাংলাদেশের বৃহত্তম ব-দ্বীপ কোন জেলা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভোলা"
+        },
+        {
+          "letter": "B",
+          "text": "সাতক্ষীরা"
+        },
+        {
+          "letter": "C",
+          "text": "চাঁদপুর"
+        },
+        {
+          "letter": "D",
+          "text": "নোয়াখালী"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ভোলা দেশের বৃহত্তম দ্বীপ-জেলা।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-078",
+      "questionText": "কোন সাময়িকী প্রধানমন্ত্রী শেখ হাসিনাকে এশিয়ার আয়রন লেডি খেতাবে ভূষিত করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দ্য ইকোনমিস্ট"
+        },
+        {
+          "letter": "B",
+          "text": "নিউজ উইকস"
+        },
+        {
+          "letter": "C",
+          "text": "দ্য গার্ডিয়ান"
+        },
+        {
+          "letter": "D",
+          "text": "রাইটার্স"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "দ্য ইকোনমিস্ট ২০২৩ সালে শেখ হাসিনাকে ‘এশিয়ার আয়রন লেডি’ আখ্যা দেয়।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-079",
+      "questionText": "বাংলাদেশের রূপপুর পারমাণবিক প্রকল্পের সহায়তাকারী দেশ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভারত"
+        },
+        {
+          "letter": "B",
+          "text": "চীন"
+        },
+        {
+          "letter": "C",
+          "text": "রাশিয়া"
+        },
+        {
+          "letter": "D",
+          "text": "যুক্তরাষ্ট"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "রূপপুর পারমাণবিক বিদ্যুৎকেন্দ্র রাশিয়ার সহায়তায় নির্মিত হচ্ছে।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-080",
+      "questionText": "মহাস্থানগড় কোন নদীর তীরে অবস্থিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কপোতাক্ষ"
+        },
+        {
+          "letter": "B",
+          "text": "যমুনা"
+        },
+        {
+          "letter": "C",
+          "text": "মেঘনা"
+        },
+        {
+          "letter": "D",
+          "text": "করতোয়া"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "মহাস্থানগড় করতোয়া নদীর তীরে অবস্থিত।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-081",
+      "questionText": "১৯৭১ সালে মুক্তিযুদ্ধে বিশেষ অবদানের জন্য কোন দুই নারীকে বীর প্রতীক উপাধিতে ভূষিত করা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তারামন বিবি ও ময়মুনা বিবি"
+        },
+        {
+          "letter": "B",
+          "text": "সিতারা বেগম ও ময়মুনা বিবি"
+        },
+        {
+          "letter": "C",
+          "text": "তারামন বিবি ও সিতারা বেগম"
+        },
+        {
+          "letter": "D",
+          "text": "ময়মুনা বিবি ও তারামন বিবি"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "মুক্তিযুদ্ধে অসামান্য অবদানের জন্য মাত্র দুজন নারী বীর প্রতীক উপাধি পান—তারামন বিবি ও সিতারা বেগম।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-082",
+      "questionText": "ওয়াংগালা কাদের উৎসব?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কুকিদের"
+        },
+        {
+          "letter": "B",
+          "text": "গারোদের"
+        },
+        {
+          "letter": "C",
+          "text": "চাকমাদের"
+        },
+        {
+          "letter": "D",
+          "text": "মারমাদের"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ওয়াংগালা গারোদের প্রধান ফসল-উৎসব, ধান কাটার পর সূর্য দেবতার প্রতি কৃতজ্ঞতা জানিয়ে পালিত হয়।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-083",
+      "questionText": "বাংলাদেশের প্রথম আদমশুমারি হয় কবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯৭২ সালে"
+        },
+        {
+          "letter": "B",
+          "text": "১৯৭৩ সালে"
+        },
+        {
+          "letter": "C",
+          "text": "১৯৭৪ সালে"
+        },
+        {
+          "letter": "D",
+          "text": "১৯৮১ সালে"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "স্বাধীন বাংলাদেশের প্রথম আদমশুমারি ১৯৭৪ সালে অনুষ্ঠিত হয়।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-085",
+      "questionText": "নিচের কোন কর্মসূচিকে ম্যাগনাকার্টা হিসেবে গণ্য করা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১১ দফা"
+        },
+        {
+          "letter": "B",
+          "text": "২১ দফা"
+        },
+        {
+          "letter": "C",
+          "text": "৬ দফা"
+        },
+        {
+          "letter": "D",
+          "text": "৪ দফা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "১৯৬৬ সালের ৬ দফা কর্মসূচিকে বাঙালির মুক্তির সনদ হিসেবে ম্যাগনাকার্টার সঙ্গে তুলনা করা হয়।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-086",
+      "questionText": "হিজবুল্লাহ কোন দেশ ভিত্তিক সংগঠন-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জর্ডান"
+        },
+        {
+          "letter": "B",
+          "text": "ফিলিস্তিন"
+        },
+        {
+          "letter": "C",
+          "text": "মিশর"
+        },
+        {
+          "letter": "D",
+          "text": "লেবানন"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "হিজবুল্লাহ লেবাননভিত্তিক রাজনৈতিক ও সশস্ত্র সংগঠন।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-087",
+      "questionText": "জাপানের পার্লামেন্টের নাম কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ডায়েট"
+        },
+        {
+          "letter": "B",
+          "text": "কায়েট"
+        },
+        {
+          "letter": "C",
+          "text": "লোকসভা"
+        },
+        {
+          "letter": "D",
+          "text": "ন্যাশনাল এসেম্বলী"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "জাপানের পার্লামেন্টের নাম ডায়েট (Diet)।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-088",
+      "questionText": "‘ফিফা বিশ্বকাপ ২০২৬’ কোথায় অনুষ্ঠিত হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "যুক্তরাষ্ট্র, কানাডা, মেক্সিকো"
+        },
+        {
+          "letter": "B",
+          "text": "জেনেভা, রাশিয়া, ফ্রান্স"
+        },
+        {
+          "letter": "C",
+          "text": "ভিয়েনা, অস্ট্রেলিয়া, ভেনিজুয়েলা"
+        },
+        {
+          "letter": "D",
+          "text": "কাতার, দুবাই, বাহরাইন"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "২০২৬ ফিফা বিশ্বকাপ যুক্তরাষ্ট্র, কানাডা ও মেক্সিকো—এই তিন দেশে যৌথভাবে অনুষ্ঠিত হবে।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-089",
+      "questionText": "SDG জাতিসংঘের কততম সাধারণ পরিষদে গৃহীত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫৫ তম"
+        },
+        {
+          "letter": "B",
+          "text": "৭০ তম"
+        },
+        {
+          "letter": "C",
+          "text": "৭২ তম"
+        },
+        {
+          "letter": "D",
+          "text": "৭৩ তম"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "টেকসই উন্নয়ন লক্ষ্য (SDG) ২০১৫ সালে জাতিসংঘ সাধারণ পরিষদের ৭০তম অধিবেশনে গৃহীত হয়।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-090",
+      "questionText": "থাইল্যান্ডের মুদ্রার নাম কি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "লিরা"
+        },
+        {
+          "letter": "B",
+          "text": "ক্রোনা"
+        },
+        {
+          "letter": "C",
+          "text": "বাথ"
+        },
+        {
+          "letter": "D",
+          "text": "রিঙ্গিত"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "থাইল্যান্ডের মুদ্রার নাম বাথ।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-092",
+      "questionText": "IMF এর সদর দপ্তর কোথায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ওয়াশিংটন ডিসি"
+        },
+        {
+          "letter": "B",
+          "text": "নিউইয়র্ক"
+        },
+        {
+          "letter": "C",
+          "text": "জেনেভা"
+        },
+        {
+          "letter": "D",
+          "text": "রোম"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "আন্তর্জাতিক মুদ্রা তহবিলের (IMF) সদর দপ্তর যুক্তরাষ্ট্রের ওয়াশিংটন ডিসিতে।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-093",
+      "questionText": "জাতিসংঘের প্রথম মহাসচিব কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "উ থান্ট"
+        },
+        {
+          "letter": "B",
+          "text": "ট্রিগভেলি"
+        },
+        {
+          "letter": "C",
+          "text": "দ্যাগ হ্যামারশোল্ড"
+        },
+        {
+          "letter": "D",
+          "text": "গুতেরেস"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "জাতিসংঘের প্রথম মহাসচিব ছিলেন নরওয়ের ট্রিগভে লি।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-094",
+      "questionText": "জ্বালানি তেল উৎপাদনে শীর্ষে কোন দেশ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "যুক্তরাষ্ট্র"
+        },
+        {
+          "letter": "B",
+          "text": "যুক্তরাজ্য"
+        },
+        {
+          "letter": "C",
+          "text": "ইরাক"
+        },
+        {
+          "letter": "D",
+          "text": "সৌদি আরব"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বর্তমানে জ্বালানি তেল উৎপাদনে বিশ্বে শীর্ষে যুক্তরাষ্ট্র।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-095",
+      "questionText": "‘লেইস ফেয়ার’ নীতি নিচের কোনটির সাথে সম্পর্কযুক্ত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সমাজতান্ত্রিক"
+        },
+        {
+          "letter": "B",
+          "text": "খেলাধুলা"
+        },
+        {
+          "letter": "C",
+          "text": "গণতন্ত্র"
+        },
+        {
+          "letter": "D",
+          "text": "মুক্তবাজার"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘লেইস ফেয়ার’ অর্থ সরকারি হস্তক্ষেপ ছাড়া মুক্তবাজার অর্থনীতি।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-096",
+      "questionText": "কোনটি জলবায়ুর উপাদান নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বায়ু প্রবাহ"
+        },
+        {
+          "letter": "B",
+          "text": "বারিপাত"
+        },
+        {
+          "letter": "C",
+          "text": "সমুদ্র স্রোত"
+        },
+        {
+          "letter": "D",
+          "text": "বায়ুর আদ্রতা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "তাপমাত্রা, বৃষ্টিপাত, বায়ুপ্রবাহ ও আর্দ্রতা জলবায়ুর উপাদান; সমুদ্রস্রোত জলবায়ুর নিয়ন্ত্রক, উপাদান নয়।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-097",
+      "questionText": "সবজি চাষ বিদ্যাকে কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Horticulture"
+        },
+        {
+          "letter": "B",
+          "text": "Aroboriculture"
+        },
+        {
+          "letter": "C",
+          "text": "Floriculture"
+        },
+        {
+          "letter": "D",
+          "text": "Vegiculture"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ফল-ফুল ও সবজি চাষের বিদ্যাকে Horticulture (উদ্যানবিদ্যা) বলে।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-098",
+      "questionText": "বাংলাদেশের সবচেয়ে কম ভূমিকম্প ঝুঁকিপূর্ণ অঞ্চল কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "উত্তর-পশ্চিম"
+        },
+        {
+          "letter": "B",
+          "text": "দক্ষিণ"
+        },
+        {
+          "letter": "C",
+          "text": "দক্ষিণ-পশ্চিম"
+        },
+        {
+          "letter": "D",
+          "text": "মধ্য অঞ্চল"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "বাংলাদেশের ভূমিকম্প ঝুঁকি মানচিত্রে দক্ষিণ-পশ্চিমাঞ্চল সবচেয়ে কম ঝুঁকিপূর্ণ অঞ্চলে পড়ে।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-099",
+      "questionText": "রক্তে Platelet এর কাজ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "02 পরিবহন"
+        },
+        {
+          "letter": "B",
+          "text": "সংক্রমণ প্রতিরোধ"
+        },
+        {
+          "letter": "C",
+          "text": "রক্ত জমাট বাঁধতে সাহায্য করে"
+        },
+        {
+          "letter": "D",
+          "text": "রক্তের pH নির্ধারণ করে"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "রক্তের অনুচক্রিকা (Platelet) কাটা স্থানে রক্ত জমাট বাঁধতে সাহায্য করে।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-100",
+      "questionText": "কম্পিউটার থেকে কম্পিউটারে তথ্য আদান-প্রদানেকে কী বলা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ইন্টারনেট"
+        },
+        {
+          "letter": "B",
+          "text": "ইন্টারকম"
+        },
+        {
+          "letter": "C",
+          "text": "ই-মেইল"
+        },
+        {
+          "letter": "D",
+          "text": "ইন্টারস্পিড"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ইন্টারনেটের মাধ্যমে এক কম্পিউটার থেকে অন্য কম্পিউটারে তথ্য আদান-প্রদান করা যায়।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
     {
       "id": "JOBQ-0328",
       "questionText": "বাংলাদেশের জাতীয় সংসদের মোট আসন সংখ্যা কত?",

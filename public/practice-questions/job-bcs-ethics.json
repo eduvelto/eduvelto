@@ -1,0 +1,876 @@
+{
+  "slug": "job-bcs-ethics",
+  "bank": "job",
+  "kind": "practice",
+  "exam": "bcs",
+  "examBn": "বিসিএস",
+  "subject": "ethics",
+  "subjectBn": "ethics",
+  "count": 32,
+  "questions": [
+    {
+      "id": "PYQ-BCS43-191",
+      "questionText": "‘কর্তব্যের জন্য কর্তব্য’–ধারণাটির প্রবর্তক কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ইমানুয়েল কান্ট"
+        },
+        {
+          "letter": "B",
+          "text": "হার্বাট স্পেন্সার"
+        },
+        {
+          "letter": "C",
+          "text": "বার্ট্রান্ড রাসেল"
+        },
+        {
+          "letter": "D",
+          "text": "অ্যারিস্টটল"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘কর্তব্যের জন্য কর্তব্য’ (duty for duty's sake) ইমানুয়েল কান্টের নীতিদর্শনের মূল কথা।",
+      "topic": "Ethics",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-192",
+      "questionText": "‘Human Society in Ethics and Politics’ গ্রন্থের লেখক কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্লেটো"
+        },
+        {
+          "letter": "B",
+          "text": "রুসো"
+        },
+        {
+          "letter": "C",
+          "text": "বাট্রান্ড রাসেল"
+        },
+        {
+          "letter": "D",
+          "text": "জন স্টুয়ার্ট মিল"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "বার্ট্রান্ড রাসেল ১৯৫৪ সালে 'Human Society in Ethics and Politics' গ্রন্থটি রচনা করেন।",
+      "topic": "Ethics",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-193",
+      "questionText": "‘শাসক যদি মহৎগুণসম্পন্ন হয় তাহলে আইন নিষ্প্রয়োজন, আর শাসক যদি মহৎগুণসম্পুন্ন না হয়। তাহলে আইন অকার্যকার’–এটি কে বলেছেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সক্রেটিস"
+        },
+        {
+          "letter": "B",
+          "text": "প্লেটো"
+        },
+        {
+          "letter": "C",
+          "text": "অ্যারিস্টটল"
+        },
+        {
+          "letter": "D",
+          "text": "বেনথাম"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "প্লেটোর মতে শাসক সৎ ও গুণবান হলে আইনের প্রয়োজন হয় না, আর শাসক গুণহীন হলে আইন কার্যকর হয় না।",
+      "topic": "Ethics",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-194",
+      "questionText": "নৈতিক মূল্যবোধের উৎস কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সমাজ"
+        },
+        {
+          "letter": "B",
+          "text": "নৈতিক চেতনা"
+        },
+        {
+          "letter": "C",
+          "text": "রাষ্ট্র"
+        },
+        {
+          "letter": "D",
+          "text": "ধর্ম"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "নৈতিক মূল্যবোধের মূল উৎস মানুষের নৈতিক চেতনা, যা ভালো-মন্দের বোধ জাগায়।",
+      "topic": "Ethics",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-196",
+      "questionText": "উৎপত্তিগত অর্থে governance শব্দটি কোন ভাষা থেকে এসেছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ল্যাটিন"
+        },
+        {
+          "letter": "B",
+          "text": "গ্রিক"
+        },
+        {
+          "letter": "C",
+          "text": "হিব্রু"
+        },
+        {
+          "letter": "D",
+          "text": "ফারসি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "governance শব্দটি গ্রিক 'kybernan' থেকে এসেছে, যার অর্থ পরিচালনা করা বা শাসন করা।",
+      "topic": "Ethics",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-197",
+      "questionText": "সুশাসনের মূল ভিত্তি কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মূল্যবোধ"
+        },
+        {
+          "letter": "B",
+          "text": "আইনের শাসন"
+        },
+        {
+          "letter": "C",
+          "text": "গণতন্ত্র"
+        },
+        {
+          "letter": "D",
+          "text": "আমলাতন্ত্র"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "আইনের শাসন ছাড়া সুশাসন সম্ভব নয়, তাই এটিই সুশাসনের মূল ভিত্তি।",
+      "topic": "Ethics",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-198",
+      "questionText": "কোন নৈতিক মানদণ্ডটি সর্বোচ্চ সুখের উপর গুরুত্ব প্রদান করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আত্মস্বার্থবাদ"
+        },
+        {
+          "letter": "B",
+          "text": "পারার্থবাদ"
+        },
+        {
+          "letter": "C",
+          "text": "পূর্ণতাবাদ"
+        },
+        {
+          "letter": "D",
+          "text": "উপযোগবাদ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "উপযোগবাদ সর্বোচ্চ সংখ্যক মানুষের সর্বোচ্চ সুখকে নৈতিক মানদণ্ড হিসেবে ধরে।",
+      "topic": "Ethics",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-199",
+      "questionText": "বাংলাদেশে কত সালে জাতীয় শুদ্ধচার কৌশল প্রণয়ন করা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২০১০"
+        },
+        {
+          "letter": "B",
+          "text": "২০১১"
+        },
+        {
+          "letter": "C",
+          "text": "২০১২"
+        },
+        {
+          "letter": "D",
+          "text": "২০১৩"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "বাংলাদেশে জাতীয় শুদ্ধাচার কৌশল ২০১২ সালে প্রণয়ন করা হয়।",
+      "topic": "Ethics",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-200",
+      "questionText": "বিশ্বব্যাংকের মতে সুশাসনের উপাদান কয়টি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩টি"
+        },
+        {
+          "letter": "B",
+          "text": "৫টি"
+        },
+        {
+          "letter": "C",
+          "text": "৪টি"
+        },
+        {
+          "letter": "D",
+          "text": "৬টি"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "বিশ্বব্যাংকের সুশাসনের ছয়টি মাত্রা রয়েছে—কণ্ঠস্বর ও জবাবদিহি, রাজনৈতিক স্থিতি, সরকারের কার্যকারিতা, নিয়ন্ত্রক মান, আইনের শাসন ও দুর্নীতি নিয়ন্ত্রণ।",
+      "topic": "Ethics",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS44-176",
+      "questionText": "যে গুণের মাধ্যমে মানুষ ‘ভুল’ ও ‘শুদ্ধ’-এর পার্থক্য নির্ধারণ করতে পারে, তা হচ্ছে–",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সততা"
+        },
+        {
+          "letter": "B",
+          "text": "সদাচার"
+        },
+        {
+          "letter": "C",
+          "text": "কর্তব্যবােধ"
+        },
+        {
+          "letter": "D",
+          "text": "মূল্যবােধ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "মূল্যবোধের মাধ্যমে মানুষ ভুল ও শুদ্ধের পার্থক্য নির্ধারণ করতে পারে।",
+      "topic": "Ethics",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-177",
+      "questionText": "‘জাতীর শুদ্ধাচার কৌশল অনুসারে ‘শুদ্ধাচার হচ্ছে —-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শুদ্ধ ভাবে কার্যসম্পাদনের কৌশল"
+        },
+        {
+          "letter": "B",
+          "text": "সরকারী কর্মকর্তাদের আচরণের মানদণ্ড"
+        },
+        {
+          "letter": "C",
+          "text": "সততা ও নৈতিকতা দ্বারা প্রভাবিত আচরণগত উৎকর্ষ"
+        },
+        {
+          "letter": "D",
+          "text": "দৈনন্দিন কার্যক্রমে অনুসৃতব্য মানদণ্ড"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "জাতীয় শুদ্ধাচার কৌশল অনুসারে শুদ্ধাচার হলো সততা ও নৈতিকতা দ্বারা প্রভাবিত আচরণগত উৎকর্ষ।",
+      "topic": "Ethics",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-178",
+      "questionText": "বাংলাদেশে দুনীতিকে দণ্ডনীয় ঘােষণা করা হয়েছে যে বিধানে—–",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৮৬০ সালে প্রণীত দণ্ডবিধিতে"
+        },
+        {
+          "letter": "B",
+          "text": "২০০৪ সালে প্রণীত দুর্নীতি দমন কমিশন আইনে"
+        },
+        {
+          "letter": "C",
+          "text": "২০১৮ সালে প্রণীত সরকারী কর্মচারী (শৃখলা ও আপীল) বিধিমালাতে"
+        },
+        {
+          "letter": "D",
+          "text": "উপরের সবগুলোতে"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "দণ্ডবিধি ১৮৬০, দুর্নীতি দমন কমিশন আইন ২০০৪ ও সরকারি কর্মচারী শৃঙ্খলা বিধিমালা ২০১৮—সবগুলোতেই দুর্নীতিকে দণ্ডনীয় করা হয়েছে।",
+      "topic": "Ethics",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-179",
+      "questionText": "অর্থনৈতিক ক্ষেত্রে সুশাসন প্রতিষ্ঠিত হলে—-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বিনিয়ােগ বৃদ্ধি পায়"
+        },
+        {
+          "letter": "B",
+          "text": "দুর্নীতি দূর হয়"
+        },
+        {
+          "letter": "C",
+          "text": "প্রতিষ্ঠানের সুনাম হয়"
+        },
+        {
+          "letter": "D",
+          "text": "যােগাযােগ বৃদ্ধি পায়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "অর্থনৈতিক ক্ষেত্রে সুশাসন থাকলে বিনিয়োগকারীদের আস্থা বাড়ে, ফলে বিনিয়োগ বৃদ্ধি পায়।",
+      "topic": "Ethics",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-180",
+      "questionText": "জাতিসংঘের দুর্নীতিবিরােধী কনভেনশনের নাম —–",
+      "options": [
+        {
+          "letter": "A",
+          "text": "UNCLOS"
+        },
+        {
+          "letter": "B",
+          "text": "UNCTAD"
+        },
+        {
+          "letter": "C",
+          "text": "UNCAC"
+        },
+        {
+          "letter": "D",
+          "text": "CEDAW"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "জাতিসংঘের দুর্নীতিবিরোধী কনভেনশনের নাম UNCAC (United Nations Convention against Corruption)।",
+      "topic": "Ethics",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-181",
+      "questionText": "গণতান্ত্রিক মূল্যবােধের সবচেয়ে গুরুত্বপূর্ণ উপাদান—-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নেতৃত্বের প্রতি আনুগত্য"
+        },
+        {
+          "letter": "B",
+          "text": "স্বচ্ছ নির্বাচন কমিশন"
+        },
+        {
+          "letter": "C",
+          "text": "শক্তিশালী রাজনৈতিক দল"
+        },
+        {
+          "letter": "D",
+          "text": "পরমতসহিষ্ণুতা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "পরমতসহিষ্ণুতা—অন্যের মতকে সহ্য করা—গণতান্ত্রিক মূল্যবোধের সবচেয়ে গুরুত্বপূর্ণ উপাদান।",
+      "topic": "Ethics",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-182",
+      "questionText": "সরকারি সিদ্ধান্তের ক্ষেত্রে স্বার্থের সংঘাত’ (conflict of interest’) এর উদ্ভব হয় যখন গৃহীতব্য সিদ্ধান্তের সঙ্গে ——–",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সিদ্ধান্ত গ্রহণকারী কর্মকর্তার নিজের বা পরিবারের সদস্যদের স্বার্থ জড়িত থাকে"
+        },
+        {
+          "letter": "B",
+          "text": "প্রভাবশালী ব্যক্তি বা ব্যক্তিবর্গের স্বার্থ জড়িত থাকে"
+        },
+        {
+          "letter": "C",
+          "text": "সরকারি স্বার্থ জড়িত থাকে"
+        },
+        {
+          "letter": "D",
+          "text": "উর্ধ্বতন কর্তৃপক্ষের স্বার্থ জড়িত থাকে"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সিদ্ধান্ত গ্রহণকারী কর্মকর্তা বা তাঁর পরিবারের স্বার্থ সিদ্ধান্তের সঙ্গে জড়িত থাকলেই স্বার্থের সংঘাত হয়।",
+      "topic": "Ethics",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-183",
+      "questionText": "রাষ্ট্র ও সমাজে দুর্নীতিপ্রবণতার জন্য সবচেয়ে বেশি দায়ী—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আইনের প্রয়ােগের অভাব"
+        },
+        {
+          "letter": "B",
+          "text": "নৈতিকতা ও মূল্যবােধের অভাব"
+        },
+        {
+          "letter": "C",
+          "text": "দুর্বল পরিবীক্ষণ ব্যবস্থা"
+        },
+        {
+          "letter": "D",
+          "text": "অসৎ নেতৃত্ব"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "আইনের প্রয়োগের অভাব থাকলে দুর্নীতি দমন হয় না, তাই একে রাষ্ট্র ও সমাজে দুর্নীতিপ্রবণতার প্রধান কারণ ধরা হয়।",
+      "topic": "Ethics",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-184",
+      "questionText": "প্রাথমিকভাবে একজন মানুষের মানবীয় গুণাবলি ও সামাজিক মূল্যবােধের বিকাশ ঘটে —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সমাজে বসবাসের মাধ্যমে"
+        },
+        {
+          "letter": "B",
+          "text": "বিদ্যালয়ে"
+        },
+        {
+          "letter": "C",
+          "text": "পরিবারে"
+        },
+        {
+          "letter": "D",
+          "text": "রাষ্ট্রের মাধ্যমে"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "মানুষের মানবীয় গুণাবলি ও সামাজিক মূল্যবোধের বিকাশ প্রথমে পরিবারেই ঘটে।",
+      "topic": "Ethics",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-185",
+      "questionText": "সততার জন্য সদিচ্ছার কথা বলেছেন—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ডেকার্ট"
+        },
+        {
+          "letter": "B",
+          "text": "ডেভিড হিউম"
+        },
+        {
+          "letter": "C",
+          "text": "ইমানুয়েল কান্ট"
+        },
+        {
+          "letter": "D",
+          "text": "জন লক"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "কান্টের মতে সদিচ্ছা (good will) ছাড়া কোনো কিছুই নিঃশর্তভাবে ভালো নয়; সততার ভিত্তি এই সদিচ্ছা।",
+      "topic": "Ethics",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS45-200",
+      "questionText": "সুশাসনের মূলভিত্তি –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গণতন্ত্র"
+        },
+        {
+          "letter": "B",
+          "text": "আমলাতন্ত্র"
+        },
+        {
+          "letter": "C",
+          "text": "আইনের শাসন"
+        },
+        {
+          "letter": "D",
+          "text": "মূলুবোধ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "আইনের শাসন ছাড়া সুশাসন হয় না, তাই আইনের শাসনই সুশাসনের মূলভিত্তি।",
+      "topic": "Ethics",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-199",
+      "questionText": "শর্তহীন আদেশ' ধারণাটির প্রবর্তক কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অ্যারিস্টটল"
+        },
+        {
+          "letter": "B",
+          "text": "বার্ট্রান্ড রাসেল"
+        },
+        {
+          "letter": "C",
+          "text": "হার্বার্ট স্পেন্সার"
+        },
+        {
+          "letter": "D",
+          "text": "ইমানুয়েল কান্ট"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "শর্তহীন আদেশ (categorical imperative) ইমানুয়েল কান্টের নীতিশাস্ত্রের মূল ধারণা।",
+      "topic": "Ethics",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-198",
+      "questionText": "মূল্যবোধের উৎস কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ধর্ম"
+        },
+        {
+          "letter": "B",
+          "text": "সমাজ"
+        },
+        {
+          "letter": "C",
+          "text": "নৈতিক চেতনা"
+        },
+        {
+          "letter": "D",
+          "text": "রাষ্ট্র"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ধর্ম মানুষের আচরণের নৈতিক মানদণ্ড দেয়, তাই মূল্যবোধের প্রধান উৎস হিসেবে ধর্মকে ধরা হয়।",
+      "topic": "Ethics",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-197",
+      "questionText": "নৈতিকতা ও সততা দ্বারা প্রভাবিত আচরণগত উৎকর্ষকে কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শুদ্ধাচার"
+        },
+        {
+          "letter": "B",
+          "text": "মূল্যবোধ"
+        },
+        {
+          "letter": "C",
+          "text": "মানবিকতা"
+        },
+        {
+          "letter": "D",
+          "text": "সফলতা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "নৈতিকতা ও সততা দ্বারা প্রভাবিত আচরণের উৎকর্ষই মূল্যবোধ, যা মানুষের কাজের ভালো-মন্দ নির্ধারণ করে।",
+      "topic": "Ethics",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-196",
+      "questionText": "‘জ্ঞান হয় পুণ্য’—এই উক্তিটি কার?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বেশিস"
+        },
+        {
+          "letter": "B",
+          "text": "সক্রেটিস"
+        },
+        {
+          "letter": "C",
+          "text": "এ্যারিস্টটল"
+        },
+        {
+          "letter": "D",
+          "text": "প্লেটো"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘জ্ঞানই পুণ্য’ সক্রেটিসের বিখ্যাত উক্তি—তাঁর মতে সত্যিকারের জ্ঞান মানুষকে পুণ্যের পথে চালিত করে।",
+      "topic": "Ethics",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-194",
+      "questionText": "সুশাসন প্রত্যয়টির উদ্ভাবক কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ইউরোপীয় ইউনিয়ন"
+        },
+        {
+          "letter": "B",
+          "text": "আই, এল, ও"
+        },
+        {
+          "letter": "C",
+          "text": "বিশ্বব্যাংক"
+        },
+        {
+          "letter": "D",
+          "text": "জাতিসংঘ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সুশাসন (good governance) ধারণাটি বিশ্বব্যাংক প্রথম ব্যবহার ও জনপ্রিয় করে, তাই এর উদ্ভাবক হিসেবে বিশ্বব্যাংককে ধরা হয়।",
+      "topic": "Ethics",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-193",
+      "questionText": "\"Utilitarianism' গ্রন্থের লেখক কে ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জন স্টুয়ার্ট মিল"
+        },
+        {
+          "letter": "B",
+          "text": "ইমানুয়েল কান্ট"
+        },
+        {
+          "letter": "C",
+          "text": "বার্ট্রান্ড রাসেল"
+        },
+        {
+          "letter": "D",
+          "text": "জেরেনি বেস্থাম"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Utilitarianism (১৮৬১) জন স্টুয়ার্ট মিলের লেখা; উপযোগবাদের প্রধান প্রবক্তা তিনিই।",
+      "topic": "Ethics",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-191",
+      "questionText": "ভালো-মন্দ কোন ধরনের মূল্যবোধ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নৈতিক"
+        },
+        {
+          "letter": "B",
+          "text": "অর্থনৈতিক"
+        },
+        {
+          "letter": "C",
+          "text": "রাজনৈতিক"
+        },
+        {
+          "letter": "D",
+          "text": "সামাজিক"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ভালো-মন্দ, ন্যায়-অন্যায়ের বিচার নৈতিকতার বিষয়, তাই এটি নৈতিক মূল্যবোধ।",
+      "topic": "Ethics",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS47-193",
+      "questionText": "জনগণের নৈতিকতা নিশ্চিতকরণের উদ্দেশ্যে রাষ্ট্র যে ব্যবস্থা গ্রহণ করে, তা সংবিধানের কোন অনুচ্ছেদে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অনুচ্ছেদ–২১"
+        },
+        {
+          "letter": "B",
+          "text": "অনুচ্ছেদ–১৮"
+        },
+        {
+          "letter": "C",
+          "text": "অনুচ্ছেদ–২৮"
+        },
+        {
+          "letter": "D",
+          "text": "অনুচ্ছেদ–২৬"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বাংলাদেশের সংবিধানের ১৮ অনুচ্ছেদে জনস্বাস্থ্য ও নৈতিকতার উন্নয়নের কথা বলা হয়েছে।",
+      "topic": "Ethics",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-194",
+      "questionText": "সরকারি নিয়োগে–নির্ধারিত সুযোগের সমতা সংবিধান অনুযায়ী কোন বিভাগে পড়ে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মৌলিক বিষয়"
+        },
+        {
+          "letter": "B",
+          "text": "মানবাধিকার"
+        },
+        {
+          "letter": "C",
+          "text": "মৌলিক অধিকার"
+        },
+        {
+          "letter": "D",
+          "text": "নিয়ম ও শর্তাদি"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সংবিধানের ২৯ অনুচ্ছেদে সরকারি নিয়োগে সুযোগের সমতার কথা বলা হয়েছে, যা মৌলিক অধিকারের অংশ।",
+      "topic": "Ethics",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-195",
+      "questionText": "মানুষের মধ্যে সামাজিক মূল্যবোধ গড়ে ওঠে—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আইনগত বাধ্যবাধকতার মাধ্যমে"
+        },
+        {
+          "letter": "B",
+          "text": "সামাজিকীকরণের মাধ্যমে"
+        },
+        {
+          "letter": "C",
+          "text": "অর্থনৈতিক প্রণোদনার মাধ্যমে"
+        },
+        {
+          "letter": "D",
+          "text": "উন্নত প্রযুক্তি অনুসরণের মাধ্যমে"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "পরিবার, শিক্ষা ও সমাজের সঙ্গে মিথস্ক্রিয়ার মাধ্যমে মানুষ মূল্যবোধ শেখে; এই প্রক্রিয়াই সামাজিকীকরণ।",
+      "topic": "Ethics",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-196",
+      "questionText": "“বাংলাদেশ” নামক রাষ্ট্রের ভিত্তি কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মৌলিক মানবাধিকার ও স্বাধীনতার নিশ্চয়তা"
+        },
+        {
+          "letter": "B",
+          "text": "মানুষের মর্যাদা ও সৃজনশীলতায় সমতা"
+        },
+        {
+          "letter": "C",
+          "text": "প্রশাসনের সকল পর্যায়ে জনগণের অংশগ্রহণ"
+        },
+        {
+          "letter": "D",
+          "text": "উপরের সবগুলো"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সংবিধানের প্রস্তাবনায় মৌলিক মানবাধিকার ও স্বাধীনতার নিশ্চয়তা, মানুষের মর্যাদা ও সমতা এবং সব পর্যায়ে জনগণের অংশগ্রহণের কথা আছে।",
+      "topic": "Ethics",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-199",
+      "questionText": "জাতিসংঘের সাধারণ পরিষদের দুর্নীতি বিরোধী আন্তর্জাতিক কমিটি গঠিত হয় কত সালে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩১ জানুয়ারি ২০০৩"
+        },
+        {
+          "letter": "B",
+          "text": "৩১ অক্টোবর ২০০৬"
+        },
+        {
+          "letter": "C",
+          "text": "৩১ অক্টোবর ২০০৩"
+        },
+        {
+          "letter": "D",
+          "text": "২১ ফেব্রুয়ারি ২০০৮"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "জাতিসংঘের দুর্নীতিবিরোধী কনভেনশন (UNCAC) সাধারণ পরিষদে গৃহীত হয় ২০০৩ সালের ৩১ অক্টোবর।",
+      "topic": "Ethics",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    }
+  ]
+}

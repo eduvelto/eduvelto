@@ -1,0 +1,1011 @@
+{
+  "slug": "job-bank-computer-ict",
+  "bank": "job",
+  "kind": "practice",
+  "exam": "bank",
+  "examBn": "ব্যাংক",
+  "subject": "computer-ict",
+  "subjectBn": "computer-ict",
+  "count": 37,
+  "questions": [
+    {
+      "id": "PYQ-BANK-2024-087",
+      "questionText": "In MICR, ‘C’ stands for –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Character"
+        },
+        {
+          "letter": "B",
+          "text": "Code"
+        },
+        {
+          "letter": "C",
+          "text": "Color"
+        },
+        {
+          "letter": "D",
+          "text": "Computer"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "MICR-এর পূর্ণরূপ Magnetic Ink Character Recognition; C = Character।",
+      "topic": "computer-ict",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-088",
+      "questionText": "What is the meaning of OMR?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Optical Mark Reader"
+        },
+        {
+          "letter": "B",
+          "text": "Optical Message Reader"
+        },
+        {
+          "letter": "C",
+          "text": "Optical Message Render"
+        },
+        {
+          "letter": "D",
+          "text": "Optical Mark Render"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "OMR-এর পূর্ণরূপ Optical Mark Reader।",
+      "topic": "computer-ict",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-089",
+      "questionText": "———-is the common language for Al.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Lisp"
+        },
+        {
+          "letter": "B",
+          "text": "Java"
+        },
+        {
+          "letter": "C",
+          "text": "PHP"
+        },
+        {
+          "letter": "D",
+          "text": "Python"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "বর্তমানে AI-এর কাজে সবচেয়ে প্রচলিত ভাষা Python।",
+      "topic": "computer-ict",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-090",
+      "questionText": "Which of the following is not a valid data type in MS Excel?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Number"
+        },
+        {
+          "letter": "B",
+          "text": "Label"
+        },
+        {
+          "letter": "C",
+          "text": "Character"
+        },
+        {
+          "letter": "D",
+          "text": "Date/Time"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Excel-এর তথ্যের ধরন Number, Label ও Date/Time; Character কোনো তথ্যের ধরন নয়।",
+      "topic": "computer-ict",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-091",
+      "questionText": "In MS Word, CTRL+E will result in –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Table"
+        },
+        {
+          "letter": "B",
+          "text": "Centre alignment"
+        },
+        {
+          "letter": "C",
+          "text": "Exit from MS Word"
+        },
+        {
+          "letter": "D",
+          "text": "Underlined text"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "MS Word-এ Ctrl+E চাপলে লেখা মাঝখানে (centre) সারিবদ্ধ হয়।",
+      "topic": "computer-ict",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-092",
+      "questionText": "Word processing, spreadsheet, and photo-editing are examples of-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Application Software"
+        },
+        {
+          "letter": "B",
+          "text": "System Software"
+        },
+        {
+          "letter": "C",
+          "text": "Web Development Software"
+        },
+        {
+          "letter": "D",
+          "text": "Platform Software"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Word processing, spreadsheet ও photo-editing—এগুলো ব্যবহারকারীর কাজের জন্য তৈরি Application Software।",
+      "topic": "computer-ict",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-093",
+      "questionText": "In order to save a Word document as a web page you need to –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Put the appropriate graphics and links on the document"
+        },
+        {
+          "letter": "B",
+          "text": "Save the document in simple text format"
+        },
+        {
+          "letter": "C",
+          "text": "Use your web browser as an editor and save as URL"
+        },
+        {
+          "letter": "D",
+          "text": "Save as HTML"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Word ডকুমেন্টকে ওয়েবপেজ হিসেবে সংরক্ষণ করতে Save as HTML করতে হয়।",
+      "topic": "computer-ict",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-094",
+      "questionText": "Which of the following will translate images of text, drawings, and photos into digital form?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Digitizer"
+        },
+        {
+          "letter": "B",
+          "text": "Modem"
+        },
+        {
+          "letter": "C",
+          "text": "Scanner"
+        },
+        {
+          "letter": "D",
+          "text": "Keyboard"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "স্ক্যানার ছবি, লেখা ও আঁকা ছবিকে ডিজিটাল রূপে রূপান্তর করে।",
+      "topic": "computer-ict",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-095",
+      "questionText": "A pixel is –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Computer program that draws picture"
+        },
+        {
+          "letter": "B",
+          "text": "Picture stored in the secondary memory"
+        },
+        {
+          "letter": "C",
+          "text": "The smallest resolvable part of a picture"
+        },
+        {
+          "letter": "D",
+          "text": "Virus"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Pixel হলো ছবির ক্ষুদ্রতম ভাগ, যা আলাদাভাবে দেখা যায়।",
+      "topic": "computer-ict",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-096",
+      "questionText": "Ctrl, Shift, and Alt are called——–keys.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Alphanumeric"
+        },
+        {
+          "letter": "B",
+          "text": "Modifier"
+        },
+        {
+          "letter": "C",
+          "text": "Adjustment"
+        },
+        {
+          "letter": "D",
+          "text": "Function"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Ctrl, Shift ও Alt অন্য কী-এর সঙ্গে মিলে কাজ করে বলে এগুলোকে Modifier key বলে।",
+      "topic": "computer-ict",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-091",
+      "questionText": "What is the address length of IPv6?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "32-bit"
+        },
+        {
+          "letter": "B",
+          "text": "64-bit"
+        },
+        {
+          "letter": "C",
+          "text": "128-bit"
+        },
+        {
+          "letter": "D",
+          "text": "256-bit"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "IPv6 ঠিকানার দৈর্ঘ্য ১২৮ বিট।",
+      "topic": "computer-ict",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-092",
+      "questionText": "Which of the following is not a data visualization tool?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Power Bl"
+        },
+        {
+          "letter": "B",
+          "text": "Tableau"
+        },
+        {
+          "letter": "C",
+          "text": "MySQL"
+        },
+        {
+          "letter": "D",
+          "text": "Looker"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "MySQL একটি ডেটাবেজ সফটওয়্যার, তথ্য চিত্রায়ণের (visualization) টুল নয়।",
+      "topic": "computer-ict",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-093",
+      "questionText": "Name of the word processing application in Work suit is:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Word"
+        },
+        {
+          "letter": "B",
+          "text": "Express"
+        },
+        {
+          "letter": "C",
+          "text": "Pages"
+        },
+        {
+          "letter": "D",
+          "text": "Docx"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Apple-এর iWork স্যুটের word processing অ্যাপ Pages।",
+      "topic": "computer-ict",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-094",
+      "questionText": "Which one is not an AI tool?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Copilot"
+        },
+        {
+          "letter": "B",
+          "text": "ChatGPT"
+        },
+        {
+          "letter": "C",
+          "text": "Volt"
+        },
+        {
+          "letter": "D",
+          "text": "DeepSeek"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Copilot, ChatGPT ও DeepSeek AI টুল; Volt AI টুল নয়।",
+      "topic": "computer-ict",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-095",
+      "questionText": "Which one is the open source operating system?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Linux"
+        },
+        {
+          "letter": "B",
+          "text": "iOS"
+        },
+        {
+          "letter": "C",
+          "text": "Windows"
+        },
+        {
+          "letter": "D",
+          "text": "Google"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Linux একটি ওপেন সোর্স অপারেটিং সিস্টেম।",
+      "topic": "computer-ict",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-096",
+      "questionText": "In a computer, which unit is responsible for fetching and executing instructions?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ALU"
+        },
+        {
+          "letter": "B",
+          "text": "Motherboard"
+        },
+        {
+          "letter": "C",
+          "text": "Control Unit"
+        },
+        {
+          "letter": "D",
+          "text": "RAM"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Control Unit নির্দেশনা সংগ্রহ (fetch) ও কার্যকর (execute) করার দায়িত্বে থাকে।",
+      "topic": "computer-ict",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-097",
+      "questionText": "A macro in software like Excel is used to:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Zoom sheet"
+        },
+        {
+          "letter": "B",
+          "text": "Automate tasks"
+        },
+        {
+          "letter": "C",
+          "text": "Size font"
+        },
+        {
+          "letter": "D",
+          "text": "Encrypt files"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Macro দিয়ে একাধিক ধাপের কাজ এক ক্লিকে স্বয়ংক্রিয়ভাবে করা যায়।",
+      "topic": "computer-ict",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-098",
+      "questionText": "Which data structure uses a Last In, First Out (LIFO) principle?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Queue"
+        },
+        {
+          "letter": "B",
+          "text": "Stack"
+        },
+        {
+          "letter": "C",
+          "text": "Hash table"
+        },
+        {
+          "letter": "D",
+          "text": "Array"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Stack-এ শেষে ঢোকা উপাদান প্রথমে বের হয়—এটাই LIFO নীতি।",
+      "topic": "computer-ict",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-099",
+      "questionText": "Which of the following is not an open-source software?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Libre Office"
+        },
+        {
+          "letter": "B",
+          "text": "Mozilla Firefox"
+        },
+        {
+          "letter": "C",
+          "text": "Microsoft Excel"
+        },
+        {
+          "letter": "D",
+          "text": "Ubuntu"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Microsoft Excel বাণিজ্যিক সফটওয়্যার; LibreOffice, Firefox ও Ubuntu ওপেন সোর্স।",
+      "topic": "computer-ict",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-100",
+      "questionText": "Which kind of memory has the highest access speed?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "HDD"
+        },
+        {
+          "letter": "B",
+          "text": "SSD"
+        },
+        {
+          "letter": "C",
+          "text": "RAM"
+        },
+        {
+          "letter": "D",
+          "text": "Cache"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Cache মেমোরি CPU-এর সবচেয়ে কাছে থাকে এবং RAM, SSD ও HDD-এর চেয়ে অনেক দ্রুত তথ্য সরবরাহ করে, তাই এর access speed সর্বোচ্চ।",
+      "topic": "computer-ict",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-091",
+      "questionText": "What does “lot” mean?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Internet of Tools"
+        },
+        {
+          "letter": "B",
+          "text": "Input over Technology"
+        },
+        {
+          "letter": "C",
+          "text": "Internet of Things"
+        },
+        {
+          "letter": "D",
+          "text": "Interconnected Optical Transmission"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘IoT’ অর্থ Internet of Things—ইন্টারনেটে যুক্ত বিভিন্ন যন্ত্রের নেটওয়ার্ক।",
+      "topic": "computer-ict",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-092",
+      "questionText": "What type of software is an operating system?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Application Software"
+        },
+        {
+          "letter": "B",
+          "text": "System Software"
+        },
+        {
+          "letter": "C",
+          "text": "Utility Software"
+        },
+        {
+          "letter": "D",
+          "text": "Development Software"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "অপারেটিং সিস্টেম হার্ডওয়্যার পরিচালনা করে বলে এটি system software।",
+      "topic": "computer-ict",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-095",
+      "questionText": "What kind of device is a joystick?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Input device"
+        },
+        {
+          "letter": "B",
+          "text": "Output device"
+        },
+        {
+          "letter": "C",
+          "text": "Processing device"
+        },
+        {
+          "letter": "D",
+          "text": "Storage device"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "জয়স্টিক দিয়ে কম্পিউটারে নির্দেশনা দেওয়া হয়, তাই এটি input device।",
+      "topic": "computer-ict",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-096",
+      "questionText": "What is the main function of a firewall in a computer network?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Cooling the CPU"
+        },
+        {
+          "letter": "B",
+          "text": "Filtering incoming and outgoing traffic"
+        },
+        {
+          "letter": "C",
+          "text": "Increasing Internet speed"
+        },
+        {
+          "letter": "D",
+          "text": "Managing user passwords"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ফায়ারওয়াল নেটওয়ার্কের আগত ও নির্গত ট্রাফিক যাচাই করে অননুমোদিত প্রবেশ ঠেকায়।",
+      "topic": "computer-ict",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-097",
+      "questionText": "Which of the following statements about RAM is not correct?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "RAM is faster than SSD"
+        },
+        {
+          "letter": "B",
+          "text": "RAM is volatile"
+        },
+        {
+          "letter": "C",
+          "text": "RAM stores data permanently"
+        },
+        {
+          "letter": "D",
+          "text": "RAM improves multitasking"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "RAM উদ্বায়ী মেমোরি—বিদ্যুৎ বন্ধ হলে এর তথ্য মুছে যায়, তাই ‘স্থায়ীভাবে সংরক্ষণ করে’ কথাটি ভুল।",
+      "topic": "computer-ict",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-098",
+      "questionText": "What is the purpose of using CAPTCHA?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Scanning for viruses"
+        },
+        {
+          "letter": "B",
+          "text": "Encrypting data"
+        },
+        {
+          "letter": "C",
+          "text": "Differentiating between humans and robots"
+        },
+        {
+          "letter": "D",
+          "text": "Sharing files"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "CAPTCHA মানুষ ও রোবটের মধ্যে পার্থক্য করতে ব্যবহৃত হয়।",
+      "topic": "computer-ict",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-099",
+      "questionText": "Which of the following is not a characteristic of solid-state drives (SSDs)?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Non-volatile storage"
+        },
+        {
+          "letter": "B",
+          "text": "Slower than HDD"
+        },
+        {
+          "letter": "C",
+          "text": "No moving parts"
+        },
+        {
+          "letter": "D",
+          "text": "More durable than HDD"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "SSD HDD-এর চেয়ে দ্রুত, কারণ এতে কোনো চলমান অংশ নেই; ‘HDD-এর চেয়ে ধীর’ কথাটি SSD-এর বৈশিষ্ট্য নয়।",
+      "topic": "computer-ict",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-100",
+      "questionText": "Which company developed the Android operating system?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Apple"
+        },
+        {
+          "letter": "B",
+          "text": "Microsoft"
+        },
+        {
+          "letter": "C",
+          "text": "Google"
+        },
+        {
+          "letter": "D",
+          "text": "IBM"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "অ্যান্ড্রয়েড অপারেটিং সিস্টেমটি গুগলের তৈরি।",
+      "topic": "computer-ict",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-091",
+      "questionText": "Which number system is primarily used internally by digital computers?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Decimal"
+        },
+        {
+          "letter": "B",
+          "text": "Octal"
+        },
+        {
+          "letter": "C",
+          "text": "Binary"
+        },
+        {
+          "letter": "D",
+          "text": "Hexadecimal"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ডিজিটাল কম্পিউটার অভ্যন্তরীণভাবে বাইনারি (০ ও ১) সংখ্যা পদ্ধতি ব্যবহার করে।",
+      "topic": "computer-ict",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-092",
+      "questionText": "What is the decimal equivalent of the binary number 1010?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "8"
+        },
+        {
+          "letter": "B",
+          "text": "10"
+        },
+        {
+          "letter": "C",
+          "text": "12"
+        },
+        {
+          "letter": "D",
+          "text": "14"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "১০১০ বাইনারি = ৮ + ২ = ১০ দশমিক।",
+      "topic": "computer-ict",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-093",
+      "questionText": "Which protocol is used to securely transfer web pages between a browser and a web server?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "FTP"
+        },
+        {
+          "letter": "B",
+          "text": "SMTP"
+        },
+        {
+          "letter": "C",
+          "text": "HTTPS"
+        },
+        {
+          "letter": "D",
+          "text": "POP3"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "HTTPS ব্রাউজার ও সার্ভারের মধ্যে ওয়েবপেজ এনক্রিপ্ট করে নিরাপদে পাঠায়।",
+      "topic": "computer-ict",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-094",
+      "questionText": "Which of the following provides an additional layer of security beyond a password?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Browser Cache"
+        },
+        {
+          "letter": "B",
+          "text": "File Compression"
+        },
+        {
+          "letter": "C",
+          "text": "Two-Factor Authentication"
+        },
+        {
+          "letter": "D",
+          "text": "Disk Defragmentation"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Two-Factor Authentication পাসওয়ার্ডের পাশাপাশি দ্বিতীয় একটি যাচাই ধাপ যোগ করে।",
+      "topic": "computer-ict",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-095",
+      "questionText": "Which of the following is an example of cloud computing?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Using a calculator offline"
+        },
+        {
+          "letter": "B",
+          "text": "Storing files in Google Drive"
+        },
+        {
+          "letter": "C",
+          "text": "Printing a document"
+        },
+        {
+          "letter": "D",
+          "text": "Installing additional RAM"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Google Drive-এ ফাইল রাখলে তা ইন্টারনেটের মাধ্যমে দূরবর্তী সার্ভারে সংরক্ষিত হয় ও যেকোনো ডিভাইস থেকে পাওয়া যায়—এটাই ক্লাউড কম্পিউটিং।",
+      "topic": "computer-ict",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-096",
+      "questionText": "Which of the following best describes Machine Learning?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A method of physically repairing computers"
+        },
+        {
+          "letter": "B",
+          "text": "A technique for increasing Internet bandwidth"
+        },
+        {
+          "letter": "C",
+          "text": "A process of manually entering data into databases"
+        },
+        {
+          "letter": "D",
+          "text": "A method enabling computers to learn patterns from data"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Machine Learning-এ কম্পিউটার প্রচুর তথ্য থেকে প্যাটার্ন শিখে নতুন তথ্যের ক্ষেত্রে সিদ্ধান্ত নেয়।",
+      "topic": "computer-ict",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-097",
+      "questionText": "The speed of a processor is measured in –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Hertz"
+        },
+        {
+          "letter": "B",
+          "text": "Byte"
+        },
+        {
+          "letter": "C",
+          "text": "Bit"
+        },
+        {
+          "letter": "D",
+          "text": "Pixel"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "প্রসেসরের গতি মানে প্রতি সেকেন্ডে কত চক্রে কাজ হয়, তাই এর একক Hertz (Hz)।",
+      "topic": "computer-ict",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-099",
+      "questionText": "Which protocol is used for sending emails?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "HTTP"
+        },
+        {
+          "letter": "B",
+          "text": "FTP"
+        },
+        {
+          "letter": "C",
+          "text": "SMTP"
+        },
+        {
+          "letter": "D",
+          "text": "POP3"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "SMTP (Simple Mail Transfer Protocol) দিয়ে মেইল পাঠানো হয়; POP3 দিয়ে মেইল নামানো হয়।",
+      "topic": "computer-ict",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-100",
+      "questionText": "Which technology allows multiple users to share one physical machine?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Cloud Computing"
+        },
+        {
+          "letter": "B",
+          "text": "Blockchain"
+        },
+        {
+          "letter": "C",
+          "text": "Machine Learning"
+        },
+        {
+          "letter": "D",
+          "text": "Internet of Things"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ক্লাউড কম্পিউটিংয়ে ভার্চুয়ালাইজেশনের মাধ্যমে একটিই ভৌত মেশিনের সম্পদ একাধিক ব্যবহারকারী ভাগ করে ব্যবহার করেন।",
+      "topic": "computer-ict",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    }
+  ]
+}

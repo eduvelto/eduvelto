@@ -6,7 +6,7 @@
   "examBn": "প্রাথমিক শিক্ষক",
   "subject": "Bangla",
   "subjectBn": "বাংলা",
-  "count": 226,
+  "count": 248,
   "questions": [
     {
       "id": "JOBQ-I501",
@@ -3922,6 +3922,600 @@
       "topic": "সমার্থক ও বিপরীত শব্দ",
       "difficulty": "easy",
       "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "PYQ-PRIMARY-2023-004",
+      "questionText": "চর্যাপদ কোন ছন্দে লেখা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "স্বরবৃত্ত"
+        },
+        {
+          "letter": "B",
+          "text": "নিম্নবৃত্ত"
+        },
+        {
+          "letter": "C",
+          "text": "অক্ষরবৃত্ত"
+        },
+        {
+          "letter": "D",
+          "text": "মাত্রাবৃত্ত"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "চর্যাপদ মাত্রাবৃত্ত ছন্দে রচিত।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Primary Assistant Teacher MCQ Exam, 1st Phase, 8 December 2023 (DPE)"
+    },
+    {
+      "id": "PYQ-PRIMARY-2023-007",
+      "questionText": "বঙ্গবন্ধু শেখ মুজিবুর রহমান রচিত ‘কারাগারের রোজনামচা’ এর গ্রন্থস্বত্ব কার?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বাংলাদেশ আওয়ামী লীগ"
+        },
+        {
+          "letter": "B",
+          "text": "বঙ্গবন্ধু কন্যা শেখ হাসিনা এবং শেখ রেহানা"
+        },
+        {
+          "letter": "C",
+          "text": "সি আর আই"
+        },
+        {
+          "letter": "D",
+          "text": "বঙ্গবন্ধু মেমোরিয়াল ট্রাস্ট"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘কারাগারের রোজনামচা’ গ্রন্থের গ্রন্থস্বত্ব বঙ্গবন্ধু মেমোরিয়াল ট্রাস্টের।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Primary Assistant Teacher MCQ Exam, 1st Phase, 8 December 2023 (DPE)"
+    },
+    {
+      "id": "PYQ-PRIMARY-2023-008",
+      "questionText": "কোন ক্ষেত্রে বিভক্তির প্রয়োজন হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কারক"
+        },
+        {
+          "letter": "B",
+          "text": "সন্ধি"
+        },
+        {
+          "letter": "C",
+          "text": "প্রকৃতি"
+        },
+        {
+          "letter": "D",
+          "text": "সমাস"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "কারক নির্ণয়ে বিভক্তির প্রয়োজন হয়—বিভক্তি দিয়েই কারক চেনা যায়।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Primary Assistant Teacher MCQ Exam, 1st Phase, 8 December 2023 (DPE)"
+    },
+    {
+      "id": "PYQ-PRIMARY-2023-012",
+      "questionText": "বাগযন্ত্রে অংশ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দাঁত"
+        },
+        {
+          "letter": "B",
+          "text": "সবকটি"
+        },
+        {
+          "letter": "C",
+          "text": "স্বরযন্ত্র"
+        },
+        {
+          "letter": "D",
+          "text": "ফুসফুস"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "দাঁত, স্বরযন্ত্র ও ফুসফুস—সবই ধ্বনি উৎপাদনে কাজ করে, তাই সবকটি বাগযন্ত্রের অংশ।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Primary Assistant Teacher MCQ Exam, 1st Phase, 8 December 2023 (DPE)"
+    },
+    {
+      "id": "PYQ-PRIMARY-2023-014",
+      "questionText": "চাঁদ মুখ এর ব্যাসবাক্য নিচের কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চাঁদের মত দেখতে মুখ"
+        },
+        {
+          "letter": "B",
+          "text": "চাঁদ রূপ মুখ"
+        },
+        {
+          "letter": "C",
+          "text": "চাঁদ মুখের ন্যায়"
+        },
+        {
+          "letter": "D",
+          "text": "চাঁদ মুখ যার"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘চাঁদ মুখ’ উপমিত কর্মধারয়; এর ব্যাসবাক্য ‘চাঁদের মত দেখতে মুখ’।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Primary Assistant Teacher MCQ Exam, 1st Phase, 8 December 2023 (DPE)"
+    },
+    {
+      "id": "PYQ-PRIMARY-2023-017",
+      "questionText": "‘কাক নিন্দ্রা’ শব্দটি অর্থ –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অনিষ্ট চিন্তা"
+        },
+        {
+          "letter": "B",
+          "text": "কপট নিদ্রা"
+        },
+        {
+          "letter": "C",
+          "text": "অগভীর সতর্ক নিদ্রা"
+        },
+        {
+          "letter": "D",
+          "text": "কাকের নিদ্রার ন্যায়"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘কাক নিদ্রা’ বলতে অগভীর সতর্ক ঘুম বোঝায়—কাক যেমন সজাগ থেকে ঘুমায়।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Primary Assistant Teacher MCQ Exam, 1st Phase, 8 December 2023 (DPE)"
+    },
+    {
+      "id": "PYQ-PRIMARY-2023-020",
+      "questionText": "‘বেসাতি’ শব্দের প্রকৃত অর্থ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আশ্রয়"
+        },
+        {
+          "letter": "B",
+          "text": "নির্লজ্জতা"
+        },
+        {
+          "letter": "C",
+          "text": "কেনাবেচা"
+        },
+        {
+          "letter": "D",
+          "text": "বস্ত্র"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘বেসাতি’ শব্দের অর্থ কেনাবেচা বা ব্যবসা-বাণিজ্য।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Primary Assistant Teacher MCQ Exam, 1st Phase, 8 December 2023 (DPE)"
+    },
+    {
+      "id": "PYQ-PRIMARY-2023-021",
+      "questionText": "বাগাড়ম্বর শব্দের সন্ধিবিচ্ছেদ –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বাক্‌ + আড়ম্বর"
+        },
+        {
+          "letter": "B",
+          "text": "বাগ + অম্বর"
+        },
+        {
+          "letter": "C",
+          "text": "বাক + অম্বর"
+        },
+        {
+          "letter": "D",
+          "text": "বাগ্‌ + আড়ম্বর"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বাক্ + আড়ম্বর = বাগাড়ম্বর; ক্ ও আ মিলে গ হয় (ব্যঞ্জন সন্ধি)।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Primary Assistant Teacher MCQ Exam, 1st Phase, 8 December 2023 (DPE)"
+    },
+    {
+      "id": "PYQ-PRIMARY-2023-023",
+      "questionText": "‘নন্দিনী ’ এর নিচের প্রতিশব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সুন্দরী"
+        },
+        {
+          "letter": "B",
+          "text": "ননদিনী"
+        },
+        {
+          "letter": "C",
+          "text": "তনয়া"
+        },
+        {
+          "letter": "D",
+          "text": "মিনাক্ষী"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘নন্দিনী’ অর্থ কন্যা; ‘তনয়া’ও কন্যার সমার্থক।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Primary Assistant Teacher MCQ Exam, 1st Phase, 8 December 2023 (DPE)"
+    },
+    {
+      "id": "PYQ-PRIMARY-2023-024",
+      "questionText": "কাজী নজরুল ইসলামকে উৎসর্গ করে রবীন্দ্রনাথ ঠাকুরের রচনা-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তাসের দেশ"
+        },
+        {
+          "letter": "B",
+          "text": "বসন্ত"
+        },
+        {
+          "letter": "C",
+          "text": "কালের যাত্রা"
+        },
+        {
+          "letter": "D",
+          "text": "ক্ষণিকা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "রবীন্দ্রনাথ ঠাকুর তাঁর ‘বসন্ত’ গীতিনাট্যটি কাজী নজরুল ইসলামকে উৎসর্গ করেন।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Primary Assistant Teacher MCQ Exam, 1st Phase, 8 December 2023 (DPE)"
+    },
+    {
+      "id": "PYQ-PRIMARY-2023-027",
+      "questionText": "‘দিনের আলো ও সন্ধ্যার মিলন’ এক কথায় বলে-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সন্ধ্যাকাল"
+        },
+        {
+          "letter": "B",
+          "text": "আলোছায়া"
+        },
+        {
+          "letter": "C",
+          "text": "সায়াহ্ন"
+        },
+        {
+          "letter": "D",
+          "text": "গোধূলী"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "দিনের আলো ও সন্ধ্যার মিলনক্ষণকে ‘গোধূলি’ বলে।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Primary Assistant Teacher MCQ Exam, 1st Phase, 8 December 2023 (DPE)"
+    },
+    {
+      "id": "PYQ-PRIMARY-2023-028",
+      "questionText": "‘অর্বাচীন’ শব্দের বিপরীত শব্দটি-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বোকা"
+        },
+        {
+          "letter": "B",
+          "text": "প্রাচীন"
+        },
+        {
+          "letter": "C",
+          "text": "নবীন"
+        },
+        {
+          "letter": "D",
+          "text": "অনির্বাচিত"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘অর্বাচীন’ মানে নতুন বা আধুনিককালের; এর বিপরীত ‘প্রাচীন’।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Primary Assistant Teacher MCQ Exam, 1st Phase, 8 December 2023 (DPE)"
+    },
+    {
+      "id": "PYQ-PRIMARY-2023-030",
+      "questionText": "সাহিত্যিক শওকত ওসমানের প্রকৃত নাম কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ওসমান গনী"
+        },
+        {
+          "letter": "B",
+          "text": "শেখ আজিজুর রহমান"
+        },
+        {
+          "letter": "C",
+          "text": "শওকত আলী"
+        },
+        {
+          "letter": "D",
+          "text": "আহমেদ আজিজ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সাহিত্যিক শওকত ওসমানের প্রকৃত নাম শেখ আজিজুর রহমান।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Primary Assistant Teacher MCQ Exam, 1st Phase, 8 December 2023 (DPE)"
+    },
+    {
+      "id": "PYQ-PRIMARY-2023-031",
+      "questionText": "নিচের কোন বানানটি শুদ্ধ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নিশীথিনী"
+        },
+        {
+          "letter": "B",
+          "text": "নিশিথীনী"
+        },
+        {
+          "letter": "C",
+          "text": "নিশীথিনি"
+        },
+        {
+          "letter": "D",
+          "text": "নিশীথীনিি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘নিশীথিনী’ বানানটিই শুদ্ধ; বাকিগুলোতে হ্রস্ব-দীর্ঘ স্বরের ভুল আছে।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Primary Assistant Teacher MCQ Exam, 1st Phase, 8 December 2023 (DPE)"
+    },
+    {
+      "id": "PYQ-PRIMARY-2023-032",
+      "questionText": "সাহিত্যিক মীর মোশাররফ হোসেনের জন্মস্থান কোন জেলায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কুষ্টিয়া"
+        },
+        {
+          "letter": "B",
+          "text": "টাঙ্গাইল"
+        },
+        {
+          "letter": "C",
+          "text": "পাবনা"
+        },
+        {
+          "letter": "D",
+          "text": "ফেনী"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "মীর মোশাররফ হোসেন কুষ্টিয়া জেলার লাহিনীপাড়ায় জন্মগ্রহণ করেন।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Primary Assistant Teacher MCQ Exam, 1st Phase, 8 December 2023 (DPE)"
+    },
+    {
+      "id": "PYQ-PRIMARY-2023-039",
+      "questionText": "সবকটা জানালা খুলে দাও না- গানটির গীতিকার কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আহমেদ ইমতিয়াজ বুলবুল"
+        },
+        {
+          "letter": "B",
+          "text": "আপেল মাহমুদ"
+        },
+        {
+          "letter": "C",
+          "text": "গাজী মাজহারুল আনোয়ার"
+        },
+        {
+          "letter": "D",
+          "text": "নজরুল ইসলাম বাবু"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘সবকটা জানালা খুলে দাও না’ গানটির গীতিকার নজরুল ইসলাম বাবু।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Primary Assistant Teacher MCQ Exam, 1st Phase, 8 December 2023 (DPE)"
+    },
+    {
+      "id": "PYQ-PRIMARY-2023-040",
+      "questionText": "নেকড়ে অরণ্য উপন্যাসের রচিয়তা –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আনোয়ার পাশা"
+        },
+        {
+          "letter": "B",
+          "text": "শওকত ওসমান"
+        },
+        {
+          "letter": "C",
+          "text": "রশীদ হায়দার"
+        },
+        {
+          "letter": "D",
+          "text": "আবু জাফর শামসুদ্দিন"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘নেকড়ে অরণ্য’ উপন্যাসের রচয়িতা শওকত ওসমান।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Primary Assistant Teacher MCQ Exam, 1st Phase, 8 December 2023 (DPE)"
+    },
+    {
+      "id": "PYQ-PRIMARY-2023-047",
+      "questionText": "কোনটি মৌলিক শব্দ",
+      "options": [
+        {
+          "letter": "A",
+          "text": "একাঙ্ক"
+        },
+        {
+          "letter": "B",
+          "text": "গোলাপ"
+        },
+        {
+          "letter": "C",
+          "text": "মানব"
+        },
+        {
+          "letter": "D",
+          "text": "ধাতব"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘গোলাপ’ শব্দকে ভাঙা যায় না, তাই এটি মৌলিক শব্দ; বাকিগুলো প্রত্যয়যোগে গঠিত।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Primary Assistant Teacher MCQ Exam, 1st Phase, 8 December 2023 (DPE)"
+    },
+    {
+      "id": "PYQ-PRIMARY-2023-060",
+      "questionText": "মুক্তিযুদ্ধের পটভূমিতে রচিত কাব্যগ্রন্থ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নেকড়ে অরণ্য"
+        },
+        {
+          "letter": "B",
+          "text": "বন্দী শিবির থেকে"
+        },
+        {
+          "letter": "C",
+          "text": "নিষিদ্ধ লোবান"
+        },
+        {
+          "letter": "D",
+          "text": "প্রিয়যোদ্ধা প্রিয়তম"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘বন্দী শিবির থেকে’ শামসুর রাহমানের মুক্তিযুদ্ধভিত্তিক কাব্যগ্রন্থ।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Primary Assistant Teacher MCQ Exam, 1st Phase, 8 December 2023 (DPE)"
+    },
+    {
+      "id": "PYQ-PRIMARY-2023-062",
+      "questionText": "শব্দের ক্ষুদ্রতম অংশকে বলা হয়-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বর্ণ"
+        },
+        {
+          "letter": "B",
+          "text": "ধ্বনি"
+        },
+        {
+          "letter": "C",
+          "text": "ভাব"
+        },
+        {
+          "letter": "D",
+          "text": "শব্দ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "শব্দের ক্ষুদ্রতম একক ধ্বনি; ধ্বনি মিলেই শব্দ গঠিত হয়।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Primary Assistant Teacher MCQ Exam, 1st Phase, 8 December 2023 (DPE)"
+    },
+    {
+      "id": "PYQ-PRIMARY-2023-063",
+      "questionText": "‘আসাদের শার্ট’ কবিতার লেখক কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শামসুর রাহমান"
+        },
+        {
+          "letter": "B",
+          "text": "আব্দুল মান্নান সৈয়দ"
+        },
+        {
+          "letter": "C",
+          "text": "অমীয় চক্রবর্তী"
+        },
+        {
+          "letter": "D",
+          "text": "আল মাহমুদ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘আসাদের শার্ট’ কবিতাটি শামসুর রাহমানের লেখা।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Primary Assistant Teacher MCQ Exam, 1st Phase, 8 December 2023 (DPE)"
+    },
+    {
+      "id": "PYQ-PRIMARY-2023-065",
+      "questionText": "জেলে ভাই ধরে মাছ মেঘের ছায়ায়- চরণটিতে ‘জেলে’ কোন কারকে কোন বিভক্তি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কর্তৃকারকে সপ্তমী"
+        },
+        {
+          "letter": "B",
+          "text": "কর্তৃকারকে প্রথমা"
+        },
+        {
+          "letter": "C",
+          "text": "কর্মকারকে প্রথমা"
+        },
+        {
+          "letter": "D",
+          "text": "কর্মকারকে সপ্তমী"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘জেলে’ এখানে কাজের কর্তা এবং শব্দের শেষে কোনো বিভক্তি নেই, তাই কর্তৃকারকে প্রথমা।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Primary Assistant Teacher MCQ Exam, 1st Phase, 8 December 2023 (DPE)"
     },
     {
       "id": "JOBQ-P001",

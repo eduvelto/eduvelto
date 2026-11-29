@@ -1,0 +1,1389 @@
+{
+  "slug": "job-bcs-ict",
+  "bank": "job",
+  "kind": "practice",
+  "exam": "bcs",
+  "examBn": "বিসিএস",
+  "subject": "ict",
+  "subjectBn": "ict",
+  "count": 51,
+  "questions": [
+    {
+      "id": "PYQ-BCS43-146",
+      "questionText": "নিচের কোনটি output device নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "monitor"
+        },
+        {
+          "letter": "B",
+          "text": "microphone"
+        },
+        {
+          "letter": "C",
+          "text": "printer"
+        },
+        {
+          "letter": "D",
+          "text": "speaker"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "মাইক্রোফোন শব্দ গ্রহণ করে কম্পিউটারে পাঠায়, তাই এটি ইনপুট ডিভাইস, আউটপুট নয়।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-147",
+      "questionText": "নিচের কোনটি একটি প্রতিষ্ঠানের ওয়েব ঠিকানাকে নির্দেশ করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "http"
+        },
+        {
+          "letter": "B",
+          "text": "WWW"
+        },
+        {
+          "letter": "C",
+          "text": "URL"
+        },
+        {
+          "letter": "D",
+          "text": "HTML"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "URL (Uniform Resource Locator) কোনো ওয়েবসাইটের ঠিকানা নির্দেশ করে।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-148",
+      "questionText": "নিচের কোন প্রযুক্তি ‘Pay as You Go’ সার্ভিস মডেল অনুসরণ করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Internet of Things (loT)"
+        },
+        {
+          "letter": "B",
+          "text": "Cloud Computing"
+        },
+        {
+          "letter": "C",
+          "text": "Client-Server Systems"
+        },
+        {
+          "letter": "D",
+          "text": "Big Data Analytics"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ক্লাউড কম্পিউটিংয়ে ব্যবহার অনুযায়ী মূল্য দিতে হয়—এটাই ‘Pay as You Go’ মডেল।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-149",
+      "questionText": "Keyboard এবং CPU –এর মধ্যে কোন পদ্ধতিতে data transmission হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Simplex"
+        },
+        {
+          "letter": "B",
+          "text": "Duplex"
+        },
+        {
+          "letter": "C",
+          "text": "Half duplex"
+        },
+        {
+          "letter": "D",
+          "text": "Triplex"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "কিবোর্ড থেকে CPU-তে তথ্য একমুখীভাবে যায়, তাই এটি Simplex transmission।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-150",
+      "questionText": "Blockchain –এর প্রতিটি block কী তথ্য বহনকরে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A hash pointer to the previews block"
+        },
+        {
+          "letter": "B",
+          "text": "Timestamp"
+        },
+        {
+          "letter": "C",
+          "text": "List of transactions"
+        },
+        {
+          "letter": "D",
+          "text": "উপরের সবগুলো"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "ব্লকচেইনের প্রতিটি ব্লকে আগের ব্লকের hash pointer, timestamp ও লেনদেনের তালিকা—সবই থাকে।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-151",
+      "questionText": "নিচের কোনটি Oper Source DBMS?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "MySQL"
+        },
+        {
+          "letter": "B",
+          "text": "Microsoft SQL Server"
+        },
+        {
+          "letter": "C",
+          "text": "Microsoft Access"
+        },
+        {
+          "letter": "D",
+          "text": "Oracle"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "MySQL ওপেন সোর্স ডেটাবেস ম্যানেজমেন্ট সিস্টেম; বাকিগুলো বাণিজ্যিক।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-152",
+      "questionText": "নিচের Job Scheduling Policy সমূহের মধ্যে কোনটি Starvation থেকে মুক্ত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Priority Scheduling"
+        },
+        {
+          "letter": "B",
+          "text": "Shortest Job First"
+        },
+        {
+          "letter": "C",
+          "text": "Youngest Job First"
+        },
+        {
+          "letter": "D",
+          "text": "Round-robin"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Round-robin-এ প্রতিটি প্রসেস নির্দিষ্ট সময়ের অংশ পায়, তাই কোনো প্রসেস অনির্দিষ্টকাল অপেক্ষা করে না—starvation হয় না।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-153",
+      "questionText": "নিচের কোন প্রযুক্তি Face Recognition System-এর সহায়ক ভূমিকা পালন করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Applied Artificial Intelligence (AI)"
+        },
+        {
+          "letter": "B",
+          "text": "Applied Internet of Things"
+        },
+        {
+          "letter": "C",
+          "text": "Virtual Reality"
+        },
+        {
+          "letter": "D",
+          "text": "উপরের কোনটিই নয়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Face Recognition System কৃত্রিম বুদ্ধিমত্তা (AI) দিয়ে মুখের বৈশিষ্ট্য শনাক্ত করে।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-154",
+      "questionText": "যে সাইবার আক্রমণ সংঘটিত হলে গ্রাহকের বৈধ অনুরোধসমূহ কোন একটি web server সম্পূর্ণ করতে ব্যর্থ হয়  টি কী নামে পরিচিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Phishing"
+        },
+        {
+          "letter": "B",
+          "text": "Man-in-the-Middle"
+        },
+        {
+          "letter": "C",
+          "text": "Denial of Service"
+        },
+        {
+          "letter": "D",
+          "text": "উপরের কোনটিই নয়"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সার্ভারকে অনুরোধের ভিড়ে অচল করে দেওয়া আক্রমণকে Denial of Service (DoS) বলে।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-155",
+      "questionText": "নিচের কোন মেমোরিটিতে Access Time সবচেয়ে কম?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Registers"
+        },
+        {
+          "letter": "B",
+          "text": "SSD"
+        },
+        {
+          "letter": "C",
+          "text": "RAM"
+        },
+        {
+          "letter": "D",
+          "text": "Cache memory"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "ক্যাশ মেমোরি CPU-র সবচেয়ে কাছে থাকায় এর access time RAM বা SSD-র চেয়ে কম।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-156",
+      "questionText": "নিচের কোনটি Bluetooth-এর IEEE standard?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "IEEE 802.15"
+        },
+        {
+          "letter": "B",
+          "text": "IEEE 802.1"
+        },
+        {
+          "letter": "C",
+          "text": "IEEE 802.3"
+        },
+        {
+          "letter": "D",
+          "text": "IEEE 802.11"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Bluetooth-এর IEEE standard হলো IEEE 802.15।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-157",
+      "questionText": "১০১১১০ বাইনারি নাম্বারের সমতুল্য ডেসিমাল নাম্বার কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪৬"
+        },
+        {
+          "letter": "B",
+          "text": "১৬"
+        },
+        {
+          "letter": "C",
+          "text": "২৪"
+        },
+        {
+          "letter": "D",
+          "text": "৫৪"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "১০১১১০₂ = ৩২ + ০ + ৮ + ৪ + ২ + ০ = ৪৬।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-158",
+      "questionText": "DNS সার্ভারের কাজ হচ্ছে — কে address-এ পরিবর্তন করা",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Email, DNS"
+        },
+        {
+          "letter": "B",
+          "text": "MAC Address, IP"
+        },
+        {
+          "letter": "C",
+          "text": "Domain name, IP"
+        },
+        {
+          "letter": "D",
+          "text": "Email, IP"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "DNS সার্ভার domain name-কে IP address-এ রূপান্তর করে।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-159",
+      "questionText": "নিচের কোন ডিভাইসটি ডিজিটাল সিগন্যালকে অ্যানালগ সিগন্যালে পরিবর্তনে ব্যবহৃত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Router"
+        },
+        {
+          "letter": "B",
+          "text": "Switch"
+        },
+        {
+          "letter": "C",
+          "text": "Modem"
+        },
+        {
+          "letter": "D",
+          "text": "HUB"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "মডেম ডিজিটাল সিগন্যালকে অ্যানালগ সিগন্যালে (ও উল্টোটা) রূপান্তর করে।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-160",
+      "questionText": "নিচের কোনটি multi-tacking operating system নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Windows"
+        },
+        {
+          "letter": "B",
+          "text": "Linux"
+        },
+        {
+          "letter": "C",
+          "text": "Windows NT"
+        },
+        {
+          "letter": "D",
+          "text": "DOS"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "DOS একসঙ্গে একাধিক কাজ চালাতে পারে না; Windows, Linux ও Windows NT multitasking OS।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS44-131",
+      "questionText": "নিচের কোনটি Structured Query Language নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Java"
+        },
+        {
+          "letter": "B",
+          "text": "MySQL"
+        },
+        {
+          "letter": "C",
+          "text": "Oracle"
+        },
+        {
+          "letter": "D",
+          "text": "উপরের সবগুলাে"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "MySQL ও Oracle ডেটাবেজ (SQL) ব্যবস্থা; Java একটি প্রোগ্রামিং ভাষা, SQL নয়।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-132",
+      "questionText": "ইন্টারনেট যােগাযোগ ব্যবস্থায় Hostname-কে IP Address-এ অনুবাদ করে–",
+      "options": [
+        {
+          "letter": "A",
+          "text": "FTP Server"
+        },
+        {
+          "letter": "B",
+          "text": "Firewall"
+        },
+        {
+          "letter": "C",
+          "text": "Gateway"
+        },
+        {
+          "letter": "D",
+          "text": "DNS Server"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "DNS Server hostname-কে IP address-এ অনুবাদ করে।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-134",
+      "questionText": "আমাজন-এর ক্লাউড প্লাটফর্ম কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Azure"
+        },
+        {
+          "letter": "B",
+          "text": "AWS"
+        },
+        {
+          "letter": "C",
+          "text": "Cloudera"
+        },
+        {
+          "letter": "D",
+          "text": "উপরের সবগুলাে"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "আমাজনের ক্লাউড প্ল্যাটফর্মের নাম AWS (Amazon Web Services)।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-135",
+      "questionText": "নিচের কোন সাইবার আক্রমণ সংঘটিত হলে গ্রাহক নিজ Computer System ব্যবহার করতে পারেন না এবং Computer System-কে ব্যবহার-উপযােগী করাতে অর্থ দাবি করা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Phishing"
+        },
+        {
+          "letter": "B",
+          "text": "Denial of Service"
+        },
+        {
+          "letter": "C",
+          "text": "Ransomware"
+        },
+        {
+          "letter": "D",
+          "text": "Man-in-the-Middle"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Ransomware কম্পিউটার আটকে দিয়ে ব্যবহার-উপযোগী করতে মুক্তিপণ দাবি করে।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-136",
+      "questionText": "SCSF-এর পূর্ণরূপ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Small Computer System Interface"
+        },
+        {
+          "letter": "B",
+          "text": "Small Computer Software Interface"
+        },
+        {
+          "letter": "C",
+          "text": "Small Computer Storage Interface"
+        },
+        {
+          "letter": "D",
+          "text": "Small Computer Standard Interface"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "SCSI-এর পূর্ণরূপ Small Computer System Interface।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-137",
+      "questionText": "নিচের কোন ডিভাইসটি ইনপুট ও আউটপুট ডিভাইস হিসাবে কাজ করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Scanner"
+        },
+        {
+          "letter": "B",
+          "text": "house"
+        },
+        {
+          "letter": "C",
+          "text": "Touch Screen"
+        },
+        {
+          "letter": "D",
+          "text": "Projector"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "টাচ স্ক্রিনে স্পর্শে ইনপুট দেওয়া যায় আবার তাতে ছবিও দেখা যায়, তাই এটি ইনপুট ও আউটপুট—দুটোই।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-138",
+      "questionText": "নিচের কোন Octal সংখ্যাটি Decimal সংখ্যা ৫৫-এর সমতুল্য?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫৫"
+        },
+        {
+          "letter": "B",
+          "text": "৭৭"
+        },
+        {
+          "letter": "C",
+          "text": "৬৭"
+        },
+        {
+          "letter": "D",
+          "text": "৮৭"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "দশমিক ৫৫ = ৬×৮+৭, তাই অক্টালে ৬৭।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-139",
+      "questionText": "নিচের কোনটি system software নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Linux"
+        },
+        {
+          "letter": "B",
+          "text": "Android"
+        },
+        {
+          "letter": "C",
+          "text": "Mozilla Firefox"
+        },
+        {
+          "letter": "D",
+          "text": "Apple iOS"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Linux, Android ও iOS সিস্টেম সফটওয়্যার; Mozilla Firefox একটি অ্যাপ্লিকেশন (ব্রাউজার)।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-140",
+      "questionText": "নিচের কোন Protocol-টি ইন্টারনেটে তথ্য আদান-প্রদানের নিরাপত্তা নিশ্চিত করে থাকে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "FTP"
+        },
+        {
+          "letter": "B",
+          "text": "HTTPS"
+        },
+        {
+          "letter": "C",
+          "text": "ICP"
+        },
+        {
+          "letter": "D",
+          "text": "DNS"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "HTTPS তথ্য এনক্রিপ্ট করে আদান-প্রদানের নিরাপত্তা দেয়।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-141",
+      "questionText": "Picornet কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Wifi Network"
+        },
+        {
+          "letter": "B",
+          "text": "on Wide Area Network"
+        },
+        {
+          "letter": "C",
+          "text": "Bluetooth Network"
+        },
+        {
+          "letter": "D",
+          "text": "5G Network"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Piconet ব্লুটুথ প্রযুক্তিতে গড়া ছোট নেটওয়ার্ক।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-142",
+      "questionText": "এক মেশিন থেকে অন্য মেশিনে ই-মেইল মেসেজ স্থানান্তর করতে কোন TCP/IP প্রটোকল ব্যবহার হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "FTP"
+        },
+        {
+          "letter": "B",
+          "text": "RPC"
+        },
+        {
+          "letter": "C",
+          "text": "SNMP"
+        },
+        {
+          "letter": "D",
+          "text": "SMTP"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এক মেইল সার্ভার থেকে অন্য সার্ভারে ই-মেইল পাঠাতে SMTP প্রটোকল ব্যবহৃত হয়।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-143",
+      "questionText": "যে কম্পিউটার প্রোগ্রাম নিজে নিজেই অন্য কম্পিউটারে ইন্টারনেটের মাধ্যমে কপি হয় তাকে — বলে।",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Program Virus"
+        },
+        {
+          "letter": "B",
+          "text": "Worms"
+        },
+        {
+          "letter": "C",
+          "text": "Trojan Horse"
+        },
+        {
+          "letter": "D",
+          "text": "Boot Virus"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Worm নিজে নিজেই নেটওয়ার্কের মাধ্যমে অন্য কম্পিউটারে কপি হয়ে ছড়ায়।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS45-153",
+      "questionText": "IPv4-এ নিচের কোনটি Google DNS Server এর IP Address?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "8.8.7.6"
+        },
+        {
+          "letter": "B",
+          "text": "8.7.8.6"
+        },
+        {
+          "letter": "C",
+          "text": "8.8.8.6"
+        },
+        {
+          "letter": "D",
+          "text": "8.8.8.8"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Google-এর প্রাথমিক DNS সার্ভারের IP ঠিকানা 8.8.8.8।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-152",
+      "questionText": "র কোনটি Spyware এর উদাহরণ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Key loggers"
+        },
+        {
+          "letter": "B",
+          "text": "Avast"
+        },
+        {
+          "letter": "C",
+          "text": "Norton"
+        },
+        {
+          "letter": "D",
+          "text": "Kasparasky"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Key logger ব্যবহারকারীর কী-চাপ গোপনে ধারণ করে, তাই এটি Spyware-এর উদাহরণ; Avast, Norton অ্যান্টিভাইরাস।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-151",
+      "questionText": "এমবেডেড সিস্টেমে সাধারণত কোন ধরনের মেমোরি ব্যবহৃত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "RAM"
+        },
+        {
+          "letter": "B",
+          "text": "হার্ডডিস্ক ড্রাইভ"
+        },
+        {
+          "letter": "C",
+          "text": "ফ্লাশ মেমোরি"
+        },
+        {
+          "letter": "D",
+          "text": "অপটিকাল ডিস্ক ড্রাইভ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এমবেডেড সিস্টেমে স্থায়ীভাবে তথ্য রাখতে ফ্ল্যাশ মেমোরি ব্যবহৃত হয়।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-149",
+      "questionText": "2 কিলোবাইট মেমোরি address করার জন্য কতটি address লাইন দরকার?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "12"
+        },
+        {
+          "letter": "B",
+          "text": "10"
+        },
+        {
+          "letter": "C",
+          "text": "11"
+        },
+        {
+          "letter": "D",
+          "text": "14"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "২ কিলোবাইট = ২০৪৮টি ঠিকানা, আর ২¹¹ = ২০৪৮; তাই ১১টি address লাইন দরকার।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-147",
+      "questionText": "নিচের কোনটি ALU-এর আউটপুট রাখার জন্য ব্যবহৃত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Register"
+        },
+        {
+          "letter": "B",
+          "text": "ROM"
+        },
+        {
+          "letter": "C",
+          "text": "Flags"
+        },
+        {
+          "letter": "D",
+          "text": "Output Unit"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ALU-এর গণনার ফল সাময়িকভাবে রেজিস্টারে রাখা হয়।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-146",
+      "questionText": "GPU-এর পূর্ণরূপ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Graph Processing Unit"
+        },
+        {
+          "letter": "B",
+          "text": "Graphic Processing Unit"
+        },
+        {
+          "letter": "C",
+          "text": "Graphics Processing Unit"
+        },
+        {
+          "letter": "D",
+          "text": "Geographical Processing Unit"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "GPU-এর পূর্ণরূপ Graphics Processing Unit।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-160",
+      "questionText": "নিচের কোনটি সার্বজনীন ডিজিটাল লজিক গেইট?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "XOR"
+        },
+        {
+          "letter": "B",
+          "text": "AND"
+        },
+        {
+          "letter": "C",
+          "text": "NOR"
+        },
+        {
+          "letter": "D",
+          "text": "OR"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "NOR গেইট দিয়ে AND, OR ও NOT—সব গেইট তৈরি করা যায়, তাই এটি সার্বজনীন গেইট।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-159",
+      "questionText": "চিকিৎসা ক্ষেত্রে কম্পিউটার এর কাজ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তথ্য সংরক্ষণ"
+        },
+        {
+          "letter": "B",
+          "text": "ইমেজ বিশ্লেষণ"
+        },
+        {
+          "letter": "C",
+          "text": "রোগী পর্যবেক্ষণ"
+        },
+        {
+          "letter": "D",
+          "text": "উপরের সবগুলো"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "চিকিৎসায় কম্পিউটার তথ্য সংরক্ষণ, ইমেজ বিশ্লেষণ ও রোগী পর্যবেক্ষণ—সব কাজেই ব্যবহৃত হয়।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-158",
+      "questionText": "প্রতারণামূলকভাবে সংবেদনশীল তথ্য যেমন পাসওয়ার্ড ও ক্রেডিট কার্ড নম্বর অর্জন করার জন্য ইন্টারনেট ব্যবহার করার অনুশীলনকে কী বলা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Phishing"
+        },
+        {
+          "letter": "B",
+          "text": "Spamming"
+        },
+        {
+          "letter": "C",
+          "text": "Ransom ware"
+        },
+        {
+          "letter": "D",
+          "text": "Sniffing"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ভুয়া বার্তায় পাসওয়ার্ড বা কার্ড নম্বর হাতিয়ে নেওয়ার কৌশলকে Phishing বলে।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-157",
+      "questionText": "একটি কম্পিউটার নেটওয়ার্কে একটি LAN-এর একাধিক ডিভাইসকে একটি WAN এর সাথে সংযুক্ত করে এমন ডিভাইস কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রাউটার"
+        },
+        {
+          "letter": "B",
+          "text": "ওয়েব সার্ভার"
+        },
+        {
+          "letter": "C",
+          "text": "ব্রীজ"
+        },
+        {
+          "letter": "D",
+          "text": "হাব"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "রাউটার LAN-কে WAN-এর সঙ্গে যুক্ত করে।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-156",
+      "questionText": "নিচের কোনটি ক্লাউড কম্পিউটিং এর বৈশিষ্ট্য নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "On-demand self service"
+        },
+        {
+          "letter": "B",
+          "text": "Broad network access"
+        },
+        {
+          "letter": "C",
+          "text": "Limited customization"
+        },
+        {
+          "letter": "D",
+          "text": "Physical ownership of servers"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "ক্লাউড কম্পিউটিংয়ে সার্ভারের মালিকানা ব্যবহারকারীর থাকে না, সেবাদাতার থাকে; তাই physical ownership এর বৈশিষ্ট্য নয়।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-154",
+      "questionText": "ফায়ারওয়ালের প্রাথমিক কাজ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সমস্ত আগত ট্রাফিক নেটওয়ার্কে ঢুকতে না দেওয়া।"
+        },
+        {
+          "letter": "B",
+          "text": "সমস্ত আগত ট্রাফিক নেটওয়ার্কে ঢুকার অনুমতি দেওয়া।"
+        },
+        {
+          "letter": "C",
+          "text": "আগত এবং বহির্গত নেটওয়ার্ক ট্রাফিক নিরীক্ষা এবং নিয়ন্ত্রণ করা।"
+        },
+        {
+          "letter": "D",
+          "text": "সমস্ত নেটওয়ার্ক ট্রাফিক এনক্রিপ্ট করা।"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ফায়ারওয়াল আগত ও বহির্গত নেটওয়ার্ক ট্রাফিক নিরীক্ষা ও নিয়ন্ত্রণ করে।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS47-147",
+      "questionText": "Precision Agriculture-এ সাধারণত নিচের কোন প্রযুক্তি ব্যবহৃত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ইনফ্রা রেড ইমেজিং"
+        },
+        {
+          "letter": "B",
+          "text": "আই.ও.টি (IoT), সেন্সর"
+        },
+        {
+          "letter": "C",
+          "text": "তার মাধ্যম সম্পন্ন নেটওয়ার্ক"
+        },
+        {
+          "letter": "D",
+          "text": "ও.এল.ই.ডি (OLED) ডিসপ্লে"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Precision Agriculture-এ IoT সেন্সর দিয়ে মাটি, আর্দ্রতা ও ফসলের তথ্য সংগ্রহ করে সঠিক সিদ্ধান্ত নেওয়া হয়।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-148",
+      "questionText": "অপারেটিং সিস্টেমে ভার্চুয়াল মেমোরি ব্যবহার করা হয়—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অনেক বেশি ডেটা সংরক্ষণের জন্য"
+        },
+        {
+          "letter": "B",
+          "text": "ক্লাউডে ডেটা সংরক্ষণের জন্য"
+        },
+        {
+          "letter": "C",
+          "text": "সেকেন্ডারি স্টোরেজ ব্যবহার করে RAM বাড়াতে"
+        },
+        {
+          "letter": "D",
+          "text": "এক্সটারনাল মেমোরি সংযোগের জন্য"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ভার্চুয়াল মেমোরিতে সেকেন্ডারি স্টোরেজের অংশ RAM-এর মতো ব্যবহার করে মেমোরি বাড়ানো হয়।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-149",
+      "questionText": "কম্পিউটার সিস্টেমের বেঞ্চমার্কিং করা হয় কোন পরিমাপের জন্য?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সিস্টেমের দাম"
+        },
+        {
+          "letter": "B",
+          "text": "সিস্টেমের কর্ম ক্ষমতা (Performance)"
+        },
+        {
+          "letter": "C",
+          "text": "তত্ত্ববিদ্যুৎ শক্তি খরচের পরিমাণ"
+        },
+        {
+          "letter": "D",
+          "text": "স্টোরেজের ধারণ ক্ষমতা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বেঞ্চমার্কিং দিয়ে কম্পিউটার সিস্টেমের কর্মক্ষমতা (performance) পরিমাপ করা হয়।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-151",
+      "questionText": "ই-কমার্সে সুরক্ষিত অনলাইন লেনদেনের প্রধান কোন প্রোটোকল ব্যবহৃত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "DHCP"
+        },
+        {
+          "letter": "B",
+          "text": "SMTP"
+        },
+        {
+          "letter": "C",
+          "text": "HTTPS"
+        },
+        {
+          "letter": "D",
+          "text": "ARP"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "HTTPS প্রোটোকল তথ্য এনক্রিপ্ট করে, তাই সুরক্ষিত অনলাইন লেনদেনে এটি ব্যবহৃত হয়।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-152",
+      "questionText": "বিভিন্ন নেটওয়ার্কের মধ্যে যোগাযোগ স্থাপনের জন্য কোন ডিভাইসটি ব্যবহৃত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রাউটার"
+        },
+        {
+          "letter": "B",
+          "text": "সুইচ"
+        },
+        {
+          "letter": "C",
+          "text": "ব্রিজ"
+        },
+        {
+          "letter": "D",
+          "text": "হাব"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "রাউটার বিভিন্ন নেটওয়ার্কের মধ্যে যোগাযোগ স্থাপন করে।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-153",
+      "questionText": "ক্লাউড কম্পিউটিং এর কোন মডেলটি অ্যাপ্লিকেশন তৈরির জন্য প্লাটফর্ম সরবরাহ করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "IaaS"
+        },
+        {
+          "letter": "B",
+          "text": "SaaS"
+        },
+        {
+          "letter": "C",
+          "text": "PaaS"
+        },
+        {
+          "letter": "D",
+          "text": "DaaS"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "PaaS মডেলে অ্যাপ্লিকেশন তৈরির জন্য প্ল্যাটফর্ম সরবরাহ করা হয়।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-155",
+      "questionText": "কোন CPU আর্কিটেকচার স্মার্টফোনে বেশি ব্যবহৃত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "X86"
+        },
+        {
+          "letter": "B",
+          "text": "X64"
+        },
+        {
+          "letter": "C",
+          "text": "Qualcomm"
+        },
+        {
+          "letter": "D",
+          "text": "RISC"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "স্মার্টফোনে ARM-ভিত্তিক RISC আর্কিটেকচারের প্রসেসর বেশি ব্যবহৃত হয়।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-156",
+      "questionText": "কম্পিউটার টার্ন অন এর সময় সঠিক অর্ডার কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "POST -> Kernel -> Bootloader"
+        },
+        {
+          "letter": "B",
+          "text": "Kernel -> POST -> Bootloader"
+        },
+        {
+          "letter": "C",
+          "text": "Kernel -> Bootloader -> POST"
+        },
+        {
+          "letter": "D",
+          "text": "POST -> Bootloader -> Kernel"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "কম্পিউটার চালু হলে প্রথমে POST, তারপর Bootloader, সবশেষে Kernel লোড হয়।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-157",
+      "questionText": "কোন ধরণের স্টোরেজ ডিভাইস সবচেয়ে দ্রুত গতি সম্পন্ন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "HDD"
+        },
+        {
+          "letter": "B",
+          "text": "Floppy Disk"
+        },
+        {
+          "letter": "C",
+          "text": "SSD"
+        },
+        {
+          "letter": "D",
+          "text": "SSHHD"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "SSD-তে কোনো ঘূর্ণায়মান ডিস্ক নেই, তাই এটি HDD-র চেয়ে অনেক দ্রুত।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-158",
+      "questionText": "ধরা যাক Algorithm A এর রানিং টাইম O(n^2) এবং Algorithm B এর রানিং টাইম O(n). তাহলে নিচের কোনটি সবচেয়ে সত্যিক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Algorithm A, Algorithm B এর চেয়ে ধীর গতির"
+        },
+        {
+          "letter": "B",
+          "text": "Algorithm A, Algorithm B এর চেয়ে দ্রুত গতির"
+        },
+        {
+          "letter": "C",
+          "text": "Algorithm A, Algorithm B এর চেয়ে asymptotically ধীর গতির"
+        },
+        {
+          "letter": "D",
+          "text": "Algorithm B সর্বদা Algorithm A এর চেয়ে দ্রুত চলবে"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "O(n²) অ্যালগরিদম বড় n-এর ক্ষেত্রে O(n) অ্যালগরিদমের চেয়ে asymptotically ধীর।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-159",
+      "questionText": "LLM চালানোর জন্য ন্যূনতম কম্পিউটারের কোন যন্ত্রাংশ সবচেয়ে বেশি গুরুত্বপূর্ণ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "RAM"
+        },
+        {
+          "letter": "B",
+          "text": "Processor"
+        },
+        {
+          "letter": "C",
+          "text": "Graphics Card"
+        },
+        {
+          "letter": "D",
+          "text": "Storage Device"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "LLM চালাতে বিপুল সমান্তরাল গণনা লাগে, যা Graphics Card (GPU) সবচেয়ে ভালোভাবে করে।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-160",
+      "questionText": "Quantum Computing এর জনক কাকে মনে করা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "David Deutsch"
+        },
+        {
+          "letter": "B",
+          "text": "Richard Feynman"
+        },
+        {
+          "letter": "C",
+          "text": "Paul Benioff"
+        },
+        {
+          "letter": "D",
+          "text": "Alexei Kitaev"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "কোয়ান্টাম কম্পিউটিংয়ের ধারণার জনক হিসেবে রিচার্ড ফাইনম্যানকে ধরা হয়।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    }
+  ]
+}

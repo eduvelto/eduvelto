@@ -6,7 +6,7 @@
   "examBn": "বিসিএস",
   "subject": "Mental Ability",
   "subjectBn": "মানসিক দক্ষতা",
-  "count": 226,
+  "count": 259,
   "questions": [
     {
       "id": "JOBQ-G201",
@@ -5866,6 +5866,897 @@
       "topic": "ধারা",
       "difficulty": "easy",
       "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "PYQ-BCS43-176",
+      "questionText": "“ঙ, ঞ, ণ, …” ধারার পরবর্তী অক্ষর কী হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ঠ"
+        },
+        {
+          "letter": "B",
+          "text": "ম"
+        },
+        {
+          "letter": "C",
+          "text": "ন"
+        },
+        {
+          "letter": "D",
+          "text": "র"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ঙ, ঞ, ণ—এগুলো বর্গের পঞ্চম (নাসিক্য) বর্ণের ধারা; পরেরটি ন।",
+      "topic": "Mental Ability",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-177",
+      "questionText": "‘A’ ‘B’ –এর চেয়ে দ্বিগুণ কাজ করতে পারে; তারা দু’জন একত্রে একটি কাজ ১৪ দিনে শেষ করতে পারে। ‘A’ একা কাজটি কতদিনে করতে পারবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১২ দিনে"
+        },
+        {
+          "letter": "B",
+          "text": "২৪ দিনে"
+        },
+        {
+          "letter": "C",
+          "text": "২১ দিনে"
+        },
+        {
+          "letter": "D",
+          "text": "১৫ দিনে"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "A-এর গতি B-এর দ্বিগুণ হলে মোট কাজের ৩ ভাগের ২ ভাগ A করে; দুজনে ১৪ দিনে করলে মোট কাজ ৪২ একক, A একা ৪২/২ = ২১ দিনে করবে।",
+      "topic": "Mental Ability",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-178",
+      "questionText": "‘DRIVE is to LICENCE as BREATHE is to ______ এই বক্তব্যের শূন্যস্থানে কোন বিকল্পটি বসবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "OXYGEN"
+        },
+        {
+          "letter": "B",
+          "text": "ATMOSPHERE"
+        },
+        {
+          "letter": "C",
+          "text": "WINDPIPE"
+        },
+        {
+          "letter": "D",
+          "text": "INHALE"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "গাড়ি চালাতে যেমন লাইসেন্স দরকার, শ্বাস নিতে তেমনি অক্সিজেন দরকার।",
+      "topic": "Mental Ability",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-179",
+      "questionText": "একটি প্রতিষ্ঠানের ৪০% কর্মচারী আন্ডারগ্রাজুয়েট, অবশিষ্ট কর্মচারীদের ৫০% গ্রাজুয়েট এবং অবশিষ্ট ১৮০ জন পা েস্টগ্রাজুয়েট। প্রতিষ্ঠানটির কতজন কর্মচারী গ্রাজুয়েট?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৮০"
+        },
+        {
+          "letter": "B",
+          "text": "২৪০"
+        },
+        {
+          "letter": "C",
+          "text": "৩০০"
+        },
+        {
+          "letter": "D",
+          "text": "৩৬০"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "মোট কর্মচারী ৬০০ জন হলে আন্ডারগ্রাজুয়েট ২৪০, অবশিষ্ট ৩৬০-এর অর্ধেক ১৮০ গ্রাজুয়েট ও বাকি ১৮০ পোস্টগ্রাজুয়েট মেলে।",
+      "topic": "Mental Ability",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-180",
+      "questionText": "যদি ROSE কে লেকা হয় 6821, CHAIR কে হয় 73456 এবং PREACH লেখা হয় 961473 তাহলে–এর কোড কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "246173"
+        },
+        {
+          "letter": "B",
+          "text": "214673"
+        },
+        {
+          "letter": "C",
+          "text": "214763"
+        },
+        {
+          "letter": "D",
+          "text": "216473"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "অক্ষরগুলোর কোড: S=2, E=1, A=4, R=6, C=7, H=3; তাই SEARCH = 214673।",
+      "topic": "Mental Ability",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-182",
+      "questionText": "DC DE FE ?? HG HI সিরিজের প্রশ্নবোধক চিহ্নে স্থানে কোন বিকল্পটি বসবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "DE"
+        },
+        {
+          "letter": "B",
+          "text": "ED"
+        },
+        {
+          "letter": "C",
+          "text": "FG"
+        },
+        {
+          "letter": "D",
+          "text": "GF"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "জোড়াগুলোতে প্রথম অক্ষর দুবার করে বাড়ে (D, D, F, F, H, H) ও দ্বিতীয় অক্ষর C, E, G, I ধারায় বাড়ে; তাই শূন্যস্থানে FG।",
+      "topic": "Mental Ability",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-183",
+      "questionText": "প্রতিযোগিতায় সবসময় কী থাকে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "topic"
+        },
+        {
+          "letter": "B",
+          "text": "examination"
+        },
+        {
+          "letter": "C",
+          "text": "party"
+        },
+        {
+          "letter": "D",
+          "text": "participant"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "প্রতিযোগিতা হতে হলে প্রতিযোগী (participant) থাকতেই হবে।",
+      "topic": "Mental Ability",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-184",
+      "questionText": "একটি ছবি দেখিয়ে তিন্নী বললো, ‘সে আমার দাদার একমাত্র ছেলের ছেলে’ ছবির ছেলেটির সাথে তিন্নীর সম্পর্ক কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভাই"
+        },
+        {
+          "letter": "B",
+          "text": "চাচা"
+        },
+        {
+          "letter": "C",
+          "text": "ছেলে"
+        },
+        {
+          "letter": "D",
+          "text": "কোন সম্পর্ক নেই"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "দাদার একমাত্র ছেলে মানে তিন্নীর বাবা; বাবার ছেলে তিন্নীর ভাই।",
+      "topic": "Mental Ability",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-186",
+      "questionText": "নিচের কোন শব্দটি ভিন্ন ধরনের?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চাঁদ"
+        },
+        {
+          "letter": "B",
+          "text": "প্লুটো"
+        },
+        {
+          "letter": "C",
+          "text": "মঙ্গল"
+        },
+        {
+          "letter": "D",
+          "text": "পৃথিবী"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "চাঁদ পৃথিবীর উপগ্রহ; প্লুটো, মঙ্গল ও পৃথিবী গ্রহ (প্লুটো বামন গ্রহ)।",
+      "topic": "Mental Ability",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-188",
+      "questionText": "নিচের শব্দগুলোর মধ্যে ৩টি সমগোত্রীয়। কোন শব্দটি আলাদা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Conventional"
+        },
+        {
+          "letter": "B",
+          "text": "Peculiar"
+        },
+        {
+          "letter": "C",
+          "text": "Conservative"
+        },
+        {
+          "letter": "D",
+          "text": "Traditional"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Conventional, Conservative ও Traditional—তিনটিই প্রচলিত রীতির অর্থ দেয়; Peculiar অর্থ অস্বাভাবিক, তাই আলাদা।",
+      "topic": "Mental Ability",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-189",
+      "questionText": "এক ব্যক্তি ৫ মাইল পশ্চিমে, ২ মাইল দক্ষিণে, এর পর আবার ৫ মাইল পশ্চিমে যায়। যাত্ৰাস্থান থেকে তার সরাসরি দূরত্ব কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৮ মাইল"
+        },
+        {
+          "letter": "B",
+          "text": "১৫ মাইল"
+        },
+        {
+          "letter": "C",
+          "text": "১২ মাইল"
+        },
+        {
+          "letter": "D",
+          "text": "উপরের কোনটি নয়"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "পশ্চিমে মোট ১০ মাইল ও দক্ষিণে ২ মাইল গেলে সরাসরি দূরত্ব √(10²+2²) = √104 ≈ ১০.২ মাইল, যা কোনো বিকল্পেই নেই।",
+      "topic": "Mental Ability",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS44-187",
+      "questionText": "P এবং Q দুই ভাই। R এবং S দুই বোন। P- এর ছেলে হলো S- এর ভাই। তাহলে Q -হলো R- এর—-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পুত্র"
+        },
+        {
+          "letter": "B",
+          "text": "ভাই"
+        },
+        {
+          "letter": "C",
+          "text": "পিতা"
+        },
+        {
+          "letter": "D",
+          "text": "চাচা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "P-এর ছেলে S-এর ভাই হলে P হলো R ও S-এর পিতা; P-এর ভাই Q তাই R-এর চাচা।",
+      "topic": "Mental Ability",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-188",
+      "questionText": "স্টেপলারের সাথে যেমন স্টেপল, সুচের সাথে তেমন–",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ছিদ্র"
+        },
+        {
+          "letter": "B",
+          "text": "কাপড়"
+        },
+        {
+          "letter": "C",
+          "text": "সুতা"
+        },
+        {
+          "letter": "D",
+          "text": "সেলাই মেশিন"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "স্টেপলারে যেমন স্টেপল লাগে, সুচে তেমনি সুতা লাগে।",
+      "topic": "Mental Ability",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-189",
+      "questionText": "165135 যদি Peace হয়, তবে 1215225 হবে-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Lead"
+        },
+        {
+          "letter": "B",
+          "text": "Love"
+        },
+        {
+          "letter": "C",
+          "text": "Loop"
+        },
+        {
+          "letter": "D",
+          "text": "Castle"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "অক্ষরের বর্ণমালার অবস্থান দিয়ে PEACE=16-5-1-3-5 হয়েছে; একইভাবে LOVE=12-15-22-5, অর্থাৎ 1215225।",
+      "topic": "Mental Ability",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-192",
+      "questionText": "২০১৮ সালের ১২ জানুয়ারি শুক্রবার হলে, একই বছরের ১৭ মার্চ কী বার ছিল?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শনিবার"
+        },
+        {
+          "letter": "B",
+          "text": "সোমবার"
+        },
+        {
+          "letter": "C",
+          "text": "বৃহস্পতিবার"
+        },
+        {
+          "letter": "D",
+          "text": "শুক্রবার"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "১২ জানুয়ারি থেকে ১৭ মার্চ পর্যন্ত মোট ৬৪ দিন (১৯+২৮+১৭)। ৬৪ দিন = ৯ সপ্তাহ ১ দিন, তাই শুক্রবারের পরের দিন অর্থাৎ শনিবার।",
+      "topic": "Mental Ability",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-193",
+      "questionText": "৫, ৭, ১০, ১৪, ….. ২৫ ধারার শূন্যস্থানের সংখ্যাটি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৭"
+        },
+        {
+          "letter": "B",
+          "text": "১৮"
+        },
+        {
+          "letter": "C",
+          "text": "১৯"
+        },
+        {
+          "letter": "D",
+          "text": "২১"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "পার্থক্য ক্রমে ২, ৩, ৪, ৫ করে বাড়ছে: ৫+২=৭, ৭+৩=১০, ১০+৪=১৪, তাই ১৪+৫=১৯।",
+      "topic": "Mental Ability",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-196",
+      "questionText": "কোনো কিছুর কারণ জানতে হলে আমরা ইংরেজিতে যে প্রম্ন কির তা সাধারণত কোন শব্দটি দিয়ে শুরু হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "how"
+        },
+        {
+          "letter": "B",
+          "text": "what"
+        },
+        {
+          "letter": "C",
+          "text": "why"
+        },
+        {
+          "letter": "D",
+          "text": "who"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "কারণ জানতে চাইলে ইংরেজিতে why দিয়ে প্রশ্ন করা হয়; how মানে কীভাবে, what মানে কী, who মানে কে।",
+      "topic": "Mental Ability",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-197",
+      "questionText": "নিম্নের কোন গুচ্ছের শব্দগুলো বর্ণনানুক্রমিকভাবে সাজানো রয়েছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নিম্নোক্ত, নিদর্শন, নিরাসক্ত, নিরাময়, নিষ্ক্রিয়, নিসর্গ"
+        },
+        {
+          "letter": "B",
+          "text": "নিদর্শন, নিম্নোক্ত, নিরাময়, নিরাসক্ত, নিষ্ক্রিয়, নিসর্গ"
+        },
+        {
+          "letter": "C",
+          "text": "নিষ্ক্রিয়, নিসর্গ, নিম্নোক্ত, নিদর্শন, নিরাসক্ত, নিরাময়"
+        },
+        {
+          "letter": "D",
+          "text": "নিদর্শন, নিরাসক্ত, নিষ্ক্রিয়, নিসর্গ, নিম্নোক্ত, নিরাময়"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বর্ণানুক্রমে সাজালে দ, ম, র, ষ, স—এই ক্রমে আসে: নিদর্শন, নিম্নোক্ত, নিরাময়, নিরাসক্ত, নিষ্ক্রিয়, নিসর্গ।",
+      "topic": "Mental Ability",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-198",
+      "questionText": "যদি PLAY এর কোড ৮১২৩ এবং RHYME এর কোড ৪৯৩৬৭ হয়, তাহলে MALE এর কোড হবে—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৬৩২৩"
+        },
+        {
+          "letter": "B",
+          "text": "৬১৯৮"
+        },
+        {
+          "letter": "C",
+          "text": "৬২১৭"
+        },
+        {
+          "letter": "D",
+          "text": "৬২৮৫"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "PLAY=৮১২৩ ও RHYME=৪৯৩৬৭ থেকে পাওয়া যায় P=৮, L=১, A=২, Y=৩, R=৪, H=৯, M=৬, E=৭; তাই MALE=৬২১৭।",
+      "topic": "Mental Ability",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-199",
+      "questionText": "এই সিরিজটিতে পরের সংখ্যাটি কত? ৩, ৫, ৮, ১৩, ২১…..",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৪"
+        },
+        {
+          "letter": "B",
+          "text": "২৬"
+        },
+        {
+          "letter": "C",
+          "text": "২৯"
+        },
+        {
+          "letter": "D",
+          "text": "৩৪"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "প্রতিটি সংখ্যা আগের দুটির যোগফল: ৩+৫=৮, ৫+৮=১৩, ৮+১৩=২১, তাই ১৩+২১=৩৪।",
+      "topic": "Mental Ability",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-200",
+      "questionText": "একটি দেয়ালঘড়িতে য়খন ৩টা বাজে তখন ঘণ্টার কাঁটা যদি পূর্বদিকে থাকে তবে মিনিটের কাঁটা কোন দিকে থাকবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "উত্তর"
+        },
+        {
+          "letter": "B",
+          "text": "পশ্চিম"
+        },
+        {
+          "letter": "C",
+          "text": "দক্ষিণ"
+        },
+        {
+          "letter": "D",
+          "text": "পূর্ব"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "৩টায় ঘণ্টা ও মিনিটের কাঁটার মধ্যে ৯০° কোণ থাকে; ঘণ্টার কাঁটা পূর্বে থাকলে মিনিটের কাঁটা তার ৯০° বামে, অর্থাৎ উত্তরে থাকে।",
+      "topic": "Mental Ability",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS45-190",
+      "questionText": "RESENT, RESERVE এই শব্দগুলো কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "একই অর্থে"
+        },
+        {
+          "letter": "B",
+          "text": "বিপরীত ধর্মী অর্থ"
+        },
+        {
+          "letter": "C",
+          "text": "না এক না ভিন্ন অর্থ"
+        },
+        {
+          "letter": "D",
+          "text": "কোনোটিই নয়"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Resent মানে ক্ষোভ পোষণ করা আর reserve মানে সংরক্ষণ করা—দুটি শব্দের অর্থ একও নয়, বিপরীতও নয়।",
+      "topic": "Mental Ability",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-189",
+      "questionText": "যাদের বুদ্ধ্যর ১৪০ বা তার ঊর্ধে তাদের বলা হয়-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অতিশয় প্রতিভাশালী"
+        },
+        {
+          "letter": "B",
+          "text": "প্রতিভাশালী"
+        },
+        {
+          "letter": "C",
+          "text": "সাধারণ"
+        },
+        {
+          "letter": "D",
+          "text": "মানসিক প্রতিবন্ধী"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "IQ ১৪০ বা তার বেশি হলে তাকে অতি উচ্চ বুদ্ধিমত্তা ধরা হয়, তাই এমন ব্যক্তিকে অতিশয় প্রতিভাশালী বলা হয়।",
+      "topic": "Mental Ability",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-182",
+      "questionText": "নিম্নলিখিত সংখ্যা শ্রেণির সর্বশেষ সংখ্যার পরের সংখ্যাটি কত হবে?১ ২ ৪ ৭ ১১ …….?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৪"
+        },
+        {
+          "letter": "B",
+          "text": "১৫"
+        },
+        {
+          "letter": "C",
+          "text": "১৬"
+        },
+        {
+          "letter": "D",
+          "text": "১৮"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "পার্থক্য ক্রমে ১, ২, ৩, ৪ করে বাড়ছে: ১, ২, ৪, ৭, ১১; পরের পার্থক্য ৫, তাই ১১+৫=১৬।",
+      "topic": "Mental Ability",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-180",
+      "questionText": "যখন প্রতি ফুট দড়ি ১০ টাকায় বিক্রি হয়, তখন ৬০ টাকায় তুমি কত ফুট দড়ি ক্রয় করতে পারবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৮ ফুট"
+        },
+        {
+          "letter": "B",
+          "text": "৭ ফুট"
+        },
+        {
+          "letter": "C",
+          "text": "৬ ফুট"
+        },
+        {
+          "letter": "D",
+          "text": "১০ ফুট"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "প্রতি ফুট ১০ টাকা হলে ৬০ টাকায় পাওয়া যায় ৬০ ÷ ১০ = ৬ ফুট দড়ি।",
+      "topic": "Mental Ability",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-179",
+      "questionText": "কোন সংখ্যাটি নিম্নের শ্রেণিতে সবচাইতে স্বল্প পরিমাণ। উপস্থাপন করে।",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৭"
+        },
+        {
+          "letter": "B",
+          "text": "৮"
+        },
+        {
+          "letter": "C",
+          "text": "০.৩৩"
+        },
+        {
+          "letter": "D",
+          "text": "০.৩১"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "০.৩১ সংখ্যাটি ০.৩৩, ৭ ও ৮—সবগুলোর চেয়ে ছোট।",
+      "topic": "Mental Ability",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-177",
+      "questionText": "কাগজের প্রতি পাতা বিক্রি হয় ২১ পয়সায়। চার পাতা কত পয়সায় বিক্রি হবে।",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪ পয়সা"
+        },
+        {
+          "letter": "B",
+          "text": "৯৪ পয়সা"
+        },
+        {
+          "letter": "C",
+          "text": "৮ পয়সা"
+        },
+        {
+          "letter": "D",
+          "text": "৮৪ পয়সা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "প্রতি পাতা ২১ পয়সা হলে চার পাতার দাম ২১ × ৪ = ৮৪ পয়সা।",
+      "topic": "Mental Ability",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS47-176",
+      "questionText": "Seed : Sapling :: Egg : ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Omlette"
+        },
+        {
+          "letter": "B",
+          "text": "Chicken"
+        },
+        {
+          "letter": "C",
+          "text": "Yolk"
+        },
+        {
+          "letter": "D",
+          "text": "Chick"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "বীজ থেকে চারাগাছ হয়, তেমনি ডিম থেকে ছানা (chick) হয়।",
+      "topic": "Mental Ability",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-177",
+      "questionText": "যদি MFNPO অক্ষর ‘Lemon’ হয়, তবে NBOHP অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Mango"
+        },
+        {
+          "letter": "B",
+          "text": "Table"
+        },
+        {
+          "letter": "C",
+          "text": "Light"
+        },
+        {
+          "letter": "D",
+          "text": "Shirt"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "MFNPO-তে প্রতিটি অক্ষর এক ধাপ পিছিয়ে LEMON হয়; একই নিয়মে NBOHP থেকে MANGO হয়।",
+      "topic": "Mental Ability",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-185",
+      "questionText": "নিচের ইংরেজি শব্দগুলোর মধ্যে কোন বানান সঠিক আছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Randezvos"
+        },
+        {
+          "letter": "B",
+          "text": "Rendezvous"
+        },
+        {
+          "letter": "C",
+          "text": "Rondezvous"
+        },
+        {
+          "letter": "D",
+          "text": "Rendavous"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Rendezvous ফরাসি শব্দ; এর সঠিক বানান R-e-n-d-e-z-v-o-u-s, অন্য বানানগুলো ভুল।",
+      "topic": "Mental Ability",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-186",
+      "questionText": "একটি গিয়ার ট্রেনে তিনটি গিয়ার আছে, গিয়ার ‘এ’ এর ১২টি দাঁত, গিয়ার ‘বি’ এর ৩৬টি দাঁত, এবং গিয়ার ‘সি’ এর ২৪টি দাঁত আছে। যদি গিয়ার ‘এ’ কে ঘড়ির কাঁটা যেদিকে ঘোরে সেদিকে ঘোরানো হয়, তাহলে গিয়ার ‘সি’ কোন দিকে ঘুরবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ঘড়ির কাঁটার দিকে"
+        },
+        {
+          "letter": "B",
+          "text": "ঘড়ির কাঁটার বিপরীত দিকে"
+        },
+        {
+          "letter": "C",
+          "text": "স্থির"
+        },
+        {
+          "letter": "D",
+          "text": "একেবারে ঘুরবে না"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "পাশাপাশি দুটি গিয়ার বিপরীত দিকে ঘোরে; A ঘড়ির কাঁটার দিকে ঘুরলে B উল্টো দিকে, আর C আবার A-এর মতো ঘড়ির কাঁটার দিকে ঘুরবে।",
+      "topic": "Mental Ability",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-187",
+      "questionText": "যখন দুটি বস্তুর সংঘর্ষ হয় এবং তারা একসাথে লেগে থাকে, তখন তাকে কোন ধরনের সংঘর্ষ বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "স্থিতিস্থাপক সংঘর্ষ"
+        },
+        {
+          "letter": "B",
+          "text": "প্লস্টিক সংঘর্ষ"
+        },
+        {
+          "letter": "C",
+          "text": "অস্থিতিস্থাপক সংঘর্ষ"
+        },
+        {
+          "letter": "D",
+          "text": "ঘর্ষনীয় সংঘর্ষ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সংঘর্ষের পর বস্তু দুটি একসঙ্গে লেগে একই বেগে চললে গতিশক্তির কিছুটা হারায় বলে একে অস্থিতিস্থাপক সংঘর্ষ বলে।",
+      "topic": "Mental Ability",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-189",
+      "questionText": "পৃথিবীর কক্ষপথের বিভিন্ন বিন্দু থেকে দেখলে কোন ঘটনার কারণে একটি নক্ষত্রের অবস্থানের আপাত পরিবর্তন ঘটে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ডপলার ইফেক্ট"
+        },
+        {
+          "letter": "B",
+          "text": "রেডশিক্ট"
+        },
+        {
+          "letter": "C",
+          "text": "কসমিক"
+        },
+        {
+          "letter": "D",
+          "text": "প্যারালেক্স"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "পৃথিবী কক্ষপথের এক প্রান্ত থেকে অন্য প্রান্তে গেলে কাছের নক্ষত্রের আপাত অবস্থান বদলে যায়; এই আপাত সরণই প্যারালেক্স।",
+      "topic": "Mental Ability",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
     },
     {
       "id": "JOBQ-0172",

@@ -56,11 +56,13 @@
 //     Primary and NTRCA have 0 verified questions in every subject,
 //     so they get none. Every mock is labelled practice only.
 //
-// BANK STATE (recounted 29 Nov 2026 from the landed bank
-// banks/job-questions-drafts — 6,348 unique; supersedes the 28 Nov
-// owner-brief figures, which predate the landing shuffle fixes):
-// Job VERIFIED 1,208 + 132 fixed, NEEDS-FIX 1 (JOBQ-J813),
-// NEEDS-REVIEW 5,007; Admission 977 reviewed, 0 verified, 0 PYQ.
+// BANK STATE (recounted 29 Nov 2026 from the cleaned bank
+// banks/job-questions-drafts — 7,878 total after the 30-question
+// audit cleanup; supersedes the 28 Nov owner-brief figures, which
+// predate the landing shuffle fixes):
+// Job VERIFIED 1,208 + 130 fixed, NEEDS-FIX 1 (JOBQ-J813),
+// NEEDS-REVIEW 6,539 (incl. 1,534 mirror PYQ drafts); Admission
+// 977 reviewed, 0 verified, 0 PYQ.
 // (The landing README says 133 after-fix; the file recount finds
 // 132 — one counted twice there. The recount is the authority.)
 
@@ -439,26 +441,29 @@ export const RECENT_REPEATED_COUNT = 208;
 /* Honest coverage table (bank state from the owner brief)             */
 /* ------------------------------------------------------------------ */
 
-/** Bank state, recounted 29 Nov 2026 from the landed bank
- *  (banks/job-questions-drafts, 6,348 unique; banks/admission-
+/** Bank state, recounted 29 Nov 2026 from the cleaned bank
+ *  (banks/job-questions-drafts, 7,878; banks/admission-
  *  questions-drafts, 977) — supersedes the 28 Nov owner-brief
  *  figures, which predate the landing shuffle fixes. The bundle
  *  serves far less (see BUNDLED_VERIFIED_BY_SUBJECT): that gap is
  *  the honest story. */
 export const BANK_STATE = {
   jobVerified: 1208,
-  jobFixed: 132,
+  jobFixed: 130,
   jobNeedsFix: 1,
-  jobNeedsReview: 6567,
+  jobNeedsReview: 6539,
   /** Phase 4 mirror PYQ drafts (29 Nov 2026) inside jobNeedsReview:
-   *  1,560 NEEDS-REVIEW questions extracted from third-party
+   *  1,534 NEEDS-REVIEW questions extracted from third-party
    *  transcriptions of real papers (791 BCS 47th/45th/44th/43rd +
-   *  769 Bank/NTRCA/Primary) — NO official PYQ source exists for
-   *  any of these exams, so every one is mirror-not-official and
-   *  the owner verifies every key. They carry no explanations
-   *  (none exist in the sources), so the bank importer rejects
-   *  them until explanations are added during verification. */
-  jobPyqMirrorDrafts: 1560,
+   *  769 Bank/NTRCA/Primary, minus 26 deleted in the 29 Nov audit
+   *  cleanup) — NO official PYQ source exists for any of these
+   *  exams, so every one is mirror-not-official and the owner
+   *  verifies every key. 1,422 of them gained an AI-drafted
+   *  explanation in the cleanup (marked ai-drafted-unverified);
+   *  110 still carry none, so the practice-chunk generator keeps
+   *  those 110 out until explanations are added during
+   *  verification. */
+  jobPyqMirrorDrafts: 1534,
   admissionReviewed: 977,
   admissionVerified: 0,
   admissionPyq: 0,

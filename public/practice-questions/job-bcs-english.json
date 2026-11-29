@@ -6,7 +6,7 @@
   "examBn": "বিসিএস",
   "subject": "English",
   "subjectBn": "ইংরেজি",
-  "count": 383,
+  "count": 517,
   "questions": [
     {
       "id": "JOBQ-D031",
@@ -765,33 +765,6 @@
       "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
     },
     {
-      "id": "JOBQ-D060",
-      "questionText": "He is good ___ English.",
-      "options": [
-        {
-          "letter": "A",
-          "text": "at"
-        },
-        {
-          "letter": "B",
-          "text": "in"
-        },
-        {
-          "letter": "C",
-          "text": "of"
-        },
-        {
-          "letter": "D",
-          "text": "to"
-        }
-      ],
-      "correctLetter": "A",
-      "explanation": "The correct preposition after 'good' is 'at' — 'good at English'.",
-      "topic": "Grammar — Preposition",
-      "difficulty": "easy",
-      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
-    },
-    {
       "id": "JOBQ-D380",
       "questionText": "Who wrote 'Paradise Lost'?",
       "options": [
@@ -1517,33 +1490,6 @@
       "correctLetter": "B",
       "explanation": "Present perfect in reported speech shifts to past perfect.",
       "topic": "Grammar — Narration",
-      "difficulty": "medium",
-      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
-    },
-    {
-      "id": "JOBQ-D408",
-      "questionText": "One who hates mankind is called —",
-      "options": [
-        {
-          "letter": "A",
-          "text": "Misanthropist"
-        },
-        {
-          "letter": "B",
-          "text": "Philanthropist"
-        },
-        {
-          "letter": "C",
-          "text": "Humanist"
-        },
-        {
-          "letter": "D",
-          "text": "Altruist"
-        }
-      ],
-      "correctLetter": "A",
-      "explanation": "A misanthropist hates mankind.",
-      "topic": "Grammar — One word",
       "difficulty": "medium",
       "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
     },
@@ -9862,6 +9808,3678 @@
       "topic": "English Literature",
       "difficulty": "medium",
       "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "PYQ-BCS43-036",
+      "questionText": "Who is not an Irish writer?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Oscar Wilde"
+        },
+        {
+          "letter": "B",
+          "text": "James Joyce"
+        },
+        {
+          "letter": "C",
+          "text": "Jonathan Swift"
+        },
+        {
+          "letter": "D",
+          "text": "D. H. Lawrence"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "অস্কার ওয়াইল্ড, জেমস জয়েস ও জোনাথন সুইফট আইরিশ; ডি. এইচ. লরেন্স ইংরেজ লেখক।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-037",
+      "questionText": "‘A herd of cattle is passing.’ The underlined word is",
+      "options": [
+        {
+          "letter": "A",
+          "text": "adverb"
+        },
+        {
+          "letter": "B",
+          "text": "adjective"
+        },
+        {
+          "letter": "C",
+          "text": "collective noun"
+        },
+        {
+          "letter": "D",
+          "text": "abstract noun"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘herd’ একদল প্রাণীকে একসঙ্গে বোঝায়, তাই এটি collective noun।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-038",
+      "questionText": "What is the antonym for the word ‘deformation’?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "distortion"
+        },
+        {
+          "letter": "B",
+          "text": "contortion"
+        },
+        {
+          "letter": "C",
+          "text": "wholeness"
+        },
+        {
+          "letter": "D",
+          "text": "disfigurement"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Deformation মানে বিকৃতি; এর বিপরীত wholeness, অর্থাৎ অখণ্ডতা বা সম্পূর্ণতা।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-039",
+      "questionText": "Words inscribed on a tomb is an-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "epitome"
+        },
+        {
+          "letter": "B",
+          "text": "epithet"
+        },
+        {
+          "letter": "C",
+          "text": "episode"
+        },
+        {
+          "letter": "D",
+          "text": "epitaph"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সমাধিফলকে খোদাই করা লেখাকে epitaph বলে।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-040",
+      "questionText": "The phrase ‘dog days’ means-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "hot weather"
+        },
+        {
+          "letter": "B",
+          "text": "cold shower"
+        },
+        {
+          "letter": "C",
+          "text": "rain-soaked streets"
+        },
+        {
+          "letter": "D",
+          "text": "ice storm"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘Dog days’ বলতে গ্রীষ্মের প্রচণ্ড গরমের সময়কে বোঝায়।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-041",
+      "questionText": "Which gender is the word ‘orphan’?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "neuter"
+        },
+        {
+          "letter": "B",
+          "text": "feminine"
+        },
+        {
+          "letter": "C",
+          "text": "common"
+        },
+        {
+          "letter": "D",
+          "text": "masculine"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘Orphan’ ছেলে বা মেয়ে—উভয়কেই বোঝাতে পারে, তাই এটি common gender।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-042",
+      "questionText": "What is the noun form of the word ‘laugh’?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "laughing"
+        },
+        {
+          "letter": "B",
+          "text": "laughable"
+        },
+        {
+          "letter": "C",
+          "text": "laughter"
+        },
+        {
+          "letter": "D",
+          "text": "laughingly"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘Laugh’ ক্রিয়ার noun রূপ ‘laughter’ (হাসি)।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-043",
+      "questionText": "Identify the word which is spelt incorrectly:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "fluctuation"
+        },
+        {
+          "letter": "B",
+          "text": "remission"
+        },
+        {
+          "letter": "C",
+          "text": "ocassion"
+        },
+        {
+          "letter": "D",
+          "text": "decision"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "শুদ্ধ বানান ‘occasion’; ‘ocassion’ ভুল বানান।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-044",
+      "questionText": "Change the voice: ‘Nobody trusts a traitor.’",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A traitor is trusted"
+        },
+        {
+          "letter": "B",
+          "text": "A traitor should not be trusted"
+        },
+        {
+          "letter": "C",
+          "text": "Everybody hates a traitor"
+        },
+        {
+          "letter": "D",
+          "text": "A traitor is not trusted by anybody"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Active-এর ‘Nobody trusts’ passive-এ ‘is not trusted by anybody’ হয়।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-045",
+      "questionText": "Who wrote the play ‘The Way of the World’?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "William Shakespeare"
+        },
+        {
+          "letter": "B",
+          "text": "William Congreve"
+        },
+        {
+          "letter": "C",
+          "text": "Ben Jonson"
+        },
+        {
+          "letter": "D",
+          "text": "Oscar Wilde"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘The Way of the World’ উইলিয়াম কনগ্রিভের নাটক।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-046",
+      "questionText": "‘Better to reign in Hell. then serve in Heav’n’. -Who wrote this?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Geoffrey Chaucer"
+        },
+        {
+          "letter": "B",
+          "text": "Christopher Marlowe"
+        },
+        {
+          "letter": "C",
+          "text": "John Milton"
+        },
+        {
+          "letter": "D",
+          "text": "P. B. Shelley"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "উদ্ধৃতিটি মিলটনের ‘Paradise Lost’ থেকে নেওয়া (শয়তানের উক্তি)।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-047",
+      "questionText": "Who is not a modern poet?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "W. B. Yeats"
+        },
+        {
+          "letter": "B",
+          "text": "W. H. Auden"
+        },
+        {
+          "letter": "C",
+          "text": "John Keats"
+        },
+        {
+          "letter": "D",
+          "text": "T. S. Eliot"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "জন কিটস রোমান্টিক যুগের কবি; ইয়েটস, অডেন ও এলিয়ট আধুনিক কবি।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-048",
+      "questionText": "Who is the author of the novel ‘The God of Small Things’?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Thomas Hardy"
+        },
+        {
+          "letter": "B",
+          "text": "Jhumpa Lahiri"
+        },
+        {
+          "letter": "C",
+          "text": "S.R.K. Narayan"
+        },
+        {
+          "letter": "D",
+          "text": "Arundhati Roy"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘The God of Small Things’ অরুন্ধতী রায়ের উপন্যাস।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-049",
+      "questionText": "‘Moby Dick’, a novel. was written by-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Herman Melville"
+        },
+        {
+          "letter": "B",
+          "text": "Nathaniel Hawthorne"
+        },
+        {
+          "letter": "C",
+          "text": "Mark Twain"
+        },
+        {
+          "letter": "D",
+          "text": "William Faulkner"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘Moby Dick’ হারম্যান মেলভিলের উপন্যাস।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-050",
+      "questionText": "‘If Winter comes, can Spring be far behind’? -Who wrote this?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "William Blake"
+        },
+        {
+          "letter": "B",
+          "text": "S.T. Coleridge"
+        },
+        {
+          "letter": "C",
+          "text": "Lord Byron"
+        },
+        {
+          "letter": "D",
+          "text": "T. P. B. Shelley"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "উদ্ধৃতিটি শেলির ‘Ode to the West Wind’ কবিতার শেষ পঙ্‌ক্তি।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-051",
+      "questionText": "O’ Henry was from-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Canada"
+        },
+        {
+          "letter": "B",
+          "text": "America"
+        },
+        {
+          "letter": "C",
+          "text": "England"
+        },
+        {
+          "letter": "D",
+          "text": "Ireland"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ও. হেনরি (উইলিয়াম সিডনি পোর্টার) আমেরিকান লেখক।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-052",
+      "questionText": "Where is the setting of the play ‘Hamlet’?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "England"
+        },
+        {
+          "letter": "B",
+          "text": "Italy"
+        },
+        {
+          "letter": "C",
+          "text": "France"
+        },
+        {
+          "letter": "D",
+          "text": "Denmark"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘Hamlet’ নাটকের ঘটনাস্থল ডেনমার্কের এলসিনোর দুর্গ।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-053",
+      "questionText": "What is the adjective form of the word ‘people’?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "populous"
+        },
+        {
+          "letter": "B",
+          "text": "popular"
+        },
+        {
+          "letter": "C",
+          "text": "popularity"
+        },
+        {
+          "letter": "D",
+          "text": "popularize"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘People’ শব্দের adjective রূপ ‘populous’ (জনবহুল)।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-054",
+      "questionText": "‘He contemplated marrying his cousin.’ Here ‘marrying’ is a/an",
+      "options": [
+        {
+          "letter": "A",
+          "text": "present participle"
+        },
+        {
+          "letter": "B",
+          "text": "gerund"
+        },
+        {
+          "letter": "C",
+          "text": "verb"
+        },
+        {
+          "letter": "D",
+          "text": "infinitive"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘Contemplated’-এর object হিসেবে ‘marrying’ ক্রিয়া থেকে গঠিত noun-এর কাজ করছে, তাই এটি gerund।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-055",
+      "questionText": "‘No Second Troy’ is a-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "short story"
+        },
+        {
+          "letter": "B",
+          "text": "novel"
+        },
+        {
+          "letter": "C",
+          "text": "poem"
+        },
+        {
+          "letter": "D",
+          "text": "drama"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘No Second Troy’ ইয়েটসের কবিতা।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-056",
+      "questionText": "The word ‘to genuflect’ means-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "to be genuine"
+        },
+        {
+          "letter": "B",
+          "text": "to reflect"
+        },
+        {
+          "letter": "C",
+          "text": "to bend the knee"
+        },
+        {
+          "letter": "D",
+          "text": "to be flexible"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘To genuflect’ অর্থ হাঁটু গেড়ে বসা বা প্রণাম করা।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-057",
+      "questionText": "Fill in the blank: ‘She went to New Market ______’",
+      "options": [
+        {
+          "letter": "A",
+          "text": "on foot"
+        },
+        {
+          "letter": "B",
+          "text": "on feet"
+        },
+        {
+          "letter": "C",
+          "text": "by foot"
+        },
+        {
+          "letter": "D",
+          "text": "by walking"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "পায়ে হেঁটে যাওয়া বোঝাতে সঠিক phrase ‘on foot’।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-058",
+      "questionText": "What kind of play is ‘Julius Caesar’?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "romantic"
+        },
+        {
+          "letter": "B",
+          "text": "anti-romantic"
+        },
+        {
+          "letter": "C",
+          "text": "comedy"
+        },
+        {
+          "letter": "D",
+          "text": "historical"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘Julius Caesar’ রোমান ইতিহাস অবলম্বনে লেখা historical play।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-059",
+      "questionText": "Fill in the gap: Birds fly ___in the sky.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "random"
+        },
+        {
+          "letter": "B",
+          "text": "at large"
+        },
+        {
+          "letter": "C",
+          "text": "at a stitch"
+        },
+        {
+          "letter": "D",
+          "text": "are long"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘At large’ অর্থ মুক্তভাবে বা স্বাধীনভাবে; পাখিরা আকাশে মুক্তভাবে ওড়ে।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-060",
+      "questionText": "Who is the author of ‘Jane Eyre’?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Charlotte Bronte"
+        },
+        {
+          "letter": "B",
+          "text": "Emily Bronte"
+        },
+        {
+          "letter": "C",
+          "text": "Jane Austen"
+        },
+        {
+          "letter": "D",
+          "text": "Mary Shelley"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘Jane Eyre’ শার্লট ব্রন্টির উপন্যাস।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-061",
+      "questionText": "Which of the following novels is not written by an English writer?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A Passage to India"
+        },
+        {
+          "letter": "B",
+          "text": "Sons and Lovers"
+        },
+        {
+          "letter": "C",
+          "text": "One Hundred Years of Solitude"
+        },
+        {
+          "letter": "D",
+          "text": "Pride and Prejudice"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘One Hundred Years of Solitude’ কলম্বিয়ান লেখক গাব্রিয়েল গার্সিয়া মার্কেজের লেখা, ইংরেজ লেখকের নয়।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-062",
+      "questionText": "A speech full of too many words is-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "a big speech"
+        },
+        {
+          "letter": "B",
+          "text": "maiden speech"
+        },
+        {
+          "letter": "C",
+          "text": "a verbose speech"
+        },
+        {
+          "letter": "D",
+          "text": "an unimportant speech"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "অতিরিক্ত শব্দে ভরা বক্তৃতাকে verbose speech বলে।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-063",
+      "questionText": "Who is the poet of the poem ‘Ozymandias’?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "P. B. Shelley"
+        },
+        {
+          "letter": "B",
+          "text": "William Wordsworth"
+        },
+        {
+          "letter": "C",
+          "text": "S.T. Coleridge"
+        },
+        {
+          "letter": "D",
+          "text": "Johan Keats"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘Ozymandias’ শেলির কবিতা।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-064",
+      "questionText": "The most famous romantic poet of English literature is",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Johan Dryden"
+        },
+        {
+          "letter": "B",
+          "text": "Alexander Pope"
+        },
+        {
+          "letter": "C",
+          "text": "William Wordsworth"
+        },
+        {
+          "letter": "D",
+          "text": "T. S. Eliot"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ইংরেজি সাহিত্যের সবচেয়ে বিখ্যাত রোমান্টিক কবি উইলিয়াম ওয়ার্ডসওয়ার্থ।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-065",
+      "questionText": "Identify the correct synonym for the word ‘magnanimo’",
+      "options": [
+        {
+          "letter": "A",
+          "text": "unkind"
+        },
+        {
+          "letter": "B",
+          "text": "generous"
+        },
+        {
+          "letter": "C",
+          "text": "revengeful"
+        },
+        {
+          "letter": "D",
+          "text": "friendly"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘Magnanimous’ অর্থ উদার ও মহানুভব, তাই synonym ‘generous’।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-066",
+      "questionText": "Choose the right form of verb: It is high time we (act) on the matter.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "are acting"
+        },
+        {
+          "letter": "B",
+          "text": "acted"
+        },
+        {
+          "letter": "C",
+          "text": "have acted"
+        },
+        {
+          "letter": "D",
+          "text": "could act"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘It is high time’-এর পর past tense বসে, তাই ‘acted’ সঠিক।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-067",
+      "questionText": "_____ was both a poet and a painter.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "John Keats"
+        },
+        {
+          "letter": "B",
+          "text": "Spenser"
+        },
+        {
+          "letter": "C",
+          "text": "William Blake"
+        },
+        {
+          "letter": "D",
+          "text": "John Donne"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "উইলিয়াম ব্লেক একই সঙ্গে কবি ও চিত্রশিল্পী ছিলেন।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-068",
+      "questionText": "Identify the correct sentence:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The girl burst out tears"
+        },
+        {
+          "letter": "B",
+          "text": "The girl burst into tears"
+        },
+        {
+          "letter": "C",
+          "text": "The girl burst with tears"
+        },
+        {
+          "letter": "D",
+          "text": "The girl bursted out tears"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "কান্নায় ভেঙে পড়া বোঝাতে সঠিক idiom ‘burst into tears’।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-069",
+      "questionText": "The phrase ‘sine die’ means-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "half-heartedly"
+        },
+        {
+          "letter": "B",
+          "text": "doubt fully"
+        },
+        {
+          "letter": "C",
+          "text": "fixed"
+        },
+        {
+          "letter": "D",
+          "text": "uncertain"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘Sine die’ লাতিন শব্দ; অর্থ অনির্দিষ্টকালের জন্য স্থগিত—কোনো নির্দিষ্ট তারিখ নেই।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-070",
+      "questionText": "Do you have any money __ you? Fill  in the blank with appropriate preposition.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "to"
+        },
+        {
+          "letter": "B",
+          "text": "over"
+        },
+        {
+          "letter": "C",
+          "text": "in"
+        },
+        {
+          "letter": "D",
+          "text": "on"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "কারো কাছে টাকা আছে বোঝাতে ‘money on you’ ব্যবহৃত হয়।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS44-056",
+      "questionText": "‘By and large’ means",
+      "options": [
+        {
+          "letter": "A",
+          "text": "everywhere"
+        },
+        {
+          "letter": "B",
+          "text": "very large"
+        },
+        {
+          "letter": "C",
+          "text": "mostly"
+        },
+        {
+          "letter": "D",
+          "text": "far away"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'By and large' idiom-টির অর্থ 'mostly' বা মোটামুটিভাবে।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-057",
+      "questionText": "Francis Bacon is an illustrious–",
+      "options": [
+        {
+          "letter": "A",
+          "text": "essayist"
+        },
+        {
+          "letter": "B",
+          "text": "dramatist"
+        },
+        {
+          "letter": "C",
+          "text": "novelist"
+        },
+        {
+          "letter": "D",
+          "text": "journalist"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ফ্রান্সিস বেকন তাঁর প্রবন্ধের জন্য বিখ্যাত, তাই তিনি একজন essayist।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-058",
+      "questionText": "‘He could not win but learnt a lot.’ Which part of speech is the word ‘but”?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "an adverb"
+        },
+        {
+          "letter": "B",
+          "text": "a verb"
+        },
+        {
+          "letter": "C",
+          "text": "an adjective"
+        },
+        {
+          "letter": "D",
+          "text": "a conjunction"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'but' এখানে দুটি clause যুক্ত করেছে, তাই এটি conjunction।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-059",
+      "questionText": "Select the appropriate preposition: Are you doing anything special ——the weekend?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "at"
+        },
+        {
+          "letter": "B",
+          "text": "with"
+        },
+        {
+          "letter": "C",
+          "text": "on"
+        },
+        {
+          "letter": "D",
+          "text": "fog"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "British English-এ 'at the weekend' ব্যবহৃত হয়।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-060",
+      "questionText": "What is the plural form of ‘sheep”?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "sheeps"
+        },
+        {
+          "letter": "B",
+          "text": "sheep"
+        },
+        {
+          "letter": "C",
+          "text": "sheepes"
+        },
+        {
+          "letter": "D",
+          "text": "sheepses"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'sheep'-এর singular ও plural একই—sheep।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-061",
+      "questionText": "“Sweet are the uses of adversity is quoted from Shakespeare’s–",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Julius Caesar"
+        },
+        {
+          "letter": "B",
+          "text": "Macbeth"
+        },
+        {
+          "letter": "C",
+          "text": "Comedy of Errors"
+        },
+        {
+          "letter": "D",
+          "text": "As You Like It"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'Sweet are the uses of adversity' উক্তিটি শেকসপিয়রের 'As You Like It' নাটক থেকে নেওয়া।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-062",
+      "questionText": "To get along with means —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "to adjust"
+        },
+        {
+          "letter": "B",
+          "text": "to interest"
+        },
+        {
+          "letter": "C",
+          "text": "to accompany"
+        },
+        {
+          "letter": "D",
+          "text": "to walk"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'To get along with' অর্থ কারও সঙ্গে মানিয়ে চলা বা খাপ খাইয়ে নেওয়া।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-063",
+      "questionText": "The synonym for panoramic’ is—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "scenic"
+        },
+        {
+          "letter": "B",
+          "text": "narrow"
+        },
+        {
+          "letter": "C",
+          "text": "limited"
+        },
+        {
+          "letter": "D",
+          "text": "restricted"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'panoramic' অর্থ বিস্তৃত দৃশ্যমান, যার সমার্থক 'scenic'।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-064",
+      "questionText": "The antonym for slothful’ is–",
+      "options": [
+        {
+          "letter": "A",
+          "text": "playful"
+        },
+        {
+          "letter": "B",
+          "text": "sluggish"
+        },
+        {
+          "letter": "C",
+          "text": "energetic"
+        },
+        {
+          "letter": "D",
+          "text": "quarrelsome"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'slothful' অর্থ অলস; এর বিপরীত 'energetic' অর্থ কর্মঠ।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-065",
+      "questionText": "Alexander Pope’s ‘Essay on Man’ is a–",
+      "options": [
+        {
+          "letter": "A",
+          "text": "novel"
+        },
+        {
+          "letter": "B",
+          "text": "treatise"
+        },
+        {
+          "letter": "C",
+          "text": "short story"
+        },
+        {
+          "letter": "D",
+          "text": "poem"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "আলেকজান্ডার পোপের 'Essay on Man' একটি কবিতা (poem)।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-066",
+      "questionText": "What is the verb form of the word ‘ability’?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "capable"
+        },
+        {
+          "letter": "B",
+          "text": "inability"
+        },
+        {
+          "letter": "C",
+          "text": "enable"
+        },
+        {
+          "letter": "D",
+          "text": "unable"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'ability'-এর verb রূপ 'enable', যার অর্থ সক্ষম করা।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-067",
+      "questionText": "The word ‘equivocation’ refers to–",
+      "options": [
+        {
+          "letter": "A",
+          "text": "stating like an author"
+        },
+        {
+          "letter": "B",
+          "text": "two contradictory things in the same statement"
+        },
+        {
+          "letter": "C",
+          "text": "free expression of opinions"
+        },
+        {
+          "letter": "D",
+          "text": "a true statement"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'equivocation' অর্থ একই বক্তব্যে দ্ব্যর্থবোধক বা পরস্পরবিরোধী কথা বলা।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-068",
+      "questionText": "“Life’s but a walking shadow, a poor player, That struts and frets his hour upon the stage, And then is heard no more;” These memorable lines in Shakespearean tragedy are spoken by–",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Lady Macbeth"
+        },
+        {
+          "letter": "B",
+          "text": "Banquo"
+        },
+        {
+          "letter": "C",
+          "text": "Duncan"
+        },
+        {
+          "letter": "D",
+          "text": "Macbeth"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'Life's but a walking shadow...'—এই বিখ্যাত উক্তিটি 'Macbeth' নাটকে ম্যাকবেথের মুখে।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-070",
+      "questionText": "Find out the active form of the sentence: By whom can our country be saved?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Who can save our country?"
+        },
+        {
+          "letter": "B",
+          "text": "Our country has been saved by who?"
+        },
+        {
+          "letter": "C",
+          "text": "Who save our country?"
+        },
+        {
+          "letter": "D",
+          "text": "Who will save our country?"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Passive বাক্যের active রূপে 'By whom' বদলে 'Who' হয় এবং 'can be saved' বদলে 'can save' হয়।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-071",
+      "questionText": "“All changed, changed utterly: A terrible beauty is born.” This extract is taken from W. B. Yeats’ poem titled–",
+      "options": [
+        {
+          "letter": "A",
+          "text": "No Second Troy"
+        },
+        {
+          "letter": "B",
+          "text": "Easter 1916"
+        },
+        {
+          "letter": "C",
+          "text": "The Second Coming"
+        },
+        {
+          "letter": "D",
+          "text": "The Wild Swans at Coole"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'All changed, changed utterly: A terrible beauty is born'—ইয়েটসের 'Easter 1916' কবিতার পঙক্তি।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-073",
+      "questionText": "The poctie drama ‘Murder in the Cathedral’ was written by",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Harold Pinter"
+        },
+        {
+          "letter": "B",
+          "text": "G. B. Shaw"
+        },
+        {
+          "letter": "C",
+          "text": "T. S. Eliot"
+        },
+        {
+          "letter": "D",
+          "text": "Samuel Beckett"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'Murder in the Cathedral' কাব্যনাটকটি টি. এস. এলিয়টের লেখা।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-074",
+      "questionText": "All for Love’ is a drama written by—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "William Congreve"
+        },
+        {
+          "letter": "B",
+          "text": "John Dryden"
+        },
+        {
+          "letter": "C",
+          "text": "John Bunyan"
+        },
+        {
+          "letter": "D",
+          "text": "Francis Bacon"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'All for Love' নাটকটি জন ড্রাইডেনের রচনা।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-075",
+      "questionText": "Sitting happily, the chicken laid eggs. The underlined part is a/an —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "noun clause"
+        },
+        {
+          "letter": "B",
+          "text": "subordinate clause"
+        },
+        {
+          "letter": "C",
+          "text": "independent clause"
+        },
+        {
+          "letter": "D",
+          "text": "coordinate clause"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Sitting happily' মূল বাক্যের ওপর নির্ভরশীল অংশ, তাই এটি subordinate clause হিসেবে ধরা হয়।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-076",
+      "questionText": "Caliban is an important character from Shakespeare’s —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The Tempest"
+        },
+        {
+          "letter": "B",
+          "text": "Hamlet"
+        },
+        {
+          "letter": "C",
+          "text": "Macbeth"
+        },
+        {
+          "letter": "D",
+          "text": "Othello"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ক্যালিবান শেকসপিয়রের 'The Tempest' নাটকের চরিত্র।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-077",
+      "questionText": "What kind of noun is ‘river”?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Material"
+        },
+        {
+          "letter": "B",
+          "text": "Collective"
+        },
+        {
+          "letter": "C",
+          "text": "Proper"
+        },
+        {
+          "letter": "D",
+          "text": "Common"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'river' কোনো নির্দিষ্ট নদী নয়, সাধারণ নাম বোঝায়, তাই এটি common noun।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-078",
+      "questionText": "‘Caesar and Cleopatra’ is—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "a tragedy by William Shakespeare"
+        },
+        {
+          "letter": "B",
+          "text": "a poem by Lord Byron"
+        },
+        {
+          "letter": "C",
+          "text": "a play by Bernard Shaw"
+        },
+        {
+          "letter": "D",
+          "text": "a novel by S. T. Coleridge"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'Caesar and Cleopatra' জর্জ বার্নার্ড শ'র লেখা নাটক।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-079",
+      "questionText": "Identify the right tense: ‘My father—-before I came’:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "would be leaving"
+        },
+        {
+          "letter": "B",
+          "text": "had been leaving"
+        },
+        {
+          "letter": "C",
+          "text": "had left"
+        },
+        {
+          "letter": "D",
+          "text": "will leave"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'before I came' অতীতের ঘটনা, তার আগের ঘটনা বোঝাতে past perfect 'had left' হয়।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-080",
+      "questionText": "l Which of the following words is spelt incorrectly?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "reminescence"
+        },
+        {
+          "letter": "B",
+          "text": "glycerin"
+        },
+        {
+          "letter": "C",
+          "text": "idiosyncrasy"
+        },
+        {
+          "letter": "D",
+          "text": "lexicography"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক বানান 'reminiscence'; 'reminescence' বানানটি ভুল।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-081",
+      "questionText": "Who wrote the picaresque novel titled “Tom Jones’?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Samuel Richardson"
+        },
+        {
+          "letter": "B",
+          "text": "Horace Walpole"
+        },
+        {
+          "letter": "C",
+          "text": "Henry Fielding"
+        },
+        {
+          "letter": "D",
+          "text": "Laurence Sterne"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'Tom Jones' উপন্যাসের লেখক হেনরি ফিল্ডিং।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-082",
+      "questionText": "The story of ‘Moby Dick centres on",
+      "options": [
+        {
+          "letter": "A",
+          "text": "a mermaid"
+        },
+        {
+          "letter": "B",
+          "text": "a whale"
+        },
+        {
+          "letter": "C",
+          "text": "a crocodile"
+        },
+        {
+          "letter": "D",
+          "text": "a shark"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Moby Dick' উপন্যাসের কেন্দ্রে রয়েছে সাদা তিমি মোবি ডিক।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-083",
+      "questionText": "‘He prayeth best, who loveth best.’-Who said it?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "John Milton"
+        },
+        {
+          "letter": "B",
+          "text": "John Donne"
+        },
+        {
+          "letter": "C",
+          "text": "Lord Byron"
+        },
+        {
+          "letter": "D",
+          "text": "S.T. Coleridge"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'He prayeth best, who loveth best'—এস. টি. কোলরিজের 'The Rime of the Ancient Mariner' থেকে।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-084",
+      "questionText": "The controlling sentence of a paragraph is known as—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "content modulator"
+        },
+        {
+          "letter": "B",
+          "text": "terminator"
+        },
+        {
+          "letter": "C",
+          "text": "thesis statement"
+        },
+        {
+          "letter": "D",
+          "text": "topic sentence"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "অনুচ্ছেদের মূল ভাব নিয়ন্ত্রণকারী বাক্যকে topic sentence বলে।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-085",
+      "questionText": "Choose the correct comparative form of the sentence: Very few boys are as industrious as Zaman.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Zaman is one of the most industrious boys."
+        },
+        {
+          "letter": "B",
+          "text": "Zaman is more industrious than most other boys."
+        },
+        {
+          "letter": "C",
+          "text": "Zaman is really industrious like other boys."
+        },
+        {
+          "letter": "D",
+          "text": "Zaman is as industrious as other boys."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Very few boys are as industrious as Zaman'—এর comparative রূপে Zaman 'most other boys'-এর চেয়ে বেশি পরিশ্রমী হয়।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-086",
+      "questionText": "Identify the appropriate preposition: Your opinion is identical— mine.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "for"
+        },
+        {
+          "letter": "B",
+          "text": "in"
+        },
+        {
+          "letter": "C",
+          "text": "with"
+        },
+        {
+          "letter": "D",
+          "text": "by"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'identical' শব্দের সঙ্গে 'with' preposition বসে।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-087",
+      "questionText": "“Paradise Lost’ attempted to—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "justify the ways of man to God."
+        },
+        {
+          "letter": "B",
+          "text": "show that Satan and God have equal power."
+        },
+        {
+          "letter": "C",
+          "text": "justify the ways of God to man."
+        },
+        {
+          "letter": "D",
+          "text": "explain why both good and evil are necessary"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "মিল্টন 'Paradise Lost'-এ ঈশ্বরের পথ মানুষের কাছে ন্যায়সংগত প্রমাণের চেষ্টা করেন—'justify the ways of God to man'।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-088",
+      "questionText": "“Oh, lift me as a wave, a leaf, a cloud! I fall upon the thorns of life! I bleed!”",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The Cloud"
+        },
+        {
+          "letter": "B",
+          "text": "To a Skylark"
+        },
+        {
+          "letter": "C",
+          "text": "Ode to the West Wind"
+        },
+        {
+          "letter": "D",
+          "text": "Adonais"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'Oh, lift me as a wave, a leaf, a cloud!'—শেলির 'Ode to the West Wind' কবিতার পঙক্তি।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-089",
+      "questionText": "Who wrote the short story ‘The Ant and the Grasshopper’?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Guy de Maupassant"
+        },
+        {
+          "letter": "B",
+          "text": "W. Somerset Maugham"
+        },
+        {
+          "letter": "C",
+          "text": "J. K. Rawlings"
+        },
+        {
+          "letter": "D",
+          "text": "O’ Henry"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'The Ant and the Grasshopper' ছোটগল্পটি ডব্লিউ. সমারসেট মমের লেখা।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-090",
+      "questionText": "The word ‘vital’ is a/an –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "noun"
+        },
+        {
+          "letter": "B",
+          "text": "adverb"
+        },
+        {
+          "letter": "C",
+          "text": "adjective"
+        },
+        {
+          "letter": "D",
+          "text": "verb"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'vital' শব্দটি বিশেষণ (adjective), যার অর্থ অত্যাবশ্যক।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS45-045",
+      "questionText": "I can't put up with",
+      "options": [
+        {
+          "letter": "A",
+          "text": "To protect"
+        },
+        {
+          "letter": "B",
+          "text": "To terminate"
+        },
+        {
+          "letter": "C",
+          "text": "To tolerate"
+        },
+        {
+          "letter": "D",
+          "text": "To prevent"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Put up with মানে সহ্য করা, অর্থাৎ to tolerate।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-070",
+      "questionText": "Meteorology is related to",
+      "options": [
+        {
+          "letter": "A",
+          "text": "concrete slabs"
+        },
+        {
+          "letter": "B",
+          "text": "motor vehicles"
+        },
+        {
+          "letter": "C",
+          "text": "weather forecasting"
+        },
+        {
+          "letter": "D",
+          "text": "motor neurone disease"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Meteorology হলো আবহাওয়া ও আবহাওয়ার পূর্বাভাসের বিজ্ঞান।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-069",
+      "questionText": "esdemona is a character in the following Shakespearean play :",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Macbeth"
+        },
+        {
+          "letter": "B",
+          "text": "Othello"
+        },
+        {
+          "letter": "C",
+          "text": "Hamlet"
+        },
+        {
+          "letter": "D",
+          "text": "King Lear"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Desdemona শেকসপিয়রের ‘Othello’ নাটকের চরিত্র (প্রশ্নে নামটি ভেঙে ছাপা হয়েছে)।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-067",
+      "questionText": "Choose the correct sentence:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "He discussed the matter."
+        },
+        {
+          "letter": "B",
+          "text": "He discussed about the mater"
+        },
+        {
+          "letter": "C",
+          "text": "He discussed on the matter"
+        },
+        {
+          "letter": "D",
+          "text": "None of the above.."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Discuss একটি transitive verb, এর পরে সরাসরি object বসে; discuss about ভুল।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-066",
+      "questionText": "Anger may be compared- fire.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "to"
+        },
+        {
+          "letter": "B",
+          "text": "within"
+        },
+        {
+          "letter": "C",
+          "text": "against"
+        },
+        {
+          "letter": "D",
+          "text": "into"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Compare to ব্যবহৃত হয় দুটি ভিন্ন ধরনের জিনিসের মিল বোঝাতে; তাই Anger may be compared to fire।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-064",
+      "questionText": "A number of singers in a church is called __",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Choir"
+        },
+        {
+          "letter": "B",
+          "text": "Cast"
+        },
+        {
+          "letter": "C",
+          "text": "Claque"
+        },
+        {
+          "letter": "D",
+          "text": "Clump"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "গির্জার গায়কদলকে choir বলে।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-063",
+      "questionText": "Walk fast lest you should miss the train'. This is a-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Simple sentence"
+        },
+        {
+          "letter": "B",
+          "text": "Compound sentence"
+        },
+        {
+          "letter": "C",
+          "text": "Complex sentence"
+        },
+        {
+          "letter": "D",
+          "text": "Interrogative sentence"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘lest you should miss the train’ একটি subordinate clause, তাই বাক্যটি complex sentence।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-062",
+      "questionText": "Antonym for Adieu___",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Farewell"
+        },
+        {
+          "letter": "B",
+          "text": "Good bye"
+        },
+        {
+          "letter": "C",
+          "text": "Hello"
+        },
+        {
+          "letter": "D",
+          "text": "Valediction"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Adieu মানে বিদায়; এর বিপরীত Hello, যা সাক্ষাতে বলা হয়।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-061",
+      "questionText": "She played on the flute. Passive form is-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The flute was played by her."
+        },
+        {
+          "letter": "B",
+          "text": "The flute was played on by her."
+        },
+        {
+          "letter": "C",
+          "text": "The flute was played to her."
+        },
+        {
+          "letter": "D",
+          "text": "The flute was being played by her."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘play on the flute’-এ on preposition-টি passive-এও থেকে যায়: The flute was played on by her।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-060",
+      "questionText": "Choose the right form of verb:The boy (to lie) on the floor yesterday.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "lies"
+        },
+        {
+          "letter": "B",
+          "text": "lied"
+        },
+        {
+          "letter": "C",
+          "text": "lay"
+        },
+        {
+          "letter": "D",
+          "text": "layed"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Lie-এর past form lay; yesterday থাকায় past tense দরকার, তাই lay।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-059",
+      "questionText": "No one can- that he is clever.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "defy"
+        },
+        {
+          "letter": "B",
+          "text": "deny"
+        },
+        {
+          "letter": "C",
+          "text": "admire"
+        },
+        {
+          "letter": "D",
+          "text": "denounce"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘কেউ অস্বীকার করতে পারে না যে সে চালাক’—এ অর্থে deny বসবে; defy মানে অমান্য করা।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-058",
+      "questionText": "He divided the money _the two children.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "between"
+        },
+        {
+          "letter": "B",
+          "text": "among"
+        },
+        {
+          "letter": "C",
+          "text": "over"
+        },
+        {
+          "letter": "D",
+          "text": "in between"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "দুজনের মধ্যে ভাগ করতে between বসে; তিন বা ততোধিকের ক্ষেত্রে among।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-057",
+      "questionText": "The train is running--forty miles an hour.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "on"
+        },
+        {
+          "letter": "B",
+          "text": "to"
+        },
+        {
+          "letter": "C",
+          "text": "at"
+        },
+        {
+          "letter": "D",
+          "text": "for"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "গতির হারের ক্ষেত্রে at বসে: running at forty miles an hour।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-056",
+      "questionText": "Clym Yeobright is the protagonist of the novel ___",
+      "options": [
+        {
+          "letter": "A",
+          "text": "David Copperfield"
+        },
+        {
+          "letter": "B",
+          "text": "Adam Bede"
+        },
+        {
+          "letter": "C",
+          "text": "A Passage to India"
+        },
+        {
+          "letter": "D",
+          "text": "The Return of the Native"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Clym Yeobright টমাস হার্ডির ‘The Return of the Native’ উপন্যাসের নায়ক।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-055",
+      "questionText": "Who wrote the poem 'Ozymandias",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Thomas Hardy"
+        },
+        {
+          "letter": "B",
+          "text": "Robert Frost"
+        },
+        {
+          "letter": "C",
+          "text": "P. B. Shelley"
+        },
+        {
+          "letter": "D",
+          "text": "Edmund Spenser"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘Ozymandias’ কবিতাটি পি. বি. শেলির লেখা।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-054",
+      "questionText": "Ulysses' is a poem written by-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Robert Browning"
+        },
+        {
+          "letter": "B",
+          "text": "Wordsworth"
+        },
+        {
+          "letter": "C",
+          "text": "S. T. Coleridge"
+        },
+        {
+          "letter": "D",
+          "text": "Alfred Tennyson"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘Ulysses’ কবিতাটি আলফ্রেড টেনিসনের লেখা।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-053",
+      "questionText": "\"Black Death\" is the name of a-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "fever"
+        },
+        {
+          "letter": "B",
+          "text": "black fever"
+        },
+        {
+          "letter": "C",
+          "text": "plague pandemic"
+        },
+        {
+          "letter": "D",
+          "text": "death of black people"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Black Death বলতে চতুর্দশ শতকের ভয়াবহ প্লেগ মহামারিকে বোঝায়।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-052",
+      "questionText": "Identify the imperative sentence:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Shut up!"
+        },
+        {
+          "letter": "B",
+          "text": "Shahin is playing football."
+        },
+        {
+          "letter": "C",
+          "text": "I shall cook dinner now."
+        },
+        {
+          "letter": "D",
+          "text": "What is your name?"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "আদেশ বা নির্দেশ বোঝানো বাক্যই imperative sentence; ‘Shut up!’ একটি আদেশ।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-051",
+      "questionText": "Don Juan was composed by-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "WB Yeats"
+        },
+        {
+          "letter": "B",
+          "text": "E. B. Browning"
+        },
+        {
+          "letter": "C",
+          "text": "George Gordon Byron"
+        },
+        {
+          "letter": "D",
+          "text": "Alexander Pope"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘Don Juan’ মহাকাব্যটি লর্ড বায়রনের (George Gordon Byron) রচনা।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-050",
+      "questionText": "What may be considered courteous in one culture may be arrogant in another. Herethe underlined word \"arrogant\" means-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "rude"
+        },
+        {
+          "letter": "B",
+          "text": "gracious"
+        },
+        {
+          "letter": "C",
+          "text": "coarse"
+        },
+        {
+          "letter": "D",
+          "text": "pretentious"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Arrogant মানে অহংকারী ও দাম্ভিক, যার কাছাকাছি অর্থ pretentious; gracious এর বিপরীত অর্থ দেয়।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-049",
+      "questionText": "This could have worked if I ---- been more far-sighted.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "have"
+        },
+        {
+          "letter": "B",
+          "text": "had"
+        },
+        {
+          "letter": "C",
+          "text": "might"
+        },
+        {
+          "letter": "D",
+          "text": "would"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Third conditional-এ if-Clause-এ past perfect বসে: if I had been more far-sighted।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-048",
+      "questionText": "The character, Elizabeth Bennett, appears in the novel----",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Pride and Prejudice"
+        },
+        {
+          "letter": "B",
+          "text": "Tess of the D`Urbervolle"
+        },
+        {
+          "letter": "C",
+          "text": "Wuthering"
+        },
+        {
+          "letter": "D",
+          "text": "Jane Eyre"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Elizabeth Bennet জেন অস্টেনের ‘Pride and Prejudice’ উপন্যাসের নায়িকা।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-047",
+      "questionText": "The synonym of 'altitude' is ----",
+      "options": [
+        {
+          "letter": "A",
+          "text": "height"
+        },
+        {
+          "letter": "B",
+          "text": "width"
+        },
+        {
+          "letter": "C",
+          "text": "length"
+        },
+        {
+          "letter": "D",
+          "text": "depth"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Altitude মানে উচ্চতা, অর্থাৎ height।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-046",
+      "questionText": "The poem \"To His Coy Mistress\" was written by:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Andrew Marvell"
+        },
+        {
+          "letter": "B",
+          "text": "John Donne"
+        },
+        {
+          "letter": "C",
+          "text": "George Herbert"
+        },
+        {
+          "letter": "D",
+          "text": "Henry Vaughan"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘To His Coy Mistress’ কবিতাটি অ্যান্ড্রু মার্ভেলের লেখা।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-044",
+      "questionText": "When one makes a promise, one must not go--- on it.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "forward"
+        },
+        {
+          "letter": "B",
+          "text": "back"
+        },
+        {
+          "letter": "C",
+          "text": "by"
+        },
+        {
+          "letter": "D",
+          "text": "around"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Go back on a promise মানে প্রতিশ্রুতি ভঙ্গ করা; তাই শূন্যস্থানে back বসবে।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-043",
+      "questionText": "Identify the correct sentence:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "She speaks English like English"
+        },
+        {
+          "letter": "B",
+          "text": "She speaks the English like English"
+        },
+        {
+          "letter": "C",
+          "text": "She speaks the English like the English"
+        },
+        {
+          "letter": "D",
+          "text": "She speaks English like the English"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "ভাষার নামের আগে article বসে না, কিন্তু জাতি বোঝাতে the English হয়; তাই She speaks English like the English শুদ্ধ।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-042",
+      "questionText": "Which of the following novels was written by George Orwell?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1984"
+        },
+        {
+          "letter": "B",
+          "text": "Brave New World"
+        },
+        {
+          "letter": "C",
+          "text": "A Clockwork Orange"
+        },
+        {
+          "letter": "D",
+          "text": "For Whom the Bell Tolls"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘1984’ উপন্যাসটি জর্জ অরওয়েলের লেখা; Brave New World হাক্সলির, A Clockwork Orange বার্জেসের।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-041",
+      "questionText": "Who is not a victorian poet?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Alfred Tennyson"
+        },
+        {
+          "letter": "B",
+          "text": "Robert Browning"
+        },
+        {
+          "letter": "C",
+          "text": "William Wordsworth"
+        },
+        {
+          "letter": "D",
+          "text": "Matthew Arnold"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ওয়ার্ডসওয়ার্থ রোমান্টিক যুগের কবি, ভিক্টোরীয় যুগের নন; টেনিসন, ব্রাউনিং ও আর্নল্ড ভিক্টোরীয় কবি।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-040",
+      "questionText": "Identify the passive form of the following sentence: \"Who has broken this jug?\"",
+      "options": [
+        {
+          "letter": "A",
+          "text": "By whom has this jug been broken?"
+        },
+        {
+          "letter": "B",
+          "text": "By whom has this jug broken?"
+        },
+        {
+          "letter": "C",
+          "text": "By whom this jug has been broken?"
+        },
+        {
+          "letter": "D",
+          "text": "Whom has this jug been broken?"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Who দিয়ে শুরু প্রশ্নের passive হয় By whom দিয়ে, আর has broken-এর passive has been broken; তাই By whom has this jug been broken?",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-039",
+      "questionText": "Millennium is a period of---",
+      "options": [
+        {
+          "letter": "A",
+          "text": "100 year"
+        },
+        {
+          "letter": "B",
+          "text": "1000 year"
+        },
+        {
+          "letter": "C",
+          "text": "1 million year"
+        },
+        {
+          "letter": "D",
+          "text": "1 billion year"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Millennium মানে এক হাজার বছরের সময়কাল।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-038",
+      "questionText": "He does not adhere ---- any principle.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "by"
+        },
+        {
+          "letter": "B",
+          "text": "in"
+        },
+        {
+          "letter": "C",
+          "text": "at"
+        },
+        {
+          "letter": "D",
+          "text": "to"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "adhere-এর সঙ্গে to বসে: adhere to a principle।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-037",
+      "questionText": "The phrase \"Achilles heel\" means-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "a strong point"
+        },
+        {
+          "letter": "B",
+          "text": "a strong solution"
+        },
+        {
+          "letter": "C",
+          "text": "a weak point"
+        },
+        {
+          "letter": "D",
+          "text": "a permanent solution"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Achilles heel মানে দুর্বলতম স্থান বা a weak point; গ্রিক বীর অ্যাকিলিসের গোড়ালিই ছিল তাঁর একমাত্র দুর্বল জায়গা।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-036",
+      "questionText": "She insisted on ------ leaving the house.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "he"
+        },
+        {
+          "letter": "B",
+          "text": "him"
+        },
+        {
+          "letter": "C",
+          "text": "himself"
+        },
+        {
+          "letter": "D",
+          "text": "his"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Gerund-এর আগে possessive বসে; তাই insisted on his leaving শুদ্ধ, him leaving নয়।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS47-036",
+      "questionText": "A speech made without any previous thought, preparation or practice is called a/an ________.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "free speech"
+        },
+        {
+          "letter": "B",
+          "text": "extempore speech"
+        },
+        {
+          "letter": "C",
+          "text": "maiden speech"
+        },
+        {
+          "letter": "D",
+          "text": "rousing speech"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Extempore speech হলো পূর্বপ্রস্তুতি ছাড়া তাৎক্ষণিকভাবে দেওয়া বক্তৃতা।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-037",
+      "questionText": "Which one has the identical singular and plural form?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Memorandum"
+        },
+        {
+          "letter": "B",
+          "text": "Stimulus"
+        },
+        {
+          "letter": "C",
+          "text": "Dice"
+        },
+        {
+          "letter": "D",
+          "text": "Oasis"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Dice শব্দটি একবচন ও বহুবচন—উভয়ভাবেই একই রূপে ব্যবহৃত হয়।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-038",
+      "questionText": "Select the sentence in which ‘fast’ is an adverb:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Don’t drive so fast!"
+        },
+        {
+          "letter": "B",
+          "text": "Technology is expanding at a fast pace."
+        },
+        {
+          "letter": "C",
+          "text": "Muslims fast during Ramadan."
+        },
+        {
+          "letter": "D",
+          "text": "Ushashi went on a 24-hour fast to detox."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘Don't drive so fast!’—এখানে fast ক্রিয়া drive-কে বিশেষিত করছে, তাই এটি adverb।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-039",
+      "questionText": "‘It was a cowardly attack on a defenceless man.’ Here ‘cowardly’ is/an ________.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "adverb"
+        },
+        {
+          "letter": "B",
+          "text": "adjective"
+        },
+        {
+          "letter": "C",
+          "text": "noun"
+        },
+        {
+          "letter": "D",
+          "text": "conjunction"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘Cowardly attack’-এ cowardly বিশেষ্য attack-কে বিশেষিত করছে, তাই এটি adjective।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-040",
+      "questionText": "‘The river flows past the village.’ Here ‘past’ is a/an—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "noun"
+        },
+        {
+          "letter": "B",
+          "text": "verb"
+        },
+        {
+          "letter": "C",
+          "text": "adverb"
+        },
+        {
+          "letter": "D",
+          "text": "preposition"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘Past the village’-এ past স্থান নির্দেশ করে river ও village-এর সম্পর্ক বোঝাচ্ছে, তাই এটি preposition।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-041",
+      "questionText": "‘Ihana sleeps only for four hours a night.’ In this sentence the verb ‘sleeps’ is ________.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "causative"
+        },
+        {
+          "letter": "B",
+          "text": "intransitive"
+        },
+        {
+          "letter": "C",
+          "text": "transitive"
+        },
+        {
+          "letter": "D",
+          "text": "factitive"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘Sleeps’-এর কোনো কর্ম (object) নেই, তাই এটি intransitive verb।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-042",
+      "questionText": "‘He started teaching Hamlet.’ Here ‘teaching’ is a/an—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "participle"
+        },
+        {
+          "letter": "B",
+          "text": "infinitive"
+        },
+        {
+          "letter": "C",
+          "text": "verbal noun"
+        },
+        {
+          "letter": "D",
+          "text": "gerund"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘Started teaching’-এ teaching ক্রিয়া started-এর কর্ম হিসেবে বসেছে, তাই এটি gerund।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-043",
+      "questionText": "Fill in the blank with the appropriate preposition: ‘She was married ____ a rich man’.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "with"
+        },
+        {
+          "letter": "B",
+          "text": "to"
+        },
+        {
+          "letter": "C",
+          "text": "of"
+        },
+        {
+          "letter": "D",
+          "text": "off"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘Married to’ সঠিক প্রয়োগ—কারও সঙ্গে বিয়ে বোঝাতে to বসে।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-044",
+      "questionText": "Which gender is the word ‘sibling’?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Masculine"
+        },
+        {
+          "letter": "B",
+          "text": "Feminine"
+        },
+        {
+          "letter": "C",
+          "text": "Neuter"
+        },
+        {
+          "letter": "D",
+          "text": "Common"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Sibling দিয়ে ভাই বা বোন—উভয়কেই বোঝায়, তাই এটি common gender।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-045",
+      "questionText": "Find out the correctly spelt word:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Reminiscence"
+        },
+        {
+          "letter": "B",
+          "text": "reminescence"
+        },
+        {
+          "letter": "C",
+          "text": "remeniscence"
+        },
+        {
+          "letter": "D",
+          "text": "reminissence"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক বানান Reminiscence।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-046",
+      "questionText": "The idiom ‘smell a rat’ means to ________.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "detect bad smell"
+        },
+        {
+          "letter": "B",
+          "text": "be in a bad mood"
+        },
+        {
+          "letter": "C",
+          "text": "suspect something wrong"
+        },
+        {
+          "letter": "D",
+          "text": "see hidden meaning"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘Smell a rat’ idiom-টির অর্থ কোনো গোলমাল বা অসৎ কিছু সন্দেহ করা।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-047",
+      "questionText": "Select the synonym for ‘inclement’:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "affable"
+        },
+        {
+          "letter": "B",
+          "text": "mild"
+        },
+        {
+          "letter": "C",
+          "text": "rough"
+        },
+        {
+          "letter": "D",
+          "text": "genial"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Inclement অর্থ প্রতিকূল, কঠোর (আবহাওয়া)—এর synonym rough।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-048",
+      "questionText": "Tell me frankly why you did this . The underlined part is a/an—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "adjective clause"
+        },
+        {
+          "letter": "B",
+          "text": "noun clause"
+        },
+        {
+          "letter": "C",
+          "text": "adverbial clause"
+        },
+        {
+          "letter": "D",
+          "text": "adverbial phrase"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘Why you did this’ অংশটি tell ক্রিয়ার কর্ম হিসেবে বসেছে, তাই এটি noun clause।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-049",
+      "questionText": "The prefix ‘non’ can be added to ________.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "office"
+        },
+        {
+          "letter": "B",
+          "text": "regular"
+        },
+        {
+          "letter": "C",
+          "text": "partisan"
+        },
+        {
+          "letter": "D",
+          "text": "obey"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Non- উপসর্গ partisan-এর সঙ্গে যুক্ত হয়ে nonpartisan হয়।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-050",
+      "questionText": "Identify the correct passive form: ‘I heard her sing.’",
+      "options": [
+        {
+          "letter": "A",
+          "text": "She was heard sing by me."
+        },
+        {
+          "letter": "B",
+          "text": "She was heard to be sung by me."
+        },
+        {
+          "letter": "C",
+          "text": "She was heard sung by me."
+        },
+        {
+          "letter": "D",
+          "text": "She was heard to sing by me."
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘I heard her sing’-এর passive-এ bare infinitive sing-এর আগে to বসে—‘She was heard to sing by me’।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-051",
+      "questionText": "Which sentence is correct?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "One of my sisters are a nurse."
+        },
+        {
+          "letter": "B",
+          "text": "One of my sister is a nurse."
+        },
+        {
+          "letter": "C",
+          "text": "One of my sisters is a nurse."
+        },
+        {
+          "letter": "D",
+          "text": "One of my sister’s are a nurse."
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘One of’-এর পর plural noun হলেও verb singular হয়—‘One of my sisters is a nurse’।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-052",
+      "questionText": "Select the right determiner: ‘She works as ____ FBI analyst.’",
+      "options": [
+        {
+          "letter": "A",
+          "text": "a"
+        },
+        {
+          "letter": "B",
+          "text": "an"
+        },
+        {
+          "letter": "C",
+          "text": "the"
+        },
+        {
+          "letter": "D",
+          "text": "none of the above"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "FBI-এর F-এর উচ্চারণ vowel ধ্বনি ‘এফ’ দিয়ে শুরু হয়, তাই an বসে।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-053",
+      "questionText": "‘We met Medha carrying a bouquet of red roses.’ Here ‘carrying’ is a/an ________.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "gerund"
+        },
+        {
+          "letter": "B",
+          "text": "infinitive"
+        },
+        {
+          "letter": "C",
+          "text": "verbal noun"
+        },
+        {
+          "letter": "D",
+          "text": "participle"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘Carrying a bouquet’ Medha-কে বিশেষিত করছে, তাই carrying এখানে present participle।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-054",
+      "questionText": "‘Five years have passed since his father died’. Identify the correct simple form of the sentence from the following options:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "His father has died five years ago."
+        },
+        {
+          "letter": "B",
+          "text": "His father died five years ago."
+        },
+        {
+          "letter": "C",
+          "text": "His father has died for five years"
+        },
+        {
+          "letter": "D",
+          "text": "His father died since five years."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘Five years have passed since his father died’-এর সরল রূপ ‘His father died five years ago’।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-055",
+      "questionText": "Choose the antonym of ‘controversy’:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "contention"
+        },
+        {
+          "letter": "B",
+          "text": "bickering"
+        },
+        {
+          "letter": "C",
+          "text": "unanimity"
+        },
+        {
+          "letter": "D",
+          "text": "dispute"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Controversy অর্থ মতবিরোধ; এর বিপরীত unanimity অর্থ সর্বসম্মতি।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-056",
+      "questionText": "‘For God’s sake hold your tongue, and let me love.’ This line is taken from the poem ________.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "To His Coy Mistress"
+        },
+        {
+          "letter": "B",
+          "text": "The Canonization"
+        },
+        {
+          "letter": "C",
+          "text": "The Definition of Love"
+        },
+        {
+          "letter": "D",
+          "text": "The Sun Rising"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘For God's sake hold your tongue, and let me love’—জন ডানের ‘The Canonization’ কবিতার পঙ্ক্তি।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-057",
+      "questionText": "The one-act play ‘Riders to the Sea’ was written by ________.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "G. B. Shaw"
+        },
+        {
+          "letter": "B",
+          "text": "Oscar Wilde"
+        },
+        {
+          "letter": "C",
+          "text": "J. M. Synge"
+        },
+        {
+          "letter": "D",
+          "text": "John Galsworthy"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "একাঙ্ক নাটক ‘Riders to the Sea’ লিখেছেন J. M. Synge।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-058",
+      "questionText": "‘Neither a borrower nor a lender be, For loan oft loses both itself and friend.’ This extract is taken from Shakespeare’s play ________.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Macbeth"
+        },
+        {
+          "letter": "B",
+          "text": "King Lear"
+        },
+        {
+          "letter": "C",
+          "text": "Measure for Measure"
+        },
+        {
+          "letter": "D",
+          "text": "Hamlet"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘Neither a borrower nor a lender be’—শেকসপিয়রের Hamlet নাটকের পলোনিয়াসের উপদেশ।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-059",
+      "questionText": "Who composed the elegiac poem ‘Thyrsis’?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Thomas Gray"
+        },
+        {
+          "letter": "B",
+          "text": "Matthew Arnold"
+        },
+        {
+          "letter": "C",
+          "text": "John Milton"
+        },
+        {
+          "letter": "D",
+          "text": "P. B. Shelley"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "শোকগীতি ‘Thyrsis’ লিখেছেন ম্যাথিউ আর্নল্ড।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-060",
+      "questionText": "Who is the writer of the famous essay ‘Tradition and the Individual Talent’?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "George Orwell"
+        },
+        {
+          "letter": "B",
+          "text": "Aldous Leonard Huxley"
+        },
+        {
+          "letter": "C",
+          "text": "T. S. Eliot"
+        },
+        {
+          "letter": "D",
+          "text": "Francis Bacon"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘Tradition and the Individual Talent’ প্রবন্ধের লেখক T. S. Eliot।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-061",
+      "questionText": "‘Our sweetest songs are those that tell of saddest thought.’—This oft-quoted line occurs in Shelley’s notable poem _____.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "To a Skylark"
+        },
+        {
+          "letter": "B",
+          "text": "Ode to the West Wind"
+        },
+        {
+          "letter": "C",
+          "text": "Adonais"
+        },
+        {
+          "letter": "D",
+          "text": "The Cloud"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘Our sweetest songs are those that tell of saddest thought’—শেলির ‘To a Skylark’ কবিতার পঙ্ক্তি।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-062",
+      "questionText": "Who authored the futuristic novel ‘Brave New World’?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "E. M. Forster"
+        },
+        {
+          "letter": "B",
+          "text": "Virginia Woolf"
+        },
+        {
+          "letter": "C",
+          "text": "Aldous Leonard Huxley"
+        },
+        {
+          "letter": "D",
+          "text": "Graham Greene"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ভবিষ্যৎ-কল্পনামূলক উপন্যাস ‘Brave New World’ লিখেছেন অলডাস হাক্সলি।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-063",
+      "questionText": "‘Good fences make good neighbors’.—The line was written by _____.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Robert Graves"
+        },
+        {
+          "letter": "B",
+          "text": "Robert Frost"
+        },
+        {
+          "letter": "C",
+          "text": "Ezra Pound"
+        },
+        {
+          "letter": "D",
+          "text": "Carl Sandburg"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘Good fences make good neighbors’—রবার্ট ফ্রস্টের ‘Mending Wall’ কবিতার পঙ্ক্তি।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-064",
+      "questionText": "‘Cowards die many times before their deaths: The valiant never taste of death but once’. In which play of Shakespeare do you find this quote?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Julius Caesar"
+        },
+        {
+          "letter": "B",
+          "text": "Romeo and Juliet"
+        },
+        {
+          "letter": "C",
+          "text": "The Tempest"
+        },
+        {
+          "letter": "D",
+          "text": "Twelfth Night"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘Cowards die many times before their deaths’—শেকসপিয়রের Julius Caesar নাটকের উক্তি।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-065",
+      "questionText": "‘Knowledge comes, but wisdom lingers.’ This quote is extracted from Tennyson’s poem titled _____.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Morte d’ Arthur"
+        },
+        {
+          "letter": "B",
+          "text": "The Lotos-Eaters"
+        },
+        {
+          "letter": "C",
+          "text": "Tithonus"
+        },
+        {
+          "letter": "D",
+          "text": "Locksley Hall"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘Knowledge comes, but wisdom lingers’—টেনিসনের ‘Locksley Hall’ কবিতার পঙ্ক্তি।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-066",
+      "questionText": "The tragedy ‘Samson Agonistes’ was penned by _____.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Christopher Marlowe"
+        },
+        {
+          "letter": "B",
+          "text": "Henrik Ibsen"
+        },
+        {
+          "letter": "C",
+          "text": "John Milton"
+        },
+        {
+          "letter": "D",
+          "text": "Arthur Miller"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘Samson Agonistes’ ট্র্যাজেডি লিখেছেন জন মিল্টন।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-067",
+      "questionText": "Who is the playwright of the absurd drama ‘Waiting for Godot’?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Jean Genet"
+        },
+        {
+          "letter": "B",
+          "text": "Samuel Beckett"
+        },
+        {
+          "letter": "C",
+          "text": "Harold Pinter"
+        },
+        {
+          "letter": "D",
+          "text": "Tom Stoppard"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "অ্যাবসার্ড নাটক ‘Waiting for Godot’ লিখেছেন স্যামুয়েল বেকেট।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-068",
+      "questionText": "‘It’s strange — but true; for truth is always strange; Stranger than fiction.’ This quote is taken from a poem of _____.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Mark Twain"
+        },
+        {
+          "letter": "B",
+          "text": "Robert Herrick"
+        },
+        {
+          "letter": "C",
+          "text": "Lord Byron"
+        },
+        {
+          "letter": "D",
+          "text": "Franz Kafka"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘Truth is always strange; stranger than fiction’—লর্ড বায়রনের ‘Don Juan’ কবিতার পঙ্ক্তি।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-069",
+      "questionText": "Who wrote the novella ‘Heart of Darkness’?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Joseph Conrad"
+        },
+        {
+          "letter": "B",
+          "text": "Doris Lessing"
+        },
+        {
+          "letter": "C",
+          "text": "John Osborne"
+        },
+        {
+          "letter": "D",
+          "text": "Thomas Hardy"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘Heart of Darkness’ উপন্যাসিকার লেখক জোসেফ কনরাড।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-070",
+      "questionText": "Who was the writer of the autobiographical as well as political essay ‘Shooting and Elephant’?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Francis Bacon"
+        },
+        {
+          "letter": "B",
+          "text": "George Orwell"
+        },
+        {
+          "letter": "C",
+          "text": "Joseph Addison"
+        },
+        {
+          "letter": "D",
+          "text": "Charles Lamb"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "আত্মজীবনীমূলক ও রাজনৈতিক প্রবন্ধ ‘Shooting an Elephant’ লিখেছেন জর্জ অরওয়েল।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
     },
     {
       "id": "JOBQ-0094",

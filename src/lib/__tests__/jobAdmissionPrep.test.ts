@@ -234,12 +234,13 @@ describe('Verified pool counts (28 Nov 2026; chunks 29 Nov 2026)', () => {
 
   it('bank state is the landed-bank recount (29 Nov 2026) — and the 173 PYQs ARE in the bundle count', () => {
     expect(BANK_STATE.jobVerified).toBe(1208);
-    expect(BANK_STATE.jobFixed).toBe(132);
+    expect(BANK_STATE.jobFixed).toBe(130);
     expect(BANK_STATE.jobNeedsFix).toBe(1);
-    // 5,007 + 1,560 Phase 4 mirror PYQ drafts (791 BCS + 769
-    // Bank/NTRCA/Primary), all NEEDS-REVIEW, mirror-not-official.
-    expect(BANK_STATE.jobNeedsReview).toBe(6567);
-    expect(BANK_STATE.jobPyqMirrorDrafts).toBe(1560);
+    // 5,005 + 1,534 Phase 4 mirror PYQ drafts (791 BCS + 769
+    // Bank/NTRCA/Primary, minus 26 deleted in the 29 Nov audit
+    // cleanup), all NEEDS-REVIEW, mirror-not-official.
+    expect(BANK_STATE.jobNeedsReview).toBe(6539);
+    expect(BANK_STATE.jobPyqMirrorDrafts).toBe(1534);
     expect(BANK_STATE.admissionVerified).toBe(0);
     expect(BANK_STATE.admissionPyq).toBe(0);
     expect(BANK_STATE.bcs46thPyqInBank).toBe(173);

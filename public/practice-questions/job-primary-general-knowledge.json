@@ -6,7 +6,7 @@
   "examBn": "প্রাথমিক শিক্ষক",
   "subject": "General Knowledge",
   "subjectBn": "সাধারণ জ্ঞান",
-  "count": 170,
+  "count": 181,
   "questions": [
     {
       "id": "JOBQ-I901",
@@ -2707,6 +2707,303 @@
       "topic": "Economy",
       "difficulty": "easy",
       "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "PYQ-PRIMARY-2023-034",
+      "questionText": "NCTB এর পূর্ণাঙ্গ রূপ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "National Cricketers Training Board."
+        },
+        {
+          "letter": "B",
+          "text": "National Curriculum and Text Book Board."
+        },
+        {
+          "letter": "C",
+          "text": "National Curriculum and Traning Board."
+        },
+        {
+          "letter": "D",
+          "text": "National Communication and Training Board."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "NCTB-এর পূর্ণরূপ National Curriculum and Textbook Board।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Primary Assistant Teacher MCQ Exam, 1st Phase, 8 December 2023 (DPE)"
+    },
+    {
+      "id": "PYQ-PRIMARY-2023-036",
+      "questionText": "নিচের কোনটি স্ক্যান্ডিনেভিয়ান দেশ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নেদারল্যান্ড"
+        },
+        {
+          "letter": "B",
+          "text": "ফিনল্যান্ড"
+        },
+        {
+          "letter": "C",
+          "text": "ইংল্যান্ড"
+        },
+        {
+          "letter": "D",
+          "text": "পোল্যান্ড"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "উত্তর ইউরোপের স্ক্যান্ডিনেভীয় দেশগুলোর মধ্যে ফিনল্যান্ড ধরা হয়; বাকিগুলো নয়।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Primary Assistant Teacher MCQ Exam, 1st Phase, 8 December 2023 (DPE)"
+    },
+    {
+      "id": "PYQ-PRIMARY-2023-038",
+      "questionText": "স্বাধীন ফিলিস্তিন রাষ্ট্রকে সর্বপ্রথম কোন দেশ স্বীকৃতি প্রদান করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আলজেরিয়া"
+        },
+        {
+          "letter": "B",
+          "text": "ইরান"
+        },
+        {
+          "letter": "C",
+          "text": "সৌদি আরব"
+        },
+        {
+          "letter": "D",
+          "text": "ইরাক"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "১৯৮৮ সালে ফিলিস্তিন রাষ্ট্র ঘোষণার পর আলজেরিয়া সর্বপ্রথম স্বীকৃতি দেয়।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Primary Assistant Teacher MCQ Exam, 1st Phase, 8 December 2023 (DPE)"
+    },
+    {
+      "id": "PYQ-PRIMARY-2023-048",
+      "questionText": "বঙ্গমাতা বেগম ফজিলাতুন্নেছা মুজিব পদ ২০২৩ এ ভূষিত –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নুরজাহান বেগম"
+        },
+        {
+          "letter": "B",
+          "text": "ড. মোহাম্মাদ জাফর ইকবাল"
+        },
+        {
+          "letter": "C",
+          "text": "মাকসুদুল আলম"
+        },
+        {
+          "letter": "D",
+          "text": "সেঁজুতি সাহা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "২০২৩ সালে গবেষণা ক্ষেত্রে বঙ্গমাতা পদক পান অনুজীববিজ্ঞানী ড. সেঁজুতি সাহা।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Primary Assistant Teacher MCQ Exam, 1st Phase, 8 December 2023 (DPE)"
+    },
+    {
+      "id": "PYQ-PRIMARY-2023-058",
+      "questionText": "বাংলাদেশের সংবিধান কত অনুচ্ছেদে নাগরিকের পেশা বা বৃত্তির স্বাধীন বিষয়ে উল্লেখ করা হয়েছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪২"
+        },
+        {
+          "letter": "B",
+          "text": "৩৮"
+        },
+        {
+          "letter": "C",
+          "text": "৪০"
+        },
+        {
+          "letter": "D",
+          "text": "৪১"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সংবিধানের ৪০ নম্বর অনুচ্ছেদে নাগরিকের পেশা বা বৃত্তির স্বাধীনতার কথা বলা হয়েছে।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Primary Assistant Teacher MCQ Exam, 1st Phase, 8 December 2023 (DPE)"
+    },
+    {
+      "id": "PYQ-PRIMARY-2023-061",
+      "questionText": "ভারতের কোন রাজ্যের সাথে বাংলাদেশের স্থল সীমান্ত নেই?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নাগাল্যান্ড"
+        },
+        {
+          "letter": "B",
+          "text": "ত্রিপুরা"
+        },
+        {
+          "letter": "C",
+          "text": "মিজোরাম"
+        },
+        {
+          "letter": "D",
+          "text": "আসাম"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "নাগাল্যান্ডের সঙ্গে বাংলাদেশের কোনো স্থল সীমান্ত নেই; ত্রিপুরা, মিজোরাম ও আসামের সঙ্গে আছে।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Primary Assistant Teacher MCQ Exam, 1st Phase, 8 December 2023 (DPE)"
+    },
+    {
+      "id": "PYQ-PRIMARY-2023-064",
+      "questionText": "প্রাথমিক স্তরে পরিমার্জিত জাতীয় শিক্ষাক্রমে মূল বৈশিষ্ট্য কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "যোগ্যতাভিত্তিক"
+        },
+        {
+          "letter": "B",
+          "text": "দক্ষতাভিত্তিক"
+        },
+        {
+          "letter": "C",
+          "text": "উদ্দেশ্যভিত্তিক"
+        },
+        {
+          "letter": "D",
+          "text": "বয়স কাঠামো ভিত্তিক"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "পরিমার্জিত জাতীয় শিক্ষাক্রমে প্রাথমিক স্তরের মূল বৈশিষ্ট্য যোগ্যতাভিত্তিক শিক্ষা।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Primary Assistant Teacher MCQ Exam, 1st Phase, 8 December 2023 (DPE)"
+    },
+    {
+      "id": "PYQ-PRIMARY-2023-068",
+      "questionText": "ইসরাইলের গোয়েন্দা সংস্থার নাম কি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "র"
+        },
+        {
+          "letter": "B",
+          "text": "কেজিবি"
+        },
+        {
+          "letter": "C",
+          "text": "আইএসআই"
+        },
+        {
+          "letter": "D",
+          "text": "মোসাদ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "ইসরাইলের গোয়েন্দা সংস্থার নাম মোসাদ।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Primary Assistant Teacher MCQ Exam, 1st Phase, 8 December 2023 (DPE)"
+    },
+    {
+      "id": "PYQ-PRIMARY-2023-069",
+      "questionText": "২০২২ সালের জনশুমারী ও গৃহগণনা অনুযায়ী বাংলাদেশের মোট জনসংখ্যা কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৬,৯৬,২৮,৯২১"
+        },
+        {
+          "letter": "B",
+          "text": "১৬,৯৮,২৭,৯২১"
+        },
+        {
+          "letter": "C",
+          "text": "১৬,৯৮,২৫,৯২১"
+        },
+        {
+          "letter": "D",
+          "text": "১৬,৯৮,২৮,৯২১"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "২০২২ সালের জনশুমারি অনুযায়ী বাংলাদেশের মোট জনসংখ্যা ১৬,৯৮,২৮,৯২১ জন।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Primary Assistant Teacher MCQ Exam, 1st Phase, 8 December 2023 (DPE)"
+    },
+    {
+      "id": "PYQ-PRIMARY-2023-071",
+      "questionText": "মাটির ময়না চলচ্চিত্রের নির্মাতা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তারেক মাসুদ"
+        },
+        {
+          "letter": "B",
+          "text": "মোস্তফা সরয়ার ফারুকী"
+        },
+        {
+          "letter": "C",
+          "text": "মৃনাল সেন"
+        },
+        {
+          "letter": "D",
+          "text": "হুমায়ুন"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘মাটির ময়না’ চলচ্চিত্রের নির্মাতা তারেক মাসুদ।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Primary Assistant Teacher MCQ Exam, 1st Phase, 8 December 2023 (DPE)"
+    },
+    {
+      "id": "PYQ-PRIMARY-2023-073",
+      "questionText": "হাইপোআইসেমিয়া কিসের অভাবে হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রক্তের গ্লুকোজ"
+        },
+        {
+          "letter": "B",
+          "text": "ভিটামিন ই"
+        },
+        {
+          "letter": "C",
+          "text": "ইনসুলিন"
+        },
+        {
+          "letter": "D",
+          "text": "ক্যালসিয়াম"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "রক্তে গ্লুকোজ কমে গেলে হাইপোগ্লাইসেমিয়া হয়—এখানে রক্তের গ্লুকোজের অভাবই কারণ।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Primary Assistant Teacher MCQ Exam, 1st Phase, 8 December 2023 (DPE)"
     },
     {
       "id": "JOBQ-0438",

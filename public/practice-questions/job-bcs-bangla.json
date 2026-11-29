@@ -6,7 +6,7 @@
   "examBn": "বিসিএস",
   "subject": "Bangla",
   "subjectBn": "বাংলা",
-  "count": 344,
+  "count": 473,
   "questions": [
     {
       "id": "JOBQ-D001",
@@ -8809,6 +8809,3489 @@
       "topic": "বাংলা সাহিত্য",
       "difficulty": "medium",
       "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "PYQ-BCS43-001",
+      "questionText": "রবীন্দ্রনাথ কোন কারক বাদ দিতে চেয়েছিলেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "করণ কারক"
+        },
+        {
+          "letter": "B",
+          "text": "সম্প্রদান কারক"
+        },
+        {
+          "letter": "C",
+          "text": "অপাদান কারক"
+        },
+        {
+          "letter": "D",
+          "text": "অধিকরণ কারক"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "রবীন্দ্রনাথ সম্প্রদান কারককে আলাদা কারক হিসেবে মানতে চাননি; তাঁর মতে এটি কর্ম কারকেরই অন্তর্গত।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-002",
+      "questionText": "কেমের কোন দুটি শাখা এশিয়ার অন্তর্গত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "হিত্তিক ও তুখারিক"
+        },
+        {
+          "letter": "B",
+          "text": "তামিল ও দ্রাবিড়"
+        },
+        {
+          "letter": "C",
+          "text": "আর্য ও অনার্য"
+        },
+        {
+          "letter": "D",
+          "text": "মাগধী ও গৌড়ী"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ইন্দো-ইউরোপীয় ভাষার কেন্তুম শাখার মধ্যে এশিয়ায় অবস্থিত দুটি শাখা হিত্তিক (আনাতোলিয়া) ও তুখারিক (মধ্য এশিয়া)।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-003",
+      "questionText": "‘রুখের তেম্ভলি কুমীরে খাই’–এর অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তেজি কুমিরকে রুখে দিই"
+        },
+        {
+          "letter": "B",
+          "text": "বৃক্ষের শাখায় পাকা তেঁতুল"
+        },
+        {
+          "letter": "C",
+          "text": "গাছের তেঁতুল কুমিরে খায়"
+        },
+        {
+          "letter": "D",
+          "text": "ভুল থেকে শিক্ষা নিতে হবে"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এটি চর্যাপদের পঙ্‌ক্তি; এর আক্ষরিক অর্থ—গাছের তেঁতুল কুমিরে খায়।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-004",
+      "questionText": "কত সালে ‘দুর্গেশনন্দিনী’ উপন্যাস প্রথম প্রকাশিত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৮৬০"
+        },
+        {
+          "letter": "B",
+          "text": "১৮৬১"
+        },
+        {
+          "letter": "C",
+          "text": "১৮৬৫"
+        },
+        {
+          "letter": "D",
+          "text": "১৮৬৬"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "বঙ্কিমচন্দ্রের ‘দুর্গেশনন্দিনী’ ১৮৬৫ সালে প্রকাশিত হয়; এটিই বাংলা সাহিত্যের প্রথম সার্থক উপন্যাস।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-005",
+      "questionText": "বাংলা সাহিত্যে প্রথম মহিলা ঔপন্যাসিকের নাম কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বেগম রোকেয়া"
+        },
+        {
+          "letter": "B",
+          "text": "কাদম্বরী দেবী"
+        },
+        {
+          "letter": "C",
+          "text": "স্বর্ণকুমারী দেবী"
+        },
+        {
+          "letter": "D",
+          "text": "নূরুন্নাহার ফয়জুন্নেসা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "স্বর্ণকুমারী দেবী (‘দীপ নির্বাণ’, ১৮৭৬) বাংলা সাহিত্যের প্রথম মহিলা ঔপন্যাসিক হিসেবে পরিচিত।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-006",
+      "questionText": "‘আমার দেখা নয়াচীন’ কে লিখেছেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মওলানা ভাসানী"
+        },
+        {
+          "letter": "B",
+          "text": "আবুল ফজল"
+        },
+        {
+          "letter": "C",
+          "text": "শহীদুল্লা কায়সার"
+        },
+        {
+          "letter": "D",
+          "text": "শেখ মুজিবুর রহমান"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘আমার দেখা নয়াচীন’ শেখ মুজিবুর রহমানের লেখা চীন ভ্রমণের বই।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-007",
+      "questionText": "মনসা দেবীকে নিয়ে বিজয়গুপ্তের মঙ্গলকব্যের নাম কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "‘মনসামঙ্গল’"
+        },
+        {
+          "letter": "B",
+          "text": "‘মনসাবিজয়’"
+        },
+        {
+          "letter": "C",
+          "text": "‘পদ্মপুরাণ’"
+        },
+        {
+          "letter": "D",
+          "text": "‘পদ্মাবতী’"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "বিজয়গুপ্ত মনসা দেবীকে নিয়ে ‘পদ্মপুরাণ’ (মনসামঙ্গল) রচনা করেন।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-008",
+      "questionText": "দৌলত উজির বাহরাম খান সাহিত্যসৃষ্টিতে কার পৃষ্ঠপোষকতা লাভ করেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সুলতান গিয়াসউদ্দিন আজম শাহ"
+        },
+        {
+          "letter": "B",
+          "text": "কোরেশী মাগন ঠাকুর"
+        },
+        {
+          "letter": "C",
+          "text": "সুলতান বরবক শাহ"
+        },
+        {
+          "letter": "D",
+          "text": "জমিদার নিজাম শাহ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "দৌলত উজির বাহরাম খান চট্টগ্রামের জমিদার নিজাম শাহের পৃষ্ঠপোষকতায় ‘লাইলী-মজনু’ রচনা করেন।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-009",
+      "questionText": "কোনটি নামধাতুর উদাহরণ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চল্"
+        },
+        {
+          "letter": "B",
+          "text": "কর"
+        },
+        {
+          "letter": "C",
+          "text": "বেতা"
+        },
+        {
+          "letter": "D",
+          "text": "পড়"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "বিশেষ্য থেকে ধাতু গঠিত হলে তাকে নামধাতু বলে; ‘বেত’ বিশেষ্য থেকে ‘বেতা’ ধাতু হয়েছে।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-010",
+      "questionText": "‘গড্ডলিকা প্রবাহ’ বাগধারায় ‘গড়ল’ শব্দের অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "স্রোত"
+        },
+        {
+          "letter": "B",
+          "text": "ভেড়া"
+        },
+        {
+          "letter": "C",
+          "text": "একত্র"
+        },
+        {
+          "letter": "D",
+          "text": "ভাসা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘গড্ডলিকা প্রবাহ’ মানে অন্ধ অনুকরণ; এখানে ‘গড্ডল’ অর্থ ভেড়া—ভেড়ার পাল যেমন একে অপরের পিছু চলে।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-011",
+      "questionText": "‘তাতে সমাজজীবন চলে না।’–এ বাক্যটির অস্তিবাচক রূপ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তাতে সমাজজীবন চলে"
+        },
+        {
+          "letter": "B",
+          "text": "তাতে না সমজাজীবন চলে"
+        },
+        {
+          "letter": "C",
+          "text": "তাতে সমাজজীবন অচল হয়ে পড়ে"
+        },
+        {
+          "letter": "D",
+          "text": "তাতে সমাজজীবন সচল হয়ে পড়ে"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "নেতিবাচক বাক্যের অস্তিবাচক রূপে ‘চলে না’-র বদলে ‘অচল হয়ে পড়ে’ বলা হয়।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-012",
+      "questionText": "“তোমারেই যেন ভালোবাসিয়াছি শর রূপে শতবার/জনমে জনমে যুগে যুগে অনিবার।”–রবীন্দ্রনাথ ঠাকুরের কোন কবিতার অংশ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "‘অনন্ত প্রেম’"
+        },
+        {
+          "letter": "B",
+          "text": "‘উপহার’"
+        },
+        {
+          "letter": "C",
+          "text": "‘ব্যক্ত প্রেম’"
+        },
+        {
+          "letter": "D",
+          "text": "‘শেষ উপহার’"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "উদ্ধৃত পঙ্‌ক্তি দুটি রবীন্দ্রনাথের ‘অনন্ত প্রেম’ কবিতার।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-013",
+      "questionText": "হরপ্রসাদ শাস্ত্রীর উপাধি কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পণ্ডিত"
+        },
+        {
+          "letter": "B",
+          "text": "বিদ্যাসাগর"
+        },
+        {
+          "letter": "C",
+          "text": "শস্ত্রজ্ঞ"
+        },
+        {
+          "letter": "D",
+          "text": "মহামহোপাধ্যায়"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "চর্যাপদ আবিষ্কারক হরপ্রসাদ শাস্ত্রী ‘মহামহোপাধ্যায়’ উপাধিতে ভূষিত হন।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-014",
+      "questionText": "ক্ষুদ্র জাতিগোষ্ঠী নিয়ে লেখা উপন্যাস কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "‘তেইশ নম্বর তৈলচিত্র’"
+        },
+        {
+          "letter": "B",
+          "text": "‘ক্ষুধা ও আশা’"
+        },
+        {
+          "letter": "C",
+          "text": "‘কর্ণফুলি’"
+        },
+        {
+          "letter": "D",
+          "text": "‘ধানকণ্যা’"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "আলাউদ্দিন আল আজাদের ‘কর্ণফুলি’ পার্বত্য চট্টগ্রামের ক্ষুদ্র জাতিগোষ্ঠীর জীবন নিয়ে লেখা উপন্যাস।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-015",
+      "questionText": "‘নীল লোহিত’ কোন লেখকের ছদ্মনাম?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অরুণ মিত্র"
+        },
+        {
+          "letter": "B",
+          "text": "সমরেশ বসু"
+        },
+        {
+          "letter": "C",
+          "text": "সুনীল গঙ্গোপাধ্যায়"
+        },
+        {
+          "letter": "D",
+          "text": "সমরেশ মজুমদার"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘নীল লোহিত’ সুনীল গঙ্গোপাধ্যায়ের ছদ্মনাম।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-016",
+      "questionText": "বাগযন্ত্রের অংশ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "স্বরযন্ত্র"
+        },
+        {
+          "letter": "B",
+          "text": "ফুসফুস"
+        },
+        {
+          "letter": "C",
+          "text": "দাঁত"
+        },
+        {
+          "letter": "D",
+          "text": "উপরের সবকটি"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "বাগযন্ত্রে স্বরযন্ত্র, ফুসফুস, দাঁত—সবই ধ্বনি উৎপাদনে কাজ করে, তাই সবকটি সঠিক।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-017",
+      "questionText": "‘চর্যাপদে’র প্রাপ্তিস্থান কোথায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বাংলাদেশ"
+        },
+        {
+          "letter": "B",
+          "text": "নেপাল"
+        },
+        {
+          "letter": "C",
+          "text": "উড়িষ্যা"
+        },
+        {
+          "letter": "D",
+          "text": "ভুটান"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "হরপ্রসাদ শাস্ত্রী ১৯০৭ সালে নেপালের রাজদরবারের গ্রন্থাগার থেকে চর্যাপদ আবিষ্কার করেন।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-018",
+      "questionText": "কোনটি মুক্তিযুদ্ধভিত্তিক উপন্যাস?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "‘কাঁদো নদী কাঁদো’"
+        },
+        {
+          "letter": "B",
+          "text": "‘নেকড়ে অরণ্য’"
+        },
+        {
+          "letter": "C",
+          "text": "‘রাঙা প্রভাত’"
+        },
+        {
+          "letter": "D",
+          "text": "‘প্রদোষে প্রাকৃতজন’"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "শওকত ওসমানের ‘নেকড়ে অরণ্য’ মুক্তিযুদ্ধভিত্তিক উপন্যাস।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-019",
+      "questionText": "বড় > বড্ড–এটি কোন ধরনের পরিবর্তন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বিষমীভবন"
+        },
+        {
+          "letter": "B",
+          "text": "সমীভবন"
+        },
+        {
+          "letter": "C",
+          "text": "ব্যঞ্জনদ্বিত্ব"
+        },
+        {
+          "letter": "D",
+          "text": "ব্যঞ্জন-বিকৃতি"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘বড়’ থেকে ‘বড্ড’ হতে ‘ড়’ ব্যঞ্জনটি দ্বিত্ব হয়েছে, তাই এটি ব্যঞ্জনদ্বিত্ব।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-020",
+      "questionText": "‘সপ্তকাণ্ড রামায়ণ’ বাগধারার অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রামায়ণের সাত পর্ব"
+        },
+        {
+          "letter": "B",
+          "text": "রামায়ণে বর্ণিত বৃক্ষ"
+        },
+        {
+          "letter": "C",
+          "text": "রামায়ণে বর্ণিত সাতটি সমুদ্র"
+        },
+        {
+          "letter": "D",
+          "text": "বৃহৎ বিষয়"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘সপ্তকাণ্ড রামায়ণ’ বাগধারার অর্থ বৃহৎ বা দীর্ঘ বিষয়।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-021",
+      "questionText": "‘আমার দেখা রাজনীতির পঞ্চাশ বছর’ কার লেখা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "এস. ওয়াজেদ আলী"
+        },
+        {
+          "letter": "B",
+          "text": "আবুল হাসেম"
+        },
+        {
+          "letter": "C",
+          "text": "আবুল মনসুর আহমদ"
+        },
+        {
+          "letter": "D",
+          "text": "আবুল হুসেন"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘আমার দেখা রাজনীতির পঞ্চাশ বছর’ আবুল মনসুর আহমদের আত্মজীবনীমূলক গ্রন্থ।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-022",
+      "questionText": "“ঐ ক্ষেপেছে পাগলি মায়ের মায়ের দামাল ছেলে”–কে এই দামাল ছেলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কাজী নজরুল ইসলাম"
+        },
+        {
+          "letter": "B",
+          "text": "কামাল পাশা"
+        },
+        {
+          "letter": "C",
+          "text": "চিত্তরঞ্জন দাস"
+        },
+        {
+          "letter": "D",
+          "text": "সুভাষ বসু"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "নজরুলের কবিতায় ‘পাগলি মায়ের দামাল ছেলে’ বলতে কামাল পাশাকে বোঝানো হয়েছে।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-023",
+      "questionText": "‘Attested’ শব্দের বাংলা পরিভাষা কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রত্যায়িত"
+        },
+        {
+          "letter": "B",
+          "text": "সত্যায়িত"
+        },
+        {
+          "letter": "C",
+          "text": "প্রত্যয়িত"
+        },
+        {
+          "letter": "D",
+          "text": "সত্যয়িত"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Attested-এর বাংলা পরিভাষা ‘সত্যায়িত’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-026",
+      "questionText": "‘আসমান’ কোন ভাষা থেকে আগত শব্দ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পর্তুগিজ"
+        },
+        {
+          "letter": "B",
+          "text": "ফরাসি"
+        },
+        {
+          "letter": "C",
+          "text": "আরবি"
+        },
+        {
+          "letter": "D",
+          "text": "ফারসি"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘আসমান’ ফারসি শব্দ।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-027",
+      "questionText": "নিম্নবর্ণিত স্বরধ্বনি কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আ"
+        },
+        {
+          "letter": "B",
+          "text": "ই"
+        },
+        {
+          "letter": "C",
+          "text": "ঈ"
+        },
+        {
+          "letter": "D",
+          "text": "অ্যা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বাংলা স্বরধ্বনির মধ্যে ‘আ’ নিম্ন স্বরধ্বনি—উচ্চারণে জিহ্বা সবচেয়ে নিচে থাকে।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-028",
+      "questionText": "‘জিজীবিষা’ শব্দটির অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জীবননাশের ইচ্ছা"
+        },
+        {
+          "letter": "B",
+          "text": "বেঁচে থাকার ইচ্ছা"
+        },
+        {
+          "letter": "C",
+          "text": "জীবকে জানার ইচ্ছা"
+        },
+        {
+          "letter": "D",
+          "text": "জীবন-জীবিকার পথ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘জিজীবিষা’ অর্থ বেঁচে থাকার ইচ্ছা।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-029",
+      "questionText": "ভুল বানান কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভূবন"
+        },
+        {
+          "letter": "B",
+          "text": "অন্তঃসার"
+        },
+        {
+          "letter": "C",
+          "text": "মুহুর্ত"
+        },
+        {
+          "letter": "D",
+          "text": "অদ্ভুত"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "শুদ্ধ বানান ‘ভুবন’; ‘ভূবন’ ভুল।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-030",
+      "questionText": "‘যিনি বিদ্বান, তিনি সর্বত্র আদরণীয়।’–এটি কোন ধরনের বাক্য?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সরল বাক্য"
+        },
+        {
+          "letter": "B",
+          "text": "জটিল বাক্য"
+        },
+        {
+          "letter": "C",
+          "text": "যৌগিক বাক্য"
+        },
+        {
+          "letter": "D",
+          "text": "খণ্ড বাক্য"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘যিনি…তিনি…’—এই ধরনের সাপেক্ষ সর্বনামযুক্ত বাক্য জটিল বাক্য।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-031",
+      "questionText": "‘চিকিৎসাশাস্ত্র’ কোন সমাস?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কর্মধারয়"
+        },
+        {
+          "letter": "B",
+          "text": "বহুব্রীহি"
+        },
+        {
+          "letter": "C",
+          "text": "অব্যয়ীভাব"
+        },
+        {
+          "letter": "D",
+          "text": "তৎপুরুষ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘চিকিৎসাশাস্ত্র’ = চিকিৎসা বিষয়ক শাস্ত্র; মাঝের পদ লোপ পেয়ে গঠিত মধ্যপদলোপী কর্মধারয় সমাস।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-032",
+      "questionText": "ঈশ্বরচন্দ্র বিদ্যাসাগর কোথায় জন্মগ্রহণ করেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চৌবেরিয়া গ্রাম, নদীয়া"
+        },
+        {
+          "letter": "B",
+          "text": "কাঁঠালপাড়া গ্রাম, চব্বিশ পরগনা"
+        },
+        {
+          "letter": "C",
+          "text": "বীরসিংহ গ্রাম, মেদিনীপুর"
+        },
+        {
+          "letter": "D",
+          "text": "দেবানন্দপুর গ্রাম, হুগলি"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ঈশ্বরচন্দ্র বিদ্যাসাগর মেদিনীপুরের বীরসিংহ গ্রামে জন্মগ্রহণ করেন।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-033",
+      "questionText": "‘মুসলিম সাহিত্য সমাজ’ প্রতিষ্ঠিত হয়–",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯ ফেব্রুয়ারি ১৯২৬"
+        },
+        {
+          "letter": "B",
+          "text": "১৯ জানুয়ারি ১৯২৬"
+        },
+        {
+          "letter": "C",
+          "text": "১৯ মার্চ ১৯২৬"
+        },
+        {
+          "letter": "D",
+          "text": "২৬ মার্চ ১৯২৭"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘মুসলিম সাহিত্য সমাজ’ ১৯২৬ সালের ১৯ জানুয়ারি ঢাকায় প্রতিষ্ঠিত হয়।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-034",
+      "questionText": "সজনীকান্ত দাস সম্পাদিত পত্রিকার নাম কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "‘শনিবারের চিঠি’"
+        },
+        {
+          "letter": "B",
+          "text": "‘রবিবারের ডাক’"
+        },
+        {
+          "letter": "C",
+          "text": "‘বিজলি’"
+        },
+        {
+          "letter": "D",
+          "text": "‘বঙ্গদর্শন’"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সজনীকান্ত দাস সম্পাদিত পত্রিকার নাম ‘শনিবারের চিঠি’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-035",
+      "questionText": "‘মানুষের মৃত্যু হলে তবুও মানব থেকে যায়’–কে রচনা করেন এই কাব্য?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সুধীন্দ্রনাথ দত্ত"
+        },
+        {
+          "letter": "B",
+          "text": "প্রেমেন্দ্র মিত্র"
+        },
+        {
+          "letter": "C",
+          "text": "সমর সেন"
+        },
+        {
+          "letter": "D",
+          "text": "জীবনানন্দ দাশ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘মানুষের মৃত্যু হলে তবুও মানব থেকে যায়’—জীবনানন্দ দাশের কবিতার পঙ্‌ক্তি।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS44-021",
+      "questionText": "’ইতরবিশেষ’ বলতে বোঝায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দুর্বত্ত"
+        },
+        {
+          "letter": "B",
+          "text": "চালাকি"
+        },
+        {
+          "letter": "C",
+          "text": "পার্থক্য"
+        },
+        {
+          "letter": "D",
+          "text": "অপদার্থ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'ইতরবিশেষ' অর্থ পার্থক্য বা তারতম্য।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-022",
+      "questionText": "নিপাতনে সিদ্ধ স্বরসন্ধির দৃষ্টান্ত কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গো+অক্ষ= গবাক্ষ"
+        },
+        {
+          "letter": "B",
+          "text": "পৌ+ অক = পাবক"
+        },
+        {
+          "letter": "C",
+          "text": "বি+অঙ্গ= বঙ্গ"
+        },
+        {
+          "letter": "D",
+          "text": "যতি+ইন্দ্র= যতীন্দ্র"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'গো + অক্ষ = গবাক্ষ' নিপাতনে সিদ্ধ স্বরসন্ধি, কারণ সাধারণ সন্ধির নিয়মে এ রূপ হয় না।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-023",
+      "questionText": "‘চাঁদের অমাবস্যা’ উপন্যাসের যুবক-শিক্ষকের নাম-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আবদুল কাদের"
+        },
+        {
+          "letter": "B",
+          "text": "খতিব মিয়া"
+        },
+        {
+          "letter": "C",
+          "text": "আক্কাস আলী"
+        },
+        {
+          "letter": "D",
+          "text": "আরেফ আলী"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সৈয়দ ওয়ালীউল্লাহর 'চাঁদের অমাবস্যা' উপন্যাসের যুবক-শিক্ষকের নাম আরেফ আলী।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-024",
+      "questionText": "‘মরণ রে তুঁহু মম শ্যাম সমান।’ – পঙক্তিটির রচয়িতা-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বিদ্যাপতি"
+        },
+        {
+          "letter": "B",
+          "text": "গোবিন্দদাস"
+        },
+        {
+          "letter": "C",
+          "text": "রবীন্দ্রনাথ ঠাকুর"
+        },
+        {
+          "letter": "D",
+          "text": "কৃষ্ণদাস কবিরাজ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'মরণ রে তুঁহু মম শ্যাম সমান' পঙক্তিটি রবীন্দ্রনাথ ঠাকুরের রচনা।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-025",
+      "questionText": "‘আনোয়ারা’ উপন্যাসের রচয়িতার নাম-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সৈয়দ মুজতবা আলী"
+        },
+        {
+          "letter": "B",
+          "text": "কাজী আবদুল ওদুদ"
+        },
+        {
+          "letter": "C",
+          "text": "নজিবর রহমান"
+        },
+        {
+          "letter": "D",
+          "text": "রোকেয়া সাখাওয়াৎ হোসেন"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'আনোয়ারা' উপন্যাসের রচয়িতা মোহাম্মদ নজিবর রহমান।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-026",
+      "questionText": "নিচের কোন বাক্যটি প্রয়োগগত দিক থেকে শুদ্ধ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আমি কারও সাতেও নেই, সতেরোতেও নেই।"
+        },
+        {
+          "letter": "B",
+          "text": "আপনি স্বপরিবারে আমন্ত্রিত।"
+        },
+        {
+          "letter": "C",
+          "text": "তার দু’চোখ অশ্রুতে ভেসে গেল।"
+        },
+        {
+          "letter": "D",
+          "text": "সারা জীবন ভূতের মজুরি খেটে মরলাম।"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'তার দু'চোখ অশ্রুতে ভেসে গেল'—এ বাক্যে প্রয়োগগত কোনো ভুল নেই; অন্য বাক্যগুলোতে প্রয়োগের ত্রুটি আছে।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-027",
+      "questionText": "নিচের কোনটি যৌগিক বাক্য?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দোষ স্বীকার করলে তোমাকে শাস্তি দেওয়া হবে না।"
+        },
+        {
+          "letter": "B",
+          "text": "তিনি বেড়াতে এসে কেনাকাটা করলেন।"
+        },
+        {
+          "letter": "C",
+          "text": "মহৎ মানুষ বলে সবাই তাঁকে সম্মান করেন।"
+        },
+        {
+          "letter": "D",
+          "text": "ছেলেটি চঞ্চল তবে মেধাবী।"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'তবে' অব্যয় দিয়ে দুটি স্বাধীন বাক্য যুক্ত হয়েছে বলে 'ছেলেটি চঞ্চল তবে মেধাবী' যৌগিক বাক্য।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-028",
+      "questionText": "ধ্বনি-পরিবর্তনের নিয়মে কোনটি বর্ণ-বিপর্যয় এর দৃষ্টান্ত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রতন"
+        },
+        {
+          "letter": "B",
+          "text": "কবাট"
+        },
+        {
+          "letter": "C",
+          "text": "পিচাশ"
+        },
+        {
+          "letter": "D",
+          "text": "মুলুক"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'পিশাচ' শব্দের বর্ণের স্থান বদলে 'পিচাশ' হয়েছে, তাই এটি বর্ণ-বিপর্যয়ের দৃষ্টান্ত।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-029",
+      "questionText": "‘অর্ধচন্দ্র’ কথাটির অর্থ –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অমাবস্যা"
+        },
+        {
+          "letter": "B",
+          "text": "গলাধাক্কা"
+        },
+        {
+          "letter": "C",
+          "text": "কাছে টানা"
+        },
+        {
+          "letter": "D",
+          "text": "কাস্তে"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'অর্ধচন্দ্র' বাগধারার অর্থ গলাধাক্কা দেওয়া।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-030",
+      "questionText": "‘হরতাল’ কোন ভাষা থেকে আগত শব্দ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পর্তুগিজ"
+        },
+        {
+          "letter": "B",
+          "text": "হিন্দি"
+        },
+        {
+          "letter": "C",
+          "text": "গুজরাটি"
+        },
+        {
+          "letter": "D",
+          "text": "ফরাসি"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'হরতাল' গুজরাটি শব্দ (হর + তাল), গান্ধীর আন্দোলন থেকে বাংলায় এসেছে।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-031",
+      "questionText": "কোনটি ‘জিগীষা’র সম্প্রসারিত প্রকাশ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জানিবার ইচ্ছা"
+        },
+        {
+          "letter": "B",
+          "text": "জয় করিবার ইচ্ছা"
+        },
+        {
+          "letter": "C",
+          "text": "হনন করিবার ইচ্ছা"
+        },
+        {
+          "letter": "D",
+          "text": "যুদ্ধ করিবার ইচ্ছা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'জিগীষা' শব্দের অর্থ জয় করিবার ইচ্ছা।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-032",
+      "questionText": "নিচের কোনটি তৎসম শব্দ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পছন্দ"
+        },
+        {
+          "letter": "B",
+          "text": "হিসাব"
+        },
+        {
+          "letter": "C",
+          "text": "ধূলি"
+        },
+        {
+          "letter": "D",
+          "text": "শৌখিন"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'ধূলি' সংস্কৃত থেকে অবিকৃতভাবে আসা তৎসম শব্দ; পছন্দ, হিসাব ও শৌখিন বিদেশি শব্দ।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-033",
+      "questionText": "নিচের কোনটি বাংলা ‘ধাতু’র দৃষ্টান্ত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কহ্"
+        },
+        {
+          "letter": "B",
+          "text": "কথ্"
+        },
+        {
+          "letter": "C",
+          "text": "বুধ্"
+        },
+        {
+          "letter": "D",
+          "text": "গঠ্"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'কহ্' বাংলা ধাতুর দৃষ্টান্ত, যার সঙ্গে বিভক্তি যুক্ত হয়ে 'কহে', 'কহিল' প্রভৃতি রূপ হয়।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-034",
+      "questionText": "ইসলাম ও সুফিমতের প্রভাবে ভারতবর্ষে ঘটেছিল—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বর্ণবাদের পুনরুত্থান"
+        },
+        {
+          "letter": "B",
+          "text": "রাষ্ট্রবিপ্লব"
+        },
+        {
+          "letter": "C",
+          "text": "চিন্তাবিপ্লব"
+        },
+        {
+          "letter": "D",
+          "text": "অভিবাসন বিপ্লব"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ইসলাম ও সুফিমতের প্রভাবে ভারতবর্ষের চিন্তাজগতে যে পরিবর্তন আসে, তাকে চিন্তাবিপ্লব বলা হয়।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-036",
+      "questionText": "নিচের কোনটি ‘অগ্নি’র সমার্থক শব্দ নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বহ্নি"
+        },
+        {
+          "letter": "B",
+          "text": "আবীর"
+        },
+        {
+          "letter": "C",
+          "text": "বায়ুসখা"
+        },
+        {
+          "letter": "D",
+          "text": "বৈশ্বানর"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বহ্নি, বায়ুসখা ও বৈশ্বানর অগ্নির সমার্থক; আবীর রঙিন গুঁড়ো, তাই অগ্নির সমার্থক নয়।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-037",
+      "questionText": "‘দেশের যত নদীর ধারা জল না, ওরা অশ্রুধারা।’-এই উক্তিটি নিচের কোন পারিভাষিক অলংকার দ্বারা শোভিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অপহ্নুতি"
+        },
+        {
+          "letter": "B",
+          "text": "যমক"
+        },
+        {
+          "letter": "C",
+          "text": "অর্থোন্নতি"
+        },
+        {
+          "letter": "D",
+          "text": "অভিযোজন"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "নদীর ধারা জল—এ সত্য অস্বীকার করে তাকে অশ্রুধারা বলা হয়েছে, তাই এটি অপহ্নুতি অলংকার।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-038",
+      "questionText": "‘যথারীতি’ কোন সমাসের দৃষ্টান্ত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অব্যয়ীভাব"
+        },
+        {
+          "letter": "B",
+          "text": "দ্বিগু"
+        },
+        {
+          "letter": "C",
+          "text": "বহুব্রীহি"
+        },
+        {
+          "letter": "D",
+          "text": "দ্বন্দ্ব"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'যথারীতি' শব্দে 'যথা' অব্যয় পূর্বে বসে সমাস হয়েছে, তাই এটি অব্যয়ীভাব সমাস।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-039",
+      "questionText": "‘মৃত্তিকা দিয়ে তৈরি’-কথাটি সংকোচন করলে হবে—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তন্ময়"
+        },
+        {
+          "letter": "B",
+          "text": "মন্ময়"
+        },
+        {
+          "letter": "C",
+          "text": "মৃন্ময়"
+        },
+        {
+          "letter": "D",
+          "text": "চিন্ময়"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'মৃত্তিকা দিয়ে তৈরি'—এক কথায় 'মৃন্ময়'।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-040",
+      "questionText": "‘চণ্ডীমঙ্গল’ কাব্যের উপাস্য ‘চণ্ডী’ কার স্ত্রী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জগন্নাথ"
+        },
+        {
+          "letter": "B",
+          "text": "বিষ্ণু"
+        },
+        {
+          "letter": "C",
+          "text": "প্রজাপতি"
+        },
+        {
+          "letter": "D",
+          "text": "শিব"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "চণ্ডীমঙ্গল কাব্যে দেবী চণ্ডী শিবের স্ত্রী হিসেবে পূজিত হন।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-041",
+      "questionText": "‘শ্রীকৃষ্ণকীর্তন কাব্য’ কোথা থেকে উদ্ধার করা হয়েছিল?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নেপালের রাজদরবার থেকে"
+        },
+        {
+          "letter": "B",
+          "text": "গোয়ালঘর থেকে"
+        },
+        {
+          "letter": "C",
+          "text": "পাঠশালা থেকে"
+        },
+        {
+          "letter": "D",
+          "text": "কান্তজীর মন্দির থেকে"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বসন্তরঞ্জন রায় বাঁকুড়ার এক গোয়ালঘর থেকে 'শ্রীকৃষ্ণকীর্তন' কাব্যের পুঁথি উদ্ধার করেন।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-042",
+      "questionText": "বিদ্যাপতি মূলত কোন ভাষার কবি ছিলেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মারাঠি"
+        },
+        {
+          "letter": "B",
+          "text": "হিন্দি"
+        },
+        {
+          "letter": "C",
+          "text": "মৈথিলি"
+        },
+        {
+          "letter": "D",
+          "text": "গুজরাটি"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "বিদ্যাপতি মূলত মৈথিলি ভাষার কবি ছিলেন।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-043",
+      "questionText": "‘আমার সন্তান যেন থাকে দুধেভাতে।’ এই মনোবাঞ্ছাটি কার?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভবানন্দের"
+        },
+        {
+          "letter": "B",
+          "text": "ভাঁড়ুদত্তের"
+        },
+        {
+          "letter": "C",
+          "text": "ঈশ্বরী পাটুনীর"
+        },
+        {
+          "letter": "D",
+          "text": "ফুল্লরার"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "অন্নদামঙ্গল কাব্যে ঈশ্বরী পাটুনী দেবী অন্নদার কাছে 'আমার সন্তান যেন থাকে দুধেভাতে'—এই বর চান।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-044",
+      "questionText": "নিচের কোন ব্যক্তি ‘বুদ্ধির মুক্তি’ আন্দোলনের সঙ্গে যুক্ত ছিলেন না?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কাজী আবদুল ওদুদ"
+        },
+        {
+          "letter": "B",
+          "text": "এস ওয়াজেদ আলি"
+        },
+        {
+          "letter": "C",
+          "text": "আবুল ফজল"
+        },
+        {
+          "letter": "D",
+          "text": "আবুদল কাদির"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বুদ্ধির মুক্তি আন্দোলনের অগ্রভাগে ছিলেন কাজী আবদুল ওদুদ, আবুল ফজল ও আবদুল কাদির প্রমুখ; এস ওয়াজেদ আলি ছিলেন বঙ্গীয় মুসলমান সাহিত্য সমিতির সভাপতি, এ আন্দোলনের সঙ্গে যুক্ত নন।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-045",
+      "questionText": "নিচের কোন কাব্য কাজী নজরুল ইসলামের উদারনৈতিক ঐতিহ্যভাবনার ধারক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বিষের বাঁশী"
+        },
+        {
+          "letter": "B",
+          "text": "অগ্নি-বীণা"
+        },
+        {
+          "letter": "C",
+          "text": "সিন্ধু-হিন্দোল"
+        },
+        {
+          "letter": "D",
+          "text": "চক্রবাক"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "নজরুলের উদারনৈতিক ঐতিহ্যভাবনার ধারক হিসেবে 'অগ্নি-বীণা' কাব্যকে ধরা হয়।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-047",
+      "questionText": "নিচের কোনটি উপন্যাস নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দিবারাত্রির কাব্য"
+        },
+        {
+          "letter": "B",
+          "text": "শেষের কবিতা"
+        },
+        {
+          "letter": "C",
+          "text": "পল্লী-সমাজ"
+        },
+        {
+          "letter": "D",
+          "text": "কবিতার কথা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'কবিতার কথা' জীবনানন্দ দাশের প্রবন্ধগ্রন্থ, উপন্যাস নয়; বাকি তিনটি উপন্যাস।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-048",
+      "questionText": "বাঙালী ও বাঙলা সাহিত্য গ্রন্থ কে রচনা করেছেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দীনেশচন্দ্র সেন"
+        },
+        {
+          "letter": "B",
+          "text": "গোপাল হালদার"
+        },
+        {
+          "letter": "C",
+          "text": "আহমদ শরীফ"
+        },
+        {
+          "letter": "D",
+          "text": "সুকুমার সেন"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'বাঙালী ও বাঙলা সাহিত্য' গ্রন্থের রচয়িতা আহমদ শরীফ।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-049",
+      "questionText": "মনােরমা বঙ্কিমচন্দ্রের কোন উপন্যাসের চরিত্র?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কৃষ্ণকান্তের উইল"
+        },
+        {
+          "letter": "B",
+          "text": "দুর্গেশনন্দিনী"
+        },
+        {
+          "letter": "C",
+          "text": "মৃণালিনী"
+        },
+        {
+          "letter": "D",
+          "text": "বিষবৃক্ষ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "বঙ্কিমচন্দ্রের 'মৃণালিনী' উপন্যাসের চরিত্র মনোরমা।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-050",
+      "questionText": "‘ব্যক্ত প্রেম’ ও ‘গুপ্ত প্রেম’ কবিতা দুটি রবীন্দ্রনাথের কোন কাব্যগ্রন্থের অন্তর্গত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "খেয়া"
+        },
+        {
+          "letter": "B",
+          "text": "মানসী"
+        },
+        {
+          "letter": "C",
+          "text": "কল্পনা"
+        },
+        {
+          "letter": "D",
+          "text": "সােনার তরী"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'ব্যক্ত প্রেম' ও 'গুপ্ত প্রেম' কবিতা দুটি রবীন্দ্রনাথের 'মানসী' কাব্যগ্রন্থের অন্তর্গত।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-051",
+      "questionText": "অভীক’ রবীন্দ্রনাথের কোন গল্পের নায়ক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নষ্টনীড়"
+        },
+        {
+          "letter": "B",
+          "text": "নামঞ্জুর গল্প"
+        },
+        {
+          "letter": "C",
+          "text": "রবিবার"
+        },
+        {
+          "letter": "D",
+          "text": "ল্যাবরেটরি"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "রবীন্দ্রনাথের 'রবিবার' গল্পের নায়ক অভীক।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-052",
+      "questionText": "“সকলের তরে সকলে আমরা/প্রত্যেকে আমরা পরের তরে -কার রচিত পঙক্তি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রানীকান্ত সেন"
+        },
+        {
+          "letter": "B",
+          "text": "ইসমাইল হােসেন সিরাজী"
+        },
+        {
+          "letter": "C",
+          "text": "কামিনী রায়"
+        },
+        {
+          "letter": "D",
+          "text": "দ্বিজেন্দ্রলাল রায়"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'সকলের তরে সকলে আমরা, প্রত্যেকে আমরা পরের তরে'—পঙক্তিটি কামিনী রায়ের রচনা।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-053",
+      "questionText": "‘খোকা’ ও ‘রঞ্জু’ মাহমুদুল হক-এর কোন উপন্যাসের চরিত্র?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কালাে বরফ"
+        },
+        {
+          "letter": "B",
+          "text": "খেলাঘর"
+        },
+        {
+          "letter": "C",
+          "text": "অনুর পাঠশালা"
+        },
+        {
+          "letter": "D",
+          "text": "জীবন আমার বােন"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "মাহমুদুল হকের 'জীবন আমার বোন' উপন্যাসের চরিত্র খোকা ও রঞ্জু।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-054",
+      "questionText": "সৈয়দ ওয়ালীউল্লাহর লেখা নাটক কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কবর"
+        },
+        {
+          "letter": "B",
+          "text": "বহিপীর"
+        },
+        {
+          "letter": "C",
+          "text": "পায়ের আওয়াজ পাওয়া যায়"
+        },
+        {
+          "letter": "D",
+          "text": "ওরা কদম আলী"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সৈয়দ ওয়ালীউল্লাহর লেখা নাটক 'বহিপীর'।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-055",
+      "questionText": "মীর মশারফ হােসেনের ‘বিষাদসিন্ধু’ একটি",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মহাকাব্য"
+        },
+        {
+          "letter": "B",
+          "text": "ইতিহাস গ্রন্থ"
+        },
+        {
+          "letter": "C",
+          "text": "উপন্যাস"
+        },
+        {
+          "letter": "D",
+          "text": "ইতিহাস-আশ্রিত জীবনীগ্রন্থ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "মীর মশাররফ হোসেনের 'বিষাদসিন্ধু' ইতিহাস-আশ্রিত উপন্যাস।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS45-035",
+      "questionText": "“দুর্দিনের দিনলিপি” স্মৃতিগ্রন্থটি কার লেখা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আবুল ফজল"
+        },
+        {
+          "letter": "B",
+          "text": "আবদুল কাদির"
+        },
+        {
+          "letter": "C",
+          "text": "জাহানারা ইমাম"
+        },
+        {
+          "letter": "D",
+          "text": "মুশতারি শফী"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘দুর্দিনের দিনলিপি’ স্মৃতিগ্রন্থটি আবুল ফজলের লেখা।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-034",
+      "questionText": "“বুক তার বাংলাদেশের হৃদয়” কাব্যগ্রন্থের রচয়িতা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সৈয়দ শামসুল হক"
+        },
+        {
+          "letter": "B",
+          "text": "শামসুর রাহমান"
+        },
+        {
+          "letter": "C",
+          "text": "হাসান হাফিজুর রহমান"
+        },
+        {
+          "letter": "D",
+          "text": "আহসান হাবীব"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘বুক তার বাংলাদেশের হৃদয়’ কাব্যগ্রন্থের রচয়িতা শামসুর রাহমান।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-033",
+      "questionText": "মাইকেল মধুসূদন দত্ত প্রবর্তিত ‘অমিত্রাক্ষর ছন্দ' প্রকৃতপক্ষে বাংলা কোন ছন্দের নব-রূপায়ণ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "স্বরবৃত্ত ছন্দ"
+        },
+        {
+          "letter": "B",
+          "text": "অক্ষরবৃত্ত ছন্দ"
+        },
+        {
+          "letter": "C",
+          "text": "মাত্রাবৃত্ত ছন্দ"
+        },
+        {
+          "letter": "D",
+          "text": "গৈরিশ ছন্দ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "অমিত্রাক্ষর ছন্দ অক্ষরবৃত্ত ছন্দেরই নব-রূপায়ণ; মধুসূদন এতে যতি ও মিলের বন্ধন ভেঙেছিলেন।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-032",
+      "questionText": "আখতারুজ্জামান ইলিয়াস জন্মগ্রহণ করেন কোথায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গাইবান্ধায়"
+        },
+        {
+          "letter": "B",
+          "text": "বগুড়ায়"
+        },
+        {
+          "letter": "C",
+          "text": "ঢাকায়"
+        },
+        {
+          "letter": "D",
+          "text": "সিরাজগঞ্জে"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "আখতারুজ্জামান ইলিয়াস গাইবান্ধায় জন্মগ্রহণ করেন।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-031",
+      "questionText": "আমি যখন জেলে যাই তখন ওর বয়স মাত্র কয়েক মাস।' —এখানে 'ওর' বলতে শেখ মুজিবুর রহমান কাকে বুঝিয়েছেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শেখ নাসেরকে"
+        },
+        {
+          "letter": "B",
+          "text": "শেখ কামালকে"
+        },
+        {
+          "letter": "C",
+          "text": "শেখ হাসিনাকে"
+        },
+        {
+          "letter": "D",
+          "text": "শেখ রেহেনাকে"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "শেখ মুজিবুর রহমান জেলে যাওয়ার সময় তাঁর ছেলে শেখ কামালের বয়স ছিল মাত্র কয়েক মাস।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-030",
+      "questionText": "‘জীবন ও বৃক্ষ' প্রবন্ধে মোতাহের হোসেন চৌধুরী কাকেতপোবন-প্রেমিক বলেছেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বিভূতিভূষণ বন্দ্যোপাধ্যায়কে"
+        },
+        {
+          "letter": "B",
+          "text": "জসীম উদ্দীনকে"
+        },
+        {
+          "letter": "C",
+          "text": "রবীন্দ্রনাথ ঠাকুরকে"
+        },
+        {
+          "letter": "D",
+          "text": "শরৎচন্দ্র চট্টোপাধ্যায়কে"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘জীবন ও বৃক্ষ’ প্রবন্ধে মোতাহের হোসেন চৌধুরী রবীন্দ্রনাথ ঠাকুরকে তপোবন-প্রেমিক বলেছেন।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-029",
+      "questionText": "‘আমার পথ’ প্রবন্ধটি কাজী নজরুল ইসলামেরকোন গ্রন্থ থেকে সংকলিত হয়েছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "যুগ-বাণী"
+        },
+        {
+          "letter": "B",
+          "text": "রুদ্র-মঙ্গল"
+        },
+        {
+          "letter": "C",
+          "text": "দুর্দিনের যাত্রী"
+        },
+        {
+          "letter": "D",
+          "text": "রাজবন্দির জবানবন্দি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "কাজী নজরুল ইসলামের ‘আমার পথ’ প্রবন্ধটি ‘রুদ্র-মঙ্গল’ গ্রন্থ থেকে সংকলিত।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-028",
+      "questionText": "নিচের কোনটি বিভূতিভূষণ বন্দ্যোপাধ্যায়ের গল্পগ্রন্থ নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ইছামতি"
+        },
+        {
+          "letter": "B",
+          "text": "মেঘমল্লার"
+        },
+        {
+          "letter": "C",
+          "text": "মৌরিফুল"
+        },
+        {
+          "letter": "D",
+          "text": "যাত্রাবদল"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘ইছামতি’ বিভূতিভূষণের উপন্যাস, গল্পগ্রন্থ নয়; মেঘমল্লার, মৌরিফুল ও যাত্রাবদল তাঁর গল্পগ্রন্থ।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-027",
+      "questionText": "বীন্দ্রনাথ ঠাকুর কত বয়সে ছোটগল্পকারহিসেবে আত্মপ্রকাশ করেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১০ বছর"
+        },
+        {
+          "letter": "B",
+          "text": "১২ বছর"
+        },
+        {
+          "letter": "C",
+          "text": "১৪ বছর"
+        },
+        {
+          "letter": "D",
+          "text": "১৬ বছর"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "রবীন্দ্রনাথ ১৬ বছর বয়সে ‘ভিখারিণী’ গল্প দিয়ে ছোটগল্পকার হিসেবে আত্মপ্রকাশ করেন।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-026",
+      "questionText": "মীর মশাররফ হোসেনের কোন গ্রন্থের উপজীব্যহিন্দু-মুসলমানের বিরোধ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গো-জীবন"
+        },
+        {
+          "letter": "B",
+          "text": "ইসলামের জয়"
+        },
+        {
+          "letter": "C",
+          "text": "এর উপায় কী"
+        },
+        {
+          "letter": "D",
+          "text": "বসন্তকুমারী নাটক"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "মীর মশাররফ হোসেনের ‘গো-জীবন’ গ্রন্থের উপজীব্য গোহত্যা নিয়ে হিন্দু-মুসলমানের বিরোধ।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-025",
+      "questionText": "“তুমি মা কল্পতরু, আমরা সব পোষাগরু”— এই কবিতাংশটির রচয়িতা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রঙ্গলাল বন্দ্যোপাধ্যায়"
+        },
+        {
+          "letter": "B",
+          "text": "ঈশ্বরচন্দ্র বিদ্যাসাগর"
+        },
+        {
+          "letter": "C",
+          "text": "হেমচন্দ্র বন্দ্যোপাধ্যায়"
+        },
+        {
+          "letter": "D",
+          "text": "ঈশ্বরচন্দ্র গুপ্ত"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘তুমি মা কল্পতরু, আমরা সব পোষাগরু’—এই কবিতাংশ ঈশ্বরচন্দ্র গুপ্তের লেখা।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-024",
+      "questionText": "শচীন, দামিনী ও শ্রীবিলাস রবীন্দ্রনাথ ঠাকুরের কোন উপন্যাসের চরিত্র?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চতুরঙ্গ"
+        },
+        {
+          "letter": "B",
+          "text": "চার অধ্যায়"
+        },
+        {
+          "letter": "C",
+          "text": "নৌকাডুবি"
+        },
+        {
+          "letter": "D",
+          "text": "ঘরে বাইরে"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "শচীন, দামিনী ও শ্রীবিলাস রবীন্দ্রনাথের ‘চতুরঙ্গ’ উপন্যাসের চরিত্র।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-023",
+      "questionText": "প্যারীচাঁদ মিত্রের “আলালের ঘরের দুলাল” প্রথম গ্রন্থাকারে প্রকাশিত হয় কত সালে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৮৫৮ সালে"
+        },
+        {
+          "letter": "B",
+          "text": "১৯৭৮ সালে"
+        },
+        {
+          "letter": "C",
+          "text": "১৮৪৮ সালে"
+        },
+        {
+          "letter": "D",
+          "text": "১৮৬৮ সালে"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "প্যারীচাঁদ মিত্রের ‘আলালের ঘরের দুলাল’ গ্রন্থাকারে প্রকাশিত হয় ১৮৫৮ সালে।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-022",
+      "questionText": "প্রথম সাহিত্যিক গদ্যের স্রষ্টা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রাজা রামমোহন রায়"
+        },
+        {
+          "letter": "B",
+          "text": "ঈশ্বরচন্দ্র বিদ্যাসাগর"
+        },
+        {
+          "letter": "C",
+          "text": "মৃত্যুঞ্জয় বিদ্যালঙ্কার"
+        },
+        {
+          "letter": "D",
+          "text": "বঙ্কিমচন্দ্র চট্টোপাধ্যায়"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ঈশ্বরচন্দ্র বিদ্যাসাগরকে প্রথম সাহিত্যিক গদ্যের স্রষ্টা বলা হয়।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-021",
+      "questionText": "“বিদ্যাসাগর ও বাঙালি সমাজ” গ্রন্থের রচয়িতা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বিনয় ঘোষ"
+        },
+        {
+          "letter": "B",
+          "text": "সুবিনয় ঘোষ"
+        },
+        {
+          "letter": "C",
+          "text": "বিনয় ভট্টাচার্য"
+        },
+        {
+          "letter": "D",
+          "text": "বিনয় বর্মণ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘বিদ্যাসাগর ও বাঙালি সমাজ’ গ্রন্থের রচয়িতা বিনয় ঘোষ।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-020",
+      "questionText": "কোনটি কবি জৈনুদ্দিনের কাব্যগ্রন্থ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রসুল বিজয়"
+        },
+        {
+          "letter": "B",
+          "text": "মক্কা বিজয়"
+        },
+        {
+          "letter": "C",
+          "text": "রসুলচরিত"
+        },
+        {
+          "letter": "D",
+          "text": "মক্কানামা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "কবি জৈনুদ্দিনের কাব্যগ্রন্থ ‘রসুল বিজয়’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-019",
+      "questionText": "নিচের কোন জন যুদ্ধকাব্যের রচয়িতা নন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দৌলত উজির বাহরাম খাঁ"
+        },
+        {
+          "letter": "B",
+          "text": "সাবিরিদ খাঁ"
+        },
+        {
+          "letter": "C",
+          "text": "সৈয়দ সুলতান"
+        },
+        {
+          "letter": "D",
+          "text": "সৈয়দ নূরুদ্দীন"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "দৌলত উজির বাহরাম খাঁ, সাবিরিদ খাঁ ও সৈয়দ সুলতান যুদ্ধবিষয়ক কাব্যের রচয়িতা; সৈয়দ নূরুদ্দীন যুদ্ধকাব্য লেখেননি।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-018",
+      "questionText": "কবি যশোরাজ খান বৈষ্ণবপদ রচনা করেন কোন ভাষায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ব্রজবুলি"
+        },
+        {
+          "letter": "B",
+          "text": "বাংলা"
+        },
+        {
+          "letter": "C",
+          "text": "সংস্কৃত"
+        },
+        {
+          "letter": "D",
+          "text": "হিন্দি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "যশোরাজ খান ব্রজবুলি ভাষায় বৈষ্ণবপদ রচনা করেন।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-017",
+      "questionText": "‘গীতগোবিন্দ' কাব্যের রচয়িতা জয়দেব কার সভাকবি ছিলেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শশাঙ্কদেবের"
+        },
+        {
+          "letter": "B",
+          "text": "লক্ষ্মণ সেনের"
+        },
+        {
+          "letter": "C",
+          "text": "যশোবর্মনের"
+        },
+        {
+          "letter": "D",
+          "text": "হর্ষবর্ধনের"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "জয়দেব ছিলেন সেন রাজা লক্ষ্মণ সেনের সভাকবি; তাঁর ‘গীতগোবিন্দ’ সেখানেই রচিত।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-016",
+      "questionText": "চর্যাপদের তিব্বতি অনুবাদ প্রকাশ করেন কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রবোধচন্দ্র বাগচী"
+        },
+        {
+          "letter": "B",
+          "text": "যতীন্দ্র মোহন বাগচী"
+        },
+        {
+          "letter": "C",
+          "text": "প্রফুল্ল মোহন বাগচী"
+        },
+        {
+          "letter": "D",
+          "text": "প্রণয়ভূষণ বাগচী"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "চর্যাপদের তিব্বতি অনুবাদ প্রকাশ করেন প্রবোধচন্দ্র বাগচী।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-015",
+      "questionText": "Rank' শব্দের বাংলা পরিভাষা কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পদ"
+        },
+        {
+          "letter": "B",
+          "text": "পদমর্যাদা"
+        },
+        {
+          "letter": "C",
+          "text": "মাত্রা"
+        },
+        {
+          "letter": "D",
+          "text": "উচ্চতা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Rank-এর বাংলা পরিভাষা পদমর্যাদা; পদ মানে post, মাত্রা মানে degree।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-014",
+      "questionText": "‘সরল' শব্দের বিপরীতার্থক নয় নিচের কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কুটিল"
+        },
+        {
+          "letter": "B",
+          "text": "জটিল"
+        },
+        {
+          "letter": "C",
+          "text": "বক্র"
+        },
+        {
+          "letter": "D",
+          "text": "গরল"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "গরল মানে বিষ; সরলের বিপরীত কুটিল, জটিল বা বক্র—গরল নয়।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-013",
+      "questionText": "তোমার নাম কী?'—এখানে 'কী' কোন প্রকারের পদ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রশ্নবাচক"
+        },
+        {
+          "letter": "B",
+          "text": "অব্যয়"
+        },
+        {
+          "letter": "C",
+          "text": "সর্বনাম"
+        },
+        {
+          "letter": "D",
+          "text": "বিশেষণ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘তোমার নাম কী?’—এখানে ‘কী’ নামের পরিবর্তে প্রশ্ন করতে ব্যবহৃত হয়েছে, তাই এটি প্রশ্নবাচক সর্বনাম।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-012",
+      "questionText": "কৃদন্ত পদের পূর্ববর্তী পদকে কী বলে ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "উপপদ"
+        },
+        {
+          "letter": "B",
+          "text": "প্রাতিপদিক"
+        },
+        {
+          "letter": "C",
+          "text": "প্রপদ"
+        },
+        {
+          "letter": "D",
+          "text": "পূর্বপদ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "কৃদন্ত পদের আগে বসে যে পদ কৃদন্তের অর্থের সঙ্গে যুক্ত হয়, তাকে উপপদ বলে।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-011",
+      "questionText": "‘সুনামীর তান্ডবে অনেকেই সর্বশান্ত হয়েছে।’ বাক্যটিতে কয়টি ভুল আছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "একটি"
+        },
+        {
+          "letter": "B",
+          "text": "দুটি"
+        },
+        {
+          "letter": "C",
+          "text": "তিনটি"
+        },
+        {
+          "letter": "D",
+          "text": "ভুল নেই"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "তিনটি ভুল আছে: ‘সুনামীর’ হবে ‘সুনামির’, ‘তান্ডব’ হবে ‘তাণ্ডব’ এবং ‘সর্বশান্ত’ হবে ‘সর্বস্বান্ত’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-010",
+      "questionText": "নিচের কোনটি যৌগিক শব্দ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রবীণ"
+        },
+        {
+          "letter": "B",
+          "text": "জেঠামি"
+        },
+        {
+          "letter": "C",
+          "text": "সরোজ"
+        },
+        {
+          "letter": "D",
+          "text": "মিতালি"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "মিতালি মিতা ও আলি—দুটি অর্থবোধক অংশের যোগে গঠিত, তাই এটি যৌগিক শব্দ।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-009",
+      "questionText": "‘তুমি তো ভারি সুন্দর ছবি আঁক!'—বাক্যটিতে কোন প্রকারের অব্যয় পদ ব্যবহৃত হয়েছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পদান্বয়ী অব্যয়"
+        },
+        {
+          "letter": "B",
+          "text": "অনুসর্গ অব্যয়"
+        },
+        {
+          "letter": "C",
+          "text": "অনন্বয়ী অব্যয়"
+        },
+        {
+          "letter": "D",
+          "text": "অনুকার অব্যয়"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘তো’ বাক্যের অন্য পদের সঙ্গে সম্পর্ক না রেখে ভাব প্রকাশ করে, তাই এটি অনন্বয়ী অব্যয়।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-008",
+      "questionText": "‘তাম্বুলিক’ শব্দের সমার্থক নয় কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পান-ব্যবসায়ী"
+        },
+        {
+          "letter": "B",
+          "text": "পর্ণকার"
+        },
+        {
+          "letter": "C",
+          "text": "তামসিক"
+        },
+        {
+          "letter": "D",
+          "text": "বারুই"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "তাম্বুলিক মানে পান-ব্যবসায়ী বা বারুই; তামসিক মানে তমোগুণসম্পন্ন, তাই এটি সমার্থক নয়।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-007",
+      "questionText": "উচ্চারণের রীতি অনুযায়ী নিচের কোনটি উচ্চমধ্য-সম্মুখ স্বরধ্বনি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অ"
+        },
+        {
+          "letter": "B",
+          "text": "আ"
+        },
+        {
+          "letter": "C",
+          "text": "ও"
+        },
+        {
+          "letter": "D",
+          "text": "এ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘এ’ উচ্চারিত হয় জিহ্বার সামনের অংশ উঁচু করে মাঝামাঝি উচ্চতায়, তাই এটি উচ্চমধ্য-সম্মুখ স্বরধ্বনি।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-006",
+      "questionText": "সর্বপ্রথম বাংলা ভাষার ব্যাকরণ রচনা করেন কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মানোএল দ্য আসসুম্পসাঁও"
+        },
+        {
+          "letter": "B",
+          "text": "রাজা রামমোহন রায়"
+        },
+        {
+          "letter": "C",
+          "text": "রামেন্দ্র সুন্দর ত্রিবেদী"
+        },
+        {
+          "letter": "D",
+          "text": "নাথানিয়েল ব্রাসি হ্যালহেড"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "মানোএল দ্য আসসুম্পসাঁও ১৭৪৩ সালে প্রথম বাংলা ব্যাকরণ রচনা করেন।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-005",
+      "questionText": "‘ভাষা চিন্তার শুধু বাহনই নয়, চিন্তার প্রসূতিও।' মন্তব্যটি কোন ভাষা-চিন্তকের?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সুনীতিকুমার চট্টোপাধ্যায়"
+        },
+        {
+          "letter": "B",
+          "text": "মুহম্মদ শহীদুল্লাহ্"
+        },
+        {
+          "letter": "C",
+          "text": "মুহম্মদ এনামুল হক"
+        },
+        {
+          "letter": "D",
+          "text": "সুকুমার সেন"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘ভাষা চিন্তার শুধু বাহনই নয়, চিন্তার প্রসূতিও’—এ মন্তব্যটি ভাষাতত্ত্ববিদ সুকুমার সেনের।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-004",
+      "questionText": "আরবি 'কলম' শব্দটি 'কলমোস' শব্দ থেকে এসেছে। 'কলমোস' কোন ভাষার শব্দ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পাঞ্জাবি"
+        },
+        {
+          "letter": "B",
+          "text": "ফরাসি"
+        },
+        {
+          "letter": "C",
+          "text": "গ্রিক"
+        },
+        {
+          "letter": "D",
+          "text": "স্পেনিশ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "কলমোস গ্রিক শব্দ kalamos থেকে এসেছে, যার অর্থ নলখাগড়া বা লেখার কলম।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-003",
+      "questionText": "শুদ্ধ বানানের গুচ্ছ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শিরশ্ছেদ, দরিদ্রতা, সমীচীন"
+        },
+        {
+          "letter": "B",
+          "text": "শিরোশ্ছেদ, দারিদ্র্য, সমীচিন"
+        },
+        {
+          "letter": "C",
+          "text": "শিরঃশ্ছেদ, দরিদ্রতা, সমিচীন"
+        },
+        {
+          "letter": "D",
+          "text": "শিরচ্ছেদ, দরিদ্রতা, সমীচীন"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "তিনটি শব্দেরই বানান প্রমিত রূপে লেখা হয়েছে: শিরশ্ছেদ, দরিদ্রতা, সমীচীন।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-002",
+      "questionText": "স্বরান্ত অক্ষরকে কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "একাক্ষর"
+        },
+        {
+          "letter": "B",
+          "text": "মুক্তাক্ষর"
+        },
+        {
+          "letter": "C",
+          "text": "বদ্ধাক্ষর"
+        },
+        {
+          "letter": "D",
+          "text": "যুক্তাক্ষর"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "যে অক্ষরের শেষে স্বরধ্বনি থাকে তাকে মুক্তাক্ষর বলে; ব্যঞ্জনধ্বনিতে শেষ হলে বদ্ধাক্ষর।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-001",
+      "questionText": "ধ্বনি' সম্পর্কে নিচের কোন বাক্যটি সঠিক নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ধ্বনি দৃশ্যমান"
+        },
+        {
+          "letter": "B",
+          "text": "মানুষের ভাষার মূলে আছে কতগুলো ধ্বনি"
+        },
+        {
+          "letter": "C",
+          "text": "ধ্বনি উচ্চারণীয় ও শ্রবণীয়"
+        },
+        {
+          "letter": "D",
+          "text": "অর্থবোধক ধ্বনিগুলোই মানুষের বিভিন্ন ভাষার বাগধ্বনি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ধ্বনি উচ্চারিত হয় ও কানে শোনা যায়, কিন্তু চোখে দেখা যায় না; তাই 'ধ্বনি দৃশ্যমান' বাক্যটি সঠিক নয়।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS47-001",
+      "questionText": "‘লুই ভণই গুরু পুছিঅ জান।’ — এখানে ‘ভণই’ শব্দের অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বলে"
+        },
+        {
+          "letter": "B",
+          "text": "ভাবে"
+        },
+        {
+          "letter": "C",
+          "text": "চায়"
+        },
+        {
+          "letter": "D",
+          "text": "দেখে"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "চর্যাপদে ‘ভণই’ অর্থ ‘বলে’; লুইপা গুরুকে জিজ্ঞেস করে ‘বলে’ জানলেন—এই অর্থেই শব্দটি ব্যবহৃত হয়েছে।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-002",
+      "questionText": "‘শ্রীকৃষ্ণকীর্তন’ কাব্যের অংশ নয় কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নৌকা খণ্ড"
+        },
+        {
+          "letter": "B",
+          "text": "হার খণ্ড"
+        },
+        {
+          "letter": "C",
+          "text": "রাধা বিরহ"
+        },
+        {
+          "letter": "D",
+          "text": "প্রণয় খণ্ড"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "শ্রীকৃষ্ণকীর্তনের খণ্ডগুলোর মধ্যে জন্ম, তাম্বুল, দান, নৌকা, ভার, ছত্র, বৃন্দাবন, যমুনা, হার, বাণ, বংশী ও রাধাবিরহ আছে; ‘প্রণয় খণ্ড’ নামে কোনো খণ্ড নেই।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-003",
+      "questionText": "বিবৃত স্বরধ্বনি বলতে বোঝায়—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "যে স্বরধ্বনি উচ্চারণে ঠোঁট বেশি খোলে"
+        },
+        {
+          "letter": "B",
+          "text": "যে স্বরধ্বনি উচ্চারণে জিভ উঁচু হয়"
+        },
+        {
+          "letter": "C",
+          "text": "যে স্বরধ্বনি অবিকৃতভাবে উচ্চারিত হয়"
+        },
+        {
+          "letter": "D",
+          "text": "যে স্বরধ্বনি উচ্চারণে বিকৃতি ঘটে"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বিবৃত স্বরধ্বনি উচ্চারণে মুখ সবচেয়ে বেশি খোলে, যেমন ‘আ’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-005",
+      "questionText": "‘আলালের ঘরের দুলাল’ প্রথমে কোন পত্রিকায় ধারাবাহিকভাবে প্রকাশিত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বিবিধার্থ সংগ্রহ"
+        },
+        {
+          "letter": "B",
+          "text": "সংবাদ প্রভাকর"
+        },
+        {
+          "letter": "C",
+          "text": "মাসিক পত্রিকা"
+        },
+        {
+          "letter": "D",
+          "text": "বঙ্গদর্শন"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘আলালের ঘরের দুলাল’ প্রথমে মাসিক পত্রিকায় ধারাবাহিকভাবে প্রকাশিত হয়।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-006",
+      "questionText": "‘সকলের তরে সকলে আমরা/প্রত্যেকে আমরা পরের তরে।’ — কোন কবিতার অংশ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পরার্থে"
+        },
+        {
+          "letter": "B",
+          "text": "পাছে লোকে কিছু বলে"
+        },
+        {
+          "letter": "C",
+          "text": "বড় কে"
+        },
+        {
+          "letter": "D",
+          "text": "সুখ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘সকলের তরে সকলে আমরা, প্রত্যেকে আমরা পরের তরে’—এটি কামিনী রায়ের ‘পরার্থে’ কবিতার পঙ্ক্তি।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-007",
+      "questionText": "কাজী নজরুল ইসলামের কোন গ্রন্থটি বাজেয়াপ্ত হয়নি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অগ্নিবীণা"
+        },
+        {
+          "letter": "B",
+          "text": "বিষের বাঁশি"
+        },
+        {
+          "letter": "C",
+          "text": "ভাঙার গান"
+        },
+        {
+          "letter": "D",
+          "text": "চন্দ্রবিন্দু"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "নজরুলের বিষের বাঁশি, ভাঙার গান ও চন্দ্রবিন্দু বাজেয়াপ্ত হয়েছিল, কিন্তু অগ্নিবীণা বাজেয়াপ্ত হয়নি।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-008",
+      "questionText": "জসীম উদ্দীনের ‘কবর’ কবিতাটি কোন কাব্যের অন্তর্গত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বালুচর"
+        },
+        {
+          "letter": "B",
+          "text": "রাখালী"
+        },
+        {
+          "letter": "C",
+          "text": "ধানক্ষেত"
+        },
+        {
+          "letter": "D",
+          "text": "মা যে জননী কান্দে"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "জসীম উদ্দীনের ‘কবর’ কবিতাটি তাঁর ‘রাখালী’ কাব্যগ্রন্থের অন্তর্গত।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-009",
+      "questionText": "গৌড়ী প্রাকৃত বলতে বোঝায়—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গৌড় অঞ্চলের মুখের ভাষা"
+        },
+        {
+          "letter": "B",
+          "text": "গৌড় সাহিত্যের স্বাভাবিক রীতি"
+        },
+        {
+          "letter": "C",
+          "text": "গৌড় ভাষার লিখিত নমুনা"
+        },
+        {
+          "letter": "D",
+          "text": "গৌড় ভাষার বিকৃত উচ্চারণ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "গৌড়ী প্রাকৃত বলতে গৌড় অঞ্চলের মানুষের মুখের ভাষাকে বোঝায়, যা থেকে বাংলা ভাষার উদ্ভব।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-010",
+      "questionText": "‘Glossary’ শব্দের বাংলা পরিভাষা—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জ্ঞাপনপত্র"
+        },
+        {
+          "letter": "B",
+          "text": "সর্বসাকল্যে"
+        },
+        {
+          "letter": "C",
+          "text": "শব্দার্থপঞ্জি"
+        },
+        {
+          "letter": "D",
+          "text": "গুদামজাত"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Glossary-র বাংলা পরিভাষা শব্দার্থপঞ্জি, অর্থাৎ শব্দের অর্থের তালিকা।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-011",
+      "questionText": "‘ঐক্যমত’ শব্দটি কোন বিবেচনায় অশুদ্ধ নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মতের ঐক্য – এভাবে সমাসসাধিত ধরলে"
+        },
+        {
+          "letter": "B",
+          "text": "একমত+য – এভাবে প্রত্যয়সাধিত ধরলে"
+        },
+        {
+          "letter": "C",
+          "text": "ঐক্য+মত – এভাবে উপসর্গসাধিত ধরলে"
+        },
+        {
+          "letter": "D",
+          "text": "ঐক্যমত শব্দটিকে পারিভাষিক শব্দ ধরলে"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘মতের ঐক্য’—এই ষষ্ঠী তৎপুরুষ সমাস ধরলে ‘ঐক্যমত’ শুদ্ধ হয়, তাই এটি অশুদ্ধ নয়।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-013",
+      "questionText": "অভিধানে ৎ, ঃ, ঁ – এই বর্ণগুলোর অবস্থান কোথায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "স্বরবর্ণের আগে"
+        },
+        {
+          "letter": "B",
+          "text": "স্বরবর্ণের শেষে"
+        },
+        {
+          "letter": "C",
+          "text": "ব্যঞ্জনবর্ণের শেষে"
+        },
+        {
+          "letter": "D",
+          "text": "এদের নির্দিষ্ট অবস্থান নেই"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "অভিধানে অযোগবাহ বর্ণ ৎ, ঃ, ঁ স্বরবর্ণের শেষে বসে, ব্যঞ্জনবর্ণের আগে।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-015",
+      "questionText": "‘গড্ডলিকা প্রবাহ’ বাগধারার ‘গড্ডল’ শব্দের অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নদী"
+        },
+        {
+          "letter": "B",
+          "text": "স্রোত"
+        },
+        {
+          "letter": "C",
+          "text": "ভেড়া"
+        },
+        {
+          "letter": "D",
+          "text": "মশা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘গড্ডল’ অর্থ ভেড়া; ভেড়ার পাল যেমন একে অপরকে অন্ধভাবে অনুসরণ করে, তেমনি অন্ধ অনুকরণই গড্ডলিকা প্রবাহ।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-016",
+      "questionText": "‘এমন পিরিতি কভু নাহি দেখি শুনি। / পরানে পরান বান্ধা আপনা আপনি’—কার লেখা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বিদ্যাপতি"
+        },
+        {
+          "letter": "B",
+          "text": "চণ্ডীদাস"
+        },
+        {
+          "letter": "C",
+          "text": "জ্ঞানদাস"
+        },
+        {
+          "letter": "D",
+          "text": "গোবিন্দদাস"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘এমন পিরিতি কভু নাহি দেখি শুনি’—এটি চণ্ডীদাসের বিখ্যাত পদ।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-019",
+      "questionText": "‘বিরাট গরু-ছাগলের হাট’—ব্যানারে লেখা এই শিরোনামকে অপ্রপ্রয়ােগ বলা যায় না কেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বিরাট শব্দটি হাটকে বিশেষিত করছে"
+        },
+        {
+          "letter": "B",
+          "text": "বিরাট শব্দটি গরু-ছাগলকে বিশেষিত করছে"
+        },
+        {
+          "letter": "C",
+          "text": "বিশেষণের অবস্থান যে-কোনো জায়গায় হতে পারে"
+        },
+        {
+          "letter": "D",
+          "text": "বহুল ব্যবহারে প্রয়ােগ-অশুদ্ধতা হারিয়েছে"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এখানে ‘বিরাট’ শব্দটি গরু-ছাগলকে নয়, হাটকে বিশেষিত করছে—বিরাট হাট—তাই প্রয়োগটি অপ্রপ্রয়োগ নয়।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-020",
+      "questionText": "‘অজর’ শব্দের বিপরীত কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অমলিন"
+        },
+        {
+          "letter": "B",
+          "text": "বার্ধক্য"
+        },
+        {
+          "letter": "C",
+          "text": "অমর"
+        },
+        {
+          "letter": "D",
+          "text": "ব্যাধিগ্রস্ত"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘অজর’ অর্থ যার জরা বা বার্ধক্য নেই; এর বিপরীত বার্ধক্য।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-021",
+      "questionText": "‘ব্যাং’ শব্দটি ং দিয়ে লিখতে হবে, কারণ—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ঙ-এর হসন্ত উচ্চারণ ং হয়"
+        },
+        {
+          "letter": "B",
+          "text": "্যা-এর পর ং হয়"
+        },
+        {
+          "letter": "C",
+          "text": "ং বাংলা ভাষার নিজস্ব বর্ণ"
+        },
+        {
+          "letter": "D",
+          "text": "ব্যাং একটি একাক্ষর শব্দ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "শব্দের শেষে ঙ-এর হসন্ত উচ্চারণ ং হয়, তাই ‘ব্যাং’ লেখা হয় ং দিয়ে।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-022",
+      "questionText": "‘সে কৌতূক করার কৌতূহল সংবরণ করতে পারল না।’—এই বাক্য কী কারণে ত্রুটিপূর্ণ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বানান ভুল আছে"
+        },
+        {
+          "letter": "B",
+          "text": "বাক্যের পদবিন্যাস যথাযথ নয়"
+        },
+        {
+          "letter": "C",
+          "text": "অর্থ অনুযায়ী শব্দের প্রয়ােগ হয়নি"
+        },
+        {
+          "letter": "D",
+          "text": "বিশেষ্য-বিশেষণের অপ্রপ্রয়ােগ ঘটেছে"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘কৌতূক করা’র সঙ্গে ‘কৌতূহল’ (জানার আগ্রহ) যায় না—এখানে অর্থ অনুযায়ী শব্দের প্রয়োগ হয়নি।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-023",
+      "questionText": "‘নিত্য তোমার যে ফুল ফোটে ফুলবনে’—এখানে ‘নিত্য’ শব্দের প্রতিশব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অতিশয়"
+        },
+        {
+          "letter": "B",
+          "text": "চিরন্তন"
+        },
+        {
+          "letter": "C",
+          "text": "প্রকৃতি"
+        },
+        {
+          "letter": "D",
+          "text": "অহরহ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘নিত্য’ অর্থ প্রতিদিন, সবসময়—এর প্রতিশব্দ ‘অহরহ’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-025",
+      "questionText": "বাংলা একাডেমির ‘আধুনিক বাংলা অভিধানে’র সম্পাদক কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আনিসুজ্জামান"
+        },
+        {
+          "letter": "B",
+          "text": "আবু ইসহাক"
+        },
+        {
+          "letter": "C",
+          "text": "মনসুর মুসা"
+        },
+        {
+          "letter": "D",
+          "text": "জামিল চৌধুরী"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "বাংলা একাডেমির ‘আধুনিক বাংলা অভিধান’-এর সম্পাদক জামিল চৌধুরী।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-026",
+      "questionText": "কোন মঙ্গলকাব্যে ঐতিহাসিক চরিত্র আছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মনসামঙ্গল"
+        },
+        {
+          "letter": "B",
+          "text": "চণ্ডীমঙ্গল"
+        },
+        {
+          "letter": "C",
+          "text": "অন্নদামঙ্গল"
+        },
+        {
+          "letter": "D",
+          "text": "ধর্মমঙ্গল"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "মঙ্গলকাব্যগুলোর মধ্যে অন্নদামঙ্গলে ঐতিহাসিক চরিত্র (যেমন কৃষ্ণচন্দ্র, মানসিংহ) পাওয়া যায়।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-027",
+      "questionText": "কোন কাব্যে আলাওল ব্যক্তিগত জীবনের কথা লিখেছেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পদ্মাবতী"
+        },
+        {
+          "letter": "B",
+          "text": "হপ্তপয়কর"
+        },
+        {
+          "letter": "C",
+          "text": "সিকান্দরনামা"
+        },
+        {
+          "letter": "D",
+          "text": "তোহ্‌ফা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "আলাওল তাঁর ‘পদ্মাবতী’ কাব্যে নিজের জীবনের কথা লিখেছেন।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-028",
+      "questionText": "‘তুরস্ক-ভ্রমণ’ কার লেখা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ইসমাইল হোসেন সিরাজী"
+        },
+        {
+          "letter": "B",
+          "text": "সৈয়দ মুজতবা আলী"
+        },
+        {
+          "letter": "C",
+          "text": "আবু জাফর শামসুদ্দীন"
+        },
+        {
+          "letter": "D",
+          "text": "শামসুদ্দীন আবুল কালাম"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘তুরস্ক-ভ্রমণ’ ইসমাইল হোসেন সিরাজীর লেখা ভ্রমণকাহিনি।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-029",
+      "questionText": "সৈয়দ ওয়ালীউল্লাহর ‘চাঁদের অমাবস্যা’ উপন্যাসে কোন জীবনদর্শনের রূপায়ণ ঘটেছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মার্কসবাদ"
+        },
+        {
+          "letter": "B",
+          "text": "বাস্তববাদ"
+        },
+        {
+          "letter": "C",
+          "text": "অস্তিত্ববাদ"
+        },
+        {
+          "letter": "D",
+          "text": "পরাবাস্তববাদ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সৈয়দ ওয়ালীউল্লাহর ‘চাঁদের অমাবস্যা’ উপন্যাসে অস্তিত্ববাদী জীবনদর্শনের রূপায়ণ ঘটেছে।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-031",
+      "questionText": "‘হরফের ছড়া’ কার লেখা বর্গশিক্ষার বই?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ঈশ্বরচন্দ্র বিদ্যাসাগর"
+        },
+        {
+          "letter": "B",
+          "text": "রবীন্দ্রনাথ ঠাকুর"
+        },
+        {
+          "letter": "C",
+          "text": "ফররুখ আহমদ"
+        },
+        {
+          "letter": "D",
+          "text": "বন্দে আলী মিয়া"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ফররুখ আহমদের লেখা বর্ণশিক্ষার বই ‘হরফের ছড়া’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-032",
+      "questionText": "‘রক্তকরবী’ নাটকের অন্তর্গত বিষয় কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নতুনের জয়গান গাওয়া"
+        },
+        {
+          "letter": "B",
+          "text": "সামন্তবাদের বিলুপ্তি দেখানো"
+        },
+        {
+          "letter": "C",
+          "text": "শ্রমিকদের অপ্রাপ্তি তুলে ধরা"
+        },
+        {
+          "letter": "D",
+          "text": "পুঁজিবাদের নেতিবাচক প্রভাব দেখানো"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘রক্তকরবী’ নাটকে পুঁজিবাদী শোষণ ও তার নেতিবাচক প্রভাব তুলে ধরা হয়েছে।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-033",
+      "questionText": "মীর মশাররফ হোসেন সম্পর্কে কোন তথ্যটি যথার্থ নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তিন খণ্ডে ‘বিষাদ-সিন্ধু’ রচনা করেন"
+        },
+        {
+          "letter": "B",
+          "text": "নিজের জীবনী রচনা করেন"
+        },
+        {
+          "letter": "C",
+          "text": "জমিদারি দেখাশোনার কাজ করেছেন"
+        },
+        {
+          "letter": "D",
+          "text": "বিবি কুলসুম তাঁর প্রথম স্ত্রী"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "মীর মশাররফ হোসেনের প্রথম স্ত্রী আজিজুন নেসা, বিবি কুলসুম নন—তাই এই তথ্যটি যথার্থ নয়।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-034",
+      "questionText": "জীবনানন্দ দাশের মৃত্যুর পর কোন কাব্যগ্রন্থটি প্রকাশিত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ঝরাপালক"
+        },
+        {
+          "letter": "B",
+          "text": "রূপসী বাংলা"
+        },
+        {
+          "letter": "C",
+          "text": "বনলতা সেন"
+        },
+        {
+          "letter": "D",
+          "text": "সাতটি তারার তিমির"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "জীবনানন্দ দাশের মৃত্যুর পর ১৯৫৭ সালে ‘রূপসী বাংলা’ প্রকাশিত হয়।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-035",
+      "questionText": "‘তুমি অধম তাই বলিয়া আমি উত্তম না হইব কেন?’—কোন উপন্যাসে আছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বঙ্কিমচন্দ্রের ‘কপালকুণ্ডলা’"
+        },
+        {
+          "letter": "B",
+          "text": "রবীন্দ্রনাথের ‘গোরা’"
+        },
+        {
+          "letter": "C",
+          "text": "শরৎচন্দ্রের ‘চরিত্রহীন’"
+        },
+        {
+          "letter": "D",
+          "text": "বিভূতিভূষণের ‘আরণ্যক’"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘তুমি অধম তাই বলিয়া আমি উত্তম না হইব কেন?’—এই সংলাপ বঙ্কিমচন্দ্রের ‘কপালকুণ্ডলা’ উপন্যাসের।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
     },
     {
       "id": "JOBQ-0076",

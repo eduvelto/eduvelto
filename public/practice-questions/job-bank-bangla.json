@@ -6,7 +6,7 @@
   "examBn": "ব্যাংক",
   "subject": "Bangla",
   "subjectBn": "বাংলা",
-  "count": 194,
+  "count": 285,
   "questions": [
     {
       "id": "JOBQ-D235",
@@ -4947,7 +4947,7 @@
       "explanation": "দুর্গেশনন্দিনী (১৮৬৫) বঙ্কিমচন্দ্রের প্রথম উপন্যাস।",
       "topic": "বাংলা সাহিত্যের ইতিহাস",
       "difficulty": "medium",
-      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+      "source": "অনুশীলন প্রশ্নব্যাংক"
     },
     {
       "id": "JOBQ-0002",
@@ -4974,7 +4974,7 @@
       "explanation": "নীলদর্পণ (১৮৬০) দীনবন্ধু মিত্রের রচনা; নীলকরদের অত্যাচার এর বিষয়।",
       "topic": "বাংলা সাহিত্যের ইতিহাস",
       "difficulty": "medium",
-      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+      "source": "অনুশীলন প্রশ্নব্যাংক"
     },
     {
       "id": "JOBQ-0003",
@@ -5001,7 +5001,7 @@
       "explanation": "বর্ণপরিচয় (১৮৫৫) ঈশ্বরচন্দ্র বিদ্যাসাগরের রচনা; বাংলা শিশুশিক্ষার ভিত্তি গ্রন্থ।",
       "topic": "বাংলা সাহিত্যের ইতিহাস",
       "difficulty": "medium",
-      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+      "source": "অনুশীলন প্রশ্নব্যাংক"
     },
     {
       "id": "JOBQ-0004",
@@ -5028,7 +5028,7 @@
       "explanation": "নকশী কাঁথার মাঠ (১৯২৯) পল্লীকবি জসীমউদ্দীনের বিখ্যাত কাব্য।",
       "topic": "বাংলা সাহিত্যের ইতিহাস",
       "difficulty": "medium",
-      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+      "source": "অনুশীলন প্রশ্নব্যাংক"
     },
     {
       "id": "JOBQ-0005",
@@ -5055,7 +5055,7 @@
       "explanation": "নব + অন্ন = নবান্ন (অ + অ = আ)।",
       "topic": "বাংলা ব্যাকরণ — সন্ধি",
       "difficulty": "medium",
-      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+      "source": "অনুশীলন প্রশ্নব্যাংক"
     },
     {
       "id": "JOBQ-0006",
@@ -5082,7 +5082,7 @@
       "explanation": "চৌরাস্তা = চার রাস্তার সমাহার; সংখ্যাবাচক পূর্বপদে সমাহার বোঝালে দ্বিগু সমাস।",
       "topic": "বাংলা ব্যাকরণ — সমাস",
       "difficulty": "medium",
-      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+      "source": "অনুশীলন প্রশ্নব্যাংক"
     },
     {
       "id": "JOBQ-0007",
@@ -5109,7 +5109,7 @@
       "explanation": "শুদ্ধ বানান 'দুর্যোগ' (দুর্ + যোগ)।",
       "topic": "বাংলা ব্যাকরণ — বানান",
       "difficulty": "medium",
-      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+      "source": "অনুশীলন প্রশ্নব্যাংক"
     },
     {
       "id": "JOBQ-0008",
@@ -5136,7 +5136,7 @@
       "explanation": "'কাঁচা হাত' অর্থ অপটু বা অনভিজ্ঞ; বিপরীত 'পাকা হাত'।",
       "topic": "বাগধারা",
       "difficulty": "medium",
-      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+      "source": "অনুশীলন প্রশ্নব্যাংক"
     },
     {
       "id": "JOBQ-0009",
@@ -5163,7 +5163,7 @@
       "explanation": "উদার অর্থ দানশীল/বড় মনের; এর বিপরীত কৃপণ।",
       "topic": "বিপরীতার্থক শব্দ",
       "difficulty": "easy",
-      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+      "source": "অনুশীলন প্রশ্নব্যাংক"
     },
     {
       "id": "JOBQ-0010",
@@ -5190,7 +5190,7 @@
       "explanation": "শশী অর্থ চাঁদ; রবি, দিবাকর, ভানু সূর্যের সমার্থক।",
       "topic": "সমার্থক শব্দ",
       "difficulty": "easy",
-      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+      "source": "অনুশীলন প্রশ্নব্যাংক"
     },
     {
       "id": "JOBQ-0011",
@@ -5217,7 +5217,7 @@
       "explanation": "যাকে উদ্দেশ্য করে ক্রিয়া করা হয়, তা কর্ম কারক; এখানে বই দেওয়ার কাজের উদ্দেশ্য 'তাকে'।",
       "topic": "বাংলা ব্যাকরণ — কারক",
       "difficulty": "medium",
-      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+      "source": "অনুশীলন প্রশ্নব্যাংক"
     },
     {
       "id": "JOBQ-0012",
@@ -5244,7 +5244,2464 @@
       "explanation": "'যার কোনো উপায় নেই' = নিরুপায়।",
       "topic": "এক কথায় প্রকাশ",
       "difficulty": "medium",
-      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, -0.25 per wrong answer"
+      "source": "অনুশীলন প্রশ্নব্যাংক"
+    },
+    {
+      "id": "PYQ-BANK-2024-001",
+      "questionText": "সরল বাক্যের প্রধান অংশ কয়টি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২ টি"
+        },
+        {
+          "letter": "B",
+          "text": "৩ টি"
+        },
+        {
+          "letter": "C",
+          "text": "৪ টি"
+        },
+        {
+          "letter": "D",
+          "text": "৫ টি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সরল বাক্যের প্রধান দুটি অংশ উদ্দেশ্য ও বিধেয়; উদ্দেশ্য সম্পর্কে যা বলা হয় তা-ই বিধেয়।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-002",
+      "questionText": "‘বাড়ি থেকে নদী দেখা যায়’ কোন কারকে কোন বিভক্তি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অপাদানে ৫মী"
+        },
+        {
+          "letter": "B",
+          "text": "অপাদানে ৭মী"
+        },
+        {
+          "letter": "C",
+          "text": "অধিকরণে ৫মী"
+        },
+        {
+          "letter": "D",
+          "text": "অধিকরণে ৭মী"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘বাড়ি থেকে নদী দেখা যায়’—বাড়ি দেখার স্থান বোঝায়, তাই অধিকরণ কারক; আর ‘থেকে’ হলো পঞ্চমী বিভক্তি।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-003",
+      "questionText": "‘আভরণ’ শব্দের অর্থ কি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আচ্ছাদন"
+        },
+        {
+          "letter": "B",
+          "text": "রমণীয়"
+        },
+        {
+          "letter": "C",
+          "text": "অনবরত"
+        },
+        {
+          "letter": "D",
+          "text": "কোনটিই নয়"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘আভরণ’ অর্থ অলংকার বা গহনা; দেওয়া বিকল্পগুলোর কোনোটিই এই অর্থ দেয় না, তাই ‘কোনটিই নয়’ সঠিক।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-004",
+      "questionText": "বাংলা ব্যাকরণে ‘পদ’ বলতে কি বোঝায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কবিতার চরণ"
+        },
+        {
+          "letter": "B",
+          "text": "যে কোন শব্দ"
+        },
+        {
+          "letter": "C",
+          "text": "বিভক্তিযুক্ত শব্দ বা ধাতু"
+        },
+        {
+          "letter": "D",
+          "text": "প্রত্যয়ন শব্দ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "বিভক্তিযুক্ত শব্দ বা ধাতুই পদ; বাক্যে ব্যবহৃত শব্দ বিভক্তি পেলেই পদ হয়।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-005",
+      "questionText": "‘আছ তুমি জগৎ মাঝারে’ এখানে ‘মাঝারে’ শব্দটি কি অর্থে ব্যবহৃত হয়েছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ব্যাপ্তি"
+        },
+        {
+          "letter": "B",
+          "text": "সঙ্গে"
+        },
+        {
+          "letter": "C",
+          "text": "মধ্যে"
+        },
+        {
+          "letter": "D",
+          "text": "সবকটি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এখানে স্রষ্টা কোনো নির্দিষ্ট স্থানে নয়, সমগ্র জগৎ জুড়ে বিরাজমান—তাই ‘মাঝারে’ ব্যাপ্তি অর্থে ব্যবহৃত হয়েছে।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-006",
+      "questionText": "নিচের কোনটি পত্নী অর্থে স্ত্রীবাচক শব্দ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আয়া"
+        },
+        {
+          "letter": "B",
+          "text": "ছাত্রী"
+        },
+        {
+          "letter": "C",
+          "text": "সৎমা"
+        },
+        {
+          "letter": "D",
+          "text": "দাদী"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘দাদী’ হলো দাদার পত্নী অর্থে স্ত্রীবাচক শব্দ; অর্থাৎ পুরুষবাচক শব্দের স্ত্রী বোঝাতে গঠিত।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-007",
+      "questionText": "ডঃ মুহাম্মদ শহীদুল্লাহ ব্যাকরণের পরিধিকে কতভাগে ভাগ করেছেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩"
+        },
+        {
+          "letter": "B",
+          "text": "8"
+        },
+        {
+          "letter": "C",
+          "text": "৫"
+        },
+        {
+          "letter": "D",
+          "text": "৬"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ড. মুহাম্মদ শহীদুল্লাহ ব্যাকরণকে পাঁচ ভাগে ভাগ করেছেন—ধ্বনিতত্ত্ব, রূপতত্ত্ব, বাক্যতত্ত্ব, ছন্দ ও অলংকার।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-008",
+      "questionText": "শরৎচন্দ্রের প্রথম প্রকাশিত গল্পের নাম কি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চরিত্রহীন"
+        },
+        {
+          "letter": "B",
+          "text": "মন্দির"
+        },
+        {
+          "letter": "C",
+          "text": "নিষ্কৃতি"
+        },
+        {
+          "letter": "D",
+          "text": "চন্দ্রনাথ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘মন্দির’ শরৎচন্দ্রের প্রথম প্রকাশিত গল্প; এটি কুন্তলীন প্রতিযোগিতায় পুরস্কার পেয়েছিল।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-009",
+      "questionText": "‘যার ঋণ আছে’ এর এক কথায় প্রকাশ কি হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ঋণী"
+        },
+        {
+          "letter": "B",
+          "text": "অধমর্ণ"
+        },
+        {
+          "letter": "C",
+          "text": "খাতক"
+        },
+        {
+          "letter": "D",
+          "text": "সবকটি"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "ঋণী, অধমর্ণ ও খাতক—তিনটি শব্দেরই অর্থ যার ঋণ আছে, অর্থাৎ ঋণগ্রস্ত ব্যক্তি।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-010",
+      "questionText": "নিচের কোন শব্দদ্বয় শুদ্ধ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "উপরিউক্ত-উল্লিখিত"
+        },
+        {
+          "letter": "B",
+          "text": "উপরোক্ত-উল্লেখিত"
+        },
+        {
+          "letter": "C",
+          "text": "জাদুঘর-শুধুমাত্র"
+        },
+        {
+          "letter": "D",
+          "text": "আইনজীবী-মৌনতা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘উপরিউক্ত’ ও ‘উল্লিখিত’—দুটো বানানই শুদ্ধ; ‘উপরোক্ত’ ও ‘উল্লেখিত’ অশুদ্ধ।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-011",
+      "questionText": "নিচের কোন ভাষাটি স্বতন্ত্র ভাষা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সংস্কৃত"
+        },
+        {
+          "letter": "B",
+          "text": "বাংলা"
+        },
+        {
+          "letter": "C",
+          "text": "সংস্কৃত ও বাংলা উভয়ই"
+        },
+        {
+          "letter": "D",
+          "text": "কোনটিই নয়"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সংস্কৃত ও বাংলা—দুটোই নিজস্ব ব্যাকরণ ও সাহিত্যসমৃদ্ধ স্বতন্ত্র ভাষা।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-013",
+      "questionText": "নিচের কোন সন্ধি বিচ্ছেদটি সঠিক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নূন্য = নি+উন"
+        },
+        {
+          "letter": "B",
+          "text": "নিচেষ্ট = নি +চেষ্ট"
+        },
+        {
+          "letter": "C",
+          "text": "নয়ন = ন+অন"
+        },
+        {
+          "letter": "D",
+          "text": "তন্মধ্যে = তদ্‌+মধ্যে"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘তন্মধ্যে’ সন্ধিতে তদ্ + মধ্যে হয়; দ্ ও ম মিলে ন্ম হয়েছে।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-014",
+      "questionText": "দুটি বিশেষণ পদে গঠিত কর্মধারয় সমাসের উদাহরণ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "লোনা-জল"
+        },
+        {
+          "letter": "B",
+          "text": "ঘি-ভাত"
+        },
+        {
+          "letter": "C",
+          "text": "কাঁচা-মিঠে"
+        },
+        {
+          "letter": "D",
+          "text": "খাঁ-সাহেব"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘কাঁচা’ ও ‘মিঠে’—দুটোই বিশেষণ পদ, তাই এটি দুটি বিশেষণে গঠিত কর্মধারয় সমাস।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-015",
+      "questionText": "‘বাঁশি বাজায়’ বাক্যটিতে বাঁশি শব্দটি কোন কারকে কোন বিভক্তি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কর্মে শূন্য"
+        },
+        {
+          "letter": "B",
+          "text": "কর্তৃতে শূন্য"
+        },
+        {
+          "letter": "C",
+          "text": "করণে শূন্য"
+        },
+        {
+          "letter": "D",
+          "text": "কোনটিই নয়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘বাঁশি বাজায়’ বাক্যে বাঁশি বাজানো ক্রিয়ার কর্ম, আর এখানে কর্মে কোনো বিভক্তি নেই—শূন্য বিভক্তি।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-016",
+      "questionText": "‘সংশয়’ এর বিপরীতার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বিস্ময়"
+        },
+        {
+          "letter": "B",
+          "text": "নির্ভয়"
+        },
+        {
+          "letter": "C",
+          "text": "দ্বিধা"
+        },
+        {
+          "letter": "D",
+          "text": "প্রত্যয়"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘সংশয়’ অর্থ সন্দেহ বা দ্বিধা; এর বিপরীত নিশ্চিত বিশ্বাস, অর্থাৎ ‘প্রত্যয়’।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-018",
+      "questionText": "‘অনুতাপ’ সমস্ত পদটির সঠিক ব্যাসবাক্য কি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ক্ষুদ্রতাপ"
+        },
+        {
+          "letter": "B",
+          "text": "তাপের অনু"
+        },
+        {
+          "letter": "C",
+          "text": "অনুরূপ তাপ"
+        },
+        {
+          "letter": "D",
+          "text": "অনুতে যে তাপ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘অনুতাপ’ প্রাদি সমাস; এর ব্যাসবাক্য ‘অনুতে (পশ্চাতে) যে তাপ’, অর্থাৎ পরে অনুভূত অনুশোচনার তাপ।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-019",
+      "questionText": "গুরুচন্ডালী দোষে বাক্য কি হারায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "যোগ্যতা"
+        },
+        {
+          "letter": "B",
+          "text": "আসক্তি"
+        },
+        {
+          "letter": "C",
+          "text": "আকাঙ্খা"
+        },
+        {
+          "letter": "D",
+          "text": "প্রসাদগুন"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সাধু ও চলিত রীতির মিশ্রণকে গুরুচণ্ডালী দোষ বলে; এতে বাক্য তার যোগ্যতা হারায়।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-020",
+      "questionText": "‘কবর’ কবিতাটি কোন ছন্দে রচিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অক্ষরবৃত্ত"
+        },
+        {
+          "letter": "B",
+          "text": "ত্রিপদি"
+        },
+        {
+          "letter": "C",
+          "text": "মাত্রাবৃত্ত"
+        },
+        {
+          "letter": "D",
+          "text": "স্বরবৃত্ত"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "জসীমউদ্দীনের ‘কবর’ কবিতাটি মাত্রাবৃত্ত ছন্দে রচিত।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-021",
+      "questionText": "নিচের কোনটি বন্দে আলি মিয়া কর্তৃক রচিত শিশুতোষ গ্রন্থ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কুঁচবরন কন্যা"
+        },
+        {
+          "letter": "B",
+          "text": "কামাল আতাতুর্ক"
+        },
+        {
+          "letter": "C",
+          "text": "মেঘকুমারী"
+        },
+        {
+          "letter": "D",
+          "text": "সবকটি"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘কুঁচবরণ কন্যা’, ‘কামাল আতাতুর্ক’ ও ‘মেঘকুমারী’—তিনটিই বন্দে আলি মিয়ার শিশুতোষ গ্রন্থ।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-023",
+      "questionText": "নিচের কোনটি বিশ শতকের পত্রিকা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তত্ত্ববোধিনী"
+        },
+        {
+          "letter": "B",
+          "text": "শনিবারের চিঠি"
+        },
+        {
+          "letter": "C",
+          "text": "সংবাদ প্রভাকর"
+        },
+        {
+          "letter": "D",
+          "text": "সবকটি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘শনিবারের চিঠি’ ১৯২৪ সালে প্রকাশিত বিশ শতকের পত্রিকা; তত্ত্ববোধিনী ও সংবাদ প্রভাকর উনিশ শতকের।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-024",
+      "questionText": "ইতর বিশেষ’ বলতে কি বোঝায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পার্থক্য"
+        },
+        {
+          "letter": "B",
+          "text": "চালাকি"
+        },
+        {
+          "letter": "C",
+          "text": "অপদার্থ"
+        },
+        {
+          "letter": "D",
+          "text": "দুর্বৃত্ত"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘ইতর বিশেষ’ বাগধারার অর্থ পার্থক্য বা তারতম্য।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-026",
+      "questionText": "নিচের কোন বানানটি শুদ্ধ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নীরিহ"
+        },
+        {
+          "letter": "B",
+          "text": "নিরিহ"
+        },
+        {
+          "letter": "C",
+          "text": "নিরীহ"
+        },
+        {
+          "letter": "D",
+          "text": "নীরীহ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘নিরীহ’ শুদ্ধ বানান; এতে দীর্ঘ-ঈ ও হ-এর সঠিক রূপ আছে।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-027",
+      "questionText": "‘দুঃখ বিনা সুখ লাভ হয় কি মহীতে’- এখানে বিনা কি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "উপসর্গ"
+        },
+        {
+          "letter": "B",
+          "text": "অনুসর্গ"
+        },
+        {
+          "letter": "C",
+          "text": "বিভক্তি"
+        },
+        {
+          "letter": "D",
+          "text": "কারক"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘বিনা’ শব্দের পরে বসে অর্থ দেয় বলে এটি অনুসর্গ।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-028",
+      "questionText": "‘আশীবিষ’ কোন বহুব্রীহি সমাসের উদাহরণ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ব্যধিকরণ"
+        },
+        {
+          "letter": "B",
+          "text": "সমানাধিকরণ"
+        },
+        {
+          "letter": "C",
+          "text": "ব্যতিহার"
+        },
+        {
+          "letter": "D",
+          "text": "প্রত্যয়্যন্ত"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘আশীবিষ’ অর্থ সাপ; ব্যাসবাক্য ‘আশীতে বিষ যার’—পূর্বপদ ও পরপদ ভিন্ন অধিকরণে থাকায় এটি ব্যধিকরণ বহুব্রীহি।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-029",
+      "questionText": "‘জলধি’ কোন শব্দ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "যৌগিক"
+        },
+        {
+          "letter": "B",
+          "text": "মৌলিক"
+        },
+        {
+          "letter": "C",
+          "text": "রুঢ়ি"
+        },
+        {
+          "letter": "D",
+          "text": "যোগরূঢ়"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘জলধি’ যৌগিক অর্থে জল ধারণকারী হলেও রূঢ় অর্থে শুধু সমুদ্র বোঝায়, তাই যোগরূঢ় শব্দ।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-030",
+      "questionText": "‘যিনি বিদ্যা লাভ করেছেন’-তাকে এক কথায় কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কৃতবিদ্যা"
+        },
+        {
+          "letter": "B",
+          "text": "জ্ঞানী"
+        },
+        {
+          "letter": "C",
+          "text": "বিদ্বান"
+        },
+        {
+          "letter": "D",
+          "text": "সর্বজ্ঞানী"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘কৃতবিদ্যা’ অর্থ যিনি বিদ্যা লাভ করেছেন।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-031",
+      "questionText": "‘অজর’ শব্দের প্রকৃত অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অস্থির"
+        },
+        {
+          "letter": "B",
+          "text": "র্কাপনহীন"
+        },
+        {
+          "letter": "C",
+          "text": "চিরসবুজ"
+        },
+        {
+          "letter": "D",
+          "text": "বার্ধক্যহীন"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘অজর’ শব্দে ‘জরা’ অর্থ বার্ধক্য; ‘অ’ উপসর্গে বার্ধক্যহীন বোঝায়।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-032",
+      "questionText": "‘অন্তরীক্ষ’ শব্দের প্রকৃত অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মনের গভীরতা"
+        },
+        {
+          "letter": "B",
+          "text": "অন্তস্থ স্থ্যন"
+        },
+        {
+          "letter": "C",
+          "text": "মহাশূন্য"
+        },
+        {
+          "letter": "D",
+          "text": "আকাশের নিচে"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘অন্তরীক্ষ’ অর্থ আকাশ ও পৃথিবীর মধ্যবর্তী মহাশূন্য।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-033",
+      "questionText": "নিচের কোনটি বিশেষণ পদ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বুদ্ধিমান"
+        },
+        {
+          "letter": "B",
+          "text": "ঢাকা"
+        },
+        {
+          "letter": "C",
+          "text": "বৃদ্ধি"
+        },
+        {
+          "letter": "D",
+          "text": "সংযোজন"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘বুদ্ধিমান’ গুণ বোঝায় বলে বিশেষণ; বাকিগুলো বিশেষ্য।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-034",
+      "questionText": "সন্ধিতে কিসের সংকোচন হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পদের"
+        },
+        {
+          "letter": "B",
+          "text": "বাক্যের"
+        },
+        {
+          "letter": "C",
+          "text": "শব্দের"
+        },
+        {
+          "letter": "D",
+          "text": "ধ্বনির"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সন্ধি হলো পাশাপাশি দুই ধ্বনির মিলন; তাই সন্ধিতে ধ্বনির সংকোচন হয়।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-035",
+      "questionText": "ধাতুর সঙ্গে কী যুক্ত হয়ে ক্রিয়া হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বিভক্তি"
+        },
+        {
+          "letter": "B",
+          "text": "অনুসর্গ"
+        },
+        {
+          "letter": "C",
+          "text": "উপসর্গ"
+        },
+        {
+          "letter": "D",
+          "text": "প্রত্যয়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ধাতুর সঙ্গে ক্রিয়া বিভক্তি যুক্ত হলেই ক্রিয়াপদ হয়।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-036",
+      "questionText": "ভাষার ক্ষুদ্রতম উপাদান কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অক্ষর"
+        },
+        {
+          "letter": "B",
+          "text": "শব্দ"
+        },
+        {
+          "letter": "C",
+          "text": "বাক্য"
+        },
+        {
+          "letter": "D",
+          "text": "ধ্বনি"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "ধ্বনি ভাষার ক্ষুদ্রতম একক; ধ্বনি মিলেই শব্দ ও বাক্য গড়ে ওঠে।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-037",
+      "questionText": "মা রান্না করছেন- এখানে করছেন কোন ক্রিয়া?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সকর্মক"
+        },
+        {
+          "letter": "B",
+          "text": "অকর্মক"
+        },
+        {
+          "letter": "C",
+          "text": "সমাপিকা"
+        },
+        {
+          "letter": "D",
+          "text": "অসমাপিকা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘রান্না করছেন’ ক্রিয়ার কর্ম আছে, তাই এটি সকর্মক ক্রিয়া।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-038",
+      "questionText": "কোনটি সংগীত শব্দের সঠিক সন্ধি বিচ্ছেদ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সম্‌+গীত"
+        },
+        {
+          "letter": "B",
+          "text": "সং+গীত"
+        },
+        {
+          "letter": "C",
+          "text": "সংগী+ত"
+        },
+        {
+          "letter": "D",
+          "text": "সংগ+ইত"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘সংগীত’ সন্ধিতে সম্ + গীত হয়; ম্ ও গ মিলে ংগ হয়েছে।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-039",
+      "questionText": "পাশাপাশি অবস্থিত দুটো ধ্বনির মিলনে এক ধ্বনি সৃষ্টি হওয়াকে কি বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "স্বরসন্ধি"
+        },
+        {
+          "letter": "B",
+          "text": "সন্ধি"
+        },
+        {
+          "letter": "C",
+          "text": "ব্যঞ্জন সন্ধি"
+        },
+        {
+          "letter": "D",
+          "text": "বিসর্গ সন্ধি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "পাশাপাশি অবস্থিত দুটি ধ্বনির মিলনে এক ধ্বনি সৃষ্টি হওয়াকে সন্ধি বলে।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-040",
+      "questionText": "জগতে অসম্ভব বলে কিছু নেই – গঠন অনুসারে এটি কোন বাক্য?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জটিল"
+        },
+        {
+          "letter": "B",
+          "text": "সরল"
+        },
+        {
+          "letter": "C",
+          "text": "যৌগিক"
+        },
+        {
+          "letter": "D",
+          "text": "মিশ্র"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বাক্যটিতে একটি মাত্র সমাপিকা ক্রিয়া আছে, তাই গঠন অনুসারে এটি সরল বাক্য।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-041",
+      "questionText": "যে ব্যক্তির দুহাত সমান চলে – তাকে এক কথায় কি বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দোহাতী"
+        },
+        {
+          "letter": "B",
+          "text": "কুশাল"
+        },
+        {
+          "letter": "C",
+          "text": "দ্বিজ"
+        },
+        {
+          "letter": "D",
+          "text": "সব্যসাচী"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘সব্যসাচী’ অর্থ যার দুহাত সমান চলে।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-042",
+      "questionText": "সচেষ্ট শব্দের বিপরীতার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রচেষ্টা"
+        },
+        {
+          "letter": "B",
+          "text": "যথেষ্ট"
+        },
+        {
+          "letter": "C",
+          "text": "নিরত"
+        },
+        {
+          "letter": "D",
+          "text": "নিশ্চেষ্ট"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘সচেষ্ট’ অর্থ চেষ্টাশীল; এর বিপরীত ‘নিশ্চেষ্ট’, অর্থাৎ চেষ্টাহীন।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-043",
+      "questionText": "যে সব পদের সাহায্যে মনোভাব সম্পূর্ণরূপে প্রকাশ পায় তাকে কি বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কারক"
+        },
+        {
+          "letter": "B",
+          "text": "শব্দ"
+        },
+        {
+          "letter": "C",
+          "text": "বাক্য"
+        },
+        {
+          "letter": "D",
+          "text": "বিভক্তি"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "যে পদসমষ্টি দিয়ে মনোভাব সম্পূর্ণরূপে প্রকাশ পায়, তাকে বাক্য বলে।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-044",
+      "questionText": "বিভক্তিহীন নাম শব্দকে কী বলে? বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রাতিপাদিক"
+        },
+        {
+          "letter": "B",
+          "text": "প্রতিপাদিক"
+        },
+        {
+          "letter": "C",
+          "text": "ধাপাদিক"
+        },
+        {
+          "letter": "D",
+          "text": "নৃপাদিক"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বিভক্তিহীন নাম শব্দকে প্রাতিপাদিক বলে।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-045",
+      "questionText": "অগ্নি শব্দের সমার্থক কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কৃশানু"
+        },
+        {
+          "letter": "B",
+          "text": "ভানু"
+        },
+        {
+          "letter": "C",
+          "text": "সবিতা"
+        },
+        {
+          "letter": "D",
+          "text": "প্রভা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘কৃশানু’ অগ্নির সমার্থক শব্দ।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-046",
+      "questionText": "“আকাশ শব্দের সমার্থক কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ময়ূখ"
+        },
+        {
+          "letter": "B",
+          "text": "অম্বর"
+        },
+        {
+          "letter": "C",
+          "text": "নীলানু"
+        },
+        {
+          "letter": "D",
+          "text": "বিভাবরী"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘অম্বর’ আকাশের সমার্থক শব্দ।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-047",
+      "questionText": "আঘাত এর সমার্থক নয় কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রতিঘাত"
+        },
+        {
+          "letter": "B",
+          "text": "ব্যথা"
+        },
+        {
+          "letter": "C",
+          "text": "জ্বালা"
+        },
+        {
+          "letter": "D",
+          "text": "যন্ত্রনা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘প্রতিঘাত’ অর্থ পাল্টা আঘাত, আঘাতের সমার্থক নয়; ব্যথা, জ্বালা ও যন্ত্রণা আঘাতের সঙ্গে সম্পর্কিত।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-048",
+      "questionText": "‘নন্দিত’ এর বিপরীতার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বিষণ্ণ"
+        },
+        {
+          "letter": "B",
+          "text": "বিষাদ"
+        },
+        {
+          "letter": "C",
+          "text": "প্রচ্ছন্ন"
+        },
+        {
+          "letter": "D",
+          "text": "নিন্দিত"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘নন্দিত’ অর্থ প্রশংসিত; এর বিপরীত ‘নিন্দিত’, অর্থাৎ নিন্দিত।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-049",
+      "questionText": "সামান্য বিরতি নির্দেশ করে কোন যতি চিহ্নটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কমা"
+        },
+        {
+          "letter": "B",
+          "text": "দাঁড়ি"
+        },
+        {
+          "letter": "C",
+          "text": "সেমিকোলন"
+        },
+        {
+          "letter": "D",
+          "text": "কোলন"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বাক্যে সামান্য বিরতি বোঝাতে কমা (,) ব্যবহৃত হয়।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-050",
+      "questionText": "নিচের কোন বানানটি শুদ্ধ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শারীরীক"
+        },
+        {
+          "letter": "B",
+          "text": "শারীরিক"
+        },
+        {
+          "letter": "C",
+          "text": "শারিরিক"
+        },
+        {
+          "letter": "D",
+          "text": "শারিরীক"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘শারীরিক’ শুদ্ধ বানান; ‘শরীর’ থেকে গঠিত বলে দীর্ঘ-ঈ হয়।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-001",
+      "questionText": "চন্দ্রবর্তী কোন শতকের কবি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পনেরো"
+        },
+        {
+          "letter": "B",
+          "text": "ষোলো"
+        },
+        {
+          "letter": "C",
+          "text": "সতেরো"
+        },
+        {
+          "letter": "D",
+          "text": "আঠারো"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "চন্দ্রাবতী ষোড়শ শতকের কবি; তিনি মনসামঙ্গল ধারার কবি হিসেবে পরিচিত এবং তাঁর রামায়ণ অনুবাদ বিখ্যাত।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-002",
+      "questionText": "‘নাছোড়বান্দা’ অর্থ প্রকাশ করে কোন বাগধারা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "খয়ের খাঁ"
+        },
+        {
+          "letter": "B",
+          "text": "তীর্থের কাক"
+        },
+        {
+          "letter": "C",
+          "text": "চীনেজোঁক"
+        },
+        {
+          "letter": "D",
+          "text": "মণিকাঞ্চন যোগ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘চীনেজোঁক’ বলতে এমন ব্যক্তিকে বোঝায় যে একবার ধরলে আর ছাড়ে না, অর্থাৎ নাছোড়বান্দা।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-003",
+      "questionText": "‘মৃহূর্তের কবিতা’ কার লেখা কাব্যগ্রন্থ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আহসান হাবীব"
+        },
+        {
+          "letter": "B",
+          "text": "ফররুখ আহমদ"
+        },
+        {
+          "letter": "C",
+          "text": "হাসান হাফিজুর রহমান"
+        },
+        {
+          "letter": "D",
+          "text": "আলাউদ্দিন আল আজাদ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘মুহূর্তের কবিতা’ কাব্যগ্রন্থটি ফররুখ আহমদের লেখা।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-004",
+      "questionText": "দ্বিস্বরধ্বনিযুক্ত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মৌল"
+        },
+        {
+          "letter": "B",
+          "text": "স্বর্ণ"
+        },
+        {
+          "letter": "C",
+          "text": "সোনালি"
+        },
+        {
+          "letter": "D",
+          "text": "খেলা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘মৌল’ শব্দে ‘ঔ’ আছে, যা অ + উ—দুটি স্বরধ্বনির সংযুক্ত রূপ, অর্থাৎ দ্বিস্বরধ্বনি।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-005",
+      "questionText": "‘অশ্বের চালক’- এককথায় কী হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জকি"
+        },
+        {
+          "letter": "B",
+          "text": "সারথি"
+        },
+        {
+          "letter": "C",
+          "text": "সাদি"
+        },
+        {
+          "letter": "D",
+          "text": "ঘটক"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "অশ্ব চালান যে ব্যক্তি, তাকে এককথায় ‘সাদি’ বলে; আর রথের চালক হলেন সারথি।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-006",
+      "questionText": "‘ইউসুফ-জোলেখা’ কাব্য কার শাসন আমলে রচিত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গিয়াসউদ্দিন আজম শাহ"
+        },
+        {
+          "letter": "B",
+          "text": "আলাউদ্দিন হোসেন শাহ"
+        },
+        {
+          "letter": "C",
+          "text": "ফখরুদ্দিন মুবারক শাহ"
+        },
+        {
+          "letter": "D",
+          "text": "শামসউদ্দিন ইলিয়াস শাহ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "শাহ মুহম্মদ সগীর ‘ইউসুফ-জোলেখা’ কাব্যটি সুলতান গিয়াসউদ্দিন আজম শাহের শাসনামলে রচনা করেন।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-007",
+      "questionText": "‘অন্যান্য’ শব্দের উচ্চারণে কয়টি অক্ষর পাওয়া যায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২"
+        },
+        {
+          "letter": "B",
+          "text": "৩"
+        },
+        {
+          "letter": "C",
+          "text": "৪"
+        },
+        {
+          "letter": "D",
+          "text": "৫"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘অন্যান্য’ উচ্চারণে তিনটি অক্ষর পাওয়া যায়—অন্, নান্ ও ন্য।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-008",
+      "questionText": "‘তোমাকে যেতেই হবে’। এই বাক্যে ‘যেতে’ শব্দের সঙ্গে যুক্ত ই-এর ব্যাকরণিক পরিচয় কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "যোজক"
+        },
+        {
+          "letter": "B",
+          "text": "বলক"
+        },
+        {
+          "letter": "C",
+          "text": "বিভক্তি"
+        },
+        {
+          "letter": "D",
+          "text": "নির্দেশক"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘যেতেই হবে’ বাক্যে ‘ই’ প্রত্যয়টি জোর বা নিশ্চয়তা বোঝায়, তাই এর ব্যাকরণিক পরিচয় বলক।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-009",
+      "questionText": "‘বিদ্রোহী’ কবিতার ব্যবহৃত প্রতীচ্য পৌরাণিক চরিত্র কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ধূর্জটী"
+        },
+        {
+          "letter": "B",
+          "text": "ইসরাফিল"
+        },
+        {
+          "letter": "C",
+          "text": "অর্ফিয়াস"
+        },
+        {
+          "letter": "D",
+          "text": "নটবাজ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "অর্ফিয়াস গ্রিক পুরাণের চরিত্র; ‘বিদ্রোহী’ কবিতায় ব্যবহৃত প্রতীচ্য পৌরাণিক চরিত্র এটিই।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-010",
+      "questionText": "ড. মুহম্মদ শহীদুল্লাহ্‌ রচিত বাংলা ভাষা বিষয়ক গ্রন্থ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "‘বাঙ্গালা ভাষার ইতিহাস’"
+        },
+        {
+          "letter": "B",
+          "text": "‘বাঙ্গালা সাহিত্যের ইতিহাস"
+        },
+        {
+          "letter": "C",
+          "text": "‘বাঙ্গালা সাহিত্যের ইতিবৃত্ত’"
+        },
+        {
+          "letter": "D",
+          "text": "‘বাঙ্গালা ভাষার ইতিবৃত্ত’"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "ড. মুহম্মদ শহীদুল্লাহর বাংলা ভাষা বিষয়ক গ্রন্থের নাম ‘বাঙ্গালা ভাষার ইতিবৃত্ত’।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-011",
+      "questionText": "ক্রিয়াজাত অনুসর্গের উদাহরণ আছে কোন বাক্যে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভালো করে কাজ কর।"
+        },
+        {
+          "letter": "B",
+          "text": "তোমার কাছে এসেছি।"
+        },
+        {
+          "letter": "C",
+          "text": "আমার পক্ষে এটা সম্ভব নয়।"
+        },
+        {
+          "letter": "D",
+          "text": "সে পরীক্ষার জন্য ঢাকায় এসেছে।"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘করে’ ক্রিয়াপদ থেকে তৈরি অনুসর্গ; ‘ভালো করে কাজ কর’ বাক্যে এটি ক্রিয়াজাত অনুসর্গ হিসেবে ব্যবহৃত হয়েছে।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-012",
+      "questionText": "গ্রিক নাটক ‘ইডিপাস’ বাংলায় অনুবাদ করেন কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সৈয়দ আলী আহসান"
+        },
+        {
+          "letter": "B",
+          "text": "আবদুল মান্না সৈয়দ"
+        },
+        {
+          "letter": "C",
+          "text": "আবদুল্লাহ আল মামুন"
+        },
+        {
+          "letter": "D",
+          "text": "আলাউদ্দিন আল আজাদ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "গ্রিক নাটক ‘ইডিপাস’ বাংলায় অনুবাদ করেন সৈয়দ আলী আহসান।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-013",
+      "questionText": "কোন দুটি শব্দ ‘পদ্ম’ শব্দের সমার্থক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "উদক, পয়ঃ"
+        },
+        {
+          "letter": "B",
+          "text": "নলিন, রাজীব"
+        },
+        {
+          "letter": "C",
+          "text": "আয়া, দার"
+        },
+        {
+          "letter": "D",
+          "text": "মিহির, মিত্র"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘নলিন’ ও ‘রাজীব’—দুটোই পদ্মের সমার্থক শব্দ।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-014",
+      "questionText": "‘মৈমন্যসিংহ গীতিকার’ “দেওয়ানা মদিনা” পালা কার তৈরি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মনসূর বয়াতি"
+        },
+        {
+          "letter": "B",
+          "text": "দ্বিজ কানাই"
+        },
+        {
+          "letter": "C",
+          "text": "নয়ান চাঁদ"
+        },
+        {
+          "letter": "D",
+          "text": "চন্দ্রাবর্তী"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘মৈমনসিংহ গীতিকা’র ‘দেওয়ানা মদিনা’ পালাটি মনসূর বয়াতির রচনা।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-015",
+      "questionText": "‘Eplstemology’ শব্দের বাংলা পরিভাষা কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জ্ঞানতত্ত্ব"
+        },
+        {
+          "letter": "B",
+          "text": "বাগর্থতত্ত্ব"
+        },
+        {
+          "letter": "C",
+          "text": "তৃতত্ত্ব"
+        },
+        {
+          "letter": "D",
+          "text": "প্রত্নতত্ত্ব"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Epistemology অর্থ জ্ঞানতত্ত্ব—জ্ঞানের স্বরূপ ও উৎস নিয়ে আলোচনা করা শাস্ত্র।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-016",
+      "questionText": "‘মুসলিম সাহিত্য সমাজে’র মুখপাত্রে নাম কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "‘প্রগতি"
+        },
+        {
+          "letter": "B",
+          "text": "‘মোসলেম ভারত’"
+        },
+        {
+          "letter": "C",
+          "text": "‘সওগাত’"
+        },
+        {
+          "letter": "D",
+          "text": "‘শিখা’"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘মুসলিম সাহিত্য সমাজে’র মুখপত্র ছিল ‘শিখা’ পত্রিকা।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-017",
+      "questionText": "অভিধানে কোন শব্দটি আগে বসবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চাঁপা"
+        },
+        {
+          "letter": "B",
+          "text": "চীনা"
+        },
+        {
+          "letter": "C",
+          "text": "চামচ"
+        },
+        {
+          "letter": "D",
+          "text": "চাল"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "অভিধানে বর্ণক্রম অনুযায়ী চন্দ্রবিন্দুযুক্ত ‘চাঁপা’ শব্দটি চামচ, চাল ও চীনার আগে বসে।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-018",
+      "questionText": "কবি আল মাহমুদ প্রয়াত হন কোন তারিখে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৫ মার্চ ২০১৬"
+        },
+        {
+          "letter": "B",
+          "text": "১৫ ফেব্রুয়ারি ২০১৯"
+        },
+        {
+          "letter": "C",
+          "text": "১৫ মার্চ ২০২০"
+        },
+        {
+          "letter": "D",
+          "text": "১৫ ফেব্রুয়ারি ২০১৬"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "কবি আল মাহমুদ ২০১৯ সালের ১৫ ফেব্রুয়ারি মৃত্যুবরণ করেন।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-019",
+      "questionText": "উপসর্গযোগে গঠিত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গুণমান"
+        },
+        {
+          "letter": "B",
+          "text": "অনুমান"
+        },
+        {
+          "letter": "C",
+          "text": "চলমান"
+        },
+        {
+          "letter": "D",
+          "text": "বুদ্ধিমান"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘অনুমান’ শব্দে ‘অনু’ উপসর্গ ‘মান’ শব্দের আগে যুক্ত হয়েছে, তাই এটি উপসর্গযোগে গঠিত।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-020",
+      "questionText": "রবীন্দ্রনাথ ঠাকুরের কোন সাহিত্যকর্মে প্রত্যক্ষভাবে বাংলাদেশ প্রসঙ্গ আছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "‘মানসী’"
+        },
+        {
+          "letter": "B",
+          "text": "‘যোগাযোগ’"
+        },
+        {
+          "letter": "C",
+          "text": "‘ছিন্নপত্র’"
+        },
+        {
+          "letter": "D",
+          "text": "‘কালান্তর’"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘ছিন্নপত্র’-এ রবীন্দ্রনাথ শিলাইদহ-সহ বাংলাদেশ অঞ্চলের জীবন ও প্রকৃতি নিয়ে প্রত্যক্ষভাবে লিখেছেন।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-021",
+      "questionText": "‘গণ্ডুর্ষ অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কেঁচো"
+        },
+        {
+          "letter": "B",
+          "text": "জোঁক"
+        },
+        {
+          "letter": "C",
+          "text": "শুরু করা"
+        },
+        {
+          "letter": "D",
+          "text": "অল্প পানি"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘গণ্ডূষ’ অর্থ এক অঞ্জলি বা অল্প পরিমাণ পানি।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-022",
+      "questionText": "বায়ান্নর ভাষা আন্দোলনের পেক্ষাপটে রচিত নয় কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "‘আরেক ফাল্গুন’"
+        },
+        {
+          "letter": "B",
+          "text": "‘কবর’"
+        },
+        {
+          "letter": "C",
+          "text": "‘আর্তনাদ’"
+        },
+        {
+          "letter": "D",
+          "text": "‘চিলেকোঠার সেপাই’"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘আরেক ফাল্গুন’, ‘কবর’ ও ‘আর্তনাদ’ ভাষা আন্দোলনের পটভূমিতে রচিত; ‘চিলেকোঠার সেপাই’ ঊনসত্তরের গণঅভ্যুত্থানের পটভূমিতে রচিত উপন্যাস।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-023",
+      "questionText": "‘রঙিলা নায়ের মাঝি’ কার লেখা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জীবনানন্দ দাশ"
+        },
+        {
+          "letter": "B",
+          "text": "গোলাম মোস্তফা"
+        },
+        {
+          "letter": "C",
+          "text": "জসীমউদ্‌দীন"
+        },
+        {
+          "letter": "D",
+          "text": "সিকান্‌দার আবু জাফর"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘রঙিলা নায়ের মাঝি’ কবিতাটি জসীমউদ্দীনের লেখা।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-024",
+      "questionText": "কোন বানানটি প্রমিত নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অভ্যুত্থান"
+        },
+        {
+          "letter": "B",
+          "text": "জাত্যাভিমান"
+        },
+        {
+          "letter": "C",
+          "text": "পরিষেবা"
+        },
+        {
+          "letter": "D",
+          "text": "স্বায়ত্তশাসন"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "শুদ্ধ বানান ‘জাত্যভিমান’; ‘জাত্যাভিমান’ বানানটি প্রমিত নয়।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-025",
+      "questionText": "সৈয়দ ওয়ালীউল্লাহ্‌ রচিত উপন্যাসিকা কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "‘নয়নচারা’"
+        },
+        {
+          "letter": "B",
+          "text": "‘তরঙ্গভঙ্গ’"
+        },
+        {
+          "letter": "C",
+          "text": "‘সুড়ঙ্গ’"
+        },
+        {
+          "letter": "D",
+          "text": "‘শিম কীভাবে রান্না করতে হয়’"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘শিম কীভাবে রান্না করতে হয়’ সৈয়দ ওয়ালীউল্লাহর মৃত্যুর পর পাওয়া ইংরেজি উপন্যাস ‘How Does One Cook Beans’-এর বাংলা অনুবাদ, তাঁর রচিত উপন্যাসিকা।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-021",
+      "questionText": "পাশাপাশি দুটি স্বরধ্বনি একটি সংযুক্ত ধ্বনিরূপে উচ্চারিত হলে; প্রথম স্বরটি দ্বিতীয়টির চেয়ে দীর্ঘ ও স্পষ্ট। এটি কোনটির লক্ষণ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অনুনাসিক স্বরধ্বনি"
+        },
+        {
+          "letter": "B",
+          "text": "মধ্যস্বরাগম"
+        },
+        {
+          "letter": "C",
+          "text": "মৌলিক স্বরধ্বনি"
+        },
+        {
+          "letter": "D",
+          "text": "দ্বিস্বরধ্বনি"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "পাশাপাশি দুটি স্বরধ্বনি একসঙ্গে উচ্চারিত হয়ে একটি ধ্বনি গঠন করলে তাকে দ্বিস্বরধ্বনি বলে।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-022",
+      "questionText": "‘জ্বলন্ত আগুন’, ‘রেশমি চাদর’, ‘সপ্তদশ শতাব্দী’- বিশেষণের অর্থভিত্তিক শ্রেণি যথাক্রমে কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গুণবাচক-অবস্থাবাচক-সংখ্যাবাচক"
+        },
+        {
+          "letter": "B",
+          "text": "অবস্থাবাচক-গুণবাচক-ক্রমবাচক"
+        },
+        {
+          "letter": "C",
+          "text": "অবস্থাবাচক-উপাদানবাচক-ক্রমবাচক"
+        },
+        {
+          "letter": "D",
+          "text": "গুণবাচক-উপাদানবাচক-পরিমাণবাচক"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘জ্বলন্ত’ অবস্থাবাচক, ‘রেশমি’ উপাদানবাচক ও ‘সপ্তদশ’ ক্রমবাচক বিশেষণ।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-023",
+      "questionText": "‘দাতা’, ‘পঠিত’ ও ‘পাঠক’- প্রত্যয়যোগে গঠিত শব্দগুলোর পদশ্রেণি যথাক্রমে কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বিশেষণ-বিশেষ্য-বিশেষণ"
+        },
+        {
+          "letter": "B",
+          "text": "বিশেষ্য-বিশেষ্য-বিশেষণ"
+        },
+        {
+          "letter": "C",
+          "text": "বিশেষণ-বিশেষণ-বিশেষ্য"
+        },
+        {
+          "letter": "D",
+          "text": "বিশেষ্য-বিশেষণ-বিশেষ্য"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘দাতা’ ও ‘পাঠক’ বিশেষ্য, আর ‘পঠিত’ বিশেষণ—তাই ক্রমটি বিশেষ্য-বিশেষণ-বিশেষ্য।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-024",
+      "questionText": "‘লাল জামা’ এবং ‘জামাটি লাল’- দুই প্রয়োগে ‘লাল’ শব্দের অবস্থানভিত্তিক শ্রেণি যথাক্রমে কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বিধেয় বিশেষণ-সাক্ষাৎ বিশেষণ"
+        },
+        {
+          "letter": "B",
+          "text": "নাম বিশেষণ-ভাব বিশেষণ"
+        },
+        {
+          "letter": "C",
+          "text": "ভাব বিশেষণ-নামবিশেষণ"
+        },
+        {
+          "letter": "D",
+          "text": "সাক্ষাৎ বিশেষণ-বিধেয় বিশেষণ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "বিশেষ্যের আগে বসলে ‘লাল’ সাক্ষাৎ বিশেষণ, আর বিধেয়ের জায়গায় বসলে বিধেয় বিশেষণ।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-025",
+      "questionText": "‘আমি স্বয়ং যাব’- এই বাক্যে ‘স্বয়ং’ কোন সর্বনাম?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ব্যক্তিবাচক"
+        },
+        {
+          "letter": "B",
+          "text": "নির্দেশক"
+        },
+        {
+          "letter": "C",
+          "text": "আত্মবাচক"
+        },
+        {
+          "letter": "D",
+          "text": "প্রশ্নবাচক"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘স্বয়ং’ নিজেকে বোঝায় বলে এটি আত্মবাচক সর্বনাম।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-026",
+      "questionText": "‘ফি-সন’ শব্দে ‘ফি’ কী অর্থে ব্যবহৃত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রতি"
+        },
+        {
+          "letter": "B",
+          "text": "বিনা"
+        },
+        {
+          "letter": "C",
+          "text": "বিপরীত"
+        },
+        {
+          "letter": "D",
+          "text": "অধিক"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘ফি’ উপসর্গটি ‘প্রতি’ অর্থে ব্যবহৃত হয়, যেমন ফি-সন অর্থ প্রতি বছর।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-027",
+      "questionText": "কোন জোড়ায় প্রথমটি দ্বিগু, দ্বিতীয়টি বহুব্রীহি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দশানন-ত্রিফলা"
+        },
+        {
+          "letter": "B",
+          "text": "মনমাঝি-সপ্তাহ"
+        },
+        {
+          "letter": "C",
+          "text": "মুখচন্দ্র-ত্রিপদী"
+        },
+        {
+          "letter": "D",
+          "text": "ত্রিফলা-আয়তলোচনা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘ত্রিফলা’ সংখ্যাবাচক দ্বিগু সমাস, আর ‘আয়তলোচনা’ (আয়ত লোচন যার) বহুব্রীহি সমাস।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-028",
+      "questionText": "‘অক্ষয় বট’ বাগধারায় কী বোঝায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দীর্ঘজীবী ব্যক্তি"
+        },
+        {
+          "letter": "B",
+          "text": "অবিনাশী প্রতিষ্ঠান"
+        },
+        {
+          "letter": "C",
+          "text": "প্রাচীন বংশ"
+        },
+        {
+          "letter": "D",
+          "text": "বিশাল বৃক্ষ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘অক্ষয় বট’ বাগধারা দিয়ে দীর্ঘজীবী ব্যক্তিকে বোঝানো হয়।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-029",
+      "questionText": "‘মৃগ’ শব্দের অর্থ ‘যে-কোনো পশু’ থেকে ‘হরিণ’ হওয়া কোন প্রক্রিয়া?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অর্থপ্রসার"
+        },
+        {
+          "letter": "B",
+          "text": "অর্থসংক্রম"
+        },
+        {
+          "letter": "C",
+          "text": "অর্থসংকোচ"
+        },
+        {
+          "letter": "D",
+          "text": "অর্থের উন্নতি"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘মৃগ’ শব্দের অর্থ ‘যে-কোনো পশু’ থেকে সংকুচিত হয়ে শুধু ‘হরিণ’ হয়েছে—এটি অর্থসংকোচ।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-030",
+      "questionText": "‘অনুসন্ধানের ইচ্ছা’- এর বাক্য সংকোচন কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অনুসন্ধান"
+        },
+        {
+          "letter": "B",
+          "text": "অনুসন্ধিৎসা"
+        },
+        {
+          "letter": "C",
+          "text": "অনুধাবন"
+        },
+        {
+          "letter": "D",
+          "text": "অন্বেষণ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘অনুসন্ধানের ইচ্ছা’ এককথায় ‘অনুসন্ধিৎসা’।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-031",
+      "questionText": "কোন বানানটি শুদ্ধ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পৌনঃপুনিক"
+        },
+        {
+          "letter": "B",
+          "text": "পৌনপুনিক"
+        },
+        {
+          "letter": "C",
+          "text": "পৌনঃপুনীক"
+        },
+        {
+          "letter": "D",
+          "text": "পোনাঃপুনিক"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘পৌনঃপুনিক’ বানানটিই শুদ্ধ।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-032",
+      "questionText": "সারাংশে মূলের প্রত্যক্ষ উক্তি কিভাবে লিখতে হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "উদ্ধৃতি চিহ্নে"
+        },
+        {
+          "letter": "B",
+          "text": "পরোক্ষ উক্তিতে"
+        },
+        {
+          "letter": "C",
+          "text": "সংলাপ আকারে"
+        },
+        {
+          "letter": "D",
+          "text": "অপরিবর্তিতভাবে"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সারাংশে মূলের প্রত্যক্ষ উক্তিকে পরোক্ষ উক্তিতে রূপান্তর করে লিখতে হয়।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-033",
+      "questionText": "‘হকিকত-ই-মুসলমান-ই-বাঙ্গালা’ (১৮৯৬) গ্রন্থের লেখক কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কাজী আবদুল ওদুদ"
+        },
+        {
+          "letter": "B",
+          "text": "দেওয়ান খোন্দকার ফজলে রাব্বি"
+        },
+        {
+          "letter": "C",
+          "text": "আবুল হোসেন"
+        },
+        {
+          "letter": "D",
+          "text": "খান বাহাদুর আবদুর রহমান খাঁ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘হকিকত-ই-মুসলমান-ই-বাঙ্গালা’ (১৮৯৬) গ্রন্থের লেখক দেওয়ান খোন্দকার ফজলে রাব্বি।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-034",
+      "questionText": "নিচের কোনটি দ্বিস্বর ধ্বনি নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বিবি"
+        },
+        {
+          "letter": "B",
+          "text": "রিবি"
+        },
+        {
+          "letter": "C",
+          "text": "রদ"
+        },
+        {
+          "letter": "D",
+          "text": "ইয়ে"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘রদ’ শব্দে কোনো দ্বিস্বরধ্বনি নেই; বাকিগুলোতে দ্বিস্বরধ্বনি আছে।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-035",
+      "questionText": "নিচের কোনটি সন্ধিবিচ্ছেদ ঠিকভাবে হয়নি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ষষ্+থ = ষষ্ঠ"
+        },
+        {
+          "letter": "B",
+          "text": "যথা+ইষ্ট = যথেষ্ট"
+        },
+        {
+          "letter": "C",
+          "text": "শরৎ+চন্দ্র = শরচ্চন্দ্র"
+        },
+        {
+          "letter": "D",
+          "text": "মৃত্যু+জয় = মৃত্যুঞ্জয়"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘মৃত্যু + জয়’ থেকে ‘মৃত্যুঞ্জয়’ হয় না—‘ঞ্জ’ আগমের কারণে এই সন্ধিবিচ্ছেদটি ভুল।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-036",
+      "questionText": "‘কাগজ’ শব্দটি কোন ভাষা হতে আগত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ফারসি"
+        },
+        {
+          "letter": "B",
+          "text": "উর্দু"
+        },
+        {
+          "letter": "C",
+          "text": "আরবি"
+        },
+        {
+          "letter": "D",
+          "text": "তুর্কি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘কাগজ’ শব্দটি ফারসি ভাষা থেকে বাংলায় এসেছে।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-037",
+      "questionText": "আর হায় হায় করে লাভ কী?- এ বাক্যে ‘হায় হায়’ কোন অর্থ প্রকাশ করছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভাবের প্রগাঢ়তা"
+        },
+        {
+          "letter": "B",
+          "text": "ভাবের গভীরতা"
+        },
+        {
+          "letter": "C",
+          "text": "তীব্রতা"
+        },
+        {
+          "letter": "D",
+          "text": "পৌনঃপুনিকতা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘হায় হায়’ দ্বিরুক্তি আক্ষেপের ভাবের গভীরতা প্রকাশ করে।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-038",
+      "questionText": "ব্যাধিকরণ বহুব্রীহি সমাসের উদাহরণ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "খোশ মেজাজ যার"
+        },
+        {
+          "letter": "B",
+          "text": "হাতে ছড়ি যার"
+        },
+        {
+          "letter": "C",
+          "text": "কানে কানে যে কথা"
+        },
+        {
+          "letter": "D",
+          "text": "রত্ন গর্ভে যার"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "ব্যাধিকরণ বহুব্রীহিতে পূর্বপদ ও পরপদ ভিন্ন বিভক্তিযুক্ত হয়; ‘রত্ন গর্ভে যার’ (রত্নগর্ভা) এর উদাহরণ।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-039",
+      "questionText": "‘ষ্ণ’ প্রত্যয়যুক্ত শব্দে মূল স্বরের কী হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "হ্রাস"
+        },
+        {
+          "letter": "B",
+          "text": "বৃদ্ধি"
+        },
+        {
+          "letter": "C",
+          "text": "দ্বিগুণ"
+        },
+        {
+          "letter": "D",
+          "text": "গুণ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘ষ্ণ’ (যেমন মনু + ষ্ণ = মানব) প্রত্যয় যুক্ত হলে মূল স্বরের বৃদ্ধি ঘটে।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-040",
+      "questionText": "লেখার সময়ে কোন কথা অব্যক্ত রাখতে চাইলে কোন বিরামচিহ্ন ব্যবহার করতে হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বিন্দু"
+        },
+        {
+          "letter": "B",
+          "text": "ত্রিবিন্দু"
+        },
+        {
+          "letter": "C",
+          "text": "কমা"
+        },
+        {
+          "letter": "D",
+          "text": "কোলন"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "লেখায় কোনো কথা অব্যক্ত রাখতে চাইলে ত্রিবিন্দু (…) ব্যবহৃত হয়।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
     }
   ]
 }

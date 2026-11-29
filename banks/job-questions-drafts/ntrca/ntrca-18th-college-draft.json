@@ -1,29 +1,5 @@
 [
   {
-    "id": "PYQ-NTRCA18-COL-001",
-    "exam_canonical": "ntrca",
-    "subject_canonical": "bangla",
-    "topic": "bangla",
-    "difficulty": "medium",
-    "question": "বাংলা ভাষার আদি নিদর্শন কোনটি?",
-    "options": [
-      "চর্যাপদ",
-      "শ্রীকৃষ্ণ কীর্তন কাব্য",
-      "বঙ্গবাণী",
-      "অন্নদামঙ্গল"
-    ],
-    "correct_index": 0,
-    "explanation": "",
-    "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
-    "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q1",
-    "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
-    "source_status": "mirror-not-official",
-    "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
-    "review_verdict": "NEEDS-REVIEW",
-    "is_previous_year": true,
-    "exam_year": 2024
-  },
-  {
     "id": "PYQ-NTRCA18-COL-002",
     "exam_canonical": "ntrca",
     "subject_canonical": "bangla",
@@ -37,7 +13,7 @@
       "ভারত চন্দ্র রায় গুণাকর"
     ],
     "correct_index": 3,
-    "explanation": "",
+    "explanation": "ভারতচন্দ্র রায় গুণাকর (১৭১২–১৭৬০) মধ্যযুগের শেষ কবি হিসেবে পরিচিত; তাঁর পর আধুনিক যুগ শুরু হয়।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q2",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -45,7 +21,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-003",
@@ -61,7 +38,7 @@
       "আলাওল"
     ],
     "correct_index": 1,
-    "explanation": "",
+    "explanation": "ঈশ্বরচন্দ্র গুপ্ত মধ্যযুগ ও আধুনিক যুগের সন্ধিক্ষণে লিখেছেন বলে তাঁকে যুগসন্ধিক্ষণের কবি বলা হয়।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q3",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -69,7 +46,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-004",
@@ -85,7 +63,7 @@
       "বিষ্ণু দে"
     ],
     "correct_index": 0,
-    "explanation": "",
+    "explanation": "মাইকেল মধুসূদন দত্ত বাংলায় প্রথম চতুর্দশপদী কবিতা (সনেট) রচনা করেন।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q8 (4th question in sequence)",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -93,7 +71,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-005",
@@ -109,7 +88,7 @@
       "নিশিথিনি"
     ],
     "correct_index": 2,
-    "explanation": "",
+    "explanation": "‘নিশীথিনী’ শব্দটির সঠিক বানানে ন-এর পর ই-কার ও থ-এর পর ঈ-কার হয়।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q5",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -117,7 +96,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-006",
@@ -133,7 +113,7 @@
       "পর্তুগিজ"
     ],
     "correct_index": 2,
-    "explanation": "",
+    "explanation": "‘রিকশা’ জাপানি jinrikisha থেকে এসেছে।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q6",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -141,7 +121,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-007",
@@ -157,7 +138,7 @@
       "বলাই চাঁদ মুখোপাধ্যায়"
     ],
     "correct_index": 0,
-    "explanation": "",
+    "explanation": "‘ভানুসিংহ’ রবীন্দ্রনাথ ঠাকুরের ছদ্মনাম; এই নামে তিনি ভানুসিংহ ঠাকুরের পদাবলি লেখেন।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q7",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -165,7 +146,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-008",
@@ -181,7 +163,7 @@
       "জসীমউদ্দীন"
     ],
     "correct_index": 1,
-    "explanation": "",
+    "explanation": "‘সঞ্চয়িতা’ রবীন্দ্রনাথ ঠাকুরের কবিতা সংকলন।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q9 (8th question in sequence)",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -189,7 +171,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-009",
@@ -205,7 +188,7 @@
       "১৯৭৩"
     ],
     "correct_index": 2,
-    "explanation": "",
+    "explanation": "বঙ্গবন্ধু শেখ মুজিবুর রহমান ১৯৭২ সালে জুলিও কুরি শান্তি পদক লাভ করেন।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q8 (9th question in sequence)",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -213,7 +196,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-010",
@@ -229,7 +213,7 @@
       "ধূমকেতু"
     ],
     "correct_index": 1,
-    "explanation": "",
+    "explanation": "‘বিদ্রোহী’ কবিতাটি ১৯২২ সালের ৬ জানুয়ারি সাপ্তাহিক বিজলী পত্রিকায় প্রকাশিত হয়।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q10",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -237,7 +221,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-011",
@@ -253,7 +238,7 @@
       "অধিপতি"
     ],
     "correct_index": 0,
-    "explanation": "",
+    "explanation": "‘পাবক’ শব্দের অর্থ আগুন, তাই এর সমার্থক অগ্নি।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q11",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -261,7 +246,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-012",
@@ -277,7 +263,7 @@
       "হিংসা"
     ],
     "correct_index": 1,
-    "explanation": "",
+    "explanation": "‘অলীক’ মানে মিথ্যা বা অবাস্তব, তাই এর বিপরীত সত্য।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q12",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -285,7 +271,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-013",
@@ -301,7 +288,7 @@
       "নাটক"
     ],
     "correct_index": 0,
-    "explanation": "",
+    "explanation": "বেগম রোকেয়ার ‘সুলতানার স্বপ্ন’ একটি কল্পকাহিনিমূলক উপন্যাস (নারীবাদী ইউটোপিয়া)।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q13",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -309,7 +296,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-014",
@@ -325,7 +313,7 @@
       "আবুল হাসান"
     ],
     "correct_index": 1,
-    "explanation": "",
+    "explanation": "‘বন্দী শিবির থেকে’ (১৯৭২) শামসুর রাহমানের মুক্তিযুদ্ধভিত্তিক কাব্যগ্রন্থ।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q14",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -333,31 +321,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
-  },
-  {
-    "id": "PYQ-NTRCA18-COL-015",
-    "exam_canonical": "ntrca",
-    "subject_canonical": "bangla",
-    "topic": "bangla",
-    "difficulty": "medium",
-    "question": "‘আকাশ কুসুম’ বাগধারাটির অর্থ কী?",
-    "options": [
-      "আকাঙ্ক্ষিত বস্তু",
-      "অপ্রত্যাশিত",
-      "প্রচুর ব্যবধান",
-      "অসম্ভব কল্পনা"
-    ],
-    "correct_index": 3,
-    "explanation": "",
-    "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
-    "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q15",
-    "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
-    "source_status": "mirror-not-official",
-    "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
-    "review_verdict": "NEEDS-REVIEW",
-    "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-016",
@@ -373,7 +338,7 @@
       "সারি"
     ],
     "correct_index": 2,
-    "explanation": "",
+    "explanation": "Ratio-এর পারিভাষিক রূপ অনুপাত।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q16",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -381,7 +346,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-017",
@@ -397,7 +363,7 @@
       "৫ প্রকার"
     ],
     "correct_index": 1,
-    "explanation": "",
+    "explanation": "অর্থানুসারে শব্দ তিন প্রকার—যৌগিক, রূঢ় ও যোগরূঢ়।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q17",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -405,7 +371,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-018",
@@ -421,7 +388,7 @@
       "অধিকরণে শূন্য"
     ],
     "correct_index": 3,
-    "explanation": "",
+    "explanation": "‘বাড়ি’ এখানে স্থান বোঝাচ্ছে, তাই অধিকরণ কারক; বিভক্তি শূন্য।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q18",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -429,7 +396,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-019",
@@ -445,7 +413,7 @@
       "কর্মধারয়"
     ],
     "correct_index": 2,
-    "explanation": "",
+    "explanation": "‘তেপান্তর’ = তে (তিন) + প্রান্তর; সংখ্যাবাচক শব্দ পূর্বপদে থাকায় এটি দ্বিগু সমাস।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q19",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -453,7 +421,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-020",
@@ -469,7 +438,7 @@
       "অনন্যোপায়"
     ],
     "correct_index": 0,
-    "explanation": "",
+    "explanation": "‘অন্যদিকে মন নেই যার’—এককথায় অনন্যমনা।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q20",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -477,7 +446,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-021",
@@ -493,7 +463,7 @@
       "বনো + পতি"
     ],
     "correct_index": 1,
-    "explanation": "",
+    "explanation": "বিসর্গ সন্ধির নিয়মে বনঃ + পতি = বনস্পতি।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q21",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -501,7 +471,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-022",
@@ -517,7 +488,7 @@
       "কৃ + তব্য"
     ],
     "correct_index": 3,
-    "explanation": "",
+    "explanation": "‘কর্তব্য’ শব্দে কৃ ধাতুর সঙ্গে তব্য প্রত্যয় যুক্ত হয়েছে।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q22",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -525,7 +496,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-023",
@@ -541,7 +513,7 @@
       "বিশেষণ"
     ],
     "correct_index": 2,
-    "explanation": "",
+    "explanation": "উপসর্গ স্বাধীনভাবে ব্যবহৃত হয় না, অব্যয়জাতীয় শব্দাংশ হিসেবে ধাতু বা শব্দের আগে বসে।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q23",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -549,7 +521,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-024",
@@ -565,7 +538,7 @@
       "ড্যাস (-)"
     ],
     "correct_index": 2,
-    "explanation": "",
+    "explanation": "কমার চেয়ে বেশি বিরতি দরকার হলে সেমিকোলন (;) বসে।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q24",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -573,7 +546,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-025",
@@ -589,7 +563,7 @@
       "শান্তিনিকেতন"
     ],
     "correct_index": 1,
-    "explanation": "",
+    "explanation": "ঢাকা বিশ্ববিদ্যালয় শরৎচন্দ্র চট্টোপাধ্যায়কে সম্মানসূচক ডি.লিট. ডিগ্রি প্রদান করে।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q25",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -597,7 +571,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-026",
@@ -613,7 +588,7 @@
       "To read quickly"
     ],
     "correct_index": 2,
-    "explanation": "",
+    "explanation": "To read between the lines মানে লেখার আড়ালে লুকানো অর্থ বোঝা।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q26",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -621,7 +596,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-027",
@@ -637,7 +613,7 @@
       "no article"
     ],
     "correct_index": 0,
-    "explanation": "",
+    "explanation": "‘mother’ এখানে মাতৃস্নেহ বা মাতৃত্বের ভাব বোঝাচ্ছে, নির্দিষ্ট অর্থে the বসে—The mother rose in her।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q27",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -645,7 +621,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-028",
@@ -661,7 +638,7 @@
       "If Rana would see me"
     ],
     "correct_index": 1,
-    "explanation": "",
+    "explanation": "Third conditional-এ if-খণ্ডে past perfect (had seen) এবং মূল খণ্ডে would have + past participle হয়।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q28",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -669,7 +646,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-029",
@@ -685,7 +663,7 @@
       "pronoun"
     ],
     "correct_index": 2,
-    "explanation": "",
+    "explanation": "Enjoy-এর পর verb+ing বসে; teaching এখানে gerund হিসেবে enjoy-এর object।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q29",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -693,7 +671,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-030",
@@ -709,7 +688,7 @@
       "has been spoken"
     ],
     "correct_index": 2,
-    "explanation": "",
+    "explanation": "English সারা বিশ্বে বলা হয়—passive voice-এ is spoken হয়।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q30",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -717,7 +696,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-031",
@@ -733,7 +713,7 @@
       "By whom would be helped?"
     ],
     "correct_index": 0,
-    "explanation": "",
+    "explanation": "Who-যুক্ত প্রশ্নের passive-এ By whom দিয়ে শুরু হয় এবং will be helped বসে।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q31",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -741,7 +721,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-032",
@@ -781,7 +762,7 @@
       "a verbose speech"
     ],
     "correct_index": 3,
-    "explanation": "",
+    "explanation": "অনেক শব্দের বক্তৃতা (verbose speech) মানে অপ্রয়োজনীয় অনেক শব্দে ভরা বক্তৃতা।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q33",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -789,7 +770,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-034",
@@ -805,7 +787,7 @@
       "Moved back"
     ],
     "correct_index": 2,
-    "explanation": "",
+    "explanation": "Give in মানে হার মানা বা আত্মসমর্পণ করা, অর্থাৎ yielded।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q34",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -813,7 +795,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-035",
@@ -829,7 +812,7 @@
       "get an opportunity"
     ],
     "correct_index": 1,
-    "explanation": "",
+    "explanation": "Get the axe মানে চাকরি হারানো।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q35",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -837,7 +820,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-036",
@@ -853,7 +837,7 @@
       "was she not"
     ],
     "correct_index": 2,
-    "explanation": "",
+    "explanation": "বাক্যটি past tense (was) বলে tag-এ wasn't she হয়।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q36",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -861,7 +845,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-037",
@@ -877,7 +862,7 @@
       "outside"
     ],
     "correct_index": 3,
-    "explanation": "",
+    "explanation": "ঘরের বাইরে কাজ করা বোঝাতে outside home ব্যবহৃত হয়।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q37",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -885,7 +870,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-038",
@@ -901,7 +887,7 @@
       "deceitful"
     ],
     "correct_index": 0,
-    "explanation": "",
+    "explanation": "Deceit-এর verb form deceive।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q38",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -909,7 +895,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-039",
@@ -925,7 +912,7 @@
       "criterius"
     ],
     "correct_index": 1,
-    "explanation": "",
+    "explanation": "Criteria-এর singular form criterion।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q39",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -933,7 +920,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-040",
@@ -973,7 +961,7 @@
       "If you do not move, you will die"
     ],
     "correct_index": 1,
-    "explanation": "",
+    "explanation": "দুটি imperative and দিয়ে যুক্ত হলে simple sentence-এ By + verb-ing দিয়ে শুরু হয়—By moving you will die।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q41",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -981,7 +969,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-042",
@@ -997,7 +986,7 @@
       "frighten"
     ],
     "correct_index": 3,
-    "explanation": "",
+    "explanation": "Intimidate মানে ভয় দেখানো, তাই synonym frighten।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q42",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -1005,7 +994,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-043",
@@ -1045,7 +1035,7 @@
       "hide"
     ],
     "correct_index": 2,
-    "explanation": "",
+    "explanation": "Delete (মুছে ফেলা)-এর বিপরীত insert (ঢোকানো/যোগ করা)।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q88 (44th question in sequence)",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -1053,7 +1043,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-045",
@@ -1069,7 +1060,7 @@
       "I will be going to write a letter."
     ],
     "correct_index": 0,
-    "explanation": "",
+    "explanation": "Going to be written-এর active form I am going to write a letter।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q45",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -1077,7 +1068,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-046",
@@ -1141,7 +1133,7 @@
       "occasionally"
     ],
     "correct_index": 3,
-    "explanation": "",
+    "explanation": "Off and on মানে মাঝে মাঝে, অর্থাৎ occasionally।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q48",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -1149,7 +1141,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-049",
@@ -1165,7 +1158,7 @@
       "is entering"
     ],
     "correct_index": 2,
-    "explanation": "",
+    "explanation": "I have left (present perfect)-এর সঙ্গে মিলিয়ে he has entered হয়।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q49",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -1173,7 +1166,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-050",
@@ -1189,7 +1183,7 @@
       "to"
     ],
     "correct_index": 2,
-    "explanation": "",
+    "explanation": "ঘড়ি দেখে সময় বলা বোঝাতে by your watch ব্যবহৃত হয়।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q50",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -1197,7 +1191,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-051",
@@ -1213,7 +1208,7 @@
       "১৮"
     ],
     "correct_index": 1,
-    "explanation": "",
+    "explanation": "একজন শ্রমিক এক দিনে আয় করে ১৮০০ ÷ (৯×৪) = ৫০ টাকা; ৬ জন এক দিনে ৩০০ টাকা আয় করলে ১৮০০ টাকা আয় করতে ১৮০০ ÷ ৩০০ = ৬ দিন লাগবে।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q51",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -1221,7 +1216,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-052",
@@ -1237,7 +1233,7 @@
       "৮ বছর"
     ],
     "correct_index": 0,
-    "explanation": "",
+    "explanation": "৮ বছর পর বয়সের সমষ্টি ৭২ হলে বর্তমান সমষ্টি ৭২ − ১৬ = ৫৬; পার্থক্য ২০ হলে পুত্রের বয়স (৫৬ − ২০) ÷ ২ = ১৮ বছর।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q52",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -1245,7 +1241,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-053",
@@ -1261,7 +1258,7 @@
       "৭"
     ],
     "correct_index": 3,
-    "explanation": "",
+    "explanation": "৬৩০০ = ২² × ৩² × ৫² × ৭; ৭ দিয়ে গুণ করলে ৭² হয়ে পূর্ণবর্গ হয়।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q53",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -1269,7 +1266,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-054",
@@ -1285,7 +1283,7 @@
       "১৫ জন"
     ],
     "correct_index": 2,
-    "explanation": "",
+    "explanation": "সদস্য সংখ্যা n হলে মোট চাঁদা ১৫n² = ৭৩৫, অর্থাৎ n² = ৪৯, তাই n = ৭ জন।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q54",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -1293,7 +1291,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-055",
@@ -1309,7 +1308,7 @@
       "২৫%"
     ],
     "correct_index": 3,
-    "explanation": "",
+    "explanation": "১২ বছরে সুদে-আসলে ৪ গুণ হলে সুদ ৩ গুণ; হার = (৩ × ১০০) ÷ ১২ = ২৫%।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q55",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -1317,7 +1316,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-056",
@@ -1333,7 +1333,7 @@
       "২০% ক্ষতি"
     ],
     "correct_index": 0,
-    "explanation": "",
+    "explanation": "একটি কমলার ক্রয়মূল্য ২০ টাকা ও বিক্রয়মূল্য ২৫ টাকা; লাভ ৫ ÷ ২০ = ২৫%।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q56",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -1341,7 +1341,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-057",
@@ -1357,7 +1358,7 @@
       "৪৫"
     ],
     "correct_index": 0,
-    "explanation": "",
+    "explanation": "সংখ্যা দুটি ৪x ও ৫x হলে ল.সা.গু. ২০x = ১৬০, অর্থাৎ x = ৮; ক্ষুদ্রতর সংখ্যা ৪ × ৮ = ৩২।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q57",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -1365,7 +1366,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-058",
@@ -1381,7 +1383,7 @@
       "৫২"
     ],
     "correct_index": 0,
-    "explanation": "",
+    "explanation": "১১ জনের মোট বয়স ১৪৩ ও ১৪ জনের মোট বয়স ১৬৮; নতুন ৩ জনের মোট বয়স ১৬৮ − ১৪৩ = ২৫।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q58",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -1389,7 +1391,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-059",
@@ -1405,7 +1408,7 @@
       "৭৭"
     ],
     "correct_index": 1,
-    "explanation": "",
+    "explanation": "৫০ ও ১০০-এর মধ্যে ক্ষুদ্রতম মৌলিক সংখ্যা ৫৩ ও বৃহত্তম ৯৭; গড় (৫৩ + ৯৭) ÷ ২ = ৭৫।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q59",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -1413,7 +1416,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-060",
@@ -1429,7 +1433,7 @@
       "√5"
     ],
     "correct_index": 1,
-    "explanation": "",
+    "explanation": "secθ = ২ হলে cosθ = ১/২, অর্থাৎ θ = ৬০°; cot ৬০° = ১/√৩।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q60",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -1437,7 +1441,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-061",
@@ -1453,7 +1458,7 @@
       "45"
     ],
     "correct_index": 0,
-    "explanation": "",
+    "explanation": "x² + y² + z² = (x + y + z)² − ২(xy + yz + zx) = ৪৯ − ২০ = ২৯।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q61",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -1461,7 +1466,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-062",
@@ -1477,7 +1483,7 @@
       "5"
     ],
     "correct_index": 1,
-    "explanation": "",
+    "explanation": "২ × ৪^(৩x−৫) = ৫১২ হলে ৪^(৩x−৫) = ২৫৬ = ৪⁴, তাই ৩x − ৫ = ৪, অর্থাৎ x = ৩।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q62",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -1485,7 +1491,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-063",
@@ -1501,7 +1508,7 @@
       "52"
     ],
     "correct_index": 2,
-    "explanation": "",
+    "explanation": "x² − ৩x + ১ = ০ থেকে x + ১/x = ৩; (x − ১/x)² = ৯ − ৪ = ৫, তাই (x − ১/x)⁴ = ২৫।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q63",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -1509,7 +1516,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-064",
@@ -1525,7 +1533,7 @@
       "7"
     ],
     "correct_index": 2,
-    "explanation": "",
+    "explanation": "(a + b)² − (a − b)² = ৪ab = ৭ − ৩ = ৪, তাই ab = ১ এবং ৫ab = ৫।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q64",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -1533,7 +1541,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-065",
@@ -1549,7 +1558,7 @@
       "0.01"
     ],
     "correct_index": 2,
-    "explanation": "",
+    "explanation": "∛x = ১/১০ হলে x = (১/১০)³ = ১/১০০০ = ০.০০১।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q65",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -1557,7 +1566,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-066",
@@ -1573,7 +1583,7 @@
       "64"
     ],
     "correct_index": 3,
-    "explanation": "",
+    "explanation": "ভিত্তি ২√২ হলে (২√২)⁴ = ৬৪, তাই log-এর মান ৪ হলে x = ৬৪।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q66",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -1581,7 +1591,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-067",
@@ -1597,7 +1608,7 @@
       "1/13"
     ],
     "correct_index": 3,
-    "explanation": "",
+    "explanation": "x/(x² + ৭x − ১)-কে x দিয়ে ভাগ করলে ১/(x + ৭ − ১/x) = ১/(৬ + ৭) = ১/১৩।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q67",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -1605,7 +1616,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-068",
@@ -1621,7 +1633,7 @@
       "6"
     ],
     "correct_index": 0,
-    "explanation": "",
+    "explanation": "x³ − y³ = (x − y)³ + ৩xy(x − y) = ২৭ + ৯xy, তাই x³ − y³ − ৯xy = ২৭।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q68",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -1629,7 +1641,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-069",
@@ -1645,7 +1658,7 @@
       "90°"
     ],
     "correct_index": 0,
-    "explanation": "",
+    "explanation": "tanθ = উচ্চতা ÷ ছায়া = ১/√৩, তাই θ = ৩০°।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q69",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -1653,7 +1666,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-070",
@@ -1669,7 +1683,7 @@
       "32"
     ],
     "correct_index": 2,
-    "explanation": "",
+    "explanation": "কর্ণ ৪√২ হলে বাহু ৪ একক; পরিসীমা ৪ × ৪ = ১৬।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q70",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -1677,7 +1691,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-071",
@@ -1693,7 +1708,7 @@
       "13:9"
     ],
     "correct_index": 3,
-    "explanation": "",
+    "explanation": "দৈর্ঘ্য + প্রস্থ = ৪৪ ÷ ২ = ২২ এবং দৈর্ঘ্য = প্রস্থ + ৪ হলে দৈর্ঘ্য ১৩ ও প্রস্থ ৯; অনুপাত ১৩:৯।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q71",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -1701,7 +1716,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-072",
@@ -1717,7 +1733,7 @@
       "63"
     ],
     "correct_index": 0,
-    "explanation": "",
+    "explanation": "ট্রাপিজিয়ামের ক্ষেত্রফল ½ × (১০ + ৮) × উচ্চতা = ৬৩, তাই উচ্চতা = ৭ সেমি।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q72",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -1725,7 +1741,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-073",
@@ -1741,7 +1758,7 @@
       "বৃত্তকলা"
     ],
     "correct_index": 2,
-    "explanation": "",
+    "explanation": "বৃত্তের ক্ষেত্রফলের দ্বিগুণ ÷ পরিধি = ২πr² ÷ ২πr = r, অর্থাৎ ব্যাসার্ধ।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q73",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -1749,7 +1766,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-074",
@@ -1765,7 +1783,7 @@
       "280°"
     ],
     "correct_index": 2,
-    "explanation": "",
+    "explanation": "একই চাপের উপর বৃত্তস্থ কোণ কেন্দ্রস্থ কোণের অর্ধেক; ১৪০° ÷ ২ = ৭০°।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q74",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -1773,7 +1791,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-075",
@@ -1789,7 +1808,7 @@
       "120°"
     ],
     "correct_index": 0,
-    "explanation": "",
+    "explanation": "রম্বসের কর্ণ ∠ABC-কে সমদ্বিখণ্ডিত করে, তাই ∠ABO = ৬০°; OE⊥AB বলে সমকোণী ত্রিভুজে ∠BOE = ৯০° − ৬০° = ৩০°।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q75",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -1797,7 +1816,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-076",
@@ -1813,7 +1833,7 @@
       "দিনাজপুর"
     ],
     "correct_index": 2,
-    "explanation": "",
+    "explanation": "পুণ্ড্রনগর (মহাস্থানগড়) বগুড়া জেলায় অবস্থিত।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q76",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -1821,7 +1841,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-077",
@@ -1837,7 +1858,7 @@
       "ভোলা"
     ],
     "correct_index": 0,
-    "explanation": "",
+    "explanation": "বাংলাদেশের সর্ববৃহৎ বায়ু বিদ্যুৎকেন্দ্র কক্সবাজারের খুরুশকুলে অবস্থিত।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q77",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -1845,7 +1866,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-078",
@@ -1861,7 +1883,7 @@
       "১২১"
     ],
     "correct_index": 2,
-    "explanation": "",
+    "explanation": "জরুরি পুলিশি সাহায্যের জাতীয় শর্টকোড ৯৯৯।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q78",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -1869,7 +1891,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-079",
@@ -1885,7 +1908,7 @@
       "৩.৪৩"
     ],
     "correct_index": 1,
-    "explanation": "",
+    "explanation": "বঙ্গবন্ধু শেখ মুজিবুর রহমান টানেলের (কর্ণফুলী টানেল) দৈর্ঘ্য ৩.৩২ কিলোমিটার।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q79",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -1893,7 +1916,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-080",
@@ -1909,7 +1933,7 @@
       "রায়েরবাজার"
     ],
     "correct_index": 2,
-    "explanation": "",
+    "explanation": "১৯৭১ সালের ২০ মে খুলনার চুকনগরে সংঘটিত হয় দেশের সর্ববৃহৎ গণহত্যা।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q80",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -1917,7 +1941,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-081",
@@ -1933,7 +1958,7 @@
       "অশোক"
     ],
     "correct_index": 0,
-    "explanation": "",
+    "explanation": "ভারতের চন্দ্রযান-৩ ২০২৩ সালে চাঁদে অবতরণ করে।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q81",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -1941,31 +1966,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
-  },
-  {
-    "id": "PYQ-NTRCA18-COL-082",
-    "exam_canonical": "ntrca",
-    "subject_canonical": "general-knowledge",
-    "topic": "general-knowledge",
-    "difficulty": "medium",
-    "question": "‘আমার দেখা নয়াচীন’ কে লিখেছেন?",
-    "options": [
-      "মাওলানা ভাসানী",
-      "আবুল ফজল",
-      "শহীদুল্লা কায়সার",
-      "শেখ মুজিবুর রহমান"
-    ],
-    "correct_index": 3,
-    "explanation": "",
-    "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
-    "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q83 (82th question in sequence)",
-    "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
-    "source_status": "mirror-not-official",
-    "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
-    "review_verdict": "NEEDS-REVIEW",
-    "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-083",
@@ -1981,7 +1983,7 @@
       "টমেটো"
     ],
     "correct_index": 2,
-    "explanation": "",
+    "explanation": "‘সিন্দুরী’ বাংলাদেশে উদ্ভাবিত আলুর একটি জাতের নাম।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q84 (83th question in sequence)",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -1989,7 +1991,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-084",
@@ -2005,7 +2008,7 @@
       "২ মার্চ"
     ],
     "correct_index": 3,
-    "explanation": "",
+    "explanation": "১৯৭১ সালের ২ মার্চ ঢাকা বিশ্ববিদ্যালয়ে প্রথম জাতীয় পতাকা উত্তোলিত হয়।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q85 (84th question in sequence)",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -2013,7 +2016,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-085",
@@ -2029,7 +2033,7 @@
       "প্রফেসর আব্দুস সালাম"
     ],
     "correct_index": 0,
-    "explanation": "",
+    "explanation": "২০২৩ সালের শান্তি নোবেল পান ইরানের নার্গিস মোহাম্মদী।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q86 (85th question in sequence)",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -2037,7 +2041,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-086",
@@ -2053,7 +2058,7 @@
       "যুগোস্লাভিয়া"
     ],
     "correct_index": 1,
-    "explanation": "",
+    "explanation": "বান্দুং ইন্দোনেশিয়ার পশ্চিম জাভার একটি শহর।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q87 (86th question in sequence)",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -2061,7 +2066,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-087",
@@ -2077,7 +2083,7 @@
       "পরিবেশবাদী সংগঠন"
     ],
     "correct_index": 3,
-    "explanation": "",
+    "explanation": "গ্রিনপিস একটি আন্তর্জাতিক পরিবেশবাদী সংগঠন।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q88 (87th question in sequence)",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -2085,7 +2091,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-088",
@@ -2101,7 +2108,7 @@
       "কিলো ক্যালরি"
     ],
     "correct_index": 3,
-    "explanation": "",
+    "explanation": "খাদ্যের শক্তি কিলো ক্যালরিতে পরিমাপ করা হয়।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q89 (88th question in sequence)",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -2109,7 +2116,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-089",
@@ -2125,7 +2133,7 @@
       "ব্ল‍্যাক হোল"
     ],
     "correct_index": 2,
-    "explanation": "",
+    "explanation": "অতিবেগুনি রশ্মি সূর্য থেকে আসে।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q90 (89th question in sequence)",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -2133,7 +2141,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-090",
@@ -2173,7 +2182,7 @@
       "থাইল্যান্ড"
     ],
     "correct_index": 2,
-    "explanation": "",
+    "explanation": "তক্ষশীলা প্রাচীন বৌদ্ধ শিক্ষাকেন্দ্র, বর্তমান পাকিস্তানে অবস্থিত।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q92 (91th question in sequence)",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -2181,7 +2190,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-092",
@@ -2197,7 +2207,7 @@
       "পৃথিবীর কেন্দ্রে"
     ],
     "correct_index": 2,
-    "explanation": "",
+    "explanation": "মেরু অঞ্চলের তুলনায় নিরক্ষীয় অঞ্চলে অভিকর্ষজ ত্বরণ কম ও পৃথিবীর ব্যাসার্ধ বেশি বলে ভূপৃষ্ঠে সেখানে বস্তুর ওজন সবচেয়ে কম।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q93 (92th question in sequence)",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -2205,7 +2215,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-093",
@@ -2221,7 +2232,7 @@
       "৪ নভেম্বর"
     ],
     "correct_index": 3,
-    "explanation": "",
+    "explanation": "বাংলাদেশের সংবিধান গৃহীত হয় ১৯৭২ সালের ৪ নভেম্বর; এই দিনটি জাতীয় সংবিধান দিবস।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q94 (93th question in sequence)",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -2229,7 +2240,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-094",
@@ -2269,7 +2281,7 @@
       "অণুজীব"
     ],
     "correct_index": 3,
-    "explanation": "",
+    "explanation": "ব্যাকটেরিয়া এককোষী অণুজীব।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q96 (95th question in sequence)",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -2277,7 +2289,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-096",
@@ -2293,7 +2306,7 @@
       "৩ ঘন্টা"
     ],
     "correct_index": 0,
-    "explanation": "",
+    "explanation": "বাংলাদেশের সময় গ্রিনিচ মান সময়ের চেয়ে ৬ ঘণ্টা এগিয়ে (UTC+৬)।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q97 (96th question in sequence)",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -2301,7 +2314,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-097",
@@ -2317,7 +2331,7 @@
       "২ জুলাই"
     ],
     "correct_index": 0,
-    "explanation": "",
+    "explanation": "বিশ্ব অটিজম সচেতনতা দিবস পালিত হয় ২ এপ্রিল।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q98 (97th question in sequence)",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -2325,7 +2339,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-098",
@@ -2341,7 +2356,7 @@
       "হরিকেল"
     ],
     "correct_index": 2,
-    "explanation": "",
+    "explanation": "প্রাচীনকালে বৃহত্তর ঢাকা অঞ্চল বঙ্গ জনপদের অন্তর্ভুক্ত ছিল।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q99 (98th question in sequence)",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -2349,7 +2364,8 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
     "id": "PYQ-NTRCA18-COL-099",
@@ -2365,7 +2381,7 @@
       "আফ্রিকা ও এশিয়া"
     ],
     "correct_index": 3,
-    "explanation": "",
+    "explanation": "লোহিত সাগরের এক পাশে আফ্রিকা ও অন্য পাশে এশিয়া।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q100 (99th question in sequence)",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
@@ -2373,6 +2389,7 @@
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
     "review_verdict": "NEEDS-REVIEW",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-11-29-unverified"
   }
 ]

@@ -1,0 +1,39 @@
+{
+  "slug": "job-primary-computer-ict",
+  "bank": "job",
+  "kind": "practice",
+  "exam": "primary",
+  "examBn": "প্রাথমিক শিক্ষক",
+  "subject": "computer-ict",
+  "subjectBn": "computer-ict",
+  "count": 1,
+  "questions": [
+    {
+      "id": "PYQ-PRIMARY-2023-070",
+      "questionText": "নিচের কোনটি একই সাথে ইনপুট আউটপুট হিসেবে কাজ করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "টাচ স্ক্রিন"
+        },
+        {
+          "letter": "B",
+          "text": "প্রিন্টার"
+        },
+        {
+          "letter": "C",
+          "text": "মাউস"
+        },
+        {
+          "letter": "D",
+          "text": "মাইক্রোফোন"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "টাচ স্ক্রিনে স্পর্শে নির্দেশ দেওয়া (ইনপুট) ও ছবি দেখা (আউটপুট) দুটোই হয়।",
+      "topic": "computer-ict",
+      "difficulty": "medium",
+      "source": "Primary Assistant Teacher MCQ Exam, 1st Phase, 8 December 2023 (DPE)"
+    }
+  ]
+}

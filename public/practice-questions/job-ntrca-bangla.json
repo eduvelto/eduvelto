@@ -4,10 +4,1900 @@
   "kind": "practice",
   "exam": "ntrca",
   "examBn": "এনটিআরসিএ",
-  "subject": "Bangla",
-  "subjectBn": "বাংলা",
-  "count": 197,
+  "subject": "bangla",
+  "subjectBn": "bangla",
+  "count": 267,
   "questions": [
+    {
+      "id": "PYQ-NTRCA18-COL-002",
+      "questionText": "মধ্যযুগের শেষ কবি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আব্দুল হাকিম"
+        },
+        {
+          "letter": "B",
+          "text": "বড়ু চণ্ডীদাস"
+        },
+        {
+          "letter": "C",
+          "text": "আলাওল"
+        },
+        {
+          "letter": "D",
+          "text": "ভারত চন্দ্র রায় গুণাকর"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "ভারতচন্দ্র রায় গুণাকর (১৭১২–১৭৬০) মধ্যযুগের শেষ কবি হিসেবে পরিচিত; তাঁর পর আধুনিক যুগ শুরু হয়।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-003",
+      "questionText": "যুগ সন্ধিক্ষণের কবি হিসেবে পরিচিতি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বিহারীলাল চক্রবর্তী"
+        },
+        {
+          "letter": "B",
+          "text": "ঈশ্বর চন্দ্র গুপ্ত"
+        },
+        {
+          "letter": "C",
+          "text": "ভারত চন্দ্র রায়"
+        },
+        {
+          "letter": "D",
+          "text": "আলাওল"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ঈশ্বরচন্দ্র গুপ্ত মধ্যযুগ ও আধুনিক যুগের সন্ধিক্ষণে লিখেছেন বলে তাঁকে যুগসন্ধিক্ষণের কবি বলা হয়।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-004",
+      "questionText": "চতুর্দশপদী কবিতা বা সনেটের প্রবর্তক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মাইকেল মধুসুদন দত্ত"
+        },
+        {
+          "letter": "B",
+          "text": "রবীন্দ্রনাথ ঠাকুর"
+        },
+        {
+          "letter": "C",
+          "text": "অমিয় চক্রবর্তী"
+        },
+        {
+          "letter": "D",
+          "text": "বিষ্ণু দে"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "মাইকেল মধুসূদন দত্ত বাংলায় প্রথম চতুর্দশপদী কবিতা (সনেট) রচনা করেন।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-005",
+      "questionText": "কোনটি সঠিক বানান?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নিশিথিনী"
+        },
+        {
+          "letter": "B",
+          "text": "নীশিথিনী"
+        },
+        {
+          "letter": "C",
+          "text": "নিশীথিনী"
+        },
+        {
+          "letter": "D",
+          "text": "নিশিথিনি"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘নিশীথিনী’ শব্দটির সঠিক বানানে ন-এর পর ই-কার ও থ-এর পর ঈ-কার হয়।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-006",
+      "questionText": "‘রিক্সা কোন ভাষার শব্দ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তুর্কি"
+        },
+        {
+          "letter": "B",
+          "text": "কোরিয়ান"
+        },
+        {
+          "letter": "C",
+          "text": "জাপানি"
+        },
+        {
+          "letter": "D",
+          "text": "পর্তুগিজ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘রিকশা’ জাপানি jinrikisha থেকে এসেছে।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-007",
+      "questionText": "‘ভানুসিংহ’ কার ছদ্মনাম?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রবীন্দ্রনাথ ঠাকুর"
+        },
+        {
+          "letter": "B",
+          "text": "কাজী নজরুল ইসলাম"
+        },
+        {
+          "letter": "C",
+          "text": "শরৎচন্দ্র চট্টোপাধ্যায়"
+        },
+        {
+          "letter": "D",
+          "text": "বলাই চাঁদ মুখোপাধ্যায়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘ভানুসিংহ’ রবীন্দ্রনাথ ঠাকুরের ছদ্মনাম; এই নামে তিনি ভানুসিংহ ঠাকুরের পদাবলি লেখেন।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-008",
+      "questionText": "‘সঞ্চয়িতা’ কার রচনা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মাইকেল মধুসুদন দত্ত"
+        },
+        {
+          "letter": "B",
+          "text": "রবীন্দ্রনাথ ঠাকুর"
+        },
+        {
+          "letter": "C",
+          "text": "কাজী নজরুল ইসলাম"
+        },
+        {
+          "letter": "D",
+          "text": "জসীমউদ্দীন"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘সঞ্চয়িতা’ রবীন্দ্রনাথ ঠাকুরের কবিতা সংকলন।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-009",
+      "questionText": "কত সালে জাতির পিতা বঙ্গবন্ধু শেখ মুজিবুর রহমানকে ‘জুলিও কুরি’ পদকে ভূষিত করা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯৬৮"
+        },
+        {
+          "letter": "B",
+          "text": "১৯৭১"
+        },
+        {
+          "letter": "C",
+          "text": "১৯৭২"
+        },
+        {
+          "letter": "D",
+          "text": "১৯৭৩"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "বঙ্গবন্ধু শেখ মুজিবুর রহমান ১৯৭২ সালে জুলিও কুরি শান্তি পদক লাভ করেন।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-010",
+      "questionText": "কাজী নজরুল ইসলামের ‘বিদ্রোহী’ কবিতাটি কোন পত্রিকায় প্রকাশিত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মাসিক মোহাম্মদী"
+        },
+        {
+          "letter": "B",
+          "text": "সাপ্তাহিক বিজলী"
+        },
+        {
+          "letter": "C",
+          "text": "দৈনিক নবযুগ"
+        },
+        {
+          "letter": "D",
+          "text": "ধূমকেতু"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘বিদ্রোহী’ কবিতাটি ১৯২২ সালের ৬ জানুয়ারি সাপ্তাহিক বিজলী পত্রিকায় প্রকাশিত হয়।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-011",
+      "questionText": "‘পাবক’ শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অগ্নি"
+        },
+        {
+          "letter": "B",
+          "text": "নয়ন"
+        },
+        {
+          "letter": "C",
+          "text": "পুত্র"
+        },
+        {
+          "letter": "D",
+          "text": "অধিপতি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘পাবক’ শব্দের অর্থ আগুন, তাই এর সমার্থক অগ্নি।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-012",
+      "questionText": "‘অলীক’ এর বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মিথ্যা"
+        },
+        {
+          "letter": "B",
+          "text": "সত্য"
+        },
+        {
+          "letter": "C",
+          "text": "সচল"
+        },
+        {
+          "letter": "D",
+          "text": "হিংসা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘অলীক’ মানে মিথ্যা বা অবাস্তব, তাই এর বিপরীত সত্য।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-013",
+      "questionText": "‘সুলতানার স্বপ্ন’ বেগম রোকেয়া সাখাওয়াত হোসেন রচিত",
+      "options": [
+        {
+          "letter": "A",
+          "text": "উপন্যাস"
+        },
+        {
+          "letter": "B",
+          "text": "কাব্যগ্রন্থ"
+        },
+        {
+          "letter": "C",
+          "text": "প্রবন্ধ গ্রন্থ"
+        },
+        {
+          "letter": "D",
+          "text": "নাটক"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বেগম রোকেয়ার ‘সুলতানার স্বপ্ন’ একটি কল্পকাহিনিমূলক উপন্যাস (নারীবাদী ইউটোপিয়া)।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-014",
+      "questionText": "‘বন্দী শিবির থেকে’ গ্রন্থটি কার লেখা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কাজী নজরুল ইসলাম"
+        },
+        {
+          "letter": "B",
+          "text": "শামসুর রাহমান"
+        },
+        {
+          "letter": "C",
+          "text": "আহসান হাবীব"
+        },
+        {
+          "letter": "D",
+          "text": "আবুল হাসান"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘বন্দী শিবির থেকে’ (১৯৭২) শামসুর রাহমানের মুক্তিযুদ্ধভিত্তিক কাব্যগ্রন্থ।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-016",
+      "questionText": "Ratio শব্দটির পারিভাষিক রূপ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নিত্যক্রম"
+        },
+        {
+          "letter": "B",
+          "text": "ভগ্নাংশ"
+        },
+        {
+          "letter": "C",
+          "text": "অনুপাত"
+        },
+        {
+          "letter": "D",
+          "text": "সারি"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Ratio-এর পারিভাষিক রূপ অনুপাত।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-017",
+      "questionText": "অর্থানুসারে শব্দ কত প্রকার?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২ প্রকার"
+        },
+        {
+          "letter": "B",
+          "text": "৩ প্রকার"
+        },
+        {
+          "letter": "C",
+          "text": "৪ প্রকার"
+        },
+        {
+          "letter": "D",
+          "text": "৫ প্রকার"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "অর্থানুসারে শব্দ তিন প্রকার—যৌগিক, রূঢ় ও যোগরূঢ়।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-018",
+      "questionText": "‘বাবা বাড়ি নেই’ বাক্যটিতে ‘বাড়ি’ কোন কারকে কোন বিভক্তি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কর্তায় শূন্য"
+        },
+        {
+          "letter": "B",
+          "text": "করণে শূন্য"
+        },
+        {
+          "letter": "C",
+          "text": "অপাদানে শূন্য"
+        },
+        {
+          "letter": "D",
+          "text": "অধিকরণে শূন্য"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘বাড়ি’ এখানে স্থান বোঝাচ্ছে, তাই অধিকরণ কারক; বিভক্তি শূন্য।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-019",
+      "questionText": "‘তেপান্তর’ কোন সমাসের উদাহরণ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দ্বন্দ্ব সমাস"
+        },
+        {
+          "letter": "B",
+          "text": "অব্যয়ীভাব"
+        },
+        {
+          "letter": "C",
+          "text": "দ্বিগু সমাস"
+        },
+        {
+          "letter": "D",
+          "text": "কর্মধারয়"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘তেপান্তর’ = তে (তিন) + প্রান্তর; সংখ্যাবাচক শব্দ পূর্বপদে থাকায় এটি দ্বিগু সমাস।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-020",
+      "questionText": "‘অন্যদিকে মন নেই যার’ বাক্যটির এককথায় প্রকাশ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অনন্যমনা"
+        },
+        {
+          "letter": "B",
+          "text": "অন্যপক্ষ"
+        },
+        {
+          "letter": "C",
+          "text": "অগত্যা"
+        },
+        {
+          "letter": "D",
+          "text": "অনন্যোপায়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘অন্যদিকে মন নেই যার’—এককথায় অনন্যমনা।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-021",
+      "questionText": "‘বনস্পতি’ শব্দটির সন্ধি বিচ্ছেদ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বনস + পতি"
+        },
+        {
+          "letter": "B",
+          "text": "বনঃ + পতি"
+        },
+        {
+          "letter": "C",
+          "text": "বন + পতি"
+        },
+        {
+          "letter": "D",
+          "text": "বনো + পতি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বিসর্গ সন্ধির নিয়মে বনঃ + পতি = বনস্পতি।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-022",
+      "questionText": "‘কর্তব্য’ শব্দের প্রকৃতি ও প্রত্যয় কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কব + তব্য"
+        },
+        {
+          "letter": "B",
+          "text": "কব্‌ + তব্য"
+        },
+        {
+          "letter": "C",
+          "text": "কর্তা + অব্য"
+        },
+        {
+          "letter": "D",
+          "text": "কৃ + তব্য"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘কর্তব্য’ শব্দে কৃ ধাতুর সঙ্গে তব্য প্রত্যয় যুক্ত হয়েছে।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-023",
+      "questionText": "উপসর্গ কোন জাতীয় শব্দাংশ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বিশেষ্য"
+        },
+        {
+          "letter": "B",
+          "text": "সর্বনাম"
+        },
+        {
+          "letter": "C",
+          "text": "অব্যয়"
+        },
+        {
+          "letter": "D",
+          "text": "বিশেষণ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "উপসর্গ স্বাধীনভাবে ব্যবহৃত হয় না, অব্যয়জাতীয় শব্দাংশ হিসেবে ধাতু বা শব্দের আগে বসে।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-024",
+      "questionText": "কমা অপেক্ষা বেশি বিরতির প্রয়োজন হলে কোন বিরাম চিহ্ন বসে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দাড়ি (!)"
+        },
+        {
+          "letter": "B",
+          "text": "কোলন (:)"
+        },
+        {
+          "letter": "C",
+          "text": "সেমিকোলন (;)"
+        },
+        {
+          "letter": "D",
+          "text": "ড্যাস (-)"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "কমার চেয়ে বেশি বিরতি দরকার হলে সেমিকোলন (;) বসে।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-025",
+      "questionText": "শরৎচন্দ্র চট্টোপাধ্যায়কে সম্মানসূচক ডিলিট ডিগ্রি প্রদান করে কোন বিশ্ববিদ্যালয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কলিকাতা বিশ্ববিদ্যালয়"
+        },
+        {
+          "letter": "B",
+          "text": "ঢাকা বিশ্ববিদ্যালয়"
+        },
+        {
+          "letter": "C",
+          "text": "বিশ্বভারতী"
+        },
+        {
+          "letter": "D",
+          "text": "শান্তিনিকেতন"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ঢাকা বিশ্ববিদ্যালয় শরৎচন্দ্র চট্টোপাধ্যায়কে সম্মানসূচক ডি.লিট. ডিগ্রি প্রদান করে।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-001",
+      "questionText": "চলিত রীতিতে সর্বনাম ও ক্রিয়া কেমন হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দীর্ঘ"
+        },
+        {
+          "letter": "B",
+          "text": "অতিদীর্ঘ"
+        },
+        {
+          "letter": "C",
+          "text": "সংক্ষিপ্ত"
+        },
+        {
+          "letter": "D",
+          "text": "অপরিবর্তিত"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "চলিত রীতিতে সর্বনাম ও ক্রিয়াপদ সাধু রীতির চেয়ে সংক্ষিপ্ত রূপ নেয়।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-002",
+      "questionText": "কোনো অংশ বাদ দিতে চাইলে কোন চিহ্ন বসবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কমা"
+        },
+        {
+          "letter": "B",
+          "text": "কোলন"
+        },
+        {
+          "letter": "C",
+          "text": "সেমিকোলন"
+        },
+        {
+          "letter": "D",
+          "text": "ত্রিবিন্দু"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "লেখায় কোনো অংশ বাদ দিতে চাইলে ত্রিবিন্দু (...) চিহ্ন বসে।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-004",
+      "questionText": "‘Memorandum’ এর পরিভাষা কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পরীক্ষাগার"
+        },
+        {
+          "letter": "B",
+          "text": "গণসংযোগ"
+        },
+        {
+          "letter": "C",
+          "text": "স্মারকলিপি"
+        },
+        {
+          "letter": "D",
+          "text": "অবতরণ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Memorandum-এর বাংলা পরিভাষা স্মারকলিপি।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-005",
+      "questionText": "সাধু ও চলিত রীতির শব্দ একই বাক্যে ব্যবহার করলে তাকে কি বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গুরুদোষ"
+        },
+        {
+          "letter": "B",
+          "text": "লঘুদোষ"
+        },
+        {
+          "letter": "C",
+          "text": "মিশ্রদোষ"
+        },
+        {
+          "letter": "D",
+          "text": "গুরুচণ্ডালী"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "একই বাক্যে সাধু ও চলিত রীতির শব্দ মিশিয়ে লিখলে তাকে গুরুচণ্ডালী দোষ বলে।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-006",
+      "questionText": "‘আমড়াগাছি করা’ কি বুঝাতে ব্যবহার করা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অযথা তর্ক করা"
+        },
+        {
+          "letter": "B",
+          "text": "অযথা রাগারাগি করা"
+        },
+        {
+          "letter": "C",
+          "text": "অযথা তোষামোদ"
+        },
+        {
+          "letter": "D",
+          "text": "অযথা আলসেমি করা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘আমড়াগাছি করা’ বাগধারার অর্থ অযথা তোষামোদ করা।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-007",
+      "questionText": "হাইফেন কোথায় বসে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দুই বাক্যের সংযোগ দেখাতে।"
+        },
+        {
+          "letter": "B",
+          "text": "দুই শব্দের সংযোগ দেখাতে।"
+        },
+        {
+          "letter": "C",
+          "text": "বাক্যে উদ্ধৃতি প্রয়োগ করতে।"
+        },
+        {
+          "letter": "D",
+          "text": "উক্তি বা প্রত্যুক্তি বোঝাতে।"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "দুটি শব্দের সংযোগ দেখাতে হাইফেন (-) চিহ্ন বসে।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-008",
+      "questionText": "‘Look before you leap’ এর সঠিক অনুবাদ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "লাফ দেওয়ার আগে তাকাও।"
+        },
+        {
+          "letter": "B",
+          "text": "ভাবিয়া করিও কাজ।"
+        },
+        {
+          "letter": "C",
+          "text": "দেখে তারপর লাফ দাও।"
+        },
+        {
+          "letter": "D",
+          "text": "আকাশকুসুম ভাবিও না।"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘Look before you leap’ ভাবার্থে ‘ভাবিয়া করিও কাজ’—কাজের আগে ভেবে নেওয়ার উপদেশ।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-009",
+      "questionText": "‘সর্বনাশ’ অর্থে কোন বাগধারাটি যথোপযুক্ত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভরাডুবি"
+        },
+        {
+          "letter": "B",
+          "text": "রাবনের চিতা"
+        },
+        {
+          "letter": "C",
+          "text": "জগদ্দল পাথর"
+        },
+        {
+          "letter": "D",
+          "text": "শাপেবর"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘ভরাডুবি’ বাগধারার অর্থ সম্পূর্ণ ক্ষতি বা সর্বনাশ।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-010",
+      "questionText": "নিচের কোন বাক্যটি শুদ্ধ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অশ্রুজলে চোখ ভেসে গেল।"
+        },
+        {
+          "letter": "B",
+          "text": "সৎ চরিত্রের লোক সকলের প্রিয়"
+        },
+        {
+          "letter": "C",
+          "text": "অঙ্ক কষিতে ভুল করিওনা"
+        },
+        {
+          "letter": "D",
+          "text": "আমি ঘটনাটি চাক্ষুষ প্রত্যক্ষ করেছি।"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "অন্য বাক্যগুলোতে একই অর্থের শব্দের পুনরাবৃত্তি আছে; ‘সৎ চরিত্রের লোক সকলের প্রিয়’ বাক্যটি সে দোষমুক্ত।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-011",
+      "questionText": "‘অনাথ’ এর স্ত্রীলিঙ্গ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অনার্থীনি"
+        },
+        {
+          "letter": "B",
+          "text": "অনাথিনী"
+        },
+        {
+          "letter": "C",
+          "text": "অনাথি"
+        },
+        {
+          "letter": "D",
+          "text": "নাথবতী"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘অনাথ’ শব্দের স্ত্রীলিঙ্গ ‘অনাথিনী’।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-012",
+      "questionText": "যে নারীর হাসি পবিত্র তাকে কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সুচিস্মিতা"
+        },
+        {
+          "letter": "B",
+          "text": "শুচিস্মিতা"
+        },
+        {
+          "letter": "C",
+          "text": "সুহাসিনী"
+        },
+        {
+          "letter": "D",
+          "text": "সুহাস্য"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘শুচিস্মিতা’ বলতে সেই নারীকে বোঝায় যার হাসি পবিত্র বা নির্মল।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-014",
+      "questionText": "‘আমি কি ডরাই সখি ভিখারী রাঘবে’ বাক্যে ‘রাঘবে শব্দটি কোন কারকে কোন বিভক্তি? ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "করণে সপ্তমী"
+        },
+        {
+          "letter": "B",
+          "text": "অপাদানে সপ্তমী"
+        },
+        {
+          "letter": "C",
+          "text": "কর্মে সপ্তমী"
+        },
+        {
+          "letter": "D",
+          "text": "অপাদানে শূন্য"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ভয় বোঝাতে যাকে ভয় পাওয়া হয় তা অপাদান কারক হয়; ‘রাঘবে’ এখানে অপাদানে সপ্তমী বিভক্তি।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-015",
+      "questionText": "‘তিলে তেল আছে’ কোন কারকে কোন বিভক্তি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অধিকরণে সপ্তমী"
+        },
+        {
+          "letter": "B",
+          "text": "অধিকরণে শূন্য"
+        },
+        {
+          "letter": "C",
+          "text": "অপাদানে সপ্তমী"
+        },
+        {
+          "letter": "D",
+          "text": "অপাদানে শূন্য"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘তিলে’ তিলের ভেতরে অবস্থান বোঝায়, তাই অধিকরণ কারকে সপ্তমী বিভক্তি।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-016",
+      "questionText": "‘কুন্তল’ শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অংশু"
+        },
+        {
+          "letter": "B",
+          "text": "কেশ"
+        },
+        {
+          "letter": "C",
+          "text": "কুবলয়"
+        },
+        {
+          "letter": "D",
+          "text": "কমল"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘কুন্তল’ শব্দের অর্থ চুল বা কেশ।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-017",
+      "questionText": "‘আত্মজা’ শব্দের সমার্থক শব্দ নয় কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দুহিতা"
+        },
+        {
+          "letter": "B",
+          "text": "তনয়া"
+        },
+        {
+          "letter": "C",
+          "text": "পুত্র"
+        },
+        {
+          "letter": "D",
+          "text": "কন্যা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘আত্মজা’ মানে কন্যা, তাই দুহিতা, তনয়া ও কন্যা এর সমার্থক; ‘পুত্র’ নয়।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-018",
+      "questionText": "‘ভূত’ শব্দের বিপরীতার্থক শব্দ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রেত"
+        },
+        {
+          "letter": "B",
+          "text": "বর্তমান"
+        },
+        {
+          "letter": "C",
+          "text": "ভবিষ্যত"
+        },
+        {
+          "letter": "D",
+          "text": "অতীত"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘ভূত’ মানে অতীতকাল; এর বিপরীত কাল ‘ভবিষ্যৎ’।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-019",
+      "questionText": "‘সন্ধি’ শব্দের অর্থ কী",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সংক্ষেপণ"
+        },
+        {
+          "letter": "B",
+          "text": "মিলন"
+        },
+        {
+          "letter": "C",
+          "text": "একপদীকরণ"
+        },
+        {
+          "letter": "D",
+          "text": "চিহ্ন"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘সন্ধি’ শব্দের অর্থ মিলন—দুটি ধ্বনির মিলনেই সন্ধি হয়।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-020",
+      "questionText": "‘সতীশ’ শব্দের সন্ধি বিচ্ছেদ কী হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সতি + ইশ"
+        },
+        {
+          "letter": "B",
+          "text": "সতি + ঈশ"
+        },
+        {
+          "letter": "C",
+          "text": "সতী + ঈশ"
+        },
+        {
+          "letter": "D",
+          "text": "সতী + ইশ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সতী + ঈশ = সতীশ; ঈ + ঈ মিলে দীর্ঘ ঈ হয়।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-021",
+      "questionText": "‘মাতা’ শব্দের সঠিক প্রকৃতি-প্রত্যয় কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "√মা + তৃচ্/তা"
+        },
+        {
+          "letter": "B",
+          "text": "√মাতৃ + আ"
+        },
+        {
+          "letter": "C",
+          "text": "√মাত্ + আ"
+        },
+        {
+          "letter": "D",
+          "text": "√মাতা + অ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘মাতা’ শব্দটি √মা ধাতুর সঙ্গে তৃচ্ প্রত্যয় যোগে গঠিত।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-022",
+      "questionText": "‘কর পল্লবের ন্যায়’ ব্যাসবাক্যটি কোন সমাস?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মধ্যপদলোপী কর্মধারয়"
+        },
+        {
+          "letter": "B",
+          "text": "উপমিত কর্মধারয়"
+        },
+        {
+          "letter": "C",
+          "text": "উপমান কর্মধারয়"
+        },
+        {
+          "letter": "D",
+          "text": "অব্যয়ীভাব সমাস"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘কর পল্লবের ন্যায়’ ব্যাসবাক্যে উপমেয় (কর) ও উপমানের (পল্লব) তুলনা থাকায় এটি উপমিত কর্মধারয়।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-023",
+      "questionText": "‘জন্মান্ধ’ কোন সমাস?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তৎপুরুষ"
+        },
+        {
+          "letter": "B",
+          "text": "বহুব্রীহি"
+        },
+        {
+          "letter": "C",
+          "text": "কর্মধারয়"
+        },
+        {
+          "letter": "D",
+          "text": "অব্যয়ীভাব"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘জন্মান্ধ’ মানে জন্মে অন্ধ—সপ্তমী তৎপুরুষ সমাস।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-024",
+      "questionText": "‘অনাবিল’ শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অননাবিল"
+        },
+        {
+          "letter": "B",
+          "text": "আবিল"
+        },
+        {
+          "letter": "C",
+          "text": "আবিলতা"
+        },
+        {
+          "letter": "D",
+          "text": "অনাগত"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘অনাবিল’ মানে স্বচ্ছ বা নির্মল; এর বিপরীত ‘আবিল’ অর্থ ঘোলা।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-051",
+      "questionText": "কোনটি চলিত ভাষার নিজস্ব বিশেষ বৈশিষ্ট্য?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তৎসম শব্দের বহুলতা"
+        },
+        {
+          "letter": "B",
+          "text": "তদ্ভব শব্দের বহুলতা"
+        },
+        {
+          "letter": "C",
+          "text": "প্রাচীনতা"
+        },
+        {
+          "letter": "D",
+          "text": "অমার্জিততা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "চলিত ভাষায় তৎসম শব্দ কম ও তদ্ভব শব্দ বেশি ব্যবহৃত হয়।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-052",
+      "questionText": "‘Book Post’ এর পারিভাষিক রূপ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ডাকঘর"
+        },
+        {
+          "letter": "B",
+          "text": "খোলা ডাক"
+        },
+        {
+          "letter": "C",
+          "text": "উপবিধি"
+        },
+        {
+          "letter": "D",
+          "text": "লেখস্বত্ব"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Book Post-এর পারিভাষিক রূপ খোলা ডাক।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-053",
+      "questionText": "‘পেয়ারা’ কোন ভাষা থেকে আগত শব্দ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "হিন্দি"
+        },
+        {
+          "letter": "B",
+          "text": "উর্দু"
+        },
+        {
+          "letter": "C",
+          "text": "পর্তুগিজ"
+        },
+        {
+          "letter": "D",
+          "text": "গ্রিক"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘পেয়ারা’ পর্তুগিজ শব্দ (pera থেকে আগত)।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-054",
+      "questionText": "যে সমাসে সমস্যমান প্রত্যেক পদের অর্থের প্রাধান্য থাকে তাকে কোন সমাস বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দ্বন্দ্ব"
+        },
+        {
+          "letter": "B",
+          "text": "দ্বিগু"
+        },
+        {
+          "letter": "C",
+          "text": "তৎপুরুষ"
+        },
+        {
+          "letter": "D",
+          "text": "বহুব্রীহি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "যে সমাসে সমস্যমান প্রত্যেক পদের অর্থ প্রধান থাকে, তাকে দ্বন্দ্ব সমাস বলে।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-055",
+      "questionText": "নিচের কোনটি তদ্ধিত প্রত্যয়ের উদাহরণ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "হাত + ল = হাতল"
+        },
+        {
+          "letter": "B",
+          "text": "চল + অন্ত = চলন্ত"
+        },
+        {
+          "letter": "C",
+          "text": "রাধ + না = রান্না"
+        },
+        {
+          "letter": "D",
+          "text": "কোনাটিই নয়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "নাম শব্দের সঙ্গে প্রত্যয় যুক্ত হয়ে নতুন শব্দ গঠিত হলে তা তদ্ধিত প্রত্যয়; হাত + ল = হাতল এর উদাহরণ।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-056",
+      "questionText": "বাংলা ভাষায় যতি বা ছেদ চিহ্ন মোট কয়টি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৯টি"
+        },
+        {
+          "letter": "B",
+          "text": "১০টি"
+        },
+        {
+          "letter": "C",
+          "text": "১১টি"
+        },
+        {
+          "letter": "D",
+          "text": "১২ টি"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "বাংলা ভাষায় যতি বা ছেদ চিহ্ন মোট ১২টি।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-057",
+      "questionText": "‘নদের চাঁদ’ বাগধারাটির অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অতি আকাঙিক্ষত বস্তু"
+        },
+        {
+          "letter": "B",
+          "text": "অহমিকাপূর্ণ নির্গুণ ব্যক্তি"
+        },
+        {
+          "letter": "C",
+          "text": "অদৃষ্টের পরিহাস"
+        },
+        {
+          "letter": "D",
+          "text": "বিশেষ সম্মানিত ব্যক্তি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘নদের চাঁদ’ বাগধারার অর্থ অহমিকাপূর্ণ নির্গুণ ব্যক্তি।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-058",
+      "questionText": "‘যার কোন মূল্য নেই’ সমার্থক বাগধারা কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ডাকাবুকো"
+        },
+        {
+          "letter": "B",
+          "text": "তুলসী বনের বাঘ"
+        },
+        {
+          "letter": "C",
+          "text": "কাঠের পুতুল"
+        },
+        {
+          "letter": "D",
+          "text": "ঢাকের বাঁয়া"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘ঢাকের বাঁয়া’ বাগধারার অর্থ যার কোনো মূল্য নেই।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-059",
+      "questionText": "কোন বানাটি শুদ্ধ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শ্রদ্ধাঞ্জলী"
+        },
+        {
+          "letter": "B",
+          "text": "দারিদ্রতা"
+        },
+        {
+          "letter": "C",
+          "text": "বৈশিষ্ট"
+        },
+        {
+          "letter": "D",
+          "text": "উপর্যুক্ত"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘উপর্যুক্ত’ বানানটি শুদ্ধ; অন্য বানানগুলোতে ভুল আছে।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-060",
+      "questionText": "অনুবাদ কত প্রকার?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২ প্রকার"
+        },
+        {
+          "letter": "B",
+          "text": "৩ প্রকার"
+        },
+        {
+          "letter": "C",
+          "text": "৪ প্রকার"
+        },
+        {
+          "letter": "D",
+          "text": "৫ প্রকার"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "অনুবাদ প্রধানত দুই প্রকার—আক্ষরিক ও ভাবানুবাদ।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-061",
+      "questionText": "‘চলচিত্র’ শব্দের সন্ধি বিচ্ছেদ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চলৎ + চিত্র"
+        },
+        {
+          "letter": "B",
+          "text": "চল + চিত্র"
+        },
+        {
+          "letter": "C",
+          "text": "চলচ + চিত্র"
+        },
+        {
+          "letter": "D",
+          "text": "চলিচ + চিত্র"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "চলৎ + চিত্র = চলচ্চিত্র (ত্ + চ = চ্চ)।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-062",
+      "questionText": "সন্ধির প্রধান সুবিধা কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "লেখার সুবিধা"
+        },
+        {
+          "letter": "B",
+          "text": "উচ্চারণের সুবিধা"
+        },
+        {
+          "letter": "C",
+          "text": "পড়ার সুবিধা"
+        },
+        {
+          "letter": "D",
+          "text": "শুনার সুবিধা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সন্ধির প্রধান সুবিধা উচ্চারণের সুবিধা।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-063",
+      "questionText": "‘পুকুরে মাছ আছে” এখানে পুকুর কোন কারক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কর্ম কারক"
+        },
+        {
+          "letter": "B",
+          "text": "অপাদান কারক"
+        },
+        {
+          "letter": "C",
+          "text": "সম্প্রদান কারক"
+        },
+        {
+          "letter": "D",
+          "text": "অধিকরণ কারক"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘পুকুরে মাছ আছে’—পুকুর স্থান বোঝাচ্ছে, তাই অধিকরণ কারক।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-064",
+      "questionText": "‘ডাক্তার ডাক” কোন কারকে কোন বিভক্তি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কর্তৃ কারকে শূন্য বিভক্তি"
+        },
+        {
+          "letter": "B",
+          "text": "কর্ম কারকে শূন্য বিভক্তি"
+        },
+        {
+          "letter": "C",
+          "text": "করণ কারকে শূন্য বিভক্তি"
+        },
+        {
+          "letter": "D",
+          "text": "কোনোটিই নয়"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘ডাক্তার ডাক’—ডাক্তারকে ডাকা হচ্ছে বলে কর্ম কারক, বিভক্তি শূন্য।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-065",
+      "questionText": "নিচের কোনটি নিত্য সমাস?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পঞ্চনদ"
+        },
+        {
+          "letter": "B",
+          "text": "বেয়াদব"
+        },
+        {
+          "letter": "C",
+          "text": "দেশান্তর"
+        },
+        {
+          "letter": "D",
+          "text": "ভালমন্দ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘দেশান্তর’ নিত্য সমাসের উদাহরণ; এর ব্যাসবাক্য হয় না।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-066",
+      "questionText": "পৃথিবীর সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অচল"
+        },
+        {
+          "letter": "B",
+          "text": "অদ্রি"
+        },
+        {
+          "letter": "C",
+          "text": "কনক"
+        },
+        {
+          "letter": "D",
+          "text": "অবনী"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘অবনী’ পৃথিবীর সমার্থক শব্দ।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-067",
+      "questionText": "‘কৌমুদী’ শব্দের প্রতিশব্দ হলো –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চাঁদ"
+        },
+        {
+          "letter": "B",
+          "text": "জ্যোৎস্না"
+        },
+        {
+          "letter": "C",
+          "text": "পদ্মফুল"
+        },
+        {
+          "letter": "D",
+          "text": "মুকুল"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘কৌমুদী’ শব্দের অর্থ জ্যোৎস্না।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-068",
+      "questionText": "‘যা বলা হয়নি’- এক কথায় তাকে কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অকথা"
+        },
+        {
+          "letter": "B",
+          "text": "অনুক্ত"
+        },
+        {
+          "letter": "C",
+          "text": "নির্বাক"
+        },
+        {
+          "letter": "D",
+          "text": "মুক"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘যা বলা হয়নি’—এককথায় অনুক্ত।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-069",
+      "questionText": "‘চন্দ্র’ এর বিশেষণ রূপ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চান্দ্র"
+        },
+        {
+          "letter": "B",
+          "text": "চাঁদ"
+        },
+        {
+          "letter": "C",
+          "text": "চন্দ্রা"
+        },
+        {
+          "letter": "D",
+          "text": "চান্দ্রা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘চন্দ্র’ বিশেষ্যের বিশেষণ রূপ চান্দ্র।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-070",
+      "questionText": "কোন অব্যয় বিশেষণ ও সর্বনাম পদের পরে যুক্ত হয়ে বিভক্তির কাজ করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সংযোজক"
+        },
+        {
+          "letter": "B",
+          "text": "সমুচ্চয়ী"
+        },
+        {
+          "letter": "C",
+          "text": "অনুকার"
+        },
+        {
+          "letter": "D",
+          "text": "অনুসর্গ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "অনুসর্গ বিশেষণ ও সর্বনাম পদের পরে বসে বিভক্তির কাজ করে।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-071",
+      "questionText": "‘A bolt from the blue’ বাক্যটির সঠিক বাংলা অনুবাদ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "যত গর্জে তত বর্ষে না"
+        },
+        {
+          "letter": "B",
+          "text": "গরিবের ঘোড়া রোগ"
+        },
+        {
+          "letter": "C",
+          "text": "বিনা মেঘে বজ্রপাত"
+        },
+        {
+          "letter": "D",
+          "text": "অতি লোভে তাতি নষ্ট"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "A bolt from the blue মানে বিনা মেঘে বজ্রপাত—হঠাৎ অপ্রত্যাশিত বিপদ।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-072",
+      "questionText": "‘আমি’ শব্দটি কোন লিঙ্গ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পুংলিঙ্গ"
+        },
+        {
+          "letter": "B",
+          "text": "স্ত্রী লিঙ্গ"
+        },
+        {
+          "letter": "C",
+          "text": "ক্লীবলিঙ্গ"
+        },
+        {
+          "letter": "D",
+          "text": "উভয় লিঙ্গ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘আমি’ সর্বনাম নারী-পুরুষ উভয়ের ক্ষেত্রে ব্যবহৃত হয়, তাই উভয় লিঙ্গ।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-073",
+      "questionText": "শীকর শব্দের অর্থ –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গাছের মূল"
+        },
+        {
+          "letter": "B",
+          "text": "মেনে নেয়া"
+        },
+        {
+          "letter": "C",
+          "text": "জলকণা"
+        },
+        {
+          "letter": "D",
+          "text": "রাজত্ব"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘শীকর’ শব্দের অর্থ জলকণা।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-074",
+      "questionText": "কোনটির আগে স্ত্রীবাচক শব্দ যুক্ত করে লিঙ্গান্তর করতে হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নেতা"
+        },
+        {
+          "letter": "B",
+          "text": "কবি"
+        },
+        {
+          "letter": "C",
+          "text": "দাতা"
+        },
+        {
+          "letter": "D",
+          "text": "বাদশাহ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘কবি’ শব্দের কোনো স্ত্রীবাচক রূপ নেই; লিঙ্গান্তর করতে ‘মহিলা কবি’ বলতে হয়।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-075",
+      "questionText": "দুটি সমবর্ণের একটির পরিবর্তনকে কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অপগত"
+        },
+        {
+          "letter": "B",
+          "text": "পরাগত"
+        },
+        {
+          "letter": "C",
+          "text": "সমীভবন"
+        },
+        {
+          "letter": "D",
+          "text": "বিষমীভবন"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "দুটি সমবর্ণের একটির পরিবর্তন হলে তাকে বিষমীভবন বলে।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
     {
       "id": "JOBQ-N121",
       "questionText": "'নিষ্কলঙ্ক' শব্দের সন্ধি বিচ্ছেদ কোনটি?",
