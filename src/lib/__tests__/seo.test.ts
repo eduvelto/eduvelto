@@ -1059,9 +1059,11 @@ describe('resolveRouteSeo — SEO 50–100 pages (23 Nov 2026)', () => {
       // changed by the 25 Nov 2026 Phase 2 build, 2026-11-26 for URLs
       // added by the 26 Nov 2026 Day 1 audit fix, 2026-11-27 for URLs
       // added by the 27 Nov 2026 100-tools batch 2, 2026-11-28 for
-      // URLs added by the 28 Nov 2026 trust/content batch. (Was a
-      // single pinned date before this revision added new URLs.)
-      expect(['2026-11-23', '2026-11-24', '2026-11-25', '2026-11-26', '2026-11-27', '2026-11-28']).toContain(
+      // URLs added by the 28 Nov 2026 trust/content batch, 2026-11-29
+      // for URLs added by the 29 Nov 2026 Gumroad digital-products
+      // page. (Was a single pinned date before this revision added
+      // new URLs.)
+      expect(['2026-11-23', '2026-11-24', '2026-11-25', '2026-11-26', '2026-11-27', '2026-11-28', '2026-11-29']).toContain(
         block.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1],
       );
     }

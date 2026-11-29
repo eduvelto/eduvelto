@@ -936,6 +936,20 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
       'Exam suggestion and model test PDFs — content verification is in progress. No PDF is for sale yet; once verified, you will be able to order from here.',
     crumbEn: 'Suggestion PDFs',
   },
+  // Digital Products (owner order 29 Nov 2026, 05:51): the 4 Gumroad
+  // products — BCS English bank $15, 1,000 words $12, 90-day planner
+  // $9, 100 ChatGPT prompts $7. Paid, sold on Gumroad; Eduvelto's
+  // own tools and questions stay free.
+  '/digital-products': {
+    title: 'ডিজিটাল প্রোডাক্ট — BCS, ব্যাংক ও ভর্তি প্রস্তুতি | Eduvelto',
+    description:
+      'পেইড ডিজিটাল প্রোডাক্ট — বিসিএস ইংরেজি প্রশ্নব্যাংক $15, ১,০০০ ইংরেজি শব্দ $12, ৯০ দিনের স্টাডি প্ল্যানার $9, ১০০ ChatGPT প্রম্পট $7। Gumroad-এ বিক্রি হয়; Eduvelto-র টুল ও প্রশ্ন সম্পূর্ণ ফ্রি।',
+    crumb: 'ডিজিটাল প্রোডাক্ট',
+    titleEn: 'Digital Products — BCS, Bank & Admission Prep | Eduvelto',
+    descriptionEn:
+      'Paid digital products — BCS English question bank $15, 1,000 English words $12, 90-day study planner $9, 100 ChatGPT prompts $7. Sold on Gumroad; Eduvelto’s tools and questions are completely free.',
+    crumbEn: 'Digital Products',
+  },
   // Phase 2 (25 Nov 2026): canonical URL is /privacy-policy; the old
   // /privacy URL 301-redirects to it (see langRouting.ts).
   '/privacy-policy': {

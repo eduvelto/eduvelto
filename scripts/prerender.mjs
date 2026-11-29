@@ -159,6 +159,9 @@ export const PRERENDER_STATIC_PATHS = [
   '/jobs/syllabus-mock/bank',
   '/jobs/syllabus-mock/primary-teacher',
   '/jobs/syllabus-mock/ntrca',
+  // Digital Products (owner order 29 Nov 2026, 05:51): the 4
+  // Gumroad products page — public, bn + en.
+  '/digital-products',
   '/learn/bcs-english-tense',
   '/learn/bcs-english-preposition',
   '/learn/bcs-preparation-guide',
