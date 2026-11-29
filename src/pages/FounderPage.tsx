@@ -57,7 +57,7 @@ export const ORGANIZATION_JSON_LD = {
   logo: 'https://eduvelto.com/logo.png',
   slogan: 'Learn • Grow • Achieve',
   description:
-    'A Smarter World of Learning — a free Bangladeshi digital education and life services platform: a digital library, job and admission preparation with MCQ practice, career guidance and everyday life services, for students from Class 9 to Honours (SSC, HSC and Honours, plus Madrasa and Technical streams).',
+    'A Smarter World of Learning — a free Bangladeshi digital education and life services platform: a digital library, job and admission preparation with MCQ practice, career guidance and everyday life services, for students from Class 9 to HSC (SSC and HSC, plus Madrasa and Technical streams).',
   foundingDate: '2026',
   foundingLocation: {
     '@type': 'Place',
@@ -276,7 +276,7 @@ export default function FounderPage() {
         <p style={bodyP}>
           {t({
             bn: 'Eduvelto বাংলাদেশের শিক্ষার্থীদের জন্য একটি বিনামূল্যের ডিজিটাল শিক্ষা প্ল্যাটফর্ম — পাঠ, পরীক্ষা, ডিজিটাল লাইব্রেরি ও পড়ার পরিকল্পনা — শ্রেণি ৯ থেকে অনার্স পর্যন্ত, মাদ্রাসা ও কারিগরি ধারাসহ। শিক্ষার্থী, শিক্ষক ও অভিভাবকদের জন্য সম্পূর্ণ বিনামূল্যে: কোনো রেজিস্ট্রেশন ফি নেই, কোনো যাচাই ফি নেই, কখনোই না।',
-            en: 'Eduvelto is a free digital education platform for Bangladesh — lessons, exams, a digital library and study planning, for students from Class 9 to Honours — SSC, HSC and Honours, plus Madrasa and Technical streams. It is free for students, teachers and guardians: no registration fee and no verification fee, ever.',
+            en: 'Eduvelto is a free digital education platform for Bangladesh — lessons, exams, a digital library and study planning, for students from Class 9 to HSC — SSC and HSC, plus Madrasa and Technical streams. It is free for students, teachers and guardians: no registration fee and no verification fee, ever.',
           })}
         </p>
         <h3 style={{ fontSize: 16, margin: '20px 0 8px', color: 'var(--heading)' }}>
@@ -346,7 +346,7 @@ export default function FounderPage() {
           <strong>{t({ bn: 'মিশন:', en: 'Mission:' })}</strong>{' '}
           {t({
             bn: 'শেখার উপকরণ — বই, পাঠ, প্রশ্নব্যাংক, পরীক্ষা, ফলাফল ও অগ্রগতি পর্যবেক্ষণ — শ্রেণি ৯ থেকে অনার্স পর্যন্ত, বাংলায় ও ইংরেজিতে, সবার জন্য উপলব্ধ করা।',
-            en: 'make learning resources — books, lessons, question banks, exams, results and progress tracking — available to everyone, in Bangla and English, from Class 9 to Honours.',
+            en: 'make learning resources — books, lessons, question banks, exams, results and progress tracking — available to everyone, in Bangla and English, from Class 9 to HSC.',
           })}
         </p>
         <p style={bodyP}>

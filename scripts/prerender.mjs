@@ -290,7 +290,6 @@ export const PRERENDER_STATIC_PATHS = [
   '/class',
   '/class/class-9-10',
   '/class/hsc',
-  '/class/honours-masters',
   '/class/technical',
   '/class/madrasa',
   '/about',
@@ -803,7 +802,6 @@ export const CLASS_LEVEL_BOOK_FILTERS = [
   { slug: 'class-6-8', educationType: null, classLevels: [] },
   { slug: 'class-9-10', educationType: 'SSC', classLevels: ['SSC'] },
   { slug: 'hsc', educationType: 'HSC', classLevels: ['HSC'] },
-  { slug: 'honours-masters', educationType: 'Higher', classLevels: ['1st Year', '2nd Year', '3rd Year', '4th Year'] },
   { slug: 'technical', educationType: 'Technical', classLevels: ['Ssc Vocational', 'Hsc Vocational', 'Bmt'] },
   { slug: 'madrasa', educationType: 'Madrasa', classLevels: ['Alim', 'Dakhil', 'Fazil', 'Kamil'] },
 ];

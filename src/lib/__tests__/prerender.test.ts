@@ -45,6 +45,10 @@ import type { Book } from '../content';
 import { bookSeoData, buildBookSummary as buildBookSummaryTs } from '../seo';
 
 const BACKUP_PATH = join(process.cwd(), '..', 'backups', 'eduvelto-backup-20261124-014508.json');
+// The prerender's live book source (30 Nov 2026 Honours deletion): the
+// fixture, not the 24 Nov backup — the sitemap-coverage test must derive
+// from the same books the prerender renders.
+const FIXTURE_PATH = join(process.cwd(), 'scripts', 'fixtures', 'books.json');
 
 function readSitemapPaths(): string[] {
   const xml = readFileSync(join(process.cwd(), 'public', 'sitemap.xml'), 'utf8');
@@ -60,7 +64,9 @@ describe('PRERENDER_STATIC_PATHS', () => {
     // convert-pair tools), not the old hand-maintained 283-URL static
     // list. Derive the expected set the same way scripts/prerender.mjs
     // builds it: static paths + academic practice paths + tool paths,
-    // plus one page per book.
+    // plus one page per book — from the prerender FIXTURE (the live
+    // library after the 30 Nov 2026 Honours deletion), not the 24 Nov
+    // backup.
     // Tool paths are DERIVED from toolsMeta.ts (like the Academic
     // practice paths) — they are prerendered + sitemapped via
     // getToolPaths(), not hand-listed in PRERENDER_STATIC_PATHS.
@@ -80,7 +86,7 @@ describe('PRERENDER_STATIC_PATHS', () => {
       ...getAcademicPracticePaths(academicSource),
       ...getToolPaths(toolsSource),
     ]);
-    const { books } = normalizeBooksFixture(JSON.parse(readFileSync(BACKUP_PATH, 'utf8')));
+    const { books } = normalizeBooksFixture(JSON.parse(readFileSync(FIXTURE_PATH, 'utf8')));
     const bookPaths = new Set(books.map((b) => `/books/${b.id}`));
     const expected = new Set([...prerendered, ...bookPaths]);
     expect(sitemapPaths.length).toBe(expected.size);
@@ -504,7 +510,7 @@ describe('parseChapterRestDoc / fetchChaptersFromRest', () => {
 });
 
 describe('buildClassLevelCounts (24 Nov backup)', () => {
-  it('counts all six levels from the books (loader stats cover only four)', () => {
+  it('counts all five levels from the books (loader stats cover only four)', () => {
     const raw = JSON.parse(readFileSync(BACKUP_PATH, 'utf8'));
     const { books } = normalizeBooksFixture(raw);
     const counts = buildClassLevelCounts(books);
@@ -512,14 +518,15 @@ describe('buildClassLevelCounts (24 Nov backup)', () => {
       { slug: 'class-6-8', bookCount: 0, subjectCount: 0 },
       { slug: 'class-9-10', bookCount: 26, subjectCount: 3 },
       { slug: 'hsc', bookCount: 37, subjectCount: 3 },
-      { slug: 'honours-masters', bookCount: 439, subjectCount: 15 },
       { slug: 'technical', bookCount: 72, subjectCount: 3 },
       { slug: 'madrasa', bookCount: 35, subjectCount: 1 },
     ]);
-    // The loader stats cover only 4 of 6 levels — Technical (72) and
+    // The loader stats cover only 4 of 5 levels — Technical (72) and
     // Madrasa (35) have no stats doc, so a stats-based payload would
     // show a false zero for them. The book-derived counts cover all.
-    expect(counts.reduce((s, c) => s + c.bookCount, 0)).toBe(609);
+    // (Honours removed 30 Nov 2026 — the 24 Nov backup's 439 Honours
+    // books belong to no level any more, so the level total is 170.)
+    expect(counts.reduce((s, c) => s + c.bookCount, 0)).toBe(170);
   });
 
   it('agrees with the TS booksForClass / subjectsForClass formulas', () => {
@@ -573,13 +580,13 @@ describe('__INITIAL_DATA__ payload builders', () => {
     expect(payload.books.length).toBeLessThan(books.length);
   });
 
-  it('buildClassIndexPayload carries all six levels', () => {
+  it('buildClassIndexPayload carries all five levels', () => {
     const raw = JSON.parse(readFileSync(BACKUP_PATH, 'utf8'));
     const { books } = normalizeBooksFixture(raw);
     const payload = buildClassIndexPayload('/bn/class', books);
     expect(payload?.kind).toBe('class-index');
-    expect(payload?.levels).toHaveLength(6);
-    expect(payload?.levels.reduce((s, l) => s + l.bookCount, 0)).toBe(609);
+    expect(payload?.levels).toHaveLength(5);
+    expect(payload?.levels.reduce((s, l) => s + l.bookCount, 0)).toBe(170);
   });
 });
 

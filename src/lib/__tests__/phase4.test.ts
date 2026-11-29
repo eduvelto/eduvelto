@@ -11,7 +11,7 @@
 // - marketing kit: the forbidden strings appear in NO kit file,
 //   and the counts are exact (30 posts, 15 scripts, 5 gig texts
 //   with the website gig marked DRAFT);
-// - the generated search index file: 609 entries, compact shape.
+// - the generated search index file: 170 entries, compact shape.
 
 import { describe, expect, it } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
@@ -141,11 +141,11 @@ describe('book search index (Phase 4, Part 1)', () => {
     ]);
   });
 
-  it('the generated index file has 609 compact entries', () => {
+  it('the generated index file has 170 compact entries', () => {
     const data = JSON.parse(readFileSync(resolve(PUBLIC, 'book-search-index.json'), 'utf8'));
     expect(data.version).toBe(1);
-    expect(data.count).toBe(609);
-    expect(data.entries).toHaveLength(609);
+    expect(data.count).toBe(170);
+    expect(data.entries).toHaveLength(170);
     for (const e of data.entries) {
       expect(Object.keys(e).sort()).toEqual(['classLevel', 'id', 'subject', 'title']);
       expect(e.id).not.toBe('');
@@ -291,10 +291,10 @@ describe('marketing kit (Phase 4, Parts 3–4)', () => {
 
   it('outreach templates and portfolio showcase exist and use only true numbers', () => {
     const showcase = readFileSync(resolve(KIT, 'portfolio-showcase.md'), 'utf8');
-    expect(showcase).toContain('609 books');
-    expect(showcase).toContain('2,307 chapters');
-    expect(showcase).toContain('23,259 questions');
-    expect(showcase).toContain('1,014 exams');
+    expect(showcase).toContain('170 books');
+    expect(showcase).toContain('792 chapters');
+    expect(showcase).toContain('9,945 questions');
+    expect(showcase).toContain('492 exams');
     for (const f of [
       'outreach-coaching-centres-bn.md',
       'outreach-coaching-centres-en.md',

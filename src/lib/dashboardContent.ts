@@ -15,7 +15,7 @@
 //
 // READ DISCIPLINE: every query here filters by the academic profile
 // FIRST (see lib/academicProfile.ts) and reads at most 50 documents per
-// page. A full unfiltered library load (609 reads) never happens from a
+// page. A full unfiltered library load (170 reads) never happens from a
 // dashboard. Read counts in the test report are document counts
 // returned (1 doc = 1 read).
 

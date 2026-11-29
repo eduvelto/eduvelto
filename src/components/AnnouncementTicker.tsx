@@ -8,7 +8,7 @@
 // CONTENT — ALL of our real features + our running offers + the
 // ayat ONLY (owner 25 Nov 18:01: every app feature in the scroll
 // banner). Feature items link to their real pages; the library item
-// carries the live counts (609 books, 2,307 chapters, 23,259
+// carries the live counts (170 books, 792 chapters, 9,945
 // questions — update them if the library grows). Never any other
 // site's numbers or claims: their "১২,০০০+ শিক্ষক / ৫ লক্ষ+ প্রশ্ন"
 // stats are THEIRS, not ours, and appear nowhere. NEVER name another
@@ -113,8 +113,8 @@ export const ANNOUNCEMENT_TICKER_ITEMS: AnnouncementTickerItem[] = [
   {
     id: 'library',
     kind: 'feature',
-    bn: 'ফ্রি লাইব্রেরি — ৬০৯টি বই, ২,৩০৭টি অধ্যায়, ২৩,২৫৯টি প্রশ্ন',
-    en: 'Free library — 609 books, 2,307 chapters, 23,259 questions',
+    bn: 'ফ্রি লাইব্রেরি — ১৭০টি বই, ৭৯২টি অধ্যায়, ৯,৯৪৫টি প্রশ্ন',
+    en: 'Free library — 170 books, 792 chapters, 9,945 questions',
     href: '/library',
   },
   {

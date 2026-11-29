@@ -1,9 +1,13 @@
 // Eduvelto — class-wise navigation (stage 3: class-wise homepage + mobile app).
 //
 // The homepage's primary navigation is CLASS-WISE, not subject-wise: the
-// student picks their level first — Class 6–8, Class 9–10, HSC,
-// Honours & Masters — and each level has its own dashboard showing ONLY
+// student picks their level first — Class 6–8, Class 9–10, HSC —
+// and each level has its own dashboard showing ONLY
 // that level's content.
+//
+// (Honours & Masters was removed from the platform 30 Nov 2026, owner
+// order "honours moche felo" — see git history. Its teal #12766E accent
+// belonged to that level.)
 //
 // HONESTY: the level definitions carry the LIVE mapping (educationType +
 // classLevel values) used to filter books/quizzes. Class 6–8 has NO books
@@ -82,18 +86,6 @@ export const CLASS_LEVELS: ClassLevelDef[] = [
     accentDeep: '#7C2D12',
     educationType: 'HSC',
     classLevels: ['HSC'],
-  },
-  {
-    slug: 'honours-masters',
-    bn: 'অনার্স ও মাস্টার্স',
-    en: 'Honours & Masters',
-    tagBn: 'উচ্চশিক্ষা',
-    tagEn: 'Higher Education',
-    accent: '#12766E',
-    accentSoft: '#E3F2F0',
-    accentDeep: '#0F5E57',
-    educationType: 'Higher',
-    classLevels: ['1st Year', '2nd Year', '3rd Year', '4th Year'],
   },
   {
     slug: 'technical',

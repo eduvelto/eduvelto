@@ -260,9 +260,9 @@ export async function listPublishedQuizzesPage(
  * fetched through the paginated lister one classLevel at a time.
  *
  * H3 (security audit 22 Nov 2026): the class dashboard used to call the
- * unbounded listPublishedQuizzes() — every visit read ALL 994 Published
- * quizzes (~1,600 reads with books). This reads only this class's rows
- * (Honours 199, HSC 47, SSC 55, Classes 1–8 0). Same index-safe shape as
+ * unbounded listPublishedQuizzes() — every visit read ALL 492 Published
+ * quizzes (~660 reads with books). This reads only this class's rows
+ * (HSC 47, SSC 55, Classes 1–8 0). Same index-safe shape as
  * listPublishedQuizzesPage (equality filters + orderBy(documentId())),
  * so no composite index is needed. Full pages are walked because the
  * dashboard shows exact counts and client-side pagination over the

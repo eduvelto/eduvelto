@@ -12,22 +12,22 @@ import type { Book } from '../content';
 
 const BOOKS: Book[] = [
   {
-    id: 'hons-231101',
-    title: 'Elizabethan and Jacobean Drama',
-    paperCode: '231101',
-    educationType: 'Higher',
-    board: 'National University',
-    program: 'Honours',
-    classLevel: '3rd Year',
-    department: 'English',
-    departments: ['English'],
-    subject: 'English',
+    id: 'hsc-economics-1st-paper',
+    title: 'Economics 1st Paper',
+    paperCode: 'HSC-ECONOMICS-1ST-PAPER',
+    educationType: 'HSC',
+    board: 'Board of Intermediate and Secondary Education',
+    program: 'Humanities',
+    classLevel: 'HSC',
+    department: 'Humanities',
+    departments: ['Humanities'],
+    subject: 'Humanities',
     sourceType: 'textbook',
     sourceUrl: '',
     language: 'en',
     bilingual: false,
-    questionCount: 120,
-    chapterCount: 12,
+    questionCount: 38,
+    chapterCount: 3,
     reviewStatus: 'Published',
   },
   {
@@ -72,9 +72,10 @@ describe('searchStatic', () => {
     expect(hits.some((h) => h.to === '/life/calculators')).toBe(true);
   });
 
-  it('finds the class level pages', () => {
+  it('finds the NU honours admission page (the library Honours class is gone)', () => {
     const hits = searchStatic('অনার্স');
-    expect(hits.some((h) => h.to === '/class/honours-masters')).toBe(true);
+    expect(hits.some((h) => h.to === '/admissions/national-university')).toBe(true);
+    expect(hits.some((h) => h.to === '/class/honours-masters')).toBe(false);
   });
 
   it('never links to a route that does not exist (no /courses, /blog, /help, /settings)', () => {
@@ -96,10 +97,10 @@ describe('searchStatic', () => {
 
 describe('searchBooks', () => {
   it('matches a book by title', () => {
-    const hits = searchBooks(BOOKS, 'drama');
+    const hits = searchBooks(BOOKS, 'economics');
     expect(hits).toHaveLength(1);
-    expect(hits[0].to).toBe('/library/hons-231101');
-    expect(hits[0].metaBn).toContain('১২টি অধ্যায়');
+    expect(hits[0].to).toBe('/library/hsc-economics-1st-paper');
+    expect(hits[0].metaBn).toContain('৩টি অধ্যায়');
   });
 
   it('matches a book by Bangla title', () => {
@@ -109,13 +110,13 @@ describe('searchBooks', () => {
   });
 
   it('matches by department and paper code', () => {
-    expect(searchBooks(BOOKS, 'English')).toHaveLength(1);
-    expect(searchBooks(BOOKS, '231101')).toHaveLength(1);
+    expect(searchBooks(BOOKS, 'Humanities')).toHaveLength(1);
+    expect(searchBooks(BOOKS, 'HSC-ECONOMICS-1ST-PAPER')).toHaveLength(1);
   });
 
-  it('normalises Bengali digits so "৩" matches "3"', () => {
-    expect(searchBooks(BOOKS, '3rd')).toHaveLength(1);
-    expect(searchBooks(BOOKS, '৩rd')).toHaveLength(1);
+  it('normalises Bengali digits so "১" matches "1"', () => {
+    expect(searchBooks(BOOKS, '1st')).toHaveLength(1);
+    expect(searchBooks(BOOKS, '১st')).toHaveLength(1);
   });
 
   it('returns nothing for an empty query and for no match', () => {

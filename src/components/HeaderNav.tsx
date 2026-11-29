@@ -274,7 +274,6 @@ const MENUS: Menu[] = [
       { to: '/class/class-6-8', bn: 'শ্রেণি ৬–৮', en: 'Class 6–8' },
       { to: '/class/class-9-10', bn: 'শ্রেণি ৯–১০', en: 'Class 9–10' },
       { to: '/class/hsc', bn: 'HSC', en: 'HSC' },
-      { to: '/class/honours-masters', bn: 'অনার্স ও মাস্টার্স', en: 'Honours & Masters' },
       { to: '/library', bn: 'লাইব্রেরি', en: 'Library' },
       { to: '/directory', bn: 'শিক্ষা নির্দেশিকা', en: 'Education Directory' },
     ],

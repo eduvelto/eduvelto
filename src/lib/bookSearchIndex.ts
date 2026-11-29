@@ -5,13 +5,13 @@
 // - The homepage ALREADY does one cached Firestore read per session
 //   for Popular Books / stats (getAllPublishedBooksCached in
 //   content.ts — a module-level promise cache; a rejected first
-//   attempt clears itself so a retry re-reads). That list is 609 full
+//   attempt clears itself so a retry re-reads). That list is 170 full
 //   Book rows. Re-filtering it per keystroke would add ZERO extra
 //   reads — but it still means the search only works after that
-//   609-doc read resolves, and it keeps the search coupled to the
+//   170-doc read resolves, and it keeps the search coupled to the
 //   Popular Books load.
 // - So the PRIMARY source is a compact STATIC index file,
-//   /book-search-index.json (~78 KB for all 609 books: id + title +
+//   /book-search-index.json (~28 KB for all 170 books: id + title +
 //   subject + classLevel ONLY — no chapter/question payloads, no
 //   lesson text, nothing login-gated). It is generated at build /
 //   prerender time from the same book list the prerender already

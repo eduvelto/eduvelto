@@ -105,8 +105,8 @@ export default function LibraryPage() {
   const levelEmpty = !!selectedLevel && !selectedLevel.educationType;
 
   // Translate the class filter into server-side BookFilters. A level with
-  // one classLevel maps to that value; Honours & Masters (4 years) maps to
-  // educationType only — every Higher book belongs to the level.
+  // one classLevel maps to that value; a level with several maps to
+  // educationType only.
   const filters: BookFilters = useMemo(() => {
     if (classFilter.startsWith('level:')) {
       const def = levelOfClassFilter(classFilter);

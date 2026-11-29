@@ -3,9 +3,10 @@
 // HONESTY RULES (binding — the CEO mockups are full of fake sample
 // numbers: 1.28M users, 8.72M views, 520K tests, ৳2.48L revenue,
 // 24 team members, 12,842 verified content, "Platform Rank #1").
-// The real platform today: ~4 users, 609 books, 1014 exams, 23,259
-// questions (effective after the 25 Nov 2026 NCTB crons — 23,346 in
-// the 24 Nov backup minus the 87 questions the crons remove), ৳0 revenue, 1 staff account (the owner), 0 verified
+// The real platform today: ~4 users, 170 books, 492 exams, 9,945
+// questions (after the 30 Nov 2026 Honours deletion — 439 books,
+// 522 exams and 13,314 lesson questions removed by owner order;
+// before that 609 books, 1,014 exams, 23,259 questions), ৳0 revenue, 1 staff account (the owner), 0 verified
 // teachers, no view/engagement/retention tracking, no team system on
 // main, no paid products. Every number on the CEO screens comes from
 // a live count() attempt below, or from the LAST-VERIFIED constants
@@ -16,28 +17,26 @@
 import { collection, getCountFromServer, getDocs, limit, orderBy, query, where } from 'firebase/firestore';
 import type { CollectionReference, Firestore, Query, DocumentData } from 'firebase/firestore';
 
-/** Last verified by the website audit against the 24 Nov 2026 pre-deploy snapshot (7,105 docs) + live /library check, 24 Nov 2026.
- * `questions` is the POST-CRON figure (23,259), effective after the
- * 25 Nov 2026 NCTB crons remove 87 questions from the 24 Nov backup
- * total of 23,346 — see the M8 prepared script in
- * full-site-audit-fixes-evidence/scripts/, which recomputes it from
- * live data after the 15:30 cron. */
+/** Last verified 30 Nov 2026 (Honours deletion — counts re-verified
+ * against the post-delete Firestore backup: books 170, quizzes 492,
+ * lesson questions 9,945).
+ * `questions` is the lesson-question total in the live library. */
 export const LAST_VERIFIED_INVENTORY = {
-  books: 609,
-  exams: 1014,
-  questions: 23259,
+  books: 170,
+  exams: 492,
+  questions: 9945,
   /** Human-readable source shown under every fallback value. */
-  checkedBn: '২৪ নভেম্বর ২০২৬ যাচাই করা',
-  checkedEn: 'verified 24 Nov 2026',
+  checkedBn: '৩০ নভেম্বর ২০২৬ যাচাই করা',
+  checkedEn: 'verified 30 Nov 2026',
 } as const;
 
 export interface CeoCounts {
   /** Live users count, or null when count() failed (quota). */
   users: number | null;
-  /** Live Published books count, or the last-verified 609. */
+  /** Live Published books count, or the last-verified 170. */
   books: number;
   booksLive: boolean;
-  /** Live Published quizzes count, or the last-verified 1014. */
+  /** Live Published quizzes count, or the last-verified 492. */
   exams: number;
   examsLive: boolean;
   /** Questions are inside quiz documents — no live count exists. */

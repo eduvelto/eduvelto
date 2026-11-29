@@ -103,7 +103,7 @@ export const ORGANIZATION_JSON_LD = {
   logo: LOGO_URL,
   slogan: 'Learn • Grow • Achieve',
   description:
-    'A Smarter World of Learning — a free Bangladeshi digital education and life services platform: a digital library, job and admission preparation with MCQ practice, career guidance and everyday life services, for students from Class 9 to Honours (SSC, HSC and Honours, plus Madrasa and Technical streams).',
+    'A Smarter World of Learning — a free Bangladeshi digital education and life services platform: a digital library, job and admission preparation with MCQ practice, career guidance and everyday life services, for students from Class 9 to HSC (SSC and HSC, plus Madrasa and Technical streams).',
   foundingDate: '2026',
   foundingLocation: {
     '@type': 'Place',
@@ -885,16 +885,6 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
     titleEn: 'HSC — Books, Lessons & Exams | Eduvelto',
     descriptionEn: 'HSC (Higher Secondary) — class-wise books, lessons and MCQ exams — completely free. Eduvelto.',
     crumbEn: 'HSC',
-  },
-  '/class/honours-masters': {
-    title: 'অনার্স ও মাস্টার্স — বই, পাঠ ও পরীক্ষা | Eduvelto',
-    description:
-      'অনার্স ও মাস্টার্স (উচ্চশিক্ষা) — শ্রেণিভিত্তিক বই, পাঠ ও MCQ পরীক্ষা — সম্পূর্ণ বিনামূল্যে। Eduvelto।',
-    crumb: 'অনার্স ও মাস্টার্স',
-    titleEn: 'Honours & Masters — Books, Lessons & Exams | Eduvelto',
-    descriptionEn:
-      'Honours & Masters (higher education) — class-wise books, lessons and MCQ exams — completely free. Eduvelto.',
-    crumbEn: 'Honours & Masters',
   },
   // Audit M12 (24 Nov 2026): Technical + Madrasa levels added —
   // 72 Technical books and 35 Madrasa books are live in the library.

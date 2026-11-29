@@ -151,11 +151,11 @@ describe('AnnouncementTicker content (owner 25 Nov 10:03 + 18:01)', () => {
       expect(htmlEn).toContain(esc(f.en));
     }
     // The library item carries the live counts (real numbers only).
-    expect(html).toContain('৬০৯টি বই');
-    expect(html).toContain('২,৩০৭টি অধ্যায়');
-    expect(html).toContain('২৩,২৫৯টি প্রশ্ন');
-    expect(htmlEn).toContain('609 books');
-    expect(htmlEn).toContain('23,259 questions');
+    expect(html).toContain('১৭০টি বই');
+    expect(html).toContain('৭৯২টি অধ্যায়');
+    expect(html).toContain('৯,৯৪৫টি প্রশ্ন');
+    expect(htmlEn).toContain('170 books');
+    expect(htmlEn).toContain('9,945 questions');
   });
 
   it('rotates all 282 live tools, one item each — including the Lab Test Checker (owner lifted the MBBS-review gate 27 Nov 12:13)', async () => {

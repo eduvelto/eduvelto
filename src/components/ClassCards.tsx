@@ -1,7 +1,7 @@
 // Eduvelto — class-wise cards (stage 3: class-wise homepage + mobile app).
 //
-// One card per level (Class 6–8, Class 9–10, HSC, Honours &
-// Masters, Technical, Madrasa). Each card carries its class-wise
+// One card per level (Class 6–8, Class 9–10, HSC,
+// Technical, Madrasa). Each card carries its class-wise
 // colour identity (see lib/classLevels.ts for the AA-checked
 // accents), a CSS/SVG illustration only — no photos, no paid
 // assets — the class name, the REAL live book count, and an

@@ -96,9 +96,9 @@ describe('legal pages — rendered copy (both languages)', () => {
     }
   });
 
-  it('About states the honest library size (609 books)', async () => {
-    expect(await renderComponent('bn', '../../pages/AboutPage')).toContain('৬০৯টি বই');
-    expect(await renderComponent('en', '../../pages/AboutPage')).toContain('609 books');
+  it('About states the honest library size (170 books)', async () => {
+    expect(await renderComponent('bn', '../../pages/AboutPage')).toContain('১৭০টি বই');
+    expect(await renderComponent('en', '../../pages/AboutPage')).toContain('170 books');
   });
 
   it('Terms carries the educational disclaimer — no guaranteed results', async () => {

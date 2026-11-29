@@ -21,16 +21,17 @@
 // the honest empty state — it NEVER shows another class's books.
 //
 // FIELD-VALUE MAPPING (grounded in scripts/load-library-content.mjs,
-// which writes the books collection):
-//   books.educationType: 'Higher' | 'Madrasa' | 'SSC' | 'HSC' |
-//     'Technical' | (Class 1-5 generic folders — not in the 609)
-//   books.board: 'National University' | 'Board of Intermediate and
+// which writes the books collection; Honours removed 30 Nov 2026):
+//   books.educationType: 'Madrasa' | 'SSC' | 'HSC' |
+//     'Technical' | (Class 1-5 generic folders — not in the 170)
+//   books.board: 'Board of Intermediate and
 //     Secondary Education' | 'Bangladesh Madrasa Education Board' |
 //     'Bangladesh Technical Education Board'
-//   books.program: 'Honours' | stream ('Science', ...) | madrasa level
+//   books.program: stream ('Science', ...) | madrasa level
 //     ('Alim', ...) | trade
-//   books.classLevel: '1st Year'..'4th Year' | 'SSC' | 'HSC' | level/trade
-//   books.department: 'English' | 'Science' | ... (Honours: DEPT_NAMES)
+//   books.classLevel: 'SSC' | 'HSC' | level/trade
+//   books.department: 'Science' | 'Commerce' | 'Humanities' |
+//     'Madrasa' | trade
 // The profile stores the same human values (free text in the UI), and
 // this module maps the profile's lowercase educationType enum to the
 // book values. Board is matched only when it exactly equals a known

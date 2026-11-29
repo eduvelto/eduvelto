@@ -21,7 +21,7 @@
 // as LibraryPage; plain browsing/filtering never touches that cache.
 //
 // Deep links: ?stream= ?level= ?class= ?group= ?q=
-// Legacy: ?type= maps to stream (+level when unambiguous: SSC/HSC/Higher),
+// Legacy: ?type= maps to stream (+level when unambiguous: SSC/HSC),
 // ?dept= is an alias for ?group=.
 // Class 1–5 / 6–8 have ZERO books and are NOT cascade options (owner:
 // "ja nai bad diba") — their Coming Soon state lives on the class
@@ -80,7 +80,6 @@ export default function DirectoryPage() {
     }
     const type = searchParams.get('type') ?? '';
     if (type === 'SSC' || type === 'HSC') return 'general';
-    if (type === 'Higher') return 'higher';
     if (type === 'Madrasa') return 'madrasa';
     if (type === 'Technical') return 'technical';
     return '';
@@ -92,7 +91,6 @@ export default function DirectoryPage() {
     const type = searchParams.get('type') ?? '';
     if (type === 'SSC') return 'Secondary';
     if (type === 'HSC') return 'Higher Secondary';
-    if (type === 'Higher') return 'Honours';
     return '';
   });
   const [classLevel, setClassLevel] = useState(() => {

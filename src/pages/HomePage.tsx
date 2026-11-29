@@ -212,8 +212,8 @@ const SECTIONS = [
     badgeMobileOnly: false,
     titleBn: 'শিক্ষা কার্যক্রম',
     titleEn: 'Academic Learning',
-    descBn: 'Class 9–10, HSC, Madrasa, Technical, Honours & Masters',
-    descEn: 'Class 9–10, HSC, Madrasa, Technical, Honours & Masters',
+    descBn: 'Class 9–10, HSC, Madrasa, Technical',
+    descEn: 'Class 9–10, HSC, Madrasa, Technical',
     ctaBn: 'পড়া শুরু করুন',
     ctaEn: 'Start Learning',
   },
@@ -568,8 +568,8 @@ export default function HomePage() {
   const hasProgress = progress !== null && (progress.lessons > 0 || progress.attempted > 0 || progress.quizAttempts > 0);
 
   // Live education counts — computed from the fetched books, never
-  // hard-coded. educationType values are the loader's: Higher (অনার্স
-  // ও মাস্টার্স), Technical, HSC, Madrasa, SSC. Class 1–5 / 6–8 have
+  // hard-coded. educationType values are the loader's: Technical,
+  // HSC, Madrasa, SSC. Class 1–5 / 6–8 have
   // no books (0) — the /class dashboards show the honest not-ready
   // state for them. P0-2: when the prerendered home payload is
   // present, the counts come from it (zero reads); the live path
@@ -579,12 +579,6 @@ export default function HomePage() {
   const booksLoaded = homeStats !== null || books !== null;
   const countByType = (type: string) =>
     homeStats ? (homeStats.countsByType[type] ?? 0) : (books ?? []).filter((b) => b.educationType === type).length;
-  const honoursCount = homeStats
-    ? homeStats.honoursCount
-    : (books ?? []).filter((b) => b.educationType === 'Higher' && b.program === 'Honours').length;
-  const mastersCount = homeStats
-    ? homeStats.mastersCount
-    : (books ?? []).filter((b) => /master/i.test(b.program ?? '')).length;
   const totalBooks = homeStats ? homeStats.totalCount : books ? books.length : null;
   // Popular Books: payload entries carry id/title/questionCount (+
   // subtitle/meta fields); the live path keeps full Book rows. Both
@@ -608,11 +602,9 @@ export default function HomePage() {
     count: number | null;
     notReady: boolean;
   }[] = [
-    { to: '/class', icon: '📚', bn: 'Class 9 – Honours', en: 'Class 9 – Honours', descBn: 'নবম থেকে অনার্স — সব শ্রেণি এক জায়গায়', descEn: 'Class 9 to Honours — all classes in one place', count: null, notReady: false },
+    { to: '/class', icon: '📚', bn: 'সব শ্রেণি', en: 'All Classes', descBn: 'সব শ্রেণি এক জায়গায়', descEn: 'All classes in one place', count: null, notReady: false },
     { to: '/library?type=Madrasa', icon: '🕌', bn: 'Madrasa', en: 'Madrasa', descBn: 'মাদ্রাসা শিক্ষার বই', descEn: 'Madrasa education books', count: countByType('Madrasa'), notReady: false },
     { to: '/library?type=Technical', icon: '⚙️', bn: 'Technical', en: 'Technical', descBn: 'কারিগরি শিক্ষার বই', descEn: 'Technical education books', count: countByType('Technical'), notReady: false },
-    { to: '/class/honours-masters', icon: '🎓', bn: 'Honours', en: 'Honours', descBn: 'অনার্সের বই', descEn: 'Honours books', count: honoursCount, notReady: false },
-    { to: '/class/honours-masters', icon: '🎓', bn: 'Masters', en: 'Masters', descBn: 'মাস্টার্সের বই', descEn: 'Masters books', count: mastersCount, notReady: false },
     { to: '/library', icon: '📖', bn: 'Books', en: 'Books', descBn: 'ডিজিটাল লাইব্রেরি', descEn: 'Digital library', count: totalBooks, notReady: false },
     { to: '/library', icon: '▶️', bn: 'Lessons', en: 'Lessons', descBn: 'বইয়ের ভেতরে পাঠ', descEn: 'Lessons inside the books', count: null, notReady: false },
     { to: '/exam', icon: '📝', bn: 'Exams', en: 'Exams', descBn: 'মডেল টেস্ট ও MCQ পরীক্ষা', descEn: 'Model tests and MCQ exams', count: null, notReady: false },
@@ -895,7 +887,7 @@ export default function HomePage() {
         {/* Hero: light gradient + wordmark, NO photos (see file header). */}
         <section className="ev-home-hero" aria-label={t({ bn: 'Eduvelto', en: 'Eduvelto' })}>
           <p className="ev-home-hero-eyebrow">
-            <span>{t({ bn: 'নবম শ্রেণি থেকে অনার্স — সম্পূর্ণ শিক্ষা প্ল্যাটফর্ম', en: 'A complete education platform — from Class 9 to Honours' })}</span>
+            <span>{t({ bn: 'নবম শ্রেণি থেকে এইচএসসি — সম্পূর্ণ শিক্ষা প্ল্যাটফর্ম', en: 'A complete education platform — from Class 9 to HSC' })}</span>
           </p>
           <h1 className="ev-home-wordmark" aria-label="Eduvelto — Learn • Grow • Achieve">
             <span className="ev-home-wordmark-edu">Edu</span>

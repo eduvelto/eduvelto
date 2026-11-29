@@ -7,7 +7,7 @@
 // text is login-gated and must never leak to signed-out users), but
 // everything public and listable is:
 //
-//   - 609 library books (title, paper code, department, subject,
+//   - 170 library books (title, paper code, department, subject,
 //     class level, education type) — loaded once per session via the
 //     same cached list LibraryPage uses (getAllPublishedBooksCached)
 //   - 14 job exam hubs + admissions hub + NU groups (static defs)
@@ -106,7 +106,7 @@ const STATIC_PAGES: Omit<SearchResult, 'id'>[] = [
   { kind: 'job', titleBn: 'ভাইভা প্রস্তুতি', titleEn: 'Viva Preparation', descBn: 'চাকরির ভাইভার প্রস্তুতি নির্দেশিকা', descEn: 'Job viva preparation guide', to: '/jobs/viva', metaBn: 'নির্দেশিকা', metaEn: 'Guide' },
   { kind: 'job', titleBn: 'ক্যারিয়ার নির্দেশিকা', titleEn: 'Career Guide', descBn: 'ক্যারিয়ার পরিকল্পনার নির্দেশিকা', descEn: 'Career planning guide', to: '/jobs/career', metaBn: 'নির্দেশিকা', metaEn: 'Guide' },
   { kind: 'job', titleBn: 'সিভি তৈরি', titleEn: 'CV Writing', descBn: 'সিভি লেখার নির্দেশিকা', descEn: 'CV writing guide', to: '/jobs/cv', metaBn: 'নির্দেশিকা', metaEn: 'Guide' },
-  { kind: 'page', titleBn: 'ডিজিটাল লাইব্রেরি', titleEn: 'Digital Library', descBn: '৬০৯টি বই, ২৩০৭টি অধ্যায় — বিনামূল্যে পড়ুন', descEn: '609 books, 2,307 chapters — read free', to: '/library', metaBn: 'লাইব্রেরি', metaEn: 'Library' },
+  { kind: 'page', titleBn: 'ডিজিটাল লাইব্রেরি', titleEn: 'Digital Library', descBn: '১৭০টি বই, ৭৯২টি অধ্যায় — বিনামূল্যে পড়ুন', descEn: '170 books, 792 chapters — read free', to: '/library', metaBn: 'লাইব্রেরি', metaEn: 'Library' },
   { kind: 'page', titleBn: 'শিক্ষা নির্দেশিকা', titleEn: 'Education Directory', descBn: 'শ্রেণি ও বিষয় অনুযায়ী বইয়ের নির্দেশিকা', descEn: 'Book directory by class and subject', to: '/directory', metaBn: 'নির্দেশিকা', metaEn: 'Directory' },
   { kind: 'page', titleBn: 'আমার অগ্রগতি', titleEn: 'My Progress', descBn: 'আপনার পড়াশোনার অগ্রগতি — লগইন প্রয়োজন', descEn: 'Your study progress — sign-in required', to: '/progress', metaBn: 'অগ্রগতি', metaEn: 'Progress' },
   { kind: 'page', titleBn: 'BCS ইংরেজি — Tense', titleEn: 'BCS English — Tense', descBn: 'বিনামূল্যে নমুনা পাঠ — Tense', descEn: 'Free sample lesson — Tense', to: '/learn/bcs-english-tense', metaBn: 'নমুনা পাঠ', metaEn: 'Sample lesson' },
@@ -237,7 +237,7 @@ export interface GlobalSearchResults {
 /** Static-only results (no network): jobs, opportunities, services,
  * pages. Pure — the Search page renders these instantly while the
  * book list loads (website audit, 24 Nov 2026 — cold search showed
- * only a spinner for ~20s because everything waited on the 609-doc
+ * only a spinner for ~20s because everything waited on the 170-doc
  * book read). */
 export function globalSearchStatic(rawQuery: string): GlobalSearchResults {
   const query = rawQuery.trim();

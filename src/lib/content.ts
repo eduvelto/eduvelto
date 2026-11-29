@@ -291,7 +291,7 @@ function directoryConstraints(filters: DirectoryFilters): QueryConstraint[] {
 // function does. It is the single translation point: the DirectoryPage
 // never builds DirectoryFilters by hand.
 //
-// Translation table (verified against the live inventory, 609 books):
+// Translation table (verified against the live inventory, 170 books):
 //   general + level Secondary        -> type 'SSC'
 //   general + level Higher Secondary -> type 'HSC'
 //   general + level All              -> type IN ['SSC','HSC']  (needs the V-1 probe)
@@ -302,9 +302,7 @@ function directoryConstraints(filters: DirectoryFilters): QueryConstraint[] {
 //                                      whose live value is 'Madrasa')
 //   technical + level                -> type 'Technical', program == classLevel == level
 //                                      (group == level; department == level too)
-//   higher + level 'Honours'         -> type 'Higher', program 'Honours'
-//   higher + class 'Nth Year'        -> classLevel 'Nth Year'
-//   higher + group                   -> department '<department>'
+//   (Higher stream removed 30 Nov 2026 with the Honours deletion.)
 //
 // ONE-LINE SWITCH (when live rows carry stream/level/group): replace this
 // function with a direct mapping —
@@ -424,8 +422,8 @@ export async function listPublishedBooksPage(
  * fetched through the paginated lister one classLevel at a time.
  *
  * H3 (security audit 22 Nov 2026): the class dashboard used to call the
- * unbounded listPublishedBooks() — every visit read ALL 609 Published
- * books. This reads only this class's rows (Honours 439, HSC 37, SSC 26,
+ * unbounded listPublishedBooks() — every visit read ALL 170 Published
+ * books. This reads only this class's rows (HSC 37, SSC 26,
  * Classes 1–8 0). Same index-safe shape as listPublishedBooksPage
  * (equality filters + orderBy(documentId())), so no composite index is
  * needed. Full pages are walked because the dashboard shows exact counts
@@ -578,7 +576,7 @@ export async function listPublishedDirectoryPage(
 // full Published list ONCE per session and searches it client-side (exactly
 // the old behaviour, but only when the user actually searches — plain
 // browsing and filtering never touch this cache). The cache is module-level
-// so navigating away and back does not re-pay the 609 reads.
+// so navigating away and back does not re-pay the 170 reads.
 let allBooksCache: Promise<Book[]> | null = null;
 export function getAllPublishedBooksCached(): Promise<Book[]> {
   if (!allBooksCache) {

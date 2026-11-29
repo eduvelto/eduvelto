@@ -65,7 +65,7 @@ export default function AboutPage() {
         </div>
         <div className="ev-card ev-card-hover">
           <Link to="/library" style={{ fontWeight: 700, color: 'var(--heading)' }}>{t({ bn: 'ডিজিটাল লাইব্রেরি', en: 'Digital Library' })}</Link>
-          <p style={{ margin: '6px 0 0', color: 'var(--muted)', fontSize: 14 }}>{t({ bn: 'বই, প্রশ্নোত্তর ও সহজ ব্যাখ্যাসহ পরীক্ষার প্রস্তুতি (শ্রেণি ৯–১০, এইচএসসি, অনার্স ও মাস্টার্স)।', en: 'Exam preparation with books, Q&A and simple explanations (Class 9–10, HSC, Honours and Masters).' })}</p>        </div>
+          <p style={{ margin: '6px 0 0', color: 'var(--muted)', fontSize: 14 }}>{t({ bn: 'বই, প্রশ্নোত্তর ও সহজ ব্যাখ্যাসহ পরীক্ষার প্রস্তুতি (শ্রেণি ৯–১০, এইচএসসি)।', en: 'Exam preparation with books, Q&A and simple explanations (Class 9–10, HSC).' })}</p>        </div>
         <div className="ev-card ev-card-hover">
           <Link to="/directory" style={{ fontWeight: 700, color: 'var(--heading)' }}>{t({ bn: 'শিক্ষা নির্দেশিকা', en: 'Education Directory' })}</Link>
           <p style={{ margin: '6px 0 0', color: 'var(--muted)', fontSize: 14 }}>{t({ bn: 'ধাপে ধাপে বিষয় ও বই খুঁজুন: শিক্ষার ধারা → বোর্ড → প্রোগ্রাম → শ্রেণি → বিষয়।', en: 'Find subjects and books step by step: education stream → board → programme → class → subject.' })}</p>
@@ -81,14 +81,15 @@ export default function AboutPage() {
 
       {/* Live counts + what Eduvelto is NOT (24 Nov 2026, brand-SEO
           wave 1, trust draft §1): the counts are the live library
-          numbers (609 books / 2,307 chapters / 23,259 questions),
+          numbers (170 books / 792 chapters / 9,945 questions, after
+          the 30 Nov 2026 Honours deletion),
           the 35 published BCS English questions and the 7 Opportunity
           Hub listings. Only classes with books are named (28 Nov 2026:
           Class 1–5 and 6–8 have no books, so they are not listed). */}
       <p style={{ marginTop: 20, lineHeight: 1.7 }}>
         {t({
-          bn: 'আজ Eduvelto-তে আছে: ডিজিটাল লাইব্রেরিতে ৬০৯টি বই, ২,৩০৭টি অধ্যায় ও ২৩,২৫৯টি প্রশ্ন; বিসিএস ইংরেজির ৩৫টি যাচাইকৃত প্রশ্ন; Opportunity Hub-এ ৭টি যাচাইকৃত সুযোগের তালিকা। শ্রেণি ৯–১০, এইচএসসি ও অনার্স–মাস্টার্সের বই লাইব্রেরিতে আছে। পরীক্ষা MCQ ও লিখিত — দুই ধরনেরই আছে। পড়া ও পরীক্ষা দেওয়ার জন্য লগইন করতে হয়; লাইব্রেরি ও তথ্যভিত্তিক পাতা সবার জন্য উন্মুক্ত।',
-          en: 'Eduvelto today: a digital library of 609 books, 2,307 chapters and 23,259 questions; 35 verified BCS English questions; 7 verified Opportunity Hub listings. Books for Class 9–10, HSC and Honours–Masters are in the library. Exams are MCQ and written. Reading and taking exams needs a login; the library and information pages are open to everyone.',
+          bn: 'আজ Eduvelto-তে আছে: ডিজিটাল লাইব্রেরিতে ১৭০টি বই, ৭৯২টি অধ্যায় ও ৯,৯৪৫টি প্রশ্ন; বিসিএস ইংরেজির ৩৫টি যাচাইকৃত প্রশ্ন; Opportunity Hub-এ ৭টি যাচাইকৃত সুযোগের তালিকা। শ্রেণি ৯–১০ ও এইচএসসির বই লাইব্রেরিতে আছে। পরীক্ষা MCQ ও লিখিত — দুই ধরনেরই আছে। পড়া ও পরীক্ষা দেওয়ার জন্য লগইন করতে হয়; লাইব্রেরি ও তথ্যভিত্তিক পাতা সবার জন্য উন্মুক্ত।',
+          en: 'Eduvelto today: a digital library of 170 books, 792 chapters and 9,945 questions; 35 verified BCS English questions; 7 verified Opportunity Hub listings. Books for Class 9–10 and HSC are in the library. Exams are MCQ and written. Reading and taking exams needs a login; the library and information pages are open to everyone.',
         })}
       </p>
 
