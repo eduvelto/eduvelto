@@ -72,9 +72,10 @@
 .ev-rd-hub-rose { background: #fce4ec; border-color: #f8bbd0; }
 .ev-rd-hub-note { display: inline-block; align-self: flex-start; font-size: 12px; font-weight: 700; color: var(--amber-dark-text); background: var(--amber-soft); border-radius: 999px; padding: 2px 10px; }
 @media (min-width: 769px) {
-  /* Six hub cards since the question-maker card (25 Nov 2026) joined
-     the five from the sections audit — one row of six on desktop. */
-  .ev-rd-hubs { grid-template-columns: repeat(6, 1fr); gap: 12px; }
+  /* Five hub cards since the AI Life Assistant + Everyday Life
+     Services cards merged into one (30 Nov 2026, owner order) —
+     one row of five on desktop. */
+  .ev-rd-hubs { grid-template-columns: repeat(5, 1fr); gap: 12px; }
   .ev-rd-hub h2, .ev-rd-hub h3 { font-size: 16px; }
 }
 html[data-theme="dark"] .ev-rd-hub-green { background: #14352a; border-color: #1f4d3a; }

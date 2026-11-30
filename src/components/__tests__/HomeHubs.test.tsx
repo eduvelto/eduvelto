@@ -1,14 +1,16 @@
 // Eduvelto — homepage hub-cards tests (owner 25 Nov 2026 18:39: the
 // question-maker belongs IN the hub-cards row — "ai jaigar modde dite
-// bolci j seta" — with the cards made smaller so all six fit:
-// "agola cuto kore sekane modde kane ata bosiye daw").
+// bolci j seta" — with the cards made smaller so all fit:
+// "agola cuto kore sekane modde kane ata bosiye daw"). Owner 30 Nov
+// 2026: the AI Life Assistant + Everyday Life Services cards merged
+// into one "AI ও সেবা" card, so the row is five cards now.
 //
 // HomePage pulls in router + Firestore imports, so — exactly like
 // AnnouncementTicker.test.tsx and HomeTabs.test.tsx — this asserts on
 // the component + CSS source instead of rendering the whole page.
 // The rendered Playwright probe is the proof the card actually
-// renders and links. Asserts: six hub cards in order with the
-// question-maker 2nd, its href/copy, the compact sizing (6-column
+// renders and links. Asserts: five hub cards in order with the
+// question-maker 2nd, its href/copy, the compact sizing (5-column
 // desktop grid, min-width: 0 so the row cannot overflow), the rose
 // tint, the 6th tab still intact, and no competitor name anywhere.
 import { describe, expect, it } from 'vitest';
@@ -25,9 +27,9 @@ function hubsBlock(): string {
 }
 
 describe('homepage hub cards', () => {
-  it('has six hub cards, question-maker 2nd (right after education)', () => {
+  it('has five hub cards, question-maker 2nd (right after education)', () => {
     const ids = [...hubsBlock().matchAll(/id: '([^']+)'/g)].map((m) => m[1]);
-    expect(ids).toEqual(['education', 'question-maker', 'jobs', 'opportunity', 'ai', 'life']);
+    expect(ids).toEqual(['education', 'question-maker', 'jobs', 'opportunity', 'ai-services']);
   });
 
   it('question-maker card links to /question-maker with the real copy', () => {
@@ -50,7 +52,7 @@ describe('homepage hub cards', () => {
   it('every hub has a destination, titles and descriptions in both languages', () => {
     const hubs = hubsBlock();
     for (const field of ["to: '", "titleBn: '", "titleEn: '", "descBn: '", "descEn: '"]) {
-      expect(hubs.match(new RegExp(field.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g'))!.length).toBe(6);
+      expect(hubs.match(new RegExp(field.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g'))!.length).toBe(5);
     }
     expect(hubs).not.toContain("to: ''");
   });
@@ -68,12 +70,12 @@ describe('homepage hub cards', () => {
     expect(PAGE_SRC).toContain("'question-maker': <HomeQuestionMakerPanel />");
   });
 
-  it('desktop grid fits six cards in one row', () => {
+  it('desktop grid fits five cards in one row', () => {
     const desktop = CSS_SRC.match(/@media \(min-width: 769px\) \{([\s\S]*?)\n\}/g);
     expect(desktop, 'desktop media block not found').not.toBeNull();
     const hubsDesktop = desktop!.find((b) => b.includes('.ev-rd-hubs'));
-    expect(hubsDesktop).toContain('grid-template-columns: repeat(6, 1fr)');
-    expect(hubsDesktop).not.toContain('repeat(5, 1fr)');
+    expect(hubsDesktop).toContain('grid-template-columns: repeat(5, 1fr)');
+    expect(hubsDesktop).not.toContain('repeat(6, 1fr)');
   });
 
   it('cards are compact and can shrink — the row cannot overflow', () => {

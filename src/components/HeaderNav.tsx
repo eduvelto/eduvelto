@@ -233,6 +233,40 @@ function LangDropdown() {
 
 const MENUS: Menu[] = [
   {
+    // 30 Nov 2026 (owner order + master plan Main Navigation):
+    // Spoken English and World Dictionary are top-level nav items.
+    // Only LIVE destinations — English L2–L5 are titles-only, never
+    // listed; every dictionary page below is live.
+    id: 'spoken',
+    bn: 'স্পোকেন ও ভাষা একাডেমি',
+    en: 'Spoken & Language Academy',
+    icon: <LanguageIcon />,
+    items: [
+      { to: '/english-course', bn: 'ইংলিশ কোর্স', en: 'English Course' },
+      { to: '/english-course/level-1', bn: 'লেভেল ১ — শিখতে শুরু করুন', en: 'Level 1 — Start Learning' },
+    ],
+  },
+  {
+    id: 'dictionary',
+    bn: 'ওয়ার্ল্ড ডিকশনারি',
+    en: 'World Dictionary',
+    icon: <BookIcon />,
+    items: [
+      { to: '/dictionary', bn: 'ডিকশনারি', en: 'Dictionary' },
+      { to: '/dictionary/translator', bn: 'অনুবাদক', en: 'Translator' },
+      { to: '/dictionary/pronunciation', bn: 'উচ্চারণ', en: 'Pronunciation' },
+      { to: '/dictionary/explorer', bn: 'শব্দ এক্সপ্লোরার', en: 'Word Explorer' },
+      { to: '/dictionary/vocabulary', bn: 'আমার শব্দভাণ্ডার', en: 'My Vocabulary' },
+      { to: '/dictionary/word-of-the-day', bn: 'আজকের শব্দ', en: 'Word of the Day' },
+      { to: '/dictionary/synonyms', bn: 'সমার্থক শব্দ', en: 'Synonyms' },
+      { to: '/dictionary/idioms', bn: 'বাগধারা', en: 'Idioms & Phrases' },
+      { to: '/dictionary/academic', bn: 'একাডেমিক', en: 'Academic' },
+      { to: '/dictionary/specialized', bn: 'বিশেষায়িত', en: 'Specialized' },
+      { to: '/dictionary/voice-search', bn: 'ভয়েস সার্চ', en: 'Voice Search' },
+      { to: '/dictionary/submit', bn: 'শব্দ জমা দিন', en: 'Submit a Word' },
+    ],
+  },
+  {
     id: 'jobs',
     bn: 'চাকরি প্রস্তুতি',
     en: 'Job Preparation',

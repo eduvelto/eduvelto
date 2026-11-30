@@ -222,9 +222,11 @@ const SECTIONS = [
   // led to the "coming soon" page.
 ];
 
-// The six hubs (owner brief §4 + mockups). Every destination is
-// live. The AI hub opens the live /ai-assistant (live AI chat since
-// 28 Nov 2026); no demo link is shown on the homepage.
+// The five hubs (owner brief §4 + mockups). Every destination is
+// live. The AI & Services hub opens the live /ai-assistant (live AI
+// chat since 28 Nov 2026); no demo link is shown on the homepage.
+// 30 Nov 2026 (owner order): the AI Life Assistant and Everyday
+// Life Services cards were merged into the single AI & Services card.
 const HUBS = [
   {
     id: 'education',
@@ -275,31 +277,21 @@ const HUBS = [
     noteEn: '',
   },
   {
-    id: 'ai',
+    // 30 Nov 2026 (owner order): the AI Life Assistant and Everyday
+    // Life Services hub cards are merged into ONE card — "AI ও সেবা".
+    // It opens the LIVE /ai-assistant (live AI chat since 28 Nov
+    // 2026). /life stays reachable from the AI & Services tab, the
+    // footer, the mobile menu and the ticker.
+    id: 'ai-services',
     to: '/ai-assistant',
     tint: 'ev-rd-hub-purple',
     icon: <RobotIcon />,
-    titleBn: 'AI Life Assistant',
-    titleEn: 'AI Life Assistant',
-    descBn: 'আপনার ব্যক্তিগত AI সহকারী',
-    descEn: 'Your personal AI assistant',
-    // AI Life Assistant rebase (24 Nov 2026): the hub card opens the
-    // LIVE /ai-assistant (live AI chat since 28 Nov 2026). No demo
-    // link is shown on the homepage.
+    titleBn: 'AI ও সেবা',
+    titleEn: 'AI & Services',
+    descBn: 'আপনার ব্যক্তিগত AI সহকারী ও দৈনন্দিন প্রয়োজনীয় সেবা',
+    descEn: 'Your personal AI assistant and everyday services',
     noteBn: 'হিসাব, চিঠি, সিভি ও দরকারি টুল — এখনই ব্যবহার করুন',
     noteEn: 'Calculators, letters, CV and daily tools — use now',
-  },
-  {
-    id: 'life',
-    to: '/life',
-    tint: 'ev-rd-hub-amber',
-    icon: <GlobeIcon />,
-    titleBn: 'Everyday Life Services',
-    titleEn: 'Everyday Life Services',
-    descBn: 'দৈনন্দিন প্রয়োজনীয় সেবা',
-    descEn: 'Everyday services you need',
-    noteBn: '',
-    noteEn: '',
   },
 ];
 
