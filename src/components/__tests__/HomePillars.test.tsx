@@ -2,16 +2,17 @@
 //
 // The mockup replaces the old hub cards (Education Hub / Question
 // Maker / Jobs / Opportunity / AI & Services) with "Explore Eduvelto"
-// — the five pillars from master plan §2 — plus a new hero (headline
-// + photo + search), a Popular Tools row of six, and a green strip.
+// — the seven pillars of the verified per-page plan (30 Nov 2026) —
+// plus a new hero (headline + photo + search), a Useful Tools row of
+// six, and a green strip.
 //
 // HomePage pulls in router + Firestore imports, so — exactly like
 // AnnouncementTicker.test.tsx and HomeTabs.test.tsx — this asserts on
 // the component + CSS source instead of rendering the whole page.
 // The rendered Playwright probe is the proof the cards actually
-// render and link. Asserts: five pillar cards in mockup order with
-// the mockup copy, every destination live, the hero image + headline
-// + chips, the six Popular Tools, the green strip, the 5-column
+// render and link. Asserts: seven pillar cards in plan order with
+// the plan copy, every destination live, the hero image + headline
+// + chips, the six Useful Tools, the green strip, the 4-column
 // desktop grid, and no competitor name anywhere.
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
@@ -27,7 +28,7 @@ function pillarsBlock(): string {
 }
 
 describe('homepage pillar cards', () => {
-  it('has the five pillars in mockup order', () => {
+  it('has the seven pillars in plan order', () => {
     const ids = [...pillarsBlock().matchAll(/id: '([^']+)'/g)].map((m) => m[1]);
     expect(ids).toEqual([
       'language-academy',
@@ -35,17 +36,21 @@ describe('homepage pillar cards', () => {
       'job-preparation',
       'admission-preparation',
       'useful-tools',
+      'library',
+      'question-maker',
     ]);
   });
 
-  it('every pillar links to its live destination with the mockup copy', () => {
+  it('every pillar links to its live destination with the plan copy', () => {
     const pillars = pillarsBlock();
     const expected: [string, string, string][] = [
-      ['language-academy', '/english-course', 'Learn any language from beginner to expert.'],
+      ['language-academy', '/english-course', 'Learn English step by step — from basics to confidence.'],
       ['world-dictionary', '/dictionary', 'Find accurate meanings, examples and more.'],
       ['job-preparation', '/jobs', 'Prepare for your dream job with expert resources.'],
       ['admission-preparation', '/admissions', 'Get ready for university and higher studies.'],
       ['useful-tools', '/tools', 'Boost productivity with powerful online tools.'],
+      ['library', '/library', 'NCTB books, lessons and exams — for every class.'],
+      ['question-maker', '/question-paper-generator', 'Build chapter-wise question papers — in simple steps.'],
     ];
     for (const [id, to, descEn] of expected) {
       const entry = pillars.match(new RegExp(`id: '${id}',([\\s\\S]*?)\\n  \\},`));
@@ -53,15 +58,24 @@ describe('homepage pillar cards', () => {
       expect(entry![1]).toContain(`to: '${to}'`);
       expect(entry![1]).toContain(descEn);
     }
-    for (const field of ["to: '", "titleBn: '", "titleEn: '", "descBn: '", "descEn: '"]) {
-      expect(pillars.match(new RegExp(field.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g'))!.length).toBe(5);
+    for (const field of ["to: '", "descBn: '", "descEn: '"]) {
+      expect(pillars.match(new RegExp(field.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g'))!.length).toBe(7);
     }
+    // The tools pillar titles are live templates with the real tool
+    // count, not quoted strings — so quoted titleBn/titleEn appear
+    // 6 times each.
+    expect(pillars.match(/titleBn: '/g)!.length).toBe(6);
+    expect(pillars).toContain('titleBn: `${bnNum(TOOLS_COUNT)}টি দরকারি টুল`');
+    expect(pillars.match(/titleEn: '/g)!.length).toBe(6);
+    expect(pillars).toContain('titleEn: `${TOOLS_COUNT} Useful Tools`');
   });
 
   it('the old hub cards are gone', () => {
     expect(PAGE_SRC).not.toContain('const HUBS = [');
     expect(PAGE_SRC).not.toContain("id: 'ai-services'");
-    expect(PAGE_SRC).not.toContain("id: 'question-maker'");
+    // NOTE: a pillar card with id 'question-maker' is legitimate now
+    // (the QPG pillar, 30 Nov 2026 plan) — only the old HUBS id
+    // would be a regression, and that is covered above.
   });
 
   it('hero has the mockup headline, photo and chips', () => {
@@ -77,9 +91,9 @@ describe('homepage pillar cards', () => {
     expect(PAGE_SRC).toContain("en: 'Explore Tools'");
   });
 
-  it('Popular Tools are the mockup six with live destinations', () => {
-    const tools = PAGE_SRC.match(/const POPULAR_TOOLS[^=]*= \[([\s\S]*?)\n\];/);
-    expect(tools, 'POPULAR_TOOLS not found').not.toBeNull();
+  it('Useful Tools are the mockup six with live destinations', () => {
+    const tools = PAGE_SRC.match(/const USEFUL_TOOLS[^=]*= \[([\s\S]*?)\n\];/);
+    expect(tools, 'USEFUL_TOOLS not found').not.toBeNull();
     for (const slug of [
       'ssc-hsc-gpa-calculator',
       'word-counter',
@@ -109,12 +123,12 @@ describe('homepage pillar cards', () => {
     expect(PAGE_SRC).not.toMatch(/Eproshnobank|Proshnobanai/);
   });
 
-  it('desktop grid fits five cards in one row', () => {
+  it('desktop grid fits seven cards in four columns', () => {
     const desktop = CSS_SRC.match(/@media \(min-width: 769px\) \{([\s\S]*?)\n\}/g);
     expect(desktop, 'desktop media block not found').not.toBeNull();
     const hubsDesktop = desktop!.find((b) => b.includes('.ev-rd-hubs'));
-    expect(hubsDesktop).toContain('grid-template-columns: repeat(5, 1fr)');
-    expect(hubsDesktop).not.toContain('repeat(6, 1fr)');
+    expect(hubsDesktop).toContain('grid-template-columns: repeat(4, 1fr)');
+    expect(hubsDesktop).not.toContain('repeat(5, 1fr)');
   });
 
   it('cards are compact and can shrink — the row cannot overflow', () => {
@@ -130,6 +144,8 @@ describe('homepage pillar cards', () => {
     // Brand colours (30 Nov 2026, owner = official direction): all pillar
     // icons share one deep-green circle — no per-pillar colours.
     expect(CSS_SRC).toContain('.ev-rd-hub-green .ev-rd-hub-icon,');
+    expect(CSS_SRC).toContain('.ev-rd-hub-library .ev-rd-hub-icon,');
+    expect(CSS_SRC).toContain('.ev-rd-hub-qpg .ev-rd-hub-icon { background: #0a3d2c; }');
     expect(CSS_SRC).toContain('background: #0a3d2c;');
     expect(CSS_SRC).not.toContain('#2e7d32');
     expect(CSS_SRC).not.toContain('#1565c0');
@@ -144,7 +160,7 @@ describe('homepage pillar cards', () => {
     for (const pastel of ['#e8f5e9', '#e3f2fd', '#f3e5f5', '#fff3e0', '#e0f2f1', '#fce4ec']) {
       expect(CSS_SRC).not.toContain(pastel);
     }
-    expect(CSS_SRC).toContain('.ev-rd-hub-green, .ev-rd-hub-blue, .ev-rd-hub-purple, .ev-rd-hub-amber, .ev-rd-hub-teal, .ev-rd-hub-rose { background: var(--card); border-color: var(--line); }');
+    expect(CSS_SRC).toContain('.ev-rd-hub-green, .ev-rd-hub-blue, .ev-rd-hub-purple, .ev-rd-hub-amber, .ev-rd-hub-teal, .ev-rd-hub-rose, .ev-rd-hub-library, .ev-rd-hub-qpg { background: var(--card); border-color: var(--line); }');
   });
 
   it('dark-green strip links are readable — white text, gold icons', () => {

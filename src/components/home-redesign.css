@@ -90,12 +90,16 @@
 .ev-rd-hub-blue .ev-rd-hub-icon,
 .ev-rd-hub-amber .ev-rd-hub-icon,
 .ev-rd-hub-purple .ev-rd-hub-icon,
-.ev-rd-hub-teal .ev-rd-hub-icon { background: #0a3d2c; }
+.ev-rd-hub-teal .ev-rd-hub-icon,
+.ev-rd-hub-library .ev-rd-hub-icon,
+.ev-rd-hub-qpg .ev-rd-hub-icon { background: #0a3d2c; }
 html[data-theme="dark"] .ev-rd-hub-green .ev-rd-hub-icon,
 html[data-theme="dark"] .ev-rd-hub-blue .ev-rd-hub-icon,
 html[data-theme="dark"] .ev-rd-hub-amber .ev-rd-hub-icon,
 html[data-theme="dark"] .ev-rd-hub-purple .ev-rd-hub-icon,
-html[data-theme="dark"] .ev-rd-hub-teal .ev-rd-hub-icon { background: #1e6b4a; }
+html[data-theme="dark"] .ev-rd-hub-teal .ev-rd-hub-icon,
+html[data-theme="dark"] .ev-rd-hub-library .ev-rd-hub-icon,
+html[data-theme="dark"] .ev-rd-hub-qpg .ev-rd-hub-icon { background: #1e6b4a; }
 
 /* ---------- Popular Tools (mockup: six pill tiles) ---------- */
 .ev-popular-tools .ev-rd-opp-tiles { grid-template-columns: repeat(2, 1fr); }
@@ -163,14 +167,14 @@ html[data-theme="dark"] .ev-home-sections .ev-home-card-skills .ev-home-card-ico
 .ev-rd-hub-cta { margin-top: auto; padding-top: 6px; font-size: 13px; font-weight: 700; color: var(--teal-text); }
 /* Brand colours (30 Nov 2026, owner): NO pastel card tints — every hub
    card is white on the warm-cream background. The tint classes stay in
-   the markup (pillar identity) but render identically. */
-.ev-rd-hub-green, .ev-rd-hub-blue, .ev-rd-hub-purple, .ev-rd-hub-amber, .ev-rd-hub-teal, .ev-rd-hub-rose { background: var(--card); border-color: var(--line); }
+   the markup (card identity) but render identically. */
+.ev-rd-hub-green, .ev-rd-hub-blue, .ev-rd-hub-purple, .ev-rd-hub-amber, .ev-rd-hub-teal, .ev-rd-hub-rose, .ev-rd-hub-library, .ev-rd-hub-qpg { background: var(--card); border-color: var(--line); }
 .ev-rd-hub-note { display: inline-block; align-self: flex-start; font-size: 12px; font-weight: 700; color: var(--amber-dark-text); background: var(--amber-soft); border-radius: 999px; padding: 2px 10px; }
 @media (min-width: 769px) {
-  /* Five hub cards since the AI Life Assistant + Everyday Life
-     Services cards merged into one (30 Nov 2026, owner order) —
-     one row of five on desktop. */
-  .ev-rd-hubs { grid-template-columns: repeat(5, 1fr); gap: 12px; }
+  /* Seven explore cards since Library + Question Maker joined the
+     grid (verified per-page plan, 30 Nov 2026) — four across on
+     desktop, so the row is 4 + 3. */
+  .ev-rd-hubs { grid-template-columns: repeat(4, 1fr); gap: 12px; }
   .ev-rd-hub h2, .ev-rd-hub h3 { font-size: 16px; }
 }
 /* Dark mode: tint classes stay neutral — the base dark card applies. */
@@ -237,9 +241,66 @@ html[data-theme="dark"] .ev-rd-hub-cta { color: var(--teal-text); }
 .ev-rd-stat { background: var(--forest); color: #fff; padding: 18px 12px; text-align: center; }
 .ev-rd-stat strong { display: block; font-size: 26px; line-height: 1.2; color: #fff; }
 .ev-rd-stat span { display: block; margin-top: 4px; font-size: 13px; color: #cfe3dd; }
+.ev-rd-stat small { display: block; margin-top: 2px; font-size: 12px; color: #d9a441; font-weight: 700; }
 @media (min-width: 769px) {
   .ev-rd-stats { grid-template-columns: repeat(4, 1fr); }
   .ev-rd-stat strong { font-size: 30px; }
+  /* Real Statistics (verified per-page plan, 30 Nov 2026): seven
+     stats in one row on desktop — narrower numbers so Bangla
+     figures (৭,৭৬৮) fit without wrapping. */
+  .ev-home-real-stats { grid-template-columns: repeat(7, 1fr); }
+  .ev-home-real-stats .ev-rd-stat strong { font-size: 24px; }
+}
+
+/* ---------- homepage final design (verified per-page plan, 30 Nov 2026) ---------- */
+/* Section-card stat line — the verified count under each big card. */
+.ev-home-card-stat { display: block; margin-top: 2px; font-size: 13px; font-weight: 700; color: var(--amber-dark-text); }
+/* Question Maker Featured Section — white card, gold eyebrow, deep-green CTA. */
+.ev-home-qpg { margin-top: 28px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); padding: 22px 20px; }
+.ev-home-qpg-eyebrow { margin: 0 0 8px; font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber-dark-text); }
+.ev-home-qpg h2 { margin: 0 0 8px; font-size: 24px; color: var(--heading); }
+.ev-home-qpg-sub { margin: 0 0 14px; font-size: 15px; line-height: 1.7; color: var(--muted-ivory); max-width: 720px; }
+.ev-home-qpg-prices { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+.ev-home-qpg-price { display: inline-flex; gap: 6px; align-items: center; font-size: 14px; font-weight: 600; color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; background: var(--bg); }
+.ev-home-qpg-price strong { color: var(--heading); }
+.ev-home-qpg-price-clean { border-color: var(--amber); background: var(--amber-soft); }
+.ev-home-qpg-steps { list-style: none; margin: 0 0 18px; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; counter-reset: qpg-step; }
+.ev-home-qpg-steps li { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; color: var(--ink); }
+.ev-home-qpg-step-num { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: #0a3d2c; color: #fff; font-size: 14px; font-weight: 800; }
+.ev-home-qpg-actions { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+.ev-home-qpg-actions a:not(.ev-btn) { font-weight: 700; color: var(--heading); }
+@media (min-width: 769px) {
+  .ev-home-qpg { padding: 28px; }
+  .ev-home-qpg-steps { grid-template-columns: repeat(4, 1fr); gap: 14px; }
+}
+/* Library Highlights — class selector chips + featured books. */
+.ev-home-lib-classes { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 16px; }
+.ev-home-lib-class { display: flex; flex-direction: column; gap: 2px; min-width: 0; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--card); padding: 10px 14px; text-decoration: none; color: var(--ink); }
+.ev-home-lib-class:hover { border-color: var(--line-strong); box-shadow: var(--shadow-sm); }
+.ev-home-lib-class strong { font-size: 15px; color: var(--heading); }
+.ev-home-lib-class span { font-size: 13px; font-weight: 700; color: var(--teal-text); }
+.ev-home-lib-class-empty span { color: var(--muted-ivory); font-weight: 600; }
+/* Why Eduvelto — six white cards, deep-green icon circles. */
+.ev-home-why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+.ev-home-why-card { border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); padding: 16px; min-width: 0; }
+.ev-home-why-icon { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; background: #0a3d2c; color: #fff; font-size: 20px; margin-bottom: 10px; }
+.ev-home-why-card h3 { margin: 0 0 4px; font-size: 16px; color: var(--heading); }
+.ev-home-why-card p { margin: 0; font-size: 13.5px; line-height: 1.6; color: var(--muted-ivory); }
+@media (min-width: 769px) {
+  .ev-home-why-grid { grid-template-columns: repeat(3, 1fr); gap: 14px; }
+}
+html[data-theme="dark"] .ev-home-why-icon { background: #1e6b4a; }
+/* Latest Updates — white cards with date + category + Read More. */
+.ev-home-updates { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.ev-home-update { border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--card); padding: 14px; min-width: 0; }
+.ev-home-update-date { display: inline-block; font-size: 12px; font-weight: 700; color: var(--teal-text); background: var(--teal-soft); border-radius: var(--radius-sm); padding: 4px 8px; margin-right: 8px; }
+.ev-home-update-cat { display: inline-block; font-size: 12px; font-weight: 700; color: var(--amber-dark-text); background: var(--amber-soft); border-radius: 999px; padding: 4px 10px; }
+.ev-home-update h3 { margin: 10px 0 8px; font-size: 15px; line-height: 1.5; }
+.ev-home-update h3 a { color: var(--heading); text-decoration: none; }
+.ev-home-update h3 a:hover { text-decoration: underline; }
+.ev-home-update-more { font-size: 13.5px; font-weight: 700; color: var(--heading); }
+@media (min-width: 769px) {
+  .ev-home-updates { grid-template-columns: repeat(3, 1fr); gap: 14px; }
 }
 
 /* ---------- updates list (real dated items only) ---------- */

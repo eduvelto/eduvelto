@@ -143,6 +143,26 @@ function LanguageIcon() {
     </svg>
   );
 }
+function LibraryIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+      <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+      <path d="M9 7h7" />
+      <path d="M9 11h7" />
+    </svg>
+  );
+}
+function DocIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+      <path d="M14 2v6h6" />
+      <path d="M9 13h6" />
+      <path d="M9 17h6" />
+    </svg>
+  );
+}
 
 /**
  * Header language dropdown (phased 8-language rollout, 28 Nov 2026 —
@@ -246,14 +266,29 @@ function LangDropdown() {
 
 const MENUS: Menu[] = [
   {
-    // 30 Nov 2026 (owner mockup + master plan Main Navigation):
-    // the five pillars are the top-level nav. Labels follow the
-    // owner's mockup exactly (en) with direct Bangla translations.
-    // Only LIVE destinations — English L2–L5 are titles-only, never
-    // listed; every dictionary page below is live.
-    id: 'spoken',
-    bn: 'ভাষা একাডেমি',
-    en: 'Language Academy',
+    // 30 Nov 2026 (verified per-page plan, Q1+Q8): the 8-item nav is
+    // Home | Library | English | Dictionary | Jobs | Admission |
+    // Tools | Question Maker — Home is the logo-row link above, the
+    // other seven are these menus in this order. Library holds the
+    // library hub + class selector; Question Maker holds the
+    // generator + its landing page. Only LIVE destinations.
+    id: 'library',
+    bn: 'লাইব্রেরি',
+    en: 'Library',
+    icon: <LibraryIcon />,
+    items: [
+      { to: '/library', bn: 'লাইব্রেরি', en: 'Library' },
+      { to: '/class', bn: 'শ্রেণি বেছে নিন', en: 'Choose Your Class' },
+    ],
+  },
+  {
+    // 30 Nov 2026 (verified plan): the nav item is "English", not
+    // "Language Academy" — the page subtitle carries "English
+    // Language Academy". Only LIVE destinations — English L2–L5 are
+    // titles-only, never listed; every dictionary page below is live.
+    id: 'english',
+    bn: 'ইংরেজি',
+    en: 'English',
     icon: <LanguageIcon />,
     items: [
       { to: '/english-course', bn: 'ইংলিশ কোর্স', en: 'English Course' },
@@ -294,8 +329,8 @@ const MENUS: Menu[] = [
   },
   {
     id: 'jobs',
-    bn: 'চাকরি প্রস্তুতি',
-    en: 'Job Preparation',
+    bn: 'চাকরি',
+    en: 'Jobs',
     icon: <BriefcaseIcon />,
     items: [
       // LIVE since 22 Nov 2026 — no "শীঘ্রই আসছে" chips (removed
@@ -311,7 +346,7 @@ const MENUS: Menu[] = [
   },
   {
     id: 'admissions',
-    bn: 'ভর্তি প্রস্তুতি',
+    bn: 'ভর্তি',
     en: 'Admission',
     icon: <CapIcon />,
     items: [
@@ -344,20 +379,34 @@ const MENUS: Menu[] = [
       { to: '/tools/unit-converter', bn: 'ইউনিট কনভার্টার', en: 'Unit Converter' },
     ],
   },
-  // 30 Nov 2026 (owner mockup + master plan Main Navigation): the
-  // Academic Learning menu is NOT in the top nav — the five pillars
-  // are. /class stays reachable from the homepage sections, the
-  // footer and the SECONDARY list below.
+  {
+    // 30 Nov 2026 (verified per-page plan, Q7): Question Maker is a
+    // top-level nav item — the full product page first, then the
+    // landing page. Both live. Free watermarked paper; clean paper
+    // ৳49 via manual bKash/Nagad Send Money + TrxID check.
+    id: 'question-maker',
+    bn: 'প্রশ্নপত্র তৈরি',
+    en: 'Question Maker',
+    icon: <DocIcon />,
+    items: [
+      { to: '/question-paper-generator', bn: 'প্রশ্নপত্র জেনারেটর', en: 'Question Paper Generator' },
+      { to: '/question-maker', bn: 'প্রশ্নপত্র তৈরি', en: 'Question Maker' },
+    ],
+  },
+  // 30 Nov 2026 (verified per-page plan): the 8-item nav above is
+  // the whole top nav — no separate Academic Learning menu. /class
+  // and /library live in the Library menu; the homepage sections
+  // and the footer link them too.
   // 28 Nov 2026 (completeness audit): the Professional Skills menu
   // group is hidden — the /skills section does not exist yet and
   // every item in it showed a "coming soon" chip.
 ];
 
 // Secondary pages — reachable from the mobile menu (and the footer).
+// /library and /class live in the Library menu above, so they are not
+// repeated here.
 const SECONDARY: MenuItem[] = [
-  { to: '/class', bn: 'শ্রেণি বেছে নিন', en: 'Choose Your Class' },
   { to: '/directory', bn: 'শিক্ষা নির্দেশিকা', en: 'Education Directory' },
-  { to: '/library', bn: 'লাইব্রেরি', en: 'Library' },
   { to: '/opportunities', bn: 'সুযোগ হাব', en: 'Opportunity Hub' },
   { to: '/exam', bn: 'পরীক্ষা', en: 'Exams' },
   { to: '/routine', bn: 'রুটিন', en: 'Study Routine' },

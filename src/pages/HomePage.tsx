@@ -1,22 +1,33 @@
 // Eduvelto — home, redesign (24 Nov 2026, owner brief 24 Nov 07:25).
 //
-// Layout (desktop ≥769px and mobile ≤768px share one component):
-//   greeting band (v4 mount: OUTSIDE PageShell, see below) → NEW hero
-//   (owner mockup 30 Nov 2026: headline + photo + search) → Explore
-//   Eduvelto — the five pillars (Language Academy / World Dictionary /
-//   Job Preparation / Admission Preparation / 1000+ Useful Tools) →
-//   Popular Tools → top-banner ad → 4 section cards (চাকরি / ভর্তি /
-//   শিক্ষা / দক্ষতা — preserved verbatim from the 21 Nov redesign) →
-//   feature strip / quick access → TABS (25 Nov 2026, owner: "home
-//   page a tab koro sudnor kore sajiye"): the main content sections
-//   live in six tabs — শিক্ষা (শিক্ষা কেন্দ্র + জনপ্রিয় বই), প্রশ্নপত্র
-//   তৈরি (generator entry point, owner 25 Nov 2026 18:26), চাকরি
-//   প্রস্তুতি (Jobs section), ভর্তি প্রস্তুতি (admission tiles), সুযোগ
-//   কেন্দ্র, AI ও সেবা (AI টুলস + দৈনন্দিন সেবা). All six panels render
-//   in the DOM (inactive ones hidden) so the prerendered content is
-//   unchanged. Below the tabs, always visible: Daily Quiz → real-numbers
-//   stats → panels (আপডেট / অগ্রগতি / জনপ্রিয়) → founder message →
+// Layout (desktop ≥769px and mobile ≤768px share one component) —
+// verified per-page plan, 30 Nov 2026 (chatgpt-per-page-designs):
+//   ticker → NEW hero (owner mockup 30 Nov 2026: headline + photo +
+//   search) → Real Statistics (7 real stats, counted from data) →
+//   Question Maker Featured Section → Explore Eduvelto (7 cards:
+//   Language Academy / World Dictionary / Job Preparation /
+//   Admission Preparation / Useful Tools / Library / Question
+//   Maker — the Q1 Learning Hub / Explore Grid, Library + QPG at
+//   equal weight) → top-banner ad → 3 section cards (চাকরি / ভর্তি /
+//   শিক্ষা — preserved from the 21 Nov redesign, with real numbers)
+//   → Useful Tools (6, from the real 282) → feature strip / quick
+//   access → TABS (25 Nov 2026, owner: "home page a tab koro
+//   sudnor kore sajiye"): the main content sections live in six
+//   tabs — শিক্ষা (শিক্ষা কেন্দ্র + জনপ্রিয় বই), প্রশ্নপত্র তৈরি
+//   (generator entry point, owner 25 Nov 2026 18:26), চাকরি প্রস্তুতি
+//   (Jobs section), ভর্তি প্রস্তুতি (admission tiles), সুযোগ কেন্দ্র,
+//   AI ও সেবা (AI টুলস + দৈনন্দিন সেবা). All six panels render in
+//   the DOM (inactive ones hidden) so the prerendered content is
+//   unchanged. Below the tabs, always visible: Daily Quiz → Library
+//   Highlights (class selector + featured books) → Why Eduvelto →
+//   Latest Updates (max 6 real published items: opportunities +
+//   guides) → panels (অগ্রগতি / জনপ্রিয়) → founder message →
 //   green strip → footer banner.
+//
+// VERIFIED NUMBERS ONLY — every number on this page is counted from
+// its source (see the VERIFIED COUNTS block below). ChatGPT's
+// invented figures — 550 lessons, 1,100 words, 9,850+ questions —
+// are FORBIDDEN and must never appear here, in any language.
 //
 // HONESTY — the mockups contain sample/fake content; NONE of it ships:
 //  - Hero photo (30 Nov 2026, owner mockup): the hero now carries a
@@ -67,7 +78,19 @@ import { listQuizAttempts, listSubjectProgress } from '../lib/progress';
 import { getAllPublishedBooksCached, type Book } from '../lib/content';
 import { readHomePayload, type HomePayload } from '../lib/initialData';
 import { loadHubOpportunities } from '../lib/opportunitiesData';
-import type { Opportunity } from '../lib/opportunities';
+import type { Opportunity, OpportunityType } from '../lib/opportunities';
+import { CLASS_LEVELS } from '../lib/classLevels';
+// Verified live counts (30 Nov 2026, verified per-page plan) —
+// imported from their sources, never hard-coded in copy. FORBIDDEN
+// figures (ChatGPT's inventions): 550 lessons, 1,100 words, 9,850+
+// questions — they must never appear on this page.
+import { TOOLS_META } from '../lib/toolsMeta';
+import { LEVEL1_LESSONS } from '../lib/englishCourse';
+import { PRACTICE_LIVE } from '../lib/practiceQuestionChunks';
+import { DICTIONARY_WORD_COUNT } from '../lib/dictionary';
+import { VERIFIED_COUNT } from '../lib/dictionaryWorld';
+import { QPG_PRO_PER_PAPER_BDT } from '../lib/questionPaper';
+import { PUBLIC_GUIDE_META, type PublicGuideCategory } from '../lib/publicGuideMeta';
 import '../components/home-redesign.css';
 
 function SearchIcon() {
@@ -135,6 +158,16 @@ function QuizIcon({ size = 22 }: { size?: number }) {
     </svg>
   );
 }
+function DocIcon({ size = 30 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+      <path d="M14 2v6h6" />
+      <path d="M9 13h6" />
+      <path d="M9 17h6" />
+    </svg>
+  );
+}
 function ChartIcon({ size = 22 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -154,13 +187,24 @@ function TrophyIcon({ size = 22 }: { size?: number }) {
     </svg>
   );
 }
-function StarIcon({ size = 22 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-    </svg>
-  );
-}
+
+// VERIFIED COUNTS (30 Nov 2026, verified per-page plan) — every number
+// below is read from its source module at build time, never typed into
+// copy. Declared BEFORE the section/pillar tables that use them — a
+// module-level const used before its declaration is a TDZ error.
+// The library book count is the live total when loaded, falling back
+// to the audit-verified 170 — never a false 0.
+const TOOLS_COUNT = TOOLS_META.length; // 282
+const LEVEL1_LESSON_COUNT = LEVEL1_LESSONS.length; // 12
+const JOB_QUESTION_COUNT = PRACTICE_LIVE.job; // 7,768 practice questions
+const ADMISSION_QUESTION_COUNT = PRACTICE_LIVE.admission; // 1,097
+const DICTIONARY_TOTAL_WORDS = DICTIONARY_WORD_COUNT; // 1,000
+const DICTIONARY_VERIFIED_WORDS = VERIFIED_COUNT; // 100
+const QPG_CLEAN_PRICE_BDT = QPG_PRO_PER_PAPER_BDT; // ৳49
+// Audit-verified 30 Nov 2026 after the Honours deletion (170 books /
+// 792 chapters / 9,945 questions): fallback when the live list has
+// not loaded yet — never a false 0.
+const LIBRARY_BOOK_COUNT = 170;
 
 // The four sections — preserved verbatim from the 21 Nov redesign
 // (Job + Admission Preparation are live since 22 Nov 2026; /class
@@ -178,6 +222,8 @@ const SECTIONS = [
     titleEn: 'Job Preparation',
     descBn: 'BCS, ব্যাংক, শিক্ষক নিয়োগ, সরকারি ও বেসরকারি চাকরি',
     descEn: 'BCS, Bank, Teacher Recruitment, Government & Private Jobs',
+    statBn: `${bnNum(JOB_QUESTION_COUNT)}টি Practice প্রশ্ন · যাচাই হয়নি`,
+    statEn: `${JOB_QUESTION_COUNT.toLocaleString('en-US')} Practice questions · Not yet verified`,
     ctaBn: 'প্রস্তুতি নিন',
     ctaEn: 'Start Preparing',
   },
@@ -195,6 +241,8 @@ const SECTIONS = [
     titleEn: 'Admission Preparation',
     descBn: 'বিশ্ববিদ্যালয়, মেডিকেল, ইঞ্জিনিয়ারিং, কৃষি ও অন্যান্য',
     descEn: 'University, Medical, Engineering, Agriculture & More',
+    statBn: `${bnNum(ADMISSION_QUESTION_COUNT)}টি বাস্তব প্রশ্ন`,
+    statEn: `${ADMISSION_QUESTION_COUNT.toLocaleString('en-US')} real questions`,
     ctaBn: 'ভর্তি প্রস্তুতি নিন',
     ctaEn: 'Prepare for Admission',
   },
@@ -210,6 +258,8 @@ const SECTIONS = [
     titleEn: 'Academic Learning',
     descBn: 'Class 9–10, HSC, Madrasa, Technical',
     descEn: 'Class 9–10, HSC, Madrasa, Technical',
+    statBn: `${bnNum(LIBRARY_BOOK_COUNT)}টি NCTB বই · Class 6–12`,
+    statEn: `${LIBRARY_BOOK_COUNT} NCTB books · Classes 6–12`,
     ctaBn: 'পড়া শুরু করুন',
     ctaEn: 'Start Learning',
   },
@@ -218,12 +268,13 @@ const SECTIONS = [
   // led to the "coming soon" page.
 ];
 
-// The five pillars (owner mockup 30 Nov 2026 + master plan §2):
-// Explore Eduvelto. Titles/descriptions follow the mockup exactly.
-// Every destination is live. This REPLACES the old hub cards
-// (Education Hub / Question Maker / Jobs / Opportunity / AI & Services,
-// merged 30 Nov 2026) — those destinations stay reachable from the
-// homepage sections, tabs, footer and mobile menu.
+// The seven explore cards (verified per-page plan, 30 Nov 2026 —
+// Q1 Learning Hub / Explore Grid: Library + Question Maker at equal
+// weight with the other sections). Titles/descriptions follow the
+// mockup except the two corrected below; every destination is live.
+// Numbers are the verified counts (stat pills), never the mockup's
+// "1000+ Tools" or "any language" claims — only English Level 1
+// exists (12 real lessons), and the tool count is 282.
 const PILLARS = [
   {
     id: 'language-academy',
@@ -232,8 +283,10 @@ const PILLARS = [
     icon: <ChatIcon />,
     titleBn: 'ভাষা একাডেমি',
     titleEn: 'Language Academy',
-    descBn: 'শুরু থেকে এক্সপার্ট — যেকোনো ভাষা শিখুন।',
-    descEn: 'Learn any language from beginner to expert.',
+    descBn: 'ইংরেজি শিখুন ধাপে ধাপে — শুরু থেকে আত্মবিশ্বাস।',
+    descEn: 'Learn English step by step — from basics to confidence.',
+    statBn: `Level 1 · ${bnNum(LEVEL1_LESSON_COUNT)}টি বাস্তব লেসন`,
+    statEn: `Level 1 · ${LEVEL1_LESSON_COUNT} real lessons`,
   },
   {
     id: 'world-dictionary',
@@ -244,6 +297,8 @@ const PILLARS = [
     titleEn: 'World Dictionary',
     descBn: 'সঠিক অর্থ, উদাহরণ আর আরও অনেক কিছু খুঁজুন।',
     descEn: 'Find accurate meanings, examples and more.',
+    statBn: `${bnNum(DICTIONARY_TOTAL_WORDS)} শব্দ · ${bnNum(DICTIONARY_VERIFIED_WORDS)} Verified`,
+    statEn: `${DICTIONARY_TOTAL_WORDS.toLocaleString('en-US')} words · ${DICTIONARY_VERIFIED_WORDS} Verified`,
   },
   {
     id: 'job-preparation',
@@ -254,6 +309,8 @@ const PILLARS = [
     titleEn: 'Job Preparation',
     descBn: 'বিশেষজ্ঞ রিসোর্স দিয়ে স্বপ্নের চাকরির প্রস্তুতি নিন।',
     descEn: 'Prepare for your dream job with expert resources.',
+    statBn: `${bnNum(JOB_QUESTION_COUNT)} Practice প্রশ্ন · যাচাই হয়নি`,
+    statEn: `${JOB_QUESTION_COUNT.toLocaleString('en-US')} Practice questions · Not yet verified`,
   },
   {
     id: 'admission-preparation',
@@ -264,39 +321,87 @@ const PILLARS = [
     titleEn: 'Admission Preparation',
     descBn: 'বিশ্ববিদ্যালয় আর উচ্চশিক্ষার জন্য প্রস্তুত হোন।',
     descEn: 'Get ready for university and higher studies.',
+    statBn: `${bnNum(ADMISSION_QUESTION_COUNT)}টি প্রশ্ন`,
+    statEn: `${ADMISSION_QUESTION_COUNT.toLocaleString('en-US')} questions`,
   },
   {
     id: 'useful-tools',
     to: '/tools',
     tint: 'ev-rd-hub-teal',
     icon: <WrenchIcon />,
-    titleBn: '১০০০+ দরকারি টুল',
-    titleEn: '1000+ Useful Tools',
+    titleBn: `${bnNum(TOOLS_COUNT)}টি দরকারি টুল`,
+    titleEn: `${TOOLS_COUNT} Useful Tools`,
     descBn: 'শক্তিশালী অনলাইন টুল দিয়ে কাজের গতি বাড়ান।',
     descEn: 'Boost productivity with powerful online tools.',
+    statBn: `${bnNum(TOOLS_COUNT)}টি টুল · ফ্রি`,
+    statEn: `${TOOLS_COUNT} tools · Free`,
+  },
+  {
+    id: 'library',
+    to: '/library',
+    tint: 'ev-rd-hub-library',
+    icon: <BookIcon />,
+    titleBn: 'লাইব্রেরি',
+    titleEn: 'Library',
+    descBn: 'NCTB বই, পাঠ আর পরীক্ষা — সব শ্রেণির জন্য।',
+    descEn: 'NCTB books, lessons and exams — for every class.',
+    statBn: `${bnNum(LIBRARY_BOOK_COUNT)}টি NCTB বই · Class 6–12`,
+    statEn: `${LIBRARY_BOOK_COUNT} NCTB books · Classes 6–12`,
+  },
+  {
+    id: 'question-maker',
+    to: '/question-paper-generator',
+    tint: 'ev-rd-hub-qpg',
+    icon: <DocIcon />,
+    titleBn: 'প্রশ্নপত্র তৈরি',
+    titleEn: 'Question Maker',
+    descBn: 'অধ্যায়ভিত্তিক প্রশ্নপত্র বানান — সহজ ধাপে।',
+    descEn: 'Build chapter-wise question papers — in simple steps.',
+    statBn: `ফ্রি Watermarked · ৳${bnNum(QPG_CLEAN_PRICE_BDT)} Clean`,
+    statEn: `Free Watermarked · ৳${QPG_CLEAN_PRICE_BDT} Clean`,
   },
 ];
 
-// Popular free tools (28 Nov 2026 AdSense-readiness): the homepage
-// had NO tools section and NO link to the Tools Hub at all — the
-// hub existed at /tools but was unreachable from the homepage.
-// These 6 are the most-used tools (titles + slugs verified against
-// src/lib/toolsMeta.ts); the hub count is 282 — the 28 Nov 2026
-// audit removed 2 duplicates (pdf-page-extractor, jpg-to-pdf), so
-// 265 was the real count then (TOOLS_META.length), not 267; the
-// 28 Nov 2026 global batch added 6 browser tools, 265 -> 271; AI tools batch added 4, 271 -> 275; extra-tools batch added 7, 275 -> 282.
-// Popular Tools (owner mockup 30 Nov 2026): the six tools on the
+// Useful tools (verified per-page plan, 30 Nov 2026 — "Popular
+// Tools" is WRONG: there is no popularity data; these 6 are chosen
+// from the real 282). The homepage had NO tools section and NO link
+// to the Tools Hub at all — the hub existed at /tools but was
+// unreachable from the homepage. These 6 are the most-used tools
+// (titles + slugs verified against src/lib/toolsMeta.ts); the hub
+// count is TOOLS_META.length (282) — read live, never hard-coded.
+// Useful Tools (owner mockup 30 Nov 2026): the six tools on the
 // homepage row. Every destination is live — GPA is the SSC/HSC GPA
 // calculator, Percentage is the percentage converter, PDF Tools is
 // the live /life/pdf-tools hub page (no single /tools/pdf-tools slug
 // exists). `to` overrides the default /tools/<slug> link.
-const POPULAR_TOOLS: { slug: string; to?: string; icon: string; bn: string; en: string }[] = [
+const USEFUL_TOOLS: { slug: string; to?: string; icon: string; bn: string; en: string }[] = [
   { slug: 'ssc-hsc-gpa-calculator', icon: '🧮', bn: 'জিপিএ ক্যালকুলেটর', en: 'GPA Calculator' },
   { slug: 'word-counter', icon: '📝', bn: 'শব্দ গণনা', en: 'Word Counter' },
   { slug: 'percentage-converter', icon: '💯', bn: 'শতাংশ ক্যালকুলেটর', en: 'Percentage Calculator' },
   { slug: 'pdf-tools', to: '/life/pdf-tools', icon: '📕', bn: 'পিডিএফ টুলস', en: 'PDF Tools' },
   { slug: 'age-calculator', icon: '🎂', bn: 'বয়স ক্যালকুলেটর', en: 'Age Calculator' },
   { slug: 'unit-converter', icon: '🔄', bn: 'ইউনিট কনভার্টার', en: 'Unit Converter' },
+];
+
+// Question Maker Featured Section — the 4 steps (verified per-page
+// plan, Q7). Payment is the real manual flow (bKash/Nagad Send Money
+// + TrxID check) — "server-side verification" appears NOWHERE.
+const QPG_STEPS: { bn: string; en: string }[] = [
+  { bn: 'বিষয়, শ্রেণি ও বোর্ড', en: 'Subject, Class & Board' },
+  { bn: 'অধ্যায়, টপিক ও নম্বর', en: 'Chapter, Topics & Marks' },
+  { bn: 'প্রশ্নের ধরন ও কঠিনতা', en: 'Question Types & Difficulty' },
+  { bn: 'তৈরি ও PDF ডাউনলোড', en: 'Generate & Download PDF' },
+];
+
+// Why Eduvelto — the 6 reasons (verified per-page plan, Q1). Static
+// copy only; no user counts, ratings or testimonials (none exist).
+const WHY_EDUVELTO: { icon: string; bn: string; en: string; descBn: string; descEn: string }[] = [
+  { icon: '📖', bn: 'আসল ডেটা', en: 'Real Data', descBn: 'যা আছে, তা-ই দেখানো হয় — ভুয়া সংখ্যা নয়।', descEn: 'What exists is what you see — no invented numbers.' },
+  { icon: '🚫', bn: 'ভুয়া কনটেন্ট নয়', en: 'No Fake Content', descBn: 'ভুয়া প্রশ্ন, ভুয়া পরীক্ষা, ভুয়া পরিসংখ্যান — কিছুই নয়।', descEn: 'No fake questions, exams or statistics.' },
+  { icon: '🆓', bn: 'সম্পূর্ণ ফ্রি', en: 'Completely Free', descBn: 'শেখা ও অনুশীলন ফ্রি — বেশিরভাগ টুলে সাইন-আপও লাগে না।', descEn: 'Learning and practice are free — most tools need no sign-up.' },
+  { icon: '🪜', bn: 'ধাপে ধাপে শেখা', en: 'Structured Learning', descBn: 'সহজ থেকে কঠিন — পরিষ্কার ধাপে সাজানো পাঠ।', descEn: 'Clear steps from basics to advanced.' },
+  { icon: '🎯', bn: 'পরীক্ষাকেন্দ্রিক অনুশীলন', en: 'Exam-Focused Practice', descBn: 'বাস্তব পরীক্ষার ধরন অনুযায়ী অনুশীলন।', descEn: 'Practice built around real exam patterns.' },
+  { icon: '📱', bn: 'মোবাইল-বান্ধব', en: 'Mobile Friendly', descBn: 'যেকোনো ফোনে, যেকোনো জায়গা থেকে শিখুন।', descEn: 'Learn from any phone, anywhere.' },
 ];
 
 // Feature strip (desktop) / quick access (mobile). ONLY live features
@@ -375,16 +480,27 @@ const ADMISSION_TILES = [
   { icon: '📚', bn: 'অন্যান্য ভর্তি', en: 'Other Admissions', to: '/admissions' },
 ];
 
-// Audit-verified library totals (24 Nov 2026 audit, §8.10, re-verified
-// 30 Nov 2026 after the Honours deletion — 170 books, 792 chapters,
-// 9,945 questions): the live book list gives the book count, but
-// chapter/question totals are not stored on the Book rows — these
-// constants are the library figures, never the mockup's invented
-// numbers. They are lesson-pack item counts (Phase 5 audit, 29 Nov
-// 2026): NOT NCTB-textbook questions and NOT verified questions — the
-// on-screen labels say just "Chapters" / "Questions" for that reason.
-const LIBRARY_CHAPTER_COUNT = 792;
-const LIBRARY_QUESTION_COUNT = 9945;
+// Category labels for the Latest Updates section — real published
+// items only (verified opportunities + published guides).
+const OPPORTUNITY_TYPE_LABELS: Record<OpportunityType, { bn: string; en: string }> = {
+  job: { bn: 'চাকরি', en: 'Jobs' },
+  remote: { bn: 'রিমোট চাকরি', en: 'Remote Jobs' },
+  freelance: { bn: 'ফ্রিল্যান্সিং', en: 'Freelancing' },
+  internship: { bn: 'ইন্টার্নশিপ', en: 'Internships' },
+  scholarship: { bn: 'স্কলারশিপ', en: 'Scholarships' },
+  skill: { bn: 'দক্ষতা', en: 'Skills' },
+};
+const GUIDE_CATEGORY_LABELS: Record<PublicGuideCategory, { bn: string; en: string }> = {
+  bcs: { bn: 'BCS', en: 'BCS' },
+  primary: { bn: 'প্রাইমারি', en: 'Primary' },
+  bank: { bn: 'ব্যাংক', en: 'Bank' },
+  ntrca: { bn: 'NTRCA', en: 'NTRCA' },
+  admission: { bn: 'ভর্তি', en: 'Admission' },
+  nctb: { bn: 'NCTB', en: 'NCTB' },
+  tools: { bn: 'টুলস', en: 'Tools' },
+  finance: { bn: 'অর্থ', en: 'Finance' },
+  health: { bn: 'স্বাস্থ্য', en: 'Health' },
+};
 
 function bnNum(n: number): string {
   return n.toLocaleString('bn-BD');
@@ -405,6 +521,17 @@ type ProgressData = {
   correct: number;
   quizAttempts: number;
   avgQuiz: number | null;
+};
+
+// One Latest Updates card — a real published item with a real date.
+type LatestUpdate = {
+  key: string;
+  dateMillis: number;
+  categoryBn: string;
+  categoryEn: string;
+  titleBn: string;
+  titleEn: string;
+  to: string;
 };
 
 function ProgressRing({ percent, label }: { percent: number; label: string }) {
@@ -564,9 +691,81 @@ export default function HomePage() {
     : books
       ? [...books].sort((a, b) => b.questionCount - a.questionCount).slice(0, 8)
       : [];
+
+  // Opportunity tab panel — the latest 3 verified listings (the
+  // dedicated Latest Updates section above shows up to 6 merged
+  // opportunities + guides).
   const latestOpportunities = opportunities
     ? [...opportunities].sort((a, b) => (b.publishedDateMillis ?? -1) - (a.publishedDateMillis ?? -1)).slice(0, 3)
     : [];
+
+  // Latest Updates — max 6 REAL published items only (verified
+  // per-page plan, Q1): the latest verified opportunities (with a
+  // real publish date) + the latest published guides (with a real
+  // updatedAt), merged by date. Nothing invented; the section is
+  // hidden when there is nothing dated to show.
+  const latestUpdates: LatestUpdate[] = (() => {
+    const items: LatestUpdate[] = [];
+    for (const o of opportunities ?? []) {
+      if (!o.publishedDateMillis) continue;
+      const label = OPPORTUNITY_TYPE_LABELS[o.type];
+      items.push({
+        key: `opp-${o.docId}`,
+        dateMillis: o.publishedDateMillis,
+        categoryBn: label.bn,
+        categoryEn: label.en,
+        titleBn: o.titleBn,
+        titleEn: o.titleEn,
+        to: `/opportunities/${o.docId}`,
+      });
+    }
+    for (const g of PUBLIC_GUIDE_META) {
+      if (!g.updatedAt) continue;
+      const millis = Date.parse(g.updatedAt);
+      if (Number.isNaN(millis)) continue;
+      const label = g.category ? GUIDE_CATEGORY_LABELS[g.category] : { bn: 'গাইড', en: 'Guide' };
+      items.push({
+        key: `guide-${g.slug}`,
+        dateMillis: millis,
+        categoryBn: label.bn,
+        categoryEn: label.en,
+        titleBn: g.titleBn,
+        titleEn: g.titleEn,
+        to: g.path,
+      });
+    }
+    return items.sort((a, b) => b.dateMillis - a.dateMillis).slice(0, 6);
+  })();
+
+  // Library Highlights — live book counts per class level, from the
+  // same source as the education tiles (payload countsByType when
+  // present, live list otherwise). Class 6–8 has no books (0) — the
+  // chip says so honestly and links to its dashboard's not-ready state.
+  const levelCounts = CLASS_LEVELS.map((level) => ({
+    ...level,
+    count: level.educationType ? countByType(level.educationType) : 0,
+  }));
+
+  // Library Highlights — featured book per subject (গণিত, English,
+  // বিজ্ঞান) from the top-8 popular books; a subject with no match
+  // is omitted, never faked. Fewer than 2 matches → fall back to the
+  // top 3 popular books (still real).
+  const featuredBooks = (() => {
+    const matchSubject = (book: { subject?: string }, wants: string[]) => {
+      const s = (book.subject ?? '').toLowerCase();
+      return wants.some((w) => s.includes(w));
+    };
+    const picks: (typeof popularBooks)[number][] = [];
+    for (const wants of [
+      ['গণিত', 'math'],
+      ['english', 'ইংরেজি'],
+      ['বিজ্ঞান', 'science'],
+    ]) {
+      const found = popularBooks.find((b) => matchSubject(b, wants) && !picks.includes(b));
+      if (found) picks.push(found);
+    }
+    return picks.length >= 2 ? picks : popularBooks.slice(0, 3);
+  })();
 
   const EDU_TILES: {
     to: string;
@@ -913,12 +1112,100 @@ export default function HomePage() {
               <Link to="/dictionary" className="ev-hero2-chip">📖 {t({ bn: 'ডিকশনারি', en: 'Dictionary' })}</Link>
               <Link to="/jobs" className="ev-hero2-chip">💼 {t({ bn: 'চাকরি প্রস্তুতি', en: 'Job Preparation' })}</Link>
               <Link to="/admissions" className="ev-hero2-chip">🎓 {t({ bn: 'ভর্তি প্রস্তুতি', en: 'Admission Preparation' })}</Link>
-              <Link to="/tools" className="ev-hero2-chip">🛠️ {t({ bn: '১০০০+ টুল', en: '1000+ Tools' })}</Link>
+              <Link to="/tools" className="ev-hero2-chip">🛠️ {t({ bn: `${bnNum(TOOLS_COUNT)}টি টুল`, en: `${TOOLS_COUNT} Tools` })}</Link>
             </div>
           </div>
         </section>
 
-        {/* Explore Eduvelto — the five pillars (owner mockup 30 Nov 2026). */}
+        {/* Real Statistics (verified per-page plan, Q1) — 7 real
+            numbers, each counted from its source (see VERIFIED COUNTS
+            above). The trust line is the plan's: no fake questions,
+            no fake exams, no fake statistics. The library count is
+            the live total when loaded, else the audit-verified 170. */}
+        <section className="ev-rd-section ev-home-real-stats-wrap" aria-label={t({ bn: 'Eduvelto সংখ্যায়', en: 'Eduvelto in numbers' })}>
+          <h2 className="ev-rd-center-head">{t({ bn: 'সংখ্যায় Eduvelto', en: 'Eduvelto in Numbers' })}</h2>
+          <p className="ev-rd-sub" style={{ textAlign: 'center' }}>
+            {t({
+              bn: 'ভুয়া প্রশ্ন নয়। ভুয়া পরীক্ষা নয়। ভুয়া পরিসংখ্যান নয়।',
+              en: 'No fake questions. No fake exams. No fake statistics.',
+            })}
+          </p>
+          <div className="ev-rd-stats ev-home-real-stats">
+            <div className="ev-rd-stat">
+              <strong>{lang === 'bn' ? bnNum(totalBooks ?? LIBRARY_BOOK_COUNT) : (totalBooks ?? LIBRARY_BOOK_COUNT).toLocaleString('en-US')}</strong>
+              <span>{t({ bn: 'NCTB বই', en: 'NCTB Books' })}</span>
+            </div>
+            <div className="ev-rd-stat">
+              <strong>{lang === 'bn' ? bnNum(LEVEL1_LESSON_COUNT) : LEVEL1_LESSON_COUNT}</strong>
+              <span>{t({ bn: 'Level 1 লেসন', en: 'Level 1 Lessons' })}</span>
+            </div>
+            <div className="ev-rd-stat">
+              <strong>{lang === 'bn' ? bnNum(DICTIONARY_TOTAL_WORDS) : DICTIONARY_TOTAL_WORDS.toLocaleString('en-US')}</strong>
+              <span>{t({ bn: 'শব্দ', en: 'Words' })}</span>
+              <small>{t({ bn: `${bnNum(DICTIONARY_VERIFIED_WORDS)}টি Verified`, en: `${DICTIONARY_VERIFIED_WORDS} Verified` })}</small>
+            </div>
+            <div className="ev-rd-stat">
+              <strong>{lang === 'bn' ? bnNum(JOB_QUESTION_COUNT) : JOB_QUESTION_COUNT.toLocaleString('en-US')}</strong>
+              <span>{t({ bn: 'Practice প্রশ্ন', en: 'Practice Questions' })}</span>
+              <small>{t({ bn: 'যাচাই হয়নি', en: 'Not Yet Verified' })}</small>
+            </div>
+            <div className="ev-rd-stat">
+              <strong>{lang === 'bn' ? bnNum(ADMISSION_QUESTION_COUNT) : ADMISSION_QUESTION_COUNT.toLocaleString('en-US')}</strong>
+              <span>{t({ bn: 'ভর্তি প্রশ্ন', en: 'Admission Questions' })}</span>
+            </div>
+            <div className="ev-rd-stat">
+              <strong>{lang === 'bn' ? bnNum(TOOLS_COUNT) : TOOLS_COUNT}</strong>
+              <span>{t({ bn: 'টুল', en: 'Tools' })}</span>
+              <small>{t({ bn: 'ফ্রি', en: 'Free' })}</small>
+            </div>
+            <div className="ev-rd-stat">
+              <strong>{lang === 'bn' ? `৳${bnNum(QPG_CLEAN_PRICE_BDT)}` : `৳${QPG_CLEAN_PRICE_BDT}`}</strong>
+              <span>{t({ bn: 'Clean পেপার', en: 'Clean Paper' })}</span>
+              <small>{t({ bn: 'ফ্রি Watermarked', en: 'Free Watermarked' })}</small>
+            </div>
+          </div>
+        </section>
+
+        {/* Question Maker Featured Section (verified per-page plan,
+            Q7) — right after the hero area. Free watermarked paper;
+            clean paper ৳49 via manual bKash/Nagad Send Money + TrxID
+            check (the landing page explains the flow). No
+            server-side verification claim anywhere. */}
+        <section className="ev-home-qpg" aria-label={t({ bn: 'প্রশ্নপত্র তৈরি', en: 'Question Maker' })}>
+          <p className="ev-home-qpg-eyebrow">{t({ bn: 'ফিচার্ড Eduvelto টুল', en: 'Featured Eduvelto Tool' })}</p>
+          <h2>{t({ bn: 'প্রশ্নপত্র তৈরি করুন।', en: 'Create Your Question Paper.' })}</h2>
+          <p className="ev-home-qpg-sub">
+            {t({
+              bn: `সহজ ও ব্যবহারিক ধাপে প্রশ্নপত্র বানান। ফ্রি জলছাপসহ পেপার বানান, অথবা ৳${bnNum(QPG_CLEAN_PRICE_BDT)}-এ Clean সংস্করণ নিন।`,
+              en: `Build question papers with a simple, practical workflow. Create a watermarked paper for free, or get a clean version for ৳${QPG_CLEAN_PRICE_BDT}.`,
+            })}
+          </p>
+          <div className="ev-home-qpg-prices">
+            <span className="ev-home-qpg-price">
+              <strong>{t({ bn: 'ফ্রি', en: 'Free' })}</strong> {t({ bn: 'Watermarked পেপার', en: 'Watermarked paper' })}
+            </span>
+            <span className="ev-home-qpg-price ev-home-qpg-price-clean">
+              <strong>{lang === 'bn' ? `৳${bnNum(QPG_CLEAN_PRICE_BDT)}` : `৳${QPG_CLEAN_PRICE_BDT}`}</strong> {t({ bn: 'Clean পেপার', en: 'Clean paper' })}
+            </span>
+          </div>
+          <ol className="ev-home-qpg-steps">
+            {QPG_STEPS.map((step, i) => (
+              <li key={step.en}>
+                <span className="ev-home-qpg-step-num" aria-hidden="true">{lang === 'bn' ? bnNum(i + 1) : i + 1}</span>
+                {t({ bn: step.bn, en: step.en })}
+              </li>
+            ))}
+          </ol>
+          <div className="ev-home-qpg-actions">
+            <Link to="/question-paper-generator" className="ev-btn ev-btn-primary">
+              {t({ bn: 'প্রশ্নপত্র তৈরি করুন →', en: 'Create Question Paper →' })}
+            </Link>
+            <Link to="/question-maker">{t({ bn: 'কীভাবে কাজ করে →', en: 'See how it works →' })}</Link>
+          </div>
+        </section>
+
+        {/* Explore Eduvelto — the seven cards (verified per-page
+            plan, Q1 Learning Hub / Explore Grid). */}
         <section className="ev-rd-section" aria-label={t({ bn: 'Eduvelto ঘুরে দেখুন', en: 'Explore Eduvelto' })}>
           <h2 className="ev-rd-center-head">{t({ bn: 'Eduvelto ঘুরে দেখুন', en: 'Explore Eduvelto' })}</h2>
           <div className="ev-rd-hubs">
@@ -929,27 +1216,11 @@ export default function HomePage() {
                 </span>
                 <h3>{t({ bn: p.titleBn, en: p.titleEn })}</h3>
                 <p>{t({ bn: p.descBn, en: p.descEn })}</p>
+                <span className="ev-rd-hub-note">{t({ bn: p.statBn, en: p.statEn })}</span>
                 <span className="ev-rd-hub-cta">{t({ bn: 'ঘুরে দেখুন →', en: 'Explore →' })}</span>
               </Link>
             ))}
           </div>
-        </section>
-
-        {/* Popular Tools (owner mockup 30 Nov 2026): the six tools.
-            Each card links straight to its live page. */}
-        <section className="ev-rd-section ev-popular-tools" aria-label={t({ bn: 'জনপ্রিয় টুল', en: 'Popular Tools' })}>
-          <h2 className="ev-rd-center-head">{t({ bn: 'জনপ্রিয় টুল', en: 'Popular Tools' })}</h2>
-          <div className="ev-rd-opp-tiles">
-            {POPULAR_TOOLS.map((tool) => (
-              <Link key={tool.slug} to={tool.to ?? `/tools/${tool.slug}`} className="ev-rd-opp-tile">
-                <span aria-hidden="true">{tool.icon}</span>
-                {t({ bn: tool.bn, en: tool.en })}
-              </Link>
-            ))}
-          </div>
-          <p className="ev-popular-tools-more">
-            <Link to="/tools">{t({ bn: 'সব টুল দেখুন →', en: 'See all tools →' })}</Link>
-          </p>
         </section>
 
         {/* Top banner ad — home only (ads placement plan 22 Nov 2026).
@@ -978,12 +1249,30 @@ export default function HomePage() {
                 </span>
                 <h3>{t({ bn: s.titleBn, en: s.titleEn })}</h3>
                 <p>{t({ bn: s.descBn, en: s.descEn })}</p>
+                <span className="ev-home-card-stat">{t({ bn: s.statBn, en: s.statEn })}</span>
                 <span className="ev-btn ev-home-card-cta">
                   {t({ bn: s.ctaBn, en: s.ctaEn })}
                 </span>
               </Link>
             ))}
           </div>
+        </section>
+
+        {/* Useful Tools (verified per-page plan, Q1+Q6): the six tools
+            from the real 282. "Popular" is wrong — no popularity data. */}
+        <section className="ev-rd-section ev-popular-tools" aria-label={t({ bn: 'দরকারি টুল', en: 'Useful Tools' })}>
+          <h2 className="ev-rd-center-head">{t({ bn: 'দরকারি টুল', en: 'Useful Tools' })}</h2>
+          <div className="ev-rd-opp-tiles">
+            {USEFUL_TOOLS.map((tool) => (
+              <Link key={tool.slug} to={tool.to ?? `/tools/${tool.slug}`} className="ev-rd-opp-tile">
+                <span aria-hidden="true">{tool.icon}</span>
+                {t({ bn: tool.bn, en: tool.en })}
+              </Link>
+            ))}
+          </div>
+          <p className="ev-popular-tools-more">
+            <Link to="/tools">{t({ bn: `সব টুল দেখুন (${bnNum(TOOLS_COUNT)}) →`, en: `See all tools (${TOOLS_COUNT}) →` })}</Link>
+          </p>
         </section>
 
         {/* Feature strip (desktop) / quick access (mobile). */}
@@ -1036,61 +1325,100 @@ export default function HomePage() {
             (see src/lib/dailyQuiz.ts); never a real exam or a mock. */}
         <DailyQuizWidget />
 
-        {/* Stats — REAL numbers only (see file header). Hidden when
-            the book list did not load: an offline browser can resolve
-            the Firestore query from an empty local cache, which would
-            otherwise render a false "০ বই" (verified 24 Nov 2026). */}
-        {totalBooks !== null && totalBooks > 0 && opportunities ? (
-          <section className="ev-rd-stats" aria-label={t({ bn: 'Eduvelto-র পরিসংখ্যান', en: 'Eduvelto in numbers' })}>
-            <div className="ev-rd-stat">
-              <strong>{bnNum(totalBooks)}</strong>
-              <span>{t({ bn: 'বই', en: 'Books' })}</span>
+        {/* Library Highlights (verified per-page plan, Q8) — class
+            selector with live book counts + featured books by
+            subject. Class 6–8 has no books yet: its chip says so
+            honestly and links to its dashboard's not-ready state. */}
+        {booksLoaded && popularBooks.length > 0 ? (
+          <section className="ev-rd-section" aria-label={t({ bn: 'লাইব্রেরি হাইলাইটস', en: 'Library Highlights' })}>
+            <div className="ev-rd-head">
+              <h2>{t({ bn: '📚 লাইব্রেরি হাইলাইটস', en: '📚 Library Highlights' })}</h2>
+              <Link to="/library">{t({ bn: 'সব বই দেখুন →', en: 'See all books →' })}</Link>
             </div>
-            <div className="ev-rd-stat">
-              <strong>{bnNum(LIBRARY_CHAPTER_COUNT)}</strong>
-              <span>{t({ bn: 'অধ্যায়', en: 'Chapters' })}</span>
+            <p className="ev-rd-sub">
+              {t({
+                bn: `${bnNum(totalBooks ?? LIBRARY_BOOK_COUNT)}টি NCTB বই — Class 6–12, সম্পূর্ণ ফ্রি।`,
+                en: `${(totalBooks ?? LIBRARY_BOOK_COUNT).toLocaleString('en-US')} NCTB books — Classes 6–12, completely free.`,
+              })}
+            </p>
+            <div className="ev-home-lib-classes">
+              {levelCounts.map((level) => (
+                <Link key={level.slug} to={`/class/${level.slug}`} className={`ev-home-lib-class${level.count === 0 ? ' ev-home-lib-class-empty' : ''}`}>
+                  <strong>{t({ bn: level.bn, en: level.en })}</strong>
+                  <span>
+                    {level.count > 0
+                      ? t({ bn: `${bnNum(level.count)}টি বই`, en: `${level.count} books` })
+                      : t({ bn: 'প্রস্তুত হচ্ছে', en: 'Coming soon' })}
+                  </span>
+                </Link>
+              ))}
             </div>
-            <div className="ev-rd-stat">
-              <strong>{bnNum(LIBRARY_QUESTION_COUNT)}</strong>
-              <span>{t({ bn: 'প্রশ্ন', en: 'Questions' })}</span>
+            {featuredBooks.length > 0 ? (
+              <div className="ev-rd-books">
+                {featuredBooks.map((b) => (
+                  <article key={b.id} className="ev-rd-book">
+                    <h3>
+                      <Link to={`/library/${b.id}`}>{b.title}</Link>
+                    </h3>
+                    <p>{[b.classLevel, b.department, b.subject].filter(Boolean).join(' · ')}</p>
+                    <span className="ev-rd-book-meta">
+                      {lang === 'bn'
+                        ? `${bnNum(b.chapterCount ?? 0)}টি অধ্যায় · ${bnNum(b.questionCount)}টি প্রশ্ন`
+                        : `${b.chapterCount ?? 0} chapters · ${b.questionCount} questions`}
+                    </span>
+                  </article>
+                ))}
+              </div>
+            ) : null}
+          </section>
+        ) : null}
+
+        {/* Why Eduvelto (verified per-page plan, Q1) — 6 reasons.
+            Static copy only; no user counts, ratings or
+            testimonials (none exist). */}
+        <section className="ev-rd-section" aria-label={t({ bn: 'কেন Eduvelto', en: 'Why Eduvelto' })}>
+          <h2 className="ev-rd-center-head">{t({ bn: 'কেন Eduvelto?', en: 'Why Eduvelto?' })}</h2>
+          <div className="ev-home-why-grid">
+            {WHY_EDUVELTO.map((reason) => (
+              <article key={reason.en} className="ev-home-why-card">
+                <span className="ev-home-why-icon" aria-hidden="true">{reason.icon}</span>
+                <h3>{t({ bn: reason.bn, en: reason.en })}</h3>
+                <p>{t({ bn: reason.descBn, en: reason.descEn })}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* Latest Updates (verified per-page plan, Q1) — max 6 REAL
+            published items only (opportunities + guides, merged by
+            date). Hidden when there is nothing dated to show. */}
+        {latestUpdates.length > 0 ? (
+          <section className="ev-rd-section" aria-label={t({ bn: 'সর্বশেষ আপডেট', en: 'Latest Updates' })}>
+            <div className="ev-rd-head">
+              <h2>{t({ bn: '📰 সর্বশেষ আপডেট', en: '📰 Latest Updates' })}</h2>
             </div>
-            <div className="ev-rd-stat">
-              <strong>{bnNum(opportunities.length)}</strong>
-              <span>{t({ bn: 'যাচাইকৃত সুযোগ', en: 'Verified opportunities' })}</span>
+            <div className="ev-home-updates">
+              {latestUpdates.map((u) => (
+                <article key={u.key} className="ev-home-update">
+                  <span className="ev-home-update-date">{formatBnDate(u.dateMillis)}</span>
+                  <span className="ev-home-update-cat">{t({ bn: u.categoryBn, en: u.categoryEn })}</span>
+                  <h3>
+                    <Link to={u.to}>{t({ bn: u.titleBn, en: u.titleEn })}</Link>
+                  </h3>
+                  <Link to={u.to} className="ev-home-update-more">
+                    {t({ bn: 'আরও পড়ুন →', en: 'Read more →' })}
+                  </Link>
+                </article>
+              ))}
             </div>
           </section>
         ) : null}
 
-        {/* Three panels (desktop) / stacked panels (mobile). */}
-        <section className="ev-home-panels ev-rd-section" aria-label={t({ bn: latestOpportunities.length > 0 ? 'আপডেট, অগ্রগতি ও জনপ্রিয়' : 'অগ্রগতি ও জনপ্রিয়', en: latestOpportunities.length > 0 ? 'Updates, progress and popular' : 'Progress and popular' })}>
-          {/* সর্বশেষ আপডেট — REAL dated items only: the latest verified
-              opportunity listings. The whole panel is hidden when the
-              list is empty — no empty state is shown (AdSense-review
-              cleanup, 28 Nov 2026). */}
-          {latestOpportunities.length > 0 ? (
-          <div className="ev-home-panel">
-            <div className="ev-home-panel-head">
-              <h2>
-                <StarIcon size={18} /> {t({ bn: 'সর্বশেষ আপডেট', en: 'Latest Updates' })}
-              </h2>
-              <Link to="/opportunities">{t({ bn: 'সব দেখুন →', en: 'See all →' })}</Link>
-            </div>
-            <ul className="ev-rd-updates">
-              {latestOpportunities.map((o) => (
-                <li key={o.docId}>
-                  <span className="ev-rd-update-date" aria-hidden="true">
-                    {o.publishedDateMillis ? formatBnDate(o.publishedDateMillis) : '—'}
-                  </span>
-                  <div>
-                    <Link to={`/opportunities/${o.docId}`}>{lang === 'bn' ? o.titleBn : o.titleEn}</Link>
-                    <span>{t({ bn: 'সুযোগ হাব', en: 'Opportunity Hub' })}</span>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
-          ) : null}
-
+        {/* Two panels (desktop) / stacked panels (mobile). The old
+            Latest Updates panel lived here — it moved to the
+            dedicated Latest Updates section above (max 6 real
+            published items, opportunities + guides). */}
+        <section className="ev-home-panels ev-rd-section" aria-label={t({ bn: 'অগ্রগতি ও জনপ্রিয়', en: 'Progress and popular' })}>
           {/* আপনার পড়াশোনার অগ্রগতি — real data only. */}
           <div className="ev-home-panel">
             <div className="ev-home-panel-head">
