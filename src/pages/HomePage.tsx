@@ -1171,9 +1171,6 @@ export default function HomePage() {
                 <h3>{p.titleEn}</h3>
                 <p>{t({ bn: p.descBn, en: p.descEn })}</p>
                 <span className="ev-rd-hub-stat">{t({ bn: p.statBn, en: p.statEn })}</span>
-                <span className="ev-rd-hub-arrow" aria-hidden="true">
-                  →
-                </span>
               </Link>
             ))}
           </div>
@@ -1602,7 +1599,7 @@ export default function HomePage() {
             alt="Ali Hasan Mohammed Mizan, Founder & CEO, Eduvelto"
             loading="lazy"
             decoding="async"
-            style={{ width: 120, height: 120, objectFit: 'cover', borderRadius: '50%', border: '3px solid #F1B308' }}
+            style={{ width: 120, height: 120, objectFit: 'cover', borderRadius: '50%', border: '3px solid #D9A441' }}
           />
           <div style={{ flex: '1 1 320px', minWidth: 260 }}>
             <h2 style={{ margin: '0 0 8px', fontSize: 20 }}>{t({ bn: 'প্রতিষ্ঠাতার বার্তা', en: "Founder's message" })}</h2>

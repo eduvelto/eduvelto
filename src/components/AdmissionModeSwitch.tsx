@@ -61,7 +61,7 @@ export default function AdmissionModeSwitch() {
                 padding: '10px 18px',
                 minHeight: 44,
                 border: 'none',
-                background: active ? '#1E3A5F' : 'var(--card)',
+                background: active ? '#0a3d2c' : 'var(--card)',
                 color: active ? '#fff' : 'var(--heading)',
                 fontWeight: active ? 700 : 500,
                 fontSize: 15,

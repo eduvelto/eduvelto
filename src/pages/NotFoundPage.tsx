@@ -66,7 +66,7 @@ export default function NotFoundPage() {
               display: 'inline-flex',
               alignItems: 'center',
               borderRadius: 6,
-              background: '#142B3B',
+              background: '#0a3d2c',
               color: '#fff',
               fontWeight: 600,
               textDecoration: 'none',

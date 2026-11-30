@@ -211,8 +211,8 @@ html[data-theme="dark"] .ev-home-sections .ev-home-card-skills .ev-home-card-ico
    and the row overflows horizontally on the owner's phone (seen
    25 Nov 2026 — the row scrolled sideways with cards cut off). */
 .ev-rd-hubs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
-.ev-rd-hub { position: relative; display: flex; flex-direction: column; gap: 5px; border-radius: var(--radius); border: 1px solid var(--line); padding: 12px; text-decoration: none; color: var(--ink); background: var(--card); min-width: 0; }
-.ev-rd-hub:hover { border-color: var(--line-strong); box-shadow: var(--shadow-sm); }
+.ev-rd-hub { position: relative; display: flex; flex-direction: column; gap: 5px; border-radius: var(--radius); border: 1px solid var(--line); padding: 12px; text-decoration: none; color: var(--ink); background: var(--card); min-width: 0; transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease; }
+.ev-rd-hub:hover { border-color: #d9a441; box-shadow: var(--shadow-sm); transform: translateY(-1px); }
 /* Icon size lives in the pillar-icon block above. */
 .ev-rd-hub h2, .ev-rd-hub h3 { margin: 0; font-size: 15px; color: var(--heading); }
 .ev-rd-hub p { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--muted-ivory); }
@@ -228,7 +228,8 @@ html[data-theme="dark"] .ev-home-sections .ev-home-card-skills .ev-home-card-ico
 .ev-rd-hub-purple, .ev-rd-hub-teal, .ev-rd-hub-rose, .ev-rd-hub-library, .ev-rd-hub-qpg { background: var(--card); border-color: var(--line); }
 .ev-rd-hub-note { display: inline-block; align-self: flex-start; font-size: 12px; font-weight: 700; color: var(--amber-dark-text); background: var(--amber-soft); border-radius: 999px; padding: 2px 10px; }
 .ev-rd-hub-stat { font-size: 12.5px; font-weight: 700; color: #0a3d2c; line-height: 1.4; }
-.ev-rd-hub-arrow { margin: auto 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; background: #0a3d2c; color: #fff; font-size: 17px; font-weight: 800; line-height: 1; }
+/* The dark-green circular "→" arrow is REMOVED (1 Dec 2026, owner
+   brief: no decorative arrow on the cards). */
 @media (min-width: 769px) {
   /* Seven explore cards in ONE row (owner mockup 3, 30 Nov 2026) —
      the mockup shows all seven across, not 4 + 3. */
@@ -243,8 +244,8 @@ html[data-theme="dark"] .ev-rd-hub-cta { color: var(--teal-text); }
 
 /* ---------- education grid ---------- */
 .ev-rd-edu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-.ev-rd-edu-tile { display: flex; flex-direction: column; gap: 2px; align-items: flex-start; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--card); padding: 14px; text-decoration: none; color: var(--ink); }
-.ev-rd-edu-tile:hover { border-color: var(--line-strong); box-shadow: var(--shadow-sm); }
+.ev-rd-edu-tile { display: flex; flex-direction: column; gap: 2px; align-items: flex-start; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--card); padding: 14px; text-decoration: none; color: var(--ink); transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease; }
+.ev-rd-edu-tile:hover { border-color: #d9a441; box-shadow: var(--shadow-sm); transform: translateY(-1px); }
 .ev-rd-edu-tile .ev-rd-edu-icon { font-size: 24px; line-height: 1; }
 .ev-rd-edu-tile strong { font-size: 15px; color: var(--heading); }
 .ev-rd-edu-tile span { font-size: 13px; color: var(--muted-ivory); line-height: 1.5; }
@@ -255,8 +256,8 @@ html[data-theme="dark"] .ev-rd-hub-cta { color: var(--teal-text); }
 
 /* ---------- opportunity tiles + latest list ---------- */
 .ev-rd-opp-tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
-.ev-rd-opp-tile { display: flex; align-items: center; gap: 10px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--card); padding: 12px 14px; text-decoration: none; color: var(--ink); font-weight: 700; font-size: 15px; }
-.ev-rd-opp-tile:hover { border-color: var(--line-strong); box-shadow: var(--shadow-sm); }
+.ev-rd-opp-tile { display: flex; align-items: center; gap: 10px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--card); padding: 12px 14px; text-decoration: none; color: var(--ink); font-weight: 700; font-size: 15px; transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease; }
+.ev-rd-opp-tile:hover { border-color: #d9a441; box-shadow: var(--shadow-sm); transform: translateY(-1px); }
 .ev-rd-opp-tile span[aria-hidden="true"] { font-size: 20px; }
 .ev-rd-opp-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
 .ev-rd-opp-list li { border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--card); padding: 12px 14px; }
@@ -413,7 +414,7 @@ html[data-theme="dark"] .ev-home-why-icon { background: #1e6b4a; }
 .ev-search-empty { font-size: 15px; line-height: 1.7; color: var(--muted-ivory); max-width: 640px; }
 .ev-search-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 14px; }
 .ev-search-tab { border: 1px solid var(--line-strong); background: var(--card); color: var(--ink); border-radius: 999px; padding: 7px 14px; font-size: 14px; font-weight: 600; font-family: inherit; cursor: pointer; }
-.ev-search-tab-active { background: var(--teal-deep); border-color: var(--teal-text); color: #fff; }
+.ev-search-tab-active { background: #0a3d2c; border-color: #0a3d2c; color: #fff; }
 .ev-search-list { display: flex; flex-direction: column; gap: 10px; }
 .ev-search-result { border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--card); padding: 14px; }
 .ev-search-result h2 { margin: 6px 0 4px; font-size: 16px; }
@@ -427,29 +428,37 @@ html[data-theme="dark"] .ev-home-why-icon { background: #1e6b4a; }
 .ev-news-form { display: flex; gap: 0; max-width: 320px; margin-top: 10px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 999px; padding: 3px 3px 3px 14px; }
 
 /* ---------- homepage tabs (25 Nov 2026, owner: "home page a tab koro
-   sudnor kore sajiye") — the main content sections live in five tabs
-   below the hero. Pill bar (same visual language as .ev-search-tab):
-   the active tab is solid teal, inactive tabs are plain. On mobile
-   the bar scrolls horizontally instead of wrapping or squeezing.
-   All panels render in the DOM (inactive ones hidden) so the
-   prerendered/SEO content is unchanged — tabs only change what is
-   visible. Panel switches fade in briefly; reduced motion disables it. */
+   sudnor kore sajiye") — the main content sections live in six tabs
+   below the hero. Premium Interactive Navigation Cards (1 Dec 2026,
+   owner brief — SUPERSEDES the 00:03 plain-button treatment): the
+   tab bar is a balanced grid of cards, each with its own icon chip +
+   title + short description; the whole card is the tab, NO arrows.
+   Active card is homepage deep green #0a3d2c with white text; hover
+   is a subtle gold highlight. On mobile the grid wraps into rows, so
+   every tab is visible without swiping. All panels render in the DOM
+   (inactive ones hidden) so the prerendered/SEO content is unchanged
+   — tabs only change what is visible. Panel switches fade in briefly;
+   reduced motion disables it. */
 .ev-home-tabs { margin-top: 28px; }
-.ev-home-tabbar { display: flex; gap: 8px; padding: 6px; background: var(--card); border: 1px solid var(--line); border-radius: 999px; box-shadow: var(--shadow-sm); overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
-.ev-home-tabbar::-webkit-scrollbar { display: none; }
-.ev-home-tab { display: inline-flex; align-items: center; gap: 8px; flex: none; padding: 10px 18px; border: 1px solid transparent; border-radius: 999px; background: transparent; color: var(--ink); font-size: 15px; font-weight: 700; font-family: inherit; cursor: pointer; white-space: nowrap; }
-.ev-home-tab:hover { background: var(--teal-softer); }
-.ev-home-tab[aria-selected="true"] { background: var(--teal-deep); color: #fff; box-shadow: var(--shadow-sm); }
+.ev-home-tabbar { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
+.ev-home-tab { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); font-size: 15px; font-weight: 700; font-family: inherit; cursor: pointer; text-align: left; line-height: 1.35; transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease, transform 160ms ease; }
+.ev-home-tab:hover { border-color: #d9a441; box-shadow: var(--shadow-sm); transform: translateY(-1px); }
+.ev-home-tab[aria-selected="true"] { background: #0a3d2c; border-color: #0a3d2c; color: #fff; box-shadow: var(--shadow-sm); }
+.ev-home-tab[aria-selected="true"] .ev-home-tab-icon { background: #d9a441; }
+.ev-home-tab[aria-selected="true"] .ev-home-tab-title { color: #fff; }
+.ev-home-tab[aria-selected="true"] .ev-home-tab-desc { color: rgba(255, 255, 255, 0.85); }
 .ev-home-tab:focus-visible { outline: 2px solid var(--teal-text); outline-offset: 2px; }
+.ev-home-tab-icon { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 12px; background: var(--amber-soft); font-size: 22px; line-height: 1; }
+.ev-home-tab-title { font-size: 15px; font-weight: 700; color: var(--heading); }
+.ev-home-tab-desc { font-size: 12.5px; font-weight: 500; line-height: 1.5; color: var(--muted-ivory); }
 .ev-home-tabpanel { margin-top: 18px; animation: ev-home-tab-fade 0.25s ease; }
 .ev-home-tabpanel[hidden] { display: none; }
 /* Mobile fit (30 Nov 2026, owner order: pages must fit the mobile
-   screen with desktop mode off) — the tab bar WRAPS into rows instead
-   of scrolling horizontally, so every tab is visible without swiping.
-   (Was: overflow-x auto; tabs were cut off past the right edge.) */
+   screen with desktop mode off) — the card grid wraps into rows, so
+   every tab is visible without swiping. */
 @media (max-width: 768px) {
-  .ev-home-tabbar { flex-wrap: wrap; overflow-x: visible; border-radius: 16px; }
-  .ev-home-tab { flex: 1 1 auto; justify-content: center; padding: 9px 12px; font-size: 14px; }
+  .ev-home-tabbar { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+  .ev-home-tab { padding: 12px; font-size: 14px; }
 }
 /* First section inside a panel sits flush under the tab bar (the
    section's own 28px top margin would double the gap). */

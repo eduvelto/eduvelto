@@ -186,7 +186,7 @@ export default function SuggestionPdfCard({ examName }: { examName?: string }) {
   return (
     <div data-suggestion-pdf-card>
     <Card
-      style={{ marginBottom: 20, borderTop: '4px solid #F1B308' }}
+      style={{ marginBottom: 20, borderTop: '4px solid #D9A441' }}
     >
       <p style={{ margin: '0 0 4px', fontWeight: 700, fontSize: 17 }}>
         {t({

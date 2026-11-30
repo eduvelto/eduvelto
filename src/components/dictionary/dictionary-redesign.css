@@ -220,26 +220,43 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 8px;
 }
 .ev-dict-cat-list a {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 9px 10px;
-  border-radius: 8px;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--card);
   color: var(--heading);
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 600;
   text-decoration: none;
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
 }
 .ev-dict-cat-list a:hover {
-  background: var(--hover);
+  border-color: #d9a441;
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-1px);
   text-decoration: none;
 }
 .ev-dict-cat-list a .ev-dict-cat-label {
   min-width: 0;
+  flex: 1;
+}
+.ev-dict-cat-icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--amber-soft);
+  font-size: 18px;
+  line-height: 1;
 }
 .ev-dict-soon {
   flex: none;
@@ -261,26 +278,120 @@
 
 /* ---- Word card tabs ---- */
 .ev-dict-wtabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 8px;
   margin: 0 0 14px;
 }
 .ev-dict-wtab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   border: 1px solid var(--line);
-  border-radius: 999px;
-  background: transparent;
+  border-radius: 12px;
+  background: var(--card);
   color: var(--heading);
   font-size: 14px;
   font-weight: 600;
-  padding: 8px 14px;
+  padding: 10px 12px;
   cursor: pointer;
   font-family: inherit;
+  text-align: left;
+  transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease, transform 160ms ease;
+}
+.ev-dict-wtab:hover {
+  border-color: #d9a441;
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-1px);
 }
 .ev-dict-wtab[aria-selected='true'] {
   background: var(--dict-green);
   border-color: var(--dict-green);
   color: #ffffff;
+}
+.ev-dict-wtab[aria-selected='true'] .ev-dict-wtab-icon {
+  background: #d9a441;
+}
+.ev-dict-wtab-icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--amber-soft);
+  font-size: 18px;
+  line-height: 1;
+}
+
+/* ---- Dictionary section tabs: Premium Interactive Navigation Cards
+   (1 Dec 2026, owner brief — supersedes the plain-button treatment):
+   balanced grid of cards — icon chip + title + status dot, whole
+   card clickable, no arrows. Active card is homepage deep green
+   #0a3d2c with white text; hover is a subtle gold highlight. The
+   status dot keeps its meaning (green live / gold starter / grey
+   coming); on the active card it gets a white ring so it stays
+   visible on deep green. Used on all 13 dictionary pages. */
+.ev-dict-tabs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 10px;
+  margin: 0 0 20px;
+}
+.ev-dict-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--heading);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.35;
+  text-decoration: none;
+  transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease, transform 160ms ease;
+}
+.ev-dict-tab:hover {
+  border-color: #d9a441;
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-1px);
+  text-decoration: none;
+}
+.ev-dict-tab[aria-current='page'] {
+  background: var(--dict-green);
+  border-color: var(--dict-green);
+  color: #ffffff;
+}
+.ev-dict-tab[aria-current='page'] .ev-dict-tab-icon {
+  background: #d9a441;
+}
+.ev-dict-tab[aria-current='page'] .ev-dict-dot {
+  box-shadow: 0 0 0 2px #ffffff;
+}
+.ev-dict-tab-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--amber-soft);
+  font-size: 22px;
+  line-height: 1;
+}
+.ev-dict-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+@media (max-width: 768px) {
+  .ev-dict-tabs { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+  .ev-dict-tab { padding: 12px; }
 }
 .ev-dict-word-head {
   display: flex;

@@ -44,7 +44,7 @@ const buttonStyle: React.CSSProperties = {
   fontSize: 16,
   borderRadius: 6,
   border: 'none',
-  background: '#0A1F44',
+  background: '#0a3d2c',
   color: '#fff',
   cursor: 'pointer',
 };

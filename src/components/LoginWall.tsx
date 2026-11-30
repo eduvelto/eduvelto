@@ -26,7 +26,7 @@ export default function LoginWall({
   const back = loginState(location.pathname + location.search);
   const copy = loginWallCopy(kind);
   return (
-    <Card style={{ borderTop: '4px solid #F1B308', textAlign: 'center', padding: '28px 20px' }}>
+    <Card style={{ borderTop: '4px solid #D9A441', textAlign: 'center', padding: '28px 20px' }}>
       <h2
         style={{
           fontFamily: "'Poppins','Hind Siliguri',system-ui,sans-serif",

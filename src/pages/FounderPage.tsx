@@ -41,7 +41,7 @@ import { useLanguage } from '../i18n/LanguageContext';
 
 const DARK_NAVY = '#041742';
 const GOLD = '#F5A623';
-const STAR_GOLD = '#F1B308';
+const STAR_GOLD = '#D9A441';
 
 // Person + ProfilePage JSON-LD live in src/lib/seo.ts now (Phase 2,
 // 25 Nov 2026) — re-exported here so existing imports keep working.

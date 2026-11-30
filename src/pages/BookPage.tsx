@@ -114,7 +114,7 @@ export default function BookPage() {
       ) : null}
       {book ? (
         <>
-          <Card style={{ marginBottom: 24, borderTop: '4px solid #F1B308' }}>
+          <Card style={{ marginBottom: 24, borderTop: '4px solid #D9A441' }}>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
               <Chip>{book.department}</Chip>
               <Chip tone="outline">{book.classLevel}</Chip>
@@ -156,7 +156,7 @@ export default function BookPage() {
             <p>{t({ bn: 'এই বইয়ের কোনো পাঠ এখনো প্রকাশিত হয়নি।', en: 'No lessons from this book are published yet.' })}</p>
           ) : null}
           {chapters !== null && chapters.length === 0 && !user ? (
-            <Card style={{ borderTop: '4px solid #F1B308' }}>
+            <Card style={{ borderTop: '4px solid #D9A441' }}>
               <p style={{ margin: '0 0 8px' }}>
                 {t({ bn: 'এই বইয়ের পাঠ পড়তে লগইন করুন।', en: 'Sign in to read this book.' })}
               </p>
@@ -190,7 +190,7 @@ export default function BookPage() {
           {/* End-of-list in-feed-2 ad (Hybrid Ad Strategy, 23 Nov 2026). */}
           {chapters !== null && chapters.length > 0 ? <AdSlot placement="in-feed-2" /> : null}
           {chapters !== null && !user && chapters.length > 0 && book.chapterCount > chapters.length ? (
-            <Card style={{ marginTop: 16, borderTop: '4px solid #F1B308' }}>
+            <Card style={{ marginTop: 16, borderTop: '4px solid #D9A441' }}>
               <p style={{ margin: '0 0 8px' }}>
                 {t({ bn: `এই বইয়ের ${book.chapterCount - chapters.length}টি পাঠ পড়তে লগইন করুন। প্রথম পাঠটি অতিথি হিসেবে পড়া যায়।`, en: `Sign in to read the other ${book.chapterCount - chapters.length} lessons of this book. The first lesson can be read as a guest.` })}
               </p>

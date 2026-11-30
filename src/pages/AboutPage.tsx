@@ -23,7 +23,7 @@ function CeoBadge() {
     <span
       style={{
         display: 'inline-block',
-        background: '#F1B308',
+        background: '#D9A441',
         color: 'var(--heading)',
         fontWeight: 800,
         fontSize: 13,
@@ -129,7 +129,7 @@ export default function AboutPage() {
         <img
           src="/founder-photo.jpg"
           alt="Ali Hasan Mohammed Mizan, Founder & CEO, Eduvelto"
-          style={{ width: 160, height: 160, objectFit: 'cover', borderRadius: '50%', border: '3px solid #F1B308' }}
+          style={{ width: 160, height: 160, objectFit: 'cover', borderRadius: '50%', border: '3px solid #D9A441' }}
         />
         <div style={{ flex: '1 1 320px', minWidth: 260 }}>
           <h3 style={{ margin: '0 0 4px', fontSize: 20 }}>

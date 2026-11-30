@@ -45,7 +45,7 @@ export default function SuggestionsPage() {
             en: 'Suggestion and model test PDFs for last-minute exam preparation — each PDF arrives only after its content is verified.',
           })}
         </p>
-        <Card style={{ borderTop: '4px solid #F1B308', marginBottom: 20 }}>
+        <Card style={{ borderTop: '4px solid #D9A441', marginBottom: 20 }}>
           <p style={{ margin: 0, lineHeight: 1.8, fontWeight: 700 }}>
             {t({
               bn: 'এখনো কোনো সাজেশন PDF বিক্রির জন্য তৈরি নয় — বিষয়বস্তু যাচাই চলছে। যাচাই শেষ হলে এখান থেকেই অর্ডার করা যাবে। এখন কোনো পেমেন্ট নেওয়া হচ্ছে না।',

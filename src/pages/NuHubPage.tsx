@@ -45,6 +45,19 @@ import {
 } from '../lib/nuStructure';
 import { NU_GROUPS, resolveAdmissionMode } from '../lib/nuProfile';
 
+// Premium Interactive Navigation Cards (1 Dec 2026, owner brief):
+// one meaningful icon per section tab. Labels/routes unchanged.
+const NU_HUB_TAB_ICONS: Record<NuHubTab, string> = {
+  home: '🏠',
+  groups: '👥',
+  practice: '✏️',
+  'mock-tests': '📝',
+  'previous-questions': '📄',
+  results: '🏆',
+  progress: '📈',
+  notices: '📢',
+};
+
 function LoginPrompt() {
   const { t } = useLanguage();
   const location = useLocation();
@@ -85,7 +98,7 @@ export default function NuHubPage() {
         </Link>
       </p>
       <div style={{ background: '#1E3A5F', color: '#fff', borderRadius: 12, padding: '24px 20px', marginBottom: 16 }}>
-        <h2 style={{ margin: '0 0 6px', fontSize: 22 }}>
+        <h2 style={{ margin: '0 0 6px', fontSize: 22, color: '#fff' }}>
           {t({ bn: 'জাতীয় বিশ্ববিদ্যালয় ভর্তি', en: 'National University Admission' })}
         </h2>
         <p style={{ margin: '0 0 10px', opacity: 0.92, lineHeight: 1.7 }}>
@@ -115,12 +128,8 @@ export default function NuHubPage() {
               to={tabHref(tb)}
               aria-current={active ? 'page' : undefined}
               className="ev-class-tab"
-              style={{
-                color: active ? '#1E3A5F' : '#68747B',
-                borderBottomColor: active ? '#1E3A5F' : 'transparent',
-                fontWeight: active ? 700 : 500,
-              }}
             >
+              <span className="ev-class-tab-icon" aria-hidden="true">{NU_HUB_TAB_ICONS[tb]}</span>
               <T bn={NU_HUB_TAB_LABELS[tb].bn} en={NU_HUB_TAB_LABELS[tb].en} />
             </Link>
           );

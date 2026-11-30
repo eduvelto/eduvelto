@@ -11,9 +11,12 @@
 //
 // All six panels render in the DOM (inactive ones hidden) so the
 // prerendered/SEO content is unchanged — tabs only change what is
-// VISIBLE. Labels are bilingual via useLanguage. The tab bar scrolls
-// horizontally on mobile (no wrapping, no cramped buttons). Arrow
-// keys / Home / End move between tabs (WAI-ARIA tabs pattern).
+// VISIBLE. Labels are bilingual via useLanguage. The tab bar is a
+// grid of Premium Interactive Navigation Cards (1 Dec 2026, owner
+// brief): icon chip + title + short description per card, whole
+// card clickable, no arrows. Arrow keys / Home / End move between
+// tabs (WAI-ARIA tabs pattern). The description is aria-hidden so
+// the accessible tab name stays the title only.
 
 import { useRef, type KeyboardEvent, type ReactNode } from 'react';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -25,6 +28,8 @@ export type HomeTabDef = {
   icon: string;
   bn: string;
   en: string;
+  descBn: string;
+  descEn: string;
 };
 
 // The six tabs — only sections that really exist on the homepage.
@@ -34,12 +39,12 @@ export type HomeTabDef = {
 // sits right after Education — the generator is the core education
 // tool — and links into the full generator at /question-maker.
 export const HOME_TABS: HomeTabDef[] = [
-  { id: 'education', icon: '📖', bn: 'শিক্ষা', en: 'Education' },
-  { id: 'question-maker', icon: '📝', bn: 'প্রশ্নপত্র তৈরি', en: 'Question Maker' },
-  { id: 'jobs', icon: '💼', bn: 'চাকরি প্রস্তুতি', en: 'Job Preparation' },
-  { id: 'admissions', icon: '🎓', bn: 'ভর্তি প্রস্তুতি', en: 'Admission Preparation' },
-  { id: 'opportunities', icon: '🌟', bn: 'সুযোগ কেন্দ্র', en: 'Opportunity Hub' },
-  { id: 'services', icon: '🤖', bn: 'AI ও সেবা', en: 'AI & Services' },
+  { id: 'education', icon: '📖', bn: 'শিক্ষা', en: 'Education', descBn: 'শ্রেণি, বই ও বিষয়', descEn: 'Classes, books & subjects' },
+  { id: 'question-maker', icon: '📝', bn: 'প্রশ্নপত্র তৈরি', en: 'Question Maker', descBn: 'প্রশ্নপত্র তৈরি করুন', descEn: 'Create question papers' },
+  { id: 'jobs', icon: '💼', bn: 'চাকরি প্রস্তুতি', en: 'Job Preparation', descBn: 'চাকরির পরীক্ষার প্রস্তুতি', descEn: 'Job exam preparation' },
+  { id: 'admissions', icon: '🎓', bn: 'ভর্তি প্রস্তুতি', en: 'Admission Preparation', descBn: 'ভর্তি পরীক্ষার প্রস্তুতি', descEn: 'Admission test preparation' },
+  { id: 'opportunities', icon: '🌟', bn: 'সুযোগ কেন্দ্র', en: 'Opportunity Hub', descBn: 'বৃত্তি, চাকরি ও সুযোগ', descEn: 'Scholarships, jobs & more' },
+  { id: 'services', icon: '🤖', bn: 'AI ও সেবা', en: 'AI & Services', descBn: 'টুলস ও AI সেবা', descEn: 'Tools & AI services' },
 ];
 
 /** Pure arrow-key navigation over the tab list (wrap-around). */
@@ -107,8 +112,9 @@ export default function HomeTabs(props: {
               onClick={() => onActiveChange(tab.id)}
               onKeyDown={(e) => handleKeyDown(e, tab.id)}
             >
-              <span aria-hidden="true">{tab.icon}</span>
-              <span>{t({ bn: tab.bn, en: tab.en })}</span>
+              <span className="ev-home-tab-icon" aria-hidden="true">{tab.icon}</span>
+              <span className="ev-home-tab-title">{t({ bn: tab.bn, en: tab.en })}</span>
+              <span className="ev-home-tab-desc" aria-hidden="true">{t({ bn: tab.descBn, en: tab.descEn })}</span>
             </button>
           );
         })}

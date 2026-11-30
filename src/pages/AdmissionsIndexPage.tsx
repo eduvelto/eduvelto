@@ -36,7 +36,7 @@ export default function AdmissionsIndexPage() {
           marginBottom: 20,
         }}
       >
-        <h2 style={{ margin: '0 0 8px', fontSize: 22 }}>
+        <h2 style={{ margin: '0 0 8px', fontSize: 22, color: '#fff' }}>
           {t({ bn: 'ভর্তি প্রস্তুতি — এক জায়গায়', en: 'Admission preparation — in one place' })}
         </h2>
         <p style={{ margin: 0, lineHeight: 1.8, opacity: 0.92 }}>

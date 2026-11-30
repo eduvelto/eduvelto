@@ -244,6 +244,16 @@ a:hover {
   overflow: hidden;
   background: #142b3b;
 }
+/* Site-colour harmonisation (1 Dec 2026): headings inside the dark
+   hero band must stay white — the global h1–h4 rule colours them
+   var(--heading) #142b3b, which is dark-on-dark here (same root
+   cause as the admissions #1E3A5F hero cards). */
+.ev-hero h1,
+.ev-hero h2,
+.ev-hero h3,
+.ev-hero h4 {
+  color: #fff;
+}
 .ev-hero::after {
   content: '';
   position: absolute;
@@ -384,12 +394,16 @@ a:hover {
   cursor: not-allowed;
   transform: none;
 }
+/* Site-colour harmonisation (1 Dec 2026, owner: whole site =
+   homepage colours): the shared primary button is homepage deep
+   green #0a3d2c (hover #14532d, as on the homepage hero search),
+   not forest navy. */
 .ev-btn-primary {
-  background: var(--forest);
+  background: #0a3d2c;
   color: #fff;
 }
 .ev-btn-primary:hover {
-  background: var(--forest-deep);
+  background: #14532f;
   box-shadow: var(--shadow-sm);
 }
 .ev-btn-accent {
@@ -1177,36 +1191,67 @@ a:hover {
   border-radius: 999px;
 }
 
-/* Class dashboard tab bar — wraps into rows on small screens so every
-   tab fits (30 Nov 2026, owner order: mobile skin must fit — was a
-   horizontal scroll, later tabs were cut off past the right edge). */
+/* Class dashboard tab bar — Premium Interactive Navigation Cards
+   (1 Dec 2026, owner brief — SUPERSEDES the 00:03 plain-button
+   treatment and the old underline tabs): each section tab is its own
+   card in a balanced grid — icon chip + title, the whole card
+   clickable, NO arrows. Active card is homepage deep green #0a3d2c
+   with white text; hover is a subtle gold highlight. The grid wraps
+   into rows on small screens, so every tab fits (30 Nov 2026
+   mobile-fit order). Used by NuHubPage, JobHubPage and
+   ClassDashboardPage. The per-page inline colour/borderBottomColor
+   styles were removed — aria-current drives the active state here. */
 .ev-class-tabs {
-  display: flex;
-  gap: 2px;
-  overflow-x: auto;
-  border-bottom: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 10px;
   margin-bottom: 20px;
-  scrollbar-width: none;
-}
-.ev-class-tabs::-webkit-scrollbar {
-  display: none;
 }
 .ev-class-tab {
-  flex: none;
-  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 14px;
   font-size: 15px;
-  white-space: nowrap;
+  font-weight: 700;
+  line-height: 1.35;
   text-decoration: none;
-  border-bottom: 3px solid transparent;
-  margin-bottom: -1px;
+  color: var(--heading);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease, transform 160ms ease;
 }
 .ev-class-tab:hover {
   text-decoration: none;
   color: var(--heading);
+  border-color: #d9a441;
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-1px);
+}
+.ev-class-tab[aria-current="page"] {
+  background: #0a3d2c;
+  border-color: #0a3d2c;
+  color: #fff;
+}
+.ev-class-tab[aria-current="page"] .ev-class-tab-icon {
+  background: #d9a441;
+}
+.ev-class-tab-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--amber-soft);
+  font-size: 22px;
+  line-height: 1;
 }
 @media (max-width: 768px) {
-  .ev-class-tabs { flex-wrap: wrap; overflow-x: visible; }
-  .ev-class-tab { flex: 1 1 auto; text-align: center; padding: 9px 10px; font-size: 14px; }
+  .ev-class-tabs { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+  .ev-class-tab { padding: 12px; font-size: 14px; }
 }
 
 /* Quick Access tiles (class dashboard Home tab). */
@@ -1226,6 +1271,7 @@ a:hover {
   border: 1px solid var(--line);
   border-radius: 12px;
   box-shadow: var(--shadow-sm);
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
   font-size: 13px;
   font-weight: 600;
   color: var(--heading);
@@ -1234,7 +1280,7 @@ a:hover {
 }
 .ev-quick-tile:hover {
   text-decoration: none;
-  border-color: var(--line-strong);
+  border-color: #d9a441;
   box-shadow: var(--shadow-md);
 }
 .ev-quick-tile-en {
@@ -1655,11 +1701,11 @@ a:hover {
   background: var(--teal-softer);
 }
 .ev-dash-tab-active {
-  background: var(--forest);
+  background: #0a3d2c;
   color: #fff;
 }
 .ev-dash-tab-active:hover {
-  background: var(--forest-deep);
+  background: #14532f;
 }
 .ev-dash-tab:focus-visible {
   outline: 3px solid var(--teal-text);

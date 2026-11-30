@@ -59,14 +59,14 @@ import {
 } from './ClassDashboardTabs';
 
 const TABS = [
-  { slug: 'home', bn: 'হোম', en: 'Home' },
-  { slug: 'books', bn: 'বই', en: 'Books' },
-  { slug: 'subjects', bn: 'বিষয়', en: 'Subjects' },
-  { slug: 'practice', bn: 'অনুশীলন', en: 'Practice' },
-  { slug: 'tests', bn: 'পরীক্ষা', en: 'Tests' },
-  { slug: 'results', bn: 'ফলাফল', en: 'Results' },
-  { slug: 'progress', bn: 'অগ্রগতি', en: 'Progress' },
-  { slug: 'profile', bn: 'প্রোফাইল', en: 'Profile' },
+  { slug: 'home', bn: 'হোম', en: 'Home', icon: '🏠' },
+  { slug: 'books', bn: 'বই', en: 'Books', icon: '📖' },
+  { slug: 'subjects', bn: 'বিষয়', en: 'Subjects', icon: '📚' },
+  { slug: 'practice', bn: 'অনুশীলন', en: 'Practice', icon: '✏️' },
+  { slug: 'tests', bn: 'পরীক্ষা', en: 'Tests', icon: '📝' },
+  { slug: 'results', bn: 'ফলাফল', en: 'Results', icon: '🏆' },
+  { slug: 'progress', bn: 'অগ্রগতি', en: 'Progress', icon: '📈' },
+  { slug: 'profile', bn: 'প্রোফাইল', en: 'Profile', icon: '👤' },
 ] as const;
 
 type TabSlug = (typeof TABS)[number]['slug'];
@@ -536,14 +536,10 @@ export default function ClassDashboardPage() {
               to={tabHref(t.slug)}
               aria-current={active ? 'page' : undefined}
               className="ev-class-tab"
-              style={{
-                color: active ? 'var(--heading)' : 'var(--muted)',
-                borderBottomColor: active ? def.accent : 'transparent',
-                fontWeight: active ? 700 : 500,
-              }}
             >
               {/* Tab bar — labels follow the selected language (TabT);
                   everything else on the page stays Bangla. */}
+              <span className="ev-class-tab-icon" aria-hidden="true">{t.icon}</span>
               <TabT bn={t.bn} en={t.en} />
             </Link>
           );

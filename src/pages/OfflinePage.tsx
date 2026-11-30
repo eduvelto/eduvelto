@@ -23,7 +23,7 @@ export default function OfflinePage() {
       wide
     >
       <Card>
-        <p style={{ margin: '0 0 8px', fontSize: 28, fontWeight: 700, color: '#F1B308' }}>
+        <p style={{ margin: '0 0 8px', fontSize: 28, fontWeight: 700, color: '#8A6100' }}>
           Eduvelto
         </p>
         <p style={{ margin: '0 0 24px', fontSize: 15, color: 'var(--muted)' }}>
@@ -49,7 +49,7 @@ export default function OfflinePage() {
             fontWeight: 700,
             border: 'none',
             borderRadius: 8,
-            background: '#F1B308',
+            background: '#D9A441',
             color: '#041742',
             cursor: 'pointer',
           }}

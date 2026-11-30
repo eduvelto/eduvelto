@@ -47,12 +47,12 @@ export interface RelatedWord {
   bn: string;
 }
 
-const TABS: { id: WordTabId; bn: string; en: string }[] = [
-  { id: 'dictionary', bn: 'অভিধান', en: 'Dictionary' },
-  { id: 'examples', bn: 'উদাহরণ', en: 'Examples' },
-  { id: 'synonyms', bn: 'সমার্থক শব্দ', en: 'Synonyms' },
-  { id: 'antonyms', bn: 'বিপরীত শব্দ', en: 'Antonyms' },
-  { id: 'related', bn: 'সম্পর্কিত শব্দ', en: 'Related Words' },
+const TABS: { id: WordTabId; bn: string; en: string; icon: string }[] = [
+  { id: 'dictionary', bn: 'অভিধান', en: 'Dictionary', icon: '📖' },
+  { id: 'examples', bn: 'উদাহরণ', en: 'Examples', icon: '💬' },
+  { id: 'synonyms', bn: 'সমার্থক শব্দ', en: 'Synonyms', icon: '🔄' },
+  { id: 'antonyms', bn: 'বিপরীত শব্দ', en: 'Antonyms', icon: '🔀' },
+  { id: 'related', bn: 'সম্পর্কিত শব্দ', en: 'Related Words', icon: '🔗' },
 ];
 
 const FAVOURITES_LIST = 'favourites';
@@ -201,6 +201,7 @@ export function DictionaryWordCard({
             className="ev-dict-wtab"
             onClick={() => setTab(tb.id)}
           >
+            <span className="ev-dict-wtab-icon" aria-hidden="true">{tb.icon}</span>
             {lang === 'bn' ? tb.bn : tb.en}
           </button>
         ))}

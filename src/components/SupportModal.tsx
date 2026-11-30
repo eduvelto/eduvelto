@@ -96,7 +96,7 @@ export default function SupportButton() {
         type="button"
         className="ev-btn ev-btn-sm"
         onClick={() => setOpen(true)}
-        style={{ background: '#F1B308', borderColor: '#F1B308', color: '#20242b', fontWeight: 700 }}
+        style={{ background: '#D9A441', borderColor: '#D9A441', color: '#20242b', fontWeight: 700 }}
       >
         {t({ bn: 'সহায়তা করুন', en: 'Support Eduvelto' })}
       </button>

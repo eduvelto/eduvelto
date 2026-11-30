@@ -37,7 +37,7 @@ export default function JobsPage() {
       {/* Hero — teal identity for the Jobs section. */}
       <section
         className="ev-class-hero"
-        style={{ background: '#12766E' }}
+        style={{ background: '#0a3d2c' }}
         aria-label={t({ bn: 'চাকরির প্রস্তুতি', en: 'Job Preparation' })}
       >
         <h1

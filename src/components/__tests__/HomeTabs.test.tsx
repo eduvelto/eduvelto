@@ -5,9 +5,10 @@
 // so window/document are faked per scenario, exactly like
 // AnnouncementTicker.test.tsx. Asserts: the six tabs (only sections
 // that really exist), the default active tab, the controlled active
-// tab, the ARIA tab wiring, the arrow-key helper (pure function), the
-// tab CSS (pill bar, active teal, hidden panels, mobile scroll,
-// reduced motion), and that no competitor name appears anywhere.
+// tab, the ARIA tab wiring, the arrow-key helper (pure function),
+// the tab-card CSS (grid of nav cards, active deep green, gold
+// hover, hidden panels, mobile wrap, reduced motion), and that no
+// competitor name appears anywhere.
 import { describe, expect, it, vi } from 'vitest';
 import { renderToString } from 'react-dom/server';
 import React from 'react';
@@ -72,6 +73,11 @@ describe('HomeTabs tabs (owner 25 Nov 17:40)', () => {
     expect(html).toContain('সুযোগ কেন্দ্র');
     expect(html).toContain('AI ও সেবা');
     expect(html).toContain('সবকিছু এক জায়গায়');
+    // Each card carries its short description, and no arrow symbol
+    // anywhere on the cards (owner brief 1 Dec 2026).
+    expect(html).toContain('শ্রেণি, বই ও বিষয়');
+    expect(html).toContain('প্রশ্নপত্র তৈরি করুন');
+    expect(html).not.toContain('→');
     // All six panels render in the DOM (inactive ones hidden).
     for (const panel of ['EDU PANEL', 'QM PANEL', 'JOBS PANEL', 'ADMISSIONS PANEL', 'OPPORTUNITIES PANEL', 'SERVICES PANEL']) {
       expect(html).toContain(panel);
@@ -172,18 +178,23 @@ describe('getNextTabId arrow-key navigation (pure)', () => {
 });
 
 describe('HomeTabs display (CSS)', () => {
-  it('pill bar with solid-teal active tab and hidden inactive panels', () => {
+  it('card grid with deep-green active card and hidden inactive panels', () => {
     expect(CSS_SRC).toContain('.ev-home-tabbar');
-    expect(CSS_SRC).toContain('border-radius: 999px');
+    expect(CSS_SRC).toContain('display: grid');
     expect(CSS_SRC).toContain('.ev-home-tab[aria-selected="true"]');
-    expect(CSS_SRC).toContain('background: var(--teal-deep)');
+    expect(CSS_SRC).toContain('background: #0a3d2c');
+    expect(CSS_SRC).toContain('.ev-home-tab:hover');
+    expect(CSS_SRC).toContain('border-color: #d9a441');
     expect(CSS_SRC).toContain('.ev-home-tabpanel[hidden]');
     expect(CSS_SRC).toContain('display: none');
   });
 
-  it('scrolls horizontally on mobile and respects reduced motion', () => {
+  it('wraps into rows on mobile (no horizontal scroll) and respects reduced motion', () => {
     expect(CSS_SRC).toContain('.ev-home-tabbar');
-    expect(CSS_SRC).toContain('overflow-x: auto');
+    // The tab bar is a grid, not a horizontal scroller.
+    const tabbarRule = CSS_SRC.split('.ev-home-tabbar')[1]?.split('}')[0] ?? '';
+    expect(tabbarRule).not.toContain('overflow-x');
+    expect(CSS_SRC).toContain('grid-template-columns: repeat(auto-fill, minmax(150px, 1fr))');
     const reduced = CSS_SRC.split('prefers-reduced-motion: reduce').slice(1).join('');
     expect(reduced).toContain('.ev-home-tabpanel');
     expect(reduced).toContain('animation: none');

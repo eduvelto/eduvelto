@@ -81,7 +81,7 @@ export default function JobPostFamilyPage() {
                 display: 'inline-block',
                 padding: '2px 8px',
                 borderRadius: 999,
-                background: '#F0EFEA',
+                background: 'var(--bg)',
                 color: '#57534E',
                 fontSize: 12,
                 fontWeight: 700,

@@ -465,7 +465,7 @@ export default function JobPracticePage() {
             </div>
 
             {isRevealed && keyAnswer ? (
-              <div style={{ marginTop: 16, background: '#F4F7FA', borderRadius: 10, padding: '12px 14px' }}>
+              <div style={{ marginTop: 16, background: 'var(--bg)', borderRadius: 10, padding: '12px 14px' }}>
                 <div style={{ fontWeight: 700, color: isCorrect ? CORRECT : WRONG, marginBottom: 4 }}>
                   {isCorrect ? t({ bn: 'সঠিক উত্তর!', en: 'Correct answer!' }) : t({ bn: `সঠিক উত্তর: ${keyAnswer.correctLetter} — ${keyAnswer.correctText}`, en: `Correct answer: ${keyAnswer.correctLetter} — ${keyAnswer.correctText}` })}
                 </div>

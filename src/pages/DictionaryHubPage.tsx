@@ -50,24 +50,24 @@ const INDEX = SEARCH_INDEX as unknown as readonly SearchIndexEntry[];
 
 /** The 17 sidebar categories (brief §5). `soon` = no real content
  *  yet — links to the honest status page, never an empty list. */
-const CATEGORIES: { to: string; bn: string; en: string; status: 'live' | 'starter' | 'soon' }[] = [
-  { to: '/dictionary', bn: 'ইংরেজি থেকে বাংলা', en: 'English to Bangla', status: 'live' },
-  { to: '/dictionary/translator', bn: 'বাংলা থেকে ইংরেজি', en: 'Bangla to English', status: 'live' },
-  { to: '/dictionary/specialized', bn: 'ইংরেজি থেকে ইংরেজি', en: 'English to English', status: 'soon' },
-  { to: '/dictionary/translator', bn: 'বহুভাষিক অভিধান', en: 'Multilingual Dictionary', status: 'live' },
-  { to: '/dictionary/academic', bn: 'একাডেমিক অভিধান', en: 'Academic Dictionary', status: 'starter' },
-  { to: '/dictionary/specialized', bn: 'ব্যবসায়িক অভিধান', en: 'Business Dictionary', status: 'soon' },
-  { to: '/dictionary/specialized', bn: 'চিকিৎসা অভিধান', en: 'Medical Dictionary', status: 'soon' },
-  { to: '/dictionary/specialized', bn: 'বিজ্ঞান অভিধান', en: 'Science Dictionary', status: 'soon' },
-  { to: '/dictionary/specialized', bn: 'প্রযুক্তি অভিধান', en: 'Technology Dictionary', status: 'soon' },
-  { to: '/dictionary/idioms', bn: 'বাগধারা ও বাক্যাংশ', en: 'Idioms & Phrases', status: 'starter' },
-  { to: '/dictionary/specialized', bn: 'ফ্রেজাল ভার্ব', en: 'Phrasal Verbs', status: 'soon' },
-  { to: '/dictionary/synonyms', bn: 'সমার্থক ও বিপরীত শব্দ', en: 'Synonyms & Antonyms', status: 'starter' },
-  { to: '/dictionary/word-of-the-day', bn: 'আজকের শব্দ', en: 'Word of the Day', status: 'live' },
-  { to: '/dictionary/my-history', bn: 'শব্দের ইতিহাস', en: 'Word History', status: 'live' },
-  { to: '/dictionary/explorer', bn: 'শব্দ এক্সপ্লোরার', en: 'Word Explorer', status: 'live' },
-  { to: '/dictionary/vocabulary', bn: 'আমার শব্দভাণ্ডার', en: 'My Vocabulary', status: 'live' },
-  { to: '/dictionary/submit', bn: 'নতুন শব্দ জমা দিন', en: 'Submit Missing Word', status: 'live' },
+const CATEGORIES: { to: string; bn: string; en: string; icon: string; status: 'live' | 'starter' | 'soon' }[] = [
+  { to: '/dictionary', bn: 'ইংরেজি থেকে বাংলা', en: 'English to Bangla', icon: '🔤', status: 'live' },
+  { to: '/dictionary/translator', bn: 'বাংলা থেকে ইংরেজি', en: 'Bangla to English', icon: '🌐', status: 'live' },
+  { to: '/dictionary/specialized', bn: 'ইংরেজি থেকে ইংরেজি', en: 'English to English', icon: '📖', status: 'soon' },
+  { to: '/dictionary/translator', bn: 'বহুভাষিক অভিধান', en: 'Multilingual Dictionary', icon: '🌍', status: 'live' },
+  { to: '/dictionary/academic', bn: 'একাডেমিক অভিধান', en: 'Academic Dictionary', icon: '🎓', status: 'starter' },
+  { to: '/dictionary/specialized', bn: 'ব্যবসায়িক অভিধান', en: 'Business Dictionary', icon: '💼', status: 'soon' },
+  { to: '/dictionary/specialized', bn: 'চিকিৎসা অভিধান', en: 'Medical Dictionary', icon: '⚕️', status: 'soon' },
+  { to: '/dictionary/specialized', bn: 'বিজ্ঞান অভিধান', en: 'Science Dictionary', icon: '🔬', status: 'soon' },
+  { to: '/dictionary/specialized', bn: 'প্রযুক্তি অভিধান', en: 'Technology Dictionary', icon: '💻', status: 'soon' },
+  { to: '/dictionary/idioms', bn: 'বাগধারা ও বাক্যাংশ', en: 'Idioms & Phrases', icon: '💬', status: 'starter' },
+  { to: '/dictionary/specialized', bn: 'ফ্রেজাল ভার্ব', en: 'Phrasal Verbs', icon: '🗣️', status: 'soon' },
+  { to: '/dictionary/synonyms', bn: 'সমার্থক ও বিপরীত শব্দ', en: 'Synonyms & Antonyms', icon: '🔄', status: 'starter' },
+  { to: '/dictionary/word-of-the-day', bn: 'আজকের শব্দ', en: 'Word of the Day', icon: '⭐', status: 'live' },
+  { to: '/dictionary/my-history', bn: 'শব্দের ইতিহাস', en: 'Word History', icon: '🕘', status: 'live' },
+  { to: '/dictionary/explorer', bn: 'শব্দ এক্সপ্লোরার', en: 'Word Explorer', icon: '🔍', status: 'live' },
+  { to: '/dictionary/vocabulary', bn: 'আমার শব্দভাণ্ডার', en: 'My Vocabulary', icon: '📝', status: 'live' },
+  { to: '/dictionary/submit', bn: 'নতুন শব্দ জমা দিন', en: 'Submit Missing Word', icon: '➕', status: 'live' },
 ];
 
 /** Verified words offered as honest "try these" suggestions — there
@@ -254,6 +254,7 @@ export default function DictionaryHubPage() {
                 {CATEGORIES.map((cat) => (
                   <li key={`${cat.to}-${cat.bn}`}>
                     <Link to={langUrl(cat.to, lang)}>
+                      <span className="ev-dict-cat-icon" aria-hidden="true">{cat.icon}</span>
                       <span className="ev-dict-cat-label">
                         {lang === 'bn' ? cat.bn : cat.en}
                       </span>

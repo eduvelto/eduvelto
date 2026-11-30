@@ -961,14 +961,14 @@ export function isVirtualExamKey(v: unknown): boolean {
 
 /** The 8 hub tabs (design plan §1.4 — same pattern as class dashboards). */
 export const JOB_TABS = [
-  { slug: 'home', bn: 'হোম', en: 'Home' },
-  { slug: 'subjects', bn: 'বিষয়', en: 'Subjects' },
-  { slug: 'practice', bn: 'অনুশীলন', en: 'Practice' },
-  { slug: 'mocks', bn: 'মক টেস্ট', en: 'Mock Tests' },
-  { slug: 'previous', bn: 'বিগত প্রশ্ন', en: 'Previous Questions' },
-  { slug: 'results', bn: 'ফলাফল', en: 'Results' },
-  { slug: 'progress', bn: 'অগ্রগতি', en: 'Progress' },
-  { slug: 'current-affairs', bn: 'সাম্প্রতিক ঘটনা', en: 'Current Affairs' },
+  { slug: 'home', bn: 'হোম', en: 'Home', icon: '🏠' },
+  { slug: 'subjects', bn: 'বিষয়', en: 'Subjects', icon: '📚' },
+  { slug: 'practice', bn: 'অনুশীলন', en: 'Practice', icon: '✏️' },
+  { slug: 'mocks', bn: 'মক টেস্ট', en: 'Mock Tests', icon: '📝' },
+  { slug: 'previous', bn: 'বিগত প্রশ্ন', en: 'Previous Questions', icon: '📄' },
+  { slug: 'results', bn: 'ফলাফল', en: 'Results', icon: '🏆' },
+  { slug: 'progress', bn: 'অগ্রগতি', en: 'Progress', icon: '📈' },
+  { slug: 'current-affairs', bn: 'সাম্প্রতিক ঘটনা', en: 'Current Affairs', icon: '📰' },
 ] as const;
 
 export type JobTabSlug = (typeof JOB_TABS)[number]['slug'];

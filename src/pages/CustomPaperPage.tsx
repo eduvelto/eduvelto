@@ -264,7 +264,7 @@ export default function CustomPaperPage() {
               whiteSpace: 'pre-wrap',
               fontSize: 13,
               lineHeight: 1.7,
-              background: '#f7f7f7',
+              background: 'var(--bg)',
               padding: 12,
               borderRadius: 6,
               margin: '0 0 12px',

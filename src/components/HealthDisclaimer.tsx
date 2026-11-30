@@ -23,7 +23,7 @@ const DISCLAIMER_STYLE: React.CSSProperties = {
 };
 
 const ACCURACY_STYLE: React.CSSProperties = {
-  borderLeft: '4px solid #F1B308',
+  borderLeft: '4px solid #D9A441',
   background: 'var(--soon-bg)',
   borderRadius: 4,
   padding: '10px 12px',

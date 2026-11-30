@@ -420,12 +420,8 @@ export default function JobHubPage() {
               to={tabHref(tb.slug)}
               aria-current={active ? 'page' : undefined}
               className="ev-class-tab"
-              style={{
-                color: active ? 'var(--heading)' : 'var(--muted)',
-                borderBottomColor: active ? def.accent : 'transparent',
-                fontWeight: active ? 700 : 500,
-              }}
             >
+              <span className="ev-class-tab-icon" aria-hidden="true">{tb.icon}</span>
               <T bn={tb.bn} en={tb.en} />
             </Link>
           );

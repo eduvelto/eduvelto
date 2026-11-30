@@ -31,12 +31,7 @@ export function DictionaryTabs({ active }: { active: DictionaryTabId }) {
   return (
     <nav
       aria-label={lang === 'bn' ? 'অভিধান বিভাগ' : 'Dictionary sections'}
-      style={{
-        display: 'flex',
-        flexWrap: 'wrap',
-        gap: 8,
-        margin: '0 0 20px',
-      }}
+      className="ev-dict-tabs"
     >
       {DICTIONARY_TABS.map((tab) => {
         const isActive = tab.id === active;
@@ -46,32 +41,18 @@ export function DictionaryTabs({ active }: { active: DictionaryTabId }) {
             key={tab.id}
             to={langUrl(tab.path, lang)}
             aria-current={isActive ? 'page' : undefined}
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 6,
-              padding: '9px 14px',
-              borderRadius: 999,
-              border: `1px solid ${isActive ? DICTIONARY_BRAND.green : 'var(--line)'}`,
-              background: isActive ? DICTIONARY_BRAND.green : 'var(--card)',
-              color: isActive ? '#ffffff' : 'var(--heading)',
-              fontSize: 14,
-              fontWeight: isActive ? 700 : 500,
-              textDecoration: 'none',
-            }}
+            className="ev-dict-tab"
           >
-            {lang === 'bn' ? tab.labelBn : tab.labelEn}
-            <span
-              title={lang === 'bn' ? dot.labelBn : dot.labelEn}
-              aria-label={lang === 'bn' ? dot.labelBn : dot.labelEn}
-              style={{
-                width: 8,
-                height: 8,
-                borderRadius: '50%',
-                background: isActive ? DICTIONARY_BRAND.gold : dot.bg,
-                flexShrink: 0,
-              }}
-            />
+            <span className="ev-dict-tab-icon" aria-hidden="true">{tab.icon}</span>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+              {lang === 'bn' ? tab.labelBn : tab.labelEn}
+              <span
+                className="ev-dict-dot"
+                title={lang === 'bn' ? dot.labelBn : dot.labelEn}
+                aria-label={lang === 'bn' ? dot.labelBn : dot.labelEn}
+                style={{ background: isActive ? DICTIONARY_BRAND.gold : dot.bg }}
+              />
+            </span>
           </Link>
         );
       })}

@@ -383,7 +383,7 @@ export default function JobResultPage() {
               (Gemini #1/#3). The score never stands bare: the
               question count, marking rule and time taken sit
               with it. */}
-          <div style={{ marginTop: 12, background: '#F4F7FA', borderRadius: 8, padding: '10px 12px', fontSize: 14, lineHeight: 1.8 }}>
+          <div style={{ marginTop: 12, background: 'var(--bg)', borderRadius: 8, padding: '10px 12px', fontSize: 14, lineHeight: 1.8 }}>
             <div style={{ fontWeight: 700, color: '#142B3B' }}>{tr({ bn: 'নম্বর ভাঙন', en: 'Score breakdown' })}</div>
             <div>{marking.formula}</div>
             {marking.costLine ? <div style={{ color: WRONG, fontWeight: 600 }}>{marking.costLine}</div> : null}

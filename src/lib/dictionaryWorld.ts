@@ -333,6 +333,8 @@ export interface DictionaryTab {
   path: string;
   labelEn: string;
   labelBn: string;
+  /** Card icon (Premium Interactive Navigation Cards, 1 Dec 2026). */
+  icon: string;
   /** 'live' = working in Dec 2; 'starter' = working starter version;
    *  'coming' = architecture + clearly-marked coming state, never a
    *  dead tab that pretends to work. */
@@ -340,18 +342,18 @@ export interface DictionaryTab {
 }
 
 export const DICTIONARY_TABS: readonly DictionaryTab[] = [
-  { id: 'dictionary', path: '/dictionary', labelEn: 'Dictionary', labelBn: 'অভিধান', status: 'live' },
-  { id: 'translator', path: '/dictionary/translator', labelEn: 'Multilingual Translator', labelBn: 'অনুবাদক', status: 'live' },
-  { id: 'pronunciation', path: '/dictionary/pronunciation', labelEn: 'Pronunciation', labelBn: 'উচ্চারণ', status: 'live' },
-  { id: 'explorer', path: '/dictionary/explorer', labelEn: 'Word Explorer', labelBn: 'শব্দ অন্বেষণ', status: 'live' },
-  { id: 'synonyms', path: '/dictionary/synonyms', labelEn: 'Synonyms & Antonyms', labelBn: 'সমার্থক ও বিপরীত শব্দ', status: 'starter' },
-  { id: 'idioms', path: '/dictionary/idioms', labelEn: 'Idioms & Phrases', labelBn: 'বাগধারা ও বাক্যাংশ', status: 'starter' },
-  { id: 'academic', path: '/dictionary/academic', labelEn: 'Academic Dictionary', labelBn: 'একাডেমিক অভিধান', status: 'starter' },
-  { id: 'vocabulary', path: '/dictionary/vocabulary', labelEn: 'My Vocabulary', labelBn: 'আমার শব্দভাণ্ডার', status: 'live' },
-  { id: 'history', path: '/dictionary/my-history', labelEn: 'Word History', labelBn: 'শব্দের ইতিহাস', status: 'live' },
-  { id: 'word-of-the-day', path: '/dictionary/word-of-the-day', labelEn: 'Word of the Day', labelBn: 'আজকের শব্দ', status: 'live' },
-  { id: 'voice-search', path: '/dictionary/voice-search', labelEn: 'Voice Search', labelBn: 'ভয়েসে খুঁজুন', status: 'starter' },
-  { id: 'specialized', path: '/dictionary/specialized', labelEn: 'Specialized Dictionaries', labelBn: 'বিশেষায়িত অভিধান', status: 'starter' },
+  { id: 'dictionary', path: '/dictionary', labelEn: 'Dictionary', labelBn: 'অভিধান', icon: '📖', status: 'live' },
+  { id: 'translator', path: '/dictionary/translator', labelEn: 'Multilingual Translator', labelBn: 'অনুবাদক', icon: '🌐', status: 'live' },
+  { id: 'pronunciation', path: '/dictionary/pronunciation', labelEn: 'Pronunciation', labelBn: 'উচ্চারণ', icon: '🔊', status: 'live' },
+  { id: 'explorer', path: '/dictionary/explorer', labelEn: 'Word Explorer', labelBn: 'শব্দ অন্বেষণ', icon: '🔍', status: 'live' },
+  { id: 'synonyms', path: '/dictionary/synonyms', labelEn: 'Synonyms & Antonyms', labelBn: 'সমার্থক ও বিপরীত শব্দ', icon: '🔄', status: 'starter' },
+  { id: 'idioms', path: '/dictionary/idioms', labelEn: 'Idioms & Phrases', labelBn: 'বাগধারা ও বাক্যাংশ', icon: '💬', status: 'starter' },
+  { id: 'academic', path: '/dictionary/academic', labelEn: 'Academic Dictionary', labelBn: 'একাডেমিক অভিধান', icon: '🎓', status: 'starter' },
+  { id: 'vocabulary', path: '/dictionary/vocabulary', labelEn: 'My Vocabulary', labelBn: 'আমার শব্দভাণ্ডার', icon: '📝', status: 'live' },
+  { id: 'history', path: '/dictionary/my-history', labelEn: 'Word History', labelBn: 'শব্দের ইতিহাস', icon: '🕘', status: 'live' },
+  { id: 'word-of-the-day', path: '/dictionary/word-of-the-day', labelEn: 'Word of the Day', labelBn: 'আজকের শব্দ', icon: '⭐', status: 'live' },
+  { id: 'voice-search', path: '/dictionary/voice-search', labelEn: 'Voice Search', labelBn: 'ভয়েসে খুঁজুন', icon: '🎙️', status: 'starter' },
+  { id: 'specialized', path: '/dictionary/specialized', labelEn: 'Specialized Dictionaries', labelBn: 'বিশেষায়িত অভিধান', icon: '📚', status: 'starter' },
 ];
 
 export function dictionaryTabById(id: DictionaryTabId): DictionaryTab {
