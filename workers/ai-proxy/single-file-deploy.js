@@ -1,4 +1,4 @@
-// workers/ai-proxy/src/helpers.ts
+// src/helpers.ts
 var MAX_MESSAGE_CHARS = 2e3;
 var MAX_HISTORY_MESSAGES = 20;
 var MAX_WRITTEN_FEEDBACK_CONTEXT_CHARS = 2e3;
@@ -83,6 +83,21 @@ function validateWrittenFeedbackContext(context) {
     value.selfCheckNotes = c.selfCheckNotes.slice(0, MAX_WRITTEN_FEEDBACK_CONTEXT_CHARS);
   }
   return { ok: true, value };
+}
+function hashChatRequest(req, model) {
+  const canonical = JSON.stringify({
+    model,
+    mode: req.mode,
+    lang: req.lang,
+    messages: req.messages,
+    context: req.context ?? null
+  });
+  let h = 2166136261;
+  for (let i = 0; i < canonical.length; i++) {
+    h ^= canonical.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return (h >>> 0).toString(16).padStart(8, "0");
 }
 function mapProviderStatus(status) {
   return status === 429 ? "quota-exhausted" : "provider-error";
@@ -171,7 +186,7 @@ function parseGeminiReply(json2) {
   return joined === "" ? null : joined;
 }
 
-// workers/ai-proxy/src/index.ts
+// src/index.ts
 var ALLOWED_ORIGINS = /* @__PURE__ */ new Set([
   "https://eduvelto.com",
   "https://www.eduvelto.com",
@@ -181,6 +196,38 @@ var ALLOWED_ORIGINS = /* @__PURE__ */ new Set([
 var RATE_LIMIT_WINDOW_MS = 6e4;
 var RATE_LIMIT_MAX = 20;
 var rateLimitHits = /* @__PURE__ */ new Map();
+var RESPONSE_CACHE_TTL_MS = 10 * 6e4;
+var RESPONSE_CACHE_MAX_ENTRIES = 100;
+var responseCache = /* @__PURE__ */ new Map();
+var MAX_IP_REQUESTS_PER_DAY = 100;
+var ipDailyRequests = /* @__PURE__ */ new Map();
+function utcDateKey(now) {
+  return new Date(now).toISOString().slice(0, 10);
+}
+function emptyUsageCounters(date) {
+  return {
+    date,
+    requests: 0,
+    cacheHits: 0,
+    upstreamCalls: 0,
+    rateLimited: 0,
+    dailyCapLimited: 0,
+    upstream429: 0,
+    upstreamErrors: 0
+  };
+}
+var usageCounters = emptyUsageCounters(utcDateKey(Date.now()));
+function usage() {
+  const today = utcDateKey(Date.now());
+  if (usageCounters.date !== today) usageCounters = emptyUsageCounters(today);
+  return usageCounters;
+}
+function resetAiProxyState() {
+  rateLimitHits.clear();
+  responseCache.clear();
+  ipDailyRequests.clear();
+  usageCounters = emptyUsageCounters(utcDateKey(Date.now()));
+}
 function clientIp(request) {
   const cf = request.headers.get("CF-Connecting-IP");
   if (cf !== null && cf.trim() !== "") return cf.trim();
@@ -201,6 +248,40 @@ function checkRateLimit(ip, now) {
   }
   hits.push(now);
   return null;
+}
+function secondsUntilUtcMidnight(now) {
+  const d = new Date(now);
+  const nextMidnight = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + 1);
+  return Math.max(1, Math.ceil((nextMidnight - now) / 1e3));
+}
+function checkIpDailyLimit(ip, now) {
+  const today = utcDateKey(now);
+  let rec = ipDailyRequests.get(ip);
+  if (rec === void 0 || rec.date !== today) {
+    rec = { date: today, count: 0 };
+    ipDailyRequests.set(ip, rec);
+  }
+  if (rec.count >= MAX_IP_REQUESTS_PER_DAY) return secondsUntilUtcMidnight(now);
+  rec.count += 1;
+  return null;
+}
+function responseCacheLookup(key, now) {
+  const entry = responseCache.get(key);
+  if (entry === void 0) return null;
+  if (entry.expiresAt <= now) {
+    responseCache.delete(key);
+    return null;
+  }
+  return entry.reply;
+}
+function responseCacheStore(key, reply, now) {
+  if (responseCache.has(key)) responseCache.delete(key);
+  responseCache.set(key, { reply, expiresAt: now + RESPONSE_CACHE_TTL_MS });
+  while (responseCache.size > RESPONSE_CACHE_MAX_ENTRIES) {
+    const oldest = responseCache.keys().next();
+    if (oldest.done) break;
+    responseCache.delete(oldest.value);
+  }
 }
 function corsHeaders(origin) {
   const allowed = origin !== null && ALLOWED_ORIGINS.has(origin) ? origin : "";
@@ -224,6 +305,30 @@ var index_default = {
     if (request.method === "OPTIONS") {
       return new Response(null, { status: 204, headers: corsHeaders(origin) });
     }
+    if (url.pathname === "/api/usage" && request.method === "GET") {
+      const u = usage();
+      return json(
+        {
+          date: u.date,
+          scope: "per-isolate in-memory counters (partial across isolates \u2014 health signal, not a global total)",
+          requests: u.requests,
+          cacheHits: u.cacheHits,
+          upstreamCalls: u.upstreamCalls,
+          rateLimited: u.rateLimited,
+          dailyCapLimited: u.dailyCapLimited,
+          upstream429: u.upstream429,
+          upstreamErrors: u.upstreamErrors,
+          cacheEntries: responseCache.size,
+          limits: {
+            rateLimitPerMinutePerIp: RATE_LIMIT_MAX,
+            dailyCapPerIp: MAX_IP_REQUESTS_PER_DAY,
+            responseCacheTtlSeconds: RESPONSE_CACHE_TTL_MS / 1e3
+          }
+        },
+        200,
+        origin
+      );
+    }
     if (url.pathname !== "/api/chat" || request.method !== "POST") {
       return json({ error: "not-found" }, 404, origin);
     }
@@ -232,6 +337,7 @@ var index_default = {
     }
     const limited = checkRateLimit(clientIp(request), Date.now());
     if (limited !== null) {
+      usage().rateLimited += 1;
       return json({ error: "rate-limited" }, 429, origin, { "Retry-After": String(limited) });
     }
     if (!env.GEMINI_API_KEY) {
@@ -245,7 +351,19 @@ var index_default = {
     }
     const valid = validateChatRequest(body);
     if (!valid.ok) return json({ error: "invalid-request", detail: valid.error }, 400, origin);
+    usage().requests += 1;
     const model = env.MODEL && env.MODEL.trim() !== "" ? env.MODEL : "gemini-3.5-flash-lite";
+    const cacheKey = hashChatRequest(valid.value, model);
+    const cachedReply = responseCacheLookup(cacheKey, Date.now());
+    if (cachedReply !== null) {
+      usage().cacheHits += 1;
+      return json({ reply: cachedReply, provider: "gemini" }, 200, origin);
+    }
+    const dailyLimited = checkIpDailyLimit(clientIp(request), Date.now());
+    if (dailyLimited !== null) {
+      usage().dailyCapLimited += 1;
+      return json({ error: "daily-limit" }, 429, origin, { "Retry-After": String(dailyLimited) });
+    }
     const UPSTREAM_TIMEOUT_MS = 25e3;
     const RETRY_BACKOFF_MS = 1e3;
     let res = null;
@@ -253,6 +371,7 @@ var index_default = {
     let fetchFailed = false;
     for (let attempt = 1; attempt <= 2; attempt++) {
       try {
+        usage().upstreamCalls += 1;
         res = await fetch(
           `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
           {
@@ -276,12 +395,16 @@ var index_default = {
       res = null;
     }
     if (timedOut) {
+      usage().upstreamErrors += 1;
       return json({ error: "provider-timeout", upstreamStatus: null }, 502, origin);
     }
     if (fetchFailed || res === null) {
+      usage().upstreamErrors += 1;
       return json({ error: "provider-error", upstreamStatus: null }, 502, origin);
     }
     if (!res.ok) {
+      if (res.status === 429) usage().upstream429 += 1;
+      else usage().upstreamErrors += 1;
       return json(
         { error: mapProviderStatus(res.status), upstreamStatus: res.status },
         res.status === 429 ? 429 : 502,
@@ -289,10 +412,15 @@ var index_default = {
       );
     }
     const reply = parseGeminiReply(await res.json().catch(() => null));
-    if (reply === null) return json({ error: "empty-reply" }, 502, origin);
+    if (reply === null) {
+      usage().upstreamErrors += 1;
+      return json({ error: "empty-reply" }, 502, origin);
+    }
+    responseCacheStore(cacheKey, reply, Date.now());
     return json({ reply, provider: "gemini" }, 200, origin);
   }
 };
 export {
-  index_default as default
+  index_default as default,
+  resetAiProxyState
 };
