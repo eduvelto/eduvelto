@@ -1,26 +1,30 @@
 // Eduvelto — home, redesign (24 Nov 2026, owner brief 24 Nov 07:25).
 //
 // Layout (desktop ≥769px and mobile ≤768px share one component):
-//   greeting band (v4 mount: OUTSIDE PageShell, see below) → hero +
-//   Global Search → top-banner ad → 6 hub cards (Education /
-//   Question Maker / Jobs / Opportunity / AI / Life) → শিক্ষা কেন্দ্র grid → 4 section cards
-//   (চাকরি / ভর্তি / শিক্ষা / দক্ষতা — preserved verbatim from the
-//   21 Nov redesign) → feature strip / quick access → TABS (25 Nov
-//   2026, owner: "home page a tab koro sudnor kore sajiye"): the
-//   main content sections live in six tabs — শিক্ষা (শিক্ষা কেন্দ্র
-//   + জনপ্রিয় বই), প্রশ্নপত্র তৈরি (generator entry point, owner
-//   25 Nov 2026 18:26), চাকরি প্রস্তুতি (Jobs section), ভর্তি প্রস্তুতি
-//   (admission tiles), সুযোগ কেন্দ্র, AI ও সেবা (AI টুলস +
-//   দৈনন্দিন সেবা). All six panels render in the DOM (inactive ones
-//   hidden) so the prerendered content is unchanged. Below the tabs,
-//   always visible: Daily Quiz → real-numbers stats → panels
-//   (আপডেট / অগ্রগতি / জনপ্রিয়) → founder message → footer banner.
+//   greeting band (v4 mount: OUTSIDE PageShell, see below) → NEW hero
+//   (owner mockup 30 Nov 2026: headline + photo + search) → Explore
+//   Eduvelto — the five pillars (Language Academy / World Dictionary /
+//   Job Preparation / Admission Preparation / 1000+ Useful Tools) →
+//   Popular Tools → top-banner ad → 4 section cards (চাকরি / ভর্তি /
+//   শিক্ষা / দক্ষতা — preserved verbatim from the 21 Nov redesign) →
+//   feature strip / quick access → TABS (25 Nov 2026, owner: "home
+//   page a tab koro sudnor kore sajiye"): the main content sections
+//   live in six tabs — শিক্ষা (শিক্ষা কেন্দ্র + জনপ্রিয় বই), প্রশ্নপত্র
+//   তৈরি (generator entry point, owner 25 Nov 2026 18:26), চাকরি
+//   প্রস্তুতি (Jobs section), ভর্তি প্রস্তুতি (admission tiles), সুযোগ
+//   কেন্দ্র, AI ও সেবা (AI টুলস + দৈনন্দিন সেবা). All six panels render
+//   in the DOM (inactive ones hidden) so the prerendered content is
+//   unchanged. Below the tabs, always visible: Daily Quiz → real-numbers
+//   stats → panels (আপডেট / অগ্রগতি / জনপ্রিয়) → founder message →
+//   green strip → footer banner.
 //
 // HONESTY — the mockups contain sample/fake content; NONE of it ships:
-//  - Hero: NO stock photos — CSS gradients + wordmark only. No
-//    suitable real/licensed student photo exists in brand-assets/
-//    (logos + founder photo only), so the gradient hero stays and
-//    the photo is reported incomplete, never faked with AI/stock.
+//  - Hero photo (30 Nov 2026, owner mockup): the hero now carries a
+//    photo — generated for the mockup design (public/hero-learners.jpg,
+//    diverse learners + globe + landmarks). It is illustrative, not a
+//    photo of real Eduvelto students; nothing in the copy claims it is.
+//    The old 24 Nov "NO photos" rule is superseded by the owner's
+//    30 Nov mockup.
 //  - Stats: REAL numbers only — book + opportunity counts are
 //    computed live from Firestore/seed; ২৩০৭ অধ্যায় / ২৩,২৫৯ প্রশ্ন
 //    are the audit-verified counts (24 Nov 2026 backup: ২৩,৩৪৬,
@@ -99,16 +103,6 @@ function BookIcon({ size = 30 }: { size?: number }) {
     </svg>
   );
 }
-function DocIcon({ size = 30 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-      <path d="M14 2v6h6" />
-      <path d="M9 13h6" />
-      <path d="M9 17h6" />
-    </svg>
-  );
-}
 function GlobeIcon({ size = 30 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -118,15 +112,17 @@ function GlobeIcon({ size = 30 }: { size?: number }) {
     </svg>
   );
 }
-function RobotIcon({ size = 30 }: { size?: number }) {
+function ChatIcon({ size = 30 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <rect x="5" y="8" width="14" height="11" rx="2" />
-      <path d="M12 8V4" />
-      <circle cx="12" cy="3" r="1" />
-      <circle cx="9" cy="13" r="1" fill="currentColor" />
-      <circle cx="15" cy="13" r="1" fill="currentColor" />
-      <path d="M9 17h6" />
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+    </svg>
+  );
+}
+function WrenchIcon({ size = 30 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
     </svg>
   );
 }
@@ -222,76 +218,62 @@ const SECTIONS = [
   // led to the "coming soon" page.
 ];
 
-// The five hubs (owner brief §4 + mockups). Every destination is
-// live. The AI & Services hub opens the live /ai-assistant (live AI
-// chat since 28 Nov 2026); no demo link is shown on the homepage.
-// 30 Nov 2026 (owner order): the AI Life Assistant and Everyday
-// Life Services cards were merged into the single AI & Services card.
-const HUBS = [
+// The five pillars (owner mockup 30 Nov 2026 + master plan §2):
+// Explore Eduvelto. Titles/descriptions follow the mockup exactly.
+// Every destination is live. This REPLACES the old hub cards
+// (Education Hub / Question Maker / Jobs / Opportunity / AI & Services,
+// merged 30 Nov 2026) — those destinations stay reachable from the
+// homepage sections, tabs, footer and mobile menu.
+const PILLARS = [
   {
-    id: 'education',
-    to: '/class',
+    id: 'language-academy',
+    to: '/english-course',
     tint: 'ev-rd-hub-green',
-    icon: <CapIcon />,
-    titleBn: 'Education Hub',
-    titleEn: 'Education Hub',
-    descBn: 'শিক্ষা ও শেখার পূর্ণাঙ্গ ব্যবস্থা',
-    descEn: 'Complete learning system',
-    noteBn: '',
-    noteEn: '',
+    icon: <ChatIcon />,
+    titleBn: 'ভাষা একাডেমি',
+    titleEn: 'Language Academy',
+    descBn: 'শুরু থেকে এক্সপার্ট — যেকোনো ভাষা শিখুন।',
+    descEn: 'Learn any language from beginner to expert.',
   },
   {
-    id: 'question-maker',
-    to: '/question-maker',
-    tint: 'ev-rd-hub-rose',
-    icon: <DocIcon />,
-    titleBn: 'প্রশ্নপত্র তৈরি',
-    titleEn: 'Question Maker',
-    descBn: 'অধ্যায়ভিত্তিক প্রশ্নপত্র তৈরি — ফ্রি ৩টা/মাস, ৭০% ছাড়ে',
-    descEn: 'Chapter-wise question papers — 3 free/month, 70% off',
-    noteBn: '',
-    noteEn: '',
+    id: 'world-dictionary',
+    to: '/dictionary',
+    tint: 'ev-rd-hub-blue',
+    icon: <BookIcon />,
+    titleBn: 'ওয়ার্ল্ড ডিকশনারি',
+    titleEn: 'World Dictionary',
+    descBn: 'সঠিক অর্থ, উদাহরণ আর আরও অনেক কিছু খুঁজুন।',
+    descEn: 'Find accurate meanings, examples and more.',
   },
   {
-    id: 'jobs',
+    id: 'job-preparation',
     to: '/jobs',
-    tint: 'ev-rd-hub-teal',
-    icon: <TrophyIcon size={30} />,
+    tint: 'ev-rd-hub-amber',
+    icon: <BriefcaseIcon />,
     titleBn: 'চাকরি প্রস্তুতি',
     titleEn: 'Job Preparation',
-    descBn: 'BCS, ব্যাংক, শিক্ষক নিয়োগ, সরকারি ও বেসরকারি চাকরি',
-    descEn: 'BCS, Bank, Teacher Recruitment, Government & Private Jobs',
-    noteBn: '',
-    noteEn: '',
+    descBn: 'বিশেষজ্ঞ রিসোর্স দিয়ে স্বপ্নের চাকরির প্রস্তুতি নিন।',
+    descEn: 'Prepare for your dream job with expert resources.',
   },
   {
-    id: 'opportunity',
-    to: '/opportunities',
-    tint: 'ev-rd-hub-blue',
-    icon: <BriefcaseIcon />,
-    titleBn: 'Opportunity Hub',
-    titleEn: 'Opportunity Hub',
-    descBn: 'চাকরি ও ক্যারিয়ারের সুযোগ',
-    descEn: 'Jobs and career opportunities',
-    noteBn: '',
-    noteEn: '',
-  },
-  {
-    // 30 Nov 2026 (owner order): the AI Life Assistant and Everyday
-    // Life Services hub cards are merged into ONE card — "AI ও সেবা".
-    // It opens the LIVE /ai-assistant (live AI chat since 28 Nov
-    // 2026). /life stays reachable from the AI & Services tab, the
-    // footer, the mobile menu and the ticker.
-    id: 'ai-services',
-    to: '/ai-assistant',
+    id: 'admission-preparation',
+    to: '/admissions',
     tint: 'ev-rd-hub-purple',
-    icon: <RobotIcon />,
-    titleBn: 'AI ও সেবা',
-    titleEn: 'AI & Services',
-    descBn: 'আপনার ব্যক্তিগত AI সহকারী ও দৈনন্দিন প্রয়োজনীয় সেবা',
-    descEn: 'Your personal AI assistant and everyday services',
-    noteBn: 'হিসাব, চিঠি, সিভি ও দরকারি টুল — এখনই ব্যবহার করুন',
-    noteEn: 'Calculators, letters, CV and daily tools — use now',
+    icon: <CapIcon />,
+    titleBn: 'ভর্তি প্রস্তুতি',
+    titleEn: 'Admission Preparation',
+    descBn: 'বিশ্ববিদ্যালয় আর উচ্চশিক্ষার জন্য প্রস্তুত হোন।',
+    descEn: 'Get ready for university and higher studies.',
+  },
+  {
+    id: 'useful-tools',
+    to: '/tools',
+    tint: 'ev-rd-hub-teal',
+    icon: <WrenchIcon />,
+    titleBn: '১০০০+ দরকারি টুল',
+    titleEn: '1000+ Useful Tools',
+    descBn: 'শক্তিশালী অনলাইন টুল দিয়ে কাজের গতি বাড়ান।',
+    descEn: 'Boost productivity with powerful online tools.',
   },
 ];
 
@@ -303,13 +285,18 @@ const HUBS = [
 // audit removed 2 duplicates (pdf-page-extractor, jpg-to-pdf), so
 // 265 was the real count then (TOOLS_META.length), not 267; the
 // 28 Nov 2026 global batch added 6 browser tools, 265 -> 271; AI tools batch added 4, 271 -> 275; extra-tools batch added 7, 275 -> 282.
-const POPULAR_TOOLS = [
-  { slug: 'pdf-merger', icon: '📄', bn: 'পিডিএফ মার্জার', en: 'PDF Merger' },
-  { slug: 'image-compressor', icon: '🖼️', bn: 'ছবি কম্প্রেসর', en: 'Image Compressor' },
-  { slug: 'bmi-calculator', icon: '⚖️', bn: 'বিএমআই ক্যালকুলেটর', en: 'BMI Calculator' },
-  { slug: 'qr-code-generator', icon: '🔳', bn: 'কিউআর কোড জেনারেটর', en: 'QR Code Generator' },
-  { slug: 'word-counter', icon: '🔤', bn: 'শব্দ গণনা', en: 'Word Counter' },
+// Popular Tools (owner mockup 30 Nov 2026): the six tools on the
+// homepage row. Every destination is live — GPA is the SSC/HSC GPA
+// calculator, Percentage is the percentage converter, PDF Tools is
+// the live /life/pdf-tools hub page (no single /tools/pdf-tools slug
+// exists). `to` overrides the default /tools/<slug> link.
+const POPULAR_TOOLS: { slug: string; to?: string; icon: string; bn: string; en: string }[] = [
+  { slug: 'ssc-hsc-gpa-calculator', icon: '🧮', bn: 'জিপিএ ক্যালকুলেটর', en: 'GPA Calculator' },
+  { slug: 'word-counter', icon: '📝', bn: 'শব্দ গণনা', en: 'Word Counter' },
+  { slug: 'percentage-converter', icon: '💯', bn: 'শতাংশ ক্যালকুলেটর', en: 'Percentage Calculator' },
+  { slug: 'pdf-tools', to: '/life/pdf-tools', icon: '📕', bn: 'পিডিএফ টুলস', en: 'PDF Tools' },
   { slug: 'age-calculator', icon: '🎂', bn: 'বয়স ক্যালকুলেটর', en: 'Age Calculator' },
+  { slug: 'unit-converter', icon: '🔄', bn: 'ইউনিট কনভার্টার', en: 'Unit Converter' },
 ];
 
 // Feature strip (desktop) / quick access (mobile). ONLY live features
@@ -873,106 +860,102 @@ export default function HomePage() {
           <HomeBookSearchResults query={searchText} books={books} />
         </div>
 
-        {/* Hero: light gradient + wordmark, NO photos (see file header). */}
-        <section className="ev-home-hero" aria-label={t({ bn: 'Eduvelto', en: 'Eduvelto' })}>
-          <p className="ev-home-hero-eyebrow">
-            <span>{t({ bn: 'নবম শ্রেণি থেকে এইচএসসি — সম্পূর্ণ শিক্ষা প্ল্যাটফর্ম', en: 'A complete education platform — from Class 9 to HSC' })}</span>
-          </p>
-          <h1 className="ev-home-wordmark" aria-label="Eduvelto — Learn • Grow • Achieve">
-            <span className="ev-home-wordmark-edu">Edu</span>
-            <span className="ev-home-wordmark-velto">velto</span>{' '}
-            <span className="ev-home-wordmark-tag">Learn • Grow • Achieve</span>
-          </h1>
-          <p className="ev-home-hero-line">{t({ bn: 'শেখো, প্রস্তুতি নাও, সফল হও...', en: 'Learn, prepare, succeed...' })}</p>
-          <p>
-            <span className="ev-home-hero-badge">{t({ bn: 'স্বপ্ন পূরণের পথে Eduvelto সাথেই আছে!', en: 'Eduvelto is with you on the path to your dreams!' })}</span>
-          </p>
-          {/* Desktop Global Search (mockup): the same real search as
-              the mobile box — books, jobs, opportunities, services. */}
-          <form className="ev-rd-hero-search" onSubmit={runSearch} role="search">
-            <label htmlFor="ev-rd-hero-search" style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)' }}>
-              {t({ bn: 'বই, চাকরি, স্কলারশিপ, সেবা খুঁজুন', en: 'Search books, jobs, scholarships, services' })}
-            </label>
-            <input
-              id="ev-rd-hero-search"
-              type="search"
-              value={searchText}
-              onChange={(e) => setSearchText(e.target.value)}
-              placeholder={t({ bn: 'বই, চাকরি, স্কলারশিপ বা যেকোনো কিছু খুঁজুন…', en: 'Search books, jobs, scholarships or anything…' })}
-            />
-            <button type="submit">{t({ bn: 'খুঁজুন', en: 'Search' })}</button>
-          </form>
-          {/* Phase 4: instant live book results (desktop hero). Same
-              lazy compact index as the mobile box — 0 Firestore reads
-              per keystroke; results link to the book pages only. */}
-          <div className="ev-home-live-results-desktop">
-            <HomeBookSearchResults query={searchText} books={books} />
+        {/* Hero (owner mockup 30 Nov 2026): headline + photo + search.
+            The photo is generated illustrative imagery (see file
+            header) — the copy never claims it shows real students. */}
+        <section className="ev-hero2" aria-label={t({ bn: 'Eduvelto', en: 'Eduvelto' })}>
+          <div className="ev-hero2-text">
+            <h1 className="ev-hero2-title">
+              <span>{t({ bn: 'আরও শিখুন।', en: 'Learn More.' })}</span>{' '}
+              <span className="ev-hero2-gold">{t({ bn: 'আরও অর্জন করুন।', en: 'Achieve More.' })}</span>{' '}
+              <span>{t({ bn: 'আরও আবিষ্কার করুন।', en: 'Explore More.' })}</span>
+            </h1>
+            <p className="ev-hero2-sub">
+              {t({
+                bn: 'ভাষা, জ্ঞান, ক্যারিয়ার প্রস্তুতি আর দৈনন্দিন টুল — সব এক প্ল্যাটফর্মে।',
+                en: 'One platform for languages, knowledge, career preparation and everyday tools.',
+              })}
+            </p>
+            <div className="ev-hero2-actions">
+              <Link to="/english-course" className="ev-btn ev-btn-gold" style={{ textDecoration: 'none' }}>
+                {t({ bn: 'শেখা শুরু করুন →', en: 'Start Learning →' })}
+              </Link>
+              <Link to="/tools" className="ev-btn ev-hero2-btn-outline" style={{ textDecoration: 'none' }}>
+                {t({ bn: 'টুল দেখুন', en: 'Explore Tools' })}
+              </Link>
+            </div>
+            {/* Desktop Global Search (mockup): the same real search as
+                the mobile box — books, jobs, opportunities, services. */}
+            <form className="ev-rd-hero-search" onSubmit={runSearch} role="search">
+              <label htmlFor="ev-rd-hero-search" style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)' }}>
+                {t({ bn: 'বই, চাকরি, স্কলারশিপ, সেবা খুঁজুন', en: 'Search books, jobs, scholarships, services' })}
+              </label>
+              <input
+                id="ev-rd-hero-search"
+                type="search"
+                value={searchText}
+                onChange={(e) => setSearchText(e.target.value)}
+                placeholder={t({ bn: 'আজ কী শিখতে বা খুঁজতে চান?', en: 'What do you want to learn or find today?' })}
+              />
+              <button type="submit">{t({ bn: 'খুঁজুন', en: 'Search' })}</button>
+            </form>
+            {/* Phase 4: instant live book results (desktop hero). Same
+                lazy compact index as the mobile box — 0 Firestore reads
+                per keystroke; results link to the book pages only. */}
+            <div className="ev-home-live-results-desktop">
+              <HomeBookSearchResults query={searchText} books={books} />
+            </div>
           </div>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 18 }}>
-            <Link to={user ? '/dashboard' : '/register'} className="ev-btn ev-btn-gold" style={{ textDecoration: 'none' }}>
-              {t({ bn: 'এখনই শুরু করুন →', en: 'Start now →' })}
-            </Link>
-            <Link to="/about" className="ev-btn" style={{ textDecoration: 'none', background: 'var(--card)', borderColor: 'var(--line-strong)' }}>
-              {t({ bn: 'জানুন Eduvelto সম্পর্কে', en: 'About Eduvelto' })}
-            </Link>
-            {/* 28 Nov 2026 (AdSense-readiness): direct Tools Hub link
-                in the hero — the hub had no link anywhere on the
-                homepage or in the header. 282 free tools (28 Nov 2026
-                audit count; TOOLS_META.length). */}
-            <Link to="/tools" className="ev-btn" style={{ textDecoration: 'none', background: 'var(--card)', borderColor: 'var(--line-strong)' }}>
-              {t({ bn: '🛠 ২৮২টি ফ্রি টুল', en: '🛠 282 free tools' })}
-            </Link>
+          <div className="ev-hero2-media">
+            <img src="/hero-learners.jpg" alt={t({ bn: 'Eduvelto-তে শিখছে বিভিন্ন বয়সের শিক্ষার্থীরা', en: 'Learners of all ages studying with Eduvelto' })} loading="eager" decoding="async" />
+            <div className="ev-hero2-chips">
+              <Link to="/english-course" className="ev-hero2-chip">💬 {t({ bn: 'ভাষা শেখা', en: 'Language Learning' })}</Link>
+              <Link to="/dictionary" className="ev-hero2-chip">📖 {t({ bn: 'ডিকশনারি', en: 'Dictionary' })}</Link>
+              <Link to="/jobs" className="ev-hero2-chip">💼 {t({ bn: 'চাকরি প্রস্তুতি', en: 'Job Preparation' })}</Link>
+              <Link to="/admissions" className="ev-hero2-chip">🎓 {t({ bn: 'ভর্তি প্রস্তুতি', en: 'Admission Preparation' })}</Link>
+              <Link to="/tools" className="ev-hero2-chip">🛠️ {t({ bn: '১০০০+ টুল', en: '1000+ Tools' })}</Link>
+            </div>
           </div>
         </section>
 
-        {/* Free Tools Hub (28 Nov 2026 AdSense-readiness): a prominent
-            tools section at the very top of the homepage — the hub
-            existed at /tools but had no link anywhere on the homepage
-            or in the header. 282 free tools (28 Nov 2026 audit count;
-            TOOLS_META.length). Popular-tool cards link straight to
-            their /tools/<slug> pages. */}
-        <section className="ev-rd-section" aria-label={t({ bn: 'ফ্রি টুলস', en: 'Free Tools' })}>
-          <div className="ev-rd-head">
-            <h2>{t({ bn: '🛠 ২৮২টি ফ্রি টুল', en: '🛠 282 free tools' })}</h2>
-            <Link to="/tools">{t({ bn: 'সব টুল দেখুন →', en: 'See all tools →' })}</Link>
+        {/* Explore Eduvelto — the five pillars (owner mockup 30 Nov 2026). */}
+        <section className="ev-rd-section" aria-label={t({ bn: 'Eduvelto ঘুরে দেখুন', en: 'Explore Eduvelto' })}>
+          <h2 className="ev-rd-center-head">{t({ bn: 'Eduvelto ঘুরে দেখুন', en: 'Explore Eduvelto' })}</h2>
+          <div className="ev-rd-hubs">
+            {PILLARS.map((p) => (
+              <Link key={p.id} to={p.to} className={`ev-rd-hub ${p.tint}`}>
+                <span className="ev-rd-hub-icon" aria-hidden="true">
+                  {p.icon}
+                </span>
+                <h3>{t({ bn: p.titleBn, en: p.titleEn })}</h3>
+                <p>{t({ bn: p.descBn, en: p.descEn })}</p>
+                <span className="ev-rd-hub-cta">{t({ bn: 'ঘুরে দেখুন →', en: 'Explore →' })}</span>
+              </Link>
+            ))}
           </div>
-          <p className="ev-rd-sub">
-            {t({
-              bn: 'পিডিএফ, ছবি, ক্যালকুলেটর, কিউআর কোড — দৈনন্দিন কাজের সব টুল, সম্পূর্ণ ফ্রি, লগইন ছাড়াই।',
-              en: 'PDF, images, calculators, QR codes — every everyday tool, completely free, no login needed.',
-            })}
-          </p>
+        </section>
+
+        {/* Popular Tools (owner mockup 30 Nov 2026): the six tools.
+            Each card links straight to its live page. */}
+        <section className="ev-rd-section ev-popular-tools" aria-label={t({ bn: 'জনপ্রিয় টুল', en: 'Popular Tools' })}>
+          <h2 className="ev-rd-center-head">{t({ bn: 'জনপ্রিয় টুল', en: 'Popular Tools' })}</h2>
           <div className="ev-rd-opp-tiles">
             {POPULAR_TOOLS.map((tool) => (
-              <Link key={tool.slug} to={`/tools/${tool.slug}`} className="ev-rd-opp-tile">
+              <Link key={tool.slug} to={tool.to ?? `/tools/${tool.slug}`} className="ev-rd-opp-tile">
                 <span aria-hidden="true">{tool.icon}</span>
                 {t({ bn: tool.bn, en: tool.en })}
               </Link>
             ))}
           </div>
+          <p className="ev-popular-tools-more">
+            <Link to="/tools">{t({ bn: 'সব টুল দেখুন →', en: 'See all tools →' })}</Link>
+          </p>
         </section>
 
         {/* Top banner ad — home only (ads placement plan 22 Nov 2026).
             Renders nothing until AdSense is configured; in preview it
             shows a labelled placeholder. */}
         <AdSlot placement="top-banner" />
-
-        {/* Six hub cards (owner brief §4 + mockups). */}
-        <section aria-label={t({ bn: 'Eduvelto-র প্রধান সেবা সমূহ', en: "Eduvelto's main services" })}>
-          <div className="ev-rd-hubs">
-            {HUBS.map((h) => (
-              <Link key={h.id} to={h.to} className={`ev-rd-hub ${h.tint}`}>
-                <span className="ev-rd-hub-icon" aria-hidden="true">
-                  {h.icon}
-                </span>
-                <h3>{t({ bn: h.titleBn, en: h.titleEn })}</h3>
-                <p>{t({ bn: h.descBn, en: h.descEn })}</p>
-                {h.noteBn ? <span className="ev-rd-hub-note">{t({ bn: h.noteBn, en: h.noteEn })}</span> : null}
-                <span className="ev-rd-hub-cta">{t({ bn: 'বিস্তারিত দেখুন →', en: 'See details →' })}</span>
-              </Link>
-            ))}
-          </div>
-        </section>
 
         {/* Four section cards — preserved verbatim (21 Nov redesign).
             Sections audit (24 Nov 2026): the WHOLE card is the link —
@@ -1224,6 +1207,15 @@ export default function HomePage() {
               <Link to="/founder">{t({ bn: 'সম্পূর্ণ প্রতিষ্ঠাতা প্রোফাইল →', en: 'Full founder profile →' })}</Link>
             </p>
           </div>
+        </section>
+
+        {/* Green strip (owner mockup 30 Nov 2026). */}
+        <section className="ev-home-strip" aria-label={t({ bn: 'Eduvelto', en: 'Eduvelto' })}>
+          <span>🌍 {t({ bn: 'নিজের গতিতে শিখুন', en: 'Learn at your pace' })}</span>
+          <span aria-hidden="true" className="ev-home-strip-sep">|</span>
+          <span>⭐ {t({ bn: 'দরকারি টুল', en: 'Useful tools' })}</span>
+          <span aria-hidden="true" className="ev-home-strip-sep">|</span>
+          <span>👥 {t({ bn: 'সবার জন্য তৈরি', en: 'Built for everyone' })}</span>
         </section>
 
         {/* Footer banner (mockup). */}

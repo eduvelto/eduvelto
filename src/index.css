@@ -158,20 +158,12 @@ html[data-theme="dark"] {
 /* ---- Dark-mode contrast fixes (24 Nov 2026, brand-SEO wave 8) ----
    Three combinations pass in light mode but fail AA in dark mode
    because BOTH sides of the pair change with the theme:
-   - .ev-header-btn-login: white text on var(--link) — in dark mode
-     --link lightens to #8ab4f8 (2.11:1). Keep the light-mode blues
-     (#1d4ed8 / #1e40af) as the button background in dark mode.
    - .ev-btn-gold + .ev-step-num: var(--heading) text on var(--amber)
      — in dark mode the heading lightens to #dce8ef while amber stays
-     light (1.5:1). Dark text #142b3b on amber is 7.1:1. */
-html[data-theme="dark"] .ev-header-btn-login {
-  background: #1d4ed8;
-  border-color: #1d4ed8;
-}
-html[data-theme="dark"] .ev-header-btn-login:hover {
-  background: #1e40af;
-  border-color: #1e40af;
-}
+     light (1.5:1). Dark text #142b3b on amber is 7.1:1.
+   (The old .ev-header-btn-login blue rule was removed 30 Nov 2026:
+   the header is deep green in BOTH themes now, so the login button
+   is a gold outline, not a blue fill.) */
 html[data-theme="dark"] .ev-btn-gold {
   color: #142b3b;
 }
@@ -655,22 +647,24 @@ a:hover {
   box-shadow: inset 0 -3px 0 var(--teal);
 }
 
-/* ---- App header (LIGHT, sticky — homepage redesign 21 Nov 2026) ----
-   Owner-approved mockups show a white header with the dark-navy logo
-   (/logo.png). The old forest-navy header is gone; the footer stays navy. */
+/* ---- App header (DEEP GREEN, sticky — owner mockup 30 Nov 2026) ----
+   Premium Deep Green + Elegant Gold (master plan §2). The header is
+   deep green in BOTH themes — it is the brand header, not a themed
+   surface — so the logo is always /logo-white.png. The old light
+   header (21 Nov 2026) is gone. */
 .ev-header {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: var(--card);
-  color: var(--heading);
+  background: #0a3d2c;
+  color: #fff;
   padding: 10px 16px;
   display: flex;
   flex-wrap: wrap;
   gap: 12px 16px;
   align-items: center;
-  border-bottom: 1px solid var(--line);
-  box-shadow: 0 2px 8px rgba(13, 30, 41, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 2px 8px rgba(13, 30, 41, 0.25);
 }
 .ev-header-nav {
   display: flex;
@@ -688,17 +682,17 @@ a:hover {
   min-width: 44px;
   min-height: 44px;
   padding: 8px 12px;
-  border: 1px solid var(--line-strong);
+  border: 1px solid rgba(255, 255, 255, 0.4);
   border-radius: 10px;
   background: transparent;
-  color: var(--heading);
+  color: #fff;
   font-family: var(--font-body);
   font-size: 15px;
   font-weight: 600;
   cursor: pointer;
 }
 .ev-menu-btn:hover {
-  background: var(--hover);
+  background: rgba(255, 255, 255, 0.12);
 }
 .ev-menu-btn:focus-visible {
   outline: 3px solid var(--amber);
@@ -1634,20 +1628,20 @@ a:hover {
   gap: 6px;
   padding: 8px 16px;
   border-radius: 999px;
-  background: var(--link);
-  color: #fff;
+  background: var(--amber);
+  color: #142b3b;
   font-size: 15px;
   font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
 }
 .ev-hnav-home:hover {
-  background: var(--link-deep);
-  color: #fff;
+  background: #e5b45a;
+  color: #142b3b;
   text-decoration: none;
 }
 .ev-hnav-home-active {
-  box-shadow: inset 0 0 0 2px #93c5fd;
+  box-shadow: inset 0 0 0 2px rgba(20, 43, 59, 0.4);
 }
 .ev-hnav-drop {
   position: relative;
@@ -1661,7 +1655,7 @@ a:hover {
   border: 0;
   border-radius: 8px;
   background: transparent;
-  color: var(--heading);
+  color: #fff;
   font-family: var(--font-body);
   font-size: 15px;
   font-weight: 600;
@@ -1669,11 +1663,11 @@ a:hover {
   cursor: pointer;
 }
 .ev-hnav-drop-btn:hover {
-  background: var(--hover);
+  background: rgba(255, 255, 255, 0.12);
 }
 .ev-hnav-drop-btn-open {
-  background: var(--hover);
-  box-shadow: inset 0 -3px 0 var(--teal);
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 -3px 0 var(--amber);
 }
 .ev-hnav-panel {
   position: absolute;
@@ -1732,12 +1726,12 @@ a:hover {
   border: 0;
   border-radius: 50%;
   background: transparent;
-  color: var(--heading);
+  color: #fff;
   text-decoration: none;
   cursor: pointer;
 }
 .ev-header-icon-btn:hover {
-  background: var(--hover);
+  background: rgba(255, 255, 255, 0.12);
   text-decoration: none;
 }
 /* Header language toggle (owner rule 22 Nov 2026): globe icon + target
@@ -1749,10 +1743,10 @@ a:hover {
   gap: 5px;
   min-height: 40px;
   padding: 0 10px;
-  border: 1px solid rgba(20, 43, 59, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.4);
   border-radius: 20px;
-  background: var(--card);
-  color: var(--heading);
+  background: transparent;
+  color: #fff;
   font-family: var(--font-body);
   font-size: 13px;
   font-weight: 700;
@@ -1760,33 +1754,33 @@ a:hover {
   cursor: pointer;
 }
 .ev-header-lang-btn:hover {
-  background: var(--hover);
+  background: rgba(255, 255, 255, 0.12);
 }
 .ev-header-lang-btn:focus-visible {
   outline: 3px solid var(--amber);
   outline-offset: 2px;
 }
 .ev-header-btn-login {
-  background: var(--link);
-  border-color: var(--link);
+  background: transparent;
+  border-color: var(--amber);
   color: #fff;
   text-decoration: none;
 }
 .ev-header-btn-login:hover {
-  background: var(--link-deep);
-  border-color: #1e40af;
+  background: rgba(217, 164, 65, 0.16);
+  border-color: var(--amber);
   color: #fff;
   text-decoration: none;
 }
 .ev-header-btn-register {
-  background: var(--card);
-  border-color: var(--link);
-  color: var(--link);
+  background: var(--amber);
+  border-color: var(--amber);
+  color: #142b3b;
   text-decoration: none;
 }
 .ev-header-btn-register:hover {
-  background: var(--hover);
-  color: var(--link);
+  background: #e5b45a;
+  color: #142b3b;
   text-decoration: none;
 }
 .ev-header-btn-outline {
@@ -1868,9 +1862,20 @@ a:hover {
     border-radius: 0;
     box-shadow: none;
     padding: 0 0 6px 26px;
+    background: transparent;
   }
   .ev-hnav-panel-link {
     white-space: normal;
+    color: #fff;
+  }
+  .ev-hnav-panel-link:hover {
+    background: rgba(255, 255, 255, 0.12);
+  }
+  .ev-header-nav .ev-navlink {
+    color: #fff;
+  }
+  .ev-header-nav .ev-navlink:hover {
+    background: rgba(255, 255, 255, 0.12);
   }
   .ev-hnav-secondary {
     display: flex;

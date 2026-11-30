@@ -34,7 +34,6 @@ import { useTheme } from '../lib/theme';
 import { useLanguage } from '../i18n/LanguageContext';
 import { LIVE_LANGS, languageDef } from '../i18n/languages';
 import { langSwitchTarget, langUrl, withoutLangParam } from '../lib/langRouting';
-import SupportButton from './SupportModal';
 import type { Lang } from '../i18n/strings';
 import './home-redesign.css';
 
@@ -233,13 +232,14 @@ function LangDropdown() {
 
 const MENUS: Menu[] = [
   {
-    // 30 Nov 2026 (owner order + master plan Main Navigation):
-    // Spoken English and World Dictionary are top-level nav items.
+    // 30 Nov 2026 (owner mockup + master plan Main Navigation):
+    // the five pillars are the top-level nav. Labels follow the
+    // owner's mockup exactly (en) with direct Bangla translations.
     // Only LIVE destinations — English L2–L5 are titles-only, never
     // listed; every dictionary page below is live.
     id: 'spoken',
-    bn: 'স্পোকেন ও ভাষা একাডেমি',
-    en: 'Spoken & Language Academy',
+    bn: 'ভাষা একাডেমি',
+    en: 'Language Academy',
     icon: <LanguageIcon />,
     items: [
       { to: '/english-course', bn: 'ইংলিশ কোর্স', en: 'English Course' },
@@ -248,8 +248,8 @@ const MENUS: Menu[] = [
   },
   {
     id: 'dictionary',
-    bn: 'ওয়ার্ল্ড ডিকশনারি',
-    en: 'World Dictionary',
+    bn: 'ডিকশনারি',
+    en: 'Dictionary',
     icon: <BookIcon />,
     items: [
       { to: '/dictionary', bn: 'ডিকশনারি', en: 'Dictionary' },
@@ -286,7 +286,7 @@ const MENUS: Menu[] = [
   {
     id: 'admissions',
     bn: 'ভর্তি প্রস্তুতি',
-    en: 'Admission Preparation',
+    en: 'Admission',
     icon: <CapIcon />,
     items: [
       // LIVE since 22 Nov 2026 — no "শীঘ্রই আসছে" chips (removed
@@ -300,19 +300,28 @@ const MENUS: Menu[] = [
     ],
   },
   {
-    id: 'academic',
-    bn: 'শিক্ষা কার্যক্রম',
-    en: 'Academic Learning',
-    icon: <BookIcon />,
+    // 30 Nov 2026 (owner mockup): Tools is a dropdown, not a bare
+    // link — first item is the hub, then the six Popular Tools
+    // (same six as the homepage Popular Tools row; PDF Tools is
+    // the live /life/pdf-tools hub page).
+    id: 'tools',
+    bn: 'টুলস',
+    en: 'Tools',
+    icon: <ToolsIcon />,
     items: [
-      { to: '/class', bn: 'শ্রেণি বেছে নিন', en: 'Choose Your Class' },
-      { to: '/class/class-6-8', bn: 'শ্রেণি ৬–৮', en: 'Class 6–8' },
-      { to: '/class/class-9-10', bn: 'শ্রেণি ৯–১০', en: 'Class 9–10' },
-      { to: '/class/hsc', bn: 'HSC', en: 'HSC' },
-      { to: '/library', bn: 'লাইব্রেরি', en: 'Library' },
-      { to: '/directory', bn: 'শিক্ষা নির্দেশিকা', en: 'Education Directory' },
+      { to: '/tools', bn: 'সব টুল দেখুন', en: 'All Tools' },
+      { to: '/tools/ssc-hsc-gpa-calculator', bn: 'জিপিএ ক্যালকুলেটর', en: 'GPA Calculator' },
+      { to: '/tools/word-counter', bn: 'শব্দ গণনা', en: 'Word Counter' },
+      { to: '/tools/percentage-converter', bn: 'শতাংশ ক্যালকুলেটর', en: 'Percentage Calculator' },
+      { to: '/life/pdf-tools', bn: 'পিডিএফ টুলস', en: 'PDF Tools' },
+      { to: '/tools/age-calculator', bn: 'বয়স ক্যালকুলেটর', en: 'Age Calculator' },
+      { to: '/tools/unit-converter', bn: 'ইউনিট কনভার্টার', en: 'Unit Converter' },
     ],
   },
+  // 30 Nov 2026 (owner mockup + master plan Main Navigation): the
+  // Academic Learning menu is NOT in the top nav — the five pillars
+  // are. /class stays reachable from the homepage sections, the
+  // footer and the SECONDARY list below.
   // 28 Nov 2026 (completeness audit): the Professional Skills menu
   // group is hidden — the /skills section does not exist yet and
   // every item in it showed a "coming soon" chip.
@@ -320,6 +329,7 @@ const MENUS: Menu[] = [
 
 // Secondary pages — reachable from the mobile menu (and the footer).
 const SECONDARY: MenuItem[] = [
+  { to: '/class', bn: 'শ্রেণি বেছে নিন', en: 'Choose Your Class' },
   { to: '/directory', bn: 'শিক্ষা নির্দেশিকা', en: 'Education Directory' },
   { to: '/library', bn: 'লাইব্রেরি', en: 'Library' },
   { to: '/opportunities', bn: 'সুযোগ হাব', en: 'Opportunity Hub' },
@@ -352,43 +362,22 @@ const SECONDARY: MenuItem[] = [
  * + result preview sat 46px lower in English. Each copy keeps its
  * own search-query state (only one copy is ever visible).
  */
-function HeaderActions({ suffix }: { suffix: string }) {
+function HeaderActions() {
   const { t, tTab } = useLanguage();
   const { user, profile, loading, signOut } = useAuth();
   const { theme, toggleTheme } = useTheme();
   const location = useLocation();
-  const navigate = useNavigate();
   // Sections audit (24 Nov 2026): return here after sign-in.
   const back = loginState(location.pathname + location.search);
-  const [headerQuery, setHeaderQuery] = useState('');
-
-  // Header Global Search — a real input (24 Nov 2026 redesign). The
-  // magnifier used to be a plain link to /library; it now navigates
-  // to /search, which searches books + jobs + opportunities + services.
-  function runHeaderSearch(e: React.FormEvent) {
-    e.preventDefault();
-    const q = headerQuery.trim();
-    navigate(q ? `/search?q=${encodeURIComponent(q)}` : '/search');
-  }
 
   return (
     <span className="ev-header-actions">
-      <form className="ev-header-search" onSubmit={runHeaderSearch} role="search">
-        <label htmlFor={`ev-header-search${suffix}`} style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)' }}>
-          {t({ bn: 'খুঁজুন', en: 'Search' })}
-        </label>
-        <input
-          id={`ev-header-search${suffix}`}
-          type="search"
-          value={headerQuery}
-          onChange={(e) => setHeaderQuery(e.target.value)}
-          placeholder={t({ bn: 'খুঁজুন…', en: 'Search…' })}
-          aria-label={t({ bn: 'বই, চাকরি, সুযোগ বা সেবা খুঁজুন', en: 'Search books, jobs, opportunities or services' })}
-        />
-        <button type="submit" aria-label={t({ bn: 'খুঁজুন', en: 'Search' })}>
-          <SearchIcon />
-        </button>
-      </form>
+      {/* 30 Nov 2026 (owner mockup): the header shows a search ICON,
+          not a full search box — it opens /search, where the real
+          search input lives (books + jobs + opportunities + services). */}
+      <NavLink to="/search" className="ev-header-icon-btn" aria-label={t({ bn: 'খুঁজুন', en: 'Search' })}>
+        <SearchIcon />
+      </NavLink>
       <button
         type="button"
         className="ev-header-icon-btn"
@@ -403,9 +392,6 @@ function HeaderActions({ suffix }: { suffix: string }) {
       </button>
       {/* Language dropdown — top-right, beside the profile (8 live languages, 28 Nov 2026). */}
       <LangDropdown />
-      {/* Phase 3 (25 Nov 2026): prominent gold Support button —
-          opens the quick donate modal (full page at /:lang/support). */}
-      <SupportButton />
       {loading ? null : user ? (
         <>
           <NavLink to="/dashboard" className={({ isActive }) => `ev-navlink${isActive ? ' ev-navlink-active' : ''}`}>
@@ -424,7 +410,7 @@ function HeaderActions({ suffix }: { suffix: string }) {
             {t({ bn: 'লগইন', en: 'Log in' })}
           </NavLink>
           <NavLink to="/register" state={back} className="ev-btn ev-btn-sm ev-header-btn-register">
-            {t({ bn: 'রেজিস্টার', en: 'Register' })}
+            {t({ bn: 'শুরু করুন →', en: 'Get Started →' })}
           </NavLink>
         </>
       )}
@@ -473,7 +459,7 @@ export default function HeaderNav() {
   return (
     <header className="ev-header" ref={navRef}>
       <Link to={langUrl('/', tabLang)} style={{ display: 'inline-flex', alignItems: 'center', textDecoration: 'none', flex: 'none' }} aria-label={t({ bn: 'Eduvelto — হোম', en: 'Eduvelto — Home' })}>
-        <img src={theme === 'dark' ? '/logo-white.png' : '/logo.png'} alt="Eduvelto" style={{ height: 44, width: 'auto', display: 'block' }} />
+        <img src="/logo-white.png" alt="Eduvelto" style={{ height: 44, width: 'auto', display: 'block' }} />
       </Link>
 
       {/* Mobile-only: theme toggle + avatar (signed in). The
@@ -516,20 +502,11 @@ export default function HeaderNav() {
           they pushed the English nav to a second row at 1280px). The
           mobile-menu copy lives inside the <nav> below; CSS shows
           exactly one per viewport. */}
-      <HeaderActions suffix="" />
+      <HeaderActions />
 
       <nav aria-label={t({ bn: 'প্রধান মেনু', en: 'Main menu' })} id="ev-main-nav" className={`ev-header-nav${menuOpen ? ' ev-header-nav-open' : ''}`}>
         <NavLink to={langUrl('/', tabLang)} end className={({ isActive }) => `ev-hnav-home${isActive ? ' ev-hnav-home-active' : ''}`}>
           <HomeIcon /> {tTab({ bn: 'হোম', en: 'Home' })}
-        </NavLink>
-        {/* Tools Hub (28 Nov 2026 AdSense-readiness): a prominent
-            direct link to /tools — the hub existed but had no link
-            anywhere in the header or on the homepage. 282 free tools
-            (28 Nov 2026 audit count; TOOLS_META.length). Same blue
-            pill as Home; the nav wraps, so a second row at narrow
-            widths is acceptable. */}
-        <NavLink to={langUrl('/tools', tabLang)} className={({ isActive }) => `ev-hnav-home${isActive ? ' ev-hnav-home-active' : ''}`}>
-          <ToolsIcon /> {tTab({ bn: '২৮২টি ফ্রি টুল', en: '282 free tools' })}
         </NavLink>
         {MENUS.map((menu) => {
           const open = openMenu === menu.id;
@@ -574,7 +551,7 @@ export default function HeaderNav() {
         {/* Mobile-menu copy of the header actions (visible <=860px
             when the menu is open; the desktop copy above is the
             direct <header> child). */}
-        <HeaderActions suffix="-m" />
+        <HeaderActions />
       </nav>
     </header>
   );

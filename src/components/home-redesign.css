@@ -46,6 +46,60 @@
   .ev-rd-hero-search button:hover { background: var(--forest); }
 }
 
+/* ---------- hero v2 (owner mockup 30 Nov 2026) ---------- */
+/* Two-column on desktop (text left, photo right with floating
+   chips); stacked on mobile (text, then photo, then chips as a row).
+   The photo is generated illustrative imagery (see HomePage.tsx
+   header) — the copy never claims it shows real students. */
+.ev-hero2 { display: grid; gap: 20px; margin-top: 8px; }
+.ev-hero2-title { margin: 0 0 12px; font-size: 30px; line-height: 1.2; color: var(--heading); font-family: var(--font-head); }
+.ev-hero2-gold { color: var(--amber); }
+.ev-hero2-sub { margin: 0 0 18px; padding-left: 12px; border-left: 3px solid var(--amber); font-size: 16px; line-height: 1.6; color: var(--muted-ivory); }
+.ev-hero2-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.ev-hero2-btn-outline { background: var(--card); border-color: var(--line-strong); color: var(--heading); }
+.ev-hero2-media { position: relative; min-width: 0; }
+.ev-hero2-media img { display: block; width: 100%; height: auto; border-radius: 16px; box-shadow: var(--shadow-md); }
+.ev-hero2-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.ev-hero2-chip { display: inline-flex; align-items: center; gap: 6px; background: var(--card); color: var(--heading); border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; font-size: 13px; font-weight: 700; text-decoration: none; box-shadow: var(--shadow-sm); }
+.ev-hero2-chip:hover { text-decoration: none; border-color: var(--line-strong); }
+@media (min-width: 769px) {
+  .ev-hero2 { grid-template-columns: 1fr 1.15fr; gap: 28px; align-items: center; }
+  .ev-hero2-title { font-size: 46px; }
+  .ev-hero2-chips { position: absolute; inset: 0; margin-top: 0; pointer-events: none; }
+  .ev-hero2-chip { position: absolute; pointer-events: auto; background: rgba(255, 255, 255, 0.96); color: #142b3b; border-color: transparent; box-shadow: var(--shadow-md); }
+  .ev-hero2-chip:nth-child(1) { top: 6%; left: 4%; }
+  .ev-hero2-chip:nth-child(2) { top: 34%; left: 0; }
+  .ev-hero2-chip:nth-child(3) { top: 4%; right: 3%; }
+  .ev-hero2-chip:nth-child(4) { top: 30%; right: 0; }
+  .ev-hero2-chip:nth-child(5) { bottom: 10%; right: 5%; }
+}
+
+/* ---------- centred section heading (mockup: gold rules) ---------- */
+.ev-rd-center-head { display: flex; align-items: center; gap: 14px; margin: 0 0 16px; text-align: center; font-size: 24px; color: var(--heading); }
+.ev-rd-center-head::before, .ev-rd-center-head::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--amber)); }
+.ev-rd-center-head::after { background: linear-gradient(90deg, var(--amber), transparent); }
+
+/* ---------- pillar icon circles (mockup: white glyph on colour) ---------- */
+.ev-rd-hub-icon { display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 50%; color: #fff; }
+.ev-rd-hub-icon svg { width: 26px; height: 26px; }
+.ev-rd-hub-green .ev-rd-hub-icon { background: #2e7d32; }
+.ev-rd-hub-blue .ev-rd-hub-icon { background: #1565c0; }
+.ev-rd-hub-amber .ev-rd-hub-icon { background: #ef6c00; }
+.ev-rd-hub-purple .ev-rd-hub-icon { background: #7b1fa2; }
+.ev-rd-hub-teal .ev-rd-hub-icon { background: #00897b; }
+
+/* ---------- Popular Tools (mockup: six pill tiles) ---------- */
+.ev-popular-tools .ev-rd-opp-tiles { grid-template-columns: repeat(2, 1fr); }
+.ev-popular-tools .ev-rd-opp-tile { justify-content: center; text-align: center; border-radius: 999px; }
+.ev-popular-tools-more { margin: 4px 0 0; text-align: center; font-weight: 700; }
+@media (min-width: 769px) {
+  .ev-popular-tools .ev-rd-opp-tiles { grid-template-columns: repeat(6, 1fr); }
+}
+
+/* ---------- green strip (mockup footer band) ---------- */
+.ev-home-strip { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; justify-content: center; margin-top: 28px; padding: 18px 20px; border-radius: var(--radius); background: #0a3d2c; color: #fff; font-size: 16px; font-weight: 700; text-align: center; }
+.ev-home-strip-sep { opacity: 0.5; }
+
 /* ---------- hub cards (Education / Question Maker / Jobs / Opportunity / AI / Life) ---------- */
 /* Compact (25 Nov 2026, owner: "agola cuto kore sekane modde kane ata
    bosiye daw" — make these smaller and put the question-maker in
