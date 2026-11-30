@@ -95,6 +95,19 @@ parent agent's browser route. Record results in the same shape as
   unparsed 18 — two batches had elevated unparsed rates (B011: 7,
   B026: 8; truncated replies); those items stay flagged, never passed.
   B031–B060 alone: passed 1,441, failed 33, unparsed 26.
+- **B061–B090 (30 Nov 2026, same day): 6 of 30 batches completed**
+  (B061, B062, B063, B065, B066, B070) — **passed 289, failed 3,
+  unparsed 8.** The other 24 batches (B064, B067–B069, B071–B090)
+  failed with **proxy HTTP 429 (after retry)** — the Gemini free
+  tier rate-limited the proxy from B064 onward, sustained for the
+  whole slice, not a burst. Per the standing rule a 429 is a hard
+  stop: **no more batches were run that day and none were retried.**
+  The 24 failed batches have NO result files and stay unchecked
+  until the quota resets (re-run from B064, in order, on a later
+  day — never on the same day as a 429).
+- **Cumulative after B061–B090: 66 batches, 3,300 questions, passed
+  3,175, failed 72, unparsed 53; 125 items flagged.** 112 batches
+  (5,600 questions) remain unchecked.
 - Parser fix applied mid-pilot: the model sometimes returns one JSON
   array per question (`[{...}] [{...}]`); the first harness version
   marked those 15 unparsed. The parser now merges multi-array replies

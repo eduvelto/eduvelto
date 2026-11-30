@@ -1368,7 +1368,139 @@
       "explanationSound": false,
       "note": "Angel Falls is the world's highest waterfall, while Victoria or Iguazu are often cited for size, but Victoria's explanation is factually debatable.",
       "reason": "ai-disagrees-with-key"
+    },
+    {
+      "questionId": "JOBQ-H838",
+      "batchId": "AI30-B062",
+      "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
+      "checkedAt": "2026-11-30T03:33:44.899Z",
+      "aiAnswerLetter": "A",
+      "storedKeyLetter": "C",
+      "verdict": "disagree",
+      "explanationSound": false,
+      "note": "The Department of Environment was actually established in 1989 (reformed from 1977 ordinance).",
+      "reason": "ai-disagrees-with-key"
+    },
+    {
+      "questionId": "JOBQ-H875",
+      "batchId": "AI30-B062",
+      "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
+      "checkedAt": "2026-11-30T03:34:46.502Z",
+      "aiAnswerLetter": "C",
+      "storedKeyLetter": "B",
+      "verdict": "disagree",
+      "explanationSound": false,
+      "note": "Kaptai Lake is the largest artificial lake in Bangladesh, making the given explanation inaccurate.",
+      "reason": "ai-disagrees-with-key"
+    },
+    {
+      "questionId": "JOBQ-H882",
+      "batchId": "AI30-B063",
+      "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
+      "checkedAt": "2026-11-30T03:34:54.448Z",
+      "aiAnswerLetter": "A",
+      "storedKeyLetter": "C",
+      "verdict": "disagree",
+      "explanationSound": false,
+      "note": "Saka Hafong is generally considered the highest peak in Bangladesh.",
+      "reason": "ai-disagrees-with-key"
+    },
+    {
+      "questionId": "JOBQ-I063",
+      "batchId": "AI30-B066",
+      "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
+      "checkedAt": "2026-11-30T03:38:29.217Z",
+      "aiAnswerLetter": "A",
+      "storedKeyLetter": "C",
+      "verdict": "unsure",
+      "explanationSound": false,
+      "note": "UNPARSED: AI reply had no verdict for this question — counts as failed, never passed.",
+      "reason": "unparsed-reply"
+    },
+    {
+      "questionId": "JOBQ-I064",
+      "batchId": "AI30-B066",
+      "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
+      "checkedAt": "2026-11-30T03:38:29.217Z",
+      "aiAnswerLetter": "A",
+      "storedKeyLetter": "B",
+      "verdict": "unsure",
+      "explanationSound": false,
+      "note": "UNPARSED: AI reply had no verdict for this question — counts as failed, never passed.",
+      "reason": "unparsed-reply"
+    },
+    {
+      "questionId": "JOBQ-I065",
+      "batchId": "AI30-B066",
+      "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
+      "checkedAt": "2026-11-30T03:38:29.217Z",
+      "aiAnswerLetter": "A",
+      "storedKeyLetter": "D",
+      "verdict": "unsure",
+      "explanationSound": false,
+      "note": "UNPARSED: AI reply had no verdict for this question — counts as failed, never passed.",
+      "reason": "unparsed-reply"
+    },
+    {
+      "questionId": "JOBQ-I066",
+      "batchId": "AI30-B066",
+      "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
+      "checkedAt": "2026-11-30T03:38:29.217Z",
+      "aiAnswerLetter": "A",
+      "storedKeyLetter": "C",
+      "verdict": "unsure",
+      "explanationSound": false,
+      "note": "UNPARSED: AI reply had no verdict for this question — counts as failed, never passed.",
+      "reason": "unparsed-reply"
+    },
+    {
+      "questionId": "JOBQ-I067",
+      "batchId": "AI30-B066",
+      "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
+      "checkedAt": "2026-11-30T03:38:29.217Z",
+      "aiAnswerLetter": "A",
+      "storedKeyLetter": "A",
+      "verdict": "unsure",
+      "explanationSound": false,
+      "note": "UNPARSED: AI reply had no verdict for this question — counts as failed, never passed.",
+      "reason": "unparsed-reply"
+    },
+    {
+      "questionId": "JOBQ-I068",
+      "batchId": "AI30-B066",
+      "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
+      "checkedAt": "2026-11-30T03:38:29.217Z",
+      "aiAnswerLetter": "A",
+      "storedKeyLetter": "B",
+      "verdict": "unsure",
+      "explanationSound": false,
+      "note": "UNPARSED: AI reply had no verdict for this question — counts as failed, never passed.",
+      "reason": "unparsed-reply"
+    },
+    {
+      "questionId": "JOBQ-I069",
+      "batchId": "AI30-B066",
+      "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
+      "checkedAt": "2026-11-30T03:38:29.217Z",
+      "aiAnswerLetter": "A",
+      "storedKeyLetter": "D",
+      "verdict": "unsure",
+      "explanationSound": false,
+      "note": "UNPARSED: AI reply had no verdict for this question — counts as failed, never passed.",
+      "reason": "unparsed-reply"
+    },
+    {
+      "questionId": "JOBQ-I070",
+      "batchId": "AI30-B066",
+      "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
+      "checkedAt": "2026-11-30T03:38:29.217Z",
+      "aiAnswerLetter": "A",
+      "storedKeyLetter": "B",
+      "verdict": "unsure",
+      "explanationSound": false,
+      "note": "UNPARSED: AI reply had no verdict for this question — counts as failed, never passed.",
+      "reason": "unparsed-reply"
     }
   ],
-  "count": 114
+  "count": 125
 }
