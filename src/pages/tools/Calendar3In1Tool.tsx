@@ -50,7 +50,6 @@ const tableWrapStyle: CSSProperties = {
 
 const tableStyle: CSSProperties = {
   width: '100%',
-  minWidth: 560,
   borderCollapse: 'collapse',
   tableLayout: 'fixed',
 };

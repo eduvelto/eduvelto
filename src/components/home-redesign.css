@@ -443,6 +443,14 @@ html[data-theme="dark"] .ev-home-why-icon { background: #1e6b4a; }
 .ev-home-tab:focus-visible { outline: 2px solid var(--teal-text); outline-offset: 2px; }
 .ev-home-tabpanel { margin-top: 18px; animation: ev-home-tab-fade 0.25s ease; }
 .ev-home-tabpanel[hidden] { display: none; }
+/* Mobile fit (30 Nov 2026, owner order: pages must fit the mobile
+   screen with desktop mode off) — the tab bar WRAPS into rows instead
+   of scrolling horizontally, so every tab is visible without swiping.
+   (Was: overflow-x auto; tabs were cut off past the right edge.) */
+@media (max-width: 768px) {
+  .ev-home-tabbar { flex-wrap: wrap; overflow-x: visible; border-radius: 16px; }
+  .ev-home-tab { flex: 1 1 auto; justify-content: center; padding: 9px 12px; font-size: 14px; }
+}
 /* First section inside a panel sits flush under the tab bar (the
    section's own 28px top margin would double the gap). */
 .ev-home-tabpanel .ev-rd-section:first-child { margin-top: 0; }

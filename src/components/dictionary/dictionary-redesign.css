@@ -499,7 +499,9 @@ html[data-theme='dark'] .ev-dict-stat {
   }
 }
 
-/* ---- Mobile: 1 column, categories become a horizontal scroll nav ---- */
+/* ---- Mobile: 1 column, categories wrap into rows so all 17 fit on
+   screen (30 Nov 2026, owner order: mobile skin must fit — was a
+   horizontal scroll nav, most categories were cut off past the edge) ---- */
 @media (max-width: 860px) {
   .ev-dict-hero {
     grid-template-columns: minmax(0, 1fr);
@@ -521,12 +523,12 @@ html[data-theme='dark'] .ev-dict-stat {
   }
   .ev-dict-cat-list {
     flex-direction: row;
-    overflow-x: auto;
-    padding-bottom: 6px;
-    -webkit-overflow-scrolling: touch;
+    flex-wrap: wrap;
+    overflow-x: visible;
+    padding-bottom: 0;
   }
   .ev-dict-cat-list a {
-    flex: none;
+    flex: 1 1 auto;
     border: 1px solid var(--line);
     background: var(--card);
     white-space: nowrap;

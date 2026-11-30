@@ -1177,7 +1177,9 @@ a:hover {
   border-radius: 999px;
 }
 
-/* Class dashboard tab bar — horizontal scroll on small screens. */
+/* Class dashboard tab bar — wraps into rows on small screens so every
+   tab fits (30 Nov 2026, owner order: mobile skin must fit — was a
+   horizontal scroll, later tabs were cut off past the right edge). */
 .ev-class-tabs {
   display: flex;
   gap: 2px;
@@ -1201,6 +1203,10 @@ a:hover {
 .ev-class-tab:hover {
   text-decoration: none;
   color: var(--heading);
+}
+@media (max-width: 768px) {
+  .ev-class-tabs { flex-wrap: wrap; overflow-x: visible; }
+  .ev-class-tab { flex: 1 1 auto; text-align: center; padding: 9px 10px; font-size: 14px; }
 }
 
 /* Quick Access tiles (class dashboard Home tab). */
@@ -2695,17 +2701,14 @@ a.ev-home-strip-link:hover {
     display: none;
   }
   .ev-home-popular-row {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 8px;
     margin-top: 10px;
-    overflow-x: auto;
-    padding-bottom: 4px;
-    -webkit-overflow-scrolling: touch;
     min-width: 0;
   }
   .ev-home-popular-row .ev-home-popular-tile {
-    flex: none;
-    padding: 10px 14px;
+    padding: 10px 6px;
   }
 }
 
