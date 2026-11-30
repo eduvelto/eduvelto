@@ -1,1 +1,4248 @@
-[]
+[
+  {
+    "w": "be",
+    "synonyms": [
+      "exist",
+      "equal"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "have",
+    "synonyms": [
+      "take",
+      "experience"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "on",
+    "synonyms": [],
+    "antonyms": [
+      "off"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "by",
+    "synonyms": [
+      "past"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "do",
+    "synonyms": [
+      "doh"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "will",
+    "synonyms": [
+      "bequeath",
+      "leave"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "there",
+    "synonyms": [
+      "thither"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "can",
+    "synonyms": [
+      "tin"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "more",
+    "synonyms": [],
+    "antonyms": [
+      "less",
+      "fewer"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "no",
+    "synonyms": [],
+    "antonyms": [
+      "yes",
+      "some"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "out",
+    "synonyms": [
+      "away"
+    ],
+    "antonyms": [
+      "safe"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "other",
+    "synonyms": [],
+    "antonyms": [
+      "same"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "so",
+    "synonyms": [
+      "thus"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "time",
+    "synonyms": [
+      "clock"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "up",
+    "synonyms": [],
+    "antonyms": [
+      "down"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "go",
+    "synonyms": [
+      "turn"
+    ],
+    "antonyms": [
+      "come"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "about",
+    "synonyms": [
+      "astir",
+      "around"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "only",
+    "synonyms": [
+      "lone"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "new",
+    "synonyms": [],
+    "antonyms": [
+      "old"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "year",
+    "synonyms": [
+      "twelvemonth"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "some",
+    "synonyms": [],
+    "antonyms": [
+      "no"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "come",
+    "synonyms": [],
+    "antonyms": [
+      "go"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "see",
+    "synonyms": [
+      "understand"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "use",
+    "synonyms": [
+      "utilization",
+      "utilisation"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "get",
+    "synonyms": [
+      "obtain"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "like",
+    "synonyms": [
+      "ilk",
+      "same"
+    ],
+    "antonyms": [
+      "unlike"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "then",
+    "synonyms": [
+      "so"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "first",
+    "synonyms": [
+      "beginning"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "now",
+    "synonyms": [
+      "nowadays",
+      "immediately",
+      "directly"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "think",
+    "synonyms": [
+      "guess"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "most",
+    "synonyms": [],
+    "antonyms": [
+      "fewest"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "even",
+    "synonyms": [
+      "regular",
+      "level",
+      "evening",
+      "eventide",
+      "still",
+      "yet"
+    ],
+    "antonyms": [
+      "odd",
+      "uneven"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "find",
+    "synonyms": [
+      "discovery"
+    ],
+    "antonyms": [
+      "lose"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "day",
+    "synonyms": [
+      "daytime"
+    ],
+    "antonyms": [
+      "night"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "also",
+    "synonyms": [
+      "too"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "many",
+    "synonyms": [],
+    "antonyms": [
+      "few"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "back",
+    "synonyms": [
+      "dorsum",
+      "rear",
+      "spine"
+    ],
+    "antonyms": [
+      "front",
+      "veer"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "long",
+    "synonyms": [],
+    "antonyms": [
+      "short"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "much",
+    "synonyms": [],
+    "antonyms": [
+      "little"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "well",
+    "synonyms": [],
+    "antonyms": [
+      "ill"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "down",
+    "synonyms": [],
+    "antonyms": [
+      "up"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "own",
+    "synonyms": [
+      "have",
+      "possess"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "just",
+    "synonyms": [
+      "equitable",
+      "merely",
+      "simply",
+      "barely"
+    ],
+    "antonyms": [
+      "unjust"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "good",
+    "synonyms": [],
+    "antonyms": [
+      "bad",
+      "evil"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "high",
+    "synonyms": [],
+    "antonyms": [
+      "low"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "too",
+    "synonyms": [
+      "also"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "place",
+    "synonyms": [
+      "spot",
+      "stead",
+      "position",
+      "situation"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "little",
+    "synonyms": [
+      "small"
+    ],
+    "antonyms": [
+      "much"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "still",
+    "synonyms": [
+      "quiet"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "hand",
+    "synonyms": [
+      "manus",
+      "paw"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "old",
+    "synonyms": [
+      "erstwhile",
+      "former",
+      "one-time"
+    ],
+    "antonyms": [
+      "young",
+      "new"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "life",
+    "synonyms": [
+      "animation"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "tell",
+    "synonyms": [
+      "narrate",
+      "recount"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "write",
+    "synonyms": [
+      "pen",
+      "save"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "become",
+    "synonyms": [
+      "turn"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "show",
+    "synonyms": [
+      "display",
+      "exhibit",
+      "demonstrate",
+      "prove"
+    ],
+    "antonyms": [
+      "hide"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "house",
+    "synonyms": [
+      "home"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "between",
+    "synonyms": [
+      "betwixt"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "need",
+    "synonyms": [
+      "want",
+      "require"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "call",
+    "synonyms": [
+      "yell"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "under",
+    "synonyms": [
+      "below"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "last",
+    "synonyms": [
+      "final",
+      "terminal"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "right",
+    "synonyms": [
+      "properly"
+    ],
+    "antonyms": [
+      "left"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "general",
+    "synonyms": [
+      "universal"
+    ],
+    "antonyms": [
+      "specific"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "school",
+    "synonyms": [
+      "shoal"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "same",
+    "synonyms": [
+      "like"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "part",
+    "synonyms": [
+      "portion",
+      "component",
+      "piece",
+      "role"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "turn",
+    "synonyms": [
+      "go",
+      "spell"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "real",
+    "synonyms": [
+      "actual",
+      "genuine"
+    ],
+    "antonyms": [
+      "unreal"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "want",
+    "synonyms": [
+      "lack",
+      "need",
+      "wish"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "point",
+    "synonyms": [
+      "tip",
+      "spot"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "form",
+    "synonyms": [
+      "shape",
+      "pattern",
+      "configuration"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "off",
+    "synonyms": [
+      "away"
+    ],
+    "antonyms": [
+      "on"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "child",
+    "synonyms": [],
+    "antonyms": [
+      "parent"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "few",
+    "synonyms": [],
+    "antonyms": [
+      "many"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "small",
+    "synonyms": [
+      "little"
+    ],
+    "antonyms": [
+      "large"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "late",
+    "synonyms": [
+      "tardy",
+      "belatedly"
+    ],
+    "antonyms": [
+      "early"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "home",
+    "synonyms": [
+      "dwelling",
+      "domicile",
+      "abode"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "interest",
+    "synonyms": [],
+    "antonyms": [
+      "bore"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "large",
+    "synonyms": [
+      "big",
+      "great"
+    ],
+    "antonyms": [
+      "small"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "end",
+    "synonyms": [
+      "conclusion",
+      "last"
+    ],
+    "antonyms": [
+      "beginning"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "open",
+    "synonyms": [],
+    "antonyms": [
+      "shut",
+      "closed"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "public",
+    "synonyms": [],
+    "antonyms": [
+      "private"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "around",
+    "synonyms": [
+      "about"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "possible",
+    "synonyms": [],
+    "antonyms": [
+      "impossible"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "however",
+    "synonyms": [
+      "nevertheless"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "system",
+    "synonyms": [
+      "arrangement",
+      "organization"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "set",
+    "synonyms": [
+      "fixed",
+      "rigid",
+      "determined",
+      "dictated"
+    ],
+    "antonyms": [
+      "rise"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "order",
+    "synonyms": [
+      "society"
+    ],
+    "antonyms": [
+      "disorder"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "run",
+    "synonyms": [
+      "ladder"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "increase",
+    "synonyms": [
+      "gain",
+      "increment"
+    ],
+    "antonyms": [
+      "decrease"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "early",
+    "synonyms": [],
+    "antonyms": [
+      "late"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "change",
+    "synonyms": [
+      "alter",
+      "modify"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "help",
+    "synonyms": [
+      "aid",
+      "assist",
+      "assistance"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "learn",
+    "synonyms": [
+      "study"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "eat",
+    "synonyms": [
+      "consume"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "drink",
+    "synonyms": [
+      "beverage"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "speak",
+    "synonyms": [
+      "talk",
+      "verbalize",
+      "utter"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "love",
+    "synonyms": [],
+    "antonyms": [
+      "hate"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "live",
+    "synonyms": [
+      "alive",
+      "hot",
+      "dwell",
+      "last"
+    ],
+    "antonyms": [
+      "recorded",
+      "dead"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "happen",
+    "synonyms": [
+      "occur"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "try",
+    "synonyms": [
+      "attempt",
+      "endeavor"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "talk",
+    "synonyms": [
+      "speak"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "sit",
+    "synonyms": [
+      "seat"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "wait",
+    "synonyms": [
+      "await",
+      "delay"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "watch",
+    "synonyms": [
+      "vigil"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "stop",
+    "synonyms": [
+      "halt",
+      "arrest",
+      "stay"
+    ],
+    "antonyms": [
+      "start"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "start",
+    "synonyms": [
+      "beginning"
+    ],
+    "antonyms": [
+      "finish",
+      "stop"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "finish",
+    "synonyms": [],
+    "antonyms": [
+      "start"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "travel",
+    "synonyms": [
+      "journey",
+      "trip"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "visit",
+    "synonyms": [
+      "inflict"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "enjoy",
+    "synonyms": [
+      "relish",
+      "love"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "remember",
+    "synonyms": [
+      "retrieve",
+      "recall"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "forget",
+    "synonyms": [],
+    "antonyms": [
+      "remember",
+      "mind"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "understand",
+    "synonyms": [
+      "realise",
+      "see"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "answer",
+    "synonyms": [
+      "reply"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "name",
+    "synonyms": [
+      "nominate"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "friend",
+    "synonyms": [
+      "ally",
+      "acquaintance",
+      "supporter",
+      "protagonist",
+      "champion",
+      "admirer",
+      "booster"
+    ],
+    "antonyms": [
+      "foe"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "family",
+    "synonyms": [
+      "kinfolk",
+      "kin",
+      "category"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "mother",
+    "synonyms": [
+      "father"
+    ],
+    "antonyms": [
+      "father"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "father",
+    "synonyms": [
+      "mother"
+    ],
+    "antonyms": [
+      "mother"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "brother",
+    "synonyms": [
+      "comrade"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "son",
+    "synonyms": [
+      "boy"
+    ],
+    "antonyms": [
+      "daughter"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "daughter",
+    "synonyms": [],
+    "antonyms": [
+      "son"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "baby",
+    "synonyms": [
+      "babe",
+      "infant",
+      "love"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "boy",
+    "synonyms": [
+      "son"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "fish",
+    "synonyms": [
+      "angle"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "lunch",
+    "synonyms": [
+      "luncheon"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "morning",
+    "synonyms": [
+      "forenoon"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "evening",
+    "synonyms": [
+      "even"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "night",
+    "synonyms": [
+      "dark"
+    ],
+    "antonyms": [
+      "day"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "today",
+    "synonyms": [
+      "nowadays"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "spring",
+    "synonyms": [
+      "leap"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "autumn",
+    "synonyms": [
+      "fall"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "sun",
+    "synonyms": [
+      "sunlight"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "storm",
+    "synonyms": [
+      "tempest"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "forest",
+    "synonyms": [
+      "wood",
+      "timber",
+      "afforest"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "flower",
+    "synonyms": [
+      "bloom",
+      "blossom",
+      "prime"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "shop",
+    "synonyms": [
+      "store",
+      "workshop"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "office",
+    "synonyms": [
+      "bureau"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "bedroom",
+    "synonyms": [
+      "bedchamber"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "chair",
+    "synonyms": [
+      "president"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "radio",
+    "synonyms": [
+      "wireless",
+      "tuner"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "car",
+    "synonyms": [
+      "auto"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "bus",
+    "synonyms": [
+      "motorbus",
+      "motorcoach"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "plane",
+    "synonyms": [
+      "flat",
+      "planer"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "bag",
+    "synonyms": [
+      "bagful"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "box",
+    "synonyms": [
+      "package"
+    ],
+    "antonyms": [
+      "unbox"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "pen",
+    "synonyms": [
+      "write"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "picture",
+    "synonyms": [
+      "image"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "ball",
+    "synonyms": [
+      "globe"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "dress",
+    "synonyms": [
+      "attire"
+    ],
+    "antonyms": [
+      "undress"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "clock",
+    "synonyms": [
+      "time"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "silver",
+    "synonyms": [
+      "silvern",
+      "silvery"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "iron",
+    "synonyms": [
+      "press"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "wood",
+    "synonyms": [
+      "forest",
+      "woods"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "stone",
+    "synonyms": [
+      "rock",
+      "pit",
+      "lapidate"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "fire",
+    "synonyms": [
+      "flame"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "earth",
+    "synonyms": [
+      "ground"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "light",
+    "synonyms": [],
+    "antonyms": [
+      "heavy"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "dark",
+    "synonyms": [
+      "saturnine"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "colour",
+    "synonyms": [
+      "color"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "red",
+    "synonyms": [
+      "carmine",
+      "cerise",
+      "cherry",
+      "crimson",
+      "ruby",
+      "scarlet"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "black",
+    "synonyms": [
+      "negro"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "beautiful",
+    "synonyms": [],
+    "antonyms": [
+      "ugly"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "ugly",
+    "synonyms": [
+      "vile"
+    ],
+    "antonyms": [
+      "beautiful"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "angry",
+    "synonyms": [
+      "furious"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "tired",
+    "synonyms": [
+      "timeworn"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "sick",
+    "synonyms": [
+      "ill"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "healthy",
+    "synonyms": [],
+    "antonyms": [
+      "unhealthy"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "strong",
+    "synonyms": [],
+    "antonyms": [
+      "weak"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "weak",
+    "synonyms": [
+      "watery",
+      "frail",
+      "feeble"
+    ],
+    "antonyms": [
+      "strong"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "rich",
+    "synonyms": [
+      "deep",
+      "ample"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "easy",
+    "synonyms": [
+      "soft",
+      "light"
+    ],
+    "antonyms": [
+      "difficult",
+      "uneasy"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "difficult",
+    "synonyms": [
+      "hard"
+    ],
+    "antonyms": [
+      "easy"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "hard",
+    "synonyms": [],
+    "antonyms": [
+      "soft"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "soft",
+    "synonyms": [],
+    "antonyms": [
+      "hard"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "fast",
+    "synonyms": [
+      "quick"
+    ],
+    "antonyms": [
+      "slow"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "slow",
+    "synonyms": [
+      "dull",
+      "boring"
+    ],
+    "antonyms": [
+      "fast"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "clean",
+    "synonyms": [],
+    "antonyms": [
+      "dirty",
+      "unclean"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "dirty",
+    "synonyms": [],
+    "antonyms": [
+      "clean"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "full",
+    "synonyms": [
+      "entire",
+      "total"
+    ],
+    "antonyms": [
+      "empty"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "empty",
+    "synonyms": [],
+    "antonyms": [
+      "fill"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "hot",
+    "synonyms": [
+      "spicy",
+      "live"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "cold",
+    "synonyms": [
+      "coldness"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "warm",
+    "synonyms": [],
+    "antonyms": [
+      "cool"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "cool",
+    "synonyms": [],
+    "antonyms": [
+      "warm"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "bright",
+    "synonyms": [
+      "lustrous"
+    ],
+    "antonyms": [
+      "dull"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "heavy",
+    "synonyms": [],
+    "antonyms": [
+      "light"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "thin",
+    "synonyms": [
+      "slender",
+      "sparse",
+      "slight",
+      "slim"
+    ],
+    "antonyms": [
+      "thick",
+      "fat"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "thick",
+    "synonyms": [
+      "deep"
+    ],
+    "antonyms": [
+      "thin"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "deep",
+    "synonyms": [
+      "rich",
+      "thick"
+    ],
+    "antonyms": [
+      "shallow"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "wide",
+    "synonyms": [],
+    "antonyms": [
+      "narrow"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "narrow",
+    "synonyms": [],
+    "antonyms": [
+      "wide",
+      "widen"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "short",
+    "synonyms": [],
+    "antonyms": [
+      "long"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "low",
+    "synonyms": [
+      "low-toned"
+    ],
+    "antonyms": [
+      "high"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "near",
+    "synonyms": [
+      "nigh"
+    ],
+    "antonyms": [
+      "far"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "far",
+    "synonyms": [],
+    "antonyms": [
+      "near"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "left",
+    "synonyms": [],
+    "antonyms": [
+      "right"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "front",
+    "synonyms": [],
+    "antonyms": [
+      "back",
+      "rear"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "side",
+    "synonyms": [
+      "face"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "middle",
+    "synonyms": [
+      "center",
+      "centre"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "foot",
+    "synonyms": [
+      "pes"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "finger",
+    "synonyms": [
+      "digit"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "neck",
+    "synonyms": [
+      "cervix"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "chest",
+    "synonyms": [
+      "breast"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "bone",
+    "synonyms": [
+      "os"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "brain",
+    "synonyms": [
+      "encephalon"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "heart",
+    "synonyms": [
+      "mettle"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "dog",
+    "synonyms": [
+      "cad",
+      "bounder",
+      "blackguard",
+      "hound",
+      "heel"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "cow",
+    "synonyms": [
+      "moo-cow"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "horse",
+    "synonyms": [
+      "knight"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "duck",
+    "synonyms": [
+      "dip"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "ant",
+    "synonyms": [
+      "emmet",
+      "pismire"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "rabbit",
+    "synonyms": [
+      "coney",
+      "cony"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "jackfruit",
+    "synonyms": [
+      "jack"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "jump",
+    "synonyms": [
+      "leap",
+      "start",
+      "spring"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "climb",
+    "synonyms": [
+      "rise"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "fly",
+    "synonyms": [
+      "aviate"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "drive",
+    "synonyms": [
+      "driveway"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "buy",
+    "synonyms": [
+      "purchase"
+    ],
+    "antonyms": [
+      "sell"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "sell",
+    "synonyms": [],
+    "antonyms": [
+      "buy"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "pay",
+    "synonyms": [
+      "wage"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "borrow",
+    "synonyms": [
+      "adopt"
+    ],
+    "antonyms": [
+      "lend"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "lend",
+    "synonyms": [],
+    "antonyms": [
+      "borrow"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "earn",
+    "synonyms": [
+      "make",
+      "garner",
+      "win"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "doctor",
+    "synonyms": [
+      "doc",
+      "physician",
+      "fix"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "king",
+    "synonyms": [
+      "rex"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "leader",
+    "synonyms": [],
+    "antonyms": [
+      "follower"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "player",
+    "synonyms": [
+      "actor"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "writer",
+    "synonyms": [
+      "author"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "class",
+    "synonyms": [
+      "category"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "test",
+    "synonyms": [
+      "examination",
+      "quiz"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "mark",
+    "synonyms": [
+      "deutschmark"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "subject",
+    "synonyms": [
+      "topic",
+      "matter"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "language",
+    "synonyms": [
+      "terminology"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "mathematics",
+    "synonyms": [
+      "math",
+      "maths"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "history",
+    "synonyms": [
+      "chronicle"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "race",
+    "synonyms": [
+      "subspecies",
+      "rush"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "prize",
+    "synonyms": [
+      "prime"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "winner",
+    "synonyms": [],
+    "antonyms": [
+      "loser"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "success",
+    "synonyms": [],
+    "antonyms": [
+      "failure"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "failure",
+    "synonyms": [
+      "loser"
+    ],
+    "antonyms": [
+      "success"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "peace",
+    "synonyms": [
+      "serenity"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "war",
+    "synonyms": [],
+    "antonyms": [
+      "peace"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "freedom",
+    "synonyms": [
+      "exemption"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "truth",
+    "synonyms": [],
+    "antonyms": [
+      "falsity",
+      "falsehood"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "lie",
+    "synonyms": [
+      "rest"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "hope",
+    "synonyms": [
+      "trust"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "mind",
+    "synonyms": [
+      "heed"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "courage",
+    "synonyms": [
+      "bravery"
+    ],
+    "antonyms": [
+      "cowardice"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "honesty",
+    "synonyms": [],
+    "antonyms": [
+      "dishonesty"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "beauty",
+    "synonyms": [
+      "looker"
+    ],
+    "antonyms": [
+      "ugliness"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "government",
+    "synonyms": [
+      "governance",
+      "administration"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "duty",
+    "synonyms": [
+      "obligation"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "service",
+    "synonyms": [
+      "serve"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "company",
+    "synonyms": [
+      "companionship",
+      "fellowship",
+      "society"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "factory",
+    "synonyms": [
+      "mill"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "field",
+    "synonyms": [
+      "sphere",
+      "domain",
+      "area"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "crop",
+    "synonyms": [
+      "harvest",
+      "craw"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "soil",
+    "synonyms": [
+      "dirt"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "seed",
+    "synonyms": [
+      "germ"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "leaf",
+    "synonyms": [
+      "folio"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "steam",
+    "synonyms": [
+      "steamer"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "flood",
+    "synonyms": [
+      "deluge",
+      "inundate",
+      "swamp"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "danger",
+    "synonyms": [
+      "risk",
+      "peril"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "believe",
+    "synonyms": [
+      "trust"
+    ],
+    "antonyms": [
+      "disbelieve"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "decide",
+    "synonyms": [
+      "settle"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "choose",
+    "synonyms": [
+      "select"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "prepare",
+    "synonyms": [
+      "ready"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "describe",
+    "synonyms": [
+      "depict",
+      "report"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "suggest",
+    "synonyms": [
+      "propose",
+      "hint",
+      "evoke"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "agree",
+    "synonyms": [
+      "concur",
+      "match",
+      "fit",
+      "correspond",
+      "harmonize"
+    ],
+    "antonyms": [
+      "disagree"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "refuse",
+    "synonyms": [
+      "garbage",
+      "decline",
+      "reject"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "allow",
+    "synonyms": [
+      "let",
+      "permit",
+      "grant",
+      "admit",
+      "tolerate"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "laugh",
+    "synonyms": [
+      "joke"
+    ],
+    "antonyms": [
+      "cry"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "cry",
+    "synonyms": [
+      "weep",
+      "yell",
+      "holler"
+    ],
+    "antonyms": [
+      "laugh"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "shout",
+    "synonyms": [
+      "yell",
+      "holler"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "smell",
+    "synonyms": [
+      "odor",
+      "odour",
+      "aroma",
+      "scent",
+      "olfaction"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "taste",
+    "synonyms": [
+      "discernment",
+      "sample"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "search",
+    "synonyms": [
+      "seek"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "lose",
+    "synonyms": [],
+    "antonyms": [
+      "win",
+      "find"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "win",
+    "synonyms": [
+      "acquire",
+      "earn"
+    ],
+    "antonyms": [
+      "lose"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "fight",
+    "synonyms": [
+      "contend"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "attack",
+    "synonyms": [],
+    "antonyms": [
+      "defend"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "defend",
+    "synonyms": [],
+    "antonyms": [
+      "attack"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "destroy",
+    "synonyms": [
+      "destruct"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "discover",
+    "synonyms": [
+      "find",
+      "reveal"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "improve",
+    "synonyms": [
+      "better",
+      "ameliorate"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "rise",
+    "synonyms": [
+      "raise",
+      "climb"
+    ],
+    "antonyms": [
+      "fall",
+      "set"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "fall",
+    "synonyms": [
+      "autumn",
+      "descent",
+      "downfall"
+    ],
+    "antonyms": [
+      "rise"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "enter",
+    "synonyms": [],
+    "antonyms": [
+      "exit"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "reach",
+    "synonyms": [
+      "compass"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "carry",
+    "synonyms": [
+      "transport",
+      "transmit",
+      "bear",
+      "convey"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "push",
+    "synonyms": [],
+    "antonyms": [
+      "pull"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "pull",
+    "synonyms": [
+      "drag"
+    ],
+    "antonyms": [
+      "push"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "catch",
+    "synonyms": [
+      "gimmick",
+      "haul",
+      "stop",
+      "grab",
+      "snatch",
+      "collar",
+      "get"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "kick",
+    "synonyms": [
+      "boot",
+      "recoil"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "hit",
+    "synonyms": [
+      "smash",
+      "bang"
+    ],
+    "antonyms": [
+      "miss"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "break",
+    "synonyms": [
+      "fracture"
+    ],
+    "antonyms": [
+      "repair"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "close",
+    "synonyms": [
+      "near",
+      "nigh",
+      "tight"
+    ],
+    "antonyms": [
+      "distant",
+      "open"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "hide",
+    "synonyms": [
+      "conceal"
+    ],
+    "antonyms": [
+      "show"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "count",
+    "synonyms": [
+      "number",
+      "enumerate"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "repeat",
+    "synonyms": [
+      "reiterate"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "continue",
+    "synonyms": [
+      "proceed",
+      "keep",
+      "retain",
+      "stay"
+    ],
+    "antonyms": [
+      "discontinue"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "occur",
+    "synonyms": [
+      "happen"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "exist",
+    "synonyms": [
+      "be"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "appear",
+    "synonyms": [
+      "look"
+    ],
+    "antonyms": [
+      "disappear"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "disappear",
+    "synonyms": [
+      "vanish"
+    ],
+    "antonyms": [
+      "appear"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "include",
+    "synonyms": [],
+    "antonyms": [
+      "exclude"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "contain",
+    "synonyms": [
+      "incorporate",
+      "comprise",
+      "control",
+      "curb"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "fill",
+    "synonyms": [],
+    "antonyms": [
+      "empty"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "repair",
+    "synonyms": [],
+    "antonyms": [
+      "break"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "rest",
+    "synonyms": [
+      "remainder"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "hate",
+    "synonyms": [],
+    "antonyms": [
+      "love"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "miss",
+    "synonyms": [],
+    "antonyms": [
+      "hit"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "worry",
+    "synonyms": [
+      "concern",
+      "vex"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "wonder",
+    "synonyms": [
+      "admiration"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "guess",
+    "synonyms": [
+      "conjecture",
+      "surmise"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "quickly",
+    "synonyms": [
+      "rapidly"
+    ],
+    "antonyms": [
+      "slowly"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "slowly",
+    "synonyms": [],
+    "antonyms": [
+      "quickly"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "hardly",
+    "synonyms": [
+      "barely",
+      "just",
+      "scarcely"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "almost",
+    "synonyms": [
+      "nearly",
+      "near",
+      "nigh",
+      "virtually",
+      "well-nigh"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "usually",
+    "synonyms": [
+      "normally",
+      "commonly",
+      "ordinarily"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "often",
+    "synonyms": [
+      "oftentimes"
+    ],
+    "antonyms": [
+      "rarely"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "rarely",
+    "synonyms": [
+      "seldom"
+    ],
+    "antonyms": [
+      "often"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "seldom",
+    "synonyms": [
+      "rarely"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "yet",
+    "synonyms": [
+      "even",
+      "still",
+      "withal",
+      "nevertheless",
+      "nonetheless"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "really",
+    "synonyms": [
+      "truly",
+      "actually"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "truly",
+    "synonyms": [
+      "sincerely",
+      "really"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "surely",
+    "synonyms": [
+      "certainly"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "certainly",
+    "synonyms": [
+      "surely",
+      "sure"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "maybe",
+    "synonyms": [
+      "possibly",
+      "perhaps",
+      "peradventure"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "perhaps",
+    "synonyms": [
+      "perchance",
+      "maybe",
+      "mayhap",
+      "peradventure"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "alone",
+    "synonyms": [
+      "lonely"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "away",
+    "synonyms": [
+      "off",
+      "out"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "inside",
+    "synonyms": [],
+    "antonyms": [
+      "outside"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "somebody",
+    "synonyms": [
+      "someone"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "nothing",
+    "synonyms": [
+      "nix",
+      "nada",
+      "naught",
+      "zilch",
+      "zip",
+      "zippo"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "someone",
+    "synonyms": [
+      "somebody"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "three",
+    "synonyms": [
+      "leash"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "nine",
+    "synonyms": [
+      "ix"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "fifty",
+    "synonyms": [
+      "l"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "hundred",
+    "synonyms": [
+      "century"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "third",
+    "synonyms": [
+      "tertiary"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "next",
+    "synonyms": [
+      "succeeding"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "past",
+    "synonyms": [
+      "by"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "later",
+    "synonyms": [
+      "afterwards"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "why",
+    "synonyms": [
+      "wherefore"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "above",
+    "synonyms": [],
+    "antonyms": [
+      "below"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "below",
+    "synonyms": [
+      "beneath",
+      "downstairs",
+      "under"
+    ],
+    "antonyms": [
+      "above"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "outside",
+    "synonyms": [],
+    "antonyms": [
+      "inside"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "Monday",
+    "synonyms": [
+      "mon"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "Tuesday",
+    "synonyms": [
+      "tues"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "Wednesday",
+    "synonyms": [
+      "wed"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "Friday",
+    "synonyms": [
+      "fri"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "Saturday",
+    "synonyms": [
+      "sat"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "best",
+    "synonyms": [],
+    "antonyms": [
+      "worst"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "holiday",
+    "synonyms": [
+      "vacation"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "wedding",
+    "synonyms": [
+      "nuptials",
+      "marriage"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "marriage",
+    "synonyms": [
+      "matrimony",
+      "wedding"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "birth",
+    "synonyms": [],
+    "antonyms": [
+      "death"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "death",
+    "synonyms": [],
+    "antonyms": [
+      "birth"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "age",
+    "synonyms": [
+      "mature"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "young",
+    "synonyms": [
+      "immature",
+      "youthful"
+    ],
+    "antonyms": [
+      "old",
+      "aged"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "big",
+    "synonyms": [
+      "large"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "busy",
+    "synonyms": [
+      "occupy"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "free",
+    "synonyms": [
+      "loose"
+    ],
+    "antonyms": [
+      "unfree"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "ready",
+    "synonyms": [
+      "prepare"
+    ],
+    "antonyms": [
+      "unready"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "quick",
+    "synonyms": [
+      "speedy",
+      "fast"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "safe",
+    "synonyms": [],
+    "antonyms": [
+      "out"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "important",
+    "synonyms": [
+      "significant"
+    ],
+    "antonyms": [
+      "unimportant"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "necessary",
+    "synonyms": [],
+    "antonyms": [
+      "unnecessary"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "similar",
+    "synonyms": [
+      "alike"
+    ],
+    "antonyms": [
+      "dissimilar"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "common",
+    "synonyms": [
+      "plebeian"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "popular",
+    "synonyms": [],
+    "antonyms": [
+      "unpopular"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "able",
+    "synonyms": [],
+    "antonyms": [
+      "unable"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "sure",
+    "synonyms": [
+      "certain"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "certain",
+    "synonyms": [],
+    "antonyms": [
+      "uncertain"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "clear",
+    "synonyms": [],
+    "antonyms": [
+      "opaque"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "correct",
+    "synonyms": [],
+    "antonyms": [
+      "incorrect"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "wrong",
+    "synonyms": [
+      "faulty"
+    ],
+    "antonyms": [
+      "right"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "impossible",
+    "synonyms": [],
+    "antonyms": [
+      "possible"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "major",
+    "synonyms": [],
+    "antonyms": [
+      "minor"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "minor",
+    "synonyms": [],
+    "antonyms": [
+      "major"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "single",
+    "synonyms": [
+      "one"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "double",
+    "synonyms": [
+      "twofold"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "final",
+    "synonyms": [
+      "terminal",
+      "last"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "natural",
+    "synonyms": [],
+    "antonyms": [
+      "unnatural",
+      "artificial"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "modern",
+    "synonyms": [],
+    "antonyms": [
+      "nonmodern"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "private",
+    "synonyms": [],
+    "antonyms": [
+      "public"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "social",
+    "synonyms": [],
+    "antonyms": [
+      "unsocial"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "political",
+    "synonyms": [],
+    "antonyms": [
+      "nonpolitical"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "foreign",
+    "synonyms": [
+      "alien",
+      "extraneous"
+    ],
+    "antonyms": [
+      "domestic",
+      "native"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "human",
+    "synonyms": [],
+    "antonyms": [
+      "nonhuman"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "mental",
+    "synonyms": [],
+    "antonyms": [
+      "physical"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "physical",
+    "synonyms": [],
+    "antonyms": [
+      "mental"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "moral",
+    "synonyms": [],
+    "antonyms": [
+      "immoral"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "religious",
+    "synonyms": [],
+    "antonyms": [
+      "irreligious",
+      "secular"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "weekly",
+    "synonyms": [
+      "hebdomadal",
+      "hebdomadary",
+      "hebdomadally"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "yearly",
+    "synonyms": [
+      "annual",
+      "annually"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "moment",
+    "synonyms": [
+      "consequence"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "noon",
+    "synonyms": [
+      "midday",
+      "noontide"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "sunrise",
+    "synonyms": [],
+    "antonyms": [
+      "sunset"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "degree",
+    "synonyms": [
+      "arcdegree"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "level",
+    "synonyms": [
+      "stage",
+      "even"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "total",
+    "synonyms": [
+      "entire",
+      "full",
+      "sum"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "standard",
+    "synonyms": [],
+    "antonyms": [
+      "nonstandard"
+    ],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "quality",
+    "synonyms": [
+      "prime"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "length",
+    "synonyms": [
+      "distance"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "height",
+    "synonyms": [
+      "superlative"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "width",
+    "synonyms": [
+      "breadth"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "distance",
+    "synonyms": [
+      "length",
+      "outdistance"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "speed",
+    "synonyms": [
+      "velocity"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "position",
+    "synonyms": [
+      "place"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "area",
+    "synonyms": [
+      "field"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "building",
+    "synonyms": [
+      "construction"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "roof",
+    "synonyms": [
+      "ceiling"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "ground",
+    "synonyms": [
+      "earth"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "coast",
+    "synonyms": [
+      "seacoast",
+      "glide"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "waterfall",
+    "synonyms": [
+      "falls"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "wave",
+    "synonyms": [
+      "wafture",
+      "brandish"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "air",
+    "synonyms": [
+      "aura",
+      "atmosphere"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "cloth",
+    "synonyms": [
+      "material"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "film",
+    "synonyms": [
+      "movie"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "actor",
+    "synonyms": [
+      "player",
+      "doer"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "w": "adult",
+    "synonyms": [
+      "big",
+      "pornographic"
+    ],
+    "antonyms": [],
+    "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
+    "checkedAt": "2026-11-30"
+  }
+]

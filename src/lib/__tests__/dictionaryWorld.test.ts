@@ -465,15 +465,36 @@ describe('split-safe paths (no whole-DB load)', () => {
 describe('synonyms & academic starters', () => {
   it('synonym records exist only in the verified overlay', () => {
     expect(VERIFIED_SYNONYM_COUNT).toBe((SYNONYMS_BATCH_01 as unknown[]).length);
-    expect(synonymRecordFor('book')).toBeUndefined();
-    for (const record of SYNONYMS_BATCH_01 as unknown as {
+    // 'the' has no WordNet entry at all, so it can never gain a record.
+    expect(synonymRecordFor('the')).toBeUndefined();
+    // Step 1 build (30 Nov 2026, WordNet + Wiktionary 2-source):
+    // 427 records — 335 words with verified synonyms, 168 with verified
+    // antonyms, 573 words honestly empty.
+    expect(VERIFIED_SYNONYM_COUNT).toBe(427);
+    const batch = SYNONYMS_BATCH_01 as unknown as {
       w: string;
       synonyms: string[];
       antonyms: string[];
       source: string;
-    }[]) {
+      checkedAt: string;
+    }[];
+    expect(batch.filter((r) => r.synonyms.length > 0).length).toBe(335);
+    expect(batch.filter((r) => r.antonyms.length > 0).length).toBe(168);
+    for (const record of batch) {
       expect(record.source.length).toBeGreaterThan(0);
+      expect(record.source).toContain('WordNet');
+      expect(record.source).toContain('Wiktionary');
+      expect(record.checkedAt).toBe('2026-11-30');
+      expect(record.synonyms.length).toBeLessThanOrEqual(8);
+      expect(record.antonyms.length).toBeLessThanOrEqual(4);
+      expect(record.synonyms.length + record.antonyms.length).toBeGreaterThan(0);
       expect(synonymRecordFor(record.w)?.w).toBe(record.w);
+      for (const x of [...record.synonyms, ...record.antonyms]) {
+        expect(x).toMatch(/^[a-z][a-z-]*$/);
+        expect(x.toLowerCase()).not.toBe(record.w.toLowerCase());
+      }
+      expect(new Set(record.synonyms).size).toBe(record.synonyms.length);
+      expect(new Set(record.antonyms).size).toBe(record.antonyms.length);
     }
   });
 
