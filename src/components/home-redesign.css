@@ -108,6 +108,42 @@ html[data-theme="dark"] .ev-rd-hub-teal .ev-rd-hub-icon { background: #1e6b4a; }
 /* ---------- green strip (mockup footer band) ---------- */
 .ev-home-strip { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; justify-content: center; margin-top: 28px; padding: 18px 20px; border-radius: var(--radius); background: #0a3d2c; color: #fff; font-size: 16px; font-weight: 700; text-align: center; }
 .ev-home-strip-sep { opacity: 0.5; }
+/* Strip fix (30 Nov 2026, owner screenshot): the strip is dark green but
+   its links kept index.css's dark heading colour, so Question Bank /
+   Model Tests / Result Analysis / See more features were invisible.
+   Links go white, icons gold, hover a translucent white wash. */
+.ev-home-strip .ev-home-strip-link { color: #fff; }
+.ev-home-strip .ev-home-strip-link svg { color: #d9a441; }
+.ev-home-strip a.ev-home-strip-link:hover { background: rgba(255, 255, 255, 0.12); }
+.ev-home-strip .ev-home-strip-soon .ev-home-strip-link,
+.ev-home-strip .ev-home-strip-soon .ev-home-strip-link svg { color: rgba(255, 255, 255, 0.65); }
+
+/* ---------- section cards (Job / Admission / Academic) ---------- */
+/* Brand colours (30 Nov 2026, owner): same rule as the pillars — no
+   pastel tints. The three big section cards were still light green /
+   blue / purple with coloured buttons (visible in the owner's 17:53
+   screenshot). White cards, one deep-green icon colour, deep-green
+   buttons. Scoped under .ev-home-sections so this beats index.css. */
+.ev-home-sections .ev-home-card-job,
+.ev-home-sections .ev-home-card-admissions,
+.ev-home-sections .ev-home-card-academic,
+.ev-home-sections .ev-home-card-skills { background: var(--card); border-color: var(--line); }
+.ev-home-sections .ev-home-card-job .ev-home-card-icon,
+.ev-home-sections .ev-home-card-admissions .ev-home-card-icon,
+.ev-home-sections .ev-home-card-academic .ev-home-card-icon,
+.ev-home-sections .ev-home-card-skills .ev-home-card-icon { color: #0a3d2c; }
+.ev-home-sections .ev-home-card-job .ev-home-card-cta,
+.ev-home-sections .ev-home-card-admissions .ev-home-card-cta,
+.ev-home-sections .ev-home-card-academic .ev-home-card-cta,
+.ev-home-sections .ev-home-card-skills .ev-home-card-cta { background: #0a3d2c; border-color: #0a3d2c; }
+.ev-home-sections .ev-home-card-job .ev-home-card-cta:hover,
+.ev-home-sections .ev-home-card-admissions .ev-home-card-cta:hover,
+.ev-home-sections .ev-home-card-academic .ev-home-card-cta:hover,
+.ev-home-sections .ev-home-card-skills .ev-home-card-cta:hover { background: #14532f; }
+html[data-theme="dark"] .ev-home-sections .ev-home-card-job .ev-home-card-icon,
+html[data-theme="dark"] .ev-home-sections .ev-home-card-admissions .ev-home-card-icon,
+html[data-theme="dark"] .ev-home-sections .ev-home-card-academic .ev-home-card-icon,
+html[data-theme="dark"] .ev-home-sections .ev-home-card-skills .ev-home-card-icon { color: #1e6b4a; }
 
 /* ---------- hub cards (Education / Question Maker / Jobs / Opportunity / AI / Life) ---------- */
 /* Compact (25 Nov 2026, owner: "agola cuto kore sekane modde kane ata

@@ -146,4 +146,22 @@ describe('homepage pillar cards', () => {
     }
     expect(CSS_SRC).toContain('.ev-rd-hub-green, .ev-rd-hub-blue, .ev-rd-hub-purple, .ev-rd-hub-amber, .ev-rd-hub-teal, .ev-rd-hub-rose { background: var(--card); border-color: var(--line); }');
   });
+
+  it('dark-green strip links are readable — white text, gold icons', () => {
+    // 30 Nov 2026, owner screenshot: the strip background is dark green
+    // but its links kept index.css's dark heading colour — invisible.
+    expect(CSS_SRC).toContain('.ev-home-strip .ev-home-strip-link { color: #fff; }');
+    expect(CSS_SRC).toContain('.ev-home-strip .ev-home-strip-link svg { color: #d9a441; }');
+  });
+
+  it('section cards (Job / Admission / Academic) are white, not pastel', () => {
+    // Same screenshot, same brand rule as the pillars: the three big
+    // section cards were light green / blue / purple with coloured
+    // buttons. White cards, deep-green icons and buttons.
+    expect(CSS_SRC).toContain('.ev-home-sections .ev-home-card-job,');
+    expect(CSS_SRC).toContain('.ev-home-sections .ev-home-card-academic,');
+    expect(CSS_SRC).toContain('{ background: var(--card); border-color: var(--line); }');
+    expect(CSS_SRC).toContain('.ev-home-sections .ev-home-card-job .ev-home-card-cta,');
+    expect(CSS_SRC).toContain('background: #0a3d2c; border-color: #0a3d2c;');
+  });
 });
