@@ -18,6 +18,7 @@ import {
 } from '../dictionary';
 import SEARCH_INDEX from '../dictionary/search-index.json';
 import VERIFICATION_BATCH_01 from '../dictionary/verification-batch-01.json';
+import VERIFICATION_BATCH_02 from '../dictionary/verification-batch-02.json';
 import SYNONYMS_BATCH_01 from '../dictionary/synonyms-batch-01.json';
 import IDIOMS_STARTER from '../dictionary/idioms-starter.json';
 import {
@@ -27,6 +28,8 @@ import {
   SPECIALIZED_DICTIONARIES,
   VERIFICATION_STATUS_LABEL,
   VERIFIED_BATCH_01_COUNT,
+  VERIFIED_BATCH_02_COUNT,
+  VERIFIED_COUNT,
   verificationRecordFor,
   verificationStatusFor,
   worldEntryFromSeed,
@@ -139,9 +142,10 @@ describe('data model (36-field entry + verification status)', () => {
   });
 
   it('defaults every seed word to unreviewed unless a batch record exists', () => {
-    const verifiedWords = new Set(
-      (VERIFICATION_BATCH_01 as unknown as { w: string }[]).map((r) => r.w),
-    );
+    const verifiedWords = new Set([
+      ...(VERIFICATION_BATCH_01 as unknown as { w: string }[]).map((r) => r.w),
+      ...(VERIFICATION_BATCH_02 as unknown as { w: string }[]).map((r) => r.w),
+    ]);
     for (const word of DICTIONARY_WORDS.slice(0, 200)) {
       const status = verificationStatusFor(word.w);
       if (verifiedWords.has(word.w)) expect(status).toBe('verified');
@@ -166,6 +170,52 @@ describe('data model (36-field entry + verification status)', () => {
       expect(record.checked).toContain('bangla-meaning');
       expect(record.checkedAt).toMatch(/^\d{4}-\d{2}-\d{2}$/);
       expect(verificationRecordFor(record.w)?.w).toBe(record.w);
+    }
+  });
+
+  it('verification batch 02 covers seed words 17–100 with no overlap', () => {
+    // Batch 02 (30 Nov 2026) verified the next 84 seed words, so the
+    // honest verified total becomes 16 + 84 = 100.
+    expect(VERIFIED_BATCH_02_COUNT).toBe(
+      (VERIFICATION_BATCH_02 as unknown[]).length,
+    );
+    expect(VERIFIED_BATCH_02_COUNT).toBe(84);
+    expect(VERIFIED_COUNT).toBe(
+      VERIFIED_BATCH_01_COUNT + VERIFIED_BATCH_02_COUNT,
+    );
+    expect(VERIFIED_COUNT).toBe(100);
+    const batch01Words = new Set(
+      (VERIFICATION_BATCH_01 as unknown as { w: string }[]).map((r) => r.w),
+    );
+    const batch02Words = (VERIFICATION_BATCH_02 as unknown as {
+      w: string;
+      status: string;
+      source: string;
+      checked: string[];
+      checkedAt: string;
+    }[]).map((r) => r.w);
+    expect(new Set(batch02Words).size).toBe(batch02Words.length);
+    for (const word of batch02Words) {
+      expect(batch01Words.has(word)).toBe(false);
+    }
+    // Batch 02 is the seed's positions 17–100, in file order.
+    expect(batch02Words).toEqual(
+      DICTIONARY_WORDS.slice(16, 100).map((e) => e.w),
+    );
+    for (const record of VERIFICATION_BATCH_02 as unknown as {
+      w: string;
+      status: string;
+      source: string;
+      checked: string[];
+      checkedAt: string;
+    }[]) {
+      expect(record.status).toBe('verified');
+      expect(record.source.length).toBeGreaterThan(0);
+      expect(record.checked).toContain('definition');
+      expect(record.checked).toContain('bangla-meaning');
+      expect(record.checkedAt).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(verificationRecordFor(record.w)?.w).toBe(record.w);
+      expect(verificationStatusFor(record.w)).toBe('verified');
     }
   });
 

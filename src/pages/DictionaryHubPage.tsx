@@ -35,7 +35,7 @@ import { loadWorldEntry } from '../lib/dictionaryEntryLoader';
 import { wordOfDayIndexForDate } from '../lib/dictionaryWordOfDay';
 import {
   DICTIONARY_SEED_COUNT,
-  VERIFIED_BATCH_01_COUNT,
+  VERIFIED_COUNT,
   type WorldDictionaryEntry,
 } from '../lib/dictionaryWorld';
 import { DictionaryTabLegend, DictionaryTabs } from '../components/dictionary/DictionaryTabs';
@@ -257,8 +257,8 @@ export default function DictionaryHubPage() {
         </h2>
         <p style={{ fontSize: 15, lineHeight: 1.7, margin: '0 0 8px' }}>
           {t({
-            bn: `এখন এখানে ${DICTIONARY_SEED_COUNT}টি সবচেয়ে সাধারণ ইংরেজি শব্দ আছে — প্রতিটির বাংলা অর্থ, সংজ্ঞা, উদাহরণ ও উচ্চারণ। যাচাইকৃত ভুক্তি: ${VERIFIED_BATCH_01_COUNT}টি; বাকিগুলো AI-খসড়া, এখনো মানুষের যাচাই হয়নি।`,
-            en: `There are ${DICTIONARY_SEED_COUNT} of the most common English words here right now — each with its Bangla meaning, definition, example and pronunciation. Verified entries: ${VERIFIED_BATCH_01_COUNT}; the rest are AI drafts, not yet human-verified.`,
+            bn: `এখন এখানে ${DICTIONARY_SEED_COUNT}টি সবচেয়ে সাধারণ ইংরেজি শব্দ আছে — প্রতিটির বাংলা অর্থ, সংজ্ঞা, উদাহরণ ও উচ্চারণ। যাচাইকৃত ভুক্তি: ${VERIFIED_COUNT}টি; বাকিগুলো AI-খসড়া, এখনো মানুষের যাচাই হয়নি।`,
+            en: `There are ${DICTIONARY_SEED_COUNT} of the most common English words here right now — each with its Bangla meaning, definition, example and pronunciation. Verified entries: ${VERIFIED_COUNT}; the rest are AI drafts, not yet human-verified.`,
           })}
         </p>
         <p style={{ fontSize: 15, lineHeight: 1.7, margin: '0 0 12px' }}>

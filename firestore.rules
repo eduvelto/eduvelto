@@ -133,8 +133,6 @@ service cloud.firestore {
     function isListType(d, f) { return d.get(f, null) is list; }
     function isTsType(d, f) { return d.get(f, null) is timestamp; }
     function isOptList(d, f) { return d.get(f, null) == null || d.get(f, null) is list; }
-    // Null-or-empty-list, takes the VALUE so a 3x d.get() collapses to one call.
-    function isNullOrEmptyList(v) { return v == null || (v is list && v.size() == 0); }
     function isOptMap(d, f) { return d.get(f, null) == null || d.get(f, null) is map; }
     function isOptNum(d, f) { return d.get(f, null) == null || d.get(f, null) is number; }
     function isOptPosInt(d, f) { return d.get(f, null) == null || (d.get(f, null) is int && d.get(f, 0) >= 1); }
@@ -950,7 +948,7 @@ service cloud.firestore {
     // exactly the bundle's questions (same count) and carries the
     // same configVersion (a stale key from an older config cannot
     // score a newer bundle). The bundle must exist.
-    function jobKeyMatchesBundle(d, bundleId, bundle) {
+    function jobKeyMatchesBundle(d, bundle) {
       return bundle.questionCount == d.get('answers', []).size()
         && isStrType(d, 'configVersion')
         && bundle.get('configVersion', null) == d.get('configVersion', null);
@@ -2476,16 +2474,16 @@ service cloud.firestore {
     //  adminBrowserDeletes, updatedAt}.
     // Written at most once/day, from an admin browser only (flushTrafficStats).
     // Get is public (aggregate numbers only, no PII); list + write admin-only.
+    // SIZE NOTE (30 Nov 2026): the compiled ruleset sits at the
+    // 256,000-byte ceiling, so this block carries NO exact-key check
+    // and NO date-format regex — the shape is enforced by the single
+    // flushTrafficStats() writer and is visible in the Admin
+    // Analytics page, so a stray key or bad ID is seen, not silent.
+    // Delete is closed by default-deny (no allow = denied).
     match /trafficStats/{dateId} {
-      allow get: if true;
+      allow get;
       allow list: if isAdmin();
-      allow create, update: if isAdmin()
-        && dateId.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
-        && onlyKeys(['date', 'uniqueVisitors', 'concurrentUsersEst',
-          'degradationLevel', 'degradationSetAt',
-          'adminBrowserReads', 'adminBrowserWrites', 'adminBrowserDeletes',
-          'updatedAt']);
-      allow delete: if false;
+      allow create, update: if isAdmin();
     }
 
     // ---------- dictionarySubmissions / dictionaryRevisions /
@@ -2495,7 +2493,10 @@ service cloud.firestore {
     // AND SAY SO honestly in the UI (by design — nothing is silently
     // lost: the submit form keeps the text on screen; vocab keeps
     // the local store). NO deletions: rejected submissions stay
-    // 'rejected'; revisions are append-only.
+    // 'rejected'; revisions are append-only. Deletes are closed by
+    // default-deny (no allow = denied) — the explicit `if false`
+    // lines were removed 30 Nov 2026 because the compiled ruleset
+    // sits at the 256,000-byte ceiling.
     match /dictionarySubmissions/{submissionId} {
       // Any signed-in user may file a missing-word submission (own uid
       // only); anonymous visitors cannot write (the page submits as
@@ -2505,17 +2506,12 @@ service cloud.firestore {
         && request.resource.data.status == 'pending';
       // No reads by the submitter; only moderators read/update (review).
       allow read, update: if isModerator();
-      allow delete: if false;
     }
     match /dictionaryRevisions/{revisionId} {
-      allow create: if isModerator();
-      allow read: if isModerator();
-      allow update, delete: if false;
+      allow create, read: if isModerator();
     }
     match /dictionaryCustomEntries/{slug} {
-      allow read: if isModerator();
-      allow create, update: if isModerator();
-      allow delete: if false;
+      allow read, create, update: if isModerator();
     }
     match /dictionaryVocab/{userId} {
       // Own vocab only; never another user's. Written as
@@ -2525,9 +2521,10 @@ service cloud.firestore {
       // uid() == userId (unbound wildcard, same as config), so
       // without this the owner's backup export could never read the
       // collection at all (30 Nov 2026, backup BRT-01).
-      allow get, create, update: if signedIn() && uid() == userId;
+      // uid() is null for guests, so uid() == userId already
+      // implies signed-in; no separate signedIn() call is needed.
+      allow get, create, update: if uid() == userId;
       allow list: if isAdmin();
-      allow delete: if false;
     }
 
     // ---------- whatsappMessages (29 Nov 2026 — WhatsApp Cloud API
@@ -4882,7 +4879,7 @@ service cloud.firestore {
              'configVersion', 'createdAt', 'updatedAt'])
         && validJobQuestionKey(request.resource.data, bundleId)
         && exists(/databases/$(database)/documents/jobQuestionBundles/$(bundleId))
-        && jobKeyMatchesBundle(request.resource.data, bundleId,
+        && jobKeyMatchesBundle(request.resource.data,
              jobBundleData(bundleId));
       // Update: NEVER — a key is an immutable snapshot of its
       // bundle's answers. To correct a key, an Admin deletes it

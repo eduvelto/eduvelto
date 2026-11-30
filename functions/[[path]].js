@@ -215,6 +215,23 @@ function isKnownLangPrefixed(rest) {
     }
     case 'guides':
       return rest.length === 2 && GUIDE_SLUGS.has(b);
+    case 'dictionary':
+      // 30 Nov 2026 (World Dictionary integration): hub, 11 tabs,
+      // submit, and :word — all max 2 segments after the language.
+      return rest.length === 1 || rest.length === 2;
+    case 'english-course': {
+      // 30 Nov 2026 (English course integration): hub (1), level-1..5
+      // (2), level-1 picture-description/challenges/exam (3),
+      // level-1/lesson/:slug (4). Level numbers are pinned to 1–5 —
+      // level-6+ does not exist and must 404, not serve the shell.
+      if (rest.length === 1) return true;
+      if (rest.length === 2) return /^level-[1-5]$/.test(b);
+      if (rest.length === 3) {
+        return b === 'level-1' && (c === 'picture-description' || c === 'challenges' || c === 'exam');
+      }
+      if (rest.length === 4) return b === 'level-1' && c === 'lesson';
+      return false;
+    }
     case 'opportunities':
     case 'library':
     case 'lessons':
@@ -356,6 +373,24 @@ export async function onRequest(context) {
   if (/\.[a-zA-Z0-9]+$/.test(path)) {
     return context.next();
   }
+  // Unknown/deleted route — 404 FIRST, before any ASSETS fetch.
+  // (30 Nov 2026, live fix: ASSETS.fetch() of a missing prerender
+  // file returns the SPA shell with ok=true on this deployment, so
+  // the old order — prerender check, then isKnownRoute — served the
+  // shell with 200 for every unknown route. The matcher is pure and
+  // needs no fetch, so it decides first; the prerender fetch below
+  // only runs for routes the matcher already knows.)
+  if (!isKnownRoute(cleanPath)) {
+    const shell = await context.env.ASSETS.fetch(new URL('/index.html', url));
+    return new Response(await shell.text(), {
+      status: 404,
+      headers: {
+        'Content-Type': 'text/html; charset=utf-8',
+        'X-Robots-Tag': 'noindex',
+        'Cache-Control': 'no-store',
+      },
+    });
+  }
   // Prerendered page for this route (e.g. /bn/tools/weather ->
   // /bn/tools/weather/index.html) — serve it when it exists so crawlers
   // get the prerendered title/meta instead of the SPA shell.
@@ -364,24 +399,7 @@ export async function onRequest(context) {
   if (prerendered.ok) {
     return prerendered;
   }
-  // No prerendered file. A known client-side route gets the SPA entry
-  // point (200) so the React router takes over; anything else is an
-  // unknown/deleted route — same shell body, but a real 404 with
-  // X-Robots-Tag: noindex so crawlers drop it instead of indexing
-  // the homepage shell (soft 404). The shell is buffered to text so
-  // the response carries no stale Content-Length from the asset
-  // fetch; Cache-Control: no-store keeps a 404 from sticking after
-  // the route is (re)added.
-  if (isKnownRoute(cleanPath)) {
-    return context.env.ASSETS.fetch(new URL('/index.html', url));
-  }
-  const shell = await context.env.ASSETS.fetch(new URL('/index.html', url));
-  return new Response(await shell.text(), {
-    status: 404,
-    headers: {
-      'Content-Type': 'text/html; charset=utf-8',
-      'X-Robots-Tag': 'noindex',
-      'Cache-Control': 'no-store',
-    },
-  });
+  // Known client-side route with no prerendered file (e.g. /profile,
+  // /admin/*) — the SPA entry point (200) so the React router takes over.
+  return context.env.ASSETS.fetch(new URL('/index.html', url));
 }

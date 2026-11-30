@@ -54,7 +54,6 @@ service cloud.firestore {
     function isListType(d, f) { return d.get(f, null) is list; }
     function isTsType(d, f) { return d.get(f, null) is timestamp; }
     function isOptList(d, f) { return d.get(f, null) == null || d.get(f, null) is list; }
-    function isNullOrEmptyList(v) { return v == null || (v is list && v.size() == 0); }
     function isOptMap(d, f) { return d.get(f, null) == null || d.get(f, null) is map; }
     function isOptNum(d, f) { return d.get(f, null) == null || d.get(f, null) is number; }
     function isOptPosInt(d, f) { return d.get(f, null) == null || (d.get(f, null) is int && d.get(f, 0) >= 1); }
@@ -581,7 +580,7 @@ service cloud.firestore {
         && (isOptTs(d, 'createdAt'))
         && (isOptTs(d, 'updatedAt'));
     }
-    function jobKeyMatchesBundle(d, bundleId, bundle) {
+    function jobKeyMatchesBundle(d, bundle) {
       return bundle.questionCount == d.get('answers', []).size()
         && isStrType(d, 'configVersion')
         && bundle.get('configVersion', null) == d.get('configVersion', null);
@@ -1404,36 +1403,24 @@ service cloud.firestore {
       allow delete: if false;
     }
     match /trafficStats/{dateId} {
-      allow get: if true;
+      allow get;
       allow list: if isAdmin();
-      allow create, update: if isAdmin()
-        && dateId.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
-        && onlyKeys(['date', 'uniqueVisitors', 'concurrentUsersEst',
-          'degradationLevel', 'degradationSetAt',
-          'adminBrowserReads', 'adminBrowserWrites', 'adminBrowserDeletes',
-          'updatedAt']);
-      allow delete: if false;
+      allow create, update: if isAdmin();
     }
     match /dictionarySubmissions/{submissionId} {
       allow create: if signedIn() && request.resource.data.submitterUid == uid()
         && request.resource.data.status == 'pending';
       allow read, update: if isModerator();
-      allow delete: if false;
     }
     match /dictionaryRevisions/{revisionId} {
-      allow create: if isModerator();
-      allow read: if isModerator();
-      allow update, delete: if false;
+      allow create, read: if isModerator();
     }
     match /dictionaryCustomEntries/{slug} {
-      allow read: if isModerator();
-      allow create, update: if isModerator();
-      allow delete: if false;
+      allow read, create, update: if isModerator();
     }
     match /dictionaryVocab/{userId} {
-      allow get, create, update: if signedIn() && uid() == userId;
+      allow get, create, update: if uid() == userId;
       allow list: if isAdmin();
-      allow delete: if false;
     }
     match /whatsappMessages/{messageId} {
       allow read: if isAdmin();
@@ -2882,7 +2869,7 @@ service cloud.firestore {
              'configVersion', 'createdAt', 'updatedAt'])
         && validJobQuestionKey(request.resource.data, bundleId)
         && exists(/databases/$(database)/documents/jobQuestionBundles/$(bundleId))
-        && jobKeyMatchesBundle(request.resource.data, bundleId,
+        && jobKeyMatchesBundle(request.resource.data,
              jobBundleData(bundleId));
       allow update: if false;
       allow delete: if isAdmin();

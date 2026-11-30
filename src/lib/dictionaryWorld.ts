@@ -13,8 +13,9 @@
 //   etymology or translations).
 // - The 1,000 seed entries are AI-drafted and MUST be labelled
 //   "unreviewed / AI-drafted — not verified" everywhere they appear.
-//   Only entries listed in verification-batch-01.json may carry the
-//   "verified" status, and only with a recorded source.
+//   Only entries listed in a verification batch (verification-batch-01.json,
+//   verification-batch-02.json) may carry the "verified" status, and
+//   only with a recorded source.
 // - NEVER copy Cambridge / Oxford / Merriam-Webster / Collins copyrighted
 //   databases, definitions, audio or proprietary content. Original
 //   Eduvelto content + legally permitted / licensed sources only, with
@@ -22,6 +23,7 @@
 
 import type { DictionaryWord } from './dictionary';
 import VERIFICATION_BATCH_01 from './dictionary/verification-batch-01.json';
+import VERIFICATION_BATCH_02 from './dictionary/verification-batch-02.json';
 
 // ---------------------------------------------------------------------------
 // Verification status
@@ -179,7 +181,7 @@ export interface WorldDictionaryEntry {
 }
 
 // ---------------------------------------------------------------------------
-// Verification overlay (batch 01 — the ONLY source of 'verified' status)
+// Verification overlay (batches 01–02 — the ONLY source of 'verified' status)
 // ---------------------------------------------------------------------------
 
 export interface VerificationRecord {
@@ -194,10 +196,9 @@ export interface VerificationRecord {
 }
 
 const VERIFICATION_MAP: ReadonlyMap<string, VerificationRecord> = new Map(
-  (VERIFICATION_BATCH_01 as unknown as VerificationRecord[]).map((r) => [
-    r.w.toLowerCase(),
-    r,
-  ]),
+  (
+    [...VERIFICATION_BATCH_01, ...VERIFICATION_BATCH_02] as unknown as VerificationRecord[]
+  ).map((r) => [r.w.toLowerCase(), r]),
 );
 
 /** Verification record for a word, if it is in a verified batch. */
@@ -213,8 +214,18 @@ export function verificationStatusFor(word: string): VerificationStatus {
   return record.status;
 }
 
-/** Number of entries verified in batch 01 (the honest verified count). */
-export const VERIFIED_BATCH_01_COUNT = VERIFICATION_MAP.size;
+/** Number of entries verified in batch 01. */
+export const VERIFIED_BATCH_01_COUNT = (
+  VERIFICATION_BATCH_01 as unknown as VerificationRecord[]
+).length;
+
+/** Number of entries verified in batch 02 (seed words 17–100). */
+export const VERIFIED_BATCH_02_COUNT = (
+  VERIFICATION_BATCH_02 as unknown as VerificationRecord[]
+).length;
+
+/** Total verified entries across all batches (the honest verified count). */
+export const VERIFIED_COUNT = VERIFICATION_MAP.size;
 
 // ---------------------------------------------------------------------------
 // Seed adapter — B2's DictionaryWord -> WorldDictionaryEntry

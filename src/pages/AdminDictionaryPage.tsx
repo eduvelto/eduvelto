@@ -30,6 +30,8 @@ import { useAuth } from '../lib/auth';
 import {
   DICTIONARY_SEED_COUNT,
   VERIFIED_BATCH_01_COUNT,
+  VERIFIED_BATCH_02_COUNT,
+  VERIFIED_COUNT,
 } from '../lib/dictionaryWorld';
 import { VERIFIED_SYNONYM_COUNT } from '../lib/dictionarySynonyms';
 import {
@@ -174,8 +176,8 @@ export default function AdminDictionaryPage() {
         <h2 style={{ fontSize: 20, margin: '0 0 8px' }}>{t({ bn: 'যাচাইয়ের হিসাব', en: 'Verification tracking' })}</h2>
         <p style={{ fontSize: 15, lineHeight: 1.7, margin: 0 }}>
           {t({
-            bn: `সিড শব্দ: ${DICTIONARY_SEED_COUNT}টি। যাচাইকৃত (ব্যাচ ০১): ${VERIFIED_BATCH_01_COUNT}টি। যাচাই করা সমার্থক/বিপরীত শব্দের রেকর্ড: ${VERIFIED_SYNONYM_COUNT}টি। শুধু যাচাই ব্যাচে থাকা ভুক্তিই “যাচাইকৃত” — বাকি সব “যাচাই হয়নি (AI-খসড়া)”।`,
-            en: `Seed words: ${DICTIONARY_SEED_COUNT}. Verified (batch 01): ${VERIFIED_BATCH_01_COUNT}. Verified synonym/antonym records: ${VERIFIED_SYNONYM_COUNT}. Only entries in a verification batch are “verified” — everything else is “unreviewed (AI-drafted)”.`,
+            bn: `সিড শব্দ: ${DICTIONARY_SEED_COUNT}টি। যাচাইকৃত (ব্যাচ ০১: ${VERIFIED_BATCH_01_COUNT}টি; ব্যাচ ০২: ${VERIFIED_BATCH_02_COUNT}টি; মোট: ${VERIFIED_COUNT}টি)। যাচাই করা সমার্থক/বিপরীত শব্দের রেকর্ড: ${VERIFIED_SYNONYM_COUNT}টি। শুধু যাচাই ব্যাচে থাকা ভুক্তিই “যাচাইকৃত” — বাকি সব “যাচাই হয়নি (AI-খসড়া)”।`,
+            en: `Seed words: ${DICTIONARY_SEED_COUNT}. Verified (batch 01: ${VERIFIED_BATCH_01_COUNT}; batch 02: ${VERIFIED_BATCH_02_COUNT}; total: ${VERIFIED_COUNT}). Verified synonym/antonym records: ${VERIFIED_SYNONYM_COUNT}. Only entries in a verification batch are “verified” — everything else is “unreviewed (AI-drafted)”.`,
           })}
         </p>
       </section>
