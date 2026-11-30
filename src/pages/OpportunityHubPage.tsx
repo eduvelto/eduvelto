@@ -18,7 +18,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { PageShell } from '../components/PageShell';
-import { AlertBox, Card, Chip, LinkButton, Skeleton } from '../components/ui';
+import { AlertBox, Card, Chip, ChipButton, LinkButton, Skeleton } from '../components/ui';
 import { useLanguage } from '../i18n/LanguageContext';
 import {
   canShowApply,
@@ -282,38 +282,29 @@ export default function OpportunityHubPage() {
         role="group"
         aria-label={t({ bn: 'ধরন', en: 'Type' })}
       >
-        <Chip tone={filters.type === null ? 'navy' : 'outline'}>
-          <button type="button" onClick={() => updateParams({ type: null })} style={{ all: 'unset', cursor: 'pointer' }}>
-            {t({ bn: 'সব', en: 'All' })}
-          </button>
-        </Chip>
+        <ChipButton tone={filters.type === null ? 'navy' : 'outline'} onClick={() => updateParams({ type: null })}>
+          {t({ bn: 'সব', en: 'All' })}
+        </ChipButton>
         {OPPORTUNITY_TYPES.map((ty) => (
-          <Chip key={ty} tone={filters.type === ty ? 'navy' : 'outline'}>
-            <button type="button" onClick={() => updateParams({ type: ty })} style={{ all: 'unset', cursor: 'pointer' }}>
-              {lang === 'bn' ? OPPORTUNITY_TYPE_BN[ty] : OPPORTUNITY_TYPE_EN[ty]}
-            </button>
-          </Chip>
+          <ChipButton key={ty} tone={filters.type === ty ? 'navy' : 'outline'} onClick={() => updateParams({ type: ty })}>
+            {lang === 'bn' ? OPPORTUNITY_TYPE_BN[ty] : OPPORTUNITY_TYPE_EN[ty]}
+          </ChipButton>
         ))}
       </div>
 
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 16 }}>
         {STATUS_FILTERS.map((s) => (
-          <Chip key={s.key ?? 'all'} tone={filters.status === s.key ? 'navy' : 'outline'}>
-            <button type="button" onClick={() => updateParams({ status: s.key })} style={{ all: 'unset', cursor: 'pointer' }}>
-              {lang === 'bn' ? s.bn : s.en}
-            </button>
-          </Chip>
+          <ChipButton key={s.key ?? 'all'} tone={filters.status === s.key ? 'navy' : 'outline'} onClick={() => updateParams({ status: s.key })}>
+            {lang === 'bn' ? s.bn : s.en}
+          </ChipButton>
         ))}
-        <Chip tone={filters.verifiedOnly ? 'navy' : 'outline'}>
-          <button
-            type="button"
-            onClick={() => updateParams({ verified: filters.verifiedOnly ? null : '1' })}
-            style={{ all: 'unset', cursor: 'pointer' }}
-            aria-pressed={filters.verifiedOnly}
-          >
-            {t({ bn: 'শুধু যাচাইকৃত', en: 'Verified only' })}
-          </button>
-        </Chip>
+        <ChipButton
+          tone={filters.verifiedOnly ? 'navy' : 'outline'}
+          onClick={() => updateParams({ verified: filters.verifiedOnly ? null : '1' })}
+          ariaPressed={filters.verifiedOnly}
+        >
+          {t({ bn: 'শুধু যাচাইকৃত', en: 'Verified only' })}
+        </ChipButton>
       </div>
 
       {dataError && (

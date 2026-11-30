@@ -143,9 +143,25 @@ export function Card(props: { children: ReactNode; hover?: boolean; className?: 
 }
 
 export function Chip(props: { children: ReactNode; tone?: 'blue' | 'gold' | 'navy' | 'outline' | 'teal-outline'; className?: string; title?: string }) {
-  const tone = props.tone ?? 'blue';
-  const cls = tone === 'gold' ? 'ev-chip-gold' : tone === 'navy' ? 'ev-chip-navy' : tone === 'outline' ? 'ev-chip-outline' : tone === 'teal-outline' ? 'ev-chip-teal-outline' : '';
+  const cls = chipToneClass(props.tone ?? 'blue');
   return <span className={`ev-chip ${cls} ${props.className ?? ''}`.trim()} title={props.title}>{props.children}</span>;
+}
+
+function chipToneClass(tone: 'blue' | 'gold' | 'navy' | 'outline' | 'teal-outline'): string {
+  return tone === 'gold' ? 'ev-chip-gold' : tone === 'navy' ? 'ev-chip-navy' : tone === 'outline' ? 'ev-chip-outline' : tone === 'teal-outline' ? 'ev-chip-teal-outline' : '';
+}
+
+/** A filter chip that IS its button (1 Dec 2026, owner order: the whole
+ * tab must be clickable, not only its text). The button carries the chip
+ * look — same classes as Chip — so the chip's padding is clickable
+ * instead of dead. Use this wherever a Chip wraps a text-only button. */
+export function ChipButton(props: { children: ReactNode; tone?: 'blue' | 'gold' | 'navy' | 'outline' | 'teal-outline'; onClick: () => void; ariaPressed?: boolean; title?: string }) {
+  const cls = chipToneClass(props.tone ?? 'blue');
+  return (
+    <button type="button" onClick={props.onClick} aria-pressed={props.ariaPressed} title={props.title} className={`ev-chip ${cls}`.trim()}>
+      {props.children}
+    </button>
+  );
 }
 
 /** Animated loading skeleton. `lines` renders stacked bars; `height` sets each bar. */

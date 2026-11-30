@@ -170,13 +170,15 @@ export default function BookPage() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 12 }}>
             {(chapters ?? []).map((c: Chapter, i: number) => (
               <Fragment key={c.id}>
-                <Card hover>
-                  <Link to={`/books/${book.id}/chapters/${c.id}`} style={{ fontWeight: 700, fontSize: 16, color: 'var(--heading)', lineHeight: 1.5 }}>
-                    <span style={{ color: 'var(--link)', marginRight: 6 }}>{i + 1}.</span>
-                    {c.title}
-                  </Link>
-                  <p style={{ margin: '8px 0 0', color: 'var(--muted)', fontSize: 14 }}>{t({ bn: `${c.questionCount}টি প্রশ্ন`, en: `${c.questionCount} questions` })}</p>
-                </Card>
+                <Link to={`/books/${book.id}/chapters/${c.id}`} style={{ display: 'block', textDecoration: 'none', color: 'var(--heading)' }}>
+                  <Card hover>
+                    <span style={{ fontWeight: 700, fontSize: 16, color: 'var(--heading)', lineHeight: 1.5 }}>
+                      <span style={{ color: 'var(--link)', marginRight: 6 }}>{i + 1}.</span>
+                      {c.title}
+                    </span>
+                    <p style={{ margin: '8px 0 0', color: 'var(--muted)', fontSize: 14 }}>{t({ bn: `${c.questionCount}টি প্রশ্ন`, en: `${c.questionCount} questions` })}</p>
+                  </Card>
+                </Link>
                 {/* In-list in-feed ad (Hybrid Ad Strategy, 23 Nov 2026):
                     mid-grid, only on books with a real list (> 10
                     chapters). Guests see only the preview chapter, so the

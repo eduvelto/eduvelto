@@ -145,24 +145,24 @@ export default function ClassSubjectPage() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 12 }}>
             {subjectBooks.map((b, i) => (
               <Reveal key={b.id} delayMs={Math.min(i, 3) * 60}>
-                <Card hover>
-                  <Link to={`/library/${b.id}`} style={{ fontWeight: 700, fontSize: 16, color: 'var(--heading)', lineHeight: 1.5 }}>
-                    {b.title}
-                  </Link>
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 10 }}>
-                    <Chip>{b.department}</Chip>
-                    <Chip tone="outline">{b.classLevel}</Chip>
-                    <Chip tone="gold">{t({ bn: `${b.questionCount}টি প্রশ্ন`, en: `${b.questionCount} questions` })}</Chip>
-                  </div>
-                  <p style={{ margin: '10px 0 0', color: 'var(--muted)', fontSize: 14 }}>
-                    {t({ bn: `${b.chapterCount}টি পাঠ — বই খুলে অধ্যায় দেখুন`, en: `${b.chapterCount} lessons — open the book to see chapters` })}
-                  </p>
-                  <p style={{ margin: '10px 0 0' }}>
-                    <Link to={`/library/${b.id}`} style={{ fontWeight: 600 }}>
+                <Link to={`/library/${b.id}`} style={{ display: 'block', textDecoration: 'none', color: 'var(--heading)' }}>
+                  <Card hover>
+                    <span style={{ fontWeight: 700, fontSize: 16, color: 'var(--heading)', lineHeight: 1.5 }}>
+                      {b.title}
+                    </span>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 10 }}>
+                      <Chip>{b.department}</Chip>
+                      <Chip tone="outline">{b.classLevel}</Chip>
+                      <Chip tone="gold">{t({ bn: `${b.questionCount}টি প্রশ্ন`, en: `${b.questionCount} questions` })}</Chip>
+                    </div>
+                    <p style={{ margin: '10px 0 0', color: 'var(--muted)', fontSize: 14 }}>
+                      {t({ bn: `${b.chapterCount}টি পাঠ — বই খুলে অধ্যায় দেখুন`, en: `${b.chapterCount} lessons — open the book to see chapters` })}
+                    </p>
+                    <p style={{ margin: '10px 0 0', fontWeight: 600, color: 'var(--teal-text)' }}>
                       {t({ bn: 'বইটি খুলুন →', en: 'Open the book →' })}
-                    </Link>
-                  </p>
-                </Card>
+                    </p>
+                  </Card>
+                </Link>
               </Reveal>
             ))}
           </div>

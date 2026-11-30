@@ -600,6 +600,14 @@ a:hover {
   cursor: pointer;
 }
 
+/* Whole-chip clickability (1 Dec 2026, owner order: clicking anywhere
+   on a tab must enter it, not only its text). A filter chip IS its
+   button: the button carries the chip look, so the chip's padding is
+   clickable instead of dead. Without the border reset a button keeps
+   its default outset border on the filled tones. */
+button.ev-chip { appearance: none; font-family: inherit; cursor: pointer; }
+button.ev-chip:not(.ev-chip-outline):not(.ev-chip-teal-outline) { border: 0; }
+
 /* ---- Alerts ---- */
 .ev-alert {
   border-radius: var(--radius-sm);

@@ -96,20 +96,25 @@ function SignInPrompt({ what }: { what: { bn: string; en: string } }) {
 
 function BookCard({ book }: { book: Book }) {
   const { t } = useLanguage();
+  // Whole-card clickability (1 Dec 2026, owner order): the card IS its
+  // link — clicking anywhere on the card opens the book, not only the
+  // title text. The title is a plain span now (same look, same dest).
   return (
-    <Card hover>
-      <Link to={`/library/${book.id}`} style={{ fontWeight: 700, fontSize: 16, color: 'var(--heading)', lineHeight: 1.5 }}>
-        {book.title}
-      </Link>
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 10 }}>
-        <Chip>{book.department}</Chip>
-        <Chip tone="outline">{book.classLevel}</Chip>
-        <Chip tone="gold">{t({ bn: `${book.questionCount}টি প্রশ্ন`, en: `${book.questionCount} questions` })}</Chip>
-      </div>
-      <p style={{ margin: '10px 0 0', color: 'var(--muted)', fontSize: 14 }}>
-        {t({ bn: `${book.chapterCount}টি পাঠ · ${book.paperCode ? `কোড ${book.paperCode}` : 'কোড নেই'}`, en: `${book.chapterCount} lessons · ${book.paperCode ? `Code ${book.paperCode}` : 'No code'}` })}
-      </p>
-    </Card>
+    <Link to={`/library/${book.id}`} style={{ display: 'block', textDecoration: 'none', color: 'var(--heading)' }}>
+      <Card hover>
+        <span style={{ fontWeight: 700, fontSize: 16, color: 'var(--heading)', lineHeight: 1.5 }}>
+          {book.title}
+        </span>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 10 }}>
+          <Chip>{book.department}</Chip>
+          <Chip tone="outline">{book.classLevel}</Chip>
+          <Chip tone="gold">{t({ bn: `${book.questionCount}টি প্রশ্ন`, en: `${book.questionCount} questions` })}</Chip>
+        </div>
+        <p style={{ margin: '10px 0 0', color: 'var(--muted)', fontSize: 14 }}>
+          {t({ bn: `${book.chapterCount}টি পাঠ · ${book.paperCode ? `কোড ${book.paperCode}` : 'কোড নেই'}`, en: `${book.chapterCount} lessons · ${book.paperCode ? `Code ${book.paperCode}` : 'No code'}` })}
+        </p>
+      </Card>
+    </Link>
   );
 }
 
@@ -206,20 +211,18 @@ export function SubjectsTab({ data }: { data: ClassTabData }) {
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: 12 }}>
       {rows.map((r) => {
         return (
-          <Card key={r.name} hover>
-            <Link
-              to={`/class/${data.def.slug}/subjects/${encodeURIComponent(r.name)}`}
-              style={{ fontWeight: 700, fontSize: 17, color: 'var(--heading)' }}            >
-              {r.name}
-            </Link>
-            <p style={{ margin: '8px 0 0', color: 'var(--muted)', fontSize: 14 }}>
-              {t({ bn: `${r.books}টি বই · ${r.chapters}টি পাঠ · ${r.questions}টি প্রশ্ন`, en: `${r.books} books · ${r.chapters} lessons · ${r.questions} questions` })}            </p>
-            <p style={{ margin: '10px 0 0' }}>
-              <Link to={`/class/${data.def.slug}/subjects/${encodeURIComponent(r.name)}`} style={{ fontWeight: 600 }}>
+          <Link key={r.name} to={`/class/${data.def.slug}/subjects/${encodeURIComponent(r.name)}`} style={{ display: 'block', textDecoration: 'none', color: 'var(--heading)' }}>
+            <Card hover>
+              <span style={{ fontWeight: 700, fontSize: 17, color: 'var(--heading)' }}>
+                {r.name}
+              </span>
+              <p style={{ margin: '8px 0 0', color: 'var(--muted)', fontSize: 14 }}>
+                {t({ bn: `${r.books}টি বই · ${r.chapters}টি পাঠ · ${r.questions}টি প্রশ্ন`, en: `${r.books} books · ${r.chapters} lessons · ${r.questions} questions` })}            </p>
+              <p style={{ margin: '10px 0 0', fontWeight: 600, color: 'var(--teal-text)' }}>
                 {t({ bn: 'বিষয়টি দেখুন →', en: 'See this subject →' })}
-              </Link>
-            </p>
-          </Card>
+              </p>
+            </Card>
+          </Link>
         );
       })}
     </div>
@@ -245,19 +248,19 @@ export function PracticeTab({ data }: { data: ClassTabData }) {
       </p>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 12 }}>
         {data.books.slice(0, 20).map((b) => (
-          <Card key={b.id} hover>
-            <Link to={`/library/${b.id}`} style={{ fontWeight: 700, fontSize: 16, color: 'var(--heading)', lineHeight: 1.5 }}>
-              {b.title}
-            </Link>
-            <p style={{ margin: '8px 0 0', color: 'var(--muted)', fontSize: 14 }}>
-              {t({ bn: `${b.questionCount}টি প্রশ্ন · ${b.chapterCount}টি পাঠ`, en: `${b.questionCount} questions · ${b.chapterCount} lessons` })}
-            </p>
-            <p style={{ margin: '10px 0 0' }}>
-              <Link to={`/library/${b.id}`} style={{ fontWeight: 600 }}>
+          <Link key={b.id} to={`/library/${b.id}`} style={{ display: 'block', textDecoration: 'none', color: 'var(--heading)' }}>
+            <Card hover>
+              <span style={{ fontWeight: 700, fontSize: 16, color: 'var(--heading)', lineHeight: 1.5 }}>
+                {b.title}
+              </span>
+              <p style={{ margin: '8px 0 0', color: 'var(--muted)', fontSize: 14 }}>
+                {t({ bn: `${b.questionCount}টি প্রশ্ন · ${b.chapterCount}টি পাঠ`, en: `${b.questionCount} questions · ${b.chapterCount} lessons` })}
+              </p>
+              <p style={{ margin: '10px 0 0', fontWeight: 600, color: 'var(--teal-text)' }}>
                 {t({ bn: 'পাঠ ও প্রশ্ন দেখুন →', en: 'See lessons and questions →' })}
-              </Link>
-            </p>
-          </Card>
+              </p>
+            </Card>
+          </Link>
         ))}
       </div>
       {data.bookTotal > 20 ? (
@@ -316,24 +319,24 @@ export function TestsTab({ data }: { data: ClassTabData }) {
         {t({ bn: `${data.quizTotal}টি পরীক্ষা · এই শ্রেণির শুধুমাত্র`, en: `${data.quizTotal} tests · this class only` })}      </p>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 12 }}>
         {data.quizzes.slice(0, 20).map((q) => (
-          <Card key={q.id} hover>
-            <Link to={`/quiz/${q.id}`} style={{ fontWeight: 700, fontSize: 16, color: 'var(--heading)', lineHeight: 1.5 }}>
-              {bookTitleOf(q)}
-            </Link>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 10 }}>
-              <Chip>{q.kind === 'mcq' ? 'MCQ' : t({ bn: 'লিখিত', en: 'Written' })}</Chip>
-              <Chip tone="outline">{q.department}</Chip>
-              <Chip tone="gold">{t({ bn: `${q.questionCount}টি প্রশ্ন`, en: `${q.questionCount} questions` })}</Chip>
-            </div>
-            <p style={{ margin: '10px 0 0', color: 'var(--muted)', fontSize: 14 }}>
-              {t({ bn: `মোট ${q.totalMarks} নম্বর${q.timeLimitMinutes ? ` · ${q.timeLimitMinutes} মিনিট` : ''}`, en: `${q.totalMarks} marks in total${q.timeLimitMinutes ? ` · ${q.timeLimitMinutes} minutes` : ''}` })}
-            </p>
-            <p style={{ margin: '10px 0 0' }}>
-              <Link to={`/quiz/${q.id}`} style={{ fontWeight: 600 }}>
+          <Link key={q.id} to={`/quiz/${q.id}`} style={{ display: 'block', textDecoration: 'none', color: 'var(--heading)' }}>
+            <Card hover>
+              <span style={{ fontWeight: 700, fontSize: 16, color: 'var(--heading)', lineHeight: 1.5 }}>
+                {bookTitleOf(q)}
+              </span>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 10 }}>
+                <Chip>{q.kind === 'mcq' ? 'MCQ' : t({ bn: 'লিখিত', en: 'Written' })}</Chip>
+                <Chip tone="outline">{q.department}</Chip>
+                <Chip tone="gold">{t({ bn: `${q.questionCount}টি প্রশ্ন`, en: `${q.questionCount} questions` })}</Chip>
+              </div>
+              <p style={{ margin: '10px 0 0', color: 'var(--muted)', fontSize: 14 }}>
+                {t({ bn: `মোট ${q.totalMarks} নম্বর${q.timeLimitMinutes ? ` · ${q.timeLimitMinutes} মিনিট` : ''}`, en: `${q.totalMarks} marks in total${q.timeLimitMinutes ? ` · ${q.timeLimitMinutes} minutes` : ''}` })}
+              </p>
+              <p style={{ margin: '10px 0 0', fontWeight: 600, color: 'var(--teal-text)' }}>
                 {t({ bn: 'পরীক্ষা দিন →', en: 'Take the test →' })}
-              </Link>
-            </p>
-          </Card>
+              </p>
+            </Card>
+          </Link>
         ))}
       </div>
       {data.quizTotal > 20 ? (
@@ -376,27 +379,27 @@ export function ResultsTab({ data }: { data: ClassTabData }) {
         const title = data.quizTitleById.get(a.quizId);
         const d = attemptDate(a);
         return (
-          <Card key={a.id} hover>
-            <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 16, lineHeight: 1.5 }}>
-              {title ?? a.subject ?? t({ bn: 'পরীক্ষা', en: 'Test' })}            </div>
-            <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, marginTop: 8 }}>
-              <span style={{ fontFamily: "'Poppins','Hind Siliguri',system-ui,sans-serif", fontSize: 26, fontWeight: 800, color: 'var(--teal-text)' }}>
-                {a.percentage}%
-              </span>
-              <span style={{ color: 'var(--muted)', fontSize: 14 }}>
-                {t({ bn: `${a.score}/${a.totalMarks} নম্বর`, en: `${a.score}/${a.totalMarks} marks` })}
-              </span>
-            </div>
-            <p style={{ margin: '8px 0 0', color: 'var(--muted)', fontSize: 14 }}>
-              {t(a.markingStatus === 'auto' ? { bn: 'স্বয়ংক্রিয় মূল্যায়ন', en: 'Auto-marked' } : a.markingStatus === 'marked' ? { bn: 'মূল্যায়ন সম্পন্ন', en: 'Marking complete' } : { bn: 'মূল্যায়ন বাকি', en: 'Marking pending' })}
-              {d ? ` · ${d.toLocaleDateString(lang === 'bn' ? 'bn-BD' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}` : ''}
-            </p>
-            <p style={{ margin: '10px 0 0' }}>
-              <Link to={`/quiz/${a.quizId}/result/${a.id}`} style={{ fontWeight: 600 }}>
+          <Link key={a.id} to={`/quiz/${a.quizId}/result/${a.id}`} style={{ display: 'block', textDecoration: 'none', color: 'var(--heading)' }}>
+            <Card hover>
+              <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 16, lineHeight: 1.5 }}>
+                {title ?? a.subject ?? t({ bn: 'পরীক্ষা', en: 'Test' })}            </div>
+              <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, marginTop: 8 }}>
+                <span style={{ fontFamily: "'Poppins','Hind Siliguri',system-ui,sans-serif", fontSize: 26, fontWeight: 800, color: 'var(--teal-text)' }}>
+                  {a.percentage}%
+                </span>
+                <span style={{ color: 'var(--muted)', fontSize: 14 }}>
+                  {t({ bn: `${a.score}/${a.totalMarks} নম্বর`, en: `${a.score}/${a.totalMarks} marks` })}
+                </span>
+              </div>
+              <p style={{ margin: '8px 0 0', color: 'var(--muted)', fontSize: 14 }}>
+                {t(a.markingStatus === 'auto' ? { bn: 'স্বয়ংক্রিয় মূল্যায়ন', en: 'Auto-marked' } : a.markingStatus === 'marked' ? { bn: 'মূল্যায়ন সম্পন্ন', en: 'Marking complete' } : { bn: 'মূল্যায়ন বাকি', en: 'Marking pending' })}
+                {d ? ` · ${d.toLocaleDateString(lang === 'bn' ? 'bn-BD' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}` : ''}
+              </p>
+              <p style={{ margin: '10px 0 0', fontWeight: 600, color: 'var(--teal-text)' }}>
                 {t({ bn: 'বিস্তারিত ফলাফল →', en: 'Detailed results →' })}
-              </Link>
-            </p>
-          </Card>
+              </p>
+            </Card>
+          </Link>
         );
       })}
     </div>

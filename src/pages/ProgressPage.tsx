@@ -123,16 +123,20 @@ export default function ProgressPage() {
           </Reveal>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: 12, marginBottom: 8 }}>
             <Reveal delayMs={0}>
-              <Card hover>
-                <Link to="/library" style={{ fontWeight: 700, color: 'var(--heading)' }}>{t({ bn: 'লাইব্রেরি', en: 'Library' })}</Link>
-                <p style={{ margin: '6px 0 0', color: 'var(--muted)', fontSize: 14 }}>{t({ bn: 'নতুন পাঠ পড়ুন ও প্রশ্নের অনুশীলন করুন।', en: 'Read new lessons and practise questions.' })}</p>
-              </Card>
+              <Link to="/library" style={{ display: 'block', textDecoration: 'none', color: 'var(--heading)' }}>
+                <Card hover>
+                  <span style={{ fontWeight: 700, color: 'var(--heading)' }}>{t({ bn: 'লাইব্রেরি', en: 'Library' })}</span>
+                  <p style={{ margin: '6px 0 0', color: 'var(--muted)', fontSize: 14 }}>{t({ bn: 'নতুন পাঠ পড়ুন ও প্রশ্নের অনুশীলন করুন।', en: 'Read new lessons and practise questions.' })}</p>
+                </Card>
+              </Link>
             </Reveal>
             <Reveal delayMs={80}>
-              <Card hover>
-                <Link to="/exam" style={{ fontWeight: 700, color: 'var(--heading)' }}>{t({ bn: 'পরীক্ষা', en: 'Exams' })}</Link>
-                <p style={{ margin: '6px 0 0', color: 'var(--muted)', fontSize: 14 }}>{t({ bn: 'কুইজ দিন — ফলাফল এখানে যোগ হবে।', en: 'Take quizzes — results will appear here.' })}</p>
-              </Card>
+              <Link to="/exam" style={{ display: 'block', textDecoration: 'none', color: 'var(--heading)' }}>
+                <Card hover>
+                  <span style={{ fontWeight: 700, color: 'var(--heading)' }}>{t({ bn: 'পরীক্ষা', en: 'Exams' })}</span>
+                  <p style={{ margin: '6px 0 0', color: 'var(--muted)', fontSize: 14 }}>{t({ bn: 'কুইজ দিন — ফলাফল এখানে যোগ হবে।', en: 'Take quizzes — results will appear here.' })}</p>
+                </Card>
+              </Link>
             </Reveal>
             {/* 28 Nov 2026 (completeness audit): the Routine card is
                 hidden — the study-plan feature is not built yet and the

@@ -646,19 +646,21 @@ export default function ClassDashboardPage() {
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 12 }}>
                     {classBooks.slice(0, 6).map((b) => (
                       <Reveal key={b.id}>
-                        <Card hover>
-                          <Link to={`/library/${b.id}`} style={{ fontWeight: 700, fontSize: 16, color: 'var(--heading)', lineHeight: 1.5 }}>
-                            {b.title}
-                          </Link>
-                          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 10 }}>
-                            <Chip>{b.department}</Chip>
-                            <Chip tone="outline">{b.classLevel}</Chip>
-                            <Chip tone="gold">{t({ bn: `${b.questionCount}টি প্রশ্ন`, en: `${b.questionCount} questions` })}</Chip>
-                          </div>
-                          <p style={{ margin: '10px 0 0', color: 'var(--muted)', fontSize: 14 }}>
-                            {t({ bn: `${b.chapterCount}টি পাঠ`, en: `${b.chapterCount} lessons` })}
-                          </p>
-                        </Card>
+                        <Link to={`/library/${b.id}`} style={{ display: 'block', textDecoration: 'none', color: 'var(--heading)' }}>
+                          <Card hover>
+                            <span style={{ fontWeight: 700, fontSize: 16, color: 'var(--heading)', lineHeight: 1.5 }}>
+                              {b.title}
+                            </span>
+                            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 10 }}>
+                              <Chip>{b.department}</Chip>
+                              <Chip tone="outline">{b.classLevel}</Chip>
+                              <Chip tone="gold">{t({ bn: `${b.questionCount}টি প্রশ্ন`, en: `${b.questionCount} questions` })}</Chip>
+                            </div>
+                            <p style={{ margin: '10px 0 0', color: 'var(--muted)', fontSize: 14 }}>
+                              {t({ bn: `${b.chapterCount}টি পাঠ`, en: `${b.chapterCount} lessons` })}
+                            </p>
+                          </Card>
+                        </Link>
                       </Reveal>
                     ))}
                   </div>

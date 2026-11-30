@@ -462,21 +462,23 @@ export default function DirectoryPage() {
           ) : null}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 12 }}>
             {searchPageRows.map((r) => (
-              <Card key={r.id} hover>
-                <Link to={`/library/${r.bookId}`} style={{ fontWeight: 700, fontSize: 16, color: 'var(--heading)', lineHeight: 1.5 }}>
-                  {r.paperTitle}
-                </Link>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 10 }}>
-                  <Chip>{r.department}</Chip>
-                  <Chip tone="outline">{r.classLevel}</Chip>
-                  <Chip tone="outline">
-                    <T bn={`কোড ${r.paperCode}`} en={`Code ${r.paperCode}`} />
-                  </Chip>
-                </div>
-                <p style={{ margin: '10px 0 0', color: 'var(--muted)', fontSize: 14 }}>
-                  {r.type} · {r.program}
-                </p>
-              </Card>
+              <Link key={r.id} to={`/library/${r.bookId}`} style={{ display: 'block', textDecoration: 'none', color: 'var(--heading)' }}>
+                <Card hover>
+                  <span style={{ fontWeight: 700, fontSize: 16, color: 'var(--heading)', lineHeight: 1.5 }}>
+                    {r.paperTitle}
+                  </span>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 10 }}>
+                    <Chip>{r.department}</Chip>
+                    <Chip tone="outline">{r.classLevel}</Chip>
+                    <Chip tone="outline">
+                      <T bn={`কোড ${r.paperCode}`} en={`Code ${r.paperCode}`} />
+                    </Chip>
+                  </div>
+                  <p style={{ margin: '10px 0 0', color: 'var(--muted)', fontSize: 14 }}>
+                    {r.type} · {r.program}
+                  </p>
+                </Card>
+              </Link>
             ))}
           </div>
           {searchHasMore || searchPage > 0 ? (
@@ -509,21 +511,23 @@ export default function DirectoryPage() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 12 }}>
             {pageRows.map((r, i) => (
               <Fragment key={r.id}>
-                <Card hover>
-                  <Link to={`/library/${r.bookId}`} style={{ fontWeight: 700, fontSize: 16, color: 'var(--heading)', lineHeight: 1.5 }}>
-                    {r.paperTitle}
-                  </Link>
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 10 }}>
-                    <Chip>{r.department}</Chip>
-                    <Chip tone="outline">{r.classLevel}</Chip>
-                    <Chip tone="outline">
-                      <T bn={`কোড ${r.paperCode}`} en={`Code ${r.paperCode}`} />
-                    </Chip>
-                  </div>
-                  <p style={{ margin: '10px 0 0', color: 'var(--muted)', fontSize: 14 }}>
-                    {r.type} · {r.program}
-                  </p>
-                </Card>
+                <Link to={`/library/${r.bookId}`} style={{ display: 'block', textDecoration: 'none', color: 'var(--heading)' }}>
+                  <Card hover>
+                    <span style={{ fontWeight: 700, fontSize: 16, color: 'var(--heading)', lineHeight: 1.5 }}>
+                      {r.paperTitle}
+                    </span>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 10 }}>
+                      <Chip>{r.department}</Chip>
+                      <Chip tone="outline">{r.classLevel}</Chip>
+                      <Chip tone="outline">
+                        <T bn={`কোড ${r.paperCode}`} en={`Code ${r.paperCode}`} />
+                      </Chip>
+                    </div>
+                    <p style={{ margin: '10px 0 0', color: 'var(--muted)', fontSize: 14 }}>
+                      {r.type} · {r.program}
+                    </p>
+                  </Card>
+                </Link>
                 {/* In-content ad — after the 10th card, first page only
                     (ads placement plan 22 Nov 2026; same pattern as the
                     Books tab). Search-result lists stay ad-free. */}
