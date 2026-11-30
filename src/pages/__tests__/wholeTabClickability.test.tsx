@@ -15,6 +15,8 @@ import { renderToString } from 'react-dom/server';
 import React from 'react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { CLASS_LEVELS } from '../../lib/classLevels';
+import type { Book } from '../../lib/content';
+import type { Quiz, QuizAttempt } from '../../lib/exams';
 import type { ClassTabData } from '../ClassDashboardTabs';
 
 vi.mock('../../lib/auth', () => ({
@@ -39,7 +41,7 @@ function setupWindow(lang: 'bn' | 'en') {
   };
 }
 
-const BOOK = {
+const BOOK: Book = {
   id: 'b1',
   title: 'গণিত — ষষ্ঠ শ্রেণি',
   paperCode: 'MATH-6',
@@ -56,9 +58,10 @@ const BOOK = {
   bilingual: false,
   questionCount: 120,
   chapterCount: 12,
-} as const;
+  reviewStatus: 'Published',
+};
 
-const QUIZ = {
+const QUIZ: Quiz = {
   id: 'q1',
   title: 'গণিত — MCQ পরীক্ষা',
   bookId: 'b1',
@@ -71,9 +74,10 @@ const QUIZ = {
   questionCount: 20,
   totalMarks: 20,
   timeLimitMinutes: 30,
-} as const;
+  reviewStatus: 'Published',
+};
 
-const ATTEMPT = {
+const ATTEMPT: QuizAttempt = {
   id: 'a1',
   quizId: 'q1',
   kind: 'mcq',
@@ -85,7 +89,7 @@ const ATTEMPT = {
   percentage: 90,
   markingStatus: 'auto',
   createdAt: new Date('2026-11-20T10:00:00Z'),
-} as const;
+};
 
 function baseData(over: Partial<ClassTabData> = {}): ClassTabData {
   return {
@@ -151,7 +155,7 @@ describe('Whole-tab clickability (1 Dec 2026)', () => {
     setupWindow('bn');
     const { ChipButton } = await import('../../components/ui');
     const html = renderToString(
-      React.createElement(ChipButton, { tone: 'navy', onClick: () => undefined }, 'চাকরি'),
+      React.createElement(ChipButton, { tone: 'navy', onClick: () => undefined, children: 'চাকরি' }),
     );
     expect(html).toContain('<button');
     expect(html).toContain('ev-chip ev-chip-navy');
