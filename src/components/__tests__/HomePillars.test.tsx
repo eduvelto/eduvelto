@@ -127,8 +127,23 @@ describe('homepage pillar cards', () => {
   it('hero, pillar icon circles and strip styles exist', () => {
     expect(CSS_SRC).toContain('.ev-hero2 {');
     expect(CSS_SRC).toContain('.ev-hero2-chip');
-    expect(CSS_SRC).toContain('.ev-rd-hub-green .ev-rd-hub-icon { background: #2e7d32; }');
+    // Brand colours (30 Nov 2026, owner = official direction): all pillar
+    // icons share one deep-green circle — no per-pillar colours.
+    expect(CSS_SRC).toContain('.ev-rd-hub-green .ev-rd-hub-icon,');
+    expect(CSS_SRC).toContain('background: #0a3d2c;');
+    expect(CSS_SRC).not.toContain('#2e7d32');
+    expect(CSS_SRC).not.toContain('#1565c0');
+    expect(CSS_SRC).not.toContain('#7b1fa2');
     expect(CSS_SRC).toContain('.ev-home-strip {');
     expect(CSS_SRC).toContain('.ev-rd-center-head {');
+  });
+
+  it('no pastel card tints — hub cards are white on warm cream', () => {
+    // Brand colours (30 Nov 2026, owner): Deep Green + Elegant Gold +
+    // Warm Cream only. No pink/purple/blue/orange pastel card backgrounds.
+    for (const pastel of ['#e8f5e9', '#e3f2fd', '#f3e5f5', '#fff3e0', '#e0f2f1', '#fce4ec']) {
+      expect(CSS_SRC).not.toContain(pastel);
+    }
+    expect(CSS_SRC).toContain('.ev-rd-hub-green, .ev-rd-hub-blue, .ev-rd-hub-purple, .ev-rd-hub-amber, .ev-rd-hub-teal, .ev-rd-hub-rose { background: var(--card); border-color: var(--line); }');
   });
 });

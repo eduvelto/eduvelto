@@ -5,8 +5,10 @@
  * ev-rd- (redesign) or ev-search- / ev-news- so they cannot collide
  * with existing rules. Colours come from the design-system vars
  * (--forest, --teal-deep, --amber, --card, --ink, --line …) so dark
- * mode follows automatically; tinted surfaces get explicit dark
- * overrides below. Mobile-first: base = ≤768px, desktop ≥769px.
+ * mode follows automatically. BRAND (30 Nov 2026, owner = official
+ * direction): Deep Green + Elegant Gold + Warm Cream only — no pastel
+ * card tints anywhere; gold only for highlights/active elements.
+ * Mobile-first: base = ≤768px, desktop ≥769px.
  */
 
 /* ---------- shared section head ---------- */
@@ -42,7 +44,7 @@
      mobile search and footer newsletter inputs already have theirs
      (footer input keeps the browser default outline). */
   .ev-rd-hero-search input:focus-visible { outline: 2px solid var(--teal-text); outline-offset: 2px; }
-  .ev-rd-hero-search button { flex: none; border: 0; border-radius: 999px; padding: 10px 22px; background: var(--teal-deep); color: #fff; font-size: 15px; font-weight: 700; font-family: inherit; cursor: pointer; }
+  .ev-rd-hero-search button { flex: none; border: 0; border-radius: 999px; padding: 10px 22px; background: #0a3d2c; color: #fff; font-size: 15px; font-weight: 700; font-family: inherit; cursor: pointer; }
   .ev-rd-hero-search button:hover { background: var(--forest); }
 }
 
@@ -79,14 +81,21 @@
 .ev-rd-center-head::before, .ev-rd-center-head::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--amber)); }
 .ev-rd-center-head::after { background: linear-gradient(90deg, var(--amber), transparent); }
 
-/* ---------- pillar icon circles (mockup: white glyph on colour) ---------- */
+/* ---------- pillar icon circles (brand: one deep-green circle) ---------- */
 .ev-rd-hub-icon { display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 50%; color: #fff; }
 .ev-rd-hub-icon svg { width: 26px; height: 26px; }
-.ev-rd-hub-green .ev-rd-hub-icon { background: #2e7d32; }
-.ev-rd-hub-blue .ev-rd-hub-icon { background: #1565c0; }
-.ev-rd-hub-amber .ev-rd-hub-icon { background: #ef6c00; }
-.ev-rd-hub-purple .ev-rd-hub-icon { background: #7b1fa2; }
-.ev-rd-hub-teal .ev-rd-hub-icon { background: #00897b; }
+/* Brand colours (30 Nov 2026, owner): all pillar icons share one
+   deep-green circle; gold is reserved for highlights/active elements. */
+.ev-rd-hub-green .ev-rd-hub-icon,
+.ev-rd-hub-blue .ev-rd-hub-icon,
+.ev-rd-hub-amber .ev-rd-hub-icon,
+.ev-rd-hub-purple .ev-rd-hub-icon,
+.ev-rd-hub-teal .ev-rd-hub-icon { background: #0a3d2c; }
+html[data-theme="dark"] .ev-rd-hub-green .ev-rd-hub-icon,
+html[data-theme="dark"] .ev-rd-hub-blue .ev-rd-hub-icon,
+html[data-theme="dark"] .ev-rd-hub-amber .ev-rd-hub-icon,
+html[data-theme="dark"] .ev-rd-hub-purple .ev-rd-hub-icon,
+html[data-theme="dark"] .ev-rd-hub-teal .ev-rd-hub-icon { background: #1e6b4a; }
 
 /* ---------- Popular Tools (mockup: six pill tiles) ---------- */
 .ev-popular-tools .ev-rd-opp-tiles { grid-template-columns: repeat(2, 1fr); }
@@ -116,14 +125,10 @@
 .ev-rd-hub h2, .ev-rd-hub h3 { margin: 0; font-size: 15px; color: var(--heading); }
 .ev-rd-hub p { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--muted-ivory); }
 .ev-rd-hub-cta { margin-top: auto; padding-top: 6px; font-size: 13px; font-weight: 700; color: var(--teal-text); }
-.ev-rd-hub-green { background: #e8f5e9; border-color: #c8e6c9; }
-.ev-rd-hub-blue { background: #e3f2fd; border-color: #bbdefb; }
-.ev-rd-hub-purple { background: #f3e5f5; border-color: #e1bee7; }
-.ev-rd-hub-amber { background: #fff3e0; border-color: #ffe0b2; }
-/* Sections audit (24 Nov 2026): fifth hub card — Job Preparation. */
-.ev-rd-hub-teal { background: #e0f2f1; border-color: #b2dfdb; }
-/* Sixth hub card (25 Nov 2026, owner): Question Maker. */
-.ev-rd-hub-rose { background: #fce4ec; border-color: #f8bbd0; }
+/* Brand colours (30 Nov 2026, owner): NO pastel card tints — every hub
+   card is white on the warm-cream background. The tint classes stay in
+   the markup (pillar identity) but render identically. */
+.ev-rd-hub-green, .ev-rd-hub-blue, .ev-rd-hub-purple, .ev-rd-hub-amber, .ev-rd-hub-teal, .ev-rd-hub-rose { background: var(--card); border-color: var(--line); }
 .ev-rd-hub-note { display: inline-block; align-self: flex-start; font-size: 12px; font-weight: 700; color: var(--amber-dark-text); background: var(--amber-soft); border-radius: 999px; padding: 2px 10px; }
 @media (min-width: 769px) {
   /* Five hub cards since the AI Life Assistant + Everyday Life
@@ -132,12 +137,7 @@
   .ev-rd-hubs { grid-template-columns: repeat(5, 1fr); gap: 12px; }
   .ev-rd-hub h2, .ev-rd-hub h3 { font-size: 16px; }
 }
-html[data-theme="dark"] .ev-rd-hub-green { background: #14352a; border-color: #1f4d3a; }
-html[data-theme="dark"] .ev-rd-hub-blue { background: #12293d; border-color: #1d3f5c; }
-html[data-theme="dark"] .ev-rd-hub-purple { background: #2c1f3d; border-color: #463061; }
-html[data-theme="dark"] .ev-rd-hub-amber { background: #33270f; border-color: #4d3a17; }
-html[data-theme="dark"] .ev-rd-hub-teal { background: #123c38; border-color: #1d5750; }
-html[data-theme="dark"] .ev-rd-hub-rose { background: #3d1f2b; border-color: #5c2e40; }
+/* Dark mode: tint classes stay neutral — the base dark card applies. */
 /* Website audit (24 Nov 2026): --teal-deep (#12766e) is not redefined
    for dark mode, so the hub CTA text was low-contrast on dark cards.
    --teal-text is the dark theme's brightened teal for text. */
@@ -170,11 +170,10 @@ html[data-theme="dark"] .ev-rd-hub-cta { color: var(--teal-text); }
 }
 
 /* ---------- AI panel ---------- */
-.ev-rd-ai { border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(135deg, #f3e5f5 0%, var(--card) 60%); padding: 20px; }
+.ev-rd-ai { border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); padding: 20px; }
 .ev-rd-ai h2 { margin: 0 0 6px; font-size: 20px; color: var(--heading); }
 .ev-rd-ai p { margin: 0 0 12px; font-size: 14px; line-height: 1.7; color: var(--muted-ivory); max-width: 720px; }
 .ev-rd-ai-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-html[data-theme="dark"] .ev-rd-ai { background: linear-gradient(135deg, #2c1f3d 0%, var(--card) 60%); }
 
 /* ---------- life services grid ---------- */
 .ev-rd-life-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
