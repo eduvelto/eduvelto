@@ -1,106 +1,70 @@
-// Eduvelto — one dictionary word page (Dictionary v1, 30 Nov 2026).
+// Eduvelto — one dictionary word page (Dictionary redesign, 30 Nov 2026).
 //
-// Route (see INTEGRATION.md): /:lang/dictionary/<word>.
-// Renders the entry's English definition, Bangla meaning, example
-// sentence and pronunciation (IPA) when the entry carries one.
-// The word comes from the URL slug and is looked up in
-// src/lib/dictionary.ts — an unknown slug renders the honest
-// not-found state, never a guessed entry.
+// Route: /:lang/dictionary/<word>.
+// Renders the tabbed word card (DictionaryWordCard): heading, part of
+// speech, IPA, generated-audio listen, Save / Favourite / Learned,
+// and the five tabs — Dictionary, Examples, Synonyms, Antonyms,
+// Related Words — with honest empty states where data does not exist.
 //
 // HONESTY: the verification badge comes ONLY from the verification
 // overlay (src/lib/dictionaryWorld.ts) — a word shows "যাচাইকৃত" only
 // when it sits in a verification batch; every other word shows the
-// "যাচাই হয়নি — AI-খসড়া" badge. A missing field is omitted, never invented.
+// "যাচাই হয়নি — AI-খসড়া" badge. A missing field is omitted, never
+// invented: no CEFR level, no syllables, no UK/US audio variants, no
+// word-family/collocation/etymology data exists for any word, so those
+// sections are omitted (owner brief §7). An unknown slug renders the
+// honest not-found state, never a guessed entry.
 
+import { useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { PageShell, EmptyState } from '../components/PageShell';
 import { Breadcrumb } from '../components/Breadcrumb';
-import { UnreviewedCaveat, VerificationBadge } from '../components/dictionary/VerificationBadge';
 import { LinkButton } from '../components/ui';
 import { useLanguage } from '../i18n/LanguageContext';
 import { langUrl } from '../lib/langRouting';
-import {
-  verificationRecordFor,
-  verificationStatusFor,
-} from '../lib/dictionaryWorld';
+import { worldEntryFromSeed } from '../lib/dictionaryWorld';
 import {
   dictionaryNeighbours,
-  dictionaryPosLabel,
   dictionaryWordBySlug,
   dictionaryWordPath,
   type DictionaryWord,
 } from '../lib/dictionary';
+import SEARCH_INDEX from '../lib/dictionary/search-index.json';
+import type { SearchIndexEntry } from '../lib/dictionarySearch';
+import { DictionaryWordCard, type RelatedWord } from '../components/dictionary/DictionaryWordCard';
+import '../components/dictionary/dictionary-redesign.css';
+
+const INDEX = SEARCH_INDEX as unknown as readonly SearchIndexEntry[];
 
 function WordBody({ entry }: { entry: DictionaryWord }) {
-  const { lang } = useLanguage();
+  const { lang, t } = useLanguage();
   const { prev, next } = dictionaryNeighbours(entry.w);
-  // Status comes ONLY from the verification overlay: 'verified' only
-  // when the word sits in a verification batch, 'unreviewed' otherwise.
-  const status = verificationStatusFor(entry.w);
-  const record = verificationRecordFor(entry.w);
+  const worldEntry = useMemo(() => worldEntryFromSeed(entry), [entry]);
+
+  const related: RelatedWord[] = useMemo(() => {
+    const out: RelatedWord[] = [];
+    if (prev) out.push({ w: prev.w, bn: prev.bn });
+    if (next) out.push({ w: next.w, bn: next.bn });
+    const letter = entry.w.charAt(0).toLowerCase();
+    for (const e of INDEX) {
+      if (out.length >= 8) break;
+      if (e.w.charAt(0).toLowerCase() === letter && e.w !== entry.w && !out.some((o) => o.w === e.w)) {
+        out.push({ w: e.w, bn: e.bn });
+      }
+    }
+    return out;
+  }, [entry, prev, next]);
+
   return (
-    <>
+    <div className="ev-dict">
       <Breadcrumb
         items={[
           { label: lang === 'bn' ? 'অভিধান' : 'Dictionary', to: '/dictionary' },
           { label: entry.w },
         ]}
       />
-      <p style={{ fontSize: 15, color: 'var(--muted)', margin: '0 0 16px' }}>
-        {lang === 'bn'
-          ? 'Eduvelto — ফ্রি শিক্ষা প্ল্যাটফর্ম'
-          : 'Eduvelto — Free education platform'}
-      </p>
-      <div
-        style={{
-          padding: '18px 16px',
-          borderRadius: 12,
-          background: 'var(--teal-soft)',
-          boxShadow: 'var(--shadow-sm)',
-          marginBottom: 16,
-        }}
-      >
-        <p style={{ fontSize: 18, margin: '0 0 6px' }}>
-          <strong style={{ fontSize: 24 }}>{entry.w}</strong>
-          {' · '}
-          <span>{dictionaryPosLabel(entry.pos, lang)}</span>
-          {entry.ipa ? (
-            <>
-              {' · '}
-              <span>{entry.ipa}</span>
-            </>
-          ) : null}
-        </p>
-        <p style={{ margin: '0 0 10px' }}>
-          <VerificationBadge status={status} />
-        </p>
-        {status === 'verified' && record ? (
-          <p style={{ fontSize: 13, color: 'var(--muted)', margin: '0 0 10px', lineHeight: 1.6, overflowWrap: 'anywhere' }}>
-            {lang === 'bn'
-              ? `যাচাই: ${record.checkedAt} · ${record.source}`
-              : `Checked ${record.checkedAt} · ${record.source}`}
-          </p>
-        ) : null}
-        <p style={{ fontSize: 16, lineHeight: 1.7, margin: '10px 0' }}>
-          <strong>{lang === 'bn' ? 'অর্থ: ' : 'Meaning: '}</strong>
-          {entry.bn}
-        </p>
-        <p style={{ fontSize: 16, lineHeight: 1.7, margin: '10px 0' }}>
-          <strong>{lang === 'bn' ? 'সংজ্ঞা: ' : 'Definition: '}</strong>
-          {entry.def}
-        </p>
-        <p style={{ fontSize: 16, lineHeight: 1.7, margin: '10px 0 0' }}>
-          <strong>{lang === 'bn' ? 'উদাহরণ: ' : 'Example: '}</strong>
-          <em>{entry.ex}</em>
-        </p>
-      </div>
-      {status === 'unreviewed' ? <UnreviewedCaveat /> : null}
-      <p style={{ fontSize: 13, color: 'var(--muted)', margin: '0 0 16px' }}>
-        {lang === 'bn'
-          ? 'এটি শেখার জন্য তৈরি একটি সাধারণ শব্দ-তালিকার ভুক্তি — সম্পূর্ণ অভিধান নয়।'
-          : 'A standard learning entry from a curated wordlist — not a complete dictionary.'}
-      </p>
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+      <DictionaryWordCard entry={worldEntry} related={related} showWordPageLink={false} />
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 4 }}>
         {prev ? (
           <LinkButton to={dictionaryWordPath(prev.w)} variant="outline">
             {lang === 'bn' ? `← আগের শব্দ: ${prev.w}` : `← Previous word: ${prev.w}`}
@@ -117,6 +81,10 @@ function WordBody({ entry }: { entry: DictionaryWord }) {
       </div>
       <p style={{ fontSize: 14, lineHeight: 1.7, marginTop: 16 }}>
         {lang === 'bn' ? 'শব্দটি শুনতে চাইলে: ' : 'To hear the word: '}
+        <Link to={langUrl('/dictionary/pronunciation', lang)}>
+          {lang === 'bn' ? 'উচ্চারণ অনুশীলন →' : 'Pronunciation practice →'}
+        </Link>
+        {' · '}
         <a href={langUrl('/tools/text-to-speech', lang)}>
           {lang === 'bn' ? 'টেক্সট টু স্পিচ →' : 'Text to Speech →'}
         </a>
@@ -125,7 +93,13 @@ function WordBody({ entry }: { entry: DictionaryWord }) {
           {lang === 'bn' ? 'অভিধান টুলে খুঁজুন' : 'Search in the Dictionary tool'}
         </Link>
       </p>
-    </>
+      <p style={{ fontSize: 13, color: 'var(--muted)', margin: '16px 0 0' }}>
+        {t({
+          bn: 'এটি শেখার জন্য তৈরি একটি সাধারণ শব্দ-তালিকার ভুক্তি — সম্পূর্ণ অভিধান নয়।',
+          en: 'A standard learning entry from a curated wordlist — not a complete dictionary.',
+        })}
+      </p>
+    </div>
   );
 }
 
@@ -150,7 +124,7 @@ export default function DictionaryWordPage() {
     );
   }
   return (
-    <PageShell titleBn={`${entry.w} — ${entry.bn}`} titleEn={`${entry.w} — ${entry.bn}`}>
+    <PageShell titleBn={`${entry.w} — ${entry.bn}`} titleEn={`${entry.w} — ${entry.bn}`} wide maxWidth={1240}>
       <WordBody entry={entry} />
     </PageShell>
   );

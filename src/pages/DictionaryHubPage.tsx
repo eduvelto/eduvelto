@@ -1,30 +1,32 @@
-// Eduvelto — World Dictionary hub (Master Spec, 30 Nov 2026).
+// Eduvelto — World Dictionary hub, redesigned (owner brief + mockup, 30 Nov 2026).
 //
-// Route (see dictionary-world/INTEGRATION-NOTE.md): /:lang/dictionary
-// — this hub is designed for that route. It SUBSUMES B2's
-// DictionaryIndexPage: the same letter-browse list lives here, built
-// from the COMPACT search index instead of the full word data, plus
-// the 12-tab shell, the fuzzy/inflected/Bangla search, no-result
-// guidance and Word of the Day. B2's index page stays in the repo
-// untouched (and its tests keep passing) as the fallback; the
-// integrator wires /dictionary to this hub.
+// Layout (brief §3, §6): hero with the search front and centre, 12-tab
+// bar, then a 3-column grid — categories sidebar (17), centre word
+// card with the mockup's five tabs, right learning rail (6 cards) —
+// then A–Z letter browse (paginated), about, bottom strip. Mobile is
+// one column: hero/search, tabs, categories (horizontal scroll), word
+// card, learning cards, browse.
 //
-// SEARCH BUDGET: this page statically imports ONLY the compact search
-// index (search-index.json, ~70 KB). Full entries are loaded per word
-// via loadWorldEntry() (dynamic import) and only for the Word of the
-// Day card — search results link to B2's word pages, so a search never
-// loads the full 1,000-word data.
+// HONESTY (binding): 1,000 words, 100 verified, 900 labelled
+// unreviewed AI-draft. The default word card shows verified 'time'
+// (never 'knowledge' — unreviewed). Categories with no real content
+// link to /dictionary/specialized with an honest "শীঘ্রই আসছে" chip.
+// There is no most-searched/trending data — the rail shows verified
+// words and the user's own history instead, labelled as such. No CEFR,
+// no syllables, no UK/US audio, no second meanings — those fields do
+// not exist in the data and are omitted, never invented.
 //
-// HONESTY: 1,000 words, AI-drafted and unreviewed except the verified
-// batch (see dictionaryWorld.ts). The hub says so plainly.
+// SEARCH: the existing architecture (searchDictionaryIndex over the
+// compact 70 KB index) is kept — the full 1,000-word data is never
+// loaded at once. Enter/Search on an exact match opens the word page.
 
-import { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import { PageShell } from '../components/PageShell';
 import { Breadcrumb } from '../components/Breadcrumb';
 import { useLanguage } from '../i18n/LanguageContext';
 import { langUrl } from '../lib/langRouting';
-import { dictionaryWordPath } from '../lib/dictionaryPaths';
+import { dictionaryNeighbours, dictionaryWordPath } from '../lib/dictionary';
 import SEARCH_INDEX from '../lib/dictionary/search-index.json';
 import {
   noResultGuidance,
@@ -32,29 +34,55 @@ import {
   type SearchIndexEntry,
 } from '../lib/dictionarySearch';
 import { loadWorldEntry } from '../lib/dictionaryEntryLoader';
-import { wordOfDayIndexForDate } from '../lib/dictionaryWordOfDay';
 import {
   DICTIONARY_SEED_COUNT,
   VERIFIED_COUNT,
   type WorldDictionaryEntry,
 } from '../lib/dictionaryWorld';
-import { DictionaryTabLegend, DictionaryTabs } from '../components/dictionary/DictionaryTabs';
-import { EntryCard } from '../components/dictionary/EntryCard';
+import { DictionaryTabs, DictionaryTabLegend } from '../components/dictionary/DictionaryTabs';
+import { DictionaryWordCard, type RelatedWord } from '../components/dictionary/DictionaryWordCard';
+import { DictionaryRightRail } from '../components/dictionary/DictionaryRightRail';
 import { NoResultCard } from '../components/dictionary/NoResultCard';
-import {
-  dictButtonPrimaryStyle,
-  dictCardStyle,
-  dictHeroStyle,
-  dictInputStyle,
-} from '../components/dictionary/dictionaryStyles';
 import { loadWordHistory, recordHistoryEntry, saveWordHistory } from '../lib/dictionaryHistory';
+import '../components/dictionary/dictionary-redesign.css';
 
 const INDEX = SEARCH_INDEX as unknown as readonly SearchIndexEntry[];
 
+/** The 17 sidebar categories (brief §5). `soon` = no real content
+ *  yet — links to the honest status page, never an empty list. */
+const CATEGORIES: { to: string; bn: string; en: string; status: 'live' | 'starter' | 'soon' }[] = [
+  { to: '/dictionary', bn: 'ইংরেজি থেকে বাংলা', en: 'English to Bangla', status: 'live' },
+  { to: '/dictionary/translator', bn: 'বাংলা থেকে ইংরেজি', en: 'Bangla to English', status: 'live' },
+  { to: '/dictionary/specialized', bn: 'ইংরেজি থেকে ইংরেজি', en: 'English to English', status: 'soon' },
+  { to: '/dictionary/translator', bn: 'বহুভাষিক অভিধান', en: 'Multilingual Dictionary', status: 'live' },
+  { to: '/dictionary/academic', bn: 'একাডেমিক অভিধান', en: 'Academic Dictionary', status: 'starter' },
+  { to: '/dictionary/specialized', bn: 'ব্যবসায়িক অভিধান', en: 'Business Dictionary', status: 'soon' },
+  { to: '/dictionary/specialized', bn: 'চিকিৎসা অভিধান', en: 'Medical Dictionary', status: 'soon' },
+  { to: '/dictionary/specialized', bn: 'বিজ্ঞান অভিধান', en: 'Science Dictionary', status: 'soon' },
+  { to: '/dictionary/specialized', bn: 'প্রযুক্তি অভিধান', en: 'Technology Dictionary', status: 'soon' },
+  { to: '/dictionary/idioms', bn: 'বাগধারা ও বাক্যাংশ', en: 'Idioms & Phrases', status: 'starter' },
+  { to: '/dictionary/specialized', bn: 'ফ্রেজাল ভার্ব', en: 'Phrasal Verbs', status: 'soon' },
+  { to: '/dictionary/synonyms', bn: 'সমার্থক ও বিপরীত শব্দ', en: 'Synonyms & Antonyms', status: 'starter' },
+  { to: '/dictionary/word-of-the-day', bn: 'আজকের শব্দ', en: 'Word of the Day', status: 'live' },
+  { to: '/dictionary/my-history', bn: 'শব্দের ইতিহাস', en: 'Word History', status: 'live' },
+  { to: '/dictionary/explorer', bn: 'শব্দ এক্সপ্লোরার', en: 'Word Explorer', status: 'live' },
+  { to: '/dictionary/vocabulary', bn: 'আমার শব্দভাণ্ডার', en: 'My Vocabulary', status: 'live' },
+  { to: '/dictionary/submit', bn: 'নতুন শব্দ জমা দিন', en: 'Submit Missing Word', status: 'live' },
+];
+
+/** Verified words offered as honest "try these" suggestions — there
+ *  is no most-searched data, so nothing here claims popularity. */
+const TRY_WORDS = ['time', 'people', 'work', 'know', 'day', 'year'];
+
+const LETTER_PAGE_SIZE = 24;
+
 export default function DictionaryHubPage() {
   const { lang, t } = useLanguage();
+  const navigate = useNavigate();
   const [query, setQuery] = useState('');
-  const [wotd, setWotd] = useState<WorldDictionaryEntry | null>(null);
+  const [defaultWord, setDefaultWord] = useState<WorldDictionaryEntry | null>(null);
+  const [expandedLetters, setExpandedLetters] = useState<ReadonlySet<string>>(new Set());
+  const resultsRef = useRef<HTMLDivElement | null>(null);
 
   const q = query.trim();
   const results = useMemo(
@@ -68,9 +96,8 @@ export default function DictionaryHubPage() {
 
   useEffect(() => {
     let alive = true;
-    const idx = wordOfDayIndexForDate(new Date(), INDEX.length);
-    loadWorldEntry(INDEX[idx].w).then((entry) => {
-      if (alive && entry) setWotd(entry);
+    loadWorldEntry('time').then((entry) => {
+      if (alive && entry) setDefaultWord(entry);
     });
     return () => {
       alive = false;
@@ -88,191 +115,313 @@ export default function DictionaryHubPage() {
     return [...map.entries()].sort((a, b) => a[0].localeCompare(b[0]));
   }, []);
 
+  const defaultRelated: RelatedWord[] = useMemo(() => {
+    const { prev, next } = dictionaryNeighbours('time');
+    const sameLetter = INDEX.filter((e) => e.w.startsWith('t') && e.w !== 'time')
+      .slice(0, 6)
+      .map((e) => ({ w: e.w, bn: e.bn }));
+    const out: RelatedWord[] = [];
+    if (prev) out.push({ w: prev.w, bn: prev.bn });
+    if (next) out.push({ w: next.w, bn: next.bn });
+    for (const w of sameLetter) {
+      if (!out.some((o) => o.w === w.w)) out.push(w);
+    }
+    return out.slice(0, 8);
+  }, []);
+
   function recordLookup(word: string): void {
     saveWordHistory(recordHistoryEntry(loadWordHistory(), word));
   }
 
+  function submitSearch(e: React.FormEvent): void {
+    e.preventDefault();
+    if (q === '') return;
+    const exact = results.find((r) => r.kind === 'exact' || r.entry.w.toLowerCase() === q.toLowerCase());
+    if (exact) {
+      recordLookup(exact.entry.w);
+      navigate(langUrl(dictionaryWordPath(exact.entry.w), lang));
+      return;
+    }
+    resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function toggleLetter(letter: string): void {
+    setExpandedLetters((prev) => {
+      const next = new Set(prev);
+      if (next.has(letter)) next.delete(letter);
+      else next.add(letter);
+      return next;
+    });
+  }
+
   return (
     <PageShell
-      titleBn="ওয়ার্ল্ড ডিকশনারি — ইংরেজি–বাংলা অভিধান"
-      titleEn="World Dictionary — English–Bangla Dictionary"
+      titleBn="বিশ্ব অভিধান — ইংরেজি, বাংলা ও বহুভাষিক শব্দের সমৃদ্ধ ভান্ডার"
+      titleEn="Eduvelto World Dictionary — Discover Words. Understand Meanings. Improve Your Language."
       wide
+      hideTitle
+      maxWidth={1240}
     >
-      <Breadcrumb items={[{ label: lang === 'bn' ? 'অভিধান' : 'Dictionary' }]} />
-      <DictionaryTabs active="dictionary" />
-      <DictionaryTabLegend />
+      <div className="ev-dict">
+        <Breadcrumb items={[{ label: lang === 'bn' ? 'অভিধান' : 'Dictionary' }]} />
 
-      <div style={dictHeroStyle}>
-        <h2 style={{ fontSize: 22, margin: '0 0 6px' }}>
-          {t({ bn: 'শব্দ খুঁজুন — ইংরেজি বা বাংলা', en: 'Search a word — English or Bangla' })}
-        </h2>
-        <p style={{ fontSize: 14, margin: '0 0 14px', opacity: 0.92 }}>
-          {t({
-            bn: '১০০০টি সাধারণ শব্দ। সঠিক, আংশিক, ভুল বানান, রূপান্তরিত রূপ (যেমন running → run) ও বাংলা — সবভাবে খোঁজা যায়।',
-            en: '1,000 common words. Search exact, partial, misspelled, inflected (e.g. running → run) or in Bangla.',
-          })}
-        </p>
-        <label htmlFor="dictionary-hub-query" style={{ display: 'block', fontSize: 14, fontWeight: 700, marginBottom: 6 }}>
-          {t({ bn: 'শব্দ লিখুন', en: 'Type a word' })}
-        </label>
-        <input
-          id="dictionary-hub-query"
-          style={dictInputStyle}
-          type="search"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder={t({ bn: 'যেমন: book / বই / runing', en: 'e.g. book / বই / runing' })}
-          autoComplete="off"
-        />
-      </div>
-
-      {q !== '' && results.length > 0 ? (
-        <section style={dictCardStyle} aria-label={t({ bn: 'খোঁজার ফলাফল', en: 'Search results' })}>
-          <h2 style={{ fontSize: 18, margin: '0 0 10px' }}>
-            {t({ bn: `ফলাফল (${results.length}টি)`, en: `Results (${results.length})` })}
-          </h2>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-            {results.map(({ entry, kind, detail }) => (
-              <Link
-                key={entry.w}
-                to={langUrl(dictionaryWordPath(entry.w), lang)}
-                onClick={() => recordLookup(entry.w)}
-                style={{
-                  display: 'inline-block',
-                  padding: '6px 12px',
-                  borderRadius: 999,
-                  border: '1px solid var(--line)',
-                  background: 'var(--card)',
-                  fontSize: 14,
-                  textDecoration: 'none',
-                }}
-              >
-                <strong>{entry.w}</strong>
-                {` — ${entry.bn}`}
-                {kind === 'inflected' && detail ? (
-                  <span style={{ color: 'var(--muted)' }}>{` (${t({ bn: 'মূল শব্দ', en: 'base word' })}: ${detail})`}</span>
-                ) : null}
-                {kind === 'fuzzy' ? (
-                  <span style={{ color: 'var(--muted)' }}>{` (${t({ bn: 'আপনি কি এটা বুঝিয়েছেন?', en: 'did you mean?' })})`}</span>
-                ) : null}
-              </Link>
-            ))}
+        <section className="ev-dict-hero" aria-label={t({ bn: 'বিশ্ব অভিধান', en: 'World Dictionary' })}>
+          <div>
+            <p className="ev-dict-hero-eyebrow">Eduvelto World Dictionary</p>
+            <h1>
+              Eduvelto <span className="ev-dict-hero-gold">Dictionary</span>
+            </h1>
+            <p className="ev-dict-hero-tagline">
+              {lang === 'bn'
+                ? 'বিশ্ব অভিধান — ইংরেজি, বাংলা ও বহুভাষিক শব্দের সমৃদ্ধ ভান্ডার।'
+                : 'Discover Words. Understand Meanings. Improve Your Language.'}
+            </p>
+            <p className="ev-dict-hero-sub">
+              {lang === 'bn'
+                ? 'Discover Words. Understand Meanings. Improve Your Language.'
+                : 'Search • Learn • Improve — 1,000 common words with Bangla meanings, examples and pronunciation.'}
+            </p>
+            <ul className="ev-dict-hero-badges" aria-label={t({ bn: 'বৈশিষ্ট্য', en: 'Features' })}>
+              <li>{t({ bn: 'ইংরেজি ↔ বাংলা', en: 'English ↔ Bangla' })}</li>
+              <li>{t({ bn: 'বিস্তারিত অর্থ', en: 'Detailed Meanings' })}</li>
+              <li>{t({ bn: 'উচ্চারণ', en: 'Pronunciation' })}</li>
+              <li>{t({ bn: 'উদাহরণ ও আরও অনেক কিছু', en: 'Examples & More' })}</li>
+            </ul>
+            <form className="ev-dict-hero-search" role="search" onSubmit={submitSearch}>
+              <label htmlFor="dictionary-hub-query" className="sr-only" style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)' }}>
+                {t({ bn: 'শব্দ খুঁজুন', en: 'Search for a word' })}
+              </label>
+              <input
+                id="dictionary-hub-query"
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder={t({
+                  bn: 'ইংরেজি, বাংলা অথবা অন্য ভাষায় যেকোনো শব্দ খুঁজুন...',
+                  en: 'Search any word in English, Bangla or other languages...',
+                })}
+                autoComplete="off"
+              />
+              <button type="submit">{t({ bn: 'খুঁজুন', en: 'Search' })}</button>
+            </form>
+            <p className="ev-dict-note" style={{ color: '#cfe0d4' }}>
+              {t({
+                bn: 'এখন ইংরেজি ↔ বাংলা চালু; অন্য ভাষার জোড়া আসছে।',
+                en: 'English ↔ Bangla is live now; other language pairs are coming.',
+              })}
+            </p>
+            <ul className="ev-dict-hero-quick">
+              <li><Link to={langUrl('/dictionary', lang)}>{t({ bn: 'ইংরেজি থেকে বাংলা', en: 'English to Bangla' })}</Link></li>
+              <li><Link to={langUrl('/dictionary/translator', lang)}>{t({ bn: 'বাংলা থেকে ইংরেজি', en: 'Bangla to English' })}</Link></li>
+              <li><Link to={langUrl('/dictionary/specialized', lang)}>{t({ bn: 'ইংরেজি থেকে ইংরেজি', en: 'English to English' })}</Link></li>
+              <li><Link to={langUrl('/dictionary/translator', lang)}>{t({ bn: 'বহুভাষিক অভিধান', en: 'Multilingual Dictionary' })}</Link></li>
+              <li><a href="#browse-all">{t({ bn: 'সব শব্দ দেখুন', en: 'Browse All Words' })}</a></li>
+            </ul>
+            <p className="ev-dict-note" style={{ color: '#cfe0d4', marginTop: 14 }}>
+              {t({ bn: 'যাচাইকৃত শব্দ দিয়ে শুরু করুন: ', en: 'Start with verified words: ' })}
+              {TRY_WORDS.map((w, i) => (
+                <span key={w}>
+                  {i > 0 ? ' · ' : ''}
+                  <Link to={langUrl(dictionaryWordPath(w), lang)} style={{ color: '#ffffff', fontWeight: 700 }}>
+                    {w}
+                  </Link>
+                </span>
+              ))}
+            </p>
           </div>
-          <p style={{ fontSize: 13, color: 'var(--muted)', margin: '12px 0 0' }}>
+          <img
+            className="ev-dict-hero-img"
+            src="/dictionary-hero.jpg"
+            alt={t({
+              bn: 'অভিধানের বই, গ্লোব ও পেন্সিল — Eduvelto অভিধানের চিত্র',
+              en: 'Dictionary books, a globe and pencils — an illustration for the Eduvelto dictionary',
+            })}
+            loading="eager"
+            decoding="async"
+          />
+        </section>
+
+        <DictionaryTabs active="dictionary" />
+        <DictionaryTabLegend />
+
+        <div className="ev-dict-layout">
+          <aside className="ev-dict-side" aria-label={t({ bn: 'অভিধানের বিভাগ', en: 'Dictionary categories' })}>
+            <section className="ev-dict-card">
+              <div className="ev-dict-card-head">
+                <h2>{t({ bn: 'অভিধানের বিভাগ', en: 'Dictionary Categories' })}</h2>
+              </div>
+              <ul className="ev-dict-cat-list">
+                {CATEGORIES.map((cat) => (
+                  <li key={`${cat.to}-${cat.bn}`}>
+                    <Link to={langUrl(cat.to, lang)}>
+                      <span className="ev-dict-cat-label">
+                        {lang === 'bn' ? cat.bn : cat.en}
+                      </span>
+                      {cat.status === 'soon' ? (
+                        <span className="ev-dict-soon">{t({ bn: 'শীঘ্রই আসছে', en: 'Coming soon' })}</span>
+                      ) : cat.status === 'starter' ? (
+                        <span className="ev-dict-soon">{t({ bn: 'শুরু', en: 'Starter' })}</span>
+                      ) : (
+                        <span className="ev-dict-live-dot" aria-hidden="true" />
+                      )}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          </aside>
+
+          <div className="ev-dict-center">
+            <div ref={resultsRef}>
+              {q !== '' && results.length > 0 ? (
+                <section className="ev-dict-card" aria-label={t({ bn: 'খোঁজার ফলাফল', en: 'Search results' })}>
+                  <h2>
+                    {t({ bn: `ফলাফল (${results.length}টি)`, en: `Results (${results.length})` })}
+                  </h2>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+                    {results.map(({ entry, kind, detail }) => (
+                      <Link
+                        key={entry.w}
+                        to={langUrl(dictionaryWordPath(entry.w), lang)}
+                        onClick={() => recordLookup(entry.w)}
+                        className="ev-dict-result-chip"
+                      >
+                        <strong>{entry.w}</strong>
+                        {` — ${entry.bn}`}
+                        {kind === 'inflected' && detail ? (
+                          <span style={{ color: 'var(--muted)' }}>{` (${t({ bn: 'মূল শব্দ', en: 'base word' })}: ${detail})`}</span>
+                        ) : null}
+                        {kind === 'fuzzy' ? (
+                          <span style={{ color: 'var(--muted)' }}>{` (${t({ bn: 'আপনি কি এটা বুঝিয়েছেন?', en: 'did you mean?' })})`}</span>
+                        ) : null}
+                      </Link>
+                    ))}
+                  </div>
+                  <p className="ev-dict-note">
+                    {t({
+                      bn: 'সঠিক মিল প্রথমে, তারপর শুরুর মিল, তারপর কাছাকাছি বানান। ভুল বানানের পরামর্শ শুধু পরামর্শ — আপনার লেখা শব্দ বদলে দেওয়া হয় না।',
+                      en: 'Exact matches first, then prefix matches, then close spellings. A spelling suggestion is only a suggestion — your word is never silently changed.',
+                    })}
+                  </p>
+                </section>
+              ) : null}
+              {q !== '' && results.length === 0 && guidance ? (
+                <NoResultCard query={q} guidance={guidance} />
+              ) : null}
+            </div>
+
+            {q === '' ? (
+              defaultWord ? (
+                <DictionaryWordCard entry={defaultWord} related={defaultRelated} />
+              ) : (
+                <section className="ev-dict-card">
+                  <p style={{ fontSize: 15, margin: 0 }}>{t({ bn: 'লোড হচ্ছে…', en: 'Loading…' })}</p>
+                </section>
+              )
+            ) : null}
+          </div>
+
+          <DictionaryRightRail />
+        </div>
+
+        <section className="ev-dict-card" id="browse-all" aria-label={t({ bn: 'অক্ষর অনুযায়ী সব শব্দ', en: 'Browse all words by letter' })}>
+          <h2>{t({ bn: 'অক্ষর অনুযায়ী সব শব্দ', en: 'Browse all words by letter' })}</h2>
+          <nav className="ev-dict-letters" aria-label={t({ bn: 'অক্ষর অনুযায়ী', en: 'By letter' })}>
+            {grouped.map(([letter, list]) => (
+              <a key={letter} href={`#letter-${letter.toLowerCase()}`} title={`${list.length} ${t({ bn: 'টি শব্দ', en: 'words' })}`}>
+                {letter}
+              </a>
+            ))}
+          </nav>
+          {grouped.map(([letter, list], li) => {
+            const expanded = expandedLetters.has(letter);
+            const shown = expanded ? list : list.slice(0, LETTER_PAGE_SIZE);
+            const prevLetter = li > 0 ? grouped[li - 1][0] : null;
+            const nextLetter = li < grouped.length - 1 ? grouped[li + 1][0] : null;
+            return (
+              <section key={letter} id={`letter-${letter.toLowerCase()}`} aria-label={`${letter} (${list.length})`}>
+                <h3 style={{ fontSize: 18, margin: '20px 0 10px' }}>
+                  {letter}
+                  <span style={{ fontSize: 14, color: 'var(--muted)', fontWeight: 400 }}>
+                    {' '}
+                    ({list.length} {t({ bn: 'টি শব্দ', en: 'words' })})
+                  </span>
+                  <span style={{ fontSize: 13, fontWeight: 400, marginLeft: 12 }}>
+                    {prevLetter ? <a href={`#letter-${prevLetter.toLowerCase()}`}>{t({ bn: `← ${prevLetter}`, en: `← ${prevLetter}` })}</a> : null}
+                    {' '}
+                    {nextLetter ? <a href={`#letter-${nextLetter.toLowerCase()}`}>{t({ bn: `${nextLetter} →`, en: `${nextLetter} →` })}</a> : null}
+                  </span>
+                </h3>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+                  {shown.map((entry) => (
+                    <Link
+                      key={entry.w}
+                      to={langUrl(dictionaryWordPath(entry.w), lang)}
+                      onClick={() => recordLookup(entry.w)}
+                      className="ev-dict-result-chip"
+                    >
+                      <strong>{entry.w}</strong>
+                      {` — ${entry.bn}`}
+                    </Link>
+                  ))}
+                </div>
+                {list.length > LETTER_PAGE_SIZE ? (
+                  <p style={{ margin: '10px 0 0' }}>
+                    <button type="button" className="ev-dict-btn" onClick={() => toggleLetter(letter)} aria-expanded={expanded}>
+                      {expanded
+                        ? t({ bn: 'কম দেখান', en: 'Show fewer' })
+                        : t({ bn: `আরও দেখুন (${list.length - LETTER_PAGE_SIZE}টি বাকি)`, en: `Show more (${list.length - LETTER_PAGE_SIZE} more)` })}
+                    </button>
+                  </p>
+                ) : null}
+              </section>
+            );
+          })}
+        </section>
+
+        <section className="ev-dict-card">
+          <h2>{t({ bn: 'এই অভিধান সম্পর্কে', en: 'About this dictionary' })}</h2>
+          <p style={{ fontSize: 15, lineHeight: 1.7, margin: '0 0 8px' }}>
             {t({
-              bn: 'সঠিক মিল প্রথমে, তারপর শুরুর মিল, তারপর কাছাকাছি বানান। ভুল বানানের পরামর্শ শুধু পরামর্শ — আপনার লেখা শব্দ বদলে দেওয়া হয় না।',
-              en: 'Exact matches first, then prefix matches, then close spellings. A spelling suggestion is only a suggestion — your word is never silently changed.',
+              bn: `এখন এখানে ${DICTIONARY_SEED_COUNT}টি সবচেয়ে সাধারণ ইংরেজি শব্দ আছে — প্রতিটির বাংলা অর্থ, সংজ্ঞা, উদাহরণ ও উচ্চারণ। যাচাইকৃত ভুক্তি: ${VERIFIED_COUNT}টি; বাকিগুলো AI-খসড়া, এখনো মানুষের যাচাই হয়নি।`,
+              en: `There are ${DICTIONARY_SEED_COUNT} of the most common English words here right now — each with its Bangla meaning, definition, example and pronunciation. Verified entries: ${VERIFIED_COUNT}; the rest are AI drafts, not yet human-verified.`,
             })}
           </p>
-        </section>
-      ) : null}
-      {q !== '' && results.length === 0 && guidance ? (
-        <NoResultCard query={q} guidance={guidance} />
-      ) : null}
-
-      <section style={{ marginBottom: 16 }}>
-        <h2 style={{ fontSize: 20, margin: '0 0 10px' }}>
-          {t({ bn: 'আজকের শব্দ', en: 'Word of the Day' })}
-        </h2>
-        {wotd ? (
-          <EntryCard entry={wotd} />
-        ) : (
-          <p style={{ fontSize: 15 }}>{t({ bn: 'লোড হচ্ছে…', en: 'Loading…' })}</p>
-        )}
-        <p style={{ fontSize: 14 }}>
-          <Link to={langUrl('/dictionary/word-of-the-day', lang)}>
-            {t({ bn: 'আজকের শব্দের পাতা →', en: 'Open the Word of the Day page →' })}
-          </Link>
-        </p>
-      </section>
-
-      <section style={{ marginBottom: 16 }}>
-        <h2 style={{ fontSize: 20, margin: '0 0 10px' }}>
-          {t({ bn: 'অক্ষর অনুযায়ী সব শব্দ', en: 'Browse all words by letter' })}
-        </h2>
-        <nav
-          style={{ display: 'flex', flexWrap: 'wrap', gap: 6, margin: '0 0 8px' }}
-          aria-label={t({ bn: 'অক্ষর অনুযায়ী', en: 'By letter' })}
-        >
-          {grouped.map(([letter, list]) => (
-            <a
-              key={letter}
-              href={`#letter-${letter.toLowerCase()}`}
-              style={{
-                display: 'inline-block',
-                minWidth: 36,
-                minHeight: 36,
-                lineHeight: '36px',
-                textAlign: 'center',
-                borderRadius: 8,
-                border: '1px solid var(--line)',
-                background: 'var(--card)',
-                fontWeight: 600,
-                fontSize: 14,
-                textDecoration: 'none',
-              }}
-              title={`${list.length} ${t({ bn: 'টি শব্দ', en: 'words' })}`}
+          <p style={{ fontSize: 15, lineHeight: 1.7, margin: '0 0 12px' }}>
+            {t({
+              bn: 'এটি সম্পূর্ণ অভিধান নয় — একটি বেড়ে ওঠা তালিকা। নতুন শব্দ জমা দিতে পারেন, যাচাইয়ের পর সেগুলো যোগ করা হয়।',
+              en: 'This is not a complete dictionary — a growing list. You can submit new words; they are added after review.',
+            })}
+          </p>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+            <Link
+              to={langUrl('/dictionary/submit', lang)}
+              className="ev-dict-btn ev-dict-btn-primary"
+              style={{ display: 'inline-block', textDecoration: 'none' }}
             >
-              {letter}
-            </a>
-          ))}
-        </nav>
-        {grouped.map(([letter, list]) => (
-          <section key={letter} id={`letter-${letter.toLowerCase()}`} aria-label={`${letter} (${list.length})`}>
-            <h3 style={{ fontSize: 18, margin: '20px 0 10px' }}>
-              {letter}
-              <span style={{ fontSize: 14, color: 'var(--muted)', fontWeight: 400 }}>
-                {' '}
-                ({list.length} {t({ bn: 'টি শব্দ', en: 'words' })})
-              </span>
-            </h3>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-              {list.map((entry) => (
-                <Link
-                  key={entry.w}
-                  to={langUrl(dictionaryWordPath(entry.w), lang)}
-                  onClick={() => recordLookup(entry.w)}
-                  style={{
-                    display: 'inline-block',
-                    padding: '6px 12px',
-                    borderRadius: 999,
-                    border: '1px solid var(--line)',
-                    background: 'var(--card)',
-                    fontSize: 14,
-                    textDecoration: 'none',
-                  }}
-                >
-                  <strong>{entry.w}</strong>
-                  {` — ${entry.bn}`}
-                </Link>
-              ))}
-            </div>
-          </section>
-        ))}
-      </section>
+              {t({ bn: 'নতুন শব্দ জমা দিন', en: 'Submit a new word' })}
+            </Link>
+          </div>
+        </section>
 
-      <section style={dictCardStyle}>
-        <h2 style={{ fontSize: 20, margin: '0 0 8px' }}>
-          {t({ bn: 'এই অভিধান সম্পর্কে', en: 'About this dictionary' })}
-        </h2>
-        <p style={{ fontSize: 15, lineHeight: 1.7, margin: '0 0 8px' }}>
-          {t({
-            bn: `এখন এখানে ${DICTIONARY_SEED_COUNT}টি সবচেয়ে সাধারণ ইংরেজি শব্দ আছে — প্রতিটির বাংলা অর্থ, সংজ্ঞা, উদাহরণ ও উচ্চারণ। যাচাইকৃত ভুক্তি: ${VERIFIED_COUNT}টি; বাকিগুলো AI-খসড়া, এখনো মানুষের যাচাই হয়নি।`,
-            en: `There are ${DICTIONARY_SEED_COUNT} of the most common English words here right now — each with its Bangla meaning, definition, example and pronunciation. Verified entries: ${VERIFIED_COUNT}; the rest are AI drafts, not yet human-verified.`,
-          })}
-        </p>
-        <p style={{ fontSize: 15, lineHeight: 1.7, margin: '0 0 12px' }}>
-          {t({
-            bn: 'এটি সম্পূর্ণ অভিধান নয় — একটি বেড়ে ওঠা তালিকা। নতুন শব্দ জমা দিতে পারেন, যাচাইয়ের পর সেগুলো যোগ করা হয়।',
-            en: 'This is not a complete dictionary — a growing list. You can submit new words; they are added after review.',
-          })}
-        </p>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-          <Link to={langUrl('/dictionary/submit', lang)} style={{ ...dictButtonPrimaryStyle, display: 'inline-block', textDecoration: 'none' }}>
-            {t({ bn: 'নতুন শব্দ জমা দিন', en: 'Submit a new word' })}
+        <nav className="ev-dict-strip" aria-label={t({ bn: 'অভিধানের সুবিধা', en: 'Dictionary benefits' })}>
+          <Link to={langUrl('/dictionary/translator', lang)}>
+            {t({ bn: 'একাধিক ভাষায় খুঁজুন', en: 'Search in Multiple Languages' })}
           </Link>
-        </div>
-      </section>
+          <Link to={langUrl('/dictionary/explorer', lang)}>
+            {t({ bn: 'উদাহরণ দিয়ে শিখুন', en: 'Learn with Examples' })}
+          </Link>
+          <Link to={langUrl('/dictionary/pronunciation', lang)}>
+            {t({ bn: 'উচ্চারণ শুনুন', en: 'Listen to Pronunciation' })}
+          </Link>
+          <Link to={langUrl('/dictionary/vocabulary', lang)}>
+            {t({ bn: 'শব্দভাণ্ডার গড়ুন', en: 'Build Your Vocabulary' })}
+          </Link>
+          <Link to={langUrl('/english-course', lang)}>
+            {t({ bn: 'ইংরেজি দক্ষতা বাড়ান', en: 'Improve Your English Skills' })}
+          </Link>
+        </nav>
+      </div>
     </PageShell>
   );
 }

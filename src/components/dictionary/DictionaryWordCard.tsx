@@ -1,0 +1,359 @@
+// Eduvelto — tabbed dictionary word card (Dictionary redesign, 30 Nov 2026).
+//
+// One WorldDictionaryEntry with the mockup's five tabs:
+// Dictionary | Examples | Synonyms | Antonyms | Related Words.
+//
+// HONESTY: only fields the entry actually carries are shown.
+// - The seed holds ONE meaning + ONE English example per word, so the
+//   Dictionary/Examples tabs show exactly that — never a second,
+//   invented meaning or a Bangla example translation (none recorded).
+// - No word carries a CEFR level, syllables, UK/US audio variants,
+//   word-family, collocation or etymology data — those sections are
+//   OMITTED, not faked (owner brief §7).
+// - Synonyms: the synonym batch is empty (0 records), so the tab says
+//   so plainly. Antonyms: no data anywhere — same honest state.
+// - Audio is the browser's generated text-to-speech, labelled as such.
+// - Save / Favorite / Learned write to the existing My Vocabulary
+//   store (dictionaryVocab.ts) — no schema change: Favorite and
+//   Difficult are custom lists ('favourites', 'difficult'), Learned
+//   is the existing boolean. Saving from a word page makes the
+//   Vocabulary page's "save from a word page" copy true.
+
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { useLanguage } from '../../i18n/LanguageContext';
+import { langUrl } from '../../lib/langRouting';
+import { dictionaryPosLabel } from '../../lib/dictionaryPaths';
+import { dictionaryWordBySlug, dictionaryWordPath } from '../../lib/dictionary';
+import type { WorldDictionaryEntry } from '../../lib/dictionaryWorld';
+import { verificationRecordFor } from '../../lib/dictionaryWorld';
+import { synonymRecordFor } from '../../lib/dictionarySynonyms';
+import {
+  addVocabToList,
+  loadLocalVocabStore,
+  removeVocabFromList,
+  removeVocabWord,
+  saveLocalVocabStore,
+  saveVocabWord,
+  toggleVocabLearned,
+} from '../../lib/dictionaryVocab';
+import { UnreviewedCaveat, VerificationBadge } from './VerificationBadge';
+import { speakGeneratedAudio } from './EntryCard';
+
+export type WordTabId = 'dictionary' | 'examples' | 'synonyms' | 'antonyms' | 'related';
+
+export interface RelatedWord {
+  w: string;
+  bn: string;
+}
+
+const TABS: { id: WordTabId; bn: string; en: string }[] = [
+  { id: 'dictionary', bn: 'অভিধান', en: 'Dictionary' },
+  { id: 'examples', bn: 'উদাহরণ', en: 'Examples' },
+  { id: 'synonyms', bn: 'সমার্থক শব্দ', en: 'Synonyms' },
+  { id: 'antonyms', bn: 'বিপরীত শব্দ', en: 'Antonyms' },
+  { id: 'related', bn: 'সম্পর্কিত শব্দ', en: 'Related Words' },
+];
+
+const FAVOURITES_LIST = 'favourites';
+
+function cardState(word: string) {
+  const store = loadLocalVocabStore();
+  const card = store.cards[word.toLowerCase()];
+  return {
+    saved: Boolean(card),
+    favourite: Boolean(card?.lists.includes(FAVOURITES_LIST)),
+    learned: Boolean(card?.learned),
+  };
+}
+
+export function DictionaryWordCard({
+  entry,
+  related,
+  showWordPageLink = true,
+}: {
+  entry: WorldDictionaryEntry;
+  related: RelatedWord[];
+  showWordPageLink?: boolean;
+}) {
+  const { lang, t } = useLanguage();
+  const [tab, setTab] = useState<WordTabId>('dictionary');
+  const [largeText, setLargeText] = useState(false);
+  const [state, setState] = useState(() => cardState(entry.headword));
+  const [listenNote, setListenNote] = useState('');
+
+  const baseFont = largeText ? 19 : 16;
+  const record = synonymRecordFor(entry.headword);
+  const vRecord = verificationRecordFor(entry.headword);
+  const examples = entry.meanings.flatMap((m) => m.examples ?? []);
+
+  function refresh(): void {
+    setState(cardState(entry.headword));
+  }
+
+  function listen(rate: number): void {
+    const ok = speakGeneratedAudio(entry.headword, { rate });
+    setListenNote(
+      ok
+        ? t({
+            bn: 'তৈরি করা অডিও চলছে — ব্রাউজারের টেক্সট-টু-স্পিচ; বিশেষজ্ঞের মানুষের উচ্চারণ নয়।',
+            en: 'Generated audio playing — browser text-to-speech; not expert-verified human pronunciation.',
+          })
+        : t({
+            bn: 'এই ডিভাইসে শোনার সুবিধা নেই।',
+            en: 'Listening is not available on this device.',
+          }),
+    );
+  }
+
+  function toggleSave(): void {
+    const store = loadLocalVocabStore();
+    const next = state.saved
+      ? removeVocabWord(store, entry.headword)
+      : saveVocabWord(store, entry.headword);
+    saveLocalVocabStore(next);
+    refresh();
+  }
+
+  function toggleFavourite(): void {
+    let store = loadLocalVocabStore();
+    if (!store.cards[entry.headword.toLowerCase()]) {
+      store = saveVocabWord(store, entry.headword);
+    }
+    const next = state.favourite
+      ? removeVocabFromList(store, entry.headword, FAVOURITES_LIST)
+      : addVocabToList(store, entry.headword, FAVOURITES_LIST);
+    saveLocalVocabStore(next);
+    refresh();
+  }
+
+  function toggleLearned(): void {
+    let store = loadLocalVocabStore();
+    if (!store.cards[entry.headword.toLowerCase()]) {
+      store = saveVocabWord(store, entry.headword);
+    }
+    saveLocalVocabStore(toggleVocabLearned(store, entry.headword));
+    refresh();
+  }
+
+  return (
+    <article className="ev-dict-card" aria-label={entry.headword}>
+      <p className="ev-dict-word-head">
+        <strong>{entry.headword}</strong>
+        <VerificationBadge status={entry.verification} />
+      </p>
+      <p className="ev-dict-word-meta">
+        {entry.partOfSpeech ? `${dictionaryPosLabel(entry.partOfSpeech, lang)} · ` : ''}
+        {entry.ipa ? <span>{entry.ipa}</span> : null}
+      </p>
+
+      <div className="ev-dict-word-actions">
+        <button type="button" className="ev-dict-btn ev-dict-btn-primary" onClick={() => listen(1)}>
+          {t({ bn: '🔊 শুনুন', en: '🔊 Listen' })}
+        </button>
+        <button type="button" className="ev-dict-btn" onClick={() => listen(0.6)}>
+          {t({ bn: 'ধীরে শুনুন', en: 'Listen slowly' })}
+        </button>
+        <button
+          type="button"
+          className="ev-dict-btn"
+          onClick={() => setLargeText((v) => !v)}
+          aria-pressed={largeText}
+        >
+          {t({ bn: 'বড় অক্ষর', en: 'Large text' })}
+        </button>
+        <button type="button" className="ev-dict-btn" onClick={toggleSave} aria-pressed={state.saved}>
+          {state.saved
+            ? t({ bn: '✓ সংরক্ষিত — সরান', en: '✓ Saved — remove' })
+            : t({ bn: '+ শব্দভাণ্ডারে রাখুন', en: '+ Save to vocabulary' })}
+        </button>
+        <button
+          type="button"
+          className="ev-dict-btn"
+          onClick={toggleFavourite}
+          aria-pressed={state.favourite}
+        >
+          {state.favourite
+            ? t({ bn: '★ প্রিয় — সরান', en: '★ Favourite — remove' })
+            : t({ bn: '☆ প্রিয় করুন', en: '☆ Mark favourite' })}
+        </button>
+        <button type="button" className="ev-dict-btn" onClick={toggleLearned} aria-pressed={state.learned}>
+          {state.learned
+            ? t({ bn: '✓ শেখা — চিহ্ন সরান', en: '✓ Learned — unmark' })
+            : t({ bn: 'শেখা চিহ্ন দিন', en: 'Mark learned' })}
+        </button>
+      </div>
+      {listenNote ? <p className="ev-dict-note">{listenNote}</p> : null}
+      <p className="ev-dict-note">
+        {t({
+          bn: 'অডিওটি ব্রাউজারের তৈরি করা কণ্ঠ — মানুষের যাচাই করা উচ্চারণ নয়। UK/US আলাদা অডিও এখনো নেই।',
+          en: 'Audio is a generated browser voice — not human-verified pronunciation. Separate UK/US audio does not exist yet.',
+        })}
+      </p>
+
+      <div className="ev-dict-wtabs" role="tablist" aria-label={entry.headword}>
+        {TABS.map((tb) => (
+          <button
+            key={tb.id}
+            type="button"
+            role="tab"
+            aria-selected={tab === tb.id}
+            className="ev-dict-wtab"
+            onClick={() => setTab(tb.id)}
+          >
+            {lang === 'bn' ? tb.bn : tb.en}
+          </button>
+        ))}
+      </div>
+
+      {tab === 'dictionary' ? (
+        <div>
+          {entry.meanings.map((meaning) => (
+            <section key={meaning.n}>
+              <p className="ev-dict-meaning" style={{ fontSize: baseFont }}>
+                <strong>{meaning.n}. </strong>
+                {meaning.def}
+              </p>
+              {meaning.bn ? (
+                <p className="ev-dict-meaning" style={{ fontSize: baseFont }}>
+                  <strong>{lang === 'bn' ? 'বাংলা অর্থ: ' : 'Bangla meaning: '}</strong>
+                  {meaning.bn}
+                </p>
+              ) : null}
+              {meaning.examples?.map((ex, i) => (
+                <p key={i} className="ev-dict-example" style={{ fontSize: baseFont }}>
+                  <em>{ex}</em>
+                </p>
+              ))}
+            </section>
+          ))}
+          {entry.verification === 'unreviewed' ? <UnreviewedCaveat /> : null}
+          {entry.verification === 'verified' && vRecord ? (
+            <p className="ev-dict-note">
+              {lang === 'bn'
+                ? `যাচাই: ${vRecord.checkedAt} · ${vRecord.source}`
+                : `Checked ${vRecord.checkedAt} · ${vRecord.source}`}
+            </p>
+          ) : null}
+          {!entry.meanings.length ? (
+            <p className="ev-dict-note">
+              {t({ bn: 'এই শব্দের অর্থ এখনো রেকর্ড হয়নি।', en: 'No meaning recorded for this word yet.' })}
+            </p>
+          ) : null}
+        </div>
+      ) : null}
+
+      {tab === 'examples' ? (
+        <div>
+          {examples.length > 0 ? (
+            <>
+              <p className="ev-dict-note">
+                {t({
+                  bn: `এই শব্দের ${examples.length}টি উদাহরণ আছে। উদাহরণের বাংলা অনুবাদ এখনো রেকর্ড হয়নি।`,
+                  en: `This word has ${examples.length} example${examples.length === 1 ? '' : 's'}. Bangla translations of examples are not recorded yet.`,
+                })}
+              </p>
+              {examples.map((ex, i) => (
+                <p key={i} className="ev-dict-example" style={{ fontSize: baseFont }}>
+                  <em>{ex}</em>
+                </p>
+              ))}
+            </>
+          ) : (
+            <p className="ev-dict-note">
+              {t({ bn: 'এই শব্দের কোনো উদাহরণ এখনো রেকর্ড হয়নি।', en: 'No examples recorded for this word yet.' })}
+            </p>
+          )}
+        </div>
+      ) : null}
+
+      {tab === 'synonyms' ? (
+        <div>
+          {record?.synonyms && record.synonyms.length > 0 ? (
+            <div className="ev-dict-related">
+              {record.synonyms.map((w) =>
+                dictionaryWordBySlug(w) ? (
+                  <Link key={w} to={langUrl(dictionaryWordPath(w), lang)}>
+                    {w}
+                  </Link>
+                ) : (
+                  <span key={w}>{w}</span>
+                ),
+              )}
+            </div>
+          ) : (
+            <p className="ev-dict-note">
+              {t({
+                bn: 'এই শব্দের সমার্থক শব্দ এখনো রেকর্ড হয়নি — যাচাই হলে এখানে যোগ হবে।',
+                en: 'No synonyms recorded for this word yet — they will appear here once verified.',
+              })}
+            </p>
+          )}
+          <p className="ev-dict-note">
+            <Link to={langUrl('/dictionary/synonyms', lang)}>
+              {t({ bn: 'সমার্থক ও বিপরীত শব্দের পাতা →', en: 'Open the Synonyms & Antonyms page →' })}
+            </Link>
+          </p>
+        </div>
+      ) : null}
+
+      {tab === 'antonyms' ? (
+        <div>
+          {record?.antonyms && record.antonyms.length > 0 ? (
+            <div className="ev-dict-related">
+              {record.antonyms.map((w) =>
+                dictionaryWordBySlug(w) ? (
+                  <Link key={w} to={langUrl(dictionaryWordPath(w), lang)}>
+                    {w}
+                  </Link>
+                ) : (
+                  <span key={w}>{w}</span>
+                ),
+              )}
+            </div>
+          ) : (
+            <p className="ev-dict-note">
+              {t({
+                bn: 'এই শব্দের বিপরীত শব্দ এখনো রেকর্ড হয়নি — যাচাই হলে এখানে যোগ হবে।',
+                en: 'No antonyms recorded for this word yet — they will appear here once verified.',
+              })}
+            </p>
+          )}
+        </div>
+      ) : null}
+
+      {tab === 'related' ? (
+        <div>
+          {related.length > 0 ? (
+            <div className="ev-dict-related">
+              {related.map((r) => (
+                <Link key={r.w} to={langUrl(dictionaryWordPath(r.w), lang)}>
+                  <strong>{r.w}</strong>
+                  {r.bn ? ` — ${r.bn}` : ''}
+                </Link>
+              ))}
+            </div>
+          ) : (
+            <p className="ev-dict-note">
+              {t({ bn: 'সম্পর্কিত শব্দ এখনো নেই।', en: 'No related words yet.' })}
+            </p>
+          )}
+          <p className="ev-dict-note">
+            {t({
+              bn: 'সম্পর্কিত শব্দ মানে একই অক্ষরের ও আগের-পরের শব্দ — শব্দ-পরিবারের তথ্য এলে এখানে দেখানো হবে।',
+              en: 'Related words are same-letter and neighbouring words — real word-family data will appear here when recorded.',
+            })}
+          </p>
+        </div>
+      ) : null}
+
+      {showWordPageLink ? (
+        <p style={{ fontSize: 14, marginTop: 14 }}>
+          <Link to={langUrl(`/dictionary/${entry.slug}`, lang)}>
+            {t({ bn: 'শব্দের নিজের পাতা →', en: 'Open the word page →' })}
+          </Link>
+        </p>
+      ) : null}
+    </article>
+  );
+}

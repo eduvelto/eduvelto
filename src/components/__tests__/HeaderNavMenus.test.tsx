@@ -40,29 +40,44 @@ describe('header nav menus', () => {
     expect(entry![1]).not.toContain('level-2');
   });
 
-  it('dictionary menu uses the mockup label and links to the live dictionary pages', () => {
+  it('dictionary menu lists the brief §2 sixteen items, coming ones flagged soon', () => {
     const menus = menusBlock();
     const entry = menus.match(/id: 'dictionary',([\s\S]*?)\n  \},\n  \{/);
     expect(entry, 'dictionary menu not found').not.toBeNull();
     const text = entry![1];
-    for (const to of [
-      '/dictionary',
-      '/dictionary/translator',
-      '/dictionary/pronunciation',
-      '/dictionary/explorer',
-      '/dictionary/vocabulary',
-      '/dictionary/word-of-the-day',
-      '/dictionary/synonyms',
-      '/dictionary/idioms',
-      '/dictionary/academic',
-      '/dictionary/specialized',
-      '/dictionary/voice-search',
-      '/dictionary/submit',
+    for (const label of [
+      "en: 'Dictionary Home'",
+      "en: 'English to Bangla'",
+      "en: 'Bangla to English'",
+      "en: 'English to English'",
+      "en: 'Multilingual Dictionary'",
+      "en: 'Academic Dictionary'",
+      "en: 'Business Dictionary'",
+      "en: 'Medical Dictionary'",
+      "en: 'Science Dictionary'",
+      "en: 'Technology Dictionary'",
+      "en: 'Idioms & Phrases'",
+      "en: 'Phrasal Verbs'",
+      "en: 'Synonyms & Antonyms'",
+      "en: 'Word Explorer'",
+      "en: 'My Vocabulary'",
+      "en: 'Submit Missing Word'",
     ]) {
-      expect(text).toContain(`to: '${to}'`);
+      expect(text).toContain(label);
     }
+    // The six categories with no real content yet point at the honest
+    // status page, flagged soon — never at an empty or fake list.
+    const soonCount = (text.match(/soon: true/g) ?? []).length;
+    expect(soonCount).toBe(6);
+    expect(text).toContain("to: '/dictionary/specialized'");
     expect(text).toContain("bn: 'ডিকশনারি'");
     expect(text).toContain("en: 'Dictionary'");
+  });
+
+  it('menus show the gold active state on their own section', () => {
+    expect(NAV_SRC).toContain('menuIsActive');
+    expect(NAV_SRC).toContain('ev-hnav-drop-btn-active');
+    expect(NAV_SRC).toContain('stripLangPrefix');
   });
 
   it('admissions menu uses the mockup label', () => {

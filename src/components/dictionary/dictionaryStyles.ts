@@ -18,7 +18,7 @@ export const dictCardStyle: CSSProperties = {
 export const dictHeroStyle: CSSProperties = {
   padding: '20px 16px',
   borderRadius: 12,
-  background: `linear-gradient(135deg, ${DICTIONARY_BRAND.green} 0%, ${DICTIONARY_BRAND.greenDark} 100%)`,
+  background: DICTIONARY_BRAND.green,
   color: '#ffffff',
   marginBottom: 16,
 };

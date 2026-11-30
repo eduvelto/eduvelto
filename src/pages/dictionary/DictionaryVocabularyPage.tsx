@@ -283,7 +283,7 @@ export default function DictionaryVocabularyPage() {
                         style={{
                           ...dictButtonGhostStyle,
                           background: picked ? (correct ? '#E6F4EA' : '#FDECEA') : 'var(--card)',
-                          borderColor: picked ? (correct ? '#0B5D3B' : '#C62828') : 'var(--line)',
+                          borderColor: picked ? (correct ? '#0a3d2c' : '#C62828') : 'var(--line)',
                         }}
                       >
                         {opt}
@@ -391,7 +391,7 @@ export default function DictionaryVocabularyPage() {
                 <Link to={langUrl(dictionaryWordPath(card.word), lang)} style={{ fontWeight: 700, fontSize: 15 }}>
                   {card.word}
                 </Link>
-                {card.learned ? <span style={{ fontSize: 13, color: '#0B5D3B' }}>{t({ bn: '✓ শেখা', en: '✓ Learned' })}</span> : null}
+                {card.learned ? <span style={{ fontSize: 13, color: '#0a3d2c' }}>{t({ bn: '✓ শেখা', en: '✓ Learned' })}</span> : null}
                 {card.lists.map((l) => (
                   <span key={l} style={{ fontSize: 12, background: '#E6F2EC', borderRadius: 999, padding: '2px 8px' }}>{l}</span>
                 ))}

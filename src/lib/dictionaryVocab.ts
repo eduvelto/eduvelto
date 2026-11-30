@@ -133,6 +133,18 @@ export function addVocabToList(store: VocabStore, word: string, list: string): V
   };
 }
 
+/** Remove a word from one custom list (the card itself stays saved). */
+export function removeVocabFromList(store: VocabStore, word: string, list: string): VocabStore {
+  const w = word.trim().toLowerCase();
+  const name = list.trim();
+  const card = store.cards[w];
+  if (!card || !card.lists.includes(name)) return store;
+  return {
+    ...store,
+    cards: { ...store.cards, [w]: { ...card, lists: card.lists.filter((l) => l !== name) } },
+  };
+}
+
 /** Load / save the local (guest) store. Safe in node (no window). */
 export function loadLocalVocabStore(): VocabStore {
   try {

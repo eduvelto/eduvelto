@@ -227,6 +227,11 @@ export const VERIFIED_BATCH_02_COUNT = (
 /** Total verified entries across all batches (the honest verified count). */
 export const VERIFIED_COUNT = VERIFICATION_MAP.size;
 
+/** All verified words, sorted — the ONLY pool Word of the Day may draw
+ *  from (owner brief §8, 30 Nov 2026): the day's word must be a word a
+ *  human has actually verified, never one of the 900 unreviewed drafts. */
+export const VERIFIED_WORDS: readonly string[] = [...VERIFICATION_MAP.keys()].sort();
+
 // ---------------------------------------------------------------------------
 // Seed adapter — B2's DictionaryWord -> WorldDictionaryEntry
 // ---------------------------------------------------------------------------
@@ -392,11 +397,14 @@ export const SPECIALIZED_DICTIONARIES: readonly SpecializedDictionary[] = [
 ];
 
 // ---------------------------------------------------------------------------
-// Branding — deep green + gold (World Dictionary identity)
+// Branding — Deep Green + Elegant Gold + Warm Cream (Eduvelto official
+// brand direction, 30 Nov 2026). The dictionary green is the header
+// green #0a3d2c, so the whole site keeps one identity; gold is only
+// for important highlights/active elements.
 // ---------------------------------------------------------------------------
 
 export const DICTIONARY_BRAND = {
-  green: '#0B5D3B',
+  green: '#0a3d2c',
   greenDark: '#083D27',
   greenSoft: '#E6F2EC',
   gold: '#D9A441',

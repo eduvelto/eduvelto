@@ -1,0 +1,543 @@
+/* Eduvelto — Dictionary redesign styles (30 Nov 2026).
+ *
+ * Brand direction (owner, 30 Nov 2026): Deep Green + Elegant Gold +
+ * Warm Cream. Page background is Warm Cream (var(--bg) #f4f1e9),
+ * cards are Pure White (var(--card)), primary actions Deep Green
+ * #0a3d2c, gold (var(--amber) #d9a441) ONLY for active elements and
+ * key highlights. No pink/purple/blue/orange pastel card colours.
+ * All neutral colours come from the theme tokens, so dark mode keeps
+ * working (dark tokens unchanged).
+ *
+ * Layout: desktop 3 columns (categories | content | learning rail),
+ * tablet 2 columns (rail drops below), mobile 1 column in order:
+ * hero/search, tabs, categories (horizontal scroll), word card,
+ * learning cards, letter browse, about, bottom strip.
+ */
+
+.ev-dict {
+  --dict-green: #0a3d2c;
+  --dict-green-dark: #083d27;
+  --dict-gold: #d9a441;
+}
+
+/* ---- Hero ---- */
+.ev-dict-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 24px;
+  align-items: center;
+  background: var(--dict-green);
+  color: #ffffff;
+  border-radius: 16px;
+  padding: 28px 28px;
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+.ev-dict-hero-eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dict-gold);
+  margin: 0 0 8px;
+}
+.ev-dict-hero h1 {
+  font-family: 'Poppins', 'Hind Siliguri', system-ui, sans-serif;
+  font-size: 40px;
+  line-height: 1.15;
+  font-weight: 800;
+  margin: 0 0 10px;
+  color: #ffffff;
+}
+.ev-dict-hero h1 .ev-dict-hero-gold {
+  color: var(--dict-gold);
+}
+.ev-dict-hero-tagline {
+  font-size: 17px;
+  line-height: 1.6;
+  margin: 0 0 6px;
+  color: #e8f0ea;
+}
+.ev-dict-hero-sub {
+  font-size: 15px;
+  line-height: 1.7;
+  margin: 0 0 18px;
+  color: #cfe0d4;
+}
+.ev-dict-hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+}
+.ev-dict-hero-badges li {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+}
+.ev-dict-hero-img {
+  width: 100%;
+  height: 100%;
+  min-height: 220px;
+  max-height: 320px;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
+}
+
+/* Hero search — the most visible element. White box on green. */
+.ev-dict-hero-search {
+  display: flex;
+  gap: 8px;
+  background: #ffffff;
+  border-radius: 999px;
+  padding: 6px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+.ev-dict-hero-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: #142b3b;
+  font-size: 16px;
+  padding: 10px 14px;
+  font-family: inherit;
+}
+.ev-dict-hero-search input::placeholder {
+  color: #68747b;
+}
+.ev-dict-hero-search button {
+  flex: none;
+  border: 0;
+  border-radius: 999px;
+  background: var(--dict-green);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  padding: 10px 22px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.ev-dict-hero-search button:hover {
+  background: var(--dict-green-dark);
+}
+.ev-dict-hero-quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ev-dict-hero-quick a {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+  text-decoration: none;
+}
+.ev-dict-hero-quick a:hover {
+  background: rgba(255, 255, 255, 0.14);
+  text-decoration: none;
+}
+
+/* ---- 3-column layout ---- */
+.ev-dict-layout {
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr) 300px;
+  gap: 20px;
+  align-items: start;
+}
+.ev-dict-side {
+  position: sticky;
+  top: 84px;
+}
+.ev-dict-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+.ev-dict-center {
+  min-width: 0;
+}
+
+/* ---- Cards (white on warm cream) ---- */
+.ev-dict-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+  padding: 16px;
+  margin-bottom: 16px;
+}
+.ev-dict-card h2 {
+  font-size: 18px;
+  margin: 0 0 10px;
+  color: var(--heading);
+}
+.ev-dict-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--dict-green);
+  color: #ffffff;
+  border-radius: 12px 12px 0 0;
+  margin: -16px -16px 12px;
+  padding: 10px 16px;
+}
+.ev-dict-card-head h2,
+.ev-dict-card-head h3 {
+  font-size: 16px;
+  margin: 0;
+  color: #ffffff;
+}
+.ev-dict-card-head a {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--dict-gold);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.ev-dict-card-head a:hover {
+  text-decoration: underline;
+}
+
+/* ---- Category sidebar ---- */
+.ev-dict-cat-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.ev-dict-cat-list a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 10px;
+  border-radius: 8px;
+  color: var(--heading);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+}
+.ev-dict-cat-list a:hover {
+  background: var(--hover);
+  text-decoration: none;
+}
+.ev-dict-cat-list a .ev-dict-cat-label {
+  min-width: 0;
+}
+.ev-dict-soon {
+  flex: none;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--amber-soft);
+  color: var(--amber-dark-text);
+  white-space: nowrap;
+}
+.ev-dict-live-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--dict-green);
+}
+
+/* ---- Word card tabs ---- */
+.ev-dict-wtabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 14px;
+}
+.ev-dict-wtab {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--heading);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 8px 14px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.ev-dict-wtab[aria-selected='true'] {
+  background: var(--dict-green);
+  border-color: var(--dict-green);
+  color: #ffffff;
+}
+.ev-dict-word-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin: 0 0 4px;
+}
+.ev-dict-word-head strong {
+  font-size: 30px;
+  color: var(--heading);
+  line-height: 1.2;
+}
+.ev-dict-word-meta {
+  font-size: 15px;
+  color: var(--muted);
+  margin: 0 0 12px;
+}
+.ev-dict-word-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+.ev-dict-btn {
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--heading);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+}
+.ev-dict-btn:hover {
+  background: var(--hover);
+}
+.ev-dict-btn-primary {
+  background: var(--dict-green);
+  border-color: var(--dict-green);
+  color: #ffffff;
+}
+.ev-dict-btn-primary:hover {
+  background: var(--dict-green-dark);
+}
+.ev-dict-btn[disabled] {
+  opacity: 0.65;
+  cursor: default;
+}
+.ev-dict-btn[aria-pressed='true'] {
+  background: var(--dict-green);
+  border-color: var(--dict-green);
+  color: #ffffff;
+}
+.ev-dict-note {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin: 8px 0 0;
+}
+.ev-dict-meaning {
+  font-size: 16px;
+  line-height: 1.7;
+  margin: 8px 0;
+  color: var(--heading);
+}
+.ev-dict-example {
+  font-size: 15px;
+  line-height: 1.7;
+  margin: 8px 0;
+  color: var(--heading);
+  border-left: 3px solid var(--dict-gold);
+  padding-left: 12px;
+}
+.ev-dict-related {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ev-dict-related a {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  font-size: 14px;
+  text-decoration: none;
+  color: var(--heading);
+}
+.ev-dict-related a:hover {
+  background: var(--hover);
+  text-decoration: none;
+}
+
+/* ---- Search results ---- */
+.ev-dict-result-chip {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  font-size: 14px;
+  text-decoration: none;
+  color: var(--heading);
+}
+.ev-dict-result-chip:hover {
+  background: var(--hover);
+  text-decoration: none;
+}
+
+/* ---- Right rail ---- */
+.ev-dict-rail-word {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--heading);
+  margin: 0 0 2px;
+}
+.ev-dict-rail-meta {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 0 0 8px;
+}
+.ev-dict-rail-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ev-dict-rail-list a {
+  color: var(--heading);
+  font-size: 14px;
+  text-decoration: none;
+}
+.ev-dict-rail-list a:hover {
+  text-decoration: underline;
+}
+.ev-dict-stat {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--dict-green);
+  line-height: 1.1;
+}
+html[data-theme='dark'] .ev-dict-stat {
+  color: #7fb89a;
+}
+
+/* ---- Letter browse ---- */
+.ev-dict-letters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 12px;
+}
+.ev-dict-letters a {
+  display: inline-block;
+  min-width: 36px;
+  min-height: 36px;
+  line-height: 36px;
+  text-align: center;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
+  color: var(--heading);
+}
+.ev-dict-letters a:hover {
+  background: var(--hover);
+  text-decoration: none;
+}
+
+/* ---- Bottom strip ---- */
+.ev-dict-strip {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  background: var(--dict-green);
+  border-radius: 12px;
+  padding: 18px 20px;
+  margin: 4px 0 16px;
+}
+.ev-dict-strip a {
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-decoration: none;
+  border-left: 3px solid var(--dict-gold);
+  padding-left: 10px;
+}
+.ev-dict-strip a:hover {
+  text-decoration: underline;
+}
+
+/* ---- Tablet: 2 columns, rail drops below ---- */
+@media (max-width: 1080px) {
+  .ev-dict-layout {
+    grid-template-columns: 230px minmax(0, 1fr);
+  }
+  .ev-dict-rail {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .ev-dict-rail .ev-dict-card {
+    margin-bottom: 0;
+  }
+  .ev-dict-hero h1 {
+    font-size: 32px;
+  }
+}
+
+/* ---- Mobile: 1 column, categories become a horizontal scroll nav ---- */
+@media (max-width: 860px) {
+  .ev-dict-hero {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 20px 16px;
+    gap: 16px;
+  }
+  .ev-dict-hero h1 {
+    font-size: 28px;
+  }
+  .ev-dict-hero-img {
+    min-height: 0;
+    max-height: 200px;
+  }
+  .ev-dict-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ev-dict-side {
+    position: static;
+  }
+  .ev-dict-cat-list {
+    flex-direction: row;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .ev-dict-cat-list a {
+    flex: none;
+    border: 1px solid var(--line);
+    background: var(--card);
+    white-space: nowrap;
+  }
+  .ev-dict-rail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ev-dict-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ev-dict-hero-search button {
+    padding: 10px 16px;
+  }
+}

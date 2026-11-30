@@ -33,12 +33,26 @@ import { useAuth } from '../lib/auth';
 import { useTheme } from '../lib/theme';
 import { useLanguage } from '../i18n/LanguageContext';
 import { LIVE_LANGS, languageDef } from '../i18n/languages';
-import { langSwitchTarget, langUrl, withoutLangParam } from '../lib/langRouting';
+import { langSwitchTarget, langUrl, stripLangPrefix, withoutLangParam } from '../lib/langRouting';
 import type { Lang } from '../i18n/strings';
 import './home-redesign.css';
 
-type MenuItem = { to: string; bn: string; en: string };
+type MenuItem = {
+  to: string;
+  bn: string;
+  en: string;
+  /** No real content yet — links to the honest status page (/dictionary/specialized). */
+  soon?: boolean;
+};
 type Menu = { id: string; bn: string; en: string; icon: React.ReactNode; items: MenuItem[] };
+
+/** True when the current route lives under any of the menu's
+ *  destinations — the menu button then shows the gold active state
+ *  (same identity as the Home pill). */
+function menuIsActive(menu: Menu, pathname: string): boolean {
+  const { path } = stripLangPrefix(pathname);
+  return menu.items.some((item) => path === item.to || path.startsWith(`${item.to}/`));
+}
 
 function BriefcaseIcon() {
   return (
@@ -247,23 +261,35 @@ const MENUS: Menu[] = [
     ],
   },
   {
+    // 30 Nov 2026 (owner dictionary brief §2): 16 items exactly.
+    // Live destinations link to their pages; the six categories with
+    // no real content yet (English to English, Business, Medical,
+    // Science, Technology, Phrasal Verbs) link to /dictionary/specialized
+    // — the honest status page — with a "শীঘ্রই আসছে" chip, never to
+    // an empty or fake list. Pronunciation, Word of the Day and Voice
+    // Search stay reachable from the 12-tab bar on every dictionary
+    // page and from the hub sidebar.
     id: 'dictionary',
     bn: 'ডিকশনারি',
     en: 'Dictionary',
     icon: <BookIcon />,
     items: [
-      { to: '/dictionary', bn: 'ডিকশনারি', en: 'Dictionary' },
-      { to: '/dictionary/translator', bn: 'অনুবাদক', en: 'Translator' },
-      { to: '/dictionary/pronunciation', bn: 'উচ্চারণ', en: 'Pronunciation' },
+      { to: '/dictionary', bn: 'ডিকশনারি হোম', en: 'Dictionary Home' },
+      { to: '/dictionary', bn: 'ইংরেজি থেকে বাংলা', en: 'English to Bangla' },
+      { to: '/dictionary/translator', bn: 'বাংলা থেকে ইংরেজি', en: 'Bangla to English' },
+      { to: '/dictionary/specialized', bn: 'ইংরেজি থেকে ইংরেজি', en: 'English to English', soon: true },
+      { to: '/dictionary/translator', bn: 'বহুভাষিক অভিধান', en: 'Multilingual Dictionary' },
+      { to: '/dictionary/academic', bn: 'একাডেমিক অভিধান', en: 'Academic Dictionary' },
+      { to: '/dictionary/specialized', bn: 'ব্যবসায়িক অভিধান', en: 'Business Dictionary', soon: true },
+      { to: '/dictionary/specialized', bn: 'চিকিৎসা অভিধান', en: 'Medical Dictionary', soon: true },
+      { to: '/dictionary/specialized', bn: 'বিজ্ঞান অভিধান', en: 'Science Dictionary', soon: true },
+      { to: '/dictionary/specialized', bn: 'প্রযুক্তি অভিধান', en: 'Technology Dictionary', soon: true },
+      { to: '/dictionary/idioms', bn: 'বাগধারা ও বাক্যাংশ', en: 'Idioms & Phrases' },
+      { to: '/dictionary/specialized', bn: 'ফ্রেজাল ভার্ব', en: 'Phrasal Verbs', soon: true },
+      { to: '/dictionary/synonyms', bn: 'সমার্থক ও বিপরীত শব্দ', en: 'Synonyms & Antonyms' },
       { to: '/dictionary/explorer', bn: 'শব্দ এক্সপ্লোরার', en: 'Word Explorer' },
       { to: '/dictionary/vocabulary', bn: 'আমার শব্দভাণ্ডার', en: 'My Vocabulary' },
-      { to: '/dictionary/word-of-the-day', bn: 'আজকের শব্দ', en: 'Word of the Day' },
-      { to: '/dictionary/synonyms', bn: 'সমার্থক শব্দ', en: 'Synonyms' },
-      { to: '/dictionary/idioms', bn: 'বাগধারা', en: 'Idioms & Phrases' },
-      { to: '/dictionary/academic', bn: 'একাডেমিক', en: 'Academic' },
-      { to: '/dictionary/specialized', bn: 'বিশেষায়িত', en: 'Specialized' },
-      { to: '/dictionary/voice-search', bn: 'ভয়েস সার্চ', en: 'Voice Search' },
-      { to: '/dictionary/submit', bn: 'শব্দ জমা দিন', en: 'Submit a Word' },
+      { to: '/dictionary/submit', bn: 'নতুন শব্দ জমা দিন', en: 'Submit Missing Word' },
     ],
   },
   {
@@ -510,11 +536,12 @@ export default function HeaderNav() {
         </NavLink>
         {MENUS.map((menu) => {
           const open = openMenu === menu.id;
+          const active = menuIsActive(menu, location.pathname);
           return (
             <div key={menu.id} className="ev-hnav-drop">
               <button
                 type="button"
-                className={`ev-hnav-drop-btn${open ? ' ev-hnav-drop-btn-open' : ''}`}
+                className={`ev-hnav-drop-btn${open ? ' ev-hnav-drop-btn-open' : ''}${active ? ' ev-hnav-drop-btn-active' : ''}`}
                 aria-expanded={open}
                 aria-haspopup="true"
                 onClick={() => setOpenMenu(open ? null : menu.id)}
@@ -526,6 +553,11 @@ export default function HeaderNav() {
                   {menu.items.map((item) => (
                     <NavLink key={`${item.to}-${item.bn}`} to={item.to} className="ev-hnav-panel-link" role="menuitem">
                       <span>{t({ bn: item.bn, en: item.en })}</span>
+                      {item.soon ? (
+                        <span className="ev-hnav-soon-chip">
+                          {t({ bn: 'শীঘ্রই আসছে', en: 'Coming soon' })}
+                        </span>
+                      ) : null}
                     </NavLink>
                   ))}
                 </div>

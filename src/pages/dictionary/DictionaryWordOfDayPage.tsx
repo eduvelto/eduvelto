@@ -13,11 +13,10 @@ import { Breadcrumb } from '../../components/Breadcrumb';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { langUrl } from '../../lib/langRouting';
 import { dictionaryWordPath } from '../../lib/dictionaryPaths';
-import SEARCH_INDEX from '../../lib/dictionary/search-index.json';
 import { loadWorldEntries } from '../../lib/dictionaryEntryLoader';
 import {
   isoDateForOffset,
-  wordOfDayIndexForDate,
+  verifiedWordOfDayForDate,
 } from '../../lib/dictionaryWordOfDay';
 import type { WorldDictionaryEntry } from '../../lib/dictionaryWorld';
 import { DictionaryTabs } from '../../components/dictionary/DictionaryTabs';
@@ -31,13 +30,13 @@ export default function DictionaryWordOfDayPage() {
 
   useEffect(() => {
     let alive = true;
-    const poolSize = (SEARCH_INDEX as unknown[]).length;
     const offsets = [0, -1, -2, -3, -4, -5, -6];
+    // Verified words only (owner brief §8): the day's word must be a
+    // word a human has actually verified, never an unreviewed draft.
     const words = offsets.map((off) => {
       const d = new Date();
       d.setDate(d.getDate() + off);
-      const idx = wordOfDayIndexForDate(d, poolSize);
-      return (SEARCH_INDEX as unknown as { w: string }[])[idx].w;
+      return verifiedWordOfDayForDate(d);
     });
     loadWorldEntries(words).then((entries) => {
       if (!alive) return;

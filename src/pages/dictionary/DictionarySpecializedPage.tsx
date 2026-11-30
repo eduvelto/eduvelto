@@ -17,7 +17,7 @@ import { DictionaryTabs } from '../../components/dictionary/DictionaryTabs';
 import { dictCardStyle } from '../../components/dictionary/dictionaryStyles';
 
 const STATUS_LABEL: Record<string, { bn: string; en: string; bg: string; fg: string }> = {
-  live: { bn: 'চালু', en: 'Live', bg: '#E6F4EA', fg: '#0B5D3B' },
+  live: { bn: 'চালু', en: 'Live', bg: '#E6F4EA', fg: '#0a3d2c' },
   starter: { bn: 'শুরুর সংস্করণ', en: 'Starter', bg: '#FBF3DF', fg: '#7A5C00' },
   coming: { bn: 'আসছে', en: 'Coming', bg: '#F5F5F5', fg: '#616161' },
 };

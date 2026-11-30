@@ -77,9 +77,9 @@ export default function DictionaryExplorerPage() {
               aria-pressed={pos === p}
               style={{
                 ...dictButtonGhostStyle,
-                background: pos === p ? '#0B5D3B' : 'var(--card)',
+                background: pos === p ? '#0a3d2c' : 'var(--card)',
                 color: pos === p ? '#ffffff' : 'var(--heading)',
-                borderColor: pos === p ? '#0B5D3B' : 'var(--line)',
+                borderColor: pos === p ? '#0a3d2c' : 'var(--line)',
               }}
             >
               {dictionaryPosLabel(p, lang)} ({list.length})

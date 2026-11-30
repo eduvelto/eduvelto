@@ -1669,6 +1669,28 @@ a:hover {
   background: rgba(255, 255, 255, 0.12);
   box-shadow: inset 0 -3px 0 var(--amber);
 }
+/* Gold active pill — the menu whose section the visitor is in
+ * (Dictionary on any /dictionary route, etc.). Same identity as
+ * the Home pill: gold background, dark text. */
+.ev-hnav-drop-btn-active {
+  background: var(--amber);
+  color: #142b3b;
+}
+.ev-hnav-drop-btn-active:hover {
+  background: #e5b45a;
+  color: #142b3b;
+}
+/* "Coming soon" chip inside a dropdown panel link. */
+.ev-hnav-soon-chip {
+  flex: none;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--amber-soft);
+  color: var(--amber-dark-text);
+  white-space: nowrap;
+}
 .ev-hnav-panel {
   position: absolute;
   top: calc(100% + 6px);

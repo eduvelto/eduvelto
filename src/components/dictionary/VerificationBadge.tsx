@@ -16,7 +16,7 @@ import {
 
 const TONE_STYLE: Record<string, { background: string; color: string; border: string }> = {
   amber: { background: '#FFF8E1', color: '#7A5C00', border: '#D9A441' },
-  green: { background: '#E6F4EA', color: '#0B5D3B', border: '#0B5D3B' },
+  green: { background: '#E6F4EA', color: '#0a3d2c', border: '#0a3d2c' },
   red: { background: '#FDECEA', color: '#8B1A1A', border: '#C62828' },
 };
 

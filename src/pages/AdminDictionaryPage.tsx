@@ -203,7 +203,7 @@ export default function AdminDictionaryPage() {
               aria-pressed={filter === s}
               style={{
                 ...dictButtonGhostStyle,
-                background: filter === s ? '#0B5D3B' : 'var(--card)',
+                background: filter === s ? '#0a3d2c' : 'var(--card)',
                 color: filter === s ? '#ffffff' : 'var(--heading)',
               }}
             >
