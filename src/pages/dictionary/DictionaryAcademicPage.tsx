@@ -2,10 +2,9 @@
 //
 // Starter set: 91 academic words in 6 groups, EVERY one confirmed
 // present in the 1,000-word seed pool (see dictionaryAcademic.ts) and
-// linking to its real entry page. No CEFR level is shown — none is
-// reliably known for these words yet. The full Academic dictionary
-// (academic definitions, collocations, CEFR levels) is a later batch;
-// the page says so plainly.
+// linking to its real entry page, where the Step 2 CEFR badge shows
+// for levelled words. Academic definitions and collocations are a
+// later batch; the page says so plainly.
 
 import { Link } from 'react-router-dom';
 import { PageShell } from '../../components/PageShell';
@@ -17,6 +16,8 @@ import {
   ACADEMIC_STARTER_WORDS,
   ACADEMIC_WORD_GROUPS,
 } from '../../lib/dictionaryAcademic';
+import { CEFR_RECORD_COUNT } from '../../lib/dictionaryCefr';
+import { DICTIONARY_SEED_COUNT } from '../../lib/dictionaryWorld';
 import { DictionaryTabs } from '../../components/dictionary/DictionaryTabs';
 import { dictCardStyle } from '../../components/dictionary/dictionaryStyles';
 
@@ -33,8 +34,8 @@ export default function DictionaryAcademicPage() {
       <DictionaryTabs active="academic" />
       <p style={{ fontSize: 14, color: 'var(--muted)', lineHeight: 1.6, margin: '0 0 16px' }}>
         {t({
-          bn: `শুরুর সংস্করণ — পড়াশোনা ও পরীক্ষার কাজে লাগে এমন ${ACADEMIC_STARTER_WORDS.length}টি শব্দ, ৬টি দলে। প্রতিটি শব্দ তার নিজের ভুক্তি পাতায় যায়। একাডেমিক সংজ্ঞা, শব্দ-জোট (collocation) ও CEFR স্তর এখনো যোগ হয়নি — তথ্য যাচাই হলে যোগ হবে।`,
-          en: `Starter version — ${ACADEMIC_STARTER_WORDS.length} words useful for study and exams, in 6 groups. Every word links to its own entry page. Academic definitions, collocations and CEFR levels are not added yet — they will be added once verified.`,
+          bn: `শুরুর সংস্করণ — পড়াশোনা ও পরীক্ষার কাজে লাগে এমন ${ACADEMIC_STARTER_WORDS.length}টি শব্দ, ৬টি দলে। প্রতিটি শব্দ তার নিজের ভুক্তি পাতায় যায় — সেখানে যাচাইকৃত CEFR স্তর দেখা যায় (${DICTIONARY_SEED_COUNT}টি শব্দের মধ্যে ${CEFR_RECORD_COUNT}টিতে)। একাডেমিক সংজ্ঞা ও শব্দ-জোট (collocation) এখনো যোগ হয়নি — তথ্য যাচাই হলে যোগ হবে।`,
+          en: `Starter version — ${ACADEMIC_STARTER_WORDS.length} words useful for study and exams, in 6 groups. Every word links to its own entry page — where its verified CEFR level is shown (${CEFR_RECORD_COUNT} of ${DICTIONARY_SEED_COUNT} words). Academic definitions and collocations are not added yet — they will be added once verified.`,
         })}
       </p>
       {ACADEMIC_WORD_GROUPS.map((group) => (
