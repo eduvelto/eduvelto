@@ -6,7 +6,10 @@
 // HONESTY: only fields the entry actually carries are shown.
 // - The seed holds ONE meaning + ONE English example per word, so the
 //   Dictionary/Examples tabs show exactly that — never a second,
-//   invented meaning or a Bangla example translation (none recorded).
+//   invented meaning. Bangla example translations exist ONLY for the
+//   100 verified words (Step 3, 1 Dec 2026, bn-examples-batch-01.json)
+//   and are AI-authored — each carries the "AI-অনুবাদ, যাচাই হয়নি"
+//   label; every other word shows no translation, never an invented one.
 // - CEFR: Step 2 (1 Dec 2026) added a verified level for 929 of the
 //   1,000 words (Oxford 5000 + CEFR-J 1.5 + Octanove C1/C2, two lists
 //   agreeing, Oxford precedence on conflict). The other 71 words
@@ -22,7 +25,7 @@
 //   is the existing boolean. Saving from a word page makes the
 //   Vocabulary page's "save from a word page" copy true.
 
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { langUrl } from '../../lib/langRouting';
@@ -32,6 +35,7 @@ import type { WorldDictionaryEntry } from '../../lib/dictionaryWorld';
 import { verificationRecordFor } from '../../lib/dictionaryWorld';
 import { synonymRecordFor } from '../../lib/dictionarySynonyms';
 import { cefrRecordFor } from '../../lib/dictionaryCefr';
+import { bnExampleRecordFor } from '../../lib/dictionaryBnExamples';
 import {
   addVocabToList,
   loadLocalVocabStore,
@@ -89,6 +93,7 @@ export function DictionaryWordCard({
   const baseFont = largeText ? 19 : 16;
   const record = synonymRecordFor(entry.headword);
   const cefrRecord = cefrRecordFor(entry.headword);
+  const bnExample = bnExampleRecordFor(entry.headword);
   const vRecord = verificationRecordFor(entry.headword);
   const examples = entry.meanings.flatMap((m) => m.examples ?? []);
 
@@ -228,9 +233,22 @@ export function DictionaryWordCard({
                 </p>
               ) : null}
               {meaning.examples?.map((ex, i) => (
-                <p key={i} className="ev-dict-example" style={{ fontSize: baseFont }}>
-                  <em>{ex}</em>
-                </p>
+                <Fragment key={i}>
+                  <p className="ev-dict-example" style={{ fontSize: baseFont }}>
+                    <em>{ex}</em>
+                  </p>
+                  {bnExample && bnExample.ex === ex ? (
+                    <p className="ev-dict-example-bn" style={{ fontSize: baseFont }}>
+                      {bnExample.bn}{' '}
+                      <span className="ev-dict-ai-label">
+                        {t({
+                          bn: 'AI-অনুবাদ, যাচাই হয়নি',
+                          en: 'AI translation — not verified',
+                        })}
+                      </span>
+                    </p>
+                  ) : null}
+                </Fragment>
               ))}
             </section>
           ))}
@@ -263,15 +281,33 @@ export function DictionaryWordCard({
           {examples.length > 0 ? (
             <>
               <p className="ev-dict-note">
-                {t({
-                  bn: `এই শব্দের ${examples.length}টি উদাহরণ আছে। উদাহরণের বাংলা অনুবাদ এখনো রেকর্ড হয়নি।`,
-                  en: `This word has ${examples.length} example${examples.length === 1 ? '' : 's'}. Bangla translations of examples are not recorded yet.`,
-                })}
+                {bnExample
+                  ? t({
+                      bn: `এই শব্দের ${examples.length}টি উদাহরণ আছে। নিচে তার বাংলা অনুবাদ দেওয়া আছে — AI-অনুবাদ, যাচাই হয়নি।`,
+                      en: `This word has ${examples.length} example${examples.length === 1 ? '' : 's'}. Its Bangla translation below is an AI translation — not verified.`,
+                    })
+                  : t({
+                      bn: `এই শব্দের ${examples.length}টি উদাহরণ আছে। উদাহরণের বাংলা অনুবাদ এখনো রেকর্ড হয়নি।`,
+                      en: `This word has ${examples.length} example${examples.length === 1 ? '' : 's'}. Bangla translations of examples are not recorded yet.`,
+                    })}
               </p>
               {examples.map((ex, i) => (
-                <p key={i} className="ev-dict-example" style={{ fontSize: baseFont }}>
-                  <em>{ex}</em>
-                </p>
+                <Fragment key={i}>
+                  <p className="ev-dict-example" style={{ fontSize: baseFont }}>
+                    <em>{ex}</em>
+                  </p>
+                  {bnExample && bnExample.ex === ex ? (
+                    <p className="ev-dict-example-bn" style={{ fontSize: baseFont }}>
+                      {bnExample.bn}{' '}
+                      <span className="ev-dict-ai-label">
+                        {t({
+                          bn: 'AI-অনুবাদ, যাচাই হয়নি',
+                          en: 'AI translation — not verified',
+                        })}
+                      </span>
+                    </p>
+                  ) : null}
+                </Fragment>
               ))}
             </>
           ) : (

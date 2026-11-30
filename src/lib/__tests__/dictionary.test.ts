@@ -188,9 +188,14 @@ describe('dictionary word page — first paint (both languages)', () => {
       expect(html, `${word} (${lang}) index link`).toContain('href="/dictionary"');
       if (verified) {
         // A verified word MUST show its verified badge — and never the
-        // unreviewed label.
+        // unreviewed badge. NOTE (Step 3, 1 Dec 2026): the check is the
+        // full badge text, not the bare substring — a verified word's
+        // page legitimately shows "AI-অনুবাদ, যাচাই হয়নি" on its
+        // AI-authored example translation, which is a different claim.
         expect(html, `${word} (${lang}) verified badge`).toContain(lang === 'bn' ? 'যাচাইকৃত' : 'Verified');
-        expect(html, `${word} (${lang}) must not show unreviewed`).not.toContain(lang === 'bn' ? 'যাচাই হয়নি' : 'Unreviewed');
+        expect(html, `${word} (${lang}) must not show unreviewed`).not.toContain(
+          lang === 'bn' ? 'যাচাই হয়নি — AI-খসড়া' : 'Unreviewed — AI-drafted',
+        );
       } else {
         // An unreviewed word shows the AI-draft badge and must NEVER
         // show the verified badge. NOTE: the caveat line says "has not

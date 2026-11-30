@@ -83,7 +83,9 @@ describe('dictionary word page shows its verification status (30 Nov 2026)', () 
   it('the (verified, batch 01) shows the verified badge + check source in Bangla', async () => {
     const html = await renderWordPage('the', 'bn');
     expect(html).toContain('যাচাইকৃত');
-    expect(html).not.toContain('যাচাই হয়নি');
+    // Full badge text: Step 3's honest "AI-অনুবাদ, যাচাই হয়নি" label
+    // on the example translation legitimately contains "যাচাই হয়নি".
+    expect(html).not.toContain('যাচাই হয়নি — AI-খসড়া');
     expect(html).toContain('Wiktionary');
     expect(html).toContain('2026-11-30');
   });

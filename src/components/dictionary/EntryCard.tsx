@@ -12,13 +12,14 @@
 // - "Save" stores the word in My Vocabulary (local store; sync when
 //   signed in — see DictionaryVocabularyPage).
 
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { langUrl } from '../../lib/langRouting';
 import { dictionaryPosLabel } from '../../lib/dictionaryPaths';
 import type { WorldDictionaryEntry } from '../../lib/dictionaryWorld';
 import { DICTIONARY_BRAND } from '../../lib/dictionaryWorld';
+import { bnExampleRecordFor } from '../../lib/dictionaryBnExamples';
 import { UnreviewedCaveat, VerificationBadge } from './VerificationBadge';
 import { dictButtonGhostStyle, dictButtonPrimaryStyle, dictCardStyle } from './dictionaryStyles';
 import { loadLocalVocabStore, saveLocalVocabStore, saveVocabWord } from '../../lib/dictionaryVocab';
@@ -51,6 +52,9 @@ export function EntryCard({ entry }: { entry: WorldDictionaryEntry }) {
 
   const baseFont = largeText ? 18 : 16;
   const meanings = simple ? entry.meanings.slice(0, 1) : entry.meanings;
+  // Step 3 (1 Dec 2026): Bangla example translation, ONLY for the 100
+  // verified words — AI-authored, labelled as not verified.
+  const bnExample = bnExampleRecordFor(entry.headword);
 
   function listen(rate: number): void {
     const ok = speakGeneratedAudio(entry.headword, { rate });
@@ -141,9 +145,22 @@ export function EntryCard({ entry }: { entry: WorldDictionaryEntry }) {
             </p>
           ) : null}
           {meaning.examples?.map((ex, i) => (
-            <p key={i} style={{ fontSize: baseFont, lineHeight: 1.7, margin: '6px 0' }}>
-              <em>{ex}</em>
-            </p>
+            <Fragment key={i}>
+              <p style={{ fontSize: baseFont, lineHeight: 1.7, margin: '6px 0' }}>
+                <em>{ex}</em>
+              </p>
+              {bnExample && bnExample.ex === ex ? (
+                <p style={{ fontSize: baseFont, lineHeight: 1.7, margin: '6px 0' }}>
+                  {bnExample.bn}{' '}
+                  <span style={{ fontSize: 12, color: 'var(--muted)' }}>
+                    {t({
+                      bn: 'AI-অনুবাদ, যাচাই হয়নি',
+                      en: 'AI translation — not verified',
+                    })}
+                  </span>
+                </p>
+              ) : null}
+            </Fragment>
           ))}
           {meaning.register ? (
             <p style={{ fontSize: 13, color: 'var(--muted)', margin: '4px 0' }}>
