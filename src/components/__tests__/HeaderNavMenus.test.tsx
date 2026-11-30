@@ -150,16 +150,36 @@ describe('header nav menus', () => {
     expect(secondary![1]).not.toContain("to: '/library'");
   });
 
-  it('header shows a search icon link and Get Started, not a search box or Support button', () => {
-    expect(NAV_SRC).toContain('to="/search" className="ev-header-icon-btn"');
-    expect(NAV_SRC).toContain("en: 'Get Started →'");
-    expect(NAV_SRC).not.toContain('className="ev-header-search"');
+  it('header has a real search box, bell and avatar — and the top bar has date, help, language and Register', () => {
+    // Owner mockups 2 + 3 (30 Nov 2026): the header search is a real
+    // box (→ /search), not an icon link; the bell links to the real
+    // updates feed; the avatar is a dark-green circle. The top bar
+    // carries the dynamic date, Help, the language switcher and the
+    // gold Register button.
+    expect(NAV_SRC).toContain('className="ev-header-search"');
+    expect(NAV_SRC).toContain("placeholder={t({ bn: 'কিছু খুঁজুন...', en: 'Search...' })}");
+    expect(NAV_SRC).toContain("navigate(q ? `/search?q=${encodeURIComponent(q)}` : '/search')");
+    expect(NAV_SRC).toContain('className="ev-header-icon-btn ev-header-bell"');
+    expect(NAV_SRC).toContain('to="/opportunities"');
+    expect(NAV_SRC).toContain('className="ev-header-avatar"');
+    expect(NAV_SRC).toContain('className="ev-topbar"');
+    expect(NAV_SRC).toContain("new Intl.DateTimeFormat(lang === 'bn' ? 'bn-BD' : 'en-GB'");
+    expect(NAV_SRC).toContain("to=\"/support\"");
+    expect(NAV_SRC).toContain('className="ev-topbar-register"');
+    expect(NAV_SRC).toContain("to=\"/register\"");
+    expect(NAV_SRC).toContain('className="ev-header-gold-edge"');
+    expect(NAV_SRC).not.toContain('to="/search" className="ev-header-icon-btn"');
+    expect(NAV_SRC).not.toContain("en: 'Get Started →'");
     expect(NAV_SRC).not.toContain('<SupportButton />');
     expect(NAV_SRC).not.toContain("import SupportButton");
   });
 
-  it('header logo is always the white version (deep-green header)', () => {
-    expect(NAV_SRC).toContain('src="/logo-white.png"');
+  it('header brand is the symbol icon + dark-green wordmark + tagline (white header)', () => {
+    expect(NAV_SRC).toContain('src="/symbol.png"');
+    expect(NAV_SRC).toContain('className="ev-header-wordmark"');
+    expect(NAV_SRC).toContain('Learn Without Limits,');
+    expect(NAV_SRC).toContain('Grow Beyond Horizons.');
+    expect(NAV_SRC).not.toContain('src="/logo-white.png"');
     expect(NAV_SRC).not.toContain("src={theme === 'dark' ? '/logo-white.png' : '/logo.png'}");
   });
 });

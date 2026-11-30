@@ -395,11 +395,11 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
   '/': {
     title: 'Eduvelto — বাংলাদেশের ফ্রি শিক্ষা প্ল্যাটফর্ম',
     description:
-      'Eduvelto — বাংলাদেশের ফ্রি শিক্ষা প্ল্যাটফর্ম: BCS, ব্যাংক, প্রাথমিক শিক্ষক, NTRCA ও ভর্তি প্রস্তুতি, MCQ পরীক্ষা ও ডিজিটাল লাইব্রেরি — সম্পূর্ণ ফ্রি।',
+      'Learn Without Limits, Grow Beyond Horizons. Eduvelto — বাংলাদেশের ফ্রি শিক্ষা প্ল্যাটফর্ম: BCS, ব্যাংক, NTRCA ও ভর্তি প্রস্তুতি, MCQ পরীক্ষা — সম্পূর্ণ ফ্রি।',
     crumb: 'হোম',
     titleEn: 'Eduvelto — Bangladesh\'s Free Education Platform',
     descriptionEn:
-      'Eduvelto — Bangladesh\'s free education platform: BCS, Bank, Primary Teacher, NTRCA and university admission, MCQ exams and a digital library, completely free.',
+      'Learn Without Limits, Grow Beyond Horizons. Eduvelto — Bangladesh\'s free education platform: BCS, Bank, NTRCA, admission, MCQ exams — completely free.',
     crumbEn: 'Home',
   },
   '/why-eduvelto': {

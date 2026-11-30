@@ -1,7 +1,9 @@
 // Eduvelto — AnnouncementTicker tests (owner 25 Nov 2026 10:03:
 // the ticker REPLACES the ayah bar on the homepage, directly below
-// the Navigation Menu; owner 25 Nov 18:01: ALL real features in the
-// banner, and the ayat in Arabic ONLY).
+// the hero (moved 30 Nov 2026 21:43 — it used to sit below the nav,
+// above the hero); owner 25 Nov 18:01: ALL real features in the
+// banner, and the ayat in Arabic ONLY; mockup 4 (30 Nov 21:46):
+// dark-green Spotlight strip with badges + Explore button).
 //
 // renderToString runs in plain node (no jsdom — the repo has none),
 // so window/document are faked per scenario, exactly like
@@ -215,6 +217,54 @@ describe('AnnouncementTicker content (owner 25 Nov 10:03 + 18:01)', () => {
     const html = await renderTicker('bn');
     expect(html.match(/ev-ticker-copy/g)?.length).toBe(4);
     expect(html.match(/aria-hidden="true"/g)?.length).toBeGreaterThanOrEqual(3);
+  });
+});
+
+describe('AnnouncementTicker mockup-4 design (owner 30 Nov 21:46)', () => {
+  it('renders the fixed gold Spotlight label and the Explore button to /tools', async () => {
+    const html = await renderTicker('bn');
+    expect(html).toContain('Eduvelto Spotlight');
+    expect(html).toContain('ev-ticker-label');
+    expect(html).toContain('Explore Eduvelto →');
+    expect(html).toContain('href="/tools"');
+    expect(html).toContain('ev-ticker-explore');
+    expect(html).toContain('ev-ticker-viewport');
+  });
+
+  it('badges offers NEW, tools TOOLS, Jobs green — and the ayat carries no badge', async () => {
+    const html = await renderTicker('bn');
+    // Offers (70% off, free papers, OMR) carry the gold NEW pill.
+    expect(html).toContain('ev-ticker-badge-new');
+    expect(html).toContain('>NEW<');
+    // The 282 tools carry the blue TOOLS pill.
+    expect(html).toContain('ev-ticker-badge-tools');
+    expect(html).toContain('>TOOLS<');
+    // The Jobs feature carries the green Jobs pill.
+    expect(html).toContain('ev-ticker-badge-jobs');
+    expect(html).toContain('Jobs');
+    // The ayat item has NO badge — Arabic only, per the standing rule.
+    const ayatSpans = html.match(/ev-ticker-item-ayat[^]*?ev-ticker-ayat-ar/g) ?? [];
+    expect(ayatSpans.length).toBe(TICKER_TRACK_COPIES);
+    for (const span of ayatSpans) {
+      expect(span).not.toContain('ev-ticker-badge');
+    }
+    // Every item is followed by a chevron and a vertical divider.
+    expect(html).toContain('ev-ticker-chevron');
+    expect(html).toContain('›');
+    expect(html).toContain('ev-ticker-sep');
+    expect(html).not.toContain('•');
+  });
+
+  it('is dark green and a bit smaller than the old ticker (owner 21:43 + mockup 4)', () => {
+    expect(CSS_SRC).toContain('--ev-ticker-bg: #0a3d2c');
+    expect(CSS_SRC).not.toContain('--ev-ticker-bg: #0a1f44');
+    // Smaller band: padding 5px/6px (was 8px/9px), item font
+    // 12px/13px (was 15px/16px), ayat 15px/17px (was 19px/21px).
+    expect(CSS_SRC).toContain('.ev-announcement-ticker { padding: 6px 12px; }');
+    expect(CSS_SRC).toContain('.ev-ticker-item { font-size: 13px; }');
+    expect(CSS_SRC).toContain('.ev-ticker-ayat-ar { font-size: 17px; }');
+    expect(CSS_SRC).not.toContain('.ev-ticker-item { font-size: 16px; }');
+    expect(CSS_SRC).not.toContain('.ev-ticker-ayat-ar { font-size: 21px; }');
   });
 });
 

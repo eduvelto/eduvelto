@@ -572,8 +572,8 @@ export default function App() {
       {/* Top sticky greeting bar REMOVED (owner revision 24 Nov 2026):
           the Bismillah/ayah appeared in two places on the homepage.
           The ayah bar itself was REMOVED 25 Nov 2026 (owner: "takbe
-          na") and replaced by the announcement ticker in the hero band
-          below the navigation (components/AnnouncementTicker.tsx). */}
+          na") and replaced by the announcement ticker below the hero
+          on the homepage (components/AnnouncementTicker.tsx). */}
       {isAdminShell ? null : <HeaderNav />}
       {/* Route-level SEO (22 Nov 2026, feature/seo-visibility): title,
           meta description, Open Graph, canonical + JSON-LD per public

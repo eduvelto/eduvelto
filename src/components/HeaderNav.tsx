@@ -1,30 +1,39 @@
-// Eduvelto — site header (homepage redesign, 21 Nov 2026).
+// Eduvelto — site header (owner mockups 2 + 3, 30 Nov 2026, 21:36–21:37).
 //
-// Owner-approved mockups (desktop + mobile, "same arokom hobe"):
-// a LIGHT header — white background, forest text — replacing the old
-// forest-navy header. Nav: Home (blue pill), Tools — 282 free tools
-// (blue pill, 28 Nov 2026 AdSense-readiness), Job Preparation,
-// Admission Preparation, Academic Learning, Professional Skills
-// (dropdowns), search icon, dark-mode toggle, Login / Register
-// (signed out) or profile + Dashboard + Log out (signed in).
-// Mobile (≤860px): logo + notification bell + avatar (signed in) +
-// hamburger opening the full menu (sections as accordions + secondary
-// links). The header is shared chrome, so the new nav appears on every
-// page, not only the homepage. A language dropdown (globe icon +
-// current language's native name) sits at the top-right beside the
-// profile on desktop and mobile alike — it switches the WHOLE website
-// between the 8 live languages (phased rollout, 28 Nov 2026;
-// supersedes the 24 Nov 2026 two-language toggle).
+// Top utility bar (dark green, above the header, sticky with it):
+// dynamic date (Intl, bn-BD / en-GB — rendered from today's real
+// date, never hardcoded), centre slogan, right: theme toggle |
+// Help (/support) | language switcher (the real 8-language
+// LangDropdown — shows the current language's native name,
+// "বাংলা" on bn) | gold Register button (signed out only). Header
+// (white): symbol.png icon + "Eduvelto" dark-green wordmark +
+// italic tagline "Learn Without Limits, Grow Beyond Horizons."
+// (two lines; hidden below 1400px so the 8 tabs fit at 1280px in
+// both languages). Nav: Home (dark-green pill, active) + the 7
+// dropdown menus (Library | English | Dictionary | Jobs |
+// Admission | Tools | Question Maker — the verified 8-item nav).
+// Right: real search box (→ /search) + bell (→ /opportunities,
+// the real updates feed) + avatar circle (signed in: /profile;
+// signed out: /login) + gold diagonal accent at the far right edge.
+// Mobile (≤860px): brand + bell + avatar + hamburger; the menu
+// holds the search box, the 7 dropdowns as accordions, secondary
+// links and auth links. The header is shared chrome — the new nav
+// appears on every page, not only the homepage.
 //
 // HONESTY: there is NO notifications system in this codebase — the
-// bell was removed entirely (28 Nov 2026 completeness audit) rather
-// than show a "coming soon" note. Dark mode IS real since 22 Nov
-// 2026 (lib/theme.tsx): the moon icon toggles the theme and the
-// choice persists per device. Unbuilt sections are not listed in
-// the nav at all (/skills is hidden and redirects to /tools);
-// /jobs and /admissions have been LIVE since 22 Nov 2026. The
-// header search is a real input now (Global Search, /search) — it
-// used to be a plain link to /library.
+// bell links to /opportunities (the real updates feed) rather than
+// opening a fake notifications panel, and its red dot is decorative
+// (no unread state exists) — 28 Nov 2026 completeness audit.
+// Dark mode IS real since 22 Nov 2026 (lib/theme.tsx): the moon
+// icon toggles the theme and the choice persists per device.
+// Unbuilt sections are not listed in the nav at all (/skills is
+// hidden and redirects to /tools); /jobs and /admissions have been
+// LIVE since 22 Nov 2026. The header search is a real input now
+// (Global Search, /search).
+//
+// The mockup's "ফিল্মস" and "সামাজিক" tabs are NOT real sections
+// (owner order 21:37) — they are not in the nav. Health tools live
+// under Tools (no separate স্বাস্থ্য top tab).
 
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
@@ -44,7 +53,7 @@ type MenuItem = {
   /** No real content yet — links to the honest status page (/dictionary/specialized). */
   soon?: boolean;
 };
-type Menu = { id: string; bn: string; en: string; icon: React.ReactNode; items: MenuItem[] };
+type Menu = { id: string; bn: string; en: string; items: MenuItem[] };
 
 /** True when the current route lives under any of the menu's
  *  destinations — the menu button then shows the gold active state
@@ -54,31 +63,6 @@ function menuIsActive(menu: Menu, pathname: string): boolean {
   return menu.items.some((item) => path === item.to || path.startsWith(`${item.to}/`));
 }
 
-function BriefcaseIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <rect x="2" y="7" width="20" height="14" rx="2" />
-      <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
-    </svg>
-  );
-}
-function CapIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M22 10L12 5 2 10l10 5 10-5z" />
-      <path d="M6 12.5V17c0 1.66 2.69 3 6 3s6-1.34 6-3v-4.5" />
-      <path d="M22 10v6" />
-    </svg>
-  );
-}
-function BookIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
-      <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
-    </svg>
-  );
-}
 function ChevronIcon({ open }: { open: boolean }) {
   return (
     <svg
@@ -127,13 +111,6 @@ function HomeIcon() {
     </svg>
   );
 }
-function ToolsIcon() {
-  return (
-    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
-    </svg>
-  );
-}
 function LanguageIcon() {
   return (
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -143,23 +120,27 @@ function LanguageIcon() {
     </svg>
   );
 }
-function LibraryIcon() {
+function BellIcon() {
   return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
-      <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
-      <path d="M9 7h7" />
-      <path d="M9 11h7" />
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+      <path d="M13.73 21a2 2 0 0 1-3.46 0" />
     </svg>
   );
 }
-function DocIcon() {
+function UserIcon() {
   return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-      <path d="M14 2v6h6" />
-      <path d="M9 13h6" />
-      <path d="M9 17h6" />
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+      <circle cx="12" cy="7" r="4" />
+    </svg>
+  );
+}
+function CalendarIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="3" y="4" width="18" height="18" rx="2" />
+      <path d="M16 2v4M8 2v4M3 10h18" />
     </svg>
   );
 }
@@ -167,13 +148,13 @@ function DocIcon() {
 /**
  * Header language dropdown (phased 8-language rollout, 28 Nov 2026 —
  * SUPERSEDES the 24 Nov 2026 two-language toggle): a globe-icon button
- * at the top-right, beside the profile, showing the CURRENT language's
- * native name, opening a menu of all 8 live languages (native name +
- * English name). Picking one switches the WHOLE website to that
- * language — same page under the new /:lang prefix. It reads/writes
- * the same `lang` as the Settings language selector, so the two stay
- * in sync. Rendered twice (desktop actions + mobile actions) — CSS
- * shows exactly one per viewport.
+ * showing the CURRENT language's native name, opening a menu of all 8
+ * live languages (native name + English name). Picking one switches
+ * the WHOLE website to that language — same page under the new /:lang
+ * prefix. It reads/writes the same `lang` as the Settings language
+ * selector, so the two stay in sync. Lives in the top utility bar
+ * (owner mockup 2, 30 Nov 2026) — the bar is always visible, so the
+ * switcher is reachable on desktop and mobile alike.
  */
 function LangDropdown() {
   const { lang, setLanguage, t } = useLanguage();
@@ -264,6 +245,108 @@ function LangDropdown() {
   );
 }
 
+/**
+ * Top utility bar (owner mockup 2, 30 Nov 2026): dark green, full
+ * width, above the header. The date is DYNAMIC — today's real date
+ * via Intl (bn-BD gives Bangla digits, "৩০ নভেম্বর, ২০২৬"; en-GB
+ * gives "30 November 2026") — never hardcoded, so it changes every
+ * day. Help → /support, the language switcher is the real
+ * LangDropdown, Register → /register (signed out only).
+ */
+function TopBar() {
+  const { t, lang } = useLanguage();
+  const { user, loading } = useAuth();
+  const { theme, toggleTheme } = useTheme();
+  const today = new Intl.DateTimeFormat(lang === 'bn' ? 'bn-BD' : 'en-GB', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  }).format(new Date());
+  return (
+    <div className="ev-topbar">
+      <span className="ev-topbar-date">
+        <CalendarIcon />
+        <span className="ev-topbar-date-label">{t({ bn: 'আজকের দিন:', en: 'Today:' })}</span>{' '}
+        <span>{today}</span>
+      </span>
+      <span className="ev-topbar-slogan">🎓 {t({ bn: 'সবার জন্য শিক্ষা, সবার জন্য eduvelto', en: 'Education for everyone, Eduvelto for everyone' })}</span>
+      <span className="ev-topbar-right">
+        <button
+          type="button"
+          className="ev-topbar-icon-btn"
+          aria-label={theme === 'dark' ? t({ bn: 'লাইট মোড', en: 'Light mode' }) : t({ bn: 'ডার্ক মোড', en: 'Dark mode' })}
+          aria-pressed={theme === 'dark'}
+          title={theme === 'dark' ? t({ bn: 'লাইট মোড', en: 'Light mode' }) : t({ bn: 'ডার্ক মোড', en: 'Dark mode' })}
+          onClick={() => {
+            toggleTheme();
+          }}
+        >
+          {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
+        </button>
+        <Link to="/support" className="ev-topbar-link">
+          <UserIcon /> {t({ bn: 'সাহায্য', en: 'Help' })}
+        </Link>
+        <span className="ev-topbar-sep" aria-hidden="true">
+          |
+        </span>
+        <LangDropdown />
+        {loading || user ? null : (
+          <>
+            <span className="ev-topbar-sep" aria-hidden="true">
+              |
+            </span>
+            <Link to="/register" className="ev-topbar-register">
+              <UserIcon /> {t({ bn: 'রেজিস্টার', en: 'Register' })}
+            </Link>
+          </>
+        )}
+      </span>
+    </div>
+  );
+}
+
+/**
+ * Bell — links to /opportunities, the real updates feed. There is NO
+ * notifications system: no panel, no unread state — the red dot is
+ * decorative (28 Nov 2026 completeness audit). Rendered twice
+ * (desktop actions + mobile actions) — CSS shows exactly one per
+ * viewport, same pattern as LangDropdown.
+ */
+function BellLink() {
+  const { t } = useLanguage();
+  return (
+    <Link to="/opportunities" className="ev-header-icon-btn ev-header-bell" aria-label={t({ bn: 'সর্বশেষ আপডেট', en: 'Latest updates' })}>
+      <BellIcon />
+      <span className="ev-header-bell-dot" aria-hidden="true" />
+    </Link>
+  );
+}
+
+/** Avatar circle (owner mockup 2): signed in → initial → /profile;
+ *  signed out → user icon → /login. Dashboard + Log out live on the
+ *  profile page and in the mobile menu. Rendered twice (desktop
+ *  actions + mobile actions) — CSS shows exactly one per viewport. */
+function AvatarLink() {
+  const { t } = useLanguage();
+  const { user, profile, loading } = useAuth();
+  const location = useLocation();
+  const back = loginState(location.pathname + location.search);
+  if (loading) return null;
+  if (user) {
+    const initial = (profile?.displayName ?? user?.email ?? '?').trim().charAt(0).toUpperCase() || '?';
+    return (
+      <Link to="/profile" className="ev-header-avatar" aria-label={t({ bn: 'প্রোফাইল', en: 'Profile' })}>
+        {initial}
+      </Link>
+    );
+  }
+  return (
+    <Link to="/login" state={back} className="ev-header-avatar" aria-label={t({ bn: 'লগইন', en: 'Log in' })}>
+      <UserIcon />
+    </Link>
+  );
+}
+
 const MENUS: Menu[] = [
   {
     // 30 Nov 2026 (verified per-page plan, Q1+Q8): the 8-item nav is
@@ -275,7 +358,6 @@ const MENUS: Menu[] = [
     id: 'library',
     bn: 'লাইব্রেরি',
     en: 'Library',
-    icon: <LibraryIcon />,
     items: [
       { to: '/library', bn: 'লাইব্রেরি', en: 'Library' },
       { to: '/class', bn: 'শ্রেণি বেছে নিন', en: 'Choose Your Class' },
@@ -289,7 +371,6 @@ const MENUS: Menu[] = [
     id: 'english',
     bn: 'ইংরেজি',
     en: 'English',
-    icon: <LanguageIcon />,
     items: [
       { to: '/english-course', bn: 'ইংলিশ কোর্স', en: 'English Course' },
       { to: '/english-course/level-1', bn: 'লেভেল ১ — শিখতে শুরু করুন', en: 'Level 1 — Start Learning' },
@@ -307,7 +388,6 @@ const MENUS: Menu[] = [
     id: 'dictionary',
     bn: 'ডিকশনারি',
     en: 'Dictionary',
-    icon: <BookIcon />,
     items: [
       { to: '/dictionary', bn: 'ডিকশনারি হোম', en: 'Dictionary Home' },
       { to: '/dictionary', bn: 'ইংরেজি থেকে বাংলা', en: 'English to Bangla' },
@@ -331,7 +411,6 @@ const MENUS: Menu[] = [
     id: 'jobs',
     bn: 'চাকরি',
     en: 'Jobs',
-    icon: <BriefcaseIcon />,
     items: [
       // LIVE since 22 Nov 2026 — no "শীঘ্রই আসছে" chips (removed
       // 24 Nov 2026 homepage redesign; the audit's P0-2).
@@ -348,7 +427,6 @@ const MENUS: Menu[] = [
     id: 'admissions',
     bn: 'ভর্তি',
     en: 'Admission',
-    icon: <CapIcon />,
     items: [
       // LIVE since 22 Nov 2026 — no "শীঘ্রই আসছে" chips (removed
       // 24 Nov 2026 homepage redesign; the audit's P0-2).
@@ -368,7 +446,6 @@ const MENUS: Menu[] = [
     id: 'tools',
     bn: 'টুলস',
     en: 'Tools',
-    icon: <ToolsIcon />,
     items: [
       { to: '/tools', bn: 'সব টুল দেখুন', en: 'All Tools' },
       { to: '/tools/ssc-hsc-gpa-calculator', bn: 'জিপিএ ক্যালকুলেটর', en: 'GPA Calculator' },
@@ -387,7 +464,6 @@ const MENUS: Menu[] = [
     id: 'question-maker',
     bn: 'প্রশ্নপত্র তৈরি',
     en: 'Question Maker',
-    icon: <DocIcon />,
     items: [
       { to: '/question-paper-generator', bn: 'প্রশ্নপত্র জেনারেটর', en: 'Question Paper Generator' },
       { to: '/question-maker', bn: 'প্রশ্নপত্র তৈরি', en: 'Question Maker' },
@@ -422,71 +498,79 @@ const SECONDARY: MenuItem[] = [
 ];
 
 /**
- * Header actions: search + theme + language + Support + auth controls.
+ * Header actions: real search box + bell + avatar.
  *
  * Rendered TWICE — once as a direct <header> child (desktop, >=861px)
  * and once inside the <nav> (mobile menu, <=860px) — CSS shows exactly
  * one per viewport (same pattern as LangDropdown). The `suffix`
- * keeps the search input id unique across the two copies.
- *
- * bn/en layout parity (27 Nov 2026, Image Compressor report): these
- * actions must sit on the LOGO row, not inside the wrapping nav —
- * with the actions inside the nav, the English nav labels (~250px
- * wider than Bangla) pushed the nav to a second row at 1280px, so
- * the header was 168px in English vs 122px in Bangla and every tool
- * + result preview sat 46px lower in English. Each copy keeps its
- * own search-query state (only one copy is ever visible).
+ * keeps the search input id unique across the two copies. Each copy
+ * keeps its own search-query state (only one copy is ever visible).
+ * The mobile copy also carries the auth links (Dashboard / Profile /
+ * Log out, or Log in) — on desktop those live on the profile page.
  */
-function HeaderActions() {
+function HeaderActions({ suffix }: { suffix: 'desktop' | 'mobile' }) {
   const { t, tTab } = useLanguage();
-  const { user, profile, loading, signOut } = useAuth();
-  const { theme, toggleTheme } = useTheme();
+  const { user, loading, signOut } = useAuth();
   const location = useLocation();
+  const navigate = useNavigate();
   // Sections audit (24 Nov 2026): return here after sign-in.
   const back = loginState(location.pathname + location.search);
+  const [query, setQuery] = useState('');
+
+  function runHeaderSearch(e: React.FormEvent) {
+    e.preventDefault();
+    const q = query.trim();
+    navigate(q ? `/search?q=${encodeURIComponent(q)}` : '/search');
+  }
 
   return (
     <span className="ev-header-actions">
-      {/* 30 Nov 2026 (owner mockup): the header shows a search ICON,
-          not a full search box — it opens /search, where the real
-          search input lives (books + jobs + opportunities + services). */}
-      <NavLink to="/search" className="ev-header-icon-btn" aria-label={t({ bn: 'খুঁজুন', en: 'Search' })}>
-        <SearchIcon />
-      </NavLink>
-      <button
-        type="button"
-        className="ev-header-icon-btn"
-        aria-label={theme === 'dark' ? t({ bn: 'লাইট মোড', en: 'Light mode' }) : t({ bn: 'ডার্ক মোড', en: 'Dark mode' })}
-        aria-pressed={theme === 'dark'}
-        title={theme === 'dark' ? t({ bn: 'লাইট মোড', en: 'Light mode' }) : t({ bn: 'ডার্ক মোড', en: 'Dark mode' })}
-        onClick={() => {
-          toggleTheme();
-        }}
-      >
-        {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
-      </button>
-      {/* Language dropdown — top-right, beside the profile (8 live languages, 28 Nov 2026). */}
-      <LangDropdown />
-      {loading ? null : user ? (
+      {/* Owner mockup 2 (30 Nov 2026): a real search box with a round
+          dark-green button — it goes to /search, where the real
+          search input lives (books + jobs + opportunities +
+          services). */}
+      <form className="ev-header-search" onSubmit={runHeaderSearch} role="search">
+        <label
+          htmlFor={`ev-header-search-${suffix}`}
+          style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)' }}
+        >
+          {t({ bn: 'খুঁজুন', en: 'Search' })}
+        </label>
+        <input
+          id={`ev-header-search-${suffix}`}
+          type="search"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder={t({ bn: 'কিছু খুঁজুন...', en: 'Search...' })}
+        />
+        <button type="submit" aria-label={t({ bn: 'খুঁজুন', en: 'Search' })}>
+          <SearchIcon />
+        </button>
+      </form>
+      {suffix === 'desktop' ? (
         <>
-          <NavLink to="/dashboard" className={({ isActive }) => `ev-navlink${isActive ? ' ev-navlink-active' : ''}`}>
-            {tTab({ bn: 'ড্যাশবোর্ড', en: 'Dashboard' })}
-          </NavLink>
-          <NavLink to="/profile" className={({ isActive }) => `ev-navlink${isActive ? ' ev-navlink-active' : ''}`}>
-            {profile?.displayName ?? tTab({ bn: 'প্রোফাইল', en: 'Profile' })}
-          </NavLink>
-          <button type="button" onClick={() => void signOut()} className="ev-btn ev-btn-sm ev-header-btn-outline">
-            {t({ bn: 'লগআউট', en: 'Log out' })}
-          </button>
+          <BellLink />
+          <AvatarLink />
         </>
       ) : (
         <>
-          <NavLink to="/login" state={back} className="ev-btn ev-btn-sm ev-header-btn-login">
-            {t({ bn: 'লগইন', en: 'Log in' })}
-          </NavLink>
-          <NavLink to="/register" state={back} className="ev-btn ev-btn-sm ev-header-btn-register">
-            {t({ bn: 'শুরু করুন →', en: 'Get Started →' })}
-          </NavLink>
+          {loading ? null : user ? (
+            <>
+              <NavLink to="/dashboard" className={({ isActive }) => `ev-navlink${isActive ? ' ev-navlink-active' : ''}`}>
+                {tTab({ bn: 'ড্যাশবোর্ড', en: 'Dashboard' })}
+              </NavLink>
+              <NavLink to="/profile" className={({ isActive }) => `ev-navlink${isActive ? ' ev-navlink-active' : ''}`}>
+                {tTab({ bn: 'প্রোফাইল', en: 'Profile' })}
+              </NavLink>
+              <button type="button" onClick={() => void signOut()} className="ev-btn ev-btn-sm ev-header-btn-outline">
+                {t({ bn: 'লগআউট', en: 'Log out' })}
+              </button>
+            </>
+          ) : (
+            <NavLink to="/login" state={back} className="ev-btn ev-btn-sm ev-header-btn-login">
+              {t({ bn: 'লগইন', en: 'Log in' })}
+            </NavLink>
+          )}
         </>
       )}
     </span>
@@ -495,8 +579,7 @@ function HeaderActions() {
 
 export default function HeaderNav() {
   const { t, tTab, tabLang } = useLanguage();
-  const { user, profile, loading } = useAuth();
-  const { theme, toggleTheme } = useTheme();
+  const { profile } = useAuth();
   const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState<string | null>(null);
@@ -529,111 +612,109 @@ export default function HeaderNav() {
     };
   }, [openMenu]);
 
-  const initial = (profile?.displayName ?? user?.email ?? '?').trim().charAt(0).toUpperCase() || '?';
-
   return (
-    <header className="ev-header" ref={navRef}>
-      <Link to={langUrl('/', tabLang)} style={{ display: 'inline-flex', alignItems: 'center', textDecoration: 'none', flex: 'none' }} aria-label={t({ bn: 'Eduvelto — হোম', en: 'Eduvelto — Home' })}>
-        <img src="/logo-white.png" alt="Eduvelto" style={{ height: 44, width: 'auto', display: 'block' }} />
-      </Link>
+    <div className="ev-header-wrap">
+      <TopBar />
+      <header className="ev-header" ref={navRef}>
+        <Link to={langUrl('/', tabLang)} className="ev-header-brand" aria-label={t({ bn: 'Eduvelto — হোম', en: 'Eduvelto — Home' })}>
+          <img src="/symbol.png" alt="Eduvelto" className="ev-header-symbol" />
+          <span className="ev-header-brand-text">
+            <span className="ev-header-wordmark">Eduvelto</span>
+            <span className="ev-header-tagline2">
+              Learn Without Limits,
+              <br />
+              Grow Beyond Horizons.
+            </span>
+          </span>
+        </Link>
 
-      {/* Mobile-only: theme toggle + avatar (signed in). The
-          notifications bell is hidden (28 Nov 2026 completeness
-          audit) — notifications do not exist yet and the bell only
-          opened a "coming soon" note. */}
-      <span className="ev-header-mobile-actions">
-        <button
-          type="button"
-          className="ev-header-icon-btn"
-          aria-label={theme === 'dark' ? t({ bn: 'লাইট মোড', en: 'Light mode' }) : t({ bn: 'ডার্ক মোড', en: 'Dark mode' })}
-          aria-pressed={theme === 'dark'}
-          onClick={toggleTheme}
-        >
-          {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
-        </button>
-        {/* Language dropdown — top-right, beside the profile (8 live languages, 28 Nov 2026). */}
-        <LangDropdown />
-        {loading ? null : user ? (
-          <Link to="/profile" className="ev-header-avatar" aria-label={t({ bn: 'প্রোফাইল', en: 'Profile' })}>
-            {initial}
-          </Link>
-        ) : null}
-      </span>
-
-      <button
-        type="button"
-        className="ev-menu-btn"
-        aria-expanded={menuOpen}
-        aria-controls="ev-main-nav"
-        aria-label={menuOpen ? t({ bn: 'মেনু বন্ধ করুন', en: 'Close menu' }) : t({ bn: 'মেনু খুলুন', en: 'Open menu' })}
-        onClick={() => setMenuOpen((o) => !o)}
-      >
-        {menuOpen ? `✕ ${t({ bn: 'বন্ধ', en: 'Close' })}` : `☰ ${t({ bn: 'মেনু', en: 'Menu' })}`}
-      </button>
-
-      {/* Desktop actions (search + theme + language + Support + auth)
-          live on the LOGO row as a direct <header> child — NOT inside
-          the <nav> (bn/en parity, 27 Nov 2026: inside the wrapping nav
-          they pushed the English nav to a second row at 1280px). The
-          mobile-menu copy lives inside the <nav> below; CSS shows
-          exactly one per viewport. */}
-      <HeaderActions />
-
-      <nav aria-label={t({ bn: 'প্রধান মেনু', en: 'Main menu' })} id="ev-main-nav" className={`ev-header-nav${menuOpen ? ' ev-header-nav-open' : ''}`}>
-        <NavLink to={langUrl('/', tabLang)} end className={({ isActive }) => `ev-hnav-home${isActive ? ' ev-hnav-home-active' : ''}`}>
-          <HomeIcon /> {tTab({ bn: 'হোম', en: 'Home' })}
-        </NavLink>
-        {MENUS.map((menu) => {
-          const open = openMenu === menu.id;
-          const active = menuIsActive(menu, location.pathname);
-          return (
-            <div key={menu.id} className="ev-hnav-drop">
-              <button
-                type="button"
-                className={`ev-hnav-drop-btn${open ? ' ev-hnav-drop-btn-open' : ''}${active ? ' ev-hnav-drop-btn-active' : ''}`}
-                aria-expanded={open}
-                aria-haspopup="true"
-                onClick={() => setOpenMenu(open ? null : menu.id)}
-              >
-                {menu.icon} {tTab({ bn: menu.bn, en: menu.en })} <ChevronIcon open={open} />
-              </button>
-              {open ? (
-                <div className="ev-hnav-panel" role="menu">
-                  {menu.items.map((item) => (
-                    <NavLink key={`${item.to}-${item.bn}`} to={item.to} className="ev-hnav-panel-link" role="menuitem">
-                      <span>{t({ bn: item.bn, en: item.en })}</span>
-                      {item.soon ? (
-                        <span className="ev-hnav-soon-chip">
-                          {t({ bn: 'শীঘ্রই আসছে', en: 'Coming soon' })}
-                        </span>
-                      ) : null}
-                    </NavLink>
-                  ))}
-                </div>
-              ) : null}
-            </div>
-          );
-        })}
-
-        {/* Secondary pages — desktop keeps them out of the mockup nav;
-            they stay reachable from the mobile menu + footer. */}
-        <span className="ev-hnav-secondary">
-          {SECONDARY.map((item) => (
-            <NavLink key={item.to} to={item.to} className={({ isActive }) => `ev-navlink${isActive ? ' ev-navlink-active' : ''}`}>
-              {tTab({ bn: item.bn, en: item.en })}
-            </NavLink>
-          ))}
-          {profile?.role === 'owner' ? (
-            <NavLink to="/admin" className={({ isActive }) => `ev-navlink${isActive ? ' ev-navlink-active' : ''}`} style={{ color: 'var(--amber-deep)', fontWeight: 700 }}>
-              {tTab({ bn: 'অ্যাডমিন', en: 'Admin' })}            </NavLink>
-          ) : null}
+        {/* Mobile-only: bell + avatar (signed in). Theme + language
+            live in the top bar (always visible); the notifications
+            bell links to /opportunities — notifications do not exist
+            yet and the bell never opened a "coming soon" note. */}
+        <span className="ev-header-mobile-actions">
+          <BellLink />
+          <AvatarLink />
         </span>
 
-        {/* Mobile-menu copy of the header actions (visible <=860px
-            when the menu is open; the desktop copy above is the
-            direct <header> child). */}
-        <HeaderActions />
-      </nav>
-    </header>
+        <button
+          type="button"
+          className="ev-menu-btn"
+          aria-expanded={menuOpen}
+          aria-controls="ev-main-nav"
+          aria-label={menuOpen ? t({ bn: 'মেনু বন্ধ করুন', en: 'Close menu' }) : t({ bn: 'মেনু খুলুন', en: 'Open menu' })}
+          onClick={() => setMenuOpen((o) => !o)}
+        >
+          {menuOpen ? `✕ ${t({ bn: 'বন্ধ', en: 'Close' })}` : `☰ ${t({ bn: 'মেনু', en: 'Menu' })}`}
+        </button>
+
+        <nav aria-label={t({ bn: 'প্রধান মেনু', en: 'Main menu' })} id="ev-main-nav" className={`ev-header-nav${menuOpen ? ' ev-header-nav-open' : ''}`}>
+          <NavLink to={langUrl('/', tabLang)} end className={({ isActive }) => `ev-hnav-home${isActive ? ' ev-hnav-home-active' : ''}`}>
+            <HomeIcon /> {tTab({ bn: 'হোম', en: 'Home' })}
+          </NavLink>
+          {MENUS.map((menu) => {
+            const open = openMenu === menu.id;
+            const active = menuIsActive(menu, location.pathname);
+            return (
+              <div key={menu.id} className="ev-hnav-drop">
+                <button
+                  type="button"
+                  className={`ev-hnav-drop-btn${open ? ' ev-hnav-drop-btn-open' : ''}${active ? ' ev-hnav-drop-btn-active' : ''}`}
+                  aria-expanded={open}
+                  aria-haspopup="true"
+                  onClick={() => setOpenMenu(open ? null : menu.id)}
+                >
+                  {tTab({ bn: menu.bn, en: menu.en })} <ChevronIcon open={open} />
+                </button>
+                {open ? (
+                  <div className="ev-hnav-panel" role="menu">
+                    {menu.items.map((item) => (
+                      <NavLink key={`${item.to}-${item.bn}`} to={item.to} className="ev-hnav-panel-link" role="menuitem">
+                        <span>{t({ bn: item.bn, en: item.en })}</span>
+                        {item.soon ? (
+                          <span className="ev-hnav-soon-chip">
+                            {t({ bn: 'শীঘ্রই আসছে', en: 'Coming soon' })}
+                          </span>
+                        ) : null}
+                      </NavLink>
+                    ))}
+                  </div>
+                ) : null}
+              </div>
+            );
+          })}
+
+          {/* Secondary pages — desktop keeps them out of the mockup nav;
+              they stay reachable from the mobile menu + footer. */}
+          <span className="ev-hnav-secondary">
+            {SECONDARY.map((item) => (
+              <NavLink key={item.to} to={item.to} className={({ isActive }) => `ev-navlink${isActive ? ' ev-navlink-active' : ''}`}>
+                {tTab({ bn: item.bn, en: item.en })}
+              </NavLink>
+            ))}
+            {profile?.role === 'owner' ? (
+              <NavLink to="/admin" className={({ isActive }) => `ev-navlink${isActive ? ' ev-navlink-active' : ''}`} style={{ color: 'var(--amber-deep)', fontWeight: 700 }}>
+                {tTab({ bn: 'অ্যাডমিন', en: 'Admin' })}
+              </NavLink>
+            ) : null}
+          </span>
+
+          {/* Mobile-menu copy of the header actions (visible <=860px
+              when the menu is open; the desktop copy below is the
+              direct <header> child). */}
+          <HeaderActions suffix="mobile" />
+        </nav>
+
+        {/* Desktop actions (search + bell + avatar) live on the logo
+            row as a direct <header> child — NOT inside the <nav>
+            (bn/en parity, 27 Nov 2026: inside the wrapping nav they
+            pushed the English nav to a second row at 1280px). The
+            mobile-menu copy lives inside the <nav> above; CSS shows
+            exactly one per viewport. */}
+        <HeaderActions suffix="desktop" />
+
+        <span className="ev-header-gold-edge" aria-hidden="true" />
+      </header>
+    </div>
   );
 }

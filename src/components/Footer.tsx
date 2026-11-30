@@ -115,7 +115,7 @@ export default function Footer() {
             <img src="/logo-white.png" alt="Eduvelto" style={{ height: 36, width: 'auto', display: 'block' }} />
           </Link>
           <p style={{ margin: '12px 0 0', fontSize: 14, lineHeight: 1.7 }}>
-            {t({ bn: 'শেখো, এগিয়ে যাও, স্বপ্ন গড়ো', en: 'Learn, Grow, Achieve.' })}
+            {t({ bn: 'Learn Without Limits, Grow Beyond Horizons.', en: 'Learn Without Limits, Grow Beyond Horizons.' })}
             <br />
             {t({ bn: 'বাংলাদেশের শিক্ষার্থীদের জন্য বিনামূল্যে ডিজিটাল শিক্ষা।', en: 'Free digital education for the students of Bangladesh.' })}
           </p>

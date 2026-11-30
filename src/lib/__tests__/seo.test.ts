@@ -480,9 +480,12 @@ describe('resolveRouteSeo — public routes', () => {
     // self-promotion. Description reworded in brand-SEO wave 12
     // (189 → 150 chars) to fit the <=160 limit; "জাতীয়
     // বিশ্ববিদ্যালয়" and "জীবনসেবা" dropped, the rest kept.
+    // Owner headline (30 Nov 2026) prepended; "প্রাথমিক শিক্ষক"
+    // and "ডিজিটাল লাইব্রেরি" dropped to stay within 160 chars
+    // (157 chars).
     expect(seo!.title).toBe('Eduvelto — বাংলাদেশের ফ্রি শিক্ষা প্ল্যাটফর্ম');
     expect(seo!.description).toBe(
-      'Eduvelto — বাংলাদেশের ফ্রি শিক্ষা প্ল্যাটফর্ম: BCS, ব্যাংক, প্রাথমিক শিক্ষক, NTRCA ও ভর্তি প্রস্তুতি, MCQ পরীক্ষা ও ডিজিটাল লাইব্রেরি — সম্পূর্ণ ফ্রি।',
+      'Learn Without Limits, Grow Beyond Horizons. Eduvelto — বাংলাদেশের ফ্রি শিক্ষা প্ল্যাটফর্ম: BCS, ব্যাংক, NTRCA ও ভর্তি প্রস্তুতি, MCQ পরীক্ষা — সম্পূর্ণ ফ্রি।',
     );
     expect(seo!.title).not.toContain('সেরা');
     expect(seo!.description).not.toContain('সেরা');

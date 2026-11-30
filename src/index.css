@@ -647,31 +647,170 @@ a:hover {
   box-shadow: inset 0 -3px 0 var(--teal);
 }
 
-/* ---- App header (DEEP GREEN, sticky — owner mockup 30 Nov 2026) ----
-   Premium Deep Green + Elegant Gold (master plan §2). The header is
-   deep green in BOTH themes — it is the brand header, not a themed
-   surface — so the logo is always /logo-white.png. The old light
-   header (21 Nov 2026) is gone. */
-.ev-header {
+/* ---- Sticky header wrapper (owner mockups 2 + 3, 30 Nov 2026) ----
+   The top utility bar + white header stick together at the top.
+   The header itself is NOT sticky — the wrapper is. */
+.ev-header-wrap {
   position: sticky;
   top: 0;
   z-index: 50;
+}
+
+/* ---- Top utility bar (dark green, owner mockup 2, 30 Nov 2026) ----
+   Dynamic date (left), centre slogan, right: theme toggle | Help |
+   language switcher | gold Register (signed out only). Full width,
+   above the white header. */
+.ev-topbar {
+  display: flex;
+  align-items: center;
+  gap: 10px 16px;
+  padding: 7px 16px;
   background: #0a3d2c;
   color: #fff;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.ev-topbar-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.ev-topbar-slogan {
+  flex: 1;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ev-topbar-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  white-space: nowrap;
+}
+.ev-topbar-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+.ev-topbar-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+.ev-topbar-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #fff;
+  text-decoration: none;
+}
+.ev-topbar-link:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+.ev-topbar-sep {
+  color: rgba(255, 255, 255, 0.45);
+}
+.ev-topbar-register {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--amber);
+  color: #142b3b;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.ev-topbar-register:hover {
+  background: #e5b45a;
+  color: #142b3b;
+  text-decoration: none;
+}
+
+/* ---- App header (WHITE, owner mockups 2 + 3, 30 Nov 2026) ----
+   White background, dark-green brand + dark nav text. The old deep
+   green header is gone (the top bar above carries the dark green
+   now). Brand + nav + actions share one flex row; the row wraps
+   when the viewport forces it (narrow desktop: the nav drops to a
+   second row, centred). */
+.ev-header {
+  position: relative;
+  background: var(--card);
+  color: var(--heading);
   padding: 10px 16px;
   display: flex;
   flex-wrap: wrap;
-  gap: 12px 16px;
+  gap: 8px 16px;
   align-items: center;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 2px 8px rgba(13, 30, 41, 0.25);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 2px 8px rgba(13, 30, 41, 0.12);
+}
+.ev-header-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  flex: none;
+  min-width: 0;
+}
+.ev-header-brand:hover {
+  text-decoration: none;
+}
+.ev-header-symbol {
+  height: 46px;
+  width: auto;
+  display: block;
+  flex: none;
+}
+.ev-header-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+  min-width: 0;
+}
+.ev-header-wordmark {
+  font-family: var(--font-head);
+  font-size: 25px;
+  font-weight: 800;
+  color: #0a3d2c;
+  letter-spacing: -0.01em;
+}
+.ev-header-tagline2 {
+  font-size: 11.5px;
+  font-style: italic;
+  color: #0a3d2c;
+  white-space: nowrap;
+}
+/* The gold diagonal accent at the far right edge (mockup). */
+.ev-header-gold-edge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 16px;
+  background: linear-gradient(180deg, #d9a441, #e5b45a);
+  clip-path: polygon(45% 0, 100% 0, 100% 100%, 0 100%);
+  pointer-events: none;
 }
 .ev-header-nav {
   display: flex;
   flex-wrap: wrap;
   gap: 2px 4px;
-  margin-left: auto;
+  flex: 1 1 auto;
+  justify-content: center;
   align-items: center;
+  min-width: 0;
 }
 .ev-header :focus-visible {
   outline-color: var(--amber);
@@ -682,17 +821,17 @@ a:hover {
   min-width: 44px;
   min-height: 44px;
   padding: 8px 12px;
-  border: 1px solid rgba(255, 255, 255, 0.4);
+  border: 1px solid var(--line-strong);
   border-radius: 10px;
   background: transparent;
-  color: #fff;
+  color: var(--heading);
   font-family: var(--font-body);
   font-size: 15px;
   font-weight: 600;
   cursor: pointer;
 }
 .ev-menu-btn:hover {
-  background: rgba(255, 255, 255, 0.12);
+  background: var(--hover);
 }
 .ev-menu-btn:focus-visible {
   outline: 3px solid var(--amber);
@@ -744,7 +883,46 @@ a:hover {
     padding: 10px 12px;
     gap: 8px 12px;
   }
-  .ev-header-tagline {
+  .ev-header-symbol {
+    height: 38px;
+  }
+  .ev-header-wordmark {
+    font-size: 22px;
+  }
+}
+/* Top bar on small screens: the centre slogan goes first, then the
+   Help link and the date label — the date itself, theme toggle,
+   language globe and Register stay. */
+@media (max-width: 768px) {
+  .ev-topbar-slogan {
+    display: none;
+  }
+}
+@media (max-width: 560px) {
+  .ev-topbar {
+    padding: 6px 12px;
+    gap: 8px;
+  }
+  .ev-topbar .ev-topbar-link {
+    display: none;
+  }
+  .ev-topbar-date-label {
+    display: none;
+  }
+  .ev-topbar .ev-header-lang-btn > span,
+  .ev-topbar .ev-header-lang-btn > svg:last-child {
+    display: none;
+  }
+  .ev-topbar .ev-header-lang-btn {
+    padding: 0 6px;
+  }
+}
+/* Brand tagline: hidden below 1400px so the 8 nav tabs fit on one
+   header row at 1280px in both languages (measured: with the
+   tagline the English row is ~30px over). The mockup is 1600px
+   wide, where the tagline shows. */
+@media (max-width: 1400px) {
+  .ev-header-tagline2 {
     display: none;
   }
 }
@@ -1622,26 +1800,29 @@ a:hover {
 /* ---- Homepage redesign (21 Nov 2026) ---- */
 
 /* HeaderNav: Home pill, dropdowns, icon buttons, auth buttons, notes. */
+/* Home pill (owner mockup 2): dark green, white text + home icon.
+   The old gold pill is gone — gold is now only the active ring
+   and the top-bar Register button. */
 .ev-hnav-home {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   padding: 8px 16px;
   border-radius: 999px;
-  background: var(--amber);
-  color: #142b3b;
+  background: #0a3d2c;
+  color: #fff;
   font-size: 15px;
   font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
 }
 .ev-hnav-home:hover {
-  background: #e5b45a;
-  color: #142b3b;
+  background: #14532f;
+  color: #fff;
   text-decoration: none;
 }
 .ev-hnav-home-active {
-  box-shadow: inset 0 0 0 2px rgba(20, 43, 59, 0.4);
+  box-shadow: inset 0 0 0 2px var(--amber);
 }
 .ev-hnav-drop {
   position: relative;
@@ -1655,7 +1836,7 @@ a:hover {
   border: 0;
   border-radius: 8px;
   background: transparent;
-  color: #fff;
+  color: var(--heading);
   font-family: var(--font-body);
   font-size: 15px;
   font-weight: 600;
@@ -1663,10 +1844,10 @@ a:hover {
   cursor: pointer;
 }
 .ev-hnav-drop-btn:hover {
-  background: rgba(255, 255, 255, 0.12);
+  background: var(--hover);
 }
 .ev-hnav-drop-btn-open {
-  background: rgba(255, 255, 255, 0.12);
+  background: var(--hover);
   box-shadow: inset 0 -3px 0 var(--amber);
 }
 /* Gold active pill — the menu whose section the visitor is in
@@ -1748,17 +1929,34 @@ a:hover {
   border: 0;
   border-radius: 50%;
   background: transparent;
-  color: #fff;
+  color: var(--heading);
   text-decoration: none;
   cursor: pointer;
 }
 .ev-header-icon-btn:hover {
-  background: rgba(255, 255, 255, 0.12);
+  background: var(--hover);
   text-decoration: none;
 }
-/* Header language toggle (owner rule 22 Nov 2026): globe icon + target
-   language label ("EN" / "বাং"), top-right beside the profile. Pill
-   button, 40px tall to match the header icon buttons. */
+/* Bell (owner mockup 2): links to /opportunities; the red dot is
+   decorative — no unread state exists (see HeaderNav.tsx). */
+.ev-header-bell {
+  position: relative;
+}
+.ev-header-bell-dot {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #dc2626;
+  border: 2px solid var(--card);
+  pointer-events: none;
+}
+/* Header language toggle (owner rule 22 Nov 2026): globe icon +
+   current language's native name, in the TOP BAR on its dark green
+   (owner mockup 2) — white text, translucent border. Pill button,
+   40px tall to match the header icon buttons. */
 .ev-header-lang-btn {
   display: inline-flex;
   align-items: center;
@@ -1784,14 +1982,14 @@ a:hover {
 }
 .ev-header-btn-login {
   background: transparent;
-  border-color: var(--amber);
-  color: #fff;
+  border-color: #0a3d2c;
+  color: #0a3d2c;
   text-decoration: none;
 }
 .ev-header-btn-login:hover {
-  background: rgba(217, 164, 65, 0.16);
-  border-color: var(--amber);
-  color: #fff;
+  background: rgba(10, 61, 44, 0.08);
+  border-color: #0a3d2c;
+  color: #0a3d2c;
   text-decoration: none;
 }
 .ev-header-btn-register {
@@ -1836,14 +2034,15 @@ a:hover {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
-  background: var(--teal-deep);
+  background: #0a3d2c;
   color: #fff;
   font-size: 16px;
   font-weight: 800;
   text-decoration: none;
+  flex: none;
 }
 .ev-header-avatar:hover {
   color: #fff;
@@ -1888,16 +2087,16 @@ a:hover {
   }
   .ev-hnav-panel-link {
     white-space: normal;
-    color: #fff;
+    color: var(--heading);
   }
   .ev-hnav-panel-link:hover {
-    background: rgba(255, 255, 255, 0.12);
+    background: var(--hover);
   }
   .ev-header-nav .ev-navlink {
-    color: #fff;
+    color: var(--heading);
   }
   .ev-header-nav .ev-navlink:hover {
-    background: rgba(255, 255, 255, 0.12);
+    background: var(--hover);
   }
   .ev-hnav-secondary {
     display: flex;
@@ -1931,18 +2130,18 @@ a:hover {
    with the actions inside the wrapping nav the English nav wrapped
    to a second row — header 168px in English vs 122px in Bangla at
    1280px, shifting everything below by 46px. Fix: the actions live
-   on the logo row as a direct <header> child (HeaderNav.tsx) and
-   the nav is always its own full-width row on desktop, so the
-   header is 122px in both languages from 861px up. The nav copy of
-   the actions is the mobile-menu copy — hidden on desktop.
+   on the logo row as a direct <header> child (HeaderNav.tsx). The
+   nav shares the logo row from 861px up (owner mockups 2 + 3,
+   30 Nov 2026: brand | nav | actions in one row; the brand tagline
+   hides below 1400px so the 8 tabs fit at 1280px in both
+   languages); below 1280px the row wraps and the nav drops to a
+   second row, centred. The nav copy of the actions is the
+   mobile-menu copy — hidden on desktop.
    (b) Phones: the English tool description wraps to two lines while
    Bangla fits one (image-compressor: 54.4px vs 27.2px at 390px),
    shifting the tool + preview 27px lower in English. Fix: reserve
    two lines for the description below 560px. */
 @media (min-width: 861px) {
-  .ev-header-nav {
-    flex-basis: 100%;
-  }
   .ev-header-nav .ev-header-actions {
     display: none;
   }
@@ -3947,15 +4146,60 @@ html[data-theme="dark"] .ev-header {
 /* the seam.                                                          */
 /* ------------------------------------------------------------------ */
 
+/* Mockup 4 (owner 30 Nov 2026) + smaller band (owner 21:43):
+   dark-green strip, gold "Eduvelto Spotlight" label (fixed left),
+   scrolling track in the middle, gold Explore button (fixed right).
+   Band ~20-25% shorter than the old ticker: padding 5px/6px (was
+   8px/9px), item font 12px/13px (was 15px/16px), ayat 15px/17px
+   (was 19px/21px), line-height 1.4 (was 1.5). */
 .ev-announcement-ticker {
-  --ev-ticker-bg: #0a1f44;
-  display: block;
+  --ev-ticker-bg: #0a3d2c;
+  display: flex;
+  align-items: center;
+  gap: 10px;
   width: 100%;
   margin: 0;
-  padding: 8px 0;
+  padding: 5px 12px;
   overflow: hidden;
   background: var(--ev-ticker-bg);
   color: #ffffff;
+}
+.ev-ticker-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  color: var(--amber);
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.ev-ticker-divider {
+  flex: none;
+  width: 1px;
+  height: 16px;
+  background: rgba(255, 255, 255, 0.3);
+}
+.ev-ticker-viewport {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+.ev-ticker-explore {
+  flex: none;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--amber);
+  color: #142b3b;
+  font-size: 12.5px;
+  font-weight: 800;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.ev-ticker-explore:hover {
+  background: #e5b45a;
+  color: #142b3b;
+  text-decoration: none;
 }
 .ev-ticker-track {
   display: flex;
@@ -3971,19 +4215,22 @@ html[data-theme="dark"] .ev-header {
 }
 .ev-ticker-copy {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   flex-shrink: 0;
 }
 .ev-ticker-slot {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   flex-shrink: 0;
 }
 .ev-ticker-item {
-  padding: 0 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 8px;
   font-weight: 700;
-  font-size: 15px;
-  line-height: 1.5;
+  font-size: 12px;
+  line-height: 1.4;
   color: #ffffff;
   white-space: nowrap;
   text-decoration: none;
@@ -3992,28 +4239,66 @@ a.ev-ticker-item-offer:hover,
 a.ev-ticker-item-feature:hover {
   text-decoration: underline;
 }
+/* Mockup 4 badges: gold NEW (offers), blue TOOLS (the 282 tools),
+   green Jobs pill (Jobs feature). */
+.ev-ticker-badge {
+  flex: none;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  padding: 1px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.ev-ticker-badge-new {
+  background: var(--amber);
+  color: #142b3b;
+}
+.ev-ticker-badge-tools {
+  background: #2563eb;
+  color: #fff;
+}
+.ev-ticker-badge-jobs {
+  background: #16a34a;
+  color: #fff;
+}
+.ev-ticker-chevron {
+  flex: none;
+  color: rgba(255, 255, 255, 0.65);
+  font-weight: 700;
+  padding: 0 2px;
+}
 /* Ayat item: Arabic ONLY (owner 25 Nov 18:01) in Amiri/Naskh serif.
    The Arabic span is its own rtl run — never reshaped by the
    surrounding LTR flow. */
 .ev-ticker-ayat-ar {
   font-family: 'Amiri', 'Traditional Arabic', 'Noto Naskh Arabic', serif;
-  font-size: 19px;
-  padding: 0 8px;
-}
-.ev-ticker-sep {
-  color: rgba(255, 255, 255, 0.55);
+  font-size: 15px;
   padding: 0 6px;
 }
-/* Dark mode: lift the navy slightly so the strip still reads as a
-   distinct band on the dark page (--bg #0f1b24). */
-html[data-theme="dark"] .ev-announcement-ticker {
-  --ev-ticker-bg: #0d2650;
+/* Thin vertical divider between items (mockup 4) — replaces the
+   old "•" separator. */
+.ev-ticker-sep {
+  flex: none;
+  width: 1px;
+  height: 14px;
+  margin: 0 8px;
+  background: rgba(255, 255, 255, 0.3);
 }
 @media (min-width: 641px) {
-  .ev-announcement-ticker { padding: 9px 0; }
-  .ev-ticker-item { font-size: 16px; }
-  .ev-ticker-ayat-ar { font-size: 21px; }
+  .ev-announcement-ticker { padding: 6px 12px; }
+  .ev-ticker-item { font-size: 13px; }
+  .ev-ticker-ayat-ar { font-size: 17px; }
+  .ev-ticker-label { font-size: 14px; }
+  .ev-ticker-explore { font-size: 13px; }
   .ev-ticker-ayat-attr { font-size: 14px; }
+}
+/* Small screens: the Explore button hides — /tools stays reachable
+   from the nav and the pillar cards, and the track needs the room. */
+@media (max-width: 640px) {
+  .ev-ticker-explore {
+    display: none;
+  }
 }
 /* Reduced motion: no scrolling at all — the items wrap statically
    in a centered row (the track becomes a normal wrapping flex row). */

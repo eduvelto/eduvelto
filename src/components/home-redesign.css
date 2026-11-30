@@ -76,30 +76,77 @@
   .ev-hero2-chip:nth-child(5) { bottom: 10%; right: 5%; }
 }
 
+/* ---------- hero v3 (owner mockups 2 + 3, 30 Nov 2026) ---------- */
+/* Full-bleed photo background (generated illustrative imagery —
+   globe, campus, student with a green book, glowing open book;
+   see HomePage.tsx header) with a light left overlay so the dark
+   headline stays readable. Headline: "Learn Without Limits,"
+   dark green + "Grow Beyond Horizons." blue with a gold swoosh
+   underline. Floating glassmorphism icon chips over the photo's
+   right side (desktop only). The photo is an <img> (object-fit
+   cover), not a CSS background, so it lazy-loads like other
+   images. Stacks on mobile: text, then search, then pills. */
+.ev-hero3 { position: relative; overflow: hidden; }
+.ev-hero3-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.ev-hero3-overlay { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.6) 45%, rgba(255, 255, 255, 0.08) 75%, rgba(255, 255, 255, 0) 100%); }
+.ev-hero3-inner { position: relative; z-index: 2; max-width: 1240px; margin: 0 auto; padding: 44px 20px 60px; display: flex; flex-direction: column; align-items: flex-start; }
+.ev-hero3-title { margin: 0 0 12px; max-width: 640px; font-size: 30px; line-height: 1.12; font-family: var(--font-head); font-weight: 800; }
+.ev-hero3-title-green { color: #0a3d2c; }
+.ev-hero3-title-blue { position: relative; color: #1d4ed8; white-space: nowrap; }
+.ev-hero3-title-blue::after { content: ""; position: absolute; left: 0; right: 0; bottom: -8px; height: 5px; border-radius: 999px; background: linear-gradient(90deg, #d9a441, #e5b45a); transform: rotate(-1deg); }
+.ev-hero3-sub { margin: 0 0 22px; max-width: 600px; font-size: 18px; line-height: 1.5; font-weight: 600; color: #142b3b; }
+.ev-hero3-search { display: flex; align-items: center; gap: 0; width: min(620px, 100%); background: #fff; border: 1px solid var(--line-strong); border-radius: 999px; padding: 4px 4px 4px 16px; box-shadow: var(--shadow-md); }
+.ev-hero3-search > svg { flex: none; color: #0a3d2c; }
+.ev-hero3-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--ink); font-size: 15px; font-family: inherit; padding: 8px 10px; }
+.ev-hero3-search input:focus-visible { outline: 2px solid var(--teal-text); outline-offset: 2px; }
+.ev-hero3-search button { flex: none; border: 0; border-radius: 999px; padding: 10px 22px; background: #0a3d2c; color: #fff; font-size: 15px; font-weight: 700; font-family: inherit; cursor: pointer; white-space: nowrap; }
+.ev-hero3-search button:hover { background: #14532f; }
+.ev-hero3-popular { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 18px; }
+.ev-hero3-popular-label { display: inline-flex; align-items: center; gap: 5px; padding: 7px 14px; border-radius: 999px; background: #d9a441; color: #142b3b; font-size: 13.5px; font-weight: 800; white-space: nowrap; }
+.ev-hero3-pill { display: inline-flex; align-items: center; padding: 7px 14px; border-radius: 999px; background: #fff; border: 1px solid var(--line); color: var(--heading); font-size: 13.5px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.ev-hero3-pill:hover { border-color: var(--line-strong); box-shadow: var(--shadow-sm); text-decoration: none; }
+/* Floating glass chips (desktop only): translucent white, blur,
+   dark-green icons — the mockup's book / cap / globe / building /
+   AI chips over the photo's right side. Decorative (aria-hidden). */
+.ev-hero3-floats { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.ev-hero3-float { position: absolute; display: inline-flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 16px; background: rgba(255, 255, 255, 0.28); border: 1px solid rgba(255, 255, 255, 0.55); box-shadow: 0 4px 16px rgba(13, 30, 41, 0.18); color: #0a3d2c; backdrop-filter: blur(6px); }
+.ev-hero3-float svg { width: 28px; height: 28px; }
+.ev-hero3-float-book { right: 31%; top: 16%; }
+.ev-hero3-float-cap { right: 5%; top: 10%; }
+.ev-hero3-float-globe { right: 15%; top: 44%; }
+.ev-hero3-float-building { right: 4%; top: 52%; }
+.ev-hero3-float-chip { right: 11%; top: 72%; }
+/* Green + gold diagonal swooshes along the bottom edge (mockup). */
+.ev-hero3-swoosh { position: absolute; z-index: 1; pointer-events: none; }
+.ev-hero3-swoosh-left { left: -30px; bottom: -48px; width: 320px; height: 110px; background: #0a3d2c; transform: rotate(-8deg); }
+.ev-hero3-swoosh-left-gold { left: -30px; bottom: 52px; width: 320px; height: 7px; background: linear-gradient(90deg, #d9a441, #e5b45a); transform: rotate(-8deg); }
+.ev-hero3-swoosh-right { right: -50px; bottom: -48px; width: 300px; height: 110px; background: #0a3d2c; transform: rotate(8deg); }
+.ev-hero3-swoosh-right-gold { right: -50px; bottom: 52px; width: 300px; height: 7px; background: linear-gradient(90deg, #e5b45a, #d9a441); transform: rotate(8deg); }
+@media (min-width: 769px) {
+  .ev-hero3-inner { padding: 52px 24px 68px; }
+  .ev-hero3-title { font-size: 52px; }
+}
+@media (max-width: 768px) {
+  .ev-hero3-bg { object-position: 68% center; }
+  .ev-hero3-inner { padding: 30px 16px 40px; }
+  .ev-hero3-title { font-size: 30px; }
+  .ev-hero3-title-blue { white-space: normal; }
+  .ev-hero3-sub { font-size: 15.5px; }
+  .ev-hero3-floats { display: none; }
+  .ev-hero3-swoosh-left, .ev-hero3-swoosh-right { height: 70px; bottom: -36px; }
+  .ev-hero3-swoosh-left-gold, .ev-hero3-swoosh-right-gold { bottom: 26px; }
+}
+
 /* ---------- centred section heading (mockup: gold rules) ---------- */
 .ev-rd-center-head { display: flex; align-items: center; gap: 14px; margin: 0 0 16px; text-align: center; font-size: 24px; color: var(--heading); }
 .ev-rd-center-head::before, .ev-rd-center-head::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--amber)); }
 .ev-rd-center-head::after { background: linear-gradient(90deg, var(--amber), transparent); }
 
-/* ---------- pillar icon circles (brand: one deep-green circle) ---------- */
-.ev-rd-hub-icon { display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 50%; color: #fff; }
-.ev-rd-hub-icon svg { width: 26px; height: 26px; }
-/* Brand colours (30 Nov 2026, owner): all pillar icons share one
-   deep-green circle; gold is reserved for highlights/active elements. */
-.ev-rd-hub-green .ev-rd-hub-icon,
-.ev-rd-hub-blue .ev-rd-hub-icon,
-.ev-rd-hub-amber .ev-rd-hub-icon,
-.ev-rd-hub-purple .ev-rd-hub-icon,
-.ev-rd-hub-teal .ev-rd-hub-icon,
-.ev-rd-hub-library .ev-rd-hub-icon,
-.ev-rd-hub-qpg .ev-rd-hub-icon { background: #0a3d2c; }
-html[data-theme="dark"] .ev-rd-hub-green .ev-rd-hub-icon,
-html[data-theme="dark"] .ev-rd-hub-blue .ev-rd-hub-icon,
-html[data-theme="dark"] .ev-rd-hub-amber .ev-rd-hub-icon,
-html[data-theme="dark"] .ev-rd-hub-purple .ev-rd-hub-icon,
-html[data-theme="dark"] .ev-rd-hub-teal .ev-rd-hub-icon,
-html[data-theme="dark"] .ev-rd-hub-library .ev-rd-hub-icon,
-html[data-theme="dark"] .ev-rd-hub-qpg .ev-rd-hub-icon { background: #1e6b4a; }
+/* ---------- pillar icon circles (mockup 3, 30 Nov 2026) ---------- */
+/* Plain dark-green icons on the pastel cards — no circles. Gold
+   stays reserved for highlights/active elements. */
+.ev-rd-hub-icon { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: #0a3d2c; }
+.ev-rd-hub-icon svg { width: 34px; height: 34px; }
 
 /* ---------- Popular Tools (mockup: six pill tiles) ---------- */
 .ev-popular-tools .ev-rd-opp-tiles { grid-template-columns: repeat(2, 1fr); }
@@ -158,24 +205,29 @@ html[data-theme="dark"] .ev-home-sections .ev-home-card-skills .ev-home-card-ico
    and the row overflows horizontally on the owner's phone (seen
    25 Nov 2026 — the row scrolled sideways with cards cut off). */
 .ev-rd-hubs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
-.ev-rd-hub { display: flex; flex-direction: column; gap: 5px; border-radius: var(--radius); border: 1px solid var(--line); padding: 12px; text-decoration: none; color: var(--ink); background: var(--card); min-width: 0; }
+.ev-rd-hub { position: relative; display: flex; flex-direction: column; gap: 5px; border-radius: var(--radius); border: 1px solid var(--line); padding: 12px; text-decoration: none; color: var(--ink); background: var(--card); min-width: 0; }
 .ev-rd-hub:hover { border-color: var(--line-strong); box-shadow: var(--shadow-sm); }
-.ev-rd-hub-icon { font-size: 26px; line-height: 1; }
-.ev-rd-hub-icon svg { width: 26px; height: 26px; }
+/* Icon size lives in the pillar-icon block above. */
 .ev-rd-hub h2, .ev-rd-hub h3 { margin: 0; font-size: 15px; color: var(--heading); }
 .ev-rd-hub p { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--muted-ivory); }
 .ev-rd-hub-cta { margin-top: auto; padding-top: 6px; font-size: 13px; font-weight: 700; color: var(--teal-text); }
-/* Brand colours (30 Nov 2026, owner): NO pastel card tints — every hub
-   card is white on the warm-cream background. The tint classes stay in
-   the markup (card identity) but render identically. */
-.ev-rd-hub-green, .ev-rd-hub-blue, .ev-rd-hub-purple, .ev-rd-hub-amber, .ev-rd-hub-teal, .ev-rd-hub-rose, .ev-rd-hub-library, .ev-rd-hub-qpg { background: var(--card); border-color: var(--line); }
+/* Mockup 3 (30 Nov 2026): the pillar row carries the mockup's own
+   pastel tints — pale green / pale blue / pale yellow, rotating —
+   with a dark-green circular arrow at the bottom-right. The tints
+   are part of the approved mockup design; the no-pastel rule still
+   governs the section cards, strip and everything else. */
+.ev-rd-hub-green { background: #e6f4ea; border-color: #cfe8d8; }
+.ev-rd-hub-blue { background: #e8eefc; border-color: #d3ddf5; }
+.ev-rd-hub-amber { background: #fdf3d7; border-color: #f3e2ac; }
+.ev-rd-hub-purple, .ev-rd-hub-teal, .ev-rd-hub-rose, .ev-rd-hub-library, .ev-rd-hub-qpg { background: var(--card); border-color: var(--line); }
 .ev-rd-hub-note { display: inline-block; align-self: flex-start; font-size: 12px; font-weight: 700; color: var(--amber-dark-text); background: var(--amber-soft); border-radius: 999px; padding: 2px 10px; }
+.ev-rd-hub-stat { font-size: 12.5px; font-weight: 700; color: #0a3d2c; line-height: 1.4; }
+.ev-rd-hub-arrow { margin: auto 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; background: #0a3d2c; color: #fff; font-size: 17px; font-weight: 800; line-height: 1; }
 @media (min-width: 769px) {
-  /* Seven explore cards since Library + Question Maker joined the
-     grid (verified per-page plan, 30 Nov 2026) — four across on
-     desktop, so the row is 4 + 3. */
-  .ev-rd-hubs { grid-template-columns: repeat(4, 1fr); gap: 12px; }
-  .ev-rd-hub h2, .ev-rd-hub h3 { font-size: 16px; }
+  /* Seven explore cards in ONE row (owner mockup 3, 30 Nov 2026) —
+     the mockup shows all seven across, not 4 + 3. */
+  .ev-rd-hubs { grid-template-columns: repeat(7, 1fr); gap: 10px; }
+  .ev-rd-hub h2, .ev-rd-hub h3 { font-size: 15px; }
 }
 /* Dark mode: tint classes stay neutral — the base dark card applies. */
 /* Website audit (24 Nov 2026): --teal-deep (#12766e) is not redefined
@@ -311,26 +363,31 @@ html[data-theme="dark"] .ev-home-why-icon { background: #1e6b4a; }
 .ev-rd-updates a:hover { text-decoration: underline; }
 .ev-rd-updates span { display: block; margin-top: 2px; font-size: 13px; color: var(--muted-ivory); }
 
-/* ---------- header search (desktop) ---------- */
+/* ---------- header search (owner mockup 2, 30 Nov 2026) ---------- */
+/* Rounded box + ROUND dark-green button with a magnifier icon (the
+   mockup's button is a circle, not a text button). The input stays
+   150px — no focus growth: the 8-tab header row at 1280px has no
+   room for it. Hidden below 861px on the logo row; the mobile-menu
+   copy inside the nav shows instead (max-width: 860px rule below). */
 .ev-header-search { display: none; }
 @media (min-width: 861px) {
   .ev-header-search { display: flex; align-items: center; gap: 0; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--card); padding: 2px 2px 2px 12px; }
-  .ev-header-search input { width: 170px; border: 0; outline: 0; background: transparent; color: var(--ink); font-size: 14px; font-family: inherit; }
-  .ev-header-search input:focus { width: 220px; }
+  .ev-header-search input { width: 150px; border: 0; outline: 0; background: transparent; color: var(--ink); font-size: 14px; font-family: inherit; }
   /* Wave 7 a11y: the input kills its own outline (line above), so give it an
      explicit focus ring. Wave 9: var(--teal-text), not hardcoded teal-deep —
      #12766e measured 2.66:1 against the dark card (#1a2b38), below the 3:1
      focus-indicator bar; --teal-text is #12766e in light (unchanged) and
      #5cc8b8 in dark (~6.4:1). */
   .ev-header-search input:focus-visible { outline: 2px solid var(--teal-text); outline-offset: 2px; }
-  .ev-header-search button { flex: none; border: 0; border-radius: 999px; padding: 6px 12px; background: var(--teal-deep); color: #fff; font-size: 13px; font-weight: 700; font-family: inherit; cursor: pointer; }
+  .ev-header-search button { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border: 0; border-radius: 50%; background: #0a3d2c; color: #fff; cursor: pointer; }
+  .ev-header-search button:hover { background: #14532f; }
+  .ev-header-search button:focus-visible { outline: 2px solid var(--teal-text); outline-offset: 2px; }
 }
-
-/* bn/en parity (27 Nov 2026): narrow desktop keeps the focused
-   search input at 170px — growing it to 220px would push the
-   logo-row actions to a second row at 861-1100px. */
-@media (min-width: 861px) and (max-width: 1100px) {
-  .ev-header-search input:focus { width: 170px; }
+@media (max-width: 860px) {
+  /* Mobile-menu copy: the search box lives inside the open nav. */
+  .ev-header-nav .ev-header-search { display: flex; align-items: center; gap: 0; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--card); padding: 2px 2px 2px 12px; margin: 4px 0; }
+  .ev-header-nav .ev-header-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--ink); font-size: 15px; font-family: inherit; }
+  .ev-header-nav .ev-header-search button { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border: 0; border-radius: 50%; background: #0a3d2c; color: #fff; cursor: pointer; }
 }
 
 /* ---------- search page ---------- */
@@ -402,3 +459,65 @@ html[data-theme="dark"] .ev-home-tab:hover { background: rgba(92, 200, 184, 0.15
 .ev-footer-socials { display: flex; gap: 10px; margin-top: 12px; }
 .ev-footer-socials a { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; background: rgba(255, 255, 255, 0.1); color: #fff; text-decoration: none; font-weight: 800; font-size: 15px; }
 .ev-footer-socials a:hover { background: rgba(255, 255, 255, 0.22); }
+
+/* ---------- homepage trio (owner mockup 3, 30 Nov 2026) ---------- */
+/* Three cards in one row, directly below the pillar row: Popular
+   Tools (dark green), Latest Updates (white, real items only),
+   promo (graduation photo). Stack on mobile. */
+.ev-home-trio { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 20px; }
+@media (min-width: 769px) {
+  .ev-home-trio { grid-template-columns: repeat(3, 1fr); gap: 14px; }
+}
+.ev-home-trio-card { border-radius: var(--radius); border: 1px solid var(--line); background: var(--card); padding: 16px; min-width: 0; overflow: hidden; }
+.ev-home-trio-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.ev-home-trio-head h2 { margin: 0; font-size: 18px; color: var(--heading); }
+.ev-home-trio-head a { font-size: 13.5px; font-weight: 700; white-space: nowrap; }
+/* Popular Tools card: dark green, white text, gold "সব দেখুন". */
+.ev-home-trio-tools { background: #0a3d2c; border-color: #0a3d2c; color: #fff; }
+.ev-home-trio-tools h2 { color: #fff; }
+.ev-home-trio-tools .ev-home-trio-head a { color: var(--amber); }
+.ev-home-trio-tools-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.ev-home-trio-tool { display: flex; flex-direction: column; align-items: center; gap: 6px; text-decoration: none; color: #fff; font-size: 11.5px; font-weight: 700; line-height: 1.3; text-align: center; min-width: 0; }
+.ev-home-trio-tool:hover { color: #fff; text-decoration: none; }
+.ev-home-trio-tool-icon { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 12px; background: #fff; color: #0a3d2c; font-size: 22px; line-height: 1; }
+/* Latest Updates card: green-dot rows with the date on the right.
+   Same real data as the old Latest Updates section (opportunities
+   + guides, max 3 here) — the section moved into this card. */
+.ev-home-trio-updates { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.ev-home-trio-updates li { display: flex; align-items: baseline; gap: 8px; font-size: 13.5px; line-height: 1.5; min-width: 0; }
+.ev-home-trio-updates li::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: #16a34a; transform: translateY(-1px); }
+.ev-home-trio-updates a { color: var(--heading); font-weight: 700; text-decoration: none; min-width: 0; }
+.ev-home-trio-updates a:hover { text-decoration: underline; }
+.ev-home-trio-date { margin-left: auto; flex: none; font-size: 12px; color: var(--muted-ivory); white-space: nowrap; }
+.ev-home-trio-empty { margin: 0; font-size: 14px; color: var(--muted-ivory); line-height: 1.6; }
+/* Promo card: text left, graduation photo right. */
+.ev-home-trio-promo { display: flex; gap: 12px; background: #e6f4ea; border-color: #cfe8d8; }
+.ev-home-trio-promo-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.ev-home-trio-promo-body h2 { margin: 0; font-size: 18px; color: #0a3d2c; }
+.ev-home-trio-promo-body p { margin: 0; font-size: 14px; line-height: 1.6; color: var(--ink); }
+.ev-home-trio-promo-cta { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 999px; background: var(--amber); color: #142b3b; font-size: 14px; font-weight: 800; text-decoration: none; }
+.ev-home-trio-promo-cta:hover { background: #e5b45a; color: #142b3b; text-decoration: none; }
+.ev-home-trio-promo-img { flex: none; width: 42%; object-fit: cover; border-radius: 10px; align-self: stretch; }
+@media (max-width: 768px) {
+  .ev-home-trio-promo { flex-direction: column; }
+  .ev-home-trio-promo-img { width: 100%; height: 160px; }
+}
+
+/* ---------- featured courses (owner mockup 3, 30 Nov 2026) ---------- */
+/* ONLY real courses: English Level 1 is complete (12 lessons +
+   exam); Levels 2–5 are titles-only "coming soon" (verified plan,
+   30 Nov 2026). Five pastel cards in one row on desktop. */
+.ev-home-courses { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+@media (min-width: 769px) {
+  .ev-home-courses { grid-template-columns: repeat(5, 1fr); gap: 12px; }
+}
+.ev-home-course { display: flex; flex-direction: column; gap: 6px; border-radius: var(--radius); border: 1px solid var(--line); padding: 14px; text-decoration: none; color: var(--ink); background: var(--card); min-width: 0; }
+.ev-home-course:hover { border-color: var(--line-strong); box-shadow: var(--shadow-sm); text-decoration: none; }
+.ev-home-course h3 { margin: 0; font-size: 15px; color: var(--heading); }
+.ev-home-course p { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--muted-ivory); }
+.ev-home-course-meta { margin-top: auto; padding-top: 6px; font-size: 12.5px; font-weight: 700; color: #0a3d2c; }
+.ev-home-course-soon { align-self: flex-start; font-size: 11.5px; font-weight: 800; padding: 2px 10px; border-radius: 999px; background: var(--amber-soft); color: var(--amber-dark-text); }
+/* Course card tints follow the mockup's pastel row. */
+.ev-home-course-green { background: #e6f4ea; border-color: #cfe8d8; }
+.ev-home-course-blue { background: #e8eefc; border-color: #d3ddf5; }
+.ev-home-course-amber { background: #fdf3d7; border-color: #f3e2ac; }

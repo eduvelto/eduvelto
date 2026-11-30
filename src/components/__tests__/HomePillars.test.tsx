@@ -1,10 +1,15 @@
-// Eduvelto — homepage pillar-cards tests (owner mockup 30 Nov 2026).
+// Eduvelto — homepage pillar-cards tests (owner mockups 2 + 3, 30 Nov 2026).
 //
-// The mockup replaces the old hub cards (Education Hub / Question
+// The mockups replace the old hub cards (Education Hub / Question
 // Maker / Jobs / Opportunity / AI & Services) with "Explore Eduvelto"
 // — the seven pillars of the verified per-page plan (30 Nov 2026) —
-// plus a new hero (headline + photo + search), a Useful Tools row of
-// six, and a green strip.
+// plus a new photo hero (headline + search + popular pills), a
+// 3-card row (Popular Tools / Latest Updates / promo), a Featured
+// Courses row (English Level 1 real; L2–L5 coming soon), a Useful
+// Tools row of six, and a green strip. Mockup 3's own pastel tints
+// (pale green / pale blue / pale yellow) are the approved design
+// for the pillar row and course cards only — the no-pastel brand
+// rule still governs the section cards and everything else.
 //
 // HomePage pulls in router + Firestore imports, so — exactly like
 // AnnouncementTicker.test.tsx and HomeTabs.test.tsx — this asserts on
@@ -12,8 +17,8 @@
 // The rendered Playwright probe is the proof the cards actually
 // render and link. Asserts: seven pillar cards in plan order with
 // the plan copy, every destination live, the hero image + headline
-// + chips, the six Useful Tools, the green strip, the 4-column
-// desktop grid, and no competitor name anywhere.
+// + pills, the trio + courses rows, the six Useful Tools, the green
+// strip, the 7-column desktop grid, and no competitor name anywhere.
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -78,17 +83,81 @@ describe('homepage pillar cards', () => {
     // would be a regression, and that is covered above.
   });
 
-  it('hero has the mockup headline, photo and chips', () => {
-    expect(PAGE_SRC).toContain("en: 'Learn More.'");
-    expect(PAGE_SRC).toContain("en: 'Achieve More.'");
-    expect(PAGE_SRC).toContain("en: 'Explore More.'");
-    expect(PAGE_SRC).toContain('src="/hero-learners.jpg"');
-    expect(PAGE_SRC).toContain('ev-hero2-chip');
-    for (const to of ['/english-course', '/dictionary', '/jobs', '/admissions', '/tools']) {
-      expect(PAGE_SRC).toContain(`to="${to}" className="ev-hero2-chip"`);
+  it('hero has the mockup headline, photo, search and popular pills', () => {
+    // Owner headline (30 Nov 2026): "Learn Without Limits, Grow
+    // Beyond Horizons." — same line on bn and en.
+    expect(PAGE_SRC).toContain("en: 'Learn Without Limits,'");
+    expect(PAGE_SRC).toContain("en: 'Grow Beyond Horizons.'");
+    expect(PAGE_SRC).not.toContain("en: 'Learn More.'");
+    expect(PAGE_SRC).not.toContain("en: 'Achieve More.'");
+    expect(PAGE_SRC).not.toContain("en: 'Explore More.'");
+    // Mockup 2/3 hero (21:36): full-bleed campus photo, two-colour
+    // headline, subtitle, real search, popular pills, floating
+    // glass icons. Mockup 1's hero (hero-learners.jpg, 5 chips,
+    // Start Learning / Explore Tools CTAs) is retired.
+    expect(PAGE_SRC).toContain('src="/hero-campus.jpg"');
+    expect(PAGE_SRC).toContain('className="ev-hero3"');
+    expect(PAGE_SRC).toContain('className="ev-hero3-search"');
+    expect(PAGE_SRC).toContain('className="ev-hero3-popular"');
+    expect(PAGE_SRC).toContain('className="ev-hero3-floats"');
+    expect(PAGE_SRC).toContain('BuildingIcon');
+    expect(PAGE_SRC).toContain('ChipIcon');
+    expect(PAGE_SRC).not.toContain('src="/hero-learners.jpg"');
+    expect(PAGE_SRC).not.toContain('ev-hero2-chip');
+    expect(PAGE_SRC).not.toContain("en: 'Start Learning →'");
+    expect(PAGE_SRC).not.toContain("en: 'Explore Tools'");
+    // Popular pills — the mockup's five, each to a real destination.
+    const hero = PAGE_SRC.match(/const POPULAR_HERO[^=]*= \[([\s\S]*?)\n\];/);
+    expect(hero, 'POPULAR_HERO not found').not.toBeNull();
+    for (const to of ['/search?q=গণিত', '/english-course', '/search?q=বিজ্ঞান', '/health', '/jobs']) {
+      expect(hero![1]).toContain(`to: '${to}'`);
     }
-    expect(PAGE_SRC).toContain("en: 'Start Learning →'");
-    expect(PAGE_SRC).toContain("en: 'Explore Tools'");
+  });
+
+  it('scroll banner sits below the hero, stats section stays deleted', () => {
+    // Owner 21:43: ticker directly below the hero (it used to sit
+    // directly below the nav). Owner 21:08: the "সংখ্যায় Eduvelto"
+    // Real Statistics section is deleted.
+    expect(PAGE_SRC.indexOf('className="ev-hero3"')).toBeGreaterThan(-1);
+    expect(PAGE_SRC.indexOf('className="ev-hero3"')).toBeLessThan(PAGE_SRC.indexOf('<AnnouncementTicker />'));
+    // The Bangla name survives only in the file-header comment that
+    // records the deletion — no rendered section carries it.
+    expect(PAGE_SRC).not.toContain('ev-home-real-stats');
+    expect(PAGE_SRC).not.toContain('ev-real-stats');
+  });
+
+  it('3-card row + featured courses follow the pillar row, QPG after courses', () => {
+    // Owner mockup 3 (30 Nov 2026): Hero → pillars → trio →
+    // courses → Question Maker Featured. The trio's tools are the
+    // mockup's five real tools; the courses are Level 1 real,
+    // L2–L5 coming soon.
+    const trio = PAGE_SRC.match(/const TRIO_TOOLS[^=]*= \[([\s\S]*?)\n\];/);
+    expect(trio, 'TRIO_TOOLS not found').not.toBeNull();
+    for (const slug of [
+      'scientific-calculator',
+      'translate',
+      'unit-converter',
+      'time-duration-calculator',
+      'bangla-date-converter',
+    ]) {
+      expect(trio![1]).toContain(`slug: '${slug}'`);
+    }
+    expect(PAGE_SRC).toContain('className="ev-home-trio"');
+    expect(PAGE_SRC).toContain('className="ev-home-courses"');
+    expect(PAGE_SRC).toContain('COURSE_LEVELS.map');
+    expect(PAGE_SRC).toContain("bn: 'শীঘ্রই আসছে'");
+    const order = [
+      PAGE_SRC.indexOf('className="ev-rd-hubs"'),
+      PAGE_SRC.indexOf('className="ev-home-trio"'),
+      PAGE_SRC.indexOf('className="ev-home-courses"'),
+      PAGE_SRC.indexOf('className="ev-home-qpg"'),
+    ];
+    expect(order.every((i) => i > -1)).toBe(true);
+    expect([...order].sort((a, b) => a - b)).toEqual(order);
+    expect(CSS_SRC).toContain('.ev-home-trio {');
+    expect(CSS_SRC).toContain('.ev-home-trio-tools {');
+    expect(CSS_SRC).toContain('.ev-home-courses {');
+    expect(CSS_SRC).toContain('.ev-home-course-soon {');
   });
 
   it('Useful Tools are the mockup six with live destinations', () => {
@@ -123,12 +192,12 @@ describe('homepage pillar cards', () => {
     expect(PAGE_SRC).not.toMatch(/Eproshnobank|Proshnobanai/);
   });
 
-  it('desktop grid fits seven cards in four columns', () => {
+  it('desktop grid fits seven cards in one row', () => {
     const desktop = CSS_SRC.match(/@media \(min-width: 769px\) \{([\s\S]*?)\n\}/g);
     expect(desktop, 'desktop media block not found').not.toBeNull();
     const hubsDesktop = desktop!.find((b) => b.includes('.ev-rd-hubs'));
-    expect(hubsDesktop).toContain('grid-template-columns: repeat(4, 1fr)');
-    expect(hubsDesktop).not.toContain('repeat(5, 1fr)');
+    expect(hubsDesktop).toContain('grid-template-columns: repeat(7, 1fr)');
+    expect(hubsDesktop).not.toContain('repeat(4, 1fr)');
   });
 
   it('cards are compact and can shrink — the row cannot overflow', () => {
@@ -138,14 +207,17 @@ describe('homepage pillar cards', () => {
     expect(hub![1]).toContain('padding: 12px');
   });
 
-  it('hero, pillar icon circles and strip styles exist', () => {
-    expect(CSS_SRC).toContain('.ev-hero2 {');
-    expect(CSS_SRC).toContain('.ev-hero2-chip');
-    // Brand colours (30 Nov 2026, owner = official direction): all pillar
-    // icons share one deep-green circle — no per-pillar colours.
-    expect(CSS_SRC).toContain('.ev-rd-hub-green .ev-rd-hub-icon,');
-    expect(CSS_SRC).toContain('.ev-rd-hub-library .ev-rd-hub-icon,');
-    expect(CSS_SRC).toContain('.ev-rd-hub-qpg .ev-rd-hub-icon { background: #0a3d2c; }');
+  it('hero, pillar icons and strip styles exist', () => {
+    expect(CSS_SRC).toContain('.ev-hero3 {');
+    expect(CSS_SRC).toContain('.ev-hero3-title-green {');
+    expect(CSS_SRC).toContain('.ev-hero3-title-blue {');
+    expect(CSS_SRC).toContain('.ev-hero3-float {');
+    // Mockup 3 (30 Nov 2026): plain dark-green icons on the pastel
+    // cards — no icon circles, no per-pillar circle colours.
+    expect(CSS_SRC).toContain('.ev-rd-hub-icon {');
+    expect(CSS_SRC).not.toContain('.ev-rd-hub-green .ev-rd-hub-icon,');
+    expect(CSS_SRC).not.toContain('.ev-rd-hub-library .ev-rd-hub-icon,');
+    expect(CSS_SRC).not.toContain('.ev-rd-hub-qpg .ev-rd-hub-icon { background: #0a3d2c; }');
     expect(CSS_SRC).toContain('background: #0a3d2c;');
     expect(CSS_SRC).not.toContain('#2e7d32');
     expect(CSS_SRC).not.toContain('#1565c0');
@@ -154,13 +226,19 @@ describe('homepage pillar cards', () => {
     expect(CSS_SRC).toContain('.ev-rd-center-head {');
   });
 
-  it('no pastel card tints — hub cards are white on warm cream', () => {
-    // Brand colours (30 Nov 2026, owner): Deep Green + Elegant Gold +
-    // Warm Cream only. No pink/purple/blue/orange pastel card backgrounds.
-    for (const pastel of ['#e8f5e9', '#e3f2fd', '#f3e5f5', '#fff3e0', '#e0f2f1', '#fce4ec']) {
-      expect(CSS_SRC).not.toContain(pastel);
-    }
-    expect(CSS_SRC).toContain('.ev-rd-hub-green, .ev-rd-hub-blue, .ev-rd-hub-purple, .ev-rd-hub-amber, .ev-rd-hub-teal, .ev-rd-hub-rose, .ev-rd-hub-library, .ev-rd-hub-qpg { background: var(--card); border-color: var(--line); }');
+  it('mockup-3 pastel tints are the pillar row + course cards only', () => {
+    // Owner mockup 3 (30 Nov 2026): the pillar row and the course
+    // cards carry the mockup's own pastel tints (pale green / pale
+    // blue / pale yellow, rotating). The no-pastel brand rule still
+    // governs the section cards — see the test below.
+    expect(CSS_SRC).toContain('.ev-rd-hub-green { background: #e6f4ea;');
+    expect(CSS_SRC).toContain('.ev-rd-hub-blue { background: #e8eefc;');
+    expect(CSS_SRC).toContain('.ev-rd-hub-amber { background: #fdf3d7;');
+    expect(CSS_SRC).toContain('.ev-home-course-green { background: #e6f4ea;');
+    expect(CSS_SRC).toContain('.ev-home-course-blue { background: #e8eefc;');
+    expect(CSS_SRC).toContain('.ev-home-course-amber { background: #fdf3d7;');
+    expect(CSS_SRC).not.toContain('#f3e5f5');
+    expect(CSS_SRC).not.toContain('#fce4ec');
   });
 
   it('dark-green strip links are readable — white text, gold icons', () => {
