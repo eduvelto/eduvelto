@@ -38,6 +38,7 @@ import {
   listCustomDictionaryEntries,
   listDictionaryRevisions,
   listDictionarySubmissions,
+  markSubmissionUnderReview,
   reviewDictionarySubmission,
   saveCustomDictionaryEntry,
   type DictionaryCustomEntry,
@@ -112,6 +113,31 @@ export default function AdminDictionaryPage() {
     } finally {
       setBusyId('');
     }
+  }
+
+  async function markReviewing(sub: DictionarySubmission): Promise<void> {
+    if (!user) return;
+    setBusyId(sub.id);
+    try {
+      await markSubmissionUnderReview(sub.id, user.uid);
+      await refresh();
+    } catch {
+      setError(
+        t({ bn: 'পর্যালোচনাধীন করা যায়নি — আবার চেষ্টা করুন।', en: 'Could not mark as under review — please try again.' }),
+      );
+    } finally {
+      setBusyId('');
+    }
+  }
+
+  function statusLabel(status: SubmissionStatus): string {
+    return status === 'pending'
+      ? t({ bn: 'অপেক্ষমাণ', en: 'Pending' })
+      : status === 'under-review'
+        ? t({ bn: 'পর্যালোচনাধীন', en: 'Under Review' })
+        : status === 'approved'
+          ? t({ bn: 'অনুমোদিত', en: 'Approved' })
+          : t({ bn: 'বাতিল', en: 'Rejected' });
   }
 
   async function saveEntry(): Promise<void> {
@@ -195,7 +221,7 @@ export default function AdminDictionaryPage() {
       <section style={dictCardStyle}>
         <h2 style={{ fontSize: 20, margin: '0 0 10px' }}>{t({ bn: 'নতুন শব্দের সারি', en: 'Missing-word queue' })}</h2>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 12 }}>
-          {(['pending', 'approved', 'rejected', 'all'] as const).map((s) => (
+          {(['pending', 'under-review', 'approved', 'rejected', 'all'] as const).map((s) => (
             <button
               key={s}
               type="button"
@@ -209,11 +235,13 @@ export default function AdminDictionaryPage() {
             >
               {s === 'pending'
                 ? t({ bn: 'অপেক্ষমাণ', en: 'Pending' })
-                : s === 'approved'
-                  ? t({ bn: 'অনুমোদিত', en: 'Approved' })
-                  : s === 'rejected'
-                    ? t({ bn: 'বাতিল', en: 'Rejected' })
-                    : t({ bn: 'সব', en: 'All' })}
+                : s === 'under-review'
+                  ? t({ bn: 'পর্যালোচনাধীন', en: 'Under Review' })
+                  : s === 'approved'
+                    ? t({ bn: 'অনুমোদিত', en: 'Approved' })
+                    : s === 'rejected'
+                      ? t({ bn: 'বাতিল', en: 'Rejected' })
+                      : t({ bn: 'সব', en: 'All' })}
             </button>
           ))}
         </div>
@@ -227,11 +255,11 @@ export default function AdminDictionaryPage() {
             <p style={{ fontSize: 16, margin: '0 0 4px' }}>
               <strong>{sub.word}</strong>
               {' · '}
-              <span style={{ fontSize: 13, color: 'var(--muted)' }}>{sub.status}</span>
+              <span style={{ fontSize: 13, color: 'var(--muted)' }}>{statusLabel(sub.status)}</span>
             </p>
             {sub.suggestedMeaning ? <p style={{ fontSize: 15, margin: '4px 0' }}>{sub.suggestedMeaning}</p> : null}
             {sub.example ? <p style={{ fontSize: 15, margin: '4px 0' }}><em>{sub.example}</em></p> : null}
-            {sub.status === 'pending' ? (
+            {sub.status === 'pending' || sub.status === 'under-review' ? (
               <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 8 }}>
                 <input
                   style={{ ...dictInputStyle, flex: '1 1 200px', minHeight: 40 }}
@@ -240,6 +268,11 @@ export default function AdminDictionaryPage() {
                   placeholder={t({ bn: 'অ্যাডমিন নোট (ঐচ্ছিক)', en: 'Admin note (optional)' })}
                   aria-label={t({ bn: 'অ্যাডমিন নোট', en: 'Admin note' })}
                 />
+                {sub.status === 'pending' ? (
+                  <button type="button" style={dictButtonGhostStyle} disabled={busyId === sub.id} onClick={() => markReviewing(sub)}>
+                    {t({ bn: 'পর্যালোচনাধীন করুন', en: 'Mark under review' })}
+                  </button>
+                ) : null}
                 <button type="button" style={dictButtonPrimaryStyle} disabled={busyId === sub.id} onClick={() => decide(sub, 'approved')}>
                   {t({ bn: 'অনুমোদন করুন', en: 'Approve' })}
                 </button>

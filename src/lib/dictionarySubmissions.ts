@@ -37,10 +37,11 @@ function requireDb(): NonNullable<typeof db> {
   return db;
 }
 
-export type SubmissionStatus = 'pending' | 'approved' | 'rejected';
+export type SubmissionStatus = 'pending' | 'under-review' | 'approved' | 'rejected';
 
 export const SUBMISSION_STATUSES: readonly SubmissionStatus[] = [
   'pending',
+  'under-review',
   'approved',
   'rejected',
 ];
@@ -126,10 +127,11 @@ export async function listDictionarySubmissions(
 /** Decide a submission (approve / reject) + write the audit log entry.
  *  Approving does NOT create a dictionary entry by itself — it only
  *  marks the request approved; the entry itself is added by an admin
- *  through the admin editor (a deliberate human step). */
+ *  through the admin editor (a deliberate human step). 'under-review'
+ *  is NOT a decision — use markSubmissionUnderReview for that. */
 export async function reviewDictionarySubmission(
   submissionId: string,
-  status: Exclude<SubmissionStatus, 'pending'>,
+  status: Exclude<SubmissionStatus, 'pending' | 'under-review'>,
   reviewerUid: string,
   reviewNote?: string,
 ): Promise<void> {
@@ -145,6 +147,27 @@ export async function reviewDictionarySubmission(
     status,
     actorUid: reviewerUid,
     note: reviewNote?.trim() || null,
+    createdAt: serverTimestamp(),
+  });
+}
+
+/** Mark a submission as under review (non-final): an admin has picked
+ *  it up, but no decision is made yet — reviewedBy / reviewNote stay
+ *  unset until approve / reject. The state change is audit-logged. */
+export async function markSubmissionUnderReview(
+  submissionId: string,
+  reviewerUid: string,
+): Promise<void> {
+  await updateDoc(doc(requireDb(), 'dictionarySubmissions', submissionId), {
+    status: 'under-review',
+    updatedAt: serverTimestamp(),
+  });
+  await addDoc(collection(requireDb(), 'dictionaryRevisions'), {
+    kind: 'submission-review',
+    submissionId,
+    status: 'under-review',
+    actorUid: reviewerUid,
+    note: null,
     createdAt: serverTimestamp(),
   });
 }
