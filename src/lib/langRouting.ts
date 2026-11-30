@@ -93,7 +93,11 @@ export function canonicalUrl(path: string, lang: SupportedLang): string {
 
 /** Reciprocal hreflang set for a page: all 8 language variants and
 //  x-default, which always points at the Bangla URL. Accepts a bare
-//  path or an absolute canonical URL. */
+//  path or an absolute canonical URL.
+//
+//  NOTE: this is the "all languages" helper — SeoHead does NOT use
+//  it (see hreflangUrlsForPage below). Only phased pages may claim
+//  all 8. */
 export function hreflangUrls(
   pathOrCanonical: string,
   _lang: SupportedLang,
@@ -103,6 +107,73 @@ export function hreflangUrls(
     : stripLangPrefix(pathOrCanonical).path;
   const out = {} as Record<SupportedLang, string> & { xDefault: string };
   for (const lang of SUPPORTED_LANGS) out[lang] = canonicalUrl(bare, lang);
+  out.xDefault = out.bn;
+  return out;
+}
+
+/** Bare paths that exist as separate prerendered content in all 8
+ *  phased languages (30 Nov 2026 — mirrors PHASED_BARE_PATHS in
+ *  scripts/prerender.mjs, which is the single source for the sitemap;
+ *  keep the two in sync — langRouting.test.ts asserts equality).
+ *  Every other path exists as static (crawlable) content only in
+ *  bn/en: its /hi/, /ar/ … URLs serve the Bangla-home shell until
+ *  JavaScript runs, so claiming them in hreflang breaks reciprocity
+ *  (the sitemap already declares bn/en only for those pages) and
+ *  feeds Google's duplicate-canonical complaints. The language
+ *  switcher still works client-side on every page — this only scopes
+ *  what is ADVERTISED to crawlers. */
+export const PHASED_BARE_PATHS: readonly string[] = [
+  '/',
+  '/tools',
+  '/free-quiz',
+  '/about',
+  '/support',
+  '/contact',
+  '/tools/pdf-merger',
+  '/tools/pdf-splitter',
+  '/tools/pdf-compressor',
+  '/tools/pdf-to-jpg',
+  '/tools/pdf-to-word',
+  '/tools/pdf-page-reorder',
+  '/tools/pdf-watermark',
+  '/tools/image-to-pdf',
+  '/tools/text-to-pdf',
+  '/tools/image-resizer',
+  '/tools/image-cropper',
+  '/tools/jpg-to-png',
+  '/tools/png-to-jpg',
+  '/tools/webp-converter',
+  '/tools/heic-to-jpg',
+  '/tools/image-compressor',
+  '/tools/bmi-calculator',
+  '/tools/qr-code-generator',
+  '/tools/word-counter',
+  '/tools/age-calculator',
+];
+
+/** Languages a bare path is advertised in: all 8 when phased, else
+ *  bn/en only (matching langsForPath() in scripts/prerender.mjs). */
+export function langsForBarePath(barePath: string): readonly SupportedLang[] {
+  const clean = barePath.replace(/\/+$/, '') || '/';
+  return PHASED_BARE_PATHS.includes(clean)
+    ? SUPPORTED_LANGS
+    : (['bn', 'en'] as const);
+}
+
+/** Reciprocal hreflang set for a page, scoped to the languages the
+ *  page actually exists in as static content (phased → all 8,
+ *  otherwise bn/en + x-default → bn). This is what SeoHead emits —
+ *  it must agree with the sitemap, which scopes alternates the same
+ *  way. Accepts a bare path or an absolute canonical URL. */
+export function hreflangUrlsForPage(
+  pathOrCanonical: string,
+  _lang: SupportedLang,
+): Record<string, string> & { xDefault: string } {
+  const bare = pathOrCanonical.startsWith('http')
+    ? stripLangPrefix(new URL(pathOrCanonical).pathname).path
+    : stripLangPrefix(pathOrCanonical).path;
+  const out = {} as Record<string, string> & { xDefault: string };
+  for (const lang of langsForBarePath(bare)) out[lang] = canonicalUrl(bare, lang);
   out.xDefault = out.bn;
   return out;
 }

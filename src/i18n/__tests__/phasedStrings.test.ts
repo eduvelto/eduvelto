@@ -21,9 +21,9 @@ describe('phasedStrings — 6-language UI dictionary (28 Nov 2026)', () => {
     expect(isPhasedLang('ko')).toBe(false);
   });
 
-  it('has identical key sets in all six languages (216 keys)', () => {
+  it('has identical key sets in all six languages (214 keys — 216 before the 30 Nov 2026 Honours sweep removed the 2 dead Honours keys)', () => {
     const keySets = PHASED_LANGS.map((lang) => Object.keys(PHASED_STRINGS[lang]).sort());
-    expect(keySets[0].length).toBe(216);
+    expect(keySets[0].length).toBe(214);
     for (const keys of keySets.slice(1)) {
       expect(keys).toEqual(keySets[0]);
     }

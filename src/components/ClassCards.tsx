@@ -68,7 +68,7 @@ function LevelIcon({ slug }: { slug: string }) {
           <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
         </svg>
       );
-    default: // graduation cap — honours & masters
+    default: // graduation cap
       return (
         <svg {...common}>
           <path d="M22 10L12 5 2 10l10 5 10-5z" />

@@ -17,9 +17,11 @@
     <!-- Audit m14 (24 Nov 2026): static hreflang for the homepage —
          useSeo sets these per-page at runtime, but the static shell
          carries them for the landing page so crawlers see them
-         before JS runs. -->
-    <link rel="alternate" hreflang="bn" href="https://eduvelto.com/?lang=bn" />
-    <link rel="alternate" hreflang="en" href="https://eduvelto.com/?lang=en" />
+         before JS runs. 30 Nov 2026: the alternates used to point at
+         legacy /?lang= URLs, which redirect — hreflang must point at
+         the real language URLs (/bn, /en). -->
+    <link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn" />
+    <link rel="alternate" hreflang="en" href="https://eduvelto.com/en" />
     <link rel="alternate" hreflang="x-default" href="https://eduvelto.com/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Eduvelto" />

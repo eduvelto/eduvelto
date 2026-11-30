@@ -396,19 +396,16 @@ const ADMISSION_TILES = [
   { icon: '📚', bn: 'অন্যান্য ভর্তি', en: 'Other Admissions', to: '/admissions' },
 ];
 
-// Audit-verified library totals (24 Nov 2026 audit, §8.10): the
-// live book list gives the book count, but chapter/question totals
-// are not stored on the Book rows — these constants are the library
-// figures, never the mockup's invented numbers. They are lesson-pack
-// item counts (Phase 5 audit, 29 Nov 2026): NOT NCTB-textbook
-// questions and NOT verified questions — the on-screen labels say
-// just "Chapters" / "Questions" for that reason.
-// LIBRARY_QUESTION_COUNT = 23,259 is effective AFTER the 25 Nov 2026
-// NCTB crons (15:00 2nd-paper + 15:30 MCQ rebuild): the 24 Nov backup
-// total is 23,346, and the crons remove 87 questions (39 exam-set +
-// 48 MCQ-set). Before those crons run, the live total is still 23,346.
-const LIBRARY_CHAPTER_COUNT = 2307;
-const LIBRARY_QUESTION_COUNT = 23259;
+// Audit-verified library totals (24 Nov 2026 audit, §8.10, re-verified
+// 30 Nov 2026 after the Honours deletion — 170 books, 792 chapters,
+// 9,945 questions): the live book list gives the book count, but
+// chapter/question totals are not stored on the Book rows — these
+// constants are the library figures, never the mockup's invented
+// numbers. They are lesson-pack item counts (Phase 5 audit, 29 Nov
+// 2026): NOT NCTB-textbook questions and NOT verified questions — the
+// on-screen labels say just "Chapters" / "Questions" for that reason.
+const LIBRARY_CHAPTER_COUNT = 792;
+const LIBRARY_QUESTION_COUNT = 9945;
 
 function bnNum(n: number): string {
   return n.toLocaleString('bn-BD');
@@ -629,8 +626,8 @@ export default function HomePage() {
           </div>
           <p className="ev-rd-sub">
             {t({
-              bn: 'নবম–দশম, এইচএসসি, মাদ্রাসা, টেকনিক্যাল, অনার্স — লাইব্রেরির আসল বই ও পাঠ।',
-              en: 'Class 9–10, HSC, Madrasa, Technical, Honours — real books and lessons from the library.',
+              bn: 'নবম–দশম, এইচএসসি, মাদ্রাসা, টেকনিক্যাল — লাইব্রেরির আসল বই ও পাঠ।',
+              en: 'Class 9–10, HSC, Madrasa, Technical — real books and lessons from the library.',
             })}
           </p>
           <div className="ev-rd-edu-grid">

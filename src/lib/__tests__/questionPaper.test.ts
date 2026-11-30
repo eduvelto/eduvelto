@@ -75,6 +75,9 @@ describe('verified pool (MVP content)', () => {
     expect(qpgChaptersFor('general', 'class-11', 'math')).toEqual([]);
     expect(qpgChaptersFor('general', 'class-12', 'math')).toEqual([]);
     expect(qpgChaptersFor('madrasah', 'dakhil', 'arabic')).toEqual([]);
+    expect(qpgChaptersFor('general', 'bcs-english', 'english')).toHaveLength(1);
+    // Legacy id: pre-rename (30 Nov 2026) drafts/prefills carrying
+    // 'honours' still resolve to the same BCS English chapter.
     expect(qpgChaptersFor('general', 'honours', 'english')).toHaveLength(1);
     // Academic (26 Nov 2026): one chapter per NCTB unit / lesson with verified questions.
     // Classes 3–5 were removed from the platform 27 Nov 2026
@@ -367,13 +370,14 @@ describe('paper setup — free text, Pro layout', () => {
 });
 
 describe('level-aware step 2 (pattern 3, sprint 26 Nov 2026)', () => {
-  it('primary is Ebtedayi only (Classes 3–5 removed 27 Nov 2026), secondary is 6–12 + Dakhil/Alim, Honours is tertiary', () => {
+  it('primary is Ebtedayi only (Classes 3–5 removed 27 Nov 2026), secondary is 6–12 + Dakhil/Alim, BCS English is tertiary', () => {
     expect(qpgLevelFor('madrasah', 'ebtedayi')).toBe('primary');
     expect(qpgLevelFor('general', 'class-6')).toBe('secondary');
     expect(qpgLevelFor('general', 'class-12')).toBe('secondary');
     expect(qpgLevelFor('madrasah', 'dakhil')).toBe('secondary');
     expect(qpgLevelFor('madrasah', 'alim')).toBe('secondary');
-    expect(qpgLevelFor('general', 'honours')).toBe('tertiary');
+    expect(qpgLevelFor('general', 'bcs-english')).toBe('tertiary');
+    expect(qpgLevelFor('general', 'honours')).toBe('tertiary'); // legacy id maps to BCS English
     expect(qpgLevelFor('job_admission', 'bcs')).toBe('job');
   });
 
@@ -402,7 +406,7 @@ describe('two-flow prefill (pattern 2, sprint 26 Nov 2026)', () => {
     expect(
       saveQpgFlowPrefill({
         stream: 'general',
-        classId: 'honours',
+        classId: 'bcs-english',
         subjectId: 'english',
         chapterIds: [QPG_VERIFIED_CHAPTER_ID],
       }),

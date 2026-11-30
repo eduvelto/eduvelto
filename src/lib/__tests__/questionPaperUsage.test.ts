@@ -140,30 +140,30 @@ describe('typo reports (never auto-publish)', () => {
 
 describe('chapter cache (sessionStorage, versioned)', () => {
   it('keys are per chapter (stream/class/subject/chapter)', () => {
-    expect(qpgCacheKey('general', 'honours', 'english', 'bcs-english-batch1')).toBe(
-      `eduvelto-qpg-cache:${QPG_CACHE_VERSION}:general/honours/english/bcs-english-batch1`,
+    expect(qpgCacheKey('general', 'bcs-english', 'english', 'bcs-english-batch1')).toBe(
+      `eduvelto-qpg-cache:${QPG_CACHE_VERSION}:general/bcs-english/english/bcs-english-batch1`,
     );
   });
 
   it('cache-first loader returns the 35 verified questions and caches them', () => {
     invalidateQpgChapterCache();
     const first = loadVerifiedChapterQuestions({
-      stream: 'general', classId: 'honours', subjectId: 'english', chapterId: QPG_VERIFIED_CHAPTER_ID,
+      stream: 'general', classId: 'bcs-english', subjectId: 'english', chapterId: QPG_VERIFIED_CHAPTER_ID,
     });
     expect(first).toHaveLength(35);
-    const cached = getCachedChapterQuestions('general', 'honours', 'english', QPG_VERIFIED_CHAPTER_ID);
+    const cached = getCachedChapterQuestions('general', 'bcs-english', 'english', QPG_VERIFIED_CHAPTER_ID);
     expect(cached).toHaveLength(35);
     const second = loadVerifiedChapterQuestions({
-      stream: 'general', classId: 'honours', subjectId: 'english', chapterId: QPG_VERIFIED_CHAPTER_ID,
+      stream: 'general', classId: 'bcs-english', subjectId: 'english', chapterId: QPG_VERIFIED_CHAPTER_ID,
     });
     expect(second).toEqual(first);
   });
 
   it('set/get round-trips and invalidation clears', () => {
-    setCachedChapterQuestions('general', 'honours', 'english', 'tmp-ch', []);
-    expect(getCachedChapterQuestions('general', 'honours', 'english', 'tmp-ch')).toEqual([]);
-    invalidateQpgChapterCache('general', 'honours', 'english', 'tmp-ch');
-    expect(getCachedChapterQuestions('general', 'honours', 'english', 'tmp-ch')).toBeNull();
+    setCachedChapterQuestions('general', 'bcs-english', 'english', 'tmp-ch', []);
+    expect(getCachedChapterQuestions('general', 'bcs-english', 'english', 'tmp-ch')).toEqual([]);
+    invalidateQpgChapterCache('general', 'bcs-english', 'english', 'tmp-ch');
+    expect(getCachedChapterQuestions('general', 'bcs-english', 'english', 'tmp-ch')).toBeNull();
   });
 });
 

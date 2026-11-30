@@ -30,7 +30,7 @@
 // import this TS module).
 
 import { Helmet } from 'react-helmet-async';
-import { SUPPORTED_LANGS, alternateLangUrl, hreflangUrls, stripLangPrefix, type SupportedLang } from '../lib/langRouting';
+import { alternateLangUrl, hreflangUrlsForPage, stripLangPrefix, type SupportedLang } from '../lib/langRouting';
 import { OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH, OG_IMAGE_URL, ogLocaleForLang } from '../lib/seo';
 
 export type SeoHeadProps = {
@@ -54,8 +54,11 @@ export function SeoHead({ title, description, canonical, lang, ogType, ogImage, 
   // has NO language variants: /bn/exam and /en/exam redirect to it,
   // so emitting hreflang to those URLs would point Google at
   // redirects. Omit the alternates for bare canonicals only.
+  // Otherwise the alternates are scoped to the languages the page
+  // actually exists in as static content (phased → all 8, else
+  // bn/en) — see hreflangUrlsForPage; the sitemap scopes the same way.
   const isBareCanonical = stripLangPrefix(new URL(canonical).pathname).lang === null;
-  const hreflang = isBareCanonical ? null : hreflangUrls(canonical, lang);
+  const hreflang = isBareCanonical ? null : hreflangUrlsForPage(canonical, lang);
   const ogLocale = ogLocaleForLang(lang);
   const image = ogImage ?? OG_IMAGE_URL;
   return (
@@ -68,9 +71,11 @@ export function SeoHead({ title, description, canonical, lang, ogType, ogImage, 
           Phased 8-language rollout (28 Nov 2026): one hreflang link
           per live language + x-default -> bn. */}
       {hreflang
-        ? SUPPORTED_LANGS.map((l) => (
-            <link key={l} rel="alternate" hrefLang={l} href={hreflang[l]} />
-          ))
+        ? Object.entries(hreflang)
+            .filter(([k]) => k !== 'xDefault')
+            .map(([l, href]) => (
+              <link key={l} rel="alternate" hrefLang={l} href={href} />
+            ))
         : null}
       {hreflang ? <link rel="alternate" hrefLang="x-default" href={hreflang.xDefault} /> : null}
       <meta property="og:title" content={title} />
@@ -104,8 +109,10 @@ export function SeoHead({ title, description, canonical, lang, ogType, ogImage, 
 export function seoHeadData(props: SeoHeadProps) {
   // Same bare-canonical rule as <SeoHead /> above: no hreflang
   // alternates for app routes whose canonical is the bare URL.
+  // Otherwise the alternates are scoped to the page's real static
+  // languages (phased → all 8, else bn/en) — see hreflangUrlsForPage.
   const isBareCanonical = stripLangPrefix(new URL(props.canonical).pathname).lang === null;
-  const hreflang = isBareCanonical ? null : hreflangUrls(props.canonical, props.lang);
+  const hreflang = isBareCanonical ? null : hreflangUrlsForPage(props.canonical, props.lang);
   return {
     title: props.title,
     description: props.description,

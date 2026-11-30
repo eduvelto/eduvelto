@@ -150,7 +150,7 @@ export default function ClassDashboardPage() {
   // count/total, plus the FIRST PAGE of books (20 reads) for the Home /
   // Books / Practice tabs. The quiz list (20 reads) loads LAZILY, only
   // when the Tests tab opens — the Home tab never pays for it.
-  // Signed-in Honours Home visit: 1 stats + 20 books + the user's own
+  // Signed-in class Home visit: 1 stats + 20 books + the user's own
   // subcollections (attempts/bookmarks/progress/summaries, small N) —
   // ~25–30 reads instead of 638. When the stats doc does not exist yet
   // (before the first loader run that writes it), the page falls back to

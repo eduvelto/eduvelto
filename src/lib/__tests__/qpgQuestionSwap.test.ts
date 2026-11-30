@@ -324,7 +324,7 @@ describe('swap candidates: verified-only, same-chapter, not already in the paper
   it('chapter pool is verified-only at the source (cache-first, no Firestore)', () => {
     const pool = loadVerifiedChapterQuestions({
       stream: 'general',
-      classId: 'honours',
+      classId: 'bcs-english',
       subjectId: 'english',
       chapterId: QPG_VERIFIED_CHAPTER_ID,
     });

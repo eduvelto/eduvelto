@@ -48,7 +48,7 @@ import { NU_GROUPS } from './nuProfile';
 import { OPPORTUNITY_SEED } from './opportunitySeed';
 import { isPublished } from './opportunities';
 import { PUBLIC_GUIDE_META } from './publicGuideMeta';
-import { SITE_URL, SUPPORTED_LANGS, canonicalUrl, hreflangUrls, stripLangPrefix, type SupportedLang } from './langRouting';
+import { SITE_URL, SUPPORTED_LANGS, canonicalUrl, hreflangUrlsForPage, stripLangPrefix, type SupportedLang } from './langRouting';
 import {
   PUBLIC_ACADEMIC_QUESTIONS,
   publicAcademicChaptersFor,
@@ -322,12 +322,24 @@ export function useSeo(seo: SeoData, lang: SupportedLang = 'bn'): void {
     else removeMetaByName('robots');
     setCanonical(seo.canonical);
     // hreflang (Phase 1, 25 Nov 2026, SSG + bilingual; widened to 8
-    // languages 28 Nov 2026): reciprocal URLs for all 8 languages,
-    // x-default -> the Bangla URL. The canonical itself is already
-    // lang-prefixed (see resolveRouteSeo).
-    const hreflang = hreflangUrls(seo.canonical, lang);
-    for (const l of SUPPORTED_LANGS) setLink('alternate', l, hreflang[l]);
+    // languages 28 Nov 2026; scoped 30 Nov 2026): reciprocal URLs
+    // only for the languages the page exists in as static content
+    // (phased → all 8, else bn/en), x-default -> the Bangla URL.
+    // Stale alternate links for non-advertised languages are removed,
+    // so a route change from a phased page cannot leave hi/ar/…
+    // links behind on a bn/en-only page. The canonical itself is
+    // already lang-prefixed (see resolveRouteSeo).
+    const hreflang = hreflangUrlsForPage(seo.canonical, lang);
+    for (const [l, href] of Object.entries(hreflang)) {
+      if (l === 'xDefault') continue;
+      setLink('alternate', l, href);
+    }
     setLink('alternate', 'x-default', hreflang.xDefault);
+    for (const l of SUPPORTED_LANGS) {
+      if (!(l in hreflang)) {
+        document.querySelector(`link[rel="alternate"][hreflang="${l}"]`)?.remove();
+      }
+    }
 
     const scripts: HTMLScriptElement[] = [];
     for (const obj of seo.jsonLd ?? []) {

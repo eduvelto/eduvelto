@@ -116,4 +116,37 @@ describe('<SeoHead />', () => {
     expect(out.link).toContain('rel="canonical" href="https://eduvelto.com/exam"');
     expect(out.link).not.toContain('hrefLang=');
   });
+
+  it('scopes hreflang to bn/en on non-phased pages (30 Nov 2026, GSC duplicate-canonical fix)', () => {
+    // /jobs/bcs exists statically only in bn/en — its /hi/, /ar/ …
+    // URLs serve the Bangla-home shell, so claiming them breaks
+    // hreflang reciprocity with the sitemap (bn/en only).
+    const out = renderSeoHead({
+      title: 'BCS প্রস্তুতি | Eduvelto',
+      description: 'BCS প্রস্তুতির কাঠামো — সম্পূর্ণ ফ্রি।',
+      canonical: 'https://eduvelto.com/bn/jobs/bcs',
+      lang: 'bn',
+      jsonLd: [],
+    });
+    expect(out.link).toContain('hrefLang="bn" href="https://eduvelto.com/bn/jobs/bcs"');
+    expect(out.link).toContain('hrefLang="en" href="https://eduvelto.com/en/jobs/bcs"');
+    expect(out.link).toContain('hrefLang="x-default" href="https://eduvelto.com/bn/jobs/bcs"');
+    expect(out.link).not.toContain('hrefLang="hi"');
+    expect(out.link).not.toContain('hrefLang="ar"');
+    expect(out.link).not.toContain('hrefLang="id"');
+  });
+
+  it('emits all 8 hreflang alternates on phased pages', () => {
+    const out = renderSeoHead({
+      title: 'বিএমআই ক্যালকুলেটর | Eduvelto',
+      description: 'BMI হিসাব করুন।',
+      canonical: 'https://eduvelto.com/bn/tools/bmi-calculator',
+      lang: 'bn',
+      jsonLd: [],
+    });
+    for (const l of ['bn', 'en', 'hi', 'ar', 'es', 'pt', 'fr', 'id']) {
+      expect(out.link).toContain(`hrefLang="${l}" href="https://eduvelto.com/${l}/tools/bmi-calculator"`);
+    }
+    expect(out.link).toContain('hrefLang="x-default" href="https://eduvelto.com/bn/tools/bmi-calculator"');
+  });
 });

@@ -77,7 +77,7 @@ import {
 import { JOB_RULES_CONFIGS } from './jobExams';
 import { nuFullMockConfigSeed } from './nuExamConfig';
 
-/** Streams: General (NCTB Class 3–12 & Honours), Madrasah, Job & Admission Coaching. */
+/** Streams: General (NCTB Class 3–12 & BCS English), Madrasah, Job & Admission Coaching. */
 export type QpgStream = 'general' | 'madrasah' | 'job_admission';
 
 /** Question types a teacher picks per chapter. */
@@ -371,7 +371,13 @@ export const QPG_GENERAL_CLASSES: QpgClassLevel[] = [
   { id: 'class-10', nameBn: '১০ম শ্রেণি', nameEn: 'Class 10' },
   { id: 'class-11', nameBn: 'একাদশ শ্রেণি', nameEn: 'Class 11' },
   { id: 'class-12', nameBn: 'দ্বাদশ শ্রেণি', nameEn: 'Class 12' },
-  { id: 'honours', nameBn: 'অনার্স', nameEn: 'Honours' },
+  // BCS English (renamed from 'honours' 30 Nov 2026 — the Honours
+  // library content was deleted by owner order; the only questions
+  // under this class are the 35 owner-verified BCS English Batch 1
+  // questions, so the class is now named for what it actually holds).
+  // Old saved drafts/prefills carrying classId 'honours' are mapped
+  // to 'bcs-english' by normalizeQpgClassId() below.
+  { id: 'bcs-english', nameBn: 'বিসিএস ইংরেজি', nameEn: 'BCS English' },
 ];
 
 export const QPG_MADRASAH_LEVELS: QpgClassLevel[] = [
@@ -467,7 +473,7 @@ const GENERAL_SUBJECTS_BY_BAND: Record<string, QpgSubject[]> = {
     { id: 'psychology', nameBn: 'মনোবিজ্ঞান', nameEn: 'Psychology' },
     { id: 'statistics', nameBn: 'পরিসংখ্যান', nameEn: 'Statistics' },
   ],
-  honours: [
+  'bcs-english': [
     { id: 'english', nameBn: 'English', nameEn: 'English' },
     { id: 'bangla', nameBn: 'বাংলা', nameEn: 'Bangla' },
     { id: 'math', nameBn: 'গণিত', nameEn: 'Mathematics' },
@@ -483,8 +489,17 @@ const MADRASAH_SUBJECTS: QpgSubject[] = [
   { id: 'fiqh', nameBn: 'ফিকহ', nameEn: 'Fiqh' },
 ];
 
+/** Map a stored QPG classId to its current id. Only the pre-rename
+ *  'honours' id maps anywhere (to 'bcs-english', 30 Nov 2026); every
+ *  other id passes through unchanged. Applied by generalBand(),
+ *  qpgLevelFor() and qpgChaptersFor() so old saved drafts, prefill
+ *  links and Firestore-cached chapter keys keep working. */
+export function normalizeQpgClassId(classId: string): string {
+  return classId === 'honours' ? 'bcs-english' : classId;
+}
+
 function generalBand(classId: string): string {
-  if (classId === 'honours') return 'honours';
+  if (normalizeQpgClassId(classId) === 'bcs-english') return 'bcs-english';
   const n = Number(classId.replace('class-', ''));
   if (n >= 6 && n <= 8) return '6-8';
   if (n >= 9 && n <= 10) return '9-10';
@@ -498,9 +513,9 @@ function generalBand(classId: string): string {
  *    প্রান্তিক; no question-type choice.
  *  - secondary (Class 6–12, Dakhil, Alim): exam kind (অর্ধবার্ষিক /
  *    বার্ষিক) + question kind (MCQ / সৃজনশীল / সমন্বিত).
- *  - tertiary (Honours): question kind only — Honours exams are
- *    neither প্রান্তিক nor অর্ধবার্ষিক/বার্ষিক, so no exam-kind or
- *    term choice is invented for them.
+ *  - tertiary (BCS English): question kind only — BCS English
+ *    questions are neither প্রান্তিক nor অর্ধবার্ষিক/বার্ষিক, so no
+ *    exam-kind or term choice is invented for them.
  *  - job: the Job & Admission track has its own exam-preset flow. */
 export type QpgLevel = 'primary' | 'secondary' | 'tertiary' | 'job';
 
@@ -509,7 +524,7 @@ export function qpgLevelFor(stream: QpgStream, classId: string): QpgLevel {
   if (stream === 'madrasah') {
     return classId === 'ebtedayi' ? 'primary' : 'secondary';
   }
-  if (classId === 'honours') return 'tertiary';
+  if (normalizeQpgClassId(classId) === 'bcs-english') return 'tertiary';
   return 'secondary'; // general stream is Class 6+ only now
 }
 
@@ -818,7 +833,7 @@ export function qpgVerifiedChapter(): QpgChapter {
   return {
     id: QPG_VERIFIED_CHAPTER_ID,
     stream: 'general',
-    classId: 'honours',
+    classId: 'bcs-english',
     subjectId: 'english',
     nameBn: 'BCS ইংরেজি — যাচাইকৃত ব্যাচ ১',
     nameEn: 'BCS English — Verified Batch 1',
@@ -837,7 +852,7 @@ export function qpgVerifiedChapter(): QpgChapter {
  *  class/subject returns [] — the UI shows the honest empty state
  *  ("এই অধ্যায়ের অনুশীলন প্রশ্ন এখনো তৈরি হয়নি"), never filler. */
 export function qpgChaptersFor(stream: QpgStream, classId: string, subjectId: string): QpgChapter[] {
-  if (stream === 'general' && classId === 'honours' && subjectId === 'english') {
+  if (stream === 'general' && normalizeQpgClassId(classId) === 'bcs-english' && subjectId === 'english') {
     return [qpgVerifiedChapter()];
   }
   if (stream === 'general') {

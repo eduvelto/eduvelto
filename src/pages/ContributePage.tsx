@@ -91,7 +91,7 @@ export default function ContributePage() {
   // no chapter bank to contribute to (its questions are exam-pattern
   // packs, not chapters).
   const [stream, setStream] = useState<'general' | 'madrasah'>('general');
-  const [classId, setClassId] = useState('honours');
+  const [classId, setClassId] = useState('bcs-english');
   const [subjectId, setSubjectId] = useState('english');
   const [chapterId, setChapterId] = useState('');
   const [topic, setTopic] = useState('');

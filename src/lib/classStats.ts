@@ -2,7 +2,8 @@
 //
 // One stats doc per class level replaces the dashboard's full-list
 // reads: the dashboard reads 1 doc for every count/total instead of
-// 439 books + 199 quizzes (Honours). Stats docs are written by the
+// the full book + quiz lists (170 books / 492 quizzes after the
+// 30 Nov 2026 Honours deletion). Stats docs are written by the
 // loaders (scripts/load-library-content.mjs, scripts/load-quizzes.mjs)
 // and by scripts/write-class-stats.mjs — never by the client.
 //

@@ -111,7 +111,7 @@ describe('Smartboard paper handoff (sessionStorage)', () => {
       setup: defaultPaperSetup({
         title: 'Test',
         subject: 'English',
-        classLabel: 'Honours',
+        classLabel: 'BCS English',
         questionCount: 1,
         marksPerQuestion: 1,
         timeMinutes: 1,

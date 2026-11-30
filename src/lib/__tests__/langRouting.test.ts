@@ -10,12 +10,15 @@
 import { describe, expect, it } from 'vitest';
 import {
   SUPPORTED_LANGS,
+  PHASED_BARE_PATHS,
   alternateLangUrl,
   canonicalUrl,
   getGuideSlugs,
   hreflangUrls,
+  hreflangUrlsForPage,
   isSupportedLang,
   langSwitchTarget,
+  langsForBarePath,
   legacyRedirectTarget,
   parseLangSegment,
   resolveRootLang,
@@ -93,6 +96,40 @@ describe('withLangPrefix / canonicalUrl / hreflangUrls', () => {
       'https://eduvelto.com/en/jobs/bcs',
     );
     expect(alternateLangUrl('https://eduvelto.com/en/', 'bn')).toBe('https://eduvelto.com/bn');
+  });
+});
+
+describe('langsForBarePath / hreflangUrlsForPage (30 Nov 2026, GSC duplicate-canonical fix)', () => {
+  it('phased pages advertise all 8 languages', () => {
+    expect([...langsForBarePath('/')]).toEqual([...SUPPORTED_LANGS]);
+    expect([...langsForBarePath('/tools/bmi-calculator')]).toEqual([...SUPPORTED_LANGS]);
+    expect([...langsForBarePath('/free-quiz')]).toEqual([...SUPPORTED_LANGS]);
+    const h = hreflangUrlsForPage('/tools/bmi-calculator', 'bn');
+    expect(h.hi).toBe('https://eduvelto.com/hi/tools/bmi-calculator');
+    expect(h.xDefault).toBe('https://eduvelto.com/bn/tools/bmi-calculator');
+  });
+
+  it('non-phased pages advertise bn/en only, x-default -> bn', () => {
+    expect([...langsForBarePath('/jobs/bcs')]).toEqual(['bn', 'en']);
+    expect([...langsForBarePath('/library')]).toEqual(['bn', 'en']);
+    expect([...langsForBarePath('/guides/bcs-bangla-preparation')]).toEqual(['bn', 'en']);
+    // A non-top-20 tool is bn/en even though the tools hub is phased.
+    expect([...langsForBarePath('/tools/weather')]).toEqual(['bn', 'en']);
+    const h = hreflangUrlsForPage('/jobs/bcs', 'en');
+    expect(h.bn).toBe('https://eduvelto.com/bn/jobs/bcs');
+    expect(h.en).toBe('https://eduvelto.com/en/jobs/bcs');
+    expect('hi' in h).toBe(false);
+    expect('ar' in h).toBe(false);
+    expect(h.xDefault).toBe('https://eduvelto.com/bn/jobs/bcs');
+  });
+
+  it('the src phased list matches the prerender sitemap list exactly', async () => {
+    // scripts/prerender.mjs is the single source for the sitemap;
+    // src/lib/langRouting.ts mirrors it for on-page hreflang. If
+    // either list changes without the other, on-page hreflang and
+    // the sitemap disagree again.
+    const prerender = await import('../../../scripts/prerender.mjs');
+    expect([...PHASED_BARE_PATHS].sort()).toEqual([...prerender.PHASED_BARE_PATHS].sort());
   });
 });
 

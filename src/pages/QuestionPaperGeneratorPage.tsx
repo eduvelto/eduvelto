@@ -9,7 +9,7 @@
 //   Stream → Class → Subject → CHAPTER (single or multiple, with
 //   select-all + live counter + topic drill-down) → LEVEL-AWARE step 2
 //   (primary = প্রান্তিক term; secondary = half-yearly/annual +
-//   MCQ/creative/combined; Honours = question kind only) → pick
+//   MCQ/creative/combined; BCS English = question kind only) → pick
 //   questions (all verified questions auto-selected; uncheck to
 //   remove — NO pre-generation marks/count/difficulty controls,
 //   pattern 3) → editable paper setup → preview (partial,
@@ -61,6 +61,7 @@ import {
   checkQpgPaperStandard,
   defaultPaperSetup,
   isCqQuestion,
+  normalizeQpgClassId,
   qpgChaptersFor,
   qpgClassesFor,
   qpgCombinedPaperReady,
@@ -210,7 +211,7 @@ export default function QuestionPaperGeneratorPage() {
 
   // --- Track + hierarchy state -------------------------------------
   const [stream, setStream] = useState<QpgStream>(restoredDraft?.stream ?? 'general');
-  const [classId, setClassId] = useState(restoredDraft?.classId ?? 'honours');
+  const [classId, setClassId] = useState(normalizeQpgClassId(restoredDraft?.classId ?? 'bcs-english'));
   const [subjectId, setSubjectId] = useState(restoredDraft?.subjectId ?? 'english');
   const [chapterIds, setChapterIds] = useState<string[]>(
     restoredDraft?.chapterIds ?? ['bcs-english-batch1'],
@@ -221,7 +222,7 @@ export default function QuestionPaperGeneratorPage() {
   // chapter. Only chapters with a Phase B exercise list offer it.
   const [exerciseIds, setExerciseIds] = useState<string[]>(restoredDraft?.exerciseIds ?? []);
   // Level-aware step 2 (pattern 3): primary = term, secondary =
-  // exam kind + question kind, Honours = question kind only. The
+  // exam kind + question kind, BCS English = question kind only. The
   // question TYPE is derived from these — there is no separate
   // pre-generation type/count/difficulty control any more.
   const level = qpgLevelFor(stream, classId);
@@ -474,7 +475,7 @@ export default function QuestionPaperGeneratorPage() {
     setExamKind('half-yearly');
     setQKind('mcq');
     if (s === 'general') {
-      setClassId('honours');
+      setClassId('bcs-english');
       setSubjectId('english');
       setChapterIds(['bcs-english-batch1']);
     } else if (s === 'madrasah') {
@@ -1432,7 +1433,7 @@ export default function QuestionPaperGeneratorPage() {
 
           {/* Step 5 — Level-aware exam kind (pattern 3). Primary =
               term only; secondary = exam kind + question kind;
-              Honours = question kind only. No marks / count /
+              BCS English = question kind only. No marks / count /
               difficulty input before generation. */}
           {chapterIds.length > 0 ? (
             <Card style={{ marginBottom: 16 }}>
@@ -1442,7 +1443,7 @@ export default function QuestionPaperGeneratorPage() {
                   ? ' (প্রাথমিক — প্রান্তিক)'
                   : level === 'secondary'
                     ? ' (মাধ্যমিক — অর্ধবার্ষিক / বার্ষিক)'
-                    : ' (অনার্স — প্রশ্নের ধরন)'}
+                    : ' (বিসিএস ইংরেজি — প্রশ্নের ধরন)'}
               </h2>
               {level === 'primary' ? (
                 <div>

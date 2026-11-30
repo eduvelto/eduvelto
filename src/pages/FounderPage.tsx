@@ -275,7 +275,7 @@ export default function FounderPage() {
         <h2 style={sectionH2}>{t({ bn: 'Eduvelto — কী আছে, কী পরিকল্পিত', en: 'What Eduvelto offers' })}</h2>
         <p style={bodyP}>
           {t({
-            bn: 'Eduvelto বাংলাদেশের শিক্ষার্থীদের জন্য একটি বিনামূল্যের ডিজিটাল শিক্ষা প্ল্যাটফর্ম — পাঠ, পরীক্ষা, ডিজিটাল লাইব্রেরি ও পড়ার পরিকল্পনা — শ্রেণি ৯ থেকে অনার্স পর্যন্ত, মাদ্রাসা ও কারিগরি ধারাসহ। শিক্ষার্থী, শিক্ষক ও অভিভাবকদের জন্য সম্পূর্ণ বিনামূল্যে: কোনো রেজিস্ট্রেশন ফি নেই, কোনো যাচাই ফি নেই, কখনোই না।',
+            bn: 'Eduvelto বাংলাদেশের শিক্ষার্থীদের জন্য একটি বিনামূল্যের ডিজিটাল শিক্ষা প্ল্যাটফর্ম — পাঠ, পরীক্ষা, ডিজিটাল লাইব্রেরি ও পড়ার পরিকল্পনা — শ্রেণি ৯ থেকে এইচএসসি পর্যন্ত, মাদ্রাসা ও কারিগরি ধারাসহ। শিক্ষার্থী, শিক্ষক ও অভিভাবকদের জন্য সম্পূর্ণ বিনামূল্যে: কোনো রেজিস্ট্রেশন ফি নেই, কোনো যাচাই ফি নেই, কখনোই না।',
             en: 'Eduvelto is a free digital education platform for Bangladesh — lessons, exams, a digital library and study planning, for students from Class 9 to HSC — SSC and HSC, plus Madrasa and Technical streams. It is free for students, teachers and guardians: no registration fee and no verification fee, ever.',
           })}
         </p>
@@ -284,11 +284,11 @@ export default function FounderPage() {
         </h3>
         <ul style={{ lineHeight: 2, paddingLeft: 20, margin: '0 0 12px' }}>
           <li>
-            <Link to="/library">{t({ bn: 'ডিজিটাল লাইব্রেরি — ৬০৯টি বই, ২,৩০৭টি অধ্যায়, ২৩,২৫৯টি প্রশ্ন', en: 'Digital Library — 609 books, 2,307 chapters, 23,259 questions' })}</Link>{' '}
+            <Link to="/library">{t({ bn: 'ডিজিটাল লাইব্রেরি — ১৭০টি বই, ৭৯২টি অধ্যায়, ৯,৯৪৫টি প্রশ্ন', en: 'Digital Library — 170 books, 792 chapters, 9,945 questions' })}</Link>{' '}
             <StatusChip label={t({ bn: 'উপলব্ধ এখন', en: 'Available now' })} kind="live" />
           </li>
           <li>
-            <Link to="/exam">{t({ bn: 'পরীক্ষা — ১,০১৪টি পরীক্ষা, ফলাফল ও অগ্রগতি পর্যবেক্ষণসহ', en: 'Exams — 1,014 exams with results and progress tracking' })}</Link>{' '}
+            <Link to="/exam">{t({ bn: 'পরীক্ষা — ৪৯২টি পরীক্ষা, ফলাফল ও অগ্রগতি পর্যবেক্ষণসহ', en: 'Exams — 492 exams with results and progress tracking' })}</Link>{' '}
             <StatusChip label={t({ bn: 'উপলব্ধ এখন', en: 'Available now' })} kind="live" />
           </li>
           <li>
@@ -345,7 +345,7 @@ export default function FounderPage() {
         <p style={bodyP}>
           <strong>{t({ bn: 'মিশন:', en: 'Mission:' })}</strong>{' '}
           {t({
-            bn: 'শেখার উপকরণ — বই, পাঠ, প্রশ্নব্যাংক, পরীক্ষা, ফলাফল ও অগ্রগতি পর্যবেক্ষণ — শ্রেণি ৯ থেকে অনার্স পর্যন্ত, বাংলায় ও ইংরেজিতে, সবার জন্য উপলব্ধ করা।',
+            bn: 'শেখার উপকরণ — বই, পাঠ, প্রশ্নব্যাংক, পরীক্ষা, ফলাফল ও অগ্রগতি পর্যবেক্ষণ — শ্রেণি ৯ থেকে এইচএসসি পর্যন্ত, বাংলায় ও ইংরেজিতে, সবার জন্য উপলব্ধ করা।',
             en: 'make learning resources — books, lessons, question banks, exams, results and progress tracking — available to everyone, in Bangla and English, from Class 9 to HSC.',
           })}
         </p>

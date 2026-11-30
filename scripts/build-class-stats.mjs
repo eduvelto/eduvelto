@@ -39,11 +39,9 @@ export const CLASS_LEVEL_GROUPS = [
   { slug: 'class-6-8', educationType: null, classLevels: [] },
   { slug: 'class-9-10', educationType: 'SSC', classLevels: ['SSC'] },
   { slug: 'hsc', educationType: 'HSC', classLevels: ['HSC'] },
-  {
-    slug: 'honours-masters',
-    educationType: 'Higher',
-    classLevels: ['1st Year', '2nd Year', '3rd Year', '4th Year'],
-  },
+  // honours-masters REMOVED 30 Nov 2026 (owner order — the Honours
+  // library content was deleted; no loader must re-create its stats
+  // doc). CLASS_LEVELS in src/lib/classLevels.ts mirrors this list.
   {
     slug: 'technical',
     educationType: 'Technical',
@@ -240,14 +238,14 @@ export async function writeStatsHalf({ fsFetch, enc, dec }, stat, half) {
 // ---------------------------------------------------------------------------
 if (import.meta.url === `file://${process.argv[1]}`) {
   const books = [
-    { educationType: 'Higher', classLevel: '1st Year', department: 'English', questionCount: 38, chapterCount: 4 },
-    { educationType: 'Higher', classLevel: '2nd Year', department: 'English', questionCount: 20, chapterCount: 2 },
-    { educationType: 'Higher', classLevel: '1st Year', department: 'Bangla', questionCount: 10, chapterCount: 1 },
+    { educationType: 'HSC', classLevel: 'HSC', department: 'English', questionCount: 38, chapterCount: 4 },
+    { educationType: 'HSC', classLevel: 'HSC', department: 'English', questionCount: 20, chapterCount: 2 },
+    { educationType: 'HSC', classLevel: 'HSC', department: 'Bangla', questionCount: 10, chapterCount: 1 },
     { educationType: 'SSC', classLevel: 'SSC', department: 'Science', questionCount: 5, chapterCount: 1 },
   ];
   const quizzes = [
-    { id: 'q1', title: 'Book A — MCQ পরীক্ষা', educationType: 'Higher', classLevel: '1st Year', department: 'English', questionCount: 12 },
-    { id: 'q2', title: 'Book B — লিখিত পরীক্ষা', educationType: 'Higher', classLevel: '2nd Year', department: 'English', questionCount: 8 },
+    { id: 'q1', title: 'Book A — MCQ পরীক্ষা', educationType: 'HSC', classLevel: 'HSC', department: 'English', questionCount: 12 },
+    { id: 'q2', title: 'Book B — লিখিত পরীক্ষা', educationType: 'HSC', classLevel: 'HSC', department: 'English', questionCount: 8 },
     { id: 'q3', title: 'Book C — MCQ পরীক্ষা', educationType: 'SSC', classLevel: 'SSC', department: 'Science', questionCount: 12 },
   ];
   const stats = aggregateClassStats(books, quizzes);
@@ -257,21 +255,22 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       process.exit(1);
     }
   };
-  const hons = stats.find((s) => s.slug === 'honours-masters');
-  assert(hons.bookCount === 3, 'honours bookCount 3');
-  assert(hons.quizCount === 2, 'honours quizCount 2');
-  assert(hons.totalQuestions === 68, 'honours totalQuestions 68');
-  assert(hons.totalChapters === 7, 'honours totalChapters 7');
-  assert(hons.totalQuizQuestions === 20, 'honours totalQuizQuestions 20');
-  assert(hons.subjects.find((s) => s.name === 'English').bookCount === 2, 'English bookCount 2');
-  assert(hons.subjects.find((s) => s.name === 'English').quizCount === 2, 'English quizCount 2');
-  assert(hons.subjects.find((s) => s.name === 'Bangla').quizCount === 0, 'Bangla quizCount 0');
-  assert(hons.quizTitles.q1 === 'Book A', 'quizTitles strips MCQ suffix');
-  assert(hons.quizTitles.q2 === 'Book B', 'quizTitles strips written suffix');
+  const hsc = stats.find((s) => s.slug === 'hsc');
+  assert(hsc.bookCount === 3, 'hsc bookCount 3');
+  assert(hsc.quizCount === 2, 'hsc quizCount 2');
+  assert(hsc.totalQuestions === 68, 'hsc totalQuestions 68');
+  assert(hsc.totalChapters === 7, 'hsc totalChapters 7');
+  assert(hsc.totalQuizQuestions === 20, 'hsc totalQuizQuestions 20');
+  assert(hsc.subjects.find((s) => s.name === 'English').bookCount === 2, 'English bookCount 2');
+  assert(hsc.subjects.find((s) => s.name === 'English').quizCount === 2, 'English quizCount 2');
+  assert(hsc.subjects.find((s) => s.name === 'Bangla').quizCount === 0, 'Bangla quizCount 0');
+  assert(hsc.quizTitles.q1 === 'Book A', 'quizTitles strips MCQ suffix');
+  assert(hsc.quizTitles.q2 === 'Book B', 'quizTitles strips written suffix');
+  assert(!stats.some((s) => s.slug === 'honours-masters'), 'no honours-masters group (removed 30 Nov 2026)');
   const ssc = stats.find((s) => s.slug === 'class-9-10');
   assert(ssc.bookCount === 1 && ssc.quizCount === 1, 'ssc 1/1');
   const empty = stats.find((s) => s.slug === 'class-6-8');
   assert(empty.bookCount === 0 && empty.quizCount === 0 && empty.subjects.length === 0, 'empty level zeros');
-  assert(classStatsDocId('honours-masters') === 'classStats-honours-masters', 'doc id');
+  assert(classStatsDocId('hsc') === 'classStats-hsc', 'doc id');
   console.log('build-class-stats self-test: PASS (5 levels aggregated)');
 }
