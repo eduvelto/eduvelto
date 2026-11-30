@@ -261,6 +261,7 @@ const MENUS: Menu[] = [
       { to: '/admissions', bn: 'বিশ্ববিদ্যালয় ভর্তি', en: 'University Admission' },
       { to: '/admissions', bn: 'মেডিকেল ভর্তি', en: 'Medical Admission' },
       { to: '/admissions', bn: 'ইঞ্জিনিয়ারিং ভর্তি', en: 'Engineering Admission' },
+      { to: '/admissions/nursing/bsc', bn: 'নার্সিং ভর্তি', en: 'Nursing Admission' },
       { to: '/exam', bn: 'মডেল টেস্ট', en: 'Model Tests' },
     ],
   },

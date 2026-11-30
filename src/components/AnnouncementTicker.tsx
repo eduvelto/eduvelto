@@ -134,8 +134,8 @@ export const ANNOUNCEMENT_TICKER_ITEMS: AnnouncementTickerItem[] = [
   {
     id: 'admissions',
     kind: 'feature',
-    bn: 'ভর্তি প্রস্তুতি — ঢাবি, মেডিকেল, ইঞ্জিনিয়ারিং, কৃষি',
-    en: 'Admission preparation — DU, Medical, Engineering, Agriculture',
+    bn: 'ভর্তি প্রস্তুতি — ঢাবি, মেডিকেল, ইঞ্জিনিয়ারিং, কৃষি, নার্সিং',
+    en: 'Admission preparation — DU, Medical, Engineering, Agriculture, Nursing',
     href: '/admissions',
   },
   {
