@@ -7,15 +7,22 @@
 // src/lib/dictionary.ts — an unknown slug renders the honest
 // not-found state, never a guessed entry.
 //
-// HONESTY: standard learning entries — nothing here is labelled
-// "verified". A missing field is omitted, never invented.
+// HONESTY: the verification badge comes ONLY from the verification
+// overlay (src/lib/dictionaryWorld.ts) — a word shows "যাচাইকৃত" only
+// when it sits in a verification batch; every other word shows the
+// "যাচাই হয়নি — AI-খসড়া" badge. A missing field is omitted, never invented.
 
 import { Link, useParams } from 'react-router-dom';
 import { PageShell, EmptyState } from '../components/PageShell';
 import { Breadcrumb } from '../components/Breadcrumb';
+import { UnreviewedCaveat, VerificationBadge } from '../components/dictionary/VerificationBadge';
 import { LinkButton } from '../components/ui';
 import { useLanguage } from '../i18n/LanguageContext';
 import { langUrl } from '../lib/langRouting';
+import {
+  verificationRecordFor,
+  verificationStatusFor,
+} from '../lib/dictionaryWorld';
 import {
   dictionaryNeighbours,
   dictionaryPosLabel,
@@ -27,6 +34,10 @@ import {
 function WordBody({ entry }: { entry: DictionaryWord }) {
   const { lang } = useLanguage();
   const { prev, next } = dictionaryNeighbours(entry.w);
+  // Status comes ONLY from the verification overlay: 'verified' only
+  // when the word sits in a verification batch, 'unreviewed' otherwise.
+  const status = verificationStatusFor(entry.w);
+  const record = verificationRecordFor(entry.w);
   return (
     <>
       <Breadcrumb
@@ -60,6 +71,16 @@ function WordBody({ entry }: { entry: DictionaryWord }) {
             </>
           ) : null}
         </p>
+        <p style={{ margin: '0 0 10px' }}>
+          <VerificationBadge status={status} />
+        </p>
+        {status === 'verified' && record ? (
+          <p style={{ fontSize: 13, color: 'var(--muted)', margin: '0 0 10px', lineHeight: 1.6, overflowWrap: 'anywhere' }}>
+            {lang === 'bn'
+              ? `যাচাই: ${record.checkedAt} · ${record.source}`
+              : `Checked ${record.checkedAt} · ${record.source}`}
+          </p>
+        ) : null}
         <p style={{ fontSize: 16, lineHeight: 1.7, margin: '10px 0' }}>
           <strong>{lang === 'bn' ? 'অর্থ: ' : 'Meaning: '}</strong>
           {entry.bn}
@@ -73,6 +94,7 @@ function WordBody({ entry }: { entry: DictionaryWord }) {
           <em>{entry.ex}</em>
         </p>
       </div>
+      {status === 'unreviewed' ? <UnreviewedCaveat /> : null}
       <p style={{ fontSize: 13, color: 'var(--muted)', margin: '0 0 16px' }}>
         {lang === 'bn'
           ? 'এটি শেখার জন্য তৈরি একটি সাধারণ শব্দ-তালিকার ভুক্তি — সম্পূর্ণ অভিধান নয়।'

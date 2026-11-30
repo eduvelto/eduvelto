@@ -11,8 +11,10 @@
 // not run under renderToString, so this proves the FIRST paint —
 // the copy a crawler and a first visitor see.
 //
-// HONESTY: no entry is ever claimed "verified" — the tests assert
-// the word "verified" appears nowhere in the rendered pages.
+// HONESTY: a word page shows "যাচাইকৃত" ONLY when the word sits in a
+// verification batch (src/lib/dictionaryWorld.ts overlay); every other
+// word shows the "যাচাই হয়নি — AI-খসড়া" badge and never the verified
+// badge. The tests assert exactly that, per word status.
 
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { renderToString } from 'react-dom/server';
@@ -27,6 +29,7 @@ import {
   dictionarySlug,
   dictionaryWordBySlug,
 } from '../dictionary';
+import { verificationStatusFor } from '../dictionaryWorld';
 
 vi.mock('../../lib/auth', () => ({
   useAuth: () => ({ user: null, profile: null, saveProfile: vi.fn(() => Promise.resolve()) }),
@@ -167,6 +170,7 @@ const SAMPLE_WORDS = ['the', 'book', 'water', 'is', 'are', 'teacher'] as const;
 describe('dictionary word page — first paint (both languages)', () => {
   it.each(SAMPLE_WORDS)('renders "%s" with meaning, definition and example', async (word) => {
     const entry = dictionaryWordBySlug(word)!;
+    const verified = verificationStatusFor(word) === 'verified';
     for (const lang of ['bn', 'en'] as const) {
       const html = await renderAt(
         lang,
@@ -182,8 +186,23 @@ describe('dictionary word page — first paint (both languages)', () => {
         expect(html, `${word} (${lang}) pronunciation`).toContain(entry.ipa);
       }
       expect(html, `${word} (${lang}) index link`).toContain('href="/dictionary"');
-      expect(html, `${word} (${lang}) must never claim verified`).not.toContain('verified');
-      expect(html, `${word} (${lang}) must never claim verified (bn)`).not.toContain('যাচাইকৃত');
+      if (verified) {
+        // A verified word MUST show its verified badge — and never the
+        // unreviewed label.
+        expect(html, `${word} (${lang}) verified badge`).toContain(lang === 'bn' ? 'যাচাইকৃত' : 'Verified');
+        expect(html, `${word} (${lang}) must not show unreviewed`).not.toContain(lang === 'bn' ? 'যাচাই হয়নি' : 'Unreviewed');
+      } else {
+        // An unreviewed word shows the AI-draft badge and must NEVER
+        // show the verified badge. NOTE: the caveat line says "has not
+        // been human-verified yet", so the English check is the
+        // capitalised badge text 'Verified', not the lowercase substring.
+        expect(html, `${word} (${lang}) unreviewed badge`).toContain(
+          lang === 'bn' ? 'যাচাই হয়নি — AI-খসড়া' : 'Unreviewed — AI-drafted',
+        );
+        expect(html, `${word} (${lang}) must never claim verified`).not.toContain(
+          lang === 'bn' ? 'যাচাইকৃত' : 'Verified',
+        );
+      }
     }
   });
 

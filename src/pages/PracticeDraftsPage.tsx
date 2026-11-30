@@ -302,7 +302,7 @@ export default function PracticeDraftsPage({ bank }: { bank: 'job' | 'admission'
                       {q.aiCheck?.status === 'ai-checked' ? <AiCheckedBadge lang={lang === 'bn' ? 'bn' : 'en'} /> : null}
                       {q.topic ? <Chip>{q.topic}</Chip> : null}
                       {q.difficulty ? <Chip>{t({ bn: `কাঠিন্য: ${q.difficulty}`, en: `Difficulty: ${q.difficulty}` })}</Chip> : null}
-                      {q.source ? <Chip>{t({ bn: `উৎস: ${q.source}`, en: `Source: ${q.source}` })}</Chip> : null}
+                      {q.source ? <Chip className="ev-chip-wrap">{t({ bn: `উৎস: ${q.source}`, en: `Source: ${q.source}` })}</Chip> : null}
                     </div>
                   </Card>
                 );
