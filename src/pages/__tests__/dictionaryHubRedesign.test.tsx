@@ -2,7 +2,8 @@
 //
 // Pins the redesigned /dictionary hub: hero, search, 17 categories
 // with honest "coming soon" chips, 12 tabs, letter browse, bottom
-// strip — and the honesty rules: no CEFR anywhere, no fake "244
+// strip — and the honesty rules: CEFR filter only with real counts
+// from the verified overlay (Step 2, 1 Dec 2026), no fake "244
 // words", no fake popular/trending claims.
 //
 // renderToString in plain node (no jsdom), same pattern as
@@ -115,9 +116,13 @@ describe('dictionary hub redesign (30 Nov 2026)', () => {
     expect(html).toContain('যাচাইকৃত শব্দ ঘুরে দেখুন');
   });
 
-  it('never shows CEFR, a fake saved count, or popularity claims (bn)', async () => {
+  it('shows the CEFR filter with real counts but no fake saved count or popularity claims (bn)', async () => {
+    // Step 2 (1 Dec 2026): the CEFR filter is live with counts from
+    // the verified overlay (929 levelled words of 1,000).
     const html = await renderHub('bn');
-    expect(html).not.toContain('CEFR');
+    expect(html).toContain('CEFR');
+    expect(html).toContain('A1 (603)');
+    expect(html).toContain('স্তর নেই (71টি)');
     expect(html).not.toContain('244 words');
     expect(html).not.toContain('Most Searched');
     expect(html).not.toContain('Trending');

@@ -78,9 +78,12 @@ describe('DictionaryWordCard (30 Nov 2026)', () => {
     }
   });
 
-  it('never shows CEFR, syllables or UK/US claims (en)', async () => {
+  it('shows the verified CEFR badge but never syllables or UK/US claims (en)', async () => {
+    // Step 2 (1 Dec 2026): 'time' carries a 2-source-verified CEFR A1
+    // level, so the badge shows. Syllables and UK/US audio still do
+    // not exist and must never be claimed.
     const html = await renderCard('en');
-    expect(html).not.toContain('CEFR');
+    expect(html).toContain('CEFR A1');
     expect(html).not.toContain('Syllables');
     expect(html).not.toContain('UK pronunciation');
     expect(html).not.toContain('US pronunciation');

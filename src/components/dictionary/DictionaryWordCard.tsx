@@ -7,9 +7,12 @@
 // - The seed holds ONE meaning + ONE English example per word, so the
 //   Dictionary/Examples tabs show exactly that — never a second,
 //   invented meaning or a Bangla example translation (none recorded).
-// - No word carries a CEFR level, syllables, UK/US audio variants,
-//   word-family, collocation or etymology data — those sections are
-//   OMITTED, not faked (owner brief §7).
+// - CEFR: Step 2 (1 Dec 2026) added a verified level for 929 of the
+//   1,000 words (Oxford 5000 + CEFR-J 1.5 + Octanove C1/C2, two lists
+//   agreeing, Oxford precedence on conflict). The other 71 words
+//   show NO level — never a guessed one. No syllables, UK/US audio
+//   variants, word-family, collocation or etymology data — those
+//   sections are OMITTED, not faked (owner brief §7).
 // - Synonyms: the synonym batch is empty (0 records), so the tab says
 //   so plainly. Antonyms: no data anywhere — same honest state.
 // - Audio is the browser's generated text-to-speech, labelled as such.
@@ -28,6 +31,7 @@ import { dictionaryWordBySlug, dictionaryWordPath } from '../../lib/dictionary';
 import type { WorldDictionaryEntry } from '../../lib/dictionaryWorld';
 import { verificationRecordFor } from '../../lib/dictionaryWorld';
 import { synonymRecordFor } from '../../lib/dictionarySynonyms';
+import { cefrRecordFor } from '../../lib/dictionaryCefr';
 import {
   addVocabToList,
   loadLocalVocabStore,
@@ -37,7 +41,7 @@ import {
   saveVocabWord,
   toggleVocabLearned,
 } from '../../lib/dictionaryVocab';
-import { UnreviewedCaveat, VerificationBadge } from './VerificationBadge';
+import { CefrBadge, UnreviewedCaveat, VerificationBadge } from './VerificationBadge';
 import { speakGeneratedAudio } from './EntryCard';
 
 export type WordTabId = 'dictionary' | 'examples' | 'synonyms' | 'antonyms' | 'related';
@@ -84,6 +88,7 @@ export function DictionaryWordCard({
 
   const baseFont = largeText ? 19 : 16;
   const record = synonymRecordFor(entry.headword);
+  const cefrRecord = cefrRecordFor(entry.headword);
   const vRecord = verificationRecordFor(entry.headword);
   const examples = entry.meanings.flatMap((m) => m.examples ?? []);
 
@@ -141,6 +146,7 @@ export function DictionaryWordCard({
       <p className="ev-dict-word-head">
         <strong>{entry.headword}</strong>
         <VerificationBadge status={entry.verification} />
+        {cefrRecord ? <CefrBadge level={cefrRecord.level} /> : null}
       </p>
       <p className="ev-dict-word-meta">
         {entry.partOfSpeech ? `${dictionaryPosLabel(entry.partOfSpeech, lang)} · ` : ''}
@@ -234,6 +240,14 @@ export function DictionaryWordCard({
               {lang === 'bn'
                 ? `যাচাই: ${vRecord.checkedAt} · ${vRecord.source}`
                 : `Checked ${vRecord.checkedAt} · ${vRecord.source}`}
+            </p>
+          ) : null}
+          {cefrRecord?.status === 'oxford-precedence' ? (
+            <p className="ev-dict-note">
+              {t({
+                bn: 'এই শব্দের CEFR স্তর নিয়ে তালিকাগুলো একমত নয় — Oxford 5000-এর স্তর ব্যবহার করা হয়েছে।',
+                en: 'The wordlists disagree on this word’s CEFR level — the Oxford 5000 level is used.',
+              })}
             </p>
           ) : null}
           {!entry.meanings.length ? (

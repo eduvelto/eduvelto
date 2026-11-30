@@ -12,9 +12,12 @@
 // (never 'knowledge' — unreviewed). Categories with no real content
 // link to /dictionary/specialized with an honest "শীঘ্রই আসছে" chip.
 // There is no most-searched/trending data — the rail shows verified
-// words and the user's own history instead, labelled as such. No CEFR,
-// no syllables, no UK/US audio, no second meanings — those fields do
-// not exist in the data and are omitted, never invented.
+// words and the user's own history instead, labelled as such. CEFR
+// levels exist for 929 of the 1,000 words (Step 2, 1 Dec 2026 —
+// Oxford 5000 + CEFR-J 1.5 + Octanove C1/C2, two lists agreeing,
+// Oxford precedence on conflict); the other 71 show no level.
+// No syllables, no UK/US audio, no second meanings — those fields
+// do not exist in the data and are omitted, never invented.
 //
 // SEARCH: the existing architecture (searchDictionaryIndex over the
 // compact 70 KB index) is kept — the full 1,000-word data is never
@@ -39,6 +42,13 @@ import {
   VERIFIED_COUNT,
   type WorldDictionaryEntry,
 } from '../lib/dictionaryWorld';
+import {
+  CEFR_LEVELS,
+  CEFR_LEVEL_COUNTS,
+  CEFR_RECORD_COUNT,
+  CEFR_WORDS_BY_LEVEL,
+  type CefrLevel,
+} from '../lib/dictionaryCefr';
 import { DictionaryTabs, DictionaryTabLegend } from '../components/dictionary/DictionaryTabs';
 import { DictionaryWordCard, type RelatedWord } from '../components/dictionary/DictionaryWordCard';
 import { DictionaryRightRail } from '../components/dictionary/DictionaryRightRail';
@@ -76,10 +86,14 @@ const TRY_WORDS = ['time', 'people', 'work', 'know', 'day', 'year'];
 
 const LETTER_PAGE_SIZE = 24;
 
+/** CEFR filter for the A–Z browse list ('none' = no level recorded). */
+type CefrFilter = 'all' | CefrLevel | 'none';
+
 export default function DictionaryHubPage() {
   const { lang, t } = useLanguage();
   const navigate = useNavigate();
   const [query, setQuery] = useState('');
+  const [cefrFilter, setCefrFilter] = useState<CefrFilter>('all');
   const [defaultWord, setDefaultWord] = useState<WorldDictionaryEntry | null>(null);
   const [expandedLetters, setExpandedLetters] = useState<ReadonlySet<string>>(new Set());
   const resultsRef = useRef<HTMLDivElement | null>(null);
@@ -114,6 +128,26 @@ export default function DictionaryHubPage() {
     }
     return [...map.entries()].sort((a, b) => a[0].localeCompare(b[0]));
   }, []);
+
+  /** Words that carry any CEFR level (for the 'no level' filter). */
+  const levelledWords = useMemo(
+    () => new Set([...CEFR_WORDS_BY_LEVEL.values()].flatMap((s) => [...s])),
+    [],
+  );
+
+  /** A–Z browse list with the CEFR filter applied (empty letters dropped). */
+  const filteredGrouped = useMemo(() => {
+    if (cefrFilter === 'all') return grouped;
+    const out: [string, SearchIndexEntry[]][] = [];
+    for (const [letter, list] of grouped) {
+      const kept =
+        cefrFilter === 'none'
+          ? list.filter((e) => !levelledWords.has(e.w.toLowerCase()))
+          : list.filter((e) => CEFR_WORDS_BY_LEVEL.get(cefrFilter)?.has(e.w.toLowerCase()));
+      if (kept.length > 0) out.push([letter, kept]);
+    }
+    return out;
+  }, [grouped, cefrFilter, levelledWords]);
 
   const defaultRelated: RelatedWord[] = useMemo(() => {
     const { prev, next } = dictionaryNeighbours('time');
@@ -327,18 +361,64 @@ export default function DictionaryHubPage() {
 
         <section className="ev-dict-card" id="browse-all" aria-label={t({ bn: 'অক্ষর অনুযায়ী সব শব্দ', en: 'Browse all words by letter' })}>
           <h2>{t({ bn: 'অক্ষর অনুযায়ী সব শব্দ', en: 'Browse all words by letter' })}</h2>
+          {CEFR_RECORD_COUNT > 0 ? (
+            <div>
+              <div
+                role="group"
+                aria-label={t({ bn: 'CEFR স্তর অনুযায়ী ছাঁকুন', en: 'Filter by CEFR level' })}
+                style={{ display: 'flex', flexWrap: 'wrap', gap: 8, margin: '12px 0 4px' }}
+              >
+                <button
+                  type="button"
+                  className="ev-dict-btn"
+                  aria-pressed={cefrFilter === 'all'}
+                  onClick={() => setCefrFilter('all')}
+                >
+                  {t({ bn: `সব (${DICTIONARY_SEED_COUNT}টি)`, en: `All (${DICTIONARY_SEED_COUNT})` })}
+                </button>
+                {CEFR_LEVELS.filter((level) => CEFR_LEVEL_COUNTS[level] > 0).map((level) => (
+                  <button
+                    key={level}
+                    type="button"
+                    className="ev-dict-btn"
+                    aria-pressed={cefrFilter === level}
+                    onClick={() => setCefrFilter(level)}
+                  >
+                    {`${level} (${CEFR_LEVEL_COUNTS[level]})`}
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  className="ev-dict-btn"
+                  aria-pressed={cefrFilter === 'none'}
+                  onClick={() => setCefrFilter('none')}
+                >
+                  {t({
+                    bn: `স্তর নেই (${DICTIONARY_SEED_COUNT - CEFR_RECORD_COUNT}টি)`,
+                    en: `No level (${DICTIONARY_SEED_COUNT - CEFR_RECORD_COUNT})`,
+                  })}
+                </button>
+              </div>
+              <p className="ev-dict-note">
+                {t({
+                  bn: 'CEFR স্তর শুধু সেসব শব্দে দেওয়া হয়েছে যেখানে দুটি স্বতন্ত্র তালিকা একমত হয়েছে; তালিকাগুলো না মিললে Oxford 5000-এর স্তর ব্যবহার করা হয়েছে।',
+                  en: 'A CEFR level is shown only where two independent wordlists agree; where they disagree, the Oxford 5000 level is used.',
+                })}
+              </p>
+            </div>
+          ) : null}
           <nav className="ev-dict-letters" aria-label={t({ bn: 'অক্ষর অনুযায়ী', en: 'By letter' })}>
-            {grouped.map(([letter, list]) => (
+            {filteredGrouped.map(([letter, list]) => (
               <a key={letter} href={`#letter-${letter.toLowerCase()}`} title={`${list.length} ${t({ bn: 'টি শব্দ', en: 'words' })}`}>
                 {letter}
               </a>
             ))}
           </nav>
-          {grouped.map(([letter, list], li) => {
+          {filteredGrouped.map(([letter, list], li) => {
             const expanded = expandedLetters.has(letter);
             const shown = expanded ? list : list.slice(0, LETTER_PAGE_SIZE);
-            const prevLetter = li > 0 ? grouped[li - 1][0] : null;
-            const nextLetter = li < grouped.length - 1 ? grouped[li + 1][0] : null;
+            const prevLetter = li > 0 ? filteredGrouped[li - 1][0] : null;
+            const nextLetter = li < filteredGrouped.length - 1 ? filteredGrouped[li + 1][0] : null;
             return (
               <section key={letter} id={`letter-${letter.toLowerCase()}`} aria-label={`${letter} (${list.length})`}>
                 <h3 style={{ fontSize: 18, margin: '20px 0 10px' }}>

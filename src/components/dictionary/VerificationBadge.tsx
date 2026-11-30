@@ -43,6 +43,30 @@ export function VerificationBadge({ status }: { status: VerificationStatus }) {
   );
 }
 
+/** CEFR level badge (Dictionary Gaps Step 2). Renders ONLY when a
+ *  verified CEFR record exists for the word — a word with no record
+ *  renders nothing at all, never a guessed level. The text is the
+ *  level itself, so it is the same in Bangla and English. */
+export function CefrBadge({ level }: { level: string }) {
+  return (
+    <span
+      style={{
+        display: 'inline-block',
+        padding: '3px 10px',
+        borderRadius: 999,
+        border: '1px solid #D9A441',
+        background: '#FFF8E1',
+        color: '#7A5C00',
+        fontSize: 12,
+        fontWeight: 700,
+        lineHeight: 1.6,
+      }}
+    >
+      {`CEFR ${level}`}
+    </span>
+  );
+}
+
 /** Caveat line shown under an unreviewed entry (and only there). */
 export function UnreviewedCaveat() {
   const { lang } = useLanguage();

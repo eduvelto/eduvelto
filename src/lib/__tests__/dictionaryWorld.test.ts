@@ -20,6 +20,15 @@ import SEARCH_INDEX from '../dictionary/search-index.json';
 import VERIFICATION_BATCH_01 from '../dictionary/verification-batch-01.json';
 import VERIFICATION_BATCH_02 from '../dictionary/verification-batch-02.json';
 import SYNONYMS_BATCH_01 from '../dictionary/synonyms-batch-01.json';
+import CEFR_BATCH_01 from '../dictionary/cefr-batch-01.json';
+import {
+  CEFR_LEVELS,
+  CEFR_LEVEL_COUNTS,
+  CEFR_RECORD_COUNT,
+  cefrRecordFor,
+  type CefrLevel,
+  type CefrRecord,
+} from '../dictionaryCefr';
 import IDIOMS_STARTER from '../dictionary/idioms-starter.json';
 import {
   DICTIONARY_LANGUAGES,
@@ -522,5 +531,64 @@ describe('synonyms & academic starters', () => {
       expect(idiom.example.length).toBeGreaterThan(0);
     }
     expect(new Set(idioms.map((i) => i.idiom)).size).toBe(12);
+  });
+});
+
+describe('CEFR levels (Step 2)', () => {
+  it('overlay counts match the 2-source build (1 Dec 2026)', () => {
+    // Oxford 5000 + CEFR-J 1.5 + Octanove C1/C2; a level is recorded
+    // only when two lists agree, or by Oxford precedence on conflict.
+    // 929 of 1,000 words carry a level; 71 honestly stay blank.
+    expect(CEFR_RECORD_COUNT).toBe(929);
+    expect(CEFR_LEVEL_COUNTS).toEqual({ A1: 603, A2: 237, B1: 60, B2: 26, C1: 3, C2: 0 });
+    const batch = CEFR_BATCH_01 as unknown as CefrRecord[];
+    expect(batch.length).toBe(929);
+    expect(batch.filter((r) => r.status === 'verified').length).toBe(671);
+    expect(batch.filter((r) => r.status === 'oxford-precedence').length).toBe(258);
+    expect(new Set(batch.map((r) => r.w)).size).toBe(929);
+    const seed = new Set(DICTIONARY_WORDS.map((e) => e.w));
+    for (const record of batch) {
+      expect(seed.has(record.w)).toBe(true);
+      expect(CEFR_LEVELS).toContain(record.level);
+      expect(record.checkedAt).toBe('2026-12-01');
+      expect(Object.keys(record.sources).sort()).toEqual(['cefrj', 'octanove', 'oxford']);
+      const present = Object.values(record.sources).filter((v): v is CefrLevel => v !== null);
+      expect(present.length).toBeGreaterThanOrEqual(2);
+      if (record.status === 'verified') {
+        expect(present.filter((v) => v === record.level).length).toBeGreaterThanOrEqual(2);
+      } else {
+        // Oxford precedence: the lists disagree, Oxford's level wins,
+        // and the record says so.
+        expect(record.sources.oxford).toBe(record.level);
+        expect(record.note).toContain('Oxford precedence');
+      }
+      expect(cefrRecordFor(record.w)?.level).toBe(record.level);
+    }
+  });
+
+  it('spot-checks: verified, precedence, and blank words', () => {
+    // Two lists agree.
+    expect(cefrRecordFor('time')).toMatchObject({ level: 'A1', status: 'verified' });
+    expect(cefrRecordFor('book')).toMatchObject({ level: 'A1', status: 'verified' });
+    expect(cefrRecordFor('TIME')?.level).toBe('A1');
+    // Oxford + CEFR-J disagree on the same part of speech — Oxford wins.
+    expect(cefrRecordFor('elephant')).toMatchObject({ level: 'A1', status: 'oxford-precedence' });
+    expect(cefrRecordFor('noon')).toMatchObject({ level: 'C1', status: 'oxford-precedence' });
+    // Two lists agree; a third lists a rarer sense higher (note kept).
+    expect(cefrRecordFor('plane')).toMatchObject({ level: 'A1', status: 'verified' });
+    expect(cefrRecordFor('plane')?.note).toContain('octanove');
+    // Blank: only one list covers the word's own part of speech,
+    // or no list has that part of speech at all — never guessed.
+    expect(cefrRecordFor('the')).toBeUndefined();
+    expect(cefrRecordFor('can')).toBeUndefined();
+    expect(cefrRecordFor('last')).toBeUndefined();
+    expect(cefrRecordFor('mango')).toBeUndefined();
+    expect(cefrRecordFor('notaword')).toBeUndefined();
+  });
+
+  it('renders the CEFR badge text', async () => {
+    const { CefrBadge } = await import('../../components/dictionary/VerificationBadge');
+    const html = renderToString(React.createElement(CefrBadge, { level: 'B1' }));
+    expect(html).toContain('CEFR B1');
   });
 });
