@@ -1,6 +1,6 @@
 // Eduvelto — Govt Job Age Calculator tool UI.
 // Pure logic in src/lib/tools/govtJobAge.ts + ageEngine.ts.
-// The limit is user-entered; 30/32 are editable reference data
+// The limit is user-entered; 32 is editable reference data
 // with source + date, never hard-coded as fact.
 import { useMemo, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
@@ -13,7 +13,7 @@ import {
 export function GovtJobAgeTool() {
   const { t } = useLanguage();
   const [dob, setDob] = useState('');
-  const [limit, setLimit] = useState('30');
+  const [limit, setLimit] = useState('32');
 
   const result = useMemo(() => {
     if (dob === '' || limit === '') return null;
@@ -35,12 +35,12 @@ export function GovtJobAgeTool() {
         </div>
       </div>
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 12 }}>
-        <LoadExampleBtn onLoad={() => { setDob('2000-01-15'); setLimit('30'); }} />
-        <button type="button" className="ev-btn ev-btn-outline" style={{ minHeight: 36 }} onClick={() => setLimit('30')}>
-          {t({ bn: 'সাধারণ: ৩০', en: 'General: 30' })}
+        <LoadExampleBtn onLoad={() => { setDob('2000-01-15'); setLimit('32'); }} />
+        <button type="button" className="ev-btn ev-btn-outline" style={{ minHeight: 36 }} onClick={() => setLimit('32')}>
+          {t({ bn: 'সাধারণ: ৩২', en: 'General: 32' })}
         </button>
         <button type="button" className="ev-btn ev-btn-outline" style={{ minHeight: 36 }} onClick={() => setLimit('32')}>
-          {t({ bn: 'মুক্তিযোদ্ধা কোটা: ৩২', en: 'Freedom-fighter quota: 32' })}
+          {t({ bn: 'সবার জন্য: ৩২', en: 'All candidates: 32' })}
         </button>
       </div>
       {result ? (

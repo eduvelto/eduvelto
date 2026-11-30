@@ -55,7 +55,7 @@ import {
 
 type CategoryFilter = 'all' | LiveExamCategory;
 
-const MERIT_REFRESH_MILLIS = 60_000;
+const MERIT_REFRESH_MILLIS = 120_000;
 
 export default function LiveExamPage() {
   const { user } = useAuth();
@@ -101,7 +101,18 @@ export default function LiveExamPage() {
 
   // Merit lists for live + ended exams (the national list comes
   // from leaderboardSnapshots/liveMerit-{examId}); refreshed
-  // every 60s while any exam is live.
+  // every 120s while any exam is live.
+  //
+  // Firebase optimisation (30 Nov 2026, §4): before this the
+  // page re-read one snapshot doc per live/ended exam every
+  // 60s for every open tab — 1 read/min/exam/viewer, including
+  // tabs sitting in the background for hours. Two changes, no
+  // behaviour loss: the interval is 120s (a merit list is
+  // still live — a moderator republishes it at most every few
+  // minutes — and the manual refresh button still forces an
+  // immediate re-read), and ticks are skipped while the tab is
+  // hidden, with one refresh the moment it becomes visible
+  // again, so a returning viewer never stares at a stale list.
   useEffect(() => {
     if (exams.length === 0) return;
     let alive = true;
@@ -127,10 +138,18 @@ export default function LiveExamPage() {
         });
     };
     load(false);
-    timer = window.setInterval(() => load(true), MERIT_REFRESH_MILLIS);
+    timer = window.setInterval(() => {
+      if (document.hidden) return;
+      load(true);
+    }, MERIT_REFRESH_MILLIS);
+    const onVisible = () => {
+      if (!document.hidden) load(true);
+    };
+    document.addEventListener('visibilitychange', onVisible);
     return () => {
       alive = false;
       if (timer !== undefined) window.clearInterval(timer);
+      document.removeEventListener('visibilitychange', onVisible);
     };
   }, [exams]);
 

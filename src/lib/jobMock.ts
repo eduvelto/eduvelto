@@ -83,6 +83,7 @@ import {
   writeBatch,
   serverTimestamp,
   type Timestamp as FirestoreTimestamp,
+  type QueryConstraint,
 } from 'firebase/firestore';
 import { db } from '../firebase';
 import {
@@ -393,23 +394,29 @@ export async function loadThisWeekWeeklyMock(nowMs: number = Date.now()): Promis
 }
 
 /** Published mock definitions, optionally filtered by exam and/or
- * kind. One == filter (status) + client-side filtering — no
- * composite index needed. Sorted daily → weekly → full, then
- * Bangla title. */
+ * kind. The exam filter is server-side (two == filters — status +
+ * examSlug — no composite index needed, zigzag merge join, same
+ * shape as listPublishedPracticeBundles): a per-exam caller
+ * (JobHubPage, JobMockTab, JobLiveExamPage) reads only that
+ * exam's defs instead of every published mock. The kind filter
+ * stays client-side. Sorted daily → weekly → full, then Bangla
+ * title.
+ *
+ * Firebase optimisation (30 Nov 2026, §4): before this, every
+ * per-exam call read ALL published jobExamDefinitions docs. */
 export async function listPublishedMocks(filters?: {
   examSlug?: string;
   kind?: JobMockKind;
 }): Promise<JobMockWithId[]> {
   const firestore = requireDb();
-  const snap = await getDocs(
-    query(collection(firestore, 'jobExamDefinitions'), where('status', '==', 'published')),
-  );
+  const constraints: QueryConstraint[] = [where('status', '==', 'published')];
+  if (filters?.examSlug) constraints.push(where('examSlug', '==', filters.examSlug));
+  const snap = await getDocs(query(collection(firestore, 'jobExamDefinitions'), ...constraints));
   const out: JobMockWithId[] = [];
   for (const d of snap.docs) {
     const data = d.data() as Record<string, unknown>;
     if (validateJobMock(data, d.id).length > 0) continue;
     const mock = { ...(data as unknown as JobMockWithId), docId: d.id };
-    if (filters?.examSlug && mock.examSlug !== filters.examSlug) continue;
     if (filters?.kind && mock.kind !== filters.kind) continue;
     out.push(mock);
   }

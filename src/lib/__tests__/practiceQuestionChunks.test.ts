@@ -1,6 +1,6 @@
 // Eduvelto — lazy PRACTICE-question chunks tests (29 Nov 2026,
 // owner order "sob live koro").
-// Guards the delivery contract: the 97 generated JSON chunks in
+// Guards the delivery contract: the 105 generated JSON chunks in
 // public/practice-questions/ must match the Job + Admission draft
 // banks EXACTLY (same ids, text, options in STORED order, keys,
 // explanations) — a generator drift would serve students wrong
@@ -10,12 +10,17 @@
 // (build:pages runs it automatically).
 //
 // PRACTICE, NEVER VERIFIED: these tests pin the honest labelling —
-// every chunk carries kind:'practice' only, no verdict/status field,
-// no "যাচাইকৃত" string anywhere, and the pinned totals (Job 7,768 /
+// every chunk carries kind:'practice' only, no verdict field, no
+// "যাচাইকৃত" string anywhere, and the pinned totals (Job 7,768 /
 // Admission 1,097) exclude the 110 mirror PYQ drafts still with no
 // explanation that stay out until owner/teacher verification.
+// ONE exception (30 Nov 2026, owner order 07:08): a question that
+// passed the strict AI check carries an optional `aiCheck`
+// {status:'ai-checked', aiName, checkedAt} — never the "যাচাইকৃত"
+// label; the UI renders the DISTINCT teal "AI-যাচাইকৃত" badge.
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   PRACTICE_LIVE,
@@ -97,9 +102,16 @@ describe('practice question chunks (29 Nov 2026)', () => {
     for (const g of manifest.groups) {
       const chunk = readChunk(g.slug);
       for (const q of chunk.questions) {
-        expect(Object.keys(q).sort()).toEqual(
-          ['correctLetter', 'difficulty', 'explanation', 'id', 'options', 'questionText', 'source', 'topic'],
-        );
+        // Base schema, plus the OPTIONAL aiCheck field (30 Nov 2026):
+        // only strict-rule AI passes carry it. No other keys ever.
+        const keys = Object.keys(q).sort();
+        const base = ['correctLetter', 'difficulty', 'explanation', 'id', 'options', 'questionText', 'source', 'topic'];
+        expect(keys).toEqual(q.aiCheck ? ['aiCheck', ...base] : base);
+        if (q.aiCheck) {
+          expect(q.aiCheck.status).toBe('ai-checked');
+          expect(typeof q.aiCheck.aiName).toBe('string');
+          expect(typeof q.aiCheck.checkedAt).toBe('string');
+        }
         expect(seenIds.has(q.id), `duplicate id ${q.id}`).toBe(false);
         seenIds.add(q.id);
         expect(typeof q.questionText).toBe('string');
@@ -149,6 +161,70 @@ describe('practice question chunks (29 Nov 2026)', () => {
     expect(practiceGroupsFor(manifest, 'admission')).toHaveLength(56);
     expect(practiceGroupsFor(manifest, 'job').every((g) => g.bank === 'job')).toBe(true);
     expect(practiceGroupsFor(manifest, 'admission').every((g) => g.bank === 'admission')).toBe(true);
+  });
+
+  it('aiCheck attaches ONLY to strict-rule AI passes (30 Nov 2026, owner order 07:08)', () => {
+    // Recompute the passing set from the harness result files with
+    // the SAME strict rule as the generator (verdict=agree AND
+    // aiAnswerLetter=storedKeyLetter AND explanationSound=true; any
+    // failing record for an id wins). The invariant is attached ==
+    // passing — the absolute count GROWS as further batches land
+    // (B001–B030 gave 1,445 passes of 1,500 checked; B031+ runs
+    // after that), so only the floor is pinned, never the total.
+    const resultsDir = fileURLToPath(
+      new URL('../../../verification-batches-2026-11-30/results', import.meta.url),
+    );
+    const perId = new Map<string, boolean>();
+    for (const f of readdirSync(resultsDir).filter((x) => x.endsWith('.results.json')).sort()) {
+      const data = JSON.parse(readFileSync(join(resultsDir, f), 'utf8')) as {
+        questions: Array<{
+          questionId: string;
+          verdict: string;
+          aiAnswerLetter: string;
+          storedKeyLetter: string;
+          explanationSound: boolean;
+        }>;
+      };
+      for (const r of data.questions ?? []) {
+        const passes =
+          r.verdict === 'agree' && r.aiAnswerLetter === r.storedKeyLetter && r.explanationSound === true;
+        if (!perId.has(r.questionId)) perId.set(r.questionId, passes);
+        else if (!passes) perId.set(r.questionId, false);
+      }
+    }
+    const passing = new Set([...perId.entries()].filter(([, v]) => v).map(([k]) => k));
+    // The absolute count GROWS as further batches land (B001–B030
+    // gave 1,445 passes of 1,500 checked; B031+ runs after that), so
+    // only the floor is pinned. The exact invariant is attached ==
+    // manifest.aiCheckedTotal (both from the same generation — a
+    // batch landing mid-run can never make it drift).
+    expect(passing.size).toBeGreaterThanOrEqual(1445);
+    const manifest = readManifest();
+    let attached = 0;
+    let flaggedSeen = false;
+    for (const g of manifest.groups) {
+      const chunk = readChunk(g.slug);
+      for (const q of chunk.questions) {
+        if (q.aiCheck) {
+          attached += 1;
+          expect(passing.has(q.id), `${q.id} carries aiCheck but did not pass the strict rule`).toBe(true);
+        }
+        // JOBQ-0039: the AI disagreed (1971-vs-1972 ambiguity the
+        // owner already ruled on) — flagged, never AI-checked.
+        if (q.id === 'JOBQ-0039') {
+          expect(q.aiCheck).toBeUndefined();
+          flaggedSeen = true;
+        }
+      }
+    }
+    expect(attached).toBe(manifest.aiCheckedTotal);
+    expect(attached).toBeGreaterThanOrEqual(1445);
+    expect(attached).toBeLessThanOrEqual(passing.size);
+    expect(flaggedSeen).toBe(true);
+    // JOBQ-0011: the AI agreed with the owner's corrected key (B) —
+    // the one passing question the owner himself verified first.
+    const bangla = readChunk('job-bank-bangla');
+    expect(bangla.questions.find((q) => q.id === 'JOBQ-0011')?.aiCheck?.status).toBe('ai-checked');
   });
 });
 

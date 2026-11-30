@@ -24,6 +24,7 @@ import {
   type Firestore,
 } from 'firebase/firestore';
 import { db } from '../firebase';
+import { getCurrentDegradation, shouldSkipNonEssentialWrite } from './trafficMonitor';
 
 export const QUIZ_REFERRALS_COLLECTION = 'quizReferrals';
 export const REFERRAL_CODE_LENGTH = 6;
@@ -196,6 +197,12 @@ export async function recordReferralVisit(
 ): Promise<void> {
   if (!isValidReferralCode(code)) return;
   if (!firestoreDb) return;
+  // Traffic management (§8, 30 Nov 2026): the referral-visit count
+  // is a background counting write — paused at critical+, like the
+  // visitor counter. Silent-by-design already (a missed count never
+  // shows an error); the localStorage guard is NOT set when skipped,
+  // so the visit retries on the next load once degradation clears.
+  if (shouldSkipNonEssentialWrite(await getCurrentDegradation(firestoreDb))) return;
   const key = referralVisitGuardKey(code);
   if (countedThisSession.has(key)) return;
   countedThisSession.add(key);

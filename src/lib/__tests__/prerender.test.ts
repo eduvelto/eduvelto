@@ -27,6 +27,7 @@ import {
   fetchBooksFromRest,
   fetchChaptersFromRest,
   getAcademicPracticePaths,
+  getDictionaryWordPaths,
   getGuidePaths,
   getGuideSlugs,
   getToolPaths,
@@ -85,6 +86,12 @@ describe('PRERENDER_STATIC_PATHS', () => {
       ...PRERENDER_STATIC_PATHS,
       ...getAcademicPracticePaths(academicSource),
       ...getToolPaths(toolsSource),
+      // World Dictionary (30 Nov 2026): the 1,000 word pages are
+      // derived from the word batch JSON the same way prerender.mjs
+      // derives them — the committed sitemap must list exactly them.
+      ...getDictionaryWordPaths(
+        JSON.parse(readFileSync(join(process.cwd(), 'src', 'lib', 'dictionary', 'words-batch-01.json'), 'utf8')),
+      ),
     ]);
     const { books } = normalizeBooksFixture(JSON.parse(readFileSync(FIXTURE_PATH, 'utf8')));
     const bookPaths = new Set(books.map((b) => `/books/${b.id}`));
@@ -792,5 +799,31 @@ describe('getToolPaths — 100-tools project (26 Nov 2026)', () => {
     ]) {
       expect(paths).toContain(`/tools/${slug}`);
     }
+  });
+});
+
+describe('getDictionaryWordPaths — World Dictionary (30 Nov 2026)', () => {
+  it('derives one /dictionary/<slug> per word in the batch JSON (1,000 words)', () => {
+    // Same source the prerender script reads. A future batch adds its
+    // pages automatically — no prerender-list edit per word. The slug
+    // formula must match dictionarySlug in src/lib/dictionary.ts
+    // exactly (lowercase, spaces → hyphens); capitalised headwords
+    // (I, English, Monday, May) resolve to lowercase slugs.
+    const wordsJson = JSON.parse(
+      readFileSync(join(process.cwd(), 'src', 'lib', 'dictionary', 'words-batch-01.json'), 'utf8'),
+    );
+    const paths = getDictionaryWordPaths(wordsJson);
+    expect(paths).toHaveLength(1000);
+    expect(new Set(paths).size).toBe(paths.length);
+    expect(paths).toContain('/dictionary/the');
+    expect(paths).toContain('/dictionary/international');
+    expect(paths).toContain('/dictionary/english');
+    expect(paths).toContain('/dictionary/monday');
+    // The modal verb "may" and the adjective "best" are both plain
+    // seed words here — the month "May" is not a separate entry, so
+    // there is no may/May slug collision in this batch (B2 recovery).
+    expect(paths).toContain('/dictionary/may');
+    expect(paths).toContain('/dictionary/best');
+    for (const p of paths) expect(p).toMatch(/^\/dictionary\/[a-z0-9]+(-[a-z0-9]+)*$/);
   });
 });

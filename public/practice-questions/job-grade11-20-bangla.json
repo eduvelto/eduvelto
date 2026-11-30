@@ -870,7 +870,12 @@
       "explanation": "বাংলা স্বরধ্বনি ৭টি: অ, আ, ই, উ, এ, ও, অ্যা। (স্বরবর্ণ ১১টি।)",
       "topic": "ধ্বনি",
       "difficulty": "easy",
-      "source": "Ministry/Department 11-20 grade recruitment circulars (per-post; Teletalk) — common written pattern: Bangla, English, Mathematics, General Knowledge (e.g. DGFood Office Assistant-cum-Computer Typist MCQ 100: Bangla 30, English 30, Math 20, GK 20 + viva 10); practical typing test for computer posts"
+      "source": "Ministry/Department 11-20 grade recruitment circulars (per-post; Teletalk) — common written pattern: Bangla, English, Mathematics, General Knowledge (e.g. DGFood Office Assistant-cum-Computer Typist MCQ 100: Bangla 30, English 30, Math 20, GK 20 + viva 10); practical typing test for computer posts",
+      "aiCheck": {
+        "status": "ai-checked",
+        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
+        "checkedAt": "2026-11-30T01:19:56.352Z"
+      }
     },
     {
       "id": "JOBQ-0197",
@@ -924,7 +929,12 @@
       "explanation": "'ক্ষ' = ক্ + ষ।",
       "topic": "যুক্তাক্ষর",
       "difficulty": "easy",
-      "source": "Ministry/Department 11-20 grade recruitment circulars (per-post; Teletalk) — common written pattern: Bangla, English, Mathematics, General Knowledge (e.g. DGFood Office Assistant-cum-Computer Typist MCQ 100: Bangla 30, English 30, Math 20, GK 20 + viva 10); practical typing test for computer posts"
+      "source": "Ministry/Department 11-20 grade recruitment circulars (per-post; Teletalk) — common written pattern: Bangla, English, Mathematics, General Knowledge (e.g. DGFood Office Assistant-cum-Computer Typist MCQ 100: Bangla 30, English 30, Math 20, GK 20 + viva 10); practical typing test for computer posts",
+      "aiCheck": {
+        "status": "ai-checked",
+        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
+        "checkedAt": "2026-11-30T01:19:56.352Z"
+      }
     },
     {
       "id": "JOBQ-0199",
@@ -951,7 +961,12 @@
       "explanation": "গিরি + ঈশ = গিরীশ (ই + ঈ = ঈ)।",
       "topic": "বাংলা ব্যাকরণ — সন্ধি",
       "difficulty": "medium",
-      "source": "Ministry/Department 11-20 grade recruitment circulars (per-post; Teletalk) — common written pattern: Bangla, English, Mathematics, General Knowledge (e.g. DGFood Office Assistant-cum-Computer Typist MCQ 100: Bangla 30, English 30, Math 20, GK 20 + viva 10); practical typing test for computer posts"
+      "source": "Ministry/Department 11-20 grade recruitment circulars (per-post; Teletalk) — common written pattern: Bangla, English, Mathematics, General Knowledge (e.g. DGFood Office Assistant-cum-Computer Typist MCQ 100: Bangla 30, English 30, Math 20, GK 20 + viva 10); practical typing test for computer posts",
+      "aiCheck": {
+        "status": "ai-checked",
+        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
+        "checkedAt": "2026-11-30T01:19:56.352Z"
+      }
     },
     {
       "id": "JOBQ-0200",
@@ -978,7 +993,12 @@
       "explanation": "পঞ্চবটী = পাঁচ বটের সমাহার; সংখ্যাবাচক পূর্বপদে সমাহার বোঝালে দ্বিগু সমাস।",
       "topic": "বাংলা ব্যাকরণ — সমাস",
       "difficulty": "medium",
-      "source": "Ministry/Department 11-20 grade recruitment circulars (per-post; Teletalk) — common written pattern: Bangla, English, Mathematics, General Knowledge (e.g. DGFood Office Assistant-cum-Computer Typist MCQ 100: Bangla 30, English 30, Math 20, GK 20 + viva 10); practical typing test for computer posts"
+      "source": "Ministry/Department 11-20 grade recruitment circulars (per-post; Teletalk) — common written pattern: Bangla, English, Mathematics, General Knowledge (e.g. DGFood Office Assistant-cum-Computer Typist MCQ 100: Bangla 30, English 30, Math 20, GK 20 + viva 10); practical typing test for computer posts",
+      "aiCheck": {
+        "status": "ai-checked",
+        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
+        "checkedAt": "2026-11-30T01:20:01.363Z"
+      }
     },
     {
       "id": "JOBQ-0201",
@@ -1005,7 +1025,12 @@
       "explanation": "হাল চাষের মাধ্যম গরু; যা দিয়ে ক্রিয়া সম্পন্ন হয় তা করণ কারক।",
       "topic": "বাংলা ব্যাকরণ — কারক",
       "difficulty": "medium",
-      "source": "Ministry/Department 11-20 grade recruitment circulars (per-post; Teletalk) — common written pattern: Bangla, English, Mathematics, General Knowledge (e.g. DGFood Office Assistant-cum-Computer Typist MCQ 100: Bangla 30, English 30, Math 20, GK 20 + viva 10); practical typing test for computer posts"
+      "source": "Ministry/Department 11-20 grade recruitment circulars (per-post; Teletalk) — common written pattern: Bangla, English, Mathematics, General Knowledge (e.g. DGFood Office Assistant-cum-Computer Typist MCQ 100: Bangla 30, English 30, Math 20, GK 20 + viva 10); practical typing test for computer posts",
+      "aiCheck": {
+        "status": "ai-checked",
+        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
+        "checkedAt": "2026-11-30T01:24:09.098Z"
+      }
     },
     {
       "id": "JOBQ-0202",
@@ -1032,7 +1057,12 @@
       "explanation": "'অপ' সংস্কৃত (তৎসম) উপসর্গ; অজ, অনা, আড় বাংলা উপসর্গ।",
       "topic": "বাংলা ব্যাকরণ — উপসর্গ",
       "difficulty": "easy",
-      "source": "Ministry/Department 11-20 grade recruitment circulars (per-post; Teletalk) — common written pattern: Bangla, English, Mathematics, General Knowledge (e.g. DGFood Office Assistant-cum-Computer Typist MCQ 100: Bangla 30, English 30, Math 20, GK 20 + viva 10); practical typing test for computer posts"
+      "source": "Ministry/Department 11-20 grade recruitment circulars (per-post; Teletalk) — common written pattern: Bangla, English, Mathematics, General Knowledge (e.g. DGFood Office Assistant-cum-Computer Typist MCQ 100: Bangla 30, English 30, Math 20, GK 20 + viva 10); practical typing test for computer posts",
+      "aiCheck": {
+        "status": "ai-checked",
+        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
+        "checkedAt": "2026-11-30T01:24:09.099Z"
+      }
     },
     {
       "id": "JOBQ-0203",
@@ -1059,7 +1089,12 @@
       "explanation": "'গোঁফ খেজুরে' অর্থ নিষ্কর্মা বা অলস লোক।",
       "topic": "বাগধারা",
       "difficulty": "medium",
-      "source": "Ministry/Department 11-20 grade recruitment circulars (per-post; Teletalk) — common written pattern: Bangla, English, Mathematics, General Knowledge (e.g. DGFood Office Assistant-cum-Computer Typist MCQ 100: Bangla 30, English 30, Math 20, GK 20 + viva 10); practical typing test for computer posts"
+      "source": "Ministry/Department 11-20 grade recruitment circulars (per-post; Teletalk) — common written pattern: Bangla, English, Mathematics, General Knowledge (e.g. DGFood Office Assistant-cum-Computer Typist MCQ 100: Bangla 30, English 30, Math 20, GK 20 + viva 10); practical typing test for computer posts",
+      "aiCheck": {
+        "status": "ai-checked",
+        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
+        "checkedAt": "2026-11-30T01:24:09.099Z"
+      }
     },
     {
       "id": "JOBQ-0204",
@@ -1086,7 +1121,12 @@
       "explanation": "শুদ্ধ বানান 'আবিষ্কার'।",
       "topic": "বাংলা ব্যাকরণ — বানান",
       "difficulty": "easy",
-      "source": "Ministry/Department 11-20 grade recruitment circulars (per-post; Teletalk) — common written pattern: Bangla, English, Mathematics, General Knowledge (e.g. DGFood Office Assistant-cum-Computer Typist MCQ 100: Bangla 30, English 30, Math 20, GK 20 + viva 10); practical typing test for computer posts"
+      "source": "Ministry/Department 11-20 grade recruitment circulars (per-post; Teletalk) — common written pattern: Bangla, English, Mathematics, General Knowledge (e.g. DGFood Office Assistant-cum-Computer Typist MCQ 100: Bangla 30, English 30, Math 20, GK 20 + viva 10); practical typing test for computer posts",
+      "aiCheck": {
+        "status": "ai-checked",
+        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
+        "checkedAt": "2026-11-30T01:24:09.099Z"
+      }
     },
     {
       "id": "JOBQ-0205",
@@ -1113,7 +1153,12 @@
       "explanation": "গগন অর্থ আকাশ; ধরণী অর্থ পৃথিবী।",
       "topic": "সমার্থক শব্দ",
       "difficulty": "easy",
-      "source": "Ministry/Department 11-20 grade recruitment circulars (per-post; Teletalk) — common written pattern: Bangla, English, Mathematics, General Knowledge (e.g. DGFood Office Assistant-cum-Computer Typist MCQ 100: Bangla 30, English 30, Math 20, GK 20 + viva 10); practical typing test for computer posts"
+      "source": "Ministry/Department 11-20 grade recruitment circulars (per-post; Teletalk) — common written pattern: Bangla, English, Mathematics, General Knowledge (e.g. DGFood Office Assistant-cum-Computer Typist MCQ 100: Bangla 30, English 30, Math 20, GK 20 + viva 10); practical typing test for computer posts",
+      "aiCheck": {
+        "status": "ai-checked",
+        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
+        "checkedAt": "2026-11-30T01:24:09.099Z"
+      }
     },
     {
       "id": "JOBQ-0206",
@@ -1140,7 +1185,12 @@
       "explanation": "আশার বিপরীত নিরাশা।",
       "topic": "বিপরীতার্থক শব্দ",
       "difficulty": "easy",
-      "source": "Ministry/Department 11-20 grade recruitment circulars (per-post; Teletalk) — common written pattern: Bangla, English, Mathematics, General Knowledge (e.g. DGFood Office Assistant-cum-Computer Typist MCQ 100: Bangla 30, English 30, Math 20, GK 20 + viva 10); practical typing test for computer posts"
+      "source": "Ministry/Department 11-20 grade recruitment circulars (per-post; Teletalk) — common written pattern: Bangla, English, Mathematics, General Knowledge (e.g. DGFood Office Assistant-cum-Computer Typist MCQ 100: Bangla 30, English 30, Math 20, GK 20 + viva 10); practical typing test for computer posts",
+      "aiCheck": {
+        "status": "ai-checked",
+        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
+        "checkedAt": "2026-11-30T01:24:09.099Z"
+      }
     },
     {
       "id": "JOBQ-0207",
@@ -1167,7 +1217,12 @@
       "explanation": "'যা পূর্বে ছিল না' = অভূতপূর্ব।",
       "topic": "এক কথায় প্রকাশ",
       "difficulty": "medium",
-      "source": "Ministry/Department 11-20 grade recruitment circulars (per-post; Teletalk) — common written pattern: Bangla, English, Mathematics, General Knowledge (e.g. DGFood Office Assistant-cum-Computer Typist MCQ 100: Bangla 30, English 30, Math 20, GK 20 + viva 10); practical typing test for computer posts"
+      "source": "Ministry/Department 11-20 grade recruitment circulars (per-post; Teletalk) — common written pattern: Bangla, English, Mathematics, General Knowledge (e.g. DGFood Office Assistant-cum-Computer Typist MCQ 100: Bangla 30, English 30, Math 20, GK 20 + viva 10); practical typing test for computer posts",
+      "aiCheck": {
+        "status": "ai-checked",
+        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
+        "checkedAt": "2026-11-30T01:24:09.099Z"
+      }
     },
     {
       "id": "JOBQ-0208",
@@ -1194,7 +1249,12 @@
       "explanation": "'আমার ভাইয়ের রক্তে রাঙানো একুশে ফেব্রুয়ারি' গানটি আবদুল গাফফার চৌধুরীর রচনা।",
       "topic": "বাংলা সাহিত্য",
       "difficulty": "medium",
-      "source": "Ministry/Department 11-20 grade recruitment circulars (per-post; Teletalk) — common written pattern: Bangla, English, Mathematics, General Knowledge (e.g. DGFood Office Assistant-cum-Computer Typist MCQ 100: Bangla 30, English 30, Math 20, GK 20 + viva 10); practical typing test for computer posts"
+      "source": "Ministry/Department 11-20 grade recruitment circulars (per-post; Teletalk) — common written pattern: Bangla, English, Mathematics, General Knowledge (e.g. DGFood Office Assistant-cum-Computer Typist MCQ 100: Bangla 30, English 30, Math 20, GK 20 + viva 10); practical typing test for computer posts",
+      "aiCheck": {
+        "status": "ai-checked",
+        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
+        "checkedAt": "2026-11-30T01:24:09.099Z"
+      }
     },
     {
       "id": "JOBQ-0209",
@@ -1221,7 +1281,12 @@
       "explanation": "'আমার সোনার বাংলা' গানটি ১৯০৫ সালে বঙ্গদর্শন পত্রিকায় প্রকাশিত হয়।",
       "topic": "বাংলা সাহিত্য",
       "difficulty": "medium",
-      "source": "Ministry/Department 11-20 grade recruitment circulars (per-post; Teletalk) — common written pattern: Bangla, English, Mathematics, General Knowledge (e.g. DGFood Office Assistant-cum-Computer Typist MCQ 100: Bangla 30, English 30, Math 20, GK 20 + viva 10); practical typing test for computer posts"
+      "source": "Ministry/Department 11-20 grade recruitment circulars (per-post; Teletalk) — common written pattern: Bangla, English, Mathematics, General Knowledge (e.g. DGFood Office Assistant-cum-Computer Typist MCQ 100: Bangla 30, English 30, Math 20, GK 20 + viva 10); practical typing test for computer posts",
+      "aiCheck": {
+        "status": "ai-checked",
+        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
+        "checkedAt": "2026-11-30T01:24:14.712Z"
+      }
     },
     {
       "id": "JOBQ-0210",
@@ -1248,7 +1313,12 @@
       "explanation": "অপরাজিত (১৯৩২) বিভূতিভূষণ বন্দ্যোপাধ্যায়ের উপন্যাস; পথের পাঁচালীর ধারাবাহিকতা।",
       "topic": "বাংলা সাহিত্য",
       "difficulty": "medium",
-      "source": "Ministry/Department 11-20 grade recruitment circulars (per-post; Teletalk) — common written pattern: Bangla, English, Mathematics, General Knowledge (e.g. DGFood Office Assistant-cum-Computer Typist MCQ 100: Bangla 30, English 30, Math 20, GK 20 + viva 10); practical typing test for computer posts"
+      "source": "Ministry/Department 11-20 grade recruitment circulars (per-post; Teletalk) — common written pattern: Bangla, English, Mathematics, General Knowledge (e.g. DGFood Office Assistant-cum-Computer Typist MCQ 100: Bangla 30, English 30, Math 20, GK 20 + viva 10); practical typing test for computer posts",
+      "aiCheck": {
+        "status": "ai-checked",
+        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
+        "checkedAt": "2026-11-30T01:24:14.712Z"
+      }
     },
     {
       "id": "JOBQ-0211",
@@ -1275,7 +1345,12 @@
       "explanation": "দেবদাস (১৯১৭) শরৎচন্দ্র চট্টোপাধ্যায়ের বিখ্যাত উপন্যাস।",
       "topic": "বাংলা সাহিত্য",
       "difficulty": "medium",
-      "source": "Ministry/Department 11-20 grade recruitment circulars (per-post; Teletalk) — common written pattern: Bangla, English, Mathematics, General Knowledge (e.g. DGFood Office Assistant-cum-Computer Typist MCQ 100: Bangla 30, English 30, Math 20, GK 20 + viva 10); practical typing test for computer posts"
+      "source": "Ministry/Department 11-20 grade recruitment circulars (per-post; Teletalk) — common written pattern: Bangla, English, Mathematics, General Knowledge (e.g. DGFood Office Assistant-cum-Computer Typist MCQ 100: Bangla 30, English 30, Math 20, GK 20 + viva 10); practical typing test for computer posts",
+      "aiCheck": {
+        "status": "ai-checked",
+        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
+        "checkedAt": "2026-11-30T01:24:14.712Z"
+      }
     },
     {
       "id": "JOBQ-0212",
@@ -1302,7 +1377,12 @@
       "explanation": "আলালের ঘরের দুলাল (১৮৫৮) প্যারীচাঁদ মিত্রের রচনা; বাংলা ভাষার প্রথম উপন্যাস।",
       "topic": "বাংলা সাহিত্যের ইতিহাস",
       "difficulty": "medium",
-      "source": "Ministry/Department 11-20 grade recruitment circulars (per-post; Teletalk) — common written pattern: Bangla, English, Mathematics, General Knowledge (e.g. DGFood Office Assistant-cum-Computer Typist MCQ 100: Bangla 30, English 30, Math 20, GK 20 + viva 10); practical typing test for computer posts"
+      "source": "Ministry/Department 11-20 grade recruitment circulars (per-post; Teletalk) — common written pattern: Bangla, English, Mathematics, General Knowledge (e.g. DGFood Office Assistant-cum-Computer Typist MCQ 100: Bangla 30, English 30, Math 20, GK 20 + viva 10); practical typing test for computer posts",
+      "aiCheck": {
+        "status": "ai-checked",
+        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
+        "checkedAt": "2026-11-30T01:24:14.712Z"
+      }
     },
     {
       "id": "JOBQ-0213",
@@ -1329,7 +1409,12 @@
       "explanation": "লালসালু (১৯৪৮) সৈয়দ ওয়ালীউল্লাহর বিখ্যাত উপন্যাস।",
       "topic": "বাংলা সাহিত্য",
       "difficulty": "medium",
-      "source": "Ministry/Department 11-20 grade recruitment circulars (per-post; Teletalk) — common written pattern: Bangla, English, Mathematics, General Knowledge (e.g. DGFood Office Assistant-cum-Computer Typist MCQ 100: Bangla 30, English 30, Math 20, GK 20 + viva 10); practical typing test for computer posts"
+      "source": "Ministry/Department 11-20 grade recruitment circulars (per-post; Teletalk) — common written pattern: Bangla, English, Mathematics, General Knowledge (e.g. DGFood Office Assistant-cum-Computer Typist MCQ 100: Bangla 30, English 30, Math 20, GK 20 + viva 10); practical typing test for computer posts",
+      "aiCheck": {
+        "status": "ai-checked",
+        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
+        "checkedAt": "2026-11-30T01:24:14.712Z"
+      }
     },
     {
       "id": "JOBQ-0214",
@@ -1356,7 +1441,12 @@
       "explanation": "মুঘল সম্রাট আকবর বাংলা সন প্রবর্তন করেন।",
       "topic": "বাংলা সন",
       "difficulty": "easy",
-      "source": "Ministry/Department 11-20 grade recruitment circulars (per-post; Teletalk) — common written pattern: Bangla, English, Mathematics, General Knowledge (e.g. DGFood Office Assistant-cum-Computer Typist MCQ 100: Bangla 30, English 30, Math 20, GK 20 + viva 10); practical typing test for computer posts"
+      "source": "Ministry/Department 11-20 grade recruitment circulars (per-post; Teletalk) — common written pattern: Bangla, English, Mathematics, General Knowledge (e.g. DGFood Office Assistant-cum-Computer Typist MCQ 100: Bangla 30, English 30, Math 20, GK 20 + viva 10); practical typing test for computer posts",
+      "aiCheck": {
+        "status": "ai-checked",
+        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
+        "checkedAt": "2026-11-30T01:24:14.712Z"
+      }
     },
     {
       "id": "JOBQ-0215",
@@ -1383,7 +1473,12 @@
       "explanation": "পহেলা বৈশাখ (১৪ এপ্রিল) বাংলা নববর্ষ হিসেবে পালিত হয়।",
       "topic": "বাংলা নববর্ষ",
       "difficulty": "easy",
-      "source": "Ministry/Department 11-20 grade recruitment circulars (per-post; Teletalk) — common written pattern: Bangla, English, Mathematics, General Knowledge (e.g. DGFood Office Assistant-cum-Computer Typist MCQ 100: Bangla 30, English 30, Math 20, GK 20 + viva 10); practical typing test for computer posts"
+      "source": "Ministry/Department 11-20 grade recruitment circulars (per-post; Teletalk) — common written pattern: Bangla, English, Mathematics, General Knowledge (e.g. DGFood Office Assistant-cum-Computer Typist MCQ 100: Bangla 30, English 30, Math 20, GK 20 + viva 10); practical typing test for computer posts",
+      "aiCheck": {
+        "status": "ai-checked",
+        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
+        "checkedAt": "2026-11-30T01:24:20.208Z"
+      }
     },
     {
       "id": "JOBQ-J701",

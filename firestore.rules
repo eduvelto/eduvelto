@@ -2469,6 +2469,67 @@ service cloud.firestore {
       allow delete: if false;
     }
 
+    // ---------- trafficStats (30 Nov 2026 — traffic monitoring §8)
+    // One doc per day (ID YYYY-MM-DD, Dhaka date):
+    // {date, uniqueVisitors, concurrentUsersEst, degradationLevel,
+    //  degradationSetAt, adminBrowserReads, adminBrowserWrites,
+    //  adminBrowserDeletes, updatedAt}.
+    // Written at most once/day, from an admin browser only (flushTrafficStats).
+    // Get is public (aggregate numbers only, no PII); list + write admin-only.
+    match /trafficStats/{dateId} {
+      allow get: if true;
+      allow list: if isAdmin();
+      allow create, update: if isAdmin()
+        && dateId.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && onlyKeys(['date', 'uniqueVisitors', 'concurrentUsersEst',
+          'degradationLevel', 'degradationSetAt',
+          'adminBrowserReads', 'adminBrowserWrites', 'adminBrowserDeletes',
+          'updatedAt']);
+      allow delete: if false;
+    }
+
+    // ---------- dictionarySubmissions / dictionaryRevisions /
+    // dictionaryCustomEntries / dictionaryVocab (30 Nov 2026 —
+    // World Dictionary). Until these rules land, the Submit form,
+    // vocab Sync button and Admin page fail with permission errors
+    // AND SAY SO honestly in the UI (by design — nothing is silently
+    // lost: the submit form keeps the text on screen; vocab keeps
+    // the local store). NO deletions: rejected submissions stay
+    // 'rejected'; revisions are append-only.
+    match /dictionarySubmissions/{submissionId} {
+      // Any signed-in user may file a missing-word submission (own uid
+      // only); anonymous visitors cannot write (the page submits as
+      // 'anonymous' only when signed out — that create will be denied
+      // and the page reports it; sign-in is the supported path).
+      allow create: if signedIn() && request.resource.data.submitterUid == uid()
+        && request.resource.data.status == 'pending';
+      // No reads by the submitter; only moderators read/update (review).
+      allow read, update: if isModerator();
+      allow delete: if false;
+    }
+    match /dictionaryRevisions/{revisionId} {
+      allow create: if isModerator();
+      allow read: if isModerator();
+      allow update, delete: if false;
+    }
+    match /dictionaryCustomEntries/{slug} {
+      allow read: if isModerator();
+      allow create, update: if isModerator();
+      allow delete: if false;
+    }
+    match /dictionaryVocab/{userId} {
+      // Own vocab only; never another user's. Written as
+      // get/create/update (NOT `write`: a write grant also grants
+      // delete, and deletions stay closed everywhere). List is
+      // admin-only: a bare collection list cannot satisfy
+      // uid() == userId (unbound wildcard, same as config), so
+      // without this the owner's backup export could never read the
+      // collection at all (30 Nov 2026, backup BRT-01).
+      allow get, create, update: if signedIn() && uid() == userId;
+      allow list: if isAdmin();
+      allow delete: if false;
+    }
+
     // ---------- whatsappMessages (29 Nov 2026 — WhatsApp Cloud API
     // inbox)
     // One doc per message (ID = Meta wamid): {waId, direction, type,

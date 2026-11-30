@@ -18,10 +18,44 @@
 // (c) QUOTA EXHAUSTED — never a red error: the tools show the
 //     owner's exact friendly Bangla message (tool count from the
 //     LIVE registry, never hardcoded) instead of an error box.
+// (d) CHAT, TOO: askAiChat() below is the same cache+budget gate for
+//     the multi-turn AI Assistant chat (AiAssistantPage). That page
+//     today calls askAssistant() directly and so bypasses the daily
+//     budget — the page must switch to askAiChat() (one-line change,
+//     see docs/ai-cost-protection-2026-11-30.md). Until it does, the
+//     chat is the one AI surface without a per-user limit; the Worker
+//     still rate-limits it (20/min/IP + 100/day/IP).
+// (e) USAGE HOOKS: every call path records counts + estimated tokens
+//     in ./aiUsage.ts (getAiUsageSnapshot() is the monitoring read
+//     interface). No prompt or reply text is ever recorded.
+//
+// What this file deliberately does NOT do: a client-side minimum
+// interval between questions. The UI already disables send while a
+// call is in flight, and the real abuse defence is server-side (the
+// Worker: 20/min/IP + 100/day/IP + response cache). A client timer
+// would only annoy legitimate users and would not stop anyone
+// calling the Worker directly, so it is not faked here.
 //
 // No API key, no secret, no personal data here — the cache holds
 // only the user's own prompts and the AI's replies, on their device.
-import { askAssistant, type AskOptions, type AskResult, type ProviderId } from './aiProviders';
+import {
+  askAssistant,
+  trimChatMessages,
+  type AskOptions,
+  type AskResult,
+  type ChatMessage,
+  type ProviderId,
+} from './aiProviders';
+import {
+  getAiUsageStore,
+  recordAiCacheHit,
+  recordAiError,
+  recordAiQuotaExhausted,
+  recordAiRateLimited,
+  recordAiRequest,
+  type AiUsageStore,
+} from './aiUsage';
+import { degradedAiDailyLimit, getCurrentDegradation } from './trafficMonitor';
 import { TOOLS_META } from './toolsMeta';
 
 /** Free AI questions per user per day (owner rule 3a). */
@@ -165,16 +199,25 @@ export function aiQuotaRemaining(
 /**
  * Spend one daily question. Returns false (and spends nothing) when
  * the day's budget is already used up — callers show the friendly
- * quota message instead of calling the AI.
+ * quota message instead of calling the AI. The `limit` param is the
+ * traffic-degraded cap (askAiQuestion/askAiChat pass
+ * degradedAiDailyLimit: 10 → 3 at critical, 0 at emergency); direct
+ * callers keep the plain 10/day default.
  */
 export function aiConsumeQuestion(
   store: AiQuotaStore | null = getAiQuotaStore(),
   now: Date = new Date(),
+  limit: number = AI_DAILY_LIMIT,
 ): boolean {
   const state = loadAiQuotaState(store, now);
-  if (state.used >= AI_DAILY_LIMIT) return false;
+  if (state.used >= limit) return false;
   saveAiQuotaState({ ...state, used: state.used + 1 }, store);
   return true;
+}
+
+/** Effective per-user AI daily limit right now (10, 3 at critical, 0 at emergency). */
+export async function aiEffectiveDailyLimit(): Promise<number> {
+  return degradedAiDailyLimit(await getCurrentDegradation());
 }
 
 export function aiCacheLookup(
@@ -204,9 +247,24 @@ export function aiCacheStore(
 
 export interface AskAiOptions {
   store?: AiQuotaStore | null;
+  /** Test seam: usage counters go here instead of the default store. */
+  usageStore?: AiUsageStore | null;
   /** Test seam: passed through to askAssistant. */
   askOpts?: AskOptions;
   now?: Date;
+}
+
+/** Record a non-AI result in the usage counters (shared by the call paths). */
+function recordAiNonAiResult(
+  result: AskResult,
+  usageStore: AiUsageStore | null | undefined,
+  now: Date | undefined,
+): void {
+  const store = usageStore ?? getAiUsageStore();
+  if (result.kind === 'quota-exhausted') recordAiQuotaExhausted(store, now);
+  else if (result.kind === 'error' && result.code === 'rate-limited') recordAiRateLimited(store, now);
+  else if (result.kind === 'error') recordAiError(store, now);
+  // 'not-configured' is not a usage event: no call was attempted.
 }
 
 export type AskAiCachedResult = AskResult & { cached: boolean };
@@ -225,9 +283,11 @@ export async function askAiCached(
   opts: AskAiOptions = {},
 ): Promise<AskAiCachedResult> {
   const store = opts.store ?? getAiQuotaStore();
+  const usageStore = opts.usageStore ?? getAiUsageStore();
   const state = loadAiQuotaState(store, opts.now);
   const hit = aiCacheLookup(state, prompt);
   if (hit !== null) {
+    recordAiCacheHit(usageStore, opts.now);
     return { kind: 'ai', text: hit.reply, provider: hit.provider, cached: true };
   }
   const result = await askAssistant([{ role: 'user', text: prompt }], {
@@ -236,6 +296,9 @@ export async function askAiCached(
   });
   if (result.kind === 'ai') {
     saveAiQuotaState(aiCacheStore(state, prompt, result.text, result.provider), store);
+    recordAiRequest(prompt.length, result.text.length, usageStore, opts.now);
+  } else {
+    recordAiNonAiResult(result, usageStore, opts.now);
   }
   return { ...result, cached: false };
 }
@@ -251,16 +314,82 @@ export async function askAiQuestion(
   opts: AskAiOptions = {},
 ): Promise<{ result: AskResult; cached: boolean }> {
   const store = opts.store ?? getAiQuotaStore();
+  const usageStore = opts.usageStore ?? getAiUsageStore();
   const state = loadAiQuotaState(store, opts.now);
   if (aiCacheLookup(state, prompt) !== null) {
     const cached = await askAiCached(prompt, lang, opts);
     return { result: cached, cached: true };
   }
-  if (!aiConsumeQuestion(store, opts.now)) {
+  // Traffic management (§8): the per-user AI cap drops with
+  // degradation (10 → 3 at critical, 0 at emergency — a cache hit
+  // above still serves free, only new calls are capped).
+  if (!aiConsumeQuestion(store, opts.now, await aiEffectiveDailyLimit())) {
+    recordAiQuotaExhausted(usageStore, opts.now);
     return { result: { kind: 'quota-exhausted' }, cached: false };
   }
   const called = await askAiCached(prompt, lang, opts);
   return { result: called, cached: called.cached };
+}
+
+/**
+ * Multi-turn chat with CACHE + daily budget — the entry point the AI
+ * Assistant chat page (src/pages/AiAssistantPage.tsx) must use instead
+ * of calling askAssistant() directly. Same rules as askAiQuestion:
+ * an identical history returns the cached reply for free (no budget,
+ * no API call); otherwise one question is spent from the shared
+ * 10/day budget and the trimmed history goes to the proxy.
+ *
+ * INTEGRATION (one change in AiAssistantPage.tsx — this file cannot
+ * make it; the page is outside the AI-quota files):
+ *   import { askAiChat } from '../lib/aiQuota';
+ *   const { result } = await askAiChat(history, lang);
+ * and use result exactly as the askAssistant() result is used today
+ * (same AskResult kinds, including 'quota-exhausted').
+ *
+ * Cache note: a chat history grows every turn, so the cache only hits
+ * when the exact same history is sent again (e.g. a repeated question
+ * right after a reload). That is honest: a genuinely new turn is a
+ * new call. The per-turn budget is what protects the shared quota.
+ */
+export async function askAiChat(
+  messages: ChatMessage[],
+  lang: 'bn' | 'en',
+  opts: AskAiOptions = {},
+): Promise<{ result: AskResult; cached: boolean }> {
+  const store = opts.store ?? getAiQuotaStore();
+  const usageStore = opts.usageStore ?? getAiUsageStore();
+  const trimmed = trimChatMessages(messages);
+  if (trimmed.length === 0 || trimmed.every((m) => m.text.trim() === '')) {
+    return {
+      result: {
+        kind: 'error',
+        messageBn: 'প্রশ্ন লিখুন।',
+        messageEn: 'Please write a question.',
+      },
+      cached: false,
+    };
+  }
+  const cacheKey = JSON.stringify(trimmed);
+  const state = loadAiQuotaState(store, opts.now);
+  const hit = aiCacheLookup(state, cacheKey);
+  if (hit !== null) {
+    recordAiCacheHit(usageStore, opts.now);
+    return { result: { kind: 'ai', text: hit.reply, provider: hit.provider }, cached: true };
+  }
+  if (!aiConsumeQuestion(store, opts.now, await aiEffectiveDailyLimit())) {
+    recordAiQuotaExhausted(usageStore, opts.now);
+    return { result: { kind: 'quota-exhausted' }, cached: false };
+  }
+  const result = await askAssistant(trimmed, { lang, ...opts.askOpts });
+  if (result.kind === 'ai') {
+    const fresh = loadAiQuotaState(store, opts.now);
+    saveAiQuotaState(aiCacheStore(fresh, cacheKey, result.text, result.provider), store);
+    const promptChars = trimmed.reduce((n, m) => n + m.text.length, 0);
+    recordAiRequest(promptChars, result.text.length, usageStore, opts.now);
+  } else {
+    recordAiNonAiResult(result, usageStore, opts.now);
+  }
+  return { result, cached: false };
 }
 
 /**

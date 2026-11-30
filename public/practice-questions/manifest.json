@@ -1,11 +1,12 @@
 {
-  "generatedAt": "2026-11-29T17:04:42.236Z",
+  "generatedAt": "2026-11-30T03:00:06.114Z",
   "generator": "scripts/generate-practice-question-chunks.mjs",
   "jobTotal": 7768,
   "admissionTotal": 1097,
   "total": 8865,
   "jobGroups": 49,
   "admissionGroups": 56,
+  "aiCheckedTotal": 2886,
   "groups": [
     {
       "slug": "admission-cu-bangla",

@@ -12,10 +12,14 @@
 // chip ("অনুশীলন • যাচাই হয়নি"), the page header states the caveat
 // plainly, and every revealed answer repeats it: the key may be
 // wrong. No card, chip, title, or count ever says "যাচাইকৃত" or
-// "Verified". The Verified badge stays ONLY on the 208-question
-// verified pool (/jobs/recent-repeated) and the 309-question quiz
-// pool — this page links to the verified pool so the difference is
-// one click away.
+// "Verified". ONE exception (30 Nov 2026, owner order 07:08): a
+// question that passed the strict AI check carries the DISTINCT
+// teal "AI-যাচাইকৃত" badge (AiCheckedBadge) — an AI screen, never
+// the Verified badge, and the Practice chip + "যাচাই হয়নি" caveat
+// stay on the card alongside it. The Verified badge stays ONLY on
+// the 208-question verified pool (/jobs/recent-repeated) and the
+// 309-question quiz pool — this page links to the verified pool so
+// the difference is one click away.
 //
 // Answering is local-only (useState): tap an option to reveal the
 // key + explanation. Nothing is submitted, scored, or stored, and
@@ -25,6 +29,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { PageShell } from '../components/PageShell';
 import { AlertBox, Button, Card, Chip, LinkButton } from '../components/ui';
+import { AiCheckedBadge } from '../components/AiCheckedBadge';
 import { useLanguage } from '../i18n/LanguageContext';
 import { bnDigits } from '../lib/jobAdmissionPrep';
 import {
@@ -39,7 +44,7 @@ import {
 const PAGE_SIZE = 50;
 
 export default function PracticeDraftsPage({ bank }: { bank: 'job' | 'admission' }) {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const location = useLocation();
   const [manifest, setManifest] = useState<PracticeManifest | null>(null);
   const [loadError, setLoadError] = useState(false);
@@ -294,6 +299,7 @@ export default function PracticeDraftsPage({ bank }: { bank: 'job' | 'admission'
                     ) : null}
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 8 }}>
                       <Chip tone="gold">{t({ bn: 'অনুশীলন • যাচাই হয়নি', en: 'Practice • Not verified' })}</Chip>
+                      {q.aiCheck?.status === 'ai-checked' ? <AiCheckedBadge lang={lang === 'bn' ? 'bn' : 'en'} /> : null}
                       {q.topic ? <Chip>{q.topic}</Chip> : null}
                       {q.difficulty ? <Chip>{t({ bn: `কাঠিন্য: ${q.difficulty}`, en: `Difficulty: ${q.difficulty}` })}</Chip> : null}
                       {q.source ? <Chip>{t({ bn: `উৎস: ${q.source}`, en: `Source: ${q.source}` })}</Chip> : null}

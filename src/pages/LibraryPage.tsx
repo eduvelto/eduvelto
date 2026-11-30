@@ -432,7 +432,7 @@ export default function LibraryPage() {
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 10 }}>
                       <Chip>{b.department}</Chip>
                       <Chip tone="outline">{b.classLevel}</Chip>
-                      {b.paperCode ? <Chip tone="outline">{t({ bn: `কোড ${b.paperCode}`, en: `Code ${b.paperCode}` })}</Chip> : null}
+                      {b.paperCode ? <Chip tone="outline" className="ev-chip-wrap">{t({ bn: `কোড ${b.paperCode}`, en: `Code ${b.paperCode}` })}</Chip> : null}
                     </div>
                     <p style={{ margin: '10px 0 0', color: 'var(--muted)', fontSize: 14 }}>
                       {t({ bn: `${b.chapterCount}টি পাঠ · ${b.questionCount}টি প্রশ্ন${b.bilingual ? ' · বাংলা উত্তরসহ' : ''}`, en: `${b.chapterCount} lessons · ${b.questionCount} questions${b.bilingual ? ' · with Bangla answers' : ''}` })}
@@ -468,7 +468,7 @@ export default function LibraryPage() {
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 10 }}>
                       <Chip>{b.department}</Chip>
                       <Chip tone="outline">{b.classLevel}</Chip>
-                      {b.paperCode ? <Chip tone="outline">{t({ bn: `কোড ${b.paperCode}`, en: `Code ${b.paperCode}` })}</Chip> : null}
+                      {b.paperCode ? <Chip tone="outline" className="ev-chip-wrap">{t({ bn: `কোড ${b.paperCode}`, en: `Code ${b.paperCode}` })}</Chip> : null}
                     </div>
                     <p style={{ margin: '10px 0 0', color: 'var(--muted)', fontSize: 14 }}>
                       {t({ bn: `${b.chapterCount}টি পাঠ · ${b.questionCount}টি প্রশ্ন${b.bilingual ? ' · বাংলা উত্তরসহ' : ''}`, en: `${b.chapterCount} lessons · ${b.questionCount} questions${b.bilingual ? ' · with Bangla answers' : ''}` })}

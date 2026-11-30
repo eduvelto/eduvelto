@@ -1,0 +1,174 @@
+{
+  "tool": "load-tests/load.mjs (Node stdlib http/https, closed-loop, keep-alive)",
+  "node_version": "v24.22.1",
+  "target": {
+    "base": "http://127.0.0.1:4173",
+    "host": "127.0.0.1",
+    "remote_preview": false,
+    "routes_file": "load-tests/routes.json"
+  },
+  "config": {
+    "concurrency": 1000,
+    "duration_sec": 12,
+    "timeout_ms": 10000
+  },
+  "started_at_utc": "2026-11-30T01:40:16.034Z",
+  "elapsed_sec": 20.59,
+  "totals": {
+    "requests": 2533,
+    "successful": 2533,
+    "errors": 0,
+    "timeouts": 0,
+    "error_rate_pct": 0,
+    "requests_per_sec": 123,
+    "bytes_total": 439697135,
+    "megabytes_total": 439.7,
+    "status_counts": {
+      "200": 2533
+    },
+    "count": 2533,
+    "mean_ms": 6174.89,
+    "median_ms": 6523.65,
+    "p95_ms": 7536.57,
+    "p99_ms": 9699.64,
+    "max_ms": 20292.76,
+    "min_ms": 1680.96
+  },
+  "per_route": [
+    {
+      "label": "homepage",
+      "path": "/",
+      "errors": 0,
+      "status": {
+        "200": 738
+      },
+      "bytes": 284644386,
+      "timeouts": 0,
+      "total": 738,
+      "count": 738,
+      "mean_ms": 6110.26,
+      "median_ms": 6564.94,
+      "p95_ms": 7577.13,
+      "p99_ms": 7702.44,
+      "max_ms": 7756.96,
+      "min_ms": 1761.23
+    },
+    {
+      "label": "tool-page:word-counter",
+      "path": "/bn/tools/word-counter/",
+      "errors": 0,
+      "status": {
+        "200": 670
+      },
+      "bytes": 21225600,
+      "timeouts": 0,
+      "total": 670,
+      "count": 670,
+      "mean_ms": 6123.14,
+      "median_ms": 6548.7,
+      "p95_ms": 7382.52,
+      "p99_ms": 7702.94,
+      "max_ms": 7715.99,
+      "min_ms": 2085.99
+    },
+    {
+      "label": "guide-page:bcs-english-prep",
+      "path": "/bn/guides/bcs-english-preparation/",
+      "errors": 0,
+      "status": {
+        "200": 354
+      },
+      "bytes": 11523408,
+      "timeouts": 0,
+      "total": 354,
+      "count": 354,
+      "mean_ms": 6231.46,
+      "median_ms": 6602.99,
+      "p95_ms": 7394.4,
+      "p99_ms": 7699.09,
+      "max_ms": 7756.04,
+      "min_ms": 2713.05
+    },
+    {
+      "label": "jobs-hub:bcs",
+      "path": "/bn/jobs/bcs/",
+      "errors": 0,
+      "status": {
+        "200": 370
+      },
+      "bytes": 11675720,
+      "timeouts": 0,
+      "total": 370,
+      "count": 370,
+      "mean_ms": 6058.52,
+      "median_ms": 6563.32,
+      "p95_ms": 7386.7,
+      "p99_ms": 7701.91,
+      "max_ms": 7707.96,
+      "min_ms": 1680.96
+    },
+    {
+      "label": "tool-page:dictionary-hub",
+      "path": "/bn/tools/dictionary/",
+      "errors": 0,
+      "status": {
+        "200": 259
+      },
+      "bytes": 8027964,
+      "timeouts": 0,
+      "total": 259,
+      "count": 259,
+      "mean_ms": 6003.97,
+      "median_ms": 6561.06,
+      "p95_ms": 7571.62,
+      "p99_ms": 7703.82,
+      "max_ms": 7707.43,
+      "min_ms": 2084.89
+    },
+    {
+      "label": "static-asset:main-css",
+      "path": "/assets/index-BWNF6LLO.css",
+      "errors": 0,
+      "status": {
+        "200": 115
+      },
+      "bytes": 8620860,
+      "timeouts": 0,
+      "total": 115,
+      "count": 115,
+      "mean_ms": 4875.04,
+      "median_ms": 4978.12,
+      "p95_ms": 6395.91,
+      "p99_ms": 6689.78,
+      "max_ms": 6784.37,
+      "min_ms": 2188.51
+    },
+    {
+      "label": "static-asset:main-js-bundle",
+      "path": "/assets/index-D9fpg2Ae.js",
+      "errors": 0,
+      "status": {
+        "200": 27
+      },
+      "bytes": 93979197,
+      "timeouts": 0,
+      "total": 27,
+      "count": 27,
+      "mean_ms": 17254.76,
+      "median_ms": 17614.91,
+      "p95_ms": 20291.65,
+      "p99_ms": 20292.76,
+      "max_ms": 20292.76,
+      "min_ms": 9273.7
+    }
+  ],
+  "driver_resources": {
+    "loadavg_1_5_15_start": "3.54 2.16 1.53",
+    "loadavg_1_5_15_end": "6.45 2.91 1.80",
+    "cpu_user_ms": 2482,
+    "cpu_system_ms": 480,
+    "rss_mb_start": 64.4,
+    "rss_mb_end": 183.8,
+    "heap_used_mb_end": 9.1
+  }
+}

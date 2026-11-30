@@ -668,6 +668,22 @@
       },
       {
         "destination": "/index.html",
+        "source": "/dictionary"
+      },
+      {
+        "destination": "/index.html",
+        "source": "/dictionary/**"
+      },
+      {
+        "destination": "/index.html",
+        "source": "/english-course"
+      },
+      {
+        "destination": "/index.html",
+        "source": "/english-course/**"
+      },
+      {
+        "destination": "/index.html",
         "source": "/search"
       }
     ]

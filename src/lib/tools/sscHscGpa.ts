@@ -4,11 +4,17 @@
  * Bangladesh GPA scale (SSC/HSC): A+ 5.0, A 4.0, A- 3.5, B 3.0, C 2.0,
  * D 1.0, F 0.0.
  *
- * GPA = (sum of the 6 main-subject grade points
- *        + max(0, 4th-subject grade point - 2)) / 6, capped at 5.0.
+ * SSC and HSC do NOT have the same number of main (compulsory) subjects:
+ * SSC usually has 9 compulsory subjects, HSC has 6 (Bangla, English,
+ * ICT + 3 group subjects). The divisor follows the level:
+ *
+ * GPA = (sum of the N main-subject grade points
+ *        + max(0, 4th-subject grade point - 2)) / N, capped at 5.0,
+ * where N = 9 for SSC and N = 6 for HSC.
  * The 4th-subject extra points are capped at 3.0 (so a 4th-subject A+
  * contributes 3.0, not 3.0+ — i.e. 5.0 - 2 = 3.0 is the cap itself).
  * If ANY main subject is F (0.0), the student fails and GPA = 0.
+ * GPA is written to 2 decimal places.
  *
  * Pure functions only: no network, no storage, no DOM.
  */
@@ -29,7 +35,19 @@ export type SscHscGradeLetter = keyof typeof SSC_HSC_GRADE_POINTS;
 /** The only grade points that exist on the SSC/HSC scale. */
 const VALID_GRADE_POINTS = new Set([5.0, 4.0, 3.5, 3.0, 2.0, 1.0, 0.0]);
 
-export const SSC_HSC_MAIN_SUBJECT_COUNT = 6;
+/** Exam level: the main-subject count (and therefore the divisor) differs. */
+export type SscHscLevel = 'ssc' | 'hsc';
+
+/** SSC usually has 9 compulsory subjects. */
+export const SSC_MAIN_SUBJECT_COUNT = 9;
+
+/** HSC has 6 compulsory subjects (Bangla, English, ICT + 3 group subjects). */
+export const HSC_MAIN_SUBJECT_COUNT = 6;
+
+/** Main-subject count (divisor) for a level. */
+export function sscHscMainSubjectCount(level: SscHscLevel): number {
+  return level === 'ssc' ? SSC_MAIN_SUBJECT_COUNT : HSC_MAIN_SUBJECT_COUNT;
+}
 
 /** Maximum extra points a 4th subject can contribute. */
 export const SSC_HSC_FOURTH_SUBJECT_MAX_EXTRA = 3.0;
@@ -65,20 +83,31 @@ function validateGradePoint(point: number, label: string): void {
 /**
  * Calculate the SSC/HSC GPA.
  *
- * @param mainGradePoints grade points of exactly 6 main subjects.
+ * @param mainGradePoints grade points of exactly N main subjects
+ *   (N = 9 for SSC, 6 for HSC).
  * @param fourthSubjectGradePoint optional 4th-subject grade point.
+ * @param level 'ssc' (9 main subjects) or 'hsc' (6 main subjects).
+ *   Defaults to 'hsc': the on-site calculator has 6 main-subject fields,
+ *   which matches the HSC calculation.
  * @returns `{ gpa, passed, gradeLetter }`.
  *
- * Hand-check: [5, 5, 4, 4, 3.5, 3] with 4th subject 5.0 ->
+ * Hand-check (HSC): [5, 5, 4, 4, 3.5, 3] with 4th subject 5.0 ->
  * (24.5 + min(3, 5-2)) / 6 = 27.5 / 6 = 4.58, grade A.
+ * Hand-check (SSC): [5, 5, 5, 4, 4, 4, 3.5, 3.5, 5] with 4th subject 5.0 ->
+ * (39.0 + min(3, 5-2)) / 9 = 42.0 / 9 = 4.67, grade A.
  */
 export function calculateSscHscGpa(
   mainGradePoints: number[],
   fourthSubjectGradePoint?: number,
+  level: SscHscLevel = 'hsc',
 ): SscHscGpaResult {
-  if (!Array.isArray(mainGradePoints) || mainGradePoints.length !== SSC_HSC_MAIN_SUBJECT_COUNT) {
+  if (level !== 'ssc' && level !== 'hsc') {
+    throw new Error(`Level must be 'ssc' or 'hsc', got ${level}`);
+  }
+  const mainSubjectCount = sscHscMainSubjectCount(level);
+  if (!Array.isArray(mainGradePoints) || mainGradePoints.length !== mainSubjectCount) {
     throw new Error(
-      `Exactly ${SSC_HSC_MAIN_SUBJECT_COUNT} main-subject grade points are required, got ${mainGradePoints?.length}`,
+      `Exactly ${mainSubjectCount} main-subject grade points are required for ${level.toUpperCase()}, got ${mainGradePoints?.length}`,
     );
   }
   mainGradePoints.forEach((point, i) => validateGradePoint(point, `Main subject ${i + 1}`));
@@ -98,7 +127,7 @@ export function calculateSscHscGpa(
           SSC_HSC_FOURTH_SUBJECT_MAX_EXTRA,
           Math.max(0, fourthSubjectGradePoint - 2),
         );
-  const rawGpa = (mainSum + fourthExtra) / SSC_HSC_MAIN_SUBJECT_COUNT;
+  const rawGpa = (mainSum + fourthExtra) / mainSubjectCount;
   const gpa = Math.min(5.0, Math.round(rawGpa * 100) / 100);
   return { gpa, passed: true, gradeLetter: sscHscGradeLetterForGpa(gpa) };
 }

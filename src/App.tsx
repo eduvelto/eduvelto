@@ -124,6 +124,32 @@ const LearnHubPage = lazy(() => import('./pages/LearnHubPage'));
    zero Firestore reads. Each guide route is explicit (slug prop),
    never derived from a raw URL slug. */
 const PublicGuidePage = lazy(() => import('./pages/PublicGuidePage'));
+/* World Dictionary (30 Nov 2026): 12-tab dictionary hub + word pages.
+   Hub subsumes B2's DictionaryIndexPage (kept in repo as fallback,
+   unrouted). Static tab routes rank above the dynamic :word route. */
+const DictionaryHubPage = lazy(() => import('./pages/DictionaryHubPage'));
+const DictionaryTranslatorPage = lazy(() => import('./pages/dictionary/DictionaryTranslatorPage'));
+const DictionaryPronunciationPage = lazy(() => import('./pages/dictionary/DictionaryPronunciationPage'));
+const DictionaryExplorerPage = lazy(() => import('./pages/dictionary/DictionaryExplorerPage'));
+const DictionarySynonymsPage = lazy(() => import('./pages/dictionary/DictionarySynonymsPage'));
+const DictionaryIdiomsPage = lazy(() => import('./pages/dictionary/DictionaryIdiomsPage'));
+const DictionaryAcademicPage = lazy(() => import('./pages/dictionary/DictionaryAcademicPage'));
+const DictionaryVocabularyPage = lazy(() => import('./pages/dictionary/DictionaryVocabularyPage'));
+const DictionaryHistoryPage = lazy(() => import('./pages/dictionary/DictionaryHistoryPage'));
+const DictionaryWordOfDayPage = lazy(() => import('./pages/dictionary/DictionaryWordOfDayPage'));
+const DictionaryVoiceSearchPage = lazy(() => import('./pages/dictionary/DictionaryVoiceSearchPage'));
+const DictionarySpecializedPage = lazy(() => import('./pages/dictionary/DictionarySpecializedPage'));
+const DictionarySubmitPage = lazy(() => import('./pages/dictionary/DictionarySubmitPage'));
+const DictionaryWordPage = lazy(() => import('./pages/DictionaryWordPage'));
+const AdminDictionaryPage = lazy(() => import('./pages/AdminDictionaryPage'));
+/* English Course (30 Nov 2026): 5-level course, Level 1 complete.
+   Explicit routes (slug/prop pattern, never a raw URL slug). */
+const EnglishCourseHubPage = lazy(() => import('./pages/EnglishCourseHubPage'));
+const EnglishCourseLevelPage = lazy(() => import('./pages/EnglishCourseLevelPage'));
+const EnglishCourseLessonPage = lazy(() => import('./pages/EnglishCourseLessonPage'));
+const EnglishCoursePicturePage = lazy(() => import('./pages/EnglishCoursePicturePage'));
+const EnglishCourseChallengesPage = lazy(() => import('./pages/EnglishCourseChallengesPage'));
+const EnglishCourseExamPage = lazy(() => import('./pages/EnglishCourseExamPage'));
 /* Phase 2 (25 Nov 2026): Study Guides hub — /guides lists the 15
    long-form bilingual guides; each has an explicit route below,
    same pattern as the /learn guides (slug prop, never a raw URL). */
@@ -806,6 +832,48 @@ export default function App() {
         <Route path="learn/reading-comprehension-strategies" element={<PublicGuidePage guide="reading-comprehension-strategies" />} />
         <Route path="learn/learning-with-phone" element={<PublicGuidePage guide="learning-with-phone" />} />
         <Route path="learn/asking-questions-class" element={<PublicGuidePage guide="asking-questions-class" />} />
+        {/* World Dictionary (30 Nov 2026): 12-tab hub + word pages.
+            Static tab routes first — React Router ranks static above
+            dynamic, but keep them above :word for readability.
+            /dictionary/history is NOT a route — "history" is a seed
+            word, so it must keep resolving to the word page. */}
+        <Route path="dictionary" element={<DictionaryHubPage />} />
+        <Route path="dictionary/translator" element={<DictionaryTranslatorPage />} />
+        <Route path="dictionary/pronunciation" element={<DictionaryPronunciationPage />} />
+        <Route path="dictionary/explorer" element={<DictionaryExplorerPage />} />
+        <Route path="dictionary/synonyms" element={<DictionarySynonymsPage />} />
+        <Route path="dictionary/idioms" element={<DictionaryIdiomsPage />} />
+        <Route path="dictionary/academic" element={<DictionaryAcademicPage />} />
+        <Route path="dictionary/vocabulary" element={<DictionaryVocabularyPage />} />
+        <Route path="dictionary/my-history" element={<DictionaryHistoryPage />} />
+        <Route path="dictionary/word-of-the-day" element={<DictionaryWordOfDayPage />} />
+        <Route path="dictionary/voice-search" element={<DictionaryVoiceSearchPage />} />
+        <Route path="dictionary/specialized" element={<DictionarySpecializedPage />} />
+        <Route path="dictionary/submit" element={<DictionarySubmitPage />} />
+        <Route path="dictionary/:word" element={<DictionaryWordPage />} />
+        {/* English Course (30 Nov 2026): Level 1 complete, Levels 2–5
+            structure + titles only. Explicit routes, slug/prop pattern. */}
+        <Route path="english-course" element={<EnglishCourseHubPage />} />
+        <Route path="english-course/level-1" element={<EnglishCourseLevelPage level="level-1" />} />
+        <Route path="english-course/level-2" element={<EnglishCourseLevelPage level="level-2" />} />
+        <Route path="english-course/level-3" element={<EnglishCourseLevelPage level="level-3" />} />
+        <Route path="english-course/level-4" element={<EnglishCourseLevelPage level="level-4" />} />
+        <Route path="english-course/level-5" element={<EnglishCourseLevelPage level="level-5" />} />
+        <Route path="english-course/level-1/picture-description" element={<EnglishCoursePicturePage />} />
+        <Route path="english-course/level-1/challenges" element={<EnglishCourseChallengesPage />} />
+        <Route path="english-course/level-1/exam" element={<EnglishCourseExamPage />} />
+        <Route path="english-course/level-1/lesson/alphabet-sounds" element={<EnglishCourseLessonPage lesson="alphabet-sounds" />} />
+        <Route path="english-course/level-1/lesson/greetings" element={<EnglishCourseLessonPage lesson="greetings" />} />
+        <Route path="english-course/level-1/lesson/introducing-yourself" element={<EnglishCourseLessonPage lesson="introducing-yourself" />} />
+        <Route path="english-course/level-1/lesson/numbers-time-days" element={<EnglishCourseLessonPage lesson="numbers-time-days" />} />
+        <Route path="english-course/level-1/lesson/my-family-my-home" element={<EnglishCourseLessonPage lesson="my-family-my-home" />} />
+        <Route path="english-course/level-1/lesson/daily-routine" element={<EnglishCourseLessonPage lesson="daily-routine" />} />
+        <Route path="english-course/level-1/lesson/simple-present" element={<EnglishCourseLessonPage lesson="simple-present" />} />
+        <Route path="english-course/level-1/lesson/simple-past" element={<EnglishCourseLessonPage lesson="simple-past" />} />
+        <Route path="english-course/level-1/lesson/asking-questions" element={<EnglishCourseLessonPage lesson="asking-questions" />} />
+        <Route path="english-course/level-1/lesson/shopping-market" element={<EnglishCourseLessonPage lesson="shopping-market" />} />
+        <Route path="english-course/level-1/lesson/directions-places" element={<EnglishCourseLessonPage lesson="directions-places" />} />
+        <Route path="english-course/level-1/lesson/picture-description-basics" element={<EnglishCourseLessonPage lesson="picture-description-basics" />} />
         {/* Phase 2 (25 Nov 2026): Study Guides blog — /guides hub +
             15 long-form bilingual guides, one explicit route per
             slug (see PublicGuidePage). Same data file, same detail
@@ -1080,6 +1148,10 @@ export default function App() {
           <Route path="admissions/syllabus" element={<AdminNuSyllabusPage />} />
           <Route path="admissions/questions" element={<NuQuestionWorkbenchGuard><AdminNuQuestionsPage /></NuQuestionWorkbenchGuard>} />
           <Route path="analytics" element={<AdminAnalyticsPage />} />
+          {/* World Dictionary admin (30 Nov 2026): missing-word review,
+              custom entries, verification tracking. Owner-only via the
+              same AdminGuard as /admin. */}
+          <Route path="dictionary" element={<AdminDictionaryPage />} />
           <Route path="referrals" element={<AdminReferralsPage />} />
           {/* Digital Store admin (29 Nov 2026): order log + CSV for
               statement-matching, complaint list with picture preview. */}

@@ -1454,6 +1454,302 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
       'Free lessons and guides — job preparation, English, CV and study techniques. BCS English — 35 verified questions.',
     crumbEn: 'Lessons',
   },
+  // World Dictionary (30 Nov 2026): 12-tab dictionary hub + word
+  // pages. Static strings only — never import word data into seo.ts.
+  '/dictionary': {
+    title: 'ওয়ার্ল্ড ডিকশনারি — ইংরেজি–বাংলা অভিধান | Eduvelto',
+    description:
+      '১০০০টি সবচেয়ে সাধারণ ইংরেজি শব্দের বাংলা অর্থ, সংজ্ঞা, উদাহরণ বাক্য ও উচ্চারণ। সম্পূর্ণ বিনামূল্যে। Eduvelto।',
+    crumb: 'অভিধান',
+    titleEn: 'World Dictionary — English–Bangla Dictionary | Eduvelto',
+    descriptionEn:
+      'Bangla meanings, definitions, example sentences and pronunciation for the 1,000 most common English words. Completely free. Eduvelto.',
+    crumbEn: 'Dictionary',
+  },
+  '/dictionary/translator': {
+    title: 'অনুবাদক — ইংরেজি–বাংলা অনুবাদ | Eduvelto',
+    description: 'ইংরেজি–বাংলা অনুবাদ — শব্দ ও বাক্যের অর্থ প্রসঙ্গসহ। সম্পূর্ণ বিনামূল্যে। Eduvelto।',
+    crumb: 'অনুবাদক',
+    titleEn: 'Translator — English–Bangla | Eduvelto',
+    descriptionEn: 'English–Bangla translation — word and sentence meanings with context. Completely free. Eduvelto.',
+    crumbEn: 'Translator',
+  },
+  '/dictionary/pronunciation': {
+    title: 'উচ্চারণ — IPA ও শোনা | Eduvelto',
+    description: 'ইংরেজি শব্দের উচ্চারণ — IPA, সিলেবল, ধ্বনিচিহ্ন ও শুনে অনুশীলন। সম্পূর্ণ বিনামূল্যে। Eduvelto।',
+    crumb: 'উচ্চারণ',
+    titleEn: 'Pronunciation — IPA and Listening | Eduvelto',
+    descriptionEn: 'English word pronunciation — IPA, syllables, stress and listen-and-repeat practice. Completely free. Eduvelto.',
+    crumbEn: 'Pronunciation',
+  },
+  '/dictionary/explorer': {
+    title: 'শব্দ অন্বেষণ — অর্থ ও ব্যবহার | Eduvelto',
+    description: 'শব্দের অর্থ, ব্যবহার ও পরিবার — অর্থভেদে শব্দ খুঁজুন। সম্পূর্ণ বিনামূল্যে। Eduvelto।',
+    crumb: 'শব্দ অন্বেষণ',
+    titleEn: 'Word Explorer — Meanings and Usage | Eduvelto',
+    descriptionEn: 'Word meanings, usage and word families — explore words by meaning. Completely free. Eduvelto.',
+    crumbEn: 'Word Explorer',
+  },
+  '/dictionary/synonyms': {
+    title: 'সমার্থক ও বিপরীত শব্দ | Eduvelto',
+    description: 'ইংরেজি শব্দের সমার্থক ও বিপরীত শব্দ — যাচাইকৃত জোড়া ধীরে ধীরে যোগ হচ্ছে। Eduvelto।',
+    crumb: 'সমার্থক ও বিপরীত শব্দ',
+    titleEn: 'Synonyms & Antonyms | Eduvelto',
+    descriptionEn: 'English synonyms and antonyms — verified pairs are being added gradually. Eduvelto.',
+    crumbEn: 'Synonyms & Antonyms',
+  },
+  '/dictionary/idioms': {
+    title: 'বাগধারা ও বাক্যাংশ | Eduvelto',
+    description: 'ইংরেজি বাগধারা ও বাক্যাংশ — অর্থ, উদাহরণ ও ব্যবহার। সম্পূর্ণ বিনামূল্যে। Eduvelto।',
+    crumb: 'বাগধারা ও বাক্যাংশ',
+    titleEn: 'Idioms & Phrases | Eduvelto',
+    descriptionEn: 'English idioms and phrases — meanings, examples and usage. Completely free. Eduvelto.',
+    crumbEn: 'Idioms & Phrases',
+  },
+  '/dictionary/academic': {
+    title: 'একাডেমিক অভিধান | Eduvelto',
+    description: 'একাডেমিক ইংরেজি শব্দ — পড়াশোনা ও পরীক্ষার জন্য প্রয়োজনীয় শব্দ। সম্পূর্ণ বিনামূল্যে। Eduvelto।',
+    crumb: 'একাডেমিক অভিধান',
+    titleEn: 'Academic Dictionary | Eduvelto',
+    descriptionEn: 'Academic English words — essential words for study and exams. Completely free. Eduvelto.',
+    crumbEn: 'Academic Dictionary',
+  },
+  '/dictionary/vocabulary': {
+    title: 'আমার শব্দভাণ্ডার | Eduvelto',
+    description: 'আপনার সংরক্ষিত শব্দ — তালিকা, ফ্ল্যাশকার্ড ও পুনরাবৃত্তি অনুশীলন। Eduvelto।',
+    crumb: 'আমার শব্দভাণ্ডার',
+    titleEn: 'My Vocabulary | Eduvelto',
+    descriptionEn: 'Your saved words — lists, flashcards and revision practice. Eduvelto.',
+    crumbEn: 'My Vocabulary',
+  },
+  '/dictionary/my-history': {
+    title: 'শব্দের ইতিহাস | Eduvelto',
+    description: 'আপনি যেসব শব্দ খুঁজেছেন — সাম্প্রতিক খোঁজার ইতিহাস। Eduvelto।',
+    crumb: 'শব্দের ইতিহাস',
+    titleEn: 'Word History | Eduvelto',
+    descriptionEn: 'Words you have looked up — your recent search history. Eduvelto.',
+    crumbEn: 'Word History',
+  },
+  '/dictionary/word-of-the-day': {
+    title: 'আজকের শব্দ | Eduvelto',
+    description: 'প্রতিদিন একটি নতুন ইংরেজি শব্দ — অর্থ, উদাহরণ ও উচ্চারণসহ। সম্পূর্ণ বিনামূল্যে। Eduvelto।',
+    crumb: 'আজকের শব্দ',
+    titleEn: 'Word of the Day | Eduvelto',
+    descriptionEn: 'A new English word every day — with meaning, example and pronunciation. Completely free. Eduvelto.',
+    crumbEn: 'Word of the Day',
+  },
+  '/dictionary/voice-search': {
+    title: 'ভয়েসে খুঁজুন | Eduvelto',
+    description: 'মুখে বলে শব্দ খুঁজুন — ভয়েস সার্চ। ডিভাইস সমর্থন করলে কাজ করবে। Eduvelto।',
+    crumb: 'ভয়েসে খুঁজুন',
+    titleEn: 'Voice Search | Eduvelto',
+    descriptionEn: 'Search words by speaking — voice search. Works where your device supports it. Eduvelto.',
+    crumbEn: 'Voice Search',
+  },
+  '/dictionary/specialized': {
+    title: 'বিশেষায়িত অভিধান | Eduvelto',
+    description: 'বিষয়ভিত্তিক অভিধান — একাডেমিক, ব্যবসা, চিকিৎসা, আইন ও আরও অনেক। Eduvelto।',
+    crumb: 'বিশেষায়িত অভিধান',
+    titleEn: 'Specialized Dictionaries | Eduvelto',
+    descriptionEn: 'Subject dictionaries — academic, business, medical, legal and more. Eduvelto.',
+    crumbEn: 'Specialized Dictionaries',
+  },
+  '/dictionary/submit': {
+    title: 'শব্দ জমা দিন | Eduvelto',
+    description: 'অভিধানে নেই এমন শব্দ জমা দিন — যাচাইয়ের পর যোগ করা হবে। Eduvelto।',
+    crumb: 'শব্দ জমা দিন',
+    titleEn: 'Submit a Word | Eduvelto',
+    descriptionEn: 'Submit a word missing from the dictionary — it will be added after review. Eduvelto.',
+    crumbEn: 'Submit a Word',
+  },
+  // English Course (30 Nov 2026): 5-level course, Level 1 complete.
+  // Static strings only — lesson titles copied from englishCourse.ts.
+  '/english-course': {
+    title: 'ইংরেজি কোর্স — Basic থেকে Advanced | Eduvelto',
+    description:
+      '৫ লেভেলের ইংরেজি কোর্স — Basic থেকে Advanced, ছবি বর্ণনা, চ্যালেঞ্জ ও পরীক্ষাসহ। লেভেল ১ সম্পূর্ণ ফ্রি। Eduvelto।',
+    crumb: 'ইংরেজি কোর্স',
+    titleEn: 'English Course — Basic to Advanced | Eduvelto',
+    descriptionEn:
+      'A 5-level English course — Basic to Advanced, with picture description, challenges and exams. Level 1 completely free. Eduvelto.',
+    crumbEn: 'English Course',
+  },
+  '/english-course/level-1': {
+    title: 'লেভেল ১ — বেসিক (Basic) | Eduvelto',
+    description:
+      'ইংরেজি কোর্স লেভেল ১ (Basic) — ১২টি পাঠ, ছবি বর্ণনা, চ্যালেঞ্জ ও পরীক্ষাসহ। সম্পূর্ণ ফ্রি। Eduvelto।',
+    crumb: 'লেভেল ১ — বেসিক',
+    titleEn: 'Level 1 — Basic | Eduvelto',
+    descriptionEn:
+      'English Course Level 1 (Basic) — 12 lessons, picture description, challenges and exam. Completely free. Eduvelto.',
+    crumbEn: 'Level 1 — Basic',
+  },
+  '/english-course/level-2': {
+    title: 'লেভেল ২ — এলিমেন্টারি (Elementary) | Eduvelto',
+    description:
+      'ইংরেজি কোর্স লেভেল ২ (Elementary) — শীঘ্রই আসছে। লেভেল ১ এখন সম্পূর্ণ ফ্রি। Eduvelto।',
+    crumb: 'লেভেল ২ — এলিমেন্টারি',
+    titleEn: 'Level 2 — Elementary | Eduvelto',
+    descriptionEn:
+      'English Course Level 2 (Elementary) — coming soon. Level 1 is completely free now. Eduvelto.',
+    crumbEn: 'Level 2 — Elementary',
+  },
+  '/english-course/level-3': {
+    title: 'লেভেল ৩ — ইন্টারমিডিয়েট (Intermediate) | Eduvelto',
+    description:
+      'ইংরেজি কোর্স লেভেল ৩ (Intermediate) — শীঘ্রই আসছে। লেভেল ১ এখন সম্পূর্ণ ফ্রি। Eduvelto।',
+    crumb: 'লেভেল ৩ — ইন্টারমিডিয়েট',
+    titleEn: 'Level 3 — Intermediate | Eduvelto',
+    descriptionEn:
+      'English Course Level 3 (Intermediate) — coming soon. Level 1 is completely free now. Eduvelto.',
+    crumbEn: 'Level 3 — Intermediate',
+  },
+  '/english-course/level-4': {
+    title: 'লেভেল ৪ — আপার ইন্টারমিডিয়েট | Eduvelto',
+    description:
+      'ইংরেজি কোর্স লেভেল ৪ (Upper Intermediate) — শীঘ্রই আসছে। লেভেল ১ এখন সম্পূর্ণ ফ্রি। Eduvelto।',
+    crumb: 'লেভেল ৪ — আপার ইন্টারমিডিয়েট',
+    titleEn: 'Level 4 — Upper Intermediate | Eduvelto',
+    descriptionEn:
+      'English Course Level 4 (Upper Intermediate) — coming soon. Level 1 is completely free now. Eduvelto.',
+    crumbEn: 'Level 4 — Upper Intermediate',
+  },
+  '/english-course/level-5': {
+    title: 'লেভেল ৫ — অ্যাডভান্সড (Advanced) | Eduvelto',
+    description:
+      'ইংরেজি কোর্স লেভেল ৫ (Advanced) — শীঘ্রই আসছে। লেভেল ১ এখন সম্পূর্ণ ফ্রি। Eduvelto।',
+    crumb: 'লেভেল ৫ — অ্যাডভান্সড',
+    titleEn: 'Level 5 — Advanced | Eduvelto',
+    descriptionEn:
+      'English Course Level 5 (Advanced) — coming soon. Level 1 is completely free now. Eduvelto.',
+    crumbEn: 'Level 5 — Advanced',
+  },
+  '/english-course/level-1/picture-description': {
+    title: 'ছবি বর্ণনা — Picture Description | Eduvelto',
+    description:
+      'ছবি দেখে ইংরেজিতে বর্ণনা করা শিখুন — ৪টি দৃশ্য, প্রশ্ন ও নমুনা বাক্যসহ। সম্পূর্ণ ফ্রি। Eduvelto।',
+    crumb: 'ছবি বর্ণনা',
+    titleEn: 'Picture Description | Eduvelto',
+    descriptionEn:
+      'Learn to describe pictures in English — 4 scenes with questions and model sentences. Completely free. Eduvelto.',
+    crumbEn: 'Picture Description',
+  },
+  '/english-course/level-1/challenges': {
+    title: 'বলার চ্যালেঞ্জ — ১৪ দিন | Eduvelto',
+    description:
+      '১৪ দিনের বলার চ্যালেঞ্জ — প্রতিদিন ২–৫ মিনিট ইংরেজিতে কথা বলার অনুশীলন। সম্পূর্ণ ফ্রি। Eduvelto।',
+    crumb: 'চ্যালেঞ্জ',
+    titleEn: 'Speaking Challenges — 14 Days | Eduvelto',
+    descriptionEn:
+      '14 days of speaking challenges — 2–5 minutes of English speaking practice every day. Completely free. Eduvelto.',
+    crumbEn: 'Challenges',
+  },
+  '/english-course/level-1/exam': {
+    title: 'লেভেল ১ পরীক্ষা | Eduvelto',
+    description:
+      'ইংরেজি কোর্স লেভেল ১ পরীক্ষা — ২০টি MCQ ও নিজে যাচাই করার বলার মূল্যায়ন। পাস করতে ১২টি সঠিক উত্তর প্রয়োজন। সম্পূর্ণ ফ্রি। Eduvelto।',
+    crumb: 'পরীক্ষা',
+    titleEn: 'Level 1 Exam | Eduvelto',
+    descriptionEn:
+      'English Course Level 1 exam — 20 MCQs and a self-assessed speaking checklist. 12 correct answers to pass. Completely free. Eduvelto.',
+    crumbEn: 'Exam',
+  },
+  '/english-course/level-1/lesson/alphabet-sounds': {
+    title: 'ইংরেজি বর্ণমালা ও উচ্চারণ | Eduvelto',
+    description: '২৬টি বর্ণ, স্বরধ্বনি ও ব্যঞ্জনধ্বনি, এবং নিজের নামের বানান বলা। — ইংরেজি কোর্স লেভেল ১। সম্পূর্ণ ফ্রি। Eduvelto।',
+    crumb: 'ইংরেজি বর্ণমালা ও উচ্চারণ',
+    titleEn: 'Alphabet and Sounds | Eduvelto',
+    descriptionEn: 'The 26 letters, vowel and consonant sounds, and spelling your own name. — English Course Level 1. Completely free. Eduvelto.',
+    crumbEn: 'Alphabet and Sounds',
+  },
+  '/english-course/level-1/lesson/greetings': {
+    title: 'শুভেচ্ছা ও ভদ্র ভাষা | Eduvelto',
+    description: 'সকাল-বিকেলের শুভেচ্ছা, ধন্যবাদ, দুঃখিত বলা ও বিদায় নেওয়া। — ইংরেজি কোর্স লেভেল ১। সম্পূর্ণ ফ্রি। Eduvelto।',
+    crumb: 'শুভেচ্ছা ও ভদ্র ভাষা',
+    titleEn: 'Greetings and Polite Words | Eduvelto',
+    descriptionEn: 'Morning and evening greetings, saying thank you and sorry, and saying goodbye. — English Course Level 1. Completely free. Eduvelto.',
+    crumbEn: 'Greetings and Polite Words',
+  },
+  '/english-course/level-1/lesson/introducing-yourself': {
+    title: 'নিজের পরিচয় দেওয়া | Eduvelto',
+    description: 'নাম, বাড়ি, পেশা ও শখ — ৩০ সেকেন্ডে নিজের পরিচয়। — ইংরেজি কোর্স লেভেল ১। সম্পূর্ণ ফ্রি। Eduvelto।',
+    crumb: 'নিজের পরিচয় দেওয়া',
+    titleEn: 'Introducing Yourself | Eduvelto',
+    descriptionEn: 'Name, home, work and hobbies — introducing yourself in 30 seconds. — English Course Level 1. Completely free. Eduvelto.',
+    crumbEn: 'Introducing Yourself',
+  },
+  '/english-course/level-1/lesson/numbers-time-days': {
+    title: 'সংখ্যা, সময় ও দিন | Eduvelto',
+    description: '১–১০০ সংখ্যা, ঘড়ির সময়, সপ্তাহের দিন ও মাসের নাম। — ইংরেজি কোর্স লেভেল ১। সম্পূর্ণ ফ্রি। Eduvelto।',
+    crumb: 'সংখ্যা, সময় ও দিন',
+    titleEn: 'Numbers, Time and Days | Eduvelto',
+    descriptionEn: 'Numbers 1–100, telling the time, days of the week and months. — English Course Level 1. Completely free. Eduvelto.',
+    crumbEn: 'Numbers, Time and Days',
+  },
+  '/english-course/level-1/lesson/my-family-my-home': {
+    title: 'আমার পরিবার ও বাড়ি | Eduvelto',
+    description: 'পরিবারের সদস্য, বাড়ির ঘর ও জিনিসপত্রের নাম। — ইংরেজি কোর্স লেভেল ১। সম্পূর্ণ ফ্রি। Eduvelto।',
+    crumb: 'আমার পরিবার ও বাড়ি',
+    titleEn: 'My Family and My Home | Eduvelto',
+    descriptionEn: 'Family members, rooms of the house and things in it. — English Course Level 1. Completely free. Eduvelto.',
+    crumbEn: 'My Family and My Home',
+  },
+  '/english-course/level-1/lesson/daily-routine': {
+    title: 'আমার দৈনন্দিন রুটিন | Eduvelto',
+    description: 'ঘুম থেকে ওঠা থেকে ঘুমাতে যাওয়া — দিনের কাজগুলো বলা। — ইংরেজি কোর্স লেভেল ১। সম্পূর্ণ ফ্রি। Eduvelto।',
+    crumb: 'আমার দৈনন্দিন রুটিন',
+    titleEn: 'My Daily Routine | Eduvelto',
+    descriptionEn: 'From waking up to going to bed — talking about your day. — English Course Level 1. Completely free. Eduvelto.',
+    crumbEn: 'My Daily Routine',
+  },
+  '/english-course/level-1/lesson/simple-present': {
+    title: 'সহজ বর্তমান কাল (Simple Present) | Eduvelto',
+    description: 'অভ্যাস ও সত্য কথা বলা: I eat, She eats — s/es-এর নিয়ম। — ইংরেজি কোর্স লেভেল ১। সম্পূর্ণ ফ্রি। Eduvelto।',
+    crumb: 'সহজ বর্তমান কাল (Simple Present)',
+    titleEn: 'Simple Present Tense | Eduvelto',
+    descriptionEn: 'Habits and facts: I eat, She eats — the s/es rule. — English Course Level 1. Completely free. Eduvelto.',
+    crumbEn: 'Simple Present Tense',
+  },
+  '/english-course/level-1/lesson/simple-past': {
+    title: 'সহজ অতীত কাল (Simple Past) | Eduvelto',
+    description: 'গতকাল কী করেছি: I went, She played — নিয়মিত ও অনিয়মিত ক্রিয়া। — ইংরেজি কোর্স লেভেল ১। সম্পূর্ণ ফ্রি। Eduvelto।',
+    crumb: 'সহজ অতীত কাল (Simple Past)',
+    titleEn: 'Simple Past Tense | Eduvelto',
+    descriptionEn: 'What I did yesterday: I went, She played — regular and irregular verbs. — English Course Level 1. Completely free. Eduvelto.',
+    crumbEn: 'Simple Past Tense',
+  },
+  '/english-course/level-1/lesson/asking-questions': {
+    title: 'প্রশ্ন করা (Wh ও Yes/No) | Eduvelto',
+    description: 'What, Where, When, Who, Why, How আর Do/Does দিয়ে প্রশ্ন। — ইংরেজি কোর্স লেভেল ১। সম্পূর্ণ ফ্রি। Eduvelto।',
+    crumb: 'প্রশ্ন করা (Wh ও Yes/No)',
+    titleEn: 'Asking Questions (Wh and Yes/No) | Eduvelto',
+    descriptionEn: 'What, Where, When, Who, Why, How, and questions with Do/Does. — English Course Level 1. Completely free. Eduvelto.',
+    crumbEn: 'Asking Questions (Wh and Yes/No)',
+  },
+  '/english-course/level-1/lesson/shopping-market': {
+    title: 'দোকান ও বাজারে | Eduvelto',
+    description: 'দাম জিজ্ঞাসা, দরদাম, কেনা-বেচার কথোপকথন। — ইংরেজি কোর্স লেভেল ১। সম্পূর্ণ ফ্রি। Eduvelto।',
+    crumb: 'দোকান ও বাজারে',
+    titleEn: 'At the Shop and Market | Eduvelto',
+    descriptionEn: 'Asking prices, bargaining, and buying and selling dialogues. — English Course Level 1. Completely free. Eduvelto.',
+    crumbEn: 'At the Shop and Market',
+  },
+  '/english-course/level-1/lesson/directions-places': {
+    title: 'পথের নির্দেশনা ও স্থান | Eduvelto',
+    description: 'পথ জিজ্ঞাসা, ডানে-বামে, কাছে-দূরে, স্থানের নাম। — ইংরেজি কোর্স লেভেল ১। সম্পূর্ণ ফ্রি। Eduvelto।',
+    crumb: 'পথের নির্দেশনা ও স্থান',
+    titleEn: 'Directions and Places | Eduvelto',
+    descriptionEn: 'Asking the way, left and right, near and far, and place names. — English Course Level 1. Completely free. Eduvelto.',
+    crumbEn: 'Directions and Places',
+  },
+  '/english-course/level-1/lesson/picture-description-basics': {
+    title: 'ছবি বর্ণনা করা | Eduvelto',
+    description: 'ছবিতে কী আছে — There is / There are দিয়ে বর্ণনা, রং ও কাজ। — ইংরেজি কোর্স লেভেল ১। সম্পূর্ণ ফ্রি। Eduvelto।',
+    crumb: 'ছবি বর্ণনা করা',
+    titleEn: 'Describing a Picture | Eduvelto',
+    descriptionEn: 'What is in a picture — describing with There is / There are, colours and actions. — English Course Level 1. Completely free. Eduvelto.',
+    crumbEn: 'Describing a Picture',
+  },
   // Public guides (24 Nov 2026, brand-SEO wave 1; EXTENDED wave 2
   // and wave 3: 23 original static guides, no login, zero Firestore
   // reads (see src/lib/publicGuides.ts). The guides are published
@@ -2838,6 +3134,31 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
           crumbEn: seed.titleEn,
         };
         crumbs = lang === 'bn' ? ['সুযোগ হাব', seed.titleBn] : ['Opportunity Hub', seed.titleEn];
+      } else {
+        return null;
+      }
+    }
+  }
+  if (!entry) {
+    // /dictionary/:word (World Dictionary, 30 Nov 2026) — one page
+    // per word in src/lib/dictionary/words-batch-01.json. SEO is a
+    // slug formula only: importing the word list here would put
+    // ~198 KB of JSON in the entry chunk. Unknown/non-slug words
+    // resolve to null (not a page — the UI shows the honest
+    // not-found state, but it must never look indexable).
+    const dictMatch = path.match(/^\/dictionary\/([^/]+)$/);
+    if (dictMatch) {
+      const word = dictMatch[1];
+      if (/^[a-z0-9]+(-[a-z0-9]+)*$/.test(word)) {
+        entry = {
+          title: `${word} — বাংলা অর্থ | Eduvelto`,
+          description: `${word} শব্দের বাংলা অর্থ, সংজ্ঞা, উদাহরণ বাক্য ও উচ্চারণ — Eduvelto অভিধান। সম্পূর্ণ বিনামূল্যে।`,
+          crumb: word,
+          titleEn: `${word} — Meaning in Bangla | Eduvelto`,
+          descriptionEn: `Bangla meaning, definition, example sentence and pronunciation of "${word}" — Eduvelto Dictionary. Completely free.`,
+          crumbEn: word,
+        };
+        crumbs = lang === 'bn' ? ['অভিধান', word] : ['Dictionary', word];
       } else {
         return null;
       }

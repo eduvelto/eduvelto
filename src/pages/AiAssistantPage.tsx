@@ -15,7 +15,8 @@ import { PageShell } from '../components/PageShell';
 import { AlertBox, Button, Card, Chip } from '../components/ui';
 import { useLanguage } from '../i18n/LanguageContext';
 import { ASSISTANT_TOOLS, type ToolId as AssistantToolId } from '../lib/aiAssistant';
-import { askAssistant, getProviderStatus, type ChatMessage } from '../lib/aiProviders';
+import { getProviderStatus, type ChatMessage } from '../lib/aiProviders';
+import { askAiChat } from '../lib/aiQuota';
 import {
   BudgetTool,
   CalculatorTool,
@@ -63,7 +64,12 @@ export default function AiAssistantPage() {
     setSending(true);
     const history: ChatMessage[] = [...messages.filter((m) => m.kind !== 'notice'), { role: 'user', text }];
     setMessages(history.map((m) => ({ ...m, kind: m.role === 'user' ? ('user' as const) : ('ai' as const) })));
-    const result = await askAssistant(history, { lang });
+    // AI cost protection (§6, 30 Nov 2026): the chat goes through
+    // the quota-gated askAiChat (cache + shared 10/day budget),
+    // never askAssistant() directly — the direct call bypassed the
+    // daily budget entirely. askAiChat takes bn/en only (repo-wide
+    // convention: non-Bangla falls back to English).
+    const { result } = await askAiChat(history, lang === 'bn' ? 'bn' : 'en');
     setSending(false);
     if (result.kind === 'ai') {
       setMessages((prev) => [...prev, { role: 'assistant', text: result.text, kind: 'ai' }]);

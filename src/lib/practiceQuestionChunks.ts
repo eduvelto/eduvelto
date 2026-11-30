@@ -15,6 +15,10 @@
 // Practice badge + "যাচাই হয়নি" caveat. The Verified badge stays
 // ONLY on the 208-question verified pool
 // (src/lib/verifiedQuestionChunks.ts) and the 309-question quiz pool.
+// ONE exception (30 Nov 2026, owner order 07:08): a question that
+// PASSED the strict AI check carries an optional `aiCheck`
+// {status:'ai-checked', aiName, checkedAt} — the UI renders the
+// DISTINCT teal "AI-যাচাইকৃত" badge from it, never the Verified badge.
 // Live counts (pinned by test against the manifest): Job 7,768
 // (7,878 bank − 110 mirror drafts still with no explanation),
 // Admission 1,097 (977 + 120 Nursing drafts, BNMC 29 Nov 2026) —
@@ -30,6 +34,15 @@ export interface PracticeChunkQuestion {
   difficulty: string;
   /** Syllabus/source note as recorded in the bank (may be ''). */
   source: string;
+  /**
+   * AI-checked status (30 Nov 2026, owner order 07:08). Present ONLY
+   * on questions that PASSED the strict AI check (see
+   * src/lib/aiCheckedStatus.ts passesAiCheck). NEVER 'verified' and
+   * never the "যাচাইকৃত" label — the UI renders the DISTINCT teal
+   * "AI-যাচাইকৃত" badge from this field. A failing/unparsed check
+   * leaves the question without this field (plain Practice).
+   */
+  aiCheck?: { status: 'ai-checked'; aiName: string; checkedAt: string };
 }
 
 export interface PracticeChunk {
@@ -63,6 +76,8 @@ export interface PracticeManifest {
   total: number;
   jobGroups: number;
   admissionGroups: number;
+  /** AI-checked questions carrying aiCheck in THIS generation (30 Nov 2026). */
+  aiCheckedTotal?: number;
   groups: PracticeGroupMeta[];
 }
 

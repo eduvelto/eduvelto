@@ -1626,7 +1626,12 @@
       "explanation": "৭ + ৮ = ১৫।",
       "topic": "যোগ",
       "difficulty": "easy",
-      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+      "aiCheck": {
+        "status": "ai-checked",
+        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
+        "checkedAt": "2026-11-30T01:22:34.199Z"
+      }
     },
     {
       "id": "JOBQ-0424",
@@ -1653,7 +1658,12 @@
       "explanation": "২০ − ৫ = ১৫।",
       "topic": "বিয়োগ",
       "difficulty": "easy",
-      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+      "aiCheck": {
+        "status": "ai-checked",
+        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
+        "checkedAt": "2026-11-30T01:22:34.199Z"
+      }
     },
     {
       "id": "JOBQ-0425",
@@ -1680,7 +1690,12 @@
       "explanation": "৬ × ৭ = ৪২।",
       "topic": "গুণ",
       "difficulty": "easy",
-      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+      "aiCheck": {
+        "status": "ai-checked",
+        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
+        "checkedAt": "2026-11-30T01:22:34.199Z"
+      }
     },
     {
       "id": "JOBQ-0426",
@@ -1707,7 +1722,12 @@
       "explanation": "১০০ ÷ ৪ = ২৫।",
       "topic": "ভাগ",
       "difficulty": "easy",
-      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+      "aiCheck": {
+        "status": "ai-checked",
+        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
+        "checkedAt": "2026-11-30T01:22:34.199Z"
+      }
     },
     {
       "id": "JOBQ-0427",
@@ -1734,7 +1754,12 @@
       "explanation": "১/২ + ১/২ = ২/২ = ১।",
       "topic": "ভগ্নাংশ",
       "difficulty": "easy",
-      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+      "aiCheck": {
+        "status": "ai-checked",
+        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
+        "checkedAt": "2026-11-30T01:22:34.199Z"
+      }
     },
     {
       "id": "JOBQ-0428",
@@ -1761,7 +1786,12 @@
       "explanation": "বর্গের পরিসীমা = ৪ × বাহু = ৪ × ৫ = ২০ সেমি।",
       "topic": "পরিসীমা",
       "difficulty": "easy",
-      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+      "aiCheck": {
+        "status": "ai-checked",
+        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
+        "checkedAt": "2026-11-30T01:22:39.648Z"
+      }
     },
     {
       "id": "JOBQ-0429",
@@ -1788,7 +1818,12 @@
       "explanation": "ক্ষেত্রফল = দৈর্ঘ্য × প্রস্থ = ৬ × ৪ = ২৪ বর্গসেমি।",
       "topic": "ক্ষেত্রফল",
       "difficulty": "easy",
-      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+      "aiCheck": {
+        "status": "ai-checked",
+        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
+        "checkedAt": "2026-11-30T01:22:39.648Z"
+      }
     },
     {
       "id": "JOBQ-0430",
@@ -1815,7 +1850,12 @@
       "explanation": "২³ = ২ × ২ × ২ = ৮।",
       "topic": "ঘাত",
       "difficulty": "easy",
-      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+      "aiCheck": {
+        "status": "ai-checked",
+        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
+        "checkedAt": "2026-11-30T01:22:39.648Z"
+      }
     },
     {
       "id": "JOBQ-0431",
@@ -1842,7 +1882,12 @@
       "explanation": "৩০০ × ১০/১০০ = ৩০।",
       "topic": "শতকরা",
       "difficulty": "easy",
-      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+      "aiCheck": {
+        "status": "ai-checked",
+        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
+        "checkedAt": "2026-11-30T01:22:39.648Z"
+      }
     },
     {
       "id": "JOBQ-0432",
@@ -1869,7 +1914,12 @@
       "explanation": "১৪-এর পরের জোড় সংখ্যা ১৬।",
       "topic": "সংখ্যা",
       "difficulty": "easy",
-      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+      "aiCheck": {
+        "status": "ai-checked",
+        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
+        "checkedAt": "2026-11-30T01:22:39.648Z"
+      }
     },
     {
       "id": "JOBQ-0433",
@@ -1896,7 +1946,12 @@
       "explanation": "প্রাপ্তবয়স্ক মানুষের শরীরে ২০৬টি হাড় থাকে।",
       "topic": "মানবদেহ",
       "difficulty": "easy",
-      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+      "aiCheck": {
+        "status": "ai-checked",
+        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
+        "checkedAt": "2026-11-30T01:22:39.648Z"
+      }
     },
     {
       "id": "JOBQ-0434",
@@ -1923,7 +1978,12 @@
       "explanation": "সবুজ উদ্ভিদ সূর্যের আলো ব্যবহার করে সালোকসংশ্লেষণ প্রক্রিয়ায় খাদ্য তৈরি করে।",
       "topic": "উদ্ভিদবিজ্ঞান",
       "difficulty": "easy",
-      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+      "aiCheck": {
+        "status": "ai-checked",
+        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
+        "checkedAt": "2026-11-30T01:22:39.648Z"
+      }
     },
     {
       "id": "JOBQ-0435",
@@ -1950,7 +2010,12 @@
       "explanation": "চাঁদ পৃথিবীর একমাত্র প্রাকৃতিক উপগ্রহ।",
       "topic": "মহাকাশ",
       "difficulty": "easy",
-      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+      "aiCheck": {
+        "status": "ai-checked",
+        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
+        "checkedAt": "2026-11-30T01:22:39.648Z"
+      }
     },
     {
       "id": "JOBQ-0436",
@@ -1977,7 +2042,12 @@
       "explanation": "স্বাভাবিক বায়ুমণ্ডলীয় চাপে পানি ১০০° সেলসিয়াসে ফোটে।",
       "topic": "তাপমাত্রা",
       "difficulty": "easy",
-      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+      "aiCheck": {
+        "status": "ai-checked",
+        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
+        "checkedAt": "2026-11-30T01:22:39.648Z"
+      }
     },
     {
       "id": "JOBQ-0437",
@@ -2004,7 +2074,12 @@
       "explanation": "ভিটামিন এ-এর অভাবে রাতকানা রোগ হয়।",
       "topic": "পুষ্টি",
       "difficulty": "easy",
-      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+      "aiCheck": {
+        "status": "ai-checked",
+        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
+        "checkedAt": "2026-11-30T01:22:45.183Z"
+      }
     }
   ]
 }

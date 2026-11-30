@@ -680,9 +680,9 @@ describe('Phase 2 Study Guides (25 Nov 2026)', () => {
     expect(land.bodyEn!.join(' ')).toContain('1 decimal means 435.6 square feet');
     // Govt job age: limits from govtJobAge.ts (verify vs the circular).
     const age = publicGuideBySlug('govt-job-age-calculation-guide')!;
-    expect(age.bodyBn.join(' ')).toContain('সাধারণ সীমা ৩০ বছর');
-    expect(age.bodyBn.join(' ')).toContain('মুক্তিযোদ্ধা কোটা ৩২ বছর');
-    expect(age.bodyEn!.join(' ')).toContain('general 30-year limit');
+    expect(age.bodyBn.join(' ')).toContain('সাধারণ সীমা ৩২ বছর');
+    expect(age.bodyBn.join(' ')).toContain('মুক্তিযোদ্ধা কোটার জন্য আলাদা বেশি সীমা এখন আর নেই');
+    expect(age.bodyEn!.join(' ')).toContain('general 32-year limit');
     // BCS: ONLY the verified 50th-syllabus pattern; viva marks are
     // NEVER written (sources disagree 200 vs 100).
     const bcs = publicGuideBySlug('bcs-exam-pattern-strategy-guide')!;

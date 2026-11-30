@@ -121,13 +121,27 @@ export interface ChatMessage {
 /** Hard client-side guards: no giant prompts, no endless history. */
 export const MAX_MESSAGE_CHARS = 2000;
 export const MAX_HISTORY_MESSAGES = 20;
+/** Total prompt budget per call (all messages combined). 20 messages
+ *  × 2000 chars would be 40,000 chars — about 13,000 estimated
+ *  tokens — for one call, so the history is trimmed to this total
+ *  after the per-message and per-count caps (newest kept). */
+export const MAX_TOTAL_PROMPT_CHARS = 10000;
 export const CHAT_TIMEOUT_MS = 30000;
 
 export type AskResult =
   | { kind: 'ai'; text: string; provider: ProviderId }
   | { kind: 'not-configured' }
   | { kind: 'quota-exhausted' }
-  | { kind: 'error'; messageBn: string; messageEn: string };
+  | {
+      kind: 'error';
+      messageBn: string;
+      messageEn: string;
+      /** Machine-readable cause when one exists. 'rate-limited' is
+       *  the Worker's per-IP minute limit (wait ~a minute, not a
+       *  day) — set only for that case so callers and usage counters
+       *  never confuse it with quota exhaustion. */
+      code?: 'rate-limited';
+    };
 
 export interface AskOptions {
   lang?: Lang;
@@ -150,13 +164,32 @@ export interface AskOptions {
  * - Any other failure is 'error' — the caller falls back to the
  *   deterministic tools, which keep working.
  */
+/**
+ * Trim a chat history to what one call may send: each message capped
+ * at MAX_MESSAGE_CHARS, at most MAX_HISTORY_MESSAGES (newest kept),
+ * and the whole prompt capped at MAX_TOTAL_PROMPT_CHARS (oldest
+ * dropped first, the newest message always kept). Pure — shared by
+ * askAssistant() and the quota-gated askAiChat() so both trim the
+ * same way and the cache key in aiQuota.ts matches what is sent.
+ */
+export function trimChatMessages(messages: ChatMessage[]): ChatMessage[] {
+  const trimmed = messages
+    .map((m) => ({ role: m.role, text: m.text.slice(0, MAX_MESSAGE_CHARS) }))
+    .slice(-MAX_HISTORY_MESSAGES);
+  let total = trimmed.reduce((n, m) => n + m.text.length, 0);
+  let start = 0;
+  while (total > MAX_TOTAL_PROMPT_CHARS && trimmed.length - start > 1) {
+    total -= trimmed[start].text.length;
+    start += 1;
+  }
+  return trimmed.slice(start);
+}
+
 export async function askAssistant(messages: ChatMessage[], opts: AskOptions = {}): Promise<AskResult> {
   const proxyUrl = opts.proxyUrl ?? getProxyUrl();
   if (proxyUrl === '') return { kind: 'not-configured' };
   const lang = opts.lang ?? 'bn';
-  const trimmed = messages
-    .map((m) => ({ role: m.role, text: m.text.slice(0, MAX_MESSAGE_CHARS) }))
-    .slice(-MAX_HISTORY_MESSAGES);
+  const trimmed = trimChatMessages(messages);
   if (trimmed.length === 0 || trimmed.every((m) => m.text.trim() === '')) {
     return {
       kind: 'error',
@@ -174,7 +207,30 @@ export async function askAssistant(messages: ChatMessage[], opts: AskOptions = {
       body: JSON.stringify({ messages: trimmed, lang }),
       signal: controller.signal,
     });
-    if (res.status === 429) return { kind: 'quota-exhausted' };
+    // 429 has TWO causes and they need different words: the Worker
+    // answering { error: 'rate-limited' } means the per-IP minute
+    // limit (wait about a minute), while any other 429 is the shared
+    // Gemini quota (try tomorrow). Reading the body distinguishes
+    // them; an unreadable body falls back to quota-exhausted, the
+    // previous behaviour.
+    if (res.status === 429) {
+      let limited = false;
+      try {
+        const b = (await res.json()) as { error?: unknown } | null;
+        limited = b?.error === 'rate-limited';
+      } catch {
+        limited = false;
+      }
+      if (limited) {
+        return {
+          kind: 'error',
+          code: 'rate-limited',
+          messageBn: 'অনেক দ্রুত অনুরোধ হচ্ছে — এক মিনিট পরে আবার চেষ্টা করুন।',
+          messageEn: 'Requests are coming too fast — try again in a minute.',
+        };
+      }
+      return { kind: 'quota-exhausted' };
+    }
     if (!res.ok) {
       return {
         kind: 'error',

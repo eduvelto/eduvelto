@@ -44,7 +44,11 @@
  *     Phase 3, QPG) to 88, +1 on 28 Nov 2026 (`quizReferrals`) = 89,
  *     +3 on 29 Nov 2026 (`usedTrxIds`, `storeOrders`,
  *     `storeComplaints`) = 92, +1 on 29 Nov 2026 (`dailyStats`)
- *     = 93 — see BACKUP_COLLECTIONS for the live list).
+ *     = 93, +2 on 29 Nov 2026 (`whatsappMessages`,
+ *     `whatsappOptIns`) = 95, +5 on 30 Nov 2026 (`trafficStats` +
+ *     `dictionarySubmissions`, `dictionaryRevisions`,
+ *     `dictionaryCustomEntries`, `dictionaryVocab`) = 100 — see
+ *     BACKUP_COLLECTIONS for the live list).
  *     `settings` is read doc-by-doc (features + ads) because the rules
  *     have no collection-level match for it (Step 18, F-2). `config` is
  *     read doc-by-doc too (appVersion): its read rule is
@@ -294,6 +298,18 @@ export const BACKUP_COLLECTIONS: string[] = [
   // and consent are lost. Admin-only read; writes are Worker-only.)
   'whatsappMessages',
   'whatsappOptIns',
+  // Added 30 Nov 2026 (traffic monitoring §8 + World Dictionary —
+  // the daily traffic aggregates and the dictionary submissions /
+  // revisions / custom entries / user vocab must be backed up or the
+  // admin loses the monitoring history and users lose saved words.
+  // trafficStats: public get, admin list. Dictionary collections:
+  // moderator/admin read; vocab is own-user-only except admin list
+  // for the export — see firestore.rules.)
+  'trafficStats',
+  'dictionarySubmissions',
+  'dictionaryRevisions',
+  'dictionaryCustomEntries',
+  'dictionaryVocab',
 ];
 
 /**

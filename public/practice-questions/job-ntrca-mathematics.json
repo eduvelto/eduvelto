@@ -1923,7 +1923,12 @@
       "explanation": "১৫ ও ২৫ উভয়কে ভাগ করে এমন বৃহত্তম সংখ্যা ৫।",
       "topic": "গসাগু",
       "difficulty": "easy",
-      "source": "NTRCA 18th Teacher Registration Preliminary Syllabus (ntrca.gov.bd) — 100 MCQ, 1 hr: Bangla 25, English 25, General Mathematics 25, General Knowledge 25; pass 40%"
+      "source": "NTRCA 18th Teacher Registration Preliminary Syllabus (ntrca.gov.bd) — 100 MCQ, 1 hr: Bangla 25, English 25, General Mathematics 25, General Knowledge 25; pass 40%",
+      "aiCheck": {
+        "status": "ai-checked",
+        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
+        "checkedAt": "2026-11-30T01:24:55.535Z"
+      }
     },
     {
       "id": "JOBQ-0317",
@@ -1950,7 +1955,12 @@
       "explanation": "২০০ × ২৫/১০০ = ৫০।",
       "topic": "শতকরা",
       "difficulty": "easy",
-      "source": "NTRCA 18th Teacher Registration Preliminary Syllabus (ntrca.gov.bd) — 100 MCQ, 1 hr: Bangla 25, English 25, General Mathematics 25, General Knowledge 25; pass 40%"
+      "source": "NTRCA 18th Teacher Registration Preliminary Syllabus (ntrca.gov.bd) — 100 MCQ, 1 hr: Bangla 25, English 25, General Mathematics 25, General Knowledge 25; pass 40%",
+      "aiCheck": {
+        "status": "ai-checked",
+        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
+        "checkedAt": "2026-11-30T01:24:55.535Z"
+      }
     },
     {
       "id": "JOBQ-0318",
@@ -1977,7 +1987,12 @@
       "explanation": "সুদ = ২০০০ × ৬ × ২ ÷ ১০০ = ২৪০ টাকা।",
       "topic": "সরল সুদ",
       "difficulty": "medium",
-      "source": "NTRCA 18th Teacher Registration Preliminary Syllabus (ntrca.gov.bd) — 100 MCQ, 1 hr: Bangla 25, English 25, General Mathematics 25, General Knowledge 25; pass 40%"
+      "source": "NTRCA 18th Teacher Registration Preliminary Syllabus (ntrca.gov.bd) — 100 MCQ, 1 hr: Bangla 25, English 25, General Mathematics 25, General Knowledge 25; pass 40%",
+      "aiCheck": {
+        "status": "ai-checked",
+        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
+        "checkedAt": "2026-11-30T01:24:55.535Z"
+      }
     },
     {
       "id": "JOBQ-0319",
@@ -2004,7 +2019,12 @@
       "explanation": "লাভ ২০ টাকা; হার = ২০/১০০ × ১০০% = ২০%।",
       "topic": "লাভ-ক্ষতি",
       "difficulty": "easy",
-      "source": "NTRCA 18th Teacher Registration Preliminary Syllabus (ntrca.gov.bd) — 100 MCQ, 1 hr: Bangla 25, English 25, General Mathematics 25, General Knowledge 25; pass 40%"
+      "source": "NTRCA 18th Teacher Registration Preliminary Syllabus (ntrca.gov.bd) — 100 MCQ, 1 hr: Bangla 25, English 25, General Mathematics 25, General Knowledge 25; pass 40%",
+      "aiCheck": {
+        "status": "ai-checked",
+        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
+        "checkedAt": "2026-11-30T01:24:55.535Z"
+      }
     },
     {
       "id": "JOBQ-0320",
@@ -2031,7 +2051,12 @@
       "explanation": "2x = ১১ − ৩ = ৮; x = ৪।",
       "topic": "বীজগণিত",
       "difficulty": "easy",
-      "source": "NTRCA 18th Teacher Registration Preliminary Syllabus (ntrca.gov.bd) — 100 MCQ, 1 hr: Bangla 25, English 25, General Mathematics 25, General Knowledge 25; pass 40%"
+      "source": "NTRCA 18th Teacher Registration Preliminary Syllabus (ntrca.gov.bd) — 100 MCQ, 1 hr: Bangla 25, English 25, General Mathematics 25, General Knowledge 25; pass 40%",
+      "aiCheck": {
+        "status": "ai-checked",
+        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
+        "checkedAt": "2026-11-30T01:24:55.535Z"
+      }
     },
     {
       "id": "JOBQ-0321",
@@ -2058,7 +2083,12 @@
       "explanation": "ত্রিভুজের তিনটি অন্তঃকোণের সমষ্টি ১৮০°।",
       "topic": "জ্যামিতি",
       "difficulty": "easy",
-      "source": "NTRCA 18th Teacher Registration Preliminary Syllabus (ntrca.gov.bd) — 100 MCQ, 1 hr: Bangla 25, English 25, General Mathematics 25, General Knowledge 25; pass 40%"
+      "source": "NTRCA 18th Teacher Registration Preliminary Syllabus (ntrca.gov.bd) — 100 MCQ, 1 hr: Bangla 25, English 25, General Mathematics 25, General Knowledge 25; pass 40%",
+      "aiCheck": {
+        "status": "ai-checked",
+        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
+        "checkedAt": "2026-11-30T01:24:55.535Z"
+      }
     },
     {
       "id": "JOBQ-0322",
@@ -2085,7 +2115,12 @@
       "explanation": "পরিসীমা = ২ × (দৈর্ঘ্য + প্রস্থ) = ২ × ১৬ = ৩২ সেমি।",
       "topic": "পরিমিতি",
       "difficulty": "easy",
-      "source": "NTRCA 18th Teacher Registration Preliminary Syllabus (ntrca.gov.bd) — 100 MCQ, 1 hr: Bangla 25, English 25, General Mathematics 25, General Knowledge 25; pass 40%"
+      "source": "NTRCA 18th Teacher Registration Preliminary Syllabus (ntrca.gov.bd) — 100 MCQ, 1 hr: Bangla 25, English 25, General Mathematics 25, General Knowledge 25; pass 40%",
+      "aiCheck": {
+        "status": "ai-checked",
+        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
+        "checkedAt": "2026-11-30T01:24:55.535Z"
+      }
     },
     {
       "id": "JOBQ-0323",
@@ -2112,7 +2147,12 @@
       "explanation": "ক্ষেত্রফল = ১/২ × ভূমি × উচ্চতা = ১/২ × ৮ × ৫ = ২০ বর্গসেমি।",
       "topic": "পরিমিতি",
       "difficulty": "medium",
-      "source": "NTRCA 18th Teacher Registration Preliminary Syllabus (ntrca.gov.bd) — 100 MCQ, 1 hr: Bangla 25, English 25, General Mathematics 25, General Knowledge 25; pass 40%"
+      "source": "NTRCA 18th Teacher Registration Preliminary Syllabus (ntrca.gov.bd) — 100 MCQ, 1 hr: Bangla 25, English 25, General Mathematics 25, General Knowledge 25; pass 40%",
+      "aiCheck": {
+        "status": "ai-checked",
+        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
+        "checkedAt": "2026-11-30T01:24:55.535Z"
+      }
     },
     {
       "id": "JOBQ-0324",
@@ -2139,7 +2179,12 @@
       "explanation": "৯ × ৯ = ৮১, তাই √৮১ = ৯।",
       "topic": "বর্গমূল",
       "difficulty": "easy",
-      "source": "NTRCA 18th Teacher Registration Preliminary Syllabus (ntrca.gov.bd) — 100 MCQ, 1 hr: Bangla 25, English 25, General Mathematics 25, General Knowledge 25; pass 40%"
+      "source": "NTRCA 18th Teacher Registration Preliminary Syllabus (ntrca.gov.bd) — 100 MCQ, 1 hr: Bangla 25, English 25, General Mathematics 25, General Knowledge 25; pass 40%",
+      "aiCheck": {
+        "status": "ai-checked",
+        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
+        "checkedAt": "2026-11-30T01:24:55.535Z"
+      }
     },
     {
       "id": "JOBQ-0325",
@@ -2166,7 +2211,12 @@
       "explanation": "পিথাগোরাসের উপপাদ্য: অতিভুজ² = ৩² + ৪² = ২৫; অতিভুজ = ৫।",
       "topic": "ত্রিকোণমিতি",
       "difficulty": "medium",
-      "source": "NTRCA 18th Teacher Registration Preliminary Syllabus (ntrca.gov.bd) — 100 MCQ, 1 hr: Bangla 25, English 25, General Mathematics 25, General Knowledge 25; pass 40%"
+      "source": "NTRCA 18th Teacher Registration Preliminary Syllabus (ntrca.gov.bd) — 100 MCQ, 1 hr: Bangla 25, English 25, General Mathematics 25, General Knowledge 25; pass 40%",
+      "aiCheck": {
+        "status": "ai-checked",
+        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
+        "checkedAt": "2026-11-30T01:25:00.807Z"
+      }
     },
     {
       "id": "JOBQ-0326",
@@ -2193,7 +2243,12 @@
       "explanation": "প্রতিটি সংখ্যা আগেরটির চেয়ে ১০ বেশি; ৪০ + ১০ = ৫০।",
       "topic": "ধারা",
       "difficulty": "easy",
-      "source": "NTRCA 18th Teacher Registration Preliminary Syllabus (ntrca.gov.bd) — 100 MCQ, 1 hr: Bangla 25, English 25, General Mathematics 25, General Knowledge 25; pass 40%"
+      "source": "NTRCA 18th Teacher Registration Preliminary Syllabus (ntrca.gov.bd) — 100 MCQ, 1 hr: Bangla 25, English 25, General Mathematics 25, General Knowledge 25; pass 40%",
+      "aiCheck": {
+        "status": "ai-checked",
+        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
+        "checkedAt": "2026-11-30T01:25:00.807Z"
+      }
     },
     {
       "id": "JOBQ-0327",
@@ -2220,7 +2275,12 @@
       "explanation": "১ থেকে ১০ পর্যন্ত মৌলিক সংখ্যা ২, ৩, ৫, ৭ — মোট ৪টি।",
       "topic": "মৌলিক সংখ্যা",
       "difficulty": "easy",
-      "source": "NTRCA 18th Teacher Registration Preliminary Syllabus (ntrca.gov.bd) — 100 MCQ, 1 hr: Bangla 25, English 25, General Mathematics 25, General Knowledge 25; pass 40%"
+      "source": "NTRCA 18th Teacher Registration Preliminary Syllabus (ntrca.gov.bd) — 100 MCQ, 1 hr: Bangla 25, English 25, General Mathematics 25, General Knowledge 25; pass 40%",
+      "aiCheck": {
+        "status": "ai-checked",
+        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
+        "checkedAt": "2026-11-30T01:25:00.807Z"
+      }
     },
     {
       "id": "JOBQ-J241",

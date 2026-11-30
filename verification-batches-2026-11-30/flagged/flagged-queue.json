@@ -1,0 +1,1769 @@
+{
+  "generatedAt": "2026-11-30T01:15:58.866Z",
+  "generatedBy": "verification-batches-2026-11-30/scripts/build-batches.mjs",
+  "note": "NOT AI-checkable: no explanation to judge. 59 carry a key-suspect flag from 29 Nov cleanup (all 59 are inside this 110). Queue for owner/teacher review — fix key and/or write explanation first, then they may enter a later AI-check batch.",
+  "count": 110,
+  "keySuspectCount": 59,
+  "items": [
+    {
+      "id": "PYQ-BANK-2024-012",
+      "bank": "job",
+      "exam": "bank",
+      "subject": "bangla",
+      "question": "‘তরোয়াল’ শব্দটিতে কোন ধরনের পরিবর্তন দেখা যায়?",
+      "options": [
+        "ধ্বনি বিপর্যয়",
+        "বর্ণলোপ",
+        "বর্ণ বিপর্যয়",
+        "সবকটি"
+      ],
+      "storedKey": "D",
+      "keySuspect": "‘তরোয়াল’-এ শুধু ধ্বনি/বর্ণ বিপর্যয় আছে, বর্ণলোপ নেই; তাই ‘সবকটি’ সঠিক নয়।",
+      "reason": "explanation-missing + key-suspect-flag"
+    },
+    {
+      "id": "PYQ-BANK-2024-017",
+      "bank": "job",
+      "exam": "bank",
+      "subject": "bangla",
+      "question": "‘বদমেজাজী’ শব্দে ‘বদ’ কোন ধরনের উপসর্গ?",
+      "options": [
+        "বাংলা",
+        "ফরাসি",
+        "আরবী",
+        "হিন্দি"
+      ],
+      "storedKey": "B",
+      "keySuspect": "‘বদ’ ফারসি (Persian) উপসর্গ, ফরাসি (French) নয়; বিকল্পে সম্ভবত ‘ফারসি’ ছাপার ভুল।",
+      "reason": "explanation-missing + key-suspect-flag"
+    },
+    {
+      "id": "PYQ-BANK-2024-022",
+      "bank": "job",
+      "exam": "bank",
+      "subject": "bangla",
+      "question": "কোন বানানটি শুদ্ধ?",
+      "options": [
+        "স্পন্দন",
+        "দন্ড",
+        "লুণ্ঠন",
+        "কন্টক"
+      ],
+      "storedKey": "A",
+      "keySuspect": "‘স্পন্দন’ ও ‘লুণ্ঠন’—দুটোই শুদ্ধ বানান, তাই একটিমাত্র সঠিক উত্তর নেই।",
+      "reason": "explanation-missing + key-suspect-flag"
+    },
+    {
+      "id": "PYQ-BANK-2024-045",
+      "bank": "job",
+      "exam": "bank",
+      "subject": "english",
+      "question": "Which of the following is the analogy of CAUSE: EFFECT?",
+      "options": [
+        "Sun: Moon",
+        "Fire: Burn",
+        "Rain: Umbrella",
+        "Cloud: Sky"
+      ],
+      "storedKey": "C",
+      "keySuspect": "কারণ-ফল সম্পর্কের উদাহরণ Fire:Burn; Rain:Umbrella কারণ-ফল নয়, সুরক্ষার সম্পর্ক।",
+      "reason": "explanation-missing + key-suspect-flag"
+    },
+    {
+      "id": "PYQ-BANK-2024-053",
+      "bank": "job",
+      "exam": "bank",
+      "subject": "mathematics",
+      "question": "The average temperature for the first 4-days of a week is 40.2º C and that of the last for the whole week is 40.6° C, then the temperature on the fourth day is 4-days is 41.3° C. If the average temperature",
+      "options": [
+        "38.5° C",
+        "41.8°C",
+        "41.3° C",
+        "40.8° C"
+      ],
+      "storedKey": "B",
+      "keySuspect": null,
+      "reason": "explanation-missing"
+    },
+    {
+      "id": "PYQ-BANK-2025-014",
+      "bank": "job",
+      "exam": "bank",
+      "subject": "english",
+      "question": "The concert was cancelled____the heavy rain.",
+      "options": [
+        "owing to",
+        "because",
+        "because of",
+        "due to"
+      ],
+      "storedKey": "D",
+      "keySuspect": "‘owing to’ ও ‘due to’—দুটোই এখানে ব্যাকরণগতভাবে সঠিক, তাই একটিমাত্র উত্তর নেই।",
+      "reason": "explanation-missing + key-suspect-flag"
+    },
+    {
+      "id": "PYQ-BANK-2025-021",
+      "bank": "job",
+      "exam": "bank",
+      "subject": "english",
+      "question": "The man to who I sold my house was a gentleman.",
+      "options": [
+        "to whom I sell",
+        "to who I sell",
+        "who was sold to",
+        "to whom sold"
+      ],
+      "storedKey": "D",
+      "keySuspect": "সঠিক রূপ ‘to whom I sold’ বিকল্পে নেই; ‘to whom sold’ বাক্যে কর্তা (I) ছাড়া অসম্পূর্ণ।",
+      "reason": "explanation-missing + key-suspect-flag"
+    },
+    {
+      "id": "PYQ-BANK-2025-082",
+      "bank": "job",
+      "exam": "bank",
+      "subject": "general-knowledge",
+      "question": "Which of the following is the most traded security in DSE?",
+      "options": [
+        "Ordinary Share",
+        "Sukuk",
+        "Bond",
+        "T-bill"
+      ],
+      "storedKey": "D",
+      "keySuspect": "DSE-তে সবচেয়ে বেশি লেনদেন হয় সাধারণ শেয়ারে (ordinary share), T-bill-এ নয়।",
+      "reason": "explanation-missing + key-suspect-flag"
+    },
+    {
+      "id": "PYQ-BANK-2025G-056",
+      "bank": "job",
+      "exam": "bank",
+      "subject": "mathematics",
+      "question": "State the order of the matris .",
+      "options": [
+        "2 × 3",
+        "6",
+        "2",
+        "3"
+      ],
+      "storedKey": "A",
+      "keySuspect": null,
+      "reason": "explanation-missing"
+    },
+    {
+      "id": "PYQ-BANK-2025G-058",
+      "bank": "job",
+      "exam": "bank",
+      "subject": "mathematics",
+      "question": "If a = {1, 2, 3}, B = {2, 3, 4}, then =:",
+      "options": [
+        "{1, 2, 3}",
+        "{2, 3}",
+        "{1, 2, 3, 4}",
+        "{1, 4}"
+      ],
+      "storedKey": "C",
+      "keySuspect": null,
+      "reason": "explanation-missing"
+    },
+    {
+      "id": "PYQ-BANK-2025G-059",
+      "bank": "job",
+      "exam": "bank",
+      "subject": "mathematics",
+      "question": "If a =(1 2 34) . Then the trace of A is:",
+      "options": [
+        "8",
+        "5",
+        "6",
+        "7"
+      ],
+      "storedKey": "B",
+      "keySuspect": null,
+      "reason": "explanation-missing"
+    },
+    {
+      "id": "PYQ-BANK-2025G-069",
+      "bank": "job",
+      "exam": "bank",
+      "subject": "mathematics",
+      "question": "The range of f(x) = 1/x+1 is:",
+      "options": [
+        "R /{0}",
+        "x >-1",
+        "x < -1",
+        "R /{ -1}"
+      ],
+      "storedKey": "B",
+      "keySuspect": "কী-এর ‘x > −1’ ভুল; f(x) = 1/x + 1 হলে রেঞ্জ R \\ {1}, আর 1/(x+1) হলে R \\ {0}—কোনোটিই x > −1 নয়।",
+      "reason": "explanation-missing + key-suspect-flag"
+    },
+    {
+      "id": "PYQ-BANK-2025G-077",
+      "bank": "job",
+      "exam": "bank",
+      "subject": "general-knowledge",
+      "question": "What type of foreign trade policy does Bangladesh follow?",
+      "options": [
+        "Closed trade",
+        "Completely free trade",
+        "Controlled free trade",
+        "Unilateral trade"
+      ],
+      "storedKey": "A",
+      "keySuspect": "বাংলাদেশ বন্ধ বাণিজ্যনীতি অনুসরণ করে না; দেশের বাণিজ্যনীতি উদারীকৃত/মুক্ত বাণিজ্যমুখী।",
+      "reason": "explanation-missing + key-suspect-flag"
+    },
+    {
+      "id": "PYQ-BANK-2025G-094",
+      "bank": "job",
+      "exam": "bank",
+      "subject": "computer-ict",
+      "question": "The technology company that conducted the first ‘Quantum Internet’ test in early 2025 is-",
+      "options": [
+        "Google",
+        "IBM",
+        "Huawei",
+        "Microsoft"
+      ],
+      "storedKey": "D",
+      "keySuspect": null,
+      "reason": "explanation-missing"
+    },
+    {
+      "id": "PYQ-BANK-2026-042",
+      "bank": "job",
+      "exam": "bank",
+      "subject": "mathematics",
+      "question": "A rectangular tank 20 m × 10 m × 6 m is filled with water. The water is poured into cylindrical cans of radius 1 m and height 2 m. How many cans are needed?",
+      "options": [
+        "150",
+        "200",
+        "300",
+        "400"
+      ],
+      "storedKey": "B",
+      "keySuspect": "π = 22/7 ধরলে ক্যানের আয়তন ≈ 6.29 ঘনমিটার, প্রয়োজন ≈ 191টি—কী-এর 200 শুধু π = 3 ধরলে মেলে।",
+      "reason": "explanation-missing + key-suspect-flag"
+    },
+    {
+      "id": "PYQ-BCS43-024",
+      "bank": "job",
+      "exam": "bcs",
+      "subject": "bangla",
+      "question": "‘ডেকে ডেকে হয়রান হচ্ছি।’–এ বাক্যে ‘ডেকে ডেকে’ কোন অর্থ প্রকাশ করে?",
+      "options": [
+        "অসহায়ত্ব",
+        "বিরক্তি",
+        "কালের বিস্তার",
+        "পৌনঃপুনিকতা"
+      ],
+      "storedKey": "B",
+      "keySuspect": "কী ভুল: ‘ডেকে ডেকে’ দ্বিরুক্তি পৌনঃপুনিকতা (বারবার ডাকা) বোঝায়, বিরক্তি নয়; বিরক্তি ‘হয়রান’ শব্দে প্রকাশ পায়। সঠিক উত্তর পৌনঃপুনিকতা হওয়া উচিত।",
+      "reason": "explanation-missing + key-suspect-flag"
+    },
+    {
+      "id": "PYQ-BCS43-090",
+      "bank": "job",
+      "exam": "bcs",
+      "subject": "bangladesh-affairs",
+      "question": "বাংলাদেশে কোনটি ব্যাংক নাটো নয়?",
+      "options": [
+        "২ টাকা",
+        "১০ টাকা",
+        "৫০ টাকা",
+        "১০০ টাকা"
+      ],
+      "storedKey": "B",
+      "keySuspect": "কী ভুল: ১০ টাকার নোট বাংলাদেশ ব্যাংকের ব্যাংক নোট; ব্যাংক নোট নয় ২ টাকার নোট (এটি সরকারি নোট)। সঠিক উত্তর ২ টাকা হওয়া উচিত।",
+      "reason": "explanation-missing + key-suspect-flag"
+    },
+    {
+      "id": "PYQ-BCS43-130",
+      "bank": "job",
+      "exam": "bcs",
+      "subject": "geography",
+      "question": "নিম্নের কোন উপজেলাটি সবচেয়ে নদীভাঙ্গন–প্রবণ?",
+      "options": [
+        "বোয়ালমারী",
+        "নড়িয়া",
+        "আলমডাঙ্গা",
+        "নিকলি"
+      ],
+      "storedKey": "D",
+      "keySuspect": "কী ভুল: পদ্মার ভাঙনে সবচেয়ে ক্ষতিগ্রস্ত উপজেলা শরীয়তপুরের নড়িয়া; নিকলি হাওর এলাকা, নদীভাঙনে সবচেয়ে প্রবণ নয়। সঠিক উত্তর নড়িয়া হওয়া উচিত।",
+      "reason": "explanation-missing + key-suspect-flag"
+    },
+    {
+      "id": "PYQ-BCS43-131",
+      "bank": "job",
+      "exam": "bcs",
+      "subject": "general-science",
+      "question": "একটি আদর্শ তড়িৎ উৎসের অভ্যন্তরীণ রোধ কত?",
+      "options": [
+        "শূন্য",
+        "অসীম",
+        "অতিক্ষুদ্র",
+        "যে কোনো মান"
+      ],
+      "storedKey": "B",
+      "keySuspect": "কী ভুল: আদর্শ তড়িৎ (ভোল্টেজ) উৎসের অভ্যন্তরীণ রোধ শূন্য; অসীম রোধ আদর্শ কারেন্ট উৎসের বৈশিষ্ট্য। সঠিক উত্তর শূন্য হওয়া উচিত।",
+      "reason": "explanation-missing + key-suspect-flag"
+    },
+    {
+      "id": "PYQ-BCS43-161",
+      "bank": "job",
+      "exam": "bcs",
+      "subject": "mathematics",
+      "question": "একটি নৌকা পানির লেভেলে বাঁধা দড়ি দ্বারা একটি ডকের দিকে হয়। নৌকাটি যখন ডক থেকে ১২ ফুট দূরে থা , তখন নৌকা ডক পর্যন্ত দড়ির দৈর্ঘ্য পানির উপর ডকের উচ্চতায় দ্বিগুণের চেয়ে লম্বা হয়। তাহলে ডকের উচ্চতা কত?",
+      "options": [
+        "৯ ফুট",
+        "৮ ফুট",
+        "৫ ফুট",
+        "৪ ফুট"
+      ],
+      "storedKey": "C",
+      "keySuspect": null,
+      "reason": "explanation-missing"
+    },
+    {
+      "id": "PYQ-BCS43-162",
+      "bank": "job",
+      "exam": "bcs",
+      "subject": "mathematics",
+      "question": "2log23+log25 এর মান কত?",
+      "options": [
+        "8",
+        "2",
+        "15",
+        "10"
+      ],
+      "storedKey": "C",
+      "keySuspect": "কী ভুল: 2log₂3 + log₂5 = log₂(9×5) = log₂45 ≈ 5.49, ১৫ নয়। প্রশ্নের রাশি বা কী—কোনো একটিতে ভুল আছে।",
+      "reason": "explanation-missing + key-suspect-flag"
+    },
+    {
+      "id": "PYQ-BCS43-163",
+      "bank": "job",
+      "exam": "bcs",
+      "subject": "mathematics",
+      "question": "A = {x € IN|2 < x ≤ ৪} B = {x € IN| বিজোড় এবং x ≤ 9} হলে, A ∩ B = কত?",
+      "options": [
+        "{3,5,8}",
+        "{4,5,7}",
+        "{3,4,5}",
+        "{3,5,7}"
+      ],
+      "storedKey": "D",
+      "keySuspect": "কী ভুল: A = {3, 4} এবং B-তে বিজোড় সংখ্যা, তাই A ∩ B = {3}; {3, 5, 7} হতে পারে না।",
+      "reason": "explanation-missing + key-suspect-flag"
+    },
+    {
+      "id": "PYQ-BCS43-171",
+      "bank": "job",
+      "exam": "bcs",
+      "subject": "mathematics",
+      "question": "বাস্তব সংখ্যায় {1/(3x-5)} < 1/3 অসমতাটির সমাধান–",
+      "options": [
+        "-∞ < এক্স < 5/3",
+        "8/3 < x < ∞",
+        "-∞ < x < 5/2 এবং 8/3 < x < ∞",
+        "-∞ < x < 5/2 অথবা 8/3 < x < ∞"
+      ],
+      "storedKey": "B",
+      "keySuspect": "কী ভুল: 1/(3x−5) < 1/3-এর পূর্ণ সমাধান x < 5/3 অথবা x > 8/3; কী-তে শুধু 8/3 < x < ∞ দেওয়া হয়েছে, যা অসম্পূর্ণ।",
+      "reason": "explanation-missing + key-suspect-flag"
+    },
+    {
+      "id": "PYQ-BCS43-172",
+      "bank": "job",
+      "exam": "bcs",
+      "subject": "mathematics",
+      "question": "২০% যৌগিক মুনাফায় মূলধন ১০০০০ টাকা ২ বছরের জন্য বিনিয়োগ করা হলো। যদি যৌগিক মুনাফা অর্ধ বছর হিসেবে ধরা হয়, তাহলে চক্রবৃদ্ধি মূলধন কত?",
+      "options": [
+        "১২৪",
+        "১১৪",
+        "১০৪",
+        "৯৭"
+      ],
+      "storedKey": "B",
+      "keySuspect": null,
+      "reason": "explanation-missing"
+    },
+    {
+      "id": "PYQ-BCS43-174",
+      "bank": "job",
+      "exam": "bcs",
+      "subject": "mathematics",
+      "question": "O কেন্দ্র বিশিষ্ট বৃত্তে x কোণের মান কত?",
+      "options": [
+        "54°",
+        "72°",
+        "108°",
+        "126°"
+      ],
+      "storedKey": "D",
+      "keySuspect": null,
+      "reason": "explanation-missing"
+    },
+    {
+      "id": "PYQ-BCS43-181",
+      "bank": "job",
+      "exam": "bcs",
+      "subject": "mental-ability",
+      "question": "প্রশ্নবোধক চিহ্নিত স্থানে কোন সংখ্যা বসবে?",
+      "options": [
+        "20",
+        "26",
+        "30",
+        "25"
+      ],
+      "storedKey": "B",
+      "keySuspect": null,
+      "reason": "explanation-missing"
+    },
+    {
+      "id": "PYQ-BCS43-X01",
+      "bank": "job",
+      "exam": "bcs",
+      "subject": "mental-ability",
+      "question": "লিভার (lever) –এর ভারসাম্য ঠিক রাখতে প্রশ্নবোধক। স্থানে কত পাউন্ড ওজন স্থাপন করতে হবে?",
+      "options": [
+        "30 পাউন্ড",
+        "25 পাউন্ড",
+        "40 পাউন্ড",
+        "35 পাউন্ড"
+      ],
+      "storedKey": "D",
+      "keySuspect": null,
+      "reason": "explanation-missing"
+    },
+    {
+      "id": "PYQ-BCS44-011",
+      "bank": "job",
+      "exam": "bcs",
+      "subject": "international-affairs",
+      "question": "প্রথাগতভাবে বছরের কোন দিন জাতিসংঘ সাধারণ পরিষদের বার্ষিক অধিবেশন শুরু হয়?",
+      "options": [
+        "সেপ্টেম্বর মাসের প্রথম সোমবার",
+        "অক্টোবর মাসের প্রথম মঙ্গলবার",
+        "আগস্ট মাসের শেষ সোমবার",
+        "অক্টোবর মাসের প্রথম সোমবার [ প্রতি বৎসর সেপ্টেম্বর মাসের ৩য় মঙ্গলবার সাধারণ পরিষদের অধিবেশন বসে।]"
+      ],
+      "storedKey": "A",
+      "keySuspect": "সাধারণ পরিষদের বার্ষিক অধিবেশন সেপ্টেম্বর মাসের তৃতীয় মঙ্গলবার শুরু হয়, প্রথম সোমবার নয় (অপশনের বন্ধনীর নোটটিই সঠিক)।",
+      "reason": "explanation-missing + key-suspect-flag"
+    },
+    {
+      "id": "PYQ-BCS44-012",
+      "bank": "job",
+      "exam": "bcs",
+      "subject": "international-affairs",
+      "question": "কোন দুটি আরব রাষ্ট্র ক্যাম্প ডেভিড (Camp David) চুক্তি স্বাক্ষরের ফলশ্রুতিতে ইসরাইলের সঙ্গে পূর্ণ কূটনৈতিক সম্পর্ক স্থাপন করে?",
+      "options": [
+        "জর্দান ও মিশর",
+        "কুয়েত ও বাহরাইন",
+        "লিবিয়া ও ওমান",
+        "তিউনিসিয়া ও আলজেরিয়া"
+      ],
+      "storedKey": "A",
+      "keySuspect": "ক্যাম্প ডেভিড চুক্তি ছিল মিশর-ইসরায়েলের মধ্যে (১৯৭৮); জর্দান ইসরায়েলের সঙ্গে শান্তি করে ১৯৯৪ সালের ওয়াদি আরাবা চুক্তিতে, ক্যাম্প ডেভিডে নয়।",
+      "reason": "explanation-missing + key-suspect-flag"
+    },
+    {
+      "id": "PYQ-BCS44-109",
+      "bank": "job",
+      "exam": "bcs",
+      "subject": "geography",
+      "question": "দুর্যোগ ব্যবস্থাপনা চক্রের কোন স্তরটি বেশি ব্যয়বহুল?",
+      "options": [
+        "পূর্বপ্রস্তুতি",
+        "সাড়াদান",
+        "প্রশমন",
+        "পুনরুদ্ধার"
+      ],
+      "storedKey": "C",
+      "keySuspect": "দুর্যোগ ব্যবস্থাপনায় সাধারণত পুনরুদ্ধার (recovery) সবচেয়ে ব্যয়বহুল ও সময়সাপেক্ষ ধাপ ধরা হয়, প্রশমন নয়।",
+      "reason": "explanation-missing + key-suspect-flag"
+    },
+    {
+      "id": "PYQ-BCS44-133",
+      "bank": "job",
+      "exam": "bcs",
+      "subject": "ict",
+      "question": "নিচের কোন মডেলটি Cloud Computing সেবা প্রদানকারীগণ ব্যবহার করে না?",
+      "options": [
+        "CaaS",
+        "laaS",
+        "PaaS",
+        "SaaS"
+      ],
+      "storedKey": "A",
+      "keySuspect": "CaaS (Container as a Service) ক্লাউডের একটি বাস্তব সেবা মডেল, যা সেবা প্রদানকারীরা ব্যবহার করে।",
+      "reason": "explanation-missing + key-suspect-flag"
+    },
+    {
+      "id": "PYQ-BCS44-144",
+      "bank": "job",
+      "exam": "bcs",
+      "subject": "ict",
+      "question": "নিচের কোন প্রতিষ্ঠানটি 4G Standard প্রস্তুতকরণে সম্পৃক্ত?",
+      "options": [
+        "ISO",
+        "ITU",
+        "3GPP",
+        "ETSI"
+      ],
+      "storedKey": "D",
+      "keySuspect": "4G/LTE মান প্রস্তুত করে 3GPP, ETSI নয়।",
+      "reason": "explanation-missing + key-suspect-flag"
+    },
+    {
+      "id": "PYQ-BCS44-145",
+      "bank": "job",
+      "exam": "bcs",
+      "subject": "ict",
+      "question": "নিচের কোনটি Open Source Software?",
+      "options": [
+        "Google Chrome",
+        "Microsoft Windows",
+        "Zoom",
+        "Adobe Photoshop"
+      ],
+      "storedKey": "A",
+      "keySuspect": "Google Chrome ওপেন সোর্স নয়, এটি মালিকানাধীন সফটওয়্যার; ওপেন সোর্স হলো Chromium। অপশনগুলোর কোনোটিই ওপেন সোর্স নয়।",
+      "reason": "explanation-missing + key-suspect-flag"
+    },
+    {
+      "id": "PYQ-BCS44-156",
+      "bank": "job",
+      "exam": "bcs",
+      "subject": "bangladesh-affairs",
+      "question": "বাংলাদেশের ক্ষুদ্র নৃগােষ্ঠীর সংখ্যা –",
+      "options": [
+        "২০",
+        "৪৮",
+        "২৫",
+        "৩২"
+      ],
+      "storedKey": "B",
+      "keySuspect": null,
+      "reason": "explanation-missing"
+    },
+    {
+      "id": "PYQ-BCS44-186",
+      "bank": "job",
+      "exam": "bcs",
+      "subject": "mental-ability",
+      "question": "প্রশ্নবােধক চিহ্নের স্থানে কোন চিত্রটি বসবে?",
+      "options": [
+        "১",
+        "২",
+        "৩",
+        "৪"
+      ],
+      "storedKey": "B",
+      "keySuspect": null,
+      "reason": "explanation-missing"
+    },
+    {
+      "id": "PYQ-BCS44-190",
+      "bank": "job",
+      "exam": "bcs",
+      "subject": "mental-ability",
+      "question": "নিচের চিত্রে মোট কতটি ত্রিভুজ আছে?",
+      "options": [
+        "১০টি",
+        "১২টি",
+        "১৪টি",
+        "১৬টি"
+      ],
+      "storedKey": "D",
+      "keySuspect": null,
+      "reason": "explanation-missing"
+    },
+    {
+      "id": "PYQ-BCS44-191",
+      "bank": "job",
+      "exam": "bcs",
+      "subject": "mental-ability",
+      "question": "ভারসাম্য রক্ষা করতে নিচের চিত্রের বামদিকে কত ওজন রাখতে হবে?",
+      "options": [
+        "৪ কেজি",
+        "৬ কেজি",
+        "৮ কেজি",
+        "১০ কেজি"
+      ],
+      "storedKey": "B",
+      "keySuspect": null,
+      "reason": "explanation-missing"
+    },
+    {
+      "id": "PYQ-BCS44-195",
+      "bank": "job",
+      "exam": "bcs",
+      "subject": "mental-ability",
+      "question": "প্রশ্ন-চিহ্নিত স্থানে কোন সংখ্যা বসবে?",
+      "options": [
+        "৬৪",
+        "৬৬",
+        "৬৮",
+        "৭২"
+      ],
+      "storedKey": "C",
+      "keySuspect": null,
+      "reason": "explanation-missing"
+    },
+    {
+      "id": "PYQ-BCS45-065",
+      "bank": "job",
+      "exam": "bcs",
+      "subject": "english",
+      "question": "Put the right word in the blank.",
+      "options": [
+        "abattoir",
+        "acme",
+        "admonish",
+        "abdicate"
+      ],
+      "storedKey": "B",
+      "keySuspect": null,
+      "reason": "explanation-missing"
+    },
+    {
+      "id": "PYQ-BCS45-068",
+      "bank": "job",
+      "exam": "bcs",
+      "subject": "english",
+      "question": "Identify the correctly spelt word.",
+      "options": [
+        "Horoscope",
+        "Pneumonia",
+        "Occassion",
+        "Embarass"
+      ],
+      "storedKey": "B",
+      "keySuspect": "Horoscope-ও সঠিক বানান, তাই একটিমাত্র সঠিক উত্তরের প্রশ্নে দুটি সঠিক অপশন আছে।",
+      "reason": "explanation-missing + key-suspect-flag"
+    },
+    {
+      "id": "PYQ-BCS45-090",
+      "bank": "job",
+      "exam": "bcs",
+      "subject": "bangladesh-affairs",
+      "question": "ইউরিয়া সারের কাঁচামাল কী?",
+      "options": [
+        "প্রাকৃতিক গ্যাস",
+        "চুনাপাথর",
+        "মিথেন গ্যাস",
+        "ইলমেনাইট"
+      ],
+      "storedKey": "C",
+      "keySuspect": "ইউরিয়া সারের কাঁচামাল প্রাকৃতিক গ্যাসও সঠিক উত্তর, কারণ প্রাকৃতিক গ্যাসের প্রধান উপাদানই মিথেন।",
+      "reason": "explanation-missing + key-suspect-flag"
+    },
+    {
+      "id": "PYQ-BCS45-097",
+      "bank": "job",
+      "exam": "bcs",
+      "subject": "bangladesh-affairs",
+      "question": "বাংলাদেশের ভৌগলিক নির্দেশক পণ্য কয়টি?",
+      "options": [
+        "৯ (নয়) টি",
+        "১০ (দশ) টি",
+        "৩২ (বত্রিশ ) টি",
+        "১২ (বার) টি"
+      ],
+      "storedKey": "C",
+      "keySuspect": "৪৫তম বিসিএসের সময় (২০২৩ সালের মে) জিআই পণ্য ছিল ১১টি; ৩২টি হয় ২০২৪ সালের ঢেউয়ে।",
+      "reason": "explanation-missing + key-suspect-flag"
+    },
+    {
+      "id": "PYQ-BCS45-119",
+      "bank": "job",
+      "exam": "bcs",
+      "subject": "international-affairs",
+      "question": "তিব্বত একটি--",
+      "options": [
+        "উপত্যকা",
+        "দ্বীপ",
+        "উপদ্বীপ",
+        "মরুভূমি"
+      ],
+      "storedKey": "A",
+      "keySuspect": "তিব্বত উপত্যকা নয়, উচ্চ মালভূমি।",
+      "reason": "explanation-missing + key-suspect-flag"
+    },
+    {
+      "id": "PYQ-BCS45-141",
+      "bank": "job",
+      "exam": "bcs",
+      "subject": "general-science",
+      "question": "উড়োজাহাজের গতি নির্ণায়ক যন্ত্রের নাম কী?",
+      "options": [
+        "ট্যাকোমিটার",
+        "অ্যালটিমিটার",
+        "ওডোমিটার",
+        "অডিওমিটার"
+      ],
+      "storedKey": "A",
+      "keySuspect": "ট্যাকোমিটার ইঞ্জিনের ঘূর্ণন গতি মাপে; বিমানের গতি মাপে এয়ারস্পিড ইন্ডিকেটর।",
+      "reason": "explanation-missing + key-suspect-flag"
+    },
+    {
+      "id": "PYQ-BCS45-150",
+      "bank": "job",
+      "exam": "bcs",
+      "subject": "ict",
+      "question": "(2FA)16 এই হেক্সাডেসিমেল সংখ্যাটিকে অক্টালে রূপান্তর করুন :",
+      "options": [
+        "7628",
+        "13728",
+        "2288",
+        "14828"
+      ],
+      "storedKey": "B",
+      "keySuspect": "(২FA)₁₆ = ৭৬২ = (১৩৭২)₈; ‘১৩৭২৮’-এ ৮ আছে, অক্টালে যা অসম্ভব।",
+      "reason": "explanation-missing + key-suspect-flag"
+    },
+    {
+      "id": "PYQ-BCS45-155",
+      "bank": "job",
+      "exam": "bcs",
+      "subject": "ict",
+      "question": "ইন্টারনেটের মাধ্যমে তথ্য আদান-প্রদানের জন্য সর্বাধিক ব্যবহৃত প্রোটোকল কী?",
+      "options": [
+        "HTTP",
+        "FTP",
+        "DNS",
+        "TCP/IP"
+      ],
+      "storedKey": "C",
+      "keySuspect": "ইন্টারনেটে তথ্য আদান-প্রদানের প্রধান প্রোটোকল TCP/IP; DNS শুধু নামকে IP-তে রূপান্তর করে।",
+      "reason": "explanation-missing + key-suspect-flag"
+    },
+    {
+      "id": "PYQ-BCS45-161",
+      "bank": "job",
+      "exam": "bcs",
+      "subject": "mathematics",
+      "question": "x2y+xy2 এবং x2+xy রাশিদ্বয়ের ল.সা.গু এবং গ.সা.গু এর গুণফল কত?",
+      "options": [
+        "x2y2(x+y)",
+        "xy(x2+y2)",
+        "x2y(x2+y2)",
+        "xy2(x2+y)"
+      ],
+      "storedKey": "C",
+      "keySuspect": "লসাগু × গসাগু = রাশিদ্বয়ের গুণফল = x²y(x+y)², অপশনের x²y(x²+y²) নয়।",
+      "reason": "explanation-missing + key-suspect-flag"
+    },
+    {
+      "id": "PYQ-BCS45-165",
+      "bank": "job",
+      "exam": "bcs",
+      "subject": "mathematics",
+      "question": "নিচের কোনটি সরলরেখার সমীকরণ?",
+      "options": [
+        "xy=y2",
+        "x2+y=1",
+        "xy=12",
+        "x=1y"
+      ],
+      "storedKey": "C",
+      "keySuspect": "xy = ১২ অধিবৃত্তের (hyperbola) সমীকরণ, সরলরেখা নয়।",
+      "reason": "explanation-missing + key-suspect-flag"
+    },
+    {
+      "id": "PYQ-BCS45-167",
+      "bank": "job",
+      "exam": "bcs",
+      "subject": "mathematics",
+      "question": "যদি logab + logba +=log(a+b) হয় তবে -",
+      "options": [
+        "a + b = 1",
+        "a - b = 1",
+        "a = b",
+        "a2-b2=1"
+      ],
+      "storedKey": "A",
+      "keySuspect": null,
+      "reason": "explanation-missing"
+    },
+    {
+      "id": "PYQ-BCS45-168",
+      "bank": "job",
+      "exam": "bcs",
+      "subject": "mathematics",
+      "question": "2x+7=4x+2 হলে x এর মান কত?",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "6"
+      ],
+      "storedKey": "B",
+      "keySuspect": "২x+৭ = ৪x+২ থেকে x = ২.৫ হয়, অপশনে যা নেই; ৩ ভুল।",
+      "reason": "explanation-missing + key-suspect-flag"
+    },
+    {
+      "id": "PYQ-BCS45-169",
+      "bank": "job",
+      "exam": "bcs",
+      "subject": "mathematics",
+      "question": "13,-1,3 .... ধারাটির পঞ্চম পদ কত?",
+      "options": [
+        "-3",
+        "9",
+        "-93",
+        "33"
+      ],
+      "storedKey": "D",
+      "keySuspect": null,
+      "reason": "explanation-missing"
+    },
+    {
+      "id": "PYQ-BCS45-176",
+      "bank": "job",
+      "exam": "bcs",
+      "subject": "mental-ability",
+      "question": "কোন সংখ্যাটি পরে আসবে?৪ ২ ১ ১২ ১৪ ??",
+      "options": [
+        "১৮",
+        "১৪",
+        "১৫",
+        "১৬"
+      ],
+      "storedKey": "A",
+      "keySuspect": null,
+      "reason": "explanation-missing"
+    },
+    {
+      "id": "PYQ-BCS45-178",
+      "bank": "job",
+      "exam": "bcs",
+      "subject": "mental-ability",
+      "question": "মনে কর প্রথম দুটি উক্তি সত্য। তবে শেষের উক্তিটি -",
+      "options": [
+        "সত্য",
+        "মিথ্যা",
+        "অনিশ্চিত",
+        "আংশিক সত্য"
+      ],
+      "storedKey": "C",
+      "keySuspect": null,
+      "reason": "explanation-missing"
+    },
+    {
+      "id": "PYQ-BCS45-181",
+      "bank": "job",
+      "exam": "bcs",
+      "subject": "mental-ability",
+      "question": "কোনটি ভারসাম্যপূর্ণ অবস্থা?",
+      "options": [
+        "(ক)",
+        "(খ)",
+        "(গ)",
+        "(ঘ)"
+      ],
+      "storedKey": "A",
+      "keySuspect": null,
+      "reason": "explanation-missing"
+    },
+    {
+      "id": "PYQ-BCS45-184",
+      "bank": "job",
+      "exam": "bcs",
+      "subject": "mental-ability",
+      "question": "নোবেল বিজয়ী নারী কয়জন?",
+      "options": [
+        "৬০ জন",
+        "৫৭ জন",
+        "৬৪ জন",
+        "০৭ জন"
+      ],
+      "storedKey": "C",
+      "keySuspect": "নোবেলজয়ী নারীর সংখ্যা সময়ের সঙ্গে বাড়ে—পরীক্ষার সময় (মে ২০২৩) ছিল ৬০, ২০২৩ শেষে ৬৪, ২০২৬ সালে ৬৯।",
+      "reason": "explanation-missing + key-suspect-flag"
+    },
+    {
+      "id": "PYQ-BCS45-185",
+      "bank": "job",
+      "exam": "bcs",
+      "subject": "mental-ability",
+      "question": "যদি চ x G = ৪২ হয় তবে J × ট = ?",
+      "options": [
+        "১২০",
+        "৯২",
+        "১১৫",
+        "১১০"
+      ],
+      "storedKey": "D",
+      "keySuspect": null,
+      "reason": "explanation-missing"
+    },
+    {
+      "id": "PYQ-BCS45-188",
+      "bank": "job",
+      "exam": "bcs",
+      "subject": "mental-ability",
+      "question": "একটি ট্রেন ১৫ সেকেন্ডে চলে ২০ ফুট। একই দ্রুততায় ট্রেনটি ৩ সেকেন্ডে কত ফুট চলবে?",
+      "options": [
+        "১০০ ফুট",
+        "১১০ ফুট",
+        "৩০০ ফুট",
+        "কোনোটিই নয়"
+      ],
+      "storedKey": "C",
+      "keySuspect": "১৫ সেকেন্ডে ২০ ফুট হলে ৩ সেকেন্ডে ৪ ফুট হয়, ৩০০ ফুট নয়; প্রশ্নের সংখ্যাগুলো অসঙ্গত।",
+      "reason": "explanation-missing + key-suspect-flag"
+    },
+    {
+      "id": "PYQ-BCS45-192",
+      "bank": "job",
+      "exam": "bcs",
+      "subject": "ethics",
+      "question": "শাসনের পূর্বশর্ত কী?",
+      "options": [
+        "নিরপেক্ষ আইন ব্যবস্থা",
+        "নিরপেক্ষ বিচার ব্যবস্থা",
+        "প্রশাসনের নিরপেক্ষতা",
+        "মত প্রকাশের স্বাধীনতা"
+      ],
+      "storedKey": "D",
+      "keySuspect": null,
+      "reason": "explanation-missing"
+    },
+    {
+      "id": "PYQ-BCS45-195",
+      "bank": "job",
+      "exam": "bcs",
+      "subject": "ethics",
+      "question": "সহস্রাব্দ উন্নয়ন লক্ষ্য অর্জনে সুশাসনের কোন দিকটির উপর গুরুত্ব দেওয়া হয়েছে?",
+      "options": [
+        "সামাজিক দিক",
+        "অর্থনৈতিক দিক",
+        "মূল্যবোধের দিক",
+        "গণতান্ত্রিক দিক"
+      ],
+      "storedKey": "B",
+      "keySuspect": null,
+      "reason": "explanation-missing"
+    },
+    {
+      "id": "PYQ-BCS47-004",
+      "bank": "job",
+      "exam": "bcs",
+      "subject": "bangla",
+      "question": "মনোয়েল দ্যা আসসুম্পসাঁও অভিধান প্রকাশের আগে কত বছর ধরে শব্দ সংগ্রহ করেন?",
+      "options": [
+        "২-৩ বছর",
+        "৫-৭ বছর",
+        "৯-১০ বছর",
+        "১৪-১৫ বছর"
+      ],
+      "storedKey": "C",
+      "keySuspect": null,
+      "reason": "explanation-missing"
+    },
+    {
+      "id": "PYQ-BCS47-012",
+      "bank": "job",
+      "exam": "bcs",
+      "subject": "bangla",
+      "question": "১৯৩৬ সালে কলিকাতা বিশ্ববিদ্যালয়ের বানান সংস্কারের মূল উদ্দেশ্য ছিল—",
+      "options": [
+        "বানানকে উচ্চারণের কাছাকাছি নেওয়া",
+        "বানানের ঐতিহ্যকে বজায় রাখা",
+        "বানানের নিয়ম প্রণয়ন করা",
+        "বানানে বিকল্প বর্জন করা"
+      ],
+      "storedKey": "C",
+      "keySuspect": null,
+      "reason": "explanation-missing"
+    },
+    {
+      "id": "PYQ-BCS47-014",
+      "bank": "job",
+      "exam": "bcs",
+      "subject": "bangla",
+      "question": "পূর্ববঙ্গীয় উচ্চারণে ‘স্মরণ’ শব্দের ক্ষেত্রে কোনটি ঘটে?",
+      "options": [
+        "স-এর উচ্চারণ শ হয়ে যায়",
+        "ণ-এর উচ্চারণ ন হয়ে যায়",
+        "ম-ফলার উচ্চারণ ম হয়ে যায়",
+        "শুরুতে নাসিক্য উচ্চারণ হয় না"
+      ],
+      "storedKey": "D",
+      "keySuspect": null,
+      "reason": "explanation-missing"
+    },
+    {
+      "id": "PYQ-BCS47-017",
+      "bank": "job",
+      "exam": "bcs",
+      "subject": "bangla",
+      "question": "ফোর্ট উইলিয়াম কলেজ পর্বে রচিত বাংলা বইগুলো—",
+      "options": [
+        "সংস্কৃত বইয়ের অনুবাদ",
+        "ফারসি বইয়ের অনুবাদ",
+        "ইংরেজি বইয়ের অনুবাদ",
+        "পণ্ডিতদের রচিত মৌলিক গ্রন্থ"
+      ],
+      "storedKey": "D",
+      "keySuspect": null,
+      "reason": "explanation-missing"
+    },
+    {
+      "id": "PYQ-BCS47-018",
+      "bank": "job",
+      "exam": "bcs",
+      "subject": "bangla",
+      "question": "সাহিত্যের রূপ ও রীতির বিচারে কোন গ্রন্থটি ব্যতিক্রম?",
+      "options": [
+        "বাংলা কাব্য",
+        "দিবারাত্রির কাব্য",
+        "শেষের কবিতা",
+        "নদী ও নারী"
+      ],
+      "storedKey": "A",
+      "keySuspect": null,
+      "reason": "explanation-missing"
+    },
+    {
+      "id": "PYQ-BCS47-024",
+      "bank": "job",
+      "exam": "bcs",
+      "subject": "bangla",
+      "question": "বাক্যের মধ্যে শব্দ অবস্থান করে কীভাবে?",
+      "options": [
+        "কর্তা ও ক্রিয়ার পদবিন্যাস অনুযায়ী",
+        "অর্থ ও ভাব অনুযায়ী",
+        "বর্গ বা গুচ্ছ আকারে",
+        "স্বাধীন পদের পরিচয় নিয়ে"
+      ],
+      "storedKey": "A",
+      "keySuspect": null,
+      "reason": "explanation-missing"
+    },
+    {
+      "id": "PYQ-BCS47-030",
+      "bank": "job",
+      "exam": "bcs",
+      "subject": "bangla",
+      "question": "‘প্রভাতফেরির মিছিল যাবে/ছড়াও ফুলের বন্যা,/বিষাদগীতি গাইছে পথে/তিতুমীরের কন্যা।’—কার লেখা?",
+      "options": [
+        "শামসুর রাহমান",
+        "আল মাহমুদ",
+        "আহসান হাবীব",
+        "আবদুল গাফফার চৌধুরী"
+      ],
+      "storedKey": "B",
+      "keySuspect": null,
+      "reason": "explanation-missing"
+    },
+    {
+      "id": "PYQ-BCS47-083",
+      "bank": "job",
+      "exam": "bcs",
+      "subject": "bangladesh-affairs",
+      "question": "বাংলাদেশের মতো উন্নয়নশীল দেশগুলোর ক্ষেত্রে মূল্যস্ফীতির সহনশীল মাত্রা হলো—",
+      "options": [
+        "০৬-০৮ শতাংশ",
+        "০১-০৫ শতাংশ",
+        "০৯-১২ শতাংশ",
+        "১৩-১৫ শতাংশ"
+      ],
+      "storedKey": "A",
+      "keySuspect": null,
+      "reason": "explanation-missing"
+    },
+    {
+      "id": "PYQ-BCS47-087",
+      "bank": "job",
+      "exam": "bcs",
+      "subject": "bangladesh-affairs",
+      "question": "বিশ্বব্যাংকের মতে বাংলাদেশের মূল্যস্ফীতি বাড়ার কারণ নয় কোনটি?",
+      "options": [
+        "বৈদেশিক মুদ্রা বৃদ্ধি পাওয়া",
+        "অভ্যন্তরীণ জ্বালানীর মূল্যবৃদ্ধি",
+        "দূর্নীতি মুদ্রানীতি",
+        "টাকার অবমূল্যায়ন"
+      ],
+      "storedKey": "A",
+      "keySuspect": null,
+      "reason": "explanation-missing"
+    },
+    {
+      "id": "PYQ-BCS47-095",
+      "bank": "job",
+      "exam": "bcs",
+      "subject": "bangladesh-affairs",
+      "question": "ঢাকা বিশ্ববিদ্যালয় বিল কত সালে আইনে পরিণত হয়?",
+      "options": [
+        "০৭ মার্চ ১৯১৭",
+        "১৮ মার্চ ১৯২০",
+        "২১ মার্চ ১৯১৯",
+        "১১ মার্চ ১৯১৮"
+      ],
+      "storedKey": "B",
+      "keySuspect": "ঢাকা বিশ্ববিদ্যালয় আইন ১৯২০ সালের ২৩ মার্চ গভর্নর জেনারেলের সম্মতি পায়; ১৮ মার্চ ভুল।",
+      "reason": "explanation-missing + key-suspect-flag"
+    },
+    {
+      "id": "PYQ-BCS47-096",
+      "bank": "job",
+      "exam": "bcs",
+      "subject": "bangladesh-affairs",
+      "question": "একুশে পদক ও স্বাধীনতা পদক দুটোই পেয়েছেন—",
+      "options": [
+        "ভাস্কর শামীম শিকদার",
+        "ভাস্কর হামিদুর রহমান",
+        "ভাস্কর নিতুন কুণ্ডু",
+        "ভাস্কর নভেরা আহমেদ"
+      ],
+      "storedKey": "D",
+      "keySuspect": null,
+      "reason": "explanation-missing"
+    },
+    {
+      "id": "PYQ-BCS47-112",
+      "bank": "job",
+      "exam": "bcs",
+      "subject": "international-affairs",
+      "question": "‘The One Big Beautiful Bill Act’ এ USA হতে remittance প্রেরণ করতে কী পরিমাণ কর ধার্য করা হয়েছে?",
+      "options": [
+        "৫%",
+        "৩%",
+        "১%",
+        "২%"
+      ],
+      "storedKey": "A",
+      "keySuspect": "চূড়ান্ত আইনে remittance কর ১%, ৫% ছিল শুধু প্রাথমিক প্রস্তাব।",
+      "reason": "explanation-missing + key-suspect-flag"
+    },
+    {
+      "id": "PYQ-BCS47-146",
+      "bank": "job",
+      "exam": "bcs",
+      "subject": "ict",
+      "question": "একটি কম্পিউটারের প্রসেসরের ক্লক স্পিড ৪.০০ গিগাহার্জ হলে এর ক্লক সাইকেল টাইম কত? (প্রশ্নে সম্ভবত টাইপিং ভুল আছে, ৪০০ মেগাহার্জ হলে উত্তর (ক) সঠিক হতো)",
+      "options": [
+        "২.৫ ন্যানো সেকেন্ড (ns)",
+        "২.৫ মাইক্রো সেকেন্ড (ms)",
+        "৪ (ms)",
+        "৪ (ns)"
+      ],
+      "storedKey": "A",
+      "keySuspect": "৪.০০ GHz-এ ক্লক সাইকেল টাইম ১/(৪×১০⁹) = ০.২৫ ns, ২.৫ ns নয় (৪০০ MHz হলে ২.৫ ns হতো)।",
+      "reason": "explanation-missing + key-suspect-flag"
+    },
+    {
+      "id": "PYQ-BCS47-150",
+      "bank": "job",
+      "exam": "bcs",
+      "subject": "ict",
+      "question": "নিচের কোন ডিভাইসটি প্রধানত এনালগ ডিজিটাল সিস্টেম নাব্যতা হয়?",
+      "options": [
+        "রাউটার",
+        "সুপার কম্পিউটার",
+        "হাই-আয়ড সার্জার",
+        "মাইক্রোকন্ট্রোলার"
+      ],
+      "storedKey": "D",
+      "keySuspect": null,
+      "reason": "explanation-missing"
+    },
+    {
+      "id": "PYQ-BCS47-154",
+      "bank": "job",
+      "exam": "bcs",
+      "subject": "ict",
+      "question": "একটি কম্পিউটার সিস্টেমে ১১০০১১২ বাইনারি সংখ্যাটির মান দশমিকে কত হবে?",
+      "options": [
+        "-৫২",
+        "-৫৩",
+        "২০৩",
+        "উপরের সবকটি হতে পারে"
+      ],
+      "storedKey": "C",
+      "keySuspect": "প্রশ্নে লেখা ‘১১০০১১২’-তে ২ আছে, এটি বাইনারি সংখ্যাই নয়; ১১০০১১₂ = ৫১, ২০৩ নয়।",
+      "reason": "explanation-missing + key-suspect-flag"
+    },
+    {
+      "id": "PYQ-BCS47-161",
+      "bank": "job",
+      "exam": "bcs",
+      "subject": "mathematics",
+      "question": "০.৬ কে ০.৯ দ্বারা ভাগ করলে, নিচের কোনটি সঠিক?",
+      "options": [
+        "০.৬",
+        "০.৯",
+        "০.২৩",
+        "০.৩"
+      ],
+      "storedKey": "A",
+      "keySuspect": "০.৬ ÷ ০.৯ = ০.৬৭ (প্রায়), ০.৬ নয়; কোনো বিকল্পই সঠিক নয়।",
+      "reason": "explanation-missing + key-suspect-flag"
+    },
+    {
+      "id": "PYQ-BCS47-164",
+      "bank": "job",
+      "exam": "bcs",
+      "subject": "mathematics",
+      "question": "যদি x = √5 + √3 হয়, তবে x³ + 1/x³ এর মান কত?",
+      "options": [
+        "18√5",
+        "22√5",
+        "28√5",
+        "32√5"
+      ],
+      "storedKey": "C",
+      "keySuspect": "সঠিক মান (৬৩/৪)(√৫+√৩) ≈ ৬২.৫, ২৮√৫ (≈৬২.৬১) নয়।",
+      "reason": "explanation-missing + key-suspect-flag"
+    },
+    {
+      "id": "PYQ-BCS47-165",
+      "bank": "job",
+      "exam": "bcs",
+      "subject": "mathematics",
+      "question": "|x – 5| < 2, x ∈ IN অসমতাটির সমাধান সেট কোনটি?",
+      "options": [
+        "{3, 7}",
+        "{4, 5, 6}",
+        "{3, 4, 5, 6, 7}",
+        "{3, 4, 5, 6}"
+      ],
+      "storedKey": "C",
+      "keySuspect": "|x−5|<2 মানে ৩<x<৭, তাই সমাধান {৪, ৫, ৬}; ৩ ও ৭ অন্তর্ভুক্ত নয়।",
+      "reason": "explanation-missing + key-suspect-flag"
+    },
+    {
+      "id": "PYQ-BCS47-170",
+      "bank": "job",
+      "exam": "bcs",
+      "subject": "mathematics",
+      "question": "একটি বৃত্তের বর্গের প্রত্যেক বাহুর দৈর্ঘ্য 2 সেমি. হলে, ঐ বৃত্তের ক্ষেত্রফল কত?",
+      "options": [
+        "π",
+        "2π",
+        "√2π",
+        "2√2π"
+      ],
+      "storedKey": "B",
+      "keySuspect": null,
+      "reason": "explanation-missing"
+    },
+    {
+      "id": "PYQ-BCS47-178",
+      "bank": "job",
+      "exam": "bcs",
+      "subject": "mental-ability",
+      "question": "প্রদত্ত চিত্রে ত্রিভুজের সংখ্যা নির্নয় করুন?",
+      "options": [
+        "15",
+        "16",
+        "7",
+        "9"
+      ],
+      "storedKey": "B",
+      "keySuspect": null,
+      "reason": "explanation-missing"
+    },
+    {
+      "id": "PYQ-BCS47-179",
+      "bank": "job",
+      "exam": "bcs",
+      "subject": "mental-ability",
+      "question": "কোনটি প্রবাহকের চিহ্ন সঠিক হবে?",
+      "options": [
+        "১৮",
+        "১২",
+        "৯",
+        "৬"
+      ],
+      "storedKey": "C",
+      "keySuspect": null,
+      "reason": "explanation-missing"
+    },
+    {
+      "id": "PYQ-BCS47-181",
+      "bank": "job",
+      "exam": "bcs",
+      "subject": "mental-ability",
+      "question": "একজন ব্যক্তি ৮ মাইল উত্তর, ১২ মাইল পূর্বে এবং তারপর ১২ মাইল উত্তরে যাত্রা করেন। তিনি শুরু বিন্দু থেকে কত দূরে আছেন?",
+      "options": [
+        "২৮ মাইল",
+        "২৪ মাইল",
+        "২১ মাইল",
+        "২০ মাইল"
+      ],
+      "storedKey": "D",
+      "keySuspect": "পিথাগোরাসে দূরত্ব √(২০²+১২²) ≈ ২৩.৩ মাইল, ২০ মাইল নয়।",
+      "reason": "explanation-missing + key-suspect-flag"
+    },
+    {
+      "id": "PYQ-BCS47-182",
+      "bank": "job",
+      "exam": "bcs",
+      "subject": "mental-ability",
+      "question": "পাঁচজন ব্যক্তি গোল হয়ে বসে আছে এবং মাঝখানে তাকিয়ে তাস খেলছে। রাজিবের বামদিকে রয়েছে মুকুল, বিজয় রয়েছে অনিক ও নুরুলের মাঝখানে এবং অনিকের ডান দিকে। তাহলে নুরুলের ডান দিকে কে রয়েছে?",
+      "options": [
+        "অনিক",
+        "বিজয়",
+        "মুকুল",
+        "রাজিব মুকুল"
+      ],
+      "storedKey": "C",
+      "keySuspect": null,
+      "reason": "explanation-missing"
+    },
+    {
+      "id": "PYQ-BCS47-183",
+      "bank": "job",
+      "exam": "bcs",
+      "subject": "mental-ability",
+      "question": "A যদি B এর সাথে খাপখায় যেমনভাবে C, D এর সাথে, তাহলে নিচের জোড়াগুলোর মধ্যে কোন জোড়া যুক্তিযুক্তভাবে খাপ খায়?",
+      "options": [
+        "পাখিকে যেমন দৌড়াতে হয়, মাছকে তেমন সাঁতার কাটতে হয়",
+        "আঁধারের বিপরীত যেমন উজ্জল, তেমনি নীরবতার বিপরীত হলো উচ্চশব্দ",
+        "খাদ্য যেমন খাবারের জন্য, পানি তেমনি পান করার জন্য",
+        "রঙ যেমন ছায়াযুক্ত হয়, গতি তেমনি দ্রুত হয়"
+      ],
+      "storedKey": "C",
+      "keySuspect": null,
+      "reason": "explanation-missing"
+    },
+    {
+      "id": "PYQ-BCS47-184",
+      "bank": "job",
+      "exam": "bcs",
+      "subject": "mental-ability",
+      "question": "হাত, চোখ ও মস্তিষ্কের কার্যাবলি এতটাই কালের প্রথম দিকে হাতের ব্যবহার সম্পূর্ণ যে শৈশব বিকাশকে ত্বরান্বিত করতে সাহায্য করে। উপরের ফাঁকা যায়গাগুলো নিম্নে উল্লিখিত জোড়াশব্দ দিয়ে পূরণ করুন।",
+      "options": [
+        "অপরিবর্তনীয়-বুদ্ধিসম্পর্কিত",
+        "রহস্যময়-মনস্তাত্ত্বিক",
+        "নিয়ন্ত্রিত-কিশোর",
+        "ঘনিষ্টভাবে যুক্ত প্রত্যক্ষণমূলক"
+      ],
+      "storedKey": "D",
+      "keySuspect": null,
+      "reason": "explanation-missing"
+    },
+    {
+      "id": "PYQ-BCS47-190",
+      "bank": "job",
+      "exam": "bcs",
+      "subject": "mental-ability",
+      "question": "প্রশ্নোবোধক চিহ্নিত ঘরে কোন সংখ্যাটি বসবে?",
+      "options": [
+        "৪",
+        "৫",
+        "৬",
+        "৭"
+      ],
+      "storedKey": "A",
+      "keySuspect": null,
+      "reason": "explanation-missing"
+    },
+    {
+      "id": "PYQ-BCS47-191",
+      "bank": "job",
+      "exam": "bcs",
+      "subject": "ethics",
+      "question": "নিচের কোনটি পেশাগত নৈতিকতার উদাহরণ?",
+      "options": [
+        "স্বচ্ছতা",
+        "সহযোগিতা",
+        "দায়িত্ব",
+        "দক্ষতা"
+      ],
+      "storedKey": "D",
+      "keySuspect": "দক্ষতা পেশাগত দক্ষতা, নৈতিকতার উদাহরণ নয়; স্বচ্ছতা ও দায়িত্ব নৈতিকতার উদাহরণ।",
+      "reason": "explanation-missing + key-suspect-flag"
+    },
+    {
+      "id": "PYQ-BCS47-192",
+      "bank": "job",
+      "exam": "bcs",
+      "subject": "ethics",
+      "question": "উদ্দেশ্য নৈতিকতার আলোচনার বিষয় কোনটি?",
+      "options": [
+        "উদ্দেশ্য",
+        "ফলাফল",
+        "প্রক্রিয়ার স্বচ্ছতা",
+        "উপরের সবগুলো"
+      ],
+      "storedKey": "D",
+      "keySuspect": null,
+      "reason": "explanation-missing"
+    },
+    {
+      "id": "PYQ-BCS47-197",
+      "bank": "job",
+      "exam": "bcs",
+      "subject": "ethics",
+      "question": "সুপ্রিম কোর্টের বিচারপতি প্রথম কোন বছরে তাদের আন্তর্জাতিক রিপোর্ট প্রকাশ করতে শুরু করেন?",
+      "options": [
+        "১৯৯০",
+        "১৯৯২",
+        "২০০৫",
+        "২০০২"
+      ],
+      "storedKey": "B",
+      "keySuspect": null,
+      "reason": "explanation-missing"
+    },
+    {
+      "id": "PYQ-BCS47-198",
+      "bank": "job",
+      "exam": "bcs",
+      "subject": "ethics",
+      "question": "সুপ্রিম কোর্টের রিপোর্ট প্রথম বিশ্বব্যাপী কোন সংগঠন থেকে প্রকাশিত হয়?",
+      "options": [
+        "ইউনিসেফ",
+        "আইএমএফ",
+        "ট্রান্সপারেন্সি ইন্টারন্যাশনাল",
+        "বিশ্বব্যাংক"
+      ],
+      "storedKey": "D",
+      "keySuspect": null,
+      "reason": "explanation-missing"
+    },
+    {
+      "id": "PYQ-BCS47-200",
+      "bank": "job",
+      "exam": "bcs",
+      "subject": "ethics",
+      "question": "৭ আগস্ট ২০২৪ পর্যন্ত দুর্নীতির বিরুদ্ধে জাতিসংঘের আন্তর্জাতিক কনভেনশনে স্বাক্ষরকারী দেশের সংখ্যা-",
+      "options": [
+        "১৯২টি",
+        "১০৯টি",
+        "১৯০টি",
+        "১৯১টি Note:"
+      ],
+      "storedKey": "D",
+      "keySuspect": null,
+      "reason": "explanation-missing"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-032",
+      "bank": "job",
+      "exam": "ntrca",
+      "subject": "english",
+      "question": "I am used ——–in crowded places.",
+      "options": [
+        "to study",
+        "to studying",
+        "to studied",
+        "studing"
+      ],
+      "storedKey": "A",
+      "keySuspect": "be used to-এর পর verb+ing হয়, তাই সঠিক রূপ to studying; key-এর to study ভুল।",
+      "reason": "explanation-missing + key-suspect-flag"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-040",
+      "bank": "job",
+      "exam": "ntrca",
+      "subject": "english",
+      "question": "The adjective’ form of `contribution’ is –",
+      "options": [
+        "contributative",
+        "contribute",
+        "contributional",
+        "contributed"
+      ],
+      "storedKey": "D",
+      "keySuspect": null,
+      "reason": "explanation-missing"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-043",
+      "bank": "job",
+      "exam": "ntrca",
+      "subject": "english",
+      "question": "Choose the correct answer:",
+      "options": [
+        "A few number of students were present.",
+        "A few number of students was present.",
+        "A few number of student were present.",
+        "A small number of students were present."
+      ],
+      "storedKey": "B",
+      "keySuspect": "A few number অশুদ্ধ প্রয়োগ; শুদ্ধ বাক্য A small number of students was present।",
+      "reason": "explanation-missing + key-suspect-flag"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-046",
+      "bank": "job",
+      "exam": "ntrca",
+      "subject": "english",
+      "question": "Beat about the bush- সঠিক অনুবাদ:",
+      "options": [
+        "অথই সাগরে ভাসা",
+        "অন্ধের কিবা রাত্রি কিবা দিন",
+        "যেখানে দেখিয়ে ছাই উড়াইয়া দেখ তাই",
+        "তন্ন তন্ন করে খোঁজা"
+      ],
+      "storedKey": "A",
+      "keySuspect": "Beat about the bush মানে মূল বিষয় এড়িয়ে কথা ঘোরানো, অথই সাগরে ভাসা নয়।",
+      "reason": "explanation-missing + key-suspect-flag"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-047",
+      "bank": "job",
+      "exam": "ntrca",
+      "subject": "english",
+      "question": "ধূমপান স্বাস্থ্যের জন্য ক্ষতিকর- Correct translation in English:",
+      "options": [
+        "Smoking is bad for health.",
+        "Smoking is telling upon health.",
+        "Smoking was a bad habit.",
+        "Smoking is dangerous for health."
+      ],
+      "storedKey": "B",
+      "keySuspect": "ধূমপান স্বাস্থ্যের জন্য ক্ষতিকর-এর শুদ্ধ অনুবাদ Smoking is bad/injurious for health; telling upon health প্রচলিত অনুবাদ নয়।",
+      "reason": "explanation-missing + key-suspect-flag"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-090",
+      "bank": "job",
+      "exam": "ntrca",
+      "subject": "general-knowledge",
+      "question": "কম্পিউটার শব্দের অর্থ কি?",
+      "options": [
+        "হিসাবকারী যন্ত্র",
+        "গণনাকারী যন্ত্র",
+        "পরীক্ষার যন্ত্র",
+        "বিমান চালানোর যন্ত্র"
+      ],
+      "storedKey": "A",
+      "keySuspect": null,
+      "reason": "explanation-missing"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-094",
+      "bank": "job",
+      "exam": "ntrca",
+      "subject": "general-knowledge",
+      "question": "কোনটি উপদ্বীপ?",
+      "options": [
+        "জার্মান",
+        "কোরিয়া",
+        "সৌদি আরব",
+        "মিয়ানমার"
+      ],
+      "storedKey": "B",
+      "keySuspect": "সৌদি আরবও উপদ্বীপ (আরব উপদ্বীপ), তাই কোরিয়া একমাত্র সঠিক উত্তর নয়।",
+      "reason": "explanation-missing + key-suspect-flag"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-001",
+      "bank": "job",
+      "exam": "ntrca",
+      "subject": "mathematics",
+      "question": "লাবিব, রামিম ও জিদানের বয়সের গড় অপেক্ষা লাবিব, রামিম ও শাফিনের বয়সের গড় ৫ বছর কম। শাফিনের বয়স ২০ বছর হলে জিদানের বয়স কত?",
+      "options": [
+        "২০ বছর",
+        "২৫ বছর",
+        "৩০ বছর",
+        "৩৫ বছর"
+      ],
+      "storedKey": "B",
+      "keySuspect": "গড়ের পার্থক্য ৫ হলে (জিদান − শাফিন) ÷ ৩ = ৫, অর্থাৎ জিদানের বয়স ৩৫ বছর, ২৫ নয়।",
+      "reason": "explanation-missing + key-suspect-flag"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-002",
+      "bank": "job",
+      "exam": "ntrca",
+      "subject": "mathematics",
+      "question": "দুইটি দলের সদস্য সংখ্যার ল.সা.গু ৯০ গ.সা.গু ১৫ হলে উভয় দলের সদস্য মোট কত জন?",
+      "options": [
+        "৬৫",
+        "৭৫",
+        "৮৫",
+        "৯৫"
+      ],
+      "storedKey": "B",
+      "keySuspect": null,
+      "reason": "explanation-missing"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-020",
+      "bank": "job",
+      "exam": "ntrca",
+      "subject": "mathematics",
+      "question": "একটি বর্গক্ষেত্রের বাহুর দৈর্ঘ্য ৪ সে.মি.। ঐ বর্গক্ষেত্রের কর্ণের উপর অঙ্কিত বর্গক্ষেত্রের ক্ষেত্রফল কত বর্গ সে.মি.?",
+      "options": [
+        "128",
+        "130",
+        "132",
+        "140"
+      ],
+      "storedKey": "A",
+      "keySuspect": "বাহু ৪ হলে কর্ণ ৪√২ ও কর্ণের উপর বর্গক্ষেত্রের ক্ষেত্রফল (৪√২)² = ৩২, ১২৮ নয়।",
+      "reason": "explanation-missing + key-suspect-flag"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-024",
+      "bank": "job",
+      "exam": "ntrca",
+      "subject": "mathematics",
+      "question": "– 2x ^ 2 + 4x – 5 রাশিটির সর্বোচ্চ মান কত?",
+      "options": [
+        "-1",
+        "-2",
+        "-3",
+        "-4"
+      ],
+      "storedKey": "D",
+      "keySuspect": "−২x² + ৪x − ৫-এর সর্বোচ্চ মান x = ১-এ −৩, −৪ নয়।",
+      "reason": "explanation-missing + key-suspect-flag"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-025",
+      "bank": "job",
+      "exam": "ntrca",
+      "subject": "mathematics",
+      "question": "PQ রেখাংশকে R বিন্দুতে এমনভাবে অন্তবিভক্ত করা হলো যেন PQ : PR = PR / Q * R হয় যখন PR > QR: সমানুপাতটি কত?",
+      "options": [
+        "1:1.618",
+        "1:0.618",
+        "1.618:1",
+        "0.618:1"
+      ],
+      "storedKey": "B",
+      "keySuspect": "PQ:PR = PR:QR হলে সুবর্ণ অনুপাতে PQ:PR = ১.৬১৮:১ হয়; ১:০.৬১৮ অসম্ভব, কারণ PR, PQ-এর অংশ।",
+      "reason": "explanation-missing + key-suspect-flag"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-038",
+      "bank": "job",
+      "exam": "ntrca",
+      "subject": "english",
+      "question": "What is lotted cannot be blotted (Active)",
+      "options": [
+        "Must be blot we lot.",
+        "We cannot blot what we must lot.",
+        "We must blot what we cannot lot.",
+        "We must be blotted what we cannot lot."
+      ],
+      "storedKey": "B",
+      "keySuspect": null,
+      "reason": "explanation-missing"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-003",
+      "bank": "job",
+      "exam": "ntrca",
+      "subject": "bangla",
+      "question": "কোন বানানটি শুদ্ধ?",
+      "options": [
+        "আশীষ",
+        "শিরচ্ছেদ",
+        "দ্বন্দ্ব",
+        "মুমুর্ষু"
+      ],
+      "storedKey": "C",
+      "keySuspect": "‘আশীষ’ও শুদ্ধ বানান, তাই একাধিক সঠিক উত্তর থাকায় প্রশ্নটি ত্রুটিপূর্ণ।",
+      "reason": "explanation-missing + key-suspect-flag"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-013",
+      "bank": "job",
+      "exam": "ntrca",
+      "subject": "bangla",
+      "question": "‘দেখা যায়নি যা-",
+      "options": [
+        "অদৃষ্ট",
+        "অদৃশ্য",
+        "অদৃষ্টপূর্ব",
+        "অদেখা"
+      ],
+      "storedKey": "B",
+      "keySuspect": "‘দেখা যায়নি যা’ অর্থে অদৃষ্ট হয়; অদৃশ্য মানে যা দেখা যায় না।",
+      "reason": "explanation-missing + key-suspect-flag"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-056",
+      "bank": "job",
+      "exam": "ntrca",
+      "subject": "mathematics",
+      "question": "৪ টি দ্রব্য 5 টাকায় ক্রয় করে, 16 টি দ্রব্য কত টাকায় বিক্রয় করলে 10% লাভ হবে?",
+      "options": [
+        "9",
+        "10",
+        "11",
+        "12"
+      ],
+      "storedKey": "C",
+      "keySuspect": "১৬টি দ্রব্যের ক্রয়মূল্য ২০ টাকা, ১০% লাভে বিক্রয়মূল্য ২২ টাকা হবে, ১১ নয়।",
+      "reason": "explanation-missing + key-suspect-flag"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-060",
+      "bank": "job",
+      "exam": "ntrca",
+      "subject": "mathematics",
+      "question": "(√3) 2x+1 = 3√(√(3)) ^(x – 1) হলে, x = কত?",
+      "options": [
+        "– 5/4",
+        "-4/5",
+        "4/5",
+        "5/4"
+      ],
+      "storedKey": "B",
+      "keySuspect": null,
+      "reason": "explanation-missing"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-097",
+      "bank": "job",
+      "exam": "ntrca",
+      "subject": "general-knowledge",
+      "question": "বিশ্বস্বাস্থ্য সংস্থা (WHO) বাংলাদেশকে কোন রোগ মুক্ত ঘোষণা করেছে?",
+      "options": [
+        "পোলিও",
+        "ফাইলেরিয়া",
+        "কালাজ্বর",
+        "সবগুলো"
+      ],
+      "storedKey": "C",
+      "keySuspect": "WHO বাংলাদেশকে কালাজ্বর ও ফাইলেরিয়া মুক্ত ঘোষণা করেছে এবং পোলিওমুক্তও ঘোষিত, তাই ‘সবগুলো’ সঠিক।",
+      "reason": "explanation-missing + key-suspect-flag"
+    },
+    {
+      "id": "PYQ-PRIMARY-2023-011",
+      "bank": "job",
+      "exam": "primary",
+      "subject": "mathematics",
+      "question": "একটি খোলা জলাধারের দৈর্ঘ্য, প্রস্থ ও উচ্চতা যথাক্রমে ২.৫ মিটার, ২ মিটার ও ১০০ মি.। জলাধারটির আয়তন কত ঘনমিটার?",
+      "options": [
+        "৫০",
+        "২৫",
+        "১৫",
+        "৫"
+      ],
+      "storedKey": "A",
+      "keySuspect": "আয়তন ২.৫×২×১০০ = ৫০০ ঘনমিটার, অপশনে নেই; কী-র ৫০ ভুল (উচ্চতা সম্ভবত ১০ মিটার ছাপা হওয়ার কথা ছিল)।",
+      "reason": "explanation-missing + key-suspect-flag"
+    },
+    {
+      "id": "PYQ-PRIMARY-2023-026",
+      "bank": "job",
+      "exam": "primary",
+      "subject": "english",
+      "question": "‘Gitanjali’ of Rabindranath Tagore was translated by-",
+      "options": [
+        "John Keats",
+        "Planto",
+        "W. B. Yeats",
+        "Robert Frost"
+      ],
+      "storedKey": "C",
+      "keySuspect": "ইংরেজি গীতাঞ্জলি রবীন্দ্রনাথ নিজেই অনুবাদ করেন; ইয়েটস শুধু ভূমিকা লেখেন।",
+      "reason": "explanation-missing + key-suspect-flag"
+    }
+  ]
+}

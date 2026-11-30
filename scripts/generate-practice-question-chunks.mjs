@@ -18,9 +18,14 @@
 //     0–3, empty explanation) is dropped and counted, never fixed up.
 //   * Answer options are served in their STORED order — never
 //     shuffled (owner: verify content first, THEN shuffle).
-//   * No verdict/status field is emitted: the UI cannot render any
-//     draft as "যাচাইকৃত"/Verified. The chunks carry kind:'practice'
-//     only, and no chunk text contains 'যাচাইকৃত' or 'Verified'.
+//   * No verdict/status field is emitted, with ONE exception (30 Nov
+//     2026, owner order 07:08 + Worker E): a question that PASSED the
+//     strict AI check carries an optional `aiCheck` field
+//     {status:'ai-checked', aiName, checkedAt}. It is never
+//     'verified' and never carries the 'যাচাইকৃত' label — the UI
+//     renders the DISTINCT teal "AI-যাচাইকৃত" badge from it. A
+//     failed/unparsed check leaves the question plain Practice (the
+//     flag lives only in the review queue).
 //   * No question, explanation, key, or source is invented anywhere.
 //
 // Deterministic: same bank input → byte-identical JSON. Run via
@@ -41,6 +46,50 @@ const outDir = join(root, 'public', 'practice-questions');
 // + 120 Nursing drafts (BNMC, 29 Nov 2026) = 1,097, all with keys
 // + explanations.
 const EXPECTED = { job: 7768, admission: 1097, mirrorDropped: 110 };
+
+// AI-checked map (30 Nov 2026, owner order 07:08 + Worker E):
+// questions that PASSED the strict AI check carry an optional
+// `aiCheck` field in the chunks. The pass rule mirrors
+// passesAiCheck() in src/lib/aiCheckedStatus.ts exactly
+// (verdict=agree AND aiAnswerLetter=storedKeyLetter AND
+// explanationSound=true) — kept in sync by hand, because this
+// generator is plain Node and cannot import the TS lib. If a
+// question ever has both a passing and a failing record, the
+// failing one wins (mirrors aiCheckStatusFor()).
+const AI_RESULTS_DIR = join(root, 'verification-batches-2026-11-30', 'results');
+function loadAiCheckedMap() {
+  const perId = new Map(); // id -> { passed, aiName, checkedAt }
+  if (!existsSync(AI_RESULTS_DIR)) return new Map();
+  for (const file of readdirSync(AI_RESULTS_DIR).filter((f) => f.endsWith('.results.json')).sort()) {
+    let data;
+    try {
+      data = JSON.parse(readFileSync(join(AI_RESULTS_DIR, file), 'utf8'));
+    } catch {
+      continue;
+    }
+    for (const r of data.questions ?? []) {
+      if (!r || typeof r.questionId !== 'string') continue;
+      const passes =
+        r.verdict === 'agree' && r.aiAnswerLetter === r.storedKeyLetter && r.explanationSound === true;
+      const prev = perId.get(r.questionId);
+      if (!prev) {
+        perId.set(r.questionId, { passed: passes, aiName: r.aiName, checkedAt: r.checkedAt });
+      } else if (!passes) {
+        prev.passed = false;
+      } else if (prev.passed && typeof r.checkedAt === 'string' && r.checkedAt > prev.checkedAt) {
+        prev.aiName = r.aiName;
+        prev.checkedAt = r.checkedAt;
+      }
+    }
+  }
+  const out = new Map();
+  for (const [id, v] of perId) {
+    if (v.passed) out.set(id, { status: 'ai-checked', aiName: v.aiName, checkedAt: v.checkedAt });
+  }
+  return out;
+}
+const AI_CHECKED = loadAiCheckedMap();
+let aiCheckedAttached = 0;
 
 const EXAM_BN = {
   bcs: 'বিসিএস',
@@ -161,7 +210,7 @@ function normalise(q, bank) {
     return null;
   }
   seenContent.add(sig);
-  return {
+  const out = {
     id,
     questionText,
     options: options.map((text, i) => ({ letter: LETTERS[i], text: String(text) })),
@@ -171,6 +220,15 @@ function normalise(q, bank) {
     difficulty: typeof q.difficulty === 'string' ? q.difficulty : '',
     source: typeof q.syllabus_source === 'string' ? q.syllabus_source : '',
   };
+  // AI-checked (30 Nov 2026): only a strict-rule pass attaches the
+  // field. A failing/unparsed check attaches nothing — the question
+  // stays plain Practice.
+  const check = AI_CHECKED.get(id);
+  if (check) {
+    out.aiCheck = check;
+    aiCheckedAttached += 1;
+  }
+  return out;
 }
 
 function buildBank(bank, bankDir, examOf, subjectOf) {
@@ -249,6 +307,10 @@ const manifest = {
   total: jobTotal + admTotal,
   jobGroups: jobGroups.length,
   admissionGroups: admGroups.length,
+  // AI-checked (30 Nov 2026): how many questions carry aiCheck in
+  // THIS generation — the test asserts the chunks match this exactly,
+  // so a later batch landing mid-run can never make the count drift.
+  aiCheckedTotal: aiCheckedAttached,
   groups: groups.map((g) => ({
     slug: g.slug,
     bank: g.bank,
@@ -263,3 +325,4 @@ const manifest = {
 writeFileSync(join(outDir, 'manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`, 'utf8');
 console.log(`practice chunks: ${groups.length} files (${jobGroups.length} job + ${admGroups.length} admission), ${jobTotal} job + ${admTotal} admission = ${jobTotal + admTotal} questions`);
 console.log(`dropped mirror drafts: ${mirrorDropped} (no explanation ${dropped.mirrorNoExplanation} + no key ${dropped.mirrorNoKey}); invalid: 0`);
+console.log(`AI-checked attached: ${aiCheckedAttached} questions carry aiCheck {status:'ai-checked'} (strict-rule passes in verification-batches-2026-11-30/results/)`);

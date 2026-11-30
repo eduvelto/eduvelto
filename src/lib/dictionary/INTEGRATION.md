@@ -1,0 +1,153 @@
+# Dictionary v1 — INTEGRATION NOTE (exact steps for the central integrator)
+
+Status: data + pages + tests are DONE and green (18/18 vitest).
+Nothing below is wired yet — these are the only remaining edits, all
+in shared files this worker was told NOT to touch. Do NOT edit the
+data file or the new files while integrating; only add the lines below.
+
+Files delivered by Worker B2 (all NEW, uncommitted):
+- `src/lib/dictionary/words-batch-01.json` — 1,000 entries (see §0)
+- `src/lib/dictionary.ts` — word list, `dictionaryWordBySlug`,
+  `dictionarySlug`, `dictionaryRoutes()`, `dictionaryNeighbours`,
+  `dictionaryWordPath`, `DICTIONARY_POS_LABELS`
+- `src/pages/DictionaryWordPage.tsx` — `/:lang/dictionary/<word>`
+- `src/pages/DictionaryIndexPage.tsx` — `/:lang/dictionary`
+- `src/lib/__tests__/dictionary.test.ts` — 18 tests, all passing
+
+## §0 — Data (already final, do not regenerate)
+- Exactly 1,000 entries, 1,000 unique words, 1,000 unique slugs,
+  every entry has non-empty w/pos/def/bn/ex; ipa present on all
+  1,000 (omitted-field rule still applies to future entries).
+- Fixes applied by this worker: appended `is` + `are` (the two
+  most-common English words missing from the 998); replaced the
+  month `May` with `best` — the file held BOTH modal `may` (aux)
+  and month `May` (n), which collide on the slug `may` and would
+  have made one of the two pages unreachable.
+- 20 random entries spot-checked (definitions, Bangla meanings,
+  example sentences) — all correct, 0 fixes needed there.
+
+## §1 — Routes: `src/App.tsx`
+Add the lazy imports with the other lazy page imports (near
+`PublicGuidePage`, ~line 126):
+
+```tsx
+const DictionaryIndexPage = lazy(() => import('./pages/DictionaryIndexPage'));
+const DictionaryWordPage = lazy(() => import('./pages/DictionaryWordPage'));
+```
+
+Add the routes inside the `<Route path=":lang" …>` block, next to
+the other public content routes (e.g. right after the `learn/…`
+guide routes, ~line 778). Static route FIRST:
+
+```tsx
+<Route path="dictionary" element={<DictionaryIndexPage />} />
+<Route path="dictionary/:word" element={<DictionaryWordPage />} />
+```
+
+## §2 — SEO: `src/lib/seo.ts`
+(a) STATIC_ROUTES entry for the index (place next to the
+`'/learn'` entry, ~line 1447):
+
+```ts
+'/dictionary': {
+  title: 'ইংরেজি–বাংলা অভিধান — ১০০০টি সাধারণ শব্দ | Eduvelto',
+  description:
+    '১০০০টি সবচেয়ে সাধারণ ইংরেজি শব্দের বাংলা অর্থ, সংজ্ঞা, উদাহরণ বাক্য ও উচ্চারণ। সম্পূর্ণ বিনামূল্যে। Eduvelto।',
+  crumb: 'অভিধান',
+  titleEn: 'English–Bangla Dictionary — 1,000 Common Words | Eduvelto',
+  descriptionEn:
+    'Bangla meanings, definitions, example sentences and pronunciation for the 1,000 most common English words. Completely free. Eduvelto.',
+  crumbEn: 'Dictionary',
+},
+```
+
+(b) Dynamic branch in `resolveRouteSeo()` (after the
+`/learn/practice` branch, before the final `return null`).
+Deliberately slug-formula SEO — do NOT import the 198 KB JSON
+into seo.ts (entry-chunk budget; the publicGuideMeta split exists
+for exactly this reason). The page itself renders the real entry;
+the title/description below name only the word, never a meaning
+the SEO layer has not loaded:
+
+```ts
+if (!entry) {
+  // /dictionary/:word (Dictionary v1, 30 Nov 2026) — one page per
+  // word in src/lib/dictionary/words-batch-01.json. SEO is a
+  // slug formula only: importing the word list here would put
+  // ~198 KB of JSON in the entry chunk. Unknown/non-slug words
+  // resolve to null (not a page — the UI shows the honest
+  // not-found state, but it must never look indexable).
+  const dictMatch = path.match(/^\/dictionary\/([^/]+)$/);
+  if (dictMatch) {
+    const word = dictMatch[1];
+    if (/^[a-z]+(-[a-z]+)*$/.test(word)) {
+      entry = {
+        title: `${word} — বাংলা অর্থ | Eduvelto`,
+        description: `${word} শব্দের বাংলা অর্থ, সংজ্ঞা, উদাহরণ বাক্য ও উচ্চারণ — Eduvelto অভিধান। সম্পূর্ণ বিনামূল্যে।`,
+        crumb: word,
+        titleEn: `${word} — Meaning in Bangla | Eduvelto`,
+        descriptionEn: `Bangla meaning, definition, example sentence and pronunciation of "${word}" — Eduvelto Dictionary. Completely free.`,
+        crumbEn: word,
+      };
+      crumbs = lang === 'bn' ? ['অভিধান', word] : ['Dictionary', word];
+    } else {
+      return null;
+    }
+  }
+}
+```
+
+Breadcrumb labels above match the visible `Breadcrumb` on
+`DictionaryWordPage` (অভিধান/Dictionary → word). The word page
+carries NO "verified" claim anywhere (test-guarded).
+
+(c) Add one line to `src/lib/__tests__/seo.test.ts` (or the
+sitemap-drift test, whichever lists routes): `/dictionary`
+resolves indexable in bn + en, and `/dictionary/book` resolves
+indexable in bn + en.
+
+## §3 — Prerender: `scripts/prerender.mjs`
+Add `'/dictionary'` to `PRERENDER_STATIC_PATHS` (the ONE list,
+~line 118). Append the 1,000 word paths to the prerender run —
+read the JSON directly (plain data, no TS import needed):
+
+```js
+// Dictionary v1 (30 Nov 2026): 1,000 word pages.
+import { readFileSync } from 'node:fs'; // already imported
+const dictionaryWords = JSON.parse(
+  readFileSync(join(REPO_ROOT, 'src/lib/dictionary/words-batch-01.json'), 'utf8'),
+);
+const dictionaryPaths = dictionaryWords.map(
+  (entry) => `/dictionary/${entry.w.toLowerCase()}`,
+);
+// …append dictionaryPaths to the URL list alongside
+// PRERENDER_STATIC_PATHS (both langs are rendered per path,
+// as for every other entry in the list).
+```
+
+Or equivalently: `...dictionaryRoutes()` from
+`src/lib/dictionary.ts` if the script can import TS by then —
+the JSON read above is the fallback that works today.
+
+## §4 — Sitemap
+`dist/sitemap.xml` is emitted by prerender's `buildSitemapXml`
+from the prerendered URL list, so once §3 lands the sitemap
+gains 2,000 `<loc>` entries automatically: the 1,000 word pages
+as bn canonicals with en hreflang alternates
+(`https://eduvelto.com/bn/dictionary/<word>` +
+`https://eduvelto.com/en/dictionary/<word>`), plus
+`/bn/dictionary` + `/en/dictionary` for the index. No separate
+sitemap file edit — but DO regenerate/commit `public/sitemap.xml`
+from the new dist output the same way the other pages are kept
+in sync, and confirm the sitemap-drift test's derived set covers
+all 2,002 dictionary URLs.
+
+## §5 — What NOT to do
+- Do NOT add the 1,000 entries to `src/lib/tools/dictionary.ts` —
+  that is the small search widget for the Dictionary tool; the
+  per-word pages use `src/lib/dictionary.ts` only.
+- Do NOT label any word page "verified" (owner rule + test guard).
+- Do NOT import `words-batch-01.json` into `src/lib/seo.ts` or
+  any other entry-chunk module.
+- No Firestore writes, no new routes beyond §1, no changes to
+  the data file.

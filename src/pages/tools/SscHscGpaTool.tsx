@@ -2,16 +2,20 @@
 //
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
 // Pure calculation lives in src/lib/tools/sscHscGpa.ts:
-// GPA = (sum of 6 main-subject grade points
-//        + max(0, 4th-subject grade point - 2)) / 6, capped at 5.0.
+// GPA = (sum of the N main-subject grade points
+//        + max(0, 4th-subject grade point - 2)) / N, capped at 5.0,
+// where N = 9 for SSC and N = 6 for HSC (level toggle in this UI).
 // The 4th-subject extra is capped at 3.0; any main-subject F fails.
 
 import { useMemo, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import {
   calculateSscHscGpa,
+  HSC_MAIN_SUBJECT_COUNT,
   SSC_HSC_GRADE_POINTS,
+  sscHscMainSubjectCount,
   type SscHscGradeLetter,
+  type SscHscLevel,
 } from '../../lib/tools/sscHscGpa';
 
 const inputStyle: CSSProperties = {
@@ -70,9 +74,16 @@ function fmt(n: number): string {
   return n.toFixed(2);
 }
 
+/** Bangla digit for the main-subject count (6 or 9). */
+function bnCount(n: number): string {
+  return n === 9 ? '৯' : '৬';
+}
+
 export function SscHscGpaTool() {
   const { t } = useLanguage();
-  const [main, setMain] = useState<string[]>(['', '', '', '', '', '']);
+  const [level, setLevel] = useState<SscHscLevel>('hsc');
+  const mainCount = sscHscMainSubjectCount(level);
+  const [main, setMain] = useState<string[]>(Array(HSC_MAIN_SUBJECT_COUNT).fill(''));
   const [fourth, setFourth] = useState('');
 
   const filled = main.some((g) => g !== '') || fourth !== '';
@@ -83,11 +94,11 @@ export function SscHscGpaTool() {
       const points = main.map((g) => SSC_HSC_GRADE_POINTS[g as SscHscGradeLetter]);
       const fourthPoint =
         fourth === '' ? undefined : SSC_HSC_GRADE_POINTS[fourth as SscHscGradeLetter];
-      return calculateSscHscGpa(points, fourthPoint);
+      return calculateSscHscGpa(points, fourthPoint, level);
     } catch {
       return null;
     }
-  }, [main, fourth]);
+  }, [main, fourth, level]);
 
   const mainSum = useMemo(
     () =>
@@ -106,6 +117,11 @@ export function SscHscGpaTool() {
     setMain((prev) => prev.map((g, i) => (i === index ? value : g)));
   };
 
+  const setLevelAndReset = (next: SscHscLevel) => {
+    setLevel(next);
+    setMain(Array(sscHscMainSubjectCount(next)).fill(''));
+  };
+
   return (
     <section className="ev-card" style={cardStyle} aria-labelledby="gpa-title">
       <h2 id="gpa-title" style={{ fontSize: 19, color: 'var(--heading)', margin: '0 0 4px' }}>
@@ -113,10 +129,23 @@ export function SscHscGpaTool() {
       </h2>
       <p style={{ color: 'var(--muted)', fontSize: 14, margin: '0 0 14px' }}>
         {t({
-          bn: '৬টি মূল বিষয়ের গ্রেড দিন — চতুর্থ বিষয়ের গ্রেড থাকলে সেটিও দিন। সব হিসাব আপনার ডিভাইসেই হয়।',
-          en: 'Enter the grades of the 6 main subjects — and the 4th subject grade if there is one. Everything is computed on your device.',
+          bn: `${bnCount(mainCount)}টি মূল বিষয়ের গ্রেড দিন — চতুর্থ বিষয়ের গ্রেড থাকলে সেটিও দিন। সব হিসাব আপনার ডিভাইসেই হয়।`,
+          en: `Enter the grades of the ${mainCount} main subjects — and the 4th subject grade if there is one. Everything is computed on your device.`,
         })}
       </p>
+      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center', marginBottom: 14 }}>
+        <span style={labelStyle}>{t({ bn: 'পর্যায়', en: 'Level' })}</span>
+        <button type="button" className="ev-btn ev-btn-outline" style={{ minHeight: 40 }}
+          aria-pressed={level === 'ssc'}
+          onClick={() => setLevelAndReset('ssc')}>
+          {t({ bn: 'এসএসসি (৯টি মূল বিষয়)', en: 'SSC (9 main subjects)' })}
+        </button>
+        <button type="button" className="ev-btn ev-btn-outline" style={{ minHeight: 40 }}
+          aria-pressed={level === 'hsc'}
+          onClick={() => setLevelAndReset('hsc')}>
+          {t({ bn: 'এইচএসসি (৬টি মূল বিষয়)', en: 'HSC (6 main subjects)' })}
+        </button>
+      </div>
       <div style={gridStyle}>
         {main.map((grade, i) => (
           <div key={i}>
@@ -179,16 +208,16 @@ export function SscHscGpaTool() {
           </p>
           <p style={formulaStyle}>
             {t({
-              bn: `সূত্র: জিপিএ = (মূল বিষয়ের মোট ${fmt(mainSum)} + চতুর্থ বিষয়ের অতিরিক্ত ${fmt(fourthExtra)}) ÷ ৬; চতুর্থ বিষয়ের অতিরিক্ত সর্বোচ্চ ৩.০, জিপিএ সর্বোচ্চ ৫.০।`,
-              en: `Formula: GPA = (main-subject total ${fmt(mainSum)} + 4th-subject extra ${fmt(fourthExtra)}) ÷ 6; 4th-subject extra is capped at 3.0 and GPA at 5.0.`,
+              bn: `সূত্র: জিপিএ = (মূল বিষয়ের মোট ${fmt(mainSum)} + চতুর্থ বিষয়ের অতিরিক্ত ${fmt(fourthExtra)}) ÷ ${bnCount(mainCount)}; চতুর্থ বিষয়ের অতিরিক্ত সর্বোচ্চ ৩.০, জিপিএ সর্বোচ্চ ৫.০।`,
+              en: `Formula: GPA = (main-subject total ${fmt(mainSum)} + 4th-subject extra ${fmt(fourthExtra)}) ÷ ${mainCount}; 4th-subject extra is capped at 3.0 and GPA at 5.0.`,
             })}
           </p>
         </div>
       ) : filled ? (
         <p style={errorStyle} role="alert">
           {t({
-            bn: 'জিপিএ বের করতে ৬টি মূল বিষয়ের গ্রেডই দিন।',
-            en: 'Enter all 6 main-subject grades to calculate the GPA.',
+            bn: `জিপিএ বের করতে ${bnCount(mainCount)}টি মূল বিষয়ের গ্রেডই দিন।`,
+            en: `Enter all ${mainCount} main-subject grades to calculate the GPA.`,
           })}
         </p>
       ) : null}

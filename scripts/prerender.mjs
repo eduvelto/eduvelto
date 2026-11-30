@@ -349,6 +349,46 @@ export const PRERENDER_STATIC_PATHS = [
   // list too, so the sitemap test's derived set covers it (the
   // committed sitemap had 2629 locs vs 2628 derived without it).
   '/free-quiz',
+  // World Dictionary (30 Nov 2026): hub + 12 tabs + submit page.
+  // The 1,000 word pages are DERIVED in main() from the word batch
+  // JSON (getDictionaryWordPaths) — never hand-listed here.
+  '/dictionary',
+  '/dictionary/translator',
+  '/dictionary/pronunciation',
+  '/dictionary/explorer',
+  '/dictionary/synonyms',
+  '/dictionary/idioms',
+  '/dictionary/academic',
+  '/dictionary/vocabulary',
+  '/dictionary/my-history',
+  '/dictionary/word-of-the-day',
+  '/dictionary/voice-search',
+  '/dictionary/specialized',
+  '/dictionary/submit',
+  // English Course (30 Nov 2026): hub + 5 levels + Level 1
+  // picture-description / challenges / exam + 12 Level 1 lessons.
+  // Levels 2–5 are honest coming-soon pages for now.
+  '/english-course',
+  '/english-course/level-1',
+  '/english-course/level-2',
+  '/english-course/level-3',
+  '/english-course/level-4',
+  '/english-course/level-5',
+  '/english-course/level-1/picture-description',
+  '/english-course/level-1/challenges',
+  '/english-course/level-1/exam',
+  '/english-course/level-1/lesson/alphabet-sounds',
+  '/english-course/level-1/lesson/greetings',
+  '/english-course/level-1/lesson/introducing-yourself',
+  '/english-course/level-1/lesson/numbers-time-days',
+  '/english-course/level-1/lesson/my-family-my-home',
+  '/english-course/level-1/lesson/daily-routine',
+  '/english-course/level-1/lesson/simple-present',
+  '/english-course/level-1/lesson/simple-past',
+  '/english-course/level-1/lesson/asking-questions',
+  '/english-course/level-1/lesson/shopping-market',
+  '/english-course/level-1/lesson/directions-places',
+  '/english-course/level-1/lesson/picture-description-basics',
 ];
 
 // ---------------------------------------------------------------------------
@@ -574,6 +614,38 @@ export function getToolPaths(source) {
       seen.add(toolPath);
       paths.push(toolPath);
     }
+  }
+  return paths;
+}
+
+/** Dictionary word-page paths (World Dictionary, 30 Nov 2026):
+ *  one `/dictionary/<slug>` per entry in the word batch JSON
+ *  (src/lib/dictionary/words-batch-01.json). The slug formula
+ *  mirrors `dictionarySlug` in src/lib/dictionary.ts exactly
+ *  (lowercase, spaces → hyphens, drop anything not a–z/0–9/hyphen,
+ *  collapse hyphens) — a future batch adds its pages automatically,
+ *  no prerender-list edit per word. Never invents a path: only
+ *  words actually present in the data file. The hub + tab paths
+ *  live in PRERENDER_STATIC_PATHS; this returns the word pages
+ *  only, so the sitemap-drift tests derive the same set from the
+ *  same JSON. Takes the PARSED JSON (array, or an object with a
+ *  `words` array) — unlike the regex-based getters above, which
+ *  take source text. */
+export function getDictionaryWordPaths(wordsJson) {
+  const words = Array.isArray(wordsJson) ? wordsJson : wordsJson.words;
+  const seen = new Set();
+  const paths = [];
+  for (const entry of words) {
+    const slug = String(entry.w ?? '')
+      .trim()
+      .toLowerCase()
+      .replace(/\s+/g, '-')
+      .replace(/[^a-z0-9-]/g, '')
+      .replace(/-+/g, '-')
+      .replace(/^-|-$/g, '');
+    if (!slug || seen.has(slug)) continue;
+    seen.add(slug);
+    paths.push(`/dictionary/${slug}`);
   }
   return paths;
 }
@@ -1513,7 +1585,22 @@ async function main() {
   } catch (err) {
     console.warn(`WARN: could not derive convert pair paths: ${err.message}`);
   }
-  const staticPaths = [...PRERENDER_STATIC_PATHS, ...academicPracticePaths, ...toolPaths];
+
+  // --- Dictionary word paths (World Dictionary, 30 Nov 2026) ---
+  // Derived from the word batch JSON — the 1,000 word pages join
+  // the static-pages loop below, so they are prerendered +
+  // sitemapped like every other public page. A future batch adds
+  // its pages automatically — no prerender-list edit per word.
+  let dictionaryWordPaths = [];
+  try {
+    const wordsJson = JSON.parse(readFileSync(join(root, 'src/lib/dictionary/words-batch-01.json'), 'utf8'));
+    dictionaryWordPaths = getDictionaryWordPaths(wordsJson);
+    console.log(`Dictionary words: ${dictionaryWordPaths.length} paths`);
+  } catch (err) {
+    console.warn(`WARN: could not derive dictionary word paths: ${err.message}`);
+  }
+
+  const staticPaths = [...PRERENDER_STATIC_PATHS, ...academicPracticePaths, ...toolPaths, ...dictionaryWordPaths];
 
   // --- SSR renderer ---
   const { render } = await import(pathToFileURL(ssrEntryPath).href);
@@ -1583,7 +1670,9 @@ async function main() {
   // --- Static pages (bn/en, or all 8 langs when phased) ---
   // staticPaths = PRERENDER_STATIC_PATHS + the derived Academic
   // practice paths (hub + subjects + chapters) + the derived tool
-  // paths (hub + tools) + the derived converter pair paths.
+  // paths (hub + tools) + the derived dictionary word paths
+  // (1,000 word pages, 30 Nov 2026). Converter pair paths are NOT
+  // in staticPaths — they are sitemap-only and never prerendered.
   // Phased 8-language rollout (28 Nov 2026): PHASED_BARE_PATHS
   // (homepage, tools hub, /free-quiz, /about, /support, /contact +
   // the top-20 tool pages) render in all 8 PHASED_LANGS; everything

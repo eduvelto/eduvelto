@@ -1,9 +1,50 @@
 // SSC/HSC GPA Calculator (Tool #41) — unit tests.
 // Every expected value below is hand-computed; see the comments.
 import { describe, it, expect } from 'vitest';
-import { calculateSscHscGpa, sscHscGradeLetterForGpa } from '../../tools/sscHscGpa';
+import {
+  calculateSscHscGpa,
+  sscHscGradeLetterForGpa,
+  sscHscMainSubjectCount,
+  SSC_MAIN_SUBJECT_COUNT,
+  HSC_MAIN_SUBJECT_COUNT,
+} from '../../tools/sscHscGpa';
 
 describe('calculateSscHscGpa', () => {
+  it('counts main subjects per level: SSC 9, HSC 6', () => {
+    expect(SSC_MAIN_SUBJECT_COUNT).toBe(9);
+    expect(HSC_MAIN_SUBJECT_COUNT).toBe(6);
+    expect(sscHscMainSubjectCount('ssc')).toBe(9);
+    expect(sscHscMainSubjectCount('hsc')).toBe(6);
+  });
+
+  it('computes SSC GPA: (39.0 + 3) / 9 = 4.67, grade A', () => {
+    // Main sum: 5+5+5+4+4+4+3.5+3.5+5 = 39.0; 4th A+ adds max(0, 5-2) = 3 (capped at 3).
+    const result = calculateSscHscGpa([5, 5, 5, 4, 4, 4, 3.5, 3.5, 5], 5, 'ssc');
+    expect(result).toEqual({ gpa: 4.67, passed: true, gradeLetter: 'A' });
+  });
+
+  it('computes SSC GPA without a 4th subject: nine 4.0s -> 36 / 9 = 4.0, grade A', () => {
+    expect(calculateSscHscGpa([4, 4, 4, 4, 4, 4, 4, 4, 4], undefined, 'ssc')).toEqual({
+      gpa: 4.0,
+      passed: true,
+      gradeLetter: 'A',
+    });
+  });
+
+  it('fails SSC when any main subject is F: GPA 0, passed false, grade F', () => {
+    const result = calculateSscHscGpa([5, 5, 5, 5, 5, 5, 5, 5, 0], 5, 'ssc');
+    expect(result).toEqual({ gpa: 0, passed: false, gradeLetter: 'F' });
+  });
+
+  it('rejects 6 points for SSC (SSC needs 9)', () => {
+    expect(() => calculateSscHscGpa([5, 5, 5, 5, 5, 5], undefined, 'ssc')).toThrow(
+      /Exactly 9.*SSC/,
+    );
+  });
+
+  it('defaults to HSC: 9 points without a level throws for HSC', () => {
+    expect(() => calculateSscHscGpa([5, 5, 5, 5, 5, 5, 5, 5, 5])).toThrow(/Exactly 6.*HSC/);
+  });
   it('computes GPA with a 4th subject: (24.5 + 3) / 6 = 4.58, grade A', () => {
     // Main sum: 5+5+4+4+3.5+3 = 24.5; 4th A+ adds max(0, 5-2) = 3 (capped at 3).
     const result = calculateSscHscGpa([5, 5, 4, 4, 3.5, 3], 5);

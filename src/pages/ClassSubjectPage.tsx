@@ -10,7 +10,7 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { PageShell, EmptyState } from '../components/PageShell';
 import { AlertBox, Button, Card, Chip, Reveal, SkeletonCards } from '../components/ui';
-import { listPublishedBooks, listBooksForClassPage, type Book, type ClassListCursor } from '../lib/content';
+import { getAllPublishedBooksCached, listBooksForClassPage, type Book, type ClassListCursor } from '../lib/content';
 import { getClassStats, type ClassStats } from '../lib/classStats';
 import { booksForClass, classLevelBySlug } from '../lib/classLevels';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -49,7 +49,13 @@ export default function ClassSubjectPage() {
         if (res.nextCursor) setCursors([null, res.nextCursor]);
         return;
       }
-      const b = await listPublishedBooks();
+      // Firebase optimisation (30 Nov 2026, §4): the fallback used
+      // to call the uncached listPublishedBooks() — every visit
+      // without a class-stats doc re-read ALL ~170 Published books.
+      // The session-cached list is the same data (shared with the
+      // Library/HomePage cache), so repeat visits in a session pay
+      // zero extra reads.
+      const b = await getAllPublishedBooksCached();
       setBooks(b);
     } catch {
       setError(t({ bn: 'বইয়ের তালিকা লোড করা যায়নি — আবার চেষ্টা করুন।', en: 'Could not load the books — please try again.' }));

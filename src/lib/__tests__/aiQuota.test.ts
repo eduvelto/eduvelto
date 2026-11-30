@@ -12,6 +12,7 @@ import {
   aiQuotaRemaining,
   aiTodayKey,
   askAiCached,
+  askAiChat,
   askAiQuestion,
   emptyAiQuotaState,
   loadAiQuotaState,
@@ -19,9 +20,20 @@ import {
   toBnDigits,
   type AiQuotaStore,
 } from '../aiQuota';
+import { getAiUsageSnapshot, type AiUsageStore } from '../aiUsage';
 import { TOOLS_META } from '../toolsMeta';
 
 function makeStore(): AiQuotaStore {
+  const map = new Map<string, string>();
+  return {
+    getItem: (k) => map.get(k) ?? null,
+    setItem: (k, v) => {
+      map.set(k, v);
+    },
+  };
+}
+
+function makeUsageStore(): AiUsageStore {
   const map = new Map<string, string>();
   return {
     getItem: (k) => map.get(k) ?? null,
@@ -159,6 +171,81 @@ describe('askAiQuestion (cache -> budget -> API)', () => {
     const over = await askAiQuestion('one more question', 'en', { store, askOpts });
     expect(over.result.kind).toBe('quota-exhausted');
     expect(counter.calls).toBe(10); // no 11th API call
+  });
+});
+
+describe('askAiChat (multi-turn chat, same cache + budget gate)', () => {
+  const history = [{ role: 'user' as const, text: 'What is 2 + 2?' }];
+  it('spends one question for a new history and zero for an identical repeat', async () => {
+    const store = makeStore();
+    const counter = { calls: 0 };
+    const askOpts = { proxyUrl: 'https://proxy.test', fetchImpl: stubFetch('4', counter) };
+    const first = await askAiChat(history, 'en', { store, askOpts });
+    expect(first.result.kind).toBe('ai');
+    expect(first.cached).toBe(false);
+    expect(counter.calls).toBe(1);
+    expect(aiQuotaRemaining(store)).toBe(9);
+    const repeat = await askAiChat(history, 'en', { store, askOpts });
+    expect(repeat.cached).toBe(true);
+    expect(counter.calls).toBe(1);
+    expect(aiQuotaRemaining(store)).toBe(9);
+  });
+
+  it('spends a question per new history and refuses the 11th', async () => {
+    const store = makeStore();
+    const counter = { calls: 0 };
+    const askOpts = { proxyUrl: 'https://proxy.test', fetchImpl: stubFetch('answer', counter) };
+    for (let i = 0; i < AI_DAILY_LIMIT; i++) {
+      const r = await askAiChat([{ role: 'user', text: `chat question ${i}` }], 'en', { store, askOpts });
+      expect(r.result.kind).toBe('ai');
+    }
+    expect(counter.calls).toBe(10);
+    const over = await askAiChat([{ role: 'user', text: 'one more' }], 'en', { store, askOpts });
+    expect(over.result.kind).toBe('quota-exhausted');
+    expect(counter.calls).toBe(10);
+  });
+
+  it('rejects an empty history without spending budget', async () => {
+    const store = makeStore();
+    const counter = { calls: 0 };
+    const askOpts = { proxyUrl: 'https://proxy.test', fetchImpl: stubFetch('x', counter) };
+    const r = await askAiChat([{ role: 'user', text: '   ' }], 'en', { store, askOpts });
+    expect(r.result.kind).toBe('error');
+    expect(counter.calls).toBe(0);
+    expect(aiQuotaRemaining(store)).toBe(10);
+  });
+});
+
+describe('usage recording (aiUsage.ts hooks)', () => {
+  it('counts one request + token estimate per call, one cache hit per repeat', async () => {
+    const store = makeStore();
+    const usageStore = makeUsageStore();
+    const counter = { calls: 0 };
+    const askOpts = { proxyUrl: 'https://proxy.test', fetchImpl: stubFetch('answer', counter) };
+    await askAiQuestion('q1', 'en', { store, usageStore, askOpts });
+    let snap = getAiUsageSnapshot(usageStore);
+    expect(snap.requests).toBe(1);
+    expect(snap.cacheHits).toBe(0);
+    // 'q1' (2 chars) + 'answer' (6 chars) -> ceil(8/3) = 3 tokens.
+    expect(snap.estimatedTokens).toBe(3);
+    await askAiQuestion('q1', 'en', { store, usageStore, askOpts });
+    snap = getAiUsageSnapshot(usageStore);
+    expect(snap.requests).toBe(1);
+    expect(snap.cacheHits).toBe(1);
+  });
+
+  it('counts a quota-exhausted event when the day is spent', async () => {
+    const store = makeStore();
+    const usageStore = makeUsageStore();
+    const counter = { calls: 0 };
+    const askOpts = { proxyUrl: 'https://proxy.test', fetchImpl: stubFetch('answer', counter) };
+    for (let i = 0; i < AI_DAILY_LIMIT; i++) {
+      await askAiQuestion(`distinct prompt ${i}`, 'en', { store, usageStore, askOpts });
+    }
+    const over = await askAiQuestion('one more question', 'en', { store, usageStore, askOpts });
+    expect(over.result.kind).toBe('quota-exhausted');
+    expect(getAiUsageSnapshot(usageStore).quotaExhausted).toBe(1);
+    expect(getAiUsageSnapshot(usageStore).requests).toBe(10);
   });
 });
 

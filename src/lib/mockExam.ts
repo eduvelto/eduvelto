@@ -241,6 +241,38 @@ export async function listVerifiedMockBundles(): Promise<VerifiedMockBundle[]> {
   return out;
 }
 
+// ---- session cache for the hub list ---------------------------------
+// The hub list is the whole published-bundle catalog (one read per
+// bundle doc). The Mock Exam page used to re-read it on EVERY mount
+// and on every back-to-hub — same session, same catalog, full price
+// each time. This module-level cache (same design as
+// getAllPublishedBooksCached in lib/content.ts) pays the catalog
+// read once per session and reuses it; a rejected first attempt
+// clears the cache so a later retry re-reads instead of replaying
+// the same rejection. A bundle published mid-session appears on
+// the next session (or after clearVerifiedMockBundlesCache) —
+// the same staleness the book cache already accepts, and the
+// runner itself always loads its one bundle live, so an exam
+// never runs on stale data.
+//
+// Firebase optimisation (30 Nov 2026, §4).
+let verifiedMockBundlesCache: Promise<VerifiedMockBundle[]> | null = null;
+
+export function getVerifiedMockBundlesCached(): Promise<VerifiedMockBundle[]> {
+  if (!verifiedMockBundlesCache) {
+    verifiedMockBundlesCache = listVerifiedMockBundles().catch((err: unknown) => {
+      verifiedMockBundlesCache = null;
+      throw err;
+    });
+  }
+  return verifiedMockBundlesCache;
+}
+
+/** Test-only reset for the hub-list cache. */
+export function clearVerifiedMockBundlesCache(): void {
+  verifiedMockBundlesCache = null;
+}
+
 /**
  * Load one verified bundle for a run. The cached generation
  * (same bundleId + bundleVersion) is reused with NO Firestore

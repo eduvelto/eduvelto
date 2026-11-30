@@ -11,6 +11,7 @@ import {
   parseGeminiReply,
   buildWrittenFeedbackSystemPrompt,
   validateWrittenFeedbackContext,
+  hashChatRequest,
 } from '../../../workers/ai-proxy/src/helpers';
 
 const FEEDBACK_CONTEXT = {
@@ -169,5 +170,24 @@ describe('written-feedback mode (Phase 2/Later — code only, stub stays disable
     expect(en).toContain('not official marks');
     expect(en).toContain('guaranteed to appear');
     expect(en).toContain('never one overall percentage');
+  });
+});
+
+describe('hashChatRequest (response-cache key, 30 Nov 2026)', () => {
+  const req = {
+    messages: [{ role: 'user' as const, text: 'What is 2 + 2?' }],
+    lang: 'en' as const,
+    mode: 'chat' as const,
+  };
+  it('is deterministic and differs per prompt, model and mode', () => {
+    expect(hashChatRequest(req, 'gemini-3.5-flash-lite')).toBe(hashChatRequest(req, 'gemini-3.5-flash-lite'));
+    expect(hashChatRequest(req, 'gemini-3.5-flash-lite')).toMatch(/^[0-9a-f]{8}$/);
+    expect(hashChatRequest(req, 'gemini-3.5-flash-lite')).not.toBe(
+      hashChatRequest({ ...req, messages: [{ role: 'user', text: 'What is 3 + 3?' }] }, 'gemini-3.5-flash-lite'),
+    );
+    expect(hashChatRequest(req, 'gemini-3.5-flash-lite')).not.toBe(hashChatRequest(req, 'other-model'));
+    expect(hashChatRequest(req, 'gemini-3.5-flash-lite')).not.toBe(
+      hashChatRequest({ ...req, mode: 'written-feedback', context: FEEDBACK_CONTEXT }, 'gemini-3.5-flash-lite'),
+    );
   });
 });

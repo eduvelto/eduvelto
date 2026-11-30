@@ -8,8 +8,11 @@ import {
   PROVIDER_DESCRIPTORS,
   PRIMARY_PROVIDER_ID,
   FALLBACK_PROVIDER_ID,
+  MAX_MESSAGE_CHARS,
+  MAX_TOTAL_PROMPT_CHARS,
   getProviderStatus,
   askAssistant,
+  trimChatMessages,
   type ChatMessage,
 } from '../aiProviders';
 
@@ -82,6 +85,17 @@ describe('askAssistant', () => {
     expect(r.kind).toBe('quota-exhausted');
   });
 
+  it('maps a Worker rate-limited 429 to a wait-a-minute error, not quota-exhausted', async () => {
+    const fetchImpl = stubFetch({ status: 429, body: { error: 'rate-limited' } });
+    const r = await askAssistant(messages, { fetchImpl, proxyUrl: TEST_PROXY });
+    expect(r.kind).toBe('error');
+    if (r.kind === 'error') {
+      expect(r.code).toBe('rate-limited');
+      expect(r.messageBn).toContain('এক মিনিট পরে');
+      expect(r.messageEn).toContain('in a minute');
+    }
+  });
+
   it('maps a 500 to error with the server-error wording, never the internet wording (audit m02)', async () => {
     const fetchImpl = stubFetch({ status: 500, body: { error: 'provider-error' } });
     const r = await askAssistant(messages, { fetchImpl, proxyUrl: TEST_PROXY });
@@ -143,5 +157,37 @@ describe('askAssistant', () => {
     expect(body.lang).toBe('bn');
     expect(JSON.stringify(body)).not.toMatch(/api[_-]?key|password|token|email|phone/i);
     expect(init.headers['Content-Type']).toBe('application/json');
+  });
+});
+
+describe('trimChatMessages (per-message + per-call prompt caps, 30 Nov 2026)', () => {
+  it('caps each message at 2000 chars and keeps the newest 20', () => {
+    const long = 'x'.repeat(5000);
+    const many: ChatMessage[] = Array.from({ length: 25 }, (_, i) => ({
+      role: 'user' as const,
+      text: `m${i}`,
+    }));
+    const trimmed = trimChatMessages([{ role: 'user', text: long }, ...many]);
+    expect(trimmed).toHaveLength(20);
+    expect(trimmed.every((m) => m.text.length <= MAX_MESSAGE_CHARS)).toBe(true);
+    expect(trimmed[trimmed.length - 1].text).toBe('m24');
+  });
+
+  it('caps the whole prompt at 10000 chars, oldest dropped first, newest kept', () => {
+    const msgs: ChatMessage[] = Array.from({ length: 8 }, () => ({
+      role: 'user' as const,
+      text: 'y'.repeat(2000),
+    }));
+    const trimmed = trimChatMessages(msgs);
+    const total = trimmed.reduce((n, m) => n + m.text.length, 0);
+    expect(total).toBeLessThanOrEqual(MAX_TOTAL_PROMPT_CHARS);
+    expect(total).toBe(10000);
+    expect(trimmed).toHaveLength(5);
+  });
+
+  it('never drops the newest message even when it alone exceeds the total cap', () => {
+    const trimmed = trimChatMessages([{ role: 'user', text: 'z'.repeat(2000) }]);
+    expect(trimmed).toHaveLength(1);
+    expect(trimmed[0].text.length).toBe(MAX_MESSAGE_CHARS);
   });
 });

@@ -1,0 +1,39 @@
+{
+  "exclude": [
+    "/assets/*",
+    "/pdfjs-standard-fonts/*",
+    "/*.html",
+    "/*.js",
+    "/*.mjs",
+    "/*.css",
+    "/*.json",
+    "/*.xml",
+    "/*.txt",
+    "/*.webmanifest",
+    "/*.map",
+    "/*.png",
+    "/*.jpg",
+    "/*.jpeg",
+    "/*.svg",
+    "/*.webp",
+    "/*.avif",
+    "/*.gif",
+    "/*.ico",
+    "/*.woff",
+    "/*.woff2",
+    "/*.ttf",
+    "/*.otf",
+    "/*.pfb",
+    "/*.pdf",
+    "/*.wasm",
+    "/*.bin",
+    "/*.mp3",
+    "/*.mp4",
+    "/*.webm",
+    "/*.csv"
+  ],
+  "include": [
+    "/*"
+  ],
+  "version": 1
+}

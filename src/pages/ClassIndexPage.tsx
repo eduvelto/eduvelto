@@ -13,7 +13,7 @@ import { Link } from 'react-router-dom';
 import { PageShell, EmptyState } from '../components/PageShell';
 import { ClassCard } from '../components/ClassCards';
 import { Card, SkeletonCards } from '../components/ui';
-import { listPublishedBooks, type Book } from '../lib/content';
+import { getAllPublishedBooksCached, type Book } from '../lib/content';
 import { getAllClassStats, type ClassStats } from '../lib/classStats';
 import { takeClassIndexInitialData, type PayloadClassLevel } from '../lib/initialData';
 import { CLASS_LEVELS, booksForClass, subjectsForClass } from '../lib/classLevels';
@@ -81,7 +81,13 @@ export default function ClassIndexPage() {
           setStats(allStats as ClassStats[]);
           return;
         }
-        return listPublishedBooks().then((all) => {
+        // Firebase optimisation (30 Nov 2026, §4): the fallback
+        // used to call the uncached listPublishedBooks() — every
+        // visit with missing class stats re-read ALL ~170
+        // Published books. The session-cached list is the same
+        // data (shared with the Library/HomePage cache), so repeat
+        // visits in a session pay zero extra reads.
+        return getAllPublishedBooksCached().then((all) => {
           if (live) setBooks(all);
         });
       })

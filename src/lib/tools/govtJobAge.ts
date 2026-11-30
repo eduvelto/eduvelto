@@ -1,11 +1,23 @@
 /**
  * Govt Job Age Calculator — pure logic (wraps the shared age engine).
  *
- * The age limit is USER-ENTERED. The standard limits below are
- * editable data with a source + date, never hard-coded as fact:
- * general 30 years, freedom-fighter quota 32 years (Bangladesh
- * government job circulars; noted 27 Nov 2026 — always verify against
- * the circular for the post you apply to). Pure functions only.
+ * The age limit is USER-ENTERED. The standard limit below is editable
+ * data with a source + date, never hard-coded as fact.
+ *
+ * The general limit for direct recruitment to Bangladesh government
+ * jobs is 32 years for ALL candidates — raised from 30 to 32 by the
+ * interim government's ordinance of 18 Nov 2024 (Ordinance No. 11 of
+ * 2024) and made permanent by Act No. 2 of 2026 (10 Apr 2026). There
+ * is NO separate higher limit for the freedom-fighter quota anymore:
+ * the same 32 applies to every candidate (some posts keep their own
+ * rules — defence / law-enforcement posts, and posts whose rules
+ * already allowed more than 32 — so always verify against the
+ * circular for the post you apply to).
+ *
+ * Age counts in COMPLETED years: a person is eligible through the day
+ * before their (limit + 1)th birthday — e.g. with a 32-year limit,
+ * through the day before their 33rd birthday. BCS: 21–32 years.
+ * Pure functions only.
  */
 import { calculateAge, type AgeResult } from './ageEngine';
 
@@ -13,12 +25,15 @@ export { calculateAge };
 export type { AgeResult };
 
 export const GOVT_JOB_AGE_REFERENCE = {
-  general: 30,
-  freedomFighterQuota: 32,
-  sourceBn: 'সরকারি চাকরির বিজ্ঞপ্তি (বিপিএসসি/সরকারি নিয়োগ বিধি) — ২৭ নভেম্বর ২০২৬ তারিখে লেখা; আবেদনের বিজ্ঞপ্তি দেখে যাচাই করুন।',
-  sourceEn: 'Bangladesh government job circulars (BPSC / government recruitment rules) — noted 27 Nov 2026; verify against the circular for the post you apply to.',
-  notedDate: '2026-11-27',
+  general: 32,
+  sourceBn: 'সরকারি চাকরিতে সরাসরি নিয়োগে সর্বোচ্চ বয়সসীমা এখন ৩২ বছর — সবার জন্য একই (১৮ নভেম্বর ২০২৪-এর অধ্যাদেশ নং ১১; ১০ এপ্রিল ২০২৬-এর আইন নং ২-এ স্থায়ী)। মুক্তিযোদ্ধা কোটার জন্য আলাদা বেশি সীমা এখন আর নেই। ৩০ নভেম্বর ২০২৬ তারিখে যাচাই; আবেদনের বিজ্ঞপ্তি দেখে যাচাই করুন।',
+  sourceEn: 'Maximum age limit for direct recruitment to Bangladesh government jobs is now 32 years — the same for all candidates (Ordinance No. 11 of 2024, 18 Nov 2024; made permanent by Act No. 2 of 2026, 10 Apr 2026). There is no separate higher limit for the freedom-fighter quota anymore. Verified 30 Nov 2026; verify against the circular for the post you apply to.',
+  notedDate: '2026-11-30',
 } as const;
+
+/** BCS age window: 21 to 32 years (completed years). */
+export const GOVT_JOB_BCS_MIN_AGE = 21;
+export const GOVT_JOB_BCS_MAX_AGE = 32;
 
 export interface GovtJobAgeResult {
   age: AgeResult;
@@ -29,14 +44,18 @@ export interface GovtJobAgeResult {
 }
 
 /**
- * Hand-check: DOB 2000-01-15, asOf 2026-11-27, limit 30 -> age 26y,
- * eligible, 3 full years left (turns 30 on 2030-01-15).
+ * Hand-check: DOB 2000-01-15, asOf 2026-11-27, limit 32 -> age
+ * 26y 10m 12d, eligible, 6 full years left (32 - 26 = 6); eligible
+ * until 14 Jan 2033, the day before the 33rd birthday.
  */
 export function checkGovtJobAge(dobIso: string, limit: number, asOf: Date = new Date()): GovtJobAgeResult {
   if (!Number.isFinite(limit) || limit <= 0 || limit > 65) {
     throw new Error(`Age limit must be between 1 and 65, got ${limit}`);
   }
   const age = calculateAge(dobIso, asOf);
-  const eligible = age.years < limit || (age.years === limit && age.months === 0 && age.days === 0);
+  // Completed years: age.years is the number of whole years lived, so a
+  // person whose completed age equals the limit is still eligible — and
+  // stays eligible until the day their completed age becomes limit + 1.
+  const eligible = age.years <= limit;
   return { age, limit, eligible, yearsLeft: eligible ? Math.max(0, limit - age.years) : 0 };
 }

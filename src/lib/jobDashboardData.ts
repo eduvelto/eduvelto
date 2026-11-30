@@ -115,17 +115,39 @@ export async function listUserAchievementKeys(uid: string): Promise<string[]> {
  * do not exist yet. Deterministic IDs (the key itself), one
  * idempotent create each, best-effort: a failure here must
  * never break the dashboard — the card derives the same list
- * from the attempts anyway. */
+ * from the attempts anyway.
+ *
+ * Firebase optimisation (30 Nov 2026, §4): the dashboard calls
+ * this on EVERY load with the student's full earned-key list,
+ * so before this each load paid one getDoc per earned key
+ * (plus a setDoc for any key missing). Keys confirmed to exist
+ * are remembered for the session — a key that exists stays
+ * existing, so re-checking it on the next dashboard visit
+ * buys nothing. Entries are scoped per student (uid:key), so
+ * a different sign-in in the same session never inherits
+ * another student's confirmations. A failed check is NOT
+ * remembered (a transient failure retries on the next load
+ * instead of losing the award). */
+const confirmedAchievementKeys = new Set<string>();
+
+/** Test-only reset for the confirmed-achievement cache. */
+export function clearConfirmedAchievementKeys(): void {
+  confirmedAchievementKeys.clear();
+}
+
 export async function awardMissingJobAchievements(uid: string, keys: string[]): Promise<void> {
   const firestore = db;
   if (!firestore || keys.length === 0) return;
   for (const key of keys) {
+    const cacheKey = `${uid}:${key}`;
+    if (confirmedAchievementKeys.has(cacheKey)) continue;
     try {
       const ref = doc(firestore, 'users', uid, 'userAchievements', key);
       const snap = await getDoc(ref);
       if (!snap.exists()) {
         await setDoc(ref, { key, earnedAt: serverTimestamp() });
       }
+      confirmedAchievementKeys.add(cacheKey);
     } catch {
       // Best-effort only (see the header): ignore.
     }

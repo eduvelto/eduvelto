@@ -109,6 +109,14 @@ async function seedOnePerCollection(): Promise<void> {
         batch.set(doc(db, 'counters', 'publicUserIds'), { next: 5, updatedAt: TS(0) });
         continue;
       }
+      if (path === 'dictionaryVocab') {
+        // The read rule is own-vocab-only (uid() == userId) — a seed
+        // doc under 'step18-seed' could never be read by the owner.
+        // Seed the owner's own doc, the one the export can list-read
+        // (admin list) and get (own uid).
+        batch.set(doc(db, 'dictionaryVocab', OWNER_UID), { lists: [], updatedAt: TS(0) });
+        continue;
+      }
       batch.set(doc(db, path, 'step18-seed'), { seededBy: 'step18-coverage', n: 1 });
     }
     batch.set(doc(db, 'settings', 'features'), { 'ai-teacher': false, updatedAt: TS(0) });
@@ -255,10 +263,10 @@ describe('Step 18 — backup / recovery (emulator)', () => {
     await seedOnePerCollection();
     const db = ownerDb();
     const preflight = await getBackupPreflight(db);
-    // 93 collections x 1 doc (95 minus settings minus config) + users
+    // 98 collections x 1 doc (100 minus settings minus config) + users
     // x 3 total (owner + student + the coverage seed doc; the seed doc
-    // is already counted in the 93, so +2 here) + settings x 2
-    // (features + ads) + config x 1 (appVersion) = 98 docs.
+    // is already counted in the 98, so +2 here) + settings x 2
+    // (features + ads) + config x 1 (appVersion) = 103 docs.
     // (Step 18 merge: 84 — the list grew by 1 at the forced-app-update
     // merge: config. Homepage-redesign merge 24 Nov: 85 → 86 —
     // newsletterSubscribers joined BACKUP_COLLECTIONS and the hardcoded
@@ -294,9 +302,13 @@ describe('Step 18 — backup / recovery (emulator)', () => {
     // WhatsApp Cloud API 29 Nov 2026: 96 → 98 — the
     // `whatsappMessages` + `whatsappOptIns` collections joined
     // BACKUP_COLLECTIONS with the business-number inbox + broadcast.
-    expect(preflight.total).toBe(98);
+    // Traffic monitoring + World Dictionary 30 Nov 2026: 98 → 103 —
+    // the `trafficStats`, `dictionarySubmissions`,
+    // `dictionaryRevisions`, `dictionaryCustomEntries` and
+    // `dictionaryVocab` collections joined BACKUP_COLLECTIONS.
+    expect(preflight.total).toBe(103);
     expect(preflight.perCollection).toHaveLength(BACKUP_COLLECTIONS.length);
-    expect(preflight.readsPercent).toBeCloseTo(98 / 500, 5);
+    expect(preflight.readsPercent).toBeCloseTo(103 / 500, 5);
     const backup = await buildBackup(db, OWNER_UID);
     expect(validateBackup(backup).ok).toBe(true);
     expect(Object.keys(backup.data).sort()).toEqual([...BACKUP_COLLECTIONS].sort());

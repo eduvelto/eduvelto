@@ -85,6 +85,7 @@ import {
   PRERENDER_STATIC_PATHS,
   canonicalUrl,
   getAcademicPracticePaths,
+  getDictionaryWordPaths,
   getToolPaths,
   normalizeBooksFixture,
 } from '../../../scripts/prerender.mjs';
@@ -232,6 +233,43 @@ const SITEMAP_URLS = [
   // public page with SEO + prerender + sitemap entry (was missing
   // from all three before). Sitemap grows 283 -> 284 URLs.
   '/free-quiz',
+  // World Dictionary + English Course (30 Nov 2026): hub + 12 tabs
+  // + submit page, course hub + 5 levels + Level 1 extras + 12
+  // lessons. Sitemap grows 283 -> 317 URLs.
+  '/dictionary',
+  '/dictionary/translator',
+  '/dictionary/pronunciation',
+  '/dictionary/explorer',
+  '/dictionary/synonyms',
+  '/dictionary/idioms',
+  '/dictionary/academic',
+  '/dictionary/vocabulary',
+  '/dictionary/my-history',
+  '/dictionary/word-of-the-day',
+  '/dictionary/voice-search',
+  '/dictionary/specialized',
+  '/dictionary/submit',
+  '/english-course',
+  '/english-course/level-1',
+  '/english-course/level-2',
+  '/english-course/level-3',
+  '/english-course/level-4',
+  '/english-course/level-5',
+  '/english-course/level-1/picture-description',
+  '/english-course/level-1/challenges',
+  '/english-course/level-1/exam',
+  '/english-course/level-1/lesson/alphabet-sounds',
+  '/english-course/level-1/lesson/greetings',
+  '/english-course/level-1/lesson/introducing-yourself',
+  '/english-course/level-1/lesson/numbers-time-days',
+  '/english-course/level-1/lesson/my-family-my-home',
+  '/english-course/level-1/lesson/daily-routine',
+  '/english-course/level-1/lesson/simple-present',
+  '/english-course/level-1/lesson/simple-past',
+  '/english-course/level-1/lesson/asking-questions',
+  '/english-course/level-1/lesson/shopping-market',
+  '/english-course/level-1/lesson/directions-places',
+  '/english-course/level-1/lesson/picture-description-basics',
   // 7-day sprint, Day 6 (26 Nov 2026): real /:lang/suggestions
   // page — the Suggestion PDF Store (coming soon, no PDF for
   // sale yet). Sitemap grows 143 -> 144 URLs.
@@ -711,15 +749,52 @@ describe('resolveRouteSeo — public routes', () => {
         ),
       ),
     );
+    // World Dictionary (30 Nov 2026): the 1,000 word pages are
+    // derived from the word batch JSON the same way prerender.mjs
+    // derives them — the committed sitemap must list exactly them.
+    const wordsJson = JSON.parse(
+      readFileSync(
+        fileURLToPath(new URL('../../../src/lib/dictionary/words-batch-01.json', import.meta.url)),
+        'utf8',
+      ),
+    );
     const expected = [
       ...new Set([
         ...PRERENDER_STATIC_PATHS,
         ...getAcademicPracticePaths(academicSource),
         ...getToolPaths(toolsSource),
+        ...getDictionaryWordPaths(wordsJson),
         ...books.map((b) => `/books/${b.id}`),
       ]),
     ].map((p) => canonicalUrl(p, 'bn'));
     expect(locs.sort()).toEqual(expected.sort());
+  });
+
+  it('/dictionary/:word resolves SEO from the slug formula; non-slug paths resolve to null (World Dictionary, 30 Nov 2026)', () => {
+    // Longest seed slug ("international", 13 chars) — the formula
+    // title/description must still fit the 60/160 limits.
+    const bn = resolveRouteSeo('/dictionary/international')!;
+    expect(bn.title).toBe('international — বাংলা অর্থ | Eduvelto');
+    expect(bn.description).toContain('বাংলা অর্থ');
+    expect(bn.title.length).toBeLessThanOrEqual(60);
+    expect(bn.description.length).toBeLessThanOrEqual(160);
+    const en = resolveRouteSeo('/dictionary/international', 'en')!;
+    expect(en.title).toBe('international — Meaning in Bangla | Eduvelto');
+    expect(en.title.length).toBeLessThanOrEqual(60);
+    expect(en.description.length).toBeLessThanOrEqual(160);
+    // A real word whose headword is capitalised still resolves by slug.
+    expect(resolveRouteSeo('/dictionary/english')).not.toBeNull();
+    // A slug with a digit segment is a real word-page shape
+    // (dictionarySlug allows 0–9) — it resolves; the page itself
+    // shows the honest not-found state when the word is not in the
+    // dictionary, and the sitemap lists only real words.
+    expect(resolveRouteSeo('/dictionary/covid-19')).not.toBeNull();
+    // Non-slug shapes (dots, uppercase, leading/trailing hyphens)
+    // are not word pages — null, so they fall back to the noindex
+    // home SEO instead of looking indexable.
+    expect(resolveRouteSeo('/dictionary/hello.world')).toBeNull();
+    expect(resolveRouteSeo('/dictionary/Hello')).toBeNull();
+    expect(resolveRouteSeo('/dictionary/-hello')).toBeNull();
   });
 
   it('every sitemap URL is covered by a firebase.json hosting rewrite (24 Nov 2026)', () => {
@@ -1893,8 +1968,8 @@ describe('resolveRouteSeo — English SEO (24 Nov 2026, language system)', () =>
 });
 
 describe('resolveRouteSeo — brand-SEO wave 2 (24 Nov 2026)', () => {
-  it('sitemap has 283 URLs (120 wave-9/10 + audit-M12 + 16 Phase 2 guides + /support, Phase 3 + 6 Day 1 audit fix, 26 Nov 2026 + 1 Day 6 /suggestions store + 106 100-tools, Phase 1, 26 Nov 2026 + 35 100-tools, Phase 2 batch 2, 27 Nov 2026 − 2 owner-approved duplicate tools removed 28 Nov 2026 + 1 /free-quiz, phased 8-language rollout, 28 Nov 2026 − 1 /class/honours-masters removed 30 Nov 2026, Honours deletion)', () => {
-    expect(SITEMAP_URLS.length).toBe(283);
+  it('sitemap has 317 URLs (120 wave-9/10 + audit-M12 + 16 Phase 2 guides + /support, Phase 3 + 6 Day 1 audit fix, 26 Nov 2026 + 1 Day 6 /suggestions store + 106 100-tools, Phase 1, 26 Nov 2026 + 35 100-tools, Phase 2 batch 2, 27 Nov 2026 − 2 owner-approved duplicate tools removed 28 Nov 2026 + 1 /free-quiz, phased 8-language rollout, 28 Nov 2026 − 1 /class/honours-masters removed 30 Nov 2026, Honours deletion + 13 World Dictionary hub/tabs + 21 English Course routes, 30 Nov 2026)', () => {
+    expect(SITEMAP_URLS.length).toBe(317);
   });
 
   it('English home title drops "Best"; Bangla title is unchanged', () => {

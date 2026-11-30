@@ -1,0 +1,1114 @@
+{
+  "generatedAt": "2026-11-30T01:15:58.866Z",
+  "generatedBy": "verification-batches-2026-11-30/scripts/build-batches.mjs",
+  "bankCommit": "ce594f3 (branch main; owner corrections JOBQ-0011/0032/0039 present as uncommitted working-tree changes — read as-is, never touched)",
+  "drafts": {
+    "job": {
+      "total": 7878,
+      "bankReviewVerdictVerifiedOrAfterFix": 1338
+    },
+    "admission": {
+      "total": 1097,
+      "bankReviewVerdictVerifiedOrAfterFix": 0,
+      "nursingInPool": 120,
+      "nonNursingTotal": 977
+    }
+  },
+  "verifiedPool": {
+    "publishedTotal": 208,
+    "batch1BcsEnglish": 35,
+    "pyq46thBcs": 173,
+    "disjointFromDrafts": true,
+    "note": "Verified ids (bcs-eng-* + PYQ-BCS46-*) do not occur in either draft bank; nothing is subtracted."
+  },
+  "exclusions": {
+    "explanationLess": 110,
+    "keySuspectFlags": 59,
+    "keySuspectSubsetOfExplanationLess": 59,
+    "keySuspectOutsideExplanationLess": 0,
+    "invalidShapeOrDuplicateContent": 0,
+    "note": "All 59 key-suspect flags sit INSIDE the 110 explanation-less set — naive subtraction of 110 + 59 would double-count 59."
+  },
+  "pool": {
+    "aiCheckable": 8865,
+    "job": 7768,
+    "admission": 1097,
+    "nursing": 120
+  },
+  "batches": {
+    "count": 178,
+    "size": 50,
+    "lastBatchSize": 15,
+    "totalQuestions": 8865,
+    "list": [
+      {
+        "batchId": "AI30-B001",
+        "size": 50,
+        "firstId": "JOBQ-0001",
+        "lastId": "JOBQ-0050"
+      },
+      {
+        "batchId": "AI30-B002",
+        "size": 50,
+        "firstId": "JOBQ-0051",
+        "lastId": "JOBQ-0100"
+      },
+      {
+        "batchId": "AI30-B003",
+        "size": 50,
+        "firstId": "JOBQ-0101",
+        "lastId": "JOBQ-0150"
+      },
+      {
+        "batchId": "AI30-B004",
+        "size": 50,
+        "firstId": "JOBQ-0151",
+        "lastId": "JOBQ-0200"
+      },
+      {
+        "batchId": "AI30-B005",
+        "size": 50,
+        "firstId": "JOBQ-0201",
+        "lastId": "JOBQ-0250"
+      },
+      {
+        "batchId": "AI30-B006",
+        "size": 50,
+        "firstId": "JOBQ-0251",
+        "lastId": "JOBQ-0300"
+      },
+      {
+        "batchId": "AI30-B007",
+        "size": 50,
+        "firstId": "JOBQ-0301",
+        "lastId": "JOBQ-0352"
+      },
+      {
+        "batchId": "AI30-B008",
+        "size": 50,
+        "firstId": "JOBQ-0353",
+        "lastId": "JOBQ-0402"
+      },
+      {
+        "batchId": "AI30-B009",
+        "size": 50,
+        "firstId": "JOBQ-0403",
+        "lastId": "JOBQ-0452"
+      },
+      {
+        "batchId": "AI30-B010",
+        "size": 50,
+        "firstId": "JOBQ-0453",
+        "lastId": "JOBQ-D048"
+      },
+      {
+        "batchId": "AI30-B011",
+        "size": 50,
+        "firstId": "JOBQ-D049",
+        "lastId": "JOBQ-D108"
+      },
+      {
+        "batchId": "AI30-B012",
+        "size": 50,
+        "firstId": "JOBQ-D109",
+        "lastId": "JOBQ-D160"
+      },
+      {
+        "batchId": "AI30-B013",
+        "size": 50,
+        "firstId": "JOBQ-D161",
+        "lastId": "JOBQ-D212"
+      },
+      {
+        "batchId": "AI30-B014",
+        "size": 50,
+        "firstId": "JOBQ-D213",
+        "lastId": "JOBQ-D268"
+      },
+      {
+        "batchId": "AI30-B015",
+        "size": 50,
+        "firstId": "JOBQ-D269",
+        "lastId": "JOBQ-D320"
+      },
+      {
+        "batchId": "AI30-B016",
+        "size": 50,
+        "firstId": "JOBQ-D321",
+        "lastId": "JOBQ-D370"
+      },
+      {
+        "batchId": "AI30-B017",
+        "size": 50,
+        "firstId": "JOBQ-D371",
+        "lastId": "JOBQ-D422"
+      },
+      {
+        "batchId": "AI30-B018",
+        "size": 50,
+        "firstId": "JOBQ-D423",
+        "lastId": "JOBQ-D475"
+      },
+      {
+        "batchId": "AI30-B019",
+        "size": 50,
+        "firstId": "JOBQ-D476",
+        "lastId": "JOBQ-D526"
+      },
+      {
+        "batchId": "AI30-B020",
+        "size": 50,
+        "firstId": "JOBQ-D527",
+        "lastId": "JOBQ-D577"
+      },
+      {
+        "batchId": "AI30-B021",
+        "size": 50,
+        "firstId": "JOBQ-D578",
+        "lastId": "JOBQ-D628"
+      },
+      {
+        "batchId": "AI30-B022",
+        "size": 50,
+        "firstId": "JOBQ-D629",
+        "lastId": "JOBQ-D678"
+      },
+      {
+        "batchId": "AI30-B023",
+        "size": 50,
+        "firstId": "JOBQ-D679",
+        "lastId": "JOBQ-D728"
+      },
+      {
+        "batchId": "AI30-B024",
+        "size": 50,
+        "firstId": "JOBQ-D729",
+        "lastId": "JOBQ-D778"
+      },
+      {
+        "batchId": "AI30-B025",
+        "size": 50,
+        "firstId": "JOBQ-D779",
+        "lastId": "JOBQ-G028"
+      },
+      {
+        "batchId": "AI30-B026",
+        "size": 50,
+        "firstId": "JOBQ-G029",
+        "lastId": "JOBQ-G078"
+      },
+      {
+        "batchId": "AI30-B027",
+        "size": 50,
+        "firstId": "JOBQ-G079",
+        "lastId": "JOBQ-G127"
+      },
+      {
+        "batchId": "AI30-B028",
+        "size": 50,
+        "firstId": "JOBQ-G128",
+        "lastId": "JOBQ-G177"
+      },
+      {
+        "batchId": "AI30-B029",
+        "size": 50,
+        "firstId": "JOBQ-G178",
+        "lastId": "JOBQ-G227"
+      },
+      {
+        "batchId": "AI30-B030",
+        "size": 50,
+        "firstId": "JOBQ-G228",
+        "lastId": "JOBQ-G286"
+      },
+      {
+        "batchId": "AI30-B031",
+        "size": 50,
+        "firstId": "JOBQ-G287",
+        "lastId": "JOBQ-G349"
+      },
+      {
+        "batchId": "AI30-B032",
+        "size": 50,
+        "firstId": "JOBQ-G350",
+        "lastId": "JOBQ-G399"
+      },
+      {
+        "batchId": "AI30-B033",
+        "size": 50,
+        "firstId": "JOBQ-G400",
+        "lastId": "JOBQ-G477"
+      },
+      {
+        "batchId": "AI30-B034",
+        "size": 50,
+        "firstId": "JOBQ-G478",
+        "lastId": "JOBQ-G533"
+      },
+      {
+        "batchId": "AI30-B035",
+        "size": 50,
+        "firstId": "JOBQ-G534",
+        "lastId": "JOBQ-G584"
+      },
+      {
+        "batchId": "AI30-B036",
+        "size": 50,
+        "firstId": "JOBQ-G585",
+        "lastId": "JOBQ-G634"
+      },
+      {
+        "batchId": "AI30-B037",
+        "size": 50,
+        "firstId": "JOBQ-G635",
+        "lastId": "JOBQ-G687"
+      },
+      {
+        "batchId": "AI30-B038",
+        "size": 50,
+        "firstId": "JOBQ-G688",
+        "lastId": "JOBQ-G740"
+      },
+      {
+        "batchId": "AI30-B039",
+        "size": 50,
+        "firstId": "JOBQ-G741",
+        "lastId": "JOBQ-G790"
+      },
+      {
+        "batchId": "AI30-B040",
+        "size": 50,
+        "firstId": "JOBQ-G791",
+        "lastId": "JOBQ-G840"
+      },
+      {
+        "batchId": "AI30-B041",
+        "size": 50,
+        "firstId": "JOBQ-G841",
+        "lastId": "JOBQ-G892"
+      },
+      {
+        "batchId": "AI30-B042",
+        "size": 50,
+        "firstId": "JOBQ-G893",
+        "lastId": "JOBQ-G942"
+      },
+      {
+        "batchId": "AI30-B043",
+        "size": 50,
+        "firstId": "JOBQ-G943",
+        "lastId": "JOBQ-G993"
+      },
+      {
+        "batchId": "AI30-B044",
+        "size": 50,
+        "firstId": "JOBQ-G994",
+        "lastId": "JOBQ-H047"
+      },
+      {
+        "batchId": "AI30-B045",
+        "size": 50,
+        "firstId": "JOBQ-H048",
+        "lastId": "JOBQ-H098"
+      },
+      {
+        "batchId": "AI30-B046",
+        "size": 50,
+        "firstId": "JOBQ-H099",
+        "lastId": "JOBQ-H1043"
+      },
+      {
+        "batchId": "AI30-B047",
+        "size": 50,
+        "firstId": "JOBQ-H1044",
+        "lastId": "JOBQ-H120"
+      },
+      {
+        "batchId": "AI30-B048",
+        "size": 50,
+        "firstId": "JOBQ-H121",
+        "lastId": "JOBQ-H170"
+      },
+      {
+        "batchId": "AI30-B049",
+        "size": 50,
+        "firstId": "JOBQ-H171",
+        "lastId": "JOBQ-H220"
+      },
+      {
+        "batchId": "AI30-B050",
+        "size": 50,
+        "firstId": "JOBQ-H221",
+        "lastId": "JOBQ-H270"
+      },
+      {
+        "batchId": "AI30-B051",
+        "size": 50,
+        "firstId": "JOBQ-H271",
+        "lastId": "JOBQ-H320"
+      },
+      {
+        "batchId": "AI30-B052",
+        "size": 50,
+        "firstId": "JOBQ-H321",
+        "lastId": "JOBQ-H371"
+      },
+      {
+        "batchId": "AI30-B053",
+        "size": 50,
+        "firstId": "JOBQ-H372",
+        "lastId": "JOBQ-H422"
+      },
+      {
+        "batchId": "AI30-B054",
+        "size": 50,
+        "firstId": "JOBQ-H423",
+        "lastId": "JOBQ-H472"
+      },
+      {
+        "batchId": "AI30-B055",
+        "size": 50,
+        "firstId": "JOBQ-H473",
+        "lastId": "JOBQ-H522"
+      },
+      {
+        "batchId": "AI30-B056",
+        "size": 50,
+        "firstId": "JOBQ-H523",
+        "lastId": "JOBQ-H575"
+      },
+      {
+        "batchId": "AI30-B057",
+        "size": 50,
+        "firstId": "JOBQ-H576",
+        "lastId": "JOBQ-H625"
+      },
+      {
+        "batchId": "AI30-B058",
+        "size": 50,
+        "firstId": "JOBQ-H626",
+        "lastId": "JOBQ-H675"
+      },
+      {
+        "batchId": "AI30-B059",
+        "size": 50,
+        "firstId": "JOBQ-H676",
+        "lastId": "JOBQ-H725"
+      },
+      {
+        "batchId": "AI30-B060",
+        "size": 50,
+        "firstId": "JOBQ-H726",
+        "lastId": "JOBQ-H775"
+      },
+      {
+        "batchId": "AI30-B061",
+        "size": 50,
+        "firstId": "JOBQ-H776",
+        "lastId": "JOBQ-H825"
+      },
+      {
+        "batchId": "AI30-B062",
+        "size": 50,
+        "firstId": "JOBQ-H826",
+        "lastId": "JOBQ-H875"
+      },
+      {
+        "batchId": "AI30-B063",
+        "size": 50,
+        "firstId": "JOBQ-H876",
+        "lastId": "JOBQ-H925"
+      },
+      {
+        "batchId": "AI30-B064",
+        "size": 50,
+        "firstId": "JOBQ-H926",
+        "lastId": "JOBQ-H975"
+      },
+      {
+        "batchId": "AI30-B065",
+        "size": 50,
+        "firstId": "JOBQ-H976",
+        "lastId": "JOBQ-I026"
+      },
+      {
+        "batchId": "AI30-B066",
+        "size": 50,
+        "firstId": "JOBQ-I027",
+        "lastId": "JOBQ-I077"
+      },
+      {
+        "batchId": "AI30-B067",
+        "size": 50,
+        "firstId": "JOBQ-I078",
+        "lastId": "JOBQ-I126"
+      },
+      {
+        "batchId": "AI30-B068",
+        "size": 50,
+        "firstId": "JOBQ-I127",
+        "lastId": "JOBQ-I176"
+      },
+      {
+        "batchId": "AI30-B069",
+        "size": 50,
+        "firstId": "JOBQ-I177",
+        "lastId": "JOBQ-I227"
+      },
+      {
+        "batchId": "AI30-B070",
+        "size": 50,
+        "firstId": "JOBQ-I228",
+        "lastId": "JOBQ-I278"
+      },
+      {
+        "batchId": "AI30-B071",
+        "size": 50,
+        "firstId": "JOBQ-I279",
+        "lastId": "JOBQ-I328"
+      },
+      {
+        "batchId": "AI30-B072",
+        "size": 50,
+        "firstId": "JOBQ-I329",
+        "lastId": "JOBQ-I378"
+      },
+      {
+        "batchId": "AI30-B073",
+        "size": 50,
+        "firstId": "JOBQ-I379",
+        "lastId": "JOBQ-I428"
+      },
+      {
+        "batchId": "AI30-B074",
+        "size": 50,
+        "firstId": "JOBQ-I429",
+        "lastId": "JOBQ-I478"
+      },
+      {
+        "batchId": "AI30-B075",
+        "size": 50,
+        "firstId": "JOBQ-I479",
+        "lastId": "JOBQ-I531"
+      },
+      {
+        "batchId": "AI30-B076",
+        "size": 50,
+        "firstId": "JOBQ-I532",
+        "lastId": "JOBQ-I581"
+      },
+      {
+        "batchId": "AI30-B077",
+        "size": 50,
+        "firstId": "JOBQ-I582",
+        "lastId": "JOBQ-I631"
+      },
+      {
+        "batchId": "AI30-B078",
+        "size": 50,
+        "firstId": "JOBQ-I632",
+        "lastId": "JOBQ-I683"
+      },
+      {
+        "batchId": "AI30-B079",
+        "size": 50,
+        "firstId": "JOBQ-I684",
+        "lastId": "JOBQ-I733"
+      },
+      {
+        "batchId": "AI30-B080",
+        "size": 50,
+        "firstId": "JOBQ-I734",
+        "lastId": "JOBQ-I784"
+      },
+      {
+        "batchId": "AI30-B081",
+        "size": 50,
+        "firstId": "JOBQ-I785",
+        "lastId": "JOBQ-I835"
+      },
+      {
+        "batchId": "AI30-B082",
+        "size": 50,
+        "firstId": "JOBQ-I836",
+        "lastId": "JOBQ-I886"
+      },
+      {
+        "batchId": "AI30-B083",
+        "size": 50,
+        "firstId": "JOBQ-I887",
+        "lastId": "JOBQ-I936"
+      },
+      {
+        "batchId": "AI30-B084",
+        "size": 50,
+        "firstId": "JOBQ-I937",
+        "lastId": "JOBQ-I986"
+      },
+      {
+        "batchId": "AI30-B085",
+        "size": 50,
+        "firstId": "JOBQ-I987",
+        "lastId": "JOBQ-J037"
+      },
+      {
+        "batchId": "AI30-B086",
+        "size": 50,
+        "firstId": "JOBQ-J038",
+        "lastId": "JOBQ-J087"
+      },
+      {
+        "batchId": "AI30-B087",
+        "size": 50,
+        "firstId": "JOBQ-J088",
+        "lastId": "JOBQ-J137"
+      },
+      {
+        "batchId": "AI30-B088",
+        "size": 50,
+        "firstId": "JOBQ-J138",
+        "lastId": "JOBQ-J187"
+      },
+      {
+        "batchId": "AI30-B089",
+        "size": 50,
+        "firstId": "JOBQ-J188",
+        "lastId": "JOBQ-J238"
+      },
+      {
+        "batchId": "AI30-B090",
+        "size": 50,
+        "firstId": "JOBQ-J239",
+        "lastId": "JOBQ-J288"
+      },
+      {
+        "batchId": "AI30-B091",
+        "size": 50,
+        "firstId": "JOBQ-J289",
+        "lastId": "JOBQ-J338"
+      },
+      {
+        "batchId": "AI30-B092",
+        "size": 50,
+        "firstId": "JOBQ-J339",
+        "lastId": "JOBQ-J391"
+      },
+      {
+        "batchId": "AI30-B093",
+        "size": 50,
+        "firstId": "JOBQ-J392",
+        "lastId": "JOBQ-J441"
+      },
+      {
+        "batchId": "AI30-B094",
+        "size": 50,
+        "firstId": "JOBQ-J442",
+        "lastId": "JOBQ-J491"
+      },
+      {
+        "batchId": "AI30-B095",
+        "size": 50,
+        "firstId": "JOBQ-J492",
+        "lastId": "JOBQ-J541"
+      },
+      {
+        "batchId": "AI30-B096",
+        "size": 50,
+        "firstId": "JOBQ-J542",
+        "lastId": "JOBQ-J592"
+      },
+      {
+        "batchId": "AI30-B097",
+        "size": 50,
+        "firstId": "JOBQ-J593",
+        "lastId": "JOBQ-J642"
+      },
+      {
+        "batchId": "AI30-B098",
+        "size": 50,
+        "firstId": "JOBQ-J643",
+        "lastId": "JOBQ-J693"
+      },
+      {
+        "batchId": "AI30-B099",
+        "size": 50,
+        "firstId": "JOBQ-J694",
+        "lastId": "JOBQ-J743"
+      },
+      {
+        "batchId": "AI30-B100",
+        "size": 50,
+        "firstId": "JOBQ-J744",
+        "lastId": "JOBQ-J793"
+      },
+      {
+        "batchId": "AI30-B101",
+        "size": 50,
+        "firstId": "JOBQ-J794",
+        "lastId": "JOBQ-J843"
+      },
+      {
+        "batchId": "AI30-B102",
+        "size": 50,
+        "firstId": "JOBQ-J844",
+        "lastId": "JOBQ-J893"
+      },
+      {
+        "batchId": "AI30-B103",
+        "size": 50,
+        "firstId": "JOBQ-J894",
+        "lastId": "JOBQ-J943"
+      },
+      {
+        "batchId": "AI30-B104",
+        "size": 50,
+        "firstId": "JOBQ-J944",
+        "lastId": "JOBQ-J994"
+      },
+      {
+        "batchId": "AI30-B105",
+        "size": 50,
+        "firstId": "JOBQ-J995",
+        "lastId": "JOBQ-L339"
+      },
+      {
+        "batchId": "AI30-B106",
+        "size": 50,
+        "firstId": "JOBQ-L340",
+        "lastId": "JOBQ-L390"
+      },
+      {
+        "batchId": "AI30-B107",
+        "size": 50,
+        "firstId": "JOBQ-L391",
+        "lastId": "JOBQ-M221"
+      },
+      {
+        "batchId": "AI30-B108",
+        "size": 50,
+        "firstId": "JOBQ-M222",
+        "lastId": "JOBQ-M272"
+      },
+      {
+        "batchId": "AI30-B109",
+        "size": 50,
+        "firstId": "JOBQ-M274",
+        "lastId": "JOBQ-M757"
+      },
+      {
+        "batchId": "AI30-B110",
+        "size": 50,
+        "firstId": "JOBQ-M758",
+        "lastId": "JOBQ-N126"
+      },
+      {
+        "batchId": "AI30-B111",
+        "size": 50,
+        "firstId": "JOBQ-N127",
+        "lastId": "JOBQ-N180"
+      },
+      {
+        "batchId": "AI30-B112",
+        "size": 50,
+        "firstId": "JOBQ-N181",
+        "lastId": "JOBQ-N587"
+      },
+      {
+        "batchId": "AI30-B113",
+        "size": 50,
+        "firstId": "JOBQ-N588",
+        "lastId": "JOBQ-N639"
+      },
+      {
+        "batchId": "AI30-B114",
+        "size": 50,
+        "firstId": "JOBQ-N640",
+        "lastId": "JOBQ-N690"
+      },
+      {
+        "batchId": "AI30-B115",
+        "size": 50,
+        "firstId": "JOBQ-N691",
+        "lastId": "JOBQ-P021"
+      },
+      {
+        "batchId": "AI30-B116",
+        "size": 50,
+        "firstId": "JOBQ-P024",
+        "lastId": "JOBQ-P076"
+      },
+      {
+        "batchId": "AI30-B117",
+        "size": 50,
+        "firstId": "JOBQ-P077",
+        "lastId": "JOBQ-P456"
+      },
+      {
+        "batchId": "AI30-B118",
+        "size": 50,
+        "firstId": "JOBQ-P457",
+        "lastId": "JOBQ-P508"
+      },
+      {
+        "batchId": "AI30-B119",
+        "size": 50,
+        "firstId": "JOBQ-P509",
+        "lastId": "JOBQ-P559"
+      },
+      {
+        "batchId": "AI30-B120",
+        "size": 50,
+        "firstId": "JOBQ-P560",
+        "lastId": "JOBQ-R042"
+      },
+      {
+        "batchId": "AI30-B121",
+        "size": 50,
+        "firstId": "JOBQ-R043",
+        "lastId": "JOBQ-R096"
+      },
+      {
+        "batchId": "AI30-B122",
+        "size": 50,
+        "firstId": "JOBQ-R097",
+        "lastId": "JOBQ-R146"
+      },
+      {
+        "batchId": "AI30-B123",
+        "size": 50,
+        "firstId": "JOBQ-R147",
+        "lastId": "JOBQ-R196"
+      },
+      {
+        "batchId": "AI30-B124",
+        "size": 50,
+        "firstId": "JOBQ-R197",
+        "lastId": "JOBQ-R246"
+      },
+      {
+        "batchId": "AI30-B125",
+        "size": 50,
+        "firstId": "JOBQ-R247",
+        "lastId": "JOBQ-R298"
+      },
+      {
+        "batchId": "AI30-B126",
+        "size": 50,
+        "firstId": "JOBQ-R299",
+        "lastId": "JOBQ-R355"
+      },
+      {
+        "batchId": "AI30-B127",
+        "size": 50,
+        "firstId": "JOBQ-R356",
+        "lastId": "PYQ-BANK-2024-006"
+      },
+      {
+        "batchId": "AI30-B128",
+        "size": 50,
+        "firstId": "PYQ-BANK-2024-007",
+        "lastId": "PYQ-BANK-2024-061"
+      },
+      {
+        "batchId": "AI30-B129",
+        "size": 50,
+        "firstId": "PYQ-BANK-2024-062",
+        "lastId": "PYQ-BANK-2025-018"
+      },
+      {
+        "batchId": "AI30-B130",
+        "size": 50,
+        "firstId": "PYQ-BANK-2025-019",
+        "lastId": "PYQ-BANK-2025-069"
+      },
+      {
+        "batchId": "AI30-B131",
+        "size": 50,
+        "firstId": "PYQ-BANK-2025-070",
+        "lastId": "PYQ-BANK-2025G-020"
+      },
+      {
+        "batchId": "AI30-B132",
+        "size": 50,
+        "firstId": "PYQ-BANK-2025G-021",
+        "lastId": "PYQ-BANK-2025G-074"
+      },
+      {
+        "batchId": "AI30-B133",
+        "size": 50,
+        "firstId": "PYQ-BANK-2025G-075",
+        "lastId": "PYQ-BANK-2026-028"
+      },
+      {
+        "batchId": "AI30-B134",
+        "size": 50,
+        "firstId": "PYQ-BANK-2026-029",
+        "lastId": "PYQ-BANK-2026-080"
+      },
+      {
+        "batchId": "AI30-B135",
+        "size": 50,
+        "firstId": "PYQ-BANK-2026-081",
+        "lastId": "PYQ-BCS43-033"
+      },
+      {
+        "batchId": "AI30-B136",
+        "size": 50,
+        "firstId": "PYQ-BCS43-034",
+        "lastId": "PYQ-BCS43-083"
+      },
+      {
+        "batchId": "AI30-B137",
+        "size": 50,
+        "firstId": "PYQ-BCS43-084",
+        "lastId": "PYQ-BCS43-136"
+      },
+      {
+        "batchId": "AI30-B138",
+        "size": 50,
+        "firstId": "PYQ-BCS43-137",
+        "lastId": "PYQ-BCS43-197"
+      },
+      {
+        "batchId": "AI30-B139",
+        "size": 50,
+        "firstId": "PYQ-BCS43-198",
+        "lastId": "PYQ-BCS44-052"
+      },
+      {
+        "batchId": "AI30-B140",
+        "size": 50,
+        "firstId": "PYQ-BCS44-053",
+        "lastId": "PYQ-BCS44-105"
+      },
+      {
+        "batchId": "AI30-B141",
+        "size": 50,
+        "firstId": "PYQ-BCS44-106",
+        "lastId": "PYQ-BCS44-160"
+      },
+      {
+        "batchId": "AI30-B142",
+        "size": 50,
+        "firstId": "PYQ-BCS44-161",
+        "lastId": "PYQ-BCS45-015"
+      },
+      {
+        "batchId": "AI30-B143",
+        "size": 50,
+        "firstId": "PYQ-BCS45-016",
+        "lastId": "PYQ-BCS45-066"
+      },
+      {
+        "batchId": "AI30-B144",
+        "size": 50,
+        "firstId": "PYQ-BCS45-067",
+        "lastId": "PYQ-BCS45-121"
+      },
+      {
+        "batchId": "AI30-B145",
+        "size": 50,
+        "firstId": "PYQ-BCS45-122",
+        "lastId": "PYQ-BCS45-189"
+      },
+      {
+        "batchId": "AI30-B146",
+        "size": 50,
+        "firstId": "PYQ-BCS45-190",
+        "lastId": "PYQ-BCS47-048"
+      },
+      {
+        "batchId": "AI30-B147",
+        "size": 50,
+        "firstId": "PYQ-BCS47-049",
+        "lastId": "PYQ-BCS47-102"
+      },
+      {
+        "batchId": "AI30-B148",
+        "size": 50,
+        "firstId": "PYQ-BCS47-103",
+        "lastId": "PYQ-BCS47-158"
+      },
+      {
+        "batchId": "AI30-B149",
+        "size": 50,
+        "firstId": "PYQ-BCS47-159",
+        "lastId": "PYQ-NTRCA18-COL-028"
+      },
+      {
+        "batchId": "AI30-B150",
+        "size": 50,
+        "firstId": "PYQ-NTRCA18-COL-029",
+        "lastId": "PYQ-NTRCA18-COL-084"
+      },
+      {
+        "batchId": "AI30-B151",
+        "size": 50,
+        "firstId": "PYQ-NTRCA18-COL-085",
+        "lastId": "PYQ-NTRCA18-SCH-043"
+      },
+      {
+        "batchId": "AI30-B152",
+        "size": 50,
+        "firstId": "PYQ-NTRCA18-SCH-044",
+        "lastId": "PYQ-NTRCA18-SCH-095"
+      },
+      {
+        "batchId": "AI30-B153",
+        "size": 50,
+        "firstId": "PYQ-NTRCA18-SCH-096",
+        "lastId": "PYQ-NTRCA18-SCH2-048"
+      },
+      {
+        "batchId": "AI30-B154",
+        "size": 50,
+        "firstId": "PYQ-NTRCA18-SCH2-049",
+        "lastId": "PYQ-PRIMARY-2023-004"
+      },
+      {
+        "batchId": "AI30-B155",
+        "size": 50,
+        "firstId": "PYQ-PRIMARY-2023-005",
+        "lastId": "PYQ-PRIMARY-2023-057"
+      },
+      {
+        "batchId": "AI30-B156",
+        "size": 50,
+        "firstId": "PYQ-PRIMARY-2023-058",
+        "lastId": "ADMQ-CU035"
+      },
+      {
+        "batchId": "AI30-B157",
+        "size": 50,
+        "firstId": "ADMQ-CU036",
+        "lastId": "ADMQ-CU086"
+      },
+      {
+        "batchId": "AI30-B158",
+        "size": 50,
+        "firstId": "ADMQ-CU087",
+        "lastId": "ADMQ-DU012"
+      },
+      {
+        "batchId": "AI30-B159",
+        "size": 50,
+        "firstId": "ADMQ-DU013",
+        "lastId": "ADMQ-DU065"
+      },
+      {
+        "batchId": "AI30-B160",
+        "size": 50,
+        "firstId": "ADMQ-DU066",
+        "lastId": "ADMQ-DU115"
+      },
+      {
+        "batchId": "AI30-B161",
+        "size": 50,
+        "firstId": "ADMQ-DU116",
+        "lastId": "ADMQ-DU166"
+      },
+      {
+        "batchId": "AI30-B162",
+        "size": 50,
+        "firstId": "ADMQ-DU167",
+        "lastId": "ADMQ-ENG016"
+      },
+      {
+        "batchId": "AI30-B163",
+        "size": 50,
+        "firstId": "ADMQ-ENG017",
+        "lastId": "ADMQ-ENG067"
+      },
+      {
+        "batchId": "AI30-B164",
+        "size": 50,
+        "firstId": "ADMQ-ENG068",
+        "lastId": "ADMQ-ENG117"
+      },
+      {
+        "batchId": "AI30-B165",
+        "size": 50,
+        "firstId": "ADMQ-ENG118",
+        "lastId": "ADMQ-GST042"
+      },
+      {
+        "batchId": "AI30-B166",
+        "size": 50,
+        "firstId": "ADMQ-GST043",
+        "lastId": "ADMQ-GST096"
+      },
+      {
+        "batchId": "AI30-B167",
+        "size": 50,
+        "firstId": "ADMQ-GST097",
+        "lastId": "ADMQ-GST148"
+      },
+      {
+        "batchId": "AI30-B168",
+        "size": 50,
+        "firstId": "ADMQ-GST149",
+        "lastId": "ADMQ-JU052"
+      },
+      {
+        "batchId": "AI30-B169",
+        "size": 50,
+        "firstId": "ADMQ-JU053",
+        "lastId": "ADMQ-JU102"
+      },
+      {
+        "batchId": "AI30-B170",
+        "size": 50,
+        "firstId": "ADMQ-JU103",
+        "lastId": "ADMQ-MED028"
+      },
+      {
+        "batchId": "AI30-B171",
+        "size": 50,
+        "firstId": "ADMQ-MED029",
+        "lastId": "ADMQ-MED078"
+      },
+      {
+        "batchId": "AI30-B172",
+        "size": 50,
+        "firstId": "ADMQ-MED079",
+        "lastId": "ADMQ-NUR003"
+      },
+      {
+        "batchId": "AI30-B173",
+        "size": 50,
+        "firstId": "ADMQ-NUR004",
+        "lastId": "ADMQ-NUR053"
+      },
+      {
+        "batchId": "AI30-B174",
+        "size": 50,
+        "firstId": "ADMQ-NUR054",
+        "lastId": "ADMQ-NUR103"
+      },
+      {
+        "batchId": "AI30-B175",
+        "size": 50,
+        "firstId": "ADMQ-NUR104",
+        "lastId": "ADMQ-RU034"
+      },
+      {
+        "batchId": "AI30-B176",
+        "size": 50,
+        "firstId": "ADMQ-RU035",
+        "lastId": "ADMQ-RU085"
+      },
+      {
+        "batchId": "AI30-B177",
+        "size": 50,
+        "firstId": "ADMQ-RU086",
+        "lastId": "ADMQ-RU135"
+      },
+      {
+        "batchId": "AI30-B178",
+        "size": 15,
+        "firstId": "ADMQ-RU136",
+        "lastId": "ADMQ-RU150"
+      }
+    ]
+  }
+}

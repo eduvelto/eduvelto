@@ -18,6 +18,244 @@
 // and www.eduvelto.pages.dev 301 to the apex host (see onRequest) —
 // Cloudflare analytics showed the same site split across 3 hosts
 // (www 20.57k, pages.dev 2.44k requests), diluting SEO/AdSense.
+// 30 Nov 2026 — REAL 404s for unknown/deleted routes (Honours sweep).
+// Until now the fallback below served /index.html with HTTP 200 for
+// EVERY extensionless path with no prerendered file, so a deleted
+// route such as /bn/class/honours-masters returned 200 with the
+// homepage shell (soft 404 — Google keeps the dead URL indexed).
+// isKnownRoute() below mirrors the client router (src/App.tsx) plus
+// the prerender route lists (scripts/prerender.mjs): a path that
+// matches no known route pattern gets the same SPA shell body, but
+// with status 404 + X-Robots-Tag: noindex, so the React router still
+// renders the branded NotFoundPage (which also sets noindex,nofollow
+// client-side) while crawlers drop the URL. The check runs AFTER the
+// prerender lookup, so a prerendered file always wins, and only when
+// no prerender file exists.
+//
+// KNOWN-ROUTE RULES (conservative — when in doubt, the path is known
+// and keeps 200 + shell):
+//  - '/' and '/:lang' (home) are known.
+//  - A /:lang-prefixed path is known when the bare path is a static
+//    App.tsx route, a listed learn/guides slug, or a :param pattern
+//    (jobs/:exam[/:tab], jobs/:exam/subjects/:subject[/:topic],
+//    admissions/:institution/:unit, library/books/:bookId,
+//    books/:bookId/chapters/:chapterId, lessons/:lessonId,
+//    tools/:slug, convert/:pair, opportunities/:oppId,
+//    learn/practice/:classId/:subjectId[/:chapterId],
+//    smartboard/:boardId, verify/:id, admin/ceo + children).
+//    Params stay OPEN (any slug) — the page itself shows its honest
+//    "not built yet" / "not found" state — EXCEPT class/:slug, whose
+//    slugs are a closed enum (CLASS_LEVELS in src/lib/classLevels.ts):
+//    only class-6-8, class-9-10, hsc, technical, madrasa exist.
+//    honours-masters was deleted 30 Nov 2026 (owner order) and
+//    ClassDashboardPage renders "Class not found" for it, so it 404s.
+//    (class-6-8 has no books and no prerender file, but it IS a live
+//    route, so it stays 200.)
+//  - A BARE (unprefixed) path is known when a top-level App.tsx route
+//    matches it: the LegacyRedirect families (/class/*, /admissions/*,
+//    /jobs/*, /learn/*, /opportunities/*, /library/*, /books/*,
+//    /lessons/*, /health/*, /life/*, /tools/* — any depth, the client
+//    redirects to /bn/...), the alias routes (/bcs, /bank, /primary,
+//    /ntrca, /admission, /guides, /support, ...), and the app/auth
+//    routes (/login, /register, /profile, /dashboard, /student,
+//    /teacher, /guardian, /directory, /subjects/:subjectId,
+//    /quiz/:quizId[/result/:attemptId], /admin/*, /ceo/*,
+//    /exam, /free-quiz, /verify/:id, /mock-exam, /live-exam,
+//    /routine, /progress, /social, /embed/:slug, /offline).
+//    Bare URLs with NO top-level route (e.g. /pricing, /store,
+//    /question-paper-generator — lang-prefixed only, no bare route)
+//    already rendered the client-side NotFoundPage today, so they
+//    404 here too instead of soft-404ing.
+//  - An unsupported first segment (e.g. /xx/tools, /foobar) is
+//    unknown unless it matches a bare route above — LangLayout would
+//    only redirect it to /bn/<same-path>, which 404s as well.
+// 30 Nov 2026 (§3 static-first): public/_routes.json excludes
+// static-asset requests (/*.js, /*.css, /*.html, /assets/*, …)
+// from invoking this Function at all — Pages serves them straight
+// from the asset store, so a page load's ~dozens of asset requests
+// no longer each pay a Function invocation that would only call
+// context.next(). Extensionless page routes, /api/* and
+// /speedtest-upload still invoke the Function (they MUST: the
+// prerender lookup, SPA fallback, real 404s, host unification,
+// geo-lang redirect and tool redirects all live here). One
+// accepted trade-off: a DIRECT .html URL on www/pages.dev no
+// longer 301s to the apex host (nobody links .html URLs —
+// canonical URLs are extensionless and still redirect).
+const SUPPORTED_LANGS = new Set(['bn', 'en', 'hi', 'ar', 'es', 'pt', 'fr', 'id']);
+// Live class levels (src/lib/classLevels.ts CLASS_LEVELS) — the only
+// slugs class/:slug, class/:slug/:tab and class/:slug/subjects/:dept
+// accept. honours-masters + class-1-5 are gone (30 Nov / 27 Nov 2026
+// owner orders); class/class-1-5/* is still a redirect route, handled
+// separately in isKnownLangPrefixed().
+const CLASS_SLUGS = new Set(['class-6-8', 'class-9-10', 'hsc', 'technical', 'madrasa']);
+// Static lang-prefixed routes (App.tsx :lang children, bare paths).
+// Param routes are NOT listed here — see isKnownLangPrefixed().
+const LANG_EXACT = new Set([
+  'search', 'class', 'skills',
+  'admissions', 'admissions/practice-drafts', 'admissions/nursing/mock',
+  'admissions/dashboard', 'admissions/national-university',
+  'admissions/national-university/humanities', 'admissions/national-university/science',
+  'admissions/national-university/business',
+  'jobs', 'jobs/recent-repeated', 'jobs/practice-drafts', 'jobs/syllabus-mock',
+  'jobs/common', 'jobs/dashboard', 'jobs/analysis', 'jobs/planner',
+  'jobs/wrong-answers', 'jobs/circulars', 'jobs/calendar', 'jobs/notifications',
+  'jobs/model-test', 'jobs/viva', 'jobs/career', 'jobs/cv', 'jobs/bcs/practice/english',
+  'question-paper-generator', 'question-maker', 'pricing', 'omr-evaluator',
+  'custom-paper', 'sheet-builder', 'smartboard', 'contribute', 'my-orders', 'whatsapp',
+  'learn', 'learn/practice', 'learn/bcs-english-tense', 'learn/bcs-english-preposition',
+  'guides',
+  'opportunities', 'opportunities/cv-builder', 'opportunities/interview-prep',
+  'opportunities/career-guidance', 'opportunities/entrepreneurship', 'opportunities/income',
+  'library', 'books', 'install', 'ai-teacher', 'ai-assistant',
+  'health', 'health/medicines', 'health/diseases', 'health/doctors',
+  'health/hospitals', 'health/report',
+  'life', 'life/budget', 'life/calculators', 'life/converters', 'life/planner',
+  'life/pdf-tools', 'life/health', 'life/government', 'life/travel', 'life/services',
+  'tools', 'about', 'why-eduvelto', 'founder', 'contact', 'support', 'suggestions',
+  'store', 'privacy-policy', 'terms', 'editorial-policy', 'content-accuracy',
+  'certificate-policy', 'disclaimer',
+  'exam', 'mock-exam', 'live-exam', 'free-quiz', 'progress', 'routine', 'social',
+  'login', 'register', 'register/role', 'teacher/register', 'admission',
+]);
+// learn/<slug> guide pages (App.tsx PublicGuidePage routes).
+const LEARN_GUIDE_SLUGS = new Set([
+  'bcs-preparation-guide', 'bank-job-preparation', 'primary-teacher-preparation',
+  'ntrca-preparation', 'nu-admission-guide', 'english-grammar-basics',
+  'scholarship-guide', 'what-is-ai', 'cv-writing-guide', 'budget-planner-guide',
+  'revision-strategy', 'note-taking-guide', 'time-management-students',
+  'english-writing-basics', 'online-safety-guide', 'bangla-spelling-common-mistakes',
+  'computer-basics-students', 'exam-day-strategy', 'mcq-answering-techniques',
+  'memory-techniques-students', 'study-routine-job-seekers', 'healthy-habits-students',
+  'digital-skills-basics', 'exam-anxiety-management', 'presentation-skills',
+  'group-study-guide', 'english-vocabulary-building', 'effective-reading-habits',
+  'self-motivation-students', 'how-to-use-free-library', 'how-to-use-job-practice',
+  'how-to-use-ai-assistant', 'how-to-use-opportunity-hub', 'how-to-use-life-services',
+  'spoken-english-practice', 'goal-setting-students', 'staying-focused-studying',
+  'sleep-and-study', 'reading-comprehension-strategies', 'learning-with-phone',
+  'asking-questions-class',
+]);
+// guides/<slug> study-guide pages (App.tsx PublicGuidePage routes).
+const GUIDE_SLUGS = new Set([
+  'bcs-bangla-preparation', 'bcs-english-preparation', 'bcs-math-mental-ability',
+  'bcs-science-ict-preparation', 'primary-bangla-english-preparation',
+  'primary-math-gk-preparation', 'primary-viva-preparation', 'bank-math-preparation',
+  'bank-english-gk-preparation', 'ntrca-written-exam-preparation',
+  'ntrca-viva-subject-preparation', 'gst-admission-preparation', 'du-admission-preparation',
+  'nctb-books-study-method', 'nctb-revision-before-exams',
+  'ssc-hsc-gpa-calculation-guide', 'nu-cgpa-calculation-guide',
+  'land-measurement-bangladesh-guide', 'govt-job-age-calculation-guide',
+  'bcs-exam-pattern-strategy-guide', 'safe-pdf-usage-guide', 'loan-emi-calculation-guide',
+  'bmi-healthy-weight-guide', 'age-calculation-guide', 'qr-code-image-tools-guide',
+  'negative-sentences-class-3', 'pdf-compress-guide', 'cv-writing-freshers-guide',
+  'cover-letter-writing-guide', 'typing-speed-improve-guide',
+  'compound-interest-calculation-guide', 'discount-vat-profit-calculation-guide',
+  'image-compress-resize-guide', 'percentage-calculation-guide',
+  'bmr-tdee-calorie-guide', 'digital-signature-maker-guide',
+]);
+// Static bare (unprefixed) routes — top-level App.tsx routes that are
+// NOT covered by the LegacyRedirect families / app-route rules below.
+const BARE_EXACT = new Set([
+  'bcs', 'bank', 'primary', 'ntrca', 'admission', 'guides', 'support',
+  'suggestions', 'skills', 'search', 'about', 'why-eduvelto', 'founder',
+  'contact', 'privacy', 'privacy-policy', 'terms', 'editorial-policy',
+  'content-accuracy', 'certificate-policy', 'disclaimer', 'install',
+  'ai-teacher', 'ai-assistant', 'register', 'register/role', 'login',
+  'offline', 'profile', 'profile/guardian-links', 'dashboard', 'student',
+  'teacher', 'guardian', 'teacher/register', 'directory', 'exam',
+  'free-quiz', 'mock-exam', 'live-exam', 'routine', 'progress', 'social',
+]);
+// First segments whose bare /x/* family always has a top-level
+// LegacyRedirect route (any depth redirects client-side to /bn/...).
+const BARE_WILDCARD_FAMILIES = new Set([
+  'class', 'admissions', 'jobs', 'learn', 'opportunities', 'library',
+  'books', 'lessons', 'health', 'life', 'tools',
+]);
+
+function isKnownLangPrefixed(rest) {
+  if (rest.length === 0) return true; // /:lang home
+  if (LANG_EXACT.has(rest.join('/'))) return true;
+  const [a, b, c, d] = rest;
+  switch (a) {
+    case 'class': {
+      if (b === 'class-1-5') return true; // redirect route, any depth
+      if (!CLASS_SLUGS.has(b)) return false;
+      if (rest.length === 2) return true; // class/:slug
+      if (rest.length === 3) return true; // class/:slug/:tab
+      return rest.length === 4 && c === 'subjects'; // class/:slug/subjects/:dept
+    }
+    case 'admissions': {
+      if (rest.length === 3) return true; // :institution/:unit, incl. national-university/:tab
+      if (b === 'national-university' && d === 'subjects') {
+        return rest.length === 5 || rest.length === 6; // .../subjects/:subject[/:topic]
+      }
+      return false;
+    }
+    case 'jobs': {
+      if (rest.length === 2) return true; // jobs/:exam
+      if (rest.length === 3) return true; // jobs/:exam/:tab
+      if (rest.length === 4) {
+        // jobs/:exam/subjects/:subject, jobs/:exam/written/:questionId,
+        // jobs/wrong-answers/practice/:topicId, jobs/grade-11-20/posts/:postSlug
+        return (
+          c === 'subjects' || c === 'written' ||
+          (b === 'wrong-answers' && c === 'practice') ||
+          (b === 'grade-11-20' && c === 'posts')
+        );
+      }
+      if (rest.length === 5) {
+        // jobs/:exam/subjects/:subject/:topic,
+        // jobs/bcs/practice/english/:category
+        return c === 'subjects' || (b === 'bcs' && c === 'practice' && d === 'english');
+      }
+      return false;
+    }
+    case 'learn': {
+      if (b === 'practice') return rest.length === 4 || rest.length === 5;
+      return rest.length === 2 && LEARN_GUIDE_SLUGS.has(b);
+    }
+    case 'guides':
+      return rest.length === 2 && GUIDE_SLUGS.has(b);
+    case 'opportunities':
+    case 'library':
+    case 'lessons':
+    case 'tools':
+    case 'convert':
+    case 'smartboard':
+    case 'verify':
+      return rest.length === 2; // :param id/slug/pair
+    case 'books':
+      return rest.length === 2 || (rest.length === 4 && c === 'chapters');
+    default:
+      return false;
+  }
+}
+
+function isKnownBare(segs) {
+  const [a, , c] = segs;
+  if (BARE_WILDCARD_FAMILIES.has(a)) return true;
+  if (a === 'admin' || a === 'ceo') return true; // /admin, /admin/*, /ceo, /ceo/*
+  if (BARE_EXACT.has(segs.join('/'))) return true;
+  if (a === 'subjects' && segs.length === 2) return true; // /subjects/:subjectId
+  if (a === 'quiz') {
+    return segs.length === 2 || (segs.length === 4 && c === 'result');
+  }
+  if (a === 'verify' && segs.length === 2) return true; // /verify/:id
+  if (a === 'embed' && segs.length === 2) return true; // /embed/:slug
+  return false;
+}
+
+/** Pure route matcher (exported for unit testing): does this
+ *  trailing-slash-normalised pathname match a known client route?
+ *  Returns false only for paths the React router would render as
+ *  NotFoundPage (or redirect to a path that would). */
+export function isKnownRoute(cleanPath) {
+  if (cleanPath === '/') return true;
+  const segs = cleanPath.split('/').filter(Boolean);
+  if (segs.length === 0) return true;
+  if (SUPPORTED_LANGS.has(segs[0])) return isKnownLangPrefixed(segs.slice(1));
+  return isKnownBare(segs);
+}
+
 export async function onRequest(context) {
   const url = new URL(context.request.url);
   // Host unification FIRST, before any asset/prerender/SPA logic:
@@ -126,7 +364,24 @@ export async function onRequest(context) {
   if (prerendered.ok) {
     return prerendered;
   }
-  // No prerendered file (client-side route) — SPA entry point, so the
-  // React router takes over.
-  return context.env.ASSETS.fetch(new URL('/index.html', url));
+  // No prerendered file. A known client-side route gets the SPA entry
+  // point (200) so the React router takes over; anything else is an
+  // unknown/deleted route — same shell body, but a real 404 with
+  // X-Robots-Tag: noindex so crawlers drop it instead of indexing
+  // the homepage shell (soft 404). The shell is buffered to text so
+  // the response carries no stale Content-Length from the asset
+  // fetch; Cache-Control: no-store keeps a 404 from sticking after
+  // the route is (re)added.
+  if (isKnownRoute(cleanPath)) {
+    return context.env.ASSETS.fetch(new URL('/index.html', url));
+  }
+  const shell = await context.env.ASSETS.fetch(new URL('/index.html', url));
+  return new Response(await shell.text(), {
+    status: 404,
+    headers: {
+      'Content-Type': 'text/html; charset=utf-8',
+      'X-Robots-Tag': 'noindex',
+      'Cache-Control': 'no-store',
+    },
+  });
 }

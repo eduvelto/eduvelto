@@ -129,6 +129,23 @@ export function validateWrittenFeedbackContext(
   return { ok: true, value };
 }
 
+/** FNV-1a 32-bit hash, hex — a cache key, not a security hash. */
+export function hashChatRequest(req: ValidChatRequest, model: string): string {
+  const canonical = JSON.stringify({
+    model,
+    mode: req.mode,
+    lang: req.lang,
+    messages: req.messages,
+    context: req.context ?? null,
+  });
+  let h = 0x811c9dc5;
+  for (let i = 0; i < canonical.length; i++) {
+    h ^= canonical.charCodeAt(i);
+    h = Math.imul(h, 0x01000193);
+  }
+  return (h >>> 0).toString(16).padStart(8, '0');
+}
+
 /** Map a Gemini HTTP status to the error the client understands. */
 export function mapProviderStatus(status: number): 'quota-exhausted' | 'provider-error' {
   return status === 429 ? 'quota-exhausted' : 'provider-error';

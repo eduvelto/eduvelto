@@ -1,0 +1,212 @@
+// Eduvelto — dictionary word pages tests (Dictionary v1, 30 Nov 2026).
+//
+// Guards the data contract and the first paint: exactly 1,000
+// entries, no duplicate words, every entry complete (w/pos/def/bn/ex),
+// URL-safe unique slugs, and the word + index pages rendering a
+// sample of words in both languages. renderToString runs in plain
+// node (no jsdom — the repo has none), following the
+// legalPages.test.ts pattern: useAuth is mocked (logged out), the
+// window is faked per language, and modules are re-imported per
+// scenario so the provider reads the fresh fake window. Effects do
+// not run under renderToString, so this proves the FIRST paint —
+// the copy a crawler and a first visitor see.
+//
+// HONESTY: no entry is ever claimed "verified" — the tests assert
+// the word "verified" appears nowhere in the rendered pages.
+
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { renderToString } from 'react-dom/server';
+import React from 'react';
+import { MemoryRouter, Route, Routes } from 'react-router-dom';
+import { HelmetProvider } from 'react-helmet-async';
+import {
+  DICTIONARY_WORDS,
+  DICTIONARY_WORD_COUNT,
+  dictionaryNeighbours,
+  dictionaryRoutes,
+  dictionarySlug,
+  dictionaryWordBySlug,
+} from '../dictionary';
+
+vi.mock('../../lib/auth', () => ({
+  useAuth: () => ({ user: null, profile: null, saveProfile: vi.fn(() => Promise.resolve()) }),
+}));
+
+type Lang = 'bn' | 'en';
+
+function setupWindow(lang: Lang) {
+  (globalThis as unknown as { window: unknown }).window = {
+    location: { pathname: `/${lang}`, search: '', href: `https://eduvelto.com/${lang}` },
+    localStorage: {
+      getItem: () => null,
+      setItem: () => {},
+    },
+    history: { replaceState: () => {} },
+  };
+  (globalThis as unknown as { document: unknown }).document = {
+    documentElement: { lang: '' },
+  };
+}
+
+afterEach(() => {
+  delete (globalThis as unknown as { window?: unknown }).window;
+  delete (globalThis as unknown as { document?: unknown }).document;
+});
+
+async function renderAt(lang: Lang, initialEntry: string, routePath: string, modulePath: string): Promise<string> {
+  setupWindow(lang);
+  vi.resetModules();
+  const { LanguageProvider } = await import('../../i18n/LanguageContext');
+  const mod = await import(modulePath);
+  const Comp = mod.default as React.ComponentType;
+  return renderToString(
+    React.createElement(
+      HelmetProvider,
+      null,
+      React.createElement(
+        MemoryRouter,
+        { initialEntries: [initialEntry] },
+        React.createElement(
+          LanguageProvider,
+          null,
+          React.createElement(
+            Routes,
+            null,
+            React.createElement(Route, { path: routePath, element: React.createElement(Comp) }),
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+const KNOWN_POS = new Set(['n', 'v', 'adj', 'adv', 'pron', 'prep', 'det', 'num', 'conj', 'aux']);
+
+describe('dictionary data — integrity (1,000 entries)', () => {
+  it('has exactly 1,000 entries', () => {
+    expect(DICTIONARY_WORDS).toHaveLength(DICTIONARY_WORD_COUNT);
+    expect(DICTIONARY_WORD_COUNT).toBe(1000);
+  });
+
+  it('has no duplicate words', () => {
+    const words = DICTIONARY_WORDS.map((e) => e.w);
+    expect(new Set(words).size).toBe(words.length);
+  });
+
+  it('every entry has w/pos/def/bn/ex, all non-empty', () => {
+    for (const entry of DICTIONARY_WORDS) {
+      for (const field of ['w', 'pos', 'def', 'bn', 'ex'] as const) {
+        expect(typeof entry[field], `${entry.w} missing ${field}`).toBe('string');
+        expect(entry[field].trim().length, `${entry.w} empty ${field}`).toBeGreaterThan(0);
+      }
+      expect(KNOWN_POS.has(entry.pos), `${entry.w} has unknown pos "${entry.pos}"`).toBe(true);
+    }
+  });
+
+  it('slugs are URL-safe and unique', () => {
+    const slugs = DICTIONARY_WORDS.map((e) => dictionarySlug(e.w));
+    for (const slug of slugs) {
+      expect(slug, `unsafe slug "${slug}"`).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
+    }
+    expect(new Set(slugs).size).toBe(slugs.length);
+  });
+
+  it('IPA, when present, is wrapped in slashes and never invented-empty', () => {
+    for (const entry of DICTIONARY_WORDS) {
+      if (entry.ipa === undefined) continue;
+      expect(entry.ipa, `${entry.w} bad ipa`).toMatch(/^\/[^/]+\/$/);
+    }
+  });
+
+  it('the two top-up words (is, are) are present', () => {
+    expect(dictionaryWordBySlug('is')?.def).toContain("verb be");
+    expect(dictionaryWordBySlug('are')?.def).toContain("verb be");
+  });
+});
+
+describe('dictionary lib — lookup and routes', () => {
+  it('finds a word by slug, case-insensitively', () => {
+    expect(dictionaryWordBySlug('book')?.bn).toBe('বই');
+    expect(dictionaryWordBySlug('Book')?.w).toBe('book');
+    expect(dictionaryWordBySlug('BOOK')?.w).toBe('book');
+  });
+
+  it('returns undefined for an unknown slug (never a guessed entry)', () => {
+    expect(dictionaryWordBySlug('not-a-real-word')).toBeUndefined();
+    expect(dictionaryWordBySlug('')).toBeUndefined();
+  });
+
+  it('exposes 1,000 unique /dictionary/<word> routes', () => {
+    const routes = dictionaryRoutes();
+    expect(routes).toHaveLength(1000);
+    expect(new Set(routes).size).toBe(1000);
+    for (const route of routes) {
+      expect(route).toMatch(/^\/dictionary\/[a-z0-9]+(-[a-z0-9]+)*$/);
+    }
+    expect(routes).toContain('/dictionary/book');
+    expect(routes).toContain('/dictionary/the');
+    expect(routes).toContain('/dictionary/is');
+    expect(routes).toContain('/dictionary/are');
+  });
+
+  it('neighbours are the adjacent entries in file order', () => {
+    const first = DICTIONARY_WORDS[0];
+    const { prev, next } = dictionaryNeighbours(first.w);
+    expect(prev).toBeUndefined();
+    expect(next?.w).toBe(DICTIONARY_WORDS[1].w);
+    const last = DICTIONARY_WORDS[DICTIONARY_WORDS.length - 1];
+    const lastNeighbours = dictionaryNeighbours(last.w);
+    expect(lastNeighbours.next).toBeUndefined();
+    expect(lastNeighbours.prev?.w).toBe(DICTIONARY_WORDS[DICTIONARY_WORDS.length - 2].w);
+    expect(dictionaryNeighbours('no-such-word')).toEqual({ prev: undefined, next: undefined });
+  });
+});
+
+const SAMPLE_WORDS = ['the', 'book', 'water', 'is', 'are', 'teacher'] as const;
+
+describe('dictionary word page — first paint (both languages)', () => {
+  it.each(SAMPLE_WORDS)('renders "%s" with meaning, definition and example', async (word) => {
+    const entry = dictionaryWordBySlug(word)!;
+    for (const lang of ['bn', 'en'] as const) {
+      const html = await renderAt(
+        lang,
+        `/${lang}/dictionary/${word}`,
+        '/:lang/dictionary/:word',
+        '../../pages/DictionaryWordPage',
+      );
+      expect(html, `${word} (${lang}) word`).toContain(entry.w);
+      expect(html, `${word} (${lang}) Bangla meaning`).toContain(entry.bn);
+      expect(html, `${word} (${lang}) definition`).toContain(entry.def);
+      expect(html, `${word} (${lang}) example`).toContain(entry.ex);
+      if (entry.ipa) {
+        expect(html, `${word} (${lang}) pronunciation`).toContain(entry.ipa);
+      }
+      expect(html, `${word} (${lang}) index link`).toContain('href="/dictionary"');
+      expect(html, `${word} (${lang}) must never claim verified`).not.toContain('verified');
+      expect(html, `${word} (${lang}) must never claim verified (bn)`).not.toContain('যাচাইকৃত');
+    }
+  });
+
+  it('unknown slug renders the honest not-found state', async () => {
+    const bn = await renderAt('bn', '/bn/dictionary/not-a-real-word', '/:lang/dictionary/:word', '../../pages/DictionaryWordPage');
+    expect(bn).toContain('শব্দ পাওয়া যায়নি');
+    expect(bn).toContain('href="/dictionary"');
+    const en = await renderAt('en', '/en/dictionary/not-a-real-word', '/:lang/dictionary/:word', '../../pages/DictionaryWordPage');
+    expect(en).toContain('Word not found');
+  });
+});
+
+describe('dictionary index page — first paint (both languages)', () => {
+  it('lists the words with links to their pages', async () => {
+    for (const lang of ['bn', 'en'] as const) {
+      const html = await renderAt(lang, `/${lang}/dictionary`, '/:lang/dictionary', '../../pages/DictionaryIndexPage');
+      expect(html, `index (${lang}) count`).toContain(lang === 'bn' ? '১০০০' : '1,000');
+      expect(html, `index (${lang}) book link`).toContain(`href="/${lang}/dictionary/book"`);
+      expect(html, `index (${lang}) honesty note`).toContain(
+        lang === 'bn' ? 'সম্পূর্ণ অভিধান নয়' : 'Not a complete dictionary',
+      );
+      expect(html, `index (${lang}) must never claim verified`).not.toContain('verified');
+      expect(html, `index (${lang}) must never claim verified (bn)`).not.toContain('যাচাইকৃত');
+    }
+  });
+});

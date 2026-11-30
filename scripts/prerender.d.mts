@@ -76,6 +76,7 @@ export function getGuideSlugs(source: string): string[];
 export function getGuidePaths(source: string): string[];
 export function getAcademicPracticePaths(source: string): string[];
 export function getToolPaths(source: string): string[];
+export function getDictionaryWordPaths(wordsJson: unknown): string[];
 export function getConvertPairPaths(source: string): string[];
 export function isPhasedPath(barePath: string): boolean;
 export function langsForPath(barePath: string): string[];

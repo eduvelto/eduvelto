@@ -8,10 +8,19 @@
 // counted.
 import { useEffect } from 'react';
 import { recordDailyVisit } from '../lib/visitCounter';
+import { getCurrentDegradation, shouldSkipNonEssentialWrite } from '../lib/trafficMonitor';
 
 export function VisitCounter() {
   useEffect(() => {
-    void recordDailyVisit();
+    // Traffic management (§8, 30 Nov 2026): at critical+ the daily
+    // visitor-count write is paused — the highest-volume
+    // non-essential write (1/unique visitor/day). The localStorage
+    // guard is NOT set when skipped, so the visit retries on the
+    // next load once degradation clears.
+    void (async () => {
+      if (shouldSkipNonEssentialWrite(await getCurrentDegradation())) return;
+      await recordDailyVisit();
+    })();
   }, []);
   return null;
 }

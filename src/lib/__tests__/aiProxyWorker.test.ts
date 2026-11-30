@@ -8,7 +8,7 @@
 // error body, and a distinct error for an upstream timeout.
 
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import worker from '../../../workers/ai-proxy/src/index';
+import worker, { resetAiProxyState } from '../../../workers/ai-proxy/src/index';
 
 const ORIGIN = 'https://eduvelto.com';
 const ENV = { GEMINI_API_KEY: 'test-key-not-real' };
@@ -39,6 +39,10 @@ function geminiError(status: number): Response {
 
 afterEach(() => {
   vi.unstubAllGlobals();
+  vi.useRealTimers();
+  // Module-level Worker state (rate-limit buckets, response cache,
+  // usage counters, per-IP daily counts) must never leak across tests.
+  resetAiProxyState();
 });
 
 describe('POST /api/chat — retry + upstream status (audit M1)', () => {
@@ -201,5 +205,109 @@ describe('origin allowlist + rate limit (owner order, 27 Nov 2026)', () => {
     const resB = await worker.fetch(requestWithIp(INVALID_BODY, '203.0.113.8', ORIGIN), ENV);
     expect(resB.status).toBe(400);
     expect(fetchImpl).not.toHaveBeenCalled();
+  });
+});
+
+// Cost protection added 30 Nov 2026 (Worker K, §6): in-memory response
+// cache, per-IP daily cap, and the GET /api/usage monitoring hook.
+describe('response cache + per-IP daily cap + /api/usage', () => {
+  it('answers an identical prompt from the cache with no second upstream call', async () => {
+    const ip = '203.0.113.11';
+    const fetchImpl = vi.fn().mockResolvedValue(geminiOk('cached answer'));
+    vi.stubGlobal('fetch', fetchImpl);
+    const first = await worker.fetch(requestWithIp(VALID_BODY, ip, ORIGIN), ENV);
+    expect(first.status).toBe(200);
+    expect(await first.json()).toEqual({ reply: 'cached answer', provider: 'gemini' });
+    const second = await worker.fetch(requestWithIp(VALID_BODY, ip, ORIGIN), ENV);
+    expect(second.status).toBe(200);
+    expect(await second.json()).toEqual({ reply: 'cached answer', provider: 'gemini' });
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+  });
+
+  it('calls upstream again for a different prompt', async () => {
+    const ip = '203.0.113.12';
+    const fetchImpl = vi.fn().mockResolvedValue(geminiOk('ok'));
+    vi.stubGlobal('fetch', fetchImpl);
+    await worker.fetch(requestWithIp(VALID_BODY, ip, ORIGIN), ENV);
+    await worker.fetch(
+      requestWithIp({ messages: [{ role: 'user', text: 'A different question?' }], lang: 'en' }, ip, ORIGIN),
+      ENV,
+    );
+    expect(fetchImpl).toHaveBeenCalledTimes(2);
+  });
+
+  it('caps one IP at 100 upstream requests/day and reports daily-limit (not rate-limited)', async () => {
+    // The 20/min limit fires first in real time, so advance fake time
+    // 61s between batches of 20 to slide the minute window past.
+    vi.useFakeTimers();
+    try {
+      const ip = '203.0.113.13';
+      // Fresh Response per call: a Response body can be consumed only
+      // once, so mockResolvedValue with one shared Response would 502
+      // ('empty-reply') from the second call on.
+      const fetchImpl = vi.fn().mockImplementation(() => Promise.resolve(geminiOk('ok')));
+      vi.stubGlobal('fetch', fetchImpl);
+      for (let batch = 0; batch < 5; batch++) {
+        for (let i = 0; i < 20; i++) {
+          const r = await worker.fetch(
+            requestWithIp(
+              { messages: [{ role: 'user', text: `daily cap q batch ${batch} n ${i}` }], lang: 'en' },
+              ip,
+              ORIGIN,
+            ),
+            ENV,
+          );
+          expect(r.status).toBe(200);
+        }
+        vi.advanceTimersByTime(61_000);
+      }
+      expect(fetchImpl).toHaveBeenCalledTimes(100);
+      const over = await worker.fetch(
+        requestWithIp({ messages: [{ role: 'user', text: 'one more question' }], lang: 'en' }, ip, ORIGIN),
+        ENV,
+      );
+      expect(over.status).toBe(429);
+      expect(await over.json()).toEqual({ error: 'daily-limit' });
+      expect(Number(over.headers.get('Retry-After'))).toBeGreaterThan(0);
+      expect(fetchImpl).toHaveBeenCalledTimes(100); // no 101st upstream call
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('GET /api/usage reports isolate-local counters (requests, cache hits, upstream calls)', async () => {
+    const ip = '203.0.113.14';
+    const fetchImpl = vi.fn().mockResolvedValue(geminiOk('usage answer'));
+    vi.stubGlobal('fetch', fetchImpl);
+    await worker.fetch(requestWithIp(VALID_BODY, ip, ORIGIN), ENV);
+    await worker.fetch(requestWithIp(VALID_BODY, ip, ORIGIN), ENV); // cache hit
+    const usageReq = new Request('https://eduvelto-ai-proxy.eduvelto.workers.dev/api/usage', {
+      method: 'GET',
+      headers: { Origin: ORIGIN },
+    });
+    const res = await worker.fetch(usageReq, ENV);
+    expect(res.status).toBe(200);
+    const body = (await res.json()) as Record<string, unknown>;
+    expect(body.requests).toBe(2);
+    expect(body.cacheHits).toBe(1);
+    expect(body.upstreamCalls).toBe(1);
+    expect(typeof body.scope).toBe('string');
+    expect((body.scope as string)).toContain('per-isolate');
+    expect(JSON.stringify(body)).not.toContain('2 + 2');
+  });
+
+  it('GET /api/usage never exposes prompts, replies or IPs', async () => {
+    const res = await worker.fetch(
+      new Request('https://eduvelto-ai-proxy.eduvelto.workers.dev/api/usage', {
+        method: 'GET',
+        headers: { Origin: ORIGIN },
+      }),
+      ENV,
+    );
+    expect(res.status).toBe(200);
+    const body = (await res.json()) as Record<string, unknown>;
+    expect(body).not.toHaveProperty('messages');
+    expect(body).not.toHaveProperty('reply');
+    expect(body).not.toHaveProperty('ip');
   });
 });

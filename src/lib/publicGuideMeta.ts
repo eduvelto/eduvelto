@@ -1068,9 +1068,9 @@ export const PUBLIC_GUIDE_META: PublicGuideMeta[] = [
     crumbBn: 'GPA হিসাব',
     category: 'admission',
     descriptionBn:
-      'SSC ও HSC-তে GPA কীভাবে হিসাব হয় — গ্রেড পয়েন্ট তালিকা, ৬টি মূল বিষয় ও চতুর্থ বিষয়ের অতিরিক্ত নম্বরের নিয়ম।',
+      'SSC ও HSC-তে GPA কীভাবে হিসাব হয় — গ্রেড পয়েন্ট তালিকা, SSC-তে ৯টি ও HSC-তে ৬টি মূল বিষয়, আর চতুর্থ বিষয়ের অতিরিক্ত নম্বরের নিয়ম।',
     descriptionEn:
-      'How GPA is calculated in SSC and HSC — the grade-point table, the 6 main subjects and the 4th-subject extra-points rule.',
+      'How GPA is calculated in SSC and HSC — the grade-point table, 9 main subjects in SSC and 6 in HSC, and the 4th-subject extra-points rule.',
     readTimeMinutes: 6,
     updatedAt: '2026-11-28',
     needsReview: [],
@@ -1137,9 +1137,9 @@ export const PUBLIC_GUIDE_META: PublicGuideMeta[] = [
     crumbBn: 'চাকরির বয়স',
     category: 'tools',
     descriptionBn:
-      'সরকারি চাকরির আবেদনে বয়স কীভাবে হিসাব হয় — সাধারণ সীমা ৩০ বছর, মুক্তিযোদ্ধা কোটা ৩২ বছর ও আবেদনের নিয়ম।',
+      'সরকারি চাকরির আবেদনে বয়স কীভাবে হিসাব হয় — সাধারণ সীমা ৩২ বছর, BCS-এ ২১–৩২ বছর ও আবেদনের নিয়ম।',
     descriptionEn:
-      'How age is counted for government job applications — the general 30-year limit, the 32-year freedom-fighter quota and the rules.',
+      'How age is counted for government job applications — the general 32-year limit, 21–32 years for BCS, and the rules.',
     readTimeMinutes: 6,
     updatedAt: '2026-11-28',
     needsReview: [],

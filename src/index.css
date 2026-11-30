@@ -567,6 +567,22 @@ a:hover {
   border: 1px solid var(--line-strong);
   color: var(--muted);
 }
+/* AI-checked badge (30 Nov 2026): teal OUTLINE — deliberately NOT
+   the Verified green/gold fill, so a reader can never mistake an AI
+   screen for human verification. */
+.ev-chip-teal-outline {
+  background: var(--card);
+  border: 1px solid var(--teal);
+  color: var(--teal-text);
+}
+/* Long paper codes (e.g. MADRASA-ALIM-INFORMATION-AND-COMMUNICATION-TECHNOLOGY)
+   must wrap inside book cards: with .ev-chip's white-space: nowrap the chip
+   forced the library card grid wider than the viewport (8px overflow on
+   desktop 1280, 111px on mobile 390, /bn/library only). */
+.ev-chip-wrap {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
 .ev-chip-btn {
   all: unset;
   display: inline-flex;

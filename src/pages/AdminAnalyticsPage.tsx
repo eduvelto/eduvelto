@@ -19,6 +19,8 @@ import {
 import { useLanguage } from '../i18n/LanguageContext';
 import { EmptyAdminBox, requireDb } from '../components/AdminShared';
 import { CeoEmpty, CeoSectionHead, CeoStatTile, CEO_ICON } from '../components/CeoShared';
+import TrafficAlertsSection from '../components/TrafficAlertsSection';
+import { evaluateLocalUsage } from '../lib/trafficMonitor';
 
 type Period = '30d' | '3m' | '1y';
 
@@ -33,14 +35,24 @@ export default function AdminAnalyticsPage() {
 
   useEffect(() => {
     let cancelled = false;
-    void (async () => {
-      try {
-        const c = await getCeoCounts(requireDb());
-        if (!cancelled) setCounts(c);
-      } catch {
-        if (!cancelled) setError(t({ bn: 'সংখ্যা লোড করা যায়নি — পরে আবার চেষ্টা করুন।', en: 'Counts could not be loaded — please try again later.' }));
-      }
-    })();
+    // §8.3 degradation (30 Nov 2026): getCeoCounts() costs 4x count() —
+    // the most expensive read on this page and non-essential for the
+    // admin view. While this browser's usage is at 'critical' (85%) or
+    // above, skip it entirely; the tiles show '—' with the quota note.
+    // The visitor tiles below are 2 cheap getDocs and are NOT skipped.
+    const degraded = evaluateLocalUsage().degradation.reduceNonEssentialDbOps;
+    if (degraded) {
+      setCounts(null);
+    } else {
+      void (async () => {
+        try {
+          const c = await getCeoCounts(requireDb());
+          if (!cancelled) setCounts(c);
+        } catch {
+          if (!cancelled) setError(t({ bn: 'সংখ্যা লোড করা যায়নি — পরে আবার চেষ্টা করুন।', en: 'Counts could not be loaded — please try again later.' }));
+        }
+      })();
+    }
     void (async () => {
       try {
         const db = requireDb();
@@ -69,6 +81,8 @@ export default function AdminAnalyticsPage() {
   return (
     <div>
       <h1 className="ev-admin-page-title">{t({ bn: 'বিশ্লেষণ ও রিপোর্ট', en: 'Analytics & Reports' })}</h1>
+
+      <TrafficAlertsSection />
 
       <div className="ev-ceo-tabs" role="tablist" aria-label={t({ bn: 'সময়কাল', en: 'Period' })}>
         {(['30d', '3m', '1y'] as Period[]).map((p) => (

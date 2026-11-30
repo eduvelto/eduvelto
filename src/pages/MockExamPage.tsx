@@ -41,8 +41,8 @@ import {
   MOCK_CATEGORIES,
   NEGATIVE_MARKING_OPTIONS,
   analyseGeneralMockResult,
+  getVerifiedMockBundlesCached,
   groupBundlesByCategory,
-  listVerifiedMockBundles,
   loadMockBundleForRun,
   loadMockKeyAfterSubmit,
   scoreGeneralMock,
@@ -121,7 +121,9 @@ export default function MockExamPage() {
     }
     let cancelled = false;
     setPhase('loading');
-    listVerifiedMockBundles()
+    // Session-cached hub list (§4, 30 Nov 2026): one catalog read
+    // per session, not one per mount / back-to-hub.
+    getVerifiedMockBundlesCached()
       .then((list) => {
         if (cancelled) return;
         setBundles(list);
@@ -286,7 +288,7 @@ export default function MockExamPage() {
     setResult(null);
     setPhase(user ? 'loading' : 'hub');
     if (user) {
-      listVerifiedMockBundles()
+      getVerifiedMockBundlesCached()
         .then((list) => {
           setBundles(list);
           setPhase('hub');
