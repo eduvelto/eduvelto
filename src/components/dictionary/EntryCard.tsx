@@ -20,6 +20,7 @@ import { dictionaryPosLabel } from '../../lib/dictionaryPaths';
 import type { WorldDictionaryEntry } from '../../lib/dictionaryWorld';
 import { DICTIONARY_BRAND } from '../../lib/dictionaryWorld';
 import { bnExampleRecordFor } from '../../lib/dictionaryBnExamples';
+import { wordFamilyRecordFor } from '../../lib/dictionaryWordFamily';
 import { UnreviewedCaveat, VerificationBadge } from './VerificationBadge';
 import { dictButtonGhostStyle, dictButtonPrimaryStyle, dictCardStyle } from './dictionaryStyles';
 import { loadLocalVocabStore, saveLocalVocabStore, saveVocabWord } from '../../lib/dictionaryVocab';
@@ -55,6 +56,9 @@ export function EntryCard({ entry }: { entry: WorldDictionaryEntry }) {
   // Step 3 (1 Dec 2026): Bangla example translation, ONLY for the 100
   // verified words — AI-authored, labelled as not verified.
   const bnExample = bnExampleRecordFor(entry.headword);
+  // Step 4 (1 Dec 2026): verified word-family forms, ONLY for the
+  // 26 verified words that have them — two sources agreeing.
+  const familyRecord = wordFamilyRecordFor(entry.headword);
 
   function listen(rate: number): void {
     const ok = speakGeneratedAudio(entry.headword, { rate });
@@ -187,6 +191,12 @@ export function EntryCard({ entry }: { entry: WorldDictionaryEntry }) {
         <p style={{ fontSize: baseFont, lineHeight: 1.7 }}>
           <strong>{t({ bn: 'বিপরীত শব্দ: ', en: 'Antonyms: ' })}</strong>
           {entry.antonyms.join(', ')}
+        </p>
+      ) : null}
+      {!simple && familyRecord && familyRecord.forms.length > 0 ? (
+        <p style={{ fontSize: baseFont, lineHeight: 1.7 }}>
+          <strong>{t({ bn: 'শব্দ-পরিবার: ', en: 'Word family: ' })}</strong>
+          {familyRecord.forms.join(', ')}
         </p>
       ) : null}
       {!simple && entry.etymology ? (

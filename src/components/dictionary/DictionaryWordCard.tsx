@@ -14,8 +14,12 @@
 //   1,000 words (Oxford 5000 + CEFR-J 1.5 + Octanove C1/C2, two lists
 //   agreeing, Oxford precedence on conflict). The other 71 words
 //   show NO level — never a guessed one. No syllables, UK/US audio
-//   variants, word-family, collocation or etymology data — those
-//   sections are OMITTED, not faked (owner brief §7).
+//   variants, collocation or etymology data — those sections are
+//   OMITTED, not faked (owner brief §7). Word family: Step 4
+//   (1 Dec 2026) added verified derivational forms for 26 of the
+//   100 verified words (Open English WordNet + Wiktionary, two
+//   sources agreeing); every other word shows the honest
+//   not-recorded note, never an invented form.
 // - Synonyms: the synonym batch is empty (0 records), so the tab says
 //   so plainly. Antonyms: no data anywhere — same honest state.
 // - Audio is the browser's generated text-to-speech, labelled as such.
@@ -36,6 +40,7 @@ import { verificationRecordFor } from '../../lib/dictionaryWorld';
 import { synonymRecordFor } from '../../lib/dictionarySynonyms';
 import { cefrRecordFor } from '../../lib/dictionaryCefr';
 import { bnExampleRecordFor } from '../../lib/dictionaryBnExamples';
+import { wordFamilyRecordFor } from '../../lib/dictionaryWordFamily';
 import {
   addVocabToList,
   loadLocalVocabStore,
@@ -94,6 +99,9 @@ export function DictionaryWordCard({
   const record = synonymRecordFor(entry.headword);
   const cefrRecord = cefrRecordFor(entry.headword);
   const bnExample = bnExampleRecordFor(entry.headword);
+  // Step 4 (1 Dec 2026): verified word-family forms, ONLY for the
+  // 26 verified words that have them — two sources agreeing.
+  const familyRecord = wordFamilyRecordFor(entry.headword);
   const vRecord = verificationRecordFor(entry.headword);
   const examples = entry.meanings.flatMap((m) => m.examples ?? []);
 
@@ -375,6 +383,35 @@ export function DictionaryWordCard({
 
       {tab === 'related' ? (
         <div>
+          {familyRecord?.forms && familyRecord.forms.length > 0 ? (
+            <div>
+              <p className="ev-dict-note" style={{ marginBottom: 8 }}>
+                <strong>{t({ bn: 'শব্দ-পরিবার: ', en: 'Word family: ' })}</strong>
+                {t({
+                  bn: 'এই রূপগুলো দুটি স্বতন্ত্র উৎস (Open English WordNet + Wiktionary) দিয়ে যাচাই করা।',
+                  en: 'These forms are verified against two independent sources (Open English WordNet + Wiktionary).',
+                })}
+              </p>
+              <div className="ev-dict-related">
+                {familyRecord.forms.map((w) =>
+                  dictionaryWordBySlug(w) ? (
+                    <Link key={w} to={langUrl(dictionaryWordPath(w), lang)}>
+                      {w}
+                    </Link>
+                  ) : (
+                    <span key={w}>{w}</span>
+                  ),
+                )}
+              </div>
+            </div>
+          ) : (
+            <p className="ev-dict-note">
+              {t({
+                bn: 'এই শব্দের শব্দ-পরিবার এখনো রেকর্ড হয়নি — যাচাই হলে এখানে যোগ হবে।',
+                en: 'No word family recorded for this word yet — it will appear here once verified.',
+              })}
+            </p>
+          )}
           {related.length > 0 ? (
             <div className="ev-dict-related">
               {related.map((r) => (
@@ -391,8 +428,8 @@ export function DictionaryWordCard({
           )}
           <p className="ev-dict-note">
             {t({
-              bn: 'সম্পর্কিত শব্দ মানে একই অক্ষরের ও আগের-পরের শব্দ — শব্দ-পরিবারের তথ্য এলে এখানে দেখানো হবে।',
-              en: 'Related words are same-letter and neighbouring words — real word-family data will appear here when recorded.',
+              bn: 'সম্পর্কিত শব্দ মানে একই অক্ষরের ও আগের-পরের শব্দ।',
+              en: 'Related words are same-letter and neighbouring words.',
             })}
           </p>
         </div>

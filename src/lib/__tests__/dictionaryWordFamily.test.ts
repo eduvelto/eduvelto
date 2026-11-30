@@ -1,0 +1,87 @@
+// Eduvelto — Word Family tests (Dictionary Gaps Step 4, 1 Dec 2026).
+//
+// Pins the word-family overlay: 26 of the 100 verified words carry
+// verified derivational forms (34 pairs total), each form a
+// single-word a-z/hyphen string, never the word itself, at most 10
+// per word, with the two-source attribution. Every other word —
+// verified words without a family (be, can, the, ...) and unverified
+// words (elephant, happy, ...) — has NO record: the page must show
+// the honest not-recorded note, never an invented form.
+
+import { describe, expect, it } from 'vitest';
+import WORD_FAMILY_BATCH_01 from '../dictionary/word-family-batch-01.json';
+import {
+  VERIFIED_WORD_FAMILY_COUNT,
+  wordFamilyRecordFor,
+  type WordFamilyRecord,
+} from '../dictionaryWordFamily';
+
+const RECORDS = WORD_FAMILY_BATCH_01 as unknown as WordFamilyRecord[];
+const SINGLE = /^[a-z][a-z\-]*$/;
+
+describe('dictionaryWordFamily (Step 4, 1 Dec 2026)', () => {
+  it('covers 26 verified words with 34 verified forms', () => {
+    expect(VERIFIED_WORD_FAMILY_COUNT).toBe(26);
+    expect(RECORDS).toHaveLength(26);
+    const words = RECORDS.map((r) => r.w.toLowerCase());
+    expect(new Set(words).size).toBe(26);
+    const pairs = RECORDS.reduce((n, r) => n + r.forms.length, 0);
+    expect(pairs).toBe(34);
+  });
+
+  it('every form is a genuine single-word derivation, never the word itself', () => {
+    for (const r of RECORDS) {
+      expect(r.forms.length).toBeGreaterThan(0);
+      expect(r.forms.length).toBeLessThanOrEqual(10);
+      expect(new Set(r.forms).size).toBe(r.forms.length);
+      for (const f of r.forms) {
+        expect(SINGLE.test(f)).toBe(true);
+        expect(f).not.toBe(r.w.toLowerCase());
+      }
+    }
+  });
+
+  it('every record carries the two-source attribution', () => {
+    for (const r of RECORDS) {
+      expect(r.source).toContain('Open English WordNet');
+      expect(r.source).toContain('Wiktionary');
+      expect(r.checkedAt).toBe('2026-12-01');
+    }
+  });
+
+  it('spot-checks known families', () => {
+    expect(wordFamilyRecordFor('time')?.forms).toEqual(['timely']);
+    expect(wordFamilyRecordFor('know')?.forms).toEqual(['knowable', 'knower', 'knowing']);
+    expect(wordFamilyRecordFor('use')?.forms).toEqual(['usable', 'user', 'usage']);
+    expect(wordFamilyRecordFor('day')?.forms).toEqual(['daily']);
+    expect(wordFamilyRecordFor('year')?.forms).toEqual(['yearly']);
+  });
+
+  it('inflections and sense-mismatches are excluded', () => {
+    // going/thinking/longer are inflections, not derivations.
+    expect(wordFamilyRecordFor('go')?.forms).not.toContain('going');
+    expect(wordFamilyRecordFor('think')?.forms).not.toContain('thinking');
+    expect(wordFamilyRecordFor('think')?.forms).not.toContain('thought');
+    expect(wordFamilyRecordFor('long')?.forms).not.toContain('longer');
+    // Variant spelling 'useable' is not the verified form; 'usable' is.
+    expect(wordFamilyRecordFor('use')?.forms).not.toContain('useable');
+    // Modal 'must' -> 'musty' and container 'can' -> 'cannery' are
+    // sense-mismatched: no record for either word at all.
+    expect(wordFamilyRecordFor('must')).toBeUndefined();
+    expect(wordFamilyRecordFor('can')).toBeUndefined();
+  });
+
+  it('returns undefined for words without a verified family', () => {
+    expect(wordFamilyRecordFor('be')).toBeUndefined();
+    expect(wordFamilyRecordFor('the')).toBeUndefined();
+    expect(wordFamilyRecordFor('great')).toBeUndefined();
+    expect(wordFamilyRecordFor('elephant')).toBeUndefined();
+    expect(wordFamilyRecordFor('happy')).toBeUndefined();
+    expect(wordFamilyRecordFor('')).toBeUndefined();
+  });
+
+  it('looks up case-insensitively', () => {
+    expect(wordFamilyRecordFor('TIME')?.forms).toEqual(['timely']);
+    expect(wordFamilyRecordFor(' Time ')?.w).toBe('time');
+  });
+});
