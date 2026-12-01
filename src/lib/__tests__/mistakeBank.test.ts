@@ -12,7 +12,10 @@ import {
   loadMistakeBank,
   mistakeBankCount,
   mistakeBankQuestions,
+  recordMistakeQuestions,
   recordMistakes,
+  removeMistakes,
+  sortMistakesForReview,
   type MistakeEntry,
   type MistakeStorage,
 } from '../mistakeBank';
@@ -145,5 +148,45 @@ describe('mistake bank (Phase 5)', () => {
     expect(mistakeBankCount(null)).toBe(0);
     expect(recordMistakes([q('q1')], { q1: 'B' }, 'bcs', 'English', null)).toEqual([]);
     expect(() => clearMistakeBank(null)).not.toThrow();
+  });
+});
+
+describe('mistake bank — Speak review helpers (1 Dec 2026)', () => {
+  it('recordMistakeQuestions banks already-known-wrong questions without an answers map', () => {
+    const storage = memoryStorage();
+    const bank = recordMistakeQuestions([q('s1'), q('s2')], 'speak', 'speak-greetings', storage);
+    expect(bank).toHaveLength(2);
+    expect(bank[0].exam).toBe('speak');
+    expect(bank[0].subject).toBe('speak-greetings');
+    expect(bank[0].missCount).toBe(1);
+    // Re-recording the same question bumps the count and keeps the original exam.
+    const again = recordMistakeQuestions([q('s1')], 'speak', 'speak-greetings', storage);
+    expect(again.find((e) => e.question.id === 's1')?.missCount).toBe(2);
+    expect(again.find((e) => e.question.id === 's1')?.exam).toBe('speak');
+  });
+
+  it('recordMistakeQuestions with no storage returns an empty bank', () => {
+    expect(recordMistakeQuestions([q('s1')], 'speak', 'speak-greetings', null)).toEqual([]);
+  });
+
+  it('removeMistakes drops only the named questions', () => {
+    const storage = memoryStorage();
+    recordMistakes([q('q1'), q('q2'), q('q3')], { q1: 'B', q2: 'B', q3: 'B' }, 'bcs', 'English', storage);
+    const kept = removeMistakes(['q2'], storage);
+    expect(kept.map((e) => e.question.id)).toEqual(['q1', 'q3']);
+    expect(loadMistakeBank(storage).map((e) => e.question.id)).toEqual(['q1', 'q3']);
+  });
+
+  it('sortMistakesForReview orders most-missed first, then oldest first', () => {
+    const storage = memoryStorage();
+    recordMistakes([q('a'), q('b'), q('c')], { a: 'B', b: 'B', c: 'B' }, 'speak', 'speak-greetings', storage);
+    // Miss 'b' twice more so it is most-missed.
+    recordMistakeQuestions([q('b')], 'speak', 'speak-greetings', storage);
+    recordMistakeQuestions([q('b')], 'speak', 'speak-greetings', storage);
+    const sorted = sortMistakesForReview(loadMistakeBank(storage));
+    expect(sorted[0].question.id).toBe('b');
+    expect(sorted[0].missCount).toBe(3);
+    // 'a' and 'c' both missed once; the older one ('a') comes first.
+    expect(sorted.slice(1).map((e) => e.question.id)).toEqual(['a', 'c']);
   });
 });

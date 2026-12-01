@@ -1720,6 +1720,88 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
     descriptionEn: 'What is in a picture — describing with There is / There are, colours and actions. — English Course Level 1. Completely free. Eduvelto.',
     crumbEn: 'Describing a Picture',
   },
+  // Eduvelto Speak — Duolingo-style game course (1 Dec 2026):
+  // pilot unit Greetings. Static strings only.
+  '/english-course/speak': {
+    title: 'Eduvelto Speak — খেলে খেলে ইংরেজি বলা | Eduvelto',
+    description:
+      'খেলে খেলে ইংরেজি বলা শিখুন — ছোট পাঠ, XP, ধারা ও রত্ন। মিঠুর সঙ্গে শুনুন, বলুন, মেলান। সম্পূর্ণ ফ্রি। Eduvelto।',
+    crumb: 'Eduvelto Speak',
+    titleEn: 'Eduvelto Speak — Learn English by Playing | Eduvelto',
+    descriptionEn:
+      'Learn to speak English by playing — tiny lessons, XP, streaks and gems. Listen, speak and match with Mithu. Completely free. Eduvelto.',
+    crumbEn: 'Eduvelto Speak',
+  },
+  '/english-course/speak/unit/greetings': {
+    title: 'শুভেচ্ছা জানানো — Eduvelto Speak | Eduvelto',
+    description:
+      'শুভেচ্ছা ইউনিট — হ্যালো বলা, কেমন আছো জিজ্ঞাসা করা, ধন্যবাদ ও বিদায়। তিনটি ছোট পাঠ। সম্পূর্ণ ফ্রি। Eduvelto।',
+    crumb: 'শুভেচ্ছা জানানো',
+    titleEn: 'Greetings — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'Greetings unit — saying hello, asking how someone is, thanking and saying goodbye. Three tiny lessons. Completely free. Eduvelto.',
+    crumbEn: 'Greetings',
+  },
+  '/english-course/speak/lesson/greetings-1': {
+    title: 'হ্যালো বলা — Eduvelto Speak | Eduvelto',
+    description:
+      'দিনের সময় অনুযায়ী শুভেচ্ছা — Good morning, Good afternoon, Good evening, Good night। খেলে শিখুন। Eduvelto।',
+    crumb: 'হ্যালো বলা',
+    titleEn: 'Saying Hello — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'Greetings for the time of day — Good morning, Good afternoon, Good evening, Good night. Learn by playing. Eduvelto.',
+    crumbEn: 'Saying Hello',
+  },
+  '/english-course/speak/lesson/greetings-2': {
+    title: 'কেমন আছো? — Eduvelto Speak | Eduvelto',
+    description:
+      '"How are you?" জিজ্ঞাসা করা ও উত্তর দেওয়া — "I am fine, thank you. And you?"। খেলে শিখুন। Eduvelto।',
+    crumb: 'কেমন আছো?',
+    titleEn: 'How Are You? — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'Asking "How are you?" and answering — "I am fine, thank you. And you?" Learn by playing. Eduvelto.',
+    crumbEn: 'How Are You?',
+  },
+  '/english-course/speak/lesson/greetings-3': {
+    title: 'ধন্যবাদ ও বিদায় — Eduvelto Speak | Eduvelto',
+    description:
+      'Thank you, You are welcome, Sorry, Excuse me, Goodbye — ভদ্র ভাষা ও বিদায় নেওয়া। খেলে শিখুন। Eduvelto।',
+    crumb: 'ধন্যবাদ ও বিদায়',
+    titleEn: 'Thanks and Goodbye — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'Thank you, You are welcome, Sorry, Excuse me, Goodbye — polite words and saying goodbye. Learn by playing. Eduvelto.',
+    crumbEn: 'Thanks and Goodbye',
+  },
+  '/english-course/speak/guidebook/greetings': {
+    title: 'গাইডবুক · শুভেচ্ছা জানানো — Eduvelto Speak | Eduvelto',
+    description:
+      'শুভেচ্ছা ইউনিটের গাইডবুক — মূল বাক্য, নিয়ম ও মনে রাখার কথা। সম্পূর্ণ ফ্রি। Eduvelto।',
+    crumb: 'গাইডবুক',
+    titleEn: 'Guidebook · Greetings — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'Greetings unit guidebook — key phrases, rules and things to remember. Completely free. Eduvelto.',
+    crumbEn: 'Guidebook',
+  },
+  '/english-course/speak/review': {
+    title: 'ভুলের অনুশীলন — Eduvelto Speak | Eduvelto',
+    description:
+      'ভুল করা প্রশ্নগুলো আবার আসে — ঠিক করলে তালিকা থেকে যায়। Eduvelto Speak-এর ভুলের অনুশীলন। Eduvelto।',
+    crumb: 'ভুলের অনুশীলন',
+    titleEn: 'Mistake Review — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'Questions you got wrong come back — answer them right and they leave the list. Eduvelto Speak mistake review. Eduvelto.',
+    crumbEn: 'Mistake Review',
+  },
+  '/english-course/speak/placement': {
+    title: 'প্লেসমেন্ট পরীক্ষা — Eduvelto Speak | Eduvelto',
+    description:
+      'শুভেচ্ছা ইউনিটের প্লেসমেন্ট পরীক্ষা — পাস করলে ইউনিট ১ সম্পূর্ণ হবে। সম্পূর্ণ ফ্রি। Eduvelto।',
+    crumb: 'প্লেসমেন্ট পরীক্ষা',
+    titleEn: 'Placement Test — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'Greetings unit placement test — pass and Unit 1 is complete. Completely free. Eduvelto.',
+    crumbEn: 'Placement Test',
+  },
   // Public guides (24 Nov 2026, brand-SEO wave 1; EXTENDED wave 2
   // and wave 3: 23 original static guides, no login, zero Firestore
   // reads (see src/lib/publicGuides.ts). The guides are published

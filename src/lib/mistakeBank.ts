@@ -99,6 +99,22 @@ export function mistakeBankCount(storage: MistakeStorage | null = defaultStorage
   return loadMistakeBank(storage).length;
 }
 
+/** Shared upsert: bump-or-push each question, newest-missed last, capped. */
+function upsertMistakes(bank: MistakeEntry[], questions: MockQuestion[], now: string): MistakeEntry[] {
+  for (const q of questions) {
+    const idx = bank.findIndex((e) => e.question.id === q.id);
+    if (idx >= 0) {
+      const [existing] = bank.splice(idx, 1);
+      bank.push({ ...existing, question: q, missedAt: now, missCount: existing.missCount + 1 });
+    } else {
+      bank.push({ question: q, exam: '', subject: '', missedAt: now, missCount: 1 });
+    }
+  }
+  return bank.length > MISTAKE_BANK_MAX_ENTRIES
+    ? bank.slice(bank.length - MISTAKE_BANK_MAX_ENTRIES)
+    : bank;
+}
+
 /**
  * Record an attempt's wrong answers into the bank. Only questions
  * the student answered AND got wrong are saved — right answers and
@@ -120,22 +136,31 @@ export function recordMistakes(
   if (wrong.length === 0) return loadMistakeBank(storage);
   const bank = loadMistakeBank(storage);
   const now = new Date().toISOString();
-  for (const q of wrong) {
-    const idx = bank.findIndex((e) => e.question.id === q.id);
-    if (idx >= 0) {
-      // Re-missed: bump the count, refresh the timestamp, and move
-      // it to the end so the cap drops the least-recently-missed
-      // entry first. The original exam/subject are kept.
-      const [existing] = bank.splice(idx, 1);
-      bank.push({ ...existing, question: q, missedAt: now, missCount: existing.missCount + 1 });
-    } else {
-      bank.push({ question: q, exam, subject, missedAt: now, missCount: 1 });
-    }
-  }
-  const trimmed =
-    bank.length > MISTAKE_BANK_MAX_ENTRIES
-      ? bank.slice(bank.length - MISTAKE_BANK_MAX_ENTRIES)
-      : bank;
+  const trimmed = upsertMistakes(bank, wrong, now).map((e) =>
+    e.exam === '' ? { ...e, exam, subject } : e,
+  );
+  persistMistakeBank(trimmed, storage);
+  return trimmed;
+}
+
+/**
+ * Record questions that are ALREADY known to be wrong (e.g. a
+ * game lesson that judged the answer itself) — no answers map
+ * needed. Returns the bank after saving.
+ */
+export function recordMistakeQuestions(
+  questions: MockQuestion[],
+  exam: string,
+  subject: string,
+  storage: MistakeStorage | null = defaultStorage(),
+): MistakeEntry[] {
+  if (!storage) return [];
+  if (questions.length === 0) return loadMistakeBank(storage);
+  const bank = loadMistakeBank(storage);
+  const now = new Date().toISOString();
+  const trimmed = upsertMistakes(bank, questions, now).map((e) =>
+    e.exam === '' ? { ...e, exam, subject } : e,
+  );
   persistMistakeBank(trimmed, storage);
   return trimmed;
 }
@@ -153,4 +178,32 @@ export function clearMistakeBank(storage: MistakeStorage | null = defaultStorage
   } catch {
     // See persistMistakeBank — never break the page over the bank.
   }
+}
+
+/**
+ * Review order (spaced repetition): most-missed first, then
+ * oldest-missed first — the weakest items come back soonest.
+ */
+export function sortMistakesForReview(entries: MistakeEntry[]): MistakeEntry[] {
+  return [...entries].sort(
+    (a, b) => b.missCount - a.missCount || a.missedAt.localeCompare(b.missedAt),
+  );
+}
+/**
+ * Remove specific banked questions by their question id (e.g. a
+ * mistake-review session removes every question the student now
+ * answers correctly — that is spaced repetition working: a fixed
+ * mistake leaves the bank, the rest stay for another round).
+ * Returns the bank after removal.
+ */
+export function removeMistakes(
+  questionIds: string[],
+  storage: MistakeStorage | null = defaultStorage(),
+): MistakeEntry[] {
+  if (!storage) return [];
+  const bank = loadMistakeBank(storage);
+  const drop = new Set(questionIds);
+  const kept = bank.filter((e) => !drop.has(e.question.id));
+  persistMistakeBank(kept, storage);
+  return kept;
 }

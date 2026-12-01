@@ -1,0 +1,157 @@
+// Eduvelto Speak — course data tests (1 Dec 2026).
+//
+// Guards the pilot content: every lesson has 10 exercises, every
+// exercise is well-formed (options non-empty, answer in range,
+// matching pairs consistent, order tiles match their answer),
+// every MockQuestion derived for review has a real correct
+// letter and no duplicate options, and the placement test has
+// exactly 5 questions with a pass mark of 4.
+
+import { describe, expect, it } from 'vitest';
+import {
+  SPEAK_PLACEMENT_PASS_MARK,
+  SPEAK_PLACEMENT_QUESTIONS,
+  SPEAK_UNITS,
+  allSpeakLessons,
+  exerciseToMockQuestion,
+  joinTiles,
+  normaliseSpoken,
+  speakLessonById,
+  speakLessonBySlug,
+  speakUnitBySlug,
+} from '../speakCourse';
+
+describe('speak course data', () => {
+  it('has exactly one pilot unit (Greetings) with three lessons', () => {
+    expect(SPEAK_UNITS).toHaveLength(1);
+    expect(SPEAK_UNITS[0].slug).toBe('greetings');
+    expect(SPEAK_UNITS[0].lessons).toHaveLength(3);
+  });
+
+  it('every lesson has 10 exercises with unique ids', () => {
+    const ids = new Set<string>();
+    for (const { lesson } of allSpeakLessons()) {
+      expect(lesson.exercises).toHaveLength(10);
+      for (const ex of lesson.exercises) {
+        expect(ex.id).toBeTruthy();
+        expect(ids.has(ex.id)).toBe(false);
+        ids.add(ex.id);
+        expect(ex.explanationBn).toBeTruthy();
+        expect(ex.explanationEn).toBeTruthy();
+      }
+    }
+  });
+
+  it('every lesson covers all exercise kinds except at most the expected mix', () => {
+    for (const { lesson } of allSpeakLessons()) {
+      const kinds = new Set(lesson.exercises.map((e) => e.kind));
+      // Each lesson: mcq + listen + speak + match + fill + order.
+      for (const k of ['mcq', 'listen', 'speak', 'match', 'fill', 'order'] as const) {
+        expect(kinds.has(k)).toBe(true);
+      }
+    }
+  });
+
+  it('mcq/fill exercises have 3+ options and an in-range answer', () => {
+    for (const { lesson } of allSpeakLessons()) {
+      for (const ex of lesson.exercises) {
+        if (ex.kind === 'mcq' || ex.kind === 'fill') {
+          expect(ex.options.length).toBeGreaterThanOrEqual(3);
+          expect(ex.answerIndex).toBeGreaterThanOrEqual(0);
+          expect(ex.answerIndex).toBeLessThan(ex.options.length);
+          expect(new Set(ex.options).size).toBe(ex.options.length);
+        }
+      }
+    }
+  });
+
+  it('matching exercises have 4 pairs with distinct English and Bangla sides', () => {
+    for (const { lesson } of allSpeakLessons()) {
+      for (const ex of lesson.exercises) {
+        if (ex.kind !== 'match') continue;
+        expect(ex.pairs).toHaveLength(4);
+        expect(new Set(ex.pairs.map((p) => p.en)).size).toBe(4);
+        expect(new Set(ex.pairs.map((p) => p.bn)).size).toBe(4);
+      }
+    }
+  });
+
+  it('ordering exercises: tiles and answer tiles are the same multiset', () => {
+    for (const { lesson } of allSpeakLessons()) {
+      for (const ex of lesson.exercises) {
+        if (ex.kind !== 'order') continue;
+        expect([...ex.tiles].sort()).toEqual([...ex.answerTiles].sort());
+        expect(joinTiles(ex.answerTiles)).toBeTruthy();
+      }
+    }
+  });
+
+  it('lookups find the pilot unit and lessons by id and slug', () => {
+    expect(speakUnitBySlug('greetings')?.id).toBe('greetings');
+    expect(speakUnitBySlug('nope')).toBeUndefined();
+    expect(speakLessonById('greetings-2')?.lesson.titleEn).toBe('How Are You?');
+    expect(speakLessonBySlug('greetings-3')?.lesson.id).toBe('greetings-3');
+    expect(speakLessonById('nope')).toBeUndefined();
+  });
+
+  it('joinTiles sticks punctuation to the word before it', () => {
+    expect(joinTiles(['Good', 'morning', ',', 'teacher', '!'])).toBe('Good morning, teacher!');
+    expect(joinTiles(['How', 'are', 'you', '?'])).toBe('How are you?');
+  });
+
+  it('normaliseSpoken ignores case, spaces and punctuation', () => {
+    expect(normaliseSpoken('Good Morning, teacher!')).toBe('good morning teacher');
+    expect(normaliseSpoken('  How   are you? ')).toBe('how are you');
+  });
+});
+
+describe('exerciseToMockQuestion (mistake review)', () => {
+  it('mcq/fill/order map to a question with a real correct letter and no duplicate options', () => {
+    for (const { lesson } of allSpeakLessons()) {
+      for (const ex of lesson.exercises) {
+        const q = exerciseToMockQuestion(ex);
+        if (ex.kind === 'speak') {
+          expect(q).toBeNull();
+          continue;
+        }
+        expect(q).not.toBeNull();
+        expect(q?.options.length).toBeGreaterThanOrEqual(3);
+        // Options are {letter, text} objects; the texts must be distinct.
+        expect(new Set(q?.options.map((o) => o.text)).size).toBe(q?.options.length);
+        const idx = (q?.correctLetter ?? 'A').charCodeAt(0) - 65;
+        expect(idx).toBeGreaterThanOrEqual(0);
+        expect(idx).toBeLessThan(q?.options.length ?? 0);
+        expect(q?.explanation).toBeTruthy();
+      }
+    }
+  });
+
+  it('listen review uses the Bangla meaning as the prompt (audio is not replayed in review)', () => {
+    const { lesson } = allSpeakLessons()[0];
+    const listen = lesson.exercises.find((e) => e.kind === 'listen');
+    expect(listen).toBeDefined();
+    const q = exerciseToMockQuestion(listen!);
+    expect(q?.questionText).toContain('ইংরেজিতে কোন বাক্যটি?');
+    expect(q?.options[0]?.text).toBe('Good morning!');
+  });
+
+  it('match review targets the missed pair when given', () => {
+    const { lesson } = allSpeakLessons()[0];
+    const match = lesson.exercises.find((e) => e.kind === 'match');
+    const q = exerciseToMockQuestion(match!, { en: 'good night', bn: 'শুভ রাত্রি' });
+    expect(q?.questionText).toContain('good night');
+    expect(q?.options[0]?.text).toBe('শুভ রাত্রি');
+  });
+});
+
+describe('placement test', () => {
+  it('has 5 questions, pass mark 4, every answer in range', () => {
+    expect(SPEAK_PLACEMENT_QUESTIONS).toHaveLength(5);
+    expect(SPEAK_PLACEMENT_PASS_MARK).toBe(4);
+    for (const q of SPEAK_PLACEMENT_QUESTIONS) {
+      expect(q.options.length).toBeGreaterThanOrEqual(3);
+      expect(q.answerIndex).toBeGreaterThanOrEqual(0);
+      expect(q.answerIndex).toBeLessThan(q.options.length);
+    }
+  });
+});

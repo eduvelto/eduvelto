@@ -4711,3 +4711,178 @@ html[data-theme="dark"] .ev-qpg-theme a {
 .ev-sentence-builder__result--no { color: #b3261e; }
 .ev-step-h2 { font-size: 20px; margin: 28px 0 12px; color: var(--heading); }
 .ev-step-note { font-size: 13px; line-height: 1.6; color: var(--muted); margin: 0 0 12px; }
+
+/* Eduvelto Speak — game course (1 Dec 2026). Brand colours only:
+   deep green var(--forest, #166534), gold var(--amber), warm cream
+   cards via PageShell. Dark mode follows the theme vars. */
+.ev-speak-stats {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 10px 12px;
+  border: 1px solid var(--hatch-widget-border, #e3ddd0);
+  border-radius: 12px;
+  background: var(--amber-soft);
+}
+.ev-speak-stat { font-size: 15px; font-weight: 700; color: var(--heading); white-space: nowrap; }
+.ev-speak-freeze {
+  margin-left: auto;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--amber);
+  background: transparent;
+  color: var(--heading);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ev-speak-freeze:disabled { opacity: 0.45; cursor: default; }
+.ev-speak-path { display: grid; gap: 0; }
+.ev-speak-path__step { position: relative; padding: 10px 0 10px 0; }
+.ev-speak-path__step + .ev-speak-path__step { border-top: 2px dashed var(--hatch-widget-border, #e3ddd0); }
+.ev-speak-node {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  text-decoration: none;
+  color: var(--heading);
+  padding: 6px 8px;
+  border-radius: 12px;
+}
+a.ev-speak-node:hover { background: var(--amber-soft); }
+.ev-speak-node__circle {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 800;
+  color: #fff;
+  background: var(--forest, #166534);
+  border: 3px solid var(--amber);
+}
+.ev-speak-node__circle--done { background: var(--amber); color: var(--heading); }
+.ev-speak-node--locked .ev-speak-node__circle { background: var(--muted); border-color: var(--muted); }
+.ev-speak-node__label { font-size: 17px; font-weight: 700; }
+.ev-speak-node--locked .ev-speak-node__label { color: var(--muted); }
+.ev-speak-progress {
+  flex: 1;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--hatch-widget-border, #e3ddd0);
+  overflow: hidden;
+  min-width: 120px;
+}
+.ev-speak-progress__bar { height: 100%; background: var(--forest, #166534); border-radius: 999px; transition: width 0.3s ease; }
+.ev-speak-option {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 2px solid var(--hatch-widget-border, #e3ddd0);
+  background: var(--hatch-widget-surface, #fff);
+  color: var(--heading);
+  font-size: 16px;
+  cursor: pointer;
+}
+.ev-speak-option:hover:not(:disabled) { border-color: var(--amber); }
+.ev-speak-option:disabled { cursor: default; }
+.ev-speak-option--picked { border-color: var(--amber); background: var(--amber-soft); }
+.ev-speak-option--right { border-color: var(--forest, #166534); background: #e6f4ea; }
+.ev-speak-option--wrong { border-color: #b3261e; background: #fdecea; }
+.ev-speak-feedback {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 2px solid var(--hatch-widget-border, #e3ddd0);
+  background: var(--hatch-widget-surface, #fff);
+  color: var(--heading);
+}
+.ev-speak-feedback--ok { border-color: var(--forest, #166534); background: #e6f4ea; }
+.ev-speak-feedback--wrong { border-color: #b3261e; background: #fdecea; }
+.ev-speak-continue, .ev-speak-check {
+  margin-top: 12px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: none;
+  background: var(--amber);
+  color: var(--heading);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ev-speak-continue:disabled, .ev-speak-check:disabled { opacity: 0.5; cursor: default; }
+.ev-speak-ghost {
+  margin-top: 12px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 1px solid var(--muted);
+  background: transparent;
+  color: var(--heading);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ev-speak-ghost:disabled { opacity: 0.5; cursor: default; }
+.ev-speak-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 2px solid var(--hatch-widget-border, #e3ddd0);
+  background: var(--hatch-widget-surface, #fff);
+  color: var(--heading);
+  font-size: 16px;
+}
+.ev-speak-input:focus { outline: 2px solid var(--amber); border-color: var(--amber); }
+.ev-speak-blank {
+  display: inline-block;
+  min-width: 72px;
+  padding: 0 8px;
+  border-bottom: 2px dashed var(--amber);
+  color: var(--forest, #166534);
+  font-weight: 800;
+  text-align: center;
+}
+.ev-speak-match {
+  padding: 12px 10px;
+  border-radius: 12px;
+  border: 2px solid var(--hatch-widget-border, #e3ddd0);
+  background: var(--hatch-widget-surface, #fff);
+  color: var(--heading);
+  font-size: 15px;
+  cursor: pointer;
+  text-align: center;
+}
+.ev-speak-match:hover:not(:disabled) { border-color: var(--amber); }
+.ev-speak-match:disabled { cursor: default; }
+.ev-speak-match--picked { border-color: var(--amber); background: var(--amber-soft); }
+.ev-speak-match--done { border-color: var(--forest, #166534); background: #e6f4ea; opacity: 0.7; }
+.ev-speak-match--shake { border-color: #b3261e; background: #fdecea; }
+.ev-speak-order-answer {
+  min-height: 52px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  border: 2px dashed var(--hatch-widget-border, #e3ddd0);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--heading);
+  line-height: 1.6;
+}
+.ev-speak-tile {
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 2px solid var(--forest, #166534);
+  background: var(--hatch-widget-surface, #fff);
+  color: var(--heading);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ev-speak-tile:disabled { opacity: 0.4; cursor: default; }

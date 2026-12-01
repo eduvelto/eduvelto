@@ -64,6 +64,9 @@ export default function EnglishCourseHubPage() {
         <LinkButton to="/english-course/level-2" variant="outline">
           {lang === 'bn' ? 'লেভেল ২' : 'Level 2'}
         </LinkButton>
+        <LinkButton to="/english-course/speak" variant="primary">
+          {lang === 'bn' ? 'খেলে শিখুন — Eduvelto Speak' : 'Learn by playing — Eduvelto Speak'}
+        </LinkButton>
         <LinkButton to={ENGLISH_COURSE_GRAMMAR_PATH} variant="outline">
           {lang === 'bn' ? 'ব্যাকরণ' : 'Grammar'}
         </LinkButton>

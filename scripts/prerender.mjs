@@ -403,6 +403,17 @@ export const PRERENDER_STATIC_PATHS = [
   '/english-course/level-2/lesson/talking-about-travel',
   '/english-course/level-2/lesson/talking-about-weather',
   '/english-course/level-2/lesson/short-story',
+  // Eduvelto Speak — Duolingo-style game course (1 Dec 2026):
+  // pilot unit Greetings (hub + unit + 3 lessons + guidebook +
+  // review + placement).
+  '/english-course/speak',
+  '/english-course/speak/unit/greetings',
+  '/english-course/speak/lesson/greetings-1',
+  '/english-course/speak/lesson/greetings-2',
+  '/english-course/speak/lesson/greetings-3',
+  '/english-course/speak/guidebook/greetings',
+  '/english-course/speak/review',
+  '/english-course/speak/placement',
   // Verified Answers Hub (Day 4, 1 Dec 2026): hub + 10 answers.
   // Each answer carries its official source link + verification date
   // (src/lib/verifiedAnswers.ts) — the list here must match that file.
@@ -1457,6 +1468,28 @@ function parseArgs(argv) {
   return args;
 }
 
+/**
+ * Memory workaround (1 Dec 2026): the SSR render loop's heap grows
+ * ~7 MB per rendered page, so a full run needs ~3.5 GB of V8 heap —
+ * more than the 6 GB sandbox cell holds alongside a 2.7 GB Whisper
+ * transcription running at the same time (three kernel-OOM kills on
+ * 1 Dec evening, plus one JS-heap OOM at a 2 GB cap). PRERENDER_SLICE
+ * ("0/2" / "1/2") renders only that slice of the pages per run; the
+ * sitemap, robots.txt, index.html and book-search-index are still
+ * written IN FULL by every run (they derive from the path lists, not
+ * from renders), so two slice runs produce exactly the dist/ a full
+ * run would. Unset = today's behaviour, unchanged.
+ */
+function parseSlice(raw) {
+  if (!raw) return null;
+  const m = /^(\d+)\/(\d+)$/.exec(raw.trim());
+  if (!m) throw new Error(`PRERENDER_SLICE must look like "0/2", got ${JSON.stringify(raw)}`);
+  const at = Number(m[1]);
+  const of = Number(m[2]);
+  if (of < 1 || at >= of) throw new Error(`PRERENDER_SLICE out of range: ${JSON.stringify(raw)}`);
+  return { at, of };
+}
+
 async function main() {
   const args = parseArgs(process.argv.slice(2));
   const root = process.cwd();
@@ -1629,6 +1662,9 @@ async function main() {
   }
 
   const staticPaths = [...PRERENDER_STATIC_PATHS, ...academicPracticePaths, ...toolPaths, ...dictionaryWordPaths];
+  const slice = parseSlice(process.env.PRERENDER_SLICE);
+  const inSlice = (i) => !slice || i % slice.of === slice.at;
+  if (slice) console.log(`Prerender slice ${slice.at}/${slice.of} (memory workaround — sitemap still written in full)`);
 
   // --- SSR renderer ---
   const { render } = await import(pathToFileURL(ssrEntryPath).href);
@@ -1721,24 +1757,30 @@ async function main() {
   // the top-20 tool pages) render in all 8 PHASED_LANGS; everything
   // else stays bn/en.
   let phasedStatic = 0;
-  for (const barePath of staticPaths) {
+  for (let si = 0; si < staticPaths.length; si += 1) {
+    const barePath = staticPaths[si];
     const langs = langsForPath(barePath);
     if (langs.length > LANGS.length) phasedStatic += 1;
-    for (const lang of langs) {
-      const url = withLangPrefix(barePath, lang);
-      // Phase 2b: hub payloads. /books + /library carry page 1 (50
-      // books, default filters); /class carries the per-level
-      // book/subject counts; / (home) carries the home aggregates
-      // (P0-2). Every other static page needs no payload
-      // (no client Firestore reads on load) — its data is static or
-      // login-gated.
-      let initialData;
-      if (barePath === '/books' || barePath === '/library') initialData = buildLibraryPayload(url, books);
-      else if (barePath === '/class') initialData = buildClassIndexPayload(url, books);
-      else if (barePath === '/') initialData = buildHomePayload(url, books);
-      const page = buildPage({ url, lang, initialData });
-      writeFile(distDir, outPath(lang, barePath), page);
-      rendered += 1;
+    // Slice runs render only their pages; the sitemap entry below is
+    // pushed for EVERY path, so each slice run still writes the full
+    // sitemap.
+    if (inSlice(si)) {
+      for (const lang of langs) {
+        const url = withLangPrefix(barePath, lang);
+        // Phase 2b: hub payloads. /books + /library carry page 1 (50
+        // books, default filters); /class carries the per-level
+        // book/subject counts; / (home) carries the home aggregates
+        // (P0-2). Every other static page needs no payload
+        // (no client Firestore reads on load) — its data is static or
+        // login-gated.
+        let initialData;
+        if (barePath === '/books' || barePath === '/library') initialData = buildLibraryPayload(url, books);
+        else if (barePath === '/class') initialData = buildClassIndexPayload(url, books);
+        else if (barePath === '/') initialData = buildHomePayload(url, books);
+        const page = buildPage({ url, lang, initialData });
+        writeFile(distDir, outPath(lang, barePath), page);
+        rendered += 1;
+      }
     }
     // Phased URLs carry all 8 alternates in the sitemap; the rest
     // keep bn/en. The <loc> stays the Bangla canonical either way.
@@ -1748,18 +1790,21 @@ async function main() {
   }
 
   // --- Book pages (both langs) ---
-  for (const book of books) {
-    for (const lang of LANGS) {
-      const url = withLangPrefix(`/books/${book.id}`, lang);
-      const page = buildPage({
-        url,
-        lang,
-        headOverride: buildBookHead(book, lang),
-        prependHtml: buildBookSummaryHtml(book, lang),
-        initialData: buildBookPayload(url, book, previewByBook.get(book.id) ?? []),
-      });
-      writeFile(distDir, outPath(lang, `/books/${book.id}`), page);
-      rendered += 1;
+  for (let bi = 0; bi < books.length; bi += 1) {
+    const book = books[bi];
+    if (inSlice(bi)) {
+      for (const lang of LANGS) {
+        const url = withLangPrefix(`/books/${book.id}`, lang);
+        const page = buildPage({
+          url,
+          lang,
+          headOverride: buildBookHead(book, lang),
+          prependHtml: buildBookSummaryHtml(book, lang),
+          initialData: buildBookPayload(url, book, previewByBook.get(book.id) ?? []),
+        });
+        writeFile(distDir, outPath(lang, `/books/${book.id}`), page);
+        rendered += 1;
+      }
     }
     sitemapUrls.push({
       loc: canonicalUrl(`/books/${book.id}`, 'bn'),

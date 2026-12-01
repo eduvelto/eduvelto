@@ -241,14 +241,20 @@ function isKnownLangPrefixed(rest) {
       // 1 Dec 2026 (AdSense fix): levels 3–5 stay known on purpose —
       // the server 301s them to the hub (TOOL_REDIRECTS above) and
       // the client Navigate-redirects; they must NOT 404.
+      // 1 Dec 2026 (Eduvelto Speak): speak hub (2), review +
+      // placement (3), unit/lesson/guidebook + slug (4).
       if (rest.length === 1) return true;
-      if (rest.length === 2) return /^level-[1-5]$/.test(b) || b === 'grammar' || b === 'certificate';
+      if (rest.length === 2) return /^level-[1-5]$/.test(b) || b === 'grammar' || b === 'certificate' || b === 'speak';
       if (rest.length === 3) {
+        if (b === 'speak') return c === 'review' || c === 'placement';
         if (!/^level-[1-5]$/.test(b)) return false;
         if (c === 'exam') return true;
         return b === 'level-1' && (c === 'picture-description' || c === 'challenges');
       }
-      if (rest.length === 4) return /^level-[1-5]$/.test(b) && c === 'lesson';
+      if (rest.length === 4) {
+        if (b === 'speak') return c === 'unit' || c === 'lesson' || c === 'guidebook';
+        return /^level-[1-5]$/.test(b) && c === 'lesson';
+      }
       return false;
     }
     case 'verified-answers':
@@ -377,11 +383,15 @@ export async function onRequest(context) {
         const englishOk =
           bareSegs.length === 1 ||
           (bareSegs.length === 2 &&
-            (/^level-[1-5]$/.test(bareSecond) || bareSecond === 'grammar' || bareSecond === 'certificate')) ||
+            (/^level-[1-5]$/.test(bareSecond) || bareSecond === 'grammar' || bareSecond === 'certificate' || bareSecond === 'speak')) ||
           (bareSegs.length === 3 && /^level-[1-5]$/.test(bareSecond) &&
             (bareSegs[2] === 'exam' ||
               (bareSecond === 'level-1' && ['picture-description', 'challenges'].includes(bareSegs[2])))) ||
-          (bareSegs.length === 4 && /^level-[1-5]$/.test(bareSecond) && bareSegs[2] === 'lesson');
+          (bareSegs.length === 3 && bareSecond === 'speak' &&
+            (bareSegs[2] === 'review' || bareSegs[2] === 'placement')) ||
+          (bareSegs.length === 4 && /^level-[1-5]$/.test(bareSecond) && bareSegs[2] === 'lesson') ||
+          (bareSegs.length === 4 && bareSecond === 'speak' &&
+            ['unit', 'lesson', 'guidebook'].includes(bareSegs[2]));
         if (englishOk) bareTarget = `/bn${cleanPath}`;
       } else if (bareFirst === 'verified-answers') {
         // Day 4 (1 Dec 2026): hub + known answer slugs only.

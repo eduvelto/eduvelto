@@ -152,6 +152,12 @@ const EnglishCourseChallengesPage = lazy(() => import('./pages/EnglishCourseChal
 const EnglishCourseExamPage = lazy(() => import('./pages/EnglishCourseExamPage'));
 const EnglishCourseGrammarPage = lazy(() => import('./pages/EnglishCourseGrammarPage'));
 const EnglishCourseCertificatePage = lazy(() => import('./pages/EnglishCourseCertificatePage'));
+const SpeakHubPage = lazy(() => import('./pages/speak/SpeakHubPage'));
+const SpeakUnitPage = lazy(() => import('./pages/speak/SpeakUnitPage'));
+const SpeakLessonPage = lazy(() => import('./pages/speak/SpeakLessonPage'));
+const SpeakGuidebookPage = lazy(() => import('./pages/speak/SpeakGuidebookPage'));
+const SpeakReviewPage = lazy(() => import('./pages/speak/SpeakReviewPage'));
+const SpeakPlacementPage = lazy(() => import('./pages/speak/SpeakPlacementPage'));
 /* Verified Answers Hub (Day 4, 1 Dec 2026): sourced answers with
    official source links + verification dates. Explicit routes,
    slug/prop pattern, never a raw URL slug. */
@@ -867,6 +873,16 @@ export default function App() {
         <Route path="english-course" element={<EnglishCourseHubPage />} />
         <Route path="english-course/grammar" element={<EnglishCourseGrammarPage />} />
         <Route path="english-course/certificate" element={<EnglishCourseCertificatePage />} />
+        {/* Eduvelto Speak — Duolingo-style game course (1 Dec 2026):
+            pilot unit Greetings. Explicit routes, slug/prop pattern. */}
+        <Route path="english-course/speak" element={<SpeakHubPage />} />
+        <Route path="english-course/speak/unit/greetings" element={<SpeakUnitPage unit="greetings" />} />
+        <Route path="english-course/speak/lesson/greetings-1" element={<SpeakLessonPage lesson="greetings-1" />} />
+        <Route path="english-course/speak/lesson/greetings-2" element={<SpeakLessonPage lesson="greetings-2" />} />
+        <Route path="english-course/speak/lesson/greetings-3" element={<SpeakLessonPage lesson="greetings-3" />} />
+        <Route path="english-course/speak/guidebook/greetings" element={<SpeakGuidebookPage unit="greetings" />} />
+        <Route path="english-course/speak/review" element={<SpeakReviewPage />} />
+        <Route path="english-course/speak/placement" element={<SpeakPlacementPage />} />
         <Route path="english-course/level-1" element={<EnglishCourseLevelPage level="level-1" />} />
         <Route path="english-course/level-2" element={<EnglishCourseLevelPage level="level-2" />} />
         <Route path="english-course/level-3" element={<Navigate to="/english-course" replace />} />

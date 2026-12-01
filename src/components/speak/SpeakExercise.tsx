@@ -1,0 +1,424 @@
+// Eduvelto Speak — exercise renderer (1 Dec 2026).
+//
+// One component renders every exercise kind: multiple choice,
+// listening dictation (browser TTS), speaking (browser Speech
+// Recognition via SpeakAndSee — heard text shown, NO score),
+// matching, fill-in-the-blank and sentence ordering. Every answer
+// gets immediate feedback (correct / correct answer +
+// explanation). Speaking is SELF-ASSESSED: the learner taps
+// "I said it" after speaking — there is no pronunciation score,
+// and speaking never creates a mistake-bank entry.
+
+import { useMemo, useRef, useState } from 'react';
+import type { MockQuestion } from '../../lib/jobAdmissionPrep';
+import {
+  exerciseToMockQuestion,
+  joinTiles,
+  normaliseSpoken,
+  type FillExercise,
+  type ListenExercise,
+  type MatchExercise,
+  type McqExercise,
+  type OrderExercise,
+  type SpeakExercise as SpeakExerciseData,
+} from '../../lib/speakCourse';
+import { useLanguage } from '../../i18n/LanguageContext';
+import ListenButton from '../english/ListenButton';
+import SpeakAndSee from '../english/SpeakAndSee';
+
+export interface ExerciseResult {
+  correct: boolean;
+  mockQuestion: MockQuestion | null;
+}
+
+interface SpeakExerciseProps {
+  exercise: SpeakExerciseData;
+  /** Called once, when the answer is submitted. */
+  onDone: (result: ExerciseResult) => void;
+  /** Called when the learner taps Continue after feedback. */
+  onNext: () => void;
+}
+
+function shuffle<T>(arr: T[]): T[] {
+  const out = [...arr];
+  for (let i = out.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
+}
+
+export default function SpeakExercise({ exercise, onDone, onNext }: SpeakExerciseProps) {
+  const { lang } = useLanguage();
+  const [feedback, setFeedback] = useState<null | { correct: boolean; note?: string }>(null);
+  const doneRef = useRef(false);
+
+  function finish(correct: boolean, mockQuestion: MockQuestion | null, note?: string): void {
+    if (doneRef.current) return;
+    doneRef.current = true;
+    setFeedback({ correct, note });
+    onDone({ correct, mockQuestion });
+  }
+
+  const prompt = lang === 'bn' ? exercise.promptBn : exercise.promptEn;
+  const explanation = lang === 'bn' ? exercise.explanationBn : exercise.explanationEn;
+
+  return (
+    <div>
+      <p style={{ fontSize: 15, color: 'var(--muted)', margin: '0 0 16px' }}>{prompt}</p>
+      {exercise.kind === 'mcq' ? (
+        <McqView exercise={exercise} disabled={feedback !== null} onSubmit={(idx) => {
+          const correct = idx === exercise.answerIndex;
+          finish(correct, correct ? null : exerciseToMockQuestion(exercise));
+        }} />
+      ) : exercise.kind === 'fill' ? (
+        <FillView exercise={exercise} disabled={feedback !== null} onSubmit={(idx) => {
+          const correct = idx === exercise.answerIndex;
+          finish(correct, correct ? null : exerciseToMockQuestion(exercise));
+        }} />
+      ) : exercise.kind === 'listen' ? (
+        <ListenView exercise={exercise} disabled={feedback !== null} onSubmit={(typed) => {
+          const correct = normaliseSpoken(typed) === normaliseSpoken(exercise.text);
+          finish(correct, correct ? null : exerciseToMockQuestion(exercise), typed);
+        }} />
+      ) : exercise.kind === 'speak' ? (
+        <SpeakView exercise={exercise} onSubmit={() => finish(true, null)} />
+      ) : exercise.kind === 'match' ? (
+        <MatchView exercise={exercise} disabled={feedback !== null} onSubmit={(correct, missedPair) => {
+          finish(correct, correct ? null : exerciseToMockQuestion(exercise, missedPair ?? undefined));
+        }} />
+      ) : (
+        <OrderView exercise={exercise} disabled={feedback !== null} onSubmit={(picked) => {
+          const correct = picked.join('|') === exercise.answerTiles.join('|');
+          finish(correct, correct ? null : exerciseToMockQuestion(exercise));
+        }} />
+      )}
+      {feedback !== null && (
+        <div
+          className={feedback.correct ? 'ev-speak-feedback ev-speak-feedback--ok' : 'ev-speak-feedback ev-speak-feedback--wrong'}
+          role="status"
+        >
+          <div style={{ fontWeight: 700, fontSize: 17, marginBottom: 6 }}>
+            {feedback.correct
+              ? lang === 'bn'
+                ? 'ঠিক হয়েছে!'
+                : 'Correct!'
+              : lang === 'bn'
+                ? 'সঠিক উত্তর দেখুন'
+                : 'See the correct answer'}
+          </div>
+          {feedback.note !== undefined && !feedback.correct ? (
+            <p style={{ margin: '0 0 6px', fontSize: 15 }}>
+              {lang === 'bn' ? `আপনি লিখেছেন: “${feedback.note}”` : `You typed: “${feedback.note}”`}
+            </p>
+          ) : null}
+          <p style={{ margin: 0, fontSize: 15, lineHeight: 1.7 }}>{explanation}</p>
+          <button type="button" className="ev-speak-continue" onClick={onNext}>
+            {lang === 'bn' ? 'চালিয়ে যান' : 'Continue'}
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function McqView({
+  exercise,
+  disabled,
+  onSubmit,
+}: {
+  exercise: McqExercise;
+  disabled: boolean;
+  onSubmit: (idx: number) => void;
+}) {
+  const [picked, setPicked] = useState<number | null>(null);
+  return (
+    <div>
+      <p style={{ fontSize: 19, fontWeight: 700, color: 'var(--heading)', margin: '0 0 16px', lineHeight: 1.6 }}>
+        {exercise.question}
+      </p>
+      <div style={{ display: 'grid', gap: 8 }}>
+        {exercise.options.map((opt, i) => (
+          <button
+            key={i}
+            type="button"
+            className={`ev-speak-option${picked === i ? ' ev-speak-option--picked' : ''}`}
+            disabled={disabled}
+            onClick={() => {
+              setPicked(i);
+              onSubmit(i);
+            }}
+          >
+            {opt}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function FillView({
+  exercise,
+  disabled,
+  onSubmit,
+}: {
+  exercise: FillExercise;
+  disabled: boolean;
+  onSubmit: (idx: number) => void;
+}) {
+  const { lang } = useLanguage();
+  const [picked, setPicked] = useState<number | null>(null);
+  const parts = exercise.sentence.split('___');
+  return (
+    <div>
+      <p style={{ fontSize: 19, fontWeight: 700, color: 'var(--heading)', margin: '0 0 8px', lineHeight: 1.8 }}>
+        {parts[0]}
+        <span className="ev-speak-blank">{picked !== null ? exercise.options[picked] : '___'}</span>
+        {parts[1] ?? ''}
+      </p>
+      <p style={{ fontSize: 14, color: 'var(--muted)', margin: '0 0 16px' }}>
+        {lang === 'bn' ? exercise.sentenceBn : exercise.sentence}
+      </p>
+      <div style={{ display: 'grid', gap: 8 }}>
+        {exercise.options.map((opt, i) => (
+          <button
+            key={i}
+            type="button"
+            className={`ev-speak-option${picked === i ? ' ev-speak-option--picked' : ''}`}
+            disabled={disabled}
+            onClick={() => {
+              setPicked(i);
+              onSubmit(i);
+            }}
+          >
+            {opt}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function ListenView({
+  exercise,
+  disabled,
+  onSubmit,
+}: {
+  exercise: ListenExercise;
+  disabled: boolean;
+  onSubmit: (typed: string) => void;
+}) {
+  const { lang, t } = useLanguage();
+  const [typed, setTyped] = useState('');
+  return (
+    <div>
+      <p style={{ fontSize: 16, color: 'var(--heading)', margin: '0 0 12px', lineHeight: 1.7 }}>
+        {lang === 'bn'
+          ? 'অডিওটি শুনুন — তারপর যা শুনলেন তা লিখুন। অডিওটি আপনার ডিভাইসের তৈরি (generated audio)।'
+          : 'Listen to the audio — then type what you hear. The audio is generated by your device (generated audio).'}
+      </p>
+      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 16 }}>
+        <ListenButton text={exercise.text} labelBn="শুনুন" labelEn="Listen" />
+        <ListenButton text={exercise.text} rate={0.7} labelBn="ধীরে শুনুন" labelEn="Listen slowly" />
+      </div>
+      <label style={{ display: 'block', fontSize: 14, color: 'var(--muted)', marginBottom: 6 }}>
+        {lang === 'bn' ? 'যা শুনলেন লিখুন' : 'Type what you hear'}
+      </label>
+      <input
+        type="text"
+        value={typed}
+        disabled={disabled}
+        onChange={(e) => setTyped(e.target.value)}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' && typed.trim() !== '' && !disabled) onSubmit(typed);
+        }}
+        placeholder={t({ bn: 'এখানে লিখুন…', en: 'Type here…' })}
+        className="ev-speak-input"
+        autoComplete="off"
+      />
+      <div style={{ marginTop: 12 }}>
+        <button
+          type="button"
+          className="ev-speak-check"
+          disabled={disabled || typed.trim() === ''}
+          onClick={() => onSubmit(typed)}
+        >
+          {lang === 'bn' ? 'যাচাই করুন' : 'Check'}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+function SpeakView({
+  exercise,
+  onSubmit,
+}: {
+  exercise: { modelEn: string; modelBn: string };
+  onSubmit: () => void;
+}) {
+  const { lang } = useLanguage();
+  const [said, setSaid] = useState(false);
+  return (
+    <div>
+      <SpeakAndSee modelEn={exercise.modelEn} />
+      <p style={{ fontSize: 14, color: 'var(--muted)', margin: '12px 0' }}>
+        {lang === 'bn'
+          ? `অর্থ: ${exercise.modelBn} — বলার পর নিজে মিলিয়ে দেখুন, তারপর নিচের বোতাম চাপুন।`
+          : `Meaning: ${exercise.modelBn} — compare it yourself after speaking, then tap the button below.`}
+      </p>
+      <button
+        type="button"
+        className="ev-speak-check"
+        disabled={said}
+        onClick={() => {
+          setSaid(true);
+          onSubmit();
+        }}
+      >
+        {lang === 'bn' ? 'বলেছি — পরের ধাপ' : 'I said it — next step'}
+      </button>
+    </div>
+  );
+}
+
+function MatchView({
+  exercise,
+  disabled,
+  onSubmit,
+}: {
+  exercise: MatchExercise;
+  disabled: boolean;
+  onSubmit: (correct: boolean, missedPair?: { en: string; bn: string }) => void;
+}) {
+  const { lang } = useLanguage();
+  const left = useMemo(() => shuffle(exercise.pairs.map((p) => p.en)), [exercise]);
+  const right = useMemo(() => shuffle(exercise.pairs.map((p) => p.bn)), [exercise]);
+  const [pickedLeft, setPickedLeft] = useState<string | null>(null);
+  const [matched, setMatched] = useState<Set<string>>(new Set());
+  const [wrongCount, setWrongCount] = useState(0);
+  const [missedPair, setMissedPair] = useState<{ en: string; bn: string } | undefined>(undefined);
+  const [shake, setShake] = useState<string | null>(null);
+  const submittedRef = useRef(false);
+
+  const byEn = useMemo(() => new Map(exercise.pairs.map((p) => [p.en, p.bn])), [exercise]);
+
+  function tapRight(bn: string): void {
+    if (disabled || pickedLeft === null || submittedRef.current) return;
+    const want = byEn.get(pickedLeft);
+    if (want === bn) {
+      const next = new Set(matched);
+      next.add(pickedLeft);
+      setMatched(next);
+      setPickedLeft(null);
+      setShake(null);
+      if (next.size === exercise.pairs.length) {
+        submittedRef.current = true;
+        onSubmit(wrongCount === 0, missedPair);
+      }
+    } else {
+      setWrongCount((c) => c + 1);
+      const pair = exercise.pairs.find((p) => p.en === pickedLeft);
+      if (pair) setMissedPair({ en: pair.en, bn: pair.bn });
+      setShake(bn);
+      window.setTimeout(() => setShake(null), 500);
+    }
+  }
+
+  return (
+    <div>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+        <div style={{ display: 'grid', gap: 8, alignContent: 'start' }}>
+          {left.map((en) => (
+            <button
+              key={en}
+              type="button"
+              disabled={disabled || matched.has(en)}
+              onClick={() => setPickedLeft(en)}
+              className={`ev-speak-match${pickedLeft === en ? ' ev-speak-match--picked' : ''}${matched.has(en) ? ' ev-speak-match--done' : ''}`}
+            >
+              {en}
+            </button>
+          ))}
+        </div>
+        <div style={{ display: 'grid', gap: 8, alignContent: 'start' }}>
+          {right.map((bn) => {
+            const doneFor = exercise.pairs.some((p) => p.bn === bn && matched.has(p.en));
+            return (
+              <button
+                key={bn}
+                type="button"
+                disabled={disabled || pickedLeft === null || doneFor}
+                onClick={() => tapRight(bn)}
+                className={`ev-speak-match${shake === bn ? ' ev-speak-match--shake' : ''}${doneFor ? ' ev-speak-match--done' : ''}`}
+              >
+                {bn}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+      <p style={{ fontSize: 14, color: 'var(--muted)', margin: '12px 0 0' }}>
+        {lang === 'bn'
+          ? 'প্রথমে বামের একটি শব্দ চাপুন, তারপর ডানের সঠিক অর্থটি চাপুন।'
+          : 'Tap a word on the left first, then its correct meaning on the right.'}
+      </p>
+    </div>
+  );
+}
+
+function OrderView({
+  exercise,
+  disabled,
+  onSubmit,
+}: {
+  exercise: OrderExercise;
+  disabled: boolean;
+  onSubmit: (picked: string[]) => void;
+}) {
+  const { lang } = useLanguage();
+  const [picked, setPicked] = useState<string[]>([]);
+  const remaining = exercise.tiles.filter((t) => !picked.includes(t));
+  return (
+    <div>
+      <div className="ev-speak-order-answer" aria-live="polite">
+        {picked.length === 0 ? (
+          <span style={{ color: 'var(--muted)' }}>{lang === 'bn' ? 'শব্দগুলো এখানে সাজবে' : 'Your sentence will appear here'}</span>
+        ) : (
+          joinTiles(picked)
+        )}
+      </div>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 12 }}>
+        {remaining.map((tile) => (
+          <button
+            key={tile}
+            type="button"
+            className="ev-speak-tile"
+            disabled={disabled}
+            onClick={() => setPicked((p) => [...p, tile])}
+          >
+            {tile}
+          </button>
+        ))}
+      </div>
+      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+        <button
+          type="button"
+          className="ev-speak-check"
+          disabled={disabled || picked.length !== exercise.tiles.length}
+          onClick={() => onSubmit(picked)}
+        >
+          {lang === 'bn' ? 'যাচাই করুন' : 'Check'}
+        </button>
+        <button
+          type="button"
+          className="ev-speak-ghost"
+          disabled={disabled || picked.length === 0}
+          onClick={() => setPicked([])}
+        >
+          {lang === 'bn' ? 'আবার সাজান' : 'Start over'}
+        </button>
+      </div>
+    </div>
+  );
+}

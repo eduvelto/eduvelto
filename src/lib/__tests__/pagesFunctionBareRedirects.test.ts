@@ -54,6 +54,15 @@ describe('bare-route 301s (Day-2 M-AUDIT-2)', () => {
     ['/english-course/certificate', '/bn/english-course/certificate'],
     ['/english-course/level-1/lesson/foo', '/bn/english-course/level-1/lesson/foo'],
     ['/english-course/level-2/lesson/foo', '/bn/english-course/level-2/lesson/foo'],
+    // Eduvelto Speak (1 Dec 2026): hub, unit/lesson/guidebook,
+    // review + placement — bare URLs 301 to /bn/... like the rest
+    // of the English course.
+    ['/english-course/speak', '/bn/english-course/speak'],
+    ['/english-course/speak/unit/greetings', '/bn/english-course/speak/unit/greetings'],
+    ['/english-course/speak/lesson/greetings-1', '/bn/english-course/speak/lesson/greetings-1'],
+    ['/english-course/speak/guidebook/greetings', '/bn/english-course/speak/guidebook/greetings'],
+    ['/english-course/speak/review', '/bn/english-course/speak/review'],
+    ['/english-course/speak/placement', '/bn/english-course/speak/placement'],
     // Day 4 (1 Dec 2026): Verified Answers Hub + known answer slugs.
     ['/verified-answers', '/bn/verified-answers'],
     ['/verified-answers/bcs-preliminary-pattern', '/bn/verified-answers/bcs-preliminary-pattern'],
@@ -77,6 +86,10 @@ describe('bare-route 301s (Day-2 M-AUDIT-2)', () => {
     '/english-course/level-6',
     '/english-course/level-1/lesson',
     '/english-course/level-2/picture-description',
+    '/english-course/speak/nope',
+    '/english-course/speak/unit',
+    '/english-course/speak/lesson',
+    '/english-course/speak/guidebook',
     '/verified-answers/no-such-answer',
     '/verified-answers/a/b',
     '/guides/no-such-guide',

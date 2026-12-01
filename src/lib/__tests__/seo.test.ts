@@ -267,6 +267,17 @@ const SITEMAP_URLS = [
   '/english-course/level-1/lesson/shopping-market',
   '/english-course/level-1/lesson/directions-places',
   '/english-course/level-1/lesson/picture-description-basics',
+  // Eduvelto Speak — Duolingo-style game course (1 Dec 2026):
+  // pilot unit Greetings (hub + unit + 3 lessons + guidebook +
+  // review + placement). Sitemap grows by 8 URLs.
+  '/english-course/speak',
+  '/english-course/speak/unit/greetings',
+  '/english-course/speak/lesson/greetings-1',
+  '/english-course/speak/lesson/greetings-2',
+  '/english-course/speak/lesson/greetings-3',
+  '/english-course/speak/guidebook/greetings',
+  '/english-course/speak/review',
+  '/english-course/speak/placement',
   // 7-day sprint, Day 6 (26 Nov 2026): real /:lang/suggestions
   // page — the Suggestion PDF Store (coming soon, no PDF for
   // sale yet). Sitemap grows 143 -> 144 URLs.
@@ -1988,8 +1999,8 @@ describe('resolveRouteSeo — English SEO (24 Nov 2026, language system)', () =>
 });
 
 describe('resolveRouteSeo — brand-SEO wave 2 (24 Nov 2026)', () => {
-  it('sitemap has 314 URLs (120 wave-9/10 + audit-M12 + 16 Phase 2 guides + /support, Phase 3 + 6 Day 1 audit fix, 26 Nov 2026 + 1 Day 6 /suggestions store + 106 100-tools, Phase 1, 26 Nov 2026 + 35 100-tools, Phase 2 batch 2, 27 Nov 2026 − 2 owner-approved duplicate tools removed 28 Nov 2026 + 1 /free-quiz, phased 8-language rollout, 28 Nov 2026 − 1 /class/honours-masters removed 30 Nov 2026, Honours deletion + 13 World Dictionary hub/tabs + 21 English Course routes, 30 Nov 2026 − 3 English Course levels 3–5 removed 1 Dec 2026, AdSense fix)', () => {
-    expect(SITEMAP_URLS.length).toBe(314);
+  it('sitemap has 322 URLs (120 wave-9/10 + audit-M12 + 16 Phase 2 guides + /support, Phase 3 + 6 Day 1 audit fix, 26 Nov 2026 + 1 Day 6 /suggestions store + 106 100-tools, Phase 1, 26 Nov 2026 + 35 100-tools, Phase 2 batch 2, 27 Nov 2026 − 2 owner-approved duplicate tools removed 28 Nov 2026 + 1 /free-quiz, phased 8-language rollout, 28 Nov 2026 − 1 /class/honours-masters removed 30 Nov 2026, Honours deletion + 13 World Dictionary hub/tabs + 21 English Course routes, 30 Nov 2026 − 3 English Course levels 3–5 removed 1 Dec 2026, AdSense fix + 8 Eduvelto Speak routes, 1 Dec 2026)', () => {
+    expect(SITEMAP_URLS.length).toBe(322);
   });
 
   it('English home title drops "Best"; Bangla title is unchanged', () => {
