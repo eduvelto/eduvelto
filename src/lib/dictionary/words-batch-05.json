@@ -87,7 +87,7 @@
 "w": "American",
 "pos": "n",
 "def": "a native or inhabitant of the United States",
-"bn": "আমেরিকা মহাদেশ",
+"bn": "আমেরিকান",
 "ex": "Q: What kinds of cheese do you have? A: We have American, Swiss, cheddar, provolone, or wiz"
 },
 {
@@ -273,7 +273,7 @@
 "w": "British",
 "pos": "n",
 "def": "the people of Great Britain",
-"bn": "গ্রেট ব্রিটেন",
+"bn": "ব্রিটিশ",
 "ex": "British food is famous for fish and chips."
 },
 {
@@ -1244,7 +1244,7 @@
 "w": "Halloween",
 "pos": "n",
 "def": "the evening before All Saints' Day; often devoted to pranks played by young people",
-"bn": "নিবন্ধন",
+"bn": "হ্যালোইন",
 "ex": "They all get dressed up in scary costumes at Halloween"
 },
 {
@@ -1434,7 +1434,7 @@
 "w": "Irish",
 "pos": "n",
 "def": "people of Ireland or of Irish extraction",
-"bn": "আয়াল্যাণ্ড সংক্রান্ত",
+"bn": "আইরিশ",
 "ex": "Irish is the first official and national language of Ireland"
 },
 {
