@@ -137,6 +137,11 @@ export const BACKUP_COLLECTIONS: string[] = [
   'jobQuestionBundles',
   'jobQuestionKeys',
   'quizKeys',
+  // Added 1 Dec 2026 (Day 3 — English Course Learning Completion
+  // Certificates: one doc per learner per level, doc id
+  // <uid>_<levelId>; keep in sync with the export script + the
+  // preflight total in backup-roundtrip.test.ts).
+  'certificates',
   // Added 26 Nov 2026 (unified feedback: question-error reports +
   // contact messages + general reports live in ONE `feedback`
   // collection with a `type` field; the three old collections

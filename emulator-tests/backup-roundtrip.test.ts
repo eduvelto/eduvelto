@@ -306,9 +306,12 @@ describe('Step 18 — backup / recovery (emulator)', () => {
     // the `trafficStats`, `dictionarySubmissions`,
     // `dictionaryRevisions`, `dictionaryCustomEntries` and
     // `dictionaryVocab` collections joined BACKUP_COLLECTIONS.
-    expect(preflight.total).toBe(103);
+    // English Course certificates 1 Dec 2026: 103 → 104 — the
+    // `certificates` collection joined BACKUP_COLLECTIONS with the
+    // Learning Completion Certificate.
+    expect(preflight.total).toBe(104);
     expect(preflight.perCollection).toHaveLength(BACKUP_COLLECTIONS.length);
-    expect(preflight.readsPercent).toBeCloseTo(103 / 500, 5);
+    expect(preflight.readsPercent).toBeCloseTo(104 / 500, 5);
     const backup = await buildBackup(db, OWNER_UID);
     expect(validateBackup(backup).ok).toBe(true);
     expect(Object.keys(backup.data).sort()).toEqual([...BACKUP_COLLECTIONS].sort());

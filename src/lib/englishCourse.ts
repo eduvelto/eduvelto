@@ -1,12 +1,12 @@
-// Eduvelto — English Course (Worker C, 30 Nov 2026).
+// Eduvelto — English Course (Worker C, 30 Nov 2026; Day 3, 1 Dec 2026).
 //
-// A 5-level English course. ONLY Level 1 (Basic) is complete —
-// Levels 2–5 carry outlines + lesson TITLES ONLY, no lesson
-// content, and every page labels them "coming soon" honestly.
-// Static data only: zero Firestore reads/writes, no login, no
-// paid API. Content is Bangla + English; the site language
-// (useLanguage) picks which branch renders, same as the public
-// guides (src/lib/publicGuides.ts).
+// A 5-level English course. Levels 1 (Basic) and 2 (Elementary)
+// are complete — Levels 3–5 carry outlines + lesson TITLES ONLY,
+// no lesson content, and every page labels them "coming soon"
+// honestly. Static data only: zero Firestore reads/writes, no
+// login, no paid API. Content is Bangla + English; the site
+// language (useLanguage) picks which branch renders, same as the
+// public guides (src/lib/publicGuides.ts).
 //
 // Lesson bodies live in ./englishCourseLevel1Bodies.ts (same
 // meta/body split as the guides) so the hub can list lessons
@@ -161,10 +161,10 @@ export const COURSE_LEVELS: CourseLevel[] = [
     titleBn: 'লেভেল ২ — এলিমেন্টারি (Elementary)',
     titleEn: 'Level 2 — Elementary',
     summaryBn:
-      'বেসিকের পরের ধাপ: দৈনন্দিন কথোপকথন আরও লম্বা করা, বর্তমান চলমান কাল, ভবিষ্যৎ পরিকল্পনা, তুলনা করা ও মতামত দেওয়া। পাঠের বিষয়বস্তু এখনো তৈরি হয়নি।',
+      'বেসিকের পরের ধাপ: দৈনন্দিন কথোপকথন আরও লম্বা করা, বর্তমান চলমান কাল, ভবিষ্যৎ পরিকল্পনা, তুলনা করা ও মতামত দেওয়া — সঙ্গে আসল সংলাপ, বলার মিশন ও পরীক্ষা।',
     summaryEn:
-      'The step after Basic: longer everyday conversations, present continuous, future plans, comparisons and giving opinions. Lesson content is not written yet.',
-    status: 'coming-soon',
+      'The step after Basic: longer everyday conversations, present continuous, future plans, comparisons and giving opinions — with real dialogues, speaking missions and an exam.',
+    status: 'complete',
     lessonTitlesBn: [
       'বর্তমান চলমান কাল',
       'ভবিষ্যৎ পরিকল্পনা বলা',
@@ -331,6 +331,27 @@ export const LEVEL1_LESSONS: CourseLessonMeta[] = [
   { slug: 'picture-description-basics', path: '/english-course/level-1/lesson/picture-description-basics', order: 12, titleBn: 'ছবি বর্ণনা করা', titleEn: 'Describing a Picture', summaryBn: 'ছবিতে কী আছে — There is / There are দিয়ে বর্ণনা, রং ও কাজ।', summaryEn: 'What is in a picture — describing with There is / There are, colours and actions.', minutes: 25 },
 ];
 
+// Day 3: Level 2 (Elementary) — complete. Titles mirror the Level 2
+// outline in COURSE_LEVELS; bodies live in englishCourseLevel2Bodies.
+export const LEVEL2_LESSONS: CourseLessonMeta[] = [
+  { slug: 'present-continuous', path: '/english-course/level-2/lesson/present-continuous', order: 1, titleBn: 'বর্তমান চলমান কাল', titleEn: 'Present Continuous', summaryBn: 'এখন যা চলছে — am/is/are + verb-ing।', summaryEn: 'What is happening now — am/is/are + verb-ing.', minutes: 25 },
+  { slug: 'future-plans', path: '/english-course/level-2/lesson/future-plans', order: 2, titleBn: 'ভবিষ্যৎ পরিকল্পনা বলা', titleEn: 'Talking About Future Plans', summaryBn: 'will ও going to দিয়ে পরিকল্পনা ও প্রতিশ্রুতি।', summaryEn: 'Plans and promises with will and going to.', minutes: 25 },
+  { slug: 'making-comparisons', path: '/english-course/level-2/lesson/making-comparisons', order: 3, titleBn: 'তুলনা করা', titleEn: 'Making Comparisons', summaryBn: '-er, more, the most দিয়ে তুলনা।', summaryEn: 'Comparing with -er, more and the most.', minutes: 25 },
+  { slug: 'giving-opinions', path: '/english-course/level-2/lesson/giving-opinions', order: 4, titleBn: 'মতামত দেওয়া ও একমত/দ্বিমত', titleEn: 'Giving Opinions and Agreeing/Disagreeing', summaryBn: 'I think … দিয়েও মতামত, ভদ্রভাবে একমত/দ্বিমত।', summaryEn: 'Opinions with I think …, and polite agreement and disagreement.', minutes: 20 },
+  { slug: 'talking-on-the-phone', path: '/english-course/level-2/lesson/talking-on-the-phone', order: 5, titleBn: 'ফোনে কথা বলা', titleEn: 'Talking on the Phone', summaryBn: 'May I speak to …? বার্তা দেওয়া, ভুল নম্বর।', summaryEn: 'May I speak to …? Leaving a message and wrong numbers.', minutes: 20 },
+  { slug: 'invitations-suggestions', path: '/english-course/level-2/lesson/invitations-suggestions', order: 6, titleBn: 'আমন্ত্রণ ও প্রস্তাব', titleEn: 'Invitations and Suggestions', summaryBn: 'Would you like to …? Let’s … How about …?', summaryEn: 'Would you like to …? Let’s … How about …?', minutes: 20 },
+  { slug: 'past-experiences', path: '/english-course/level-2/lesson/past-experiences', order: 7, titleBn: 'অতীতের অভিজ্ঞতা বলা', titleEn: 'Talking About Past Experiences', summaryBn: 'first, then, finally দিয়ে অতীতের গল্প।', summaryEn: 'Past stories with first, then, finally.', minutes: 25 },
+  { slug: 'everyday-problems', path: '/english-course/level-2/lesson/everyday-problems', order: 8, titleBn: 'দৈনন্দিন সমস্যা ও সমাধান', titleEn: 'Everyday Problems and Solutions', summaryBn: 'সমস্যা বলা, সাহায্য চাওয়া, You should …।', summaryEn: 'Describing a problem, asking for help, and You should ….', minutes: 20 },
+  { slug: 'ordering-food', path: '/english-course/level-2/lesson/ordering-food', order: 9, titleBn: 'খাবার অর্ডার করা', titleEn: 'Ordering Food', summaryBn: 'I would like … Can I have …? বিল চাওয়া।', summaryEn: 'I would like … Can I have …? Asking for the bill.', minutes: 20 },
+  { slug: 'talking-about-travel', path: '/english-course/level-2/lesson/talking-about-travel', order: 10, titleBn: 'ভ্রমণের কথা বলা', titleEn: 'Talking About Travel', summaryBn: 'by bus/train, টিকিট, কতদিন থাকবেন।', summaryEn: 'By bus/train, tickets, and how long you will stay.', minutes: 25 },
+  { slug: 'talking-about-weather', path: '/english-course/level-2/lesson/talking-about-weather', order: 11, titleBn: 'আবহাওয়া নিয়ে কথা', titleEn: 'Talking About the Weather', summaryBn: 'It is sunny/raining — আবহাওয়া ও ঋতু।', summaryEn: 'It is sunny/raining — weather and seasons.', minutes: 20 },
+  { slug: 'short-story', path: '/english-course/level-2/lesson/short-story', order: 12, titleBn: 'ছোট গল্প পড়া ও বলা', titleEn: 'Reading and Telling a Short Story', summaryBn: 'Once there was … — গল্পের ছক ও পুনরায় বলা।', summaryEn: 'Once there was … — the story frame and retelling.', minutes: 25 },
+];
+
+export function level2LessonBySlug(slug: string): CourseLessonMeta | undefined {
+  return LEVEL2_LESSONS.find((l) => l.slug === slug);
+}
+
 export function courseLevelBySlug(slug: string): CourseLevel | undefined {
   return COURSE_LEVELS.find((l) => l.slug === slug);
 }
@@ -348,10 +369,14 @@ export const ENGLISH_COURSE_ROUTES: string[] = [
   '/english-course/level-3',
   '/english-course/level-4',
   '/english-course/level-5',
+  '/english-course/grammar',
+  '/english-course/certificate',
   '/english-course/level-1/picture-description',
   '/english-course/level-1/challenges',
   '/english-course/level-1/exam',
+  '/english-course/level-2/exam',
   ...LEVEL1_LESSONS.map((l) => l.path),
+  ...LEVEL2_LESSONS.map((l) => l.path),
 ];
 
 // ------------------------------------------------------------------
@@ -542,6 +567,50 @@ export const SPEAKING_SELF_ASSESSMENT: SpeakingChecklistItem[] = [
   { id: 'sp8', bn: 'আমি একটি ছবি ৫টি বাক্যে বর্ণনা করতে পারি।', en: 'I can describe a picture in 5 sentences.' },
 ];
 
+export const SPEAKING_SELF_ASSESSMENT_L2: Array<{ id: string; bn: string; en: string }> = [
+  { id: 'sp2-1', bn: 'আমি এখন কে কী করছে তা বলতে পারি।', en: 'I can say what someone is doing right now.' },
+  { id: 'sp2-2', bn: 'আমি আগামীকালের পরিকল্পনা বলতে পারি।', en: 'I can talk about tomorrow’s plans.' },
+  { id: 'sp2-3', bn: 'আমি দুটি জিনিসের তুলনা করতে পারি।', en: 'I can compare two things.' },
+  { id: 'sp2-4', bn: 'আমি মতামত দিতে ও ভদ্রভাবে দ্বিমত করতে পারি।', en: 'I can give an opinion and disagree politely.' },
+  { id: 'sp2-5', bn: 'আমি ফোনে নিজের পরিচয় দিয়ে কথা বলতে পারি।', en: 'I can introduce myself on the phone.' },
+  { id: 'sp2-6', bn: 'আমি আমন্ত্রণ জানাতে ও গ্রহণ করতে পারি।', en: 'I can invite someone and accept an invitation.' },
+  { id: 'sp2-7', bn: 'আমি খাবার অর্ডার করতে পারি।', en: 'I can order food.' },
+  { id: 'sp2-8', bn: 'আমি একটি ছোট গল্প বলতে পারি।', en: 'I can tell a short story.' },
+];
+
 export const LEVEL1_PICTURE_PATH = '/english-course/level-1/picture-description';
 export const LEVEL1_CHALLENGES_PATH = '/english-course/level-1/challenges';
 export const LEVEL1_EXAM_PATH = '/english-course/level-1/exam';
+export const LEVEL2_EXAM_PATH = '/english-course/level-2/exam';
+export const ENGLISH_COURSE_GRAMMAR_PATH = '/english-course/grammar';
+export const ENGLISH_COURSE_CERTIFICATE_PATH = '/english-course/certificate';
+
+/** Level 2 pass mark — 12/20 (60%), same as Level 1. The
+ *  certificate needs 70% (14/20); see englishCertificate.ts. */
+export const LEVEL2_EXAM_PASS_MARK = 12; // out of 20 (60%)
+export const ENGLISH_EXAM_CERTIFICATE_MARK = 14; // out of 20 (70%)
+
+/** Level 2 final exam — 20 MCQs, every lesson covered.
+ *  Day 3, 1 Dec 2026. Original questions for this course. */
+export const LEVEL2_EXAM: ExamMcq[] = [
+  { id: 'L2E01', lessonSlug: 'present-continuous', questionEn: 'She ___ a book now.', questionBn: 'সে এখন বই পড়ছে।', options: ['is reading', 'reads', 'read', 'reading'], answerIndex: 0, explanationEn: 'Now + am/is/are + verb-ing. She takes "is".', explanationBn: 'এখন বোঝাতে am/is/are + verb-ing। She-এর সঙ্গে is।' },
+  { id: 'L2E02', lessonSlug: 'present-continuous', questionEn: 'They ___ football in the field.', questionBn: 'তারা মাঠে ফুটবল খেলছে।', options: ['is playing', 'are playing', 'plays', 'play'], answerIndex: 1, explanationEn: 'They takes "are" — "are playing".', explanationBn: 'They-এর সঙ্গে are — "are playing"।' },
+  { id: 'L2E03', lessonSlug: 'future-plans', questionEn: 'I ___ visit Dhaka next week.', questionBn: 'আমি আগামী সপ্তাহে ঢাকা যাবো।', options: ['am going to', 'will going to', 'go to', 'going'], answerIndex: 0, explanationEn: 'A decided plan: am/is/are + going to + verb.', explanationBn: 'আগে থেকে ঠিক করা পরিকল্পনা: am/is/are + going to + ক্রিয়া।' },
+  { id: 'L2E04', lessonSlug: 'future-plans', questionEn: '— Will you come tomorrow? — Yes, ___.', questionBn: '— তুমি কি আগামীকাল আসবে? — হ্যাঁ, আসবো।', options: ['I will', 'I am', 'I do', 'I going'], answerIndex: 0, explanationEn: 'Answer to "Will you …?" is "Yes, I will."', explanationBn: '"Will you …?"-এর উত্তরে "Yes, I will."।' },
+  { id: 'L2E05', lessonSlug: 'making-comparisons', questionEn: 'Rina is ___ than Karim.', questionBn: 'রিনা করিমের চেয়ে লম্বা।', options: ['tall', 'taller', 'tallest', 'more tall'], answerIndex: 1, explanationEn: 'Short adjective + -er + than: taller.', explanationBn: 'ছোট বিশেষণে -er + than: taller।' },
+  { id: 'L2E06', lessonSlug: 'making-comparisons', questionEn: 'This book is ___ interesting than that book.', questionBn: 'এই বইটি ওই বইটির চেয়ে বেশি মজার।', options: ['more', 'most', 'interestinger', 'very'], answerIndex: 0, explanationEn: 'Long adjectives use "more": more interesting.', explanationBn: 'লম্বা বিশেষণে more বসে: more interesting।' },
+  { id: 'L2E07', lessonSlug: 'giving-opinions', questionEn: 'I ___ this book is very good.', questionBn: 'আমার মনে হয় এই বইটি খুব ভালো।', options: ['think', 'thinks', 'thinking', 'thought'], answerIndex: 0, explanationEn: '"I think …" is the opinion frame with I.', explanationBn: 'I-এর সঙ্গে "I think …" — মতামতের ছক।' },
+  { id: 'L2E08', lessonSlug: 'giving-opinions', questionEn: 'Which is the POLITE way to agree?', questionBn: 'ভদ্রভাবে একমত হওয়ার উপায় কোনটি?', options: ['You are wrong.', 'I agree with you.', 'No, never.', 'I do not care.'], answerIndex: 1, explanationEn: '"I agree with you." agrees politely.', explanationBn: '"I agree with you." ভদ্রভাবে একমত হওয়া।' },
+  { id: 'L2E09', lessonSlug: 'talking-on-the-phone', questionEn: 'Hello, ___ is Rina speaking.', questionBn: 'হ্যালো, আমি রিনা বলছি।', options: ['I', 'this', 'that', 'it'], answerIndex: 1, explanationEn: 'On the phone we say "this is … speaking".', explanationBn: 'ফোনে "this is … speaking" বলা হয়।' },
+  { id: 'L2E10', lessonSlug: 'talking-on-the-phone', questionEn: 'May I speak ___ Karim, please?', questionBn: 'দয়া করে করিমের সঙ্গে কথা বলতে পারি?', options: ['with', 'to', 'for', 'at'], answerIndex: 1, explanationEn: '"May I speak to …?" is the phone phrase.', explanationBn: 'ফোনের বাক্য "May I speak to …?"।' },
+  { id: 'L2E11', lessonSlug: 'invitations-suggestions', questionEn: '___ play cricket on Friday.', questionBn: 'চলো শুক্রবার ক্রিকেট খেলি।', options: ['Let’s', 'Let', 'Lets', 'Letting'], answerIndex: 0, explanationEn: '"Let’s" (let us) makes a suggestion.', explanationBn: '"Let’s" দিয়ে প্রস্তাব দেওয়া হয়।' },
+  { id: 'L2E12', lessonSlug: 'invitations-suggestions', questionEn: 'Would you like to come ___ my birthday party?', questionBn: 'তুমি কি আমার জন্মদিনের অনুষ্ঠানে আসতে চাও?', options: ['in', 'on', 'to', 'for'], answerIndex: 2, explanationEn: '"Come to my party" — to a place or event.', explanationBn: '"Come to my party" — স্থান/অনুষ্ঠানে to।' },
+  { id: 'L2E13', lessonSlug: 'past-experiences', questionEn: 'First I went to the market. ___ I bought a shirt.', questionBn: 'প্রথমে বাজারে গিয়েছিলাম। তারপর একটি শার্ট কিনেছিলাম।', options: ['Then', 'Now', 'Always', 'Never'], answerIndex: 0, explanationEn: 'Story order: first, then, finally.', explanationBn: 'গল্পের ক্রম: first, then, finally।' },
+  { id: 'L2E14', lessonSlug: 'everyday-problems', questionEn: 'You ___ drink water and take rest.', questionBn: 'তোমার পানি খাওয়া ও বিশ্রাম নেওয়া উচিত।', options: ['should', 'shall', 'would', 'must to'], answerIndex: 0, explanationEn: '"You should …" gives advice.', explanationBn: '"You should …" দিয়ে পরামর্শ দেওয়া হয়।' },
+  { id: 'L2E15', lessonSlug: 'ordering-food', questionEn: 'I would like a plate of rice, ___.', questionBn: 'দয়া করে এক প্লেট ভাত চাই।', options: ['please', 'please to', 'pleased', 'please you'], answerIndex: 0, explanationEn: '"… please." makes the order polite.', explanationBn: '"… please." অর্ডারকে ভদ্র করে।' },
+  { id: 'L2E16', lessonSlug: 'ordering-food', questionEn: 'Can I have the ___, please?', questionBn: 'দয়া করে বিলটা দেবেন?', options: ['bill', 'money', 'rice', 'table'], answerIndex: 0, explanationEn: 'At the end of a meal, ask for "the bill".', explanationBn: 'খাবার শেষে "the bill" চাওয়া হয়।' },
+  { id: 'L2E17', lessonSlug: 'talking-about-travel', questionEn: 'We will go ___ bus.', questionBn: 'আমরা বাসে যাবো।', options: ['by', 'with', 'in', 'on'], answerIndex: 0, explanationEn: 'Transport: "by bus", "by train", "by boat".', explanationBn: 'যাতায়াতের মাধ্যম: "by bus", "by train", "by boat"।' },
+  { id: 'L2E18', lessonSlug: 'talking-about-travel', questionEn: 'I want to buy two ___ to Dhaka.', questionBn: 'আমি ঢাকার দুটি টিকিট কিনতে চাই।', options: ['tickets', 'ticketing', 'ticked', 'takes'], answerIndex: 0, explanationEn: '"Two tickets" — plural noun after two.', explanationBn: '"Two tickets" — two-এর পর বহুবচন।' },
+  { id: 'L2E19', lessonSlug: 'talking-about-weather', questionEn: 'It ___ rain tomorrow.', questionBn: 'আগামীকাল বৃষ্টি হবে।', options: ['will', 'is', 'are', 'does'], answerIndex: 0, explanationEn: 'Future weather: "It will rain tomorrow."', explanationBn: 'ভবিষ্যৎ আবহাওয়া: "It will rain tomorrow."।' },
+  { id: 'L2E20', lessonSlug: 'short-story', questionEn: 'Once there was a boy ___ Rahim.', questionBn: 'একদা রহিম নামে একটি ছেলে ছিল।', options: ['named', 'name', 'names', 'naming'], answerIndex: 0, explanationEn: '"A boy named Rahim" — past participle after a noun.', explanationBn: '"A boy named Rahim" — নাম বোঝাতে named।' },
+];

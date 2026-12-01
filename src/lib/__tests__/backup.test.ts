@@ -44,9 +44,11 @@ function rulesCollections(): Set<string> {
   // too. Parse the guard list so the drift check keeps proving coverage.
   // The guard MUST be written exactly as `var in ['a', 'b']` on one line,
   // OR (expression-limit fix, 24 Nov 2026) as the regex form
-  // `var.matches('^prefix(a|b)$')` on one line; if it is ever written
-  // differently, the stale-entry test below fails loudly instead of
-  // silently losing coverage.
+  // `var.matches('^prefix(a|b)$')` on one line, OR (rules diet D4,
+  // 1 Dec 2026) as a helper call `isXxxColl(var)` whose helper body
+  // holds the same regex form; if it is ever written differently, the
+  // stale-entry test below fails loudly instead of silently losing
+  // coverage.
   for (const m of RULES_TEXT.matchAll(/^    match \/\{(\w+)\}\/\{\w+\} \{/gm)) {
     const varName = m[1];
     const blockStart = (m.index ?? 0) + m[0].length;
@@ -67,6 +69,18 @@ function rulesCollections(): Set<string> {
       const rx = new RegExp(`\\b${varName}\\.matches\\('\\^([A-Za-z0-9]+)\\(([^)]+)\\)\\$'\\)`).exec(block);
       if (rx) {
         for (const alt of rx[2].split('|')) out.add(rx[1] + alt);
+      } else {
+        // Helper-guard form (diet D4): `isNuColl(var)` / `isJobColl(var)`
+        // — resolve the helper's own body, which holds the regex form.
+        const helper = new RegExp(`\\b(is\\w+Coll)\\(${varName}\\)`).exec(block);
+        if (helper) {
+          const def = new RegExp(
+            `function ${helper[1]}\\([^)]*\\) \\{[^}]*\\.matches\\('\\^([A-Za-z0-9]+)\\(([^)]+)\\)\\$'\\)`,
+          ).exec(RULES_TEXT);
+          if (def) {
+            for (const alt of def[2].split('|')) out.add(def[1] + alt);
+          }
+        }
       }
     }
   }

@@ -365,10 +365,13 @@ export const PRERENDER_STATIC_PATHS = [
   '/dictionary/voice-search',
   '/dictionary/specialized-dictionaries',
   '/dictionary/submit-word',
-  // English Course (30 Nov 2026): hub + 5 levels + Level 1
-  // picture-description / challenges / exam + 12 Level 1 lessons.
-  // Levels 2–5 are honest coming-soon pages for now.
+  // English Course (30 Nov 2026; Day 3, 1 Dec 2026): hub + 5 levels +
+  // Level 1 picture-description / challenges / exam + 12 Level 1
+  // lessons + Level 2 exam + 12 Level 2 lessons + grammar hub +
+  // certificate page. Levels 3–5 are honest coming-soon pages.
   '/english-course',
+  '/english-course/grammar',
+  '/english-course/certificate',
   '/english-course/level-1',
   '/english-course/level-2',
   '/english-course/level-3',
@@ -377,6 +380,7 @@ export const PRERENDER_STATIC_PATHS = [
   '/english-course/level-1/picture-description',
   '/english-course/level-1/challenges',
   '/english-course/level-1/exam',
+  '/english-course/level-2/exam',
   '/english-course/level-1/lesson/alphabet-sounds',
   '/english-course/level-1/lesson/greetings',
   '/english-course/level-1/lesson/introducing-yourself',
@@ -389,6 +393,18 @@ export const PRERENDER_STATIC_PATHS = [
   '/english-course/level-1/lesson/shopping-market',
   '/english-course/level-1/lesson/directions-places',
   '/english-course/level-1/lesson/picture-description-basics',
+  '/english-course/level-2/lesson/present-continuous',
+  '/english-course/level-2/lesson/future-plans',
+  '/english-course/level-2/lesson/making-comparisons',
+  '/english-course/level-2/lesson/giving-opinions',
+  '/english-course/level-2/lesson/talking-on-the-phone',
+  '/english-course/level-2/lesson/invitations-suggestions',
+  '/english-course/level-2/lesson/past-experiences',
+  '/english-course/level-2/lesson/everyday-problems',
+  '/english-course/level-2/lesson/ordering-food',
+  '/english-course/level-2/lesson/talking-about-travel',
+  '/english-course/level-2/lesson/talking-about-weather',
+  '/english-course/level-2/lesson/short-story',
 ];
 
 // ---------------------------------------------------------------------------

@@ -1445,6 +1445,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/english-course" />
   </url>
   <url>
+    <loc>https://eduvelto.com/bn/english-course/grammar</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/english-course/grammar" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/english-course/grammar" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/english-course/grammar" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/english-course/certificate</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/english-course/certificate" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/english-course/certificate" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/english-course/certificate" />
+  </url>
+  <url>
     <loc>https://eduvelto.com/bn/english-course/level-1</loc>
     <lastmod>2026-12-01</lastmod>
     <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/english-course/level-1" />
@@ -1499,6 +1513,13 @@
     <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/english-course/level-1/exam" />
     <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/english-course/level-1/exam" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/english-course/level-1/exam" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/english-course/level-2/exam</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/english-course/level-2/exam" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/english-course/level-2/exam" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/english-course/level-2/exam" />
   </url>
   <url>
     <loc>https://eduvelto.com/bn/english-course/level-1/lesson/alphabet-sounds</loc>
@@ -1583,6 +1604,90 @@
     <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/english-course/level-1/lesson/picture-description-basics" />
     <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/english-course/level-1/lesson/picture-description-basics" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/english-course/level-1/lesson/picture-description-basics" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/english-course/level-2/lesson/present-continuous</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/english-course/level-2/lesson/present-continuous" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/english-course/level-2/lesson/present-continuous" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/english-course/level-2/lesson/present-continuous" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/english-course/level-2/lesson/future-plans</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/english-course/level-2/lesson/future-plans" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/english-course/level-2/lesson/future-plans" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/english-course/level-2/lesson/future-plans" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/english-course/level-2/lesson/making-comparisons</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/english-course/level-2/lesson/making-comparisons" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/english-course/level-2/lesson/making-comparisons" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/english-course/level-2/lesson/making-comparisons" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/english-course/level-2/lesson/giving-opinions</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/english-course/level-2/lesson/giving-opinions" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/english-course/level-2/lesson/giving-opinions" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/english-course/level-2/lesson/giving-opinions" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/english-course/level-2/lesson/talking-on-the-phone</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/english-course/level-2/lesson/talking-on-the-phone" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/english-course/level-2/lesson/talking-on-the-phone" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/english-course/level-2/lesson/talking-on-the-phone" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/english-course/level-2/lesson/invitations-suggestions</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/english-course/level-2/lesson/invitations-suggestions" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/english-course/level-2/lesson/invitations-suggestions" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/english-course/level-2/lesson/invitations-suggestions" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/english-course/level-2/lesson/past-experiences</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/english-course/level-2/lesson/past-experiences" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/english-course/level-2/lesson/past-experiences" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/english-course/level-2/lesson/past-experiences" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/english-course/level-2/lesson/everyday-problems</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/english-course/level-2/lesson/everyday-problems" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/english-course/level-2/lesson/everyday-problems" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/english-course/level-2/lesson/everyday-problems" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/english-course/level-2/lesson/ordering-food</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/english-course/level-2/lesson/ordering-food" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/english-course/level-2/lesson/ordering-food" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/english-course/level-2/lesson/ordering-food" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/english-course/level-2/lesson/talking-about-travel</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/english-course/level-2/lesson/talking-about-travel" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/english-course/level-2/lesson/talking-about-travel" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/english-course/level-2/lesson/talking-about-travel" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/english-course/level-2/lesson/talking-about-weather</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/english-course/level-2/lesson/talking-about-weather" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/english-course/level-2/lesson/talking-about-weather" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/english-course/level-2/lesson/talking-about-weather" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/english-course/level-2/lesson/short-story</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/english-course/level-2/lesson/short-story" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/english-course/level-2/lesson/short-story" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/english-course/level-2/lesson/short-story" />
   </url>
   <url>
     <loc>https://eduvelto.com/bn/learn/practice</loc>

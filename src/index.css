@@ -4592,3 +4592,106 @@ html[data-theme="dark"] .ev-qpg-theme .ev-card {
 html[data-theme="dark"] .ev-qpg-theme a {
   color: #a7d7b8;
 }
+
+/* ------------------------------------------------------------------ */
+/* English Course Day 3 (1 Dec 2026): conversation-first lesson UI.  */
+/* Listen button, Speak-and-See, Sentence Builder, dialogue bubbles. */
+/* ------------------------------------------------------------------ */
+.ev-listen-btn {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--amber);
+  background: var(--amber-soft);
+  color: var(--heading);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ev-listen-btn--disabled {
+  border-color: var(--muted);
+  background: transparent;
+  color: var(--muted);
+  cursor: default;
+}
+.ev-dialogue-line {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--card-subtle);
+  margin-bottom: 8px;
+}
+.ev-dialogue-line--a { border-left: 3px solid var(--amber); }
+.ev-dialogue-line--b { border-left: 3px solid var(--forest, #166534); }
+.ev-dialogue-speaker {
+  font-weight: 700;
+  color: var(--heading);
+  font-size: 14px;
+  white-space: nowrap;
+}
+.ev-dialogue-text { font-size: 15px; line-height: 1.7; color: var(--heading); }
+.ev-dialogue-meaning { font-size: 14px; color: var(--muted); margin-top: 2px; }
+.ev-speak-see {
+  padding: 12px;
+  border: 1px solid var(--amber);
+  border-radius: 10px;
+  background: var(--card);
+  margin-bottom: 10px;
+}
+.ev-speak-see__model { margin: 0 0 10px; font-size: 15px; line-height: 1.7; color: var(--heading); }
+.ev-speak-see__btn {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: none;
+  background: var(--amber);
+  color: var(--heading);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ev-speak-see__btn:disabled { opacity: 0.6; cursor: default; }
+.ev-speak-see__heard { margin: 10px 0 0; font-size: 15px; color: var(--heading); }
+.ev-speak-see__error { margin: 10px 0 0; font-size: 14px; color: #b3261e; }
+.ev-speak-see__note { margin: 0; font-size: 14px; color: var(--muted); }
+.ev-speak-see__honest { margin: 10px 0 0; font-size: 13px; line-height: 1.6; color: var(--muted); }
+.ev-sentence-builder__hint { font-size: 14px; color: var(--muted); margin: 0 0 10px; }
+.ev-sentence-builder__pool, .ev-sentence-builder__built {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+  min-height: 40px;
+  padding: 10px;
+  border-radius: 10px;
+  background: var(--card-subtle);
+}
+.ev-sentence-builder__word {
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--amber);
+  background: var(--card);
+  color: var(--heading);
+  font-size: 15px;
+  cursor: pointer;
+}
+.ev-sentence-builder__word:disabled { opacity: 0.35; cursor: default; }
+.ev-sentence-builder__word--placed { border-color: var(--forest, #166534); }
+.ev-sentence-builder__empty { font-size: 14px; color: var(--muted); }
+.ev-sentence-builder__actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.ev-sentence-builder__check, .ev-sentence-builder__next {
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ev-sentence-builder__check { border: none; background: var(--amber); color: var(--heading); }
+.ev-sentence-builder__check:disabled { opacity: 0.5; cursor: default; }
+.ev-sentence-builder__next { border: 1px solid var(--muted); background: transparent; color: var(--heading); }
+.ev-sentence-builder__result { margin: 12px 0 0; font-size: 15px; line-height: 1.7; }
+.ev-sentence-builder__result--ok { color: var(--forest, #166534); }
+.ev-sentence-builder__result--no { color: #b3261e; }
+.ev-step-h2 { font-size: 20px; margin: 28px 0 12px; color: var(--heading); }
+.ev-step-note { font-size: 13px; line-height: 1.6; color: var(--muted); margin: 0 0 12px; }

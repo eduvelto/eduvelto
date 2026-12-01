@@ -86,6 +86,25 @@ export async function markLessonComplete(
   );
 }
 
+/** One student's progress doc for one subject, or null. */
+export async function readProgress(
+  uid: string,
+  subject: string,
+): Promise<SubjectProgress | null> {
+  if (!db) return null;
+  const snap = await getDoc(doc(db, 'progress', progressId(uid, subject)));
+  if (!snap.exists()) return null;
+  const d = snap.data();
+  return {
+    id: snap.id,
+    userId: (d.userId as string) ?? '',
+    subject: (d.subject as string) ?? '',
+    lessonsRead: (d.lessonsRead as string[]) ?? [],
+    questionsAttempted: (d.questionsAttempted as number) ?? 0,
+    questionsCorrect: (d.questionsCorrect as number) ?? 0,
+  };
+}
+
 /** All per-subject progress docs for one student. */
 export async function listSubjectProgress(uid: string): Promise<SubjectProgress[]> {
   if (!db) return [];

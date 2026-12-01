@@ -1,11 +1,12 @@
-// Eduvelto — English Course level page (Worker C, 30 Nov 2026).
+// Eduvelto — English Course level page (Worker C, 30 Nov 2026; Day 3, 1 Dec 2026).
 //
 // One explicit route per level (see App.tsx integration note):
 // /english-course/level-<n>, chosen by the `level` prop — never
-// by a raw URL slug. Level 1 lists its 12 full lessons plus the
-// picture-description, challenges and exam links. Levels 2–5
-// list lesson TITLES ONLY with an honest "coming soon" note —
-// no lesson content exists for them and none is faked.
+// by a raw URL slug. Levels 1–2 list their 12 full lessons plus
+// exam links (Level 1 also has picture-description and the
+// 14-day challenge). Levels 3–5 list lesson TITLES ONLY with an
+// honest "coming soon" note — no lesson content exists for them
+// and none is faked.
 
 import { Link } from 'react-router-dom';
 import { PageShell, EmptyState } from '../components/PageShell';
@@ -18,6 +19,9 @@ import {
   LEVEL1_EXAM_PATH,
   LEVEL1_LESSONS,
   LEVEL1_PICTURE_PATH,
+  LEVEL2_EXAM,
+  LEVEL2_EXAM_PATH,
+  LEVEL2_LESSONS,
   courseLevelBySlug,
 } from '../lib/englishCourse';
 
@@ -35,6 +39,11 @@ export default function EnglishCourseLevelPage({ level }: { level: string }) {
     );
   }
   const isL1 = data.level === 1;
+  const isL2 = data.level === 2;
+  const complete = isL1 || isL2;
+  const lessons = isL1 ? LEVEL1_LESSONS : isL2 ? LEVEL2_LESSONS : [];
+  const exam = isL1 ? LEVEL1_EXAM : LEVEL2_EXAM;
+  const examPath = isL1 ? LEVEL1_EXAM_PATH : LEVEL2_EXAM_PATH;
   const titles = lang === 'bn' ? data.lessonTitlesBn : data.lessonTitlesEn;
   return (
     <PageShell titleBn={data.titleBn} titleEn={data.titleEn} wide maxWidth={960}>
@@ -47,24 +56,33 @@ export default function EnglishCourseLevelPage({ level }: { level: string }) {
       <p style={{ color: 'var(--muted-ivory)', margin: '0 0 16px', fontSize: 15, lineHeight: 1.7 }}>
         {lang === 'bn' ? data.summaryBn : data.summaryEn}
       </p>
-      {isL1 ? (
+      {complete ? (
         <>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 20 }}>
-            <LinkButton to={LEVEL1_PICTURE_PATH} variant="outline">
-              {lang === 'bn' ? `ছবি বর্ণনা` : `Picture description`}
+            {isL1 ? (
+              <>
+                <LinkButton to={LEVEL1_PICTURE_PATH} variant="outline">
+                  {lang === 'bn' ? `ছবি বর্ণনা` : `Picture description`}
+                </LinkButton>
+                <LinkButton to={LEVEL1_CHALLENGES_PATH} variant="outline">
+                  {lang === 'bn' ? '১৪ দিনের বলার চ্যালেঞ্জ' : '14-day speaking challenge'}
+                </LinkButton>
+              </>
+            ) : null}
+            <LinkButton to={examPath} variant="primary">
+              {lang === 'bn'
+                ? `লেভেল ${isL1 ? '১' : '২'} পরীক্ষা (${exam.length}টি প্রশ্ন)`
+                : `Level ${isL1 ? 1 : 2} exam (${exam.length} questions)`}
             </LinkButton>
-            <LinkButton to={LEVEL1_CHALLENGES_PATH} variant="outline">
-              {lang === 'bn' ? '১৪ দিনের বলার চ্যালেঞ্জ' : '14-day speaking challenge'}
-            </LinkButton>
-            <LinkButton to={LEVEL1_EXAM_PATH} variant="primary">
-              {lang === 'bn' ? `লেভেল ১ পরীক্ষা (${LEVEL1_EXAM.length}টি প্রশ্ন)` : `Level 1 exam (${LEVEL1_EXAM.length} questions)`}
+            <LinkButton to="/english-course/certificate" variant="outline">
+              {lang === 'bn' ? 'সার্টিফিকেট' : 'Certificate'}
             </LinkButton>
           </div>
           <h2 style={{ fontSize: 19, margin: '0 0 12px', color: 'var(--heading)' }}>
             {lang === 'bn' ? 'পাঠসমূহ' : 'Lessons'}
           </h2>
           <div style={{ display: 'grid', gap: 12 }}>
-            {LEVEL1_LESSONS.map((lesson) => (
+            {lessons.map((lesson) => (
               <Card key={lesson.slug}>
                 <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 17 }}>
                   <Link to={lesson.path}>
@@ -85,8 +103,8 @@ export default function EnglishCourseLevelPage({ level }: { level: string }) {
         <>
           <AlertBox tone="info">
             {lang === 'bn'
-              ? 'এই লেভেলের পাঠের বিষয়বস্তু এখনো তৈরি হয়নি। নিচে শুধু পাঠের তালিকা দেওয়া আছে — লেভেল ১ শেষ করে অপেক্ষা করুন।'
-              : 'This level’s lesson content is not written yet. Only the lesson list is shown below — finish Level 1 and wait for the next levels.'}
+              ? 'এই লেভেলের পাঠের বিষয়বস্তু এখনো তৈরি হয়নি। নিচে শুধু পাঠের তালিকা দেওয়া আছে — লেভেল ১ ও ২ শেষ করে অপেক্ষা করুন।'
+              : 'This level’s lesson content is not written yet. Only the lesson list is shown below — finish Levels 1 and 2 and wait for the next levels.'}
           </AlertBox>
           <h2 style={{ fontSize: 19, margin: '20px 0 12px', color: 'var(--heading)' }}>
             {lang === 'bn' ? 'পাঠের তালিকা (শুধু শিরোনাম)' : 'Lesson list (titles only)'}

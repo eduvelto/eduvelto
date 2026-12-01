@@ -873,9 +873,9 @@ service cloud.firestore {
         && isJobSubjectId(d.get('subjectId', null))
         && isJobChapterId(d.get('chapterId', null))
         && isJobTopicId(d.get('topicId', null))
-        && d.get('subjectId', '').matches('^' + d.get('examSlug', '') + '__[a-z0-9-]+$')
-        && d.get('chapterId', '').matches('^' + d.get('subjectId', '') + '__[a-z0-9-]+$')
-        && d.get('topicId', '').matches('^' + d.get('chapterId', '') + '__[a-z0-9-]+$')
+        &&d.get('subjectId', '').matches('^' + d.get('examSlug', '') + '__[a-z0-9-]+$')
+        &&d.get('chapterId', '').matches('^' + d.get('subjectId', '') + '__[a-z0-9-]+$')
+        &&d.get('topicId', '').matches('^' + d.get('chapterId', '') + '__[a-z0-9-]+$')
         && isStrF(d, 'questionText', 2000)
         && isListType(d, 'options') && d.get('options', null).size() == 4
         && d.get('correctLetter', null) in ['A', 'B', 'C', 'D']
@@ -1103,12 +1103,12 @@ service cloud.firestore {
     function validJobReceiptAnchor(data) {
       return (((data.get('purpose', '') == 'practice_review')
               && exists(/databases/$(database)/documents/users/$(uid())/jobAttempts/$(data.get('attemptId', '')))
-              && validJobPracticeAttemptAnchor(data, get(/databases/$(database)/documents/users/$(uid())/jobAttempts/$(data.get('attemptId', ''))).data))
+              && validJobPracticeAttemptAnchor(data, jobReceiptAttemptData(data.get('attemptId', ''))))
             || ((data.get('purpose', '') == 'exam_review')
               && ((exists(/databases/$(database)/documents/users/$(uid())/jobExamAttempts/$(data.get('attemptId', '')))
-                    && validJobExamAttemptAnchor(data, get(/databases/$(database)/documents/users/$(uid())/jobExamAttempts/$(data.get('attemptId', ''))).data))
+                    && validJobExamAttemptAnchor(data, jobReceiptExamAttemptData(data.get('attemptId', ''))))
                   || (exists(/databases/$(database)/documents/users/$(uid())/jobExamSessions/$(data.get('attemptId', '')))
-                    && validJobExamSessionAnchor(data, get(/databases/$(database)/documents/users/$(uid())/jobExamSessions/$(data.get('attemptId', ''))).data)))));
+                    && validJobExamSessionAnchor(data, jobReceiptExamSessionData(data.get('attemptId', '')))))));
     }
 
     // ---------- Step 8: practice engine (jobAttempts + jobSessions) ----------
@@ -1984,7 +1984,7 @@ service cloud.firestore {
         // same §3.1 validations as the self-update rule (unique
         // categories, integer-only goals — ChatGPT Step 4 review P0).
         && validJobProfileFields(request.resource.data);
-      allow delete: if false; // accounts are suspended (isActive=false), never deleted by clients
+      // accounts are suspended (isActive=false), never deleted by clients
     }
 
     // ---------- counters ----------
@@ -2016,7 +2016,6 @@ service cloud.firestore {
              .hasOnly(['next', 'updatedAt'])
         && request.resource.data.next is int
         && request.resource.data.next == resource.data.next + 1;
-      allow delete: if false;
     }
 
     // ---------- quizAttempts (sub-collection under the user) ----------
@@ -2030,6 +2029,20 @@ service cloud.firestore {
     // attempt (markingStatus 'auto') can never be rewritten, and no one
     // may touch quizId or the submitted answer text once submitted.
     // validQuizAttemptCreate(d, userId) — compaction 27 Nov 2026: the create allow below, extracted verbatim with request.resource.data -> d (pure substitution; semantics identical).
+    // D2-style (Day 3, 1 Dec 2026): the quiz get() appeared 6× — now
+    // fetched once and passed in. Semantics identical.
+    function quizDocData(quizId) {
+      return get(/databases/$(database)/documents/quizzes/$(quizId)).data;
+    }
+    function validQuizAttemptQuiz(d, q) {
+      return d.answers.size() <= q.questions.size()
+        && ((q.totalMarks is number
+            && q.totalMarks > 0
+            && d.totalMarks == q.totalMarks)
+          || (!(q.totalMarks is number
+              && q.totalMarks > 0)
+            && d.totalMarks <= d.answers.size() * 10));
+    }
     function validQuizAttemptCreate(d, userId) {
       return isOwner(userId) && callerActive()
         && d.quizId is string
@@ -2049,13 +2062,7 @@ service cloud.firestore {
         && d.percentage >= 0
         && d.percentage <= 100
         && exists(/databases/$(database)/documents/quizzes/$(d.quizId))
-        && d.answers.size() <= get(/databases/$(database)/documents/quizzes/$(d.quizId)).data.questions.size()
-        && ((get(/databases/$(database)/documents/quizzes/$(d.quizId)).data.totalMarks is number
-            && get(/databases/$(database)/documents/quizzes/$(d.quizId)).data.totalMarks > 0
-            && d.totalMarks == get(/databases/$(database)/documents/quizzes/$(d.quizId)).data.totalMarks)
-          || (!(get(/databases/$(database)/documents/quizzes/$(d.quizId)).data.totalMarks is number
-              && get(/databases/$(database)/documents/quizzes/$(d.quizId)).data.totalMarks > 0)
-            && d.totalMarks <= d.answers.size() * 10));
+        && validQuizAttemptQuiz(d, quizDocData(d.quizId));
     }
     match /users/{userId}/quizAttempts/{attemptId} {
       // Readable by the owner, and by Moderator/Admin — a moderator must
@@ -2094,7 +2101,96 @@ service cloud.firestore {
             && request.resource.data.percentage <= 100
             && request.resource.data.answers is list
             && request.resource.data.answers.size() == resource.data.answers.size());
-      allow delete: if false;
+    }
+
+    // ---------- English Course examAttempts + certificates (Day 3, 1 Dec 2026)
+    // examAttempts: create-only; the learner can never rewrite a score —
+    // the exact keys, the 20-question total, the percentage math
+    // (percentage == score * 5), passed (>= 60%) and certificateEligible
+    // (>= 70%) are all re-checked here. No update/delete.
+    // Shared shape (both rules): english course, level 1 or 2, and the
+    // percentage math — the attempt's own create rule additionally
+    // pins totalQuestions == 20 and score <= 20.
+    function englishExamShapeOk(d) {
+      return d.courseId == 'english'
+        && d.levelId in ['level-1', 'level-2']
+        && d.percentage is int
+        && d.percentage == d.score * 5;
+    }
+    match /users/{userId}/examAttempts/{attemptId} {
+      allow read: if isOwner(userId) || isModerator();
+      allow create: if isOwner(userId) && callerActive()
+        && request.resource.data.keys().hasOnly(['userId', 'courseId', 'levelId', 'score', 'totalQuestions', 'percentage', 'passed', 'attemptedAt', 'attemptNumber', 'certificateEligible'])
+        && request.resource.data.userId == userId
+        && englishExamShapeOk(request.resource.data)
+        && request.resource.data.score is int
+        && request.resource.data.score >= 0
+        && request.resource.data.totalQuestions == 20
+        && request.resource.data.score <= 20
+        && request.resource.data.passed == (request.resource.data.percentage >= 60)
+        && request.resource.data.certificateEligible == (request.resource.data.percentage >= 70)
+        && request.resource.data.attemptedAt is timestamp
+        && request.resource.data.attemptNumber is int
+        && request.resource.data.attemptNumber >= 1;
+    }
+
+    // certificates: one per learner per level (doc id <uid>_<levelId>,
+    // display ID EV-ENG[12]-XXXXXX). Create requires a real exam
+    // attempt at >= 70% naming this level + score, and all 12 lesson
+    // slugs of the level in the learner's progress lessonsRead
+    // (progress writes are loose, so size alone is NOT proof —
+    // hasAll on the real slugs is). No update/delete: a certificate
+    // is never rewritten. The attempt/progress gets are fetched ONCE
+    // here and passed in; the exists-guards short-circuit before
+    // any get(), so a missing doc denies cleanly.
+    function englishCertAttemptData(attemptId) {
+      return get(/databases/$(database)/documents/users/$(uid())/examAttempts/$(attemptId)).data;
+    }
+    function englishCertAttemptOk(d, a) {
+      return a != null
+        && a.userId == uid()
+        && a.levelId == d.levelId
+        && a.score == d.score
+        && a.totalQuestions == d.totalQuestions
+        && a.percentage == d.percentage
+        && a.percentage >= 70;
+    }
+    function englishCertProgressData(levelId) {
+      return get(/databases/$(database)/documents/progress/$(uid() + '__english-course-' + levelId)).data;
+    }
+    function englishCertLessonsDone(levelId, p) {
+      return p != null
+        && p.lessonsRead is list
+        && (levelId == 'level-1'
+          ? p.lessonsRead.hasAll(['alphabet-sounds', 'greetings', 'introducing-yourself', 'numbers-time-days', 'my-family-my-home', 'daily-routine', 'simple-present', 'simple-past', 'asking-questions', 'shopping-market', 'directions-places', 'picture-description-basics'])
+          : p.lessonsRead.hasAll(['present-continuous', 'future-plans', 'making-comparisons', 'giving-opinions', 'talking-on-the-phone', 'invitations-suggestions', 'past-experiences', 'everyday-problems', 'ordering-food', 'talking-about-travel', 'talking-about-weather', 'short-story']));
+    }
+    match /certificates/{certificateId} {
+      // Rules strings have no startsWith; the doc id is <uid>_<levelId>
+      // and levels are enumerated (englishExamShapeOk allows level-1
+      // and level-2 only), so exact equality is the read check.
+      // signedIn() first: uid() is null for guests and string
+      // concatenation with null errors.
+      allow read: if signedIn()
+        && (certificateId == uid() + '_level-1'
+            || certificateId == uid() + '_level-2'
+            || isModerator());
+      allow create: if signedIn() && callerActive()
+        && certificateId == uid() + '_' + request.resource.data.levelId
+        && request.resource.data.keys().hasOnly(['certificateId', 'userId', 'courseId', 'levelId', 'attemptId', 'recipientName', 'score', 'totalQuestions', 'percentage', 'issuedAt', 'verifyUrl'])
+        && request.resource.data.certificateId.matches('^EV-ENG[12]-[A-Z0-9]{6}$')
+        && request.resource.data.userId == uid()
+        && englishExamShapeOk(request.resource.data)
+        && request.resource.data.recipientName is string
+        // score/totalQuestions bounds are NOT re-checked here: the
+        // attempt binding below ties them to a real attempt, and the
+        // examAttempts create rule already enforces score <= 20,
+        // totalQuestions == 20 and the percentage math there.
+        && request.resource.data.percentage >= 70
+        && request.resource.data.issuedAt is timestamp
+        && request.resource.data.verifyUrl == 'https://eduvelto.com/english-course/certificate'
+        && englishCertAttemptOk(request.resource.data, englishCertAttemptData(request.resource.data.attemptId))
+        && englishCertLessonsDone(request.resource.data.levelId, englishCertProgressData(request.resource.data.levelId));
     }
 
     // ---------- quizKeys + quizReceipts (Step 4 answer-key protection) ----------
@@ -2168,9 +2264,8 @@ service cloud.firestore {
         && request.resource.data.createdAt <= request.time
         && request.resource.data.createdAt > request.time - duration.value(5, 'm')
         && exists(/databases/$(database)/documents/users/$(uid())/quizAttempts/$(request.resource.data.attemptId))
-        && quizReceiptAttemptMatches(request.resource.data, get(/databases/$(database)/documents/users/$(uid())/quizAttempts/$(request.resource.data.attemptId)).data)
+        && quizReceiptAttemptMatches(request.resource.data, quizReceiptAttemptData(request.resource.data.attemptId))
         && exists(/databases/$(database)/documents/quizzes/$(request.resource.data.quizId));
-      allow update: if false;
       allow delete: if isOwner(receiptId.split('_')[0]);
     }
 
@@ -2344,7 +2439,6 @@ service cloud.firestore {
         && request.resource.data.source == 'footer'
         && request.resource.data.status == 'subscribed'
         && request.resource.data.createdAt is timestamp;
-      allow update, delete: if false;
     }
 
     // ---------- quiz referrals (28 Nov 2026 — /free-quiz share)
@@ -2367,7 +2461,6 @@ service cloud.firestore {
       allow update: if changedKeys().hasOnly(['count', 'lastSeen'])
         && request.resource.data.count == resource.data.count + 1
         && request.resource.data.lastSeen is timestamp;
-      allow delete: if false;
     }
 
     // ---------- store (29 Nov 2026 — Digital Store /store)
@@ -2386,7 +2479,6 @@ service cloud.firestore {
         && trxId.matches('^[A-Z0-9]{8,10}$')
         && request.resource.data.product in ['p3', 'p5', 'p7', 'p8']
         && request.resource.data.usedAt is timestamp;
-      allow update, delete: if false;
     }
 
     // storeOrders: one doc per paid-product order. Create-only from
@@ -2414,7 +2506,6 @@ service cloud.firestore {
         && request.resource.data.amount > 0
         && request.resource.data.amount <= 100000
         && request.resource.data.createdAt is timestamp;
-      allow update, delete: if false;
     }
 
     // storeComplaints: one doc per store complaint, with the
@@ -2442,7 +2533,6 @@ service cloud.firestore {
         && request.resource.data.productId in ['p3', 'p5', 'p7', 'p8']
         && isStr(request.resource.data.productName, 200)
         && request.resource.data.createdAt is timestamp;
-      allow update, delete: if false;
     }
 
     // ---------- dailyStats (29 Nov 2026 — free visitor counter)
@@ -2464,7 +2554,6 @@ service cloud.firestore {
       allow update: if changedKeys().hasOnly(['uniqueVisitors', 'updatedAt'])
         && request.resource.data.uniqueVisitors == resource.data.uniqueVisitors + 1
         && request.resource.data.updatedAt is timestamp;
-      allow delete: if false;
     }
 
     // ---------- trafficStats (30 Nov 2026 — traffic monitoring §8)
@@ -2538,7 +2627,6 @@ service cloud.firestore {
     // admin-only update of the reply/read/forward bookkeeping fields.
     match /whatsappMessages/{messageId} {
       allow read: if isAdmin();
-      allow create, delete: if false;
       allow update: if isAdmin()
         && changedKeys().hasOnly(['readAt', 'repliedAt', 'replyMessageId', 'forwardStatus', 'forwardedAt', 'forwardMessageId']);
     }
@@ -2551,7 +2639,6 @@ service cloud.firestore {
     // opt-in can never be forged or removed from the browser.
     match /whatsappOptIns/{phone} {
       allow read: if isAdmin();
-      allow create, update, delete: if false;
     }
 
     // ---------- donations (Phase 3, 25 Nov 2026 — "Support Eduvelto")
@@ -2573,7 +2660,6 @@ service cloud.firestore {
         && request.resource.data.amount <= 10000000
         && isStr(request.resource.data.trxId, 50)
         && request.resource.data.createdAt is timestamp;
-      allow update, delete: if false;
     }
 
     // ---------- orders (Phase 3, 25 Nov 2026 — ৳149 suggestion PDF)
@@ -2598,7 +2684,6 @@ service cloud.firestore {
         && request.resource.data.status == 'pending'
         && isStr(request.resource.data.trxId, 50)
         && request.resource.data.createdAt is timestamp;
-      allow update, delete: if false;
     }
 
     // ---------- community posts / comments / questions / answers ----------
@@ -2784,7 +2869,6 @@ service cloud.firestore {
         && request.resource.data.decidedBy == uid()
         && request.resource.data.decisionReason is string
         && request.resource.data.decisionReason.size() >= 10;
-      allow delete: if false;
     }
 
     // ---------- health (Health v1, owner brief 20 Nov 23:51) ----------
@@ -2952,7 +3036,6 @@ service cloud.firestore {
         && (isOwner(userId) || isAdmin());
       allow create: if achColl == 'userAchievements'
         && isOwner(userId) && callerActive();
-      allow update, delete: if false;
     }
 
     // ---------- career / opportunities (Phase 4) ----------
@@ -3136,7 +3219,6 @@ service cloud.firestore {
         && request.resource.data.details is string
         && request.resource.data.createdAt is timestamp;
       allow read: if isOwnerRole();
-      allow update, delete: if false;
     }
 
     // ---------- settings (dashboard-controlled toggles) ----------
@@ -3199,7 +3281,6 @@ service cloud.firestore {
       allow read: if signedIn();
       allow create: if validSettingsFeaturesCreate(request.resource.data);
       allow update: if validSettingsFeaturesUpdate(request.resource.data);
-      allow delete: if false;
     }
     match /settings/ads {
       allow read: if signedIn();
@@ -3207,7 +3288,6 @@ service cloud.firestore {
         && request.resource.data.keys().toSet().hasOnly(['in-feed', 'in-feed-2', 'updatedAt'])
         && request.resource.data.get('in-feed', true) is bool
         && request.resource.data.get('in-feed-2', true) is bool;
-      allow delete: if false;
     }
 
     // ---------- messenger (owner decision 20 Nov 23:25 — private messaging
@@ -3225,7 +3305,6 @@ service cloud.firestore {
       allow update: if isAdmin()
         && changedKeys().hasOnly(['status', 'updatedAt'])
         && request.resource.data.status in ['open', 'closed'];
-      allow delete: if false;
     }
     match /supportMessages/{threadId}/messages/{messageId} {
       allow read: if signedIn()
@@ -3234,7 +3313,6 @@ service cloud.firestore {
         && request.resource.data.senderId == uid()
         && request.resource.data.kind == 'text'
         && isStr(request.resource.data.body, 2000);
-      allow update, delete: if false;
     }
     // Phase 1b — direct messages (student <-> student, teacher <->
     // student): RULES SCAFFOLD ONLY — client writes are DENIED until the
@@ -3260,7 +3338,6 @@ service cloud.firestore {
     // 2 plan social section must be updated to match both.
     match /directMessages/{threadId} {
       allow read: if signedIn() && uid() in resource.data.get('participants', []);
-      allow create, update, delete: if false;
     }
 
     // ---------- Job Preparation — categories + exams (Step 5, Step 3 §3.3) ----------
@@ -3282,7 +3359,6 @@ service cloud.firestore {
         && request.resource.data.hubSlugs.toSet().hasOnly(jobExamSlugs())
         && isStr(request.resource.data.accent, 20)
         && request.resource.data.status in ['active', 'inactive'];
-      allow delete: if false;
     }
     // jobExams: students read Published docs only; moderators read
     // drafts; the author reads their own draft. Create is draft-only
@@ -3509,20 +3585,38 @@ service cloud.firestore {
     // bundleId matches the attempt. Honest limit (§19.3.8): the
     // receipt proves a submission record exists — it does NOT prove
     // the score was independently calculated (§19.4).
-    function hasFreshNuReceipt(bundleId) {
-      return exists(/databases/$(database)/documents/nuReceipts/$(uid() + '_' + bundleId))
-        && get(/databases/$(database)/documents/nuReceipts/$(uid() + '_' + bundleId)).data.userId == uid()
-        && get(/databases/$(database)/documents/nuReceipts/$(uid() + '_' + bundleId)).data.attemptId is string
-        && exists(/databases/$(database)/documents/users/$(uid())/nuAttempts/$(get(/databases/$(database)/documents/nuReceipts/$(uid() + '_' + bundleId)).data.attemptId))
-        && get(/databases/$(database)/documents/users/$(uid())/nuAttempts/$(get(/databases/$(database)/documents/nuReceipts/$(uid() + '_' + bundleId)).data.attemptId)).data.status == 'submitted'
-        && get(/databases/$(database)/documents/users/$(uid())/nuAttempts/$(get(/databases/$(database)/documents/nuReceipts/$(uid() + '_' + bundleId)).data.attemptId)).data.bundleId == bundleId
-        && get(/databases/$(database)/documents/users/$(uid())/nuAttempts/$(get(/databases/$(database)/documents/nuReceipts/$(uid() + '_' + bundleId)).data.attemptId)).data.userId == uid()
-        && get(/databases/$(database)/documents/nuReceipts/$(uid() + '_' + bundleId)).data.createdAt is timestamp
+    // D2 (Day 3, 1 Dec 2026): the receipt get() appeared 6× and the
+    // nested attempt get() 4× — now fetched once each and passed in,
+    // mirroring the quizReceiptData / hasFreshReceipt pattern.
+    // Every check is preserved: receipt owner, attemptId is a string,
+    // attempt exists + submitted + same bundle + same owner, createdAt
+    // is a timestamp, not future-dated, and younger than 10 minutes.
+    function nuReceiptData(bundleId) {
+      return get(/databases/$(database)/documents/nuReceipts/$(uid() + '_' + bundleId)).data;
+    }
+    function nuReceiptAttemptData(receipt) {
+      return get(/databases/$(database)/documents/users/$(uid())/nuAttempts/$(receipt.attemptId)).data;
+    }
+    function hasFreshNuReceiptFor(bundleId, receipt) {
+      return receipt.userId == uid()
+        && receipt.attemptId is string
+        && exists(/databases/$(database)/documents/users/$(uid())/nuAttempts/$(receipt.attemptId))
+        && hasFreshNuReceiptAttempt(bundleId, receipt, nuReceiptAttemptData(receipt));
+    }
+    function hasFreshNuReceiptAttempt(bundleId, receipt, attempt) {
+      return attempt.status == 'submitted'
+        && attempt.bundleId == bundleId
+        && attempt.userId == uid()
+        && receipt.createdAt is timestamp
         // L2 (Step 17, 23 Nov 2026): the read gate had NO lower bound
         // on createdAt — a future-dated receipt opened the key for a
         // year. Mirrors hasFreshReceipt (createdAt <= request.time).
-        && get(/databases/$(database)/documents/nuReceipts/$(uid() + '_' + bundleId)).data.createdAt <= request.time
-        && request.time < get(/databases/$(database)/documents/nuReceipts/$(uid() + '_' + bundleId)).data.createdAt + duration.value(10, 'm');
+        && receipt.createdAt <= request.time
+        && request.time < receipt.createdAt + duration.value(10, 'm');
+    }
+    function hasFreshNuReceipt(bundleId) {
+      return exists(/databases/$(database)/documents/nuReceipts/$(uid() + '_' + bundleId))
+        && hasFreshNuReceiptFor(bundleId, nuReceiptData(bundleId));
     }
 
     // nuExamConfigs (§19.1.2, §19.3.4): versioned, rules-validated.
@@ -3566,7 +3660,6 @@ service cloud.firestore {
     match /nuExamConfigs/{configId} {
       allow read: if resource.data.status == 'published' || isAdmin();
       allow create, update: if validNuExamConfigCreateUpdate(request.resource.data);
-      allow delete: if false;
     }
 
     // nuCircularConfigs (§19.2.1): a new circular never overwrites an
@@ -3579,7 +3672,6 @@ service cloud.firestore {
         && request.resource.data.status in ['draft', 'verified', 'published', 'historical', 'superseded']
         && request.resource.data.academicSession is string
         && request.resource.data.sourceType == 'official_circular';
-      allow delete: if false;
     }
 
     // nuInstitutions / nuGroups (§19.2.2): public reference data.
@@ -3588,7 +3680,6 @@ service cloud.firestore {
       allow create, update: if isAdmin()
         && request.resource.data.slug is string
         && request.resource.data.officialUrl is string;
-      allow delete: if false;
     }
     match /nuGroups/{groupId} {
       allow read: if resource.data.status == 'published' || isAdmin();
@@ -3597,7 +3688,6 @@ service cloud.firestore {
         && request.resource.data.institutionId is string
         && request.resource.data.examConfigId is string
         && request.resource.data.circularVersion is string;
-      allow delete: if false;
     }
 
     // nuSubjects / nuChapters / nuTopics / nuLessons (§19.2.3,
@@ -3633,7 +3723,6 @@ service cloud.firestore {
         && !(request.resource.data.status == 'published' && !isAdmin())
         && sameCreator()
         && validNuContent(nuColl, request.resource.data);
-      allow delete: if false;
     }
 
     // nuQuestions (§19.3.2): the bank. Students cannot even READ it.
@@ -3684,7 +3773,6 @@ service cloud.firestore {
             || (isValidNuQuestion(request.resource.data)
                 && request.resource.data.reviewedBy is string
                 && request.resource.data.reviewedAt is timestamp));
-      allow delete: if false;
     }
 
     // nuQuestionDraftKeys (NU-7, §19.2.6): the draft correct answer.
@@ -3696,28 +3784,30 @@ service cloud.firestore {
     // free text, rules have no string-case functions). A key can
     // only be created while its question is a draft, and only
     // changed while the question is still a draft. Never deleted.
+    function nuQuestionData(questionId) {
+      return get(/databases/$(database)/documents/nuQuestions/$(questionId)).data;
+    }
     match /nuQuestionDraftKeys/{questionId} {
       allow read: if isAdmin() || (isVerifiedTeacher() && resource.data.createdBy == uid())
         || (isVerifiedTeacher()
             && exists(/databases/$(database)/documents/nuQuestions/$(questionId))
-            && get(/databases/$(database)/documents/nuQuestions/$(questionId)).data.status == 'under_review'
-            && get(/databases/$(database)/documents/nuQuestions/$(questionId)).data.reviewedBy == uid());
+            && nuQuestionData(questionId).status == 'under_review'
+            && nuQuestionData(questionId).reviewedBy == uid());
       allow create: if (isAdmin() || isVerifiedTeacher())
         && request.resource.data.questionId == questionId
         && request.resource.data.createdBy == uid()
         && isValidNuQuestionDraftKey(request.resource.data)
         && exists(/databases/$(database)/documents/nuQuestions/$(questionId))
-        && get(/databases/$(database)/documents/nuQuestions/$(questionId)).data.status == 'draft'
-        && get(/databases/$(database)/documents/nuQuestions/$(questionId)).data.version == request.resource.data.version;
+        && nuQuestionData(questionId).status == 'draft'
+        && nuQuestionData(questionId).version == request.resource.data.version;
       allow update: if adminOrOwnTeacher()
         && request.resource.data.questionId == questionId
         && request.resource.data.version == resource.data.version
         && sameCreator()
         && isValidNuQuestionDraftKey(request.resource.data)
         && exists(/databases/$(database)/documents/nuQuestions/$(questionId))
-        && get(/databases/$(database)/documents/nuQuestions/$(questionId)).data.status == 'draft'
-        && get(/databases/$(database)/documents/nuQuestions/$(questionId)).data.version == request.resource.data.version;
-      allow delete: if false;
+        && nuQuestionData(questionId).status == 'draft'
+        && nuQuestionData(questionId).version == request.resource.data.version;
     }
 
     // nuQuestionBundles (§19.3.3): the student-facing layer (questions
@@ -3729,7 +3819,6 @@ service cloud.firestore {
       allow create, update: if isAdmin()
         && request.resource.data.bundleId == bundleId
         && isValidNuBundle(request.resource.data);
-      allow delete: if false;
     }
 
     // nuQuestionKeys (§19.3.3): receipt-gated. Practice ('topic')
@@ -3754,7 +3843,6 @@ service cloud.firestore {
         && request.resource.data.keys[0].correctOptionIndex >= 0 && request.resource.data.keys[0].correctOptionIndex <= 3
         && exists(/databases/$(database)/documents/nuQuestionBundles/$(bundleId))
         && request.resource.data.questionVersion == get(/databases/$(database)/documents/nuQuestionBundles/$(bundleId)).data.version;
-      allow delete: if false;
     }
 
     // nuReceipts (§19.3.3): one-use, 10 minutes, immutable. Created
@@ -3781,15 +3869,14 @@ service cloud.firestore {
         && request.resource.data.createdAt <= request.time
         && request.resource.data.createdAt > request.time - duration.value(5, 'm')
         && exists(/databases/$(database)/documents/users/$(uid())/nuAttempts/$(request.resource.data.attemptId))
-        && get(/databases/$(database)/documents/users/$(uid())/nuAttempts/$(request.resource.data.attemptId)).data.status == 'submitted'
-        && get(/databases/$(database)/documents/users/$(uid())/nuAttempts/$(request.resource.data.attemptId)).data.bundleId == request.resource.data.bundleId
+        && nuReceiptAttemptData(request.resource.data).status == 'submitted'
+        && nuReceiptAttemptData(request.resource.data).bundleId == request.resource.data.bundleId
         // NOTE: no separate attempt.userId == uid() check — the attempt
         // is fetched from the CALLER's own subcollection
         // (/users/$(uid())/nuAttempts/...), so the path itself enforces
         // ownership; a redundant field check would only cost compiled
         // bytes (the rules margin is ~80 bytes before the refactor).
         && !exists(/databases/$(database)/documents/nuReceipts/$(receiptId));
-      allow update: if false;
       allow delete: if resource.data.userId == uid();
     }
 
@@ -3857,7 +3944,6 @@ service cloud.firestore {
         && changedKeys().hasOnly(
             ['answers', 'score', 'percentage', 'correctCount', 'wrongCount',
              'unansweredCount', 'status', 'submittedAt', 'updatedAt']);
-      allow delete: if false;
     }
 
     // users/{uid}/nuSessions (§19.2.9): the running-exam state
@@ -3911,11 +3997,11 @@ service cloud.firestore {
         && (d.decision == 'approved'
             || d.get('reason', '').size() >= 10)
         && exists(/databases/$(database)/documents/nuQuestions/$(d.questionId))
-        && get(/databases/$(database)/documents/nuQuestions/$(d.questionId)).data.createdBy != uid()
+        && nuQuestionData(d.questionId).createdBy != uid()
         && d.questionVersion is int
-        && d.questionVersion == get(/databases/$(database)/documents/nuQuestions/$(d.questionId)).data.version
-        && get(/databases/$(database)/documents/nuQuestions/$(d.questionId)).data.status == 'under_review'
-        && get(/databases/$(database)/documents/nuQuestions/$(d.questionId)).data.reviewedBy == uid()
+        && d.questionVersion == nuQuestionData(d.questionId).version
+        && nuQuestionData(d.questionId).status == 'under_review'
+        && nuQuestionData(d.questionId).reviewedBy == uid()
         && d.checks is map
         && d.checks.questionCorrect is bool
         && d.checks.correctAnswerCorrect is bool
@@ -3927,7 +4013,6 @@ service cloud.firestore {
     match /nuReviews/{reviewId} {
       allow read: if isAdmin() || (signedIn() && resource.data.reviewerId == uid());
       allow create: if validNuReviewCreate(request.resource.data);
-      allow update, delete: if false;
     }
     match /nuPublications/{publicationId} {
       allow read: if isAdmin();
@@ -3939,12 +4024,11 @@ service cloud.firestore {
         && request.resource.data.questionId is string
         && request.resource.data.questionVersion is int
         && exists(/databases/$(database)/documents/nuQuestions/$(request.resource.data.questionId))
-        && request.resource.data.questionVersion == get(/databases/$(database)/documents/nuQuestions/$(request.resource.data.questionId)).data.version
+        && request.resource.data.questionVersion == nuQuestionData(request.resource.data.questionId).version
         && ((request.resource.data.action == 'published'
-             && get(/databases/$(database)/documents/nuQuestions/$(request.resource.data.questionId)).data.status == 'published')
+             && nuQuestionData(request.resource.data.questionId).status == 'published')
             || (request.resource.data.action == 'withdrawn'
-             && get(/databases/$(database)/documents/nuQuestions/$(request.resource.data.questionId)).data.status == 'withdrawn'));
-      allow update, delete: if false;
+             && nuQuestionData(request.resource.data.questionId).status == 'withdrawn'));
     }
 
     // nuNotices / nuCalendarEvents (§19.2.12): published notices only.
@@ -3952,13 +4036,11 @@ service cloud.firestore {
     match /nuNotices/{noticeId} {
       allow read: if resource.data.status == 'published' || isAdmin();
       allow create, update: if isAdmin();
-      allow delete: if false;
     }
     match /nuCalendarEvents/{eventId} {
       allow read: if resource.data.status == 'published' || isAdmin();
       allow create, update: if isAdmin()
         && request.resource.data.eventDate is timestamp;
-      allow delete: if false;
     }
 
     // nuFacts (§19.2.14): the fact records behind every important
@@ -3968,7 +4050,6 @@ service cloud.firestore {
     match /nuFacts/{factId} {
       allow read: if true;
       allow create, update: if isAdmin();
-      allow delete: if false;
     }
 
     // nuReports / nuCorrections (§19.2.13): a student reports a wrong
@@ -3983,7 +4064,6 @@ service cloud.firestore {
         && changedKeys()
              .hasOnly(['status', 'resolvedNote', 'updatedAt'])
         && request.resource.data.status in ['open', 'investigating', 'resolved', 'dismissed'];
-      allow delete: if false;
     }
     match /nuCorrections/{correctionId} {
       allow read: if (signedIn() && resource.data.userId == uid()) || isAdmin();
@@ -3994,7 +4074,6 @@ service cloud.firestore {
         && changedKeys()
              .hasOnly(['status', 'updatedAt'])
         && request.resource.data.status in ['open', 'approved', 'rejected'];
-      allow delete: if false;
     }
     // NOTE (NU-12/NU-13): nuNotifications, nuWrongAnswers, nuFavorites,
     // nuPlanner, nuRevisionSchedule and nuAnalyticsAggregates are
@@ -4097,21 +4176,21 @@ service cloud.firestore {
     function jobContentIdOk(coll, docId, d) {
       return coll == 'jobSubjects'
         ? (docId in canonicalJobSubjectIds()
-           && docId.matches('^' + d.get('examSlug', '') + '__[a-z0-9-]+$')
+           &&docId.matches('^' + d.get('examSlug', '') + '__[a-z0-9-]+$')
            && (d.get('slug', null) == null || docId == d.get('examSlug', '') + '__' + d.get('slug', '')))
         : coll == 'jobChapters'
         ? (docId.matches('^' + d.get('subjectId', '') + '__[a-z0-9-]+$')
-           && d.get('subjectId', '').matches('^' + d.get('examSlug', '') + '__[a-z0-9-]+$')
+           &&d.get('subjectId', '').matches('^' + d.get('examSlug', '') + '__[a-z0-9-]+$')
            && exists(/databases/$(database)/documents/jobSubjects/$(d.get('subjectId', ''))))
         : coll == 'jobTopics'
         ? (docId.matches('^' + d.get('chapterId', '') + '__[a-z0-9-]+$')
-           && d.get('subjectId', '').matches('^' + d.get('examSlug', '') + '__[a-z0-9-]+$')
-           && d.get('chapterId', '').matches('^' + d.get('subjectId', '') + '__[a-z0-9-]+$')
+           &&d.get('subjectId', '').matches('^' + d.get('examSlug', '') + '__[a-z0-9-]+$')
+           &&d.get('chapterId', '').matches('^' + d.get('subjectId', '') + '__[a-z0-9-]+$')
            && exists(/databases/$(database)/documents/jobChapters/$(d.get('chapterId', ''))))
         : (d.get('lessonType', '') == 'lesson'
-           && d.get('subjectId', '').matches('^' + d.get('examSlug', '') + '__[a-z0-9-]+$')
-           && d.get('chapterId', '').matches('^' + d.get('subjectId', '') + '__[a-z0-9-]+$')
-           && d.get('topicId', '').matches('^' + d.get('chapterId', '') + '__[a-z0-9-]+$')
+           &&d.get('subjectId', '').matches('^' + d.get('examSlug', '') + '__[a-z0-9-]+$')
+           &&d.get('chapterId', '').matches('^' + d.get('subjectId', '') + '__[a-z0-9-]+$')
+           &&d.get('topicId', '').matches('^' + d.get('chapterId', '') + '__[a-z0-9-]+$')
            && exists(/databases/$(database)/documents/jobTopics/$(d.get('topicId', ''))));
     }
     match /{jobColl}/{docId} {
@@ -4422,7 +4501,6 @@ service cloud.firestore {
                 && exists(/databases/$(database)/documents/jobExamDefinitions/$(request.resource.data.get('definitionId', '')))
                 && validJobExamUserLock(request.resource.data, lockId,
                      jobExamDefinitionData(request.resource.data.get('definitionId', '')))));
-      allow delete: if false;
     }
 
     // ---------- Step 7: question bank + verification ----------
@@ -4609,7 +4687,6 @@ service cloud.firestore {
     // Moderators may read a pool for debugging.
     match /examQuestionPools/{poolId} {
       allow read: if isModerator();
-      allow create, update, delete: if false;
     }
     // jobQuestionBankStats / jobBankCoverage / topicAnalytics —
     // precomputed quality metrics (§7). Written by scripts via
@@ -4617,15 +4694,12 @@ service cloud.firestore {
     // signed-in user (dashboards show them).
     match /jobQuestionBankStats/{statId} {
       allow read: if signedIn();
-      allow create, update, delete: if false;
     }
     match /jobBankCoverage/{rowId} {
       allow read: if signedIn();
-      allow create, update, delete: if false;
     }
     match /topicAnalytics/{topicId} {
       allow read: if signedIn();
-      allow create, update, delete: if false;
     }
     // historicalQuestions — the verified previous-year store
     // (§6.3). A student reads ONLY a Verified record; Moderators
@@ -4673,7 +4747,6 @@ service cloud.firestore {
       allow create: if signedIn() && callerActive()
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.status in ['submitted', 'self-checked'];
-      allow update, delete: if false;
     }
     // writtenFeedback — one doc per feedback event, linked to the
     // exact immutable submission version. Owner reads their own
@@ -4786,7 +4859,6 @@ service cloud.firestore {
         && changedKeys()
              .hasOnly(['status', 'priority', 'resolvedBy', 'resolvedAt', 'resolutionNote', 'updatedAt'])
         && request.resource.data.status in ['open', 'investigating', 'resolved', 'dismissed'];
-      allow delete: if false;
     }
     match /jobCorrections/{correctionId} {
       allow read: if signedIn() && (resource.data.requesterId == uid() || isModerator());
@@ -4810,7 +4882,6 @@ service cloud.firestore {
         && request.resource.data.decidedBy == uid()
         && request.resource.data.decisionReason is string
         && request.resource.data.decisionReason.size() >= 10;
-      allow delete: if false;
     }
     // Per-field audit trail for circulars (ChatGPT circularHistory):
     // one doc per sensitive change — never updated, never deleted.
@@ -4829,7 +4900,6 @@ service cloud.firestore {
         && request.resource.data.changedBy == uid()
         && request.resource.data.circularId is string
         && request.resource.data.changedAt is timestamp;
-      allow update, delete: if false;
     }
     // Admin-managed approved official domains (ChatGPT; Gemini's
     // config/officialDomains single doc is ADAPTED to one doc per
@@ -4885,7 +4955,6 @@ service cloud.firestore {
       // bundle's answers. To correct a key, an Admin deletes it
       // and a Moderator recreates it (the bundle is republished
       // from the corrected question in the same flow).
-      allow update: if false;
       allow delete: if isAdmin();
     }
     // jobReceipts — access grants (Eduvelto is 100% FREE; a receipt
@@ -4940,7 +5009,7 @@ service cloud.firestore {
         // (shared by create and by the re-issue update below).
         && validJobReceiptAnchor(d)
         && reqBundleExists()
-        && get(/databases/$(database)/documents/jobQuestionBundles/$(d.get('bundleId', ''))).data.status == 'published';
+        && jobBundleData(d.get('bundleId', '')).status == 'published';
     }
     // validJobReceiptUpdate(d, old, receiptId) — compaction 27 Nov 2026: the update allow below, extracted verbatim with request.resource.data -> d and resource.data -> old (pure substitution; semantics identical).
     function validJobReceiptUpdate(d, old, receiptId) {
@@ -4965,7 +5034,7 @@ service cloud.firestore {
         && d.get('createdAt', null) > request.time - duration.value(5, 'm')
         && validJobReceiptAnchor(d)
         && reqBundleExists()
-        && get(/databases/$(database)/documents/jobQuestionBundles/$(d.get('bundleId', ''))).data.status == 'published';
+        && jobBundleData(d.get('bundleId', '')).status == 'published';
     }
     match /jobReceipts/{receiptId} {
       allow read: if (signedIn() && resource.data.get('userId', '') == uid()) || isAdmin();
@@ -5004,7 +5073,6 @@ service cloud.firestore {
         && validJobAttemptCreate(request.resource.data, userId, attemptId,
              jobBundleData(request.resource.data.get('bundleId', '')),
              jobSessionDataAfter(userId, attemptId));
-      allow update, delete: if false;
     }
 
     // users/{uid}/jobSessions — live session (Step 8, Step 3 §2.12).
@@ -5026,7 +5094,6 @@ service cloud.firestore {
              .hasOnly(['answers', 'currentQuestion', 'lastSyncedAt',
                        'updatedAt', 'status', 'submittedAt', 'revision'])
         && validJobSessionUpdate(request.resource.data, resource.data);
-      allow delete: if false;
     }
 
     // users/{uid}/jobExamAttempts — FULL exam attempt (Step 9,
@@ -5051,7 +5118,6 @@ service cloud.firestore {
         && validJobExamAttemptCreate(request.resource.data, userId, attemptId,
              jobBundleData(request.resource.data.get('bundleId', '')),
              jobExamSessionDataAfter(userId, attemptId));
-      allow update, delete: if false;
     }
 
     // users/{uid}/jobExamSessions — live exam session (Step 9).
@@ -5084,7 +5150,6 @@ service cloud.firestore {
                        'updatedAt', 'endsAt', 'clientEndsAtMillis',
                        'status', 'submittedAt', 'revision'])
         && validJobExamSessionUpdate(request.resource.data, resource.data);
-      allow delete: if false;
     }
 
     // users/{uid}/jobExamAuditLogs — mock-exam audit trail (Step 9
@@ -5131,7 +5196,6 @@ service cloud.firestore {
       allow read: if isOwner(userId) || isModerator();
       allow create: if isOwner(userId) && callerActive()
         && validJobExamAuditLog(request.resource.data, userId);
-      allow update: if false;
       allow delete: if isAdmin();
     }
 
@@ -5150,7 +5214,6 @@ service cloud.firestore {
         && (resource == null
             || request.resource.data.lastAttemptNo >= resource.data.get('lastAttemptNo', 0))
         && onlyKeys(['recentQuestionIds', 'lastAttemptNo', 'updatedAt']);
-      allow delete: if false;
     }
 
     // ---------- config/appVersion (forced app update, 22 Nov 2026) ----------
@@ -5172,7 +5235,6 @@ service cloud.firestore {
         && request.resource.data.downloadUrl.size() <= 500
         && request.resource.data.downloadUrl.matches('^(/|https://).*$')
         && request.resource.data.updatedAt is timestamp;
-      allow delete: if false;
     }
 
     // ---------- ownerSecurity (owner 2FA, 23 Nov 2026, staging) ----------
@@ -5194,7 +5256,6 @@ service cloud.firestore {
     }
     match /ownerSecurity/{ownerId} {
       allow get, delete: if isOwnerRole() && isOwner(ownerId);
-      allow list: if false;
       allow create, update: if isOwnerRole() && isOwner(ownerId)
         && isValidOwnerSecurityDoc(request.resource.data);
       // Append-only login history (update never: a record is written
@@ -5208,7 +5269,6 @@ service cloud.firestore {
           && request.resource.data.userAgent is string
           && request.resource.data.userAgent.size() <= 300
           && request.resource.data.isNewDevice is bool;
-        allow update: if false;
       }
       // Backup-code hashes: created at generation, deleted on consume
       // or regenerate. Never updated (a hash is immutable by design).
@@ -5218,7 +5278,6 @@ service cloud.firestore {
           && request.resource.data.keys().toSet().hasOnly(['salt', 'createdAt'])
           && isStr(request.resource.data.salt, 64)
           && request.resource.data.createdAt is timestamp;
-        allow update: if false;
       }
     }
 
@@ -5252,7 +5311,6 @@ service cloud.firestore {
         && request.resource.data.freeDownloads <= 3
         && request.resource.data.updatedAt is timestamp
         && changedKeys().hasOnly(['freeDownloads', 'updatedAt']);
-      allow delete: if false;
     }
     // qpgProOrders/{orderId}: bKash/Nagad TrxID upgrade orders.
     // Created as pending-review ONLY; the amount must match the plan
@@ -5336,7 +5394,6 @@ service cloud.firestore {
         && resource.data.proEnd > request.time
         && request.resource.data.remainingUses == resource.data.remainingUses - 1
         && changedKeys().hasOnly(['remainingUses']);
-      allow delete: if false;
     }
     // qpgReports/{reportId}: "Report Typo/Error" on a generator
     // question. A report NEVER auto-publishes or auto-edits anything:
@@ -5365,7 +5422,6 @@ service cloud.firestore {
         && request.resource.data.get('rewardStatus', 'none') in ['none', 'pending', 'granted']
         && request.resource.data.get('rewardDays', 7) == 7
         && changedKeys().hasOnly(['status', 'resolvedBy', 'resolvedAt', 'resolutionNote', 'rewardStatus', 'rewardDays', 'rewardGrantedAt', 'rewardExpiresAt']);
-      allow delete: if false;
     }
 
     // qpgBoards/{boardId}: Smartboard boards (Phase 2, spec §2).
@@ -5443,7 +5499,6 @@ service cloud.firestore {
         && request.resource.data.updatedAt is timestamp
         && validFeedbackCreate(request.resource.data);
       allow update: if isModerator() && validFeedbackUpdate(resource.data, request.resource.data);
-      allow delete: if false;
     }
     match /qpgBoards/{boardId} {
       allow read: if signedIn() && (resource.data.ownerUid == uid() || isModerator() || resource.data.get('shareEnabled', false) == true);
@@ -5515,7 +5570,6 @@ service cloud.firestore {
           || request.resource.data.get('rejectReason', null) in ['wrong-answer', 'copied-verbatim', 'already-exists', 'off-syllabus', 'low-quality', 'board-claim-unverified'])
         && isOptTs(request.resource.data, 'couponExpiresAt')
         && changedKeys().hasOnly(['status', 'reviewedByUid', 'reviewedAt', 'rejectReason', 'rejectNote', 'pointsAwarded', 'couponCode', 'couponExpiresAt', 'couponUsedAt', 'couponUsedOrderId']);
-      allow delete: if false;
     }
     // qpgContributorStats/{uid}: one doc per contributor (Phase 2,
     // spec §3). Public-to-signed-in read (the leaderboard — names +
@@ -5546,7 +5600,6 @@ service cloud.firestore {
       allow update: if isModerator()
         && request.resource.data.updatedAt is timestamp
         && changedKeys().hasOnly(['totalSubmitted', 'approved', 'rejected', 'points', 'level', 'updatedAt']);
-      allow delete: if false;
     }
     // qpgCustomOrders/{orderId}: Firestore-backed custom-paper
     // tracking (Phase 2, spec §6). TRACKING ONLY — fulfilment stays
@@ -5590,12 +5643,8 @@ service cloud.firestore {
         && isOptTs(request.resource.data, 'paidAt')
         && isOptTs(request.resource.data, 'deliveredAt')
         && changedKeys().hasOnly(['status', 'updatedByUid', 'paidAt', 'deliveredAt']);
-      allow delete: if false;
     }
 
-    // ---------- everything else: denied ----------
-    match /{document=**} {
-      allow read, write: if false;
-    }
+    // ---------- everything else: denied by default ----------
   }
 }

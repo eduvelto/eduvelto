@@ -1,0 +1,404 @@
+// Eduvelto — English Course examAttempts + certificates rules tests
+// (Day 3, 1 Dec 2026).
+//
+// Covers the two new match blocks in firestore.rules:
+//
+// examAttempts (users/{uid}/examAttempts/{attemptId}):
+// (e1) owner create with a valid attempt succeeds.
+// (e2) wrong percentage math fails (score 14 must be 70%).
+// (e3) score above the total, or above 20, fails.
+// (e4) passed / certificateEligible must match the percentage.
+// (e5) an extra key fails.
+// (e6) another user, or a guest, cannot create under this uid.
+// (e7) update and delete are denied (even the owner).
+// (e8) owner read succeeds; another user read fails; moderator read succeeds.
+//
+// certificates (certificates/{certificateId}, doc id <uid>_<levelId>):
+// (c1) owner create with a real >= 70% attempt + all 12 lessons read succeeds.
+// (c2) bad certificateId format fails.
+// (c3) doc id not matching <uid>_<levelId> fails.
+// (c4) attempt below 70% fails.
+// (c5) incomplete lessons (11 of 12) fails.
+// (c6) score in the certificate not matching the attempt fails.
+// (c7) an extra key fails.
+// (c8) update and delete are denied (even the owner).
+// (c9) owner read succeeds; another user read fails; moderator read succeeds.
+//
+// Run with `npm run test:rules`.
+import { describe, it, beforeAll, afterAll, expect } from 'vitest';
+import {
+  initializeTestEnvironment,
+  assertSucceeds,
+  assertFails,
+  type RulesTestEnvironment,
+} from '@firebase/rules-unit-testing';
+import {
+  deleteDoc,
+  doc,
+  getDoc,
+  setDoc,
+  Timestamp,
+  updateDoc,
+  type Firestore,
+} from 'firebase/firestore';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+
+const PROJECT_ID = 'eduvelto-rules-test-english-course';
+
+const RULES_PATH = resolve(__dirname, '../firestore.rules');
+const RULES_TEXT = readFileSync(RULES_PATH, 'utf8');
+const HAS_MATCH =
+  RULES_TEXT.includes('match /users/{userId}/examAttempts/{attemptId}') &&
+  RULES_TEXT.includes('match /certificates/{certificateId}');
+
+const describeOrSkip = HAS_MATCH ? describe : describe.skip;
+
+let env: RulesTestEnvironment;
+
+const [EMULATOR_HOST, EMULATOR_PORT] = (
+  process.env.FIRESTORE_EMULATOR_HOST ?? '127.0.0.1:8080'
+).split(':');
+
+async function asAdmin<T>(fn: (db: Firestore) => Promise<T>): Promise<T> {
+  let out!: T;
+  await env.withSecurityRulesDisabled(async (ctx) => {
+    out = await fn(ctx.firestore() as unknown as Firestore);
+  });
+  return out;
+}
+
+const L1_SLUGS = [
+  'alphabet-sounds',
+  'greetings',
+  'introducing-yourself',
+  'numbers-time-days',
+  'my-family-my-home',
+  'daily-routine',
+  'simple-present',
+  'simple-past',
+  'asking-questions',
+  'shopping-market',
+  'directions-places',
+  'picture-description-basics',
+];
+
+describeOrSkip('english course examAttempts + certificates (Day 3)', () => {
+  beforeAll(async () => {
+    env = await initializeTestEnvironment({
+      projectId: PROJECT_ID,
+      firestore: {
+        rules: RULES_TEXT,
+        host: EMULATOR_HOST,
+        port: Number(EMULATOR_PORT),
+      },
+    });
+    // Role docs so isAdmin()/isModerator()/callerActive() have roles to read.
+    await asAdmin(async (db) => {
+      await setDoc(doc(db, 'users', 'owner-uid'), { role: 'owner', isActive: true });
+      await setDoc(doc(db, 'users', 'mod-uid'), { role: 'moderator', isActive: true });
+      await setDoc(doc(db, 'users', 'user-1'), { role: 'student', isActive: true });
+      await setDoc(doc(db, 'users', 'user-2'), { role: 'student', isActive: true });
+    });
+  }, 60000);
+
+  afterAll(async () => {
+    await env?.cleanup();
+  });
+
+  const guestDb = () =>
+    env.unauthenticatedContext().firestore() as unknown as Firestore;
+  const ownerDb = () =>
+    env.authenticatedContext('owner-uid').firestore() as unknown as Firestore;
+  const modDb = () =>
+    env.authenticatedContext('mod-uid').firestore() as unknown as Firestore;
+  const user1Db = () =>
+    env.authenticatedContext('user-1').firestore() as unknown as Firestore;
+  const user2Db = () =>
+    env.authenticatedContext('user-2').firestore() as unknown as Firestore;
+
+  const TS = (ms: number) => Timestamp.fromMillis(ms);
+  const NOW = Date.UTC(2026, 11, 1, 6, 0, 0);
+
+  const attempt = (overrides: Record<string, unknown> = {}) => ({
+    userId: 'user-1',
+    courseId: 'english',
+    levelId: 'level-1',
+    score: 14,
+    totalQuestions: 20,
+    percentage: 70,
+    passed: true,
+    attemptedAt: TS(NOW),
+    attemptNumber: 1,
+    certificateEligible: true,
+    ...overrides,
+  });
+
+  const cert = (overrides: Record<string, unknown> = {}) => ({
+    certificateId: 'EV-ENG1-A3F9K2',
+    userId: 'user-1',
+    courseId: 'english',
+    levelId: 'level-1',
+    attemptId: 'attempt-1',
+    recipientName: 'Rina Akter',
+    score: 14,
+    totalQuestions: 20,
+    percentage: 70,
+    issuedAt: TS(NOW),
+    verifyUrl: 'https://eduvelto.com/english-course/certificate',
+    ...overrides,
+  });
+
+  async function seedAttempt(
+    id: string,
+    data: Record<string, unknown>,
+  ): Promise<void> {
+    await asAdmin(async (db) => {
+      await setDoc(doc(db, 'users', 'user-1', 'examAttempts', id), data);
+    });
+  }
+
+  async function seedProgress(lessons: string[]): Promise<void> {
+    await asAdmin(async (db) => {
+      await setDoc(doc(db, 'progress', 'user-1__english-course-level-1'), {
+        userId: 'user-1',
+        subject: 'english-course-level-1',
+        lessonsRead: lessons,
+      });
+    });
+  }
+
+  it('e1: owner create with a valid attempt succeeds', async () => {
+    const db = user1Db();
+    await assertSucceeds(
+      setDoc(doc(db, 'users', 'user-1', 'examAttempts', 'attempt-e1'), attempt()),
+    );
+  });
+
+  it('e2: wrong percentage math fails', async () => {
+    const db = user1Db();
+    await assertFails(
+      setDoc(
+        doc(db, 'users', 'user-1', 'examAttempts', 'attempt-e2'),
+        attempt({ percentage: 60 }),
+      ),
+    );
+  });
+
+  it('e3: score above the total, or above 20, fails', async () => {
+    const db = user1Db();
+    await assertFails(
+      setDoc(
+        doc(db, 'users', 'user-1', 'examAttempts', 'attempt-e3a'),
+        attempt({ score: 21, percentage: 105 }),
+      ),
+    );
+    await assertFails(
+      setDoc(
+        doc(db, 'users', 'user-1', 'examAttempts', 'attempt-e3b'),
+        attempt({ score: 15, totalQuestions: 10, percentage: 75 }),
+      ),
+    );
+  });
+
+  it('e4: passed / certificateEligible must match the percentage', async () => {
+    const db = user1Db();
+    await assertFails(
+      setDoc(
+        doc(db, 'users', 'user-1', 'examAttempts', 'attempt-e4a'),
+        attempt({ passed: false }),
+      ),
+    );
+    await assertFails(
+      setDoc(
+        doc(db, 'users', 'user-1', 'examAttempts', 'attempt-e4b'),
+        attempt({ score: 12, percentage: 60, passed: true, certificateEligible: true }),
+      ),
+    );
+  });
+
+  it('e5: an extra key fails', async () => {
+    const db = user1Db();
+    await assertFails(
+      setDoc(
+        doc(db, 'users', 'user-1', 'examAttempts', 'attempt-e5'),
+        attempt({ note: 'hi' }),
+      ),
+    );
+  });
+
+  it('e6: another user, or a guest, cannot create under this uid', async () => {
+    await assertFails(
+      setDoc(
+        doc(user2Db(), 'users', 'user-1', 'examAttempts', 'attempt-e6'),
+        attempt(),
+      ),
+    );
+    await assertFails(
+      setDoc(
+        doc(guestDb(), 'users', 'user-1', 'examAttempts', 'attempt-e6b'),
+        attempt(),
+      ),
+    );
+  });
+
+  it('e7: update and delete are denied (even the owner)', async () => {
+    const db = user1Db();
+    await assertSucceeds(
+      setDoc(doc(db, 'users', 'user-1', 'examAttempts', 'attempt-e7'), attempt()),
+    );
+    await assertFails(
+      updateDoc(doc(db, 'users', 'user-1', 'examAttempts', 'attempt-e7'), {
+        score: 20,
+        percentage: 100,
+      }),
+    );
+    await assertFails(
+      deleteDoc(doc(db, 'users', 'user-1', 'examAttempts', 'attempt-e7')),
+    );
+  });
+
+  it('e8: owner read succeeds; another user read fails; moderator read succeeds', async () => {
+    const db = user1Db();
+    await assertSucceeds(
+      setDoc(doc(db, 'users', 'user-1', 'examAttempts', 'attempt-e8'), attempt()),
+    );
+    const snap = await assertSucceeds(
+      getDoc(doc(db, 'users', 'user-1', 'examAttempts', 'attempt-e8')),
+    );
+    expect(snap.data()?.score).toBe(14);
+    await assertFails(
+      getDoc(doc(user2Db(), 'users', 'user-1', 'examAttempts', 'attempt-e8')),
+    );
+    await assertSucceeds(
+      getDoc(doc(modDb(), 'users', 'user-1', 'examAttempts', 'attempt-e8')),
+    );
+  });
+
+  it('c1: owner create with a real >= 70% attempt + all 12 lessons succeeds', async () => {
+    await seedAttempt('attempt-1', attempt());
+    await seedProgress(L1_SLUGS);
+    const db = user1Db();
+    await assertSucceeds(
+      setDoc(doc(db, 'certificates', 'user-1_level-1'), cert()),
+    );
+  });
+
+  it('c2: bad certificateId format fails', async () => {
+    await seedAttempt('attempt-1', attempt());
+    await seedProgress(L1_SLUGS);
+    const db = user1Db();
+    await assertFails(
+      setDoc(
+        doc(db, 'certificates', 'user-1_level-1'),
+        cert({ certificateId: 'OFFICIAL-123' }),
+      ),
+    );
+  });
+
+  it('c3: doc id not matching <uid>_<levelId> fails', async () => {
+    await seedAttempt('attempt-1', attempt());
+    await seedProgress(L1_SLUGS);
+    const db = user1Db();
+    await assertFails(
+      setDoc(doc(db, 'certificates', 'user-1_level-2'), cert()),
+    );
+  });
+
+  it('c4: attempt below 70% fails', async () => {
+    await seedAttempt(
+      'attempt-low',
+      attempt({
+        score: 12,
+        percentage: 60,
+        passed: true,
+        certificateEligible: false,
+        attemptNumber: 2,
+      }),
+    );
+    await seedProgress(L1_SLUGS);
+    const db = user1Db();
+    await assertFails(
+      setDoc(
+        doc(db, 'certificates', 'user-1_level-1'),
+        cert({
+          attemptId: 'attempt-low',
+          score: 12,
+          percentage: 60,
+        }),
+      ),
+    );
+  });
+
+  it('c5: incomplete lessons (11 of 12) fails', async () => {
+    await seedAttempt('attempt-1', attempt());
+    await seedProgress(L1_SLUGS.slice(0, 11));
+    const db = user1Db();
+    await assertFails(
+      setDoc(doc(db, 'certificates', 'user-1_level-1'), cert()),
+    );
+  });
+
+  it('c6: score in the certificate not matching the attempt fails', async () => {
+    await seedAttempt('attempt-1', attempt());
+    await seedProgress(L1_SLUGS);
+    const db = user1Db();
+    await assertFails(
+      setDoc(
+        doc(db, 'certificates', 'user-1_level-1'),
+        cert({ score: 15, percentage: 75 }),
+      ),
+    );
+  });
+
+  it('c7: an extra key fails', async () => {
+    await seedAttempt('attempt-1', attempt());
+    await seedProgress(L1_SLUGS);
+    const db = user1Db();
+    await assertFails(
+      setDoc(doc(db, 'certificates', 'user-1_level-1'), cert({ note: 'hi' })),
+    );
+  });
+
+  it('c8: update and delete are denied (even the owner)', async () => {
+    await seedAttempt('attempt-1', attempt());
+    await seedProgress(L1_SLUGS);
+    // c1 already created this doc in this file's shared emulator
+    // project — delete it first so this test's create is a real
+    // create, not an update of c1's doc.
+    await asAdmin(async (db) => {
+      await deleteDoc(doc(db, 'certificates', 'user-1_level-1'));
+    });
+    const db = user1Db();
+    await assertSucceeds(
+      setDoc(doc(db, 'certificates', 'user-1_level-1'), cert()),
+    );
+    await assertFails(
+      updateDoc(doc(db, 'certificates', 'user-1_level-1'), { score: 20 }),
+    );
+    await assertFails(deleteDoc(doc(db, 'certificates', 'user-1_level-1')));
+  });
+
+  it('c9: owner read succeeds; another user read fails; moderator read succeeds', async () => {
+    await seedAttempt('attempt-1', attempt());
+    await seedProgress(L1_SLUGS);
+    // See c8: c1 already created this doc — delete it first so the
+    // create below is a real create.
+    await asAdmin(async (db) => {
+      await deleteDoc(doc(db, 'certificates', 'user-1_level-1'));
+    });
+    const db = user1Db();
+    await assertSucceeds(
+      setDoc(doc(db, 'certificates', 'user-1_level-1'), cert()),
+    );
+    const snap = await assertSucceeds(
+      getDoc(doc(db, 'certificates', 'user-1_level-1')),
+    );
+    expect(snap.data()?.certificateId).toBe('EV-ENG1-A3F9K2');
+    await assertFails(getDoc(doc(user2Db(), 'certificates', 'user-1_level-1')));
+    await assertSucceeds(
+      getDoc(doc(modDb(), 'certificates', 'user-1_level-1')),
+    );
+    expect(ownerDb).toBeDefined();
+  });
+});

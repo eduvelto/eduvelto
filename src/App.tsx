@@ -150,6 +150,8 @@ const EnglishCourseLessonPage = lazy(() => import('./pages/EnglishCourseLessonPa
 const EnglishCoursePicturePage = lazy(() => import('./pages/EnglishCoursePicturePage'));
 const EnglishCourseChallengesPage = lazy(() => import('./pages/EnglishCourseChallengesPage'));
 const EnglishCourseExamPage = lazy(() => import('./pages/EnglishCourseExamPage'));
+const EnglishCourseGrammarPage = lazy(() => import('./pages/EnglishCourseGrammarPage'));
+const EnglishCourseCertificatePage = lazy(() => import('./pages/EnglishCourseCertificatePage'));
 /* Phase 2 (25 Nov 2026): Study Guides hub — /guides lists the 15
    long-form bilingual guides; each has an explicit route below,
    same pattern as the /learn guides (slug prop, never a raw URL). */
@@ -851,9 +853,13 @@ export default function App() {
         <Route path="dictionary/specialized-dictionaries" element={<DictionarySpecializedPage />} />
         <Route path="dictionary/submit-word" element={<DictionarySubmitPage />} />
         <Route path="dictionary/:word" element={<DictionaryWordPage />} />
-        {/* English Course (30 Nov 2026): Level 1 complete, Levels 2–5
-            structure + titles only. Explicit routes, slug/prop pattern. */}
+        {/* English Course (30 Nov 2026; Day 3, 1 Dec 2026): Levels 1–2
+            complete, Levels 3–5 structure + titles only. Grammar hub
+            + Learning Completion Certificate (Day 3). Explicit routes,
+            slug/prop pattern. */}
         <Route path="english-course" element={<EnglishCourseHubPage />} />
+        <Route path="english-course/grammar" element={<EnglishCourseGrammarPage />} />
+        <Route path="english-course/certificate" element={<EnglishCourseCertificatePage />} />
         <Route path="english-course/level-1" element={<EnglishCourseLevelPage level="level-1" />} />
         <Route path="english-course/level-2" element={<EnglishCourseLevelPage level="level-2" />} />
         <Route path="english-course/level-3" element={<EnglishCourseLevelPage level="level-3" />} />
@@ -861,19 +867,32 @@ export default function App() {
         <Route path="english-course/level-5" element={<EnglishCourseLevelPage level="level-5" />} />
         <Route path="english-course/level-1/picture-description" element={<EnglishCoursePicturePage />} />
         <Route path="english-course/level-1/challenges" element={<EnglishCourseChallengesPage />} />
-        <Route path="english-course/level-1/exam" element={<EnglishCourseExamPage />} />
-        <Route path="english-course/level-1/lesson/alphabet-sounds" element={<EnglishCourseLessonPage lesson="alphabet-sounds" />} />
-        <Route path="english-course/level-1/lesson/greetings" element={<EnglishCourseLessonPage lesson="greetings" />} />
-        <Route path="english-course/level-1/lesson/introducing-yourself" element={<EnglishCourseLessonPage lesson="introducing-yourself" />} />
-        <Route path="english-course/level-1/lesson/numbers-time-days" element={<EnglishCourseLessonPage lesson="numbers-time-days" />} />
-        <Route path="english-course/level-1/lesson/my-family-my-home" element={<EnglishCourseLessonPage lesson="my-family-my-home" />} />
-        <Route path="english-course/level-1/lesson/daily-routine" element={<EnglishCourseLessonPage lesson="daily-routine" />} />
-        <Route path="english-course/level-1/lesson/simple-present" element={<EnglishCourseLessonPage lesson="simple-present" />} />
-        <Route path="english-course/level-1/lesson/simple-past" element={<EnglishCourseLessonPage lesson="simple-past" />} />
-        <Route path="english-course/level-1/lesson/asking-questions" element={<EnglishCourseLessonPage lesson="asking-questions" />} />
-        <Route path="english-course/level-1/lesson/shopping-market" element={<EnglishCourseLessonPage lesson="shopping-market" />} />
-        <Route path="english-course/level-1/lesson/directions-places" element={<EnglishCourseLessonPage lesson="directions-places" />} />
-        <Route path="english-course/level-1/lesson/picture-description-basics" element={<EnglishCourseLessonPage lesson="picture-description-basics" />} />
+        <Route path="english-course/level-1/exam" element={<EnglishCourseExamPage level="level-1" />} />
+        <Route path="english-course/level-2/exam" element={<EnglishCourseExamPage level="level-2" />} />
+        <Route path="english-course/level-1/lesson/alphabet-sounds" element={<EnglishCourseLessonPage level="level-1" lesson="alphabet-sounds" />} />
+        <Route path="english-course/level-1/lesson/greetings" element={<EnglishCourseLessonPage level="level-1" lesson="greetings" />} />
+        <Route path="english-course/level-1/lesson/introducing-yourself" element={<EnglishCourseLessonPage level="level-1" lesson="introducing-yourself" />} />
+        <Route path="english-course/level-1/lesson/numbers-time-days" element={<EnglishCourseLessonPage level="level-1" lesson="numbers-time-days" />} />
+        <Route path="english-course/level-1/lesson/my-family-my-home" element={<EnglishCourseLessonPage level="level-1" lesson="my-family-my-home" />} />
+        <Route path="english-course/level-1/lesson/daily-routine" element={<EnglishCourseLessonPage level="level-1" lesson="daily-routine" />} />
+        <Route path="english-course/level-1/lesson/simple-present" element={<EnglishCourseLessonPage level="level-1" lesson="simple-present" />} />
+        <Route path="english-course/level-1/lesson/simple-past" element={<EnglishCourseLessonPage level="level-1" lesson="simple-past" />} />
+        <Route path="english-course/level-1/lesson/asking-questions" element={<EnglishCourseLessonPage level="level-1" lesson="asking-questions" />} />
+        <Route path="english-course/level-1/lesson/shopping-market" element={<EnglishCourseLessonPage level="level-1" lesson="shopping-market" />} />
+        <Route path="english-course/level-1/lesson/directions-places" element={<EnglishCourseLessonPage level="level-1" lesson="directions-places" />} />
+        <Route path="english-course/level-1/lesson/picture-description-basics" element={<EnglishCourseLessonPage level="level-1" lesson="picture-description-basics" />} />
+        <Route path="english-course/level-2/lesson/present-continuous" element={<EnglishCourseLessonPage level="level-2" lesson="present-continuous" />} />
+        <Route path="english-course/level-2/lesson/future-plans" element={<EnglishCourseLessonPage level="level-2" lesson="future-plans" />} />
+        <Route path="english-course/level-2/lesson/making-comparisons" element={<EnglishCourseLessonPage level="level-2" lesson="making-comparisons" />} />
+        <Route path="english-course/level-2/lesson/giving-opinions" element={<EnglishCourseLessonPage level="level-2" lesson="giving-opinions" />} />
+        <Route path="english-course/level-2/lesson/talking-on-the-phone" element={<EnglishCourseLessonPage level="level-2" lesson="talking-on-the-phone" />} />
+        <Route path="english-course/level-2/lesson/invitations-suggestions" element={<EnglishCourseLessonPage level="level-2" lesson="invitations-suggestions" />} />
+        <Route path="english-course/level-2/lesson/past-experiences" element={<EnglishCourseLessonPage level="level-2" lesson="past-experiences" />} />
+        <Route path="english-course/level-2/lesson/everyday-problems" element={<EnglishCourseLessonPage level="level-2" lesson="everyday-problems" />} />
+        <Route path="english-course/level-2/lesson/ordering-food" element={<EnglishCourseLessonPage level="level-2" lesson="ordering-food" />} />
+        <Route path="english-course/level-2/lesson/talking-about-travel" element={<EnglishCourseLessonPage level="level-2" lesson="talking-about-travel" />} />
+        <Route path="english-course/level-2/lesson/talking-about-weather" element={<EnglishCourseLessonPage level="level-2" lesson="talking-about-weather" />} />
+        <Route path="english-course/level-2/lesson/short-story" element={<EnglishCourseLessonPage level="level-2" lesson="short-story" />} />
         {/* Phase 2 (25 Nov 2026): Study Guides blog — /guides hub +
             15 long-form bilingual guides, one explicit route per
             slug (see PublicGuidePage). Same data file, same detail

@@ -527,9 +527,9 @@ service cloud.firestore {
         && isJobSubjectId(d.get('subjectId', null))
         && isJobChapterId(d.get('chapterId', null))
         && isJobTopicId(d.get('topicId', null))
-        && d.get('subjectId', '').matches('^' + d.get('examSlug', '') + '__[a-z0-9-]+$')
-        && d.get('chapterId', '').matches('^' + d.get('subjectId', '') + '__[a-z0-9-]+$')
-        && d.get('topicId', '').matches('^' + d.get('chapterId', '') + '__[a-z0-9-]+$')
+        &&d.get('subjectId', '').matches('^' + d.get('examSlug', '') + '__[a-z0-9-]+$')
+        &&d.get('chapterId', '').matches('^' + d.get('subjectId', '') + '__[a-z0-9-]+$')
+        &&d.get('topicId', '').matches('^' + d.get('chapterId', '') + '__[a-z0-9-]+$')
         && isStrF(d, 'questionText', 2000)
         && isListType(d, 'options') && d.get('options', null).size() == 4
         && d.get('correctLetter', null) in ['A', 'B', 'C', 'D']
@@ -649,12 +649,12 @@ service cloud.firestore {
     function validJobReceiptAnchor(data) {
       return (((data.get('purpose', '') == 'practice_review')
               && exists(/databases/$(database)/documents/users/$(uid())/jobAttempts/$(data.get('attemptId', '')))
-              && validJobPracticeAttemptAnchor(data, get(/databases/$(database)/documents/users/$(uid())/jobAttempts/$(data.get('attemptId', ''))).data))
+              && validJobPracticeAttemptAnchor(data, jobReceiptAttemptData(data.get('attemptId', ''))))
             || ((data.get('purpose', '') == 'exam_review')
               && ((exists(/databases/$(database)/documents/users/$(uid())/jobExamAttempts/$(data.get('attemptId', '')))
-                    && validJobExamAttemptAnchor(data, get(/databases/$(database)/documents/users/$(uid())/jobExamAttempts/$(data.get('attemptId', ''))).data))
+                    && validJobExamAttemptAnchor(data, jobReceiptExamAttemptData(data.get('attemptId', ''))))
                   || (exists(/databases/$(database)/documents/users/$(uid())/jobExamSessions/$(data.get('attemptId', '')))
-                    && validJobExamSessionAnchor(data, get(/databases/$(database)/documents/users/$(uid())/jobExamSessions/$(data.get('attemptId', ''))).data)))));
+                    && validJobExamSessionAnchor(data, jobReceiptExamSessionData(data.get('attemptId', '')))))));
     }
     function jobBundleData(bundleId) {
       return get(/databases/$(database)/documents/jobQuestionBundles/$(bundleId)).data;
@@ -1109,7 +1109,6 @@ service cloud.firestore {
                 && request.resource.data.publicIdNumber >= 1
                 && !('publicIdNumber' in resource.data)))
         && validJobProfileFields(request.resource.data);
-      allow delete: if false;
     }
     match /counters/{counterId} {
       allow get: if signedIn() && counterId == 'publicUserIds';
@@ -1125,7 +1124,18 @@ service cloud.firestore {
              .hasOnly(['next', 'updatedAt'])
         && request.resource.data.next is int
         && request.resource.data.next == resource.data.next + 1;
-      allow delete: if false;
+    }
+    function quizDocData(quizId) {
+      return get(/databases/$(database)/documents/quizzes/$(quizId)).data;
+    }
+    function validQuizAttemptQuiz(d, q) {
+      return d.answers.size() <= q.questions.size()
+        && ((q.totalMarks is number
+            && q.totalMarks > 0
+            && d.totalMarks == q.totalMarks)
+          || (!(q.totalMarks is number
+              && q.totalMarks > 0)
+            && d.totalMarks <= d.answers.size() * 10));
     }
     function validQuizAttemptCreate(d, userId) {
       return isOwner(userId) && callerActive()
@@ -1146,13 +1156,7 @@ service cloud.firestore {
         && d.percentage >= 0
         && d.percentage <= 100
         && exists(/databases/$(database)/documents/quizzes/$(d.quizId))
-        && d.answers.size() <= get(/databases/$(database)/documents/quizzes/$(d.quizId)).data.questions.size()
-        && ((get(/databases/$(database)/documents/quizzes/$(d.quizId)).data.totalMarks is number
-            && get(/databases/$(database)/documents/quizzes/$(d.quizId)).data.totalMarks > 0
-            && d.totalMarks == get(/databases/$(database)/documents/quizzes/$(d.quizId)).data.totalMarks)
-          || (!(get(/databases/$(database)/documents/quizzes/$(d.quizId)).data.totalMarks is number
-              && get(/databases/$(database)/documents/quizzes/$(d.quizId)).data.totalMarks > 0)
-            && d.totalMarks <= d.answers.size() * 10));
+        && validQuizAttemptQuiz(d, quizDocData(d.quizId));
     }
     match /users/{userId}/quizAttempts/{attemptId} {
       allow read: if isOwner(userId) || isModerator();
@@ -1175,7 +1179,68 @@ service cloud.firestore {
             && request.resource.data.percentage <= 100
             && request.resource.data.answers is list
             && request.resource.data.answers.size() == resource.data.answers.size());
-      allow delete: if false;
+    }
+    function englishExamShapeOk(d) {
+      return d.courseId == 'english'
+        && d.levelId in ['level-1', 'level-2']
+        && d.percentage is int
+        && d.percentage == d.score * 5;
+    }
+    match /users/{userId}/examAttempts/{attemptId} {
+      allow read: if isOwner(userId) || isModerator();
+      allow create: if isOwner(userId) && callerActive()
+        && request.resource.data.keys().hasOnly(['userId', 'courseId', 'levelId', 'score', 'totalQuestions', 'percentage', 'passed', 'attemptedAt', 'attemptNumber', 'certificateEligible'])
+        && request.resource.data.userId == userId
+        && englishExamShapeOk(request.resource.data)
+        && request.resource.data.score is int
+        && request.resource.data.score >= 0
+        && request.resource.data.totalQuestions == 20
+        && request.resource.data.score <= 20
+        && request.resource.data.passed == (request.resource.data.percentage >= 60)
+        && request.resource.data.certificateEligible == (request.resource.data.percentage >= 70)
+        && request.resource.data.attemptedAt is timestamp
+        && request.resource.data.attemptNumber is int
+        && request.resource.data.attemptNumber >= 1;
+    }
+    function englishCertAttemptData(attemptId) {
+      return get(/databases/$(database)/documents/users/$(uid())/examAttempts/$(attemptId)).data;
+    }
+    function englishCertAttemptOk(d, a) {
+      return a != null
+        && a.userId == uid()
+        && a.levelId == d.levelId
+        && a.score == d.score
+        && a.totalQuestions == d.totalQuestions
+        && a.percentage == d.percentage
+        && a.percentage >= 70;
+    }
+    function englishCertProgressData(levelId) {
+      return get(/databases/$(database)/documents/progress/$(uid() + '__english-course-' + levelId)).data;
+    }
+    function englishCertLessonsDone(levelId, p) {
+      return p != null
+        && p.lessonsRead is list
+        && (levelId == 'level-1'
+          ? p.lessonsRead.hasAll(['alphabet-sounds', 'greetings', 'introducing-yourself', 'numbers-time-days', 'my-family-my-home', 'daily-routine', 'simple-present', 'simple-past', 'asking-questions', 'shopping-market', 'directions-places', 'picture-description-basics'])
+          : p.lessonsRead.hasAll(['present-continuous', 'future-plans', 'making-comparisons', 'giving-opinions', 'talking-on-the-phone', 'invitations-suggestions', 'past-experiences', 'everyday-problems', 'ordering-food', 'talking-about-travel', 'talking-about-weather', 'short-story']));
+    }
+    match /certificates/{certificateId} {
+      allow read: if signedIn()
+        && (certificateId == uid() + '_level-1'
+            || certificateId == uid() + '_level-2'
+            || isModerator());
+      allow create: if signedIn() && callerActive()
+        && certificateId == uid() + '_' + request.resource.data.levelId
+        && request.resource.data.keys().hasOnly(['certificateId', 'userId', 'courseId', 'levelId', 'attemptId', 'recipientName', 'score', 'totalQuestions', 'percentage', 'issuedAt', 'verifyUrl'])
+        && request.resource.data.certificateId.matches('^EV-ENG[12]-[A-Z0-9]{6}$')
+        && request.resource.data.userId == uid()
+        && englishExamShapeOk(request.resource.data)
+        && request.resource.data.recipientName is string
+        && request.resource.data.percentage >= 70
+        && request.resource.data.issuedAt is timestamp
+        && request.resource.data.verifyUrl == 'https://eduvelto.com/english-course/certificate'
+        && englishCertAttemptOk(request.resource.data, englishCertAttemptData(request.resource.data.attemptId))
+        && englishCertLessonsDone(request.resource.data.levelId, englishCertProgressData(request.resource.data.levelId));
     }
     function quizReceiptData(quizId) {
       return get(/databases/$(database)/documents/quizReceipts/$(uid() + '_' + quizId)).data;
@@ -1220,9 +1285,8 @@ service cloud.firestore {
         && request.resource.data.createdAt <= request.time
         && request.resource.data.createdAt > request.time - duration.value(5, 'm')
         && exists(/databases/$(database)/documents/users/$(uid())/quizAttempts/$(request.resource.data.attemptId))
-        && quizReceiptAttemptMatches(request.resource.data, get(/databases/$(database)/documents/users/$(uid())/quizAttempts/$(request.resource.data.attemptId)).data)
+        && quizReceiptAttemptMatches(request.resource.data, quizReceiptAttemptData(request.resource.data.attemptId))
         && exists(/databases/$(database)/documents/quizzes/$(request.resource.data.quizId));
-      allow update: if false;
       allow delete: if isOwner(receiptId.split('_')[0]);
     }
     match /studyPlans/{planId} {
@@ -1326,7 +1390,6 @@ service cloud.firestore {
         && request.resource.data.source == 'footer'
         && request.resource.data.status == 'subscribed'
         && request.resource.data.createdAt is timestamp;
-      allow update, delete: if false;
     }
     match /quizReferrals/{code} {
       allow read: if isAdmin();
@@ -1341,7 +1404,6 @@ service cloud.firestore {
       allow update: if changedKeys().hasOnly(['count', 'lastSeen'])
         && request.resource.data.count == resource.data.count + 1
         && request.resource.data.lastSeen is timestamp;
-      allow delete: if false;
     }
     match /usedTrxIds/{trxId} {
       allow get: if true;
@@ -1350,7 +1412,6 @@ service cloud.firestore {
         && trxId.matches('^[A-Z0-9]{8,10}$')
         && request.resource.data.product in ['p3', 'p5', 'p7', 'p8']
         && request.resource.data.usedAt is timestamp;
-      allow update, delete: if false;
     }
     match /storeOrders/{orderId} {
       allow read: if isAdmin();
@@ -1369,7 +1430,6 @@ service cloud.firestore {
         && request.resource.data.amount > 0
         && request.resource.data.amount <= 100000
         && request.resource.data.createdAt is timestamp;
-      allow update, delete: if false;
     }
     match /storeComplaints/{complaintId} {
       allow read: if isAdmin();
@@ -1388,7 +1448,6 @@ service cloud.firestore {
         && request.resource.data.productId in ['p3', 'p5', 'p7', 'p8']
         && isStr(request.resource.data.productName, 200)
         && request.resource.data.createdAt is timestamp;
-      allow update, delete: if false;
     }
     match /dailyStats/{dateId} {
       allow get: if true;
@@ -1400,7 +1459,6 @@ service cloud.firestore {
       allow update: if changedKeys().hasOnly(['uniqueVisitors', 'updatedAt'])
         && request.resource.data.uniqueVisitors == resource.data.uniqueVisitors + 1
         && request.resource.data.updatedAt is timestamp;
-      allow delete: if false;
     }
     match /trafficStats/{dateId} {
       allow get;
@@ -1424,13 +1482,11 @@ service cloud.firestore {
     }
     match /whatsappMessages/{messageId} {
       allow read: if isAdmin();
-      allow create, delete: if false;
       allow update: if isAdmin()
         && changedKeys().hasOnly(['readAt', 'repliedAt', 'replyMessageId', 'forwardStatus', 'forwardedAt', 'forwardMessageId']);
     }
     match /whatsappOptIns/{phone} {
       allow read: if isAdmin();
-      allow create, update, delete: if false;
     }
     match /donations/{donationId} {
       allow read: if true;
@@ -1441,7 +1497,6 @@ service cloud.firestore {
         && request.resource.data.amount <= 10000000
         && isStr(request.resource.data.trxId, 50)
         && request.resource.data.createdAt is timestamp;
-      allow update, delete: if false;
     }
     match /orders/{orderId} {
       allow read: if isAdmin() || (signedIn() && resource.data.userId == uid());
@@ -1453,7 +1508,6 @@ service cloud.firestore {
         && request.resource.data.status == 'pending'
         && isStr(request.resource.data.trxId, 50)
         && request.resource.data.createdAt is timestamp;
-      allow update, delete: if false;
     }
     match /posts/{postId} {
       allow read: if publishedAuthorRead();
@@ -1576,7 +1630,6 @@ service cloud.firestore {
         && request.resource.data.decidedBy == uid()
         && request.resource.data.decisionReason is string
         && request.resource.data.decisionReason.size() >= 10;
-      allow delete: if false;
     }
     function healthRead(d) {
       return isPublished(d) || isModerator();
@@ -1705,7 +1758,6 @@ service cloud.firestore {
         && (isOwner(userId) || isAdmin());
       allow create: if achColl == 'userAchievements'
         && isOwner(userId) && callerActive();
-      allow update, delete: if false;
     }
     match /careerPaths/{pathId} {
       allow read: if publishedOrMod();
@@ -1821,7 +1873,6 @@ service cloud.firestore {
         && request.resource.data.details is string
         && request.resource.data.createdAt is timestamp;
       allow read: if isOwnerRole();
-      allow update, delete: if false;
     }
     function validSettingsFeaturesCreate(d) {
       return isOwnerRole()
@@ -1864,7 +1915,6 @@ service cloud.firestore {
       allow read: if signedIn();
       allow create: if validSettingsFeaturesCreate(request.resource.data);
       allow update: if validSettingsFeaturesUpdate(request.resource.data);
-      allow delete: if false;
     }
     match /settings/ads {
       allow read: if signedIn();
@@ -1872,7 +1922,6 @@ service cloud.firestore {
         && request.resource.data.keys().toSet().hasOnly(['in-feed', 'in-feed-2', 'updatedAt'])
         && request.resource.data.get('in-feed', true) is bool
         && request.resource.data.get('in-feed-2', true) is bool;
-      allow delete: if false;
     }
     match /supportMessages/{threadId} {
       allow read: if signedIn() && (resource.data.userId == uid() || isAdmin());
@@ -1882,7 +1931,6 @@ service cloud.firestore {
       allow update: if isAdmin()
         && changedKeys().hasOnly(['status', 'updatedAt'])
         && request.resource.data.status in ['open', 'closed'];
-      allow delete: if false;
     }
     match /supportMessages/{threadId}/messages/{messageId} {
       allow read: if signedIn()
@@ -1891,11 +1939,9 @@ service cloud.firestore {
         && request.resource.data.senderId == uid()
         && request.resource.data.kind == 'text'
         && isStr(request.resource.data.body, 2000);
-      allow update, delete: if false;
     }
     match /directMessages/{threadId} {
       allow read: if signedIn() && uid() in resource.data.get('participants', []);
-      allow create, update, delete: if false;
     }
     match /jobCategories/{categoryId} {
       allow read: if true;
@@ -1910,7 +1956,6 @@ service cloud.firestore {
         && request.resource.data.hubSlugs.toSet().hasOnly(jobExamSlugs())
         && isStr(request.resource.data.accent, 20)
         && request.resource.data.status in ['active', 'inactive'];
-      allow delete: if false;
     }
     function validJobExamCreate(d, examSlug) {
       return isModerator()
@@ -2035,17 +2080,29 @@ service cloud.firestore {
       return exists(/databases/$(database)/documents/nuQuestionBundles/$(bundleId))
         && get(/databases/$(database)/documents/nuQuestionBundles/$(bundleId)).data.get('kind', '') == 'topic';
     }
+    function nuReceiptData(bundleId) {
+      return get(/databases/$(database)/documents/nuReceipts/$(uid() + '_' + bundleId)).data;
+    }
+    function nuReceiptAttemptData(receipt) {
+      return get(/databases/$(database)/documents/users/$(uid())/nuAttempts/$(receipt.attemptId)).data;
+    }
+    function hasFreshNuReceiptFor(bundleId, receipt) {
+      return receipt.userId == uid()
+        && receipt.attemptId is string
+        && exists(/databases/$(database)/documents/users/$(uid())/nuAttempts/$(receipt.attemptId))
+        && hasFreshNuReceiptAttempt(bundleId, receipt, nuReceiptAttemptData(receipt));
+    }
+    function hasFreshNuReceiptAttempt(bundleId, receipt, attempt) {
+      return attempt.status == 'submitted'
+        && attempt.bundleId == bundleId
+        && attempt.userId == uid()
+        && receipt.createdAt is timestamp
+        && receipt.createdAt <= request.time
+        && request.time < receipt.createdAt + duration.value(10, 'm');
+    }
     function hasFreshNuReceipt(bundleId) {
       return exists(/databases/$(database)/documents/nuReceipts/$(uid() + '_' + bundleId))
-        && get(/databases/$(database)/documents/nuReceipts/$(uid() + '_' + bundleId)).data.userId == uid()
-        && get(/databases/$(database)/documents/nuReceipts/$(uid() + '_' + bundleId)).data.attemptId is string
-        && exists(/databases/$(database)/documents/users/$(uid())/nuAttempts/$(get(/databases/$(database)/documents/nuReceipts/$(uid() + '_' + bundleId)).data.attemptId))
-        && get(/databases/$(database)/documents/users/$(uid())/nuAttempts/$(get(/databases/$(database)/documents/nuReceipts/$(uid() + '_' + bundleId)).data.attemptId)).data.status == 'submitted'
-        && get(/databases/$(database)/documents/users/$(uid())/nuAttempts/$(get(/databases/$(database)/documents/nuReceipts/$(uid() + '_' + bundleId)).data.attemptId)).data.bundleId == bundleId
-        && get(/databases/$(database)/documents/users/$(uid())/nuAttempts/$(get(/databases/$(database)/documents/nuReceipts/$(uid() + '_' + bundleId)).data.attemptId)).data.userId == uid()
-        && get(/databases/$(database)/documents/nuReceipts/$(uid() + '_' + bundleId)).data.createdAt is timestamp
-        && get(/databases/$(database)/documents/nuReceipts/$(uid() + '_' + bundleId)).data.createdAt <= request.time
-        && request.time < get(/databases/$(database)/documents/nuReceipts/$(uid() + '_' + bundleId)).data.createdAt + duration.value(10, 'm');
+        && hasFreshNuReceiptFor(bundleId, nuReceiptData(bundleId));
     }
     function validNuExamConfigCreateUpdate(d) {
       return isAdmin()
@@ -2082,7 +2139,6 @@ service cloud.firestore {
     match /nuExamConfigs/{configId} {
       allow read: if resource.data.status == 'published' || isAdmin();
       allow create, update: if validNuExamConfigCreateUpdate(request.resource.data);
-      allow delete: if false;
     }
     match /nuCircularConfigs/{admissionId} {
       allow read: if resource.data.status in ['published', 'historical', 'superseded'] || isAdmin();
@@ -2090,14 +2146,12 @@ service cloud.firestore {
         && request.resource.data.status in ['draft', 'verified', 'published', 'historical', 'superseded']
         && request.resource.data.academicSession is string
         && request.resource.data.sourceType == 'official_circular';
-      allow delete: if false;
     }
     match /nuInstitutions/{institutionId} {
       allow read: if resource.data.status == 'active' || isAdmin();
       allow create, update: if isAdmin()
         && request.resource.data.slug is string
         && request.resource.data.officialUrl is string;
-      allow delete: if false;
     }
     match /nuGroups/{groupId} {
       allow read: if resource.data.status == 'published' || isAdmin();
@@ -2106,7 +2160,6 @@ service cloud.firestore {
         && request.resource.data.institutionId is string
         && request.resource.data.examConfigId is string
         && request.resource.data.circularVersion is string;
-      allow delete: if false;
     }
     function validNuContent(coll, d) {
       return coll == 'nuSubjects' ? isValidNuSubject(d)
@@ -2128,7 +2181,6 @@ service cloud.firestore {
         && !(request.resource.data.status == 'published' && !isAdmin())
         && sameCreator()
         && validNuContent(nuColl, request.resource.data);
-      allow delete: if false;
     }
     match /nuQuestions/{questionId} {
       allow read: if isAdmin() || (isVerifiedTeacher() && resource.data.createdBy == uid());
@@ -2165,37 +2217,37 @@ service cloud.firestore {
             || (isValidNuQuestion(request.resource.data)
                 && request.resource.data.reviewedBy is string
                 && request.resource.data.reviewedAt is timestamp));
-      allow delete: if false;
+    }
+    function nuQuestionData(questionId) {
+      return get(/databases/$(database)/documents/nuQuestions/$(questionId)).data;
     }
     match /nuQuestionDraftKeys/{questionId} {
       allow read: if isAdmin() || (isVerifiedTeacher() && resource.data.createdBy == uid())
         || (isVerifiedTeacher()
             && exists(/databases/$(database)/documents/nuQuestions/$(questionId))
-            && get(/databases/$(database)/documents/nuQuestions/$(questionId)).data.status == 'under_review'
-            && get(/databases/$(database)/documents/nuQuestions/$(questionId)).data.reviewedBy == uid());
+            && nuQuestionData(questionId).status == 'under_review'
+            && nuQuestionData(questionId).reviewedBy == uid());
       allow create: if (isAdmin() || isVerifiedTeacher())
         && request.resource.data.questionId == questionId
         && request.resource.data.createdBy == uid()
         && isValidNuQuestionDraftKey(request.resource.data)
         && exists(/databases/$(database)/documents/nuQuestions/$(questionId))
-        && get(/databases/$(database)/documents/nuQuestions/$(questionId)).data.status == 'draft'
-        && get(/databases/$(database)/documents/nuQuestions/$(questionId)).data.version == request.resource.data.version;
+        && nuQuestionData(questionId).status == 'draft'
+        && nuQuestionData(questionId).version == request.resource.data.version;
       allow update: if adminOrOwnTeacher()
         && request.resource.data.questionId == questionId
         && request.resource.data.version == resource.data.version
         && sameCreator()
         && isValidNuQuestionDraftKey(request.resource.data)
         && exists(/databases/$(database)/documents/nuQuestions/$(questionId))
-        && get(/databases/$(database)/documents/nuQuestions/$(questionId)).data.status == 'draft'
-        && get(/databases/$(database)/documents/nuQuestions/$(questionId)).data.version == request.resource.data.version;
-      allow delete: if false;
+        && nuQuestionData(questionId).status == 'draft'
+        && nuQuestionData(questionId).version == request.resource.data.version;
     }
     match /nuQuestionBundles/{bundleId} {
       allow read: if (signedIn() && resource.data.status == 'published') || isAdmin();
       allow create, update: if isAdmin()
         && request.resource.data.bundleId == bundleId
         && isValidNuBundle(request.resource.data);
-      allow delete: if false;
     }
     match /nuQuestionKeys/{bundleId} {
       allow read: if isAdmin()
@@ -2212,7 +2264,6 @@ service cloud.firestore {
         && request.resource.data.keys[0].correctOptionIndex >= 0 && request.resource.data.keys[0].correctOptionIndex <= 3
         && exists(/databases/$(database)/documents/nuQuestionBundles/$(bundleId))
         && request.resource.data.questionVersion == get(/databases/$(database)/documents/nuQuestionBundles/$(bundleId)).data.version;
-      allow delete: if false;
     }
     match /nuReceipts/{receiptId} {
       allow read: if (signedIn() && resource.data.userId == uid()) || isAdmin();
@@ -2228,10 +2279,9 @@ service cloud.firestore {
         && request.resource.data.createdAt <= request.time
         && request.resource.data.createdAt > request.time - duration.value(5, 'm')
         && exists(/databases/$(database)/documents/users/$(uid())/nuAttempts/$(request.resource.data.attemptId))
-        && get(/databases/$(database)/documents/users/$(uid())/nuAttempts/$(request.resource.data.attemptId)).data.status == 'submitted'
-        && get(/databases/$(database)/documents/users/$(uid())/nuAttempts/$(request.resource.data.attemptId)).data.bundleId == request.resource.data.bundleId
+        && nuReceiptAttemptData(request.resource.data).status == 'submitted'
+        && nuReceiptAttemptData(request.resource.data).bundleId == request.resource.data.bundleId
         && !exists(/databases/$(database)/documents/nuReceipts/$(receiptId));
-      allow update: if false;
       allow delete: if resource.data.userId == uid();
     }
     function validNuAttemptCreate(d, uid) {
@@ -2276,7 +2326,6 @@ service cloud.firestore {
         && changedKeys().hasOnly(
             ['answers', 'score', 'percentage', 'correctCount', 'wrongCount',
              'unansweredCount', 'status', 'submittedAt', 'updatedAt']);
-      allow delete: if false;
     }
     match /users/{uid}/nuSessions/{sessionId} {
       allow read: if isOwner(uid);
@@ -2304,11 +2353,11 @@ service cloud.firestore {
         && (d.decision == 'approved'
             || d.get('reason', '').size() >= 10)
         && exists(/databases/$(database)/documents/nuQuestions/$(d.questionId))
-        && get(/databases/$(database)/documents/nuQuestions/$(d.questionId)).data.createdBy != uid()
+        && nuQuestionData(d.questionId).createdBy != uid()
         && d.questionVersion is int
-        && d.questionVersion == get(/databases/$(database)/documents/nuQuestions/$(d.questionId)).data.version
-        && get(/databases/$(database)/documents/nuQuestions/$(d.questionId)).data.status == 'under_review'
-        && get(/databases/$(database)/documents/nuQuestions/$(d.questionId)).data.reviewedBy == uid()
+        && d.questionVersion == nuQuestionData(d.questionId).version
+        && nuQuestionData(d.questionId).status == 'under_review'
+        && nuQuestionData(d.questionId).reviewedBy == uid()
         && d.checks is map
         && d.checks.questionCorrect is bool
         && d.checks.correctAnswerCorrect is bool
@@ -2320,7 +2369,6 @@ service cloud.firestore {
     match /nuReviews/{reviewId} {
       allow read: if isAdmin() || (signedIn() && resource.data.reviewerId == uid());
       allow create: if validNuReviewCreate(request.resource.data);
-      allow update, delete: if false;
     }
     match /nuPublications/{publicationId} {
       allow read: if isAdmin();
@@ -2332,28 +2380,24 @@ service cloud.firestore {
         && request.resource.data.questionId is string
         && request.resource.data.questionVersion is int
         && exists(/databases/$(database)/documents/nuQuestions/$(request.resource.data.questionId))
-        && request.resource.data.questionVersion == get(/databases/$(database)/documents/nuQuestions/$(request.resource.data.questionId)).data.version
+        && request.resource.data.questionVersion == nuQuestionData(request.resource.data.questionId).version
         && ((request.resource.data.action == 'published'
-             && get(/databases/$(database)/documents/nuQuestions/$(request.resource.data.questionId)).data.status == 'published')
+             && nuQuestionData(request.resource.data.questionId).status == 'published')
             || (request.resource.data.action == 'withdrawn'
-             && get(/databases/$(database)/documents/nuQuestions/$(request.resource.data.questionId)).data.status == 'withdrawn'));
-      allow update, delete: if false;
+             && nuQuestionData(request.resource.data.questionId).status == 'withdrawn'));
     }
     match /nuNotices/{noticeId} {
       allow read: if resource.data.status == 'published' || isAdmin();
       allow create, update: if isAdmin();
-      allow delete: if false;
     }
     match /nuCalendarEvents/{eventId} {
       allow read: if resource.data.status == 'published' || isAdmin();
       allow create, update: if isAdmin()
         && request.resource.data.eventDate is timestamp;
-      allow delete: if false;
     }
     match /nuFacts/{factId} {
       allow read: if true;
       allow create, update: if isAdmin();
-      allow delete: if false;
     }
     match /nuReports/{reportId} {
       allow read: if (signedIn() && resource.data.userId == uid()) || isAdmin();
@@ -2364,7 +2408,6 @@ service cloud.firestore {
         && changedKeys()
              .hasOnly(['status', 'resolvedNote', 'updatedAt'])
         && request.resource.data.status in ['open', 'investigating', 'resolved', 'dismissed'];
-      allow delete: if false;
     }
     match /nuCorrections/{correctionId} {
       allow read: if (signedIn() && resource.data.userId == uid()) || isAdmin();
@@ -2375,7 +2418,6 @@ service cloud.firestore {
         && changedKeys()
              .hasOnly(['status', 'updatedAt'])
         && request.resource.data.status in ['open', 'approved', 'rejected'];
-      allow delete: if false;
     }
     function validJobContent(coll, d) {
       return coll == 'jobSubjects' ? validJobSubject(d)
@@ -2398,21 +2440,21 @@ service cloud.firestore {
     function jobContentIdOk(coll, docId, d) {
       return coll == 'jobSubjects'
         ? (docId in canonicalJobSubjectIds()
-           && docId.matches('^' + d.get('examSlug', '') + '__[a-z0-9-]+$')
+           &&docId.matches('^' + d.get('examSlug', '') + '__[a-z0-9-]+$')
            && (d.get('slug', null) == null || docId == d.get('examSlug', '') + '__' + d.get('slug', '')))
         : coll == 'jobChapters'
         ? (docId.matches('^' + d.get('subjectId', '') + '__[a-z0-9-]+$')
-           && d.get('subjectId', '').matches('^' + d.get('examSlug', '') + '__[a-z0-9-]+$')
+           &&d.get('subjectId', '').matches('^' + d.get('examSlug', '') + '__[a-z0-9-]+$')
            && exists(/databases/$(database)/documents/jobSubjects/$(d.get('subjectId', ''))))
         : coll == 'jobTopics'
         ? (docId.matches('^' + d.get('chapterId', '') + '__[a-z0-9-]+$')
-           && d.get('subjectId', '').matches('^' + d.get('examSlug', '') + '__[a-z0-9-]+$')
-           && d.get('chapterId', '').matches('^' + d.get('subjectId', '') + '__[a-z0-9-]+$')
+           &&d.get('subjectId', '').matches('^' + d.get('examSlug', '') + '__[a-z0-9-]+$')
+           &&d.get('chapterId', '').matches('^' + d.get('subjectId', '') + '__[a-z0-9-]+$')
            && exists(/databases/$(database)/documents/jobChapters/$(d.get('chapterId', ''))))
         : (d.get('lessonType', '') == 'lesson'
-           && d.get('subjectId', '').matches('^' + d.get('examSlug', '') + '__[a-z0-9-]+$')
-           && d.get('chapterId', '').matches('^' + d.get('subjectId', '') + '__[a-z0-9-]+$')
-           && d.get('topicId', '').matches('^' + d.get('chapterId', '') + '__[a-z0-9-]+$')
+           &&d.get('subjectId', '').matches('^' + d.get('examSlug', '') + '__[a-z0-9-]+$')
+           &&d.get('chapterId', '').matches('^' + d.get('subjectId', '') + '__[a-z0-9-]+$')
+           &&d.get('topicId', '').matches('^' + d.get('chapterId', '') + '__[a-z0-9-]+$')
            && exists(/databases/$(database)/documents/jobTopics/$(d.get('topicId', ''))));
     }
     match /{jobColl}/{docId} {
@@ -2602,7 +2644,6 @@ service cloud.firestore {
                 && exists(/databases/$(database)/documents/jobExamDefinitions/$(request.resource.data.get('definitionId', '')))
                 && validJobExamUserLock(request.resource.data, lockId,
                      jobExamDefinitionData(request.resource.data.get('definitionId', '')))));
-      allow delete: if false;
     }
     match /jobQuestions/{questionId} {
       allow read: if isModerator()
@@ -2731,19 +2772,15 @@ service cloud.firestore {
     }
     match /examQuestionPools/{poolId} {
       allow read: if isModerator();
-      allow create, update, delete: if false;
     }
     match /jobQuestionBankStats/{statId} {
       allow read: if signedIn();
-      allow create, update, delete: if false;
     }
     match /jobBankCoverage/{rowId} {
       allow read: if signedIn();
-      allow create, update, delete: if false;
     }
     match /topicAnalytics/{topicId} {
       allow read: if signedIn();
-      allow create, update, delete: if false;
     }
     match /historicalQuestions/{historicalId} {
       allow read: if isModerator()
@@ -2769,7 +2806,6 @@ service cloud.firestore {
       allow create: if signedIn() && callerActive()
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.status in ['submitted', 'self-checked'];
-      allow update, delete: if false;
     }
     match /writtenFeedback/{feedbackId} {
       allow read: if isModerator()
@@ -2815,7 +2851,6 @@ service cloud.firestore {
         && changedKeys()
              .hasOnly(['status', 'priority', 'resolvedBy', 'resolvedAt', 'resolutionNote', 'updatedAt'])
         && request.resource.data.status in ['open', 'investigating', 'resolved', 'dismissed'];
-      allow delete: if false;
     }
     match /jobCorrections/{correctionId} {
       allow read: if signedIn() && (resource.data.requesterId == uid() || isModerator());
@@ -2835,7 +2870,6 @@ service cloud.firestore {
         && request.resource.data.decidedBy == uid()
         && request.resource.data.decisionReason is string
         && request.resource.data.decisionReason.size() >= 10;
-      allow delete: if false;
     }
     match /circularHistory/{historyId} {
       allow read: if isModerator();
@@ -2845,7 +2879,6 @@ service cloud.firestore {
         && request.resource.data.changedBy == uid()
         && request.resource.data.circularId is string
         && request.resource.data.changedAt is timestamp;
-      allow update, delete: if false;
     }
     match /approvedDomains/{domainId} {
       allow read: if isModerator();
@@ -2871,7 +2904,6 @@ service cloud.firestore {
         && exists(/databases/$(database)/documents/jobQuestionBundles/$(bundleId))
         && jobKeyMatchesBundle(request.resource.data,
              jobBundleData(bundleId));
-      allow update: if false;
       allow delete: if isAdmin();
     }
     function validJobReceiptCreate(d, receiptId) {
@@ -2891,7 +2923,7 @@ service cloud.firestore {
         && d.get('createdAt', null) > request.time - duration.value(5, 'm')
         && validJobReceiptAnchor(d)
         && reqBundleExists()
-        && get(/databases/$(database)/documents/jobQuestionBundles/$(d.get('bundleId', ''))).data.status == 'published';
+        && jobBundleData(d.get('bundleId', '')).status == 'published';
     }
     function validJobReceiptUpdate(d, old, receiptId) {
       return signedIn() && callerActive()
@@ -2912,7 +2944,7 @@ service cloud.firestore {
         && d.get('createdAt', null) > request.time - duration.value(5, 'm')
         && validJobReceiptAnchor(d)
         && reqBundleExists()
-        && get(/databases/$(database)/documents/jobQuestionBundles/$(d.get('bundleId', ''))).data.status == 'published';
+        && jobBundleData(d.get('bundleId', '')).status == 'published';
     }
     match /jobReceipts/{receiptId} {
       allow read: if (signedIn() && resource.data.get('userId', '') == uid()) || isAdmin();
@@ -2928,7 +2960,6 @@ service cloud.firestore {
         && validJobAttemptCreate(request.resource.data, userId, attemptId,
              jobBundleData(request.resource.data.get('bundleId', '')),
              jobSessionDataAfter(userId, attemptId));
-      allow update, delete: if false;
     }
     match /users/{userId}/jobSessions/{sessionId} {
       allow read: if isOwner(userId) || isModerator();
@@ -2942,7 +2973,6 @@ service cloud.firestore {
              .hasOnly(['answers', 'currentQuestion', 'lastSyncedAt',
                        'updatedAt', 'status', 'submittedAt', 'revision'])
         && validJobSessionUpdate(request.resource.data, resource.data);
-      allow delete: if false;
     }
     match /users/{userId}/jobExamAttempts/{attemptId} {
       allow read: if isOwner(userId) || isModerator();
@@ -2952,7 +2982,6 @@ service cloud.firestore {
         && validJobExamAttemptCreate(request.resource.data, userId, attemptId,
              jobBundleData(request.resource.data.get('bundleId', '')),
              jobExamSessionDataAfter(userId, attemptId));
-      allow update, delete: if false;
     }
     match /users/{userId}/jobExamSessions/{sessionId} {
       allow read: if isOwner(userId) || isModerator();
@@ -2972,7 +3001,6 @@ service cloud.firestore {
                        'updatedAt', 'endsAt', 'clientEndsAtMillis',
                        'status', 'submittedAt', 'revision'])
         && validJobExamSessionUpdate(request.resource.data, resource.data);
-      allow delete: if false;
     }
     function validJobExamAuditLog(d, userId) {
       return d.keys().hasOnly(['uid', 'event', 'examSlug', 'mockId',
@@ -3003,7 +3031,6 @@ service cloud.firestore {
       allow read: if isOwner(userId) || isModerator();
       allow create: if isOwner(userId) && callerActive()
         && validJobExamAuditLog(request.resource.data, userId);
-      allow update: if false;
       allow delete: if isAdmin();
     }
     match /users/{userId}/examHistory/{examId} {
@@ -3016,7 +3043,6 @@ service cloud.firestore {
         && (resource == null
             || request.resource.data.lastAttemptNo >= resource.data.get('lastAttemptNo', 0))
         && onlyKeys(['recentQuestionIds', 'lastAttemptNo', 'updatedAt']);
-      allow delete: if false;
     }
     match /config/{docId} {
       allow read: if docId == 'appVersion';
@@ -3031,7 +3057,6 @@ service cloud.firestore {
         && request.resource.data.downloadUrl.size() <= 500
         && request.resource.data.downloadUrl.matches('^(/|https://).*$')
         && request.resource.data.updatedAt is timestamp;
-      allow delete: if false;
     }
     function isValidOwnerSecurityDoc(d) {
       return onlyKeys(['lastLoginAt', 'knownDeviceIds', 'mfaEnrolledAt', 'backupCodesUpdatedAt', 'updatedAt'])
@@ -3043,7 +3068,6 @@ service cloud.firestore {
     }
     match /ownerSecurity/{ownerId} {
       allow get, delete: if isOwnerRole() && isOwner(ownerId);
-      allow list: if false;
       allow create, update: if isOwnerRole() && isOwner(ownerId)
         && isValidOwnerSecurityDoc(request.resource.data);
       match /loginHistory/{entryId} {
@@ -3055,7 +3079,6 @@ service cloud.firestore {
           && request.resource.data.userAgent is string
           && request.resource.data.userAgent.size() <= 300
           && request.resource.data.isNewDevice is bool;
-        allow update: if false;
       }
       match /backupCodes/{codeHash} {
         allow get, list, delete: if isOwnerRole() && isOwner(ownerId);
@@ -3063,7 +3086,6 @@ service cloud.firestore {
           && request.resource.data.keys().toSet().hasOnly(['salt', 'createdAt'])
           && isStr(request.resource.data.salt, 64)
           && request.resource.data.createdAt is timestamp;
-        allow update: if false;
       }
     }
     match /qpgUsage/{usageId} {
@@ -3082,7 +3104,6 @@ service cloud.firestore {
         && request.resource.data.freeDownloads <= 3
         && request.resource.data.updatedAt is timestamp
         && changedKeys().hasOnly(['freeDownloads', 'updatedAt']);
-      allow delete: if false;
     }
     function validQpgProOrderCreate(d) {
       return signedIn() && callerActive()
@@ -3141,7 +3162,6 @@ service cloud.firestore {
         && resource.data.proEnd > request.time
         && request.resource.data.remainingUses == resource.data.remainingUses - 1
         && changedKeys().hasOnly(['remainingUses']);
-      allow delete: if false;
     }
     match /qpgReports/{reportId} {
       allow read: if signedIn() && (resource.data.reporterId == uid() || isModerator());
@@ -3162,7 +3182,6 @@ service cloud.firestore {
         && request.resource.data.get('rewardStatus', 'none') in ['none', 'pending', 'granted']
         && request.resource.data.get('rewardDays', 7) == 7
         && changedKeys().hasOnly(['status', 'resolvedBy', 'resolvedAt', 'resolutionNote', 'rewardStatus', 'rewardDays', 'rewardGrantedAt', 'rewardExpiresAt']);
-      allow delete: if false;
     }
     function validFeedbackQuestionError(d) {
       return d.get('status', '') == 'pending'
@@ -3220,7 +3239,6 @@ service cloud.firestore {
         && request.resource.data.updatedAt is timestamp
         && validFeedbackCreate(request.resource.data);
       allow update: if isModerator() && validFeedbackUpdate(resource.data, request.resource.data);
-      allow delete: if false;
     }
     match /qpgBoards/{boardId} {
       allow read: if signedIn() && (resource.data.ownerUid == uid() || isModerator() || resource.data.get('shareEnabled', false) == true);
@@ -3282,7 +3300,6 @@ service cloud.firestore {
           || request.resource.data.get('rejectReason', null) in ['wrong-answer', 'copied-verbatim', 'already-exists', 'off-syllabus', 'low-quality', 'board-claim-unverified'])
         && isOptTs(request.resource.data, 'couponExpiresAt')
         && changedKeys().hasOnly(['status', 'reviewedByUid', 'reviewedAt', 'rejectReason', 'rejectNote', 'pointsAwarded', 'couponCode', 'couponExpiresAt', 'couponUsedAt', 'couponUsedOrderId']);
-      allow delete: if false;
     }
     match /qpgContributorStats/{statsUid} {
       allow read: if signedIn();
@@ -3305,7 +3322,6 @@ service cloud.firestore {
       allow update: if isModerator()
         && request.resource.data.updatedAt is timestamp
         && changedKeys().hasOnly(['totalSubmitted', 'approved', 'rejected', 'points', 'level', 'updatedAt']);
-      allow delete: if false;
     }
     function validQpgCustomOrderCreate(d) {
       return signedIn() && callerActive()
@@ -3341,10 +3357,6 @@ service cloud.firestore {
         && isOptTs(request.resource.data, 'paidAt')
         && isOptTs(request.resource.data, 'deliveredAt')
         && changedKeys().hasOnly(['status', 'updatedByUid', 'paidAt', 'deliveredAt']);
-      allow delete: if false;
-    }
-    match /{document=**} {
-      allow read, write: if false;
     }
   }
 }
