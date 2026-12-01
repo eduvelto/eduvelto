@@ -152,6 +152,16 @@ const GUIDE_SLUGS = new Set([
   'image-compress-resize-guide', 'percentage-calculation-guide',
   'bmr-tdee-calorie-guide', 'digital-signature-maker-guide',
 ]);
+// verified-answers/<slug> pages (App.tsx VerifiedAnswerPage routes,
+// Day 4, 1 Dec 2026). MUST match src/lib/verifiedAnswers.ts slugs —
+// the parity test in verifiedAnswers.test.ts asserts this.
+const VERIFIED_ANSWERS_SLUGS = new Set([
+  'bcs-preliminary-pattern', 'bank-job-exam-pattern',
+  'primary-teacher-exam-pattern', 'ntrca-preliminary-pattern',
+  'du-ka-unit-pattern', 'medical-admission-pattern',
+  'nursing-admission-pattern', 'govt-job-age-limit',
+  'ssc-gpa-calculation', 'hsc-gpa-calculation',
+]);
 // Static bare (unprefixed) routes — top-level App.tsx routes that are
 // NOT covered by the LegacyRedirect families / app-route rules below.
 const BARE_EXACT = new Set([
@@ -220,18 +230,28 @@ function isKnownLangPrefixed(rest) {
       // submit, and :word — all max 2 segments after the language.
       return rest.length === 1 || rest.length === 2;
     case 'english-course': {
-      // 30 Nov 2026 (English course integration): hub (1), level-1..5
-      // (2), level-1 picture-description/challenges/exam (3),
-      // level-1/lesson/:slug (4). Level numbers are pinned to 1–5 —
-      // level-6+ does not exist and must 404, not serve the shell.
+      // 30 Nov 2026 (English course integration) + Day 3 (1 Dec 2026,
+      // grammar/certificate/L2 exam + L2 lessons) + Day 4 matcher fix:
+      // the Day-3 routes were missing here, so they served HTTP 404
+      // (the SPA still rendered them client-side). Hub (1), level-1..5
+      // + grammar + certificate (2), level-1..5 exam (3, plus level-1
+      // picture-description/challenges only), level-1..5 lesson/:slug
+      // (4). Level numbers are pinned to 1–5 — level-6+ does not exist
+      // and must 404, not serve the shell.
       if (rest.length === 1) return true;
-      if (rest.length === 2) return /^level-[1-5]$/.test(b);
+      if (rest.length === 2) return /^level-[1-5]$/.test(b) || b === 'grammar' || b === 'certificate';
       if (rest.length === 3) {
-        return b === 'level-1' && (c === 'picture-description' || c === 'challenges' || c === 'exam');
+        if (!/^level-[1-5]$/.test(b)) return false;
+        if (c === 'exam') return true;
+        return b === 'level-1' && (c === 'picture-description' || c === 'challenges');
       }
-      if (rest.length === 4) return b === 'level-1' && c === 'lesson';
+      if (rest.length === 4) return /^level-[1-5]$/.test(b) && c === 'lesson';
       return false;
     }
+    case 'verified-answers':
+      // Day 4 (1 Dec 2026): hub (1) + one page per known slug (2).
+      // Unknown slugs render the not-found card, so they must 404.
+      return rest.length === 1 || (rest.length === 2 && VERIFIED_ANSWERS_SLUGS.has(b));
     case 'opportunities':
     case 'library':
     case 'lessons':
@@ -318,13 +338,15 @@ export async function onRequest(context) {
   // isKnownRoute/isKnownBare are untouched. /whatsapp → /bn/whatsapp
   // (the branded redirect page; the firebase.json wa.me 302 does not
   // fire on Pages). Shapes mirror the matcher: dictionary max 2
-  // segments, english-course levels pinned to 1–5, smartboard max 2,
-  // guides/<slug> only for slugs in GUIDE_SLUGS.
+  // segments, english-course levels pinned to 1–5 (Day 4 fix: grammar,
+  // certificate, level-1..5 exam + lessons — Day 3 had left those
+  // unredirected), smartboard max 2, verified-answers hub + known
+  // slugs only, guides/<slug> only for slugs in GUIDE_SLUGS.
   const BARE_LANG_REDIRECTS = new Set([
     'question-paper-generator', 'question-maker', 'pricing', 'omr-evaluator',
     'custom-paper', 'sheet-builder', 'contribute', 'my-orders', 'whatsapp', 'store',
   ]);
-  const BARE_PREFIX_REDIRECTS = new Set(['dictionary', 'english-course', 'smartboard']);
+  const BARE_PREFIX_REDIRECTS = new Set(['dictionary', 'english-course', 'smartboard', 'verified-answers']);
   const bareSegs = cleanPath.split('/').filter(Boolean);
   if (bareSegs.length > 0 && !SUPPORTED_LANGS.has(bareSegs[0])) {
     const [bareFirst, bareSecond] = bareSegs;
@@ -339,11 +361,18 @@ export async function onRequest(context) {
       } else if (bareFirst === 'english-course') {
         const englishOk =
           bareSegs.length === 1 ||
-          (bareSegs.length === 2 && /^level-[1-5]$/.test(bareSecond)) ||
-          (bareSegs.length === 3 && bareSecond === 'level-1' &&
-            ['picture-description', 'challenges', 'exam'].includes(bareSegs[2])) ||
-          (bareSegs.length === 4 && bareSecond === 'level-1' && bareSegs[2] === 'lesson');
+          (bareSegs.length === 2 &&
+            (/^level-[1-5]$/.test(bareSecond) || bareSecond === 'grammar' || bareSecond === 'certificate')) ||
+          (bareSegs.length === 3 && /^level-[1-5]$/.test(bareSecond) &&
+            (bareSegs[2] === 'exam' ||
+              (bareSecond === 'level-1' && ['picture-description', 'challenges'].includes(bareSegs[2])))) ||
+          (bareSegs.length === 4 && /^level-[1-5]$/.test(bareSecond) && bareSegs[2] === 'lesson');
         if (englishOk) bareTarget = `/bn${cleanPath}`;
+      } else if (bareFirst === 'verified-answers') {
+        // Day 4 (1 Dec 2026): hub + known answer slugs only.
+        if (bareSegs.length === 1 || (bareSegs.length === 2 && VERIFIED_ANSWERS_SLUGS.has(bareSecond))) {
+          bareTarget = `/bn${cleanPath}`;
+        }
       }
     } else if (bareFirst === 'guides' && bareSegs.length === 2 && GUIDE_SLUGS.has(bareSecond)) {
       bareTarget = `/bn${cleanPath}`;

@@ -405,6 +405,20 @@ export const PRERENDER_STATIC_PATHS = [
   '/english-course/level-2/lesson/talking-about-travel',
   '/english-course/level-2/lesson/talking-about-weather',
   '/english-course/level-2/lesson/short-story',
+  // Verified Answers Hub (Day 4, 1 Dec 2026): hub + 10 answers.
+  // Each answer carries its official source link + verification date
+  // (src/lib/verifiedAnswers.ts) — the list here must match that file.
+  '/verified-answers',
+  '/verified-answers/bcs-preliminary-pattern',
+  '/verified-answers/bank-job-exam-pattern',
+  '/verified-answers/primary-teacher-exam-pattern',
+  '/verified-answers/ntrca-preliminary-pattern',
+  '/verified-answers/du-ka-unit-pattern',
+  '/verified-answers/medical-admission-pattern',
+  '/verified-answers/nursing-admission-pattern',
+  '/verified-answers/govt-job-age-limit',
+  '/verified-answers/ssc-gpa-calculation',
+  '/verified-answers/hsc-gpa-calculation',
 ];
 
 // ---------------------------------------------------------------------------

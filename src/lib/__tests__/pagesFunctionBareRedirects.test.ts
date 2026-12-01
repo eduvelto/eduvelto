@@ -46,7 +46,17 @@ describe('bare-route 301s (Day-2 M-AUDIT-2)', () => {
     ['/english-course', '/bn/english-course'],
     ['/english-course/level-2', '/bn/english-course/level-2'],
     ['/english-course/level-1/exam', '/bn/english-course/level-1/exam'],
+    // Day 3 routes (1 Dec 2026): grammar, certificate, level-2 exam +
+    // level-2 lessons were live but missing from the matcher/redirects
+    // — they served HTTP 404. Day 4 fixes the matcher; these cases pin it.
+    ['/english-course/level-2/exam', '/bn/english-course/level-2/exam'],
+    ['/english-course/grammar', '/bn/english-course/grammar'],
+    ['/english-course/certificate', '/bn/english-course/certificate'],
     ['/english-course/level-1/lesson/foo', '/bn/english-course/level-1/lesson/foo'],
+    ['/english-course/level-2/lesson/foo', '/bn/english-course/level-2/lesson/foo'],
+    // Day 4 (1 Dec 2026): Verified Answers Hub + known answer slugs.
+    ['/verified-answers', '/bn/verified-answers'],
+    ['/verified-answers/bcs-preliminary-pattern', '/bn/verified-answers/bcs-preliminary-pattern'],
     ['/smartboard', '/bn/smartboard'],
     ['/smartboard/abc123', '/bn/smartboard/abc123'],
     ['/guides/bcs-bangla-preparation', '/bn/guides/bcs-bangla-preparation'],
@@ -65,8 +75,10 @@ describe('bare-route 301s (Day-2 M-AUDIT-2)', () => {
   it.each([
     '/dictionary/a/b/c',
     '/english-course/level-6',
-    '/english-course/level-2/exam',
     '/english-course/level-1/lesson',
+    '/english-course/level-2/picture-description',
+    '/verified-answers/no-such-answer',
+    '/verified-answers/a/b',
     '/guides/no-such-guide',
     '/asdfgh',
     '/pricingg',
@@ -85,5 +97,24 @@ describe('bare-route 301s (Day-2 M-AUDIT-2)', () => {
     expect(isKnownRoute('/pricing')).toBe(false);
     expect(isKnownRoute('/dictionary')).toBe(false);
     expect(isKnownRoute('/bn/pricing')).toBe(true);
+  });
+
+  it('isKnownRoute covers the Day-3 English-course routes (no more HTTP 404)', () => {
+    expect(isKnownRoute('/bn/english-course/grammar')).toBe(true);
+    expect(isKnownRoute('/bn/english-course/certificate')).toBe(true);
+    expect(isKnownRoute('/bn/english-course/level-2/exam')).toBe(true);
+    expect(isKnownRoute('/bn/english-course/level-2/lesson/ordering-food')).toBe(true);
+    expect(isKnownRoute('/bn/english-course/level-5/lesson/foo')).toBe(true);
+    expect(isKnownRoute('/bn/english-course/level-6')).toBe(false);
+    expect(isKnownRoute('/bn/english-course/level-6/exam')).toBe(false);
+    expect(isKnownRoute('/bn/english-course/level-2/picture-description')).toBe(false);
+  });
+
+  it('isKnownRoute covers the Day-4 Verified Answers routes', () => {
+    expect(isKnownRoute('/bn/verified-answers')).toBe(true);
+    expect(isKnownRoute('/bn/verified-answers/bcs-preliminary-pattern')).toBe(true);
+    expect(isKnownRoute('/bn/verified-answers/hsc-gpa-calculation')).toBe(true);
+    expect(isKnownRoute('/bn/verified-answers/no-such-answer')).toBe(false);
+    expect(isKnownRoute('/bn/verified-answers/a/b')).toBe(false);
   });
 });

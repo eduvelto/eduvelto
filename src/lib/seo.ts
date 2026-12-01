@@ -54,6 +54,7 @@ import {
 } from './publicAcademic';
 import { QPG_GENERAL_CLASSES, qpgSubjectsFor } from './questionPaper';
 import { toolBySlug } from './toolsMeta';
+import { verifiedAnswerBySlug } from './verifiedAnswers';
 import { routeSeoForLang, toolMetaForLang, TOOL_DESC_SUFFIX, TOOLS_CRUMB } from './toolsMetaI18n';
 import { isPhasedLang } from '../i18n/phasedStrings';
 import { bnEn } from '../i18n/strings';
@@ -2987,6 +2988,45 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
 
   let entry: RouteSeoEntry | null = STATIC_ROUTES[path] ?? null;
   let crumbs: string[] = [];
+
+  if (!entry) {
+    // /verified-answers + /verified-answers/:slug (Day 4, 1 Dec 2026).
+    // Dynamic from the static answer list — a new verified answer gets
+    // SEO automatically, no entry per answer. An unknown slug resolves
+    // to null (not a page — it must never look indexable).
+    if (path === '/verified-answers') {
+      entry = {
+        title: 'যাচাইকৃত উত্তর — অফিসিয়াল উৎসসহ সঠিক উত্তর | Eduvelto',
+        description:
+          'যে প্রশ্নগুলোর উত্তর খুঁজে পাওয়া কঠিন — সেগুলোর যাচাইকৃত উত্তর। প্রতিটি উত্তরের সঙ্গে আছে অফিসিয়াল উৎসের লিংক ও যাচাইয়ের তারিখ। Eduvelto।',
+        crumb: 'যাচাইকৃত উত্তর',
+        titleEn: 'Verified Answers — Correct Answers with Official Sources | Eduvelto',
+        descriptionEn:
+          'Verified answers to the questions that are hard to find answers for. Every answer carries its official source link and verification date. Eduvelto.',
+        crumbEn: 'Verified Answers',
+      };
+      crumbs = lang === 'bn' ? ['যাচাইকৃত উত্তর'] : ['Verified Answers'];
+    } else {
+      const vaMatch = path.match(/^\/verified-answers\/([^/]+)$/);
+      if (vaMatch) {
+        const ans = verifiedAnswerBySlug(vaMatch[1]);
+        if (ans) {
+          entry = {
+            title: `${ans.questionBn} | Eduvelto`,
+            description: `${ans.answerBn[0]} উৎস: ${ans.sourceNameBn}। যাচাই: ${ans.verifiedDate}।`,
+            crumb: ans.questionBn,
+            titleEn: `${ans.questionEn} | Eduvelto`,
+            descriptionEn: `${ans.answerEn[0]} Source: ${ans.sourceNameEn}. Verified: ${ans.verifiedDate}.`,
+            crumbEn: ans.questionEn,
+          };
+          crumbs =
+            lang === 'bn'
+              ? ['যাচাইকৃত উত্তর', ans.categoryBn]
+              : ['Verified Answers', ans.categoryEn];
+        }
+      }
+    }
+  }
 
   if (!entry) {
     // /jobs/:exam/subjects/:subject (Step 6 subject pages — ONLY the

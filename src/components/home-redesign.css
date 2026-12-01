@@ -231,9 +231,10 @@ html[data-theme="dark"] .ev-home-sections .ev-home-card-skills .ev-home-card-ico
 /* The dark-green circular "→" arrow is REMOVED (1 Dec 2026, owner
    brief: no decorative arrow on the cards). */
 @media (min-width: 769px) {
-  /* Seven explore cards in ONE row (owner mockup 3, 30 Nov 2026) —
-     the mockup shows all seven across, not 4 + 3. */
-  .ev-rd-hubs { grid-template-columns: repeat(7, 1fr); gap: 10px; }
+  /* Eight explore cards in ONE row (owner mockup 3, 30 Nov 2026 +
+     Verified Answers, Day 4, 1 Dec 2026) — the mockup shows all
+     seven across, not 4 + 3; the eighth joins the same row. */
+  .ev-rd-hubs { grid-template-columns: repeat(8, 1fr); gap: 10px; }
   .ev-rd-hub h2, .ev-rd-hub h3 { font-size: 15px; }
 }
 /* Dark mode: tint classes stay neutral — the base dark card applies. */

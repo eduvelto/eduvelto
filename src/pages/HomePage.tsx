@@ -215,6 +215,14 @@ function TrophyIcon({ size = 22 }: { size?: number }) {
     </svg>
   );
 }
+function CheckIcon({ size = 30 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z" />
+      <path d="M9 11.5l2 2 4-4.5" />
+    </svg>
+  );
+}
 
 // QPG clean-paper price (functional price, KEEP per no-numbers rule).
 const QPG_CLEAN_PRICE_BDT = QPG_PRO_PER_PAPER_BDT; // ৳49
@@ -284,7 +292,8 @@ const SECTIONS = [
   // led to the "coming soon" page.
 ];
 
-// The seven explore cards (verified per-page plan, 30 Nov 2026 —
+// The eight explore cards (verified per-page plan, 30 Nov 2026 +
+// Verified Answers, Day 4, 1 Dec 2026 —
 // Q1 Learning Hub / Explore Grid: Library + Question Maker at equal
 // weight with the other sections). Titles/descriptions follow the
 // mockup except the two corrected below; every destination is live.
@@ -333,8 +342,9 @@ const PILLARS = [
     to: '/admissions',
     tint: 'ev-rd-hub-green',
     // Mockup 3 (30 Nov 2026): the pillar row rotates pale green /
-    // pale blue / pale yellow across all seven cards — green, blue,
-    // amber, green, blue, amber, green. The old per-section tints
+    // pale blue / pale yellow across all eight cards — green, blue,
+    // amber, green, blue, amber, green, blue (Verified Answers, Day 4,
+    // 1 Dec 2026, continues the rotation). The old per-section tints
     // (purple, teal, library, qpg) are retired with the brand-tint
     // rule; the pastel tints are the mockup's own design.
     icon: <CapIcon />,
@@ -380,6 +390,18 @@ const PILLARS = [
     descEn: 'Build chapter-wise question papers — in simple steps.',
     statBn: `ফ্রি Watermarked · ৳${bnNum(QPG_CLEAN_PRICE_BDT)} Clean`,
     statEn: `Free Watermarked · ৳${QPG_CLEAN_PRICE_BDT} Clean`,
+  },
+  {
+    id: 'verified-answers',
+    to: '/verified-answers',
+    tint: 'ev-rd-hub-blue',
+    icon: <CheckIcon />,
+    titleBn: 'যাচাইকৃত উত্তর',
+    titleEn: 'Verified Answers',
+    descBn: 'কঠিন প্রশ্নের যাচাইকৃত উত্তর — অফিসিয়াল উৎসসহ।',
+    descEn: 'Verified answers to hard questions — with official sources.',
+    statBn: `অফিসিয়াল উৎস · যাচাইয়ের তারিখসহ`,
+    statEn: `Official sources · with verification dates`,
   },
 ];
 
@@ -1127,8 +1149,8 @@ export default function HomePage() {
       <AnnouncementTicker />
       <PageShell titleBn="হোম" titleEn="Home" wide hideHomeLink hideTitle maxWidth={1240}>
 
-        {/* Explore Eduvelto — the seven REAL pillar cards (owner
-            mockup 3, 30 Nov 2026): the mockup's pastel row, English
+        {/* Explore Eduvelto — the eight REAL pillar cards (owner
+            mockup 3, 30 Nov 2026 + Verified Answers, Day 4, 1 Dec 2026): the mockup's pastel row, English
             titles and real subtitles, dark-green arrow. No displayed
             counts (owner no-numbers rule, 1 Dec 2026).
             No heading above the row — the mockup shows none. The

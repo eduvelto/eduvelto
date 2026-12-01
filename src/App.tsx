@@ -152,6 +152,11 @@ const EnglishCourseChallengesPage = lazy(() => import('./pages/EnglishCourseChal
 const EnglishCourseExamPage = lazy(() => import('./pages/EnglishCourseExamPage'));
 const EnglishCourseGrammarPage = lazy(() => import('./pages/EnglishCourseGrammarPage'));
 const EnglishCourseCertificatePage = lazy(() => import('./pages/EnglishCourseCertificatePage'));
+/* Verified Answers Hub (Day 4, 1 Dec 2026): sourced answers with
+   official source links + verification dates. Explicit routes,
+   slug/prop pattern, never a raw URL slug. */
+const VerifiedAnswersHubPage = lazy(() => import('./pages/VerifiedAnswersHubPage'));
+const VerifiedAnswerPage = lazy(() => import('./pages/VerifiedAnswerPage'));
 /* Phase 2 (25 Nov 2026): Study Guides hub — /guides lists the 15
    long-form bilingual guides; each has an explicit route below,
    same pattern as the /learn guides (slug prop, never a raw URL). */
@@ -893,6 +898,19 @@ export default function App() {
         <Route path="english-course/level-2/lesson/talking-about-travel" element={<EnglishCourseLessonPage level="level-2" lesson="talking-about-travel" />} />
         <Route path="english-course/level-2/lesson/talking-about-weather" element={<EnglishCourseLessonPage level="level-2" lesson="talking-about-weather" />} />
         <Route path="english-course/level-2/lesson/short-story" element={<EnglishCourseLessonPage level="level-2" lesson="short-story" />} />
+        {/* Verified Answers Hub (Day 4, 1 Dec 2026): hub + one explicit
+            route per answer (see src/lib/verifiedAnswers.ts). */}
+        <Route path="verified-answers" element={<VerifiedAnswersHubPage />} />
+        <Route path="verified-answers/bcs-preliminary-pattern" element={<VerifiedAnswerPage slug="bcs-preliminary-pattern" />} />
+        <Route path="verified-answers/bank-job-exam-pattern" element={<VerifiedAnswerPage slug="bank-job-exam-pattern" />} />
+        <Route path="verified-answers/primary-teacher-exam-pattern" element={<VerifiedAnswerPage slug="primary-teacher-exam-pattern" />} />
+        <Route path="verified-answers/ntrca-preliminary-pattern" element={<VerifiedAnswerPage slug="ntrca-preliminary-pattern" />} />
+        <Route path="verified-answers/du-ka-unit-pattern" element={<VerifiedAnswerPage slug="du-ka-unit-pattern" />} />
+        <Route path="verified-answers/medical-admission-pattern" element={<VerifiedAnswerPage slug="medical-admission-pattern" />} />
+        <Route path="verified-answers/nursing-admission-pattern" element={<VerifiedAnswerPage slug="nursing-admission-pattern" />} />
+        <Route path="verified-answers/govt-job-age-limit" element={<VerifiedAnswerPage slug="govt-job-age-limit" />} />
+        <Route path="verified-answers/ssc-gpa-calculation" element={<VerifiedAnswerPage slug="ssc-gpa-calculation" />} />
+        <Route path="verified-answers/hsc-gpa-calculation" element={<VerifiedAnswerPage slug="hsc-gpa-calculation" />} />
         {/* Phase 2 (25 Nov 2026): Study Guides blog — /guides hub +
             15 long-form bilingual guides, one explicit route per
             slug (see PublicGuidePage). Same data file, same detail

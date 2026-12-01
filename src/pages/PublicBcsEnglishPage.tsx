@@ -21,6 +21,7 @@ import { PageShell, EmptyState } from '../components/PageShell';
 import { Breadcrumb } from '../components/Breadcrumb';
 import { AlertBox, Card, Chip, LinkButton } from '../components/ui';
 import { useLanguage } from '../i18n/LanguageContext';
+import YouTubeEmbed from '../components/YouTubeEmbed';
 import {
   PUBLIC_BCS_CATEGORIES,
   PUBLIC_BCS_ENGLISH_QUESTIONS,
@@ -226,6 +227,18 @@ function Hub() {
           {lang === 'bn' ? VERIFIED_BADGE_BN : VERIFIED_BADGE_EN}
         </Chip>
       </p>
+
+      {/* Day 4 (1 Dec 2026): Eduvelto's own YouTube Short on this
+          exact topic — lazy-load embed, no autoplay. */}
+      <h2 style={{ fontSize: 20, margin: '24px 0 12px' }}>
+        {lang === 'bn' ? 'ভিডিওতে দেখুন' : 'Watch the video'}
+      </h2>
+      <YouTubeEmbed
+        videoId="IBBZHVYxvOg"
+        titleBn="BCS English প্র্যাকটিস — ৩৫টা আসল প্রশ্ন, ১০০% ফ্রি!"
+        titleEn="BCS English practice — 35 real questions, 100% free!"
+        vertical
+      />
 
       <h2 style={{ fontSize: 20, margin: '24px 0 12px' }}>
         {lang === 'bn' ? 'বিষয় অনুযায়ী প্রশ্ন' : 'Questions by category'}

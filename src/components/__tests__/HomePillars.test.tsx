@@ -2,7 +2,8 @@
 //
 // The mockups replace the old hub cards (Education Hub / Question
 // Maker / Jobs / Opportunity / AI & Services) with "Explore Eduvelto"
-// — the seven pillars of the verified per-page plan (30 Nov 2026) —
+// — the seven pillars of the verified per-page plan (30 Nov 2026)
+// plus the Verified Answers pillar (Day 4, 1 Dec 2026) —
 // plus a new photo hero (headline + search + popular pills), a
 // 3-card row (Popular Tools / Latest Updates / promo), a Featured
 // Courses row (English Level 1 real; L2–L5 coming soon), a Useful
@@ -15,10 +16,10 @@
 // AnnouncementTicker.test.tsx and HomeTabs.test.tsx — this asserts on
 // the component + CSS source instead of rendering the whole page.
 // The rendered Playwright probe is the proof the cards actually
-// render and link. Asserts: seven pillar cards in plan order with
+// render and link. Asserts: eight pillar cards in plan order with
 // the plan copy, every destination live, the hero image + headline
 // + pills, the trio + courses rows, the six Useful Tools, the green
-// strip, the 7-column desktop grid, and no competitor name anywhere.
+// strip, the 8-column desktop grid, and no competitor name anywhere.
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -33,7 +34,7 @@ function pillarsBlock(): string {
 }
 
 describe('homepage pillar cards', () => {
-  it('has the seven pillars in plan order', () => {
+  it('has the eight pillars in plan order', () => {
     const ids = [...pillarsBlock().matchAll(/id: '([^']+)'/g)].map((m) => m[1]);
     expect(ids).toEqual([
       'language-academy',
@@ -43,6 +44,7 @@ describe('homepage pillar cards', () => {
       'useful-tools',
       'library',
       'question-maker',
+      'verified-answers',
     ]);
   });
 
@@ -56,6 +58,7 @@ describe('homepage pillar cards', () => {
       ['useful-tools', '/tools', 'Boost productivity with powerful online tools.'],
       ['library', '/library', 'NCTB books, lessons and exams — for every class.'],
       ['question-maker', '/question-paper-generator', 'Build chapter-wise question papers — in simple steps.'],
+      ['verified-answers', '/verified-answers', 'Verified answers to hard questions — with official sources.'],
     ];
     for (const [id, to, descEn] of expected) {
       const entry = pillars.match(new RegExp(`id: '${id}',([\\s\\S]*?)\\n  \\},`));
@@ -64,14 +67,14 @@ describe('homepage pillar cards', () => {
       expect(entry![1]).toContain(descEn);
     }
     for (const field of ["to: '", "descBn: '", "descEn: '"]) {
-      expect(pillars.match(new RegExp(field.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g'))!.length).toBe(7);
+      expect(pillars.match(new RegExp(field.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g'))!.length).toBe(8);
     }
     // The tools pillar title is a plain backtick string with no
     // live tool-count template (owner no-numbers rule, 1 Dec 2026)
-    // — so quoted titleBn/titleEn still appear 6 times each.
-    expect(pillars.match(/titleBn: '/g)!.length).toBe(6);
+    // — so quoted titleBn/titleEn still appear 7 times each.
+    expect(pillars.match(/titleBn: '/g)!.length).toBe(7);
     expect(pillars).toContain("titleBn: `দরকারি টুল`");
-    expect(pillars.match(/titleEn: '/g)!.length).toBe(6);
+    expect(pillars.match(/titleEn: '/g)!.length).toBe(7);
     expect(pillars).toContain('titleEn: `Useful Tools`');
   });
 
@@ -192,11 +195,11 @@ describe('homepage pillar cards', () => {
     expect(PAGE_SRC).not.toMatch(/Eproshnobank|Proshnobanai/);
   });
 
-  it('desktop grid fits seven cards in one row', () => {
+  it('desktop grid fits eight cards in one row', () => {
     const desktop = CSS_SRC.match(/@media \(min-width: 769px\) \{([\s\S]*?)\n\}/g);
     expect(desktop, 'desktop media block not found').not.toBeNull();
     const hubsDesktop = desktop!.find((b) => b.includes('.ev-rd-hubs'));
-    expect(hubsDesktop).toContain('grid-template-columns: repeat(7, 1fr)');
+    expect(hubsDesktop).toContain('grid-template-columns: repeat(8, 1fr)');
     expect(hubsDesktop).not.toContain('repeat(4, 1fr)');
   });
 

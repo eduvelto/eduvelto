@@ -15,6 +15,7 @@ import { PageShell } from '../components/PageShell';
 import { Card, Chip, LinkButton } from '../components/ui';
 import { useLanguage } from '../i18n/LanguageContext';
 import AdmissionModeSwitch from '../components/AdmissionModeSwitch';
+import YouTubeEmbed from '../components/YouTubeEmbed';
 import SuggestionPdfCard from '../components/SuggestionPdfCard';
 import { NU_DASHBOARD_ROUTE, NU_HUB_ROUTE } from '../lib/nuStructure';
 import { ADMISSION_STRUCTURE } from '../lib/jobAdmissionPrep';
@@ -46,6 +47,18 @@ export default function AdmissionsIndexPage() {
           })}
         </p>
       </div>
+
+      {/* Day 4 (1 Dec 2026): Eduvelto's own YouTube Short on this
+          exact topic — lazy-load embed, no autoplay. */}
+      <h2 style={{ fontSize: 19, color: 'var(--heading)', marginTop: 28 }}>
+        {t({ bn: 'ভিডিওতে দেখুন', en: 'Watch the video' })}
+      </h2>
+      <YouTubeEmbed
+        videoId="86fEsnYF1dk"
+        titleBn="ভর্তি প্রস্তুতি — এক জায়গায়, একদম ফ্রি!"
+        titleEn="Admission preparation — in one place, completely free!"
+        vertical
+      />
 
       <AdmissionModeSwitch />
 
