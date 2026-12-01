@@ -22,14 +22,23 @@
 // with no window.
 
 import {
+  SPEAK_ACCESSORIES,
+  SPEAK_GEMS_ADVENTURE_COMPLETE,
   SPEAK_GEMS_PERFECT_BONUS,
   SPEAK_GEMS_PER_LESSON,
   SPEAK_STREAK_FREEZE_COST,
+  SPEAK_XP_ADVENTURE_COMPLETE,
+  SPEAK_XP_DAILY_CHALLENGE,
+  SPEAK_XP_FIRST_WIN,
+  SPEAK_XP_GAME_COMPLETE,
   SPEAK_XP_PERFECT_BONUS,
+  SPEAK_XP_PER_GAME_CORRECT,
   SPEAK_XP_PER_LESSON,
   SPEAK_XP_PER_REVIEW_CORRECT,
   SPEAK_XP_PLACEMENT_PASS,
+  SPEAK_XP_ROLEPLAY,
 } from './speakCourse';
+import { newlyUnlockedAchievements } from './speakAchievements';
 
 /** localStorage key for the speak game state (v1). */
 export const SPEAK_STATE_KEY = 'eduvelto-speak-v1';
@@ -47,6 +56,30 @@ export interface SpeakState {
   completedLessons: string[];
   /** Whether the placement test was passed (Unit 1 complete). */
   placementPassed: boolean;
+  /** YYYY-MM-DD of the day today's XP was earned (daily-goal ring). */
+  todayDate: string;
+  /** XP earned on todayDate (resets when the date changes). */
+  todayXp: number;
+  /** Whether the first-win micro-challenge was completed. */
+  firstWinDone: boolean;
+  /** Unlocked Mithu accessory ids. */
+  accessories: string[];
+  /** Equipped Mithu accessory id (null = none). */
+  activeAccessory: string | null;
+  /** Unlocked achievement ids. */
+  achievements: string[];
+  /** Mistakes fixed in review sessions (total). */
+  reviewFixed: number;
+  /** Daily Challenges completed (total). */
+  dailyDone: number;
+  /** Games completed (total). */
+  gamesCompleted: number;
+  /** Roleplays completed (total). */
+  roleplaysCompleted: number;
+  /** Lessons finished with zero mistakes (total). */
+  perfectLessons: number;
+  /** YYYY-MM-DD of the last completed Daily Challenge. */
+  lastDailyDate: string;
 }
 
 export const EMPTY_SPEAK_STATE: SpeakState = {
@@ -57,6 +90,18 @@ export const EMPTY_SPEAK_STATE: SpeakState = {
   freezes: 0,
   completedLessons: [],
   placementPassed: false,
+  todayDate: '',
+  todayXp: 0,
+  firstWinDone: false,
+  accessories: [],
+  activeAccessory: null,
+  achievements: [],
+  reviewFixed: 0,
+  dailyDone: 0,
+  gamesCompleted: 0,
+  roleplaysCompleted: 0,
+  perfectLessons: 0,
+  lastDailyDate: '',
 };
 
 export type SpeakStorage = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
@@ -96,6 +141,8 @@ export function daysBetween(a: string, b: string): number | null {
 function isSpeakState(value: unknown): value is SpeakState {
   if (!value || typeof value !== 'object') return false;
   const s = value as Record<string, unknown>;
+  // Only the pilot fields are required — Phase B fields are optional
+  // so states stored by the pilot still load (they fill with defaults).
   return (
     typeof s.xp === 'number' &&
     typeof s.gems === 'number' &&
@@ -108,24 +155,45 @@ function isSpeakState(value: unknown): value is SpeakState {
   );
 }
 
+function num(value: unknown, fallback = 0): number {
+  return typeof value === 'number' && Number.isFinite(value) ? Math.max(0, Math.floor(value)) : fallback;
+}
+
+function strArr(value: unknown): string[] {
+  return Array.isArray(value) ? value.filter((x): x is string => typeof x === 'string') : [];
+}
+
 export function loadSpeakState(storage: SpeakStorage | null = defaultStorage()): SpeakState {
-  if (!storage) return { ...EMPTY_SPEAK_STATE, completedLessons: [] };
+  if (!storage) return { ...EMPTY_SPEAK_STATE, completedLessons: [], accessories: [], achievements: [] };
   try {
     const raw = storage.getItem(SPEAK_STATE_KEY);
-    if (!raw) return { ...EMPTY_SPEAK_STATE, completedLessons: [] };
+    if (!raw) return { ...EMPTY_SPEAK_STATE, completedLessons: [], accessories: [], achievements: [] };
     const parsed: unknown = JSON.parse(raw);
-    if (!isSpeakState(parsed)) return { ...EMPTY_SPEAK_STATE, completedLessons: [] };
+    if (!isSpeakState(parsed)) return { ...EMPTY_SPEAK_STATE, completedLessons: [], accessories: [], achievements: [] };
+    const p = parsed as unknown as Record<string, unknown>;
     return {
-      xp: Math.max(0, Math.floor(parsed.xp)),
-      gems: Math.max(0, Math.floor(parsed.gems)),
-      streak: Math.max(0, Math.floor(parsed.streak)),
-      lastActiveDate: parsed.lastActiveDate,
-      freezes: Math.max(0, Math.floor(parsed.freezes)),
-      completedLessons: [...parsed.completedLessons],
-      placementPassed: parsed.placementPassed,
+      xp: num(p.xp),
+      gems: num(p.gems),
+      streak: num(p.streak),
+      lastActiveDate: typeof p.lastActiveDate === 'string' ? p.lastActiveDate : '',
+      freezes: num(p.freezes),
+      completedLessons: strArr(p.completedLessons),
+      placementPassed: p.placementPassed === true,
+      todayDate: typeof p.todayDate === 'string' ? p.todayDate : '',
+      todayXp: num(p.todayXp),
+      firstWinDone: p.firstWinDone === true,
+      accessories: strArr(p.accessories),
+      activeAccessory: typeof p.activeAccessory === 'string' ? p.activeAccessory : null,
+      achievements: strArr(p.achievements),
+      reviewFixed: num(p.reviewFixed),
+      dailyDone: num(p.dailyDone),
+      gamesCompleted: num(p.gamesCompleted),
+      roleplaysCompleted: num(p.roleplaysCompleted),
+      perfectLessons: num(p.perfectLessons),
+      lastDailyDate: typeof p.lastDailyDate === 'string' ? p.lastDailyDate : '',
     };
   } catch {
-    return { ...EMPTY_SPEAK_STATE, completedLessons: [] };
+    return { ...EMPTY_SPEAK_STATE, completedLessons: [], accessories: [], achievements: [] };
   }
 }
 
@@ -181,6 +249,61 @@ export function lessonReward(mistakes: number): LessonReward {
   };
 }
 
+export interface AwardResult {
+  state: SpeakState;
+  usedFreeze: boolean;
+  /** True when the streak just reached a multiple of 7 (freeze earned). */
+  earnedFreeze: boolean;
+  /** Achievement ids unlocked by this award. */
+  newAchievements: string[];
+}
+
+/**
+ * The one place XP is awarded. Updates XP + today's XP (daily-goal
+ * ring, resets when the date changes) + streak (only when streakDay)
+ * + the 7-day freeze award (streak reaching 7 / 14 / 21 … earns one
+ * freeze) + achievements. `patch` is merged first so counters the
+ * caller updates (e.g. perfectLessons) count toward achievements.
+ */
+export function awardXp(
+  state: SpeakState,
+  amount: number,
+  opts: {
+    streakDay?: boolean;
+    today?: Date;
+    storage?: SpeakStorage | null;
+    patch?: Partial<SpeakState>;
+  } = {},
+): AwardResult {
+  const { streakDay = false, today = new Date(), storage = defaultStorage(), patch = {} } = opts;
+  const todayStr = localDateString(today);
+  const applied = streakDay
+    ? applyActivityDay(state, todayStr)
+    : { streak: state.streak, lastActiveDate: state.lastActiveDate, freezes: state.freezes, usedFreeze: false };
+  let freezes = applied.freezes;
+  let earnedFreeze = false;
+  if (streakDay && applied.streak > state.streak && applied.streak % 7 === 0) {
+    freezes += 1;
+    earnedFreeze = true;
+  }
+  const dayXp = state.todayDate === todayStr ? state.todayXp : 0;
+  const next: SpeakState = {
+    ...state,
+    ...patch,
+    xp: state.xp + amount,
+    todayDate: todayStr,
+    todayXp: dayXp + amount,
+    streak: applied.streak,
+    lastActiveDate: applied.lastActiveDate,
+    freezes,
+  };
+  const newAchievements = newlyUnlockedAchievements(state.achievements, next);
+  const final: SpeakState =
+    newAchievements.length > 0 ? { ...next, achievements: [...next.achievements, ...newAchievements] } : next;
+  saveSpeakState(final, storage);
+  return { state: final, usedFreeze: applied.usedFreeze, earnedFreeze, newAchievements };
+}
+
 /**
  * Record a completed lesson: XP + gems, streak day, lesson marked
  * complete. Returns the new state (also persisted when storage is
@@ -193,22 +316,22 @@ export function completeLesson(
   mistakes: number,
   today: Date = new Date(),
   storage: SpeakStorage | null = defaultStorage(),
-): { state: SpeakState; reward: LessonReward; usedFreeze: boolean } {
+): { state: SpeakState; reward: LessonReward; usedFreeze: boolean; earnedFreeze: boolean; newAchievements: string[] } {
   const reward = lessonReward(mistakes);
-  const applied = applyActivityDay(state, localDateString(today));
-  const next: SpeakState = {
-    ...state,
-    xp: state.xp + reward.xp,
-    gems: state.gems + reward.gems,
-    streak: applied.streak,
-    lastActiveDate: applied.lastActiveDate,
-    freezes: applied.freezes,
-    completedLessons: state.completedLessons.includes(lessonId)
-      ? [...state.completedLessons]
-      : [...state.completedLessons, lessonId],
-  };
-  saveSpeakState(next, storage);
-  return { state: next, reward, usedFreeze: applied.usedFreeze };
+  const completed = state.completedLessons.includes(lessonId)
+    ? [...state.completedLessons]
+    : [...state.completedLessons, lessonId];
+  const awarded = awardXp(state, reward.xp, {
+    streakDay: true,
+    today,
+    storage,
+    patch: {
+      gems: state.gems + reward.gems,
+      completedLessons: completed,
+      perfectLessons: state.perfectLessons + (reward.perfect ? 1 : 0),
+    },
+  });
+  return { state: awarded.state, reward, usedFreeze: awarded.usedFreeze, earnedFreeze: awarded.earnedFreeze, newAchievements: awarded.newAchievements };
 }
 
 /** Record a placement-test pass: unit complete + XP + streak day. */
@@ -217,23 +340,18 @@ export function passPlacement(
   lessonIds: string[],
   today: Date = new Date(),
   storage: SpeakStorage | null = defaultStorage(),
-): { state: SpeakState; usedFreeze: boolean } {
-  const applied = applyActivityDay(state, localDateString(today));
+): { state: SpeakState; usedFreeze: boolean; earnedFreeze: boolean; newAchievements: string[] } {
   const completed = [...state.completedLessons];
   for (const id of lessonIds) {
     if (!completed.includes(id)) completed.push(id);
   }
-  const next: SpeakState = {
-    ...state,
-    xp: state.xp + SPEAK_XP_PLACEMENT_PASS,
-    streak: applied.streak,
-    lastActiveDate: applied.lastActiveDate,
-    freezes: applied.freezes,
-    completedLessons: completed,
-    placementPassed: true,
-  };
-  saveSpeakState(next, storage);
-  return { state: next, usedFreeze: applied.usedFreeze };
+  const awarded = awardXp(state, SPEAK_XP_PLACEMENT_PASS, {
+    streakDay: true,
+    today,
+    storage,
+    patch: { completedLessons: completed, placementPassed: true },
+  });
+  return { state: awarded.state, usedFreeze: awarded.usedFreeze, earnedFreeze: awarded.earnedFreeze, newAchievements: awarded.newAchievements };
 }
 
 /** Record a finished review session: +2 XP per correct answer + streak day. */
@@ -242,17 +360,82 @@ export function completeReviewSession(
   correctCount: number,
   today: Date = new Date(),
   storage: SpeakStorage | null = defaultStorage(),
-): SpeakState {
-  const applied = applyActivityDay(state, localDateString(today));
-  const next: SpeakState = {
-    ...state,
-    xp: state.xp + correctCount * SPEAK_XP_PER_REVIEW_CORRECT,
-    streak: applied.streak,
-    lastActiveDate: applied.lastActiveDate,
-    freezes: applied.freezes,
-  };
-  saveSpeakState(next, storage);
-  return next;
+): AwardResult {
+  return awardXp(state, correctCount * SPEAK_XP_PER_REVIEW_CORRECT, {
+    streakDay: true,
+    today,
+    storage,
+    patch: { reviewFixed: state.reviewFixed + correctCount },
+  });
+}
+
+/** First-win micro-challenge: +5 XP, no streak day (it is the hook, not the day). */
+export function completeFirstWin(
+  state: SpeakState,
+  today: Date = new Date(),
+  storage: SpeakStorage | null = defaultStorage(),
+): AwardResult {
+  if (state.firstWinDone) return { state, usedFreeze: false, earnedFreeze: false, newAchievements: [] };
+  return awardXp(state, SPEAK_XP_FIRST_WIN, { today, storage, patch: { firstWinDone: true } });
+}
+
+/** Daily Challenge: +10 XP + streak day. Callers enforce once per day. */
+export function completeDailyChallenge(
+  state: SpeakState,
+  today: Date = new Date(),
+  storage: SpeakStorage | null = defaultStorage(),
+): AwardResult {
+  return awardXp(state, SPEAK_XP_DAILY_CHALLENGE, {
+    streakDay: true,
+    today,
+    storage,
+    patch: { dailyDone: state.dailyDone + 1, lastDailyDate: localDateString(today) },
+  });
+}
+
+/** Speaking roleplay: +10 XP + streak day. */
+export function completeRoleplay(
+  state: SpeakState,
+  today: Date = new Date(),
+  storage: SpeakStorage | null = defaultStorage(),
+): AwardResult {
+  return awardXp(state, SPEAK_XP_ROLEPLAY, {
+    streakDay: true,
+    today,
+    storage,
+    patch: { roleplaysCompleted: state.roleplaysCompleted + 1 },
+  });
+}
+
+export interface GameReward {
+  xp: number;
+  gems: number;
+}
+
+/**
+ * A finished game: +2 XP per correct answer, +5 completion bonus
+ * (adventure path: +15 XP + 5 gems treasure instead). Counts toward
+ * the gamer badge. Games do NOT advance the streak (lessons,
+ * challenges and roleplay do — games are bonus practice).
+ */
+export function completeGame(
+  state: SpeakState,
+  correctCount: number,
+  opts: { adventure?: boolean; today?: Date; storage?: SpeakStorage | null } = {},
+): { state: SpeakState; reward: GameReward; newAchievements: string[] } {
+  const { adventure = false, today = new Date(), storage = defaultStorage() } = opts;
+  const reward: GameReward = adventure
+    ? { xp: SPEAK_XP_ADVENTURE_COMPLETE, gems: SPEAK_GEMS_ADVENTURE_COMPLETE }
+    : { xp: correctCount * SPEAK_XP_PER_GAME_CORRECT + SPEAK_XP_GAME_COMPLETE, gems: 0 };
+  const awarded = awardXp(state, reward.xp, {
+    today,
+    storage,
+    patch: {
+      gems: state.gems + reward.gems,
+      gamesCompleted: state.gamesCompleted + 1,
+    },
+  });
+  return { state: awarded.state, reward, newAchievements: awarded.newAchievements };
 }
 
 /** Buy one streak freeze for 50 gems. Returns null when gems are short. */
@@ -262,6 +445,38 @@ export function buyStreakFreeze(
 ): SpeakState | null {
   if (state.gems < SPEAK_STREAK_FREEZE_COST) return null;
   const next: SpeakState = { ...state, gems: state.gems - SPEAK_STREAK_FREEZE_COST, freezes: state.freezes + 1 };
+  saveSpeakState(next, storage);
+  return next;
+}
+
+/** Buy a Mithu accessory with earned gems. Returns null when unknown or gems are short. */
+export function buyAccessory(
+  state: SpeakState,
+  accessoryId: string,
+  storage: SpeakStorage | null = defaultStorage(),
+): SpeakState | null {
+  const item = SPEAK_ACCESSORIES.find((a) => a.id === accessoryId);
+  if (!item) return null;
+  if (state.accessories.includes(accessoryId)) return state;
+  if (state.gems < item.cost) return null;
+  const next: SpeakState = {
+    ...state,
+    gems: state.gems - item.cost,
+    accessories: [...state.accessories, accessoryId],
+    activeAccessory: accessoryId,
+  };
+  saveSpeakState(next, storage);
+  return next;
+}
+
+/** Equip an owned Mithu accessory (null = take it off). Returns null when not owned. */
+export function equipAccessory(
+  state: SpeakState,
+  accessoryId: string | null,
+  storage: SpeakStorage | null = defaultStorage(),
+): SpeakState | null {
+  if (accessoryId !== null && !state.accessories.includes(accessoryId)) return null;
+  const next: SpeakState = { ...state, activeAccessory: accessoryId };
   saveSpeakState(next, storage);
   return next;
 }

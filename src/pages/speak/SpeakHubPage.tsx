@@ -1,9 +1,18 @@
-// Eduvelto Speak — learning path hub (1 Dec 2026).
+// Eduvelto Speak — learning path hub (1 Dec 2026; retention layer, Phase B).
 //
 // The game path: sections → units → lessons, in order. A lesson
 // unlocks when the previous one is complete; completed lessons
 // show a check. Only units that exist are shown — no future or
 // "coming soon" placeholders (AdSense fix, 1 Dec 2026).
+//
+// Retention layer (owner 1 Dec 19:00 — sticky from the first screen):
+// - Instant first win: a fresh learner answers ONE question and earns
+//   +5 XP with a celebration in the first 60 seconds.
+// - Animated path: the next stop pulses, Mithu sits at the current
+//   node, the next lesson is always visible and inviting.
+// - Come-back hooks: a "your streak is waiting" banner, mistake-review
+//   and daily-challenge nudges.
+// - Achievements: personal badges (no fake users, no leaderboard).
 //
 // Progress is the learner's own (localStorage); signed-in
 // learners also get lesson completion in their Progress page.
@@ -15,16 +24,119 @@ import { Breadcrumb } from '../../components/Breadcrumb';
 import { Card, LinkButton } from '../../components/ui';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { loadMistakeBank } from '../../lib/mistakeBank';
-import { SPEAK_UNITS } from '../../lib/speakCourse';
-import { loadSpeakState } from '../../lib/speakProgress';
+import { SPEAK_UNITS, type McqExercise } from '../../lib/speakCourse';
+import { SPEAK_ACHIEVEMENTS } from '../../lib/speakAchievements';
+import {
+  completeFirstWin,
+  daysBetween,
+  loadSpeakState,
+  localDateString,
+  type SpeakState,
+} from '../../lib/speakProgress';
 import MithuMascot from '../../components/speak/MithuMascot';
 import SpeakStatsBar from '../../components/speak/SpeakStatsBar';
+
+/** First-win micro-challenge: one question, instant XP + celebration. */
+function FirstWinCard({
+  question,
+  state,
+  onChanged,
+}: {
+  question: McqExercise;
+  state: SpeakState;
+  onChanged: (next: SpeakState) => void;
+}) {
+  const { lang } = useLanguage();
+  const [picked, setPicked] = useState<number | null>(null);
+  const [done, setDone] = useState(false);
+  const correct = picked === question.answerIndex;
+  return (
+    <Card>
+      <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
+        <MithuMascot mood={done ? 'cheering' : 'happy'} size={72} />
+        <div style={{ flex: 1 }}>
+          <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 17, marginBottom: 4 }}>
+            {done
+              ? lang === 'bn'
+                ? 'প্রথম জয়! +৫ XP'
+                : 'First win! +5 XP'
+              : lang === 'bn'
+                ? 'প্রথম জয় — একটাই প্রশ্ন!'
+                : 'First win — just one question!'}
+          </div>
+          <p style={{ margin: '0 0 10px', color: 'var(--muted)', fontSize: 14, lineHeight: 1.7 }}>
+            {done
+              ? lang === 'bn'
+                ? 'অভিনন্দন! প্রথম ধাপটি পেরিয়ে গেছো — এখন প্রথম পাঠটি শুরু করো।'
+                : 'Well done! You cleared the first step — now start your first lesson.'
+              : lang === 'bn'
+                ? 'শুরুটা ছোট করে করি — ঠিক উত্তর দিলেই XP পাবে।'
+                : 'Let us start small — a right answer earns XP.'}
+          </p>
+          {!done ? (
+            <>
+              <p style={{ fontSize: 16, fontWeight: 700, color: 'var(--heading)', margin: '0 0 8px' }}>
+                {question.question}
+              </p>
+              <div style={{ display: 'grid', gap: 8 }}>
+                {question.options.map((opt, i) => (
+                  <button
+                    key={i}
+                    type="button"
+                    className="ev-speak-option"
+                    disabled={picked !== null && correct}
+                    onClick={() => {
+                      setPicked(i);
+                      if (i === question.answerIndex) {
+                        const awarded = completeFirstWin(state);
+                        onChanged(awarded.state);
+                        setDone(true);
+                      }
+                    }}
+                    style={
+                      picked === i
+                        ? i === question.answerIndex
+                          ? { borderColor: 'var(--forest, #166534)', background: '#e6f4ea' }
+                          : { borderColor: '#b91c1c', background: '#fdecea' }
+                        : undefined
+                    }
+                  >
+                    {opt}
+                  </button>
+                ))}
+              </div>
+              {picked !== null && !correct ? (
+                <p style={{ fontSize: 14, color: 'var(--muted)', margin: '8px 0 0' }}>
+                  {lang === 'bn' ? 'সঠিক উত্তরটি দেখো, আবার চেষ্টা করো — হবে!' : 'See the right answer and try again — you will get it!'}
+                </p>
+              ) : null}
+            </>
+          ) : (
+            <LinkButton to="/english-course/speak/lesson/greetings-1" variant="primary">
+              {lang === 'bn' ? 'প্রথম পাঠ শুরু করো' : 'Start the first lesson'}
+            </LinkButton>
+          )}
+        </div>
+      </div>
+    </Card>
+  );
+}
 
 export default function SpeakHubPage() {
   const { lang } = useLanguage();
   const [state, setState] = useState(() => loadSpeakState());
   const [speakMistakes] = useState(
     () => loadMistakeBank().filter((e) => e.exam === 'speak').length,
+  );
+
+  const todayStr = localDateString(new Date());
+  const streakWaiting =
+    state.streak > 0 && daysBetween(state.lastActiveDate, todayStr) === 1;
+  const dailyDoneToday = state.lastDailyDate === todayStr;
+  const showFirstWin =
+    state.xp === 0 && state.completedLessons.length === 0 && !state.firstWinDone;
+  const firstWinQ = SPEAK_UNITS[0]?.lessons[0]?.exercises.find(
+    (e): e is McqExercise => e.kind === 'mcq',
   );
 
   const doneCount = SPEAK_UNITS.flatMap((u) => u.lessons).filter((l) =>
@@ -41,7 +153,7 @@ export default function SpeakHubPage() {
       />
       <SpeakStatsBar state={state} onChanged={setState} />
       <div style={{ display: 'flex', gap: 16, alignItems: 'center', margin: '16px 0 8px', flexWrap: 'wrap' }}>
-        <MithuMascot mood="happy" size={96} />
+        <MithuMascot mood="happy" size={96} accessory={state.activeAccessory} />
         <div style={{ flex: 1, minWidth: 220 }}>
           <p style={{ fontSize: 17, lineHeight: 1.7, margin: 0, color: 'var(--heading)', fontWeight: 700 }}>
             {lang === 'bn'
@@ -56,8 +168,23 @@ export default function SpeakHubPage() {
         </div>
       </div>
 
+      {streakWaiting ? (
+        <div className="ev-speak-banner" role="status" style={{ marginTop: 12 }}>
+          {lang === 'bn'
+            ? `তোমার ${state.streak} দিনের ধারা অপেক্ষা করছে! আজ একটি পাঠ শেষ করলেই ধারাটি বাঁচবে।`
+            : `Your ${state.streak}-day streak is waiting! Finish one lesson today to keep it alive.`}
+        </div>
+      ) : null}
+
+      {showFirstWin && firstWinQ ? (
+        <div style={{ marginTop: 16 }}>
+          <FirstWinCard question={firstWinQ} state={state} onChanged={setState} />
+        </div>
+      ) : null}
+
       {SPEAK_UNITS.map((unit) => {
         let locked = false;
+        let currentMarked = false;
         return (
           <div key={unit.id} style={{ marginTop: 24 }}>
             <h2 style={{ fontSize: 19, margin: '0 0 4px', color: 'var(--heading)' }}>
@@ -71,11 +198,15 @@ export default function SpeakHubPage() {
                 const done = state.completedLessons.includes(lesson.id);
                 const isLocked = locked;
                 if (!done) locked = true;
+                const isCurrent = !done && !isLocked && !currentMarked;
+                if (isCurrent) currentMarked = true;
                 const nodeClass = done
                   ? 'ev-speak-node ev-speak-node--done'
                   : isLocked
                     ? 'ev-speak-node ev-speak-node--locked'
-                    : 'ev-speak-node ev-speak-node--open';
+                    : isCurrent
+                      ? 'ev-speak-node ev-speak-node--open ev-speak-node--current'
+                      : 'ev-speak-node ev-speak-node--open';
                 const inner = (
                   <>
                     <span className="ev-speak-node__circle" aria-hidden="true">
@@ -84,10 +215,23 @@ export default function SpeakHubPage() {
                     <span className="ev-speak-node__label">
                       {lang === 'bn' ? lesson.titleBn : lesson.titleEn}
                     </span>
+                    {isCurrent ? (
+                      <span className="ev-speak-node__next">
+                        {lang === 'bn' ? 'পরের পাঠ' : 'Next lesson'}
+                      </span>
+                    ) : null}
                   </>
                 );
                 return (
-                  <div key={lesson.id} className="ev-speak-path__step">
+                  <div
+                    key={lesson.id}
+                    className={`ev-speak-path__step ev-speak-path__step--${i % 2 === 0 ? 'left' : 'right'}`}
+                  >
+                    {isCurrent ? (
+                      <div className="ev-speak-path__mithu" aria-hidden="true">
+                        <MithuMascot mood="happy" size={44} accessory={state.activeAccessory} />
+                      </div>
+                    ) : null}
                     {isLocked ? (
                       <span className={nodeClass}>{inner}</span>
                     ) : (
@@ -114,6 +258,68 @@ export default function SpeakHubPage() {
       <div style={{ display: 'grid', gap: 12, marginTop: 28 }}>
         <Card>
           <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 16, marginBottom: 6 }}>
+            {lang === 'bn' ? 'আজকের চ্যালেঞ্জ' : 'Daily Challenge'}
+          </div>
+          <p style={{ margin: '0 0 10px', color: 'var(--muted)', fontSize: 14, lineHeight: 1.7 }}>
+            {dailyDoneToday
+              ? lang === 'bn'
+                ? 'আজকের চ্যালেঞ্জ শেষ! আগামীকাল আবার নতুন চ্যালেঞ্জ আসবে।'
+                : 'Today’s challenge is done! A new one arrives tomorrow.'
+              : lang === 'bn'
+                ? 'প্রতিদিন একটি ছোট মিশ্র অনুশীলন — ৫টি প্রশ্ন, ঠিক করলে ১০ XP আর ধারার দিন।'
+                : 'One short mixed drill every day — 5 questions, 10 XP and a streak day for finishing.'}
+          </p>
+          <LinkButton to="/english-course/speak/daily" variant={dailyDoneToday ? 'outline' : 'primary'}>
+            {dailyDoneToday
+              ? lang === 'bn'
+                ? 'আবার দেখুন'
+                : 'View again'
+              : lang === 'bn'
+                ? 'চ্যালেঞ্জ শুরু করো'
+                : 'Start the challenge'}
+          </LinkButton>
+        </Card>
+        <Card>
+          <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 16, marginBottom: 6 }}>
+            {lang === 'bn' ? 'রোলপ্লে — বাস্তব কথোপকথন' : 'Roleplay — real conversations'}
+          </div>
+          <p style={{ margin: '0 0 10px', color: 'var(--muted)', fontSize: 14, lineHeight: 1.7 }}>
+            {lang === 'bn'
+              ? 'বাস্তব পরিস্থিতিতে সঠিক উত্তরটি বেছে নাও, তারপর মাইকে বলে শোনাও।'
+              : 'Pick the right reply in a real situation, then say it aloud into the mic.'}
+          </p>
+          <LinkButton to="/english-course/speak/roleplay" variant="outline">
+            {lang === 'bn' ? 'রোলপ্লে খেলো' : 'Play a roleplay'}
+          </LinkButton>
+        </Card>
+        <Card>
+          <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 16, marginBottom: 6 }}>
+            {lang === 'bn' ? 'খেলার ঘর' : 'Games'}
+          </div>
+          <p style={{ margin: '0 0 10px', color: 'var(--muted)', fontSize: 14, lineHeight: 1.7 }}>
+            {lang === 'bn'
+              ? 'শব্দ ধরা, দৌড় প্রতিযোগিতা, অভিযান — খেলতে খেলতে শেখা।'
+              : 'Word Catch, quiz races, adventures — learning by playing.'}
+          </p>
+          <LinkButton to="/english-course/speak/games" variant="outline">
+            {lang === 'bn' ? 'খেলা দেখো' : 'See the games'}
+          </LinkButton>
+        </Card>
+        <Card>
+          <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 16, marginBottom: 6 }}>
+            {lang === 'bn' ? 'মিঠুর সাজ' : 'Mithu’s Shop'}
+          </div>
+          <p style={{ margin: '0 0 10px', color: 'var(--muted)', fontSize: 14, lineHeight: 1.7 }}>
+            {lang === 'bn'
+              ? 'অর্জিত রত্ন দিয়ে মিঠুর জন্য টুপি, স্কার্ফ, হেডফোন কিনুন — টাকা নয়, শুধু রত্ন।'
+              : 'Spend earned gems on a cap, scarf or headphones for Mithu — gems only, never money.'}
+          </p>
+          <LinkButton to="/english-course/speak/shop" variant="outline">
+            {lang === 'bn' ? 'দোকানে যান' : 'Visit the shop'}
+          </LinkButton>
+        </Card>
+        <Card>
+          <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 16, marginBottom: 6 }}>
             {lang === 'bn' ? 'প্লেসমেন্ট পরীক্ষা' : 'Placement test'}
           </div>
           <p style={{ margin: '0 0 10px', color: 'var(--muted)', fontSize: 14, lineHeight: 1.7 }}>
@@ -131,13 +337,13 @@ export default function SpeakHubPage() {
         </Card>
         <Card>
           <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 16, marginBottom: 6 }}>
-            {lang === 'bn' ? 'ভুলের অনুশীলন' : 'Mistake review'}
+            {lang === 'bn' ? 'ভুলগুলো আবার' : 'Mistakes Again'}
           </div>
           <p style={{ margin: '0 0 10px', color: 'var(--muted)', fontSize: 14, lineHeight: 1.7 }}>
             {speakMistakes > 0
               ? lang === 'bn'
-                ? 'ভুল করা প্রশ্নগুলো আবার আসে — ঠিক করলে সেগুলো তালিকা থেকে যায়।'
-                : 'Questions you got wrong come back — answer them right and they leave the list.'
+                ? `${speakMistakes}টি ভুল অপেক্ষা করছে — ঠিক করলে সেগুলো তালিকা থেকে যায়।`
+                : `${speakMistakes} mistake(s) waiting — answer them right and they leave the list.`
               : lang === 'bn'
                 ? 'এখনো কোনো ভুল জমা নেই — পাঠ শেষ করলে ভুলগুলো এখানে জমা হবে।'
                 : 'No mistakes banked yet — mistakes from lessons will collect here.'}
@@ -146,6 +352,27 @@ export default function SpeakHubPage() {
             {lang === 'bn' ? 'অনুশীলন করুন' : 'Practise'}
           </LinkButton>
         </Card>
+      </div>
+
+      <div style={{ marginTop: 28 }}>
+        <h2 style={{ fontSize: 19, margin: '0 0 12px', color: 'var(--heading)' }}>
+          {lang === 'bn' ? 'অর্জন' : 'Achievements'}
+        </h2>
+        <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+          {SPEAK_ACHIEVEMENTS.map((a) => {
+            const unlocked = state.achievements.includes(a.id);
+            return (
+              <div
+                key={a.id}
+                className={`ev-speak-badge${unlocked ? ' ev-speak-badge--on' : ''}`}
+                title={lang === 'bn' ? a.descBn : a.descEn}
+              >
+                <span aria-hidden="true">{unlocked ? '★' : '☆'}</span>
+                <span>{lang === 'bn' ? a.titleBn : a.titleEn}</span>
+              </div>
+            );
+          })}
+        </div>
       </div>
 
       <p style={{ fontSize: 14, lineHeight: 1.7, marginTop: 24 }}>

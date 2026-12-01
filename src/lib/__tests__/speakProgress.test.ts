@@ -153,8 +153,9 @@ describe('completeReviewSession', () => {
   it('adds 2 XP per correct answer and a streak day', () => {
     const storage = memoryStorage();
     const next = completeReviewSession(state({ xp: 5 }), 3, new Date(2026, 11, 1), storage);
-    expect(next.xp).toBe(11);
-    expect(next.streak).toBe(1);
+    expect(next.state.xp).toBe(11);
+    expect(next.state.streak).toBe(1);
+    expect(next.state.reviewFixed).toBe(3);
   });
 });
 

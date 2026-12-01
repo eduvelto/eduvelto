@@ -158,6 +158,18 @@ const SpeakLessonPage = lazy(() => import('./pages/speak/SpeakLessonPage'));
 const SpeakGuidebookPage = lazy(() => import('./pages/speak/SpeakGuidebookPage'));
 const SpeakReviewPage = lazy(() => import('./pages/speak/SpeakReviewPage'));
 const SpeakPlacementPage = lazy(() => import('./pages/speak/SpeakPlacementPage'));
+const SpeakDailyPage = lazy(() => import('./pages/speak/SpeakDailyPage'));
+const SpeakRoleplayPage = lazy(() => import('./pages/speak/SpeakRoleplayPage'));
+const SpeakShopPage = lazy(() => import('./pages/speak/SpeakShopPage'));
+const SpeakGamesPage = lazy(() => import('./pages/speak/SpeakGamesPage'));
+const WordMatchingGame = lazy(() => import('./pages/speak/games/WordMatchingGame'));
+const SpellingGame = lazy(() => import('./pages/speak/games/SpellingGame'));
+const SentenceBuilderGame = lazy(() => import('./pages/speak/games/SentenceBuilderGame'));
+const ListenChooseGame = lazy(() => import('./pages/speak/games/ListenChooseGame'));
+const KnowledgeQuestGame = lazy(() => import('./pages/speak/games/KnowledgeQuestGame'));
+const WordCatchGame = lazy(() => import('./pages/speak/games/WordCatchGame'));
+const SpeedQuizGame = lazy(() => import('./pages/speak/games/SpeedQuizGame'));
+const AdventurePathGame = lazy(() => import('./pages/speak/games/AdventurePathGame'));
 /* Verified Answers Hub (Day 4, 1 Dec 2026): sourced answers with
    official source links + verification dates. Explicit routes,
    slug/prop pattern, never a raw URL slug. */
@@ -883,6 +895,18 @@ export default function App() {
         <Route path="english-course/speak/guidebook/greetings" element={<SpeakGuidebookPage unit="greetings" />} />
         <Route path="english-course/speak/review" element={<SpeakReviewPage />} />
         <Route path="english-course/speak/placement" element={<SpeakPlacementPage />} />
+        <Route path="english-course/speak/daily" element={<SpeakDailyPage />} />
+        <Route path="english-course/speak/roleplay" element={<SpeakRoleplayPage />} />
+        <Route path="english-course/speak/shop" element={<SpeakShopPage />} />
+        <Route path="english-course/speak/games" element={<SpeakGamesPage />} />
+        <Route path="english-course/speak/games/word-matching" element={<WordMatchingGame />} />
+        <Route path="english-course/speak/games/spelling" element={<SpellingGame />} />
+        <Route path="english-course/speak/games/sentence-builder" element={<SentenceBuilderGame />} />
+        <Route path="english-course/speak/games/listen-choose" element={<ListenChooseGame />} />
+        <Route path="english-course/speak/games/knowledge-quest" element={<KnowledgeQuestGame />} />
+        <Route path="english-course/speak/games/word-catch" element={<WordCatchGame />} />
+        <Route path="english-course/speak/games/speed-quiz" element={<SpeedQuizGame />} />
+        <Route path="english-course/speak/games/adventure-path" element={<AdventurePathGame />} />
         <Route path="english-course/level-1" element={<EnglishCourseLevelPage level="level-1" />} />
         <Route path="english-course/level-2" element={<EnglishCourseLevelPage level="level-2" />} />
         <Route path="english-course/level-3" element={<Navigate to="/english-course" replace />} />

@@ -414,6 +414,18 @@ export const PRERENDER_STATIC_PATHS = [
   '/english-course/speak/guidebook/greetings',
   '/english-course/speak/review',
   '/english-course/speak/placement',
+  '/english-course/speak/daily',
+  '/english-course/speak/roleplay',
+  '/english-course/speak/shop',
+  '/english-course/speak/games',
+  '/english-course/speak/games/word-matching',
+  '/english-course/speak/games/spelling',
+  '/english-course/speak/games/sentence-builder',
+  '/english-course/speak/games/listen-choose',
+  '/english-course/speak/games/knowledge-quest',
+  '/english-course/speak/games/word-catch',
+  '/english-course/speak/games/speed-quiz',
+  '/english-course/speak/games/adventure-path',
   // Verified Answers Hub (Day 4, 1 Dec 2026): hub + 10 answers.
   // Each answer carries its official source link + verification date
   // (src/lib/verifiedAnswers.ts) — the list here must match that file.

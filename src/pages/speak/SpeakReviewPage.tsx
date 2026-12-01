@@ -65,12 +65,12 @@ export default function SpeakReviewPage() {
   }
 
   return (
-    <PageShell titleBn="ভুলের অনুশীলন" titleEn="Mistake Review" wide maxWidth={760}>
+    <PageShell titleBn="ভুলগুলো আবার" titleEn="Mistake Review" wide maxWidth={760}>
       <Breadcrumb
         items={[
           { label: lang === 'bn' ? 'ইংরেজি কোর্স' : 'English Course', to: '/english-course' },
           { label: 'Eduvelto Speak', to: '/english-course/speak' },
-          { label: lang === 'bn' ? 'ভুলের অনুশীলন' : 'Mistake review' },
+          { label: lang === 'bn' ? 'ভুলগুলো আবার' : 'Mistake review' },
         ]}
       />
 

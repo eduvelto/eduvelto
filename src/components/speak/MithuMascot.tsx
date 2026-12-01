@@ -9,14 +9,19 @@
 
 export type MithuMood = 'happy' | 'thinking' | 'cheering';
 
+/** Mithu accessories — bought with earned gems only (see SPEAK_ACCESSORIES). */
+export type MithuAccessory = 'star-badge' | 'gold-scarf' | 'headphones' | 'grad-cap';
+
 export default function MithuMascot({
   mood = 'happy',
   size = 120,
   label,
+  accessory = null,
 }: {
   mood?: MithuMood;
   size?: number;
   label?: string;
+  accessory?: MithuAccessory | string | null;
 }) {
   const beakOpen = mood === 'cheering';
   const eyeLook = mood === 'thinking' ? '2' : '0';
@@ -65,6 +70,38 @@ export default function MithuMascot({
           <path d="M14 22 L18 28 L24 20" stroke="#d9a441" strokeWidth="3" fill="none" strokeLinecap="round" />
           <path d="M96 18 L100 24 L106 16" stroke="#d9a441" strokeWidth="3" fill="none" strokeLinecap="round" />
         </>
+      ) : null}
+      {/* accessories (earned with gems — see the shop) */}
+      {accessory === 'grad-cap' ? (
+        <g>
+          <polygon points="36,26 60,12 84,26 60,36" fill="#142b3b" />
+          <path d="M84 26 L88 42" stroke="#d9a441" strokeWidth="2.5" strokeLinecap="round" />
+          <circle cx="88" cy="44" r="2.5" fill="#d9a441" />
+        </g>
+      ) : null}
+      {accessory === 'headphones' ? (
+        <g>
+          <path d="M34 48 Q60 6 86 48" stroke="#142b3b" strokeWidth="5" fill="none" strokeLinecap="round" />
+          <circle cx="33" cy="50" r="8" fill="#142b3b" />
+          <circle cx="87" cy="50" r="8" fill="#142b3b" />
+          <circle cx="33" cy="50" r="3.5" fill="#d9a441" />
+          <circle cx="87" cy="50" r="3.5" fill="#d9a441" />
+        </g>
+      ) : null}
+      {accessory === 'gold-scarf' ? (
+        <g>
+          <rect x="32" y="66" width="56" height="10" rx="5" fill="#d9a441" />
+          <path d="M44 74 L40 92 L48 92 L50 76 Z" fill="#b98a2e" />
+          <path d="M58 74 L62 90 L70 88 L64 74 Z" fill="#b98a2e" />
+        </g>
+      ) : null}
+      {accessory === 'star-badge' ? (
+        <polygon
+          points="60,76 62.5,83 70,83.5 64,88 66,95 60,91 54,95 56,88 50,83.5 57.5,83"
+          fill="#d9a441"
+          stroke="#8a6100"
+          strokeWidth="1"
+        />
       ) : null}
     </svg>
   );

@@ -162,6 +162,13 @@ const VERIFIED_ANSWERS_SLUGS = new Set([
   'nursing-admission-pattern', 'govt-job-age-limit',
   'ssc-gpa-calculation', 'hsc-gpa-calculation',
 ]);
+// speak/games/<slug> pages (App.tsx game routes, Phase B, 1 Dec
+// 2026). MUST match the game slugs in SpeakGamesPage + App.tsx —
+// the parity test in speakGames.test.ts asserts this.
+const SPEAK_GAME_SLUGS = new Set([
+  'word-matching', 'spelling', 'sentence-builder', 'listen-choose',
+  'knowledge-quest', 'word-catch', 'speed-quiz', 'adventure-path',
+]);
 // Static bare (unprefixed) routes — top-level App.tsx routes that are
 // NOT covered by the LegacyRedirect families / app-route rules below.
 const BARE_EXACT = new Set([
@@ -242,17 +249,22 @@ function isKnownLangPrefixed(rest) {
       // the server 301s them to the hub (TOOL_REDIRECTS above) and
       // the client Navigate-redirects; they must NOT 404.
       // 1 Dec 2026 (Eduvelto Speak): speak hub (2), review +
-      // placement (3), unit/lesson/guidebook + slug (4).
+      // placement + daily + roleplay + shop + games (3), unit/lesson/
+      // guidebook + slug (4), games/<slug> (4, Phase B).
       if (rest.length === 1) return true;
       if (rest.length === 2) return /^level-[1-5]$/.test(b) || b === 'grammar' || b === 'certificate' || b === 'speak';
       if (rest.length === 3) {
-        if (b === 'speak') return c === 'review' || c === 'placement';
+        if (b === 'speak') return c === 'review' || c === 'placement' || c === 'daily' || c === 'roleplay' || c === 'shop' || c === 'games';
         if (!/^level-[1-5]$/.test(b)) return false;
         if (c === 'exam') return true;
         return b === 'level-1' && (c === 'picture-description' || c === 'challenges');
       }
       if (rest.length === 4) {
-        if (b === 'speak') return c === 'unit' || c === 'lesson' || c === 'guidebook';
+        if (b === 'speak') {
+          if (c === 'unit' || c === 'lesson' || c === 'guidebook') return true;
+          const d = rest[3];
+          return c === 'games' && SPEAK_GAME_SLUGS.has(d);
+        }
         return /^level-[1-5]$/.test(b) && c === 'lesson';
       }
       return false;
@@ -388,10 +400,11 @@ export async function onRequest(context) {
             (bareSegs[2] === 'exam' ||
               (bareSecond === 'level-1' && ['picture-description', 'challenges'].includes(bareSegs[2])))) ||
           (bareSegs.length === 3 && bareSecond === 'speak' &&
-            (bareSegs[2] === 'review' || bareSegs[2] === 'placement')) ||
+            (['review', 'placement', 'daily', 'roleplay', 'shop', 'games'].includes(bareSegs[2]))) ||
           (bareSegs.length === 4 && /^level-[1-5]$/.test(bareSecond) && bareSegs[2] === 'lesson') ||
           (bareSegs.length === 4 && bareSecond === 'speak' &&
-            ['unit', 'lesson', 'guidebook'].includes(bareSegs[2]));
+            (['unit', 'lesson', 'guidebook'].includes(bareSegs[2]) ||
+              (bareSegs[2] === 'games' && SPEAK_GAME_SLUGS.has(bareSegs[3]))));
         if (englishOk) bareTarget = `/bn${cleanPath}`;
       } else if (bareFirst === 'verified-answers') {
         // Day 4 (1 Dec 2026): hub + known answer slugs only.

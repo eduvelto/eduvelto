@@ -1783,10 +1783,10 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
     crumbEn: 'Guidebook',
   },
   '/english-course/speak/review': {
-    title: 'ভুলের অনুশীলন — Eduvelto Speak | Eduvelto',
+    title: 'ভুলগুলো আবার — Eduvelto Speak | Eduvelto',
     description:
       'ভুল করা প্রশ্নগুলো আবার আসে — ঠিক করলে তালিকা থেকে যায়। Eduvelto Speak-এর ভুলের অনুশীলন। Eduvelto।',
-    crumb: 'ভুলের অনুশীলন',
+    crumb: 'ভুলগুলো আবার',
     titleEn: 'Mistake Review — Eduvelto Speak | Eduvelto',
     descriptionEn:
       'Questions you got wrong come back — answer them right and they leave the list. Eduvelto Speak mistake review. Eduvelto.',
@@ -1801,6 +1801,128 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
     descriptionEn:
       'Greetings unit placement test — pass and Unit 1 is complete. Completely free. Eduvelto.',
     crumbEn: 'Placement Test',
+  },
+  // Eduvelto Speak Phase B (1 Dec 2026): Daily Challenge, roleplay,
+  // shop, games hub + 8 games. Static strings only.
+  '/english-course/speak/daily': {
+    title: 'আজকের চ্যালেঞ্জ — Eduvelto Speak | Eduvelto',
+    description:
+      'প্রতিদিন একটি ছোট মিশ্র অনুশীলন — ৫টি প্রশ্ন, +১০ XP ও ধারার দিন। Eduvelto Speak দৈনিক চ্যালেঞ্জ। Eduvelto।',
+    crumb: 'আজকের চ্যালেঞ্জ',
+    titleEn: 'Daily Challenge — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'One short mixed drill a day — 5 questions, +10 XP and a streak day. Eduvelto Speak daily challenge. Eduvelto.',
+    crumbEn: 'Daily Challenge',
+  },
+  '/english-course/speak/roleplay': {
+    title: 'রোলপ্লে — Eduvelto Speak | Eduvelto',
+    description:
+      'বাস্তব পরিস্থিতিতে সঠিক উত্তর বেছে নিয়ে মাইকে বলে শোনান — স্কুলে, নতুন বন্ধুর সঙ্গে, বিদায়ে। Eduvelto।',
+    crumb: 'রোলপ্লে',
+    titleEn: 'Roleplay — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'Pick the right reply in a real situation and say it aloud — at school, with a new friend, at goodbye. Eduvelto.',
+    crumbEn: 'Roleplay',
+  },
+  '/english-course/speak/shop': {
+    title: 'মিঠুর সাজ — Eduvelto Speak | Eduvelto',
+    description:
+      'অর্জিত রত্ন দিয়ে মিঠুর জন্য সাজ কিনুন — টুপি, স্কার্ফ, হেডফোন। টাকা নয়, শুধু শেখা। Eduvelto।',
+    crumb: 'মিঠুর সাজ',
+    titleEn: 'Mithu’s Shop — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'Spend earned gems on outfits for Mithu — cap, scarf, headphones. Not money, only learning. Eduvelto.',
+    crumbEn: 'Mithu’s Shop',
+  },
+  '/english-course/speak/games': {
+    title: 'খেলার ঘর — Eduvelto Speak | Eduvelto',
+    description:
+      'খেলতে খেলতে ইংরেজি — শব্দ মেলানো, বানান, বাক্য গঠন, শুনে বেছে নেওয়া, জ্ঞান অভিযান আরও অনেক কিছু। Eduvelto।',
+    crumb: 'খেলার ঘর',
+    titleEn: 'Games — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'Learn English by playing — word matching, spelling, sentence building, listen & choose, knowledge quest and more. Eduvelto.',
+    crumbEn: 'Games',
+  },
+  '/english-course/speak/games/word-matching': {
+    title: 'শব্দ মেলানো — Eduvelto Speak | Eduvelto',
+    description:
+      'ইংরেজি শব্দের সঙ্গে তার বাংলা অর্থ মেলান — ৩ রাউন্ড, ১৮ জোড়া। খেলে শিখুন। Eduvelto।',
+    crumb: 'শব্দ মেলানো',
+    titleEn: 'Word Matching — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'Match English words with their Bangla meanings — 3 rounds, 18 pairs. Learn by playing. Eduvelto.',
+    crumbEn: 'Word Matching',
+  },
+  '/english-course/speak/games/spelling': {
+    title: 'বানান চ্যালেঞ্জ — Eduvelto Speak | Eduvelto',
+    description:
+      'এলোমেলো অক্ষর সাজিয়ে সঠিক বানান লেখুন — ১০ রাউন্ড। খেলে শিখুন। Eduvelto।',
+    crumb: 'বানান চ্যালেঞ্জ',
+    titleEn: 'Spelling Challenge — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'Arrange the jumbled letters into the right spelling — 10 rounds. Learn by playing. Eduvelto.',
+    crumbEn: 'Spelling Challenge',
+  },
+  '/english-course/speak/games/sentence-builder': {
+    title: 'বাক্য গঠন — Eduvelto Speak | Eduvelto',
+    description:
+      'শব্দগুলো সঠিক ক্রমে সাজিয়ে বাক্য বানান — ৫ রাউন্ড। খেলে শিখুন। Eduvelto।',
+    crumb: 'বাক্য গঠন',
+    titleEn: 'Sentence Builder — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'Put the words in the right order to build the sentence — 5 rounds. Learn by playing. Eduvelto.',
+    crumbEn: 'Sentence Builder',
+  },
+  '/english-course/speak/games/listen-choose': {
+    title: 'শুনে বেছে নাও — Eduvelto Speak | Eduvelto',
+    description:
+      'বাক্যটি শুনে সঠিক লেখাটি বেছে নিন — ৫ রাউন্ড। খেলে শিখুন। Eduvelto।',
+    crumb: 'শুনে বেছে নাও',
+    titleEn: 'Listen & Choose — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'Hear a sentence, then pick the right written one — 5 rounds. Learn by playing. Eduvelto.',
+    crumbEn: 'Listen & Choose',
+  },
+  '/english-course/speak/games/knowledge-quest': {
+    title: 'জ্ঞান অভিযান — Eduvelto Speak | Eduvelto',
+    description:
+      'যাচাইকৃত প্রশ্নের উত্তর দিয়ে ১০টি ধাপ খুলুন। খেলে শিখুন। Eduvelto।',
+    crumb: 'জ্ঞান অভিযান',
+    titleEn: 'Knowledge Quest — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'Answer verified questions to unlock 10 steps. Learn by playing. Eduvelto.',
+    crumbEn: 'Knowledge Quest',
+  },
+  '/english-course/speak/games/word-catch': {
+    title: 'শব্দ ধরা — Eduvelto Speak | Eduvelto',
+    description:
+      'সঠিক শব্দটি পড়ে যাওয়ার আগেই ধরে ফেলুন — ৬০ সেকেন্ড, ৩টি জীবন। খেলে শিখুন। Eduvelto।',
+    crumb: 'শব্দ ধরা',
+    titleEn: 'Word Catch — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'Catch the right falling word before it hits the ground — 60 seconds, 3 lives. Learn by playing. Eduvelto.',
+    crumbEn: 'Word Catch',
+  },
+  '/english-course/speak/games/speed-quiz': {
+    title: 'দ্রুত প্রশ্ন দৌড় — Eduvelto Speak | Eduvelto',
+    description:
+      'দ্রুত উত্তর দিয়ে মিঠুকে দৌড়ে এগিয়ে নিন — ১০ প্রশ্ন, প্রতিটি ১০ সেকেন্ড। খেলে শিখুন। Eduvelto।',
+    crumb: 'দ্রুত প্রশ্ন দৌড়',
+    titleEn: 'Speed Quiz Race — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'Answer fast to race Mithu along the track — 10 questions, 10 seconds each. Learn by playing. Eduvelto.',
+    crumbEn: 'Speed Quiz Race',
+  },
+  '/english-course/speak/games/adventure-path': {
+    title: 'অভিযান পথ — Eduvelto Speak | Eduvelto',
+    description:
+      '১২টি থাম পেরিয়ে গুপ্তধনের কাছে পৌঁছান — যাচাইকৃত প্রশ্ন, তারকা থামে বোনাস। Eduvelto।',
+    crumb: 'অভিযান পথ',
+    titleEn: 'Adventure Path — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'Cross 12 stops to reach the treasure — verified questions, bonus XP at star stops. Eduvelto.',
+    crumbEn: 'Adventure Path',
   },
   // Public guides (24 Nov 2026, brand-SEO wave 1; EXTENDED wave 2
   // and wave 3: 23 original static guides, no login, zero Firestore

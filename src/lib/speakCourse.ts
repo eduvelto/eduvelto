@@ -28,6 +28,35 @@ export const SPEAK_XP_PLACEMENT_PASS = 10;
 export const SPEAK_STREAK_FREEZE_COST = 50;
 export const SPEAK_HEARTS_PER_LESSON = 5;
 export const SPEAK_PLACEMENT_PASS_MARK = 4; // out of 5
+/** Daily XP goal — the ring in the stats bar (Duolingo-style daily goal). */
+export const SPEAK_DAILY_GOAL_XP = 20;
+/** First-win micro-challenge (first 60 seconds): one question, instant XP. */
+export const SPEAK_XP_FIRST_WIN = 5;
+/** Daily Challenge: one short mixed drill per day. */
+export const SPEAK_XP_DAILY_CHALLENGE = 10;
+/** Speaking roleplay: one full scenario. */
+export const SPEAK_XP_ROLEPLAY = 10;
+/** Games: per correct answer, plus a completion bonus. */
+export const SPEAK_XP_PER_GAME_CORRECT = 2;
+export const SPEAK_XP_GAME_COMPLETE = 5;
+/** Adventure Path: the journey's treasure (XP + gems). */
+export const SPEAK_XP_ADVENTURE_COMPLETE = 15;
+export const SPEAK_GEMS_ADVENTURE_COMPLETE = 5;
+
+/** Mithu accessories — bought with earned gems only, never with money. */
+export interface SpeakAccessory {
+  id: string;
+  nameBn: string;
+  nameEn: string;
+  cost: number;
+}
+
+export const SPEAK_ACCESSORIES: SpeakAccessory[] = [
+  { id: 'star-badge', nameBn: 'তারকা ব্যাজ', nameEn: 'Star badge', cost: 20 },
+  { id: 'gold-scarf', nameBn: 'সোনালি স্কার্ফ', nameEn: 'Gold scarf', cost: 30 },
+  { id: 'headphones', nameBn: 'হেডফোন', nameEn: 'Headphones', cost: 40 },
+  { id: 'grad-cap', nameBn: 'স্নাতকের টুপি', nameEn: 'Graduation cap', cost: 50 },
+];
 
 export const SPEAK_HUB_PATH = '/english-course/speak';
 export const SPEAK_SUBJECT = 'english-course-speak';

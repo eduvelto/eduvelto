@@ -19,6 +19,7 @@ import { useLanguage } from '../../i18n/LanguageContext';
 import { useAuth } from '../../lib/auth';
 import { recordMistakeQuestions } from '../../lib/mistakeBank';
 import { markLessonComplete } from '../../lib/progress';
+import { SPEAK_ACHIEVEMENTS } from '../../lib/speakAchievements';
 import {
   SPEAK_HEARTS_PER_LESSON,
   SPEAK_SUBJECT,
@@ -52,7 +53,7 @@ export default function SpeakLessonPage({ lesson: lessonSlug }: { lesson: string
   const [mistakes, setMistakes] = useState(0);
   const [answered, setAnswered] = useState(0);
   const [phase, setPhase] = useState<'playing' | 'complete' | 'failed'>('playing');
-  const [reward, setReward] = useState<{ state: SpeakState; xp: number; gems: number; perfect: boolean; usedFreeze: boolean } | null>(null);
+  const [reward, setReward] = useState<{ state: SpeakState; xp: number; gems: number; perfect: boolean; usedFreeze: boolean; earnedFreeze: boolean; newAchievements: string[] } | null>(null);
   const [saveError, setSaveError] = useState('');
   const savedRef = useRef(false);
 
@@ -98,8 +99,8 @@ export default function SpeakLessonPage({ lesson: lessonSlug }: { lesson: string
   async function finishLesson(finalMistakes: number, finalAnswered: number): Promise<void> {
     if (savedRef.current) return;
     savedRef.current = true;
-    const { state, reward: rw, usedFreeze } = completeLesson(loadSpeakState(), lessonId, finalMistakes);
-    setReward({ state, xp: rw.xp, gems: rw.gems, perfect: rw.perfect, usedFreeze });
+    const { state, reward: rw, usedFreeze, earnedFreeze, newAchievements } = completeLesson(loadSpeakState(), lessonId, finalMistakes);
+    setReward({ state, xp: rw.xp, gems: rw.gems, perfect: rw.perfect, usedFreeze, earnedFreeze, newAchievements });
     setPhase('complete');
     if (user) {
       try {
@@ -197,13 +198,13 @@ export default function SpeakLessonPage({ lesson: lessonSlug }: { lesson: string
           </h2>
           <p style={{ fontSize: 15, lineHeight: 1.7, color: 'var(--muted)', margin: '0 0 20px' }}>
             {lang === 'bn'
-              ? 'চিন্তা নেই — ভুলগুলো ভুলের অনুশীলনে জমা হয়েছে। আবার চেষ্টা করুন, এবার হবে!'
+              ? 'চিন্তা নেই — ভুলগুলো জমা হয়েছে। আবার চেষ্টা করুন, এবার হবে!'
               : 'No worries — your mistakes are saved in mistake review. Try again, you will get it!'}
           </p>
           <div style={{ display: 'flex', gap: 8, justifyContent: 'center', flexWrap: 'wrap' }}>
             <Button onClick={retry}>{lang === 'bn' ? 'আবার চেষ্টা করুন' : 'Try again'}</Button>
             <LinkButton to="/english-course/speak/review" variant="outline">
-              {lang === 'bn' ? 'ভুলের অনুশীলন' : 'Mistake review'}
+              {lang === 'bn' ? 'ভুলগুলো আবার' : 'Mistake review'}
             </LinkButton>
           </div>
         </div>
@@ -225,14 +226,25 @@ export default function SpeakLessonPage({ lesson: lessonSlug }: { lesson: string
           {reward ? (
             <p style={{ fontSize: 15, lineHeight: 1.7, color: 'var(--muted)', margin: '0 0 8px' }}>
               {lang === 'bn'
-                ? `আপনার ধারা এখন ${reward.state.streak} দিনের।${reward.usedFreeze ? ' একটি স্ট্রিক ফ্রিজ ব্যবহার হয়েছে।' : ''}`
-                : `Your streak is now ${reward.state.streak} days.${reward.usedFreeze ? ' A streak freeze was used.' : ''}`}
+                ? `আপনার ধারা এখন ${reward.state.streak} দিনের।${reward.usedFreeze ? ' একটি স্ট্রিক ফ্রিজ ব্যবহার হয়েছে।' : ''}${reward.earnedFreeze ? ' ৭ দিনের ধারা পূর্ণ — একটি স্ট্রিক ফ্রিজ পেয়েছেন!' : ''}`
+                : `Your streak is now ${reward.state.streak} days.${reward.usedFreeze ? ' A streak freeze was used.' : ''}${reward.earnedFreeze ? ' 7-day streak — you earned a streak freeze!' : ''}`}
+            </p>
+          ) : null}
+          {reward && reward.newAchievements.length > 0 ? (
+            <p style={{ fontSize: 15, lineHeight: 1.7, color: 'var(--heading)', margin: '0 0 8px' }}>
+              {lang === 'bn' ? 'নতুন অর্জন: ' : 'New achievement: '}
+              {reward.newAchievements
+                .map((id) => {
+                  const a = SPEAK_ACHIEVEMENTS.find((x) => x.id === id);
+                  return a ? (lang === 'bn' ? a.titleBn : a.titleEn) : id;
+                })
+                .join(' · ')}
             </p>
           ) : null}
           {mistakes > 0 ? (
             <p style={{ fontSize: 15, lineHeight: 1.7, color: 'var(--muted)', margin: '0 0 20px' }}>
               {lang === 'bn'
-                ? 'ভুল করা প্রশ্নগুলো ভুলের অনুশীলনে জমা হয়েছে — পরে আবার চেষ্টা করুন।'
+                ? 'ভুল করা প্রশ্নগুলো জমা হয়েছে — ‘ভুলগুলো আবার’-এ গিয়ে পরে আবার চেষ্টা করুন।'
                 : 'The questions you missed are saved in mistake review — try them again later.'}
             </p>
           ) : (
@@ -256,7 +268,7 @@ export default function SpeakLessonPage({ lesson: lessonSlug }: { lesson: string
             </LinkButton>
             {mistakes > 0 ? (
               <LinkButton to="/english-course/speak/review" variant="outline">
-                {lang === 'bn' ? 'ভুলের অনুশীলন' : 'Mistake review'}
+                {lang === 'bn' ? 'ভুলগুলো আবার' : 'Mistake review'}
               </LinkButton>
             ) : null}
           </div>

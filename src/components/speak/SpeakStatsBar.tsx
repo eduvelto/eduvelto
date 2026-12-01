@@ -6,8 +6,41 @@
 // until the learner has enough.
 
 import { useLanguage } from '../../i18n/LanguageContext';
-import { SPEAK_STREAK_FREEZE_COST } from '../../lib/speakCourse';
+import { SPEAK_DAILY_GOAL_XP, SPEAK_STREAK_FREEZE_COST } from '../../lib/speakCourse';
 import { buyStreakFreeze, type SpeakState } from '../../lib/speakProgress';
+
+/** Daily-goal ring: today's XP against the 20 XP goal (SVG circle). */
+function DailyGoalRing({ todayXp }: { todayXp: number }) {
+  const r = 15;
+  const c = 2 * Math.PI * r;
+  const done = Math.min(todayXp, SPEAK_DAILY_GOAL_XP);
+  const frac = done / SPEAK_DAILY_GOAL_XP;
+  return (
+    <span
+      className="ev-speak-goal"
+      title={`আজকের লক্ষ্য ${SPEAK_DAILY_GOAL_XP} XP — আজ ${todayXp} XP`}
+      aria-label={`আজকের লক্ষ্য ${SPEAK_DAILY_GOAL_XP} XP — আজ ${todayXp} XP`}
+    >
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r={r} fill="none" stroke="var(--hatch-widget-border, #d8dee2)" strokeWidth="5" />
+        <circle
+          cx="20"
+          cy="20"
+          r={r}
+          fill="none"
+          stroke="var(--forest, #166534)"
+          strokeWidth="5"
+          strokeLinecap="round"
+          strokeDasharray={`${frac * c} ${c}`}
+          transform="rotate(-90 20 20)"
+        />
+      </svg>
+      <span className="ev-speak-goal-text">
+        {todayXp}/{SPEAK_DAILY_GOAL_XP}
+      </span>
+    </span>
+  );
+}
 
 export default function SpeakStatsBar({
   state,
@@ -29,6 +62,7 @@ export default function SpeakStatsBar({
       <span className="ev-speak-stat" title={lang === 'bn' ? 'রত্ন' : 'Gems'}>
         <span aria-hidden="true">◆</span> {state.gems}
       </span>
+      <DailyGoalRing todayXp={state.todayXp} />
       <button
         type="button"
         className="ev-speak-freeze"

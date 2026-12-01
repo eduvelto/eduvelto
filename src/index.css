@@ -4886,3 +4886,104 @@ a.ev-speak-node:hover { background: var(--amber-soft); }
   cursor: pointer;
 }
 .ev-speak-tile:disabled { opacity: 0.4; cursor: default; }
+
+/* Eduvelto Speak — Phase B (1 Dec 2026): retention layer + games. */
+.ev-speak-goal { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; flex: none; }
+.ev-speak-goal-text { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 800; color: var(--heading); }
+.ev-speak-banner {
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 2px solid var(--amber);
+  background: var(--amber-soft);
+  color: var(--heading);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+.ev-speak-path__step--left { display: flex; flex-direction: column; align-items: flex-start; }
+.ev-speak-path__step--right { display: flex; flex-direction: column; align-items: flex-end; }
+.ev-speak-path__step--left .ev-speak-node,
+.ev-speak-path__step--right .ev-speak-node { max-width: 78%; }
+.ev-speak-path__mithu { display: flex; justify-content: center; margin-bottom: -6px; }
+.ev-speak-node--current .ev-speak-node__circle { animation: ev-speak-pulse 1.6s ease-in-out infinite; }
+@keyframes ev-speak-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(217, 164, 65, 0.55); }
+  50% { box-shadow: 0 0 0 10px rgba(217, 164, 65, 0); }
+}
+.ev-speak-node__next {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--amber);
+  background: var(--amber-soft);
+  border-radius: 999px;
+  padding: 3px 8px;
+  white-space: nowrap;
+}
+.ev-speak-badge {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 2px solid var(--hatch-widget-border, #e3ddd0);
+  background: var(--hatch-widget-surface-muted, #f7f5ef);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  opacity: 0.65;
+}
+.ev-speak-badge--on { border-color: var(--amber); background: var(--amber-soft); color: var(--heading); opacity: 1; }
+.ev-speak-option--ok { border-color: var(--forest, #166534); background: #e6f4ea; }
+.ev-speak-quest { display: flex; flex-wrap: wrap; gap: 6px; }
+.ev-speak-quest__step {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--muted);
+  background: var(--hatch-widget-surface-muted, #f7f5ef);
+  border: 2px solid var(--hatch-widget-border, #e3ddd0);
+}
+.ev-speak-quest__step--done { background: var(--amber); color: var(--heading); border-color: var(--amber); }
+.ev-speak-quest__step--current { border-color: var(--forest, #166534); color: var(--heading); animation: ev-speak-pulse 1.6s ease-in-out infinite; }
+.ev-speak-track { position: relative; height: 64px; margin: 8px 0 4px; }
+.ev-speak-track__line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 46px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--hatch-widget-border, #e3ddd0);
+}
+.ev-speak-track__runner { position: absolute; top: 0; transform: translateX(-50%); transition: left 0.6s ease; }
+.ev-speak-track__flag { position: absolute; right: 0; top: 8px; font-size: 24px; }
+.ev-speak-board {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 8px 0;
+}
+.ev-speak-board__stop {
+  aspect-ratio: 1;
+  border-radius: 12px;
+  border: 2px solid var(--hatch-widget-border, #e3ddd0);
+  background: var(--hatch-widget-surface-muted, #f7f5ef);
+  color: var(--heading);
+  font-size: 18px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.ev-speak-board__stop--done { background: #e6f4ea; border-color: var(--forest, #166534); }
+.ev-speak-board__stop--current { border-color: var(--amber); background: var(--amber-soft); animation: ev-speak-pulse 1.6s ease-in-out infinite; }
+.ev-speak-board__mithu { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
