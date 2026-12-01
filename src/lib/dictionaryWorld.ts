@@ -16,7 +16,7 @@
 //   Only entries listed in a verification batch (verification-batch-01.json,
 //   verification-batch-02.json, verification-batch-03.json,
 //   verification-batch-04.json, verification-batch-05.json,
-//   verification-batch-06.json) may carry the
+//   verification-batch-06.json, verification-batch-07.json) may carry the
 //   "verified" status, and
 //   only with a recorded source. Batch 03 covers batch-02 words verified
 //   under the 2-source bar (Oxford 5000 headword + Open English WordNet
@@ -27,7 +27,9 @@
 //   words (NAWL headword + Open English WordNet 2025 + English Wiktionary
 //   agreeing; see verification-batch-05.json). Batch 06 covers batch-05
 //   words (COCA top-5000 headword + Open English WordNet 2025 + English
-//   Wiktionary agreeing; see verification-batch-06.json).
+//   Wiktionary agreeing; see verification-batch-06.json). Batch 07 covers
+//   batch-06 words (BNC top-5000 headword + Open English WordNet 2025 +
+//   English Wiktionary agreeing; see verification-batch-07.json).
 // - NEVER copy Cambridge / Oxford / Merriam-Webster / Collins copyrighted
 //   databases, definitions, audio or proprietary content. Original
 //   Eduvelto content + legally permitted / licensed sources only, with
@@ -40,6 +42,7 @@ import VERIFICATION_BATCH_03 from './dictionary/verification-batch-03.json';
 import VERIFICATION_BATCH_04 from './dictionary/verification-batch-04.json';
 import VERIFICATION_BATCH_05 from './dictionary/verification-batch-05.json';
 import VERIFICATION_BATCH_06 from './dictionary/verification-batch-06.json';
+import VERIFICATION_BATCH_07 from './dictionary/verification-batch-07.json';
 
 // ---------------------------------------------------------------------------
 // Verification status
@@ -224,6 +227,7 @@ const VERIFICATION_MAP: ReadonlyMap<string, VerificationRecord> = new Map(
       ...VERIFICATION_BATCH_04,
       ...VERIFICATION_BATCH_05,
       ...VERIFICATION_BATCH_06,
+      ...VERIFICATION_BATCH_07,
     ] as unknown as VerificationRecord[]
   ).map((r) => [r.w.toLowerCase(), r]),
 );
@@ -269,6 +273,11 @@ export const VERIFIED_BATCH_05_COUNT = (
 /** Number of entries verified in batch 06 (batch-05 COCA words, 2-source bar). */
 export const VERIFIED_BATCH_06_COUNT = (
   VERIFICATION_BATCH_06 as unknown as VerificationRecord[]
+).length;
+
+/** Number of entries verified in batch 07 (batch-06 BNC words, 2-source bar). */
+export const VERIFIED_BATCH_07_COUNT = (
+  VERIFICATION_BATCH_07 as unknown as VerificationRecord[]
 ).length;
 
 /** Total verified entries across all batches (the honest verified count). */
@@ -467,4 +476,4 @@ export const DICTIONARY_BRAND = {
 } as const;
 
 /** Total seed entries (batch 01 + batch 02 + batch 03 + batch 04). The honest live-entry count. */
-export const DICTIONARY_SEED_COUNT = 5858;
+export const DICTIONARY_SEED_COUNT = 6795;

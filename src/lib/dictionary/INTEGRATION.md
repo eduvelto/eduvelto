@@ -1,5 +1,58 @@
 # Dictionary v1 — INTEGRATION NOTE (exact steps for the central integrator)
 
+## Batch 06 addendum (1 Dec 2026) — READ FIRST
+
+Batch 06 expands the dictionary from 5,858 to 6,795 words (BNC top
+5000, 5,719 rank rows; dedup against all previous batches yields 937
+candidates; 102 multi-word phrases + 5 abbreviations dropped — phrases
+are batch-11 territory).
+New files: `src/lib/dictionary/words-batch-06.json` (937 entries, same
+shape) + `src/lib/dictionary/verification-batch-07.json` (23 verified
+under the 2-source bar — BNC headword + Open English WordNet 2025 +
+English Wiktionary agreeing; each record names its `sources`).
+Verified total is now 498 (16 + 84 + 304 + 9 + 28 + 34 + 23); the other
+6,297 entries are labelled unreviewed. 288 words carry overrides
+(names, places, acronyms, wrong-sense common words), 73 carry corrected
+Bangla meanings, 65 carry corrected example sentences, 270 carry
+hand-written def/bn/ex. In total 296 entries carry a Muse-written
+Bangla meaning and 492 carry a Muse-written example sentence, all
+flagged `muse-handwritten` in the build report.
+Worst catches: `john`/`johnson`/`peter`/`roger`/`dick` carried explicit
+defs/ex (pornographic sentence, "Fuck your sympathy!", "Penis", "An act
+of sexual intercourse", "That person is such a dick.") — all replaced
+with the name senses; `john`/`benjamin`/`billy`/`william` shipped a rare
+sense (toilet, gum resin, policeman's club, radiotelephony code word)
+— all overridden to male given names; `moscow`/`paris` shipped
+"government of" — overridden to capital cities; `america` shipped "A
+given name" — overridden to United States of America; `ram` (computer
+memory) → male sheep; `dock` (Rumex plant) → place where ships are
+loaded/repaired; `knight` (chess piece) → mounted soldier; `bristol`
+("A woman's breast") → city in England; `netherlands` ("Crotch or
+genitals") → country in Western Europe. 5 verified words shipped a
+sense-mismatched example (brass = boldness, fog = mental fog, hemisphere
+= celestial def vs Earth ex, herd = herdsman def vs stray quote, tile =
+Google Maps tile) — examples fixed to the def sense, verification kept.
+The Free Dictionary API has NO proper-noun entries (0/361 recovered on
+capitalised retry, verified by curl) — Wiktionary capitalised retry
+recovered all 171 fetch failures. IPA: the parser now extracts
+`{{IPA|en|/.../}}` from Wiktionary (824/937), so 832 entries carry IPA
+(up from 481 via the API alone); the API's suffix-only phonetics
+('/-ənətɪv/', '/-ˈnæl.ti/') are skipped in favour of the full
+Wiktionary form. Hindi sweep: 0 Devanagari characters in any bn/def/ex;
+one Hindi-token collision caught by the repo pin test (`Mary: মেরি` —
+মেরি is also the Hindi token meri = my) — bn fixed to ম্যারি, the
+alternative attested transliteration. Two search-engine behaviours
+changed with the batch (product fixes, not test weakenings): fuzzy
+suggestion ties now break by index position (frequency order — `book`
+beats the name `Bob` for `bok`), and the prefix test compares
+lowercased (the search is case-insensitive; capitalised headwords
+match too).
+No new profanity words in this batch (explicit-content scan of the final
+file flags only the name `Dick`). `src/lib/dictionary.ts` imports batch
+06; `DICTIONARY_PRERENDER_LIMIT = 5000` is UNCHANGED — batch-06 words
+are SPA-served, sitemap stays capped. Full curation record:
+`~/workspace/eduorbit/dict-expansion-batch06/batch06-review-notes.md`.
+
 ## Batch 05 addendum (1 Dec 2026) — READ FIRST
 
 Batch 05 expands the dictionary from 5,485 to 5,858 words (COCA top

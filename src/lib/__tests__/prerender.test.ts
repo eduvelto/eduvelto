@@ -832,9 +832,12 @@ describe('getDictionaryWordPaths — World Dictionary (30 Nov 2026)', () => {
       ...JSON.parse(
         readFileSync(join(process.cwd(), 'src', 'lib', 'dictionary', 'words-batch-05.json'), 'utf8'),
       ),
+      ...JSON.parse(
+        readFileSync(join(process.cwd(), 'src', 'lib', 'dictionary', 'words-batch-06.json'), 'utf8'),
+      ),
     ];
     const paths = getDictionaryWordPaths(wordsJson);
-    expect(paths).toHaveLength(5858);
+    expect(paths).toHaveLength(6795);
     expect(new Set(paths).size).toBe(paths.length);
     expect(paths).toContain('/dictionary/the');
     expect(paths).toContain('/dictionary/international');
@@ -848,6 +851,10 @@ describe('getDictionaryWordPaths — World Dictionary (30 Nov 2026)', () => {
     // Batch 05 (COCA): a new word, and a capitalised headword (CEO)
     // resolving to its lowercase slug.
     expect(paths).toContain('/dictionary/american');
+    // Batch 06 (BNC): a new word, and a capitalised headword (London)
+    // resolving to its lowercase slug.
+    expect(paths).toContain('/dictionary/brake');
+    expect(paths).toContain('/dictionary/london');
     expect(paths).toContain('/dictionary/ceo');
     expect(paths).toContain('/dictionary/dna');
     // The modal verb "may" and the adjective "best" are both plain

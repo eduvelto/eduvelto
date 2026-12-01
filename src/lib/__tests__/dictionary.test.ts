@@ -87,10 +87,10 @@ async function renderAt(lang: Lang, initialEntry: string, routePath: string, mod
 
 const KNOWN_POS = new Set(['n', 'v', 'adj', 'adv', 'pron', 'prep', 'det', 'num', 'conj', 'aux', 'interj']);
 
-describe('dictionary data — integrity (5,858 entries)', () => {
-  it('has exactly 5,858 entries', () => {
+describe('dictionary data — integrity (6,795 entries)', () => {
+  it('has exactly 6,795 entries', () => {
     expect(DICTIONARY_WORDS).toHaveLength(DICTIONARY_WORD_COUNT);
-    expect(DICTIONARY_WORD_COUNT).toBe(5858);
+    expect(DICTIONARY_WORD_COUNT).toBe(6795);
   });
 
   it('has no duplicate words', () => {
@@ -141,10 +141,10 @@ describe('dictionary lib — lookup and routes', () => {
     expect(dictionaryWordBySlug('')).toBeUndefined();
   });
 
-  it('exposes 5,858 unique /dictionary/<word> routes', () => {
+  it('exposes 6,795 unique /dictionary/<word> routes', () => {
     const routes = dictionaryRoutes();
-    expect(routes).toHaveLength(5858);
-    expect(new Set(routes).size).toBe(5858);
+    expect(routes).toHaveLength(6795);
+    expect(new Set(routes).size).toBe(6795);
     for (const route of routes) {
       expect(route).toMatch(/^\/dictionary\/[a-z0-9]+(-[a-z0-9]+)*$/);
     }

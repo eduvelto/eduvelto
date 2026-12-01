@@ -11,6 +11,12 @@
 // NEVER silently changed: a fuzzy hit is offered as a suggestion, and
 // an inflected form resolves to its base word explicitly ("running" →
 // "run"). Bangla (native-script) queries match the `bn` field.
+// Within one edit distance, the more frequent word comes first: the
+// index is ordered by batch, and batches are frequency-ordered (batch
+// 01 = top 1,000, batch 02 = Oxford 5000 1001–5000, …), so index
+// position IS the frequency signal. A learner typing "bok" means
+// "book", not the name "Bob" — alphabetical order would rank the rare
+// name first on a tie (batch-06 lesson, 1 Dec 2026).
 //
 // No-result handling: searchDictionary returns no invented entries.
 // Callers use noResultGuidance() to show alt spellings (none recorded
@@ -299,7 +305,9 @@ export function searchDictionaryIndex(
 
   // Fuzzy: closest words by edit distance, only when the direct
   // buckets are thin — these are SUGGESTIONS, never silent rewrites.
+  // Ties break by index position (frequency order — see header).
   if (ordered.length < 5) {
+    const order = new Map(index.map((e, i) => [e, i]));
     const fuzzy: { entry: SearchIndexEntry; distance: number }[] = [];
     for (const entry of index) {
       const w = entry.w.toLowerCase();
@@ -308,7 +316,11 @@ export function searchDictionaryIndex(
       const d = levenshtein(q, w);
       if (d > 0 && d <= maxFuzzy) fuzzy.push({ entry, distance: d });
     }
-    fuzzy.sort((a, b) => a.distance - b.distance || a.entry.w.localeCompare(b.entry.w));
+    fuzzy.sort(
+      (a, b) =>
+        a.distance - b.distance ||
+        (order.get(a.entry) ?? 0) - (order.get(b.entry) ?? 0),
+    );
     for (const f of fuzzy.slice(0, 5)) {
       ordered.push({ entry: f.entry, kind: 'fuzzy', detail: String(f.distance) });
     }
@@ -317,7 +329,8 @@ export function searchDictionaryIndex(
   return ordered.slice(0, limit);
 }
 
-/** Misspelling suggestions for a query: closest index words first. */
+/** Misspelling suggestions for a query: closest index words first.
+ *  Ties break by index position (frequency order — see header). */
 export function spellingSuggestions(
   query: string,
   index: readonly SearchIndexEntry[],
@@ -325,6 +338,7 @@ export function spellingSuggestions(
 ): { entry: SearchIndexEntry; distance: number }[] {
   const q = query.trim().toLowerCase();
   if (q === '') return [];
+  const order = new Map(index.map((e, i) => [e, i]));
   const scored: { entry: SearchIndexEntry; distance: number }[] = [];
   for (const entry of index) {
     const w = entry.w.toLowerCase();
@@ -333,7 +347,11 @@ export function spellingSuggestions(
     const d = levenshtein(q, w);
     if (d > 0 && d <= 2) scored.push({ entry, distance: d });
   }
-  scored.sort((a, b) => a.distance - b.distance || a.entry.w.localeCompare(b.entry.w));
+  scored.sort(
+    (a, b) =>
+      a.distance - b.distance ||
+      (order.get(a.entry) ?? 0) - (order.get(b.entry) ?? 0),
+  );
   return scored.slice(0, count);
 }
 

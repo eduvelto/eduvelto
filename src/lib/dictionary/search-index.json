@@ -35146,5 +35146,5627 @@
     "slug": "yep",
     "pos": "interj",
     "bn": "হাঁ"
+  },
+  {
+    "w": "abbey",
+    "slug": "abbey",
+    "pos": "n",
+    "bn": "সন্ন্যাসী বা সন্ন্যাসিনীদের মঠ"
+  },
+  {
+    "w": "Aberdeen",
+    "slug": "aberdeen",
+    "pos": "n",
+    "bn": "আবেরডিন"
+  },
+  {
+    "w": "abolition",
+    "slug": "abolition",
+    "pos": "n",
+    "bn": "রদ"
+  },
+  {
+    "w": "abruptly",
+    "slug": "abruptly",
+    "pos": "adv",
+    "bn": "হঠাৎ"
+  },
+  {
+    "w": "ac",
+    "slug": "ac",
+    "pos": "n",
+    "bn": "এসি"
+  },
+  {
+    "w": "accepted",
+    "slug": "accepted",
+    "pos": "adj",
+    "bn": "গৃহীত"
+  },
+  {
+    "w": "ace",
+    "slug": "ace",
+    "pos": "n",
+    "bn": "টেক্কা"
+  },
+  {
+    "w": "Adam",
+    "slug": "adam",
+    "pos": "n",
+    "bn": "আদম"
+  },
+  {
+    "w": "adjective",
+    "slug": "adjective",
+    "pos": "n",
+    "bn": "বিশেষণ"
+  },
+  {
+    "w": "advisory",
+    "slug": "advisory",
+    "pos": "n",
+    "bn": "উপদেশক"
+  },
+  {
+    "w": "Africa",
+    "slug": "africa",
+    "pos": "n",
+    "bn": "আফ্রিকা"
+  },
+  {
+    "w": "agony",
+    "slug": "agony",
+    "pos": "n",
+    "bn": "নিদারুণ মানসিক যন্ত্রণা"
+  },
+  {
+    "w": "agreed",
+    "slug": "agreed",
+    "pos": "adj",
+    "bn": "একমত"
+  },
+  {
+    "w": "aha",
+    "slug": "aha",
+    "pos": "interj",
+    "bn": "বিস্ময়"
+  },
+  {
+    "w": "Al",
+    "slug": "al",
+    "pos": "n",
+    "bn": "আল"
+  },
+  {
+    "w": "Alan",
+    "slug": "alan",
+    "pos": "n",
+    "bn": "অ্যালান"
+  },
+  {
+    "w": "Albert",
+    "slug": "albert",
+    "pos": "n",
+    "bn": "আলবার্ট"
+  },
+  {
+    "w": "Alex",
+    "slug": "alex",
+    "pos": "n",
+    "bn": "অ্যালেক্স"
+  },
+  {
+    "w": "Alexander",
+    "slug": "alexander",
+    "pos": "n",
+    "bn": "আলেকজান্ডার"
+  },
+  {
+    "w": "Alfred",
+    "slug": "alfred",
+    "pos": "n",
+    "bn": "আলফ্রেড"
+  },
+  {
+    "w": "Ali",
+    "slug": "ali",
+    "pos": "n",
+    "bn": "আলি"
+  },
+  {
+    "w": "Alice",
+    "slug": "alice",
+    "pos": "n",
+    "bn": "অ্যালিস"
+  },
+  {
+    "w": "Alison",
+    "slug": "alison",
+    "pos": "n",
+    "bn": "অ্যালিসন"
+  },
+  {
+    "w": "Allan",
+    "slug": "allan",
+    "pos": "n",
+    "bn": "অ্যালান"
+  },
+  {
+    "w": "Allen",
+    "slug": "allen",
+    "pos": "n",
+    "bn": "অ্যালেন"
+  },
+  {
+    "w": "allied",
+    "slug": "allied",
+    "pos": "adj",
+    "bn": "স্বজাতীয়"
+  },
+  {
+    "w": "alteration",
+    "slug": "alteration",
+    "pos": "n",
+    "bn": "নড়চড়"
+  },
+  {
+    "w": "alternatively",
+    "slug": "alternatively",
+    "pos": "adv",
+    "bn": "অন্যথায়"
+  },
+  {
+    "w": "ambiguity",
+    "slug": "ambiguity",
+    "pos": "n",
+    "bn": "দ্ব্যর্থব্যঞ্জক কোনো কিছু"
+  },
+  {
+    "w": "America",
+    "slug": "america",
+    "pos": "n",
+    "bn": "আমেরিকা"
+  },
+  {
+    "w": "amnesty",
+    "slug": "amnesty",
+    "pos": "n",
+    "bn": "ক্ষমা"
+  },
+  {
+    "w": "amusement",
+    "slug": "amusement",
+    "pos": "n",
+    "bn": "পরিতৃপ্তি"
+  },
+  {
+    "w": "an",
+    "slug": "an",
+    "pos": "n",
+    "bn": "একটি"
+  },
+  {
+    "w": "ANC",
+    "slug": "anc",
+    "pos": "n",
+    "bn": "এএনসি"
+  },
+  {
+    "w": "Anderson",
+    "slug": "anderson",
+    "pos": "n",
+    "bn": "অ্যান্ডারসন"
+  },
+  {
+    "w": "Andrew",
+    "slug": "andrew",
+    "pos": "n",
+    "bn": "অ্যান্ড্রু"
+  },
+  {
+    "w": "Andy",
+    "slug": "andy",
+    "pos": "n",
+    "bn": "অ্যান্ডি"
+  },
+  {
+    "w": "Angela",
+    "slug": "angela",
+    "pos": "n",
+    "bn": "অ্যাঞ্জেলা"
+  },
+  {
+    "w": "Angeles",
+    "slug": "angeles",
+    "pos": "n",
+    "bn": "অ্যাঞ্জেলেস"
+  },
+  {
+    "w": "Ann",
+    "slug": "ann",
+    "pos": "n",
+    "bn": "অ্যান"
+  },
+  {
+    "w": "Anna",
+    "slug": "anna",
+    "pos": "n",
+    "bn": "আন্না"
+  },
+  {
+    "w": "Anne",
+    "slug": "anne",
+    "pos": "n",
+    "bn": "অ্যান"
+  },
+  {
+    "w": "Annie",
+    "slug": "annie",
+    "pos": "n",
+    "bn": "অ্যানি"
+  },
+  {
+    "w": "Anthony",
+    "slug": "anthony",
+    "pos": "n",
+    "bn": "অ্যান্থনি"
+  },
+  {
+    "w": "apologise",
+    "slug": "apologise",
+    "pos": "v",
+    "bn": "ক্ষমা চাওয়া"
+  },
+  {
+    "w": "appalling",
+    "slug": "appalling",
+    "pos": "adj",
+    "bn": "ভয়াবহ"
+  },
+  {
+    "w": "appraisal",
+    "slug": "appraisal",
+    "pos": "n",
+    "bn": "গুণগ্রাহিতা"
+  },
+  {
+    "w": "arch",
+    "slug": "arch",
+    "pos": "n",
+    "bn": "খিলান"
+  },
+  {
+    "w": "archbishop",
+    "slug": "archbishop",
+    "pos": "n",
+    "bn": "সর্বোচ্চ মার্গের দেবদূত"
+  },
+  {
+    "w": "Arnold",
+    "slug": "arnold",
+    "pos": "n",
+    "bn": "আর্নল্ড"
+  },
+  {
+    "w": "arouse",
+    "slug": "arouse",
+    "pos": "v",
+    "bn": "জাগিয়ে তোলা"
+  },
+  {
+    "w": "arsenal",
+    "slug": "arsenal",
+    "pos": "n",
+    "bn": "সহায়"
+  },
+  {
+    "w": "Arthur",
+    "slug": "arthur",
+    "pos": "n",
+    "bn": "আর্থার"
+  },
+  {
+    "w": "Ashley",
+    "slug": "ashley",
+    "pos": "n",
+    "bn": "অ্যাশলি"
+  },
+  {
+    "w": "Asia",
+    "slug": "asia",
+    "pos": "n",
+    "bn": "এশিয়া"
+  },
+  {
+    "w": "Athens",
+    "slug": "athens",
+    "pos": "n",
+    "bn": "এথেন্স"
+  },
+  {
+    "w": "atlantic",
+    "slug": "atlantic",
+    "pos": "adj",
+    "bn": "আটলান্টিক"
+  },
+  {
+    "w": "auditor",
+    "slug": "auditor",
+    "pos": "n",
+    "bn": "নিরীক্ষক"
+  },
+  {
+    "w": "Aug",
+    "slug": "aug",
+    "pos": "n",
+    "bn": "আগ"
+  },
+  {
+    "w": "Australia",
+    "slug": "australia",
+    "pos": "n",
+    "bn": "অস্ট্রেলিয়া"
+  },
+  {
+    "w": "Australian",
+    "slug": "australian",
+    "pos": "n",
+    "bn": "অস্ট্রেলীয়"
+  },
+  {
+    "w": "Austria",
+    "slug": "austria",
+    "pos": "n",
+    "bn": "অস্ট্রিয়া"
+  },
+  {
+    "w": "autonomous",
+    "slug": "autonomous",
+    "pos": "adj",
+    "bn": "স্বশাসিত"
+  },
+  {
+    "w": "aye",
+    "slug": "aye",
+    "pos": "adv",
+    "bn": "চিরদিন"
+  },
+  {
+    "w": "bacterium",
+    "slug": "bacterium",
+    "pos": "n",
+    "bn": "ব্যাকটিরিয়া"
+  },
+  {
+    "w": "baker",
+    "slug": "baker",
+    "pos": "n",
+    "bn": "রুটিওয়ালা"
+  },
+  {
+    "w": "balcony",
+    "slug": "balcony",
+    "pos": "n",
+    "bn": "অলিন্দ"
+  },
+  {
+    "w": "Barbara",
+    "slug": "barbara",
+    "pos": "n",
+    "bn": "বারবারা"
+  },
+  {
+    "w": "bargaining",
+    "slug": "bargaining",
+    "pos": "n",
+    "bn": "কারবারী"
+  },
+  {
+    "w": "Barnes",
+    "slug": "barnes",
+    "pos": "n",
+    "bn": "বার্নস"
+  },
+  {
+    "w": "baron",
+    "slug": "baron",
+    "pos": "n",
+    "bn": "ব্যারন"
+  },
+  {
+    "w": "Barry",
+    "slug": "barry",
+    "pos": "n",
+    "bn": "ব্যারি"
+  },
+  {
+    "w": "BBC",
+    "slug": "bbc",
+    "pos": "n",
+    "bn": "বিবিসি"
+  },
+  {
+    "w": "bc",
+    "slug": "bc",
+    "pos": "adv",
+    "bn": "খ্রিস্টপূর্ব"
+  },
+  {
+    "w": "bearing",
+    "slug": "bearing",
+    "pos": "adj",
+    "bn": "আদবকায়দা"
+  },
+  {
+    "w": "beautifully",
+    "slug": "beautifully",
+    "pos": "adv",
+    "bn": "সুন্দর"
+  },
+  {
+    "w": "Belfast",
+    "slug": "belfast",
+    "pos": "n",
+    "bn": "বেলফাস্ট"
+  },
+  {
+    "w": "Belgium",
+    "slug": "belgium",
+    "pos": "n",
+    "bn": "বেলজিয়াম"
+  },
+  {
+    "w": "Ben",
+    "slug": "ben",
+    "pos": "n",
+    "bn": "বেন"
+  },
+  {
+    "w": "Benjamin",
+    "slug": "benjamin",
+    "pos": "n",
+    "bn": "বেঞ্জামিন"
+  },
+  {
+    "w": "Berlin",
+    "slug": "berlin",
+    "pos": "n",
+    "bn": "বার্লিন"
+  },
+  {
+    "w": "Bernard",
+    "slug": "bernard",
+    "pos": "n",
+    "bn": "বার্নার্ড"
+  },
+  {
+    "w": "Betty",
+    "slug": "betty",
+    "pos": "n",
+    "bn": "বেটি"
+  },
+  {
+    "w": "bile",
+    "slug": "bile",
+    "pos": "n",
+    "bn": "পিত্ত"
+  },
+  {
+    "w": "Billy",
+    "slug": "billy",
+    "pos": "n",
+    "bn": "বিলি"
+  },
+  {
+    "w": "binding",
+    "slug": "binding",
+    "pos": "adj",
+    "bn": "বাঁধাই"
+  },
+  {
+    "w": "Birmingham",
+    "slug": "birmingham",
+    "pos": "n",
+    "bn": "বার্মিংহাম"
+  },
+  {
+    "w": "bitterly",
+    "slug": "bitterly",
+    "pos": "adv",
+    "bn": "তিক্তভাবে"
+  },
+  {
+    "w": "bladder",
+    "slug": "bladder",
+    "pos": "n",
+    "bn": "মূত্রাশয়"
+  },
+  {
+    "w": "Blake",
+    "slug": "blake",
+    "pos": "n",
+    "bn": "ব্লেক"
+  },
+  {
+    "w": "Blanche",
+    "slug": "blanche",
+    "pos": "n",
+    "bn": "ব্ল্যাঞ্চ"
+  },
+  {
+    "w": "bloke",
+    "slug": "bloke",
+    "pos": "n",
+    "bn": "আদমি"
+  },
+  {
+    "w": "Bob",
+    "slug": "bob",
+    "pos": "n",
+    "bn": "বব"
+  },
+  {
+    "w": "bolt",
+    "slug": "bolt",
+    "pos": "n",
+    "bn": "খিল"
+  },
+  {
+    "w": "bomber",
+    "slug": "bomber",
+    "pos": "n",
+    "bn": "বোমারু বিমান"
+  },
+  {
+    "w": "booklet",
+    "slug": "booklet",
+    "pos": "n",
+    "bn": "পুস্তিকা"
+  },
+  {
+    "w": "borough",
+    "slug": "borough",
+    "pos": "n",
+    "bn": "আমেরিকায় শহর"
+  },
+  {
+    "w": "borrowing",
+    "slug": "borrowing",
+    "pos": "n",
+    "bn": "গ্রহণ"
+  },
+  {
+    "w": "Bosnia",
+    "slug": "bosnia",
+    "pos": "n",
+    "bn": "বসনিয়া"
+  },
+  {
+    "w": "bowel",
+    "slug": "bowel",
+    "pos": "n",
+    "bn": "অন্ত্র"
+  },
+  {
+    "w": "bowler",
+    "slug": "bowler",
+    "pos": "n",
+    "bn": "বোলার"
+  },
+  {
+    "w": "boxing",
+    "slug": "boxing",
+    "pos": "n",
+    "bn": "ঘুসাঘুসি"
+  },
+  {
+    "w": "Br",
+    "slug": "br",
+    "pos": "n",
+    "bn": "ব্রোমিন"
+  },
+  {
+    "w": "Bradford",
+    "slug": "bradford",
+    "pos": "n",
+    "bn": "ব্র্যাডফোর্ড"
+  },
+  {
+    "w": "brake",
+    "slug": "brake",
+    "pos": "n",
+    "bn": "ব্রেক"
+  },
+  {
+    "w": "brass",
+    "slug": "brass",
+    "pos": "n",
+    "bn": "পিতল"
+  },
+  {
+    "w": "brazil",
+    "slug": "brazil",
+    "pos": "n",
+    "bn": "ব্রাজিল"
+  },
+  {
+    "w": "breeding",
+    "slug": "breeding",
+    "pos": "n",
+    "bn": "প্রজনন"
+  },
+  {
+    "w": "brewery",
+    "slug": "brewery",
+    "pos": "n",
+    "bn": "ভাটিখানা"
+  },
+  {
+    "w": "Brian",
+    "slug": "brian",
+    "pos": "n",
+    "bn": "ব্রায়ান"
+  },
+  {
+    "w": "brigade",
+    "slug": "brigade",
+    "pos": "n",
+    "bn": "বৃহৎ সৈন্যদল"
+  },
+  {
+    "w": "Brighton",
+    "slug": "brighton",
+    "pos": "n",
+    "bn": "ব্রাইটন"
+  },
+  {
+    "w": "Bristol",
+    "slug": "bristol",
+    "pos": "n",
+    "bn": "ব্রিস্টল"
+  },
+  {
+    "w": "Britain",
+    "slug": "britain",
+    "pos": "n",
+    "bn": "ব্রিটেন"
+  },
+  {
+    "w": "broadcasting",
+    "slug": "broadcasting",
+    "pos": "n",
+    "bn": "সম্প্রচার"
+  },
+  {
+    "w": "brochure",
+    "slug": "brochure",
+    "pos": "n",
+    "bn": "প্রচারপত্র"
+  },
+  {
+    "w": "broker",
+    "slug": "broker",
+    "pos": "n",
+    "bn": "দালাল"
+  },
+  {
+    "w": "bronze",
+    "slug": "bronze",
+    "pos": "n",
+    "bn": "তামা ও টিনের সংকর-ধাতু"
+  },
+  {
+    "w": "brow",
+    "slug": "brow",
+    "pos": "n",
+    "bn": "ললাট"
+  },
+  {
+    "w": "Bruce",
+    "slug": "bruce",
+    "pos": "n",
+    "bn": "ব্রুস"
+  },
+  {
+    "w": "Brussels",
+    "slug": "brussels",
+    "pos": "n",
+    "bn": "ব্রুসেলস"
+  },
+  {
+    "w": "builder",
+    "slug": "builder",
+    "pos": "n",
+    "bn": "রচয়িতা"
+  },
+  {
+    "w": "bulb",
+    "slug": "bulb",
+    "pos": "n",
+    "bn": "কন্দ"
+  },
+  {
+    "w": "butler",
+    "slug": "butler",
+    "pos": "n",
+    "bn": "প্রধান পরিচালক"
+  },
+  {
+    "w": "ca",
+    "slug": "ca",
+    "pos": "n",
+    "bn": "ক্যালসিয়াম"
+  },
+  {
+    "w": "calf",
+    "slug": "calf",
+    "pos": "n",
+    "bn": "বাছুর"
+  },
+  {
+    "w": "California",
+    "slug": "california",
+    "pos": "n",
+    "bn": "ক্যালিফোর্নিয়া"
+  },
+  {
+    "w": "Cambridge",
+    "slug": "cambridge",
+    "pos": "n",
+    "bn": "কেমব্রিজ"
+  },
+  {
+    "w": "Campbell",
+    "slug": "campbell",
+    "pos": "n",
+    "bn": "ক্যাম্পবেল"
+  },
+  {
+    "w": "Canada",
+    "slug": "canada",
+    "pos": "n",
+    "bn": "কানাডা"
+  },
+  {
+    "w": "Canterbury",
+    "slug": "canterbury",
+    "pos": "n",
+    "bn": "ক্যান্টারবেরি"
+  },
+  {
+    "w": "caravan",
+    "slug": "caravan",
+    "pos": "n",
+    "bn": "মরুযাত্রীদল"
+  },
+  {
+    "w": "Cardiff",
+    "slug": "cardiff",
+    "pos": "n",
+    "bn": "কার্ডিফ"
+  },
+  {
+    "w": "carer",
+    "slug": "carer",
+    "pos": "n",
+    "bn": "কেয়ারার"
+  },
+  {
+    "w": "Carl",
+    "slug": "carl",
+    "pos": "n",
+    "bn": "কার্ল"
+  },
+  {
+    "w": "carol",
+    "slug": "carol",
+    "pos": "n",
+    "bn": "আনন্দময় গান"
+  },
+  {
+    "w": "Caroline",
+    "slug": "caroline",
+    "pos": "n",
+    "bn": "ক্যারোলিন"
+  },
+  {
+    "w": "Carrie",
+    "slug": "carrie",
+    "pos": "n",
+    "bn": "ক্যারি"
+  },
+  {
+    "w": "carter",
+    "slug": "carter",
+    "pos": "n",
+    "bn": "গাড়োয়ান"
+  },
+  {
+    "w": "cassette",
+    "slug": "cassette",
+    "pos": "n",
+    "bn": "ক্যাসেট"
+  },
+  {
+    "w": "cathedral",
+    "slug": "cathedral",
+    "pos": "adj",
+    "bn": "ক্যাথেড্রাল"
+  },
+  {
+    "w": "Catherine",
+    "slug": "catherine",
+    "pos": "n",
+    "bn": "ক্যাথরিন"
+  },
+  {
+    "w": "causal",
+    "slug": "causal",
+    "pos": "adj",
+    "bn": "কারণবাচক"
+  },
+  {
+    "w": "champagne",
+    "slug": "champagne",
+    "pos": "n",
+    "bn": "শ্যাম্পেন"
+  },
+  {
+    "w": "chancellor",
+    "slug": "chancellor",
+    "pos": "n",
+    "bn": "প্রধানমন্ত্রী"
+  },
+  {
+    "w": "chap",
+    "slug": "chap",
+    "pos": "n",
+    "bn": "ফাটিয়ে দেওয়া"
+  },
+  {
+    "w": "chapel",
+    "slug": "chapel",
+    "pos": "n",
+    "bn": "খ্রিস্টানদের নিজস্ব প্রার্থনাগৃহ"
+  },
+  {
+    "w": "chapman",
+    "slug": "chapman",
+    "pos": "n",
+    "bn": "ফেরিত্তয়ালা"
+  },
+  {
+    "w": "Charles",
+    "slug": "charles",
+    "pos": "n",
+    "bn": "চার্লস"
+  },
+  {
+    "w": "Charlie",
+    "slug": "charlie",
+    "pos": "n",
+    "bn": "চার্লি"
+  },
+  {
+    "w": "Charlotte",
+    "slug": "charlotte",
+    "pos": "n",
+    "bn": "শার্লট"
+  },
+  {
+    "w": "Chelsea",
+    "slug": "chelsea",
+    "pos": "n",
+    "bn": "চেলসি"
+  },
+  {
+    "w": "Cheltenham",
+    "slug": "cheltenham",
+    "pos": "n",
+    "bn": "চেলটেনহ্যাম"
+  },
+  {
+    "w": "chemist",
+    "slug": "chemist",
+    "pos": "n",
+    "bn": "রসায়নবিদ"
+  },
+  {
+    "w": "cheque",
+    "slug": "cheque",
+    "pos": "n",
+    "bn": "চেক"
+  },
+  {
+    "w": "Cheshire",
+    "slug": "cheshire",
+    "pos": "n",
+    "bn": "চেশায়ার"
+  },
+  {
+    "w": "Chester",
+    "slug": "chester",
+    "pos": "n",
+    "bn": "চেস্টার"
+  },
+  {
+    "w": "Chicago",
+    "slug": "chicago",
+    "pos": "n",
+    "bn": "শিকাগো"
+  },
+  {
+    "w": "china",
+    "slug": "china",
+    "pos": "n",
+    "bn": "চীনামাটি"
+  },
+  {
+    "w": "chord",
+    "slug": "chord",
+    "pos": "n",
+    "bn": "জ্যা"
+  },
+  {
+    "w": "chorus",
+    "slug": "chorus",
+    "pos": "n",
+    "bn": "ঐকতান সংগীত"
+  },
+  {
+    "w": "chosen",
+    "slug": "chosen",
+    "pos": "n",
+    "bn": "পছন্দ"
+  },
+  {
+    "w": "Chris",
+    "slug": "chris",
+    "pos": "n",
+    "bn": "ক্রিস"
+  },
+  {
+    "w": "Christ",
+    "slug": "christ",
+    "pos": "n",
+    "bn": "খ্রিস্ট"
+  },
+  {
+    "w": "Christie",
+    "slug": "christie",
+    "pos": "n",
+    "bn": "ক্রিস্টি"
+  },
+  {
+    "w": "Christine",
+    "slug": "christine",
+    "pos": "n",
+    "bn": "ক্রিস্টিন"
+  },
+  {
+    "w": "Christopher",
+    "slug": "christopher",
+    "pos": "n",
+    "bn": "ক্রিস্টোফার"
+  },
+  {
+    "w": "Churchill",
+    "slug": "churchill",
+    "pos": "n",
+    "bn": "চার্চিল"
+  },
+  {
+    "w": "circular",
+    "slug": "circular",
+    "pos": "n",
+    "bn": "গোলাকার তলবিশিষ্ট"
+  },
+  {
+    "w": "Claire",
+    "slug": "claire",
+    "pos": "n",
+    "bn": "ক্লেয়ার"
+  },
+  {
+    "w": "Clare",
+    "slug": "clare",
+    "pos": "n",
+    "bn": "ক্লেয়ার"
+  },
+  {
+    "w": "Clark",
+    "slug": "clark",
+    "pos": "n",
+    "bn": "ক্লার্ক"
+  },
+  {
+    "w": "Clarke",
+    "slug": "clarke",
+    "pos": "n",
+    "bn": "ক্লার্ক"
+  },
+  {
+    "w": "Claudia",
+    "slug": "claudia",
+    "pos": "n",
+    "bn": "ক্লডিয়া"
+  },
+  {
+    "w": "cleaner",
+    "slug": "cleaner",
+    "pos": "n",
+    "bn": "পরিস্কারকারী ব্যক্তি বা বস্তু"
+  },
+  {
+    "w": "clergy",
+    "slug": "clergy",
+    "pos": "n",
+    "bn": "খ্রিস্টীয় চার্চের যাজক"
+  },
+  {
+    "w": "Cleveland",
+    "slug": "cleveland",
+    "pos": "n",
+    "bn": "ক্লিভল্যান্ড"
+  },
+  {
+    "w": "Clinton",
+    "slug": "clinton",
+    "pos": "n",
+    "bn": "ক্লিন্টন"
+  },
+  {
+    "w": "Clive",
+    "slug": "clive",
+    "pos": "n",
+    "bn": "ক্লাইভ"
+  },
+  {
+    "w": "closer",
+    "slug": "closer",
+    "pos": "n",
+    "bn": "কাছাকাছি"
+  },
+  {
+    "w": "clutch",
+    "slug": "clutch",
+    "pos": "n",
+    "bn": "দৃঢ়ভাবে চেপে ধরা"
+  },
+  {
+    "w": "Cm",
+    "slug": "cm",
+    "pos": "n",
+    "bn": "কুরিয়াম"
+  },
+  {
+    "w": "Co",
+    "slug": "co",
+    "pos": "n",
+    "bn": "সহ"
+  },
+  {
+    "w": "coffin",
+    "slug": "coffin",
+    "pos": "n",
+    "bn": "শবাধার"
+  },
+  {
+    "w": "Colin",
+    "slug": "colin",
+    "pos": "n",
+    "bn": "কলিন"
+  },
+  {
+    "w": "colitis",
+    "slug": "colitis",
+    "pos": "n",
+    "bn": "মলাশয়-প্রদাহ"
+  },
+  {
+    "w": "collins",
+    "slug": "collins",
+    "pos": "n",
+    "bn": "কলিন্স"
+  },
+  {
+    "w": "commons",
+    "slug": "commons",
+    "pos": "n",
+    "bn": "জণসাধারণ"
+  },
+  {
+    "w": "commonwealth",
+    "slug": "commonwealth",
+    "pos": "n",
+    "bn": "প্রজাতন্ত্র"
+  },
+  {
+    "w": "comparatively",
+    "slug": "comparatively",
+    "pos": "adv",
+    "bn": "তুলনামূলকভাবে"
+  },
+  {
+    "w": "compatible",
+    "slug": "compatible",
+    "pos": "adj",
+    "bn": "সংগতিপূর্ণ"
+  },
+  {
+    "w": "computing",
+    "slug": "computing",
+    "pos": "n",
+    "bn": "কম্পিউটিং"
+  },
+  {
+    "w": "confidential",
+    "slug": "confidential",
+    "pos": "adj",
+    "bn": "গোপন"
+  },
+  {
+    "w": "conform",
+    "slug": "conform",
+    "pos": "v",
+    "bn": "মেনে চলা"
+  },
+  {
+    "w": "constable",
+    "slug": "constable",
+    "pos": "n",
+    "bn": "পুলিশ"
+  },
+  {
+    "w": "Constance",
+    "slug": "constance",
+    "pos": "n",
+    "bn": "কনস্ট্যান্স"
+  },
+  {
+    "w": "constituent",
+    "slug": "constituent",
+    "pos": "n",
+    "bn": "সংগঠক"
+  },
+  {
+    "w": "continental",
+    "slug": "continental",
+    "pos": "adj",
+    "bn": "মহাদেশীয়"
+  },
+  {
+    "w": "controlled",
+    "slug": "controlled",
+    "pos": "adj",
+    "bn": "নিয়ন্ত্রিত"
+  },
+  {
+    "w": "controller",
+    "slug": "controller",
+    "pos": "n",
+    "bn": "হিসাবনিয়ামক"
+  },
+  {
+    "w": "cooper",
+    "slug": "cooper",
+    "pos": "n",
+    "bn": "পিপে-নির্মাতা"
+  },
+  {
+    "w": "coral",
+    "slug": "coral",
+    "pos": "n",
+    "bn": "প্রবাল"
+  },
+  {
+    "w": "Corbett",
+    "slug": "corbett",
+    "pos": "n",
+    "bn": "করবেট"
+  },
+  {
+    "w": "Cornwall",
+    "slug": "cornwall",
+    "pos": "n",
+    "bn": "কর্নওয়াল"
+  },
+  {
+    "w": "Corp",
+    "slug": "corp",
+    "pos": "n",
+    "bn": "কর্পোরেশন"
+  },
+  {
+    "w": "corpse",
+    "slug": "corpse",
+    "pos": "n",
+    "bn": "মৃতদেহ"
+  },
+  {
+    "w": "cos",
+    "slug": "cos",
+    "pos": "n",
+    "bn": "কোসাইন্"
+  },
+  {
+    "w": "covenant",
+    "slug": "covenant",
+    "pos": "n",
+    "bn": "চুক্তিপত্র"
+  },
+  {
+    "w": "Coventry",
+    "slug": "coventry",
+    "pos": "n",
+    "bn": "ওয়ারবিকশায়ারের একটি শহর"
+  },
+  {
+    "w": "Craig",
+    "slug": "craig",
+    "pos": "n",
+    "bn": "ক্রেগ"
+  },
+  {
+    "w": "creditor",
+    "slug": "creditor",
+    "pos": "n",
+    "bn": "উত্তমর্ণ"
+  },
+  {
+    "w": "criticise",
+    "slug": "criticise",
+    "pos": "v",
+    "bn": "সমালোচনা করা"
+  },
+  {
+    "w": "crossing",
+    "slug": "crossing",
+    "pos": "n",
+    "bn": "অতিক্রমণ"
+  },
+  {
+    "w": "curl",
+    "slug": "curl",
+    "pos": "n",
+    "bn": "কুণ্ডলী"
+  },
+  {
+    "w": "Czechoslovakia",
+    "slug": "czechoslovakia",
+    "pos": "n",
+    "bn": "চেকোস্লোভাকিয়া"
+  },
+  {
+    "w": "daniel",
+    "slug": "daniel",
+    "pos": "n",
+    "bn": "ন্যায়পরায়ণ ও বিচক্ষণ বিচারক"
+  },
+  {
+    "w": "Darlington",
+    "slug": "darlington",
+    "pos": "n",
+    "bn": "ডার্লিংটন"
+  },
+  {
+    "w": "Darwin",
+    "slug": "darwin",
+    "pos": "n",
+    "bn": "ডারউইন"
+  },
+  {
+    "w": "datum",
+    "slug": "datum",
+    "pos": "n",
+    "bn": "তারিখ"
+  },
+  {
+    "w": "Dave",
+    "slug": "dave",
+    "pos": "n",
+    "bn": "ডেভ"
+  },
+  {
+    "w": "David",
+    "slug": "david",
+    "pos": "n",
+    "bn": "ডেভিড"
+  },
+  {
+    "w": "Davies",
+    "slug": "davies",
+    "pos": "n",
+    "bn": "ডেভিস"
+  },
+  {
+    "w": "Davis",
+    "slug": "davis",
+    "pos": "n",
+    "bn": "ডেভিস"
+  },
+  {
+    "w": "Dawson",
+    "slug": "dawson",
+    "pos": "n",
+    "bn": "ডসন"
+  },
+  {
+    "w": "daylight",
+    "slug": "daylight",
+    "pos": "n",
+    "bn": "দিবালোক"
+  },
+  {
+    "w": "dc",
+    "slug": "dc",
+    "pos": "n",
+    "bn": "ডিসি"
+  },
+  {
+    "w": "de",
+    "slug": "de",
+    "pos": "prep",
+    "bn": "এর"
+  },
+  {
+    "w": "deaf",
+    "slug": "deaf",
+    "pos": "n",
+    "bn": "বধির"
+  },
+  {
+    "w": "dealing",
+    "slug": "dealing",
+    "pos": "n",
+    "bn": "কারবারী"
+  },
+  {
+    "w": "dean",
+    "slug": "dean",
+    "pos": "n",
+    "bn": "ডিন"
+  },
+  {
+    "w": "debtor",
+    "slug": "debtor",
+    "pos": "n",
+    "bn": "দেনাদার"
+  },
+  {
+    "w": "Dec",
+    "slug": "dec",
+    "pos": "n",
+    "bn": "ডিসেম্বর"
+  },
+  {
+    "w": "decree",
+    "slug": "decree",
+    "pos": "n",
+    "bn": "রায়"
+  },
+  {
+    "w": "delightful",
+    "slug": "delightful",
+    "pos": "adj",
+    "bn": "আনন্দদায়ক"
+  },
+  {
+    "w": "demolish",
+    "slug": "demolish",
+    "pos": "v",
+    "bn": "ভূমিসাৎ করা"
+  },
+  {
+    "w": "Denmark",
+    "slug": "denmark",
+    "pos": "n",
+    "bn": "ডেনমার্ক"
+  },
+  {
+    "w": "Dennis",
+    "slug": "dennis",
+    "pos": "n",
+    "bn": "ডেনিস"
+  },
+  {
+    "w": "derby",
+    "slug": "derby",
+    "pos": "n",
+    "bn": "ইংল্যাণ্ডের বিখ্যাত ঘোড়দৌড়"
+  },
+  {
+    "w": "Derek",
+    "slug": "derek",
+    "pos": "n",
+    "bn": "ডেরেক"
+  },
+  {
+    "w": "despair",
+    "slug": "despair",
+    "pos": "n",
+    "bn": "হতাশা"
+  },
+  {
+    "w": "developed",
+    "slug": "developed",
+    "pos": "adj",
+    "bn": "উন্নত"
+  },
+  {
+    "w": "Devon",
+    "slug": "devon",
+    "pos": "n",
+    "bn": "ডেভন"
+  },
+  {
+    "w": "devoted",
+    "slug": "devoted",
+    "pos": "adj",
+    "bn": "অনুগত"
+  },
+  {
+    "w": "Diana",
+    "slug": "diana",
+    "pos": "n",
+    "bn": "ডায়ানা"
+  },
+  {
+    "w": "Dick",
+    "slug": "dick",
+    "pos": "n",
+    "bn": "ডিক"
+  },
+  {
+    "w": "diesel",
+    "slug": "diesel",
+    "pos": "n",
+    "bn": "ডিজেল"
+  },
+  {
+    "w": "disciplinary",
+    "slug": "disciplinary",
+    "pos": "adj",
+    "bn": "শাস্তিমূলক"
+  },
+  {
+    "w": "distinguished",
+    "slug": "distinguished",
+    "pos": "adj",
+    "bn": "বিশিষ্ট"
+  },
+  {
+    "w": "dividend",
+    "slug": "dividend",
+    "pos": "n",
+    "bn": "ভাজ্য"
+  },
+  {
+    "w": "dock",
+    "slug": "dock",
+    "pos": "n",
+    "bn": "পোতাশ্রয়"
+  },
+  {
+    "w": "dolphin",
+    "slug": "dolphin",
+    "pos": "n",
+    "bn": "তিমি-জাতীয় স্তন্যপায়ী সামুদ্রিক প্রাণী"
+  },
+  {
+    "w": "don",
+    "slug": "don",
+    "pos": "n",
+    "bn": "ডন"
+  },
+  {
+    "w": "Donald",
+    "slug": "donald",
+    "pos": "n",
+    "bn": "ডোনাল্ড"
+  },
+  {
+    "w": "Dorothy",
+    "slug": "dorothy",
+    "pos": "n",
+    "bn": "ডরোথি"
+  },
+  {
+    "w": "doubtful",
+    "slug": "doubtful",
+    "pos": "adj",
+    "bn": "সন্দিহান"
+  },
+  {
+    "w": "Douglas",
+    "slug": "douglas",
+    "pos": "n",
+    "bn": "ডগলাস"
+  },
+  {
+    "w": "Dr",
+    "slug": "dr",
+    "pos": "n",
+    "bn": "ডঃ"
+  },
+  {
+    "w": "dreadful",
+    "slug": "dreadful",
+    "pos": "adj",
+    "bn": "দরদ"
+  },
+  {
+    "w": "dressing",
+    "slug": "dressing",
+    "pos": "n",
+    "bn": "পরিধাবন"
+  },
+  {
+    "w": "Du",
+    "slug": "du",
+    "pos": "n",
+    "bn": "ডু"
+  },
+  {
+    "w": "Dublin",
+    "slug": "dublin",
+    "pos": "n",
+    "bn": "ডাবলিন"
+  },
+  {
+    "w": "duke",
+    "slug": "duke",
+    "pos": "n",
+    "bn": "আভিজাত্যের সর্বোচ্চ খেতাবধারী ব্যক্তি"
+  },
+  {
+    "w": "Duncan",
+    "slug": "duncan",
+    "pos": "n",
+    "bn": "ডানকান"
+  },
+  {
+    "w": "Durham",
+    "slug": "durham",
+    "pos": "n",
+    "bn": "ডারহ্যাম"
+  },
+  {
+    "w": "dwelling",
+    "slug": "dwelling",
+    "pos": "n",
+    "bn": "কায়"
+  },
+  {
+    "w": "earl",
+    "slug": "earl",
+    "pos": "n",
+    "bn": "আর্ল"
+  },
+  {
+    "w": "easter",
+    "slug": "easter",
+    "pos": "n",
+    "bn": "যীশুর পুনর্ভ্যুত্থানের পর্ববিশেষ"
+  },
+  {
+    "w": "EC",
+    "slug": "ec",
+    "pos": "n",
+    "bn": "ইউরোপীয় সম্প্রদায়"
+  },
+  {
+    "w": "Ed",
+    "slug": "ed",
+    "pos": "n",
+    "bn": "এড"
+  },
+  {
+    "w": "Edinburgh",
+    "slug": "edinburgh",
+    "pos": "n",
+    "bn": "এডিনবরা"
+  },
+  {
+    "w": "Edward",
+    "slug": "edward",
+    "pos": "n",
+    "bn": "এডওয়ার্ড"
+  },
+  {
+    "w": "Edwards",
+    "slug": "edwards",
+    "pos": "n",
+    "bn": "এডওয়ার্ডস"
+  },
+  {
+    "w": "EEC",
+    "slug": "eec",
+    "pos": "n",
+    "bn": "ইউরোপীয় অর্থনৈতিক সম্প্রদায়"
+  },
+  {
+    "w": "eg",
+    "slug": "eg",
+    "pos": "adv",
+    "bn": "যেমন"
+  },
+  {
+    "w": "Egypt",
+    "slug": "egypt",
+    "pos": "n",
+    "bn": "মিশর"
+  },
+  {
+    "w": "eighteenth",
+    "slug": "eighteenth",
+    "pos": "n",
+    "bn": "অষ্টাদশ"
+  },
+  {
+    "w": "eldest",
+    "slug": "eldest",
+    "pos": "n",
+    "bn": "জ্যেষ্ঠ"
+  },
+  {
+    "w": "Eleanor",
+    "slug": "eleanor",
+    "pos": "n",
+    "bn": "এলিনর"
+  },
+  {
+    "w": "electorate",
+    "slug": "electorate",
+    "pos": "n",
+    "bn": "নির্বাচকমণ্ডলী"
+  },
+  {
+    "w": "Eliot",
+    "slug": "eliot",
+    "pos": "n",
+    "bn": "এলিয়ট"
+  },
+  {
+    "w": "Elizabeth",
+    "slug": "elizabeth",
+    "pos": "n",
+    "bn": "এলিজাবেথ"
+  },
+  {
+    "w": "Ellen",
+    "slug": "ellen",
+    "pos": "n",
+    "bn": "এলেন"
+  },
+  {
+    "w": "Emily",
+    "slug": "emily",
+    "pos": "n",
+    "bn": "এমিলি"
+  },
+  {
+    "w": "Emma",
+    "slug": "emma",
+    "pos": "n",
+    "bn": "এমা"
+  },
+  {
+    "w": "emphasise",
+    "slug": "emphasise",
+    "pos": "v",
+    "bn": "জোর দেওয়া"
+  },
+  {
+    "w": "enclose",
+    "slug": "enclose",
+    "pos": "v",
+    "bn": "ঘেরাও করা বা অবরুদ্ধ করা"
+  },
+  {
+    "w": "England",
+    "slug": "england",
+    "pos": "n",
+    "bn": "ইংল্যান্ড"
+  },
+  {
+    "w": "Englishman",
+    "slug": "englishman",
+    "pos": "n",
+    "bn": "ইংরেজ"
+  },
+  {
+    "w": "enjoyment",
+    "slug": "enjoyment",
+    "pos": "n",
+    "bn": "উপভোগ"
+  },
+  {
+    "w": "entail",
+    "slug": "entail",
+    "pos": "v",
+    "bn": "অনিবার্য ফলস্বরূপ ঘটানো"
+  },
+  {
+    "w": "entitled",
+    "slug": "entitled",
+    "pos": "adj",
+    "bn": "এনটাইটেলমেন্টসহ"
+  },
+  {
+    "w": "envisage",
+    "slug": "envisage",
+    "pos": "v",
+    "bn": "বিবেচনা করা"
+  },
+  {
+    "w": "ER",
+    "slug": "er",
+    "pos": "n",
+    "bn": "জরুরি বিভাগ"
+  },
+  {
+    "w": "Eric",
+    "slug": "eric",
+    "pos": "n",
+    "bn": "এরিক"
+  },
+  {
+    "w": "erm",
+    "slug": "erm",
+    "pos": "interj",
+    "bn": "উম"
+  },
+  {
+    "w": "erosion",
+    "slug": "erosion",
+    "pos": "n",
+    "bn": "ক্ষয়সাধন"
+  },
+  {
+    "w": "Essex",
+    "slug": "essex",
+    "pos": "n",
+    "bn": "এসেক্স"
+  },
+  {
+    "w": "established",
+    "slug": "established",
+    "pos": "adj",
+    "bn": "প্রতিষ্ঠিত"
+  },
+  {
+    "w": "Europe",
+    "slug": "europe",
+    "pos": "n",
+    "bn": "ইউরোপ"
+  },
+  {
+    "w": "Evans",
+    "slug": "evans",
+    "pos": "n",
+    "bn": "ইভান্স"
+  },
+  {
+    "w": "eventual",
+    "slug": "eventual",
+    "pos": "adj",
+    "bn": "ফলস্বরূপ সংঘটিত"
+  },
+  {
+    "w": "evidently",
+    "slug": "evidently",
+    "pos": "adv",
+    "bn": "স্পষ্টরূপে"
+  },
+  {
+    "w": "exclaim",
+    "slug": "exclaim",
+    "pos": "v",
+    "bn": "চিত্কার করে বলিয়া উঠা"
+  },
+  {
+    "w": "exemption",
+    "slug": "exemption",
+    "pos": "n",
+    "bn": "মুক্তি"
+  },
+  {
+    "w": "fa",
+    "slug": "fa",
+    "pos": "n",
+    "bn": "স্বরগ্রামের মধ্যম স্বরের নাম"
+  },
+  {
+    "w": "faint",
+    "slug": "faint",
+    "pos": "n",
+    "bn": "ভীরু"
+  },
+  {
+    "w": "fax",
+    "slug": "fax",
+    "pos": "n",
+    "bn": "ফ্যাক্স"
+  },
+  {
+    "w": "Feb",
+    "slug": "feb",
+    "pos": "n",
+    "bn": "ফেব"
+  },
+  {
+    "w": "federation",
+    "slug": "federation",
+    "pos": "n",
+    "bn": "যুক্তরাষ্ট্রীয় শাসনব্যবস্থা"
+  },
+  {
+    "w": "Ferguson",
+    "slug": "ferguson",
+    "pos": "n",
+    "bn": "ফার্গুসন"
+  },
+  {
+    "w": "ferry",
+    "slug": "ferry",
+    "pos": "n",
+    "bn": "ফেরি"
+  },
+  {
+    "w": "fetch",
+    "slug": "fetch",
+    "pos": "n",
+    "bn": "নিয়ে আসা"
+  },
+  {
+    "w": "fig",
+    "slug": "fig",
+    "pos": "n",
+    "bn": "পোশাক"
+  },
+  {
+    "w": "fisherman",
+    "slug": "fisherman",
+    "pos": "n",
+    "bn": "জেলে"
+  },
+  {
+    "w": "fitting",
+    "slug": "fitting",
+    "pos": "adj",
+    "bn": "যথাযথ"
+  },
+  {
+    "w": "flick",
+    "slug": "flick",
+    "pos": "n",
+    "bn": "টোকা"
+  },
+  {
+    "w": "fling",
+    "slug": "fling",
+    "pos": "n",
+    "bn": "চেষ্টা"
+  },
+  {
+    "w": "flock",
+    "slug": "flock",
+    "pos": "n",
+    "bn": "পশম"
+  },
+  {
+    "w": "flush",
+    "slug": "flush",
+    "pos": "n",
+    "bn": "যুড়ত করে উড়ে যাওয়া"
+  },
+  {
+    "w": "fog",
+    "slug": "fog",
+    "pos": "n",
+    "bn": "কুয়াশা"
+  },
+  {
+    "w": "folly",
+    "slug": "folly",
+    "pos": "n",
+    "bn": "মূর্খতা"
+  },
+  {
+    "w": "foolish",
+    "slug": "foolish",
+    "pos": "adj",
+    "bn": "মূর্খ"
+  },
+  {
+    "w": "ford",
+    "slug": "ford",
+    "pos": "n",
+    "bn": "নদীর অগভীর অংশ"
+  },
+  {
+    "w": "formidable",
+    "slug": "formidable",
+    "pos": "adj",
+    "bn": "ভয়ংকর"
+  },
+  {
+    "w": "fortnight",
+    "slug": "fortnight",
+    "pos": "n",
+    "bn": "একপক্ষ"
+  },
+  {
+    "w": "Forwards",
+    "slug": "forwards",
+    "pos": "adv",
+    "bn": "সম্মুখে"
+  },
+  {
+    "w": "France",
+    "slug": "france",
+    "pos": "n",
+    "bn": "ফ্রান্স"
+  },
+  {
+    "w": "Francis",
+    "slug": "francis",
+    "pos": "n",
+    "bn": "ফ্রান্সিস"
+  },
+  {
+    "w": "frank",
+    "slug": "frank",
+    "pos": "adj",
+    "bn": "সরল"
+  },
+  {
+    "w": "Fred",
+    "slug": "fred",
+    "pos": "n",
+    "bn": "ফ্রেড"
+  },
+  {
+    "w": "Freud",
+    "slug": "freud",
+    "pos": "n",
+    "bn": "ফ্রয়েড"
+  },
+  {
+    "w": "frontier",
+    "slug": "frontier",
+    "pos": "n",
+    "bn": "সীমান্ত অঞ্চল"
+  },
+  {
+    "w": "frown",
+    "slug": "frown",
+    "pos": "n",
+    "bn": "ভুরু কোঁচকানো"
+  },
+  {
+    "w": "Ft",
+    "slug": "ft",
+    "pos": "n",
+    "bn": "ফুট"
+  },
+  {
+    "w": "furnish",
+    "slug": "furnish",
+    "pos": "v",
+    "bn": "কোনো কিছু নাগালে এনে দেওয়া"
+  },
+  {
+    "w": "fury",
+    "slug": "fury",
+    "pos": "n",
+    "bn": "উত্তেজনা"
+  },
+  {
+    "w": "Gabriel",
+    "slug": "gabriel",
+    "pos": "n",
+    "bn": "গাব্রিয়েল"
+  },
+  {
+    "w": "gall",
+    "slug": "gall",
+    "pos": "n",
+    "bn": "ঘা"
+  },
+  {
+    "w": "gardener",
+    "slug": "gardener",
+    "pos": "n",
+    "bn": "মালী"
+  },
+  {
+    "w": "garment",
+    "slug": "garment",
+    "pos": "n",
+    "bn": "ভিন্ন ভিন্ন অঙ্গের পোশাক"
+  },
+  {
+    "w": "Gary",
+    "slug": "gary",
+    "pos": "n",
+    "bn": "গ্যারি"
+  },
+  {
+    "w": "gastric",
+    "slug": "gastric",
+    "pos": "adj",
+    "bn": "পাকস্থলি সংক্রান্ত"
+  },
+  {
+    "w": "Gaulle",
+    "slug": "gaulle",
+    "pos": "n",
+    "bn": "গল"
+  },
+  {
+    "w": "Geneva",
+    "slug": "geneva",
+    "pos": "n",
+    "bn": "জেনেভা"
+  },
+  {
+    "w": "Geoffrey",
+    "slug": "geoffrey",
+    "pos": "n",
+    "bn": "জেফ্রি"
+  },
+  {
+    "w": "geographical",
+    "slug": "geographical",
+    "pos": "adj",
+    "bn": "ভৌগোলিক"
+  },
+  {
+    "w": "George",
+    "slug": "george",
+    "pos": "n",
+    "bn": "জর্জ"
+  },
+  {
+    "w": "Germany",
+    "slug": "germany",
+    "pos": "n",
+    "bn": "জার্মানি"
+  },
+  {
+    "w": "Gibson",
+    "slug": "gibson",
+    "pos": "n",
+    "bn": "গিবসন"
+  },
+  {
+    "w": "Gilbert",
+    "slug": "gilbert",
+    "pos": "n",
+    "bn": "গিলবার্ট"
+  },
+  {
+    "w": "glare",
+    "slug": "glare",
+    "pos": "n",
+    "bn": "ঝলসে ওঠা"
+  },
+  {
+    "w": "Glasgow",
+    "slug": "glasgow",
+    "pos": "n",
+    "bn": "গ্লাসগো"
+  },
+  {
+    "w": "Gloucester",
+    "slug": "gloucester",
+    "pos": "n",
+    "bn": "গ্লস্টার"
+  },
+  {
+    "w": "Gloucestershire",
+    "slug": "gloucestershire",
+    "pos": "n",
+    "bn": "গ্লস্টারশায়ার"
+  },
+  {
+    "w": "Gorbachev",
+    "slug": "gorbachev",
+    "pos": "n",
+    "bn": "গর্বাচেভ"
+  },
+  {
+    "w": "Gordon",
+    "slug": "gordon",
+    "pos": "n",
+    "bn": "গর্ডন"
+  },
+  {
+    "w": "Gothic",
+    "slug": "gothic",
+    "pos": "adj",
+    "bn": "গথিক"
+  },
+  {
+    "w": "Gould",
+    "slug": "gould",
+    "pos": "n",
+    "bn": "গোল্ড"
+  },
+  {
+    "w": "governing",
+    "slug": "governing",
+    "pos": "adj",
+    "bn": "শাসক"
+  },
+  {
+    "w": "gown",
+    "slug": "gown",
+    "pos": "n",
+    "bn": "গাউন"
+  },
+  {
+    "w": "gp",
+    "slug": "gp",
+    "pos": "n",
+    "bn": "জিপি"
+  },
+  {
+    "w": "gradual",
+    "slug": "gradual",
+    "pos": "adj",
+    "bn": "শনৈঃ শনৈঃ"
+  },
+  {
+    "w": "graham",
+    "slug": "graham",
+    "pos": "n",
+    "bn": "গ্রাহাম"
+  },
+  {
+    "w": "gravel",
+    "slug": "gravel",
+    "pos": "n",
+    "bn": "নুড়িপাথর"
+  },
+  {
+    "w": "greater",
+    "slug": "greater",
+    "pos": "adj",
+    "bn": "অধিক"
+  },
+  {
+    "w": "Greece",
+    "slug": "greece",
+    "pos": "n",
+    "bn": "গ্রীস"
+  },
+  {
+    "w": "Gregory",
+    "slug": "gregory",
+    "pos": "n",
+    "bn": "গ্রেগরি"
+  },
+  {
+    "w": "grim",
+    "slug": "grim",
+    "pos": "adj",
+    "bn": "হিংস্র"
+  },
+  {
+    "w": "grouping",
+    "slug": "grouping",
+    "pos": "n",
+    "bn": "গোষ্ঠী"
+  },
+  {
+    "w": "guild",
+    "slug": "guild",
+    "pos": "n",
+    "bn": "গিল্ড"
+  },
+  {
+    "w": "Guinness",
+    "slug": "guinness",
+    "pos": "n",
+    "bn": "গীনিস"
+  },
+  {
+    "w": "Hamilton",
+    "slug": "hamilton",
+    "pos": "n",
+    "bn": "হ্যামিলটন"
+  },
+  {
+    "w": "Hampshire",
+    "slug": "hampshire",
+    "pos": "n",
+    "bn": "হ্যাম্পশায়ার"
+  },
+  {
+    "w": "handicap",
+    "slug": "handicap",
+    "pos": "n",
+    "bn": "অসুবিধায় ফেলা"
+  },
+  {
+    "w": "handicapped",
+    "slug": "handicapped",
+    "pos": "adj",
+    "bn": "বিকলাঙ্গ"
+  },
+  {
+    "w": "Harold",
+    "slug": "harold",
+    "pos": "n",
+    "bn": "হ্যারল্ড"
+  },
+  {
+    "w": "Harriet",
+    "slug": "harriet",
+    "pos": "n",
+    "bn": "হ্যারিয়েট"
+  },
+  {
+    "w": "Harris",
+    "slug": "harris",
+    "pos": "n",
+    "bn": "হ্যারিস"
+  },
+  {
+    "w": "Harrison",
+    "slug": "harrison",
+    "pos": "n",
+    "bn": "হ্যারিসন"
+  },
+  {
+    "w": "Harry",
+    "slug": "harry",
+    "pos": "n",
+    "bn": "হ্যারি"
+  },
+  {
+    "w": "Harvey",
+    "slug": "harvey",
+    "pos": "n",
+    "bn": "হার্ভি"
+  },
+  {
+    "w": "haul",
+    "slug": "haul",
+    "pos": "n",
+    "bn": "টান"
+  },
+  {
+    "w": "heading",
+    "slug": "heading",
+    "pos": "n",
+    "bn": "শিরনাম"
+  },
+  {
+    "w": "headmaster",
+    "slug": "headmaster",
+    "pos": "n",
+    "bn": "প্রধানশিক্ষক"
+  },
+  {
+    "w": "heap",
+    "slug": "heap",
+    "pos": "n",
+    "bn": "স্তুপ"
+  },
+  {
+    "w": "heir",
+    "slug": "heir",
+    "pos": "n",
+    "bn": "উত্তরাধিকারী"
+  },
+  {
+    "w": "Helen",
+    "slug": "helen",
+    "pos": "n",
+    "bn": "হেলেন"
+  },
+  {
+    "w": "hemisphere",
+    "slug": "hemisphere",
+    "pos": "n",
+    "bn": "গোলার্ধ"
+  },
+  {
+    "w": "Henry",
+    "slug": "henry",
+    "pos": "n",
+    "bn": "হেনরি"
+  },
+  {
+    "w": "Herbert",
+    "slug": "herbert",
+    "pos": "n",
+    "bn": "হার্বার্ট"
+  },
+  {
+    "w": "herd",
+    "slug": "herd",
+    "pos": "n",
+    "bn": "পশুপালক"
+  },
+  {
+    "w": "Hereford",
+    "slug": "hereford",
+    "pos": "n",
+    "bn": "হিয়ারফোর্ড"
+  },
+  {
+    "w": "hitherto",
+    "slug": "hitherto",
+    "pos": "adv",
+    "bn": "এযাবৎ"
+  },
+  {
+    "w": "Hitler",
+    "slug": "hitler",
+    "pos": "n",
+    "bn": "হিটলার"
+  },
+  {
+    "w": "HIV",
+    "slug": "hiv",
+    "pos": "n",
+    "bn": "এইচআইভি"
+  },
+  {
+    "w": "holding",
+    "slug": "holding",
+    "pos": "n",
+    "bn": "ধারণ"
+  },
+  {
+    "w": "Holland",
+    "slug": "holland",
+    "pos": "n",
+    "bn": "হল্যান্ড"
+  },
+  {
+    "w": "holly",
+    "slug": "holly",
+    "pos": "n",
+    "bn": "হলি"
+  },
+  {
+    "w": "Hollywood",
+    "slug": "hollywood",
+    "pos": "n",
+    "bn": "হলিউড"
+  },
+  {
+    "w": "hon",
+    "slug": "hon",
+    "pos": "n",
+    "bn": "প্রিয়"
+  },
+  {
+    "w": "housewife",
+    "slug": "housewife",
+    "pos": "n",
+    "bn": "গৃহিনী"
+  },
+  {
+    "w": "Howard",
+    "slug": "howard",
+    "pos": "n",
+    "bn": "হাওয়ার্ড"
+  },
+  {
+    "w": "Hp",
+    "slug": "hp",
+    "pos": "n",
+    "bn": "অশ্বশক্তি"
+  },
+  {
+    "w": "Hugh",
+    "slug": "hugh",
+    "pos": "n",
+    "bn": "হিউ"
+  },
+  {
+    "w": "Hughes",
+    "slug": "hughes",
+    "pos": "n",
+    "bn": "হিউজ"
+  },
+  {
+    "w": "hull",
+    "slug": "hull",
+    "pos": "n",
+    "bn": "তষু খোসা বা বহিরাবরণ"
+  },
+  {
+    "w": "Hungary",
+    "slug": "hungary",
+    "pos": "n",
+    "bn": "হাঙ্গেরি"
+  },
+  {
+    "w": "hut",
+    "slug": "hut",
+    "pos": "n",
+    "bn": "কুঁডেঘর"
+  },
+  {
+    "w": "Ian",
+    "slug": "ian",
+    "pos": "n",
+    "bn": "ইয়ান"
+  },
+  {
+    "w": "IBM",
+    "slug": "ibm",
+    "pos": "n",
+    "bn": "আইবিএম"
+  },
+  {
+    "w": "ICI",
+    "slug": "ici",
+    "pos": "n",
+    "bn": "আইসিআই"
+  },
+  {
+    "w": "ideally",
+    "slug": "ideally",
+    "pos": "adv",
+    "bn": "আদর্শভাবে"
+  },
+  {
+    "w": "ie",
+    "slug": "ie",
+    "pos": "adv",
+    "bn": "অর্থাৎ"
+  },
+  {
+    "w": "imaginative",
+    "slug": "imaginative",
+    "pos": "adj",
+    "bn": "কল্পনাপ্রবণ"
+  },
+  {
+    "w": "IMF",
+    "slug": "imf",
+    "pos": "n",
+    "bn": "আইএমএফ"
+  },
+  {
+    "w": "imperial",
+    "slug": "imperial",
+    "pos": "adj",
+    "bn": "সমরাজ্য-সংক্রান্ত"
+  },
+  {
+    "w": "Inc",
+    "slug": "inc",
+    "pos": "n",
+    "bn": "ইনকর্পোরেটেড"
+  },
+  {
+    "w": "incidentally",
+    "slug": "incidentally",
+    "pos": "adv",
+    "bn": "প্রসঙ্গক্রমে"
+  },
+  {
+    "w": "India",
+    "slug": "india",
+    "pos": "n",
+    "bn": "ভারতীয়"
+  },
+  {
+    "w": "indirectly",
+    "slug": "indirectly",
+    "pos": "adv",
+    "bn": "পরোক্ষভাবে"
+  },
+  {
+    "w": "inheritance",
+    "slug": "inheritance",
+    "pos": "n",
+    "bn": "উত্তরাধিকার"
+  },
+  {
+    "w": "injunction",
+    "slug": "injunction",
+    "pos": "n",
+    "bn": "কর্তৃপক্ষীয় নিষেধাজ্ঞা বা আদেশ"
+  },
+  {
+    "w": "inland",
+    "slug": "inland",
+    "pos": "adj",
+    "bn": "অন্তর্দেশীয়"
+  },
+  {
+    "w": "inn",
+    "slug": "inn",
+    "pos": "n",
+    "bn": "সরাইখানা"
+  },
+  {
+    "w": "invariably",
+    "slug": "invariably",
+    "pos": "adv",
+    "bn": "অপরিবর্তনীয়ভাবে"
+  },
+  {
+    "w": "Ipswich",
+    "slug": "ipswich",
+    "pos": "n",
+    "bn": "ইপসউইচ"
+  },
+  {
+    "w": "IRA",
+    "slug": "ira",
+    "pos": "n",
+    "bn": "আইআরএ"
+  },
+  {
+    "w": "Iran",
+    "slug": "iran",
+    "pos": "n",
+    "bn": "ইরান"
+  },
+  {
+    "w": "Iraq",
+    "slug": "iraq",
+    "pos": "n",
+    "bn": "ইরাক"
+  },
+  {
+    "w": "Ireland",
+    "slug": "ireland",
+    "pos": "n",
+    "bn": "আয়ারল্যাণ্ড"
+  },
+  {
+    "w": "Isabel",
+    "slug": "isabel",
+    "pos": "n",
+    "bn": "ইসাবেল"
+  },
+  {
+    "w": "isle",
+    "slug": "isle",
+    "pos": "n",
+    "bn": "ক্ষুদ্র দ্বীপ"
+  },
+  {
+    "w": "Israel",
+    "slug": "israel",
+    "pos": "n",
+    "bn": "ইজরায়েল"
+  },
+  {
+    "w": "Italy",
+    "slug": "italy",
+    "pos": "n",
+    "bn": "ইতালি"
+  },
+  {
+    "w": "Jack",
+    "slug": "jack",
+    "pos": "n",
+    "bn": "জ্যাক"
+  },
+  {
+    "w": "Jackson",
+    "slug": "jackson",
+    "pos": "n",
+    "bn": "জ্যাকসন"
+  },
+  {
+    "w": "James",
+    "slug": "james",
+    "pos": "n",
+    "bn": "জেমস"
+  },
+  {
+    "w": "Jan",
+    "slug": "jan",
+    "pos": "n",
+    "bn": "জানুয়ারী"
+  },
+  {
+    "w": "Jane",
+    "slug": "jane",
+    "pos": "n",
+    "bn": "জেন"
+  },
+  {
+    "w": "Japan",
+    "slug": "japan",
+    "pos": "n",
+    "bn": "জাপান"
+  },
+  {
+    "w": "Jason",
+    "slug": "jason",
+    "pos": "n",
+    "bn": "জেসন"
+  },
+  {
+    "w": "jean",
+    "slug": "jean",
+    "pos": "n",
+    "bn": "জিন কাপড়"
+  },
+  {
+    "w": "Jesus",
+    "slug": "jesus",
+    "pos": "n",
+    "bn": "যীশু"
+  },
+  {
+    "w": "jew",
+    "slug": "jew",
+    "pos": "n",
+    "bn": "ইহুদী"
+  },
+  {
+    "w": "Jim",
+    "slug": "jim",
+    "pos": "n",
+    "bn": "জিম"
+  },
+  {
+    "w": "jimmy",
+    "slug": "jimmy",
+    "pos": "n",
+    "bn": "জিমি"
+  },
+  {
+    "w": "Joan",
+    "slug": "joan",
+    "pos": "n",
+    "bn": "জোন"
+  },
+  {
+    "w": "Joe",
+    "slug": "joe",
+    "pos": "n",
+    "bn": "জো"
+  },
+  {
+    "w": "John",
+    "slug": "john",
+    "pos": "n",
+    "bn": "জন"
+  },
+  {
+    "w": "johnny",
+    "slug": "johnny",
+    "pos": "n",
+    "bn": "অলস বাবুগোছের লোক"
+  },
+  {
+    "w": "Johnson",
+    "slug": "johnson",
+    "pos": "n",
+    "bn": "জনসন"
+  },
+  {
+    "w": "jointly",
+    "slug": "jointly",
+    "pos": "adv",
+    "bn": "একত্রে"
+  },
+  {
+    "w": "Jonathan",
+    "slug": "jonathan",
+    "pos": "n",
+    "bn": "জোনাথন"
+  },
+  {
+    "w": "Jones",
+    "slug": "jones",
+    "pos": "n",
+    "bn": "জোন্স"
+  },
+  {
+    "w": "Jordan",
+    "slug": "jordan",
+    "pos": "n",
+    "bn": "জর্ডান"
+  },
+  {
+    "w": "Joseph",
+    "slug": "joseph",
+    "pos": "n",
+    "bn": "জোসেফ"
+  },
+  {
+    "w": "Joyce",
+    "slug": "joyce",
+    "pos": "n",
+    "bn": "জয়েস"
+  },
+  {
+    "w": "Julia",
+    "slug": "julia",
+    "pos": "n",
+    "bn": "জুলিয়া"
+  },
+  {
+    "w": "Julie",
+    "slug": "julie",
+    "pos": "n",
+    "bn": "জুলি"
+  },
+  {
+    "w": "Juliet",
+    "slug": "juliet",
+    "pos": "n",
+    "bn": "জুলিয়েট"
+  },
+  {
+    "w": "Karen",
+    "slug": "karen",
+    "pos": "n",
+    "bn": "কারেন"
+  },
+  {
+    "w": "Kate",
+    "slug": "kate",
+    "pos": "n",
+    "bn": "কেট"
+  },
+  {
+    "w": "Katherine",
+    "slug": "katherine",
+    "pos": "n",
+    "bn": "ক্যাথরিন"
+  },
+  {
+    "w": "keeper",
+    "slug": "keeper",
+    "pos": "n",
+    "bn": "রক্ষক"
+  },
+  {
+    "w": "Keith",
+    "slug": "keith",
+    "pos": "n",
+    "bn": "কিথ"
+  },
+  {
+    "w": "Kelly",
+    "slug": "kelly",
+    "pos": "n",
+    "bn": "কেলি"
+  },
+  {
+    "w": "ken",
+    "slug": "ken",
+    "pos": "n",
+    "bn": "দৃষ্টির সীমা"
+  },
+  {
+    "w": "Kennedy",
+    "slug": "kennedy",
+    "pos": "n",
+    "bn": "কেনেডি"
+  },
+  {
+    "w": "Kenneth",
+    "slug": "kenneth",
+    "pos": "n",
+    "bn": "কেনেথ"
+  },
+  {
+    "w": "Kent",
+    "slug": "kent",
+    "pos": "n",
+    "bn": "কেন্ট"
+  },
+  {
+    "w": "Kenya",
+    "slug": "kenya",
+    "pos": "n",
+    "bn": "কেনিয়া"
+  },
+  {
+    "w": "Kevin",
+    "slug": "kevin",
+    "pos": "n",
+    "bn": "কেভিন"
+  },
+  {
+    "w": "Keynes",
+    "slug": "keynes",
+    "pos": "n",
+    "bn": "কেইনস"
+  },
+  {
+    "w": "Kim",
+    "slug": "kim",
+    "pos": "n",
+    "bn": "কিম"
+  },
+  {
+    "w": "Kinnock",
+    "slug": "kinnock",
+    "pos": "n",
+    "bn": "কিনক"
+  },
+  {
+    "w": "km",
+    "slug": "km",
+    "pos": "n",
+    "bn": "কিমি"
+  },
+  {
+    "w": "kneel",
+    "slug": "kneel",
+    "pos": "v",
+    "bn": "নতুজান হওয়া"
+  },
+  {
+    "w": "knight",
+    "slug": "knight",
+    "pos": "n",
+    "bn": "নাইট"
+  },
+  {
+    "w": "knit",
+    "slug": "knit",
+    "pos": "n",
+    "bn": "বুনা"
+  },
+  {
+    "w": "knitting",
+    "slug": "knitting",
+    "pos": "n",
+    "bn": "সম্মিলন"
+  },
+  {
+    "w": "knot",
+    "slug": "knot",
+    "pos": "n",
+    "bn": "গ্রন্থি"
+  },
+  {
+    "w": "Korea",
+    "slug": "korea",
+    "pos": "n",
+    "bn": "কোরিয়া"
+  },
+  {
+    "w": "Kuwait",
+    "slug": "kuwait",
+    "pos": "n",
+    "bn": "কুয়েত"
+  },
+  {
+    "w": "la",
+    "slug": "la",
+    "pos": "n",
+    "bn": "লা"
+  },
+  {
+    "w": "lace",
+    "slug": "lace",
+    "pos": "n",
+    "bn": "ফিতে"
+  },
+  {
+    "w": "lamb",
+    "slug": "lamb",
+    "pos": "n",
+    "bn": "মেষশাবক"
+  },
+  {
+    "w": "Lamont",
+    "slug": "lamont",
+    "pos": "n",
+    "bn": "ল্যামন্ট"
+  },
+  {
+    "w": "Lancashire",
+    "slug": "lancashire",
+    "pos": "n",
+    "bn": "ল্যাঙ্ক্যাশায়ার"
+  },
+  {
+    "w": "Lancaster",
+    "slug": "lancaster",
+    "pos": "n",
+    "bn": "ল্যাঙ্কাস্টার"
+  },
+  {
+    "w": "landowner",
+    "slug": "landowner",
+    "pos": "n",
+    "bn": "জমির মালিক"
+  },
+  {
+    "w": "Laura",
+    "slug": "laura",
+    "pos": "n",
+    "bn": "লরা"
+  },
+  {
+    "w": "Lawrence",
+    "slug": "lawrence",
+    "pos": "n",
+    "bn": "লরেন্স"
+  },
+  {
+    "w": "lb",
+    "slug": "lb",
+    "pos": "n",
+    "bn": "পাউন্ড"
+  },
+  {
+    "w": "lea",
+    "slug": "lea",
+    "pos": "n",
+    "bn": "বিস্তীর্ণ বা উন্মুক্ত প্রান্তর"
+  },
+  {
+    "w": "lease",
+    "slug": "lease",
+    "pos": "v",
+    "bn": "ইজারা"
+  },
+  {
+    "w": "Lebanon",
+    "slug": "lebanon",
+    "pos": "n",
+    "bn": "লেবানন"
+  },
+  {
+    "w": "lee",
+    "slug": "lee",
+    "pos": "n",
+    "bn": "বাতাসের বিরুদ্ধে আচ্ছাদন বা ঢাকা"
+  },
+  {
+    "w": "Leeds",
+    "slug": "leeds",
+    "pos": "n",
+    "bn": "লীডস"
+  },
+  {
+    "w": "Leicester",
+    "slug": "leicester",
+    "pos": "n",
+    "bn": "লেস্টের"
+  },
+  {
+    "w": "Leonard",
+    "slug": "leonard",
+    "pos": "n",
+    "bn": "লিওনার্ড"
+  },
+  {
+    "w": "let's",
+    "slug": "lets",
+    "pos": "v",
+    "bn": "চলো"
+  },
+  {
+    "w": "Lewis",
+    "slug": "lewis",
+    "pos": "n",
+    "bn": "লুইস"
+  },
+  {
+    "w": "liaison",
+    "slug": "liaison",
+    "pos": "n",
+    "bn": "মৈত্রী"
+  },
+  {
+    "w": "librarian",
+    "slug": "librarian",
+    "pos": "n",
+    "bn": "গ্রন্থাগারিক"
+  },
+  {
+    "w": "lid",
+    "slug": "lid",
+    "pos": "n",
+    "bn": "ঢাকনা"
+  },
+  {
+    "w": "lied",
+    "slug": "lied",
+    "pos": "n",
+    "bn": "রোমান্টিক যুগের জার্মান গান"
+  },
+  {
+    "w": "lifespan",
+    "slug": "lifespan",
+    "pos": "n",
+    "bn": "জীবনের দীর্ঘতম মেয়াদ"
+  },
+  {
+    "w": "lily",
+    "slug": "lily",
+    "pos": "n",
+    "bn": "লিলিফুল"
+  },
+  {
+    "w": "Linda",
+    "slug": "linda",
+    "pos": "n",
+    "bn": "লিন্ডা"
+  },
+  {
+    "w": "Lisa",
+    "slug": "lisa",
+    "pos": "n",
+    "bn": "লিসা"
+  },
+  {
+    "w": "Liverpool",
+    "slug": "liverpool",
+    "pos": "n",
+    "bn": "লিভারপুল"
+  },
+  {
+    "w": "Liz",
+    "slug": "liz",
+    "pos": "n",
+    "bn": "লিজ"
+  },
+  {
+    "w": "Lloyd",
+    "slug": "lloyd",
+    "pos": "n",
+    "bn": "লয়েড"
+  },
+  {
+    "w": "locality",
+    "slug": "locality",
+    "pos": "n",
+    "bn": "স্থান"
+  },
+  {
+    "w": "loch",
+    "slug": "loch",
+    "pos": "n",
+    "bn": "হ্রদ"
+  },
+  {
+    "w": "locomotive",
+    "slug": "locomotive",
+    "pos": "n",
+    "bn": "লোকোমোটিভ"
+  },
+  {
+    "w": "lodge",
+    "slug": "lodge",
+    "pos": "n",
+    "bn": "লজ"
+  },
+  {
+    "w": "London",
+    "slug": "london",
+    "pos": "n",
+    "bn": "লন্ডন"
+  },
+  {
+    "w": "longer",
+    "slug": "longer",
+    "pos": "n",
+    "bn": "আর"
+  },
+  {
+    "w": "Lords",
+    "slug": "lords",
+    "pos": "n",
+    "bn": "লর্ডস"
+  },
+  {
+    "w": "lordship",
+    "slug": "lordship",
+    "pos": "n",
+    "bn": "শাসন"
+  },
+  {
+    "w": "Lothian",
+    "slug": "lothian",
+    "pos": "n",
+    "bn": "লোথিয়ান"
+  },
+  {
+    "w": "Louis",
+    "slug": "louis",
+    "pos": "n",
+    "bn": "লুই"
+  },
+  {
+    "w": "Louise",
+    "slug": "louise",
+    "pos": "n",
+    "bn": "লুইজ"
+  },
+  {
+    "w": "lounge",
+    "slug": "lounge",
+    "pos": "n",
+    "bn": "ধীরমন্থর গতিতে চলা"
+  },
+  {
+    "w": "Ltd",
+    "slug": "ltd",
+    "pos": "n",
+    "bn": "লিমিটেড"
+  },
+  {
+    "w": "Lucy",
+    "slug": "lucy",
+    "pos": "n",
+    "bn": "লুসি"
+  },
+  {
+    "w": "Luke",
+    "slug": "luke",
+    "pos": "n",
+    "bn": "লুক"
+  },
+  {
+    "w": "Maastricht",
+    "slug": "maastricht",
+    "pos": "n",
+    "bn": "মাস্ট্রিক্ট"
+  },
+  {
+    "w": "Macdonald",
+    "slug": "macdonald",
+    "pos": "n",
+    "bn": "ম্যাকডোনাল্ড"
+  },
+  {
+    "w": "Madame",
+    "slug": "madame",
+    "pos": "n",
+    "bn": "মিসেস"
+  },
+  {
+    "w": "Maggie",
+    "slug": "maggie",
+    "pos": "n",
+    "bn": "ম্যাগি"
+  },
+  {
+    "w": "maid",
+    "slug": "maid",
+    "pos": "n",
+    "bn": "দাসী"
+  },
+  {
+    "w": "mainframe",
+    "slug": "mainframe",
+    "pos": "n",
+    "bn": "বড় কম্পিউটারের অন্য নাম"
+  },
+  {
+    "w": "majesty",
+    "slug": "majesty",
+    "pos": "n",
+    "bn": "মর্যাদা"
+  },
+  {
+    "w": "Malcolm",
+    "slug": "malcolm",
+    "pos": "n",
+    "bn": "ম্যালকম"
+  },
+  {
+    "w": "mammal",
+    "slug": "mammal",
+    "pos": "n",
+    "bn": "স্তন্যপায়ী জীব"
+  },
+  {
+    "w": "managerial",
+    "slug": "managerial",
+    "pos": "adj",
+    "bn": "পরিচালনাসংক্রান্ত"
+  },
+  {
+    "w": "managing",
+    "slug": "managing",
+    "pos": "adj",
+    "bn": "পরিচালক"
+  },
+  {
+    "w": "Manchester",
+    "slug": "manchester",
+    "pos": "n",
+    "bn": "ম্যানচেস্টার"
+  },
+  {
+    "w": "manor",
+    "slug": "manor",
+    "pos": "n",
+    "bn": "জমিদারি"
+  },
+  {
+    "w": "Marcus",
+    "slug": "marcus",
+    "pos": "n",
+    "bn": "মার্কাস"
+  },
+  {
+    "w": "Margaret",
+    "slug": "margaret",
+    "pos": "n",
+    "bn": "মার্গারেট"
+  },
+  {
+    "w": "Maria",
+    "slug": "maria",
+    "pos": "n",
+    "bn": "মারিয়া"
+  },
+  {
+    "w": "Marie",
+    "slug": "marie",
+    "pos": "n",
+    "bn": "মারি"
+  },
+  {
+    "w": "marked",
+    "slug": "marked",
+    "pos": "adj",
+    "bn": "চিহ্নিত"
+  },
+  {
+    "w": "Marshall",
+    "slug": "marshall",
+    "pos": "n",
+    "bn": "মার্শাল"
+  },
+  {
+    "w": "martin",
+    "slug": "martin",
+    "pos": "n",
+    "bn": "পক্ষিবিশেষ"
+  },
+  {
+    "w": "marvellous",
+    "slug": "marvellous",
+    "pos": "adj",
+    "bn": "অবিশ্বাস্য"
+  },
+  {
+    "w": "Marx",
+    "slug": "marx",
+    "pos": "n",
+    "bn": "মার্ক্স"
+  },
+  {
+    "w": "Marxist",
+    "slug": "marxist",
+    "pos": "n",
+    "bn": "মার্কসের মতানুগামী ব্যক্তি"
+  },
+  {
+    "w": "Mary",
+    "slug": "mary",
+    "pos": "n",
+    "bn": "ম্যারি"
+  },
+  {
+    "w": "Matthew",
+    "slug": "matthew",
+    "pos": "n",
+    "bn": "ম্যাথিউ"
+  },
+  {
+    "w": "maturity",
+    "slug": "maturity",
+    "pos": "n",
+    "bn": "পরিপক্বতা"
+  },
+  {
+    "w": "Maurice",
+    "slug": "maurice",
+    "pos": "n",
+    "bn": "মরিস"
+  },
+  {
+    "w": "max",
+    "slug": "max",
+    "pos": "n",
+    "bn": "সবের্াচ্চ"
+  },
+  {
+    "w": "maxwell",
+    "slug": "maxwell",
+    "pos": "n",
+    "bn": "ম্যাক্সওয়েল"
+  },
+  {
+    "w": "memorandum",
+    "slug": "memorandum",
+    "pos": "n",
+    "bn": "স্মারকলিপি"
+  },
+  {
+    "w": "Merseyside",
+    "slug": "merseyside",
+    "pos": "n",
+    "bn": "মার্সিসাইড"
+  },
+  {
+    "w": "metropolitan",
+    "slug": "metropolitan",
+    "pos": "adj",
+    "bn": "রাজধানী সম্বন্ধীয়"
+  },
+  {
+    "w": "Mexico",
+    "slug": "mexico",
+    "pos": "n",
+    "bn": "মেক্সিকো"
+  },
+  {
+    "w": "mhm",
+    "slug": "mhm",
+    "pos": "interj",
+    "bn": "হুম"
+  },
+  {
+    "w": "Michael",
+    "slug": "michael",
+    "pos": "n",
+    "bn": "মিখাইল"
+  },
+  {
+    "w": "mick",
+    "slug": "mick",
+    "pos": "n",
+    "bn": "আইরিশম্যান"
+  },
+  {
+    "w": "middle-class",
+    "slug": "middle-class",
+    "pos": "adj",
+    "bn": "মধ্যম শ্রেণীর"
+  },
+  {
+    "w": "Middlesbrough",
+    "slug": "middlesbrough",
+    "pos": "n",
+    "bn": "মিডলসব্রো"
+  },
+  {
+    "w": "midland",
+    "slug": "midland",
+    "pos": "n",
+    "bn": "দেশের অভ্যন্তরবর্তী"
+  },
+  {
+    "w": "mighty",
+    "slug": "mighty",
+    "pos": "adj",
+    "bn": "শক্তিমান"
+  },
+  {
+    "w": "Mike",
+    "slug": "mike",
+    "pos": "n",
+    "bn": "মাইক"
+  },
+  {
+    "w": "miller",
+    "slug": "miller",
+    "pos": "n",
+    "bn": "জাঁতকলের মালিক বা চালক"
+  },
+  {
+    "w": "Milton",
+    "slug": "milton",
+    "pos": "n",
+    "bn": "মিল্টন"
+  },
+  {
+    "w": "min",
+    "slug": "min",
+    "pos": "n",
+    "bn": "মন্ত্রী"
+  },
+  {
+    "w": "ministerial",
+    "slug": "ministerial",
+    "pos": "adj",
+    "bn": "মন্ত্রীসম্বন্ধীয়"
+  },
+  {
+    "w": "mist",
+    "slug": "mist",
+    "pos": "n",
+    "bn": "কুয়াশা"
+  },
+  {
+    "w": "mistress",
+    "slug": "mistress",
+    "pos": "n",
+    "bn": "উপপত্নী"
+  },
+  {
+    "w": "Mitchell",
+    "slug": "mitchell",
+    "pos": "n",
+    "bn": "মিচেল"
+  },
+  {
+    "w": "ml",
+    "slug": "ml",
+    "pos": "n",
+    "bn": "মিলি"
+  },
+  {
+    "w": "monarch",
+    "slug": "monarch",
+    "pos": "n",
+    "bn": "রাজা"
+  },
+  {
+    "w": "monarchy",
+    "slug": "monarchy",
+    "pos": "n",
+    "bn": "রাজতন্ত্র"
+  },
+  {
+    "w": "moor",
+    "slug": "moor",
+    "pos": "n",
+    "bn": "বিস্তর্ণ পতিত ভূমি"
+  },
+  {
+    "w": "Moore",
+    "slug": "moore",
+    "pos": "n",
+    "bn": "মুর"
+  },
+  {
+    "w": "morale",
+    "slug": "morale",
+    "pos": "n",
+    "bn": "মনোবল"
+  },
+  {
+    "w": "Morgan",
+    "slug": "morgan",
+    "pos": "n",
+    "bn": "মর্গান"
+  },
+  {
+    "w": "Morris",
+    "slug": "morris",
+    "pos": "n",
+    "bn": "মূরাদের অনুকরণে নৃত্যবিশেষ"
+  },
+  {
+    "w": "mosaic",
+    "slug": "mosaic",
+    "pos": "n",
+    "bn": "রঙ্গিন প্রস্তরাদি দ্বারা কারুকার্যবিশেষ"
+  },
+  {
+    "w": "Moscow",
+    "slug": "moscow",
+    "pos": "n",
+    "bn": "মস্কো"
+  },
+  {
+    "w": "motorway",
+    "slug": "motorway",
+    "pos": "n",
+    "bn": "মোটরওয়ে"
+  },
+  {
+    "w": "Mould",
+    "slug": "mould",
+    "pos": "n",
+    "bn": "ছাঁচ"
+  },
+  {
+    "w": "Mozart",
+    "slug": "mozart",
+    "pos": "n",
+    "bn": "মোৎসার্ট"
+  },
+  {
+    "w": "MP",
+    "slug": "mp",
+    "pos": "n",
+    "bn": "এমপি"
+  },
+  {
+    "w": "mucosa",
+    "slug": "mucosa",
+    "pos": "n",
+    "bn": "শ্লৈষ্মিক ঝিল্লী"
+  },
+  {
+    "w": "mug",
+    "slug": "mug",
+    "pos": "n",
+    "bn": "(অপ) বোকারাম"
+  },
+  {
+    "w": "mummy",
+    "slug": "mummy",
+    "pos": "n",
+    "bn": "শুকনো ও মসলা দ্বারা সংরক্ষিত শব"
+  },
+  {
+    "w": "murmur",
+    "slug": "murmur",
+    "pos": "n",
+    "bn": "কলকল শব্দ"
+  },
+  {
+    "w": "Murray",
+    "slug": "murray",
+    "pos": "n",
+    "bn": "মারি"
+  },
+  {
+    "w": "mutter",
+    "slug": "mutter",
+    "pos": "n",
+    "bn": "বিড়বিড় করিয়া কথা বলা"
+  },
+  {
+    "w": "nationalist",
+    "slug": "nationalist",
+    "pos": "n",
+    "bn": "স্বাদেশিক"
+  },
+  {
+    "w": "nationality",
+    "slug": "nationality",
+    "pos": "n",
+    "bn": "জাতীয়তা"
+  },
+  {
+    "w": "nato",
+    "slug": "nato",
+    "pos": "n",
+    "bn": "ন্যাটো"
+  },
+  {
+    "w": "neatly",
+    "slug": "neatly",
+    "pos": "adv",
+    "bn": "সুন্দরভাবে"
+  },
+  {
+    "w": "negligence",
+    "slug": "negligence",
+    "pos": "n",
+    "bn": "অযন্ত"
+  },
+  {
+    "w": "Neil",
+    "slug": "neil",
+    "pos": "n",
+    "bn": "নিল"
+  },
+  {
+    "w": "Nelson",
+    "slug": "nelson",
+    "pos": "n",
+    "bn": "নেলসন"
+  },
+  {
+    "w": "Netherlands",
+    "slug": "netherlands",
+    "pos": "n",
+    "bn": "নেদারল্যাণ্ডস"
+  },
+  {
+    "w": "Newcastle",
+    "slug": "newcastle",
+    "pos": "n",
+    "bn": "নিউক্যাসল"
+  },
+  {
+    "w": "newcomer",
+    "slug": "newcomer",
+    "pos": "n",
+    "bn": "আগন্তুক"
+  },
+  {
+    "w": "Newman",
+    "slug": "newman",
+    "pos": "n",
+    "bn": "নিউম্যান"
+  },
+  {
+    "w": "newton",
+    "slug": "newton",
+    "pos": "n",
+    "bn": "বলের একক"
+  },
+  {
+    "w": "NHS",
+    "slug": "nhs",
+    "pos": "n",
+    "bn": "এনএইচএস"
+  },
+  {
+    "w": "Nicholas",
+    "slug": "nicholas",
+    "pos": "n",
+    "bn": "নিকোলাস"
+  },
+  {
+    "w": "Nicholson",
+    "slug": "nicholson",
+    "pos": "n",
+    "bn": "নিকোলসন"
+  },
+  {
+    "w": "nick",
+    "slug": "nick",
+    "pos": "n",
+    "bn": "নিক"
+  },
+  {
+    "w": "Nigel",
+    "slug": "nigel",
+    "pos": "n",
+    "bn": "নাইজেল"
+  },
+  {
+    "w": "nineteenth",
+    "slug": "nineteenth",
+    "pos": "n",
+    "bn": "উনবিংশতিতম"
+  },
+  {
+    "w": "no-one",
+    "slug": "no-one",
+    "pos": "pron",
+    "bn": "কেউ না"
+  },
+  {
+    "w": "Norfolk",
+    "slug": "norfolk",
+    "pos": "n",
+    "bn": "নরফোক"
+  },
+  {
+    "w": "norman",
+    "slug": "norman",
+    "pos": "n",
+    "bn": "নর্মাণ্ডির অধিবাসী"
+  },
+  {
+    "w": "north-east",
+    "slug": "north-east",
+    "pos": "adv",
+    "bn": "ঈশান"
+  },
+  {
+    "w": "north-west",
+    "slug": "north-west",
+    "pos": "adv",
+    "bn": "উত্তর-পশ্চিম"
+  },
+  {
+    "w": "Norway",
+    "slug": "norway",
+    "pos": "n",
+    "bn": "নরওয়ে"
+  },
+  {
+    "w": "Norwich",
+    "slug": "norwich",
+    "pos": "n",
+    "bn": "নরউইচ"
+  },
+  {
+    "w": "Nottingham",
+    "slug": "nottingham",
+    "pos": "n",
+    "bn": "নটিংহাম"
+  },
+  {
+    "w": "Nov",
+    "slug": "nov",
+    "pos": "n",
+    "bn": "নভেম্বর"
+  },
+  {
+    "w": "NT",
+    "slug": "nt",
+    "pos": "n",
+    "bn": "ন্যাশনাল ট্রাস্ট"
+  },
+  {
+    "w": "nuisance",
+    "slug": "nuisance",
+    "pos": "n",
+    "bn": "অসুবিধাজনক বা ক্ষতিকর কোনো কিছু"
+  },
+  {
+    "w": "obliged",
+    "slug": "obliged",
+    "pos": "adj",
+    "bn": "কৃতজ্ঞ"
+  },
+  {
+    "w": "occupational",
+    "slug": "occupational",
+    "pos": "adj",
+    "bn": "পেশাগত"
+  },
+  {
+    "w": "Oct",
+    "slug": "oct",
+    "pos": "n",
+    "bn": "অক্টোবর"
+  },
+  {
+    "w": "offset",
+    "slug": "offset",
+    "pos": "n",
+    "bn": "অফসেট"
+  },
+  {
+    "w": "Oliver",
+    "slug": "oliver",
+    "pos": "n",
+    "bn": "অলিভার"
+  },
+  {
+    "w": "orthodox",
+    "slug": "orthodox",
+    "pos": "adj",
+    "bn": "প্রচলিত"
+  },
+  {
+    "w": "Owen",
+    "slug": "owen",
+    "pos": "n",
+    "bn": "ওয়েন"
+  },
+  {
+    "w": "Oxford",
+    "slug": "oxford",
+    "pos": "n",
+    "bn": "অক্সফোর্ড"
+  },
+  {
+    "w": "Oxfordshire",
+    "slug": "oxfordshire",
+    "pos": "n",
+    "bn": "অক্সফোর্ডশায়ার"
+  },
+  {
+    "w": "ozone",
+    "slug": "ozone",
+    "pos": "n",
+    "bn": "ওজোন"
+  },
+  {
+    "w": "pacific",
+    "slug": "pacific",
+    "pos": "adj",
+    "bn": "শান্তিস্থাপক"
+  },
+  {
+    "w": "pact",
+    "slug": "pact",
+    "pos": "n",
+    "bn": "চুক্তি"
+  },
+  {
+    "w": "Pakistan",
+    "slug": "pakistan",
+    "pos": "n",
+    "bn": "পাকিস্তান"
+  },
+  {
+    "w": "para",
+    "slug": "para",
+    "pos": "n",
+    "bn": "প্যারাশূটের সাহায্যে ভূতলে অবতরণকারী"
+  },
+  {
+    "w": "Paris",
+    "slug": "paris",
+    "pos": "n",
+    "bn": "প্যারিস"
+  },
+  {
+    "w": "Parker",
+    "slug": "parker",
+    "pos": "n",
+    "bn": "পার্কার"
+  },
+  {
+    "w": "pat",
+    "slug": "pat",
+    "pos": "n",
+    "bn": "প্যাট"
+  },
+  {
+    "w": "Patrick",
+    "slug": "patrick",
+    "pos": "n",
+    "bn": "প্যাট্রিক"
+  },
+  {
+    "w": "Paul",
+    "slug": "paul",
+    "pos": "n",
+    "bn": "পল"
+  },
+  {
+    "w": "Paula",
+    "slug": "paula",
+    "pos": "n",
+    "bn": "পলা"
+  },
+  {
+    "w": "pavement",
+    "slug": "pavement",
+    "pos": "n",
+    "bn": "কিছুঁর শান-বাঁধানর উপরিভাগ"
+  },
+  {
+    "w": "payable",
+    "slug": "payable",
+    "pos": "n",
+    "bn": "প্রদেয়"
+  },
+  {
+    "w": "pence",
+    "slug": "pence",
+    "pos": "n",
+    "bn": "পেন্স"
+  },
+  {
+    "w": "penetrate",
+    "slug": "penetrate",
+    "pos": "v",
+    "bn": "কোনো কিছু মধ্যে ঢোকানো"
+  },
+  {
+    "w": "pensioner",
+    "slug": "pensioner",
+    "pos": "n",
+    "bn": "প্রতিপাল্য ব্যক্তি"
+  },
+  {
+    "w": "Pete",
+    "slug": "pete",
+    "pos": "n",
+    "bn": "পিট"
+  },
+  {
+    "w": "Peter",
+    "slug": "peter",
+    "pos": "n",
+    "bn": "পিটার"
+  },
+  {
+    "w": "pH",
+    "slug": "ph",
+    "pos": "n",
+    "bn": "পিএইচ"
+  },
+  {
+    "w": "Phil",
+    "slug": "phil",
+    "pos": "n",
+    "bn": "ফিল"
+  },
+  {
+    "w": "Philip",
+    "slug": "philip",
+    "pos": "n",
+    "bn": "ফিলিপ"
+  },
+  {
+    "w": "Phillips",
+    "slug": "phillips",
+    "pos": "n",
+    "bn": "ফিলিপস"
+  },
+  {
+    "w": "pier",
+    "slug": "pier",
+    "pos": "n",
+    "bn": "খিলান সেতু প্রভৃতির ভাররক্ষক স্তম্ভাদি"
+  },
+  {
+    "w": "pillar",
+    "slug": "pillar",
+    "pos": "n",
+    "bn": "স্তম্ভ"
+  },
+  {
+    "w": "pint",
+    "slug": "pint",
+    "pos": "n",
+    "bn": "পাঁইট"
+  },
+  {
+    "w": "plaintiff",
+    "slug": "plaintiff",
+    "pos": "n",
+    "bn": "বাদী"
+  },
+  {
+    "w": "planned",
+    "slug": "planned",
+    "pos": "adj",
+    "bn": "পরিকল্পিত"
+  },
+  {
+    "w": "plc",
+    "slug": "plc",
+    "pos": "n",
+    "bn": "পিএলসি"
+  },
+  {
+    "w": "Poland",
+    "slug": "poland",
+    "pos": "n",
+    "bn": "পোল্যাণ্ড"
+  },
+  {
+    "w": "polish",
+    "slug": "polish",
+    "pos": "n",
+    "bn": "পোল্যানডের তত্রত্য অধিবাসীদের"
+  },
+  {
+    "w": "polymer",
+    "slug": "polymer",
+    "pos": "n",
+    "bn": "পলিমার"
+  },
+  {
+    "w": "polytechnic",
+    "slug": "polytechnic",
+    "pos": "n",
+    "bn": "বহু বিদ্যাবিষয়ক বা কারিগরী শিল্পবিষয়ক"
+  },
+  {
+    "w": "pony",
+    "slug": "pony",
+    "pos": "n",
+    "bn": "ঘোড়া"
+  },
+  {
+    "w": "Portugal",
+    "slug": "portugal",
+    "pos": "n",
+    "bn": "পর্তুগাল"
+  },
+  {
+    "w": "pp",
+    "slug": "pp",
+    "pos": "n",
+    "bn": "শতাংশ পয়েন্ট"
+  },
+  {
+    "w": "Preston",
+    "slug": "preston",
+    "pos": "n",
+    "bn": "প্রেস্টন"
+  },
+  {
+    "w": "privately",
+    "slug": "privately",
+    "pos": "adv",
+    "bn": "গোপনে"
+  },
+  {
+    "w": "promoter",
+    "slug": "promoter",
+    "pos": "n",
+    "bn": "প্রবর্তক"
+  },
+  {
+    "w": "protestant",
+    "slug": "protestant",
+    "pos": "n",
+    "bn": "রোমের পোপের কর্তৃত্ব অস্বীকারকারী খ্রিষ্টান"
+  },
+  {
+    "w": "pudding",
+    "slug": "pudding",
+    "pos": "n",
+    "bn": "পুডিং"
+  },
+  {
+    "w": "purchaser",
+    "slug": "purchaser",
+    "pos": "n",
+    "bn": "ক্রেতা"
+  },
+  {
+    "w": "puzzled",
+    "slug": "puzzled",
+    "pos": "adj",
+    "bn": "ধাঁধা"
+  },
+  {
+    "w": "pylorus",
+    "slug": "pylorus",
+    "pos": "n",
+    "bn": "পাকস্থলী হইতে অন্ত্রে প্রবেশদ্বার"
+  },
+  {
+    "w": "quarry",
+    "slug": "quarry",
+    "pos": "n",
+    "bn": "খনি"
+  },
+  {
+    "w": "quid",
+    "slug": "quid",
+    "pos": "n",
+    "bn": "পাউণ্ড"
+  },
+  {
+    "w": "qv",
+    "slug": "qv",
+    "pos": "adv",
+    "bn": "দেখুন"
+  },
+  {
+    "w": "Rachel",
+    "slug": "rachel",
+    "pos": "n",
+    "bn": "র‌্যাচেল"
+  },
+  {
+    "w": "RAF",
+    "slug": "raf",
+    "pos": "n",
+    "bn": "আরএএফ"
+  },
+  {
+    "w": "rainbow",
+    "slug": "rainbow",
+    "pos": "n",
+    "bn": "রামধনু"
+  },
+  {
+    "w": "Ralph",
+    "slug": "ralph",
+    "pos": "n",
+    "bn": "রালফ"
+  },
+  {
+    "w": "ram",
+    "slug": "ram",
+    "pos": "n",
+    "bn": "পুরুষ মেষ"
+  },
+  {
+    "w": "ranger",
+    "slug": "ranger",
+    "pos": "n",
+    "bn": "বনরক্ষক"
+  },
+  {
+    "w": "Reagan",
+    "slug": "reagan",
+    "pos": "n",
+    "bn": "রেগান"
+  },
+  {
+    "w": "recognise",
+    "slug": "recognise",
+    "pos": "v",
+    "bn": "চিনতে পারা"
+  },
+  {
+    "w": "recorder",
+    "slug": "recorder",
+    "pos": "n",
+    "bn": "রেকর্ডার"
+  },
+  {
+    "w": "reduced",
+    "slug": "reduced",
+    "pos": "adj",
+    "bn": "হ্রাসপ্রাপ্ত"
+  },
+  {
+    "w": "redundancy",
+    "slug": "redundancy",
+    "pos": "n",
+    "bn": "অতিরেক"
+  },
+  {
+    "w": "redundant",
+    "slug": "redundant",
+    "pos": "adj",
+    "bn": "অতিরিক্ত"
+  },
+  {
+    "w": "ref",
+    "slug": "ref",
+    "pos": "n",
+    "bn": "রেফারি"
+  },
+  {
+    "w": "referral",
+    "slug": "referral",
+    "pos": "n",
+    "bn": "রেফারেল"
+  },
+  {
+    "w": "regiment",
+    "slug": "regiment",
+    "pos": "n",
+    "bn": "সেনাদল"
+  },
+  {
+    "w": "registered",
+    "slug": "registered",
+    "pos": "adj",
+    "bn": "নিবন্ধভুক্ত"
+  },
+  {
+    "w": "rehearsal",
+    "slug": "rehearsal",
+    "pos": "n",
+    "bn": "রিহার্সাল"
+  },
+  {
+    "w": "Reid",
+    "slug": "reid",
+    "pos": "n",
+    "bn": "রিড"
+  },
+  {
+    "w": "relaxation",
+    "slug": "relaxation",
+    "pos": "n",
+    "bn": "বিনোদন"
+  },
+  {
+    "w": "reluctance",
+    "slug": "reluctance",
+    "pos": "n",
+    "bn": "অনিচ্ছা"
+  },
+  {
+    "w": "renaissance",
+    "slug": "renaissance",
+    "pos": "n",
+    "bn": "রেনেসাঁস"
+  },
+  {
+    "w": "renewal",
+    "slug": "renewal",
+    "pos": "n",
+    "bn": "নবীকরণ"
+  },
+  {
+    "w": "renewed",
+    "slug": "renewed",
+    "pos": "adj",
+    "bn": "নূতন"
+  },
+  {
+    "w": "repay",
+    "slug": "repay",
+    "pos": "v",
+    "bn": "শোধ করা"
+  },
+  {
+    "w": "repayment",
+    "slug": "repayment",
+    "pos": "n",
+    "bn": "পরিশোধ"
+  },
+  {
+    "w": "repetition",
+    "slug": "repetition",
+    "pos": "n",
+    "bn": "পুনরাবৃত্তি"
+  },
+  {
+    "w": "resentment",
+    "slug": "resentment",
+    "pos": "n",
+    "bn": "বিরক্তিভাব"
+  },
+  {
+    "w": "respectable",
+    "slug": "respectable",
+    "pos": "adj",
+    "bn": "সম্মানযোগ্য"
+  },
+  {
+    "w": "rev",
+    "slug": "rev",
+    "pos": "v",
+    "bn": "আবর্তিত করা"
+  },
+  {
+    "w": "Reynolds",
+    "slug": "reynolds",
+    "pos": "n",
+    "bn": "রেনল্ডস"
+  },
+  {
+    "w": "rib",
+    "slug": "rib",
+    "pos": "n",
+    "bn": "পঞ্জরাস্থি"
+  },
+  {
+    "w": "ribbon",
+    "slug": "ribbon",
+    "pos": "n",
+    "bn": "সিল্ক বা অন্য কিছুর তৈরি ফিতে"
+  },
+  {
+    "w": "Richard",
+    "slug": "richard",
+    "pos": "n",
+    "bn": "রিচার্ড"
+  },
+  {
+    "w": "Richards",
+    "slug": "richards",
+    "pos": "n",
+    "bn": "রিচার্ডস"
+  },
+  {
+    "w": "rightly",
+    "slug": "rightly",
+    "pos": "adv",
+    "bn": "ন্যায়ত"
+  },
+  {
+    "w": "rigid",
+    "slug": "rigid",
+    "pos": "adj",
+    "bn": "অনমনীয়"
+  },
+  {
+    "w": "rising",
+    "slug": "rising",
+    "pos": "adj",
+    "bn": "উঠন্ত"
+  },
+  {
+    "w": "roar",
+    "slug": "roar",
+    "pos": "n",
+    "bn": "গর্জন"
+  },
+  {
+    "w": "Robert",
+    "slug": "robert",
+    "pos": "n",
+    "bn": "রবার্ট"
+  },
+  {
+    "w": "Roberts",
+    "slug": "roberts",
+    "pos": "n",
+    "bn": "রবার্টস"
+  },
+  {
+    "w": "robin",
+    "slug": "robin",
+    "pos": "n",
+    "bn": "রবিন"
+  },
+  {
+    "w": "Robinson",
+    "slug": "robinson",
+    "pos": "n",
+    "bn": "রবিনসন"
+  },
+  {
+    "w": "Roger",
+    "slug": "roger",
+    "pos": "n",
+    "bn": "রজার"
+  },
+  {
+    "w": "Romania",
+    "slug": "romania",
+    "pos": "n",
+    "bn": "রুমানিয়া"
+  },
+  {
+    "w": "Rome",
+    "slug": "rome",
+    "pos": "n",
+    "bn": "রোম"
+  },
+  {
+    "w": "Ross",
+    "slug": "ross",
+    "pos": "n",
+    "bn": "রস"
+  },
+  {
+    "w": "rover",
+    "slug": "rover",
+    "pos": "n",
+    "bn": "জলদসু্য"
+  },
+  {
+    "w": "Roy",
+    "slug": "roy",
+    "pos": "n",
+    "bn": "রায়"
+  },
+  {
+    "w": "rug",
+    "slug": "rug",
+    "pos": "n",
+    "bn": "কম্বল"
+  },
+  {
+    "w": "Russell",
+    "slug": "russell",
+    "pos": "n",
+    "bn": "রাসেল"
+  },
+  {
+    "w": "Russia",
+    "slug": "russia",
+    "pos": "n",
+    "bn": "রাশিয়া"
+  },
+  {
+    "w": "Ruth",
+    "slug": "ruth",
+    "pos": "n",
+    "bn": "করুণা"
+  },
+  {
+    "w": "sally",
+    "slug": "sally",
+    "pos": "n",
+    "bn": "আকস্মিক উচ্ছ্বাস"
+  },
+  {
+    "w": "salvation",
+    "slug": "salvation",
+    "pos": "n",
+    "bn": "উদ্ধারণ"
+  },
+  {
+    "w": "Sam",
+    "slug": "sam",
+    "pos": "n",
+    "bn": "স্যাম"
+  },
+  {
+    "w": "Samuel",
+    "slug": "samuel",
+    "pos": "n",
+    "bn": "সামুয়েল"
+  },
+  {
+    "w": "san",
+    "slug": "san",
+    "pos": "n",
+    "bn": "সান"
+  },
+  {
+    "w": "Santa",
+    "slug": "santa",
+    "pos": "n",
+    "bn": "সান্তা"
+  },
+  {
+    "w": "Sara",
+    "slug": "sara",
+    "pos": "n",
+    "bn": "সারা"
+  },
+  {
+    "w": "Sarah",
+    "slug": "sarah",
+    "pos": "n",
+    "bn": "সারা"
+  },
+  {
+    "w": "satisfactory",
+    "slug": "satisfactory",
+    "pos": "adj",
+    "bn": "সন্তোষজনক"
+  },
+  {
+    "w": "scarcely",
+    "slug": "scarcely",
+    "pos": "adv",
+    "bn": "সবে মাত্র"
+  },
+  {
+    "w": "scent",
+    "slug": "scent",
+    "pos": "n",
+    "bn": "ঘ্রাণ"
+  },
+  {
+    "w": "scot",
+    "slug": "scot",
+    "pos": "n",
+    "bn": "খাজনা"
+  },
+  {
+    "w": "Scotland",
+    "slug": "scotland",
+    "pos": "n",
+    "bn": "স্কটল্যান্ড"
+  },
+  {
+    "w": "Scott",
+    "slug": "scott",
+    "pos": "n",
+    "bn": "স্কট"
+  },
+  {
+    "w": "Scottish",
+    "slug": "scottish",
+    "pos": "n",
+    "bn": "স্কটিশ"
+  },
+  {
+    "w": "scrap",
+    "slug": "scrap",
+    "pos": "n",
+    "bn": "গড়খাই-সংলগ্ন উঁচু দুরারোহ দেওয়াল"
+  },
+  {
+    "w": "selected",
+    "slug": "selected",
+    "pos": "adj",
+    "bn": "নির্বাচিত"
+  },
+  {
+    "w": "seller",
+    "slug": "seller",
+    "pos": "n",
+    "bn": "বিক্রেতা"
+  },
+  {
+    "w": "selling",
+    "slug": "selling",
+    "pos": "n",
+    "bn": "বিক্রয়"
+  },
+  {
+    "w": "semi-final",
+    "slug": "semi-final",
+    "pos": "n",
+    "bn": "সেমি-ফাইনাল"
+  },
+  {
+    "w": "sept",
+    "slug": "sept",
+    "pos": "n",
+    "bn": "সেপ্টেম্বর"
+  },
+  {
+    "w": "serum",
+    "slug": "serum",
+    "pos": "n",
+    "bn": "রক্তের জলবত অংশ"
+  },
+  {
+    "w": "seventeenth",
+    "slug": "seventeenth",
+    "pos": "n",
+    "bn": "সপ্তদশ"
+  },
+  {
+    "w": "shaft",
+    "slug": "shaft",
+    "pos": "n",
+    "bn": "খাদ"
+  },
+  {
+    "w": "shah",
+    "slug": "shah",
+    "pos": "n",
+    "bn": "শাহ"
+  },
+  {
+    "w": "Shakespeare",
+    "slug": "shakespeare",
+    "pos": "n",
+    "bn": "শেক্সপীয়ার"
+  },
+  {
+    "w": "sharply",
+    "slug": "sharply",
+    "pos": "adv",
+    "bn": "রুঢ়ভাবে"
+  },
+  {
+    "w": "Sheffield",
+    "slug": "sheffield",
+    "pos": "n",
+    "bn": "শেফিল্ড"
+  },
+  {
+    "w": "Shelley",
+    "slug": "shelley",
+    "pos": "n",
+    "bn": "শেলি"
+  },
+  {
+    "w": "shilling",
+    "slug": "shilling",
+    "pos": "n",
+    "bn": "শিলিং"
+  },
+  {
+    "w": "shiver",
+    "slug": "shiver",
+    "pos": "n",
+    "bn": "কাঁপা"
+  },
+  {
+    "w": "sickness",
+    "slug": "sickness",
+    "pos": "n",
+    "bn": "অসুস্থতা"
+  },
+  {
+    "w": "silently",
+    "slug": "silently",
+    "pos": "adv",
+    "bn": "চুপটি"
+  },
+  {
+    "w": "Simon",
+    "slug": "simon",
+    "pos": "n",
+    "bn": "সাইমন"
+  },
+  {
+    "w": "sincerely",
+    "slug": "sincerely",
+    "pos": "adv",
+    "bn": "অকপটভাবে"
+  },
+  {
+    "w": "slim",
+    "slug": "slim",
+    "pos": "adj",
+    "bn": "পাতলা"
+  },
+  {
+    "w": "smith",
+    "slug": "smith",
+    "pos": "n",
+    "bn": "কামার"
+  },
+  {
+    "w": "snatch",
+    "slug": "snatch",
+    "pos": "n",
+    "bn": "ছিনান"
+  },
+  {
+    "w": "socialism",
+    "slug": "socialism",
+    "pos": "n",
+    "bn": "সমাজতন্ত্র"
+  },
+  {
+    "w": "sociology",
+    "slug": "sociology",
+    "pos": "n",
+    "bn": "সমাজতত্ত্ব"
+  },
+  {
+    "w": "sofa",
+    "slug": "sofa",
+    "pos": "n",
+    "bn": "সোফা"
+  },
+  {
+    "w": "Somerset",
+    "slug": "somerset",
+    "pos": "n",
+    "bn": "সমারসেট"
+  },
+  {
+    "w": "sooner",
+    "slug": "sooner",
+    "pos": "adv",
+    "bn": "আগে"
+  },
+  {
+    "w": "Sophie",
+    "slug": "sophie",
+    "pos": "n",
+    "bn": "সোফি"
+  },
+  {
+    "w": "south-east",
+    "slug": "south-east",
+    "pos": "adv",
+    "bn": "দক্ষিণ-পূর্ব"
+  },
+  {
+    "w": "Southampton",
+    "slug": "southampton",
+    "pos": "n",
+    "bn": "সাউদাম্পটন"
+  },
+  {
+    "w": "Spain",
+    "slug": "spain",
+    "pos": "n",
+    "bn": "স্পেন"
+  },
+  {
+    "w": "specially",
+    "slug": "specially",
+    "pos": "adv",
+    "bn": "বিশেষভাবে"
+  },
+  {
+    "w": "Spencer",
+    "slug": "spencer",
+    "pos": "n",
+    "bn": "স্পেনসার"
+  },
+  {
+    "w": "splendid",
+    "slug": "splendid",
+    "pos": "adj",
+    "bn": "গুলজার"
+  },
+  {
+    "w": "spur",
+    "slug": "spur",
+    "pos": "n",
+    "bn": "উদ্দীপনা"
+  },
+  {
+    "w": "squadron",
+    "slug": "squadron",
+    "pos": "n",
+    "bn": "দলের অংশ"
+  },
+  {
+    "w": "St",
+    "slug": "st",
+    "pos": "n",
+    "bn": "সেন্ট"
+  },
+  {
+    "w": "staircase",
+    "slug": "staircase",
+    "pos": "n",
+    "bn": "সিঁড়ি"
+  },
+  {
+    "w": "Stanley",
+    "slug": "stanley",
+    "pos": "n",
+    "bn": "স্ট্যানলি"
+  },
+  {
+    "w": "States",
+    "slug": "states",
+    "pos": "n",
+    "bn": "যুক্তরাষ্ট্র"
+  },
+  {
+    "w": "statutory",
+    "slug": "statutory",
+    "pos": "adj",
+    "bn": "সংবিধিবদ্ধ"
+  },
+  {
+    "w": "Stephen",
+    "slug": "stephen",
+    "pos": "n",
+    "bn": "স্টিফেন"
+  },
+  {
+    "w": "sterling",
+    "slug": "sterling",
+    "pos": "n",
+    "bn": "খাঁটি"
+  },
+  {
+    "w": "Steve",
+    "slug": "steve",
+    "pos": "n",
+    "bn": "স্টিভ"
+  },
+  {
+    "w": "Steven",
+    "slug": "steven",
+    "pos": "n",
+    "bn": "স্টিভেন"
+  },
+  {
+    "w": "steward",
+    "slug": "steward",
+    "pos": "n",
+    "bn": "গোমস্তা"
+  },
+  {
+    "w": "Stewart",
+    "slug": "stewart",
+    "pos": "n",
+    "bn": "স্টুয়ার্ট"
+  },
+  {
+    "w": "stitch",
+    "slug": "stitch",
+    "pos": "n",
+    "bn": "পাঁজরায় হঠাৎ ছুঁচ-ফোটানোর মতো যন্ত্রণা"
+  },
+  {
+    "w": "stool",
+    "slug": "stool",
+    "pos": "n",
+    "bn": "কাষ্ঠাসন"
+  },
+  {
+    "w": "straighten",
+    "slug": "straighten",
+    "pos": "v",
+    "bn": "সিধা করা"
+  },
+  {
+    "w": "strangely",
+    "slug": "strangely",
+    "pos": "adv",
+    "bn": "অদ্ভুত"
+  },
+  {
+    "w": "straw",
+    "slug": "straw",
+    "pos": "n",
+    "bn": "খড়"
+  },
+  {
+    "w": "stride",
+    "slug": "stride",
+    "pos": "v",
+    "bn": "লম্বা একটি পদক্ষেপে অতিক্রান্ত দুরত্ব"
+  },
+  {
+    "w": "striker",
+    "slug": "striker",
+    "pos": "n",
+    "bn": "ধর্মঘটী"
+  },
+  {
+    "w": "Stuart",
+    "slug": "stuart",
+    "pos": "n",
+    "bn": "স্টুয়ার্ট"
+  },
+  {
+    "w": "stuck",
+    "slug": "stuck",
+    "pos": "adj",
+    "bn": "আটকে পড়া"
+  },
+  {
+    "w": "subsidiary",
+    "slug": "subsidiary",
+    "pos": "n",
+    "bn": "সহায়ক"
+  },
+  {
+    "w": "sufferer",
+    "slug": "sufferer",
+    "pos": "n",
+    "bn": "রোগী"
+  },
+  {
+    "w": "Suffolk",
+    "slug": "suffolk",
+    "pos": "n",
+    "bn": "সাফোক"
+  },
+  {
+    "w": "summarise",
+    "slug": "summarise",
+    "pos": "v",
+    "bn": "সংক্ষেপ করা"
+  },
+  {
+    "w": "summon",
+    "slug": "summon",
+    "pos": "v",
+    "bn": "ডাকা"
+  },
+  {
+    "w": "Sunderland",
+    "slug": "sunderland",
+    "pos": "n",
+    "bn": "সান্ডারল্যান্ড"
+  },
+  {
+    "w": "sunshine",
+    "slug": "sunshine",
+    "pos": "n",
+    "bn": "রোদ"
+  },
+  {
+    "w": "superintendent",
+    "slug": "superintendent",
+    "pos": "n",
+    "bn": "অধীক্ষক"
+  },
+  {
+    "w": "supper",
+    "slug": "supper",
+    "pos": "n",
+    "bn": "নৈশভোজ"
+  },
+  {
+    "w": "supporting",
+    "slug": "supporting",
+    "pos": "adj",
+    "bn": "সমর্থক"
+  },
+  {
+    "w": "surrey",
+    "slug": "surrey",
+    "pos": "n",
+    "bn": "সারে"
+  },
+  {
+    "w": "surroundings",
+    "slug": "surroundings",
+    "pos": "n",
+    "bn": "প্রতিবেশ"
+  },
+  {
+    "w": "surveyor",
+    "slug": "surveyor",
+    "pos": "n",
+    "bn": "পরিমাপক"
+  },
+  {
+    "w": "surviving",
+    "slug": "surviving",
+    "pos": "adj",
+    "bn": "জীবিত"
+  },
+  {
+    "w": "Susan",
+    "slug": "susan",
+    "pos": "n",
+    "bn": "সুজান"
+  },
+  {
+    "w": "Sussex",
+    "slug": "sussex",
+    "pos": "n",
+    "bn": "সাসেক্স"
+  },
+  {
+    "w": "Sweden",
+    "slug": "sweden",
+    "pos": "n",
+    "bn": "সুইডেন"
+  },
+  {
+    "w": "swiftly",
+    "slug": "swiftly",
+    "pos": "adv",
+    "bn": "দ্রুতগতিতে"
+  },
+  {
+    "w": "Swindon",
+    "slug": "swindon",
+    "pos": "n",
+    "bn": "সুইন্ডন"
+  },
+  {
+    "w": "swiss",
+    "slug": "swiss",
+    "pos": "adj",
+    "bn": "সুইজারল্যাণ্ডের অধিবাসী"
+  },
+  {
+    "w": "Switzerland",
+    "slug": "switzerland",
+    "pos": "n",
+    "bn": "সুইজারল্যাণ্ড"
+  },
+  {
+    "w": "Sydney",
+    "slug": "sydney",
+    "pos": "n",
+    "bn": "সিডনি"
+  },
+  {
+    "w": "takeover",
+    "slug": "takeover",
+    "pos": "n",
+    "bn": "অধিগ্রহণ"
+  },
+  {
+    "w": "tariff",
+    "slug": "tariff",
+    "pos": "n",
+    "bn": "শুল্ক"
+  },
+  {
+    "w": "taxation",
+    "slug": "taxation",
+    "pos": "n",
+    "bn": "করারোপণ"
+  },
+  {
+    "w": "Taylor",
+    "slug": "taylor",
+    "pos": "n",
+    "bn": "টেইলর"
+  },
+  {
+    "w": "Ted",
+    "slug": "ted",
+    "pos": "n",
+    "bn": "টেড"
+  },
+  {
+    "w": "Tel",
+    "slug": "tel",
+    "pos": "n",
+    "bn": "টেলি"
+  },
+  {
+    "w": "telecommunication",
+    "slug": "telecommunication",
+    "pos": "n",
+    "bn": "টেলিযোগাযোগ"
+  },
+  {
+    "w": "telegraph",
+    "slug": "telegraph",
+    "pos": "n",
+    "bn": "টেলিগ্রাম করা"
+  },
+  {
+    "w": "temper",
+    "slug": "temper",
+    "pos": "n",
+    "bn": "মেজাজ"
+  },
+  {
+    "w": "temptation",
+    "slug": "temptation",
+    "pos": "n",
+    "bn": "লোভ"
+  },
+  {
+    "w": "tenth",
+    "slug": "tenth",
+    "pos": "n",
+    "bn": "দশম"
+  },
+  {
+    "w": "terrace",
+    "slug": "terrace",
+    "pos": "n",
+    "bn": "চত্বর"
+  },
+  {
+    "w": "territorial",
+    "slug": "territorial",
+    "pos": "adj",
+    "bn": "স্থানিক"
+  },
+  {
+    "w": "Terry",
+    "slug": "terry",
+    "pos": "n",
+    "bn": "টেরি"
+  },
+  {
+    "w": "Texas",
+    "slug": "texas",
+    "pos": "n",
+    "bn": "টেক্সাস"
+  },
+  {
+    "w": "textile",
+    "slug": "textile",
+    "pos": "n",
+    "bn": "টেক্সটাইল"
+  },
+  {
+    "w": "Thames",
+    "slug": "thames",
+    "pos": "n",
+    "bn": "টেম্‌স"
+  },
+  {
+    "w": "Thatcher",
+    "slug": "thatcher",
+    "pos": "n",
+    "bn": "থ্যাচার"
+  },
+  {
+    "w": "Thomas",
+    "slug": "thomas",
+    "pos": "n",
+    "bn": "টমাস"
+  },
+  {
+    "w": "Thompson",
+    "slug": "thompson",
+    "pos": "n",
+    "bn": "থম্পসন"
+  },
+  {
+    "w": "thrust",
+    "slug": "thrust",
+    "pos": "n",
+    "bn": "খোঁচা"
+  },
+  {
+    "w": "tightly",
+    "slug": "tightly",
+    "pos": "adv",
+    "bn": "আঁটসাঁটভাবে"
+  },
+  {
+    "w": "tile",
+    "slug": "tile",
+    "pos": "n",
+    "bn": "ছাদ তৈরির টালি"
+  },
+  {
+    "w": "Tim",
+    "slug": "tim",
+    "pos": "n",
+    "bn": "টিম"
+  },
+  {
+    "w": "timetable",
+    "slug": "timetable",
+    "pos": "n",
+    "bn": "সময়নিরুপণতালিকা"
+  },
+  {
+    "w": "toast",
+    "slug": "toast",
+    "pos": "n",
+    "bn": "টোস্ট"
+  },
+  {
+    "w": "Tokyo",
+    "slug": "tokyo",
+    "pos": "n",
+    "bn": "টোকিয়ো"
+  },
+  {
+    "w": "Tom",
+    "slug": "tom",
+    "pos": "n",
+    "bn": "টম"
+  },
+  {
+    "w": "Tommy",
+    "slug": "tommy",
+    "pos": "n",
+    "bn": "টমি"
+  },
+  {
+    "w": "Tony",
+    "slug": "tony",
+    "pos": "n",
+    "bn": "টনি"
+  },
+  {
+    "w": "torch",
+    "slug": "torch",
+    "pos": "n",
+    "bn": "মশাল"
+  },
+  {
+    "w": "Tory",
+    "slug": "tory",
+    "pos": "n",
+    "bn": "সংরক্ষণশীল রাজনীতিক"
+  },
+  {
+    "w": "trader",
+    "slug": "trader",
+    "pos": "n",
+    "bn": "ব্যবসায়ী"
+  },
+  {
+    "w": "trainee",
+    "slug": "trainee",
+    "pos": "n",
+    "bn": "শিক্ষানবিস"
+  },
+  {
+    "w": "tray",
+    "slug": "tray",
+    "pos": "n",
+    "bn": "ট্রে"
+  },
+  {
+    "w": "tremble",
+    "slug": "tremble",
+    "pos": "n",
+    "bn": "কম্পন"
+  },
+  {
+    "w": "Trent",
+    "slug": "trent",
+    "pos": "n",
+    "bn": "ট্রেন্ট"
+  },
+  {
+    "w": "Trevor",
+    "slug": "trevor",
+    "pos": "n",
+    "bn": "ট্রেভর"
+  },
+  {
+    "w": "tumour",
+    "slug": "tumour",
+    "pos": "n",
+    "bn": "আব"
+  },
+  {
+    "w": "Turkish",
+    "slug": "turkish",
+    "pos": "n",
+    "bn": "তুরস্কদেশ-সম্বন্ধীয়"
+  },
+  {
+    "w": "Turner",
+    "slug": "turner",
+    "pos": "n",
+    "bn": "টার্নার"
+  },
+  {
+    "w": "twentieth",
+    "slug": "twentieth",
+    "pos": "n",
+    "bn": "বিংশ"
+  },
+  {
+    "w": "twenty-five",
+    "slug": "twenty-five",
+    "pos": "n",
+    "bn": "পঁচিশ"
+  },
+  {
+    "w": "UK",
+    "slug": "uk",
+    "pos": "n",
+    "bn": "যুক্তরাজ্য"
+  },
+  {
+    "w": "ulcer",
+    "slug": "ulcer",
+    "pos": "n",
+    "bn": "ঘাত"
+  },
+  {
+    "w": "ulster",
+    "slug": "ulster",
+    "pos": "n",
+    "bn": "অলেস্টার"
+  },
+  {
+    "w": "UN",
+    "slug": "un",
+    "pos": "n",
+    "bn": "জাতিসংঘ"
+  },
+  {
+    "w": "unaware",
+    "slug": "unaware",
+    "pos": "adj",
+    "bn": "অজ্ঞাত"
+  },
+  {
+    "w": "uncertain",
+    "slug": "uncertain",
+    "pos": "adj",
+    "bn": "অনিশ্চিত"
+  },
+  {
+    "w": "unchanged",
+    "slug": "unchanged",
+    "pos": "adj",
+    "bn": "অপরিবর্তিত"
+  },
+  {
+    "w": "underline",
+    "slug": "underline",
+    "pos": "n",
+    "bn": "নিম্নরেখা"
+  },
+  {
+    "w": "undertaking",
+    "slug": "undertaking",
+    "pos": "n",
+    "bn": "অঙ্গীকার"
+  },
+  {
+    "w": "unionist",
+    "slug": "unionist",
+    "pos": "n",
+    "bn": "শ্রমিক - সঙ্ঘর সভ্য"
+  },
+  {
+    "w": "Unix",
+    "slug": "unix",
+    "pos": "n",
+    "bn": "বহু - ব্যবহারকারীর কম্পিউটার অপারেটিং সিস্টেম"
+  },
+  {
+    "w": "unusually",
+    "slug": "unusually",
+    "pos": "adv",
+    "bn": "অসাধারণভাবে"
+  },
+  {
+    "w": "unwilling",
+    "slug": "unwilling",
+    "pos": "adj",
+    "bn": "অনিচ্ছুক"
+  },
+  {
+    "w": "USA",
+    "slug": "usa",
+    "pos": "n",
+    "bn": "মার্কিন যুক্তরাষ্ট্র"
+  },
+  {
+    "w": "USSR",
+    "slug": "ussr",
+    "pos": "n",
+    "bn": "সোভিয়েত ইউনিয়ন"
+  },
+  {
+    "w": "valuation",
+    "slug": "valuation",
+    "pos": "n",
+    "bn": "মূল্যনির্ধারণ"
+  },
+  {
+    "w": "vat",
+    "slug": "vat",
+    "pos": "n",
+    "bn": "ভাঁটি"
+  },
+  {
+    "w": "Venice",
+    "slug": "venice",
+    "pos": "n",
+    "bn": "ভেনিস"
+  },
+  {
+    "w": "Victoria",
+    "slug": "victoria",
+    "pos": "n",
+    "bn": "ভিক্টোরিয়া"
+  },
+  {
+    "w": "Victorian",
+    "slug": "victorian",
+    "pos": "n",
+    "bn": "রানি ভিক্টরিয়ার শাসনামলের লোক"
+  },
+  {
+    "w": "videotape",
+    "slug": "videotape",
+    "pos": "n",
+    "bn": "ভিডিওটেপ"
+  },
+  {
+    "w": "Vienna",
+    "slug": "vienna",
+    "pos": "n",
+    "bn": "ভিয়েনা"
+  },
+  {
+    "w": "Vietnam",
+    "slug": "vietnam",
+    "pos": "n",
+    "bn": "ভিয়েতনাম"
+  },
+  {
+    "w": "villa",
+    "slug": "villa",
+    "pos": "n",
+    "bn": "উদ্যানবাটি"
+  },
+  {
+    "w": "virgin",
+    "slug": "virgin",
+    "pos": "n",
+    "bn": "কুমারী"
+  },
+  {
+    "w": "Virginia",
+    "slug": "virginia",
+    "pos": "n",
+    "bn": "ভার্জিনিয়া"
+  },
+  {
+    "w": "visiting",
+    "slug": "visiting",
+    "pos": "n",
+    "bn": "পরিদর্শন"
+  },
+  {
+    "w": "vivid",
+    "slug": "vivid",
+    "pos": "adj",
+    "bn": "উজ্জ্বল"
+  },
+  {
+    "w": "vocational",
+    "slug": "vocational",
+    "pos": "adj",
+    "bn": "বৃত্তিমূলক"
+  },
+  {
+    "w": "vol",
+    "slug": "vol",
+    "pos": "n",
+    "bn": "ভলিউম"
+  },
+  {
+    "w": "voltage",
+    "slug": "voltage",
+    "pos": "n",
+    "bn": "ভোল্টেজ"
+  },
+  {
+    "w": "von",
+    "slug": "von",
+    "pos": "prep",
+    "bn": "ভন"
+  },
+  {
+    "w": "waist",
+    "slug": "waist",
+    "pos": "n",
+    "bn": "কোমর"
+  },
+  {
+    "w": "waiting",
+    "slug": "waiting",
+    "pos": "adj",
+    "bn": "প্রতীক্ষা"
+  },
+  {
+    "w": "Wales",
+    "slug": "wales",
+    "pos": "n",
+    "bn": "ওয়েলস"
+  },
+  {
+    "w": "walker",
+    "slug": "walker",
+    "pos": "n",
+    "bn": "ভ্রমণকারী"
+  },
+  {
+    "w": "Walter",
+    "slug": "walter",
+    "pos": "n",
+    "bn": "ওয়াল্টার"
+  },
+  {
+    "w": "wardrobe",
+    "slug": "wardrobe",
+    "pos": "n",
+    "bn": "আলমারি"
+  },
+  {
+    "w": "warmth",
+    "slug": "warmth",
+    "pos": "n",
+    "bn": "উষ্ণতা"
+  },
+  {
+    "w": "wartime",
+    "slug": "wartime",
+    "pos": "n",
+    "bn": "যুদ্ধকালীন"
+  },
+  {
+    "w": "Washington",
+    "slug": "washington",
+    "pos": "n",
+    "bn": "ওয়াশিংটন"
+  },
+  {
+    "w": "Watson",
+    "slug": "watson",
+    "pos": "n",
+    "bn": "ওয়াটসন"
+  },
+  {
+    "w": "wee",
+    "slug": "wee",
+    "pos": "n",
+    "bn": "পুঁচকে"
+  },
+  {
+    "w": "weep",
+    "slug": "weep",
+    "pos": "v",
+    "bn": "ক্রন্দন করা"
+  },
+  {
+    "w": "well-known",
+    "slug": "well-known",
+    "pos": "adj",
+    "bn": "খ্যাতনামা"
+  },
+  {
+    "w": "welsh",
+    "slug": "welsh",
+    "pos": "v",
+    "bn": "ঋণ পরিশোধ না করা"
+  },
+  {
+    "w": "Westminster",
+    "slug": "westminster",
+    "pos": "n",
+    "bn": "ওয়েস্টমিনিস্টার"
+  },
+  {
+    "w": "whisky",
+    "slug": "whisky",
+    "pos": "n",
+    "bn": "হুইস্কি"
+  },
+  {
+    "w": "wicked",
+    "slug": "wicked",
+    "pos": "adj",
+    "bn": "বিদ্বেষপূর্ণ"
+  },
+  {
+    "w": "wicket",
+    "slug": "wicket",
+    "pos": "n",
+    "bn": "ক্ষুদ্র দ্বার বা ফটক"
+  },
+  {
+    "w": "William",
+    "slug": "william",
+    "pos": "n",
+    "bn": "উইলিয়াম"
+  },
+  {
+    "w": "Williams",
+    "slug": "williams",
+    "pos": "n",
+    "bn": "উইলিয়ামস"
+  },
+  {
+    "w": "Willie",
+    "slug": "willie",
+    "pos": "n",
+    "bn": "উইলি"
+  },
+  {
+    "w": "Wilson",
+    "slug": "wilson",
+    "pos": "n",
+    "bn": "উইলসন"
+  },
+  {
+    "w": "Wimbledon",
+    "slug": "wimbledon",
+    "pos": "n",
+    "bn": "উইম্বলেডন"
+  },
+  {
+    "w": "woodland",
+    "slug": "woodland",
+    "pos": "n",
+    "bn": "বনভূমি"
+  },
+  {
+    "w": "working-class",
+    "slug": "working-class",
+    "pos": "adj",
+    "bn": "শ্রমিকশ্রেণী"
+  },
+  {
+    "w": "workstation",
+    "slug": "workstation",
+    "pos": "n",
+    "bn": "ওয়ার্কস্টেশন"
+  },
+  {
+    "w": "worrying",
+    "slug": "worrying",
+    "pos": "adj",
+    "bn": "উদ্বেজক"
+  },
+  {
+    "w": "wright",
+    "slug": "wright",
+    "pos": "n",
+    "bn": "কারিগর"
+  },
+  {
+    "w": "yacht",
+    "slug": "yacht",
+    "pos": "n",
+    "bn": "ইয়ট"
+  },
+  {
+    "w": "yarn",
+    "slug": "yarn",
+    "pos": "n",
+    "bn": "সুতা"
+  },
+  {
+    "w": "Yeltsin",
+    "slug": "yeltsin",
+    "pos": "n",
+    "bn": "ইয়েলৎসিন"
+  },
+  {
+    "w": "yo",
+    "slug": "yo",
+    "pos": "interj",
+    "bn": "ইয়ো"
+  },
+  {
+    "w": "York",
+    "slug": "york",
+    "pos": "n",
+    "bn": "ইয়র্ক"
+  },
+  {
+    "w": "Yorkshire",
+    "slug": "yorkshire",
+    "pos": "n",
+    "bn": "ইয়র্কশায়ার"
+  },
+  {
+    "w": "Yugoslavia",
+    "slug": "yugoslavia",
+    "pos": "n",
+    "bn": "যুগোস্লাভিয়া"
+  },
+  {
+    "w": "Zealand",
+    "slug": "zealand",
+    "pos": "n",
+    "bn": "জিল্যান্ড"
   }
 ]

@@ -1,0 +1,7393 @@
+[
+{
+"w": "abbey",
+"pos": "n",
+"def": "The church of a monastery.",
+"bn": "সন্ন্যাসী বা সন্ন্যাসিনীদের মঠ",
+"ex": "From 1199 to 1203 William Punchard was the abbot of the abbey of Rievaulx, which was part of the Cistercian order of monks",
+"ipa": "/ˈæb.i/"
+},
+{
+"w": "Aberdeen",
+"pos": "n",
+"def": "A city in Scotland.",
+"bn": "আবেরডিন",
+"ex": "Aberdeen is a city in Scotland.",
+"ipa": "/abəɹˈdin/"
+},
+{
+"w": "abolition",
+"pos": "n",
+"def": "The act of abolishing; an annulling; abrogation",
+"bn": "রদ",
+"ex": "the abolition of capital punishment",
+"ipa": "/ˌæb.əˈlɪʃ.n̩/"
+},
+{
+"w": "abruptly",
+"pos": "adv",
+"def": "quickly and without warning",
+"bn": "হঠাৎ",
+"ex": "The professor stopped her lecture abruptly when she noticed someone fall off their seat.",
+"ipa": "/ə.ˈbɹʌpt.li/"
+},
+{
+"w": "ac",
+"pos": "n",
+"def": "An electric current in which the direction of flow of the electrons reverses periodically, such as sawtooth, sinusoidal or square wave current.",
+"bn": "এসি",
+"ex": "In the US most household current is AC at 60 cycles per second"
+},
+{
+"w": "accepted",
+"pos": "adj",
+"def": "generally approved or compelling recognition",
+"bn": "গৃহীত",
+"ex": "several accepted techniques for treating the condition",
+"ipa": "/æk.ˈsɛp.tɪd/"
+},
+{
+"w": "ace",
+"pos": "n",
+"def": "A playing card with one spot on it.",
+"bn": "টেক্কা",
+"ex": "I have the ace of diamonds.",
+"ipa": "/eɪs/"
+},
+{
+"w": "Adam",
+"pos": "n",
+"def": "A male given name.",
+"bn": "আদম",
+"ex": "Adam is a common first name.",
+"ipa": "/ˈæd.əm/"
+},
+{
+"w": "adjective",
+"pos": "n",
+"def": "a word that expresses an attribute of something",
+"bn": "বিশেষণ",
+"ex": "The words “big” and “heavy” are English adjectives.",
+"ipa": "/ˈæ.d͡ʒə(k).tɪv/"
+},
+{
+"w": "advisory",
+"pos": "n",
+"def": "an announcement that usually advises or warns the public of some threat",
+"bn": "উপদেশক",
+"ex": "The Coast Guard issued a small craft advisory, warning little boats to watch out for bad weather.",
+"ipa": "/ədˈvaɪzəɹi/"
+},
+{
+"w": "Africa",
+"pos": "n",
+"def": "The continent that is south of Europe, east of the Atlantic Ocean, west of the Indian Ocean and north of Antarctica",
+"bn": "আফ্রিকা",
+"ex": "Africa is a large continent.",
+"ipa": "/ˈæfɹɪkə/"
+},
+{
+"w": "agony",
+"pos": "n",
+"def": "intense feelings of suffering; acute mental or physical pain",
+"bn": "নিদারুণ মানসিক যন্ত্রণা",
+"ex": "an agony of doubt",
+"ipa": "/ˈæ.ɡə.niː/"
+},
+{
+"w": "agreed",
+"pos": "adj",
+"def": "united by being of the same opinion",
+"bn": "একমত",
+"ex": "We are much more agreed on goals than on methods.",
+"ipa": "/ə.ɡɹi.ːd/"
+},
+{
+"w": "aha",
+"pos": "interj",
+"def": "An exclamation of understanding, realization, invention, or recognition",
+"bn": "বিস্ময়",
+"ex": "Aha! That will work.",
+"ipa": "/ɑːhɑː/"
+},
+{
+"w": "Al",
+"pos": "n",
+"def": "A male given name, short for Albert or Alan.",
+"bn": "আল",
+"ex": "Al is short for Alan.",
+"ipa": "/æl/"
+},
+{
+"w": "Alan",
+"pos": "n",
+"def": "A given name",
+"bn": "অ্যালান",
+"ex": "Alan is a common first name.",
+"ipa": "/ˈæl.ən/"
+},
+{
+"w": "Albert",
+"pos": "n",
+"def": "A given name",
+"bn": "আলবার্ট",
+"ex": "Hogan, Byrne, O'Brien. She stopped at one name. Albert Delahunty — what Catholic in their right mind would call a child Albert?",
+"ipa": "/ˈælb.ət/"
+},
+{
+"w": "Alex",
+"pos": "n",
+"def": "A given name",
+"bn": "অ্যালেক্স",
+"ex": "Alex is a common first name.",
+"ipa": "/ˈæl.ɪks/"
+},
+{
+"w": "Alexander",
+"pos": "n",
+"def": "A male given name.",
+"bn": "আলেকজান্ডার",
+"ex": "Alexander is a common first name.",
+"ipa": "/ˌælɪɡˈzændɚ/"
+},
+{
+"w": "Alfred",
+"pos": "n",
+"def": "A male given name.",
+"bn": "আলফ্রেড",
+"ex": "Alfred is a common first name.",
+"ipa": "/ˈælfɹəd/"
+},
+{
+"w": "Ali",
+"pos": "n",
+"def": "A given name",
+"bn": "আলি",
+"ex": "Ali is a common first name.",
+"ipa": "/ˈɑːli/"
+},
+{
+"w": "Alice",
+"pos": "n",
+"def": "A female given name.",
+"bn": "অ্যালিস",
+"ex": "Alice is a common first name.",
+"ipa": "/ˈæl.ɪs/"
+},
+{
+"w": "Alison",
+"pos": "n",
+"def": "A given name",
+"bn": "অ্যালিসন",
+"ex": "Alison is a common first name.",
+"ipa": "/ˈælɪsən/"
+},
+{
+"w": "Allan",
+"pos": "n",
+"def": "A male given name, a less common spelling of Alan.",
+"bn": "অ্যালান",
+"ex": "Allan is a less common spelling of Alan."
+},
+{
+"w": "Allen",
+"pos": "n",
+"def": "A surname, derived from the given name Alan.",
+"bn": "অ্যালেন",
+"ex": "Allen is a surname.",
+"ipa": "/ˈæ.lən/"
+},
+{
+"w": "allied",
+"pos": "adj",
+"def": "of or relating to or denoting the Allies in World War II",
+"bn": "স্বজাতীয়",
+"ex": "an Allied victory",
+"ipa": "/əˈlaɪd/"
+},
+{
+"w": "alteration",
+"pos": "n",
+"def": "The act of altering or making different.",
+"bn": "নড়চড়",
+"ex": "the change was intended to increase sales",
+"ipa": "/ɒl.tə(ɹ)ˈeɪ.ʃən/"
+},
+{
+"w": "alternatively",
+"pos": "adv",
+"def": "in place of, or as an alternative to",
+"bn": "অন্যথায়",
+"ex": "Felix became a herpetologist instead",
+"ipa": "/ɒlˈtɜː(ɹ).nə.tɪv.li/"
+},
+{
+"w": "ambiguity",
+"pos": "n",
+"def": "Something, particularly words and sentences, that is open to more than one interpretation, explanation or meaning, if that meaning etc cannot be determined from its context.",
+"bn": "দ্ব্যর্থব্যঞ্জক কোনো কিছু",
+"ex": "His speech was made with such great ambiguity that neither supporter nor opponent could be certain of his true position.",
+"ipa": "/æmbɪˈɡjuːɪti/"
+},
+{
+"w": "America",
+"pos": "n",
+"def": "The United States of America.",
+"bn": "আমেরিকা",
+"ex": "the Marsupials or pouched animals, being found throughout the continent of America, from the United States to Patagonia",
+"ipa": "/əˈmɛɹɪkə/"
+},
+{
+"w": "amnesty",
+"pos": "n",
+"def": "An act of the sovereign power granting oblivion, or a general pardon, for a past offense, as to subjects concerned in an insurrection.",
+"bn": "ক্ষমা",
+"ex": "Argentina has seen few legal issues as contentiously debated as these two laws of amnesty during the last two decades",
+"ipa": "/ˈæm.nɪ.sti/"
+},
+{
+"w": "amusement",
+"pos": "n",
+"def": "a feeling of delight at being entertained",
+"bn": "পরিতৃপ্তি",
+"ex": "To my great amusement, the dog kept on chasing its tail and yelped when it bit it",
+"ipa": "/əˈmjuzmənt/"
+},
+{
+"w": "an",
+"pos": "n",
+"def": "The form of 'a' used before a vowel sound.",
+"bn": "একটি",
+"ex": "An apple a day.",
+"ipa": "/æn/"
+},
+{
+"w": "ANC",
+"pos": "n",
+"def": "Initialism of African National Congress.",
+"bn": "এএনসি",
+"ex": "The ANC is a political party in South Africa."
+},
+{
+"w": "Anderson",
+"pos": "n",
+"def": "A surname",
+"bn": "অ্যান্ডারসন",
+"ex": "Anderson is a surname.",
+"ipa": "/ˈæn.dɚ.sən/"
+},
+{
+"w": "Andrew",
+"pos": "n",
+"def": "A given name",
+"bn": "অ্যান্ড্রু",
+"ex": "Andrew is a common first name.",
+"ipa": "/ˈɛə̯nˌdɹuː/"
+},
+{
+"w": "Andy",
+"pos": "n",
+"def": "A male given name, short for Andrew.",
+"bn": "অ্যান্ডি",
+"ex": "Andy is short for Andrew.",
+"ipa": "/ˈændi/"
+},
+{
+"w": "Angela",
+"pos": "n",
+"def": "A given name",
+"bn": "অ্যাঞ্জেলা",
+"ex": "Angela is a common first name.",
+"ipa": "/ˈænd͡ʒələ/"
+},
+{
+"w": "Angeles",
+"pos": "n",
+"def": "A surname.",
+"bn": "অ্যাঞ্জেলেস",
+"ex": "Angeles is a surname.",
+"ipa": "/ʔaŋ.hɛ.lɛs/"
+},
+{
+"w": "Ann",
+"pos": "n",
+"def": "A female given name.",
+"bn": "অ্যান",
+"ex": "Ann is a common first name.",
+"ipa": "/æn/"
+},
+{
+"w": "Anna",
+"pos": "n",
+"def": "A female given name.",
+"bn": "আন্না",
+"ex": "Anna is a common first name.",
+"ipa": "/ˈænə/"
+},
+{
+"w": "Anne",
+"pos": "n",
+"def": "A given name",
+"bn": "অ্যান",
+"ex": "Anne is a common first name.",
+"ipa": "/æn/"
+},
+{
+"w": "Annie",
+"pos": "n",
+"def": "A female given name.",
+"bn": "অ্যানি",
+"ex": "Annie is a common first name.",
+"ipa": "/ˈæni/"
+},
+{
+"w": "Anthony",
+"pos": "n",
+"def": "A male given name.",
+"bn": "অ্যান্থনি",
+"ex": "Anthony is a common first name.",
+"ipa": "/ˈænθəni/"
+},
+{
+"w": "apologise",
+"pos": "v",
+"def": "To say sorry for something wrong that you have done.",
+"bn": "ক্ষমা চাওয়া",
+"ex": "I apologized for being late",
+"ipa": "/əˈpɒləˌdʒaɪz/"
+},
+{
+"w": "appalling",
+"pos": "adj",
+"def": "causing consternation",
+"bn": "ভয়াবহ",
+"ex": "That was an appalling waste of money.",
+"ipa": "/əˈpɔːlɪŋ/"
+},
+{
+"w": "appraisal",
+"pos": "n",
+"def": "A judgment or assessment of the value of something, especially a formal one.",
+"bn": "গুণগ্রাহিতা",
+"ex": "She hated that silent appraisal, watching someone compare her to a version that she might have been",
+"ipa": "/əˈpɹeɪzəl/"
+},
+{
+"w": "arch",
+"pos": "n",
+"def": "a curved shape in the vertical plane that spans an opening",
+"bn": "খিলান",
+"ex": "they built a triumphal arch to memorialize their victory",
+"ipa": "/ɑːt͡ʃ/"
+},
+{
+"w": "archbishop",
+"pos": "n",
+"def": "a bishop of highest rank",
+"bn": "সর্বোচ্চ মার্গের দেবদূত",
+"ex": "One of those 19 candidates was Cardinal Raymond Leo Burke, the archbishop of St. Louis from 2004 to 2008",
+"ipa": "/ɑː(ɹ)tʃ.bɪʃ.əp/"
+},
+{
+"w": "Arnold",
+"pos": "n",
+"def": "A male given name.",
+"bn": "আর্নল্ড",
+"ex": "Arnold is a common first name.",
+"ipa": "/ˈɑːnəld/"
+},
+{
+"w": "arouse",
+"pos": "v",
+"def": "call forth (emotions, feelings, and responses)",
+"bn": "জাগিয়ে তোলা",
+"ex": "She woke up to the sound of the alarm clock",
+"ipa": "/əˈɹaʊz/"
+},
+{
+"w": "arsenal",
+"pos": "n",
+"def": "A military establishment for the storing, development, manufacturing, testing, or repairing of arms, ammunition, and other war materiel; an armoury.",
+"bn": "সহায়",
+"ex": "He arrived with a large arsenal of cleansers and tools, and got right to work.",
+"ipa": "/ˈɑː(ɹ)snəl/"
+},
+{
+"w": "Arthur",
+"pos": "n",
+"def": "A given name",
+"bn": "আর্থার",
+"ex": "\"Is his name Arthur?\" \"Arthur James.\" \"It’s quite an old-fashioned name.\" \"We’re an old-fashioned family. His mother was fond of Tennyson.\"",
+"ipa": "/ˈɑːθə/"
+},
+{
+"w": "Ashley",
+"pos": "n",
+"def": "A surname, derived from places in England.",
+"bn": "অ্যাশলি",
+"ex": "Ashley is a surname.",
+"ipa": "/ˈæʃli/"
+},
+{
+"w": "Asia",
+"pos": "n",
+"def": "the nations of the Asian continent collectively",
+"bn": "এশিয়া",
+"ex": "Asia is the largest continent.",
+"ipa": "/ˈeɪ.ʒə/"
+},
+{
+"w": "Athens",
+"pos": "n",
+"def": "The capital city of Greece.",
+"bn": "এথেন্স",
+"ex": "Athens is the capital city of Greece.",
+"ipa": "/ˈæθənz/"
+},
+{
+"w": "atlantic",
+"pos": "adj",
+"def": "relating to or bordering the Atlantic Ocean",
+"bn": "আটলান্টিক",
+"ex": "Atlantic currents"
+},
+{
+"w": "auditor",
+"pos": "n",
+"def": "A person who officially checks a company's accounts.",
+"bn": "নিরীক্ষক",
+"ex": "The auditor checked the accounts.",
+"ipa": "/ˈɔːdɪtə(ɹ)/"
+},
+{
+"w": "Aug",
+"pos": "n",
+"def": "the month following July and preceding September",
+"bn": "আগ",
+"ex": "Aug is short for August."
+},
+{
+"w": "Australia",
+"pos": "n",
+"def": "A country consisting of a main island, the island of Tasmania and other smaller islands, located in Oceania",
+"bn": "অস্ট্রেলিয়া",
+"ex": "He is going to Australia for his honeymoon for 10 days",
+"ipa": "/ɒˈstɹeɪ.liː.ə/"
+},
+{
+"w": "Australian",
+"pos": "n",
+"def": "a native or inhabitant of Australia",
+"bn": "অস্ট্রেলীয়",
+"ex": "An Australian was once appointed on contract, but he swore too much",
+"ipa": "/ɒˈstɹeɪljən/"
+},
+{
+"w": "Austria",
+"pos": "n",
+"def": "A country in Central Europe.",
+"bn": "অস্ট্রিয়া",
+"ex": "Austria is a country in Central Europe.",
+"ipa": "/ˈɒstɹiə/"
+},
+{
+"w": "autonomous",
+"pos": "adj",
+"def": "(of political bodies) not controlled by outside forces",
+"bn": "স্বশাসিত",
+"ex": "an autonomous judiciary",
+"ipa": "/ɔːˈtɒnəməs/"
+},
+{
+"w": "aye",
+"pos": "adv",
+"def": "Yes, especially in Scotland.",
+"bn": "চিরদিন",
+"ex": "Aye, he said, nodding.",
+"ipa": "/aɪ/"
+},
+{
+"w": "bacterium",
+"pos": "n",
+"def": "A single celled organism with cell walls but no nucleus or organelles.",
+"bn": "ব্যাকটিরিয়া",
+"ex": "A bacterium is a tiny living thing.",
+"ipa": "/bækˈtɪəɹ.ɪəm/"
+},
+{
+"w": "baker",
+"pos": "n",
+"def": "A person who bakes and sells bread, cakes and similar items.",
+"bn": "রুটিওয়ালা",
+"ex": "Wealthys and McIntoshes are not good bakers",
+"ipa": "/ˈbeɪ.kə(ɹ)/"
+},
+{
+"w": "balcony",
+"pos": "n",
+"def": "A platform outside a building, above the ground.",
+"bn": "অলিন্দ",
+"ex": "She stood on the balcony.",
+"ipa": "/ˈbælkəni/"
+},
+{
+"w": "Barbara",
+"pos": "n",
+"def": "A given name",
+"bn": "বারবারা",
+"ex": "Barbara is a common first name.",
+"ipa": "/ˈbɑɹb(ə)ɹə/"
+},
+{
+"w": "bargaining",
+"pos": "n",
+"def": "the negotiation of the terms of a transaction or agreement",
+"bn": "কারবারী",
+"ex": "Bargaining is common in the market."
+},
+{
+"w": "Barnes",
+"pos": "n",
+"def": "A surname",
+"bn": "বার্নস",
+"ex": "Barnes is a surname.",
+"ipa": "/bɑː(ɹ)nz/"
+},
+{
+"w": "baron",
+"pos": "n",
+"def": "A male member of the lowest rank of English nobility (the equivalent rank in Scotland is lord).",
+"bn": "ব্যারন",
+"ex": "an oil baron",
+"ipa": "/ˈbæɹən/"
+},
+{
+"w": "Barry",
+"pos": "n",
+"def": "A male given name.",
+"bn": "ব্যারি",
+"ex": "Barry is a common first name.",
+"ipa": "/ˈbɑːɹi/"
+},
+{
+"w": "BBC",
+"pos": "n",
+"def": "Initialism of British Broadcasting Corporation",
+"bn": "বিবিসি",
+"ex": "This programme was made by the BBC"
+},
+{
+"w": "bc",
+"pos": "adv",
+"def": "before the Christian era; used following dates before the supposed year Christ was born",
+"bn": "খ্রিস্টপূর্ব",
+"ex": "in 200 BC",
+"ipa": "/biːˈsiː/"
+},
+{
+"w": "bearing",
+"pos": "adj",
+"def": "(of a structural member) withstanding a weight or strain",
+"bn": "আদবকায়দা",
+"ex": "That's a bearing wall.",
+"ipa": "/ˈbɛə̯ɹɪŋ/"
+},
+{
+"w": "beautifully",
+"pos": "adv",
+"def": "In a beautiful manner.",
+"bn": "সুন্দর",
+"ex": "her face was beautifully made up",
+"ipa": "/ˈbjuːtɪf(ə)li/"
+},
+{
+"w": "Belfast",
+"pos": "n",
+"def": "The capital city of Northern Ireland.",
+"bn": "বেলফাস্ট",
+"ex": "Belfast is the capital city of Northern Ireland.",
+"ipa": "/ˈbɛl.fæst/"
+},
+{
+"w": "Belgium",
+"pos": "n",
+"def": "A country in Western Europe.",
+"bn": "বেলজিয়াম",
+"ex": "Belgium is a country in Western Europe.",
+"ipa": "/ˈbɛld͡ʒəm/"
+},
+{
+"w": "Ben",
+"pos": "n",
+"def": "A male given name, short for Benjamin.",
+"bn": "বেন",
+"ex": "Ben is short for Benjamin.",
+"ipa": "/bɛn/"
+},
+{
+"w": "Benjamin",
+"pos": "n",
+"def": "A male given name.",
+"bn": "বেঞ্জামিন",
+"ex": "Benjamin is a common first name.",
+"ipa": "/ˈbɛnd͡ʒəmɪn/"
+},
+{
+"w": "Berlin",
+"pos": "n",
+"def": "The capital city of Germany.",
+"bn": "বার্লিন",
+"ex": "Berlin is the capital city of Germany.",
+"ipa": "/bəˈlɪn/"
+},
+{
+"w": "Bernard",
+"pos": "n",
+"def": "A male given name.",
+"bn": "বার্নার্ড",
+"ex": "Bernard is a common first name."
+},
+{
+"w": "Betty",
+"pos": "n",
+"def": "A female given name, short for Elizabeth.",
+"bn": "বেটি",
+"ex": "Betty is short for Elizabeth.",
+"ipa": "/ˈbɛti/"
+},
+{
+"w": "bile",
+"pos": "n",
+"def": "A bitter brownish-yellow or greenish-yellow secretion produced by the liver, stored in the gall bladder, and discharged into the duodenum where it aids the process of digestion.",
+"bn": "পিত্ত",
+"ex": "I shall tire of my Journal if it is to contain nothing but biles and plasters and unguents",
+"ipa": "/baɪl/"
+},
+{
+"w": "Billy",
+"pos": "n",
+"def": "A male given name.",
+"bn": "বিলি",
+"ex": "Billy is short for William.",
+"ipa": "/ˈbɪli/"
+},
+{
+"w": "binding",
+"pos": "adj",
+"def": "executed with proper legal authority",
+"bn": "বাঁধাই",
+"ex": "This contract is a legally binding agreement.",
+"ipa": "/ˈbaɪndɪŋ/"
+},
+{
+"w": "Birmingham",
+"pos": "n",
+"def": "A city in England.",
+"bn": "বার্মিংহাম",
+"ex": "Birmingham is a city in England.",
+"ipa": "/ˈbɜː.mɪŋ.əm/"
+},
+{
+"w": "bitterly",
+"pos": "adv",
+"def": "with bitterness; in a resentful manner",
+"bn": "তিক্তভাবে",
+"ex": "she complained bitterly",
+"ipa": "/ˈbɪtəli/"
+},
+{
+"w": "bladder",
+"pos": "n",
+"def": "a distensible membranous sac (usually containing liquid or gas)",
+"bn": "মূত্রাশয়",
+"ex": "a fuel bladder",
+"ipa": "/ˈblædə/"
+},
+{
+"w": "Blake",
+"pos": "n",
+"def": "A surname.",
+"bn": "ব্লেক",
+"ex": "Blake is a surname.",
+"ipa": "/bleɪk/"
+},
+{
+"w": "Blanche",
+"pos": "n",
+"def": "A given name",
+"bn": "ব্ল্যাঞ্চ",
+"ex": "Blanche is a female given name."
+},
+{
+"w": "bloke",
+"pos": "n",
+"def": "a boy or man",
+"bn": "আদমি",
+"ex": "that chap is your host",
+"ipa": "/bləʊk/"
+},
+{
+"w": "Bob",
+"pos": "n",
+"def": "A male given name, short for Robert.",
+"bn": "বব",
+"ex": "Bob is short for Robert.",
+"ipa": "/bɒb/"
+},
+{
+"w": "bolt",
+"pos": "n",
+"def": "A sliding pin or bar in a lock or latch mechanism.",
+"bn": "খিল",
+"ex": "The problem's solution struck him like a bolt from the blue.",
+"ipa": "/bɒlt/"
+},
+{
+"w": "bomber",
+"pos": "n",
+"def": "A military aircraft designed to carry and drop bombs.",
+"bn": "বোমারু বিমান",
+"ex": "In Canada, marihuana cigarettes rarely contain any tobacco, and may vary in size from a few hundred milligrams up to a several gram \"bomber.\"",
+"ipa": "/ˈbɑməɹ/"
+},
+{
+"w": "booklet",
+"pos": "n",
+"def": "A small or thin book.",
+"bn": "পুস্তিকা",
+"ex": "The booklet explains the rules.",
+"ipa": "/ˈbʊk.lət/"
+},
+{
+"w": "borough",
+"pos": "n",
+"def": "one of the administrative divisions of a large city",
+"bn": "আমেরিকায় শহর",
+"ex": "He lives in the borough of Brooklyn.",
+"ipa": "/ˈbʌɹə/"
+},
+{
+"w": "borrowing",
+"pos": "n",
+"def": "the appropriation (of ideas or words etc.) from another source",
+"bn": "গ্রহণ",
+"ex": "the borrowing of ancient motifs was very apparent",
+"ipa": "/ˈbɔrəwɪŋ/"
+},
+{
+"w": "Bosnia",
+"pos": "n",
+"def": "A geographic region of Bosnia and Herzegovina, consisting of the northern three fourths of the country",
+"bn": "বসনিয়া",
+"ex": "Bosnia is a region in southeastern Europe.",
+"ipa": "/ˈbɒz.ni.ə/"
+},
+{
+"w": "bowel",
+"pos": "n",
+"def": "the part of the alimentary canal between the stomach and the anus",
+"bn": "অন্ত্র",
+"ex": "The treasures were stored in the bowels of the ship.",
+"ipa": "/baʊl/"
+},
+{
+"w": "bowler",
+"pos": "n",
+"def": "a cricketer who delivers the ball to the batsman in cricket",
+"bn": "বোলার",
+"ex": "The bowler took three wickets.",
+"ipa": "/ˈbəʊ.lə/"
+},
+{
+"w": "boxing",
+"pos": "n",
+"def": "fighting with the fists",
+"bn": "ঘুসাঘুসি",
+"ex": "Boxing is a popular sport.",
+"ipa": "/ˈbɒksɪŋ/"
+},
+{
+"w": "Br",
+"pos": "n",
+"def": "a nonmetallic heavy volatile corrosive dark brown liquid element belonging to the halogens; found in sea water",
+"bn": "ব্রোমিন",
+"ex": "Br is the symbol for bromine."
+},
+{
+"w": "Bradford",
+"pos": "n",
+"def": "A surname",
+"bn": "ব্র্যাডফোর্ড",
+"ex": "Bradford is a surname.",
+"ipa": "/ˈbɹædfəɹd/"
+},
+{
+"w": "brake",
+"pos": "n",
+"def": "A device used to slow or stop the motion of a wheel, or of a vehicle, by friction; also, the controls or apparatus used to engage such a mechanism such as the pedal in a car.",
+"bn": "ব্রেক",
+"ex": "She slammed the brakes when she saw a child run in front of the car.",
+"ipa": "/bɹeɪk/"
+},
+{
+"w": "brass",
+"pos": "n",
+"def": "A metallic alloy of copper and zinc used in many industrial and plumbing applications.",
+"bn": "পিতল",
+"ex": "The trumpet is made of brass.",
+"ipa": "/bɹɑːs/"
+},
+{
+"w": "brazil",
+"pos": "n",
+"def": "The hard, brown wood of a tree of the tribe Caesalpinieae; originally the sappan, Biancaea sappan, of the East Indies, and later the brazilwood, Paubrasilia echinata.",
+"bn": "ব্রাজিল",
+"ex": "I picked up a handful of brazils from the bowl.",
+"ipa": "/bɹə.ˈzɪl/"
+},
+{
+"w": "breeding",
+"pos": "n",
+"def": "elegance by virtue of fineness of manner and expression",
+"bn": "প্রজনন",
+"ex": "Your dog has good breeding.",
+"ipa": "/ˈbɹiːdɪŋ/"
+},
+{
+"w": "brewery",
+"pos": "n",
+"def": "a plant where beer is brewed by fermentation",
+"bn": "ভাটিখানা",
+"ex": "We took a day trip to the Guiness Brewery",
+"ipa": "/ˈbɹuːəɹi/"
+},
+{
+"w": "Brian",
+"pos": "n",
+"def": "A male given name.",
+"bn": "ব্রায়ান",
+"ex": "Brian is a common first name."
+},
+{
+"w": "brigade",
+"pos": "n",
+"def": "Military unit composed of several regiments (or battalions) and including soldiers from different arms of service.",
+"bn": "বৃহৎ সৈন্যদল",
+"ex": "More sympathy for career criminals from the bleeding-heart brigade!",
+"ipa": "/bɹɪˈɡeɪd/"
+},
+{
+"w": "Brighton",
+"pos": "n",
+"def": "A town on the south coast of England.",
+"bn": "ব্রাইটন",
+"ex": "Brighton is a town on the south coast of England.",
+"ipa": "/ˈbɹaɪtən/"
+},
+{
+"w": "Bristol",
+"pos": "n",
+"def": "A city in England.",
+"bn": "ব্রিস্টল",
+"ex": "Bristol is a city in England.",
+"ipa": "/ˈbɹɪstəl/"
+},
+{
+"w": "Britain",
+"pos": "n",
+"def": "The United Kingdom, a kingdom and country in Northern Europe including the island of Great Britain as well as Northern Ireland on the northeastern portion of the island of Ireland",
+"bn": "ব্রিটেন",
+"ex": "When did Britain go into Europe?",
+"ipa": "/ˈbɹɪt.ən/"
+},
+{
+"w": "broadcasting",
+"pos": "n",
+"def": "a medium that disseminates via telecommunications",
+"bn": "সম্প্রচার",
+"ex": "Broadcasting can be a lucrative field, but very few people end up on the air.",
+"ipa": "/ˈbɹɔdkæstɪŋ/"
+},
+{
+"w": "brochure",
+"pos": "n",
+"def": "a small book usually having a paper cover",
+"bn": "প্রচারপত্র",
+"ex": "Have a look in the Acme brochure for a new vacuum cleaner",
+"ipa": "/ˈbɹəʊ.ʃə(ɹ)/"
+},
+{
+"w": "broker",
+"pos": "n",
+"def": "a businessman who buys or sells for another in exchange for a commission",
+"bn": "দালাল",
+"ex": "The peace plan was representative of Benedict's inability to appear as a neutral broker of peace",
+"ipa": "/ˈbɹəʊkə/"
+},
+{
+"w": "bronze",
+"pos": "n",
+"def": "A naturally occurring or man-made alloy of copper, usually in combination with tin, but also with one or more other metals.",
+"bn": "তামা ও টিনের সংকর-ধাতু",
+"ex": "She wanted to win the tournament, but had to settle for the bronze after being beaten in the semi-finals.",
+"ipa": "/bɹɒnz/"
+},
+{
+"w": "brow",
+"pos": "n",
+"def": "the part of the face above the eyes",
+"bn": "ললাট",
+"ex": "the sun set behind the brow of distant hills",
+"ipa": "/bɹaʊ/"
+},
+{
+"w": "Bruce",
+"pos": "n",
+"def": "A male given name.",
+"bn": "ব্রুস",
+"ex": "Bruce is a common first name.",
+"ipa": "/bɹuːs/"
+},
+{
+"w": "Brussels",
+"pos": "n",
+"def": "The capital city of Belgium.",
+"bn": "ব্রুসেলস",
+"ex": "Brussels is the capital city of Belgium.",
+"ipa": "/ˈbɹʌsəlz/"
+},
+{
+"w": "builder",
+"pos": "n",
+"def": "a substance added to soaps or detergents to increase their cleansing action",
+"bn": "রচয়িতা",
+"ex": "empire builder",
+"ipa": "/ˈbɪl.də/"
+},
+{
+"w": "bulb",
+"pos": "n",
+"def": "a modified bud consisting of a thickened globular underground stem serving as a reproductive structure",
+"bn": "কন্দ",
+"ex": "the bulb of a syringe",
+"ipa": "/bʌlb/"
+},
+{
+"w": "butler",
+"pos": "n",
+"def": "A manservant having charge of wines and liquors.",
+"bn": "প্রধান পরিচালক",
+"ex": "The butler served dinner.",
+"ipa": "/ˈbʌt.lə(ɹ)/"
+},
+{
+"w": "ca",
+"pos": "n",
+"def": "a white metallic element that burns with a brilliant light; the fifth most abundant element in the earth's crust; an important component of most plants and animals",
+"bn": "ক্যালসিয়াম",
+"ex": "Ca is the symbol for calcium."
+},
+{
+"w": "calf",
+"pos": "n",
+"def": "young of domestic cattle",
+"bn": "বাছুর",
+"ex": "the Calf of Man",
+"ipa": "/kæf/"
+},
+{
+"w": "California",
+"pos": "n",
+"def": "The most populous state of the US",
+"bn": "ক্যালিফোর্নিয়া",
+"ex": "But my heart cried out for you, California / Oh, California, I'm coming home",
+"ipa": "/ˌkæləˈfoɹnjə/"
+},
+{
+"w": "Cambridge",
+"pos": "n",
+"def": "A city in England, home to a famous university.",
+"bn": "কেমব্রিজ",
+"ex": "He went to Cambridge, you know",
+"ipa": "/ˈkeɪm.bɹɪd͡ʒ/"
+},
+{
+"w": "Campbell",
+"pos": "n",
+"def": "A surname",
+"bn": "ক্যাম্পবেল",
+"ex": "Campbell is a surname.",
+"ipa": "/ˈkæmbəl/"
+},
+{
+"w": "Canada",
+"pos": "n",
+"def": "A country in North America.",
+"bn": "কানাডা",
+"ex": "Canada is a country in North America.",
+"ipa": "/kəˈnɑːdə/"
+},
+{
+"w": "Canterbury",
+"pos": "n",
+"def": "A city in England.",
+"bn": "ক্যান্টারবেরি",
+"ex": "Canterbury is a city in England."
+},
+{
+"w": "caravan",
+"pos": "n",
+"def": "A convoy or procession of travelers, their vehicles and cargo, and any pack animals, especially camels crossing a desert.",
+"bn": "মরুযাত্রীদল",
+"ex": "we were part of a caravan of almost a thousand camels",
+"ipa": "/ˈkæɹəvæn/"
+},
+{
+"w": "Cardiff",
+"pos": "n",
+"def": "The capital city of Wales.",
+"bn": "কার্ডিফ",
+"ex": "Cardiff is the capital city of Wales.",
+"ipa": "/ˈkaːdɪf/"
+},
+{
+"w": "carer",
+"pos": "n",
+"def": "Someone who regularly looks after another person, either as a job or often through family responsibilities",
+"bn": "কেয়ারার",
+"ex": "Have you thought of a job as a carer for disabled people?",
+"ipa": "/ˈkɛəɹə(ɹ)/"
+},
+{
+"w": "Carl",
+"pos": "n",
+"def": "A male given name.",
+"bn": "কার্ল",
+"ex": "Carl is a common first name.",
+"ipa": "/kɑːl/"
+},
+{
+"w": "carol",
+"pos": "n",
+"def": "joyful religious song celebrating the birth of Christ",
+"bn": "আনন্দময় গান",
+"ex": "He was busy writing his report in a small library carrel.",
+"ipa": "/ˈkæɹəl/"
+},
+{
+"w": "Caroline",
+"pos": "n",
+"def": "A female given name.",
+"bn": "ক্যারোলিন",
+"ex": "Caroline is a common first name.",
+"ipa": "/ˈkæ.ɹəˌlaɪn/"
+},
+{
+"w": "Carrie",
+"pos": "n",
+"def": "A female given name, short for Caroline.",
+"bn": "ক্যারি",
+"ex": "Carrie is short for Caroline.",
+"ipa": "/ˈkæ.ɹi/"
+},
+{
+"w": "carter",
+"pos": "n",
+"def": "someone whose work is driving carts",
+"bn": "গাড়োয়ান",
+"ex": "The carter drove the cart.",
+"ipa": "/ˈkɑɹtɚ/"
+},
+{
+"w": "cassette",
+"pos": "n",
+"def": "A small flat case containing magnetic tape on two reels, used to record and play back audio and video material.",
+"bn": "ক্যাসেট",
+"ex": "If you need to reload film, the cassette can be rewound slightly by turning the hub located on one end of its spool",
+"ipa": "/kæˈsɛt/"
+},
+{
+"w": "cathedral",
+"pos": "adj",
+"def": "Relating to the throne or the see of a bishop.",
+"bn": "ক্যাথেড্রাল",
+"ex": "a cathedral church",
+"ipa": "/kəˈθiː.dɹəl/"
+},
+{
+"w": "Catherine",
+"pos": "n",
+"def": "A given name",
+"bn": "ক্যাথরিন",
+"ex": "State Sen. Catherine Blakespear, one of the bill’s supporters, said people were not reusing or recycling any plastic bags",
+"ipa": "/ˈkæθ(ə)ɹɪn/"
+},
+{
+"w": "causal",
+"pos": "adj",
+"def": "involving or constituting a cause; causing",
+"bn": "কারণবাচক",
+"ex": "There is no causal relationship between eating carrots and seeing in the dark.",
+"ipa": "/ˈkɔːz.əl/"
+},
+{
+"w": "champagne",
+"pos": "n",
+"def": "A sparkling white wine made from a blend of grapes, especially Chardonnay and pinot, produced in Champagne, France, by the méthode champenoise.",
+"bn": "শ্যাম্পেন",
+"ex": "I’ve been saving an excellent Brazilian champagne for a special occasion",
+"ipa": "/ʃæmˈpeɪn/"
+},
+{
+"w": "chancellor",
+"pos": "n",
+"def": "The head of the government in some German-speaking countries.",
+"bn": "প্রধানমন্ত্রী",
+"ex": "Chancellor of the Duchy of Lancaster Lord Chancellor",
+"ipa": "/ˈtʃɑːnslə/"
+},
+{
+"w": "chap",
+"pos": "n",
+"def": "a boy or man",
+"bn": "ফাটিয়ে দেওয়া",
+"ex": "Who’s that chap over there?",
+"ipa": "/tʃæp/"
+},
+{
+"w": "chapel",
+"pos": "n",
+"def": "A place of worship, smaller than or subordinate to a church.",
+"bn": "খ্রিস্টানদের নিজস্ব প্রার্থনাগৃহ",
+"ex": "he was late for chapel",
+"ipa": "/ˈtʃæ.pəl/"
+},
+{
+"w": "chapman",
+"pos": "n",
+"def": "a male itinerant peddler",
+"bn": "ফেরিত্তয়ালা",
+"ex": "The chapman sold pots and pans.",
+"ipa": "/ˈtʃæpmən/"
+},
+{
+"w": "Charles",
+"pos": "n",
+"def": "A given name",
+"bn": "চার্লস",
+"ex": "Charles is a common first name.",
+"ipa": "/t͡ʃɑɹlz/"
+},
+{
+"w": "Charlie",
+"pos": "n",
+"def": "A given name",
+"bn": "চার্লি",
+"ex": "You look a right Charlie in that clown outfit! — Yes, we make a right pair of Charlies.",
+"ipa": "/ˈtʃɑɹli/"
+},
+{
+"w": "Charlotte",
+"pos": "n",
+"def": "A female given name.",
+"bn": "শার্লট",
+"ex": "Charlotte is a common first name.",
+"ipa": "/ˈʃɑːlət/"
+},
+{
+"w": "Chelsea",
+"pos": "n",
+"def": "A type of porcelain once manufactured there",
+"bn": "চেলসি",
+"ex": "Woke up, it was Chelsea morning / And the first thing that I heard / Was a song outside my window",
+"ipa": "/ˈt͡ʃɛlsi/"
+},
+{
+"w": "Cheltenham",
+"pos": "n",
+"def": "A town in England, famous for its racecourse.",
+"bn": "চেলটেনহ্যাম",
+"ex": "Cheltenham is a town in England.",
+"ipa": "/ˈtʃɛlt(ə)nəm/"
+},
+{
+"w": "chemist",
+"pos": "n",
+"def": "A person who specializes in the science of chemistry, especially at a professional level.",
+"bn": "রসায়নবিদ",
+"ex": "She is a chemist.",
+"ipa": "/ˈkɛmɪst/"
+},
+{
+"w": "cheque",
+"pos": "n",
+"def": "A draft directing a bank to pay money to a named person or entity.",
+"bn": "চেক",
+"ex": "I was not carrying cash, so I wrote a cheque for the amount.",
+"ipa": "/tʃɛk/"
+},
+{
+"w": "Cheshire",
+"pos": "n",
+"def": "A county in England.",
+"bn": "চেশায়ার",
+"ex": "Cheshire is a county in England.",
+"ipa": "/ˈtʃɛʃər/"
+},
+{
+"w": "Chester",
+"pos": "n",
+"def": "A city in England.",
+"bn": "চেস্টার",
+"ex": "Chester is a city in England.",
+"ipa": "/ˈt͡ʃɛ.stɚ/"
+},
+{
+"w": "Chicago",
+"pos": "n",
+"def": "A large city in the US state of Illinois.",
+"bn": "শিকাগো",
+"ex": "Chicago is a large city in the United States.",
+"ipa": "/ʃɪˈkɑː.ɡəʊ/"
+},
+{
+"w": "china",
+"pos": "n",
+"def": "Cheaper and lower-quality ceramic and ceramic tableware, distinguished from porcelain.",
+"bn": "চীনামাটি",
+"ex": "He set the table with china, cloth napkins, and crystal stemware.",
+"ipa": "/tʃʌɪnə/"
+},
+{
+"w": "chord",
+"pos": "n",
+"def": "A harmonic set of three or more notes that is heard as if sounding simultaneously.",
+"bn": "জ্যা",
+"ex": "He struck the opening chords of the passage; but this time Irene's voice was silent. Victor stopped in the middle of an arpeggio",
+"ipa": "/kɔː(ɹ)d/"
+},
+{
+"w": "chorus",
+"pos": "n",
+"def": "A group of people in a play or performance who recite together.",
+"bn": "ঐকতান সংগীত",
+"ex": "The performance of the chorus was awe-inspiring and exhilarating.",
+"ipa": "/ˈkɔːɹəs/"
+},
+{
+"w": "chosen",
+"pos": "n",
+"def": "one who is the object of choice; who is given preference",
+"bn": "পছন্দ",
+"ex": "she was Mama's chosen",
+"ipa": "/ˈtʃəʊ.zən/"
+},
+{
+"w": "Chris",
+"pos": "n",
+"def": "A given name",
+"bn": "ক্রিস",
+"ex": "Chris is a common first name.",
+"ipa": "/kɹɪs/"
+},
+{
+"w": "Christ",
+"pos": "n",
+"def": "Jesus Christ, the central figure of Christianity.",
+"bn": "খ্রিস্ট",
+"ex": "Christians believe in Christ.",
+"ipa": "/kɹaɪst/"
+},
+{
+"w": "Christie",
+"pos": "n",
+"def": "A surname.",
+"bn": "ক্রিস্টি",
+"ex": "Christie is a surname.",
+"ipa": "/ˈkɹɪsti/"
+},
+{
+"w": "Christine",
+"pos": "n",
+"def": "A given name",
+"bn": "ক্রিস্টিন",
+"ex": "Christine is a common first name.",
+"ipa": "/ˌkɹɪˈstiːn/"
+},
+{
+"w": "Christopher",
+"pos": "n",
+"def": "A given name",
+"bn": "ক্রিস্টোফার",
+"ex": "Christopher is a common first name.",
+"ipa": "/ˈkɹɪs.tə.fɚ/"
+},
+{
+"w": "Churchill",
+"pos": "n",
+"def": "A surname.",
+"bn": "চার্চিল",
+"ex": "Churchill is a surname.",
+"ipa": "/ˈt͡ʃɜːt͡ʃɪl/"
+},
+{
+"w": "circular",
+"pos": "n",
+"def": "an advertisement (usually printed on a page or in a leaflet) intended for wide distribution",
+"bn": "গোলাকার তলবিশিষ্ট",
+"ex": "he mailed the circular to all subscribers",
+"ipa": "/ˈsɜːk.jə.lə(ɹ)/"
+},
+{
+"w": "Claire",
+"pos": "n",
+"def": "A female given name.",
+"bn": "ক্লেয়ার",
+"ex": "Claire is a common first name."
+},
+{
+"w": "Clare",
+"pos": "n",
+"def": "A female given name.",
+"bn": "ক্লেয়ার",
+"ex": "Clare is a common first name.",
+"ipa": "/klɛə/"
+},
+{
+"w": "Clark",
+"pos": "n",
+"def": "A surname, for a scribe, secretary, or cleric.",
+"bn": "ক্লার্ক",
+"ex": "Clark is a surname.",
+"ipa": "/klɑː(ɹ)k/"
+},
+{
+"w": "Clarke",
+"pos": "n",
+"def": "A surname, a variant of Clark.",
+"bn": "ক্লার্ক",
+"ex": "Clarke is a surname."
+},
+{
+"w": "Claudia",
+"pos": "n",
+"def": "A given name",
+"bn": "ক্লডিয়া",
+"ex": "Claudia is really Mummy, but she does not like being Mummy so you have to say Claudia",
+"ipa": "/ˈklɔː.di.ə/"
+},
+{
+"w": "cleaner",
+"pos": "n",
+"def": "A substance used for cleaning, a cleaning agent.",
+"bn": "পরিস্কারকারী ব্যক্তি বা বস্তু",
+"ex": "I'll have to take this shirt to the cleaners",
+"ipa": "/ˈkliː.nə/"
+},
+{
+"w": "clergy",
+"pos": "n",
+"def": "in Christianity, clergymen collectively (as distinguished from the laity)",
+"bn": "খ্রিস্টীয় চার্চের যাজক",
+"ex": "Today we brought together clergy from the Wiccan, Christian, New Age and Islamic traditions for an interfaith dialogue.",
+"ipa": "/ˈklɜːdʒi/"
+},
+{
+"w": "Cleveland",
+"pos": "n",
+"def": "A city in the United States.",
+"bn": "ক্লিভল্যান্ড",
+"ex": "Cleveland is a city in the United States.",
+"ipa": "/ˈkliːv.lənd/"
+},
+{
+"w": "Clinton",
+"pos": "n",
+"def": "A surname",
+"bn": "ক্লিন্টন",
+"ex": "Clinton is a surname.",
+"ipa": "/ˈklɪn.tn̩/"
+},
+{
+"w": "Clive",
+"pos": "n",
+"def": "A male given name.",
+"bn": "ক্লাইভ",
+"ex": "Clive is a common first name."
+},
+{
+"w": "closer",
+"pos": "n",
+"def": "a person who closes something",
+"bn": "কাছাকাছি",
+"ex": "In our organization, the VP of Sales usually acts as the closer.",
+"ipa": "/ˈkloʊsɚ/"
+},
+{
+"w": "clutch",
+"pos": "n",
+"def": "An important or critical situation.",
+"bn": "দৃঢ়ভাবে চেপে ধরা",
+"ex": "he is a good man in the clutch",
+"ipa": "/klʌt͡ʃ/"
+},
+{
+"w": "Cm",
+"pos": "n",
+"def": "a radioactive transuranic metallic element; produced by bombarding plutonium with helium nuclei",
+"bn": "কুরিয়াম",
+"ex": "Cm is the symbol for curium."
+},
+{
+"w": "Co",
+"pos": "n",
+"def": "an odorless very poisonous gas that is a product of incomplete combustion of carbon",
+"bn": "সহ",
+"ex": "Keep the house clean; I have company coming.",
+"ipa": "/koʊ/"
+},
+{
+"w": "coffin",
+"pos": "n",
+"def": "box in which a corpse is buried or cremated",
+"bn": "শবাধার",
+"ex": "The smoke of this Hearbe, which they receaue at the mouth through certaine coffins, suche as the Grocers do vse to put in their Spices",
+"ipa": "/ˈkɑfɪn/"
+},
+{
+"w": "Colin",
+"pos": "n",
+"def": "A male given name.",
+"bn": "কলিন",
+"ex": "Colin is a common first name."
+},
+{
+"w": "colitis",
+"pos": "n",
+"def": "Inflammation of the colon.",
+"bn": "মলাশয়-প্রদাহ",
+"ex": "Crohn's disease and colitis",
+"ipa": "/kəˈlaɪtɪs/"
+},
+{
+"w": "collins",
+"pos": "n",
+"def": "tall iced drink of liquor (usually gin) with fruit juice",
+"bn": "কলিন্স",
+"ex": "He ordered a Tom Collins.",
+"ipa": "/ˈkɒlɪnz/"
+},
+{
+"w": "commons",
+"pos": "n",
+"def": "the common people",
+"bn": "জণসাধারণ",
+"ex": "The Renaissance festival started with the \"peasants\" meeting in the commons.",
+"ipa": "/ˈkɒmənz/"
+},
+{
+"w": "commonwealth",
+"pos": "n",
+"def": "the official name of some states in the United States (Massachusetts and Pennsylvania and Virginia and Kentucky) and associated territories (Puerto Rico)",
+"bn": "প্রজাতন্ত্র",
+"ex": "the state has elected a new president",
+"ipa": "/ˈkɔmənˌwɛlθ/"
+},
+{
+"w": "comparatively",
+"pos": "adv",
+"def": "in a relative manner; by comparison to something else",
+"bn": "তুলনামূলকভাবে",
+"ex": "the situation is relatively calm now",
+"ipa": "/kəmˈpæɹ.ə.tɪvli/"
+},
+{
+"w": "compatible",
+"pos": "adj",
+"def": "able to exist and perform in harmonious or agreeable combination",
+"bn": "সংগতিপূর্ণ",
+"ex": "This printer isn't compatible with my computer.",
+"ipa": "/kəmˈpætəbəl/"
+},
+{
+"w": "computing",
+"pos": "n",
+"def": "the branch of engineering science that studies (with the aid of computers) computable processes and structures",
+"bn": "কম্পিউটিং",
+"ex": "This course will cover several major fields of computing.",
+"ipa": "/kəmˈpjuːtɪŋ/"
+},
+{
+"w": "confidential",
+"pos": "adj",
+"def": "entrusted with private information and the confidence of another",
+"bn": "গোপন",
+"ex": "The newspaper claims a leaked confidential report by the government admits to problems with corrupt MPs.",
+"ipa": "/ˌkɑːnfɪˈdɛnʃl/"
+},
+{
+"w": "conform",
+"pos": "v",
+"def": "be similar, be in line with",
+"bn": "মেনে চলা",
+"ex": "We must adjust to the bad economic situation",
+"ipa": "/kənˈfɔːm/"
+},
+{
+"w": "constable",
+"pos": "n",
+"def": "One holding the lowest rank in most Commonwealth police forces. (See also chief constable.)",
+"bn": "পুলিশ",
+"ex": "The constable walked down the street.",
+"ipa": "/ˈkʌnstəbəl/"
+},
+{
+"w": "Constance",
+"pos": "n",
+"def": "A female given name.",
+"bn": "কনস্ট্যান্স",
+"ex": "Constance is a common first name."
+},
+{
+"w": "constituent",
+"pos": "n",
+"def": "an artifact that is one of the individual parts of which a composite entity is made up; especially a part that can be separated from or attached to a system",
+"bn": "সংগঠক",
+"ex": "I read a portion of the manuscript",
+"ipa": "/kənˈstɪtjuənt/"
+},
+{
+"w": "continental",
+"pos": "adj",
+"def": "of or pertaining to or typical of Europe",
+"bn": "মহাদেশীয়",
+"ex": "a Continental breakfast",
+"ipa": "/ˌkɑntɪˈnɛntl̩/"
+},
+{
+"w": "controlled",
+"pos": "adj",
+"def": "restrained or managed or kept within certain bounds",
+"bn": "নিয়ন্ত্রিত",
+"ex": "controlled emotions",
+"ipa": "/kənˈtɹəʊld/"
+},
+{
+"w": "controller",
+"pos": "n",
+"def": "someone who maintains and audits business accounts",
+"bn": "হিসাবনিয়ামক",
+"ex": "I turned the controls over to her",
+"ipa": "/kənˈtɹəʊlə/"
+},
+{
+"w": "cooper",
+"pos": "n",
+"def": "A craftsman who makes and repairs barrels and similar wooden vessels such as casks, buckets and tubs.",
+"bn": "পিপে-নির্মাতা",
+"ex": "The cooper made barrels.",
+"ipa": "/ˈkuːpə(ɹ)/"
+},
+{
+"w": "coral",
+"pos": "n",
+"def": "A hard substance formed in the sea by small animals.",
+"bn": "প্রবাল",
+"ex": "The reef is made of coral.",
+"ipa": "/ˈkɒɹəl/"
+},
+{
+"w": "Corbett",
+"pos": "n",
+"def": "A surname",
+"bn": "করবেট",
+"ex": "Corbett is a surname."
+},
+{
+"w": "Cornwall",
+"pos": "n",
+"def": "The country of the Cornish, currently having the status of a royal duchy in England belonging to the male heir apparent to the reigning monarch, and consisting at least of the Cornwall County and the Isles of Scilly",
+"bn": "কর্নওয়াল",
+"ex": "Cornwall is a county in England.",
+"ipa": "/ˈkɔːn.wɔːl/"
+},
+{
+"w": "Corp",
+"pos": "n",
+"def": "a business firm whose articles of incorporation have been approved in some state",
+"bn": "কর্পোরেশন",
+"ex": "He works for a large corp."
+},
+{
+"w": "corpse",
+"pos": "n",
+"def": "A dead body.",
+"bn": "মৃতদেহ",
+"ex": "the cadaver was intended for dissection",
+"ipa": "/ˈkoːps/"
+},
+{
+"w": "cos",
+"pos": "n",
+"def": "A variety of lettuce with long, crisp leaves.",
+"bn": "কোসাইন্",
+"ex": "Keep the house clean; I have company coming.",
+"ipa": "/kɒs/"
+},
+{
+"w": "covenant",
+"pos": "n",
+"def": "A pact or binding agreement between two or more parties.",
+"bn": "চুক্তিপত্র",
+"ex": "They signed a covenant.",
+"ipa": "/ˈkʌv.nənt/"
+},
+{
+"w": "Coventry",
+"pos": "n",
+"def": "the state of being banished or ostracized (excluded from society by general consent)",
+"bn": "ওয়ারবিকশায়ারের একটি শহর",
+"ex": "the association should get rid of its elderly members — not by euthanasia, of course, but by Coventry",
+"ipa": "/ˈkɒvəntɹi/"
+},
+{
+"w": "Craig",
+"pos": "n",
+"def": "A male given name.",
+"bn": "ক্রেগ",
+"ex": "Craig is a common first name."
+},
+{
+"w": "creditor",
+"pos": "n",
+"def": "A person to whom a debt is owed.",
+"bn": "উত্তমর্ণ",
+"ex": "The creditor demanded immediate payment",
+"ipa": "/ˈkɹɛdɪtə/"
+},
+{
+"w": "criticise",
+"pos": "v",
+"def": "To find fault (with something).",
+"bn": "সমালোচনা করা",
+"ex": "The paper criticized the new movie"
+},
+{
+"w": "crossing",
+"pos": "n",
+"def": "traveling across",
+"bn": "অতিক্রমণ",
+"ex": "Please, cross at the crossing",
+"ipa": "/ˈkɹɑsɪŋ/"
+},
+{
+"w": "curl",
+"pos": "n",
+"def": "A piece or lock of curling hair; a ringlet.",
+"bn": "কুণ্ডলী",
+"ex": "The one-piece back is of a medium curl.",
+"ipa": "/kəːl/"
+},
+{
+"w": "Czechoslovakia",
+"pos": "n",
+"def": "A former country in Central Europe.",
+"bn": "চেকোস্লোভাকিয়া",
+"ex": "Czechoslovakia no longer exists as a country.",
+"ipa": "/ˌt͡ʃɛk.ə.sləˈvɑ.ki.ə/"
+},
+{
+"w": "daniel",
+"pos": "n",
+"def": "a wise and upright judge",
+"bn": "ন্যায়পরায়ণ ও বিচক্ষণ বিচারক",
+"ex": "a Daniel come to judgment",
+"ipa": "/ˈdænjəl/"
+},
+{
+"w": "Darlington",
+"pos": "n",
+"def": "A town in England.",
+"bn": "ডার্লিংটন",
+"ex": "Darlington is a town in England.",
+"ipa": "/ˈdɑːlɪŋtən/"
+},
+{
+"w": "Darwin",
+"pos": "n",
+"def": "A surname.",
+"bn": "ডারউইন",
+"ex": "Darwin is a surname."
+},
+{
+"w": "datum",
+"pos": "n",
+"def": "an item of factual information derived from measurement or research",
+"bn": "তারিখ",
+"ex": "a datum of experience",
+"ipa": "/ˈdeɪtəm/"
+},
+{
+"w": "Dave",
+"pos": "n",
+"def": "A male given name, short for David.",
+"bn": "ডেভ",
+"ex": "Dave is short for David."
+},
+{
+"w": "David",
+"pos": "n",
+"def": "A given name",
+"bn": "ডেভিড",
+"ex": "David is a common first name.",
+"ipa": "/ˈdeɪvɪd/"
+},
+{
+"w": "Davies",
+"pos": "n",
+"def": "A surname, derived from the given name David.",
+"bn": "ডেভিস",
+"ex": "Davies is a surname.",
+"ipa": "/ˈdeɪvɪs/"
+},
+{
+"w": "Davis",
+"pos": "n",
+"def": "A surname",
+"bn": "ডেভিস",
+"ex": "Davis is a surname.",
+"ipa": "/ˈdeɪ.vɪs/"
+},
+{
+"w": "Dawson",
+"pos": "n",
+"def": "A surname",
+"bn": "ডসন",
+"ex": "Dawson is a surname.",
+"ipa": "/ˈdɔːsən/"
+},
+{
+"w": "daylight",
+"pos": "n",
+"def": "The period of time between sunrise and sunset.",
+"bn": "দিবালোক",
+"ex": "We should get home while it's still daylight.",
+"ipa": "/ˈdeɪlaɪt/"
+},
+{
+"w": "dc",
+"pos": "n",
+"def": "an electric current that flows in one direction steadily",
+"bn": "ডিসি",
+"ex": "A battery gives DC."
+},
+{
+"w": "de",
+"pos": "prep",
+"def": "Of, in names such as de Gaulle.",
+"bn": "এর",
+"ex": "Charles de Gaulle was a French leader.",
+"ipa": "/ˈdɛ/"
+},
+{
+"w": "deaf",
+"pos": "n",
+"def": "people who have severe hearing impairments",
+"bn": "বধির",
+"ex": "many of the deaf use sign language",
+"ipa": "/diːf/"
+},
+{
+"w": "dealing",
+"pos": "n",
+"def": "method or manner of conduct in relation to others",
+"bn": "কারবারী",
+"ex": "honest dealing",
+"ipa": "/ˈdiːlɪŋ/"
+},
+{
+"w": "dean",
+"pos": "n",
+"def": "The senior member of some group of people.",
+"bn": "ডিন",
+"ex": "he is the dean of foreign correspondents",
+"ipa": "/diːn/"
+},
+{
+"w": "debtor",
+"pos": "n",
+"def": "A person or firm that owes money; one in debt; one who owes a debt",
+"bn": "দেনাদার",
+"ex": "The debtor agreed to repay the loan within six months",
+"ipa": "/ˈdet.ə/"
+},
+{
+"w": "Dec",
+"pos": "n",
+"def": "the last (12th) month of the year",
+"bn": "ডিসেম্বর",
+"ex": "Dec is short for December."
+},
+{
+"w": "decree",
+"pos": "n",
+"def": "The judicial decision in a litigated cause rendered by a court of equity.",
+"bn": "রায়",
+"ex": "a friend in New Mexico said that the order caused no trouble out there",
+"ipa": "/dɪˈkɹiː/"
+},
+{
+"w": "delightful",
+"pos": "adj",
+"def": "greatly pleasing or entertaining",
+"bn": "আনন্দদায়ক",
+"ex": "a delightful surprise",
+"ipa": "/dəˈlaɪ̯t̚.fəɫ/"
+},
+{
+"w": "demolish",
+"pos": "v",
+"def": "destroy completely",
+"bn": "ভূমিসাৎ করা",
+"ex": "Some people can down a pound of meat in the course of one meal",
+"ipa": "/dəˈmɒl.ɪʃ/"
+},
+{
+"w": "Denmark",
+"pos": "n",
+"def": "A sovereign nation consisting of Denmark, the Faroe Islands and Greenland",
+"bn": "ডেনমার্ক",
+"ex": "Denmark is a country in Europe.",
+"ipa": "/ˈdɛn.mɑːk/"
+},
+{
+"w": "Dennis",
+"pos": "n",
+"def": "A given name",
+"bn": "ডেনিস",
+"ex": "Dennis is a common first name.",
+"ipa": "/ˈdɛnɪs/"
+},
+{
+"w": "derby",
+"pos": "n",
+"def": "a felt hat that is round and hard with a narrow brim",
+"bn": "ইংল্যাণ্ডের বিখ্যাত ঘোড়দৌড়",
+"ex": "a donkey derby",
+"ipa": "/ˈdɑː.bi/"
+},
+{
+"w": "Derek",
+"pos": "n",
+"def": "A given name",
+"bn": "ডেরেক",
+"ex": "Derek is a common first name.",
+"ipa": "/ˈdɛɹɪk/"
+},
+{
+"w": "despair",
+"pos": "n",
+"def": "a state in which all hope is lost or absent",
+"bn": "হতাশা",
+"ex": "He turned around in despair, aware that he was not going to survive",
+"ipa": "/dɪˈspɛə(ɹ)/"
+},
+{
+"w": "developed",
+"pos": "adj",
+"def": "being changed over time so as to be e.g. stronger or more complete or more useful",
+"bn": "উন্নত",
+"ex": "the developed qualities of the Hellenic outlook",
+"ipa": "/dɪˈvɛləpt/"
+},
+{
+"w": "Devon",
+"pos": "n",
+"def": "A county in England.",
+"bn": "ডেভন",
+"ex": "Devon is a county in England.",
+"ipa": "/ˈdɛvən/"
+},
+{
+"w": "devoted",
+"pos": "adj",
+"def": "zealous in devotion or affection",
+"bn": "অনুগত",
+"ex": "Bob and Sara are devoted to their children.",
+"ipa": "/dɪˈvəʊtəd/"
+},
+{
+"w": "Diana",
+"pos": "n",
+"def": "A female given name.",
+"bn": "ডায়ানা",
+"ex": "A wholesome British name like Diana, Anne, Margaret or Elizabeth impresses a judge much more than all your vulgar Marilyns, Donnas, Madonnas and Dawns",
+"ipa": "/daɪˈænə/"
+},
+{
+"w": "Dick",
+"pos": "n",
+"def": "A male given name, short for Richard.",
+"bn": "ডিক",
+"ex": "Dick is short for Richard.",
+"ipa": "/dɪk/"
+},
+{
+"w": "diesel",
+"pos": "n",
+"def": "an internal-combustion engine that burns heavy oil",
+"bn": "ডিজেল",
+"ex": "They were chagrined to see that the price of diesel had climbed past six dollars a gallon",
+"ipa": "/ˈdiːzəl/"
+},
+{
+"w": "disciplinary",
+"pos": "adj",
+"def": "relating to discipline in behavior",
+"bn": "শাস্তিমূলক",
+"ex": "Debt can motivate or act as a disciplinary force for executives to achieve organizational efficiency.",
+"ipa": "/dɪsɪˈplɪnəɹi/"
+},
+{
+"w": "distinguished",
+"pos": "adj",
+"def": "(used of persons) standing above others in character or attainment or reputation",
+"bn": "বিশিষ্ট",
+"ex": "The lecture was attended by many distinguished mathematicians.",
+"ipa": "/dɪsˈtɪŋɡwɪʃt/"
+},
+{
+"w": "dividend",
+"pos": "n",
+"def": "A number or expression that is to be divided by another.",
+"bn": "ভাজ্য",
+"ex": "In \"42 ÷ 3\" the dividend is the 42.",
+"ipa": "/ˈdɪvɪdɛnd/"
+},
+{
+"w": "dock",
+"pos": "n",
+"def": "A place where ships are loaded and repaired.",
+"bn": "পোতাশ্রয়",
+"ex": "the ship arrived at the dock more than a day late",
+"ipa": "/dɒk/"
+},
+{
+"w": "dolphin",
+"pos": "n",
+"def": "A sea animal with a pointed nose, related to whales.",
+"bn": "তিমি-জাতীয় স্তন্যপায়ী সামুদ্রিক প্রাণী",
+"ex": "Dolphins are clever animals.",
+"ipa": "/ˈdɒlfɪn/"
+},
+{
+"w": "don",
+"pos": "n",
+"def": "a Spanish gentleman or nobleman",
+"bn": "ডন",
+"ex": "Don Roberto",
+"ipa": "/dɒn/"
+},
+{
+"w": "Donald",
+"pos": "n",
+"def": "A given name",
+"bn": "ডোনাল্ড",
+"ex": "Donald is a common first name.",
+"ipa": "/ˈdɒn.əld/"
+},
+{
+"w": "Dorothy",
+"pos": "n",
+"def": "A given name",
+"bn": "ডরোথি",
+"ex": "Dorothy is a common first name.",
+"ipa": "/ˈdɒɹ.ə.θi/"
+},
+{
+"w": "doubtful",
+"pos": "adj",
+"def": "open to doubt or suspicion",
+"bn": "সন্দিহান",
+"ex": "the candidate's doubtful past",
+"ipa": "/ˈdaʊtfəl/"
+},
+{
+"w": "Douglas",
+"pos": "n",
+"def": "A surname.",
+"bn": "ডগলাস",
+"ex": "Douglas, a name through all the world renown'd,A name that rouses like the trumpet's sound!",
+"ipa": "/ˈdʌɡləs/"
+},
+{
+"w": "Dr",
+"pos": "n",
+"def": "Short for doctor.",
+"bn": "ডঃ",
+"ex": "Dr Smith is a doctor."
+},
+{
+"w": "dreadful",
+"pos": "adj",
+"def": "causing fear or dread or terror",
+"bn": "দরদ",
+"ex": "a career or vengeance so direful that London was shocked",
+"ipa": "/ˈdɹɛd.fʊl/"
+},
+{
+"w": "dressing",
+"pos": "n",
+"def": "savory dressings for salads; basically of two kinds: either the thin French or vinaigrette type or the creamy mayonnaise type",
+"bn": "পরিধাবন",
+"ex": "\"I once saw what a dressing he gave a silly chattering fool, that answered his challenge some time before.\"",
+"ipa": "/ˈdɹɛsɪŋ/"
+},
+{
+"w": "Du",
+"pos": "n",
+"def": "A surname",
+"bn": "ডু",
+"ex": "Du is a surname."
+},
+{
+"w": "Dublin",
+"pos": "n",
+"def": "The capital city of Ireland.",
+"bn": "ডাবলিন",
+"ex": "Dublin is the capital city of Ireland.",
+"ipa": "/ˈdʌblən/"
+},
+{
+"w": "duke",
+"pos": "n",
+"def": "a British peer of the highest rank",
+"bn": "আভিজাত্যের সর্বোচ্চ খেতাবধারী ব্যক্তি",
+"ex": "Put up your dukes!",
+"ipa": "/djuːk/"
+},
+{
+"w": "Duncan",
+"pos": "n",
+"def": "A male given name.",
+"bn": "ডানকান",
+"ex": "Duncan is a common first name.",
+"ipa": "/ˈdʌŋkən/"
+},
+{
+"w": "Durham",
+"pos": "n",
+"def": "A city in England.",
+"bn": "ডারহ্যাম",
+"ex": "Durham is a city in England.",
+"ipa": "/ˈdʌ.ɹəm/"
+},
+{
+"w": "dwelling",
+"pos": "n",
+"def": "housing that someone is living in",
+"bn": "কায়",
+"ex": "The old house served as a dwelling for Albert.",
+"ipa": "/ˈdwɛ.lɪŋ/"
+},
+{
+"w": "earl",
+"pos": "n",
+"def": "A British or Irish nobleman next in rank above a viscount and below a marquess; equivalent to a European count. A female using the style is termed a countess.",
+"bn": "আর্ল",
+"ex": "An earl is a British nobleman.",
+"ipa": "/ɜːl/"
+},
+{
+"w": "easter",
+"pos": "n",
+"def": "a Christian celebration of the Resurrection of Christ; celebrated on the Sunday following the first full moon after the vernal equinox",
+"bn": "যীশুর পুনর্ভ্যুত্থানের পর্ববিশেষ",
+"ex": "A northeaster in one place may be an easter, a norther, or a souther in some other locality",
+"ipa": "/ˈiː.stə/"
+},
+{
+"w": "EC",
+"pos": "n",
+"def": "an international organization of European countries formed after World War II to reduce trade barriers and increase cooperation among its members",
+"bn": "ইউরোপীয় সম্প্রদায়",
+"ex": "he tried to take Britain into the European Union"
+},
+{
+"w": "Ed",
+"pos": "n",
+"def": "A male given name, short for Edward.",
+"bn": "এড",
+"ex": "Ed is short for Edward.",
+"ipa": "/ɛd/"
+},
+{
+"w": "Edinburgh",
+"pos": "n",
+"def": "The capital city of Scotland.",
+"bn": "এডিনবরা",
+"ex": "Edinburgh is the capital city of Scotland.",
+"ipa": "/ˈɛd.ɪn.bə.ɹə/"
+},
+{
+"w": "Edward",
+"pos": "n",
+"def": "A given name",
+"bn": "এডওয়ার্ড",
+"ex": "Edward is a common first name.",
+"ipa": "/ˈɛdwəd/"
+},
+{
+"w": "Edwards",
+"pos": "n",
+"def": "A surname",
+"bn": "এডওয়ার্ডস",
+"ex": "Edwards is a surname.",
+"ipa": "/ˈɛdwədz/"
+},
+{
+"w": "EEC",
+"pos": "n",
+"def": "an international organization of European countries formed after World War II to reduce trade barriers and increase cooperation among its members",
+"bn": "ইউরোপীয় অর্থনৈতিক সম্প্রদায়",
+"ex": "he tried to take Britain into the European Union"
+},
+{
+"w": "eg",
+"pos": "adv",
+"def": "\"for example\" or \"for the sake of an example\": used to introduce an illustrative example or short list of examples.",
+"bn": "যেমন",
+"ex": "He likes fruit, eg apples and bananas."
+},
+{
+"w": "Egypt",
+"pos": "n",
+"def": "A country in North Africa.",
+"bn": "মিশর",
+"ex": "Egypt is a country in North Africa.",
+"ipa": "/ˈiːd͡ʒɪpt/"
+},
+{
+"w": "eighteenth",
+"pos": "n",
+"def": "position 18 in a countable series of things",
+"bn": "অষ্টাদশ",
+"ex": "It is the eighteenth century.",
+"ipa": "/ˌeɪˈtiːnθ/"
+},
+{
+"w": "eldest",
+"pos": "n",
+"def": "the offspring who came first in the order of birth",
+"bn": "জ্যেষ্ঠ",
+"ex": "She is the eldest child.",
+"ipa": "/ˈɛldɪst/"
+},
+{
+"w": "Eleanor",
+"pos": "n",
+"def": "A given name",
+"bn": "এলিনর",
+"ex": "Eleanor is a common first name.",
+"ipa": "/ˈɛləˌnoɹ/"
+},
+{
+"w": "electorate",
+"pos": "n",
+"def": "the body of enfranchised citizens; those qualified to vote",
+"bn": "নির্বাচকমণ্ডলী",
+"ex": "The votes have been counted and the electorate has spoken.",
+"ipa": "/ɪˈlɛktəɹət/"
+},
+{
+"w": "Eliot",
+"pos": "n",
+"def": "A surname, a variant of Elliott.",
+"bn": "এলিয়ট",
+"ex": "Eliot is a surname."
+},
+{
+"w": "Elizabeth",
+"pos": "n",
+"def": "A given name",
+"bn": "এলিজাবেথ",
+"ex": "Elizabeth is a common first name.",
+"ipa": "/ɪˈlɪzəbəθ/"
+},
+{
+"w": "Ellen",
+"pos": "n",
+"def": "A female given name.",
+"bn": "এলেন",
+"ex": "Ellen is a common first name.",
+"ipa": "/ˈɛl.ən/"
+},
+{
+"w": "Emily",
+"pos": "n",
+"def": "A given name",
+"bn": "এমিলি",
+"ex": "Emily is a common first name.",
+"ipa": "/ˈɛm.ə.li/"
+},
+{
+"w": "Emma",
+"pos": "n",
+"def": "A female given name.",
+"bn": "এমা",
+"ex": "Emma is a common first name.",
+"ipa": "/ˈɛmə/"
+},
+{
+"w": "emphasise",
+"pos": "v",
+"def": "To stress, give emphasis or extra weight to (something).",
+"bn": "জোর দেওয়া",
+"ex": "Her gesture emphasized her words"
+},
+{
+"w": "enclose",
+"pos": "v",
+"def": "enclose or enfold completely with or as if with a covering",
+"bn": "ঘেরাও করা বা অবরুদ্ধ করা",
+"ex": "Fog enveloped the house",
+"ipa": "/ənˈkloʊz/"
+},
+{
+"w": "England",
+"pos": "n",
+"def": "A country in the United Kingdom.",
+"bn": "ইংল্যান্ড",
+"ex": "We thoroughly enjoyed our vacation in Britain. We visited England, Wales, and Scotland",
+"ipa": "/ˈɪŋ.ɡlənd/"
+},
+{
+"w": "Englishman",
+"pos": "n",
+"def": "a man who is a native or inhabitant of England",
+"bn": "ইংরেজ",
+"ex": "He is an Englishman.",
+"ipa": "/ˈɪŋ.lɪʃ.mən/"
+},
+{
+"w": "enjoyment",
+"pos": "n",
+"def": "the pleasure felt when having a good time",
+"bn": "উপভোগ",
+"ex": "Few activities better the enjoyment of a hearty meal eaten in good company.",
+"ipa": "/ɛnˈdʒɔɪmənt/"
+},
+{
+"w": "entail",
+"pos": "v",
+"def": "have as a logical consequence",
+"bn": "অনিবার্য ফলস্বরূপ ঘটানো",
+"ex": "The water shortage means that we have to stop taking long showers",
+"ipa": "/ənˈteɪl/"
+},
+{
+"w": "entitled",
+"pos": "adj",
+"def": "qualified for by right according to law",
+"bn": "এনটাইটেলমেন্টসহ",
+"ex": "Her book is entitled 'My Autobiography'.",
+"ipa": "/ɪnˈtaɪtl̩d/"
+},
+{
+"w": "envisage",
+"pos": "v",
+"def": "form a mental image of something that is not present or that is not the case",
+"bn": "বিবেচনা করা",
+"ex": "Can you conceive of him as the president?",
+"ipa": "/ɛnˈvɪzɪdʒ/"
+},
+{
+"w": "ER",
+"pos": "n",
+"def": "a room in a hospital or clinic staffed and equipped to provide emergency care to persons requiring immediate medical treatment",
+"bn": "জরুরি বিভাগ",
+"ex": "She was taken to the ER.",
+"ipa": "/ɜː/"
+},
+{
+"w": "Eric",
+"pos": "n",
+"def": "A male given name.",
+"bn": "এরিক",
+"ex": "Eric is a common first name.",
+"ipa": "/ˈɛɹɪk/"
+},
+{
+"w": "erm",
+"pos": "interj",
+"def": "Used in hesitant speech, or to express uncertainty; um, umm.",
+"bn": "উম",
+"ex": "She was going to, erm... the salon, I think.",
+"ipa": "/ɝm/"
+},
+{
+"w": "erosion",
+"pos": "n",
+"def": "The result of having been worn away or eroded, as by a glacier on rock or the sea on a cliff face.",
+"bn": "ক্ষয়সাধন",
+"ex": "after the accounting scandal there was an erosion of confidence in the auditors",
+"ipa": "/əˈɹəʊʒən/"
+},
+{
+"w": "Essex",
+"pos": "n",
+"def": "A county in England.",
+"bn": "এসেক্স",
+"ex": "Essex is a county in England.",
+"ipa": "/ˈɛs.ɪks/"
+},
+{
+"w": "established",
+"pos": "adj",
+"def": "brought about or set up or accepted; especially long established",
+"bn": "প্রতিষ্ঠিত",
+"ex": "the established social order",
+"ipa": "/ɪˈstæb.lɪʃt/"
+},
+{
+"w": "Europe",
+"pos": "n",
+"def": "an international organization of European countries formed after World War II to reduce trade barriers and increase cooperation among its members",
+"bn": "ইউরোপ",
+"ex": "he tried to take Britain into the European Union",
+"ipa": "/ˈjʊə.ɹəp/"
+},
+{
+"w": "Evans",
+"pos": "n",
+"def": "A surname, common in Wales, derived from the given name Evan.",
+"bn": "ইভান্স",
+"ex": "Evans is a surname.",
+"ipa": "/ˈɛvənz/"
+},
+{
+"w": "eventual",
+"pos": "adj",
+"def": "expected to follow in the indefinite future from causes already operating",
+"bn": "ফলস্বরূপ সংঘটিত",
+"ex": "hope of eventual (or ultimate) rescue",
+"ipa": "/ə-/"
+},
+{
+"w": "evidently",
+"pos": "adv",
+"def": "unmistakably (‘plain’ is often used informally for ‘plainly’)",
+"bn": "স্পষ্টরূপে",
+"ex": "I thought he owned the property, but apparently not",
+"ipa": "/ˈɛvɪdəntli/"
+},
+{
+"w": "exclaim",
+"pos": "v",
+"def": "utter aloud; often with surprise, horror, or joy",
+"bn": "চিত্কার করে বলিয়া উঠা",
+"ex": "The King will proclaim an amnesty",
+"ipa": "/ɛkˈskleɪm/"
+},
+{
+"w": "exemption",
+"pos": "n",
+"def": "immunity from an obligation or duty",
+"bn": "মুক্তি",
+"ex": "additional exemptions are allowed for each dependent",
+"ipa": "/ɪɡˈzɛm(p).ʃən/"
+},
+{
+"w": "fa",
+"pos": "n",
+"def": "A syllable used in solfège to represent the fourth note of a major scale.",
+"bn": "স্বরগ্রামের মধ্যম স্বরের নাম",
+"ex": "Fa is the fourth note of the scale.",
+"ipa": "/fɑ/"
+},
+{
+"w": "faint",
+"pos": "n",
+"def": "a spontaneous loss of consciousness caused by insufficient blood to the brain",
+"bn": "ভীরু",
+"ex": "She suffered another faint.",
+"ipa": "/feɪnt/"
+},
+{
+"w": "fax",
+"pos": "n",
+"def": "duplicator that transmits the copy by wire or radio",
+"bn": "ফ্যাক্স",
+"ex": "OK, now take it down the hall to the fax",
+"ipa": "/fæks/"
+},
+{
+"w": "Feb",
+"pos": "n",
+"def": "the month following January and preceding March",
+"bn": "ফেব",
+"ex": "Feb is short for February.",
+"ipa": "/ˈfɛb/"
+},
+{
+"w": "federation",
+"pos": "n",
+"def": "Any society or organisation formed from separate groups or bodies.",
+"bn": "যুক্তরাষ্ট্রীয় শাসনব্যবস্থা",
+"ex": "It is 106 years since federation.",
+"ipa": "/ˌfɛdəˈɹeɪʃn̩/"
+},
+{
+"w": "Ferguson",
+"pos": "n",
+"def": "A surname, originating in Scotland.",
+"bn": "ফার্গুসন",
+"ex": "Ferguson is a surname.",
+"ipa": "/ˈfɜːɡəsən/"
+},
+{
+"w": "ferry",
+"pos": "n",
+"def": "A ship used to transport people, smaller vehicles and goods from one port to another, usually on a regular schedule.",
+"bn": "ফেরি",
+"ex": "Islanders normally have to queue for half an hour to get on the ferry from the mainland",
+"ipa": "/ˈfɛɹɪ/"
+},
+{
+"w": "fetch",
+"pos": "n",
+"def": "the action of fetching",
+"bn": "নিয়ে আসা",
+"ex": "a fetch from a cache",
+"ipa": "/fɛtʃ/"
+},
+{
+"w": "fig",
+"pos": "n",
+"def": "A fruit-bearing tree or shrub of the genus Ficus that is native mainly to the tropics.",
+"bn": "পোশাক",
+"ex": "He cut a sorry figure standing there in the rain.",
+"ipa": "/fɪɡ/"
+},
+{
+"w": "fisherman",
+"pos": "n",
+"def": "a man whose occupation is catching fish",
+"bn": "জেলে",
+"ex": "The fisherman casts her line",
+"ipa": "/ˈfɪʃəmən/"
+},
+{
+"w": "fitting",
+"pos": "adj",
+"def": "in harmony with the spirit of particular persons or occasion",
+"bn": "যথাযথ",
+"ex": "we have come to dedicate a portion of that field … It is altogether fitting and proper that we should do this",
+"ipa": "/fɪtɪŋ/"
+},
+{
+"w": "flick",
+"pos": "n",
+"def": "a light sharp contact (usually with something flexible)",
+"bn": "টোকা",
+"ex": "He removed the speck of dust with a flick of his finger.",
+"ipa": "/flɪk/"
+},
+{
+"w": "fling",
+"pos": "n",
+"def": "a usually brief attempt",
+"bn": "চেষ্টা",
+"ex": "She had a brief fling with acting.",
+"ipa": "/ˈflɪŋ/"
+},
+{
+"w": "flock",
+"pos": "n",
+"def": "a church congregation guided by a pastor",
+"bn": "পশম",
+"ex": "a batch of letters",
+"ipa": "/flɒk/"
+},
+{
+"w": "flush",
+"pos": "n",
+"def": "the period of greatest prosperity or productivity",
+"bn": "যুড়ত করে উড়ে যাওয়া",
+"ex": "they got a great bang out of it",
+"ipa": "/ˈflʌʃ/"
+},
+{
+"w": "fog",
+"pos": "n",
+"def": "A thick cloud that forms near the ground; the obscurity of such a cloud.",
+"bn": "কুয়াশা",
+"ex": "Fog covered the hills in the morning.",
+"ipa": "/fɒɡ/"
+},
+{
+"w": "folly",
+"pos": "n",
+"def": "the trait of acting stupidly or rashly",
+"bn": "মূর্খতা",
+"ex": "It'd be folly.",
+"ipa": "/ˈfɒli/"
+},
+{
+"w": "foolish",
+"pos": "adj",
+"def": "Lacking good sense or judgement; unwise.",
+"bn": "মূর্খ",
+"ex": "foolish remarks",
+"ipa": "/ˈfuː.lɪʃ/"
+},
+{
+"w": "ford",
+"pos": "n",
+"def": "a shallow area in a stream that can be forded",
+"bn": "নদীর অগভীর অংশ",
+"ex": "They crossed the river at the ford.",
+"ipa": "/fɔːd/"
+},
+{
+"w": "formidable",
+"pos": "adj",
+"def": "Causing fear, dread, awe, or discouragement as a result of size, strength, or some other impressive feature; commanding respect; causing wonder or astonishment.",
+"bn": "ভয়ংকর",
+"ex": "a formidable opponent",
+"ipa": "/fɔːˈmɪdəbəl/"
+},
+{
+"w": "fortnight",
+"pos": "n",
+"def": "a period of fourteen consecutive days",
+"bn": "একপক্ষ",
+"ex": "most major tennis tournaments last a fortnight",
+"ipa": "/ˈfɔːt.naɪt/"
+},
+{
+"w": "Forwards",
+"pos": "adv",
+"def": "Toward the front.",
+"bn": "সম্মুখে",
+"ex": "she practiced sewing backward as well as frontward on her new sewing machine",
+"ipa": "/ˈfɔːwədz/"
+},
+{
+"w": "France",
+"pos": "n",
+"def": "A country located primarily in Western Europe",
+"bn": "ফ্রান্স",
+"ex": "France is a country in Western Europe.",
+"ipa": "/fɹɑːns/"
+},
+{
+"w": "Francis",
+"pos": "n",
+"def": "A given name",
+"bn": "ফ্রান্সিস",
+"ex": "Francis is one of the pleasantest names in use. It has a fine open air with it, - a sound correspondent to its sense",
+"ipa": "/ˈfɹɑːnsɪs/"
+},
+{
+"w": "frank",
+"pos": "adj",
+"def": "Honest and direct in what you say.",
+"bn": "সরল",
+"ex": "She was frank about her feelings.",
+"ipa": "/fɹæŋk/"
+},
+{
+"w": "Fred",
+"pos": "n",
+"def": "A male given name, short for Frederick.",
+"bn": "ফ্রেড",
+"ex": "Fred is short for Frederick.",
+"ipa": "/fɹɛd/"
+},
+{
+"w": "Freud",
+"pos": "n",
+"def": "A surname",
+"bn": "ফ্রয়েড",
+"ex": "Freud is a surname.",
+"ipa": "/fɹɔɪd/"
+},
+{
+"w": "frontier",
+"pos": "n",
+"def": "a wilderness at the edge of a settled area of a country",
+"bn": "সীমান্ত অঞ্চল",
+"ex": "the individualism of the frontier in Andrew Jackson's day",
+"ipa": "/fɹʌnˈtɪə/"
+},
+{
+"w": "frown",
+"pos": "n",
+"def": "A facial expression in which the eyebrows are brought together, and the forehead is wrinkled, usually indicating displeasure, sadness or worry, or less often confusion or concentration.",
+"bn": "ভুরু কোঁচকানো",
+"ex": "She telegraphed her annoyance with a frown",
+"ipa": "/fɹaʊn/"
+},
+{
+"w": "Ft",
+"pos": "n",
+"def": "A unit of measure equal to twelve inches or one third of a yard, equal to exactly 30.48 centimetres.",
+"bn": "ফুট",
+"ex": "The flag pole at the local high school is about 20 feet high."
+},
+{
+"w": "furnish",
+"pos": "v",
+"def": "give something useful or necessary to",
+"bn": "কোনো কিছু নাগালে এনে দেওয়া",
+"ex": "We provided the room with an electrical heater",
+"ipa": "/ˈfɜːnɪʃ/"
+},
+{
+"w": "fury",
+"pos": "n",
+"def": "(classical mythology) the hideous snake-haired monsters (usually three in number) who pursued unpunished criminals",
+"bn": "উত্তেজনা",
+"ex": "hell hath no fury like a woman scorned",
+"ipa": "/ˈfjʊəɹi/"
+},
+{
+"w": "Gabriel",
+"pos": "n",
+"def": "(Bible) the archangel who was the messenger of God",
+"bn": "গাব্রিয়েল",
+"ex": "Gabriel was the archangel who brought the news.",
+"ipa": "/ˈɡeɪ.bɹi.əl/"
+},
+{
+"w": "gall",
+"pos": "n",
+"def": "A sore or open wound caused by chafing, which may become infected, as with a blister.",
+"bn": "ঘা",
+"ex": "The saddle gave the horse a gall.",
+"ipa": "/ɡɑl/"
+},
+{
+"w": "gardener",
+"pos": "n",
+"def": "someone who takes care of a garden",
+"bn": "মালী",
+"ex": "\"Ponder the fact that God has made you a gardener, to root out vice and to plant virtue.\" — St. Catherine of Siena",
+"ipa": "/ˈɡɑːdnə/"
+},
+{
+"w": "garment",
+"pos": "n",
+"def": "an article of clothing",
+"bn": "ভিন্ন ভিন্ন অঙ্গের পোশাক",
+"ex": "garments of the finest silk",
+"ipa": "/ˈɡɑː.mənt/"
+},
+{
+"w": "Gary",
+"pos": "n",
+"def": "A given name",
+"bn": "গ্যারি",
+"ex": "Call it a brain freeze, another “Aleppo moment,” or a mere campaign stumble, but Gary Johnson has stumbled again in his quixotic presidential campaign",
+"ipa": "/ˈɡæɹ.ɪ/"
+},
+{
+"w": "gastric",
+"pos": "adj",
+"def": "Of or relating to the stomach.",
+"bn": "পাকস্থলি সংক্রান্ত",
+"ex": "gastric ulcer",
+"ipa": "/ˈɡæstɹɪk/"
+},
+{
+"w": "Gaulle",
+"pos": "n",
+"def": "A French surname.",
+"bn": "গল",
+"ex": "Charles de Gaulle was a French general and president."
+},
+{
+"w": "Geneva",
+"pos": "n",
+"def": "A city in Switzerland.",
+"bn": "জেনেভা",
+"ex": "Geneva is a city in Switzerland.",
+"ipa": "/d͡ʒəˈniːvə/"
+},
+{
+"w": "Geoffrey",
+"pos": "n",
+"def": "A given name",
+"bn": "জেফ্রি",
+"ex": "\"Were you not aware mamma had a son as well as three daughters?\"\"Yes, but I didn't know his name. I like Geoffrey; there's some sound in it.\"",
+"ipa": "/ˈd͡ʒɛfɹi/"
+},
+{
+"w": "geographical",
+"pos": "adj",
+"def": "of or relating to the science of geography",
+"bn": "ভৌগোলিক",
+"ex": "the north and south geographic poles",
+"ipa": "/d͡ʒiəˈɡɹæfɪkl̩/"
+},
+{
+"w": "George",
+"pos": "n",
+"def": "A male given name.",
+"bn": "জর্জ",
+"ex": "George is a common first name.",
+"ipa": "/dʒɔːdʒ/"
+},
+{
+"w": "Germany",
+"pos": "n",
+"def": "A country in Central Europe.",
+"bn": "জার্মানি",
+"ex": "Germany is a country in Central Europe.",
+"ipa": "/ˈd͡ʒɜː.mə.ni/"
+},
+{
+"w": "Gibson",
+"pos": "n",
+"def": "A surname",
+"bn": "গিবসন",
+"ex": "Gibson is a surname.",
+"ipa": "/ˈɡɪbsən/"
+},
+{
+"w": "Gilbert",
+"pos": "n",
+"def": "A male given name.",
+"bn": "গিলবার্ট",
+"ex": "Gilbert is a common first name.",
+"ipa": "/ˈɡɪlbɚt/"
+},
+{
+"w": "glare",
+"pos": "n",
+"def": "An angry or fierce stare.",
+"bn": "ঝলসে ওঠা",
+"ex": "a glare of sunlight",
+"ipa": "/ɡlɛə/"
+},
+{
+"w": "Glasgow",
+"pos": "n",
+"def": "A city in Scotland.",
+"bn": "গ্লাসগো",
+"ex": "Glasgow is a city in Scotland.",
+"ipa": "/ˈɡlaz.ɡo/"
+},
+{
+"w": "Gloucester",
+"pos": "n",
+"def": "A city in England.",
+"bn": "গ্লস্টার",
+"ex": "Gloucester is a city in England.",
+"ipa": "/ˈɡlɒs.tə/"
+},
+{
+"w": "Gloucestershire",
+"pos": "n",
+"def": "A county in England.",
+"bn": "গ্লস্টারশায়ার",
+"ex": "Gloucestershire is a county in England.",
+"ipa": "/ˈɡlɒstəʃə/"
+},
+{
+"w": "Gorbachev",
+"pos": "n",
+"def": "A surname",
+"bn": "গর্বাচেভ",
+"ex": "Gorbachev is a surname."
+},
+{
+"w": "Gordon",
+"pos": "n",
+"def": "A surname",
+"bn": "গর্ডন",
+"ex": "Gordon is a surname.",
+"ipa": "/ˈɡɔrdn̩/"
+},
+{
+"w": "Gothic",
+"pos": "adj",
+"def": "Of or relating to the Goths or their language.",
+"bn": "গথিক",
+"ex": "the Gothic Bible translation",
+"ipa": "/ˈɡɒθ.ɪk/"
+},
+{
+"w": "Gould",
+"pos": "n",
+"def": "A surname",
+"bn": "গোল্ড",
+"ex": "Gould is a surname."
+},
+{
+"w": "governing",
+"pos": "adj",
+"def": "responsible for making and enforcing rules and laws",
+"bn": "শাসক",
+"ex": "governing bodies",
+"ipa": "/ˈɡʌvənɪŋ/"
+},
+{
+"w": "gown",
+"pos": "n",
+"def": "A woman's ordinary outer dress, such as a calico or silk gown.",
+"bn": "গাউন",
+"ex": "In the perennial town versus gown battles, townies win some violent battles, but the collegians are winning the war.",
+"ipa": "/ɡaʊn/"
+},
+{
+"w": "gp",
+"pos": "n",
+"def": "a physician who is not a specialist but treats all illnesses",
+"bn": "জিপি",
+"ex": "She went to see her GP."
+},
+{
+"w": "gradual",
+"pos": "adj",
+"def": "Happening slowly, in small steps.",
+"bn": "শনৈঃ শনৈঃ",
+"ex": "There was a gradual change in the weather.",
+"ipa": "/ˈɡɹɛdʒɘl/"
+},
+{
+"w": "graham",
+"pos": "n",
+"def": "Flour made by grinding wheat berries including the bran.",
+"bn": "গ্রাহাম",
+"ex": "These classic, wholesome grahams are sweetened only with honey and molasses, and contain no saturated fat",
+"ipa": "/ɡɹæm/"
+},
+{
+"w": "gravel",
+"pos": "n",
+"def": "Small fragments of rock, used for laying on the beds of roads and railways, and as ballast.",
+"bn": "নুড়িপাথর",
+"ex": "The path is covered in gravel.",
+"ipa": "/ˈɡɹævəl/"
+},
+{
+"w": "greater",
+"pos": "adj",
+"def": "Of larger size or more importance than others of its kind.",
+"bn": "অধিক",
+"ex": "A great storm is approaching our shores.",
+"ipa": "/ˈɡɹeɪ.tə(ɹ)/"
+},
+{
+"w": "Greece",
+"pos": "n",
+"def": "A country in southeastern Europe.",
+"bn": "গ্রীস",
+"ex": "Greece is a country in southeastern Europe.",
+"ipa": "/ɡɹiːs/"
+},
+{
+"w": "Gregory",
+"pos": "n",
+"def": "A given name",
+"bn": "গ্রেগরি",
+"ex": "Gregory is a common first name.",
+"ipa": "/ˈɡɹɛɡəɹi/"
+},
+{
+"w": "grim",
+"pos": "adj",
+"def": "not to be placated or appeased or moved by entreaty",
+"bn": "হিংস্র",
+"ex": "Russia's final hour, it seemed, approached with inexorable certainty",
+"ipa": "/ɡɹɪm/"
+},
+{
+"w": "grouping",
+"pos": "n",
+"def": "any number of entities (members) considered as a unit",
+"bn": "গোষ্ঠী",
+"ex": "They sorted the books into groupings.",
+"ipa": "/ˈɡɹuːpɪŋ/"
+},
+{
+"w": "guild",
+"pos": "n",
+"def": "a formal association of people with similar interests",
+"bn": "গিল্ড",
+"ex": "he joined a golf club",
+"ipa": "/ɡɪld/"
+},
+{
+"w": "Guinness",
+"pos": "n",
+"def": "a kind of bitter stout",
+"bn": "গীনিস",
+"ex": "Three Guinnesses please, barman",
+"ipa": "/ˈɡɪnɪs/"
+},
+{
+"w": "Hamilton",
+"pos": "n",
+"def": "A surname.",
+"bn": "হ্যামিলটন",
+"ex": "Hamilton is a surname."
+},
+{
+"w": "Hampshire",
+"pos": "n",
+"def": "A county in England.",
+"bn": "হ্যাম্পশায়ার",
+"ex": "Hampshire is a county in England.",
+"ipa": "/ˈhæmpʃɪə/"
+},
+{
+"w": "handicap",
+"pos": "n",
+"def": "The disadvantage itself, in particular physical or mental disadvantages of people.",
+"bn": "অসুবিধায় ফেলা",
+"ex": "Age is often a handicap.",
+"ipa": "/ˈhændɪkæp/"
+},
+{
+"w": "handicapped",
+"pos": "adj",
+"def": "the total or partial absence of a person's bodily or mental functions, including the absence of a part of a person's body",
+"bn": "বিকলাঙ্গ",
+"ex": "The centre helps handicapped children.",
+"ipa": "/ˈhændikæpt/"
+},
+{
+"w": "Harold",
+"pos": "n",
+"def": "A given name",
+"bn": "হ্যারল্ড",
+"ex": "For I have heard the Steers / Had land in Saxon times; and your own name / Of Harold sounds so English and so old / I am sure you must be proud of it",
+"ipa": "/ˈhæɹəld/"
+},
+{
+"w": "Harriet",
+"pos": "n",
+"def": "A given name",
+"bn": "হ্যারিয়েট",
+"ex": "Harriet is a common first name.",
+"ipa": "/ˈhæɹiɛt/"
+},
+{
+"w": "Harris",
+"pos": "n",
+"def": "A surname.",
+"bn": "হ্যারিস",
+"ex": "Harris is a surname.",
+"ipa": "/ˈhæɹɪs/"
+},
+{
+"w": "Harrison",
+"pos": "n",
+"def": "A surname",
+"bn": "হ্যারিসন",
+"ex": "Harrison is a surname.",
+"ipa": "/ˈhæ.ɹɪ.sən/"
+},
+{
+"w": "Harry",
+"pos": "n",
+"def": "A male given name.",
+"bn": "হ্যারি",
+"ex": "Harry is a common first name.",
+"ipa": "/hæɹi/"
+},
+{
+"w": "Harvey",
+"pos": "n",
+"def": "A surname",
+"bn": "হার্ভি",
+"ex": "After getting permisssion from my mom, I personal messaged ten different Harveys from her profile who seemed “obviously” Native and lived in Phoenix",
+"ipa": "/ˈhɑːvi/"
+},
+{
+"w": "haul",
+"pos": "n",
+"def": "An act of hauling or pulling, particularly with force; a (violent) pull or tug.",
+"bn": "টান",
+"ex": "Getting to his place was a real haul.",
+"ipa": "/hɔːl/"
+},
+{
+"w": "heading",
+"pos": "n",
+"def": "a line of text serving to indicate what the passage below it is about",
+"bn": "শিরনাম",
+"ex": "the heading seemed to have little to do with the text",
+"ipa": "/ˈhɛɾ.ɪŋ/"
+},
+{
+"w": "headmaster",
+"pos": "n",
+"def": "presiding officer of a school",
+"bn": "প্রধানশিক্ষক",
+"ex": "The headmaster spoke to the pupils.",
+"ipa": "/ˈhɛdˌmɑːstə/"
+},
+{
+"w": "heap",
+"pos": "n",
+"def": "A pile or mass; a collection of things laid in a body, or thrown together so as to form an elevation.",
+"bn": "স্তুপ",
+"ex": "You should move these structures from the stack to the heap to avoid a potential stack overflow.",
+"ipa": "/heːp/"
+},
+{
+"w": "heir",
+"pos": "n",
+"def": "Someone who inherits, or is designated to inherit, the property of another.",
+"bn": "উত্তরাধিকারী",
+"ex": "My brother is the heir to our childhood house and yet has no interest in it",
+"ipa": "/ɛəɹ/"
+},
+{
+"w": "Helen",
+"pos": "n",
+"def": "A female given name.",
+"bn": "হেলেন",
+"ex": "Helen is a common first name."
+},
+{
+"w": "hemisphere",
+"pos": "n",
+"def": "Half of the celestial sphere, as divided by either the ecliptic or the celestial equator .",
+"bn": "গোলার্ধ",
+"ex": "The stars of the southern hemisphere are different.",
+"ipa": "/ˈhɛmɪsfɪə/"
+},
+{
+"w": "Henry",
+"pos": "n",
+"def": "A male given name.",
+"bn": "হেনরি",
+"ex": "Henry is a common first name."
+},
+{
+"w": "Herbert",
+"pos": "n",
+"def": "A male given name.",
+"bn": "হার্বার্ট",
+"ex": "Herbert is a common first name.",
+"ipa": "/ˈhɜːbət/"
+},
+{
+"w": "herd",
+"pos": "n",
+"def": "Someone who keeps a group of domestic animals; a herdsman.",
+"bn": "পশুপালক",
+"ex": "The herd watched over the flock.",
+"ipa": "/hɜːd/"
+},
+{
+"w": "Hereford",
+"pos": "n",
+"def": "A city in England.",
+"bn": "হিয়ারফোর্ড",
+"ex": "Hereford is a city in England.",
+"ipa": "/ˈhɛɹɨfəd/"
+},
+{
+"w": "hitherto",
+"pos": "adv",
+"def": "Up to this or that time.",
+"bn": "এযাবৎ",
+"ex": "So far he hasn't called",
+"ipa": "/ˈhɪðəˌtuː/"
+},
+{
+"w": "Hitler",
+"pos": "n",
+"def": "A surname.",
+"bn": "হিটলার",
+"ex": "A: Don't you think you could try sorting your rubbish instead of tossing everything out together? B: Ok, Hitler",
+"ipa": "/ˈhɪtlɚ/"
+},
+{
+"w": "HIV",
+"pos": "n",
+"def": "The virus that causes AIDS.",
+"bn": "এইচআইভি",
+"ex": "HIV is the virus that causes AIDS.",
+"ipa": "/ˌeɪtʃˌaɪˈviː/"
+},
+{
+"w": "holding",
+"pos": "n",
+"def": "the act of retaining something",
+"bn": "ধারণ",
+"ex": "that hat is my property",
+"ipa": "/ˈhəʉɫdɪŋ/"
+},
+{
+"w": "Holland",
+"pos": "n",
+"def": "A country in Western Europe, also called the Netherlands.",
+"bn": "হল্যান্ড",
+"ex": "Holland is a country in Western Europe."
+},
+{
+"w": "holly",
+"pos": "n",
+"def": "Any of various shrubs or (mostly) small trees, of the genus Ilex, either evergreen or deciduous, used as decoration especially at Christmas.",
+"bn": "হলি",
+"ex": "We'll deck the halls with boughs of holly",
+"ipa": "/ˈhɒli/"
+},
+{
+"w": "Hollywood",
+"pos": "n",
+"def": "the film industry of the United States",
+"bn": "হলিউড",
+"ex": "some people in publishing think of theirs as a glamorous medium so they copy the glitter of Hollywood",
+"ipa": "/ˈhɒ.li.wʊd/"
+},
+{
+"w": "hon",
+"pos": "n",
+"def": "Honey, sweetheart",
+"bn": "প্রিয়",
+"ex": "Hon, could you pass the salt?",
+"ipa": "/hʌn/"
+},
+{
+"w": "housewife",
+"pos": "n",
+"def": "A woman whose main employment is homemaking, maintaining the upkeep of her home and tending to household affairs; often, such a woman whose sole [unpaid] employment is homemaking.",
+"bn": "গৃহিনী",
+"ex": "Woffington's housewife, made by herself, homely to the eye, but holds everything in the world",
+"ipa": "/ˈhaʊs.waɪf/"
+},
+{
+"w": "Howard",
+"pos": "n",
+"def": "A surname",
+"bn": "হাওয়ার্ড",
+"ex": "Howard is a surname.",
+"ipa": "/ˈhaʊəd/"
+},
+{
+"w": "Hp",
+"pos": "n",
+"def": "A non-metric unit of power (symbol hp) with various definitions, for different applications. The most common of them is probably the mechanical horsepower, approximately equal to 745.7 watts.",
+"bn": "অশ্বশক্তি",
+"ex": "The car has 200 hp."
+},
+{
+"w": "Hugh",
+"pos": "n",
+"def": "A given name",
+"bn": "হিউ",
+"ex": "Cold's the wind, and wet's the rain, / Saint Hugh be our good speed. / Ill is the weather that bringeth no gain, / Nor helps good hearts in need",
+"ipa": "/hjuː/"
+},
+{
+"w": "Hughes",
+"pos": "n",
+"def": "A surname, derived from the given name Hugh.",
+"bn": "হিউজ",
+"ex": "Hughes is a surname.",
+"ipa": "/hjuːz/"
+},
+{
+"w": "hull",
+"pos": "n",
+"def": "The outer covering of a fruit or seed.",
+"bn": "তষু খোসা বা বহিরাবরণ",
+"ex": "The orthogonal convex hull of an orthogonal polygon is the smallest orthogonally convex polygon that encloses the original polygon",
+"ipa": "/hʌl/"
+},
+{
+"w": "Hungary",
+"pos": "n",
+"def": "A country in Central Europe.",
+"bn": "হাঙ্গেরি",
+"ex": "Hungary is a country in Central Europe.",
+"ipa": "/ˈhʌŋɡ(ə)ɹi/"
+},
+{
+"w": "hut",
+"pos": "n",
+"def": "A small, simple one-storey dwelling or shelter, often with just one room, and generally built of readily available local materials.",
+"bn": "কুঁডেঘর",
+"ex": "a thatched hut; a mud hut; a shepherd’s hut",
+"ipa": "/hʌt/"
+},
+{
+"w": "Ian",
+"pos": "n",
+"def": "A given name",
+"bn": "ইয়ান",
+"ex": "Ian is a common first name.",
+"ipa": "/ˈiː.ən/"
+},
+{
+"w": "IBM",
+"pos": "n",
+"def": "Initialism of International Business Machines",
+"bn": "আইবিএম",
+"ex": "IBM is a large computer company.",
+"ipa": "/ˌʌɪbiːˈɛm/"
+},
+{
+"w": "ICI",
+"pos": "n",
+"def": "Initialism of Imperial Chemical Industries",
+"bn": "আইসিআই",
+"ex": "ICI was a British chemical company."
+},
+{
+"w": "ideally",
+"pos": "adv",
+"def": "in an ideal manner",
+"bn": "আদর্শভাবে",
+"ex": "Ideally, we would have one textbook per student, but unfortunately some of you will have to share.",
+"ipa": "/ʌɪˈdɪəli/"
+},
+{
+"w": "ie",
+"pos": "adv",
+"def": "a figure of speech used as a way to provide further information, or to be more specific or exact about something",
+"bn": "অর্থাৎ",
+"ex": "He is a vegetarian, ie he eats no meat."
+},
+{
+"w": "imaginative",
+"pos": "adj",
+"def": "(used of persons or artifacts) marked by independence and creativity in thought or action",
+"bn": "কল্পনাপ্রবণ",
+"ex": "an imaginative use of material",
+"ipa": "/ɪˈmæd͡ʒɪnətɪv/"
+},
+{
+"w": "IMF",
+"pos": "n",
+"def": "a United Nations agency to promote trade by increasing the exchange stability of the major currencies",
+"bn": "আইএমএফ",
+"ex": "Your turn, your turn / It's just business, cattle prods and the IMF"
+},
+{
+"w": "imperial",
+"pos": "adj",
+"def": "Relating to an empire or an emperor.",
+"bn": "সমরাজ্য-সংক্রান্ত",
+"ex": "Britain was an imperial power.",
+"ipa": "/ɪmˈpɪ.ɹi.əl/"
+},
+{
+"w": "Inc",
+"pos": "n",
+"def": "Short for Incorporated, used after a company name in the US.",
+"bn": "ইনকর্পোরেটেড",
+"ex": "Apple Inc. is a large company."
+},
+{
+"w": "incidentally",
+"pos": "adv",
+"def": "introducing a different topic",
+"bn": "প্রসঙ্গক্রমে",
+"ex": "The book discussed the subject, but only incidentally.",
+"ipa": "/ˌɪnsɪˈdɛntl̩i/"
+},
+{
+"w": "India",
+"pos": "n",
+"def": "A country in South Asia.",
+"bn": "ভারতীয়",
+"ex": "India is a country in South Asia.",
+"ipa": "/ˈɪn.di.ə/"
+},
+{
+"w": "indirectly",
+"pos": "adv",
+"def": "not in a forthright manner",
+"bn": "পরোক্ষভাবে",
+"ex": "he answered very indirectly",
+"ipa": "/ˌɪndaɪˈɹɛktli/"
+},
+{
+"w": "inheritance",
+"pos": "n",
+"def": "The passing of title to an estate upon death.",
+"bn": "উত্তরাধিকার",
+"ex": "The Indo-European languages share various similarities as a result of their inheritance from a common ancestor.",
+"ipa": "/ɪnˈhɛɹətəns/"
+},
+{
+"w": "injunction",
+"pos": "n",
+"def": "a formal command or admonition",
+"bn": "কর্তৃপক্ষীয় নিষেধাজ্ঞা বা আদেশ",
+"ex": "injunctions were formerly obtained by writ but now by a judicial order",
+"ipa": "/ɪnˈdʒʌnk.ʃən/"
+},
+{
+"w": "inland",
+"pos": "adj",
+"def": "situated away from an area's coast or border",
+"bn": "অন্তর্দেশীয়",
+"ex": "an inland town",
+"ipa": "/ˈɪnlənd/"
+},
+{
+"w": "inn",
+"pos": "n",
+"def": "a hotel providing overnight lodging for travelers",
+"bn": "সরাইখানা",
+"ex": "the Inns of Court; the Inns of Chancery; Serjeants' Inns",
+"ipa": "/ɪn/"
+},
+{
+"w": "invariably",
+"pos": "adv",
+"def": "Every time; always, without change.",
+"bn": "অপরিবর্তনীয়ভাবে",
+"ex": "He is invariably late for meetings.",
+"ipa": "/ɪnˈvɛə.ɹi.ə.bli/"
+},
+{
+"w": "Ipswich",
+"pos": "n",
+"def": "A town in England.",
+"bn": "ইপসউইচ",
+"ex": "Ipswich is a town in England.",
+"ipa": "/ˈɪpswɪt͡ʃ/"
+},
+{
+"w": "IRA",
+"pos": "n",
+"def": "a retirement plan that allows you to contribute a limited yearly sum toward your retirement; taxes on the interest earned in the account are deferred",
+"bn": "আইআরএ",
+"ex": "She put money in her IRA.",
+"ipa": "/ˈaɪɹə/"
+},
+{
+"w": "Iran",
+"pos": "n",
+"def": "A country in the Middle East.",
+"bn": "ইরান",
+"ex": "Iran is a country in the Middle East.",
+"ipa": "/ɪˈɹɑːn/"
+},
+{
+"w": "Iraq",
+"pos": "n",
+"def": "A country in the Middle East.",
+"bn": "ইরাক",
+"ex": "Iraq is a country in the Middle East.",
+"ipa": "/ɪˈɹɑːk/"
+},
+{
+"w": "Ireland",
+"pos": "n",
+"def": "A country in northwestern Europe.",
+"bn": "আয়ারল্যাণ্ড",
+"ex": "Ireland is a country in northwestern Europe.",
+"ipa": "/ˈaɪə(ɹ)lənd/"
+},
+{
+"w": "Isabel",
+"pos": "n",
+"def": "A given name",
+"bn": "ইসাবেল",
+"ex": "Isabel is a common first name.",
+"ipa": "/ˈɪzəbɛl/"
+},
+{
+"w": "isle",
+"pos": "n",
+"def": "A (small) island, compare with islet.",
+"bn": "ক্ষুদ্র দ্বীপ",
+"ex": "Do you want to seat window or aisle?",
+"ipa": "/aɪ̯l/"
+},
+{
+"w": "Israel",
+"pos": "n",
+"def": "A country in the Middle East.",
+"bn": "ইজরায়েল",
+"ex": "Israel is a country in the Middle East.",
+"ipa": "/ˈɪz.ɹeɪ.əl/"
+},
+{
+"w": "Italy",
+"pos": "n",
+"def": "A country in southern Europe.",
+"bn": "ইতালি",
+"ex": "Italy is a country in southern Europe.",
+"ipa": "/ˈɪtəli/"
+},
+{
+"w": "Jack",
+"pos": "n",
+"def": "A male given name.",
+"bn": "জ্যাক",
+"ex": "Jack is a common first name.",
+"ipa": "/dʒæk/"
+},
+{
+"w": "Jackson",
+"pos": "n",
+"def": "A surname",
+"bn": "জ্যাকসন",
+"ex": "Jackson is a surname.",
+"ipa": "/ˈd͡ʒæksən/"
+},
+{
+"w": "James",
+"pos": "n",
+"def": "A male given name.",
+"bn": "জেমস",
+"ex": "James is a common first name.",
+"ipa": "/d͡ʒeɪmz/"
+},
+{
+"w": "Jan",
+"pos": "n",
+"def": "the first month of the year; begins 10 days after the winter solstice",
+"bn": "জানুয়ারী",
+"ex": "Jan is short for January.",
+"ipa": "/d͡ʒæn/"
+},
+{
+"w": "Jane",
+"pos": "n",
+"def": "A female given name.",
+"bn": "জেন",
+"ex": "What happened to your regular Jane?",
+"ipa": "/dʒeɪn/"
+},
+{
+"w": "Japan",
+"pos": "n",
+"def": "A country in East Asia.",
+"bn": "জাপান",
+"ex": "Japan is a country in East Asia.",
+"ipa": "/dʒəˈpæn/"
+},
+{
+"w": "Jason",
+"pos": "n",
+"def": "A male given name.",
+"bn": "জেসন",
+"ex": "Jason is a common first name.",
+"ipa": "/ˈdʒeɪsən/"
+},
+{
+"w": "jean",
+"pos": "n",
+"def": "a coarse durable twill-weave cotton fabric",
+"bn": "জিন কাপড়",
+"ex": "She wore a tattered jean jacket.",
+"ipa": "/dʒiːn/"
+},
+{
+"w": "Jesus",
+"pos": "n",
+"def": "Jesus of Nazareth, a first-century Jewish preacher and the central figure of Christianity.",
+"bn": "যীশু",
+"ex": "Jesus is the central figure of Christianity.",
+"ipa": "/ˈd͡ʒiːzəs/"
+},
+{
+"w": "jew",
+"pos": "n",
+"def": "a person belonging to the worldwide group claiming descent from Jacob (or converted to it) and connected by cultural or religious ties",
+"bn": "ইহুদী",
+"ex": "He is a Jew.",
+"ipa": "/dʒuː/"
+},
+{
+"w": "Jim",
+"pos": "n",
+"def": "A male given name, short for James.",
+"bn": "জিম",
+"ex": "Jim is short for James."
+},
+{
+"w": "jimmy",
+"pos": "n",
+"def": "a short crowbar",
+"bn": "জিমি",
+"ex": "in Britain they call a jimmy a ‘jemmy’.",
+"ipa": "/ˈdʒɪmi/"
+},
+{
+"w": "Joan",
+"pos": "n",
+"def": "A given name",
+"bn": "জোন",
+"ex": "Joan is a common first name.",
+"ipa": "/d͡ʒoʊn/"
+},
+{
+"w": "Joe",
+"pos": "n",
+"def": "A male given name, short for Joseph.",
+"bn": "জো",
+"ex": "Joe is short for Joseph.",
+"ipa": "/dʒəʊ/"
+},
+{
+"w": "John",
+"pos": "n",
+"def": "A male given name.",
+"bn": "জন",
+"ex": "John is a common first name.",
+"ipa": "/ˈdʒɒn/"
+},
+{
+"w": "johnny",
+"pos": "n",
+"def": "‘Johnny’ was applied as a nickname for Confederate soldiers by the Federal soldiers in the American Civil War; ‘greyback’ derived from their grey Confederate uniforms",
+"bn": "অলস বাবুগোছের লোক",
+"ex": "His hand shook. A little water spilled down the front of the hospital johnny Sean wore",
+"ipa": "/ˈdʒɒni/"
+},
+{
+"w": "Johnson",
+"pos": "n",
+"def": "A surname.",
+"bn": "জনসন",
+"ex": "Johnson is a surname.",
+"ipa": "/ˈdʒɒnsən/"
+},
+{
+"w": "jointly",
+"pos": "adv",
+"def": "in collaboration or cooperation",
+"bn": "একত্রে",
+"ex": "They jointly raised the child, even though they were no longer married.",
+"ipa": "/ˈd͡ʒɔɪntli/"
+},
+{
+"w": "Jonathan",
+"pos": "n",
+"def": "A male given name.",
+"bn": "জোনাথন",
+"ex": "Jonathan is a common first name."
+},
+{
+"w": "Jones",
+"pos": "n",
+"def": "A surname.",
+"bn": "জোন্স",
+"ex": "Jones is a surname.",
+"ipa": "/dʒoʊnz/"
+},
+{
+"w": "Jordan",
+"pos": "n",
+"def": "A male given name.",
+"bn": "জর্ডান",
+"ex": "Jordan is a common first name.",
+"ipa": "/ˈd͡ʒɔɹdən/"
+},
+{
+"w": "Joseph",
+"pos": "n",
+"def": "A male given name.",
+"bn": "জোসেফ",
+"ex": "Joseph is a common first name.",
+"ipa": "/ˈd͡ʒəʊsəf/"
+},
+{
+"w": "Joyce",
+"pos": "n",
+"def": "A surname",
+"bn": "জয়েস",
+"ex": "You call me mother, and I remember my mother again,somewhere in greater Boston, dying.I remember we named you Joyceso we could call you Joy",
+"ipa": "/d͡ʒɔɪs/"
+},
+{
+"w": "Julia",
+"pos": "n",
+"def": "A given name",
+"bn": "জুলিয়া",
+"ex": "Julia is a common first name.",
+"ipa": "/ˈd͡ʒuːli.ə/"
+},
+{
+"w": "Julie",
+"pos": "n",
+"def": "A given name",
+"bn": "জুলি",
+"ex": "Julie is a common first name.",
+"ipa": "/ˈd͡ʒuːli/"
+},
+{
+"w": "Juliet",
+"pos": "n",
+"def": "A given name",
+"bn": "জুলিয়েট",
+"ex": "Juliet is a common first name.",
+"ipa": "/ˈd͡ʒuːlɪɛt/"
+},
+{
+"w": "Karen",
+"pos": "n",
+"def": "A female given name.",
+"bn": "কারেন",
+"ex": "Karen is a common first name.",
+"ipa": "/ˈkæɹən/"
+},
+{
+"w": "Kate",
+"pos": "n",
+"def": "A female given name, short for Katherine.",
+"bn": "কেট",
+"ex": "Kate is short for Katherine.",
+"ipa": "/keɪt/"
+},
+{
+"w": "Katherine",
+"pos": "n",
+"def": "A female given name, a popular spelling variant of Catherine.",
+"bn": "ক্যাথরিন",
+"ex": "Katherine is a common first name.",
+"ipa": "/ˈkæθ(ə)ɹɪn/"
+},
+{
+"w": "keeper",
+"pos": "n",
+"def": "someone in charge of other people",
+"bn": "রক্ষক",
+"ex": "am I my brother's keeper?",
+"ipa": "/ˈkiːpə/"
+},
+{
+"w": "Keith",
+"pos": "n",
+"def": "A surname",
+"bn": "কিথ",
+"ex": "My middle name, Keith, is music to my ears. It's like jazz on a cool summer night. My very closest family members call me Keith for short",
+"ipa": "/kiːθ/"
+},
+{
+"w": "Kelly",
+"pos": "n",
+"def": "A surname.",
+"bn": "কেলি",
+"ex": "Kelly is a surname."
+},
+{
+"w": "ken",
+"pos": "n",
+"def": "range of what one can know or understand",
+"bn": "দৃষ্টির সীমা",
+"ex": "beyond my ken",
+"ipa": "/kɛn/"
+},
+{
+"w": "Kennedy",
+"pos": "n",
+"def": "A surname",
+"bn": "কেনেডি",
+"ex": "Kennedy is a surname.",
+"ipa": "/ˈkɛnədi/"
+},
+{
+"w": "Kenneth",
+"pos": "n",
+"def": "A male given name.",
+"bn": "কেনেথ",
+"ex": "Kenneth is a common first name.",
+"ipa": "/ˈkɛn.əθ/"
+},
+{
+"w": "Kent",
+"pos": "n",
+"def": "A county in England.",
+"bn": "কেন্ট",
+"ex": "Kent is a county in England.",
+"ipa": "/kɛnt/"
+},
+{
+"w": "Kenya",
+"pos": "n",
+"def": "A country in East Africa.",
+"bn": "কেনিয়া",
+"ex": "Kenya is a country in East Africa.",
+"ipa": "/ˈkɛn.jə/"
+},
+{
+"w": "Kevin",
+"pos": "n",
+"def": "A given name",
+"bn": "কেভিন",
+"ex": "Kevin is a common first name.",
+"ipa": "/ˈkɛvɪn/"
+},
+{
+"w": "Keynes",
+"pos": "n",
+"def": "A surname",
+"bn": "কেইনস",
+"ex": "Keynes is a surname.",
+"ipa": "/keɪnz/"
+},
+{
+"w": "Kim",
+"pos": "n",
+"def": "A given name",
+"bn": "কিম",
+"ex": "Bizarre as was the name she bore, Kim Ravenal always said she was thankful it had been no worse",
+"ipa": "/kɪm/"
+},
+{
+"w": "Kinnock",
+"pos": "n",
+"def": "A surname",
+"bn": "কিনক",
+"ex": "Kinnock is a surname.",
+"ipa": "/ˈkɪnək/"
+},
+{
+"w": "km",
+"pos": "n",
+"def": "a metric unit of length equal to 1000 meters (or 0.621371 miles)",
+"bn": "কিমি",
+"ex": "The town is 5 km away."
+},
+{
+"w": "kneel",
+"pos": "v",
+"def": "To rest on one's bent knees, sometimes only one; to move to such a position.",
+"bn": "নতুজান হওয়া",
+"ex": "In church you have to kneel during parts of the service",
+"ipa": "/niːl/"
+},
+{
+"w": "knight",
+"pos": "n",
+"def": "A man who served a king or lord as a mounted soldier in the past.",
+"bn": "নাইট",
+"ex": "King Arthur and the Knights of the Round Table",
+"ipa": "/naɪt/"
+},
+{
+"w": "knit",
+"pos": "n",
+"def": "a fabric made by knitting",
+"bn": "বুনা",
+"ex": "It's always time for a bit of a knit",
+"ipa": "/ˈnɪt/"
+},
+{
+"w": "knitting",
+"pos": "n",
+"def": "needlework created by interlacing yarn in a series of connected loops using straight eyeless needles or by machine",
+"bn": "সম্মিলন",
+"ex": "I find knitting very relaxing.",
+"ipa": "/ˈnɪtɪŋ/"
+},
+{
+"w": "knot",
+"pos": "n",
+"def": "A group of people or things.",
+"bn": "গ্রন্থি",
+"ex": "Climbers must make sure that all knots are both secure and of types that will not weaken the rope.",
+"ipa": "/nɒt/"
+},
+{
+"w": "Korea",
+"pos": "n",
+"def": "A geographic region in East Asia, consisting of two countries, commonly known as South Korea and North Korea; formerly a single country",
+"bn": "কোরিয়া",
+"ex": "Korea is a region in East Asia.",
+"ipa": "/kəˈɹi.ə/"
+},
+{
+"w": "Kuwait",
+"pos": "n",
+"def": "A country in the Middle East.",
+"bn": "কুয়েত",
+"ex": "Kuwait is a country in the Middle East.",
+"ipa": "/kuːˈweɪt/"
+},
+{
+"w": "la",
+"pos": "n",
+"def": "A syllable used in solfège to represent the sixth note of a major scale.",
+"bn": "লা",
+"ex": "La is the sixth note of the scale.",
+"ipa": "/lɑː/"
+},
+{
+"w": "lace",
+"pos": "n",
+"def": "A light fabric containing patterns of holes, usually built up from a single thread. Wp",
+"bn": "ফিতে",
+"ex": "your laces are untied, do them up!",
+"ipa": "/leɪs/"
+},
+{
+"w": "lamb",
+"pos": "n",
+"def": "A young sheep.",
+"bn": "মেষশাবক",
+"ex": "Mary had a little lamb, its fleece as white as snow",
+"ipa": "/læm/"
+},
+{
+"w": "Lamont",
+"pos": "n",
+"def": "A surname",
+"bn": "ল্যামন্ট",
+"ex": "Lamont is a surname."
+},
+{
+"w": "Lancashire",
+"pos": "n",
+"def": "A maritime county in the north-west of England bordered by the Irish Sea, Cumbria, Greater Manchester, West Yorkshire, North Yorkshire and Merseyside",
+"bn": "ল্যাঙ্ক্যাশায়ার",
+"ex": "Lancashire is a county in England.",
+"ipa": "/ˈlæŋkəʃ(ɪ)ə/"
+},
+{
+"w": "Lancaster",
+"pos": "n",
+"def": "A city in England.",
+"bn": "ল্যাঙ্কাস্টার",
+"ex": "Lancaster is a city in England.",
+"ipa": "/ˈlænkæstə/"
+},
+{
+"w": "landowner",
+"pos": "n",
+"def": "a holder or proprietor of land",
+"bn": "জমির মালিক",
+"ex": "The landowner sold the field.",
+"ipa": "/ˈlændˌəʊ.nə/"
+},
+{
+"w": "Laura",
+"pos": "n",
+"def": "A female given name.",
+"bn": "লরা",
+"ex": "Laura is a common first name.",
+"ipa": "/ˈlɔɹə/"
+},
+{
+"w": "Lawrence",
+"pos": "n",
+"def": "A male given name, the usual spelling of Laurence in the US.",
+"bn": "লরেন্স",
+"ex": "Lawrence is a common first name.",
+"ipa": "/ˈlɒ.ɹəns/"
+},
+{
+"w": "lb",
+"pos": "n",
+"def": "16 ounces avoirdupois",
+"bn": "পাউন্ড",
+"ex": "he got a hernia when he tried to lift 100 pounds",
+"ipa": "/paʊnd/"
+},
+{
+"w": "lea",
+"pos": "n",
+"def": "a unit of length of thread or yarn",
+"bn": "বিস্তীর্ণ বা উন্মুক্ত প্রান্তর",
+"ex": "The sheep grazed on the lea.",
+"ipa": "/leɪ/"
+},
+{
+"w": "lease",
+"pos": "v",
+"def": "To take or hold by lease.",
+"bn": "ইজারা",
+"ex": "We rented our apartment to friends while we were abroad",
+"ipa": "/liːs/"
+},
+{
+"w": "Lebanon",
+"pos": "n",
+"def": "A country in the Middle East.",
+"bn": "লেবানন",
+"ex": "\"He does a trip from Jiddah up to the Lebanon and now he's extending it as far as Marseilles.\"",
+"ipa": "/ˈlɛbənən/"
+},
+{
+"w": "lee",
+"pos": "n",
+"def": "The side of the ship away from the wind.",
+"bn": "বাতাসের বিরুদ্ধে আচ্ছাদন বা ঢাকা",
+"ex": "the lee of a mountain, an island, or a ship",
+"ipa": "/liː/"
+},
+{
+"w": "Leeds",
+"pos": "n",
+"def": "A city in England.",
+"bn": "লীডস",
+"ex": "Leeds is a city in England.",
+"ipa": "/liːdz/"
+},
+{
+"w": "Leicester",
+"pos": "n",
+"def": "A city in England.",
+"bn": "লেস্টের",
+"ex": "Leicester is a city in England.",
+"ipa": "/ˈlɛstə/"
+},
+{
+"w": "Leonard",
+"pos": "n",
+"def": "A given name",
+"bn": "লিওনার্ড",
+"ex": "Leonard is a common first name.",
+"ipa": "/ˈlɛnɚd/"
+},
+{
+"w": "let's",
+"pos": "v",
+"def": "Used to form the cohortative of verbs, equivalent of the first-person plural imperative in some other languages.",
+"bn": "চলো",
+"ex": "I say let’s dance.",
+"ipa": "/lɛts/"
+},
+{
+"w": "Lewis",
+"pos": "n",
+"def": "A surname.",
+"bn": "লুইস",
+"ex": "Lewis is a surname.",
+"ipa": "/ˈluːɪs/"
+},
+{
+"w": "liaison",
+"pos": "n",
+"def": "Communication between two parties or groups.",
+"bn": "মৈত্রী",
+"ex": "he provided a liaison with the guerrillas",
+"ipa": "/liˈeɪˌzɒ̃/"
+},
+{
+"w": "librarian",
+"pos": "n",
+"def": "a professional person trained in library science and engaged in library services",
+"bn": "গ্রন্থাগারিক",
+"ex": "Ask the librarian for help.",
+"ipa": "/laɪˈbɹɛɹ.i.ən/"
+},
+{
+"w": "lid",
+"pos": "n",
+"def": "A thin skin membrane that covers and moves over an eye.",
+"bn": "ঢাকনা",
+"ex": "his lids would stay open no longer",
+"ipa": "/lɪd/"
+},
+{
+"w": "lied",
+"pos": "n",
+"def": "An art song, sung in German and accompanied on the piano.",
+"bn": "রোমান্টিক যুগের জার্মান গান",
+"ex": "He sang a lied by Schubert.",
+"ipa": "/liːd/"
+},
+{
+"w": "lifespan",
+"pos": "n",
+"def": "the period during which something is functional (as between birth and death)",
+"bn": "জীবনের দীর্ঘতম মেয়াদ",
+"ex": "Some clams have lifespans far longer than those of human beings.",
+"ipa": "/ˈlaɪf.spæn/"
+},
+{
+"w": "lily",
+"pos": "n",
+"def": "Any of several flowers in the genus Lilium of the family Liliaceae, which includes a great many ornamental species.",
+"bn": "লিলিফুল",
+"ex": "But sailing further, it veers its lily to the west",
+"ipa": "/ˈlɪli/"
+},
+{
+"w": "Linda",
+"pos": "n",
+"def": "A given name",
+"bn": "লিন্ডা",
+"ex": "Linda is a common first name.",
+"ipa": "/ˈlɪndə/"
+},
+{
+"w": "Lisa",
+"pos": "n",
+"def": "A given name",
+"bn": "লিসা",
+"ex": "Lisa is a common first name.",
+"ipa": "/ˈliːsə/"
+},
+{
+"w": "Liverpool",
+"pos": "n",
+"def": "A city in England.",
+"bn": "লিভারপুল",
+"ex": "Liverpool is a city in England.",
+"ipa": "/ˈlɪvə(ɹ)ˌpuːl/"
+},
+{
+"w": "Liz",
+"pos": "n",
+"def": "A given name",
+"bn": "লিজ",
+"ex": "Liz is a common first name.",
+"ipa": "/lɪz/"
+},
+{
+"w": "Lloyd",
+"pos": "n",
+"def": "A surname, from a nickname for someone with grey hair.",
+"bn": "লয়েড",
+"ex": "Lloyd is a surname.",
+"ipa": "/lɔɪd/"
+},
+{
+"w": "locality",
+"pos": "n",
+"def": "a surrounding or nearby region",
+"bn": "স্থান",
+"ex": "I will drop in on you the next time I am in this neck of the woods",
+"ipa": "/ləʊˈkælɪti/"
+},
+{
+"w": "loch",
+"pos": "n",
+"def": "a long narrow inlet of the sea in Scotland (especially when it is nearly landlocked)",
+"bn": "হ্রদ",
+"ex": "The loch is deep and cold.",
+"ipa": "/lɒk/"
+},
+{
+"w": "locomotive",
+"pos": "n",
+"def": "a wheeled vehicle consisting of a self-propelled engine that is used to draw trains along railway tracks",
+"bn": "লোকোমোটিভ",
+"ex": "The locomotive pulled the train.",
+"ipa": "/ˌləʊkəʊˈməʊtiv/"
+},
+{
+"w": "lodge",
+"pos": "n",
+"def": "a formal association of people with similar interests",
+"bn": "লজ",
+"ex": "The tribe consists of about two hundred lodges, that is, of about a thousand individuals.",
+"ipa": "/lɒdʒ/"
+},
+{
+"w": "London",
+"pos": "n",
+"def": "The capital city of the United Kingdom.",
+"bn": "লন্ডন",
+"ex": "London is the capital city of the United Kingdom.",
+"ipa": "/ˈlʌn.dən/"
+},
+{
+"w": "longer",
+"pos": "n",
+"def": "a person with a strong desire for something",
+"bn": "আর",
+"ex": "a longer for money",
+"ipa": "/ˈlɑŋ.ɡɚ/"
+},
+{
+"w": "Lords",
+"pos": "n",
+"def": "The House of Lords, the upper house of the UK Parliament.",
+"bn": "লর্ডস",
+"ex": "The Lords debated the new law.",
+"ipa": "/lɔːdz/"
+},
+{
+"w": "lordship",
+"pos": "n",
+"def": "Title applied to a lord, bishop, judge, or another man with a title.",
+"bn": "শাসন",
+"ex": "May I ask that the order be granted, if your lordship so pleases?",
+"ipa": "/ˈlɔːd.ʃɪp/"
+},
+{
+"w": "Lothian",
+"pos": "n",
+"def": "A region of Scotland, including Edinburgh.",
+"bn": "লোথিয়ান",
+"ex": "Lothian is a region of Scotland.",
+"ipa": "/ˈlo.ði.ən/"
+},
+{
+"w": "Louis",
+"pos": "n",
+"def": "A male given name.",
+"bn": "লুই",
+"ex": "Louis is a common first name."
+},
+{
+"w": "Louise",
+"pos": "n",
+"def": "A given name",
+"bn": "লুইজ",
+"ex": "I've always thought I was too large for a soft, musical name like Louise, too untidy",
+"ipa": "/luːˈiːz/"
+},
+{
+"w": "lounge",
+"pos": "n",
+"def": "A waiting room in an office, airport etc.",
+"bn": "ধীরমন্থর গতিতে চলা",
+"ex": "Let's go hang out in the lounge",
+"ipa": "/laʊndʒ/"
+},
+{
+"w": "Ltd",
+"pos": "n",
+"def": "Short for limited, used after a company name in the UK.",
+"bn": "লিমিটেড",
+"ex": "The company name ends with Ltd."
+},
+{
+"w": "Lucy",
+"pos": "n",
+"def": "A female given name.",
+"bn": "লুসি",
+"ex": "Lucy is a common first name."
+},
+{
+"w": "Luke",
+"pos": "n",
+"def": "A male given name.",
+"bn": "লুক",
+"ex": "Luke is a common first name.",
+"ipa": "/l(j)uːk/"
+},
+{
+"w": "Maastricht",
+"pos": "n",
+"def": "A city in the Netherlands.",
+"bn": "মাস্ট্রিক্ট",
+"ex": "Maastricht is a city in the Netherlands.",
+"ipa": "/ˈmɑːstrɪkt/"
+},
+{
+"w": "Macdonald",
+"pos": "n",
+"def": "A surname.",
+"bn": "ম্যাকডোনাল্ড",
+"ex": "Macdonald is a surname."
+},
+{
+"w": "Madame",
+"pos": "n",
+"def": "title used for a married Frenchwoman",
+"bn": "মিসেস",
+"ex": "Later, Mrs Grey was sitting in her favourite tea shop. “Would madam like the usual cream cakes and patisserie with her tea?” the waitress asked.",
+"ipa": "/məˈdɑːm/"
+},
+{
+"w": "Maggie",
+"pos": "n",
+"def": "A female given name, short for Margaret.",
+"bn": "ম্যাগি",
+"ex": "Maggie is short for Margaret.",
+"ipa": "/ˈmæːɡiː/"
+},
+{
+"w": "maid",
+"pos": "n",
+"def": "A girl or an unmarried young woman; maiden.",
+"bn": "দাসী",
+"ex": "The maid cleaned the room.",
+"ipa": "/meɪd/"
+},
+{
+"w": "mainframe",
+"pos": "n",
+"def": "A large, powerful computer able to manage very many simultaneous tasks and communicate with very many connected terminals; used by large, complex organizations (such as banks and supermarkets) where continuously sustained operation is vital",
+"bn": "বড় কম্পিউটারের অন্য নাম",
+"ex": "the CPU and the memory form the central part of a computer to which the peripherals are attached",
+"ipa": "/ˈmeɪnˌfɹeɪm/"
+},
+{
+"w": "majesty",
+"pos": "n",
+"def": "impressiveness in scale or proportion",
+"bn": "মর্যাদা",
+"ex": "the majesty of the Great Pyramids",
+"ipa": "/ˈmædʒ.əs.ti/"
+},
+{
+"w": "Malcolm",
+"pos": "n",
+"def": "A given name",
+"bn": "ম্যালকম",
+"ex": "Malcolm is a common first name.",
+"ipa": "/ˈmæl.kəm/"
+},
+{
+"w": "mammal",
+"pos": "n",
+"def": "An animal of the class Mammalia, characterized by being warm-blooded, having hair and feeding milk to its young.",
+"bn": "স্তন্যপায়ী জীব",
+"ex": "A dog is a mammal.",
+"ipa": "/ˈmæməl/"
+},
+{
+"w": "managerial",
+"pos": "adj",
+"def": "Of or relating to a manager or management; involving management-like duties.",
+"bn": "পরিচালনাসংক্রান্ত",
+"ex": "I left the kitchen and went over to Chuckʼs desk, feeling very managerial when I asked him to show me his progress",
+"ipa": "/ˌmænɪˈd͡ʒɪəɹi.əl/"
+},
+{
+"w": "managing",
+"pos": "adj",
+"def": "In charge of running something.",
+"bn": "পরিচালক",
+"ex": "She is the managing director of the company.",
+"ipa": "/ˈmæn.ɪ.d͡ʒɪŋ/"
+},
+{
+"w": "Manchester",
+"pos": "n",
+"def": "A city in England.",
+"bn": "ম্যানচেস্টার",
+"ex": "Manchester is a city in England.",
+"ipa": "/ˈmæntʃɪstə/"
+},
+{
+"w": "manor",
+"pos": "n",
+"def": "A landed estate.",
+"bn": "জমিদারি",
+"ex": "On his release from prison in Holland, Warren returned to his Merseyside &#39;manor&#39; to resume his role as&#39; King of Coke&#39",
+"ipa": "/ˈmænə/"
+},
+{
+"w": "Marcus",
+"pos": "n",
+"def": "A given name",
+"bn": "মার্কাস",
+"ex": "Marcus is a common first name.",
+"ipa": "/ˈmɑːkəs/"
+},
+{
+"w": "Margaret",
+"pos": "n",
+"def": "A given name",
+"bn": "মার্গারেট",
+"ex": "Margaret is a common first name.",
+"ipa": "/ˈmɑːɡɹɪt/"
+},
+{
+"w": "Maria",
+"pos": "n",
+"def": "A female given name.",
+"bn": "মারিয়া",
+"ex": "Maria is a common first name.",
+"ipa": "/ˈmɑɹ.i.ə/"
+},
+{
+"w": "Marie",
+"pos": "n",
+"def": "A given name",
+"bn": "মারি",
+"ex": "Marie is a common first name.",
+"ipa": "/məˈɹiː/"
+},
+{
+"w": "marked",
+"pos": "adj",
+"def": "strongly marked; easily noticeable",
+"bn": "চিহ্নিত",
+"ex": "The eighth century BC saw a marked increase in the general wealth of Cyprus.",
+"ipa": "/ˈmɑːkɪd/"
+},
+{
+"w": "Marshall",
+"pos": "n",
+"def": "A surname.",
+"bn": "মার্শাল",
+"ex": "Marshall is a surname.",
+"ipa": "/ˈmɑːʃəl/"
+},
+{
+"w": "martin",
+"pos": "n",
+"def": "Any of various passerine birds of the family Hirundinidae, which also includes swallows, that catch insects whilst flying.",
+"bn": "পক্ষিবিশেষ",
+"ex": "\"Ye must avenge my sister's son's death;I will sables and martins bestow.\"",
+"ipa": "/ˈmɑː.tɪn/"
+},
+{
+"w": "marvellous",
+"pos": "adj",
+"def": "extraordinarily good or great; used especially as intensifiers",
+"bn": "অবিশ্বাস্য",
+"ex": "I went to a marvellous party last week.",
+"ipa": "/ˈmɑːvləs/"
+},
+{
+"w": "Marx",
+"pos": "n",
+"def": "A surname",
+"bn": "মার্ক্স",
+"ex": "Marx is a surname.",
+"ipa": "/mɑːks/"
+},
+{
+"w": "Marxist",
+"pos": "n",
+"def": "an advocate of Marxism",
+"bn": "মার্কসের মতানুগামী ব্যক্তি",
+"ex": "What sort of Marxist devotes six years to the perfecting of a novel so remote from the struggle for tomorrow?",
+"ipa": "/ˈmɑːksɪst/"
+},
+{
+"w": "Mary",
+"pos": "n",
+"def": "A given name",
+"bn": "ম্যারি",
+"ex": "For the last decade at least, the trend seems to be that more untraditional names are being chosen over the Bobs, the Toms, the Sues and the Marys",
+"ipa": "/ˈmeiɹi/"
+},
+{
+"w": "Matthew",
+"pos": "n",
+"def": "A male given name.",
+"bn": "ম্যাথিউ",
+"ex": "Matthew is a common first name.",
+"ipa": "/ˈmæθjuː/"
+},
+{
+"w": "maturity",
+"pos": "n",
+"def": "The state of being mature, ready or ripe.",
+"bn": "পরিপক্বতা",
+"ex": "Some foods and drinks, like wine, only reach their full taste at maturity, which literally comes at a price",
+"ipa": "/məˈtjʊəɹəti/"
+},
+{
+"w": "Maurice",
+"pos": "n",
+"def": "A given name",
+"bn": "মরিস",
+"ex": "Maurice is a common first name.",
+"ipa": "/məˈɹis/"
+},
+{
+"w": "max",
+"pos": "n",
+"def": "street names for gamma hydroxybutyrate",
+"bn": "সবের্াচ্চ",
+"ex": "He pushed himself to the max.",
+"ipa": "/mæks/"
+},
+{
+"w": "maxwell",
+"pos": "n",
+"def": "A unit of magnetic flux that produces one abvolt per turn per second.",
+"bn": "ম্যাক্সওয়েল",
+"ex": "A maxwell is a unit of magnetic flux."
+},
+{
+"w": "memorandum",
+"pos": "n",
+"def": "a written proposal or reminder",
+"bn": "স্মারকলিপি",
+"ex": "She wrote a memorandum to the staff.",
+"ipa": "/ˌmɛm.əˈɹæn.dəm/"
+},
+{
+"w": "Merseyside",
+"pos": "n",
+"def": "A county in England.",
+"bn": "মার্সিসাইড",
+"ex": "Merseyside is a county in England.",
+"ipa": "/ˈmɜː.ziˌsaɪd/"
+},
+{
+"w": "metropolitan",
+"pos": "adj",
+"def": "Relating to a large city.",
+"bn": "রাজধানী সম্বন্ধীয়",
+"ex": "He lives in a metropolitan area.",
+"ipa": "/mɛtɹəˈpɒlɪtən/"
+},
+{
+"w": "Mexico",
+"pos": "n",
+"def": "A country in North America.",
+"bn": "মেক্সিকো",
+"ex": "Mexico is a country in North America.",
+"ipa": "/ˈmɛk.sɪ.kəʊ/"
+},
+{
+"w": "mhm",
+"pos": "interj",
+"def": "A sound made to show agreement or that you are listening.",
+"bn": "হুম",
+"ex": "Mhm, I agree.",
+"ipa": "/m̩ˈhm̩/"
+},
+{
+"w": "Michael",
+"pos": "n",
+"def": "(Old Testament) the guardian archangel of the Jews",
+"bn": "মিখাইল",
+"ex": "Yea, it seems to me not fit for Christian humility to call a man Gabriel or Michael, giving the names of angels to the sons of mortality",
+"ipa": "/ˈmaɪkəl/"
+},
+{
+"w": "mick",
+"pos": "n",
+"def": "A Catholic, particularly of Irish descent.",
+"bn": "আইরিশম্যান",
+"ex": "He is a Mick.",
+"ipa": "/mɪk/"
+},
+{
+"w": "middle-class",
+"pos": "adj",
+"def": "Occupying a position between the upper class and the working class",
+"bn": "মধ্যম শ্রেণীর",
+"ex": "They are a middle-class family."
+},
+{
+"w": "Middlesbrough",
+"pos": "n",
+"def": "A town in England.",
+"bn": "মিডলসব্রো",
+"ex": "Middlesbrough is a town in England.",
+"ipa": "/ˈmɪdəlzbɹə/"
+},
+{
+"w": "midland",
+"pos": "n",
+"def": "The region of a country not near the borders; the interior.",
+"bn": "দেশের অভ্যন্তরবর্তী",
+"ex": "The City of Daejeon: the capital of Choongnam Province in the midland of Korea, now it is expanded to be a Metropolitan City"
+},
+{
+"w": "mighty",
+"pos": "adj",
+"def": "having or showing great strength or force or intensity",
+"bn": "শক্তিমান",
+"ex": "He's a mighty wrestler, but you are faster than him.",
+"ipa": "/ˈmaɪti/"
+},
+{
+"w": "Mike",
+"pos": "n",
+"def": "A male given name, short for Michael.",
+"bn": "মাইক",
+"ex": "Mike is short for Michael.",
+"ipa": "/ˈmaɪk/"
+},
+{
+"w": "miller",
+"pos": "n",
+"def": "A person who owns or operates a mill, especially a flour mill.",
+"bn": "জাঁতকলের মালিক বা চালক",
+"ex": "The miller ground the wheat.",
+"ipa": "/ˈmɪlɚ/"
+},
+{
+"w": "Milton",
+"pos": "n",
+"def": "A surname.",
+"bn": "মিল্টন",
+"ex": "Milton is a surname.",
+"ipa": "/ˈmɪltən/"
+},
+{
+"w": "min",
+"pos": "n",
+"def": "A unit of time equal to sixty seconds (one-sixtieth of an hour).",
+"bn": "মন্ত্রী",
+"ex": "You have twenty minutes to complete the test.",
+"ipa": "/mɪn/"
+},
+{
+"w": "ministerial",
+"pos": "adj",
+"def": "of or relating to a minister of religion or the minister's office",
+"bn": "মন্ত্রীসম্বন্ধীয়",
+"ex": "Filling out the form under the direction of a lawyer is a ministerial task performed by a legal secretary.",
+"ipa": "/ˌmɪn.əˈstiɹ.i.əl/"
+},
+{
+"w": "mist",
+"pos": "n",
+"def": "a thin fog with condensation near the ground",
+"bn": "কুয়াশা",
+"ex": "It was difficult to see through the morning mist.",
+"ipa": "/mɪst/"
+},
+{
+"w": "mistress",
+"pos": "n",
+"def": "The other woman in an extramarital relationship, generally including sexual relations",
+"bn": "উপপত্নী",
+"ex": "She was the mistress of the estate-mansion, and owned the horses",
+"ipa": "/ˈmɪstɹɪs/"
+},
+{
+"w": "Mitchell",
+"pos": "n",
+"def": "A surname",
+"bn": "মিচেল",
+"ex": "Mitchell is a surname.",
+"ipa": "/ˈmɪt͡ʃəl/"
+},
+{
+"w": "ml",
+"pos": "n",
+"def": "a metric unit of volume equal to one thousandth of a liter",
+"bn": "মিলি",
+"ex": "In addition, 0.5 ml of 1% lidocaine HCl was injected subcutaneously in the postauricular area for local anesthesia"
+},
+{
+"w": "monarch",
+"pos": "n",
+"def": "The ruler of an absolute monarchy or the head of state of a constitutional monarchy.",
+"bn": "রাজা",
+"ex": "But I know the monarchs are close by, their orange-and-black wings folded, dusted, and baked by heat, ready to flee south",
+"ipa": "/ˈmɒnək/"
+},
+{
+"w": "monarchy",
+"pos": "n",
+"def": "an autocracy governed by a monarch who usually inherits the authority",
+"bn": "রাজতন্ত্র",
+"ex": "An absolute monarchy is a monarchy where the monarch is legally the ultimate authority in all temporal matters",
+"ipa": "/ˈmɒnəki/"
+},
+{
+"w": "moor",
+"pos": "n",
+"def": "An extensive waste covered with patches of heath, and having a poor, light soil, but sometimes marshy, and abounding in peat; a heath",
+"bn": "বিস্তর্ণ পতিত ভূমি",
+"ex": "A cold, biting wind blew across the moor, and the travellers hastened their step.",
+"ipa": "/moː/"
+},
+{
+"w": "Moore",
+"pos": "n",
+"def": "A surname.",
+"bn": "মুর",
+"ex": "Moore is a surname.",
+"ipa": "/mʊə/"
+},
+{
+"w": "morale",
+"pos": "n",
+"def": "a state of individual psychological well-being based upon a sense of confidence and usefulness and purpose",
+"bn": "মনোবল",
+"ex": "Morale is an important quality in soldiers. With good morale they'll charge into a hail of bullets; without it they won't even cross a street.",
+"ipa": "/məˈɹæl/"
+},
+{
+"w": "Morgan",
+"pos": "n",
+"def": "A surname.",
+"bn": "মর্গান",
+"ex": "Morgan is a surname.",
+"ipa": "/ˈmɔːɡən/"
+},
+{
+"w": "Morris",
+"pos": "n",
+"def": "A surname.",
+"bn": "মূরাদের অনুকরণে নৃত্যবিশেষ",
+"ex": "Morris is a surname.",
+"ipa": "/ˈmɒɹɪs/"
+},
+{
+"w": "mosaic",
+"pos": "n",
+"def": "A picture made of many small pieces of coloured glass or stone.",
+"bn": "রঙ্গিন প্রস্তরাদি দ্বারা কারুকার্যবিশেষ",
+"ex": "The floor has a beautiful mosaic.",
+"ipa": "/məʊˈzeɪ.ɪk/"
+},
+{
+"w": "Moscow",
+"pos": "n",
+"def": "The capital city of Russia.",
+"bn": "মস্কো",
+"ex": "Moscow is the capital city of Russia.",
+"ipa": "/ˈmɒskəʊ/"
+},
+{
+"w": "motorway",
+"pos": "n",
+"def": "A broad highway designed for high speed traffic, having restrictions on the vehicle types permitted and merging lanes instead of cross traffic; in parts of the United States and other places called freeway.",
+"bn": "মোটরওয়ে",
+"ex": "All the R. R.'s of America will have to be furnished with a biking way and a motor way on each side of the rails",
+"ipa": "/ˈməʊtəweɪ/"
+},
+{
+"w": "Mould",
+"pos": "n",
+"def": "Loose friable soil, rich in humus and fit for planting.",
+"bn": "ছাঁচ",
+"ex": "His method of scientific investigation broke the mold and led to a new discovery.",
+"ipa": "/məʊld/"
+},
+{
+"w": "Mozart",
+"pos": "n",
+"def": "the music of Mozart",
+"bn": "মোৎসার্ট",
+"ex": "the concert was mostly Mozart",
+"ipa": "/ˈməʊtsɑːt/"
+},
+{
+"w": "MP",
+"pos": "n",
+"def": "A Member of Parliament.",
+"bn": "এমপি",
+"ex": "She is the MP for York."
+},
+{
+"w": "mucosa",
+"pos": "n",
+"def": "mucus-secreting membrane lining all body cavities or passages that communicate with the exterior",
+"bn": "শ্লৈষ্মিক ঝিল্লী",
+"ex": "The mucosa lines the nose.",
+"ipa": "/mjuːˈkəʊzə/"
+},
+{
+"w": "mug",
+"pos": "n",
+"def": "A gullible or easily-cheated person.",
+"bn": "(অপ) বোকারাম",
+"ex": "He's a gullible mug – he believed her again.",
+"ipa": "/mʌɡ/"
+},
+{
+"w": "mummy",
+"pos": "n",
+"def": "An embalmed human or animal corpse wrapped in linen bandages for burial, especially as practised by the ancient Egyptians and some Native American tribes.",
+"bn": "শুকনো ও মসলা দ্বারা সংরক্ষিত শব",
+"ex": "Meeting mummy after this visit was not exactly easy",
+"ipa": "/ˈmʌmi/"
+},
+{
+"w": "murmur",
+"pos": "n",
+"def": "Any low, indistinct sound, like that of running water.",
+"bn": "কলকল শব্দ",
+"ex": "A murmur arose from the audience.",
+"ipa": "/ˈmɜː.mə(ɹ)/"
+},
+{
+"w": "Murray",
+"pos": "n",
+"def": "A surname",
+"bn": "মারি",
+"ex": "Murray is a surname.",
+"ipa": "/ˈmʌɹi/"
+},
+{
+"w": "mutter",
+"pos": "n",
+"def": "a low continuous indistinct sound; often accompanied by movement of the lips without the production of articulate speech",
+"bn": "বিড়বিড় করিয়া কথা বলা",
+"ex": "The prisoners were docile, and accepted their lot with barely a mutter.",
+"ipa": "/ˈmʌtə/"
+},
+{
+"w": "nationalist",
+"pos": "n",
+"def": "one who loves and defends his or her country",
+"bn": "স্বাদেশিক",
+"ex": "You are either a globalist or a nationalist; one cannot be both.",
+"ipa": "/ˈnæʃ.ə.nə.lɪst/"
+},
+{
+"w": "nationality",
+"pos": "n",
+"def": "Membership of a particular nation or state, by origin, birth, naturalization, ownership, allegiance or otherwise.",
+"bn": "জাতীয়তা",
+"ex": "immigrants of the same nationality often seek each other out",
+"ipa": "/ˌnæʃ.əˈnæl.ɪ.ti/"
+},
+{
+"w": "nato",
+"pos": "n",
+"def": "an international organization created in 1949 by the North Atlantic Treaty for purposes of collective security",
+"bn": "ন্যাটো",
+"ex": "NATO is a military alliance."
+},
+{
+"w": "neatly",
+"pos": "adv",
+"def": "with neatness",
+"bn": "সুন্দরভাবে",
+"ex": "she put the slippers under the bed neatly",
+"ipa": "/ˈniːtli/"
+},
+{
+"w": "negligence",
+"pos": "n",
+"def": "The breach of a duty of care: the failure to exercise a standard of care that a reasonable person would have in a similar situation.",
+"bn": "অযন্ত",
+"ex": "negligence while driving",
+"ipa": "/ˈnɛɡlɪd͡ʒəns/"
+},
+{
+"w": "Neil",
+"pos": "n",
+"def": "A given name",
+"bn": "নিল",
+"ex": "Neil is a common first name.",
+"ipa": "/niːl/"
+},
+{
+"w": "Nelson",
+"pos": "n",
+"def": "A surname.",
+"bn": "নেলসন",
+"ex": "Nelson is a surname."
+},
+{
+"w": "Netherlands",
+"pos": "n",
+"def": "A country in Western Europe.",
+"bn": "নেদারল্যাণ্ডস",
+"ex": "The Netherlands is a country in Western Europe."
+},
+{
+"w": "Newcastle",
+"pos": "n",
+"def": "A city in England.",
+"bn": "নিউক্যাসল",
+"ex": "Newcastle is a city in England.",
+"ipa": "/ˈnjuːˌkɑːsl̩/"
+},
+{
+"w": "newcomer",
+"pos": "n",
+"def": "One who has recently come to a community; a recent arrival.",
+"bn": "আগন্তুক",
+"ex": "he's a newcomer to Boston",
+"ipa": "/ˈnjuːkʌmə/"
+},
+{
+"w": "Newman",
+"pos": "n",
+"def": "A surname",
+"bn": "নিউম্যান",
+"ex": "Newman is a surname.",
+"ipa": "/ˈnjuːmən/"
+},
+{
+"w": "newton",
+"pos": "n",
+"def": "In the International System of Units, the derived unit of force; the force required to accelerate a mass of one kilogram by one metre per second per second. Symbol: N.",
+"bn": "বলের একক",
+"ex": "A newton is a unit of force.",
+"ipa": "/ˈn(j)uːtən/"
+},
+{
+"w": "NHS",
+"pos": "n",
+"def": "Initialism of National Health Service",
+"bn": "এনএইচএস",
+"ex": "Thank god for the NHS, because if I had to pay for these sessions myself I wouldnʼt get close to halfway to recovery before bankrupting myself"
+},
+{
+"w": "Nicholas",
+"pos": "n",
+"def": "A male given name.",
+"bn": "নিকোলাস",
+"ex": "Nicholas is a common first name.",
+"ipa": "/ˈnɪk.ə.ləs/"
+},
+{
+"w": "Nicholson",
+"pos": "n",
+"def": "A surname",
+"bn": "নিকোলসন",
+"ex": "Nicholson is a surname.",
+"ipa": "/ˈnɪkəlsən/"
+},
+{
+"w": "nick",
+"pos": "n",
+"def": "an impression in a surface (as made by a blow)",
+"bn": "নিক",
+"ex": "The car I bought was cheap and in good nick.",
+"ipa": "/nɪk/"
+},
+{
+"w": "Nigel",
+"pos": "n",
+"def": "A male given name.",
+"bn": "নাইজেল",
+"ex": "Nigel is a common first name.",
+"ipa": "/ˈnaɪd͡ʒəl/"
+},
+{
+"w": "nineteenth",
+"pos": "n",
+"def": "position 19 in a countable series of things",
+"bn": "উনবিংশতিতম",
+"ex": "It is the nineteenth century.",
+"ipa": "/ˌnaɪnˈtiːnθ/"
+},
+{
+"w": "no-one",
+"pos": "pron",
+"def": "Used in contrast to anyone, someone or everyone: not one person; nobody.",
+"bn": "কেউ না",
+"ex": "We went to the store but no one was there."
+},
+{
+"w": "Norfolk",
+"pos": "n",
+"def": "A county in England.",
+"bn": "নরফোক",
+"ex": "Norfolk is a county in England.",
+"ipa": "/ˈnɔː(ɹ).fək/"
+},
+{
+"w": "norman",
+"pos": "n",
+"def": "an inhabitant of Normandy",
+"bn": "নর্মাণ্ডির অধিবাসী",
+"ex": "An iron norman pin penetrates the bitt near the top , and there is visible wear on the bitt from lines being tied to it and the norman pin",
+"ipa": "/ˈnɔːmən/"
+},
+{
+"w": "north-east",
+"pos": "adv",
+"def": "to, toward, or in the northeast",
+"bn": "ঈশান",
+"ex": "The wind came from the north-east."
+},
+{
+"w": "north-west",
+"pos": "adv",
+"def": "to, toward, or in the northwest",
+"bn": "উত্তর-পশ্চিম",
+"ex": "The wind came from the north-west."
+},
+{
+"w": "Norway",
+"pos": "n",
+"def": "A country in Northern Europe.",
+"bn": "নরওয়ে",
+"ex": "Norway is a country in Northern Europe.",
+"ipa": "/ˈnɔːweɪ/"
+},
+{
+"w": "Norwich",
+"pos": "n",
+"def": "A city in England.",
+"bn": "নরউইচ",
+"ex": "Norwich is a city in England.",
+"ipa": "/ˈnɒɹɪdʒ/"
+},
+{
+"w": "Nottingham",
+"pos": "n",
+"def": "A city in England.",
+"bn": "নটিংহাম",
+"ex": "Nottingham is a city in England.",
+"ipa": "/ˈnɒt.ɪŋ.əm/"
+},
+{
+"w": "Nov",
+"pos": "n",
+"def": "the month following October and preceding December",
+"bn": "নভেম্বর",
+"ex": "Nov is short for November."
+},
+{
+"w": "NT",
+"pos": "n",
+"def": "an organization concerned to preserve historic monuments and buildings and places of historical interest or natural beauty; founded in 1895 and supported by endowment and private subscription",
+"bn": "ন্যাশনাল ট্রাস্ট",
+"ex": "The NT looks after old houses."
+},
+{
+"w": "nuisance",
+"pos": "n",
+"def": "Anything harmful or offensive to the community or to a member of it, for which a legal remedy exists.",
+"bn": "অসুবিধাজনক বা ক্ষতিকর কোনো কিছু",
+"ex": "a bit of a bother",
+"ipa": "/ˈnjuːsəns/"
+},
+{
+"w": "obliged",
+"pos": "adj",
+"def": "under a moral obligation to do something",
+"bn": "কৃতজ্ঞ",
+"ex": "All employees are obliged to complete a tax return every year",
+"ipa": "/əˈblaɪdʒd/"
+},
+{
+"w": "occupational",
+"pos": "adj",
+"def": "of or relating to the activity or business for which you are trained",
+"bn": "পেশাগত",
+"ex": "Boredom is an occupational hazard if you are a checkout girl.",
+"ipa": "/ɑkjuˈpeɪʃənəl/"
+},
+{
+"w": "Oct",
+"pos": "n",
+"def": "the month following September and preceding November",
+"bn": "অক্টোবর",
+"ex": "Oct is short for October."
+},
+{
+"w": "offset",
+"pos": "n",
+"def": "Anything that acts as counterbalance; a compensating equivalent.",
+"bn": "অফসেট",
+"ex": "Today's victory was an offset to yesterday's defeat.",
+"ipa": "/ɒfˈsɛt/"
+},
+{
+"w": "Oliver",
+"pos": "n",
+"def": "A male given name.",
+"bn": "অলিভার",
+"ex": "Oliver is a common first name.",
+"ipa": "/ˈɑlɪvɚ/"
+},
+{
+"w": "orthodox",
+"pos": "adj",
+"def": "of or pertaining to or characteristic of Judaism",
+"bn": "প্রচলিত",
+"ex": "Orthodox Judaism",
+"ipa": "/ˈɔːθədɒks/"
+},
+{
+"w": "Owen",
+"pos": "n",
+"def": "A given name",
+"bn": "ওয়েন",
+"ex": "Owen is a common first name.",
+"ipa": "/ˈoʊɪn/"
+},
+{
+"w": "Oxford",
+"pos": "n",
+"def": "A city in England, home to a famous university.",
+"bn": "অক্সফোর্ড",
+"ex": "Oxford is a city in England.",
+"ipa": "/ˈɒksfəd/"
+},
+{
+"w": "Oxfordshire",
+"pos": "n",
+"def": "A midland county of England bordered by Buckinghamshire, Gloucestershire, Berkshire, Wiltshire, Warwickshire and Northamptonshire",
+"bn": "অক্সফোর্ডশায়ার",
+"ex": "Oxfordshire County Council said it would not implement any more LTNs without consulting residents",
+"ipa": "/ˈɒks.fəd.ʃə(ɹ)/"
+},
+{
+"w": "ozone",
+"pos": "n",
+"def": "An allotrope of oxygen (symbol O₃) having three atoms in the molecule instead of the usual two; it is a blue gas, generated from oxygen by electrical discharge.",
+"bn": "ওজোন",
+"ex": "Lightning flashed again, the thunder came a second later. It rained harder. The smell of ozone was strong. You could feel the charge in the air",
+"ipa": "/ˈoʊzoʊn/"
+},
+{
+"w": "pacific",
+"pos": "adj",
+"def": "Preferring peace by nature; avoiding violence.",
+"bn": "শান্তিস্থাপক",
+"ex": "the pacific temper seeks to settle disputes on grounds of justice rather than by force",
+"ipa": "/pəˈsɪfɪk/"
+},
+{
+"w": "pact",
+"pos": "n",
+"def": "a written agreement between two states or sovereigns",
+"bn": "চুক্তি",
+"ex": "write up a pact",
+"ipa": "/pækt/"
+},
+{
+"w": "Pakistan",
+"pos": "n",
+"def": "A country in South Asia.",
+"bn": "পাকিস্তান",
+"ex": "Pakistan is a country in South Asia.",
+"ipa": "/ˌpɑːkɪˈstɑːn/"
+},
+{
+"w": "para",
+"pos": "n",
+"def": "A woman who has had a certain number of pregnancies, indicated by the number prepended to this word.",
+"bn": "প্যারাশূটের সাহায্যে ভূতলে অবতরণকারী",
+"ex": "the parity of the mother must be considered",
+"ipa": "/ˈpɑːɹə/"
+},
+{
+"w": "Paris",
+"pos": "n",
+"def": "The capital city of France.",
+"bn": "প্যারিস",
+"ex": "Paris is the capital city of France.",
+"ipa": "/ˈpæɹɪs/"
+},
+{
+"w": "Parker",
+"pos": "n",
+"def": "A surname.",
+"bn": "পার্কার",
+"ex": "Parker is a surname.",
+"ipa": "/ˈpɑɹkɚ/"
+},
+{
+"w": "pat",
+"pos": "n",
+"def": "the sound made by a gentle blow",
+"bn": "প্যাট",
+"ex": "We heard a pat on the door",
+"ipa": "/pæt/"
+},
+{
+"w": "Patrick",
+"pos": "n",
+"def": "A given name",
+"bn": "প্যাট্রিক",
+"ex": "Patrick is a common first name.",
+"ipa": "/ˈpætɹɪk/"
+},
+{
+"w": "Paul",
+"pos": "n",
+"def": "A male given name.",
+"bn": "পল",
+"ex": "Paul is a common first name.",
+"ipa": "/pɔːl/"
+},
+{
+"w": "Paula",
+"pos": "n",
+"def": "A given name",
+"bn": "পলা",
+"ex": "Names are fascinating, aren't they? I love mine. I think my parents had very good taste calling us Peter and Paula and Melinda",
+"ipa": "/ˈpɔːlə/"
+},
+{
+"w": "pavement",
+"pos": "n",
+"def": "A paved surface; a hard covering on the ground.",
+"bn": "কিছুঁর শান-বাঁধানর উপরিভাগ",
+"ex": "The antirunway munitions are specifically designed to cause maximum destruction to airfield pavements",
+"ipa": "/ˈpeɪvmənt/"
+},
+{
+"w": "payable",
+"pos": "n",
+"def": "a liability account showing how much is owed for goods and services purchased on credit",
+"bn": "প্রদেয়",
+"ex": "the problem was to match receivables and payables in the same currency",
+"ipa": "/ˈpeɪəbl̩/"
+},
+{
+"w": "pence",
+"pos": "n",
+"def": "The plural of penny, a small British coin.",
+"bn": "পেন্স",
+"ex": "It costs fifty pence.",
+"ipa": "/pəns/"
+},
+{
+"w": "penetrate",
+"pos": "v",
+"def": "pass into or through, often by overcoming resistance",
+"bn": "কোনো কিছু মধ্যে ঢোকানো",
+"ex": "The bullet penetrated her chest",
+"ipa": "/ˈpɛnɪtɹeɪt/"
+},
+{
+"w": "pensioner",
+"pos": "n",
+"def": "the beneficiary of a pension fund",
+"bn": "প্রতিপাল্য ব্যক্তি",
+"ex": "He is a pensioner.",
+"ipa": "/ˈpɛnʃənə/"
+},
+{
+"w": "Pete",
+"pos": "n",
+"def": "A given name",
+"bn": "পিট",
+"ex": "Pete is a common first name.",
+"ipa": "/piːt/"
+},
+{
+"w": "Peter",
+"pos": "n",
+"def": "A male given name.",
+"bn": "পিটার",
+"ex": "Peter is a common first name.",
+"ipa": "/ˈpiːtə/"
+},
+{
+"w": "pH",
+"pos": "n",
+"def": "(from potential of Hydrogen) the logarithm of the reciprocal of hydrogen-ion concentration in gram atoms per liter; provides a measure on a scale from 0 to 14 of the acidity or alkalinity of a solution (where 7 is neutral and greater than 7 is more basic and less than 7 is more acidic)",
+"bn": "পিএইচ",
+"ex": "The pH of water is 7."
+},
+{
+"w": "Phil",
+"pos": "n",
+"def": "A male given name, short for Philip.",
+"bn": "ফিল",
+"ex": "Phil is short for Philip.",
+"ipa": "/fɪl/"
+},
+{
+"w": "Philip",
+"pos": "n",
+"def": "A male given name.",
+"bn": "ফিলিপ",
+"ex": "Philip is a common first name."
+},
+{
+"w": "Phillips",
+"pos": "n",
+"def": "A surname, derived from Philip.",
+"bn": "ফিলিপস",
+"ex": "Phillips is a surname.",
+"ipa": "/ˈfɪlɪps/"
+},
+{
+"w": "pier",
+"pos": "n",
+"def": "A raised platform built from the shore out over water, supported on piles; used to secure, or provide access to shipping; a jetty.",
+"bn": "খিলান সেতু প্রভৃতির ভাররক্ষক স্তম্ভাদি",
+"ex": "Your boat is docked at the pier",
+"ipa": "/pɪə/"
+},
+{
+"w": "pillar",
+"pos": "n",
+"def": "a fundamental principle or practice",
+"bn": "স্তম্ভ",
+"ex": "He's a pillar of the community.",
+"ipa": "/ˈpɪlə/"
+},
+{
+"w": "pint",
+"pos": "n",
+"def": "a British imperial capacity measure (liquid or dry) equal to 4 gills or 568.26 cubic centimeters",
+"bn": "পাঁইট",
+"ex": "Please leave three pints tomorrow, milkman.",
+"ipa": "/paɪnt/"
+},
+{
+"w": "plaintiff",
+"pos": "n",
+"def": "a person who brings an action in a court of law",
+"bn": "বাদী",
+"ex": "The plaintiff won the case.",
+"ipa": "/ˈpleɪntɪf/"
+},
+{
+"w": "planned",
+"pos": "adj",
+"def": "designed or carried out according to a plan",
+"bn": "পরিকল্পিত",
+"ex": "the planned outlays for new equipment",
+"ipa": "/plænd/"
+},
+{
+"w": "plc",
+"pos": "n",
+"def": "Initialism of public limited company",
+"bn": "পিএলসি",
+"ex": "The company is a plc.",
+"ipa": "/ˌpiː ˌɛl ˈsiː/"
+},
+{
+"w": "Poland",
+"pos": "n",
+"def": "A country in Central Europe.",
+"bn": "পোল্যাণ্ড",
+"ex": "Poland is a country in Central Europe.",
+"ipa": "/ˈpəʊ.lənd/"
+},
+{
+"w": "polish",
+"pos": "n",
+"def": "the Slavic language of Poland",
+"bn": "পোল্যানডের তত্রত্য অধিবাসীদের",
+"ex": "I admired the exquisite refinement of his prose",
+"ipa": "/ˈpɒlɪʃ/"
+},
+{
+"w": "polymer",
+"pos": "n",
+"def": "A material consisting of such polymer molecules.",
+"bn": "পলিমার",
+"ex": "Plastic is a polymer.",
+"ipa": "/ˈpɒl.ɨ.mə/"
+},
+{
+"w": "polytechnic",
+"pos": "n",
+"def": "An educational institute that teaches applied arts and sciences rather than academic subjects.",
+"bn": "বহু বিদ্যাবিষয়ক বা কারিগরী শিল্পবিষয়ক",
+"ex": "He studied at a polytechnic."
+},
+{
+"w": "pony",
+"pos": "n",
+"def": "a range horse of the western United States",
+"bn": "ঘোড়া",
+"ex": "he liked to bet on the ponies",
+"ipa": "/ˈpəʊni/"
+},
+{
+"w": "Portugal",
+"pos": "n",
+"def": "A country in southwestern Europe.",
+"bn": "পর্তুগাল",
+"ex": "Portugal is a country in southwestern Europe.",
+"ipa": "/ˈpɔːt͡ʃəɡəl/"
+},
+{
+"w": "pp",
+"pos": "n",
+"def": "Initialism of percentage point",
+"bn": "শতাংশ পয়েন্ট",
+"ex": "Inflation rose by two pp."
+},
+{
+"w": "Preston",
+"pos": "n",
+"def": "A city in England.",
+"bn": "প্রেস্টন",
+"ex": "Preston is a city in England.",
+"ipa": "/ˈpɹɛs.tən/"
+},
+{
+"w": "privately",
+"pos": "adv",
+"def": "kept private or confined to those intimately concerned",
+"bn": "গোপনে",
+"ex": "it was discussed privately between the two men",
+"ipa": "/ˈpɹaɪvətli/"
+},
+{
+"w": "promoter",
+"pos": "n",
+"def": "someone who is an active supporter and advocate",
+"bn": "প্রবর্তক",
+"ex": "a promoter of seditious ideas",
+"ipa": "/pɹəˈmoʊtɚ/"
+},
+{
+"w": "protestant",
+"pos": "n",
+"def": "an adherent of Protestantism",
+"bn": "রোমের পোপের কর্তৃত্ব অস্বীকারকারী খ্রিষ্টান",
+"ex": "She is a Protestant."
+},
+{
+"w": "pudding",
+"pos": "n",
+"def": "Any of various dishes, sweet or savoury, prepared by boiling or steaming, or from batter.",
+"bn": "পুডিং",
+"ex": "We have apple pie for pudding today.",
+"ipa": "/ˈpʊd.ɪŋ/"
+},
+{
+"w": "purchaser",
+"pos": "n",
+"def": "a person who buys",
+"bn": "ক্রেতা",
+"ex": "The purchaser paid in full."
+},
+{
+"w": "puzzled",
+"pos": "adj",
+"def": "filled with bewilderment",
+"bn": "ধাঁধা",
+"ex": "at a loss to understand those remarks",
+"ipa": "/ˈpʌ.zl̩d/"
+},
+{
+"w": "pylorus",
+"pos": "n",
+"def": "The opening in a vertebrate, including humans, at the lower end of the stomach that opens into the duodenum.",
+"bn": "পাকস্থলী হইতে অন্ত্রে প্রবেশদ্বার",
+"ex": "Food passes through the pylorus."
+},
+{
+"w": "quarry",
+"pos": "n",
+"def": "A site for mining stone, limestone, or slate.",
+"bn": "খনি",
+"ex": "Michelangelo personally quarried marble from the world-famous quarry at Carrara.",
+"ipa": "/ˈkwɒɹi/"
+},
+{
+"w": "quid",
+"pos": "n",
+"def": "the basic unit of money in Great Britain and Northern Ireland; equal to 100 pence",
+"bn": "পাউণ্ড",
+"ex": "Four quid for a toastie? You're joking aren't you?!",
+"ipa": "/kwɪd/"
+},
+{
+"w": "qv",
+"pos": "adv",
+"def": "Short for the Latin quod vide, meaning which see, used to direct a reader to another entry.",
+"bn": "দেখুন",
+"ex": "See also qv."
+},
+{
+"w": "Rachel",
+"pos": "n",
+"def": "A female given name.",
+"bn": "র‌্যাচেল",
+"ex": "This powder is the finest face powder extant"
+},
+{
+"w": "RAF",
+"pos": "n",
+"def": "the airforce of Great Britain",
+"bn": "আরএএফ",
+"ex": "He joined the RAF."
+},
+{
+"w": "rainbow",
+"pos": "n",
+"def": "A multicoloured arch in the sky, produced by prismatic refraction of light within droplets of rain in the air.",
+"bn": "রামধনু",
+"ex": "Many electoral promises are rainbows, vanishing soon after poll day.",
+"ipa": "/ˈɹeɪnbəʊ/"
+},
+{
+"w": "Ralph",
+"pos": "n",
+"def": "A male given name.",
+"bn": "রালফ",
+"ex": "Ralph is a common first name.",
+"ipa": "/ɹælf/"
+},
+{
+"w": "ram",
+"pos": "n",
+"def": "A male sheep.",
+"bn": "পুরুষ মেষ",
+"ex": "The ram stood in the field.",
+"ipa": "/ɹæm/"
+},
+{
+"w": "ranger",
+"pos": "n",
+"def": "A person whose job is to look after a forest or park.",
+"bn": "বনরক্ষক",
+"ex": "The ranger showed us the trail.",
+"ipa": "/ˈɹeɪndʒə(ɹ)/"
+},
+{
+"w": "Reagan",
+"pos": "n",
+"def": "A surname",
+"bn": "রেগান",
+"ex": "Reagan is a surname.",
+"ipa": "/ˈɹeɪ.ɡən/"
+},
+{
+"w": "recognise",
+"pos": "v",
+"def": "To show formal appreciation of, as with an award, commendation etc.",
+"bn": "চিনতে পারা",
+"ex": "My work is not recognized by anybody!",
+"ipa": "/ˈɹɛkənaɪz/"
+},
+{
+"w": "recorder",
+"pos": "n",
+"def": "A musical instrument like a flute.",
+"bn": "রেকর্ডার",
+"ex": "Recorders are made in various sizes, from the high soprano or descant recorder to the low bass recorder"
+},
+{
+"w": "reduced",
+"pos": "adj",
+"def": "made less in size or amount or degree",
+"bn": "হ্রাসপ্রাপ্ত",
+"ex": "The chicken was served in a reduced red wine sauce.",
+"ipa": "/ɹɪˈdjuːst/"
+},
+{
+"w": "redundancy",
+"pos": "n",
+"def": "Duplication of parts of a message to guard against transmission errors.",
+"bn": "অতিরেক",
+"ex": "the use of industrial robots created redundancy among workers",
+"ipa": "/ɹɪˈdʌnd(ə)nsi/"
+},
+{
+"w": "redundant",
+"pos": "adj",
+"def": "more than is needed, desired, or required",
+"bn": "অতিরিক্ত",
+"ex": "Four employees were made redundant.",
+"ipa": "/ɹɪˈdʌn.dənt/"
+},
+{
+"w": "ref",
+"pos": "n",
+"def": "(sports) the chief official (as in boxing or American football) who is expected to ensure fair play",
+"bn": "রেফারি",
+"ex": "The ref blew the whistle.",
+"ipa": "/ɹɛf/"
+},
+{
+"w": "referral",
+"pos": "n",
+"def": "a person whose case has been referred to a specialist or professional group",
+"bn": "রেফারেল",
+"ex": "The insurance company insists I get a referral from my regular doctor. I can't just go to the specialist; a GP has got to refer me.",
+"ipa": "/ɹɪˈfɜːɹəl/"
+},
+{
+"w": "regiment",
+"pos": "n",
+"def": "A unit of armed troops under the command of an officer, and consisting of several smaller units; now specifically, usually composed of two or more battalions.",
+"bn": "সেনাদল",
+"ex": "The regiment marched past.",
+"ipa": "/ˈɹɛdʒɪmənt/"
+},
+{
+"w": "registered",
+"pos": "adj",
+"def": "(of animals) officially recorded with or certified by a recognized breed association; especially in a stud book",
+"bn": "নিবন্ধভুক্ত",
+"ex": "a registered Percheron",
+"ipa": "/ˈɹɛdʒ.ɪs.təd/"
+},
+{
+"w": "rehearsal",
+"pos": "n",
+"def": "a practice session in preparation for a public performance (as of a play or speech or concert)",
+"bn": "রিহার্সাল",
+"ex": "he missed too many rehearsals",
+"ipa": "/ɹɪˈhɜː(ɹ)səl/"
+},
+{
+"w": "Reid",
+"pos": "n",
+"def": "A surname",
+"bn": "রিড",
+"ex": "Reid is a surname.",
+"ipa": "/ɹiːd/"
+},
+{
+"w": "relaxation",
+"pos": "n",
+"def": "(physiology) the gradual lengthening of inactive muscle or muscle fibers",
+"bn": "বিনোদন",
+"ex": "the easiness we feel when sleeping",
+"ipa": "/ˌɹilækˈseɪʃən/"
+},
+{
+"w": "reluctance",
+"pos": "n",
+"def": "That property of a magnetic circuit analogous to resistance in an electric circuit.",
+"bn": "অনিচ্ছা",
+"ex": "a reluctance to commit himself",
+"ipa": "/ɹɪˈlʌktəns/"
+},
+{
+"w": "renaissance",
+"pos": "n",
+"def": "the revival of learning and culture",
+"bn": "রেনেসাঁস",
+"ex": "The Renaissance began in Italy.",
+"ipa": "/ˈɹɛnəˌsɑns/"
+},
+{
+"w": "renewal",
+"pos": "n",
+"def": "The act of renewing.",
+"bn": "নবীকরণ",
+"ex": "The renewal of the contract."
+},
+{
+"w": "renewed",
+"pos": "adj",
+"def": "restored to a new condition",
+"bn": "নূতন",
+"ex": "felt renewed strength"
+},
+{
+"w": "repay",
+"pos": "v",
+"def": "To pay back.",
+"bn": "শোধ করা",
+"ex": "Please refund me my money",
+"ipa": "/ɹiˈpeɪ/"
+},
+{
+"w": "repayment",
+"pos": "n",
+"def": "the act of returning money received previously",
+"bn": "পরিশোধ",
+"ex": "She made the repayment in full."
+},
+{
+"w": "repetition",
+"pos": "n",
+"def": ": The act of performing a single, controlled exercise motion. A group of repetitions is a set.",
+"bn": "পুনরাবৃত্তি",
+"ex": "the events today were a repeat of yesterday's",
+"ipa": "/ɹɛpəˈtɪʃən/"
+},
+{
+"w": "resentment",
+"pos": "n",
+"def": "A feeling of anger or displeasure stemming from belief that one has been wronged by others or betrayed; indignation.",
+"bn": "বিরক্তিভাব",
+"ex": "He felt resentment towards them.",
+"ipa": "/ɹɪˈzɛntmənt/"
+},
+{
+"w": "respectable",
+"pos": "adj",
+"def": "Deserving respect.",
+"bn": "সম্মানযোগ্য",
+"ex": "His accomplishments, morals, loyalty, and stature make him a respectable person.",
+"ipa": "/ɹi.ˈspɛk.tə.bl̩/"
+},
+{
+"w": "rev",
+"pos": "v",
+"def": "increase the number of rotations per minute",
+"bn": "আবর্তিত করা",
+"ex": "He revved the engine in a rather macho style.",
+"ipa": "/ɹɛv/"
+},
+{
+"w": "Reynolds",
+"pos": "n",
+"def": "A surname, derived from Reynold.",
+"bn": "রেনল্ডস",
+"ex": "Reynolds is a surname.",
+"ipa": "/ˈɹɛnəldz/"
+},
+{
+"w": "rib",
+"pos": "n",
+"def": "Any of a series of long curved bones occurring in 12 pairs in humans and other animals and extending from the spine to or toward the sternum",
+"bn": "পঞ্জরাস্থি",
+"ex": "a broken rib on the umbrella",
+"ipa": "/ɹɪb/"
+},
+{
+"w": "ribbon",
+"pos": "n",
+"def": "any long object resembling a thin line",
+"bn": "সিল্ক বা অন্য কিছুর তৈরি ফিতে",
+"ex": "a mere ribbon of land",
+"ipa": "/ˈɹɪbən/"
+},
+{
+"w": "Richard",
+"pos": "n",
+"def": "A given name",
+"bn": "রিচার্ড",
+"ex": "Martin Richard was the youngest of three people killed by explosions at the Boston Marathon in 2013",
+"ipa": "/ˈɹɪt͡ʃ.əd/"
+},
+{
+"w": "Richards",
+"pos": "n",
+"def": "An English and Welsh patronymic surname from the given name Richard",
+"bn": "রিচার্ডস",
+"ex": "Richards is a surname."
+},
+{
+"w": "rightly",
+"pos": "adv",
+"def": "with honesty",
+"bn": "ন্যায়ত",
+"ex": "I don't rightly know what he meant by that remark.",
+"ipa": "/ˈɹaɪtli/"
+},
+{
+"w": "rigid",
+"pos": "adj",
+"def": "incapable of or resistant to bending",
+"bn": "অনমনীয়",
+"ex": "a rigid strip of metal",
+"ipa": "/ˈɹɪdʒɪd/"
+},
+{
+"w": "rising",
+"pos": "adj",
+"def": "advancing or becoming higher or greater in degree or value or status",
+"bn": "উঠন্ত",
+"ex": "a rising trend",
+"ipa": "/ˈɹaɪzɪŋ/"
+},
+{
+"w": "roar",
+"pos": "n",
+"def": "A long, loud, deep shout, as of rage or laughter, made with the mouth wide open.",
+"bn": "গর্জন",
+"ex": "his bellow filled the hallway",
+"ipa": "/ɹɔː/"
+},
+{
+"w": "Robert",
+"pos": "n",
+"def": "A given name",
+"bn": "রবার্ট",
+"ex": "Robert is a common first name.",
+"ipa": "/ˈɹɑ.bɚt/"
+},
+{
+"w": "Roberts",
+"pos": "n",
+"def": "A surname, from the given name Robert.",
+"bn": "রবার্টস",
+"ex": "Roberts is a surname."
+},
+{
+"w": "robin",
+"pos": "n",
+"def": "Any of various passerine birds (about 100 species) of the families Muscicapidae, Turdidae and Petroicidae (formerly Eopsaltriidae), typically with a red breast.",
+"bn": "রবিন",
+"ex": "As they turned into Hertford Street they startled a robin from the poet's head on a barren fountain, and he fled away with a cameo note",
+"ipa": "/ˈɹɒb.ɪn/"
+},
+{
+"w": "Robinson",
+"pos": "n",
+"def": "A surname",
+"bn": "রবিনসন",
+"ex": "Robinson is a surname.",
+"ipa": "/ˈɹɒb.ɪn.sən/"
+},
+{
+"w": "Roger",
+"pos": "n",
+"def": "A male given name.",
+"bn": "রজার",
+"ex": "Roger is a common first name.",
+"ipa": "/ˈɹɒdʒə/"
+},
+{
+"w": "Romania",
+"pos": "n",
+"def": "A country in Eastern Europe.",
+"bn": "রুমানিয়া",
+"ex": "Romania is a country in Eastern Europe.",
+"ipa": "/ɹəʊˈmeɪ.ni.ə/"
+},
+{
+"w": "Rome",
+"pos": "n",
+"def": "The capital city of Italy.",
+"bn": "রোম",
+"ex": "Rome is the capital city of Italy.",
+"ipa": "/ɹəʊm/"
+},
+{
+"w": "Ross",
+"pos": "n",
+"def": "A surname.",
+"bn": "রস",
+"ex": "Ross is a surname."
+},
+{
+"w": "rover",
+"pos": "n",
+"def": "someone who leads a wandering unsettled life",
+"bn": "জলদসু্য",
+"ex": "She is a rover and dislikes any sort of ties, physical or emotional.",
+"ipa": "/ˈɹəʊvə(ɹ)/"
+},
+{
+"w": "Roy",
+"pos": "n",
+"def": "A male given name.",
+"bn": "রায়",
+"ex": "Roy is a common first name.",
+"ipa": "/ˈɹoɪ̯/"
+},
+{
+"w": "rug",
+"pos": "n",
+"def": "A partial covering for a floor.",
+"bn": "কম্বল",
+"ex": "They then cut down a quantity of gum-tree leaves for a bed, and threw their rugs upon them ready for bed-time",
+"ipa": "/ɹʌɡ/"
+},
+{
+"w": "Russell",
+"pos": "n",
+"def": "A surname, from a Norman nickname for someone with red hair.",
+"bn": "রাসেল",
+"ex": "Russell is a surname.",
+"ipa": "/ˈɹʌsəl/"
+},
+{
+"w": "Russia",
+"pos": "n",
+"def": "A large country in Eastern Europe and North Asia.",
+"bn": "রাশিয়া",
+"ex": "Russia is the largest country in the world.",
+"ipa": "/ˈɹʌʃə/"
+},
+{
+"w": "Ruth",
+"pos": "n",
+"def": "a feeling of sympathy and sorrow for the misfortunes of others",
+"bn": "করুণা",
+"ex": "the blind are too often objects of pity",
+"ipa": "/ɹuːθ/"
+},
+{
+"w": "sally",
+"pos": "n",
+"def": "A sortie of troops from a besieged place against an enemy.",
+"bn": "আকস্মিক উচ্ছ্বাস",
+"ex": "Flocks of these birds stir up flying insects, which can then be picked off in quick sallies.",
+"ipa": "/ˈsæli/"
+},
+{
+"w": "salvation",
+"pos": "n",
+"def": "(theology) the act of delivering from sin or saving from evil",
+"bn": "উদ্ধারণ",
+"ex": "Collective salvation is not possible without personal salvation, but the latter is achievable.",
+"ipa": "/sælˈveɪʃən/"
+},
+{
+"w": "Sam",
+"pos": "n",
+"def": "A male given name, short for Samuel.",
+"bn": "স্যাম",
+"ex": "Sam is short for Samuel.",
+"ipa": "/sæm/"
+},
+{
+"w": "Samuel",
+"pos": "n",
+"def": "A given name",
+"bn": "সামুয়েল",
+"ex": "Samuel is a common first name.",
+"ipa": "/ˈsæmjuːəl/"
+},
+{
+"w": "san",
+"pos": "n",
+"def": "A Japanese word added after a person's name, showing respect.",
+"bn": "সান",
+"ex": "Tanaka-san is a polite way to say Mr Tanaka.",
+"ipa": "/ˈsæn/"
+},
+{
+"w": "Santa",
+"pos": "n",
+"def": "Short for Santa Claus, a figure who brings presents at Christmas.",
+"bn": "সান্তা",
+"ex": "They get some pretty fishy Santas in this mall. The one in the food court right now seems like he might be drunk",
+"ipa": "/ˈsæntə/"
+},
+{
+"w": "Sara",
+"pos": "n",
+"def": "A given name",
+"bn": "সারা",
+"ex": "Sara is a common first name."
+},
+{
+"w": "Sarah",
+"pos": "n",
+"def": "A female given name.",
+"bn": "সারা",
+"ex": "Sarah is a common first name.",
+"ipa": "/ˈsɛɚ.ə/"
+},
+{
+"w": "satisfactory",
+"pos": "adj",
+"def": "giving satisfaction",
+"bn": "সন্তোষজনক",
+"ex": "I would kill for a decent cup of coffee",
+"ipa": "/sætɪsˈfækt(ə)ɹi/"
+},
+{
+"w": "scarcely",
+"pos": "adv",
+"def": "only a very short time before",
+"bn": "সবে মাত্র",
+"ex": "I can hardly hear what she is saying",
+"ipa": "/ˈskɛəsli/"
+},
+{
+"w": "scent",
+"pos": "n",
+"def": "An odour left by an animal that may be used for tracing.",
+"bn": "ঘ্রাণ",
+"ex": "The dogs lost the scent.",
+"ipa": "/sɛnt/"
+},
+{
+"w": "scot",
+"pos": "n",
+"def": "a native or inhabitant of Scotland",
+"bn": "খাজনা",
+"ex": "The black fellows were in a very savage mood",
+"ipa": "/skɒt/"
+},
+{
+"w": "Scotland",
+"pos": "n",
+"def": "A country in the United Kingdom.",
+"bn": "স্কটল্যান্ড",
+"ex": "Scotland is a country in the United Kingdom.",
+"ipa": "/ˈskɔt.lənd/"
+},
+{
+"w": "Scott",
+"pos": "n",
+"def": "A surname, for someone with Scottish ancestry.",
+"bn": "স্কট",
+"ex": "Scott is a surname.",
+"ipa": "/skɒt/"
+},
+{
+"w": "Scottish",
+"pos": "n",
+"def": "the dialect of English used in Scotland",
+"bn": "স্কটিশ",
+"ex": "They speak Scottish English.",
+"ipa": "/ˈskɒt.ɪʃ/"
+},
+{
+"w": "scrap",
+"pos": "n",
+"def": "A (small) piece; a fragment; a detached, incomplete portion.",
+"bn": "গড়খাই-সংলগ্ন উঁচু দুরারোহ দেওয়াল",
+"ex": "I found a scrap of cloth to patch the hole.",
+"ipa": "/skɹæp/"
+},
+{
+"w": "selected",
+"pos": "adj",
+"def": "chosen in preference to another",
+"bn": "নির্বাচিত",
+"ex": "She was selected for the team.",
+"ipa": "/sɪˈlɛktɪd/"
+},
+{
+"w": "seller",
+"pos": "n",
+"def": "someone who promotes or exchanges goods or services for money",
+"bn": "বিক্রেতা",
+"ex": "Alisha was a seller of fine books.",
+"ipa": "/ˈsɛlə/"
+},
+{
+"w": "selling",
+"pos": "n",
+"def": "the exchange of goods for an agreed sum of money",
+"bn": "বিক্রয়",
+"ex": "You've got to work on your selling.",
+"ipa": "/ˈsɛlɪŋ/"
+},
+{
+"w": "semi-final",
+"pos": "n",
+"def": "A playoff in the round with only four players or teams left, the stage before the final.",
+"bn": "সেমি-ফাইনাল",
+"ex": "They won the semi-final."
+},
+{
+"w": "sept",
+"pos": "n",
+"def": "the month following August and preceding October",
+"bn": "সেপ্টেম্বর",
+"ex": "his family has lived in Massachusetts since the Mayflower",
+"ipa": "/sɛpt/"
+},
+{
+"w": "serum",
+"pos": "n",
+"def": "The watery portion of certain animal fluids like blood, milk, etc; whey.",
+"bn": "রক্তের জলবত অংশ",
+"ex": "The serum was tested in the lab.",
+"ipa": "/ˈsiɹəm/"
+},
+{
+"w": "seventeenth",
+"pos": "n",
+"def": "position 17 in a countable series of things",
+"bn": "সপ্তদশ",
+"ex": "A seventeeth of 340 is 20.",
+"ipa": "/ˌsɛvənˈtiːnθ/"
+},
+{
+"w": "shaft",
+"pos": "n",
+"def": "a line that forms the length of an arrow pointer",
+"bn": "খাদ",
+"ex": "Her hand slipped off the javelin's shaft towards the spearpoint and that's why her score was lowered.",
+"ipa": "/ʃɑːft/"
+},
+{
+"w": "shah",
+"pos": "n",
+"def": "title for the former hereditary monarch of Iran",
+"bn": "শাহ",
+"ex": "The Shah ruled Iran.",
+"ipa": "/ʃɑː/"
+},
+{
+"w": "Shakespeare",
+"pos": "n",
+"def": "A surname",
+"bn": "শেক্সপীয়ার",
+"ex": "He is reading Shakespeare",
+"ipa": "/ˈʃeɪkspɪɹ/"
+},
+{
+"w": "sharply",
+"pos": "adv",
+"def": "in an aggressive manner",
+"bn": "রুঢ়ভাবে",
+"ex": "she was being sharply questioned",
+"ipa": "/ʃɑːpli/"
+},
+{
+"w": "Sheffield",
+"pos": "n",
+"def": "A city in England.",
+"bn": "শেফিল্ড",
+"ex": "Sheffield is a city in England.",
+"ipa": "/ˈʃɛfiːld/"
+},
+{
+"w": "Shelley",
+"pos": "n",
+"def": "A surname.",
+"bn": "শেলি",
+"ex": "Shelley is a surname.",
+"ipa": "/ˈʃɛli/"
+},
+{
+"w": "shilling",
+"pos": "n",
+"def": "the basic unit of money in Uganda; equal to 100 cents",
+"bn": "শিলিং",
+"ex": "The shilling was worth twelve old pence, or one twentieth of a pound sterling.",
+"ipa": "/ˈʃɪlɪŋ/"
+},
+{
+"w": "shiver",
+"pos": "n",
+"def": "a reflex motion caused by cold or fear or excitement",
+"bn": "কাঁপা",
+"ex": "A shiver went up my spine.",
+"ipa": "/ˈʃɪvə/"
+},
+{
+"w": "sickness",
+"pos": "n",
+"def": "impairment of normal physiological function affecting part or all of an organism",
+"bn": "অসুস্থতা",
+"ex": "drugs have become a sickness they cannot cure",
+"ipa": "/ˈsɪknɪs/"
+},
+{
+"w": "silently",
+"pos": "adv",
+"def": "without speaking",
+"bn": "চুপটি",
+"ex": "he sat mutely next to her",
+"ipa": "/ˈsaɪləntli/"
+},
+{
+"w": "Simon",
+"pos": "n",
+"def": "A male given name.",
+"bn": "সাইমন",
+"ex": "Simon is a common first name.",
+"ipa": "/ˈsaɪmən/"
+},
+{
+"w": "sincerely",
+"pos": "adv",
+"def": "A conventional formula for ending a letter, used when the salutation addresses the person for whom the letter is intended by his or her name.",
+"bn": "অকপটভাবে",
+"ex": "I sincerely hope they make it home safely.",
+"ipa": "/sɪnˈsɪəli/"
+},
+{
+"w": "slim",
+"pos": "adj",
+"def": "being of delicate or slender build",
+"bn": "পাতলা",
+"ex": "I'm afraid your chances are quite slim.",
+"ipa": "/slɪm/"
+},
+{
+"w": "smith",
+"pos": "n",
+"def": "A craftsperson who works metal into desired forms using a hammer and other tools, sometimes heating the metal to make it more workable, especially a blacksmith.",
+"bn": "কামার",
+"ex": "The smith made a horseshoe.",
+"ipa": "/smɪθ/"
+},
+{
+"w": "snatch",
+"pos": "n",
+"def": "a small fragment",
+"bn": "ছিনান",
+"ex": "Mays made the catch with his back to the plate",
+"ipa": "/snætʃ/"
+},
+{
+"w": "socialism",
+"pos": "n",
+"def": "Any of various economic and political theories advocating collective or governmental ownership and administration of the means of production and distribution of goods.",
+"bn": "সমাজতন্ত্র",
+"ex": "He wrote about socialism.",
+"ipa": "/ˈsəʊʃəlɪzəm/"
+},
+{
+"w": "sociology",
+"pos": "n",
+"def": "The study of society, human social interaction and the rules and processes that bind and separate people not only as individuals, but as members of associations, groups and institutions",
+"bn": "সমাজতত্ত্ব",
+"ex": "She studies sociology.",
+"ipa": "/ˌsəʊsiːˈɒlədʒiː/"
+},
+{
+"w": "sofa",
+"pos": "n",
+"def": "An upholstered seat with a raised back and one or two raised ends, long enough to comfortably accommodate two or more people.",
+"bn": "সোফা",
+"ex": "He bought a big sofa two days before his relatives arrived",
+"ipa": "/ˈsəʊfə/"
+},
+{
+"w": "Somerset",
+"pos": "n",
+"def": "A county in England.",
+"bn": "সমারসেট",
+"ex": "Somerset is a county in England.",
+"ipa": "/ˈsʌm.ə.sɛt/"
+},
+{
+"w": "sooner",
+"pos": "adv",
+"def": "At an earlier time.",
+"bn": "আগে",
+"ex": "Come sooner next time.",
+"ipa": "/ˈsuːnə/"
+},
+{
+"w": "Sophie",
+"pos": "n",
+"def": "A female given name.",
+"bn": "সোফি",
+"ex": "Sophie is a common first name.",
+"ipa": "/ˈsəʊfi/"
+},
+{
+"w": "south-east",
+"pos": "adv",
+"def": "to, toward, or in the southeast",
+"bn": "দক্ষিণ-পূর্ব",
+"ex": "The wind came from the south-east."
+},
+{
+"w": "Southampton",
+"pos": "n",
+"def": "A city in England.",
+"bn": "সাউদাম্পটন",
+"ex": "Southampton is a city in England.",
+"ipa": "/saʊθˈæmptən/"
+},
+{
+"w": "Spain",
+"pos": "n",
+"def": "A country in southwestern Europe.",
+"bn": "স্পেন",
+"ex": "The mountains of Spain consist of parallel ranges, running from east to west",
+"ipa": "/speɪn/"
+},
+{
+"w": "specially",
+"pos": "adv",
+"def": "in a special manner",
+"bn": "বিশেষভাবে",
+"ex": "We had this cake made specially for your birthday.",
+"ipa": "/ˈspɛʃəli/"
+},
+{
+"w": "Spencer",
+"pos": "n",
+"def": "A surname.",
+"bn": "স্পেনসার",
+"ex": "Some wear the tunic of lawn, and the spencer or Turkish robe of silk",
+"ipa": "/ˈspɛnsə/"
+},
+{
+"w": "splendid",
+"pos": "adj",
+"def": "having great beauty and splendor",
+"bn": "গুলজার",
+"ex": "a glorious spring morning",
+"ipa": "/ˈsplɛndɪd/"
+},
+{
+"w": "spur",
+"pos": "n",
+"def": "a verbalization that encourages you to attempt something",
+"bn": "উদ্দীপনা",
+"ex": "the ceaseless prodding got on his nerves",
+"ipa": "/spɜː/"
+},
+{
+"w": "squadron",
+"pos": "n",
+"def": "A body of cavalry comprising two companies or troops, averaging from one hundred and twenty to two hundred soldiers.",
+"bn": "দলের অংশ",
+"ex": "The squadron flew over the town.",
+"ipa": "/ˈskwɒd.ɹən/"
+},
+{
+"w": "St",
+"pos": "n",
+"def": "Short for Saint or Street.",
+"bn": "সেন্ট",
+"ex": "St Paul's Cathedral is in London."
+},
+{
+"w": "staircase",
+"pos": "n",
+"def": "a way of access (upward and downward) consisting of a set of steps",
+"bn": "সিঁড়ি",
+"ex": "I was on the staircase by the bell / Blinded by the black magician's spell",
+"ipa": "/ˈstɛɹˌkeɪs/"
+},
+{
+"w": "Stanley",
+"pos": "n",
+"def": "A surname",
+"bn": "স্ট্যানলি",
+"ex": "The man was named Stanley. This was his real name; who on earth would want to change his name to Stanley unless he planned on becoming a dentist?",
+"ipa": "/ˈstænli/"
+},
+{
+"w": "States",
+"pos": "n",
+"def": "The United States.",
+"bn": "যুক্তরাষ্ট্র",
+"ex": "He lives in the States.",
+"ipa": "/steɪts/"
+},
+{
+"w": "statutory",
+"pos": "adj",
+"def": "relating to or created by statutes",
+"bn": "সংবিধিবদ্ধ",
+"ex": "statutory matters",
+"ipa": "/ˈstætjʊt(ə)ɹɪ/"
+},
+{
+"w": "Stephen",
+"pos": "n",
+"def": "A male given name.",
+"bn": "স্টিফেন",
+"ex": "Stephen is a common first name.",
+"ipa": "/ˈstiːvən/"
+},
+{
+"w": "sterling",
+"pos": "n",
+"def": "The currency of the United Kingdom; especially the pound.",
+"bn": "খাঁটি",
+"ex": "He paid in sterling.",
+"ipa": "/ˈstɜː(ɹ).lɪŋ/"
+},
+{
+"w": "Steve",
+"pos": "n",
+"def": "A male given name, short for Stephen.",
+"bn": "স্টিভ",
+"ex": "Steve is short for Stephen.",
+"ipa": "/stiːv/"
+},
+{
+"w": "Steven",
+"pos": "n",
+"def": "A male given name.",
+"bn": "স্টিভেন",
+"ex": "Steven is a common first name.",
+"ipa": "/ˈstiːvən/"
+},
+{
+"w": "steward",
+"pos": "n",
+"def": "A person who manages the property or affairs for another entity, particularly the chief administrator of a medieval manor.",
+"bn": "গোমস্তা",
+"ex": "a steward in a Methodist church",
+"ipa": "/ˈstjuː.əd/"
+},
+{
+"w": "Stewart",
+"pos": "n",
+"def": "A surname",
+"bn": "স্টুয়ার্ট",
+"ex": "Stewart is a surname.",
+"ipa": "/ˈst(j)uɚt/"
+},
+{
+"w": "stitch",
+"pos": "n",
+"def": "A single pass of a needle in sewing; the loop or turn of the thread thus made.",
+"bn": "পাঁজরায় হঠাৎ ছুঁচ-ফোটানোর মতো যন্ত্রণা",
+"ex": "She didn't have a stitch on.",
+"ipa": "/stɪt͡ʃ/"
+},
+{
+"w": "stool",
+"pos": "n",
+"def": "a simple seat without a back or arms",
+"bn": "কাষ্ঠাসন",
+"ex": "I provided the doctor with stool samples",
+"ipa": "/stuːl/"
+},
+{
+"w": "straighten",
+"pos": "v",
+"def": "straighten up or out; make straight",
+"bn": "সিধা করা",
+"ex": "The students straightened when the teacher entered",
+"ipa": "/ˈstɹeɪtn̩/"
+},
+{
+"w": "strangely",
+"pos": "adv",
+"def": "In a strange or coincidental manner.",
+"bn": "অদ্ভুত",
+"ex": "a queerly inscribed sheet of paper",
+"ipa": "/ˈstɹeɪndʒli/"
+},
+{
+"w": "straw",
+"pos": "n",
+"def": "plant fiber used e.g. for making baskets and hats or as fodder",
+"bn": "খড়",
+"ex": "He also decided, which was more to his purpose, that Eleanor did not care a straw for him, and that very probably she did care a straw for his rival",
+"ipa": "/stɹɔː/"
+},
+{
+"w": "stride",
+"pos": "v",
+"def": "To walk with long steps.",
+"bn": "লম্বা একটি পদক্ষেপে অতিক্রান্ত দুরত্ব",
+"ex": "He strode confidently across the hall",
+"ipa": "/stɹaɪd/"
+},
+{
+"w": "striker",
+"pos": "n",
+"def": "One of the players on a team in football (soccer) in the row nearest to the opposing team's goal, who are therefore principally responsible for scoring goals.",
+"bn": "ধর্মঘটী",
+"ex": "a fine striker of the ball",
+"ipa": "/ˈstɹaɪkə(ɹ)/"
+},
+{
+"w": "Stuart",
+"pos": "n",
+"def": "A surname.",
+"bn": "স্টুয়ার্ট",
+"ex": "Stuart is a surname.",
+"ipa": "/ˈst(j)uɚt/"
+},
+{
+"w": "stuck",
+"pos": "adj",
+"def": "caught or fixed",
+"bn": "আটকে পড়া",
+"ex": "Can you shift this gate? I think it’s stuck.",
+"ipa": "/ˈstʌk/"
+},
+{
+"w": "subsidiary",
+"pos": "n",
+"def": "an assistant subject to the authority or control of another",
+"bn": "সহায়ক",
+"ex": "It is a subsidiary of a large company.",
+"ipa": "/sʌbˈsɪ.di.əɹ.i/"
+},
+{
+"w": "sufferer",
+"pos": "n",
+"def": "a person suffering from an illness",
+"bn": "রোগী",
+"ex": "He is a sufferer from hay fever."
+},
+{
+"w": "Suffolk",
+"pos": "n",
+"def": "A county in England.",
+"bn": "সাফোক",
+"ex": "Suffolk is a county in England.",
+"ipa": "/ˈsʌf.ək/"
+},
+{
+"w": "summarise",
+"pos": "v",
+"def": "be a summary of",
+"bn": "সংক্ষেপ করা",
+"ex": "The abstract summarizes the main ideas in the paper"
+},
+{
+"w": "summon",
+"pos": "v",
+"def": "call in an official matter, such as to attend court",
+"bn": "ডাকা",
+"ex": "Summon all your courage",
+"ipa": "/ˈsʌmən/"
+},
+{
+"w": "Sunderland",
+"pos": "n",
+"def": "A city in England.",
+"bn": "সান্ডারল্যান্ড",
+"ex": "Sunderland is a city in England.",
+"ipa": "/ˈsʊndələnd/"
+},
+{
+"w": "sunshine",
+"pos": "n",
+"def": "The direct rays, light or warmth of the sun.",
+"bn": "রোদ",
+"ex": "We were warmed by the bright sunshine.",
+"ipa": "/ˈsʌnʃaɪn/"
+},
+{
+"w": "superintendent",
+"pos": "n",
+"def": "a person who directs and manages an organization",
+"bn": "অধীক্ষক",
+"ex": "The superintendent runs the school.",
+"ipa": "/ˌsjuːpəɹɪnˈtɛndənt/"
+},
+{
+"w": "supper",
+"pos": "n",
+"def": "Any meal eaten in the evening; dinner eaten in the evening, rather than at noon.",
+"bn": "নৈশভোজ",
+"ex": "her suppers often included celebrities",
+"ipa": "/ˈsʌpə/"
+},
+{
+"w": "supporting",
+"pos": "adj",
+"def": "furnishing support and encouragement",
+"bn": "সমর্থক",
+"ex": "the anxious child needs supporting and accepting treatment from the teacher",
+"ipa": "/səˈpɔːtɪŋ/"
+},
+{
+"w": "surrey",
+"pos": "n",
+"def": "A light horse-drawn carriage with forward-facing seats accommodating two or four people, popular in the United States; a motorized carriage of similar design.",
+"bn": "সারে",
+"ex": "The Surrey must be looked upon as the spring novelty in the way of road-wagons",
+"ipa": "/ˈsʌɹi/"
+},
+{
+"w": "surroundings",
+"pos": "n",
+"def": "An outlying area; area in proximity to something",
+"bn": "প্রতিবেশ",
+"ex": "the country — the flat agricultural surround",
+"ipa": "/səˈɹaʊndɪŋz/"
+},
+{
+"w": "surveyor",
+"pos": "n",
+"def": "an engineer who determines the boundaries and elevations of land or structures",
+"bn": "পরিমাপক",
+"ex": "Other costs associated with selling a home include surveyor's fees, legal fees, estate agent's commission, stamp duty and the VAT.",
+"ipa": "/səːˈveɪ.ə/"
+},
+{
+"w": "surviving",
+"pos": "adj",
+"def": "still in existence",
+"bn": "জীবিত",
+"ex": "the Wollemi pine found in Australia is a surviving specimen of a conifer thought to have been long extinct and therefore known as a living fossil"
+},
+{
+"w": "Susan",
+"pos": "n",
+"def": "A given name",
+"bn": "সুজান",
+"ex": "\"With all my heart, though I have not an idea who little Susan may be. But I have a kindness for all Susans, for simple Susan's sake",
+"ipa": "/ˈsuː.zən/"
+},
+{
+"w": "Sussex",
+"pos": "n",
+"def": "A county in England.",
+"bn": "সাসেক্স",
+"ex": "Sussex is a county in England.",
+"ipa": "/ˈsʌs.ɪks/"
+},
+{
+"w": "Sweden",
+"pos": "n",
+"def": "A country in Northern Europe.",
+"bn": "সুইডেন",
+"ex": "People often mix up Sweden and Switzerland",
+"ipa": "/ˈswiː.dən/"
+},
+{
+"w": "swiftly",
+"pos": "adv",
+"def": "In a swift manner; quickly; with quick motion or velocity; fleetly.",
+"bn": "দ্রুতগতিতে",
+"ex": "she moved swiftly",
+"ipa": "/ˈswɪftli/"
+},
+{
+"w": "Swindon",
+"pos": "n",
+"def": "A town in England.",
+"bn": "সুইন্ডন",
+"ex": "Swindon is a town in England.",
+"ipa": "/ˈswɪn.dən/"
+},
+{
+"w": "swiss",
+"pos": "adj",
+"def": "of or relating to Switzerland or its people or culture",
+"bn": "সুইজারল্যাণ্ডের অধিবাসী",
+"ex": "the Swiss army",
+"ipa": "/swɪs/"
+},
+{
+"w": "Switzerland",
+"pos": "n",
+"def": "A country in Central Europe.",
+"bn": "সুইজারল্যাণ্ড",
+"ex": "Switzerland is a country in Central Europe.",
+"ipa": "/ˈswɪtsələnd/"
+},
+{
+"w": "Sydney",
+"pos": "n",
+"def": "The most populous city in Australia.",
+"bn": "সিডনি",
+"ex": "Sydney is the most populous city in Australia."
+},
+{
+"w": "takeover",
+"pos": "n",
+"def": "The act of taking control of a company.",
+"bn": "অধিগ্রহণ",
+"ex": "The takeover of the company was announced."
+},
+{
+"w": "tariff",
+"pos": "n",
+"def": "a government tax on imports or exports",
+"bn": "শুল্ক",
+"ex": "they signed a treaty to lower duties on trade between their countries",
+"ipa": "/ˈtæɹəf/"
+},
+{
+"w": "taxation",
+"pos": "n",
+"def": "charge against a citizen's person or property or activity for the support of government",
+"bn": "করারোপণ",
+"ex": "Less than one-tenth of the taxation is spent on public improvements of any kind",
+"ipa": "/tækˈseɪ.ʃən/"
+},
+{
+"w": "Taylor",
+"pos": "n",
+"def": "A surname",
+"bn": "টেইলর",
+"ex": "Taylor is a surname.",
+"ipa": "/ˈteɪ.lə/"
+},
+{
+"w": "Ted",
+"pos": "n",
+"def": "A male given name, short for Edward or Theodore.",
+"bn": "টেড",
+"ex": "Ted is short for Edward.",
+"ipa": "/tɛd/"
+},
+{
+"w": "Tel",
+"pos": "n",
+"def": "Short for telephone.",
+"bn": "টেলি",
+"ex": "How much is that Rolls Royce? We are talking telephone numbers."
+},
+{
+"w": "telecommunication",
+"pos": "n",
+"def": "The science and technology of the communication of messages over a distance using electric, electronic or electromagnetic impulses.",
+"bn": "টেলিযোগাযোগ",
+"ex": "Telecommunication has changed the world.",
+"ipa": "/ˌtɛləkəˌmjunɪˈkeɪʃən/"
+},
+{
+"w": "telegraph",
+"pos": "n",
+"def": "apparatus used to communicate at a distance over a wire (usually in Morse code)",
+"bn": "টেলিগ্রাম করা",
+"ex": "This strict sense of telegraph developed from French usage for",
+"ipa": "/ˈtɛl.ə.ɡɹæf/"
+},
+{
+"w": "temper",
+"pos": "n",
+"def": "a sudden outburst of anger",
+"bn": "মেজাজ",
+"ex": "He has quite a temper when dealing with salespeople.",
+"ipa": "/ˈtɛmpə/"
+},
+{
+"w": "temptation",
+"pos": "n",
+"def": "something that seduces or has the quality to seduce",
+"bn": "লোভ",
+"ex": "he felt the temptation and his will power weakened",
+"ipa": "/tɛmpˈteɪʃən/"
+},
+{
+"w": "tenth",
+"pos": "n",
+"def": "The person or thing coming next after the ninth in a series; that which is in the tenth position.",
+"bn": "দশম",
+"ex": "He came tenth in the race.",
+"ipa": "/tɛnθ/"
+},
+{
+"w": "terrace",
+"pos": "n",
+"def": "usually paved outdoor area adjoining a residence",
+"bn": "চত্বর",
+"ex": "Grosvenor Terrace",
+"ipa": "/ˈtɛɹəs/"
+},
+{
+"w": "territorial",
+"pos": "adj",
+"def": "Relating to the land that belongs to a country.",
+"bn": "স্থানিক",
+"ex": "They fought over territorial waters.",
+"ipa": "/ˌtɛ.ɹɪˈtɔː.ɹi.əl/"
+},
+{
+"w": "Terry",
+"pos": "n",
+"def": "A given name, short for Terence or Teresa.",
+"bn": "টেরি",
+"ex": "Terry is a common first name.",
+"ipa": "/ˈtɛɹi/"
+},
+{
+"w": "Texas",
+"pos": "n",
+"def": "A large state in the southern United States.",
+"bn": "টেক্সাস",
+"ex": "Texas is a large state in the United States.",
+"ipa": "/ˈtɛk.səs/"
+},
+{
+"w": "textile",
+"pos": "n",
+"def": "artifact made by weaving or felting or knitting or crocheting natural or synthetic fibers",
+"bn": "টেক্সটাইল",
+"ex": "the fabric in the curtains was light and semitransparent",
+"ipa": "/ˈtɛks.taɪl/"
+},
+{
+"w": "Thames",
+"pos": "n",
+"def": "A river in England, flowing through London.",
+"bn": "টেম্‌স",
+"ex": "The Thames flows through London.",
+"ipa": "/tɛmz/"
+},
+{
+"w": "Thatcher",
+"pos": "n",
+"def": "A surname.",
+"bn": "থ্যাচার",
+"ex": "Thatcher is a surname.",
+"ipa": "/ˈθæt͡ʃ.ə(ɹ)/"
+},
+{
+"w": "Thomas",
+"pos": "n",
+"def": "A male given name.",
+"bn": "টমাস",
+"ex": "Thomas is a common first name.",
+"ipa": "/ˈtɒm.əs/"
+},
+{
+"w": "Thompson",
+"pos": "n",
+"def": "A surname",
+"bn": "থম্পসন",
+"ex": "Thompson is a surname.",
+"ipa": "/ˈtɒmp.sən/"
+},
+{
+"w": "thrust",
+"pos": "n",
+"def": "the force used in pushing",
+"bn": "খোঁচা",
+"ex": "Pierre was a master swordsman, and could parry the thrusts of lesser men with barely a thought.",
+"ipa": "/θɹʌst/"
+},
+{
+"w": "tightly",
+"pos": "adv",
+"def": "In a tight manner.",
+"bn": "আঁটসাঁটভাবে",
+"ex": "a tightly packed pub",
+"ipa": "/ˈtaɪtli/"
+},
+{
+"w": "tile",
+"pos": "n",
+"def": "A regularly-shaped slab of clay or other material, affixed to cover or decorate a surface, as in a roof-tile, glazed tile, stove tile, carpet tile etc.",
+"bn": "ছাদ তৈরির টালি",
+"ex": "The roof is covered with red tiles.",
+"ipa": "/taɪl/"
+},
+{
+"w": "Tim",
+"pos": "n",
+"def": "A given name",
+"bn": "টিম",
+"ex": "Tim is a common first name.",
+"ipa": "/tɪm/"
+},
+{
+"w": "timetable",
+"pos": "n",
+"def": "A tabular schedule of events with the times at which they occur, especially times of arrivals and departures",
+"bn": "সময়নিরুপণতালিকা",
+"ex": "The timetable has been changed several times since it was first announced.",
+"ipa": "/ˈtaɪmˌteɪbəl/"
+},
+{
+"w": "toast",
+"pos": "n",
+"def": "Toasted bread.",
+"bn": "টোস্ট",
+"ex": "I'm a goner if this plan doesn't work",
+"ipa": "/təʊst/"
+},
+{
+"w": "Tokyo",
+"pos": "n",
+"def": "The capital city of Japan.",
+"bn": "টোকিয়ো",
+"ex": "Tokyo is the capital city of Japan.",
+"ipa": "/ˈtoʊ.ki.oʊ/"
+},
+{
+"w": "Tom",
+"pos": "n",
+"def": "A male given name, short for Thomas.",
+"bn": "টম",
+"ex": "Tom is short for Thomas.",
+"ipa": "/tɒm/"
+},
+{
+"w": "Tommy",
+"pos": "n",
+"def": "A male given name, short for Thomas.",
+"bn": "টমি",
+"ex": "Tommy is short for Thomas.",
+"ipa": "/ˈtɒmi/"
+},
+{
+"w": "Tony",
+"pos": "n",
+"def": "A male given name, short for Anthony.",
+"bn": "টনি",
+"ex": "Tony is short for Anthony.",
+"ipa": "/ˈtəʊni/"
+},
+{
+"w": "torch",
+"pos": "n",
+"def": "A stick with a flame on one end, used chiefly as a light source; a similarly shaped implement with a replaceable supply of flammable material.",
+"bn": "মশাল",
+"ex": "The mob of angry villagers carried torches and pitchforks to the vampire's castle.",
+"ipa": "/tɔːtʃ/"
+},
+{
+"w": "Tory",
+"pos": "n",
+"def": "A member or supporter of the Conservative Party of Canada, one of that party's predecessors, or an affiliated provincial political party.",
+"bn": "সংরক্ষণশীল রাজনীতিক",
+"ex": "The latest Tory budget continued the trend begun in 2000 by making further small cuts in family income taxes",
+"ipa": "/ˈtɔː.ɹi/"
+},
+{
+"w": "trader",
+"pos": "n",
+"def": "someone who purchases and maintains an inventory of goods to be sold",
+"bn": "ব্যবসায়ী",
+"ex": "He is a stock trader.",
+"ipa": "/ˈtɹeɪdə(ɹ)/"
+},
+{
+"w": "trainee",
+"pos": "n",
+"def": "Someone who is still in the process of being formally trained in a workplace.",
+"bn": "শিক্ষানবিস",
+"ex": "She is a trainee teacher.",
+"ipa": "/tɹeɪˈni/"
+},
+{
+"w": "tray",
+"pos": "n",
+"def": "an open receptacle for holding or displaying or serving articles or food",
+"bn": "ট্রে",
+"ex": "I carefully arranged the dishes on the tray and brought it upstairs.",
+"ipa": "/tɹeɪ/"
+},
+{
+"w": "tremble",
+"pos": "n",
+"def": "a reflex motion caused by cold or fear or excitement",
+"bn": "কম্পন",
+"ex": "He felt a tremble in his hands.",
+"ipa": "/ˈtɹɛmbl̩/"
+},
+{
+"w": "Trent",
+"pos": "n",
+"def": "A river in England.",
+"bn": "ট্রেন্ট",
+"ex": "The Trent is a river in England.",
+"ipa": "/tɹɛnt/"
+},
+{
+"w": "Trevor",
+"pos": "n",
+"def": "A male given name.",
+"bn": "ট্রেভর",
+"ex": "Trevor is a common first name.",
+"ipa": "/ˈtɹɛvɚ/"
+},
+{
+"w": "tumour",
+"pos": "n",
+"def": "an abnormal new mass of tissue that serves no purpose",
+"bn": "আব",
+"ex": "The doctors found a tumour."
+},
+{
+"w": "Turkish",
+"pos": "n",
+"def": "a Turkic language spoken by the Turks",
+"bn": "তুরস্কদেশ-সম্বন্ধীয়",
+"ex": "M.A. Òerbak considers Chaghatay Turkish a period of Uzbek",
+"ipa": "/ˈtɜː.kɪʃ/"
+},
+{
+"w": "Turner",
+"pos": "n",
+"def": "A surname.",
+"bn": "টার্নার",
+"ex": "Turner is a surname.",
+"ipa": "/ˈtɜːnə(ɹ)/"
+},
+{
+"w": "twentieth",
+"pos": "n",
+"def": "position 20 in a countable series of things",
+"bn": "বিংশ",
+"ex": "It is her twentieth birthday.",
+"ipa": "/ˈtwɛni.əθ/"
+},
+{
+"w": "twenty-five",
+"pos": "n",
+"def": "the cardinal number that is the sum of twenty-four and one",
+"bn": "পঁচিশ",
+"ex": "He is twenty-five years old.",
+"ipa": "/ˌtwɛntiˈfaɪv/"
+},
+{
+"w": "UK",
+"pos": "n",
+"def": "Initialism of United Kingdom.",
+"bn": "যুক্তরাজ্য",
+"ex": "He lives in the UK."
+},
+{
+"w": "ulcer",
+"pos": "n",
+"def": "An open sore of the skin, eyes or mucous membrane, often caused by an initial abrasion and generally maintained by an inflammation and/or an infection.",
+"bn": "ঘাত",
+"ex": "He has a stomach ulcer.",
+"ipa": "/ʌlsə/"
+},
+{
+"w": "ulster",
+"pos": "n",
+"def": "A long, loose overcoat made of wool or other rough material, often called a greatcoat, which sometimes features an attached shoulder cape covering the back and sleeves, and which can sometimes be buttoned in front.",
+"bn": "অলেস্টার",
+"ex": "I hardened my heart and took the smoke-rocket from under my ulster",
+"ipa": "/ˈʌlstə/"
+},
+{
+"w": "UN",
+"pos": "n",
+"def": "an organization of independent states formed in 1945 to promote international peace and security",
+"bn": "জাতিসংঘ",
+"ex": "The UN was formed in 1945."
+},
+{
+"w": "unaware",
+"pos": "adj",
+"def": "(often followed by ‘of’) not aware",
+"bn": "অজ্ঞাত",
+"ex": "I'm unaware of the answer to that question.",
+"ipa": "/ˌʌnəˈweːɹ/"
+},
+{
+"w": "uncertain",
+"pos": "adj",
+"def": "lacking or indicating lack of confidence or assurance",
+"bn": "অনিশ্চিত",
+"ex": "Tomorrow's weather is uncertain.",
+"ipa": "/ʌnˈsɜːtən/"
+},
+{
+"w": "unchanged",
+"pos": "adj",
+"def": "not made or become different",
+"bn": "অপরিবর্তিত",
+"ex": "the causes that produced them have remained unchanged",
+"ipa": "/ʌnˈt͡ʃeɪnd͡ʒd/"
+},
+{
+"w": "underline",
+"pos": "n",
+"def": "A line placed underneath a piece of text in order to provide emphasis or to indicate that it should be viewed in italics or (in electronic documents) that it acts as a hyperlink.",
+"bn": "নিম্নরেখা",
+"ex": "Underline the key words.",
+"ipa": "/ˈʌndəˌlaɪn/"
+},
+{
+"w": "undertaking",
+"pos": "n",
+"def": "any piece of work that is undertaken or attempted",
+"bn": "অঙ্গীকার",
+"ex": "he prepared for great undertakings",
+"ipa": "/ˈʌndə(ɹ)ˌteɪkɪŋ/"
+},
+{
+"w": "unionist",
+"pos": "n",
+"def": "a worker who belongs to a trade union",
+"bn": "শ্রমিক - সঙ্ঘর সভ্য",
+"ex": "He is a trade unionist.",
+"ipa": "/ˈjuː.ni.ə.nɪst/"
+},
+{
+"w": "Unix",
+"pos": "n",
+"def": "Any Unix-like operating system, including Unix.",
+"bn": "বহু - ব্যবহারকারীর কম্পিউটার অপারেটিং সিস্টেম",
+"ex": "GNU is not Unix",
+"ipa": "/ˈjuː.nɪks/"
+},
+{
+"w": "unusually",
+"pos": "adv",
+"def": "to a remarkable degree or extent",
+"bn": "অসাধারণভাবে",
+"ex": "Notably missing from the network's fall line-up are any half-hour scripted comedies",
+"ipa": "/ʌnˈjuːʒuəli/"
+},
+{
+"w": "unwilling",
+"pos": "adj",
+"def": "not disposed to and refusing to do something",
+"bn": "অনিচ্ছুক",
+"ex": "We are unwilling to restore his previous privileges after his betrayal of our trust.",
+"ipa": "/ʌnˈwɪlɪŋ/"
+},
+{
+"w": "USA",
+"pos": "n",
+"def": "the army of the United States of America; the agency that organizes and trains soldiers for land warfare",
+"bn": "মার্কিন যুক্তরাষ্ট্র",
+"ex": "The Defense Distinguished Service Medal was awarded to GEN Martin Dempsey, USA",
+"ipa": "/juː ɛs ˈeɪ/"
+},
+{
+"w": "USSR",
+"pos": "n",
+"def": "Initialism of Union of Soviet Socialist Republics.",
+"bn": "সোভিয়েত ইউনিয়ন",
+"ex": "The USSR no longer exists.",
+"ipa": "/ˌjuː.ɛs.ɛsˈɑː/"
+},
+{
+"w": "valuation",
+"pos": "n",
+"def": "an appraisal of the value of something",
+"bn": "মূল্যনির্ধারণ",
+"ex": "he set a high valuation on friendship",
+"ipa": "/ˌvæ.ljuːˈeɪ.ʃən/"
+},
+{
+"w": "vat",
+"pos": "n",
+"def": "A large container for liquids.",
+"bn": "ভাঁটি",
+"ex": "The wine is stored in a vat.",
+"ipa": "/væt/"
+},
+{
+"w": "Venice",
+"pos": "n",
+"def": "A city in Italy.",
+"bn": "ভেনিস",
+"ex": "Venice is a city in Italy.",
+"ipa": "/ˈvɛnɪs/"
+},
+{
+"w": "Victoria",
+"pos": "n",
+"def": "A female given name.",
+"bn": "ভিক্টোরিয়া",
+"ex": "Victoria is a common first name.",
+"ipa": "/vɪkˈtɔːɹi.ə/"
+},
+{
+"w": "Victorian",
+"pos": "n",
+"def": "a person who lived during the reign of Victoria",
+"bn": "রানি ভিক্টরিয়ার শাসনামলের লোক",
+"ex": "She wore a Victorian dress.",
+"ipa": "/vɪkˈtɔː.ɹɪ.ən/"
+},
+{
+"w": "videotape",
+"pos": "n",
+"def": "Magnetic tape used to record both video images and sound for subsequent playback or broadcasting",
+"bn": "ভিডিওটেপ",
+"ex": "They watched the videotape."
+},
+{
+"w": "Vienna",
+"pos": "n",
+"def": "The capital city of Austria.",
+"bn": "ভিয়েনা",
+"ex": "Vienna is the capital city of Austria.",
+"ipa": "/viˈɛ.nə/"
+},
+{
+"w": "Vietnam",
+"pos": "n",
+"def": "A country in Southeast Asia.",
+"bn": "ভিয়েতনাম",
+"ex": "Vietnam is a country in Southeast Asia.",
+"ipa": "/ˌviːətˈnɑːm/"
+},
+{
+"w": "villa",
+"pos": "n",
+"def": "A family house, often semi-detached, in a middle class street.",
+"bn": "উদ্যানবাটি",
+"ex": "They rented a villa by the sea.",
+"ipa": "/ˈvɪlə/"
+},
+{
+"w": "virgin",
+"pos": "n",
+"def": "A person who has never had sexual intercourse, or sometimes, one who has never engaged in any sexual activity at all.",
+"bn": "কুমারী",
+"ex": "I've never eaten tofu before – you could say I'm a tofu virgin.",
+"ipa": "/ˈvɜːdʒɪn/"
+},
+{
+"w": "Virginia",
+"pos": "n",
+"def": "A state in the eastern United States.",
+"bn": "ভার্জিনিয়া",
+"ex": "Virginia is a state in the United States.",
+"ipa": "/vəˈd͡ʒɪn.jə/"
+},
+{
+"w": "visiting",
+"pos": "n",
+"def": "the activity of making visits",
+"bn": "পরিদর্শন",
+"ex": "the purpose was to promote homes, clubs, visiting, and other services",
+"ipa": "/ˈvɪzɪtɪŋ/"
+},
+{
+"w": "vivid",
+"pos": "adj",
+"def": "evoking lifelike images within the mind",
+"bn": "উজ্জ্বল",
+"ex": "pictorial poetry and prose",
+"ipa": "/ˈvɪvɪd/"
+},
+{
+"w": "vocational",
+"pos": "adj",
+"def": "of or relating to a vocation or occupation; especially providing or undergoing training in special skills",
+"bn": "বৃত্তিমূলক",
+"ex": "vocational school",
+"ipa": "/vəʊˈkeɪʃənəl/"
+},
+{
+"w": "vol",
+"pos": "n",
+"def": "Short for volume.",
+"bn": "ভলিউম",
+"ex": "See vol 3.",
+"ipa": "/vɑl/"
+},
+{
+"w": "voltage",
+"pos": "n",
+"def": "The difference in electrostatic potential between two points in space, especially between live and neutral conductors or the earth.",
+"bn": "ভোল্টেজ",
+"ex": "Be careful when opening high-voltage equipment.",
+"ipa": "/voʊltɪdʒ/"
+},
+{
+"w": "von",
+"pos": "prep",
+"def": "A word used in German names, meaning of or from.",
+"bn": "ভন",
+"ex": "The von in his name means of."
+},
+{
+"w": "waist",
+"pos": "n",
+"def": "the narrowing of the body between the ribs and hips",
+"bn": "কোমর",
+"ex": "The waist of a bell widens into the lip",
+"ipa": "/weɪst/"
+},
+{
+"w": "waiting",
+"pos": "adj",
+"def": "being and remaining ready and available for use",
+"bn": "প্রতীক্ষা",
+"ex": "waiting cars and limousines lined the curb",
+"ipa": "/ˈweɪ̯ɾɪŋ/"
+},
+{
+"w": "Wales",
+"pos": "n",
+"def": "One of the four constituent countries of the United Kingdom",
+"bn": "ওয়েলস",
+"ex": "Wales is a country in the United Kingdom.",
+"ipa": "/weɪlz/"
+},
+{
+"w": "walker",
+"pos": "n",
+"def": "A shoe designed for comfortable walking.",
+"bn": "ভ্রমণকারী",
+"ex": "The park was full of morning walkers enjoying the fresh air",
+"ipa": "/ˈwɑkɚ/"
+},
+{
+"w": "Walter",
+"pos": "n",
+"def": "A given name",
+"bn": "ওয়াল্টার",
+"ex": "Walter complained about the assault and isolation of the volunteers. Two policemen immediately grabbed him and dragged him to the punishment cells",
+"ipa": "/ˈwɒltə/"
+},
+{
+"w": "wardrobe",
+"pos": "n",
+"def": "A movable cupboard or cabinet designed for storing clothes, particularly as a large piece of bedroom furniture.",
+"bn": "আলমারি",
+"ex": "She hung her clothes in the wardrobe.",
+"ipa": "/ ˈwɔːdɹəʊb/"
+},
+{
+"w": "warmth",
+"pos": "n",
+"def": "A moderate degree of heat; the sensation of being warm.",
+"bn": "উষ্ণতা",
+"ex": "an agreeable warmth in the house",
+"ipa": "/wɔːmθ/"
+},
+{
+"w": "wartime",
+"pos": "n",
+"def": "a period of time during which there is armed conflict",
+"bn": "যুদ্ধকালীন",
+"ex": "It was built in wartime.",
+"ipa": "/ˈwɔː(ɹ)taɪm/"
+},
+{
+"w": "Washington",
+"pos": "n",
+"def": "The capital city of the United States.",
+"bn": "ওয়াশিংটন",
+"ex": "Washington is the capital city of the United States.",
+"ipa": "/ˈwɑʃɪŋtən/"
+},
+{
+"w": "Watson",
+"pos": "n",
+"def": "A surname",
+"bn": "ওয়াটসন",
+"ex": "Watson is a surname.",
+"ipa": "/ˈwɒtsn̩/"
+},
+{
+"w": "wee",
+"pos": "n",
+"def": "A short time or short distance.",
+"bn": "পুঁচকে",
+"ex": "I need to have a wee",
+"ipa": "/wiː/"
+},
+{
+"w": "weep",
+"pos": "v",
+"def": "shed tears because of sadness, rage, or pain",
+"bn": "ক্রন্দন করা",
+"ex": "She cried bitterly when she heard the news of his death",
+"ipa": "/wiːp/"
+},
+{
+"w": "well-known",
+"pos": "adj",
+"def": "Familiar, famous, renowned or widely known.",
+"bn": "খ্যাতনামা",
+"ex": "a well-known politician",
+"ipa": "/ˌwɛlˈnəʊn/"
+},
+{
+"w": "welsh",
+"pos": "v",
+"def": "To swindle someone by not paying a debt, especially a gambling debt.",
+"bn": "ঋণ পরিশোধ না করা",
+"ex": "He welshed on the bet.",
+"ipa": "/wɛlʃ/"
+},
+{
+"w": "Westminster",
+"pos": "n",
+"def": "A district of London, where the UK Parliament meets.",
+"bn": "ওয়েস্টমিনিস্টার",
+"ex": "Meanwhile, back in Eastleigh, away from the filibustering in Westminster, Chris Huhne was able to concentrate on constituency business",
+"ipa": "/ˈwɛs(t)ˌmɪnstə/"
+},
+{
+"w": "whisky",
+"pos": "n",
+"def": "An alcoholic liquor distilled from fermented grain and usually aged in oak barrels.",
+"bn": "হুইস্কি",
+"ex": "He drank a glass of whisky.",
+"ipa": "/ˈwɪski/"
+},
+{
+"w": "wicked",
+"pos": "adj",
+"def": "morally bad in principle or practice",
+"bn": "বিদ্বেষপূর্ণ",
+"ex": "That was a wicked guitar solo, bro!",
+"ipa": "/ˈwɪkɪd/"
+},
+{
+"w": "wicket",
+"pos": "n",
+"def": "One of the two wooden structures at each end of the pitch, consisting of three vertical stumps and two bails; the target for the bowler, defended by the batsman.",
+"bn": "ক্ষুদ্র দ্বার বা ফটক",
+"ex": "The umpire placed the wickets 10 minutes before the match started",
+"ipa": "/ˈwɪkɪt/"
+},
+{
+"w": "William",
+"pos": "n",
+"def": "A male given name.",
+"bn": "উইলিয়াম",
+"ex": "William is a common first name.",
+"ipa": "/ˈwɪl.i.əm/"
+},
+{
+"w": "Williams",
+"pos": "n",
+"def": "A surname",
+"bn": "উইলিয়ামস",
+"ex": "Williams is a surname.",
+"ipa": "/ˈwɪli.əmz/"
+},
+{
+"w": "Willie",
+"pos": "n",
+"def": "A given name",
+"bn": "উইলি",
+"ex": "Well agreed, Willie; then sit thee down, swain;Such a song never heardest thou but Colin sing",
+"ipa": "/ˈwɪli/"
+},
+{
+"w": "Wilson",
+"pos": "n",
+"def": "A surname",
+"bn": "উইলসন",
+"ex": "Wilson is a surname.",
+"ipa": "/ˈwɪlsən/"
+},
+{
+"w": "Wimbledon",
+"pos": "n",
+"def": "A district of London, famous for its tennis tournament.",
+"bn": "উইম্বলেডন",
+"ex": "An incredible 28 thousand kilograms of strawberries are eaten at Wimbledon every year",
+"ipa": "/ˈwɪmbəldən/"
+},
+{
+"w": "woodland",
+"pos": "n",
+"def": "Land covered with woody vegetation.",
+"bn": "বনভূমি",
+"ex": "They walked through the woodland.",
+"ipa": "/ˈwʊd.lənd/"
+},
+{
+"w": "working-class",
+"pos": "adj",
+"def": "of those who work for wages especially manual or industrial laborers",
+"bn": "শ্রমিকশ্রেণী",
+"ex": "party of the propertyless proletariat"
+},
+{
+"w": "workstation",
+"pos": "n",
+"def": "A desktop computer, normally more powerful than a normal PC and often dedicated to a specific task, such as graphics",
+"bn": "ওয়ার্কস্টেশন",
+"ex": "She works at a workstation.",
+"ipa": "/ˈwɝkˌsteɪʃən/"
+},
+{
+"w": "worrying",
+"pos": "adj",
+"def": "causing distress or worry or anxiety",
+"bn": "উদ্বেজক",
+"ex": "distressing (or disturbing) news",
+"ipa": "/ˈwʌɹijˌɪŋ/"
+},
+{
+"w": "wright",
+"pos": "n",
+"def": "someone who makes or repairs something (usually used in combination)",
+"bn": "কারিগর",
+"ex": "He is a wheelwright.",
+"ipa": "/ɹaɪt/"
+},
+{
+"w": "yacht",
+"pos": "n",
+"def": "A slick and light ship for making pleasure trips or racing on water, having sails but often motor-powered. At times used as a residence offshore on a dock.",
+"bn": "ইয়ট",
+"ex": "Would you like to go sailing on my uncle’s yacht?",
+"ipa": "/jɒt/"
+},
+{
+"w": "yarn",
+"pos": "n",
+"def": "A twisted strand of fiber used for knitting or weaving.",
+"bn": "সুতা",
+"ex": "his narration was hesitant",
+"ipa": "/jɑːn/"
+},
+{
+"w": "Yeltsin",
+"pos": "n",
+"def": "A surname",
+"bn": "ইয়েলৎসিন",
+"ex": "Yeltsin is a surname.",
+"ipa": "/ˈjɛltsɪn/"
+},
+{
+"w": "yo",
+"pos": "interj",
+"def": "Used to greet someone or to get their attention.",
+"bn": "ইয়ো",
+"ex": "Yo, come here!",
+"ipa": "/jəʊ/"
+},
+{
+"w": "York",
+"pos": "n",
+"def": "A city in England.",
+"bn": "ইয়র্ক",
+"ex": "York is a city in England.",
+"ipa": "/jɔː(ɹ)k/"
+},
+{
+"w": "Yorkshire",
+"pos": "n",
+"def": "A county in England.",
+"bn": "ইয়র্কশায়ার",
+"ex": "Yorkshire is a county in England.",
+"ipa": "/ˈjɔːkʃə/"
+},
+{
+"w": "Yugoslavia",
+"pos": "n",
+"def": "A former country in Southeastern Europe, a rump state formed by Serbia and Montenegro after 1992",
+"bn": "যুগোস্লাভিয়া",
+"ex": "Yugoslavia no longer exists as a country.",
+"ipa": "/ˌjuː.ɡəˈslɑː.vi.ə/"
+},
+{
+"w": "Zealand",
+"pos": "n",
+"def": "The largest island of Denmark",
+"bn": "জিল্যান্ড",
+"ex": "Zealand is the largest island of Denmark.",
+"ipa": "/ˈziːlənd/"
+}
+]

@@ -1622,6 +1622,7 @@ async function main() {
       ...JSON.parse(readFileSync(join(root, 'src/lib/dictionary/words-batch-03.json'), 'utf8')),
       ...JSON.parse(readFileSync(join(root, 'src/lib/dictionary/words-batch-04.json'), 'utf8')),
       ...JSON.parse(readFileSync(join(root, 'src/lib/dictionary/words-batch-05.json'), 'utf8')),
+      ...JSON.parse(readFileSync(join(root, 'src/lib/dictionary/words-batch-06.json'), 'utf8')),
     ];
     dictionaryWordPaths = getDictionaryWordPaths(wordsJson).slice(0, DICTIONARY_PRERENDER_LIMIT);
     console.log(`Dictionary words: ${dictionaryWordPaths.length} paths (prerender cap ${DICTIONARY_PRERENDER_LIMIT} of ${wordsJson.length} words)`);

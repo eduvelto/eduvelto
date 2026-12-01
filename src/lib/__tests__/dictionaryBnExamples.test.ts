@@ -51,17 +51,18 @@ describe('dictionaryBnExamples (Step 3, 1 Dec 2026)', () => {
     }
   });
 
-  it('the 375 batch-03 + batch-04 + batch-05 + batch-06 verified words have no record yet (known gap)', () => {
+  it('the 398 batch-03 + batch-04 + batch-05 + batch-06 + batch-07 verified words have no record yet (known gap)', () => {
     // Batch 03 verified 304 batch-02 words, batch 04 verified 9
-    // batch-03 words, batch 05 verified 28 batch-04 words and batch 06
-    // verified 34 batch-05 COCA words on 1 Dec 2026; their Bangla
+    // batch-03 words, batch 05 verified 28 batch-04 words, batch 06
+    // verified 34 batch-05 COCA words and batch 07 verified 23
+    // batch-06 BNC words on 1 Dec 2026; their Bangla
     // example translations are not recorded yet. The page must show no
     // translation for them, never an invented one.
-    expect(VERIFIED_WORDS).toHaveLength(475);
+    expect(VERIFIED_WORDS).toHaveLength(498);
     const batch03Words = VERIFIED_WORDS.filter(
       (w) => !STEP3_VERIFIED_WORDS.includes(w),
     );
-    expect(batch03Words).toHaveLength(375);
+    expect(batch03Words).toHaveLength(398);
     for (const w of batch03Words) {
       expect(bnExampleRecordFor(w)).toBeUndefined();
     }
