@@ -14,6 +14,14 @@
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { langUrl } from '../../lib/langRouting';
+// Tab styles live with the tab bar, not with the hub/word pages: every
+// dictionary sub-page renders DictionaryTabs, and the stylesheet was
+// only imported by the hub + word pages — so on a direct load of a
+// sub-page the tabs had NO styles at all (plain teal links, no active
+// state). The :root vars alone cannot fix a stylesheet that never
+// loads. (Verified live 1 Dec 2026: translator page loaded only
+// index.css; --dict-green was empty; active tab bg transparent.)
+import './dictionary-redesign.css';
 import {
   DICTIONARY_BRAND,
   DICTIONARY_TABS,

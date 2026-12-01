@@ -52,7 +52,7 @@ export interface SpeakAccessory {
 }
 
 export const SPEAK_ACCESSORIES: SpeakAccessory[] = [
-  { id: 'star-badge', nameBn: 'তারকা ব্যাজ', nameEn: 'Star badge', cost: 20 },
+  { id: 'star-badge', nameBn: 'তারকা ব্যাজ', nameEn: 'Star badge', cost: 10 },
   { id: 'gold-scarf', nameBn: 'সোনালি স্কার্ফ', nameEn: 'Gold scarf', cost: 30 },
   { id: 'headphones', nameBn: 'হেডফোন', nameEn: 'Headphones', cost: 40 },
   { id: 'grad-cap', nameBn: 'স্নাতকের টুপি', nameEn: 'Graduation cap', cost: 50 },
