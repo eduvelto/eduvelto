@@ -231,8 +231,8 @@ const TOOLS_COUNT = TOOLS_META.length; // 282
 const LEVEL1_LESSON_COUNT = LEVEL1_LESSONS.length; // 12
 const JOB_QUESTION_COUNT = PRACTICE_LIVE.job; // 7,768 practice questions
 const ADMISSION_QUESTION_COUNT = PRACTICE_LIVE.admission; // 1,097
-const DICTIONARY_TOTAL_WORDS = DICTIONARY_WORD_COUNT; // live count (5,485 after batch 04)
-const DICTIONARY_VERIFIED_WORDS = VERIFIED_COUNT; // 441 after batch 04
+const DICTIONARY_TOTAL_WORDS = DICTIONARY_WORD_COUNT; // live count (5,858 after batch 05)
+const DICTIONARY_VERIFIED_WORDS = VERIFIED_COUNT; // 475 after batch 05
 const QPG_CLEAN_PRICE_BDT = QPG_PRO_PER_PAPER_BDT; // ৳49
 // Audit-verified 30 Nov 2026 after the Honours deletion (170 books /
 // 792 chapters / 9,945 questions): fallback when the live list has

@@ -810,7 +810,7 @@ describe('getToolPaths — 100-tools project (26 Nov 2026)', () => {
 });
 
 describe('getDictionaryWordPaths — World Dictionary (30 Nov 2026)', () => {
-  it('derives one /dictionary/<slug> per word in the batch JSONs (5,485 words)', () => {
+  it('derives one /dictionary/<slug> per word in the batch JSONs (5,858 words)', () => {
     // Same sources the prerender script reads. A future batch adds its
     // pages by adding its file — no prerender-list edit per word. The slug
     // formula must match dictionarySlug in src/lib/dictionary.ts
@@ -829,9 +829,12 @@ describe('getDictionaryWordPaths — World Dictionary (30 Nov 2026)', () => {
       ...JSON.parse(
         readFileSync(join(process.cwd(), 'src', 'lib', 'dictionary', 'words-batch-04.json'), 'utf8'),
       ),
+      ...JSON.parse(
+        readFileSync(join(process.cwd(), 'src', 'lib', 'dictionary', 'words-batch-05.json'), 'utf8'),
+      ),
     ];
     const paths = getDictionaryWordPaths(wordsJson);
-    expect(paths).toHaveLength(5485);
+    expect(paths).toHaveLength(5858);
     expect(new Set(paths).size).toBe(paths.length);
     expect(paths).toContain('/dictionary/the');
     expect(paths).toContain('/dictionary/international');
@@ -842,6 +845,11 @@ describe('getDictionaryWordPaths — World Dictionary (30 Nov 2026)', () => {
     expect(paths).toContain('/dictionary/academic');
     expect(paths).toContain('/dictionary/specialized');
     expect(paths).toContain('/dictionary/submit');
+    // Batch 05 (COCA): a new word, and a capitalised headword (CEO)
+    // resolving to its lowercase slug.
+    expect(paths).toContain('/dictionary/american');
+    expect(paths).toContain('/dictionary/ceo');
+    expect(paths).toContain('/dictionary/dna');
     // The modal verb "may" and the adjective "best" are both plain
     // seed words here — the month "May" is not a separate entry, so
     // there is no may/May slug collision in this batch (B2 recovery).

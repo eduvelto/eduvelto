@@ -44,6 +44,7 @@ import {
   VERIFIED_BATCH_03_COUNT,
   VERIFIED_BATCH_04_COUNT,
   VERIFIED_BATCH_05_COUNT,
+  VERIFIED_BATCH_06_COUNT,
   VERIFIED_COUNT,
   verificationRecordFor,
   verificationStatusFor,
@@ -200,9 +201,10 @@ describe('data model (36-field entry + verification status)', () => {
         VERIFIED_BATCH_02_COUNT +
         VERIFIED_BATCH_03_COUNT +
         VERIFIED_BATCH_04_COUNT +
-        VERIFIED_BATCH_05_COUNT,
+        VERIFIED_BATCH_05_COUNT +
+        VERIFIED_BATCH_06_COUNT,
     );
-    expect(VERIFIED_COUNT).toBe(441);
+    expect(VERIFIED_COUNT).toBe(475);
     const batch01Words = new Set(
       (VERIFICATION_BATCH_01 as unknown as { w: string }[]).map((r) => r.w),
     );
@@ -243,8 +245,10 @@ describe('data model (36-field entry + verification status)', () => {
     // 2-source bar (Oxford 5000 headword + Open English WordNet 2025 +
     // English Wiktionary agreeing). Batch 04 (1 Dec 2026) verified 9
     // batch-03 NGSL words under the same bar. Batch 05 (1 Dec 2026)
-    // verified 28 batch-04 NAWL words under the same bar. Honest
-    // verified total becomes 16 + 84 + 304 + 9 + 28 = 441. Every record
+    // verified 28 batch-04 NAWL words under the same bar. Batch 06
+    // (1 Dec 2026) verified 34 batch-05 COCA words under the same bar.
+    // Honest verified total becomes 16 + 84 + 304 + 9 + 28 + 34 = 475.
+    // Every record
     // names the dictionaries that agreed, so the claim is auditable
     // (owner rule, 1 Dec 2026).
     expect(VERIFIED_BATCH_03_COUNT).toBe(
@@ -301,7 +305,7 @@ describe('data model (36-field entry + verification status)', () => {
     expect(DICTIONARY_LANGUAGES).toHaveLength(11);
     const live = DICTIONARY_LANGUAGES.filter((l) => l.status === 'live').map((l) => l.code);
     expect(live).toEqual(['en', 'bn']);
-    expect(DICTIONARY_SEED_COUNT).toBe(5485);
+    expect(DICTIONARY_SEED_COUNT).toBe(5858);
   });
 
   it('the history tab does not shadow the word page for "history"', () => {
@@ -346,9 +350,9 @@ describe('status labelling — unreviewed NEVER renders "verified"', () => {
 });
 
 describe('compact search index', () => {
-  it('holds 5,485 entries with unique slugs, matching the seed', () => {
-    expect(INDEX).toHaveLength(5485);
-    expect(new Set(INDEX.map((e) => e.slug)).size).toBe(5485);
+  it('holds 5,858 entries with unique slugs, matching the seed', () => {
+    expect(INDEX).toHaveLength(5858);
+    expect(new Set(INDEX.map((e) => e.slug)).size).toBe(5858);
     const seedWords = new Set(DICTIONARY_WORDS.map((e) => e.w));
     for (const entry of INDEX) {
       expect(seedWords.has(entry.w)).toBe(true);

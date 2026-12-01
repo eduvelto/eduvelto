@@ -1,5 +1,52 @@
 # Dictionary v1 — INTEGRATION NOTE (exact steps for the central integrator)
 
+## Batch 05 addendum (1 Dec 2026) — READ FIRST
+
+Batch 05 expands the dictionary from 5,485 to 5,858 words (COCA top
+5000, 5,050 rank rows = 4,380 unique lemmas; dedup against all previous
+batches yields 373 candidates; 4 non-words — `n't`, `1`, `0`, `and/or` —
+are dropped, see review notes, so 373 new words land).
+New files: `src/lib/dictionary/words-batch-05.json` (373 entries, same
+shape) + `src/lib/dictionary/verification-batch-06.json` (34 verified
+under the 2-source bar — COCA headword + Open English WordNet 2025 +
+English Wiktionary agreeing; each record names its `sources`).
+Verified total is now 475 (16 + 84 + 304 + 9 + 28 + 34); the other 5,383
+entries are labelled unreviewed AI-draft. 28 words carry overrides
+(11 verbatim dictionary definitions hand-selected, 17 Muse-written
+learner definitions where no dictionary gives the common sense — all
+flagged `muse-handwritten`, never Verified), 18 carry corrected Bangla
+meanings, 15 carry corrected example sentences. In total 55 entries
+carry a Muse-written Bangla meaning (18 bn-fixes + 22 override bn +
+15 handwriting bn) and 107 carry a Muse-written example sentence
+(15 ex-fixes + 28 override ex + 64 handwriting ex), all flagged
+`muse-handwritten` in the build report.
+Worst catches: `doll` was falsely Verified by a thin 2-word match (slang
+"attractive young woman" def vs toy bn/ex) — overridden to the toy sense,
+Verified removed. `diabetes`, `chew`, `chin`, `drawer` and `ridge` all
+shipped a rare sense the 2-word match let through (diabetes insipidus,
+tobacco wad, aircraft chin, bank-draft drawer, ocean-floor ridge) —
+all overridden to the common sense. 19 proper nouns (African, American,
+Christmas, iPad…) had NO English definitions on their lowercase
+Wiktionary pages — refetched from the capitalised pages; the Free
+Dictionary API 404s all 42 capitalised words even when queried
+capitalised, so those 42 ship without IPA. 11 COCA words are profane
+(ass, asshole, bastard, bitch, bullshit, crap, fuck, fucking, goddamn,
+piss, shit) — included with clinical dictionary definitions per the
+owner's "world ar sob word takte hobe" order; flagged for his decision
+on removal. `src/lib/dictionary.ts` imports batch 05;
+`DICTIONARY_PRERENDER_LIMIT = 5000` is UNCHANGED — batch-05 words are
+SPA-served, sitemap stays 7,263 locs. Full curation record:
+`~/workspace/eduorbit/dict-expansion-batch05/batch05-review-notes.md`
+(to be written at the end of the batch).
+Builder fixes this batch (for batch 06): `clean_ipa` strips redundant
+`[...]` inside slashes (`/[ˈad.əd]/` → `/ˈad.əd/`); the no-WordNet
+wikitext-first fallback now tries the next definition when `clean_def`
+rejects the first; a `DISPLAY_MAP` capitalises headwords whose shipped
+definition is the capitalised sense (CEO, GOP, DNA, PC, Soviet, Arab,
+Roman, Indian, Greek, Christian, Christianity, Catholic, Republican);
+an `ex-fixes` file corrects wrong-sense examples without touching
+verification (verification claims the def+bn sense, not the example).
+
 ## Batch 04 addendum (1 Dec 2026) — READ FIRST
 
 Batch 04 expands the dictionary from 5,060 to 5,485 words (NAWL 1.2,

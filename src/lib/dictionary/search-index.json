@@ -32908,5 +32908,2243 @@
 "slug": "yeast",
 "pos": "n",
 "bn": "খামির"
+},
+{
+"w": "aah",
+"slug": "aah",
+"pos": "v",
+"bn": "আহা"
+},
+{
+"w": "according",
+"slug": "according",
+"pos": "adj",
+"bn": "অনুযায়ী"
+},
+{
+"w": "added",
+"slug": "added",
+"pos": "v",
+"bn": "যোগ"
+},
+{
+"w": "affiliation",
+"slug": "affiliation",
+"pos": "n",
+"bn": "সংযুক্তিকরণ"
+},
+{
+"w": "African",
+"slug": "african",
+"pos": "n",
+"bn": "আফ্রিকান"
+},
+{
+"w": "African-American",
+"slug": "african-american",
+"pos": "n",
+"bn": "আফ্রিকান-আমেরিকান"
+},
+{
+"w": "aisle",
+"slug": "aisle",
+"pos": "n",
+"bn": "গলি"
+},
+{
+"w": "alleged",
+"slug": "alleged",
+"pos": "adj",
+"bn": "তথাকথিত"
+},
+{
+"w": "alley",
+"slug": "alley",
+"pos": "n",
+"bn": "সরু গলি"
+},
+{
+"w": "alpha",
+"slug": "alpha",
+"pos": "n",
+"bn": "গ্রীক বর্ণমালার প্রথম অক্ষর"
+},
+{
+"w": "am",
+"slug": "am",
+"pos": "adv",
+"bn": "পূর্বাহ্ণ"
+},
+{
+"w": "American",
+"slug": "american",
+"pos": "n",
+"bn": "আমেরিকা মহাদেশ"
+},
+{
+"w": "android",
+"slug": "android",
+"pos": "n",
+"bn": "অ্যান্ড্রয়েড"
+},
+{
+"w": "anytime",
+"slug": "anytime",
+"pos": "adv",
+"bn": "যে কোনো সময়"
+},
+{
+"w": "Arab",
+"slug": "arab",
+"pos": "n",
+"bn": "আরবদেশের অধিবাসী"
+},
+{
+"w": "Asian",
+"slug": "asian",
+"pos": "n",
+"bn": "এশিয়ান"
+},
+{
+"w": "ass",
+"slug": "ass",
+"pos": "n",
+"bn": "পাছা"
+},
+{
+"w": "asshole",
+"slug": "asshole",
+"pos": "n",
+"bn": "অভদ্র লোক"
+},
+{
+"w": "astronomer",
+"slug": "astronomer",
+"pos": "n",
+"bn": "জ্যোতির্বিজ্ঞানী"
+},
+{
+"w": "avenue",
+"slug": "avenue",
+"pos": "n",
+"bn": "রাজপথ"
+},
+{
+"w": "awake",
+"slug": "awake",
+"pos": "adj",
+"bn": "ঘুম ভাঙা"
+},
+{
+"w": "awesome",
+"slug": "awesome",
+"pos": "adj",
+"bn": "ভয়ঙ্কর"
+},
+{
+"w": "babe",
+"slug": "babe",
+"pos": "n",
+"bn": "শিশু"
+},
+{
+"w": "backyard",
+"slug": "backyard",
+"pos": "n",
+"bn": "বাড়ির পিছনের দিকের উঠোন"
+},
+{
+"w": "banker",
+"slug": "banker",
+"pos": "n",
+"bn": "মহাজন"
+},
+{
+"w": "banking",
+"slug": "banking",
+"pos": "n",
+"bn": "ব্যাংকিং"
+},
+{
+"w": "bankruptcy",
+"slug": "bankruptcy",
+"pos": "n",
+"bn": "দেউলিয়া অবস্থা"
+},
+{
+"w": "barn",
+"slug": "barn",
+"pos": "n",
+"bn": "শস্য"
+},
+{
+"w": "bastard",
+"slug": "bastard",
+"pos": "n",
+"bn": "জারজ"
+},
+{
+"w": "believer",
+"slug": "believer",
+"pos": "n",
+"bn": "বিশ্বাসী"
+},
+{
+"w": "belly",
+"slug": "belly",
+"pos": "n",
+"bn": "উদর"
+},
+{
+"w": "bible",
+"slug": "bible",
+"pos": "n",
+"bn": "খ্রিস্টানদের পবিত্র ধর্মগ্রন্থ"
+},
+{
+"w": "bitch",
+"slug": "bitch",
+"pos": "n",
+"bn": "দুশ্চরিত্রা"
+},
+{
+"w": "booth",
+"slug": "booth",
+"pos": "n",
+"bn": "স্টল"
+},
+{
+"w": "breeze",
+"slug": "breeze",
+"pos": "n",
+"bn": "মৃদুমন্দ বাতাস"
+},
+{
+"w": "British",
+"slug": "british",
+"pos": "n",
+"bn": "গ্রেট ব্রিটেন"
+},
+{
+"w": "bull",
+"slug": "bull",
+"pos": "n",
+"bn": "ষাঁড়"
+},
+{
+"w": "bullshit",
+"slug": "bullshit",
+"pos": "n",
+"bn": "বাজে কথা"
+},
+{
+"w": "bureau",
+"slug": "bureau",
+"pos": "n",
+"bn": "দেরাজ লাগানো লেখবার ডেস্ক"
+},
+{
+"w": "burger",
+"slug": "burger",
+"pos": "n",
+"bn": "বার্গার"
+},
+{
+"w": "burning",
+"slug": "burning",
+"pos": "adj",
+"bn": "তীব্র"
+},
+{
+"w": "butt",
+"slug": "butt",
+"pos": "n",
+"bn": "মদের পিপে"
+},
+{
+"w": "cab",
+"slug": "cab",
+"pos": "n",
+"bn": "ঘোড়ার গাড়ি"
+},
+{
+"w": "cage",
+"slug": "cage",
+"pos": "n",
+"bn": "খাঁচা"
+},
+{
+"w": "calendar",
+"slug": "calendar",
+"pos": "n",
+"bn": "দেওয়ালপঞ্জিকা"
+},
+{
+"w": "caller",
+"slug": "caller",
+"pos": "n",
+"bn": "আহ্বানকারী"
+},
+{
+"w": "calorie",
+"slug": "calorie",
+"pos": "n",
+"bn": "ক্যালোরি"
+},
+{
+"w": "Canadian",
+"slug": "canadian",
+"pos": "n",
+"bn": "কানাডীয়"
+},
+{
+"w": "candy",
+"slug": "candy",
+"pos": "n",
+"bn": "মিছরি"
+},
+{
+"w": "carbohydrate",
+"slug": "carbohydrate",
+"pos": "n",
+"bn": "কার্বোহাইড্রেট"
+},
+{
+"w": "cart",
+"slug": "cart",
+"pos": "n",
+"bn": "দুচাকার গাড়ি"
+},
+{
+"w": "Catholic",
+"slug": "catholic",
+"pos": "adj",
+"bn": "ক্যাথলিক"
+},
+{
+"w": "census",
+"slug": "census",
+"pos": "n",
+"bn": "লোকগণনা"
+},
+{
+"w": "CEO",
+"slug": "ceo",
+"pos": "n",
+"bn": "প্রধান নির্বাহী কর্মকর্তা"
+},
+{
+"w": "changing",
+"slug": "changing",
+"pos": "adj",
+"bn": "পরিবর্তন"
+},
+{
+"w": "chew",
+"slug": "chew",
+"pos": "v",
+"bn": "চিবানো"
+},
+{
+"w": "chin",
+"slug": "chin",
+"pos": "n",
+"bn": "চিবুক"
+},
+{
+"w": "Chinese",
+"slug": "chinese",
+"pos": "n",
+"bn": "চীনা"
+},
+{
+"w": "cholesterol",
+"slug": "cholesterol",
+"pos": "n",
+"bn": "কলেস্টেরল"
+},
+{
+"w": "Christian",
+"slug": "christian",
+"pos": "adj",
+"bn": "খ্রিস্টীয়"
+},
+{
+"w": "Christianity",
+"slug": "christianity",
+"pos": "n",
+"bn": "খ্রিস্টধর্ম"
+},
+{
+"w": "Christmas",
+"slug": "christmas",
+"pos": "n",
+"bn": "বড়োদিনের উৎসব"
+},
+{
+"w": "chronicle",
+"slug": "chronicle",
+"pos": "n",
+"bn": "ঘটনাপঞ্জি"
+},
+{
+"w": "chuckle",
+"slug": "chuckle",
+"pos": "n",
+"bn": "মৃদুহাস্য"
+},
+{
+"w": "closet",
+"slug": "closet",
+"pos": "n",
+"bn": "আলমারি"
+},
+{
+"w": "collar",
+"slug": "collar",
+"pos": "n",
+"bn": "গলাবন্ধ"
+},
+{
+"w": "colonel",
+"slug": "colonel",
+"pos": "n",
+"bn": "কর্নেল"
+},
+{
+"w": "combined",
+"slug": "combined",
+"pos": "adj",
+"bn": "মিলিত"
+},
+{
+"w": "coming",
+"slug": "coming",
+"pos": "adj",
+"bn": "আগমন"
+},
+{
+"w": "concerning",
+"slug": "concerning",
+"pos": "prep",
+"bn": "বিষয়ে"
+},
+{
+"w": "congress",
+"slug": "congress",
+"pos": "n",
+"bn": "প্রতিনিধিদের আলোচনাসভা"
+},
+{
+"w": "congressman",
+"slug": "congressman",
+"pos": "n",
+"bn": "সভার সদস্য"
+},
+{
+"w": "considering",
+"slug": "considering",
+"pos": "prep",
+"bn": "বিবেচনা করে"
+},
+{
+"w": "continued",
+"slug": "continued",
+"pos": "adj",
+"bn": "অব্যাহত"
+},
+{
+"w": "continuing",
+"slug": "continuing",
+"pos": "adj",
+"bn": "অব্যাহত"
+},
+{
+"w": "cookie",
+"slug": "cookie",
+"pos": "n",
+"bn": "ছোটো মিষ্টি বিস্কুট"
+},
+{
+"w": "corn",
+"slug": "corn",
+"pos": "n",
+"bn": "ভুট্টা"
+},
+{
+"w": "corps",
+"slug": "corps",
+"pos": "n",
+"bn": "সেনাবাহিনী"
+},
+{
+"w": "couch",
+"slug": "couch",
+"pos": "n",
+"bn": "আরামকেদারাবিশেষ"
+},
+{
+"w": "counseling",
+"slug": "counseling",
+"pos": "n",
+"bn": "কাউন্সেলিং"
+},
+{
+"w": "counselor",
+"slug": "counselor",
+"pos": "n",
+"bn": "পরামর্শদাতা"
+},
+{
+"w": "courtroom",
+"slug": "courtroom",
+"pos": "n",
+"bn": "আদালতের"
+},
+{
+"w": "cowboy",
+"slug": "cowboy",
+"pos": "n",
+"bn": "রাখাল বালক"
+},
+{
+"w": "crap",
+"slug": "crap",
+"pos": "n",
+"bn": "বিষ্ঠা"
+},
+{
+"w": "creek",
+"slug": "creek",
+"pos": "n",
+"bn": "খাঁড়ি"
+},
+{
+"w": "daddy",
+"slug": "daddy",
+"pos": "n",
+"bn": "বাবা"
+},
+{
+"w": "darling",
+"slug": "darling",
+"pos": "n",
+"bn": "যাদুমণি"
+},
+{
+"w": "defendant",
+"slug": "defendant",
+"pos": "n",
+"bn": "প্রতিবাদী"
+},
+{
+"w": "democrat",
+"slug": "democrat",
+"pos": "n",
+"bn": "গণতন্ত্রবাদী"
+},
+{
+"w": "demographic",
+"slug": "demographic",
+"pos": "n",
+"bn": "জনতাত্ত্বিক"
+},
+{
+"w": "depending",
+"slug": "depending",
+"pos": "v",
+"bn": "নির্ভর করে"
+},
+{
+"w": "dessert",
+"slug": "dessert",
+"pos": "n",
+"bn": "ভোজের শেষে পরিবেশিত মিষ্টি"
+},
+{
+"w": "destiny",
+"slug": "destiny",
+"pos": "n",
+"bn": "পূর্ব-নির্ধারিত ঘটনা"
+},
+{
+"w": "developer",
+"slug": "developer",
+"pos": "n",
+"bn": "বিকাশকারী"
+},
+{
+"w": "developing",
+"slug": "developing",
+"pos": "adj",
+"bn": "উন্নয়নশীল"
+},
+{
+"w": "diabetes",
+"slug": "diabetes",
+"pos": "n",
+"bn": "ডায়াবেটিস"
+},
+{
+"w": "dining",
+"slug": "dining",
+"pos": "n",
+"bn": "ডাইনিং"
+},
+{
+"w": "DNA",
+"slug": "dna",
+"pos": "n",
+"bn": "ডিএনএ"
+},
+{
+"w": "doc",
+"slug": "doc",
+"pos": "n",
+"bn": "ডাক্তার"
+},
+{
+"w": "doll",
+"slug": "doll",
+"pos": "n",
+"bn": "পুতুল"
+},
+{
+"w": "doorway",
+"slug": "doorway",
+"pos": "n",
+"bn": "দ্বার"
+},
+{
+"w": "dough",
+"slug": "dough",
+"pos": "n",
+"bn": "মাখা ময়দার তাল"
+},
+{
+"w": "dragon",
+"slug": "dragon",
+"pos": "n",
+"bn": "ভয়ানক লোক"
+},
+{
+"w": "drawer",
+"slug": "drawer",
+"pos": "n",
+"bn": "ড্রয়ার"
+},
+{
+"w": "drill",
+"slug": "drill",
+"pos": "n",
+"bn": "তুরপুন"
+},
+{
+"w": "drinking",
+"slug": "drinking",
+"pos": "n",
+"bn": "মদ্যপান"
+},
+{
+"w": "dude",
+"slug": "dude",
+"pos": "n",
+"bn": "ফুলবাবু"
+},
+{
+"w": "dutch",
+"slug": "dutch",
+"pos": "adj",
+"bn": "হল্যান্ড-দেশীয়"
+},
+{
+"w": "dying",
+"slug": "dying",
+"pos": "adj",
+"bn": "মৃত্যুকালীন"
+},
+{
+"w": "dynamics",
+"slug": "dynamics",
+"pos": "n",
+"bn": "গতিবিদ্যা"
+},
+{
+"w": "e-mail",
+"slug": "e-mail",
+"pos": "n",
+"bn": "ইমেইল"
+},
+{
+"w": "eating",
+"slug": "eating",
+"pos": "n",
+"bn": "আহার"
+},
+{
+"w": "ecosystem",
+"slug": "ecosystem",
+"pos": "n",
+"bn": "বাস্তু"
+},
+{
+"w": "eh",
+"slug": "eh",
+"pos": "interj",
+"bn": "তাই না"
+},
+{
+"w": "eighth",
+"slug": "eighth",
+"pos": "n",
+"bn": "অষ্টম"
+},
+{
+"w": "elder",
+"slug": "elder",
+"pos": "n",
+"bn": "ফুলগাছ বিশেষ"
+},
+{
+"w": "elevator",
+"slug": "elevator",
+"pos": "n",
+"bn": "উত্তোলন করিবার যন্ত্র"
+},
+{
+"w": "emerging",
+"slug": "emerging",
+"pos": "adj",
+"bn": "বহির্গামী"
+},
+{
+"w": "enroll",
+"slug": "enroll",
+"pos": "v",
+"bn": "নথিভুক্ত করা"
+},
+{
+"w": "equity",
+"slug": "equity",
+"pos": "n",
+"bn": "সমদর্শিতা বা ন্যায়বিচার"
+},
+{
+"w": "estimated",
+"slug": "estimated",
+"pos": "adj",
+"bn": "আনুমানিক"
+},
+{
+"w": "et",
+"slug": "et",
+"pos": "conj",
+"bn": "এবং"
+},
+{
+"w": "etc",
+"slug": "etc",
+"pos": "n",
+"bn": "ইত্যাদি"
+},
+{
+"w": "European",
+"slug": "european",
+"pos": "n",
+"bn": "ইওরোপীয়"
+},
+{
+"w": "existing",
+"slug": "existing",
+"pos": "adj",
+"bn": "বিদ্যমান"
+},
+{
+"w": "extended",
+"slug": "extended",
+"pos": "adj",
+"bn": "সম্প্রসারিত"
+},
+{
+"w": "eyebrow",
+"slug": "eyebrow",
+"pos": "n",
+"bn": "ভুরু"
+},
+{
+"w": "faithful",
+"slug": "faithful",
+"pos": "n",
+"bn": "বিশ্বাসী"
+},
+{
+"w": "faster",
+"slug": "faster",
+"pos": "adv",
+"bn": "দ্রুত"
+},
+{
+"w": "fewer",
+"slug": "fewer",
+"pos": "adj",
+"bn": "কম"
+},
+{
+"w": "fighter",
+"slug": "fighter",
+"pos": "n",
+"bn": "যোদ্ধা"
+},
+{
+"w": "fiscal",
+"slug": "fiscal",
+"pos": "adj",
+"bn": "সরকারি রাজস্বসংক্রান্ত"
+},
+{
+"w": "fist",
+"slug": "fist",
+"pos": "n",
+"bn": "মুষ্টি"
+},
+{
+"w": "flavor",
+"slug": "flavor",
+"pos": "n",
+"bn": "গন্ধ"
+},
+{
+"w": "follower",
+"slug": "follower",
+"pos": "n",
+"bn": "শিষ্য"
+},
+{
+"w": "forehead",
+"slug": "forehead",
+"pos": "n",
+"bn": "কপাল"
+},
+{
+"w": "freak",
+"slug": "freak",
+"pos": "n",
+"bn": "অস্বাভাবিক ভাবনা"
+},
+{
+"w": "french",
+"slug": "french",
+"pos": "v",
+"bn": "ফরাসি"
+},
+{
+"w": "freshman",
+"slug": "freshman",
+"pos": "n",
+"bn": "নবীন"
+},
+{
+"w": "fuck",
+"slug": "fuck",
+"pos": "n",
+"bn": "যৌনসঙ্গম"
+},
+{
+"w": "fucking",
+"slug": "fucking",
+"pos": "adj",
+"bn": "যৌনসঙ্গম"
+},
+{
+"w": "galaxy",
+"slug": "galaxy",
+"pos": "n",
+"bn": "আকাশগঙ্গা"
+},
+{
+"w": "garbage",
+"slug": "garbage",
+"pos": "n",
+"bn": "নোংরা"
+},
+{
+"w": "gasoline",
+"slug": "gasoline",
+"pos": "n",
+"bn": "মার্কিন পেট্রোল"
+},
+{
+"w": "gasp",
+"slug": "gasp",
+"pos": "n",
+"bn": "হাঁফানো"
+},
+{
+"w": "german",
+"slug": "german",
+"pos": "n",
+"bn": "নিজের"
+},
+{
+"w": "gifted",
+"slug": "gifted",
+"pos": "adj",
+"bn": "প্রতিভাধর"
+},
+{
+"w": "given",
+"slug": "given",
+"pos": "adj",
+"bn": "জ্ঞাত জানা তথ্য বা পরিস্থিতি"
+},
+{
+"w": "goddamn",
+"slug": "goddamn",
+"pos": "adj",
+"bn": "ধুর"
+},
+{
+"w": "GOP",
+"slug": "gop",
+"pos": "n",
+"bn": "রিপাবলিকান পার্টি"
+},
+{
+"w": "gosh",
+"slug": "gosh",
+"pos": "interj",
+"bn": "হায় ভগবান"
+},
+{
+"w": "gospel",
+"slug": "gospel",
+"pos": "n",
+"bn": "গসপেল"
+},
+{
+"w": "graduation",
+"slug": "graduation",
+"pos": "n",
+"bn": "স্নাতকত্ব লাভ"
+},
+{
+"w": "grandma",
+"slug": "grandma",
+"pos": "n",
+"bn": "ঠাকুরমা"
+},
+{
+"w": "Greek",
+"slug": "greek",
+"pos": "n",
+"bn": "গ্রীক"
+},
+{
+"w": "growing",
+"slug": "growing",
+"pos": "adj",
+"bn": "বর্ধমান"
+},
+{
+"w": "guardian",
+"slug": "guardian",
+"pos": "n",
+"bn": "তত্ত্বাবধায়ক"
+},
+{
+"w": "gulf",
+"slug": "gulf",
+"pos": "n",
+"bn": "উপসাগর"
+},
+{
+"w": "ha",
+"slug": "ha",
+"pos": "interj",
+"bn": "হা"
+},
+{
+"w": "Halloween",
+"slug": "halloween",
+"pos": "n",
+"bn": "নিবন্ধন"
+},
+{
+"w": "hallway",
+"slug": "hallway",
+"pos": "n",
+"bn": "করিডর"
+},
+{
+"w": "hammer",
+"slug": "hammer",
+"pos": "n",
+"bn": "হাতুড়ি"
+},
+{
+"w": "handsome",
+"slug": "handsome",
+"pos": "adj",
+"bn": "সুদৰ্শন"
+},
+{
+"w": "health-care",
+"slug": "health-care",
+"pos": "n",
+"bn": "স্বাস্থ্যসেবা"
+},
+{
+"w": "heck",
+"slug": "heck",
+"pos": "interj",
+"bn": "ধুর"
+},
+{
+"w": "Hispanic",
+"slug": "hispanic",
+"pos": "n",
+"bn": "স্পেইনদেশীয়"
+},
+{
+"w": "hmm",
+"slug": "hmm",
+"pos": "interj",
+"bn": "হুম"
+},
+{
+"w": "honestly",
+"slug": "honestly",
+"pos": "adv",
+"bn": "সত্য - সত্যই"
+},
+{
+"w": "honey",
+"slug": "honey",
+"pos": "n",
+"bn": "পুষ্পমধু"
+},
+{
+"w": "hug",
+"slug": "hug",
+"pos": "n",
+"bn": "দৃঢ়ভাবে আলিঙ্গন করা"
+},
+{
+"w": "huh",
+"slug": "huh",
+"pos": "interj",
+"bn": "তাই না"
+},
+{
+"w": "hunter",
+"slug": "hunter",
+"pos": "n",
+"bn": "ব্যাধ"
+},
+{
+"w": "ignorant",
+"slug": "ignorant",
+"pos": "adj",
+"bn": "মুর্খ"
+},
+{
+"w": "improved",
+"slug": "improved",
+"pos": "adj",
+"bn": "উন্নত"
+},
+{
+"w": "increased",
+"slug": "increased",
+"pos": "adj",
+"bn": "বর্ধিত"
+},
+{
+"w": "increasing",
+"slug": "increasing",
+"pos": "adj",
+"bn": "বৃদ্ধি"
+},
+{
+"w": "Indian",
+"slug": "indian",
+"pos": "adj",
+"bn": "ভারতীয়"
+},
+{
+"w": "insane",
+"slug": "insane",
+"pos": "adj",
+"bn": "উন্মাদ"
+},
+{
+"w": "instructional",
+"slug": "instructional",
+"pos": "adj",
+"bn": "উপদেশমূলক"
+},
+{
+"w": "inventory",
+"slug": "inventory",
+"pos": "n",
+"bn": "জায়"
+},
+{
+"w": "iPad",
+"slug": "ipad",
+"pos": "n",
+"bn": "আইপ্যাড"
+},
+{
+"w": "iPhone",
+"slug": "iphone",
+"pos": "n",
+"bn": "আইফোন"
+},
+{
+"w": "Iranian",
+"slug": "iranian",
+"pos": "n",
+"bn": "ইরানী"
+},
+{
+"w": "Iraqi",
+"slug": "iraqi",
+"pos": "n",
+"bn": "ইরাকী"
+},
+{
+"w": "Irish",
+"slug": "irish",
+"pos": "n",
+"bn": "আয়াল্যাণ্ড সংক্রান্ত"
+},
+{
+"w": "Islam",
+"slug": "islam",
+"pos": "n",
+"bn": "ইসলাম"
+},
+{
+"w": "Islamic",
+"slug": "islamic",
+"pos": "adj",
+"bn": "ইসলামি"
+},
+{
+"w": "Israeli",
+"slug": "israeli",
+"pos": "n",
+"bn": "ইজরায়েলী"
+},
+{
+"w": "Italian",
+"slug": "italian",
+"pos": "n",
+"bn": "ইতালিয়"
+},
+{
+"w": "Japanese",
+"slug": "japanese",
+"pos": "n",
+"bn": "জাপানী"
+},
+{
+"w": "jar",
+"slug": "jar",
+"pos": "n",
+"bn": "বিরোধী হওয়া"
+},
+{
+"w": "jaw",
+"slug": "jaw",
+"pos": "n",
+"bn": "চোয়াল"
+},
+{
+"w": "jealous",
+"slug": "jealous",
+"pos": "adj",
+"bn": "ঈর্শান্বিত"
+},
+{
+"w": "jewelry",
+"slug": "jewelry",
+"pos": "n",
+"bn": "জহরত"
+},
+{
+"w": "Jewish",
+"slug": "jewish",
+"pos": "adj",
+"bn": "ইহুদি"
+},
+{
+"w": "jungle",
+"slug": "jungle",
+"pos": "n",
+"bn": "জঙ্গল"
+},
+{
+"w": "junk",
+"slug": "junk",
+"pos": "n",
+"bn": "যে চীনদেশীয় পালতোলা নৌকার তলদেশ চেপটা"
+},
+{
+"w": "juror",
+"slug": "juror",
+"pos": "n",
+"bn": "নির্ণায়ক সভ্য"
+},
+{
+"w": "killer",
+"slug": "killer",
+"pos": "n",
+"bn": "হত্যাকারী"
+},
+{
+"w": "kinda",
+"slug": "kinda",
+"pos": "adv",
+"bn": "ধরণ"
+},
+{
+"w": "known",
+"slug": "known",
+"pos": "adj",
+"bn": "পরিচিত"
+},
+{
+"w": "Korean",
+"slug": "korean",
+"pos": "n",
+"bn": "কোরিয়ান"
+},
+{
+"w": "Latin",
+"slug": "latin",
+"pos": "n",
+"bn": "প্রাচীন রোমের ভাষা"
+},
+{
+"w": "laundry",
+"slug": "laundry",
+"pos": "n",
+"bn": "লন্ড্রি"
+},
+{
+"w": "lawmaker",
+"slug": "lawmaker",
+"pos": "n",
+"bn": "বিধানকর্তা"
+},
+{
+"w": "learner",
+"slug": "learner",
+"pos": "n",
+"bn": "শিক্ষার্থী"
+},
+{
+"w": "legally",
+"slug": "legally",
+"pos": "adv",
+"bn": "আইনত"
+},
+{
+"w": "liar",
+"slug": "liar",
+"pos": "n",
+"bn": "মিথ্যাবাদী"
+},
+{
+"w": "lieutenant",
+"slug": "lieutenant",
+"pos": "n",
+"bn": "লেফটেন্যান্ট"
+},
+{
+"w": "lightly",
+"slug": "lightly",
+"pos": "adv",
+"bn": "আস্তে"
+},
+{
+"w": "lightning",
+"slug": "lightning",
+"pos": "n",
+"bn": "বিদ্যুতের ঝলক"
+},
+{
+"w": "locker",
+"slug": "locker",
+"pos": "n",
+"bn": "জিনিসপত্র রাখার জন্য ড্রয়ার"
+},
+{
+"w": "longtime",
+"slug": "longtime",
+"pos": "adj",
+"bn": "বহুদিন"
+},
+{
+"w": "loser",
+"slug": "loser",
+"pos": "n",
+"bn": "অভাগা"
+},
+{
+"w": "lots",
+"slug": "lots",
+"pos": "n",
+"bn": "প্রচুর"
+},
+{
+"w": "loving",
+"slug": "loving",
+"pos": "adj",
+"bn": "স্নেহপূর্ণ"
+},
+{
+"w": "lyrics",
+"slug": "lyrics",
+"pos": "n",
+"bn": "গানের কথা"
+},
+{
+"w": "ma'am",
+"slug": "maam",
+"pos": "n",
+"bn": "ঠাকরূণ"
+},
+{
+"w": "makeup",
+"slug": "makeup",
+"pos": "n",
+"bn": "মেকআপ"
+},
+{
+"w": "mama",
+"slug": "mama",
+"pos": "n",
+"bn": "মাগো"
+},
+{
+"w": "marijuana",
+"slug": "marijuana",
+"pos": "n",
+"bn": "গাঁজা"
+},
+{
+"w": "math",
+"slug": "math",
+"pos": "n",
+"bn": "গণিত"
+},
+{
+"w": "mentally",
+"slug": "mentally",
+"pos": "adv",
+"bn": "মানসিকভাবে"
+},
+{
+"w": "Mexican",
+"slug": "mexican",
+"pos": "n",
+"bn": "মেক্সিকান"
+},
+{
+"w": "mm",
+"slug": "mm",
+"pos": "n",
+"bn": "মিমি"
+},
+{
+"w": "mm-hmm",
+"slug": "mm-hmm",
+"pos": "interj",
+"bn": "হুম"
+},
+{
+"w": "mmm",
+"slug": "mmm",
+"pos": "interj",
+"bn": "উম্"
+},
+{
+"w": "mommy",
+"slug": "mommy",
+"pos": "n",
+"bn": "মা"
+},
+{
+"w": "murderer",
+"slug": "murderer",
+"pos": "n",
+"bn": "খুনী"
+},
+{
+"w": "Muslim",
+"slug": "muslim",
+"pos": "n",
+"bn": "মুসলিম"
+},
+{
+"w": "narrator",
+"slug": "narrator",
+"pos": "n",
+"bn": "কথক"
+},
+{
+"w": "navy",
+"slug": "navy",
+"pos": "n",
+"bn": "নৌবাহিনী"
+},
+{
+"w": "nonprofit",
+"slug": "nonprofit",
+"pos": "n",
+"bn": "আয়হীন"
+},
+{
+"w": "northeast",
+"slug": "northeast",
+"pos": "n",
+"bn": "উত্তরপূর্বকোণ"
+},
+{
+"w": "northwest",
+"slug": "northwest",
+"pos": "n",
+"bn": "বায়ুকোণ"
+},
+{
+"w": "oak",
+"slug": "oak",
+"pos": "n",
+"bn": "ওক গাছ"
+},
+{
+"w": "officially",
+"slug": "officially",
+"pos": "adv",
+"bn": "আনুষ্ঠানিকভাবে"
+},
+{
+"w": "olive",
+"slug": "olive",
+"pos": "n",
+"bn": "জলপাই"
+},
+{
+"w": "Olympic",
+"slug": "olympic",
+"pos": "adj",
+"bn": "অলিম্পিক ক্রীড়ানুষ্ঠান-সংক্রান্ত"
+},
+{
+"w": "Olympics",
+"slug": "olympics",
+"pos": "n",
+"bn": "অলিম্পিকের"
+},
+{
+"w": "omit",
+"slug": "omit",
+"pos": "v",
+"bn": "বর্জন করা"
+},
+{
+"w": "ooh",
+"slug": "ooh",
+"pos": "v",
+"bn": "বিস্ময়"
+},
+{
+"w": "operating",
+"slug": "operating",
+"pos": "adj",
+"bn": "অপারেটিং"
+},
+{
+"w": "orbit",
+"slug": "orbit",
+"pos": "n",
+"bn": "গ্রহ"
+},
+{
+"w": "ounce",
+"slug": "ounce",
+"pos": "n",
+"bn": "ওজনের একক"
+},
+{
+"w": "pal",
+"slug": "pal",
+"pos": "n",
+"bn": "সাথী"
+},
+{
+"w": "Palestinian",
+"slug": "palestinian",
+"pos": "n",
+"bn": "ফিলিস্তিনিয়"
+},
+{
+"w": "pant",
+"slug": "pant",
+"pos": "n",
+"bn": "হাঁফাইতে হাঁফাইতে ছোটা"
+},
+{
+"w": "PC",
+"slug": "pc",
+"pos": "n",
+"bn": "পিসি"
+},
+{
+"w": "peanut",
+"slug": "peanut",
+"pos": "n",
+"bn": "চিনাবাদাম"
+},
+{
+"w": "peel",
+"slug": "peel",
+"pos": "n",
+"bn": "খোসা"
+},
+{
+"w": "perceived",
+"slug": "perceived",
+"pos": "adj",
+"bn": "অনুভূত"
+},
+{
+"w": "performer",
+"slug": "performer",
+"pos": "n",
+"bn": "শিল্পী"
+},
+{
+"w": "pickup",
+"slug": "pickup",
+"pos": "n",
+"bn": "পিক"
+},
+{
+"w": "pie",
+"slug": "pie",
+"pos": "n",
+"bn": "পাই"
+},
+{
+"w": "pillow",
+"slug": "pillow",
+"pos": "n",
+"bn": "মাথার বালিশ"
+},
+{
+"w": "pine",
+"slug": "pine",
+"pos": "n",
+"bn": "আকুলভাবে আকাঙ্খা করা"
+},
+{
+"w": "piss",
+"slug": "piss",
+"pos": "n",
+"bn": "প্রস্রাব"
+},
+{
+"w": "pitcher",
+"slug": "pitcher",
+"pos": "n",
+"bn": "বড় কলিস"
+},
+{
+"w": "pizza",
+"slug": "pizza",
+"pos": "n",
+"bn": "পিজা"
+},
+{
+"w": "playoff",
+"slug": "playoff",
+"pos": "n",
+"bn": "প্লে-অফ"
+},
+{
+"w": "pm",
+"slug": "pm",
+"pos": "adv",
+"bn": "অপরাহ্ণ"
+},
+{
+"w": "poorly",
+"slug": "poorly",
+"pos": "adv",
+"bn": "দুর্বল"
+},
+{
+"w": "pope",
+"slug": "pope",
+"pos": "n",
+"bn": "ধর্মযাজক"
+},
+{
+"w": "porch",
+"slug": "porch",
+"pos": "n",
+"bn": "বারান্দা"
+},
+{
+"w": "pork",
+"slug": "pork",
+"pos": "n",
+"bn": "শূকরমাংস"
+},
+{
+"w": "practically",
+"slug": "practically",
+"pos": "adv",
+"bn": "কার্যকরীভাবে"
+},
+{
+"w": "proceedings",
+"slug": "proceedings",
+"pos": "n",
+"bn": "কার্যধারা"
+},
+{
+"w": "prophet",
+"slug": "prophet",
+"pos": "n",
+"bn": "ভাববাদী"
+},
+{
+"w": "proposed",
+"slug": "proposed",
+"pos": "adj",
+"bn": "প্রস্তাবিত"
+},
+{
+"w": "provided",
+"slug": "provided",
+"pos": "conj",
+"bn": "শর্তে"
+},
+{
+"w": "provider",
+"slug": "provider",
+"pos": "n",
+"bn": "প্রদানকারী"
+},
+{
+"w": "publicly",
+"slug": "publicly",
+"pos": "adv",
+"bn": "প্রকাশ্যে"
+},
+{
+"w": "purse",
+"slug": "purse",
+"pos": "n",
+"bn": "ভ্যানিটি ব্যাগ"
+},
+{
+"w": "quarterback",
+"slug": "quarterback",
+"pos": "n",
+"bn": "পরিকল্পনা করা"
+},
+{
+"w": "railroad",
+"slug": "railroad",
+"pos": "n",
+"bn": "রেলপথ"
+},
+{
+"w": "ranch",
+"slug": "ranch",
+"pos": "n",
+"bn": "গবাদি পশুর খামার"
+},
+{
+"w": "re",
+"slug": "re",
+"pos": "n",
+"bn": "বিষয়ে"
+},
+{
+"w": "re-election",
+"slug": "re-election",
+"pos": "n",
+"bn": "পুনর্নির্বাচন"
+},
+{
+"w": "regarding",
+"slug": "regarding",
+"pos": "prep",
+"bn": "সংক্রান্ত"
+},
+{
+"w": "remaining",
+"slug": "remaining",
+"pos": "adj",
+"bn": "অবশিষ্ট"
+},
+{
+"w": "rep",
+"slug": "rep",
+"pos": "n",
+"bn": "পর্দা"
+},
+{
+"w": "repeatedly",
+"slug": "repeatedly",
+"pos": "adv",
+"bn": "বারবার"
+},
+{
+"w": "Republican",
+"slug": "republican",
+"pos": "n",
+"bn": "রিপাবলিকান"
+},
+{
+"w": "required",
+"slug": "required",
+"pos": "adj",
+"bn": "প্রয়োজনীয়"
+},
+{
+"w": "respondent",
+"slug": "respondent",
+"pos": "n",
+"bn": "উত্তরদাতা"
+},
+{
+"w": "retailer",
+"slug": "retailer",
+"pos": "n",
+"bn": "খুচরা বিক্রেতা"
+},
+{
+"w": "rider",
+"slug": "rider",
+"pos": "n",
+"bn": "অশ্বারোহী"
+},
+{
+"w": "ridge",
+"slug": "ridge",
+"pos": "n",
+"bn": "শৈলশিরা"
+},
+{
+"w": "rolling",
+"slug": "rolling",
+"pos": "adj",
+"bn": "ঘূর্ণায়মান"
+},
+{
+"w": "Roman",
+"slug": "roman",
+"pos": "n",
+"bn": "রোমের অধিবাসী"
+},
+{
+"w": "rookie",
+"slug": "rookie",
+"pos": "n",
+"bn": "সেনাবাহিনীতে সদ্য ভর্তি-হওয়া সৈন্য"
+},
+{
+"w": "rumor",
+"slug": "rumor",
+"pos": "n",
+"bn": "গুজব"
+},
+{
+"w": "Russian",
+"slug": "russian",
+"pos": "n",
+"bn": "রাশিয়ার অধিবাসী"
+},
+{
+"w": "safely",
+"slug": "safely",
+"pos": "adv",
+"bn": "নিরাপদে"
+},
+{
+"w": "sales",
+"slug": "sales",
+"pos": "n",
+"bn": "বিক্রয়"
+},
+{
+"w": "salmon",
+"slug": "salmon",
+"pos": "n",
+"bn": "স্যামন মাছ"
+},
+{
+"w": "scout",
+"slug": "scout",
+"pos": "n",
+"bn": "সামরিক ইঃ অনুসন্ধান কার্য"
+},
+{
+"w": "senate",
+"slug": "senate",
+"pos": "n",
+"bn": "সেনেট"
+},
+{
+"w": "sensor",
+"slug": "sensor",
+"pos": "n",
+"bn": "সেন্সর"
+},
+{
+"w": "sergeant",
+"slug": "sergeant",
+"pos": "n",
+"bn": "পুলিশ সার্জেন্ট"
+},
+{
+"w": "serving",
+"slug": "serving",
+"pos": "n",
+"bn": "ভজনা"
+},
+{
+"w": "seventh",
+"slug": "seventh",
+"pos": "n",
+"bn": "সপ্তম"
+},
+{
+"w": "sexually",
+"slug": "sexually",
+"pos": "adv",
+"bn": "যৌন বিচারে"
+},
+{
+"w": "shared",
+"slug": "shared",
+"pos": "adj",
+"bn": "ভাগ"
+},
+{
+"w": "sheriff",
+"slug": "sheriff",
+"pos": "n",
+"bn": "শেরিফ"
+},
+{
+"w": "shield",
+"slug": "shield",
+"pos": "n",
+"bn": "ঢাল"
+},
+{
+"w": "shit",
+"slug": "shit",
+"pos": "n",
+"bn": "বিষ্ঠা"
+},
+{
+"w": "shove",
+"slug": "shove",
+"pos": "n",
+"bn": "ঠেলা"
+},
+{
+"w": "sidebar",
+"slug": "sidebar",
+"pos": "n",
+"bn": "পার্শ্ব সংবাদ"
+},
+{
+"w": "sidewalk",
+"slug": "sidewalk",
+"pos": "n",
+"bn": "ফুটপাথ"
+},
+{
+"w": "sixth",
+"slug": "sixth",
+"pos": "n",
+"bn": "ষষ্ঠ"
+},
+{
+"w": "sleeve",
+"slug": "sleeve",
+"pos": "n",
+"bn": "আস্তিন"
+},
+{
+"w": "sneak",
+"slug": "sneak",
+"pos": "n",
+"bn": "হীন আচরণ করা"
+},
+{
+"w": "soda",
+"slug": "soda",
+"pos": "n",
+"bn": "সাবান"
+},
+{
+"w": "softly",
+"slug": "softly",
+"pos": "adv",
+"bn": "ধীরে ধীরে"
+},
+{
+"w": "someday",
+"slug": "someday",
+"pos": "adv",
+"bn": "কোনদিন"
+},
+{
+"w": "southeast",
+"slug": "southeast",
+"pos": "n",
+"bn": "দক্ষিণ - পূর্ব"
+},
+{
+"w": "southwest",
+"slug": "southwest",
+"pos": "n",
+"bn": "নৈর্ঋত"
+},
+{
+"w": "Soviet",
+"slug": "soviet",
+"pos": "adj",
+"bn": "সোভিয়েত"
+},
+{
+"w": "spanish",
+"slug": "spanish",
+"pos": "adj",
+"bn": "স্পেনিয়"
+},
+{
+"w": "spit",
+"slug": "spit",
+"pos": "n",
+"bn": "থুতু"
+},
+{
+"w": "starter",
+"slug": "starter",
+"pos": "n",
+"bn": "স্টার্টার"
+},
+{
+"w": "starting",
+"slug": "starting",
+"pos": "adj",
+"bn": "শুরু"
+},
+{
+"w": "statute",
+"slug": "statute",
+"pos": "n",
+"bn": "সংবিধি"
+},
+{
+"w": "steak",
+"slug": "steak",
+"pos": "n",
+"bn": "স্টেক"
+},
+{
+"w": "streak",
+"slug": "streak",
+"pos": "n",
+"bn": "বিদ্যুত-চমকবত্"
+},
+{
+"w": "sunlight",
+"slug": "sunlight",
+"pos": "n",
+"bn": "সূর্যালোক"
+},
+{
+"w": "sunny",
+"slug": "sunny",
+"pos": "adj",
+"bn": "হাসিখুশি"
+},
+{
+"w": "sunset",
+"slug": "sunset",
+"pos": "n",
+"bn": "সূর্যাস্ত"
+},
+{
+"w": "supposed",
+"slug": "supposed",
+"pos": "adj",
+"bn": "অনুমিত"
+},
+{
+"w": "sweat",
+"slug": "sweat",
+"pos": "n",
+"bn": "ঘাম"
+},
+{
+"w": "sweetheart",
+"slug": "sweetheart",
+"pos": "n",
+"bn": "প্রণয়ী"
+},
+{
+"w": "Syrian",
+"slug": "syrian",
+"pos": "n",
+"bn": "সিরিয়"
+},
+{
+"w": "tab",
+"slug": "tab",
+"pos": "n",
+"bn": "ট্যাব"
+},
+{
+"w": "tablespoon",
+"slug": "tablespoon",
+"pos": "n",
+"bn": "ঝোল খাত্তয়ার জন্য চামচ"
+},
+{
+"w": "talking",
+"slug": "talking",
+"pos": "n",
+"bn": "কথা বলা"
+},
+{
+"w": "tattoo",
+"slug": "tattoo",
+"pos": "n",
+"bn": "উলকি"
+},
+{
+"w": "teammate",
+"slug": "teammate",
+"pos": "n",
+"bn": "একই দলের খেলোয়াড়"
+},
+{
+"w": "teaspoon",
+"slug": "teaspoon",
+"pos": "n",
+"bn": "চা চামচ"
+},
+{
+"w": "teen",
+"slug": "teen",
+"pos": "n",
+"bn": "দু: খ"
+},
+{
+"w": "telescope",
+"slug": "telescope",
+"pos": "n",
+"bn": "দূরবীন"
+},
+{
+"w": "testament",
+"slug": "testament",
+"pos": "n",
+"bn": "উইল"
+},
+{
+"w": "thanksgiving",
+"slug": "thanksgiving",
+"pos": "n",
+"bn": "কৃতজ্ঞতা"
+},
+{
+"w": "thigh",
+"slug": "thigh",
+"pos": "n",
+"bn": "জাং"
+},
+{
+"w": "thou",
+"slug": "thou",
+"pos": "pron",
+"bn": "তুমি"
+},
+{
+"w": "throne",
+"slug": "throne",
+"pos": "n",
+"bn": "সিংহাসন"
+},
+{
+"w": "touchdown",
+"slug": "touchdown",
+"pos": "n",
+"bn": "টাচডাউন"
+},
+{
+"w": "trash",
+"slug": "trash",
+"pos": "n",
+"bn": "আবর্জনা"
+},
+{
+"w": "traveler",
+"slug": "traveler",
+"pos": "n",
+"bn": "পান্থ"
+},
+{
+"w": "treasury",
+"slug": "treasury",
+"pos": "n",
+"bn": "কোষাগার"
+},
+{
+"w": "trunk",
+"slug": "trunk",
+"pos": "n",
+"bn": "ট্রাঙ্ক"
+},
+{
+"w": "tuck",
+"slug": "tuck",
+"pos": "n",
+"bn": "তাপ্পি"
+},
+{
+"w": "turkey",
+"slug": "turkey",
+"pos": "n",
+"bn": "টার্কি"
+},
+{
+"w": "turtle",
+"slug": "turtle",
+"pos": "n",
+"bn": "কচ্ছপ"
+},
+{
+"w": "twitter",
+"slug": "twitter",
+"pos": "v",
+"bn": "কিচিরমিচির শব্দ"
+},
+{
+"w": "uh",
+"slug": "uh",
+"pos": "interj",
+"bn": "উহ্"
+},
+{
+"w": "uh-huh",
+"slug": "uh-huh",
+"pos": "interj",
+"bn": "হ্যাঁ"
+},
+{
+"w": "um",
+"slug": "um",
+"pos": "interj",
+"bn": "উম"
+},
+{
+"w": "unbelievable",
+"slug": "unbelievable",
+"pos": "adj",
+"bn": "অবিশ্বাস্য"
+},
+{
+"w": "uncover",
+"slug": "uncover",
+"pos": "v",
+"bn": "উদ্ঘাটিত করা"
+},
+{
+"w": "unidentified",
+"slug": "unidentified",
+"pos": "adj",
+"bn": "অসনাক্ত"
+},
+{
+"w": "vaccine",
+"slug": "vaccine",
+"pos": "n",
+"bn": "টীকা"
+},
+{
+"w": "vampire",
+"slug": "vampire",
+"pos": "n",
+"bn": "রক্তচোষা"
+},
+{
+"w": "vendor",
+"slug": "vendor",
+"pos": "n",
+"bn": "বিক্রেতা"
+},
+{
+"w": "vs",
+"slug": "vs",
+"pos": "prep",
+"bn": "বনাম"
+},
+{
+"w": "wagon",
+"slug": "wagon",
+"pos": "n",
+"bn": "কামরা"
+},
+{
+"w": "walking",
+"slug": "walking",
+"pos": "adj",
+"bn": "হাঁটা"
+},
+{
+"w": "whoa",
+"slug": "whoa",
+"pos": "interj",
+"bn": "থাম"
+},
+{
+"w": "wilderness",
+"slug": "wilderness",
+"pos": "n",
+"bn": "মরুভূমি"
+},
+{
+"w": "witch",
+"slug": "witch",
+"pos": "n",
+"bn": "ডাইনী"
+},
+{
+"w": "works",
+"slug": "works",
+"pos": "n",
+"bn": "কাজ"
+},
+{
+"w": "yep",
+"slug": "yep",
+"pos": "interj",
+"bn": "হাঁ"
 }
 ]

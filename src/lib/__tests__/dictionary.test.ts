@@ -87,10 +87,10 @@ async function renderAt(lang: Lang, initialEntry: string, routePath: string, mod
 
 const KNOWN_POS = new Set(['n', 'v', 'adj', 'adv', 'pron', 'prep', 'det', 'num', 'conj', 'aux', 'interj']);
 
-describe('dictionary data — integrity (5,485 entries)', () => {
-  it('has exactly 5,485 entries', () => {
+describe('dictionary data — integrity (5,858 entries)', () => {
+  it('has exactly 5,858 entries', () => {
     expect(DICTIONARY_WORDS).toHaveLength(DICTIONARY_WORD_COUNT);
-    expect(DICTIONARY_WORD_COUNT).toBe(5485);
+    expect(DICTIONARY_WORD_COUNT).toBe(5858);
   });
 
   it('has no duplicate words', () => {
@@ -141,10 +141,10 @@ describe('dictionary lib — lookup and routes', () => {
     expect(dictionaryWordBySlug('')).toBeUndefined();
   });
 
-  it('exposes 5,485 unique /dictionary/<word> routes', () => {
+  it('exposes 5,858 unique /dictionary/<word> routes', () => {
     const routes = dictionaryRoutes();
-    expect(routes).toHaveLength(5485);
-    expect(new Set(routes).size).toBe(5485);
+    expect(routes).toHaveLength(5858);
+    expect(new Set(routes).size).toBe(5858);
     for (const route of routes) {
       expect(route).toMatch(/^\/dictionary\/[a-z0-9]+(-[a-z0-9]+)*$/);
     }
@@ -244,7 +244,12 @@ describe('dictionary index page — first paint (both languages)', () => {
   it('lists the words with links to their pages', async () => {
     for (const lang of ['bn', 'en'] as const) {
       const html = await renderAt(lang, `/${lang}/dictionary`, '/:lang/dictionary', '../../pages/DictionaryIndexPage');
-      expect(html, `index (${lang}) count`).toContain(lang === 'bn' ? '৫,৪৮৫' : '5,485');
+      // Owner order 1 Dec 12:29: no count numbers on the website —
+      // the index intro carries no word total any more.
+      expect(html, `index (${lang}) intro`).toContain(
+        lang === 'bn' ? 'ইংরেজি শব্দ — প্রতিটির বাংলা অর্থ' : 'English words — each with its Bangla meaning',
+      );
+      expect(html, `index (${lang}) no word-count number`).not.toContain(lang === 'bn' ? '৫,৮৫৮' : '5,858');
       expect(html, `index (${lang}) book link`).toContain(`href="/${lang}/dictionary/book"`);
       expect(html, `index (${lang}) honesty note`).toContain(
         lang === 'bn' ? 'সম্পূর্ণ অভিধান নয়' : 'Not a complete dictionary',

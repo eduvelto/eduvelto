@@ -1,0 +1,2899 @@
+[
+{
+"w": "aah",
+"pos": "v",
+"def": "express admiration and pleasure by uttering ‘ooh’ or ‘aah’",
+"bn": "আহা",
+"ex": "They oohed and aahed when they unwrapped the presents"
+},
+{
+"w": "according",
+"pos": "adj",
+"def": "(followed by ‘to’) in agreement with or accordant with",
+"bn": "অনুযায়ী",
+"ex": "This according voice of national wisdom.",
+"ipa": "/əˈkɔːdɪŋ/"
+},
+{
+"w": "added",
+"pos": "v",
+"def": "To join or unite (e.g. one thing to another, or as several particulars) so as to increase the number, augment the quantity or enlarge the magnitude, or so as to form into one aggregate.",
+"bn": "যোগ",
+"ex": "She added sugar to the tea.",
+"ipa": "/ˈad.əd/"
+},
+{
+"w": "affiliation",
+"pos": "n",
+"def": "a social or business relationship",
+"bn": "সংযুক্তিকরণ",
+"ex": "a valuable financial affiliation",
+"ipa": "/əˌfɪliˈeɪʃən/"
+},
+{
+"w": "African",
+"pos": "n",
+"def": "a native or inhabitant of Africa",
+"bn": "আফ্রিকান",
+"ex": "She has African roots."
+},
+{
+"w": "African-American",
+"pos": "n",
+"def": "a person with African ancestry, ‘Negro’ and ‘Negroid’ are archaic and pejorative today",
+"bn": "আফ্রিকান-আমেরিকান",
+"ex": "She is an African-American writer."
+},
+{
+"w": "aisle",
+"pos": "n",
+"def": "A clear corridor in a supermarket with shelves on both sides containing goods for sale.",
+"bn": "গলি",
+"ex": "The rice is in aisle five.",
+"ipa": "/aɪ̯l/"
+},
+{
+"w": "alleged",
+"pos": "adj",
+"def": "declared but not proved",
+"bn": "তথাকথিত",
+"ex": "alleged abuses of housing benefits"
+},
+{
+"w": "alley",
+"pos": "n",
+"def": "A narrow street or passageway, especially one through the middle of a block giving access to the rear of lots or buildings.",
+"bn": "সরু গলি",
+"ex": "The parking lot to my friend's apartment building is in the alley.",
+"ipa": "/ˈæ.li/"
+},
+{
+"w": "alpha",
+"pos": "n",
+"def": "The name of the first letter of the Greek alphabet (Α, α), followed by beta. In the Latin alphabet it is the predecessor to A.",
+"bn": "গ্রীক বর্ণমালার প্রথম অক্ষর",
+"ex": "I will attempt to make an alpha particle (\"α-particle\") with the Large Hadron Collider.",
+"ipa": "/ˈælfə/"
+},
+{
+"w": "am",
+"pos": "adv",
+"def": "before 12 noon",
+"bn": "পূর্বাহ্ণ",
+"ex": "let's meet at 11 A.M.",
+"ipa": "/e̞m/"
+},
+{
+"w": "American",
+"pos": "n",
+"def": "a native or inhabitant of the United States",
+"bn": "আমেরিকা মহাদেশ",
+"ex": "Q: What kinds of cheese do you have? A: We have American, Swiss, cheddar, provolone, or wiz"
+},
+{
+"w": "android",
+"pos": "n",
+"def": "an automaton that resembles a human being",
+"bn": "অ্যান্ড্রয়েড",
+"ex": "The android looked almost human.",
+"ipa": "/ˈænˌdɹɔɪd/"
+},
+{
+"w": "anytime",
+"pos": "adv",
+"def": "At any time",
+"bn": "যে কোনো সময়",
+"ex": "I don’t like beer much. Give me a fine wine anytime"
+},
+{
+"w": "Arab",
+"pos": "n",
+"def": "a member of a Semitic people originally from the Arabian peninsula and surrounding territories who speaks Arabic and who inhabits much of the Middle East and northern Africa",
+"bn": "আরবদেশের অধিবাসী",
+"ex": "He is an Arab from Egypt."
+},
+{
+"w": "Asian",
+"pos": "n",
+"def": "a native or inhabitant of Asia",
+"bn": "এশিয়ান",
+"ex": "Were there Taliban beheading people? I didn't tell my parents, but I flinched if an Asian-looking man came close"
+},
+{
+"w": "ass",
+"pos": "n",
+"def": "the fleshy part of the human body that you sit on",
+"bn": "পাছা",
+"ex": "He slipped and fell on his ass.",
+"ipa": "/æs/"
+},
+{
+"w": "asshole",
+"pos": "n",
+"def": "insulting terms of address for people who are stupid or irritating or ridiculous",
+"bn": "অভদ্র লোক",
+"ex": "Don't be such an asshole.",
+"ipa": "/ˈæsˌhoʊl/"
+},
+{
+"w": "astronomer",
+"pos": "n",
+"def": "One who studies astronomy, the stars or the physical universe; a scientist whose area of research is astronomy or astrophysics",
+"bn": "জ্যোতির্বিজ্ঞানী",
+"ex": "The astronomer studies the stars.",
+"ipa": "/ə.ˈstɹɑ.nə.mɚ/"
+},
+{
+"w": "avenue",
+"pos": "n",
+"def": "a line of approach",
+"bn": "রাজপথ",
+"ex": "There are several avenues by which we can approach this problem.",
+"ipa": "/ˈæv.əˌnjuː/"
+},
+{
+"w": "awake",
+"pos": "adj",
+"def": "not in a state of sleep; completely conscious",
+"bn": "ঘুম ভাঙা",
+"ex": "They were awake to the possibility of a decline in sales.",
+"ipa": "/əˈweɪk/"
+},
+{
+"w": "awesome",
+"pos": "adj",
+"def": "inspiring awe or admiration or wonder",
+"bn": "ভয়ঙ্কর",
+"ex": "New York is an amazing city",
+"ipa": "/ˈɔːsəm/"
+},
+{
+"w": "babe",
+"pos": "n",
+"def": "a very young child (birth to 1 year) who has not yet begun to walk or talk",
+"bn": "শিশু",
+"ex": "These events came to pass when he was but a babe.",
+"ipa": "/beɪb/"
+},
+{
+"w": "backyard",
+"pos": "n",
+"def": "the grounds in back of a house",
+"bn": "বাড়ির পিছনের দিকের উঠোন",
+"ex": "The entire beach was my backyard, from the Hiltons' house in the south all the way to Steele Hunter's house in the north",
+"ipa": "/bækˈjɑːd/"
+},
+{
+"w": "banker",
+"pos": "n",
+"def": "The dealer, or one who keeps the bank in a gambling house.",
+"bn": "মহাজন",
+"ex": "But this was no storm, the bankers could have told him. It was break of the year",
+"ipa": "/ˈbæŋkə(ɹ)/"
+},
+{
+"w": "banking",
+"pos": "n",
+"def": "engaging in the business of keeping money for savings and checking accounts or for exchange or for issuing loans and credit etc.",
+"bn": "ব্যাংকিং",
+"ex": "She became an analyst in banking after graduation, choosing that career path over sales and trading"
+},
+{
+"w": "bankruptcy",
+"pos": "n",
+"def": "a state of complete lack of some abstract property",
+"bn": "দেউলিয়া অবস্থা",
+"ex": "spiritual bankruptcy",
+"ipa": "/ˈbæŋkɹʌptsɪ/"
+},
+{
+"w": "barn",
+"pos": "n",
+"def": "A building, often found on a farm, used for storage or keeping animals such as cattle.",
+"bn": "শস্য",
+"ex": "Maple Leaf Gardens was a grand old barn.",
+"ipa": "/baːn/"
+},
+{
+"w": "bastard",
+"pos": "n",
+"def": "insulting terms of address for people who are stupid or irritating or ridiculous",
+"bn": "জারজ",
+"ex": "Some bastard stole my car while I was helping an injured person.",
+"ipa": "/ˈbɑːs.təd/"
+},
+{
+"w": "believer",
+"pos": "n",
+"def": "a supporter who accepts something as true",
+"bn": "বিশ্বাসী",
+"ex": "She's a believer in life after death."
+},
+{
+"w": "belly",
+"pos": "n",
+"def": "the region of the body of a vertebrate between the thorax and the pelvis",
+"bn": "উদর",
+"ex": "the belly of a sail",
+"ipa": "/bɛli/"
+},
+{
+"w": "bible",
+"pos": "n",
+"def": "the sacred writings of the Christian religions",
+"bn": "খ্রিস্টানদের পবিত্র ধর্মগ্রন্থ",
+"ex": "he went to carry the Word to the heathen",
+"ipa": "/ˈbaɪbəl/"
+},
+{
+"w": "bitch",
+"pos": "n",
+"def": "A despicable or disagreeable, aggressive person, usually a woman.",
+"bn": "দুশ্চরিত্রা",
+"ex": "Don't be such a bitch.",
+"ipa": "/bɪt͡s/"
+},
+{
+"w": "booth",
+"pos": "n",
+"def": "a table (in a restaurant or bar) surrounded by two high-backed benches",
+"bn": "স্টল",
+"ex": "We sat in a booth at the restaurant.",
+"ipa": "/buːð/"
+},
+{
+"w": "breeze",
+"pos": "n",
+"def": "a slight wind (usually refreshing)",
+"bn": "মৃদুমন্দ বাতাস",
+"ex": "The breeze rustled the papers on her desk.",
+"ipa": "/bɹiːz/"
+},
+{
+"w": "British",
+"pos": "n",
+"def": "the people of Great Britain",
+"bn": "গ্রেট ব্রিটেন",
+"ex": "British food is famous for fish and chips."
+},
+{
+"w": "bull",
+"pos": "n",
+"def": "An adult male of domesticated cattle or oxen.",
+"bn": "ষাঁড়",
+"ex": "I put up with a lot of bullshit from that jerk",
+"ipa": "/ˈbʊl/"
+},
+{
+"w": "bullshit",
+"pos": "n",
+"def": "Obscene word for unacceptable behavior",
+"bn": "বাজে কথা",
+"ex": "I put up with a lot of bullshit from that jerk",
+"ipa": "/ˈbʊlʃɪt/"
+},
+{
+"w": "bureau",
+"pos": "n",
+"def": "An administrative unit of government; office.",
+"bn": "দেরাজ লাগানো লেখবার ডেস্ক",
+"ex": "Office of Management and Budget",
+"ipa": "/ˈbjʊɹ.oʊ/"
+},
+{
+"w": "burger",
+"pos": "n",
+"def": "a sandwich consisting of a fried cake of minced beef served on a bun, often with other ingredients",
+"bn": "বার্গার",
+"ex": "She was planning to have a burger for dinner",
+"ipa": "/ˈbɜː(ɹ)ɡə(ɹ)/"
+},
+{
+"w": "burning",
+"pos": "adj",
+"def": "of immediate import",
+"bn": "তীব্র",
+"ex": "burning issues of the day",
+"ipa": "/bɜːnɪŋ/"
+},
+{
+"w": "butt",
+"pos": "n",
+"def": "thick end of the handle",
+"bn": "মদের পিপে",
+"ex": "Be careful in the pen, that ram can knock you down with a butt.",
+"ipa": "/bʌt/"
+},
+{
+"w": "cab",
+"pos": "n",
+"def": "Compartment at the front of a truck or train for the driver",
+"bn": "ঘোড়ার গাড়ি",
+"ex": "a cab ride",
+"ipa": "/kæb/"
+},
+{
+"w": "cage",
+"pos": "n",
+"def": "An enclosure made of bars, normally to hold animals.",
+"bn": "খাঁচা",
+"ex": "The most dangerous prisoners are locked away in a cage.",
+"ipa": "/keɪdʒ/"
+},
+{
+"w": "calendar",
+"pos": "n",
+"def": "A list of planned events.",
+"bn": "দেওয়ালপঞ্জিকা",
+"ex": "I have you on my calendar for next Monday",
+"ipa": "/ˈkæl.ən.də/"
+},
+{
+"w": "caller",
+"pos": "n",
+"def": "a social or business visitor",
+"bn": "আহ্বানকারী",
+"ex": "the room was a mess because he hadn't expected company",
+"ipa": "/ˈkɔːlə/"
+},
+{
+"w": "calorie",
+"pos": "n",
+"def": "Kilogram calorie or large calorie. A unit of energy 1000 times larger than the gram calorie. It is equivalent to the gram kilocalorie, approximately 4.2 kilojoules.",
+"bn": "ক্যালোরি",
+"ex": "This apple has about 80 calories.",
+"ipa": "/ˈkæləɹi/"
+},
+{
+"w": "Canadian",
+"pos": "n",
+"def": "a native or inhabitant of Canada",
+"bn": "কানাডীয়",
+"ex": "Even the Canadians have gone to war against them! They never go to war against anybody!"
+},
+{
+"w": "candy",
+"pos": "n",
+"def": "Edible, sweet-tasting confectionery containing sugar, or sometimes artificial sweeteners, and often flavored with fruit, chocolate, nuts, herbs and spices, or artificial flavors.",
+"bn": "মিছরি",
+"ex": "They came down to buy sugar, flour, saltfish or candy from Nana, to collect letters and exchange gossip",
+"ipa": "/ˈkændi/"
+},
+{
+"w": "carbohydrate",
+"pos": "n",
+"def": "A sugar, starch, or cellulose that is a food source of energy for an animal or plant.",
+"bn": "কার্বোহাইড্রেট",
+"ex": "These microbes are primarily responsible for breaking down cellulose and other carbohydrates into volatile fatty acids (VFAs).",
+"ipa": "/kɑːbəʊˈhaɪdɹeɪt/"
+},
+{
+"w": "cart",
+"pos": "n",
+"def": "A small, open, wheeled vehicle, drawn or pushed by a person or animal, more often used for transporting goods than passengers.",
+"bn": "দুচাকার গাড়ি",
+"ex": "The grocer delivered his goods by cart.",
+"ipa": "/kɑːt/"
+},
+{
+"w": "Catholic",
+"pos": "adj",
+"def": "of or relating to or supporting Catholicism",
+"bn": "ক্যাথলিক",
+"ex": "Christmas is celebrated at different dates in the Catholic and Orthodox calendars.",
+"ipa": "/ˈkaθ(ə)lɪk/"
+},
+{
+"w": "census",
+"pos": "n",
+"def": "An official count or enumeration of members of a population (not necessarily human), usually residents or citizens in a particular region, often done at regular intervals.",
+"bn": "লোকগণনা",
+"ex": "The census counts every person in the country.",
+"ipa": "/ˈsɛnsəs/"
+},
+{
+"w": "CEO",
+"pos": "n",
+"def": "the corporate executive responsible for the operations of the firm; reports to a board of directors; may appoint other managers (including a president)",
+"bn": "প্রধান নির্বাহী কর্মকর্তা",
+"ex": "The CEO announced the new plan."
+},
+{
+"w": "changing",
+"pos": "adj",
+"def": "marked by continuous change or effective action",
+"bn": "পরিবর্তন",
+"ex": "The weather is always changing.",
+"ipa": "/ˈtʃeɪndʒɪŋ/"
+},
+{
+"w": "chew",
+"pos": "v",
+"def": "To crush with the teeth by repeated closing and opening of the jaws; done to food to soften it and break it down by the action of saliva before it is swallowed",
+"bn": "চিবানো",
+"ex": "Chew your food slowly.",
+"ipa": "/tʃuː/"
+},
+{
+"w": "chin",
+"pos": "n",
+"def": "The bottom of a face, the typically jutting jawline below the mouth",
+"bn": "চিবুক",
+"ex": "What does it mean to have a pointy chin instead of a flat chin?",
+"ipa": "/tʃɪn/"
+},
+{
+"w": "Chinese",
+"pos": "n",
+"def": "any of the Sino-Tibetan languages spoken in China; regarded as dialects of a single language (even though they are mutually unintelligible) because they share an ideographic writing system",
+"bn": "চীনা",
+"ex": "The Chinese have an incredible history"
+},
+{
+"w": "cholesterol",
+"pos": "n",
+"def": "an animal sterol that is normally synthesized by the liver; the most abundant steroid in animal tissues",
+"bn": "কলেস্টেরল",
+"ex": "improve your cholesterol; lower your cholesterol",
+"ipa": "/kəˈlɛstəɹɒl/"
+},
+{
+"w": "Christian",
+"pos": "adj",
+"def": "relating to or characteristic of Christianity",
+"bn": "খ্রিস্টীয়",
+"ex": "Christian rites"
+},
+{
+"w": "Christianity",
+"pos": "n",
+"def": "a monotheistic system of beliefs and practices based on the Old Testament and the teachings of Jesus as embodied in the New Testament and emphasizing the role of Jesus as savior",
+"bn": "খ্রিস্টধর্ম",
+"ex": "for a thousand years the Roman Catholic Church was the principal church of Christendom"
+},
+{
+"w": "Christmas",
+"pos": "n",
+"def": "period extending from Dec. 24 to Jan. 6",
+"bn": "বড়োদিনের উৎসব",
+"ex": "Do you celebrate Christmas?"
+},
+{
+"w": "chronicle",
+"pos": "n",
+"def": "a record or narrative description of past events",
+"bn": "ঘটনাপঞ্জি",
+"ex": "a history of France",
+"ipa": "/ˈkɹɒnɪkəl/"
+},
+{
+"w": "chuckle",
+"pos": "n",
+"def": "a soft partly suppressed laugh",
+"bn": "মৃদুহাস্য",
+"ex": "He gave a quiet chuckle.",
+"ipa": "/ˈt͡ʃʌkəl/"
+},
+{
+"w": "closet",
+"pos": "n",
+"def": "Any small room or side-room, (particularly):",
+"bn": "আলমারি",
+"ex": "The closet can be a scary place for a gay teenager",
+"ipa": "/ˈklɒzɪt/"
+},
+{
+"w": "collar",
+"pos": "n",
+"def": "A piece of meat from the neck of an animal.",
+"bn": "গলাবন্ধ",
+"ex": "A nylon collar kept the bolt from damaging the surface underneath.",
+"ipa": "/ˈkɒl.ə/"
+},
+{
+"w": "colonel",
+"pos": "n",
+"def": "A commissioned officer in an armed military organization, typically the highest rank before flag officer ranks (generals). It is generally found in armies, air forces or naval infantry (marines).",
+"bn": "কর্নেল",
+"ex": "The colonel gave the order.",
+"ipa": "/ˈkɜːnəl/"
+},
+{
+"w": "combined",
+"pos": "adj",
+"def": "made or joined or united into one",
+"bn": "মিলিত",
+"ex": "The combined efforts of the emergency workers kept the river from going over its banks, barely.",
+"ipa": "/kəmˈbaɪnd/"
+},
+{
+"w": "coming",
+"pos": "adj",
+"def": "of the relatively near future",
+"bn": "আগমন",
+"ex": "She will have two or three paintings in the coming exhibition.",
+"ipa": "/ˈkʌmɪŋ/"
+},
+{
+"w": "concerning",
+"pos": "prep",
+"def": "Regarding, respecting",
+"bn": "বিষয়ে",
+"ex": "There is a new rule concerning phones in class.",
+"ipa": "/kənˈsɜːnɪŋ/"
+},
+{
+"w": "congress",
+"pos": "n",
+"def": "A legislative body of a state, originally the bicameral legislature of the United States of America.",
+"bn": "প্রতিনিধিদের আলোচনাসভা",
+"ex": "The National Congress of American Indians",
+"ipa": "/ˈkɒŋˌɡɹɛs/"
+},
+{
+"w": "congressman",
+"pos": "n",
+"def": "A male member of congress.",
+"bn": "সভার সদস্য",
+"ex": "For strained metaphor this has not been equaled since a bloviant congressman began his eulogy upon Senator Vance with the words"
+},
+{
+"w": "considering",
+"pos": "prep",
+"def": "Taking into account",
+"bn": "বিবেচনা করে",
+"ex": "Considering the rain, we stayed home.",
+"ipa": "/kənˈsɪdəɹɪŋ/"
+},
+{
+"w": "continued",
+"pos": "adj",
+"def": "without stop or interruption",
+"bn": "অব্যাহত",
+"ex": "to insure the continued success of the war",
+"ipa": "/kənˈtɪnjuːd/"
+},
+{
+"w": "continuing",
+"pos": "adj",
+"def": "remaining in force or being carried on without letup",
+"bn": "অব্যাহত",
+"ex": "the act provided a continuing annual appropriation",
+"ipa": "/kənˈtɪnjuːɪŋ/"
+},
+{
+"w": "cookie",
+"pos": "n",
+"def": "A small, flat, baked good which is either crisp or soft but firm.",
+"bn": "ছোটো মিষ্টি বিস্কুট",
+"ex": "She baked chocolate cookies for the children.",
+"ipa": "/ˈkuːki/"
+},
+{
+"w": "corn",
+"pos": "n",
+"def": "tall annual cereal grass bearing kernels on large ears: widely cultivated in America in many varieties; the principal cereal in Mexico and Central and South America since pre-Columbian times",
+"bn": "ভুট্টা",
+"ex": "Farmers grow corn in the summer.",
+"ipa": "/kɔɹn/"
+},
+{
+"w": "corps",
+"pos": "n",
+"def": "an army unit usually consisting of two or more divisions and their support",
+"bn": "সেনাবাহিনী",
+"ex": "White House press corps"
+},
+{
+"w": "couch",
+"pos": "n",
+"def": "an upholstered seat for more than one person",
+"bn": "আরামকেদারাবিশেষ",
+"ex": "a couch of malt",
+"ipa": "/kaʊtʃ/"
+},
+{
+"w": "counseling",
+"pos": "n",
+"def": "something that provides direction or advice as to a decision or course of action",
+"bn": "কাউন্সেলিং",
+"ex": "She went for counseling after the accident."
+},
+{
+"w": "counselor",
+"pos": "n",
+"def": "someone who gives advice about problems",
+"bn": "পরামর্শদাতা",
+"ex": "Talk to the school counselor about it.",
+"ipa": "/ˈkaʊnsələ(ɹ)/"
+},
+{
+"w": "courtroom",
+"pos": "n",
+"def": "a room in which a law court sits",
+"bn": "আদালতের",
+"ex": "television cameras were admitted in the courtroom"
+},
+{
+"w": "cowboy",
+"pos": "n",
+"def": "A man who tends free-range cattle, especially in the American West.",
+"bn": "রাখাল বালক",
+"ex": "The cowboy rode his horse across the field.",
+"ipa": "/ˈkaʊˌbɔɪ/"
+},
+{
+"w": "crap",
+"pos": "n",
+"def": "obscene terms for feces",
+"bn": "বিষ্ঠা",
+"ex": "The dog left crap on the lawn.",
+"ipa": "/kɹæp/"
+},
+{
+"w": "creek",
+"pos": "n",
+"def": "A stream of water (often freshwater) smaller than a river and larger than a brook.",
+"bn": "খাঁড়ি",
+"ex": "the creek dried up every summer",
+"ipa": "/kɹiːk/"
+},
+{
+"w": "daddy",
+"pos": "n",
+"def": "An informal term of address for a man.",
+"bn": "বাবা",
+"ex": "Rock 'n' roll is cool, daddy, and you know it!",
+"ipa": "/ˈdædi/"
+},
+{
+"w": "darling",
+"pos": "n",
+"def": "a special loved one",
+"bn": "যাদুমণি",
+"ex": "Mary, the youngest daughter, was always her mother's darling.",
+"ipa": "/ˈdɑːlɪŋ/"
+},
+{
+"w": "defendant",
+"pos": "n",
+"def": "a person or institution against whom an action is brought in a court of law; the person being sued or accused",
+"bn": "প্রতিবাদী",
+"ex": "The defendant said he was not guilty.",
+"ipa": "/dɪˈfɛnd.ənt/"
+},
+{
+"w": "democrat",
+"pos": "n",
+"def": "A supporter of democracy; an advocate of democratic politics (originally as opposed to the aristocrats in Revolutionary France).",
+"bn": "গণতন্ত্রবাদী",
+"ex": "She is a democrat who votes in every election.",
+"ipa": "/ˈdɛməkɹæt/"
+},
+{
+"w": "demographic",
+"pos": "n",
+"def": "a statistic characterizing human populations (or segments of human populations broken down by age or sex or income etc.)",
+"bn": "জনতাত্ত্বিক",
+"ex": "A newspaper is consumed by many demographics, a small portion of which may be the target",
+"ipa": "/dɛməˈɡɹæfɪk/"
+},
+{
+"w": "depending",
+"pos": "v",
+"def": "Relying on something",
+"bn": "নির্ভর করে",
+"ex": "Depending on the weather, we may go tomorrow."
+},
+{
+"w": "dessert",
+"pos": "n",
+"def": "A sweet confection served as the last course of a meal",
+"bn": "ভোজের শেষে পরিবেশিত মিষ্টি",
+"ex": "I ordered hummus for a starter, a steak as the main course, and chocolate cake for dessert",
+"ipa": "/dɪˈzɜːt/"
+},
+{
+"w": "destiny",
+"pos": "n",
+"def": "an event (or a course of events) that will inevitably happen in the future",
+"bn": "পূর্ব-নির্ধারিত ঘটনা",
+"ex": "we are helpless in the face of destiny",
+"ipa": "/ˈdɛstɪni/"
+},
+{
+"w": "developer",
+"pos": "n",
+"def": "A real estate developer; a person or company who prepares a parcel of land for sale, or creates structures on that land.",
+"bn": "বিকাশকারী",
+"ex": "The developer built new houses in the area.",
+"ipa": "/dɪˈvɛləpə(ɹ)/"
+},
+{
+"w": "developing",
+"pos": "adj",
+"def": "relating to societies in which capital needed to industrialize is in short supply",
+"bn": "উন্নয়নশীল",
+"ex": "Bangladesh is a developing country.",
+"ipa": "/dɪˈvɛləpɪŋ/"
+},
+{
+"w": "diabetes",
+"pos": "n",
+"def": "a polygenic disease characterized by abnormally high glucose levels in the blood; any of several metabolic disorders marked by excessive urination and persistent thirst",
+"bn": "ডায়াবেটিস",
+"ex": "She has diabetes and takes insulin every day.",
+"ipa": "/ˌdaɪəˈbiːdiːz/"
+},
+{
+"w": "dining",
+"pos": "n",
+"def": "the act of eating dinner",
+"bn": "ডাইনিং",
+"ex": "The dining room is next to the kitchen.",
+"ipa": "/ˈdaɪnɪŋ(ɡ)/"
+},
+{
+"w": "DNA",
+"pos": "n",
+"def": "The part of a living being that carries genetic information.",
+"bn": "ডিএনএ",
+"ex": "DNA is the king of molecules"
+},
+{
+"w": "doc",
+"pos": "n",
+"def": "A doctor",
+"bn": "ডাক্তার",
+"ex": "Call the doc if the fever doesn't go down.",
+"ipa": "/dɒk/"
+},
+{
+"w": "doll",
+"pos": "n",
+"def": "A small figure resembling a human being that is used as a toy",
+"bn": "পুতুল",
+"ex": "The little girl played with her doll.",
+"ipa": "/dɒl/"
+},
+{
+"w": "doorway",
+"pos": "n",
+"def": "The passage of a door; a door-shaped entrance into a house or a room.",
+"bn": "দ্বার",
+"ex": "he stuck his head in the doorway",
+"ipa": "/ˈdɔːweɪ/"
+},
+{
+"w": "dough",
+"pos": "n",
+"def": "a flour mixture stiff enough to knead or roll",
+"bn": "মাখা ময়দার তাল",
+"ex": "Pizza dough is very stretchy.",
+"ipa": "/dʌf/"
+},
+{
+"w": "dragon",
+"pos": "n",
+"def": "A legendary serpentine or reptilian creature.",
+"bn": "ভয়ানক লোক",
+"ex": "She’s a bit of a dragon.",
+"ipa": "/ˈdɹæɡən/"
+},
+{
+"w": "drawer",
+"pos": "n",
+"def": "An open-topped box that can be slid in and out of the cabinet that contains it, used for storing clothing or other articles",
+"bn": "ড্রয়ার",
+"ex": "Put your clothes in the drawer.",
+"ipa": "/dɹɔː(ɹ)/"
+},
+{
+"w": "drill",
+"pos": "n",
+"def": "A tool used to remove material so as to create a hole, typically by plunging a rotating cutting bit into a stationary workpiece.",
+"bn": "তুরপুন",
+"ex": "Wear safety glasses when operating an electric drill.",
+"ipa": "/dɹɪl/"
+},
+{
+"w": "drinking",
+"pos": "n",
+"def": "the act of consuming liquids",
+"bn": "মদ্যপান",
+"ex": "drink was his downfall",
+"ipa": "/ˈdɹɪŋkɪŋ/"
+},
+{
+"w": "dude",
+"pos": "n",
+"def": "A term of address for someone, typically a man, particularly when cautioning him or offering him advice.",
+"bn": "ফুলবাবু",
+"ex": "Say, fellow, what are you doing?",
+"ipa": "/d(j)uːd/"
+},
+{
+"w": "dutch",
+"pos": "adj",
+"def": "of or relating to the Netherlands or its people or culture",
+"bn": "হল্যান্ড-দেশীয়",
+"ex": "Dutch painting",
+"ipa": "/dʌtʃ/"
+},
+{
+"w": "dying",
+"pos": "adj",
+"def": "in or associated with the process of passing from life or ceasing to be",
+"bn": "মৃত্যুকালীন",
+"ex": "The dying dog was put out of his misery with a single shot!",
+"ipa": "/ˈdaɪ.ɪŋ/"
+},
+{
+"w": "dynamics",
+"pos": "n",
+"def": "The branch of mechanics that is concerned with the effects of forces on the motion of objects.",
+"bn": "গতিবিদ্যা",
+"ex": "The changing dynamics in international politics led to such an outcome"
+},
+{
+"w": "e-mail",
+"pos": "n",
+"def": "A system for transferring messages from one computer to another, usually through a network.",
+"bn": "ইমেইল",
+"ex": "He sent me his details via email.",
+"ipa": "/ˈiːmeɪl/"
+},
+{
+"w": "eating",
+"pos": "n",
+"def": "the act of consuming food",
+"bn": "আহার",
+"ex": "I remember when we visited Aunt Martha's house, we had some really good eating!",
+"ipa": "/ˈiːtɪŋ/"
+},
+{
+"w": "ecosystem",
+"pos": "n",
+"def": "A system formed by an ecological community and its environment that functions as a unit.",
+"bn": "বাস্তু",
+"ex": "The company’s ecosystem mainly comprises its supply chain, customers, end consumers and competitors",
+"ipa": "/ˈiːkəʊˌsɪstəm/"
+},
+{
+"w": "eh",
+"pos": "interj",
+"def": "Used to ask for confirmation or to express surprise",
+"bn": "তাই না",
+"ex": "It's cold today, eh?"
+},
+{
+"w": "eighth",
+"pos": "n",
+"def": "One of eight equal parts of a whole.",
+"bn": "অষ্টম",
+"ex": "Two bits equals two eighths of a dollar",
+"ipa": "/eɪtθ/"
+},
+{
+"w": "elder",
+"pos": "n",
+"def": "An older person or an older member, usually a leader, of some community.",
+"bn": "ফুলগাছ বিশেষ",
+"ex": "We were presented to the village elder.",
+"ipa": "/ˈeldə/"
+},
+{
+"w": "elevator",
+"pos": "n",
+"def": "A permanent construction with a built-in platform that is lifted vertically, used to transport people and goods.",
+"bn": "উত্তোলন করিবার যন্ত্র",
+"ex": "Take the elevator to the third floor.",
+"ipa": "/ˈɛl.ə.veɪ.tɚ/"
+},
+{
+"w": "emerging",
+"pos": "adj",
+"def": "coming to maturity",
+"bn": "বহির্গামী",
+"ex": "New technologies are emerging every year."
+},
+{
+"w": "enroll",
+"pos": "v",
+"def": "register formally as a participant or member",
+"bn": "নথিভুক্ত করা",
+"ex": "The party recruited many new members",
+"ipa": "/ɪnˈɹəʊl/"
+},
+{
+"w": "equity",
+"pos": "n",
+"def": "the difference between the market value of a property and the claims held against it",
+"bn": "সমদর্শিতা বা ন্যায়বিচার",
+"ex": "the judge recognized the fairness of my claim",
+"ipa": "/ˈɛk.wɪ.ti/"
+},
+{
+"w": "estimated",
+"pos": "adj",
+"def": "That is an estimate",
+"bn": "আনুমানিক",
+"ex": "The estimated cost is 500 taka."
+},
+{
+"w": "et",
+"pos": "conj",
+"def": "And (Latin)",
+"bn": "এবং",
+"ex": "Smith et al. wrote the paper.",
+"ipa": "/ɛt/"
+},
+{
+"w": "etc",
+"pos": "n",
+"def": "And so on; and other similar things",
+"bn": "ইত্যাদি",
+"ex": "He bought pens, books, etc.",
+"ipa": "/ˌɛt ˈsɛt(ə)ɹə/"
+},
+{
+"w": "European",
+"pos": "n",
+"def": "a native or inhabitant of Europe",
+"bn": "ইওরোপীয়",
+"ex": "European cities are very old."
+},
+{
+"w": "existing",
+"pos": "adj",
+"def": "presently existing",
+"bn": "বিদ্যমান",
+"ex": "the existing system",
+"ipa": "/ɪɡˈzɪstɪŋ/"
+},
+{
+"w": "extended",
+"pos": "adj",
+"def": "relatively long in duration; tediously protracted",
+"bn": "সম্প্রসারিত",
+"ex": "Picasso's elongated Don Quixote",
+"ipa": "/ɛkˈstɛndɪd/"
+},
+{
+"w": "eyebrow",
+"pos": "n",
+"def": "The hair that grows over the bone ridge above the eye socket.",
+"bn": "ভুরু",
+"ex": "She raised an eyebrow in surprise.",
+"ipa": "/ˈaɪˌbɹaʊ/"
+},
+{
+"w": "faithful",
+"pos": "n",
+"def": "any loyal and steadfast following",
+"bn": "বিশ্বাসী",
+"ex": "The faithful pray five times a day.",
+"ipa": "/ˈfeɪθ.fəl/"
+},
+{
+"w": "faster",
+"pos": "adv",
+"def": "more quickly",
+"bn": "দ্রুত",
+"ex": "Hold this rope as fast as you can.",
+"ipa": "/ˈfɑːstə/"
+},
+{
+"w": "fewer",
+"pos": "adj",
+"def": "(comparative of ‘few’ used with count nouns) quantifier meaning a smaller number of",
+"bn": "কম",
+"ex": "fewer birds came this year"
+},
+{
+"w": "fighter",
+"pos": "n",
+"def": "someone who fights (or is fighting)",
+"bn": "যোদ্ধা",
+"ex": "He is a brave fighter.",
+"ipa": "/ˈfaɪ.tə(ɹ)/"
+},
+{
+"w": "fiscal",
+"pos": "adj",
+"def": "involving financial matters",
+"bn": "সরকারি রাজস্বসংক্রান্ত",
+"ex": "fiscal responsibility",
+"ipa": "/ˈfɪskəl/"
+},
+{
+"w": "fist",
+"pos": "n",
+"def": "A hand with the fingers clenched or curled inward.",
+"bn": "মুষ্টি",
+"ex": "The boxer's fists rained down on his opponent in the last round.",
+"ipa": "/fɪst/"
+},
+{
+"w": "flavor",
+"pos": "n",
+"def": "the general atmosphere of a place or situation and the effect that it has on people",
+"bn": "গন্ধ",
+"ex": "The flavor of this apple pie is delicious.",
+"ipa": "/ˈfleɪvə/"
+},
+{
+"w": "follower",
+"pos": "n",
+"def": "a person who accepts the leadership of another",
+"bn": "শিষ্য",
+"ex": "I have over 50 followers on Twitter, but all my tweets only get 10 likes."
+},
+{
+"w": "forehead",
+"pos": "n",
+"def": "The part of the face above the eyebrows and below the hairline.",
+"bn": "কপাল",
+"ex": "Sweat ran down his forehead.",
+"ipa": "/ˈfɒɹɛd/"
+},
+{
+"w": "freak",
+"pos": "n",
+"def": "Someone or something that is markedly unusual or unpredictable.",
+"bn": "অস্বাভাবিক ভাবনা",
+"ex": "Bob's a real video-game freak. He owns every games console of the last ten years.",
+"ipa": "/fɹiːk/"
+},
+{
+"w": "french",
+"pos": "v",
+"def": "cut (e.g, beans) lengthwise in preparation for cooking",
+"bn": "ফরাসি",
+"ex": "French the potatoes",
+"ipa": "/fɹɛnt͡ʃ/"
+},
+{
+"w": "freshman",
+"pos": "n",
+"def": "A person of either sex entering the first year of an institution, especially a high school (ninth grade), a university, or legislative body.",
+"bn": "নবীন",
+"ex": "At the time I was a wide-eyed freshman, but I was soon to grow jaded and cynical.",
+"ipa": "/ˈfɹɛʃmən/"
+},
+{
+"w": "fuck",
+"pos": "n",
+"def": "An act of sexual intercourse.",
+"bn": "যৌনসঙ্গম",
+"ex": "They had a quick fuck.",
+"ipa": "/fʊk/"
+},
+{
+"w": "fucking",
+"pos": "adj",
+"def": "informal intensifiers",
+"bn": "যৌনসঙ্গম",
+"ex": "No fucking way.",
+"ipa": "/ˈfʌkɪn/"
+},
+{
+"w": "galaxy",
+"pos": "n",
+"def": "a splendid assemblage (especially of famous people)",
+"bn": "আকাশগঙ্গা",
+"ex": "‘extragalactic nebula’ is a former name for ‘galaxy’",
+"ipa": "/ˈɡaləksi/"
+},
+{
+"w": "garbage",
+"pos": "n",
+"def": "food that is discarded (as from a kitchen)",
+"bn": "নোংরা",
+"ex": "Garbage is collected on Tuesdays; rubbish on Fridays",
+"ipa": "/ˈɡɑːbɪd͡ʒ/"
+},
+{
+"w": "gasoline",
+"pos": "n",
+"def": "A flammable liquid consisting of a mixture of refined petroleum hydrocarbons, mainly used as a motor fuel; petrol.",
+"bn": "মার্কিন পেট্রোল",
+"ex": "The refinery produces a wide range of gasolines.",
+"ipa": "/ˈɡæs.ə.lin/"
+},
+{
+"w": "gasp",
+"pos": "n",
+"def": "A short, sudden intake of breath.",
+"bn": "হাঁফানো",
+"ex": "The audience gave a gasp of astonishment",
+"ipa": "/ɡɑːsp/"
+},
+{
+"w": "german",
+"pos": "n",
+"def": "a person of German nationality",
+"bn": "নিজের",
+"ex": "Through the years, though, the german was replaced by new and more popular dances, but in many instances the name stayed on",
+"ipa": "/ˈd͡ʒɜː.mən/"
+},
+{
+"w": "gifted",
+"pos": "adj",
+"def": "endowed with talent or talents",
+"bn": "প্রতিভাধর",
+"ex": "a gifted writer",
+"ipa": "/ˈɡɪftɪd/"
+},
+{
+"w": "given",
+"pos": "adj",
+"def": "acknowledged as a supposition",
+"bn": "জ্ঞাত জানা তথ্য বা পরিস্থিতি",
+"ex": "I am not minded to answer any questions",
+"ipa": "/ˈɡɪ.vən/"
+},
+{
+"w": "goddamn",
+"pos": "adj",
+"def": "used as expletives",
+"bn": "ধুর",
+"ex": "I'll be damned (or blessed or darned or goddamned) if I'll do any such thing",
+"ipa": "/ˈɡɒd.dæm/"
+},
+{
+"w": "GOP",
+"pos": "n",
+"def": "the younger of two major political parties in the United States; GOP is an acronym for grand old party",
+"bn": "রিপাবলিকান পার্টি",
+"ex": "The GOP won the election."
+},
+{
+"w": "gosh",
+"pos": "interj",
+"def": "A mild expression of surprise or enthusiasm.",
+"bn": "হায় ভগবান",
+"ex": "Gosh, I didn’t realize I’d cause so much trouble!",
+"ipa": "/ɡɒʃ/"
+},
+{
+"w": "gospel",
+"pos": "n",
+"def": "The first section of the Christian New Testament scripture, comprising the books of Matthew, Mark, Luke and John, concerned with the life, crucifixion, death, resurrection, and teachings of Jesus.",
+"bn": "গসপেল",
+"ex": "Newton's writings were gospel for those who followed",
+"ipa": "/ˈɡɒspəl/"
+},
+{
+"w": "graduation",
+"pos": "n",
+"def": "the successful completion of a program of study",
+"bn": "স্নাতকত্ব লাভ",
+"ex": "the ruler had 16 graduations per inch",
+"ipa": "/ˌɡɹædʒuˈeɪʃən/"
+},
+{
+"w": "grandma",
+"pos": "n",
+"def": "the mother of your father or mother",
+"bn": "ঠাকুরমা",
+"ex": "My grandma makes the best cake.",
+"ipa": "/ˈɡɹænmɑː/"
+},
+{
+"w": "Greek",
+"pos": "n",
+"def": "An inhabitant, resident, or person of descent from Greece.",
+"bn": "গ্রীক",
+"ex": "Was Joe a Greek in college?",
+"ipa": "/ɡɹiːk/"
+},
+{
+"w": "growing",
+"pos": "adj",
+"def": "relating to or suitable for growth",
+"bn": "বর্ধমান",
+"ex": "Milk is good for growing children.",
+"ipa": "/ˈɡɹəʊɪŋ/"
+},
+{
+"w": "guardian",
+"pos": "n",
+"def": "a person who cares for persons or property",
+"bn": "তত্ত্বাবধায়ক",
+"ex": "As your Senior Tutor, I am your moral guardian,’ he said at last. ‘A moral guardian yearns for an immoral ward and the Lord has provided",
+"ipa": "/ˈɡɑːdɪən/"
+},
+{
+"w": "gulf",
+"pos": "n",
+"def": "A portion of an ocean or sea extending into the land; a partially landlocked sea",
+"bn": "উপসাগর",
+"ex": "he felt a gulf between himself and his former friends",
+"ipa": "/ɡʌlf/"
+},
+{
+"w": "ha",
+"pos": "interj",
+"def": "An expression of laughter or triumph",
+"bn": "হা",
+"ex": "Ha! I knew it!",
+"ipa": "/hɑː/"
+},
+{
+"w": "Halloween",
+"pos": "n",
+"def": "the evening before All Saints' Day; often devoted to pranks played by young people",
+"bn": "নিবন্ধন",
+"ex": "They all get dressed up in scary costumes at Halloween"
+},
+{
+"w": "hallway",
+"pos": "n",
+"def": "A corridor in a building that connects rooms.",
+"bn": "করিডর",
+"ex": "the elevators were at the end of the hall"
+},
+{
+"w": "hammer",
+"pos": "n",
+"def": "A tool with a heavy head and a handle used for pounding.",
+"bn": "হাতুড়ি",
+"ex": "Bobby used a hammer and nails to fix the two planks together",
+"ipa": "/ˈhæm.ə(ɹ)/"
+},
+{
+"w": "handsome",
+"pos": "adj",
+"def": "pleasing in appearance especially by reason of conformity to ideals of form and proportion",
+"bn": "সুদৰ্শন",
+"ex": "Saturday's child is loving and giving",
+"ipa": "/ˈhæn.səm/"
+},
+{
+"w": "health-care",
+"pos": "n",
+"def": "Care for people's health; medical care",
+"bn": "স্বাস্থ্যসেবা",
+"ex": "Health care is very important."
+},
+{
+"w": "heck",
+"pos": "interj",
+"def": "A mild exclamation of surprise or annoyance",
+"bn": "ধুর",
+"ex": "What the heck is going on?",
+"ipa": "/hɛk/"
+},
+{
+"w": "Hispanic",
+"pos": "n",
+"def": "an American whose first language is Spanish",
+"bn": "স্পেইনদেশীয়",
+"ex": "Many Hispanic families live in Texas."
+},
+{
+"w": "hmm",
+"pos": "interj",
+"def": "Used to show that you are thinking or not sure",
+"bn": "হুম",
+"ex": "Hmm, let me think.",
+"ipa": "/hm̩/"
+},
+{
+"w": "honestly",
+"pos": "adv",
+"def": "In an honest manner.",
+"bn": "সত্য - সত্যই",
+"ex": "He answered the questions honestly.",
+"ipa": "/ˈɒnɪstli/"
+},
+{
+"w": "honey",
+"pos": "n",
+"def": "A viscous, sweet fluid produced from plant nectar by bees. Often used to sweeten tea or to spread on baked goods.",
+"bn": "পুষ্পমধু",
+"ex": "Honey, I'm home.",
+"ipa": "/ˈhʌni/"
+},
+{
+"w": "hug",
+"pos": "n",
+"def": "a tight or amorous embrace",
+"bn": "দৃঢ়ভাবে আলিঙ্গন করা",
+"ex": "come here and give me a big hug",
+"ipa": "/hʌɡ/"
+},
+{
+"w": "huh",
+"pos": "interj",
+"def": "used to express amusement or subtle surprise.",
+"bn": "তাই না",
+"ex": "Huh! I'm sure I locked it when I left.",
+"ipa": "/hʌ/"
+},
+{
+"w": "hunter",
+"pos": "n",
+"def": "One who hunts game for sport or for food; a huntsman or huntswoman.",
+"bn": "ব্যাধ",
+"ex": "The hunter becomes the hunted.",
+"ipa": "/ˈhʌntɚ/"
+},
+{
+"w": "ignorant",
+"pos": "adj",
+"def": "uneducated in general; lacking knowledge or sophistication",
+"bn": "মুর্খ",
+"ex": "His manner was at best off-hand, at worst totally ignorant.",
+"ipa": "/ˈɪɡnəɹənt/"
+},
+{
+"w": "improved",
+"pos": "adj",
+"def": "made more desirable or valuable or profitable; especially made ready for use or marketing",
+"bn": "উন্নত",
+"ex": "new houses are springing up on an improved tract of land near the river",
+"ipa": "/ɪmˈpɹuːvd/"
+},
+{
+"w": "increased",
+"pos": "adj",
+"def": "made greater in size or amount or degree",
+"bn": "বর্ধিত",
+"ex": "Prices have increased this year.",
+"ipa": "/ɪnˈkɹiːst/"
+},
+{
+"w": "increasing",
+"pos": "adj",
+"def": "becoming greater or larger",
+"bn": "বৃদ্ধি",
+"ex": "increasing prices",
+"ipa": "/ɪnˈkɹiːsɪŋ/"
+},
+{
+"w": "Indian",
+"pos": "adj",
+"def": "of or relating to or characteristic of India or the East Indies or their peoples or languages or cultures",
+"bn": "ভারতীয়",
+"ex": "Native American religions"
+},
+{
+"w": "insane",
+"pos": "adj",
+"def": "afflicted with or characteristic of mental derangement",
+"bn": "উন্মাদ",
+"ex": "was declared insane",
+"ipa": "/ɪnˈseɪn/"
+},
+{
+"w": "instructional",
+"pos": "adj",
+"def": "of or relating to or used in instruction",
+"bn": "উপদেশমূলক",
+"ex": "The manual might have been instructional had anybody actually taken the time to read it."
+},
+{
+"w": "inventory",
+"pos": "n",
+"def": "A detailed list of all of the items on hand.",
+"bn": "জায়",
+"ex": "The inventory included several items that one wouldn't normally think to find at a cheese shop.",
+"ipa": "/ɪnˈvɛn.tə.ɹi/"
+},
+{
+"w": "iPad",
+"pos": "n",
+"def": "a table computer from Apple Inc",
+"bn": "আইপ্যাড",
+"ex": "He was watching a movie on his iPad"
+},
+{
+"w": "iPhone",
+"pos": "n",
+"def": "a smartphone designed and marketed by Apple Inc.",
+"bn": "আইফোন",
+"ex": "His mom bought him an IPhone for his 11th birthday"
+},
+{
+"w": "Iranian",
+"pos": "n",
+"def": "a native or inhabitant of Iran",
+"bn": "ইরানী",
+"ex": "the majority of Irani are Persian Shiite Muslims"
+},
+{
+"w": "Iraqi",
+"pos": "n",
+"def": "a native or inhabitant of Iraq",
+"bn": "ইরাকী",
+"ex": "the majority of Iraqi are Arab Shiite Muslims although Sunni Muslims control the government"
+},
+{
+"w": "Irish",
+"pos": "n",
+"def": "people of Ireland or of Irish extraction",
+"bn": "আয়াল্যাণ্ড সংক্রান্ত",
+"ex": "Irish is the first official and national language of Ireland"
+},
+{
+"w": "Islam",
+"pos": "n",
+"def": "the civilization of Muslims collectively which is governed by the Muslim religion",
+"bn": "ইসলাম",
+"ex": "Islam is predominant in northern Africa, the Middle East, Pakistan, and Indonesia"
+},
+{
+"w": "Islamic",
+"pos": "adj",
+"def": "of or relating to or supporting Islamism",
+"bn": "ইসলামি",
+"ex": "Islamic art"
+},
+{
+"w": "Israeli",
+"pos": "n",
+"def": "a native or inhabitant of Israel",
+"bn": "ইজরায়েলী",
+"ex": "She is an Israeli scientist."
+},
+{
+"w": "Italian",
+"pos": "n",
+"def": "a native or inhabitant of Italy",
+"bn": "ইতালিয়",
+"ex": "The tour group asked their questions in Italian, and their tour guide translated"
+},
+{
+"w": "Japanese",
+"pos": "n",
+"def": "a native or inhabitant of Japan",
+"bn": "জাপানী",
+"ex": "I’ve been studying Japanese for three years, and I still can’t order pizza in Tokyo!"
+},
+{
+"w": "jar",
+"pos": "n",
+"def": "a cylindrical vessel, typically used for storing food",
+"bn": "বিরোধী হওয়া",
+"ex": "he drank a jar of beer",
+"ipa": "/dʒɐː/"
+},
+{
+"w": "jaw",
+"pos": "n",
+"def": "One of the bones, usually bearing teeth, which form the framework of the mouth.",
+"bn": "চোয়াল",
+"ex": "His jaw dropped in amazement.",
+"ipa": "/d͡ʒɔː/"
+},
+{
+"w": "jealous",
+"pos": "adj",
+"def": "showing extreme cupidity; painfully desirous of another's advantages",
+"bn": "ঈর্শান্বিত",
+"ex": "For you must not worship any other god, for the Lord, whose name is Jehovah, is a jealous God. —Exodus 34:14 (NET)",
+"ipa": "/ˈdʒɛləs/"
+},
+{
+"w": "jewelry",
+"pos": "n",
+"def": "Collectively, personal ornamentation such as rings, necklaces, brooches and bracelets, made of precious metals and sometimes set with gemstones.",
+"bn": "জহরত",
+"ex": "She had more jewellery ornamented about her than any three ladies needed."
+},
+{
+"w": "Jewish",
+"pos": "adj",
+"def": "of or relating to Jews or their culture or religion",
+"bn": "ইহুদি",
+"ex": "He is Jewish"
+},
+{
+"w": "jungle",
+"pos": "n",
+"def": "a location marked by an intense competition and struggle for survival",
+"bn": "জঙ্গল",
+"ex": "It’s a jungle out there.",
+"ipa": "/ˈdʒʌŋ.ɡ(ə)l/"
+},
+{
+"w": "junk",
+"pos": "n",
+"def": "the remains of something that has been destroyed or broken up",
+"bn": "যে চীনদেশীয় পালতোলা নৌকার তলদেশ চেপটা",
+"ex": "junk fish; junk trees",
+"ipa": "/dʒʌŋk/"
+},
+{
+"w": "juror",
+"pos": "n",
+"def": "someone who serves (or waits to be called to serve) on a jury",
+"bn": "নির্ণায়ক সভ্য",
+"ex": "The juror listened carefully.",
+"ipa": "/ˈdʒʊəɹɔɹ/"
+},
+{
+"w": "killer",
+"pos": "n",
+"def": "someone who causes the death of a person or animal",
+"bn": "হত্যাকারী",
+"ex": "Carbon monoxide is a silent killer.",
+"ipa": "/ˈkɪlə(ɹ)/"
+},
+{
+"w": "kinda",
+"pos": "adv",
+"def": "to some (great or small) extent",
+"bn": "ধরণ",
+"ex": "I rather regret that I cannot attend",
+"ipa": "/ˈkaɪndə/"
+},
+{
+"w": "known",
+"pos": "adj",
+"def": "apprehended with certainty",
+"bn": "পরিচিত",
+"ex": "He was a known pickpocket.",
+"ipa": "/nəʊn/"
+},
+{
+"w": "Korean",
+"pos": "n",
+"def": "a native or inhabitant of Korea who speaks the Korean language",
+"bn": "কোরিয়ান",
+"ex": "Korean food is very popular."
+},
+{
+"w": "Latin",
+"pos": "n",
+"def": "any dialect of the language of ancient Rome",
+"bn": "প্রাচীন রোমের ভাষা",
+"ex": "This appears incontestably from the manner in which the Latins wrote Greek words and names"
+},
+{
+"w": "laundry",
+"pos": "n",
+"def": "garments or white goods that can be cleaned by laundering",
+"bn": "লন্ড্রি",
+"ex": "You've left your dirty laundry all over the house.",
+"ipa": "/ˈlɑn.dɹi/"
+},
+{
+"w": "lawmaker",
+"pos": "n",
+"def": "a maker of laws; someone who gives a code of laws",
+"bn": "বিধানকর্তা",
+"ex": "Lawmakers passed a new law."
+},
+{
+"w": "learner",
+"pos": "n",
+"def": "someone (especially a child) who learns (as from a teacher) or takes up knowledge or beliefs",
+"bn": "শিক্ষার্থী",
+"ex": "She’s still a learner, so she’s prone to making mistakes.",
+"ipa": "/ˈlɜɹnəɹ/"
+},
+{
+"w": "legally",
+"pos": "adv",
+"def": "by law; conforming to the law",
+"bn": "আইনত",
+"ex": "You can legally park in the lot on weekends without paying the fee, they won't ticket you.",
+"ipa": "/ˈliːɡəli/"
+},
+{
+"w": "liar",
+"pos": "n",
+"def": "a person who has lied or who lies repeatedly",
+"bn": "মিথ্যাবাদী",
+"ex": "He simply said, \"We know, the Big Satan is a big liar.\"",
+"ipa": "/ˈlaɪ.ə/"
+},
+{
+"w": "lieutenant",
+"pos": "n",
+"def": "A person who manages or executes the plans and directives of another, more senior person; a manager to their director",
+"bn": "লেফটেন্যান্ট",
+"ex": "The lieutenant took charge when the captain was away.",
+"ipa": "/ləˈtɛnənt/"
+},
+{
+"w": "lightly",
+"pos": "adv",
+"def": "without good reason",
+"bn": "আস্তে",
+"ex": "As a teacher, I don't take rudeness in class lightly.",
+"ipa": "/ˈlaɪtli/"
+},
+{
+"w": "lightning",
+"pos": "n",
+"def": "A flash of light produced by short-duration, high-voltage discharge of electricity within a cloud, between clouds, or between a cloud and the earth.",
+"bn": "বিদ্যুতের ঝলক",
+"ex": "Although we did not see the lightning, we did hear the thunder.",
+"ipa": "/ˈlaɪt.nɪŋ/"
+},
+{
+"w": "locker",
+"pos": "n",
+"def": "A type of storage compartment with a lock, usually used to store clothing, equipment, or books.",
+"bn": "জিনিসপত্র রাখার জন্য ড্রয়ার",
+"ex": "The student placed her books in her locker when she arrived at school."
+},
+{
+"w": "longtime",
+"pos": "adj",
+"def": "Having endured for a long period of time.",
+"bn": "বহুদিন",
+"ex": "My longtime friend, since birth actually, called and gently broke the bad news to me."
+},
+{
+"w": "loser",
+"pos": "n",
+"def": "A person who loses; one who fails to win or thrive.",
+"bn": "অভাগা",
+"ex": "He was always a good loser.",
+"ipa": "/luzɚ/"
+},
+{
+"w": "lots",
+"pos": "n",
+"def": "A large quantity or number; a great deal.",
+"bn": "প্রচুর",
+"ex": "If I were in charge, I'd fire the lot of them.",
+"ipa": "/lɒts/"
+},
+{
+"w": "loving",
+"pos": "adj",
+"def": "feeling or showing love and affection",
+"bn": "স্নেহপূর্ণ",
+"ex": "loving parents",
+"ipa": "/ˈlʌvɪŋ/"
+},
+{
+"w": "lyrics",
+"pos": "n",
+"def": "The words to a song (or other vocal music)",
+"bn": "গানের কথা",
+"ex": "The lyric in line 3 doesn't rhyme.",
+"ipa": "/ˈlɪɹ.ɪks/"
+},
+{
+"w": "ma'am",
+"pos": "n",
+"def": "a woman of refinement",
+"bn": "ঠাকরূণ",
+"ex": "Later, Mrs Grey was sitting in her favourite tea shop. “Would madam like the usual cream cakes and patisserie with her tea?” the waitress asked.",
+"ipa": "/mæm/"
+},
+{
+"w": "makeup",
+"pos": "n",
+"def": "Cosmetics; colorants and other substances applied to the skin to alter its appearance.",
+"bn": "মেকআপ",
+"ex": "She is wearing a lot of makeup."
+},
+{
+"w": "mama",
+"pos": "n",
+"def": "informal terms for a mother",
+"bn": "মাগো",
+"ex": "I love the cookies which mama bakes me every week",
+"ipa": "/məˈmɑː/"
+},
+{
+"w": "marijuana",
+"pos": "n",
+"def": "A drug smoked or ingested for euphoric effect, cannabis.",
+"bn": "গাঁজা",
+"ex": "After smoking a bowl of that fine marijuana, they ate some brownies.",
+"ipa": "/ˌmæɹɪˈwɑː.nə/"
+},
+{
+"w": "math",
+"pos": "n",
+"def": "a science (or group of related sciences) dealing with the logic of quantity and shape and arrangement",
+"bn": "গণিত",
+"ex": "They needed to take two more maths in order to graduate.",
+"ipa": "/mɑːθ/"
+},
+{
+"w": "mentally",
+"pos": "adv",
+"def": "in your mind",
+"bn": "মানসিকভাবে",
+"ex": "he suffered mentally",
+"ipa": "/ˈmɛntəli/"
+},
+{
+"w": "Mexican",
+"pos": "n",
+"def": "a native or inhabitant of Mexico",
+"bn": "মেক্সিকান",
+"ex": "Painala was in the Mexican province of Coatzacualco: she was accordingly able to speak Mexican"
+},
+{
+"w": "mm",
+"pos": "n",
+"def": "a metric unit of length equal to one thousandth of a meter",
+"bn": "মিমি",
+"ex": "July is my favourite month."
+},
+{
+"w": "mm-hmm",
+"pos": "interj",
+"def": "Yes; an expression of agreement",
+"bn": "হুম",
+"ex": "Mm-hmm, I agree."
+},
+{
+"w": "mmm",
+"pos": "interj",
+"def": "An expression used to show contentment for something",
+"bn": "উম্",
+"ex": "Mmm, this is a tasty pie!",
+"ipa": "/m̩ː/"
+},
+{
+"w": "mommy",
+"pos": "n",
+"def": "informal terms for a mother",
+"bn": "মা",
+"ex": "Mommy, can I have some water?"
+},
+{
+"w": "murderer",
+"pos": "n",
+"def": "a criminal who commits homicide (who performs the unlawful premeditated killing of another human being)",
+"bn": "খুনী",
+"ex": "The murderer was sent to prison.",
+"ipa": "/ˈmɜːdəɹə/"
+},
+{
+"w": "Muslim",
+"pos": "n",
+"def": "a believer in or follower of Islam",
+"bn": "মুসলিম",
+"ex": "Muslims invented the concept of zero, which is a foundation for the numbering system used throughout the world"
+},
+{
+"w": "narrator",
+"pos": "n",
+"def": "someone who tells a story",
+"bn": "কথক",
+"ex": "The narrator tells the story.",
+"ipa": "/nəˈɹeɪtə/"
+},
+{
+"w": "navy",
+"pos": "n",
+"def": "A country's entire sea force, including ships and personnel.",
+"bn": "নৌবাহিনী",
+"ex": "People who get seasick easily shouldn't join the navy",
+"ipa": "/ˈneɪvi/"
+},
+{
+"w": "nonprofit",
+"pos": "n",
+"def": "An organization that exists for reasons other than to make a profit, such as a charitable, educational or service organization.",
+"bn": "আয়হীন",
+"ex": "Employees of a nonprofit rarely make as much as greedy counterparts in the commercial world."
+},
+{
+"w": "northeast",
+"pos": "n",
+"def": "The compass point halfway between north and east, specifically 45°, abbreviated as NE.",
+"bn": "উত্তরপূর্বকোণ",
+"ex": "The task of discussing priority concerns for this region is complicated by the fact that there are essentially two rural northeasts"
+},
+{
+"w": "northwest",
+"pos": "n",
+"def": "The compass point halfway between north and west, bearing 315°, abbreviated as NW.",
+"bn": "বায়ুকোণ",
+"ex": "The wind came from the northwest."
+},
+{
+"w": "oak",
+"pos": "n",
+"def": "A deciduous tree with distinctive deeply lobed leaves, acorns, and notably strong wood, typically of England and northeastern North America, included in genus Quercus.",
+"bn": "ওক গাছ",
+"ex": "great oaks grow from little acorns",
+"ipa": "/əʊk/"
+},
+{
+"w": "officially",
+"pos": "adv",
+"def": "in an official role",
+"bn": "আনুষ্ঠানিকভাবে",
+"ex": "That’s it! I’m officially outraged.",
+"ipa": "/əˈfɪʃəli/"
+},
+{
+"w": "olive",
+"pos": "n",
+"def": "A tree, Olea europaea, cultivated since ancient times in the Mediterranean for its fruit and the oil obtained from it.",
+"bn": "জলপাই",
+"ex": "Olives grow on trees in the Mediterranean.",
+"ipa": "/ˈɒlɪv/"
+},
+{
+"w": "Olympic",
+"pos": "adj",
+"def": "of or relating to the Olympic Games",
+"bn": "অলিম্পিক ক্রীড়ানুষ্ঠান-সংক্রান্ত",
+"ex": "Olympic winners"
+},
+{
+"w": "Olympics",
+"pos": "n",
+"def": "the modern revival of the ancient games held once every 4 years in a selected country",
+"bn": "অলিম্পিকের",
+"ex": "The Olympics are held every four years."
+},
+{
+"w": "omit",
+"pos": "v",
+"def": "prevent from being included or considered or accepted",
+"bn": "বর্জন করা",
+"ex": "The bad results were excluded from the report",
+"ipa": "/oʊˈmɪt/"
+},
+{
+"w": "ooh",
+"pos": "v",
+"def": "express admiration and pleasure by uttering ‘ooh’ or ‘aah’",
+"bn": "বিস্ময়",
+"ex": "They oohed and aahed when they unwrapped the presents",
+"ipa": "/uː/"
+},
+{
+"w": "operating",
+"pos": "adj",
+"def": "involved in a kind of operation",
+"bn": "অপারেটিং",
+"ex": "Don't touch the operating machinery.",
+"ipa": "/ˈɒpəɹeɪtɪŋ/"
+},
+{
+"w": "orbit",
+"pos": "n",
+"def": "A circular or elliptical path of one object around another object, particularly in astronomy and space travel.",
+"bn": "গ্রহ",
+"ex": "The Moon's orbit around the Earth takes nearly one month to complete.",
+"ipa": "/ˈɔː(ɹ)bɪt/"
+},
+{
+"w": "ounce",
+"pos": "n",
+"def": "An avoirdupois ounce, weighing 1/16 of an avoirdupois pound, or 28.3495 grams.",
+"bn": "ওজনের একক",
+"ex": "He didn't feel even an ounce of regret for his actions.",
+"ipa": "/aʊns/"
+},
+{
+"w": "pal",
+"pos": "n",
+"def": "a close friend who accompanies their buddies in their activities",
+"bn": "সাথী",
+"ex": "Little Timmy's out playing with his pals.",
+"ipa": "/pal/"
+},
+{
+"w": "Palestinian",
+"pos": "n",
+"def": "a descendant of the Arabs who inhabited Palestine",
+"bn": "ফিলিস্তিনিয়",
+"ex": "He is a Palestinian doctor."
+},
+{
+"w": "pant",
+"pos": "n",
+"def": "the noise made by a short puff of steam (as from an engine)",
+"bn": "হাঁফাইতে হাঁফাইতে ছোটা",
+"ex": "he had a sharp crease in his trousers",
+"ipa": "/pænt/"
+},
+{
+"w": "PC",
+"pos": "n",
+"def": "a small digital computer based on a microprocessor and designed to be used by one person at a time",
+"bn": "পিসি",
+"ex": "I’d like another piece of pie."
+},
+{
+"w": "peanut",
+"pos": "n",
+"def": "underground pod of the peanut vine",
+"bn": "চিনাবাদাম",
+"ex": "He always liked eating peanuts along with tea before biscuits came into his life",
+"ipa": "/ˈpiːˌnʌt/"
+},
+{
+"w": "peel",
+"pos": "n",
+"def": "The skin or outer layer of a fruit, vegetable, etc.",
+"bn": "খোসা",
+"ex": "The orange peel is thick.",
+"ipa": "/piːl/"
+},
+{
+"w": "perceived",
+"pos": "adj",
+"def": "detected by instinct or inference rather than by recognized perceptual cues",
+"bn": "অনুভূত",
+"ex": "The perceived wisdom is that people do not go in large numbers to black-and-white movies anymore",
+"ipa": "/pəˈsiːvd/"
+},
+{
+"w": "performer",
+"pos": "n",
+"def": "One who performs for, or entertains, an audience.",
+"bn": "শিল্পী",
+"ex": "The performer sang three songs on stage.",
+"ipa": "/pəˈfɔːmə/"
+},
+{
+"w": "pickup",
+"pos": "n",
+"def": "a light truck with an open body and low sides and a tailboard",
+"bn": "পিক",
+"ex": "At lunch we had a game of pickup hockey."
+},
+{
+"w": "pie",
+"pos": "n",
+"def": "a prehistoric unrecorded language that was the ancestor of all Indo-European languages",
+"bn": "পাই",
+"ex": "The family had steak and kidney pie for dinner and cherry pie for dessert.",
+"ipa": "/paɪ/"
+},
+{
+"w": "pillow",
+"pos": "n",
+"def": "A soft cushion used to support the head in bed.",
+"bn": "মাথার বালিশ",
+"ex": "She slept with her head on the pillow",
+"ipa": "/ˈpɪləʊ/"
+},
+{
+"w": "pine",
+"pos": "n",
+"def": "Any coniferous tree of the genus Pinus.",
+"bn": "আকুলভাবে আকাঙ্খা করা",
+"ex": "The northern slopes were covered mainly in pine.",
+"ipa": "/paɪn/"
+},
+{
+"w": "piss",
+"pos": "n",
+"def": "liquid excretory product",
+"bn": "প্রস্রাব",
+"ex": "This toilet is disgusting. There's piss all over the floor.",
+"ipa": "/pɪs/"
+},
+{
+"w": "pitcher",
+"pos": "n",
+"def": "A wide-mouthed, deep vessel for holding liquids, with a spout or protruding lip and a handle; a water jug or jar with a large ear or handle.",
+"bn": "বড় কলিস",
+"ex": "There was a picture hanging above the fireplace.",
+"ipa": "/ˈpɪtʃə/"
+},
+{
+"w": "pizza",
+"pos": "n",
+"def": "A baked Italian dish of a thinly rolled bread dough crust typically topped before baking with tomato sauce, cheese and other ingredients such as meat, vegetables or fruit",
+"bn": "পিজা",
+"ex": "Want to go out for pizza tonight?",
+"ipa": "/ˈpiːt.sə/"
+},
+{
+"w": "playoff",
+"pos": "n",
+"def": "any final competition to determine a championship",
+"bn": "প্লে-অফ",
+"ex": "Our team won the playoff game."
+},
+{
+"w": "pm",
+"pos": "adv",
+"def": "After noon (used after a time to indicate it is between noon and midnight, i.e., in the afternoon, evening or night as opposed to the morning)",
+"bn": "অপরাহ্ণ",
+"ex": "let's meet at 8 P.M."
+},
+{
+"w": "poorly",
+"pos": "adv",
+"def": "In a poor manner or condition; without plenty, or sufficiency, or suitable provision for comfort.",
+"bn": "দুর্বল",
+"ex": "He plays tennis poorly.",
+"ipa": "/ˈpɔː(r)li/"
+},
+{
+"w": "pope",
+"pos": "n",
+"def": "An honorary title of the Roman Catholic bishop of Rome as father and head of his church, a sovereign of the Vatican city state.",
+"bn": "ধর্মযাজক",
+"ex": "The Pope lives in the Vatican.",
+"ipa": "/pəʊp/"
+},
+{
+"w": "porch",
+"pos": "n",
+"def": "A covered and enclosed entrance to a building, whether taken from the interior, and forming a sort of vestibule within the main wall, or projecting without and with a separate roof.",
+"bn": "বারান্দা",
+"ex": "He sat on his porch, waiting for his friend to come over",
+"ipa": "/pɔːtʃ/"
+},
+{
+"w": "pork",
+"pos": "n",
+"def": "The meat of a pig; swineflesh.",
+"bn": "শূকরমাংস",
+"ex": "The cafeteria serves pork on Tuesdays.",
+"ipa": "/pɔːk/"
+},
+{
+"w": "practically",
+"pos": "adv",
+"def": "almost; nearly",
+"bn": "কার্যকরীভাবে",
+"ex": "He was practically uneducated, barely able to read and write a simple sentence.",
+"ipa": "/ˈpɹæktɪkli/"
+},
+{
+"w": "proceedings",
+"pos": "n",
+"def": "(law) the institution of a sequence of steps by which legal judgments are invoked",
+"bn": "কার্যধারা",
+"ex": "a cautious or a violent proceeding",
+"ipa": "/pɹəˈsiːd.ɪŋz/"
+},
+{
+"w": "prophet",
+"pos": "n",
+"def": "Someone who speaks by divine inspiration.",
+"bn": "ভাববাদী",
+"ex": "Muslims believe that Muhammad was the final prophet sent to mankind.",
+"ipa": "/ˈpɹɒf.ɪt/"
+},
+{
+"w": "proposed",
+"pos": "adj",
+"def": "Suggested or planned but not yet implemented",
+"bn": "প্রস্তাবিত",
+"ex": "We discussed the proposed budget for the upcoming fiscal year",
+"ipa": "/pɹəˈpəʊzd/"
+},
+{
+"w": "provided",
+"pos": "conj",
+"def": "Only if (the stipulation that follows is true)",
+"bn": "শর্তে",
+"ex": "You can go to the party provided you finish all your homework first.",
+"ipa": "/pɹəˈvaɪdɪd/"
+},
+{
+"w": "provider",
+"pos": "n",
+"def": "One who, or that which, provides a service, commodity, or the means for subsistence.",
+"bn": "প্রদানকারী",
+"ex": "The provider gives internet to our home."
+},
+{
+"w": "publicly",
+"pos": "adv",
+"def": "In public, openly, in an open and public manner.",
+"bn": "প্রকাশ্যে",
+"ex": "she admitted publicly to being a communist",
+"ipa": "/ˈpʌblɪkli/"
+},
+{
+"w": "purse",
+"pos": "n",
+"def": "A small bag for carrying money.",
+"bn": "ভ্যানিটি ব্যাগ",
+"ex": "she reached into her bag and found a comb",
+"ipa": "/pɜːs/"
+},
+{
+"w": "quarterback",
+"pos": "n",
+"def": "An offensive back whose primary job is to pass the ball in a play.",
+"bn": "পরিকল্পনা করা",
+"ex": "quarterback is the most important position on the team"
+},
+{
+"w": "railroad",
+"pos": "n",
+"def": "The transportation system comprising such roads and vehicles fitted to travel on the rails, usually with several vehicles connected together in a train.",
+"bn": "রেলপথ",
+"ex": "Many railroads roughly follow the trace of older land - and/or water roads",
+"ipa": "/ˈɹeɪlɹəʊd/"
+},
+{
+"w": "ranch",
+"pos": "n",
+"def": "A large plot of land used for raising cattle, sheep or other livestock.",
+"bn": "গবাদি পশুর খামার",
+"ex": "They keep horses on the ranch.",
+"ipa": "/ɹɑːntʃ/"
+},
+{
+"w": "re",
+"pos": "n",
+"def": "a rare heavy polyvalent metallic element that resembles manganese chemically and is used in some alloys; is obtained as a by-product in refining molybdenum",
+"bn": "বিষয়ে",
+"ex": "gg, no re'",
+"ipa": "/ɹeɪ/"
+},
+{
+"w": "re-election",
+"pos": "n",
+"def": "The act of being elected after already being elected once, and already having served out one's first term.",
+"bn": "পুনর্নির্বাচন",
+"ex": "She won re-election in 2020."
+},
+{
+"w": "regarding",
+"pos": "prep",
+"def": "About; concerning",
+"bn": "সংক্রান্ত",
+"ex": "I have a question regarding my exam.",
+"ipa": "/ɹɪˈɡɑːdɪŋ/"
+},
+{
+"w": "remaining",
+"pos": "adj",
+"def": "not used up",
+"bn": "অবশিষ্ট",
+"ex": "May I have the only remaining cake?",
+"ipa": "/ɹɪˈmeɪnɪŋ/"
+},
+{
+"w": "rep",
+"pos": "n",
+"def": "informal abbreviation of ‘representative’",
+"bn": "পর্দা",
+"ex": "Try not to make it easy for the tabloids to ruin your rep",
+"ipa": "/ɹɛp/"
+},
+{
+"w": "repeatedly",
+"pos": "adv",
+"def": "Done several times or in repetition",
+"bn": "বারবার",
+"ex": "He repeatedly violated the court order, and shall now be punished.",
+"ipa": "/ɹɪˈpiːtɪdli/"
+},
+{
+"w": "Republican",
+"pos": "n",
+"def": "a member of the Republican Party",
+"bn": "রিপাবলিকান",
+"ex": "He is a Republican voter.",
+"ipa": "/ɹɪˈpʌblɪkən/"
+},
+{
+"w": "required",
+"pos": "adj",
+"def": "necessary for relief or supply",
+"bn": "প্রয়োজনীয়",
+"ex": "provided them with all things needful",
+"ipa": "/ɹɪˈkwaɪəd/"
+},
+{
+"w": "respondent",
+"pos": "n",
+"def": "A defendant, especially in a case instituted by a petition or in appellate and divorce proceedings.",
+"bn": "উত্তরদাতা",
+"ex": "The respondent answered all the questions."
+},
+{
+"w": "retailer",
+"pos": "n",
+"def": "a merchant who sells goods at retail",
+"bn": "খুচরা বিক্রেতা",
+"ex": "The retailer sells clothes in the market."
+},
+{
+"w": "rider",
+"pos": "n",
+"def": "One who rides, often on a horse or a motorcycle.",
+"bn": "অশ্বারোহী",
+"ex": "The rider fell off the horse.",
+"ipa": "/ˈɹaɪ.də(ɹ)/"
+},
+{
+"w": "ridge",
+"pos": "n",
+"def": "a long narrow natural elevation or striation",
+"bn": "শৈলশিরা",
+"ex": "The plough threw up ridges of earth between the furrows.",
+"ipa": "/ɹɪdʒ/"
+},
+{
+"w": "rolling",
+"pos": "adj",
+"def": "uttered with a trill",
+"bn": "ঘূর্ণায়মান",
+"ex": "she used rolling r's as in Spanish",
+"ipa": "/ˈɹəʊlɪŋ/"
+},
+{
+"w": "Roman",
+"pos": "n",
+"def": "a resident of modern Rome",
+"bn": "রোমের অধিবাসী",
+"ex": "She is a Roman living in Rome.",
+"ipa": "/ˈɹəʊmən/"
+},
+{
+"w": "rookie",
+"pos": "n",
+"def": "an awkward and inexperienced youth",
+"bn": "সেনাবাহিনীতে সদ্য ভর্তি-হওয়া সৈন্য",
+"ex": "When starting a garden, don't make the rookie mistake of planting your seedlings too close together",
+"ipa": "/ˈɹʊki/"
+},
+{
+"w": "rumor",
+"pos": "n",
+"def": "A statement or claim of questionable accuracy, from no known reliable source, usually spread by word of mouth.",
+"bn": "গুজব",
+"ex": "There's a rumor going round that he's going to get married.",
+"ipa": "/ˈɹuːmə(ɹ)/"
+},
+{
+"w": "Russian",
+"pos": "n",
+"def": "a native or inhabitant of Russia",
+"bn": "রাশিয়ার অধিবাসী",
+"ex": "Ok, I do think I am starting to get used to it, but you have to admit, if youve"
+},
+{
+"w": "safely",
+"pos": "adv",
+"def": "In a safe manner; without risk; using caution above all else.",
+"bn": "নিরাপদে",
+"ex": "we are safely out of there",
+"ipa": "/ˈseɪfli/"
+},
+{
+"w": "sales",
+"pos": "n",
+"def": "An exchange of goods or services for currency or credit.",
+"bn": "বিক্রয়",
+"ex": "He celebrated after the sale of company.",
+"ipa": "/seɪlz/"
+},
+{
+"w": "salmon",
+"pos": "n",
+"def": "One of several species of fish, typically of the Salmoninae subfamily, brownish above with silvery sides and delicate pinkish-orange flesh; they ascend rivers to spawn.",
+"bn": "স্যামন মাছ",
+"ex": "We ate salmon for dinner.",
+"ipa": "/ˈsɑmən/"
+},
+{
+"w": "scout",
+"pos": "n",
+"def": "A person sent out to gain and bring in tidings; especially, one employed in war to gain information about the enemy and ground.",
+"bn": "সামরিক ইঃ অনুসন্ধান কার্য",
+"ex": "So we took a scout, very much pleased with the manner and conversation of the passengers",
+"ipa": "/skʌʊt/"
+},
+{
+"w": "senate",
+"pos": "n",
+"def": "In some bicameral legislative systems, the upper house or chamber.",
+"bn": "সেনেট",
+"ex": "Before the Tyrant's throneAll night his aged Senate sate",
+"ipa": "/ˈsɛnət/"
+},
+{
+"w": "sensor",
+"pos": "n",
+"def": "A device or organ that detects certain external stimuli and responds in a distinctive manner.",
+"bn": "সেন্সর",
+"ex": "The smoke sensor triggered the alarm",
+"ipa": "/ˈsɛn.sə/"
+},
+{
+"w": "sergeant",
+"pos": "n",
+"def": "UK army rank with NATO code OR-6, senior to corporal and junior to warrant officer ranks.",
+"bn": "পুলিশ সার্জেন্ট",
+"ex": "sergeant surgeon, i.e. a servant, or attendant, surgeon",
+"ipa": "/ˈsɑː.dʒənt/"
+},
+{
+"w": "serving",
+"pos": "n",
+"def": "an individual quantity of food or drink taken as part of a meal",
+"bn": "ভজনা",
+"ex": "the helpings were all small",
+"ipa": "/ˈsɜːvɪŋ/"
+},
+{
+"w": "seventh",
+"pos": "n",
+"def": "One of seven equal parts of a whole.",
+"bn": "সপ্তম",
+"ex": "Today is the seventh day of the month.",
+"ipa": "/ˈsɛv.ənθ/"
+},
+{
+"w": "sexually",
+"pos": "adv",
+"def": "By means of sexual intercourse.",
+"bn": "যৌন বিচারে",
+"ex": "A parrot is a sexually reproducing organism."
+},
+{
+"w": "shared",
+"pos": "adj",
+"def": "have in common; held or experienced in common",
+"bn": "ভাগ",
+"ex": "two shared valence electrons forming a bond between adjacent nuclei",
+"ipa": "/ˈʃɛə(ɹ)d/"
+},
+{
+"w": "sheriff",
+"pos": "n",
+"def": "(High Sheriff) An official of a shire or county office, responsible for carrying out court orders, law enforcement and other duties.",
+"bn": "শেরিফ",
+"ex": "The sheriff caught the thief.",
+"ipa": "/ˈʃɛɹəf/"
+},
+{
+"w": "shield",
+"pos": "n",
+"def": "a protective covering or structure",
+"bn": "ঢাল",
+"ex": "Knock go and come; God's vassals drop and die; And sword and shield, In bloody field, Doth win immortal fame",
+"ipa": "/ʃiːld/"
+},
+{
+"w": "shit",
+"pos": "n",
+"def": "obscene terms for feces",
+"bn": "বিষ্ঠা",
+"ex": "I stepped in shit on the road.",
+"ipa": "/ʃɪt/"
+},
+{
+"w": "shove",
+"pos": "n",
+"def": "the act of shoving (giving a push to someone or something)",
+"bn": "ঠেলা",
+"ex": "he gave the door a shove",
+"ipa": "/ʃʌv/"
+},
+{
+"w": "sidebar",
+"pos": "n",
+"def": "A short news story printed alongside a larger one.",
+"bn": "পার্শ্ব সংবাদ",
+"ex": "Read the sidebar for more details."
+},
+{
+"w": "sidewalk",
+"pos": "n",
+"def": "A footpath, usually paved, at the side of a road for the use of pedestrians; a pavement (UK) or footpath (Australia, New Zealand)",
+"bn": "ফুটপাথ",
+"ex": "Stay on the sidewalk",
+"ipa": "/ˈsaɪdwɔːk/"
+},
+{
+"w": "sixth",
+"pos": "n",
+"def": "One of six equal parts of a whole.",
+"bn": "ষষ্ঠ",
+"ex": "On the moon, however the weight of a pound-mass (lb or lbm) is only about one sixth of a pound-force (lbf)",
+"ipa": "/sɪk(s)θ/"
+},
+{
+"w": "sleeve",
+"pos": "n",
+"def": "The part of a garment that covers the arm.",
+"bn": "আস্তিন",
+"ex": "The sleeves on my coat are too long",
+"ipa": "/sliːv/"
+},
+{
+"w": "sneak",
+"pos": "n",
+"def": "a person who is regarded as underhanded and furtive and contemptible",
+"bn": "হীন আচরণ করা",
+"ex": "My little brother is such a sneak; yesterday I caught him trying to look through my diary.",
+"ipa": "/sniːk/"
+},
+{
+"w": "soda",
+"pos": "n",
+"def": "Carbonated water (water impregnated with pressurised carbon dioxide, originally made with sodium bicarbonate).",
+"bn": "সাবান",
+"ex": "in New England they call sodas ‘tonics’",
+"ipa": "/ˈsəʊdə/"
+},
+{
+"w": "softly",
+"pos": "adv",
+"def": "with low volume",
+"bn": "ধীরে ধীরে",
+"ex": "speak softly but carry a big stick",
+"ipa": "/ˈsɑftli/"
+},
+{
+"w": "someday",
+"pos": "adv",
+"def": "Sometime; at some unspecified time in the future.",
+"bn": "কোনদিন",
+"ex": "someday you will understand my actions"
+},
+{
+"w": "southeast",
+"pos": "n",
+"def": "The direction of the cardinal compass point halfway between south and east, specifically 135°, abbreviated as SE.",
+"bn": "দক্ষিণ - পূর্ব",
+"ex": "The wind blew from the southeast."
+},
+{
+"w": "southwest",
+"pos": "n",
+"def": "The compass point halfway between south and west, specifically 225°, abbreviated as SW.",
+"bn": "নৈর্ঋত",
+"ex": "The sun sets in the southwest.",
+"ipa": "/saʊˈwɛst/"
+},
+{
+"w": "Soviet",
+"pos": "adj",
+"def": "Pertaining to the Soviet Union or its constituent republics.",
+"bn": "সোভিয়েত",
+"ex": "Soviet leaders",
+"ipa": "/ˈsɒ.vi.ət/"
+},
+{
+"w": "spanish",
+"pos": "adj",
+"def": "of or relating to or characteristic of Spain or the people of Spain",
+"bn": "স্পেনিয়",
+"ex": "Spanish music",
+"ipa": "/ˈspæn.ɪʃ/"
+},
+{
+"w": "spit",
+"pos": "n",
+"def": "a narrow strip of land that juts out into the sea",
+"bn": "থুতু",
+"ex": "I don't mean this as a slam, but you can be really impatient sometimes.",
+"ipa": "/spɪt/"
+},
+{
+"w": "starter",
+"pos": "n",
+"def": "A player in the lineup of players that a team fields at the beginning of a game.",
+"bn": "স্টার্টার",
+"ex": "He is a starter for his football team.",
+"ipa": "/ˈstɑːtə(ɹ)/"
+},
+{
+"w": "starting",
+"pos": "adj",
+"def": "(especially of eyes) bulging or protruding as with fear",
+"bn": "শুরু",
+"ex": "with eyes starting from their sockets",
+"ipa": "/ˈstɑːtɪŋ/"
+},
+{
+"w": "statute",
+"pos": "n",
+"def": "an act passed by a legislative body",
+"bn": "সংবিধি",
+"ex": "The new statute limited working hours",
+"ipa": "/ˈstætʃuːt/"
+},
+{
+"w": "steak",
+"pos": "n",
+"def": "Beefsteak, a slice of beef, broiled or cut for broiling.",
+"bn": "স্টেক",
+"ex": "He ordered a steak for dinner.",
+"ipa": "/steɪk/"
+},
+{
+"w": "streak",
+"pos": "n",
+"def": "A continuous series of like events.",
+"bn": "বিদ্যুত-চমকবত্",
+"ex": "Nicklaus had a run of birdies",
+"ipa": "/stɹiːk/"
+},
+{
+"w": "sunlight",
+"pos": "n",
+"def": "the rays of the sun",
+"bn": "সূর্যালোক",
+"ex": "Sunlight on the skin gives you vitamin D.",
+"ipa": "/ˈsʌnˌlaɪt/"
+},
+{
+"w": "sunny",
+"pos": "adj",
+"def": "bright and pleasant; promoting a feeling of cheer",
+"bn": "হাসিখুশি",
+"ex": "Whilst it may be sunny today, the weather forecast is predicting rain.",
+"ipa": "/ˈsʌni/"
+},
+{
+"w": "sunset",
+"pos": "n",
+"def": "The time of day when the sun disappears below the western horizon.",
+"bn": "সূর্যাস্ত",
+"ex": "We watched the sunset from the beach.",
+"ipa": "/ˈsʌnˌsɛt/"
+},
+{
+"w": "supposed",
+"pos": "adj",
+"def": "required or under orders",
+"bn": "অনুমিত",
+"ex": "I'm supposed to be there at ten",
+"ipa": "/spoʊst/"
+},
+{
+"w": "sweat",
+"pos": "n",
+"def": "salty fluid secreted by sweat glands",
+"bn": "ঘাম",
+"ex": "Just thinking about the interview tomorrow puts me into a nervous sweat.",
+"ipa": "/swɛt/"
+},
+{
+"w": "sweetheart",
+"pos": "n",
+"def": "A person very much liked or loved by someone, especially when both partners are young.",
+"bn": "প্রণয়ী",
+"ex": "John married his high-school sweetheart in 1981.",
+"ipa": "/ˈswiːtˌhɑːt/"
+},
+{
+"w": "Syrian",
+"pos": "n",
+"def": "a native or inhabitant of Syria",
+"bn": "সিরিয়",
+"ex": "Many Syrian families moved to Europe."
+},
+{
+"w": "tab",
+"pos": "n",
+"def": "A restaurant bill.",
+"bn": "ট্যাব",
+"ex": "How many tabs are open in your Web browser?",
+"ipa": "/tæb/"
+},
+{
+"w": "tablespoon",
+"pos": "n",
+"def": "A large spoon, used for eating food from a bowl.",
+"bn": "ঝোল খাত্তয়ার জন্য চামচ",
+"ex": "In Australia, 1 tablespoon equals 20 ml, and there are 4 teaspoons in the Australian tablespoon",
+"ipa": "/ˈteɪbəlˌspuːn/"
+},
+{
+"w": "talking",
+"pos": "n",
+"def": "an exchange of ideas via conversation",
+"bn": "কথা বলা",
+"ex": "let's have more work and less talk around here",
+"ipa": "/tɑkɪŋ/"
+},
+{
+"w": "tattoo",
+"pos": "n",
+"def": "An image made in the skin with ink and a needle.",
+"bn": "উলকি",
+"ex": "Study goes on until tattoo, which, when Pops was at the Point, was sounded at 9.30, followed by taps at 10",
+"ipa": "/tæˈtu(ː)/"
+},
+{
+"w": "teammate",
+"pos": "n",
+"def": "a fellow member of a team",
+"bn": "একই দলের খেলোয়াড়",
+"ex": "it was his first start against his former teammates",
+"ipa": "/ˈtiːmˌmeɪt/"
+},
+{
+"w": "teaspoon",
+"pos": "n",
+"def": "A small spoon used to stir the contents of a cup or glass.",
+"bn": "চা চামচ",
+"ex": "Add a teaspoon of sugar."
+},
+{
+"w": "teen",
+"pos": "n",
+"def": "a juvenile between the onset of puberty and maturity",
+"bn": "দু: খ",
+"ex": "In the safety alert, the NTSB educates parents on the risks and outlines what they can do to protect their teens against marijuana-impaired driving",
+"ipa": "/tiːn/"
+},
+{
+"w": "telescope",
+"pos": "n",
+"def": "A monocular optical instrument that magnifies distant objects, especially in astronomy.",
+"bn": "দূরবীন",
+"ex": "Look at the stars through the telescope.",
+"ipa": "/ˈtɛlɪskəʊp/"
+},
+{
+"w": "testament",
+"pos": "n",
+"def": "either of the two main parts of the Christian Bible",
+"bn": "উইল",
+"ex": "The ancient aqueducts are a testament to the great engineering skill of the Roman Empire.",
+"ipa": "/ˈtɛst.ə.mənt/"
+},
+{
+"w": "thanksgiving",
+"pos": "n",
+"def": "A short prayer said at meals; grace, a benediction.",
+"bn": "কৃতজ্ঞতা",
+"ex": "their youngest son said grace",
+"ipa": "/ˈθæŋksˌɡɪv.ɪŋ/"
+},
+{
+"w": "thigh",
+"pos": "n",
+"def": "The upper leg of a human, between the hip and the knee.",
+"bn": "জাং",
+"ex": "He hurt his thigh while playing football.",
+"ipa": "/θaɪ/"
+},
+{
+"w": "thou",
+"pos": "pron",
+"def": "You (old-fashioned; used to address one person)",
+"bn": "তুমি",
+"ex": "Thou shalt not steal."
+},
+{
+"w": "throne",
+"pos": "n",
+"def": "the chair of state for a monarch, bishop, etc.",
+"bn": "সিংহাসন",
+"ex": "He approached the throne reverently.",
+"ipa": "/θɹəʊn/"
+},
+{
+"w": "touchdown",
+"pos": "n",
+"def": "A six-point score occurring when the ball enters possession of a team's player in the opponent's end zone.",
+"bn": "টাচডাউন",
+"ex": "Today I scored my first touchdown.",
+"ipa": "/ˈtʌtʃdaʊn/"
+},
+{
+"w": "trash",
+"pos": "n",
+"def": "worthless material that is to be disposed of",
+"bn": "আবর্জনা",
+"ex": "I am Harry Potter trash.",
+"ipa": "/tɹæʃ/"
+},
+{
+"w": "traveler",
+"pos": "n",
+"def": "a person who changes location",
+"bn": "পান্থ",
+"ex": "It’s quick and easy protein for a knight errant or other woods traveler, with a nutty/corny/buckwheaty flavor to it",
+"ipa": "/ˈtɹæv.l̩.ɚ/"
+},
+{
+"w": "treasury",
+"pos": "n",
+"def": "A government department that manages government finances.",
+"bn": "কোষাগার",
+"ex": "The treasury manages the country's money.",
+"ipa": "/ˈtɹɛʒəɹi/"
+},
+{
+"w": "trunk",
+"pos": "n",
+"def": "the main stem of a tree; usually covered with bark; the bole is usually the part that is commercially useful for lumber",
+"bn": "ট্রাঙ্ক",
+"ex": "they moved their arms and legs and bodies",
+"ipa": "/tɹʌŋk/"
+},
+{
+"w": "tuck",
+"pos": "n",
+"def": "eatables (especially sweets)",
+"bn": "তাপ্পি",
+"ex": "'What on earth do Coker and his parcel of tuck matter to us? You're not thinking of snooping his tuck, I suppose, like Bunter.'",
+"ipa": "/tʌk/"
+},
+{
+"w": "turkey",
+"pos": "n",
+"def": "A bird in the genus Meleagris with a fan-shaped tail and wattled neck, especially the wild turkey (Meleagris gallopavo, now domesticated).",
+"bn": "টার্কি",
+"ex": "All week after Thanksgiving, I had turkey sandwiches for lunch.",
+"ipa": "/ˈtɜːki/"
+},
+{
+"w": "turtle",
+"pos": "n",
+"def": "Any land or marine reptile of the order Testudines, characterised by a protective shell enclosing its body. See also tortoise.",
+"bn": "কচ্ছপ",
+"ex": "As the turtle, every day has been a black day with her since her husband died, and what should we unruly members make here?",
+"ipa": "/ˈtɜːtəl/"
+},
+{
+"w": "twitter",
+"pos": "v",
+"def": "make high-pitched sounds, as of birds",
+"bn": "কিচিরমিচির শব্দ",
+"ex": "In addition to listing specific earmarks he finds the most reprehensible, McCain said he has been twittering the “top ten” most egregious",
+"ipa": "/ˈtwɪ.tə(ɹ)/"
+},
+{
+"w": "uh",
+"pos": "interj",
+"def": "Used when you are thinking or not sure what to say",
+"bn": "উহ্",
+"ex": "Uh, I don't know.",
+"ipa": "/ʌː/"
+},
+{
+"w": "uh-huh",
+"pos": "interj",
+"def": "Yes; an expression of agreement",
+"bn": "হ্যাঁ",
+"ex": "Uh-huh, that's right."
+},
+{
+"w": "um",
+"pos": "interj",
+"def": "Used when you are thinking or not sure what to say",
+"bn": "উম",
+"ex": "Um, I need more time."
+},
+{
+"w": "unbelievable",
+"pos": "adj",
+"def": "beyond belief or understanding",
+"bn": "অবিশ্বাস্য",
+"ex": "The most unbelievable thing happened to me today!",
+"ipa": "/ˌʌnbəˈliːvəbl̩/"
+},
+{
+"w": "uncover",
+"pos": "v",
+"def": "remove all or part of one's clothes to show one's body",
+"bn": "উদ্ঘাটিত করা",
+"ex": "The man exposed himself in the subway",
+"ipa": "/ʌnˈkʌvə(ɹ)/"
+},
+{
+"w": "unidentified",
+"pos": "adj",
+"def": "Not identified; having an unknown or unnamed identity.",
+"bn": "অসনাক্ত",
+"ex": "a poem by an unknown author"
+},
+{
+"w": "vaccine",
+"pos": "n",
+"def": "A substance given to stimulate the body's production of antibodies and provide immunity against a disease without causing the disease itself in the treatment, prepared from the agent that causes the disease (or a related, also effective, but safer disease), or a synthetic substitute.",
+"bn": "টীকা",
+"ex": "My dog has had two vaccines this year",
+"ipa": "/vækˈsaɪn/"
+},
+{
+"w": "vampire",
+"pos": "n",
+"def": "A mythological undead creature said to feed on the blood of the living.",
+"bn": "রক্তচোষা",
+"ex": "Bram Stoker's novel Dracula built on centuries-old stories of vampires and also encouraged new growth of the mythology",
+"ipa": "/ˈvæm.paɪ.ə(ɹ)/"
+},
+{
+"w": "vendor",
+"pos": "n",
+"def": "someone who promotes or exchanges goods or services for money",
+"bn": "বিক্রেতা",
+"ex": "She left her duties guarding the cola vendor and brushed past Earl to the aisle with the creamed corn",
+"ipa": "/ˈvɛn.də/"
+},
+{
+"w": "vs",
+"pos": "prep",
+"def": "Versus; against",
+"bn": "বনাম",
+"ex": "The match is Bangladesh vs India."
+},
+{
+"w": "wagon",
+"pos": "n",
+"def": "any of various kinds of wheeled vehicles drawn by an animal or a tractor",
+"bn": "কামরা",
+"ex": "I began as a patrol officer, working the wagon, squad car, and three-wheelers until 1963, when I took the detective exam",
+"ipa": "/ˈwæɡ(ə)n/"
+},
+{
+"w": "walking",
+"pos": "adj",
+"def": "close enough to be walked to",
+"bn": "হাঁটা",
+"ex": "Elizabeth knows so many words that they call her the walking dictionary.",
+"ipa": "/ˈwɔːkɪŋ/"
+},
+{
+"w": "whoa",
+"pos": "interj",
+"def": "Used to tell a horse or a person to stop, or to express surprise",
+"bn": "থাম",
+"ex": "Whoa! Slow down!",
+"ipa": "/wəʊ/"
+},
+{
+"w": "wilderness",
+"pos": "n",
+"def": "An unsettled and uncultivated tract of land in its natural state; a barren land; a wild or waste.",
+"bn": "মরুভূমি",
+"ex": "it was a wilderness preserved for the hawks and mountaineers",
+"ipa": "/ˈwɪl.də.nɪs/"
+},
+{
+"w": "witch",
+"pos": "n",
+"def": "a female sorcerer or magician",
+"bn": "ডাইনী",
+"ex": "I hate that old witch.",
+"ipa": "/wɪtʃ/"
+},
+{
+"w": "works",
+"pos": "n",
+"def": "Everything or everything that is available or possible; especially, all available toppings on food.",
+"bn": "কাজ",
+"ex": "I'll have a Behemoth Burger with the works.",
+"ipa": "/wɜːks/"
+},
+{
+"w": "yep",
+"pos": "interj",
+"def": "Yes (informal)",
+"bn": "হাঁ",
+"ex": "Yep, I'm ready.",
+"ipa": "/jɛp/"
+}
+]
