@@ -144,7 +144,7 @@ export default function SpeakDailyPage() {
           <p style={{ fontSize: 14, color: 'var(--muted)', margin: '0 0 12px' }}>
             {lang === 'bn' ? `প্রশ্ন ${index + 1} / ${total}` : `Question ${index + 1} / ${total}`}
           </p>
-          <SpeakExercise exercise={exercise} onDone={handleDone} onNext={handleNext} />
+          <SpeakExercise key={exercise.id} exercise={exercise} onDone={handleDone} onNext={handleNext} />
         </div>
       ) : (
         <EmptyState bn="আজকের চ্যালেঞ্জ পাওয়া যায়নি।" en="Today's challenge could not be loaded." />
