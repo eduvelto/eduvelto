@@ -170,6 +170,16 @@ html[data-theme="dark"] .ev-btn-gold {
 html[data-theme="dark"] .ev-step-num {
   color: #142b3b;
 }
+/* Dark-mode readability (1 Dec 2026, owner screenshot): the header
+   wordmark + tagline are hardcoded dark green (#0a3d2c) on the dark
+   header (wordmark measured 1.19:1 — invisible). White wordmark
+   (14.5:1), muted-ivory tagline (7.2:1). */
+html[data-theme="dark"] .ev-header-wordmark {
+  color: #fff;
+}
+html[data-theme="dark"] .ev-header-tagline2 {
+  color: var(--muted-ivory);
+}
 
 *,
 *::before,
@@ -4318,6 +4328,12 @@ a.ev-ticker-item-feature:hover {
 .ev-ticker-badge-jobs {
   background: #16a34a;
   color: #fff;
+}
+/* Dark mode only: white on #16a34a is 3.3:1 (fails AA in both themes;
+   light mode is left untouched per the light-mode freeze). #166534
+   is 7.1:1 with white. */
+html[data-theme="dark"] .ev-ticker-badge-jobs {
+  background: #166534;
 }
 .ev-ticker-chevron {
   flex: none;

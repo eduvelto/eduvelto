@@ -237,7 +237,18 @@ html[data-theme="dark"] .ev-home-sections .ev-home-card-skills .ev-home-card-ico
   .ev-rd-hubs { grid-template-columns: repeat(8, 1fr); gap: 10px; }
   .ev-rd-hub h2, .ev-rd-hub h3 { font-size: 15px; }
 }
-/* Dark mode: tint classes stay neutral — the base dark card applies. */
+/* Dark mode (1 Dec 2026, owner screenshot): the pastel tints above stay
+   pale while the theme text flips to near-white (measured 1.07–1.13:1
+   on the pillar cards). Under dark mode the tints switch to the theme's
+   own dark tints (index.css --home-tint-*); light mode is untouched.
+   The hardcoded dark-green stat/icon colours get a light mint (#a7d8b5:
+   8.5–9.4:1 on all three dark tints) — they would be invisible on the
+   dark tints otherwise. */
+html[data-theme="dark"] .ev-rd-hub-green { background: var(--home-tint-green); border-color: var(--home-tint-green-border); }
+html[data-theme="dark"] .ev-rd-hub-blue { background: var(--home-tint-blue); border-color: var(--home-tint-blue-border); }
+html[data-theme="dark"] .ev-rd-hub-amber { background: var(--home-tint-amber); border-color: var(--home-tint-amber-border); }
+html[data-theme="dark"] .ev-rd-hub-icon { color: #a7d8b5; }
+html[data-theme="dark"] .ev-rd-hub-stat { color: #a7d8b5; }
 /* Website audit (24 Nov 2026): --teal-deep (#12766e) is not redefined
    for dark mode, so the hub CTA text was low-contrast on dark cards.
    --teal-text is the dark theme's brightened teal for text. */
@@ -545,3 +556,22 @@ html[data-theme="dark"] .ev-home-tab:hover { background: rgba(92, 200, 184, 0.15
 .ev-home-course-green { background: #e6f4ea; border-color: #cfe8d8; }
 .ev-home-course-blue { background: #e8eefc; border-color: #d3ddf5; }
 .ev-home-course-amber { background: #fdf3d7; border-color: #f3e2ac; }
+
+/* ---------- dark-mode readability (1 Dec 2026, owner screenshot) ----------
+   Same root cause as the pillar cards: hardcoded light backgrounds stay
+   pale while theme text flips to near-white. Light mode is untouched. */
+html[data-theme="dark"] .ev-home-course-green { background: var(--home-tint-green); border-color: var(--home-tint-green-border); }
+html[data-theme="dark"] .ev-home-course-blue { background: var(--home-tint-blue); border-color: var(--home-tint-blue-border); }
+html[data-theme="dark"] .ev-home-course-amber { background: var(--home-tint-amber); border-color: var(--home-tint-amber-border); }
+html[data-theme="dark"] .ev-home-course-meta { color: #a7d8b5; }
+/* Trio promo card: pale green bg + dark-green heading; body text is
+   var(--ink) so it flips to near-white (measured 1.03:1). */
+html[data-theme="dark"] .ev-home-trio-promo { background: var(--home-tint-green); border-color: var(--home-tint-green-border); }
+html[data-theme="dark"] .ev-home-trio-promo-body h2 { color: #a7d8b5; }
+/* Hero search box + pills: white backgrounds with theme text that flips
+   to near-white in dark mode (measured 1.17–1.25:1; typed search text
+   would be invisible). Dark card backgrounds; the icon lightens too. */
+html[data-theme="dark"] .ev-hero3-search { background: var(--card); }
+html[data-theme="dark"] .ev-hero3-search > svg { color: #a7d8b5; }
+html[data-theme="dark"] .ev-hero3-search input::placeholder { color: var(--muted-ivory); }
+html[data-theme="dark"] .ev-hero3-pill { background: var(--card); }
