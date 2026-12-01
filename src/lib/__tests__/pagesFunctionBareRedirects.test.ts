@@ -80,6 +80,10 @@ describe('bare-route 301s (Day-2 M-AUDIT-2)', () => {
     // Day 4 (1 Dec 2026): Verified Answers Hub + known answer slugs.
     ['/verified-answers', '/bn/verified-answers'],
     ['/verified-answers/bcs-preliminary-pattern', '/bn/verified-answers/bcs-preliminary-pattern'],
+    // Eduvelto News (2 Dec 2026): hub + known story slugs.
+    ['/news', '/bn/news'],
+    ['/news/hsc-supplementary-exams-begin-2026', '/bn/news/hsc-supplementary-exams-begin-2026'],
+    ['/news/medical-admission-test-18-december-2026', '/bn/news/medical-admission-test-18-december-2026'],
     ['/smartboard', '/bn/smartboard'],
     ['/smartboard/abc123', '/bn/smartboard/abc123'],
     ['/guides/bcs-bangla-preparation', '/bn/guides/bcs-bangla-preparation'],
@@ -107,6 +111,8 @@ describe('bare-route 301s (Day-2 M-AUDIT-2)', () => {
     '/english-course/speak/guidebook',
     '/verified-answers/no-such-answer',
     '/verified-answers/a/b',
+    '/news/no-such-story',
+    '/news/a/b',
     '/guides/no-such-guide',
     '/asdfgh',
     '/pricingg',
@@ -144,6 +150,16 @@ describe('bare-route 301s (Day-2 M-AUDIT-2)', () => {
     expect(isKnownRoute('/bn/verified-answers/hsc-gpa-calculation')).toBe(true);
     expect(isKnownRoute('/bn/verified-answers/no-such-answer')).toBe(false);
     expect(isKnownRoute('/bn/verified-answers/a/b')).toBe(false);
+  });
+
+  it('isKnownRoute covers the Eduvelto News routes (2 Dec 2026)', () => {
+    expect(isKnownRoute('/bn/news')).toBe(true);
+    expect(isKnownRoute('/en/news')).toBe(true);
+    expect(isKnownRoute('/bn/news/hsc-supplementary-exams-begin-2026')).toBe(true);
+    expect(isKnownRoute('/bn/news/pisa-2025-east-asia-leads-global-scores-fall')).toBe(true);
+    expect(isKnownRoute('/bn/news/no-such-story')).toBe(false);
+    expect(isKnownRoute('/bn/news/a/b')).toBe(false);
+    expect(isKnownRoute('/news')).toBe(false);
   });
 });
 

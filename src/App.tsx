@@ -175,6 +175,11 @@ const AdventurePathGame = lazy(() => import('./pages/speak/games/AdventurePathGa
    slug/prop pattern, never a raw URL slug. */
 const VerifiedAnswersHubPage = lazy(() => import('./pages/VerifiedAnswersHubPage'));
 const VerifiedAnswerPage = lazy(() => import('./pages/VerifiedAnswerPage'));
+/* Eduvelto News (2 Dec 2026): education news only — /news hub +
+   one explicit route per story (see src/lib/news.ts). Same static
+   data file, same slug/prop pattern as Verified Answers. */
+const NewsHubPage = lazy(() => import('./pages/NewsHubPage'));
+const NewsArticlePage = lazy(() => import('./pages/NewsArticlePage'));
 /* Phase 2 (25 Nov 2026): Study Guides hub — /guides lists the 15
    long-form bilingual guides; each has an explicit route below,
    same pattern as the /learn guides (slug prop, never a raw URL). */
@@ -1152,6 +1157,17 @@ export default function App() {
         <Route path="verified-answers/claude-different-chatgpt" element={<VerifiedAnswerPage slug="claude-different-chatgpt" />} />
         <Route path="verified-answers/use-ai-studying-exam-preparation" element={<VerifiedAnswerPage slug="use-ai-studying-exam-preparation" />} />
         <Route path="verified-answers/perplexity-use-research" element={<VerifiedAnswerPage slug="perplexity-use-research" />} />
+        {/* Eduvelto News (2 Dec 2026): hub + one explicit route per
+            story (see src/lib/news.ts). */}
+        <Route path="news" element={<NewsHubPage />} />
+        <Route path="news/hsc-supplementary-exams-begin-2026" element={<NewsArticlePage slug="hsc-supplementary-exams-begin-2026" />} />
+        <Route path="news/hsc-reassessment-results-2026" element={<NewsArticlePage slug="hsc-reassessment-results-2026" />} />
+        <Route path="news/medical-admission-test-18-december-2026" element={<NewsArticlePage slug="medical-admission-test-18-december-2026" />} />
+        <Route path="news/buet-admission-circular-2026-27" element={<NewsArticlePage slug="buet-admission-circular-2026-27" />} />
+        <Route path="news/dhaka-university-admission-tests-december-2026" element={<NewsArticlePage slug="dhaka-university-admission-tests-december-2026" />} />
+        <Route path="news/government-school-admission-2027" element={<NewsArticlePage slug="government-school-admission-2027" />} />
+        <Route path="news/stipend-programme-nearly-one-crore-students" element={<NewsArticlePage slug="stipend-programme-nearly-one-crore-students" />} />
+        <Route path="news/pisa-2025-east-asia-leads-global-scores-fall" element={<NewsArticlePage slug="pisa-2025-east-asia-leads-global-scores-fall" />} />
         {/* Phase 2 (25 Nov 2026): Study Guides blog — /guides hub +
             15 long-form bilingual guides, one explicit route per
             slug (see PublicGuidePage). Same data file, same detail

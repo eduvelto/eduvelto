@@ -1,0 +1,165 @@
+// Eduvelto — News article page (2 Dec 2026).
+//
+// One story per route: /news/:slug under /:lang. The story is
+// chosen by the `slug` prop from the static list (src/lib/news.ts)
+// — an unknown slug renders the honest not-found card, never an
+// invented story. Headline + summary + full story, date, source
+// link + verification date, always visible. The EN/BN toggle
+// switches the story's own language (both languages are ready for
+// every story in this batch — the toggle lists only those two).
+// The Bangla version is translated from the English original and
+// checked — the page labels it as machine-translated-then-checked.
+// No displayed counts (owner no-numbers rule, 1 Dec 2026).
+
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { PageShell, EmptyState } from '../components/PageShell';
+import { Breadcrumb } from '../components/Breadcrumb';
+import { LinkButton } from '../components/ui';
+import { useLanguage } from '../i18n/LanguageContext';
+import { NEWS_HUB_PATH, NEWS_ITEMS, newsBySlug, newsPath } from '../lib/news';
+
+function formatNewsDate(iso: string, lang: 'bn' | 'en'): string {
+  return new Intl.DateTimeFormat(lang === 'bn' ? 'bn-BD' : 'en-GB', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  }).format(new Date(`${iso}T00:00:00`));
+}
+
+export default function NewsArticlePage({ slug }: { slug: string }) {
+  const { lang } = useLanguage();
+  const [viewLang, setViewLang] = useState<'bn' | 'en'>(lang === 'bn' ? 'bn' : 'en');
+  const data = newsBySlug(slug);
+  if (!data) {
+    return (
+      <PageShell titleBn="পাতা পাওয়া যায়নি" titleEn="Page not found">
+        <EmptyState
+          bn="এই ঠিকানায় কোনো খবর নেই।"
+          en="There is no news story at this address."
+        />
+        <LinkButton to={NEWS_HUB_PATH} variant="primary">
+          {lang === 'bn' ? 'সব খবর' : 'All news'}
+        </LinkButton>
+      </PageShell>
+    );
+  }
+  const summary = viewLang === 'en' ? data.summaryEn : data.summaryBn;
+  const body = viewLang === 'en' ? data.storyEn : data.storyBn;
+  const uncertainty = viewLang === 'en' ? data.uncertaintyEn : data.uncertaintyBn;
+  const related = NEWS_ITEMS.filter(
+    (n) => n.slug !== data.slug && (viewLang === 'bn' ? n.categoryBn === data.categoryBn : n.categoryEn === data.categoryEn),
+  ).slice(0, 3);
+  return (
+    <PageShell titleBn={data.headlineBn} titleEn={data.headlineEn}>
+      <Breadcrumb
+        items={[
+          { label: 'Eduvelto News', to: NEWS_HUB_PATH },
+          { label: viewLang === 'bn' ? data.categoryBn : data.categoryEn },
+        ]}
+      />
+      {/* EN/BN toggle — only the two languages ready for this story. */}
+      <div
+        role="group"
+        aria-label={viewLang === 'bn' ? 'ভাষা বদলান' : 'Change language'}
+        style={{ display: 'flex', gap: 8, margin: '0 0 16px' }}
+      >
+        {(['bn', 'en'] as const).map((code) => {
+          const active = viewLang === code;
+          return (
+            <button
+              key={code}
+              type="button"
+              aria-pressed={active}
+              onClick={() => setViewLang(code)}
+              style={{
+                padding: '6px 16px',
+                borderRadius: 999,
+                border: active ? '1px solid #0a3d2c' : '1px solid var(--hatch-widget-border)',
+                background: active ? '#0a3d2c' : 'var(--hatch-widget-surface)',
+                color: active ? '#ffffff' : 'var(--hatch-widget-text)',
+                fontWeight: active ? 700 : 400,
+                cursor: 'pointer',
+                fontSize: 14,
+              }}
+            >
+              {code === 'bn' ? 'বাংলা' : 'English'}
+            </button>
+          );
+        })}
+      </div>
+      <h1 style={{ fontSize: 24, color: 'var(--heading)', margin: '0 0 8px', lineHeight: 1.5 }}>
+        {viewLang === 'bn' ? data.headlineBn : data.headlineEn}
+      </h1>
+      <p style={{ margin: '0 0 16px', color: 'var(--muted)', fontSize: 14 }}>
+        {formatNewsDate(data.date, viewLang)}
+        {' · '}
+        {viewLang === 'bn' ? data.categoryBn : data.categoryEn}
+      </p>
+      {viewLang === 'bn' ? (
+        <p style={{ margin: '0 0 16px', color: 'var(--muted)', fontSize: 13, lineHeight: 1.7 }}>
+          বাংলা সংস্করণ: ইংরেজি মূল লেখা থেকে যন্ত্র-অনুবাদ করে যাচাই করা হয়েছে।
+        </p>
+      ) : null}
+      <p style={{ fontSize: 18, fontWeight: 600, lineHeight: 1.8, color: 'var(--heading)', margin: '0 0 16px' }}>
+        {summary}
+      </p>
+      {body.map((p, i) => (
+        <p key={i} style={{ fontSize: 16, lineHeight: 1.8 }}>
+          {p}
+        </p>
+      ))}
+      {uncertainty ? (
+        <>
+          <h2 style={{ fontSize: 19, margin: '28px 0 12px' }}>
+            {viewLang === 'bn' ? 'যা নিশ্চিত নয়' : 'What is uncertain'}
+          </h2>
+          <p style={{ fontSize: 15, lineHeight: 1.8 }}>{uncertainty}</p>
+        </>
+      ) : null}
+      <div
+        style={{
+          marginTop: 28,
+          border: '1px solid #D9A441',
+          borderRadius: 10,
+          padding: '14px 16px',
+          background: 'var(--amber-soft)',
+        }}
+      >
+        <p style={{ margin: '0 0 6px', fontSize: 15, lineHeight: 1.8 }}>
+          <strong>{viewLang === 'bn' ? 'উৎস: ' : 'Source: '}</strong>
+          <a href={data.sourceUrl} target="_blank" rel="noreferrer">
+            {viewLang === 'bn' ? data.sourceNameBn : data.sourceNameEn}
+          </a>
+        </p>
+        <p style={{ margin: 0, fontSize: 14, lineHeight: 1.7, color: 'var(--muted)' }}>
+          {viewLang === 'bn'
+            ? `এই খবরটি Eduvelto-র নিজের লেখা — উৎসের সঙ্গে মিলিয়ে যাচাই করা হয়েছে, যাচাইয়ের তারিখ: ${data.verifiedDate}। উৎসের তথ্য বদলালে এই খবরও হালনাগাদ করা হবে।`
+            : `This story is original Eduvelto writing — checked against the source, verified on: ${data.verifiedDate}. If the source changes, this story will be updated too.`}
+        </p>
+      </div>
+      {related.length > 0 ? (
+        <>
+          <h2 style={{ fontSize: 19, margin: '28px 0 12px' }}>
+            {viewLang === 'bn' ? 'আরও খবর' : 'More news'}
+          </h2>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+            {related.map((r, i) => (
+              <LinkButton key={r.slug} to={newsPath(r.slug)} variant={i === 0 ? 'primary' : 'outline'}>
+                {viewLang === 'bn' ? r.headlineBn : r.headlineEn}
+              </LinkButton>
+            ))}
+          </div>
+        </>
+      ) : null}
+      <p style={{ fontSize: 14, lineHeight: 1.7, marginTop: 24 }}>
+        <LinkButton to={NEWS_HUB_PATH} variant="outline">
+          {viewLang === 'bn' ? '← সব খবর' : '← All news'}
+        </LinkButton>{' '}
+        {viewLang === 'bn' ? 'কোনো ভুল দেখলে ' : 'If you spot an error, '}
+        <Link to="/support">{viewLang === 'bn' ? 'সাপোর্টে জানান' : 'tell us via support'}</Link>
+        {viewLang === 'bn' ? '।' : '.'}
+      </p>
+    </PageShell>
+  );
+}

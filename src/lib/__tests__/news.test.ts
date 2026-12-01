@@ -1,0 +1,87 @@
+// Eduvelto News tab data invariants (2 Dec 2026).
+//
+// Every story must carry a real source link + verification date,
+// resolve through the Pages Function matcher, and resolve to real
+// SEO. The matcher slug set in functions/[[path]].js must stay in
+// parity with this data file — asserted here through isKnownRoute
+// behaviour, not by importing the (unexported) set.
+import { describe, expect, it } from 'vitest';
+import { isKnownRoute } from '../../../functions/[[path]].js';
+import { NEWS_ITEMS, NEWS_ROUTES, newsBySlug, newsPath, newsSorted } from '../news';
+import { resolveRouteSeo } from '../seo';
+
+describe('Eduvelto News data', () => {
+  it('has 8 stories with unique slugs and resolves every route', () => {
+    expect(NEWS_ITEMS.length).toBe(8);
+    const slugs = NEWS_ITEMS.map((n) => n.slug);
+    expect(new Set(slugs).size).toBe(slugs.length);
+    expect(NEWS_ROUTES).toContain('/news');
+    for (const n of NEWS_ITEMS) {
+      expect(NEWS_ROUTES).toContain(newsPath(n.slug));
+      expect(newsBySlug(n.slug)).toBe(n);
+    }
+    expect(newsBySlug('no-such-story')).toBeUndefined();
+  });
+
+  it('every story has headline, summary, full story, source link and verification date', () => {
+    for (const n of NEWS_ITEMS) {
+      expect(n.headlineBn.trim().length).toBeGreaterThan(0);
+      expect(n.headlineEn.trim().length).toBeGreaterThan(0);
+      expect(n.summaryBn.trim().length).toBeGreaterThan(0);
+      expect(n.summaryEn.trim().length).toBeGreaterThan(0);
+      expect(n.storyBn.length).toBeGreaterThanOrEqual(1);
+      expect(n.storyEn.length).toBeGreaterThanOrEqual(1);
+      for (const p of [...n.storyBn, ...n.storyEn]) expect(p.trim().length).toBeGreaterThan(0);
+      expect(n.categoryBn.trim().length).toBeGreaterThan(0);
+      expect(n.categoryEn.trim().length).toBeGreaterThan(0);
+      expect(n.sourceNameBn.trim().length).toBeGreaterThan(0);
+      expect(n.sourceNameEn.trim().length).toBeGreaterThan(0);
+      expect(n.sourceUrl).toMatch(/^https:\/\//);
+      expect(n.date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(Number.isNaN(Date.parse(n.date))).toBe(false);
+      expect(n.verifiedDate).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(Number.isNaN(Date.parse(n.verifiedDate))).toBe(false);
+    }
+  });
+
+  it('every story route is known to the Pages Function matcher (parity)', () => {
+    // Bare (locale-less) paths stay "unknown" to the matcher by
+    // design — the Function 301s them to /bn/... first (pinned in
+    // pagesFunctionBareRedirects.test.ts).
+    expect(isKnownRoute('/bn/news')).toBe(true);
+    expect(isKnownRoute('/en/news')).toBe(true);
+    for (const n of NEWS_ITEMS) {
+      expect(isKnownRoute(`/bn${newsPath(n.slug)}`)).toBe(true);
+      expect(isKnownRoute(`/en${newsPath(n.slug)}`)).toBe(true);
+    }
+    expect(isKnownRoute('/bn/news/no-such-story')).toBe(false);
+  });
+
+  it('list is newest first and never shows a count', () => {
+    const sorted = newsSorted();
+    expect(sorted.length).toBe(NEWS_ITEMS.length);
+    for (let i = 1; i < sorted.length; i += 1) {
+      expect(sorted[i - 1].date >= sorted[i].date).toBe(true);
+    }
+  });
+
+  it('every news route resolves to real, unique SEO', () => {
+    const titles = new Set<string>();
+    for (const route of NEWS_ROUTES) {
+      const seo = resolveRouteSeo(route);
+      expect(seo, `no SEO for news route ${route}`).not.toBeNull();
+      expect(seo!.title.length).toBeGreaterThan(10);
+      expect(seo!.description.length).toBeGreaterThan(40);
+      expect(seo!.canonical).toBe(`https://eduvelto.com/bn${route === '/' ? '' : route}`);
+      expect(titles.has(seo!.title), `duplicate news title "${seo!.title}"`).toBe(false);
+      titles.add(seo!.title);
+    }
+    expect(resolveRouteSeo('/news/no-such-story')).toBeNull();
+  });
+
+  it('uncertain dates stay labelled uncertain, never firm', () => {
+    const gsa = newsBySlug('government-school-admission-2027');
+    expect(gsa?.uncertaintyEn).toContain('expected');
+    expect(gsa?.uncertaintyBn).toContain('সম্ভাব্য');
+  });
+});

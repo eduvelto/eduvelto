@@ -263,6 +263,15 @@ const VERIFIED_ANSWERS_SLUGS = new Set([
   'claude-different-chatgpt', 'use-ai-studying-exam-preparation',
   'perplexity-use-research',
 ]);
+// news/<slug> pages (App.tsx NewsArticlePage routes, 2 Dec 2026).
+// MUST match src/lib/news.ts slugs — the parity test in
+// news.test.ts asserts this.
+const NEWS_SLUGS = new Set([
+  'hsc-supplementary-exams-begin-2026', 'hsc-reassessment-results-2026',
+  'medical-admission-test-18-december-2026', 'buet-admission-circular-2026-27',
+  'dhaka-university-admission-tests-december-2026', 'government-school-admission-2027',
+  'stipend-programme-nearly-one-crore-students', 'pisa-2025-east-asia-leads-global-scores-fall',
+]);
 // speak/games/<slug> pages (App.tsx game routes, Phase B, 1 Dec
 // 2026). MUST match the game slugs in SpeakGamesPage + App.tsx —
 // the parity test in speakGames.test.ts asserts this.
@@ -374,6 +383,11 @@ function isKnownLangPrefixed(rest) {
       // Day 4 (1 Dec 2026): hub (1) + one page per known slug (2).
       // Unknown slugs render the not-found card, so they must 404.
       return rest.length === 1 || (rest.length === 2 && VERIFIED_ANSWERS_SLUGS.has(b));
+    case 'news':
+      // Eduvelto News (2 Dec 2026): hub (1) + one page per known
+      // slug (2). Unknown slugs render the not-found card, so they
+      // must 404.
+      return rest.length === 1 || (rest.length === 2 && NEWS_SLUGS.has(b));
     case 'opportunities':
     case 'library':
     case 'lessons':
@@ -480,7 +494,7 @@ export async function onRequest(context) {
     'question-paper-generator', 'question-maker', 'pricing', 'omr-evaluator',
     'custom-paper', 'sheet-builder', 'contribute', 'my-orders', 'whatsapp', 'store',
   ]);
-  const BARE_PREFIX_REDIRECTS = new Set(['dictionary', 'english-course', 'smartboard', 'verified-answers']);
+  const BARE_PREFIX_REDIRECTS = new Set(['dictionary', 'english-course', 'smartboard', 'verified-answers', 'news']);
   const bareSegs = cleanPath.split('/').filter(Boolean);
   if (bareSegs.length > 0 && !SUPPORTED_LANGS.has(bareSegs[0])) {
     const [bareFirst, bareSecond] = bareSegs;
@@ -510,6 +524,11 @@ export async function onRequest(context) {
       } else if (bareFirst === 'verified-answers') {
         // Day 4 (1 Dec 2026): hub + known answer slugs only.
         if (bareSegs.length === 1 || (bareSegs.length === 2 && VERIFIED_ANSWERS_SLUGS.has(bareSecond))) {
+          bareTarget = `/bn${cleanPath}`;
+        }
+      } else if (bareFirst === 'news') {
+        // Eduvelto News (2 Dec 2026): hub + known story slugs only.
+        if (bareSegs.length === 1 || (bareSegs.length === 2 && NEWS_SLUGS.has(bareSecond))) {
           bareTarget = `/bn${cleanPath}`;
         }
       }

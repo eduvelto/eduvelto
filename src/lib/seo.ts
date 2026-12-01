@@ -55,6 +55,7 @@ import {
 import { QPG_GENERAL_CLASSES, qpgSubjectsFor } from './questionPaper';
 import { toolBySlug } from './toolsMeta';
 import { verifiedAnswerBySlug } from './verifiedAnswers';
+import { newsBySlug } from './news';
 import { routeSeoForLang, toolMetaForLang, TOOL_DESC_SUFFIX, TOOLS_CRUMB } from './toolsMetaI18n';
 import { isPhasedLang } from '../i18n/phasedStrings';
 import { bnEn } from '../i18n/strings';
@@ -3197,6 +3198,43 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
             lang === 'bn'
               ? ['যাচাইকৃত উত্তর', ans.categoryBn]
               : ['Verified Answers', ans.categoryEn];
+        }
+      }
+    }
+  }
+
+  if (!entry) {
+    // /news + /news/:slug (Eduvelto News, 2 Dec 2026). Dynamic
+    // from the static news list — a new story gets SEO
+    // automatically, no entry per story. An unknown slug resolves
+    // to null (not a page — it must never look indexable).
+    if (path === '/news') {
+      entry = {
+        title: 'Eduvelto News — শিক্ষার খবর, পরীক্ষা ও ভর্তির আপডেট | Eduvelto',
+        description:
+          'শিক্ষার খবর — পরীক্ষার তারিখ ও ফল, ভর্তির বিজ্ঞপ্তি, বৃত্তি ও ভর্তির আপডেট। Eduvelto-র নিজের লেখা, উৎসের লিংক ও যাচাইয়ের তারিখসহ।',
+        crumb: 'Eduvelto News',
+        titleEn: 'Eduvelto News — Education News, Exams & Admission Updates | Eduvelto',
+        descriptionEn:
+          'Education news — exam dates and results, admission circulars, scholarships and admission updates. Original Eduvelto writing with source links and verification dates.',
+        crumbEn: 'Eduvelto News',
+      };
+      crumbs = ['Eduvelto News'];
+    } else {
+      const newsMatch = path.match(/^\/news\/([^/]+)$/);
+      if (newsMatch) {
+        const item = newsBySlug(newsMatch[1]);
+        if (item) {
+          entry = {
+            title: `${item.headlineBn} | Eduvelto`,
+            description: `${item.summaryBn} উৎস: ${item.sourceNameBn}। যাচাই: ${item.verifiedDate}।`,
+            crumb: item.headlineBn,
+            titleEn: `${item.headlineEn} | Eduvelto`,
+            descriptionEn: `${item.summaryEn} Source: ${item.sourceNameEn}. Verified: ${item.verifiedDate}.`,
+            crumbEn: item.headlineEn,
+          };
+          crumbs =
+            lang === 'bn' ? ['Eduvelto News', item.categoryBn] : ['Eduvelto News', item.categoryEn];
         }
       }
     }

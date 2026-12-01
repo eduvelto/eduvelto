@@ -1,0 +1,77 @@
+// Eduvelto — News tab, list page (2 Dec 2026).
+//
+// Public, static data only (src/lib/news.ts) — zero Firestore
+// reads, no login. Education news ONLY (exam dates/results,
+// circulars, scholarships, admission notices) — never general
+// news. Every item is original Eduvelto writing with its source
+// link + verification date. The Bangla version is translated from
+// the English original and checked — the page labels it as
+// machine-translated-then-checked. Route: /news under /:lang.
+// No displayed counts (owner no-numbers rule, 1 Dec 2026).
+
+import { Link } from 'react-router-dom';
+import { PageShell } from '../components/PageShell';
+import { Breadcrumb } from '../components/Breadcrumb';
+import { Card, Chip } from '../components/ui';
+import { useLanguage } from '../i18n/LanguageContext';
+import { newsPath, newsSorted } from '../lib/news';
+
+function formatNewsDate(iso: string, lang: 'bn' | 'en'): string {
+  return new Intl.DateTimeFormat(lang === 'bn' ? 'bn-BD' : 'en-GB', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  }).format(new Date(`${iso}T00:00:00`));
+}
+
+export default function NewsHubPage() {
+  const { lang } = useLanguage();
+  const items = newsSorted();
+  return (
+    <PageShell titleBn="Eduvelto News" titleEn="Eduvelto News" wide maxWidth={960}>
+      <Breadcrumb items={[{ label: lang === 'bn' ? 'Eduvelto News' : 'Eduvelto News' }]} />
+      <p style={{ color: 'var(--muted-ivory)', margin: '0 0 8px', fontSize: 15, lineHeight: 1.7 }}>
+        {lang === 'bn'
+          ? 'শিক্ষার খবর — পরীক্ষার তারিখ ও ফল, ভর্তির বিজ্ঞপ্তি, বৃত্তি ও ভর্তির আপডেট। প্রতিটি খবর Eduvelto-র নিজের লেখা, সঙ্গে আছে উৎসের লিংক ও যাচাইয়ের তারিখ।'
+          : 'Education news — exam dates and results, admission circulars, scholarships and admission updates. Every story is written originally by Eduvelto, with its source link and verification date.'}
+      </p>
+      {lang === 'bn' ? (
+        <p style={{ color: 'var(--muted)', margin: '0 0 20px', fontSize: 13, lineHeight: 1.7 }}>
+          বাংলা সংস্করণ: ইংরেজি মূল লেখা থেকে যন্ত্র-অনুবাদ করে যাচাই করা হয়েছে।
+        </p>
+      ) : null}
+      <div style={{ display: 'grid', gap: 12 }}>
+        {items.map((n) => (
+          <Card key={n.slug}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center', marginBottom: 8 }}>
+              <span style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 17 }}>
+                <Link to={newsPath(n.slug)}>{lang === 'bn' ? n.headlineBn : n.headlineEn}</Link>
+              </span>
+              <Chip tone="gold">{lang === 'bn' ? n.categoryBn : n.categoryEn}</Chip>
+            </div>
+            <p style={{ margin: '0 0 8px', color: 'var(--muted)', fontSize: 14, lineHeight: 1.7 }}>
+              {lang === 'bn' ? n.summaryBn : n.summaryEn}
+            </p>
+            <p style={{ margin: 0, color: 'var(--muted)', fontSize: 13 }}>
+              {formatNewsDate(n.date, lang === 'bn' ? 'bn' : 'en')}
+              {' · '}
+              {lang === 'bn' ? 'উৎস: ' : 'Source: '}
+              <a href={n.sourceUrl} target="_blank" rel="noreferrer">
+                {lang === 'bn' ? n.sourceNameBn : n.sourceNameEn}
+              </a>
+              {' · '}
+              {lang === 'bn' ? `যাচাই: ${n.verifiedDate}` : `Verified: ${n.verifiedDate}`}
+            </p>
+          </Card>
+        ))}
+      </div>
+      <p style={{ fontSize: 14, lineHeight: 1.7, marginTop: 20 }}>
+        {lang === 'bn'
+          ? 'কোনো খবরে ভুল দেখলে বা নতুন খবরের পরামর্শ থাকলে '
+          : 'If you spot an error in a story or have a news tip, '}
+        <Link to="/support">{lang === 'bn' ? 'সাপোর্টে জানান' : 'tell us via support'}</Link>
+        {lang === 'bn' ? '।' : '.'}
+      </p>
+    </PageShell>
+  );
+}

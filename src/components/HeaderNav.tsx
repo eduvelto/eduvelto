@@ -9,9 +9,10 @@
 // (white): symbol.png icon + "Eduvelto" dark-green wordmark +
 // italic tagline "Learn Without Limits, Grow Beyond Horizons."
 // (two lines; hidden below 1400px so the 8 tabs fit at 1280px in
-// both languages). Nav: Home (dark-green pill, active) + the 7
-// dropdown menus (Library | English | Dictionary | Jobs |
-// Admission | Tools | Question Maker — the verified 8-item nav).
+// both languages). Nav: Home (dark-green pill, active) + News
+// (bare link, same pill — 2 Dec 2026) + the 7 dropdown menus
+// (Library | English | Dictionary | Jobs | Admission | Tools |
+// Question Maker — the verified 8-item nav, now 9 with News).
 // Right: real search box (→ /search) + bell (→ /opportunities,
 // the real updates feed) + avatar circle (signed in: /profile;
 // signed out: /login) + gold diagonal accent at the far right edge.
@@ -651,6 +652,11 @@ export default function HeaderNav() {
         <nav aria-label={t({ bn: 'প্রধান মেনু', en: 'Main menu' })} id="ev-main-nav" className={`ev-header-nav${menuOpen ? ' ev-header-nav-open' : ''}`}>
           <NavLink to={langUrl('/', tabLang)} end className={({ isActive }) => `ev-hnav-home${isActive ? ' ev-hnav-home-active' : ''}`}>
             <HomeIcon /> {tTab({ bn: 'হোম', en: 'Home' })}
+          </NavLink>
+          {/* Eduvelto News (2 Dec 2026): a bare tab like Home — the
+              news hub is a top-level section, not a dropdown. */}
+          <NavLink to={langUrl('/news', tabLang)} className={({ isActive }) => `ev-hnav-home${isActive ? ' ev-hnav-home-active' : ''}`}>
+            {tTab({ bn: 'খবর', en: 'News' })}
           </NavLink>
           {MENUS.map((menu) => {
             const open = openMenu === menu.id;

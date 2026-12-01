@@ -66,6 +66,7 @@ function MenuIcon() {
 type Sheet = 'more' | 'menu' | null;
 
 const MORE_LINKS = [
+  { to: '/news', bn: 'খবর', en: 'News' },
   { to: '/directory', bn: 'শিক্ষা নির্দেশিকা', en: 'Education Directory' },
   { to: '/exam', bn: 'পরীক্ষা', en: 'Exams' },
   { to: '/health', bn: 'স্বাস্থ্য', en: 'Health' },

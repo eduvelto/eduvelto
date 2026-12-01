@@ -640,6 +640,18 @@ export const PRERENDER_STATIC_PATHS = [
   '/verified-answers/claude-different-chatgpt',
   '/verified-answers/use-ai-studying-exam-preparation',
   '/verified-answers/perplexity-use-research',
+  // Eduvelto News (2 Dec 2026): hub + 8 stories. Each story
+  // carries its source link + verification date (src/lib/news.ts)
+  // — the list here must match that file.
+  '/news',
+  '/news/hsc-supplementary-exams-begin-2026',
+  '/news/hsc-reassessment-results-2026',
+  '/news/medical-admission-test-18-december-2026',
+  '/news/buet-admission-circular-2026-27',
+  '/news/dhaka-university-admission-tests-december-2026',
+  '/news/government-school-admission-2027',
+  '/news/stipend-programme-nearly-one-crore-students',
+  '/news/pisa-2025-east-asia-leads-global-scores-fall',
 ];
 
 // ---------------------------------------------------------------------------
