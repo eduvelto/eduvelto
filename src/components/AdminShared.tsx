@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import type { Firestore } from 'firebase/firestore';
 import { db } from '../firebase';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -88,9 +88,13 @@ export function EmptyAdminBox(props: { bn: string; en: string; nextBn?: string; 
   );
 }
 
-/** Sticky back-link every admin sub-page shows at the top (review UX S10). */
+/** Sticky back-link every admin sub-page shows at the top (review UX S10).
+ *  The users pages are mounted under /ceo too (1 Dec 2026) — there the
+ *  link goes back to the CEO panel instead of /admin. */
 export function AdminBackLink() {
   const { t } = useLanguage();
+  const location = useLocation();
+  const inCeo = location.pathname.startsWith('/ceo');
   return (
     <p
       style={{
@@ -102,7 +106,9 @@ export function AdminBackLink() {
         zIndex: 1,
       }}
     >
-      <Link to="/admin">{t({ bn: '← অ্যাডমিন হোম', en: '← Admin home' })}</Link>
+      <Link to={inCeo ? '/ceo' : '/admin'}>
+        {inCeo ? t({ bn: '← সিইও হোম', en: '← CEO home' }) : t({ bn: '← অ্যাডমিন হোম', en: '← Admin home' })}
+      </Link>
     </p>
   );
 }

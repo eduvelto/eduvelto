@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { PageShell } from './PageShell';
 import { useAuth } from '../lib/auth';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -74,7 +74,14 @@ export function AdminGuard(props: { children: ReactNode }) {
       </PageShell>
     );
   }
-  if (!user || profile?.role !== 'owner') {
+  if (!user) {
+    // Signed-out visitors never see the dashboard shell — they land on
+    // login (1 Dec 2026, owner order: dashboard reachable from the
+    // website, login still required). After sign-in the login page
+    // returns them to the page they came from (state.from).
+    return <Navigate to="/login" state={{ from: location.pathname }} replace />;
+  }
+  if (profile?.role !== 'owner') {
     return (
       <PageShell titleBn="অনুমতি নেই" titleEn="Access denied">
         <p>{t({ bn: 'আপনার এই পাতায় যাওয়ার অনুমতি নেই। এই ড্যাশবোর্ড শুধু মালিকের জন্য।', en: 'You do not have permission to view this page. This dashboard is for the owner only.' })}</p>

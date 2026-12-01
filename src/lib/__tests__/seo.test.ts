@@ -1296,6 +1296,7 @@ describe('resolveRouteSeo — non-content routes resolve to null', () => {
       '/admin/jobs',
       '/ceo',
       '/ceo/approvals',
+      '/ceo/users',
       '/profile',
       '/dashboard',
       '/student',

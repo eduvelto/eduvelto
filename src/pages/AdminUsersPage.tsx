@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { PageShell } from '../components/PageShell';
 import { useLanguage } from '../i18n/LanguageContext';
 import { Button, Card } from '../components/ui';
@@ -34,6 +34,10 @@ const ROLE_LABEL: Record<string, { bn: string; en: string }> = {
 export default function AdminUsersPage() {
   const { lang, t } = useLanguage();
   const [searchParams] = useSearchParams();
+  // Mounted under /ceo too (1 Dec 2026) — "Open profile" stays inside
+  // the CEO panel there, and inside /admin elsewhere.
+  const location = useLocation();
+  const inCeo = location.pathname.startsWith('/ceo');
   // The admin top-bar search links here with ?email=… — run that search
   // once on mount instead of showing the unfiltered list.
   const emailParam = searchParams.get('email') ?? '';
@@ -243,7 +247,7 @@ export default function AdminUsersPage() {
             <p style={{ margin: '0 0 6px', color: 'var(--muted)', fontSize: 14 }}>
               {t({ bn: 'সদস্য', en: 'Member since' })}: {formatTime(row.createdAt, lang)}
             </p>
-            <Link to={`/admin/users/${row.uid}`}>{t({ bn: 'প্রোফাইল খুলুন', en: 'Open profile' })} →</Link>
+            <Link to={inCeo ? `/ceo/users/${row.uid}` : `/admin/users/${row.uid}`}>{t({ bn: 'প্রোফাইল খুলুন', en: 'Open profile' })} →</Link>
             </Card>
           </li>
         ))}

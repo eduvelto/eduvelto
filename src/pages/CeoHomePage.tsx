@@ -13,6 +13,9 @@ const TILES = [
   { to: '/ceo/strategy', bn: 'কৌশলগত নিয়ন্ত্রণ', en: 'Strategic Control', bg: '#F1EAFB', fg: '#6B4FA1', icon: '⚙' },
   { to: '/ceo/growth', bn: 'প্রবৃদ্ধি বিশ্লেষণ', en: 'Growth Analytics', bg: '#E7F6E7', fg: '#2E7D32', icon: '↗' },
   { to: '/ceo/revenue', bn: 'আয়ের বিবরণ', en: 'Revenue Overview', bg: '#FBF3E2', fg: '#8A6100', icon: '◉' },
+  // Users & Roles (1 Dec 2026, owner order): the owner grants/revokes
+  // roles from the existing users pages, now reachable from /ceo too.
+  { to: '/ceo/users', bn: 'ব্যবহারকারী ও ভূমিকা', en: 'Users & Roles', bg: '#EAF1FB', fg: '#1D4E89', icon: '👥' },
 ] as const;
 
 export default function CeoHomePage() {

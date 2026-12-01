@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useLocation, useParams } from 'react-router-dom';
 import { PageShell } from '../components/PageShell';
 import { useLanguage } from '../i18n/LanguageContext';
 import {
@@ -39,6 +39,10 @@ type ConfirmKind = 'suspend' | 'reactivate' | 'role';
 export default function AdminUserDetailPage() {
   const { lang, t } = useLanguage();
   const { uid } = useParams<{ uid: string }>();
+  // Mounted under /ceo too (1 Dec 2026) — "All users" stays inside the
+  // CEO panel there, and inside /admin elsewhere.
+  const location = useLocation();
+  const inCeo = location.pathname.startsWith('/ceo');
   const [detail, setDetail] = useState<UserDetail | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -427,7 +431,7 @@ export default function AdminUserDetailPage() {
             ))}
           </ul>
           <p style={{ marginTop: 24 }}>
-            <Link to="/admin/users">← {t({ bn: 'সব ব্যবহারকারী', en: 'All users' })}</Link>
+            <Link to={inCeo ? '/ceo/users' : '/admin/users'}>← {t({ bn: 'সব ব্যবহারকারী', en: 'All users' })}</Link>
           </p>
         </>
       ) : null}

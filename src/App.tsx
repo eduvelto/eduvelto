@@ -1471,6 +1471,11 @@ export default function App() {
           <Route path="growth" element={<CeoGrowthPage />} />
           <Route path="settings" element={<CeoSettingsPage />} />
           <Route path="approvals" element={<CeoApprovalsPage />} />
+          {/* Users & Roles (1 Dec 2026, owner order): the existing
+              admin users pages, mounted inside the CEO panel too —
+              same role grant/revoke + audit, owner-only via AdminGuard. */}
+          <Route path="users" element={<AdminUsersPage />} />
+          <Route path="users/:uid" element={<AdminUserDetailPage />} />
         </Route>
         <Route path="/exam" element={<ExamPage />} />
         <Route path="/free-quiz" element={<FreeQuizPage />} />

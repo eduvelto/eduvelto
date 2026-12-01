@@ -17,6 +17,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../i18n/LanguageContext';
+import { useAuth } from '../lib/auth';
 import { isValidNewsletterEmail, subscribeNewsletter } from '../lib/newsletter';
 import SupportButton from './SupportModal';
 import './home-redesign.css';
@@ -107,6 +108,12 @@ function NewsletterForm() {
 
 export default function Footer() {
   const { t } = useLanguage();
+  // Owner dashboard link (1 Dec 2026, owner order): the /ceo panel is
+  // reachable from the website, but ONLY the owner ever sees the link —
+  // AdminGuard is owner-only, so showing it to anyone else would send
+  // them to an access-denied page (a non-working button).
+  const { profile } = useAuth();
+  const isOwner = profile?.role === 'owner';
   return (
     <footer className="ev-footer">
       <div className="ev-footer-inner">
@@ -190,6 +197,14 @@ export default function Footer() {
         © 2026 Eduvelto — {t({ bn: 'বিনামূল্যে শিক্ষা, সবার জন্য।', en: 'Free education for everyone.' })}
         <br />
         {t({ bn: 'যোগাযোগ', en: 'Contact' })}: ahmmizan23@gmail.com · {t({ bn: 'কক্সবাজার, বাংলাদেশ', en: "Cox's Bazar, Bangladesh" })}
+        {isOwner ? (
+          <>
+            <br />
+            <Link to="/ceo" style={{ color: 'inherit', opacity: 0.75, fontSize: 13 }}>
+              {t({ bn: 'সিইও প্যানেল', en: 'CEO Panel' })}
+            </Link>
+          </>
+        ) : null}
       </div>
     </footer>
   );
