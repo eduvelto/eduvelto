@@ -13,10 +13,11 @@
     "test:unit": "vitest run src/lib/__tests__/ --environment node",
     "emulators": "JAVA_TOOL_OPTIONS=\"-Djava.net.preferIPv4Stack=true\" firebase emulators:start --only firestore,auth",
     "prerender": "vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
+  "prerender:slices": "node scripts/prerender-slices.mjs",
     "generate:verified-chunks": "node scripts/generate-verified-question-chunks.mjs",
     "generate:practice-chunks": "node scripts/generate-practice-question-chunks.mjs",
     "generate:academic-map": "node scripts/generate-academic-map.mjs",
-    "build:pages": "npm run generate:verified-chunks && npm run generate:practice-chunks && npm run generate:academic-map && npm run build && npm run prerender -- --books-file scripts/fixtures/books.json && node scripts/check-dist-size.mjs",
+    "build:pages": "npm run generate:verified-chunks && npm run generate:practice-chunks && npm run generate:academic-map && npm run build && npm run prerender:slices && node scripts/check-dist-size.mjs",
     "backup": "node scripts/backup-firestore.mjs",
     "audit": "node scripts/audit-site.mjs"
   },
