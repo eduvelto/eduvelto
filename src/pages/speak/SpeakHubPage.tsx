@@ -48,7 +48,9 @@ function FirstWinCard({
 }) {
   const { lang } = useLanguage();
   const [picked, setPicked] = useState<number | null>(null);
-  const [done, setDone] = useState(false);
+  // A returning winner sees the celebration at once (the card stays
+  // mounted until the first lesson is complete — see showFirstWin).
+  const [done, setDone] = useState(state.firstWinDone);
   const correct = picked === question.answerIndex;
   return (
     <Card>
@@ -133,8 +135,10 @@ export default function SpeakHubPage() {
   const streakWaiting =
     state.streak > 0 && daysBetween(state.lastActiveDate, todayStr) === 1;
   const dailyDoneToday = state.lastDailyDate === todayStr;
-  const showFirstWin =
-    state.xp === 0 && state.completedLessons.length === 0 && !state.firstWinDone;
+  // The card stays until the first lesson is complete: hiding it on
+  // xp > 0 would unmount the celebration the instant the win saves
+  // (the learner would never see "প্রথম জয়! +৫ XP").
+  const showFirstWin = state.completedLessons.length === 0;
   const firstWinQ = SPEAK_UNITS[0]?.lessons[0]?.exercises.find(
     (e): e is McqExercise => e.kind === 'mcq',
   );
