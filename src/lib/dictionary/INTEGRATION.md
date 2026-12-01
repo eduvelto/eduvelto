@@ -1,5 +1,29 @@
 # Dictionary v1 — INTEGRATION NOTE (exact steps for the central integrator)
 
+## Batch 02 addendum (1 Dec 2026) — READ FIRST
+
+Batch 02 expands the dictionary from 1,000 to 4,987 words (Oxford 5000
+words 1001–5000; the Oxford union yields 3,987 new headwords, so the
+total is 4,987, not 5,000 — 13 short of the round number, honestly
+reported). New files: `src/lib/dictionary/words-batch-02.json` (3,987
+entries, same shape) + `src/lib/dictionary/verification-batch-03.json`
+(304 verified under the 2-source bar — Oxford 5000 headword + Open
+English WordNet 2025 + English Wiktionary agreeing; each record names
+its `sources`). Verified total is now 404 (16 + 84 + 304); the other
+4,583 entries are labelled unreviewed AI-draft. 130 words carry
+Muse-handwritten common-sense definitions (flagged `muse-handwritten`,
+never Verified) where the automated sense pick was a rare/archaic
+sense. New POS: `interj` (ah, hey). `src/lib/dictionary.ts` imports
+both batches; `src/lib/dictionaryWorld.ts` adds batch 03 to the
+verification map; `scripts/prerender.mjs` reads both batch JSONs
+(9,974 word pages: bn + en per word — build is ~14,682 pages, under
+the Cloudflare Pages 20,000-file limit; batch 03 would breach it, so
+later batches need the prerender decision in
+`~/workspace/eduorbit/dict-expansion-batch02/dictionary-full-coverage-pipeline-plan.md`).
+The §0–§7 notes below are the ORIGINAL batch-01 (Worker B2) record
+and are kept as history — the counts in them (1,000) are the batch-01
+figures, not the live totals.
+
 Status: data + pages + tests are DONE and green (18/18 vitest).
 Nothing below is wired yet — these are the only remaining edits, all
 in shared files this worker was told NOT to touch. Do NOT edit the

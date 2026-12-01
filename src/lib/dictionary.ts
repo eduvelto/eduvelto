@@ -1,12 +1,14 @@
-// Eduvelto — programmatic dictionary word pages (Dictionary v1, 30 Nov 2026).
+// Eduvelto — programmatic dictionary word pages (Dictionary v1, 30 Nov 2026;
+// Batch 02 expansion, 1 Dec 2026).
 //
-// The 1,000 most-common English words as learning entries: one
-// English definition, one Bangla meaning, one example sentence, and
-// pronunciation (IPA) when the entry carries it. The data lives in
-// ./dictionary/words-batch-01.json (1,000 entries, each
-// {w, pos, def, bn, ex, ipa?}) and is bundled with the lazily-loaded
-// dictionary pages only — it is NOT imported by lib/seo.ts, so the
-// entry chunk stays small (see INTEGRATION.md for the SEO approach).
+// 4,987 English words as learning entries: one English definition, one
+// Bangla meaning, one example sentence, and pronunciation (IPA) when the
+// entry carries it. The data lives in ./dictionary/words-batch-01.json
+// (1,000 entries) + ./dictionary/words-batch-02.json (3,987 entries,
+// Oxford 5000 words 1001–5000), each {w, pos, def, bn, ex, ipa?}, and is
+// bundled with the lazily-loaded dictionary pages only — it is NOT
+// imported by lib/seo.ts, so the entry chunk stays small (see
+// INTEGRATION.md for the SEO approach).
 //
 // HONESTY: these are standard learning entries, never labelled
 // "verified". A field that is absent is omitted on the page —
@@ -16,11 +18,12 @@
 // widget; this is the per-word page data.
 
 import WORDS_BATCH_01 from './dictionary/words-batch-01.json';
+import WORDS_BATCH_02 from './dictionary/words-batch-02.json';
 
 export interface DictionaryWord {
   /** The English word (lowercase, URL-safe). */
   w: string;
-  /** Part of speech: n | v | adj | adv | pron | prep | det | num | conj | aux. */
+  /** Part of speech: n | v | adj | adv | pron | prep | det | num | conj | aux | interj. */
   pos: string;
   /** English definition, in plain learner English. */
   def: string;
@@ -32,12 +35,14 @@ export interface DictionaryWord {
   ipa?: string;
 }
 
-/** All 1,000 dictionary words, in data-file order. */
-export const DICTIONARY_WORDS: readonly DictionaryWord[] =
-  WORDS_BATCH_01 as unknown as readonly DictionaryWord[];
+/** All 4,987 dictionary words, in data-file order (batch 01, then batch 02). */
+export const DICTIONARY_WORDS: readonly DictionaryWord[] = [
+  ...(WORDS_BATCH_01 as unknown as readonly DictionaryWord[]),
+  ...(WORDS_BATCH_02 as unknown as readonly DictionaryWord[]),
+];
 
-/** Exact word count the data file must hold (guarded by dictionary.test.ts). */
-export const DICTIONARY_WORD_COUNT = 1000;
+/** Exact word count the data files must hold (guarded by dictionary.test.ts). */
+export const DICTIONARY_WORD_COUNT = 4987;
 
 /** Index/browse path (under the /:lang prefix). */
 export const DICTIONARY_INDEX_PATH = '/dictionary';
@@ -54,6 +59,7 @@ export const DICTIONARY_POS_LABELS: Record<string, { bn: string; en: string }> =
   num: { bn: 'সংখ্যা', en: 'number' },
   conj: { bn: 'সংযোজক', en: 'conjunction' },
   aux: { bn: 'সহায়ক ক্রিয়া', en: 'auxiliary verb' },
+  interj: { bn: 'বিস্ময়বোধক', en: 'interjection' },
 };
 
 export function dictionaryPosLabel(pos: string, lang: string): string {
@@ -92,7 +98,7 @@ export function dictionaryWordPath(word: string): string {
   return `/dictionary/${dictionarySlug(word)}`;
 }
 
-/** Every word-page path (1,000) — the prerender + sitemap source.
+/** Every word-page path (4,987) — the prerender + sitemap source.
  *  Imported by scripts/prerender.mjs (see INTEGRATION.md). */
 export function dictionaryRoutes(): string[] {
   return DICTIONARY_WORDS.map((entry) => dictionaryWordPath(entry.w));

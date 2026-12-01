@@ -86,12 +86,14 @@ describe('PRERENDER_STATIC_PATHS', () => {
       ...PRERENDER_STATIC_PATHS,
       ...getAcademicPracticePaths(academicSource),
       ...getToolPaths(toolsSource),
-      // World Dictionary (30 Nov 2026): the 1,000 word pages are
-      // derived from the word batch JSON the same way prerender.mjs
-      // derives them — the committed sitemap must list exactly them.
-      ...getDictionaryWordPaths(
-        JSON.parse(readFileSync(join(process.cwd(), 'src', 'lib', 'dictionary', 'words-batch-01.json'), 'utf8')),
-      ),
+      // World Dictionary (30 Nov 2026; Batch 02, 1 Dec 2026): the 4,987
+      // word pages are derived from the word batch JSONs the same way
+      // prerender.mjs derives them — the committed sitemap must list
+      // exactly them.
+      ...getDictionaryWordPaths([
+        ...JSON.parse(readFileSync(join(process.cwd(), 'src', 'lib', 'dictionary', 'words-batch-01.json'), 'utf8')),
+        ...JSON.parse(readFileSync(join(process.cwd(), 'src', 'lib', 'dictionary', 'words-batch-02.json'), 'utf8')),
+      ]),
     ]);
     const { books } = normalizeBooksFixture(JSON.parse(readFileSync(FIXTURE_PATH, 'utf8')));
     const bookPaths = new Set(books.map((b) => `/books/${b.id}`));
@@ -803,17 +805,22 @@ describe('getToolPaths — 100-tools project (26 Nov 2026)', () => {
 });
 
 describe('getDictionaryWordPaths — World Dictionary (30 Nov 2026)', () => {
-  it('derives one /dictionary/<slug> per word in the batch JSON (1,000 words)', () => {
-    // Same source the prerender script reads. A future batch adds its
-    // pages automatically — no prerender-list edit per word. The slug
+  it('derives one /dictionary/<slug> per word in the batch JSONs (4,987 words)', () => {
+    // Same sources the prerender script reads. A future batch adds its
+    // pages by adding its file — no prerender-list edit per word. The slug
     // formula must match dictionarySlug in src/lib/dictionary.ts
     // exactly (lowercase, spaces → hyphens); capitalised headwords
     // (I, English, Monday, May) resolve to lowercase slugs.
-    const wordsJson = JSON.parse(
-      readFileSync(join(process.cwd(), 'src', 'lib', 'dictionary', 'words-batch-01.json'), 'utf8'),
-    );
+    const wordsJson = [
+      ...JSON.parse(
+        readFileSync(join(process.cwd(), 'src', 'lib', 'dictionary', 'words-batch-01.json'), 'utf8'),
+      ),
+      ...JSON.parse(
+        readFileSync(join(process.cwd(), 'src', 'lib', 'dictionary', 'words-batch-02.json'), 'utf8'),
+      ),
+    ];
     const paths = getDictionaryWordPaths(wordsJson);
-    expect(paths).toHaveLength(1000);
+    expect(paths).toHaveLength(4987);
     expect(new Set(paths).size).toBe(paths.length);
     expect(paths).toContain('/dictionary/the');
     expect(paths).toContain('/dictionary/international');

@@ -7,8 +7,8 @@
 // word via the entry loader.
 //
 // VERIFIED ONLY (owner brief §8, 30 Nov 2026): the day's word comes
-// ONLY from the 100 human-verified words (VERIFIED_WORDS) — never
-// from the 900 unreviewed AI drafts. The hash is unchanged, so the
+// ONLY from the 404 verified words (VERIFIED_WORDS) — never
+// from the 4,583 unreviewed AI drafts. The hash is unchanged, so the
 // selection stays deterministic per date; only the pool changed.
 
 import { VERIFIED_WORDS } from './dictionaryWorld';
@@ -33,7 +33,7 @@ export function wordOfDayIndexForDate(date: Date, poolSize: number): number {
   return wordOfDayIndex(dayNumberFor(date), poolSize);
 }
 
-/** The day's word, picked ONLY from the 100 verified words. Every
+/** The day's word, picked ONLY from the 404 verified words. Every
  *  visitor sees the same verified word on the same day; the pool is
  *  the sorted VERIFIED_WORDS list, so the result is deterministic. */
 export function verifiedWordOfDayForDate(date: Date): string {

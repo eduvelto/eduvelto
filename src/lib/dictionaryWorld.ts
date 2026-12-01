@@ -14,8 +14,11 @@
 // - The 1,000 seed entries are AI-drafted and MUST be labelled
 //   "unreviewed / AI-drafted — not verified" everywhere they appear.
 //   Only entries listed in a verification batch (verification-batch-01.json,
-//   verification-batch-02.json) may carry the "verified" status, and
-//   only with a recorded source.
+//   verification-batch-02.json, verification-batch-03.json) may carry the
+//   "verified" status, and only with a recorded source. Batch 03 covers
+//   batch-02 words verified under the 2-source bar (Oxford 5000 headword +
+//   Open English WordNet 2025 + English Wiktionary agreeing; see the
+//   verification-batch-03.json records, which name their sources).
 // - NEVER copy Cambridge / Oxford / Merriam-Webster / Collins copyrighted
 //   databases, definitions, audio or proprietary content. Original
 //   Eduvelto content + legally permitted / licensed sources only, with
@@ -24,6 +27,7 @@
 import type { DictionaryWord } from './dictionary';
 import VERIFICATION_BATCH_01 from './dictionary/verification-batch-01.json';
 import VERIFICATION_BATCH_02 from './dictionary/verification-batch-02.json';
+import VERIFICATION_BATCH_03 from './dictionary/verification-batch-03.json';
 
 // ---------------------------------------------------------------------------
 // Verification status
@@ -189,6 +193,10 @@ export interface VerificationRecord {
   status: VerificationStatus;
   /** Named standard reference the entry was checked against. */
   source: string;
+  /** The independent dictionaries that agreed (batch 03+): the audit
+   *  trail for the 2-source bar — e.g. ["oxford-5000", "oewn-2025",
+   *  "wiktionary"]. Absent on batches 01–02 (single-source records). */
+  sources?: string[];
   /** What was checked: definition + Bangla meaning, at minimum. */
   checked: string[];
   checkedAt: string;
@@ -197,7 +205,11 @@ export interface VerificationRecord {
 
 const VERIFICATION_MAP: ReadonlyMap<string, VerificationRecord> = new Map(
   (
-    [...VERIFICATION_BATCH_01, ...VERIFICATION_BATCH_02] as unknown as VerificationRecord[]
+    [
+      ...VERIFICATION_BATCH_01,
+      ...VERIFICATION_BATCH_02,
+      ...VERIFICATION_BATCH_03,
+    ] as unknown as VerificationRecord[]
   ).map((r) => [r.w.toLowerCase(), r]),
 );
 
@@ -222,6 +234,11 @@ export const VERIFIED_BATCH_01_COUNT = (
 /** Number of entries verified in batch 02 (seed words 17–100). */
 export const VERIFIED_BATCH_02_COUNT = (
   VERIFICATION_BATCH_02 as unknown as VerificationRecord[]
+).length;
+
+/** Number of entries verified in batch 03 (batch-02 words, 2-source bar). */
+export const VERIFIED_BATCH_03_COUNT = (
+  VERIFICATION_BATCH_03 as unknown as VerificationRecord[]
 ).length;
 
 /** Total verified entries across all batches (the honest verified count). */
@@ -413,5 +430,5 @@ export const DICTIONARY_BRAND = {
   goldSoft: '#FBF3DF',
 } as const;
 
-/** Total seed entries (B2's batch 01). The honest live-entry count. */
-export const DICTIONARY_SEED_COUNT = 1000;
+/** Total seed entries (B2's batch 01 + batch 02). The honest live-entry count. */
+export const DICTIONARY_SEED_COUNT = 4987;

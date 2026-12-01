@@ -1,9 +1,9 @@
 // Eduvelto — Word of the Day draws ONLY from verified words
-// (owner brief §8, 30 Nov 2026).
+// (owner brief §8, 30 Nov 2026; Batch 03, 1 Dec 2026).
 //
-// The day's word must be one of the 100 human-verified words — never
-// one of the 900 unreviewed AI drafts. These tests pin that: the pool
-// is exactly the 100 verified words, the helper is deterministic per
+// The day's word must be one of the 404 human-verified words — never
+// one of the 4,583 unreviewed AI drafts. These tests pin that: the pool
+// is exactly the 404 verified words, the helper is deterministic per
 // date, and a full year of dates never yields an unreviewed word.
 
 import { describe, expect, it } from 'vitest';
@@ -11,10 +11,10 @@ import { VERIFIED_COUNT, VERIFIED_WORDS, verificationStatusFor } from '../dictio
 import { verifiedWordOfDayForDate } from '../dictionaryWordOfDay';
 
 describe('Word of the Day — verified words only', () => {
-  it('the verified pool is exactly the 100 verified words', () => {
-    expect(VERIFIED_COUNT).toBe(100);
-    expect(VERIFIED_WORDS).toHaveLength(100);
-    expect(new Set(VERIFIED_WORDS).size).toBe(100);
+  it('the verified pool is exactly the 404 verified words', () => {
+    expect(VERIFIED_COUNT).toBe(404);
+    expect(VERIFIED_WORDS).toHaveLength(404);
+    expect(new Set(VERIFIED_WORDS).size).toBe(404);
     for (const w of VERIFIED_WORDS) {
       expect(verificationStatusFor(w)).toBe('verified');
     }

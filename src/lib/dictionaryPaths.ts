@@ -42,6 +42,7 @@ export const DICTIONARY_POS_LABELS: Record<string, { bn: string; en: string }> =
   num: { bn: 'সংখ্যা', en: 'number' },
   conj: { bn: 'সংযোজক', en: 'conjunction' },
   aux: { bn: 'সহায়ক ক্রিয়া', en: 'auxiliary verb' },
+  interj: { bn: 'বিস্ময়বোধক', en: 'interjection' },
 };
 
 export function dictionaryPosLabel(pos: string, lang: string): string {

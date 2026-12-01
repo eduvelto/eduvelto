@@ -83,12 +83,12 @@ async function renderAt(lang: Lang, initialEntry: string, routePath: string, mod
   );
 }
 
-const KNOWN_POS = new Set(['n', 'v', 'adj', 'adv', 'pron', 'prep', 'det', 'num', 'conj', 'aux']);
+const KNOWN_POS = new Set(['n', 'v', 'adj', 'adv', 'pron', 'prep', 'det', 'num', 'conj', 'aux', 'interj']);
 
-describe('dictionary data — integrity (1,000 entries)', () => {
-  it('has exactly 1,000 entries', () => {
+describe('dictionary data — integrity (4,987 entries)', () => {
+  it('has exactly 4,987 entries', () => {
     expect(DICTIONARY_WORDS).toHaveLength(DICTIONARY_WORD_COUNT);
-    expect(DICTIONARY_WORD_COUNT).toBe(1000);
+    expect(DICTIONARY_WORD_COUNT).toBe(4987);
   });
 
   it('has no duplicate words', () => {
@@ -139,10 +139,10 @@ describe('dictionary lib — lookup and routes', () => {
     expect(dictionaryWordBySlug('')).toBeUndefined();
   });
 
-  it('exposes 1,000 unique /dictionary/<word> routes', () => {
+  it('exposes 4,987 unique /dictionary/<word> routes', () => {
     const routes = dictionaryRoutes();
-    expect(routes).toHaveLength(1000);
-    expect(new Set(routes).size).toBe(1000);
+    expect(routes).toHaveLength(4987);
+    expect(new Set(routes).size).toBe(4987);
     for (const route of routes) {
       expect(route).toMatch(/^\/dictionary\/[a-z0-9]+(-[a-z0-9]+)*$/);
     }
@@ -224,7 +224,7 @@ describe('dictionary index page — first paint (both languages)', () => {
   it('lists the words with links to their pages', async () => {
     for (const lang of ['bn', 'en'] as const) {
       const html = await renderAt(lang, `/${lang}/dictionary`, '/:lang/dictionary', '../../pages/DictionaryIndexPage');
-      expect(html, `index (${lang}) count`).toContain(lang === 'bn' ? '১০০০' : '1,000');
+      expect(html, `index (${lang}) count`).toContain(lang === 'bn' ? '৪,৯৮৭' : '4,987');
       expect(html, `index (${lang}) book link`).toContain(`href="/${lang}/dictionary/book"`);
       expect(html, `index (${lang}) honesty note`).toContain(
         lang === 'bn' ? 'সম্পূর্ণ অভিধান নয়' : 'Not a complete dictionary',

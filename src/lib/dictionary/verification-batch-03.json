@@ -1,0 +1,4866 @@
+[
+ {
+  "w": "abandon",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS v). Bangla 'পরিত্যাগ করা' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "accountant",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'হিসাবরক্ষক' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "activate",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS v). Bangla 'সক্রিয় করা' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "administrative",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS adj). Bangla 'প্রশাসনিক' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "advertisement",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'বিজ্ঞাপন' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "alcohol",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'এলকোহল' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "ambassador",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (3 shared content words, same POS n). Bangla 'রাষ্ট্রদূত' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "analysis",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'বিশ্লেষণ' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "analyst",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'বিশ্লেষক' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "angle",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'কোণ' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "architect",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'স্থপতি' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "army",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'ফৌজ' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "arrival",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'আগমন' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "assault",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'শারীরিক আক্রমণ' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "auction",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (3 shared content words, same POS n). Bangla 'নিলাম' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "author",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'লেখক' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "avoid",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (4 shared content words, same POS v). Bangla 'এড়ানো' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "ballet",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (3 shared content words, same POS n). Bangla 'ব্যালে' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "basketball",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (5 shared content words, same POS n). Bangla 'বাস্কেটবল' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "battery",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'ব্যাটারি' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "battlefield",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'যুদ্ধক্ষেত্র' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "beer",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'বিয়ার' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "betray",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (3 shared content words, same POS v). Bangla 'বিশ্বাসঘাতকতা করা' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "bill",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'বিল' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "biscuit",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'বিস্কুট' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "bomb",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'বোমা' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "brave",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'সাহসী' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "breath",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'দম' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "bride",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'নববধূ' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "broadcast",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'সম্প্রচার করা' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "budget",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'বাজেট' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "bullet",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'বন্দুকের গুলি' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "bureaucracy",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'আমলাতন্ত্র' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "camp",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'শিবির' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "canal",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'খাল' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "candle",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'মোমবাতি' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "capitalism",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (6 shared content words, same POS n). Bangla 'পুঁজিবাদ' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "carbon",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (3 shared content words, same POS n). Bangla 'অঙ্গার' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "card",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'কার্ড' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "carpet",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (3 shared content words, same POS n). Bangla 'গালিচা' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "cash",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (4 shared content words, same POS n). Bangla 'নগদ টাকা' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "castle",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (3 shared content words, same POS n). Bangla 'দুর্গ' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "cell",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'ক্ষুদ্র প্রকোষ্ঠ' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "cheek",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (4 shared content words, same POS n). Bangla 'গাল' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "chemistry",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (6 shared content words, same POS n). Bangla 'রসায়ন' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "childhood",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'শৈশব' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "cigarette",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (3 shared content words, same POS n). Bangla 'সিগারেট' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "circle",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'বৃত্ত' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "citizen",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'নাগরিক' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "civilization",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (3 shared content words, same POS n). Bangla 'সভ্যতা' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "coin",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (3 shared content words, same POS n). Bangla 'মুদ্রা' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "colleague",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'সহকর্মী' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "college",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (3 shared content words, same POS n). Bangla 'মহাবিদ্যালয়' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "colony",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'উপনিবেশ' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "command",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (3 shared content words, same POS n). Bangla 'আদেশ করা' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "companion",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'সঙ্গী' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "comparative",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'তুলনামূলক' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "comparison",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'তুলনা' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "compassion",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (4 shared content words, same POS n). Bangla 'করুণা' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "composition",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'রচনা' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "concept",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (3 shared content words, same POS n). Bangla 'ধারণা' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "condition",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'শর্ত' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "conscience",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'বিবেক' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "constitution",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (3 shared content words, same POS n). Bangla 'সংবিধান' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "construction",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (3 shared content words, same POS n). Bangla 'নির্মাণকার্য' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "contract",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (3 shared content words, same POS n). Bangla 'চুক্তি (ব্যক্তি' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "convenience",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'সুবিধা' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "crime",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'দণ্ডনীয় অপরাধ' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "cross",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'ক্রুশ' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "culture",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'সংস্কৃতি' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "database",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'ডাটাবেস' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "dead",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (3 shared content words, same POS n). Bangla 'মৃত' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "debt",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (3 shared content words, same POS n). Bangla 'ঋণ' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "definition",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (3 shared content words, same POS n). Bangla 'সংজ্ঞা' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "democracy",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (4 shared content words, same POS n). Bangla 'গণতন্ত্র' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "departure",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'প্রস্থান' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "detective",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'গোয়েন্দার কার্যকলাপ সংক্রান্ত' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "diagram",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (4 shared content words, same POS n). Bangla 'রেখাচিত্র' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "dimension",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (4 shared content words, same POS n). Bangla 'মাত্রা' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "discovery",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'আবিষ্কার' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "discussion",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'আলোচনা' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "dish",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (3 shared content words, same POS n). Bangla 'থালা' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "district",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'জেলা' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "divorce",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (3 shared content words, same POS n). Bangla 'বিবাহবিচ্ছেদ' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "documentation",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'নথিপত্র' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "draft",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (6 shared content words, same POS n). Bangla 'খসড়া' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "eastern",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS adj). Bangla 'পূর্বদিকের' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "editor",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'সম্পাদক' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "energy",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'কর্মশক্তি' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "enterprise",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'কর্মপ্রচেষ্ঠা বা উদ্যোগ' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "epidemic",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (3 shared content words, same POS n). Bangla 'মহামারী' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "equation",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'সমীকরণ' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "error",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'ভুল করে এমন' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "essence",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'সারাংশ' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "event",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'ঘটনা' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "examination",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'পরীক্ষা' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "excitement",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (3 shared content words, same POS n). Bangla 'উত্তেজনা' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "exile",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'নির্বাসন' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "existence",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'অস্তিত্ব' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "experiment",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'পরীক্ষা করা' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "explanation",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'ব্যাখ্যা' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "explosion",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (5 shared content words, same POS n). Bangla 'আকস্মিক বিস্ফোরণ' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "faith",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'বিশ্বাস' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "feather",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (7 shared content words, same POS n). Bangla 'পাখির পালক । 2. পালকশোভিত করা' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "fever",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'জ্বর' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "firework",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (3 shared content words, same POS n). Bangla 'আতশবাজি' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "flour",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (3 shared content words, same POS n). Bangla 'ময়দা' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "flow",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'প্রবাহিত হওয়া' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "fool",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'মূর্খ' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "force",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'বল' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "founder",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'প্রতিষ্ঠাতা' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "fourth",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (3 shared content words, same POS n). Bangla 'চতুর্থ' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "friendship",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'বন্ধুত্ব' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "fuel",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (3 shared content words, same POS n). Bangla 'ইন্ধন' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "garage",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (3 shared content words, same POS n). Bangla 'মোটর গ্যারেজ' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "gene",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'জিন' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "grain",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'দানাশস্য' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "graphics",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'গ্রাফিক্স' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "grief",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'গভীর দুঃখ' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "guarantee",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (3 shared content words, same POS n). Bangla 'জামিন' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "guilt",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'দোষ' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "guitar",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (6 shared content words, same POS n). Bangla 'গিটার' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "hardware",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'হার্ডওয়্যার' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "hatred",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (3 shared content words, same POS n). Bangla 'ঘৃণা' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "highway",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'হাইওয়ে' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "hunger",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'ক্ষুধা' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "imagination",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'কল্পনা' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "immigrant",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (5 shared content words, same POS n). Bangla 'অভিবাসী' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "inch",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (5 shared content words, same POS n). Bangla 'ইঞ্চি' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "inflation",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (3 shared content words, same POS n). Bangla 'স্ফীতি' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "influence",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'প্রভাব' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "infrastructure",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'পরিকাঠামো' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "insect",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'পোকা' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "instead",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS adv). Bangla 'পরিবর্তে' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "intelligence",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (3 shared content words, same POS n). Bangla 'বুদ্ধি' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "intelligent",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (3 shared content words, same POS adj). Bangla 'বুদ্ধিমান' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "interview",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'সাক্ষাত্কার' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "invade",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (3 shared content words, same POS v). Bangla 'সশস্ত্র আক্রমণ করা' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "invasion",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'আক্রমণ' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "joy",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'আনন্দ' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "judge",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (3 shared content words, same POS n). Bangla 'বিচারক' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "juice",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'সবজির রস' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "kidney",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'বৃক্ক' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "kilometre",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (3 shared content words, same POS n). Bangla 'কিলোমিটার' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "kingdom",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'রাজ্য' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "laboratory",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'পরীক্ষাগার' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "ladder",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (3 shared content words, same POS n). Bangla 'মই' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "landscape",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'ভূদৃশ্য' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "laser",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (6 shared content words, same POS n). Bangla 'লেজার' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "laughter",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'হাসি' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "league",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'লিগ' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "liberation",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'মুক্তি' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "license",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (6 shared content words, same POS n). Bangla 'লাইসেন্স' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "limb",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (6 shared content words, same POS n). Bangla 'অঙ্গপ্রতঙ্গ' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "listener",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'শ্রোতা' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "literature",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'সাহিত্য' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "litre",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (4 shared content words, same POS n). Bangla 'লিটার' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "location",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'অবস্থান' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "logo",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'লোগো' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "magic",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'জাদু' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "mail",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'চিঠি পত্রাদির জন্য ডাকঘরের থলি' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "married",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'বিবাহিত' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "marry",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS v). Bangla 'বিবাহ করা' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "mask",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'মুখোশ' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "memory",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'স্মৃতিশক্তি' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "menu",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (3 shared content words, same POS n). Bangla 'মেনু' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "mercy",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'করুণা' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "method",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (3 shared content words, same POS n). Bangla 'প্রণালী দ্বারা' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "mile",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (5 shared content words, same POS n). Bangla 'মাইল' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "miner",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'খনিজীবী' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "mineral",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (5 shared content words, same POS n). Bangla 'খনিজদ্রব্য' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "missile",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'ক্ষেপণাস্ত্র' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "monk",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'মঠধারী সন্ন্যাসী' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "morality",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'নৈতিকতা' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "mosque",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (3 shared content words, same POS n). Bangla 'মসজিদ' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "motorcycle",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (3 shared content words, same POS n). Bangla 'মোটরসাইকেল' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "movie",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'চলচ্চিত্র' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "muscle",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'পেশী' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "negotiation",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'আলাপ-আলোচনা' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "network",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'পরস্পরছেদী জালের মতো বিন্যাস' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "nut",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (3 shared content words, same POS n). Bangla 'বাদাম' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "occupation",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'দখল' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "offspring",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'সন্তানসন্ততি' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "opposition",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'বিরোধিতা' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "orchestra",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'সমবেত বাদকদল' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "oxygen",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (4 shared content words, same POS n). Bangla 'অক্সিজেন' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "painter",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'চিত্রকর' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "pair",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'জোড়া' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "paragraph",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (5 shared content words, same POS n). Bangla 'অনুচ্ছেদ' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "partial",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (7 shared content words, same POS n). Bangla 'আংশিক' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "particular",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'বিশেষ' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "philosophy",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'দর্শন' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "photography",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (4 shared content words, same POS n). Bangla 'ফটোগ্রাফি' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "physics",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (4 shared content words, same POS n). Bangla 'পদার্থবিদ্যা' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "piece",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'টুকরা' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "pirate",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'জলদস্যু' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "plate",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'তশতরী' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "politician",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'রাজনীতিজ্ঞ' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "pollution",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (3 shared content words, same POS n). Bangla 'দূষণ' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "population",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (4 shared content words, same POS n). Bangla 'জনসংখ্যা' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "portrait",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'মানুষের বা জন্তুর প্রতিকৃতি' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "pound",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'পাউন্ড' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "powder",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'চূর্ণ' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "pray",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS v). Bangla 'প্রার্থনা করা' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "prediction",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'ভবিষ্যদ্বাণী' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "pressure",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (3 shared content words, same POS n). Bangla 'চাপ' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "priest",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (3 shared content words, same POS n). Bangla 'যাজক' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "prince",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'রাজকুমার' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "princess",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (7 shared content words, same POS n). Bangla 'রাজকুমারী' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "printer",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'প্রিন্টার' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "prison",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'কারাগার' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "profit",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'আর্থিক লাভ' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "proposal",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'প্রস্তাব' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "protection",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'রক্ষা' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "prove",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS v). Bangla 'প্রমাণ করা' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "punishment",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'শাস্তি' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "railway",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'রেলপথ' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "rebel",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'বিদ্রোহী' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "rebellion",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'দ্রোহ' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "receipt",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'রসিদ' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "recommendation",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'সুপারিশ' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "referendum",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'গণভোট' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "rent",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (3 shared content words, same POS n). Bangla 'ভাড়া' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "reply",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'উত্তর' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "republic",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'প্রজাতন্ত্র' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "request",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'অনুরোধ' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "rifle",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (4 shared content words, same POS n). Bangla 'রাইফেল' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "risk",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'ঝুঁকি' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "rocket",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'রকেট' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "rubber",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'রবার' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "sail",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (3 shared content words, same POS n). Bangla 'পাল' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "sailor",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'নাবিক' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "sample",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (3 shared content words, same POS n). Bangla 'নমুনা' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "sandwich",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'স্যান্ডউইচ' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "satellite",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (3 shared content words, same POS n). Bangla 'উপগ্রহ' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "sauce",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'সস' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "scientific",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS adj). Bangla 'বৈজ্ঞানিক' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "sculpture",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (4 shared content words, same POS n). Bangla 'ভাস্কর্য' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "seize",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS v). Bangla 'ধরা' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "senator",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'সিনেটার' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "sheet",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (3 shared content words, same POS n). Bangla 'বিছানার চাদর' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "shell",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'খোলা' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "shore",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (3 shared content words, same POS n). Bangla 'তীর' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "signature",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'স্বাক্ষর' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "sir",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (3 shared content words, same POS n). Bangla 'জনাব' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "situation",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (4 shared content words, same POS n). Bangla 'পরিস্থিতি' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "slavery",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'দাসত্ব' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "society",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'সমাজ' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "sock",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'ছোটো মোজা' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "solution",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (4 shared content words, same POS n). Bangla 'সমাধান' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "somewhere",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'কোথাও' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "southern",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS adj). Bangla 'দক্ষিণ' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "specialist",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (3 shared content words, same POS n). Bangla 'বিশেষজ্ঞ' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "spiritual",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'আধ্যাত্মিক' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "spy",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'গুপ্তচর' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "steal",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'চুরি করা' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "strike",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'ধর্মঘট। 2. আঘাত করা' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "substance",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'পদার্থ' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "suddenly",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS adv). Bangla 'হঠাৎ' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "summit",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'শিখর' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "supermarket",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (7 shared content words, same POS n). Bangla 'সুপারমার্কেট' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "supply",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'সরবরাহ' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "surgery",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'অস্ত্রোপচারের' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "swallow",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'গেলা' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "symptom",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (4 shared content words, same POS n). Bangla 'লক্ষণ' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "technology",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'প্রযুক্তি' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "temple",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (3 shared content words, same POS n). Bangla 'মন্দির' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "tent",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (4 shared content words, same POS n). Bangla 'তাঁবু' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "territory",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'এলাকা' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "terrorism",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (3 shared content words, same POS n). Bangla 'সন্ত্রাসবাদ' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "terrorist",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'সন্ত্রাসবাদী' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "text",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (3 shared content words, same POS n). Bangla 'পাঠ' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "textbook",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (3 shared content words, same POS n). Bangla 'পাঠ্যপুস্তক' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "theology",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'ধর্মতত্ত্ব' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "throat",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (3 shared content words, same POS n). Bangla 'গলা' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "thumb",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (3 shared content words, same POS n). Bangla 'অঙ্গুষ্ঠ' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "tobacco",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'তামাক' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "toilet",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (3 shared content words, same POS n). Bangla 'টয়লেট' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "ton",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (3 shared content words, same POS n). Bangla 'টন' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "tourist",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (3 shared content words, same POS n). Bangla 'পর্যটক' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "tower",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'মিনার' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "trade",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (4 shared content words, same POS n). Bangla 'বাণিজ্য' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "trademark",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'ট্রেডমার্ক' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "trap",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (3 shared content words, same POS n). Bangla 'ফাঁদ' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "trauma",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (4 shared content words, same POS n). Bangla 'মানসিক আঘাত' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "treaty",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'চুক্তি' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "tribunal",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (6 shared content words, same POS n). Bangla 'আদালত' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "tunnel",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (3 shared content words, same POS n). Bangla 'সুড়ঙ্গ' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "twin",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (3 shared content words, same POS n). Bangla 'যমজ' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "uncle",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (4 shared content words, same POS n). Bangla 'চাচা' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "unemployment",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (3 shared content words, same POS n). Bangla 'বেকারত্ব' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "universe",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'মহাবিশ্ব' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "user",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (4 shared content words, same POS n). Bangla 'ব্যবহারকারী' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "vehicle",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'বাহন' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "vein",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (4 shared content words, same POS n). Bangla 'শিরা' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "viewer",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (3 shared content words, same POS n). Bangla 'দর্শক' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "waiter",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'ওয়েটার' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "weapon",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'অস্ত্র' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "wheat",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (3 shared content words, same POS n). Bangla 'গম' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "widow",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'বিধবা' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "wife",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'স্ত্রী' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "workshop",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (7 shared content words, same POS n). Bangla 'কর্মশালা' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "wound",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'ক্ষত' matches a Wiktionary Bengali translation."
+ },
+ {
+  "w": "youth",
+  "status": "verified",
+  "sources": [
+   "oxford-5000",
+   "oewn-2025",
+   "wiktionary"
+  ],
+  "source": "Oxford 5000 headword; definition sense agreed by Open English WordNet 2025 and English Wiktionary; Bangla meaning agreed by the EN-BN dictionary dataset and Wiktionary Bengali translations.",
+  "checked": [
+   "definition",
+   "bangla-meaning"
+  ],
+  "checkedAt": "2026-12-01",
+  "note": "Wiktionary definition agrees with WordNet gloss (2 shared content words, same POS n). Bangla 'যৌবনকাল' matches a Wiktionary Bengali translation."
+ }
+]

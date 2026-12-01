@@ -7,9 +7,9 @@
 // one column: hero/search, tabs, categories (horizontal scroll), word
 // card, learning cards, browse.
 //
-// HONESTY (binding): 1,000 words, 100 verified, 900 labelled
-// unreviewed AI-draft. The default word card shows verified 'time'
-// (never 'knowledge' — unreviewed). Categories with no real content
+// HONESTY (binding): 4,987 words (batch 01: 1,000 + batch 02: 3,987),
+// 404 verified, 4,583 labelled unreviewed AI-draft. The default word
+// card shows verified 'time' (never 'knowledge' — unreviewed). Categories with no real content
 // link to /dictionary/specialized with an honest "শীঘ্রই আসছে" chip.
 // There is no most-searched/trending data — the rail shows verified
 // words and the user's own history instead, labelled as such. CEFR
@@ -213,7 +213,7 @@ export default function DictionaryHubPage() {
             <p className="ev-dict-hero-sub">
               {lang === 'bn'
                 ? 'Discover Words. Understand Meanings. Improve Your Language.'
-                : 'Search • Learn • Improve — 1,000 common words with Bangla meanings, examples and pronunciation.'}
+                : 'Search • Learn • Improve — 4,987 words with Bangla meanings, examples and pronunciation.'}
             </p>
             <ul className="ev-dict-hero-badges" aria-label={t({ bn: 'বৈশিষ্ট্য', en: 'Features' })}>
               <li>{t({ bn: 'ইংরেজি ↔ বাংলা', en: 'English ↔ Bangla' })}</li>

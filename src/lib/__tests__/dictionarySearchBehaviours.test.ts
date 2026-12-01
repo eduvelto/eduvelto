@@ -1,5 +1,6 @@
 // Eduvelto — dictionary search behaviours, verified for real against
-// the 1,000-word index (owner brief §4 + §18, 30 Nov 2026).
+// the 4,987-word index (owner brief §4 + §18, 30 Nov 2026; Batch 02,
+// 1 Dec 2026).
 //
 // Each behaviour the brief lists is asserted here against the real
 // search-index.json — exact, partial/prefix, Bangla, inflected forms
@@ -23,7 +24,7 @@ import {
 const INDEX = SEARCH_INDEX as unknown as readonly SearchIndexEntry[];
 const words = (rs: { entry: SearchIndexEntry }[]) => rs.map((r) => r.entry.w);
 
-describe('dictionary search behaviours (real 1,000-word index)', () => {
+describe('dictionary search behaviours (real 4,987-word index)', () => {
   it('exact match comes first', () => {
     const rs = searchDictionaryIndex('time', INDEX);
     expect(rs.length).toBeGreaterThan(0);
@@ -46,7 +47,10 @@ describe('dictionary search behaviours (real 1,000-word index)', () => {
   });
 
   it('inflected verb form resolves to its base word', () => {
-    const rs = searchDictionaryIndex('running', INDEX);
+    // 'runs' (3rd person) is not a headword, so it resolves to 'run'.
+    // ('running' IS a headword since batch 02, so it matches exactly
+    // instead of resolving as an inflected form.)
+    const rs = searchDictionaryIndex('runs', INDEX);
     const hit = rs.find((r) => r.entry.w === 'run');
     expect(hit).toBeDefined();
     expect(hit?.kind).toBe('inflected');

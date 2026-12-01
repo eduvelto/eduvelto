@@ -1459,11 +1459,11 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
   '/dictionary': {
     title: 'ওয়ার্ল্ড ডিকশনারি — ইংরেজি–বাংলা অভিধান | Eduvelto',
     description:
-      '১০০০টি সবচেয়ে সাধারণ ইংরেজি শব্দের বাংলা অর্থ, সংজ্ঞা, উদাহরণ বাক্য ও উচ্চারণ। সম্পূর্ণ বিনামূল্যে। Eduvelto।',
+      '৪,৯৮৭টি ইংরেজি শব্দের বাংলা অর্থ, সংজ্ঞা, উদাহরণ বাক্য ও উচ্চারণ। সম্পূর্ণ বিনামূল্যে। Eduvelto।',
     crumb: 'অভিধান',
     titleEn: 'World Dictionary — English–Bangla Dictionary | Eduvelto',
     descriptionEn:
-      'Bangla meanings, definitions, example sentences and pronunciation for the 1,000 most common English words. Completely free. Eduvelto.',
+      'Bangla meanings, definitions, example sentences and pronunciation for 4,987 English words. Completely free. Eduvelto.',
     crumbEn: 'Dictionary',
   },
   '/dictionary/translator': {

@@ -19,6 +19,7 @@ import {
 import SEARCH_INDEX from '../dictionary/search-index.json';
 import VERIFICATION_BATCH_01 from '../dictionary/verification-batch-01.json';
 import VERIFICATION_BATCH_02 from '../dictionary/verification-batch-02.json';
+import VERIFICATION_BATCH_03 from '../dictionary/verification-batch-03.json';
 import SYNONYMS_BATCH_01 from '../dictionary/synonyms-batch-01.json';
 import CEFR_BATCH_01 from '../dictionary/cefr-batch-01.json';
 import {
@@ -38,6 +39,7 @@ import {
   VERIFICATION_STATUS_LABEL,
   VERIFIED_BATCH_01_COUNT,
   VERIFIED_BATCH_02_COUNT,
+  VERIFIED_BATCH_03_COUNT,
   VERIFIED_COUNT,
   verificationRecordFor,
   verificationStatusFor,
@@ -184,15 +186,17 @@ describe('data model (36-field entry + verification status)', () => {
 
   it('verification batch 02 covers seed words 17–100 with no overlap', () => {
     // Batch 02 (30 Nov 2026) verified the next 84 seed words, so the
-    // honest verified total becomes 16 + 84 = 100.
+    // honest verified total becomes 16 + 84 = 100 (before batch 03).
     expect(VERIFIED_BATCH_02_COUNT).toBe(
       (VERIFICATION_BATCH_02 as unknown[]).length,
     );
     expect(VERIFIED_BATCH_02_COUNT).toBe(84);
     expect(VERIFIED_COUNT).toBe(
-      VERIFIED_BATCH_01_COUNT + VERIFIED_BATCH_02_COUNT,
+      VERIFIED_BATCH_01_COUNT +
+        VERIFIED_BATCH_02_COUNT +
+        VERIFIED_BATCH_03_COUNT,
     );
-    expect(VERIFIED_COUNT).toBe(100);
+    expect(VERIFIED_COUNT).toBe(404);
     const batch01Words = new Set(
       (VERIFICATION_BATCH_01 as unknown as { w: string }[]).map((r) => r.w),
     );
@@ -228,6 +232,51 @@ describe('data model (36-field entry + verification status)', () => {
     }
   });
 
+  it('verification batch 03 covers batch-02 words, 2-source bar, no overlap', () => {
+    // Batch 03 (1 Dec 2026) verified 304 batch-02 words under the
+    // 2-source bar (Oxford 5000 headword + Open English WordNet 2025 +
+    // English Wiktionary agreeing). Honest verified total becomes
+    // 16 + 84 + 304 = 404. Every record names the dictionaries that
+    // agreed, so the claim is auditable (owner rule, 1 Dec 2026).
+    expect(VERIFIED_BATCH_03_COUNT).toBe(
+      (VERIFICATION_BATCH_03 as unknown[]).length,
+    );
+    expect(VERIFIED_BATCH_03_COUNT).toBe(304);
+    const earlierWords = new Set([
+      ...(VERIFICATION_BATCH_01 as unknown as { w: string }[]).map((r) => r.w),
+      ...(VERIFICATION_BATCH_02 as unknown as { w: string }[]).map((r) => r.w),
+    ]);
+    const batch03Words = (
+      VERIFICATION_BATCH_03 as unknown as { w: string }[]
+    ).map((r) => r.w);
+    expect(new Set(batch03Words).size).toBe(batch03Words.length);
+    for (const word of batch03Words) {
+      expect(earlierWords.has(word)).toBe(false);
+    }
+    for (const record of VERIFICATION_BATCH_03 as unknown as {
+      w: string;
+      status: string;
+      sources?: string[];
+      source: string;
+      checked: string[];
+      checkedAt: string;
+    }[]) {
+      expect(record.status).toBe('verified');
+      expect(record.source.length).toBeGreaterThan(0);
+      // Auditability: at least 2 independent dictionaries agreed.
+      expect(Array.isArray(record.sources)).toBe(true);
+      expect((record.sources ?? []).length).toBeGreaterThanOrEqual(2);
+      expect(record.checked).toContain('definition');
+      expect(record.checked).toContain('bangla-meaning');
+      expect(record.checkedAt).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(verificationRecordFor(record.w)?.w).toBe(record.w);
+      expect(verificationStatusFor(record.w)).toBe('verified');
+      expect(
+        verificationRecordFor(record.w)?.sources?.length,
+      ).toBeGreaterThanOrEqual(2);
+    }
+  });
+
   it('has 12 tabs, 20 specialized dictionaries, 11 languages (EN+BN live)', () => {
     expect(DICTIONARY_TABS).toHaveLength(12);
     expect(new Set(DICTIONARY_TABS.map((t) => t.id)).size).toBe(12);
@@ -235,7 +284,7 @@ describe('data model (36-field entry + verification status)', () => {
     expect(DICTIONARY_LANGUAGES).toHaveLength(11);
     const live = DICTIONARY_LANGUAGES.filter((l) => l.status === 'live').map((l) => l.code);
     expect(live).toEqual(['en', 'bn']);
-    expect(DICTIONARY_SEED_COUNT).toBe(1000);
+    expect(DICTIONARY_SEED_COUNT).toBe(4987);
   });
 
   it('the history tab does not shadow the word page for "history"', () => {
@@ -270,9 +319,9 @@ describe('status labelling — unreviewed NEVER renders "verified"', () => {
 });
 
 describe('compact search index', () => {
-  it('holds 1,000 entries with unique slugs, matching the seed', () => {
-    expect(INDEX).toHaveLength(1000);
-    expect(new Set(INDEX.map((e) => e.slug)).size).toBe(1000);
+  it('holds 4,987 entries with unique slugs, matching the seed', () => {
+    expect(INDEX).toHaveLength(4987);
+    expect(new Set(INDEX.map((e) => e.slug)).size).toBe(4987);
     const seedWords = new Set(DICTIONARY_WORDS.map((e) => e.w));
     for (const entry of INDEX) {
       expect(seedWords.has(entry.w)).toBe(true);
@@ -306,11 +355,13 @@ describe('search engine', () => {
   });
 
   it('inflected forms resolve to the base word, labelled (never silently changed)', () => {
-    expect(resolveInflectedForm('running', INDEX)?.w).toBe('run');
+    // 'runs' (3rd person) is not a headword, so it resolves to 'run'.
+    // ('running' IS a headword since batch 02, so it matches exactly.)
+    expect(resolveInflectedForm('runs', INDEX)?.w).toBe('run');
     expect(resolveInflectedForm('books', INDEX)?.w).toBe('book');
     expect(resolveInflectedForm('went', INDEX)?.w).toBe('go');
     expect(resolveInflectedForm('children', INDEX)?.w).toBe('child');
-    const results = searchDictionaryIndex('running', INDEX);
+    const results = searchDictionaryIndex('runs', INDEX);
     const inflected = results.find((r) => r.kind === 'inflected');
     expect(inflected?.entry.w).toBe('run');
     expect(inflected?.detail).toBe('run');

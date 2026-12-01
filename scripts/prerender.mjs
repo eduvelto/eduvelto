@@ -1586,14 +1586,19 @@ async function main() {
     console.warn(`WARN: could not derive convert pair paths: ${err.message}`);
   }
 
-  // --- Dictionary word paths (World Dictionary, 30 Nov 2026) ---
-  // Derived from the word batch JSON — the 1,000 word pages join
+  // --- Dictionary word paths (World Dictionary, 30 Nov 2026;
+  // Batch 02 expansion, 1 Dec 2026) ---
+  // Derived from the word batch JSONs — the 4,987 word pages join
   // the static-pages loop below, so they are prerendered +
   // sitemapped like every other public page. A future batch adds
-  // its pages automatically — no prerender-list edit per word.
+  // its pages by adding its file to this list — no prerender-list
+  // edit per word.
   let dictionaryWordPaths = [];
   try {
-    const wordsJson = JSON.parse(readFileSync(join(root, 'src/lib/dictionary/words-batch-01.json'), 'utf8'));
+    const wordsJson = [
+      ...JSON.parse(readFileSync(join(root, 'src/lib/dictionary/words-batch-01.json'), 'utf8')),
+      ...JSON.parse(readFileSync(join(root, 'src/lib/dictionary/words-batch-02.json'), 'utf8')),
+    ];
     dictionaryWordPaths = getDictionaryWordPaths(wordsJson);
     console.log(`Dictionary words: ${dictionaryWordPaths.length} paths`);
   } catch (err) {
@@ -1619,6 +1624,19 @@ async function main() {
   let renderFallbacks = 0;
   const noindexWarnings = [];
   const sitemapUrls = [];
+  // A dictionary word can collide with a static tab path (batch 02,
+  // 1 Dec 2026: 'academic', 'specialized', 'submit' are both tab paths
+  // AND word pages — the static tab route wins in React Router, the
+  // same collision 'history' had before its tab moved to
+  // /dictionary/my-history). The sitemap must list each URL once, so
+  // dedupe by loc here; the word pages stay shadowed (see the batch-02
+  // report) until those tabs move.
+  const seenSitemapLocs = new Set();
+  const pushSitemapUrl = (entry) => {
+    if (seenSitemapLocs.has(entry.loc)) return;
+    seenSitemapLocs.add(entry.loc);
+    sitemapUrls.push(entry);
+  };
 
   function buildPage({ url, lang, headOverride, prependHtml, initialData }) {
     let appHtml = '';
@@ -1701,7 +1719,7 @@ async function main() {
     // keep bn/en. The <loc> stays the Bangla canonical either way.
     const sitemapEntry = { loc: canonicalUrl(barePath, 'bn') };
     for (const l of langsForPath(barePath)) sitemapEntry[l] = canonicalUrl(barePath, l);
-    sitemapUrls.push(sitemapEntry);
+    pushSitemapUrl(sitemapEntry);
   }
 
   // --- Book pages (both langs) ---
