@@ -12,7 +12,7 @@
 // (NEEDS-REVIEW / mirror-excluded / owner-unverified). The chunks
 // carry kind:'practice' only — no verdict field, no "যাচাইকৃত" /
 // "Verified" label anywhere — and the UI must always render the
-// Practice badge + "যাচাই হয়নি" caveat. The Verified badge stays
+// Practice badge + "মানুষের যাচাই চলছে" caveat. The Verified badge stays
 // ONLY on the 208-question verified pool
 // (src/lib/verifiedQuestionChunks.ts) and the 309-question quiz pool.
 // ONE exception (30 Nov 2026, owner order 07:08): a question that

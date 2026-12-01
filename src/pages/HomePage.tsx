@@ -1220,7 +1220,7 @@ export default function HomePage() {
               </ul>
             ) : (
               <p className="ev-home-trio-empty">
-                {t({ bn: 'নতুন আপডেট শীঘ্রই আসছে।', en: 'New updates coming soon.' })}
+                {t({ bn: 'এখনো কোনো আপডেট নেই।', en: 'No updates yet.' })}
               </p>
             )}
           </div>
@@ -1247,17 +1247,17 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* বিশেষ কোর্সসমূহ (owner mockup 3, 30 Nov 2026): ONLY real
-            courses — English Level 1 is complete (with exam);
-            Levels 2–5 are titles-only "coming soon" (verified
-            plan). Never invent a course card. */}
+        {/* বিশেষ কোর্সসমূহ (owner mockup 3, 30 Nov 2026): ONLY real,
+            complete courses — Levels 1–2 (with exams). Unbuilt
+            levels are not displayed (AdSense fix, 1 Dec 2026).
+            Never invent a course card. */}
         <section className="ev-rd-section" aria-label={t({ bn: 'বিশেষ কোর্সসমূহ', en: 'Featured Courses' })}>
           <div className="ev-rd-head">
             <h2>📖 {t({ bn: 'বিশেষ কোর্সসমূহ', en: 'Featured Courses' })}</h2>
             <Link to="/english-course">{t({ bn: 'সব কোর্স দেখুন →', en: 'See all courses →' })}</Link>
           </div>
           <div className="ev-home-courses">
-            {COURSE_LEVELS.map((level, i) => (
+            {COURSE_LEVELS.filter((level) => level.status === 'complete').map((level, i) => (
               <Link
                 key={level.slug}
                 to={level.path}
@@ -1265,21 +1265,12 @@ export default function HomePage() {
               >
                 <h3>{t({ bn: level.titleBn, en: level.titleEn })}</h3>
                 <p>
-                  {level.status === 'complete'
-                    ? t({
-                        bn: `বাস্তব লেসন · পরীক্ষা সহ`,
-                        en: `real lessons · with exam`,
-                      })
-                    : t({
-                        bn: `পরিকল্পিত লেসন`,
-                        en: `lessons (planned)`,
-                      })}
+                  {t({
+                    bn: `বাস্তব লেসন · পরীক্ষা সহ`,
+                    en: `real lessons · with exam`,
+                  })}
                 </p>
-                {level.status === 'complete' ? (
-                  <span className="ev-home-course-meta">{t({ bn: 'শিখতে শুরু করুন →', en: 'Start learning →' })}</span>
-                ) : (
-                  <span className="ev-home-course-soon">{t({ bn: 'শীঘ্রই আসছে', en: 'Coming soon' })}</span>
-                )}
+                <span className="ev-home-course-meta">{t({ bn: 'শিখতে শুরু করুন →', en: 'Start learning →' })}</span>
               </Link>
             ))}
           </div>

@@ -9941,6 +9941,44 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       ],
     },
   },
+  'bangla-date-converter': {
+    bn: {
+      title: `বাংলা তারিখ কনভার্টার`,
+      intro: `এই টুল ইংরেজি (গ্রেগরিয়ান) তারিখকে বাংলা তারিখে এবং বাংলা তারিখকে ইংরেজি তারিখে রূপান্তর করে। বাংলাদেশের সরকারি সংশোধিত বাংলা ক্যালেন্ডার অনুযায়ী হিসাব হয়, তাই অফিসিয়াল তারিখের সঙ্গে মিলে।`,
+      howTo: [
+        `দিক বেছে নিন — ইংরেজি থেকে বাংলা, নাকি বাংলা থেকে ইংরেজি।`,
+        `দিন, মাস ও সাল লিখুন অথবা ক্যালেন্ডার থেকে তারিখ বেছে নিন।`,
+        `রূপান্তরিত তারিখটি দেখুন — বাংলা মাসের নামসহ।`,
+        `ফলাফল কপি করুন বোতামে চাপ দিয়ে ফলাফল কপি করুন।`,
+      ],
+      formula: `নিয়ম: বাংলাদেশের সরকারি সংশোধিত বাংলা ক্যালেন্ডার (২০১৯ সালের সংশোধন) — নববর্ষ ১৪ এপ্রিল; বৈশাখ থেকে আশ্বিন ৩১ দিন, কার্তিক থেকে মাঘ ৩০ দিন, ফাল্গুন ২৯ দিন (অধিবর্ষে ৩০), চৈত্র ৩০ দিন। তাই ২১ ফেব্রুয়ারি সবসময় ৮ ফাল্গুন, ২৬ মার্চ সবসময় ১২ চৈত্র।`,
+      example: `উদাহরণ: ১৪ এপ্রিল ২০২৬ = ১ বৈশাখ ১৪৩৩। আবার ২১ ফেব্রুয়ারি ২০২৬ = ৮ ফাল্গুন ১৪৩২ — আন্তর্জাতিক মাতৃভাষা দিবসের তারিখটি এভাবেই মেলে।`,
+      faq: [
+        { q: `পশ্চিমবঙ্গের পঞ্জিকার তারিখের সঙ্গে কি মিলবে?`, a: `এক দিন আলাদা হতে পারে। পশ্চিমবঙ্গের প্রচলিত পঞ্জিকায় মাসের শুরু সূর্যের অবস্থানের ওপর নির্ভর করে, আর এই টুল বাংলাদেশের সরকারি সংশোধিত ক্যালেন্ডার ব্যবহার করে।` },
+        { q: `বাংলা সাল কীভাবে বের হয়?`, a: `১৪ এপ্রিলের (নববর্ষ) পর থেকে ইংরেজি সাল থেকে ৫৯৩ বাদ দিলে বাংলা সাল পাওয়া যায় — যেমন ২০২৬ সালের ১৪ এপ্রিল থেকে বাংলা ১৪৩৩ সাল। নববর্ষের আগে ৫৯৪ বাদ যায়।` },
+        { q: `উল্টো রূপান্তর কি করা যায়?`, a: `হ্যাঁ, বাংলা তারিখ লিখে ইংরেজি তারিখও বের করা যায় — একই ক্যালেন্ডার নিয়মে।` },
+        { q: `আমার তারিখ কি কোথাও পাঠানো হয়?`, a: `না, সব হিসাব আপনার ব্রাউজারেই হয়।` },
+      ],
+    },
+    en: {
+      title: `Bangla Date Converter`,
+      intro: `This tool converts a Gregorian (English) date into a Bangla date and a Bangla date back into a Gregorian date. It follows Bangladesh's official revised Bangla calendar, so it matches official dates.`,
+      howTo: [
+        `Choose the direction — English to Bangla, or Bangla to English.`,
+        `Enter the day, month and year, or pick a date from the calendar.`,
+        `Read the converted date, with the Bangla month name.`,
+        `Copy the result with the copy button.`,
+      ],
+      formula: `Rule: Bangladesh's official revised Bangla calendar (2019 revision) — new year on 14 April; Boishakh to Ashwin have 31 days, Kartik to Magh 30 days, Falgun 29 days (30 in a leap year), Choitro 30 days. So 21 February is always 8 Falgun and 26 March always 12 Choitro.`,
+      example: `Example: 14 April 2026 = 1 Boishakh 1433. And 21 February 2026 = 8 Falgun 1432 — the date of International Mother Language Day.`,
+      faq: [
+        { q: `Will it match the West Bengal panjika date?`, a: `It can differ by a day. West Bengal's traditional panjika ties month starts to the sun's position, while this tool uses Bangladesh's official revised calendar.` },
+        { q: `How is the Bangla year worked out?`, a: `From the new year (14 April) onwards, subtract 593 from the Gregorian year — so 14 April 2026 starts Bangla year 1433. Before the new year, subtract 594.` },
+        { q: `Can I convert back from a Bangla date?`, a: `Yes, enter a Bangla date and get the Gregorian date — by the same calendar rule.` },
+        { q: `Is my date sent anywhere?`, a: `No. Everything is calculated in your browser.` },
+      ],
+    },
+  },
 };
 
 export function toolGuideSectionsBySlug(slug: string): ToolGuideSections | undefined {

@@ -13,7 +13,7 @@
 //
 // HONESTY: a word page shows "যাচাইকৃত" ONLY when the word sits in a
 // verification batch (src/lib/dictionaryWorld.ts overlay); every other
-// word shows the "যাচাই হয়নি — AI-খসড়া" badge and never the verified
+// word shows the "মানুষের যাচাই চলছে" badge and never the verified
 // badge. The tests assert exactly that, per word status.
 
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -208,21 +208,24 @@ describe('dictionary word page — first paint (both languages)', () => {
       expect(html, `${word} (${lang}) index link`).toContain('href="/dictionary"');
       if (verified) {
         // A verified word MUST show its verified badge — and never the
-        // unreviewed badge. NOTE (Step 3, 1 Dec 2026): the check is the
-        // full badge text, not the bare substring — a verified word's
-        // page legitimately shows "AI-অনুবাদ, যাচাই হয়নি" on its
-        // AI-authored example translation, which is a different claim.
+        // unreviewed badge. NOTE (Step 3, 1 Dec 2026; label reword,
+        // 1 Dec 2026): the check is the anchored badge text
+        // ('>…</span>'), not the bare substring — a verified word's
+        // page legitimately shows the "অনুবাদ — মানুষের যাচাই চলছে"
+        // pill on its AI-authored example translation, which contains
+        // the same words but is a different claim.
         expect(html, `${word} (${lang}) verified badge`).toContain(lang === 'bn' ? 'যাচাইকৃত' : 'Verified');
         expect(html, `${word} (${lang}) must not show unreviewed`).not.toContain(
-          lang === 'bn' ? 'যাচাই হয়নি — AI-খসড়া' : 'Unreviewed — AI-drafted',
+          lang === 'bn' ? '>মানুষের যাচাই চলছে</span>' : '>Human verification in progress</span>',
         );
       } else {
-        // An unreviewed word shows the AI-draft badge and must NEVER
-        // show the verified badge. NOTE: the caveat line says "has not
-        // been human-verified yet", so the English check is the
-        // capitalised badge text 'Verified', not the lowercase substring.
+        // An unreviewed word shows the verification-in-progress
+        // badge and must NEVER show the verified badge. NOTE: the
+        // caveat line says human verification is in progress, so the
+        // English check is the capitalised badge text 'Verified', not
+        // the lowercase substring.
         expect(html, `${word} (${lang}) unreviewed badge`).toContain(
-          lang === 'bn' ? 'যাচাই হয়নি — AI-খসড়া' : 'Unreviewed — AI-drafted',
+          lang === 'bn' ? 'মানুষের যাচাই চলছে' : 'Human verification in progress',
         );
         expect(html, `${word} (${lang}) must never claim verified`).not.toContain(
           lang === 'bn' ? 'যাচাইকৃত' : 'Verified',

@@ -176,6 +176,50 @@ function placeholderStyle(placement: AdPlacement): React.CSSProperties {
   return { ...base, margin: '12px 0' };
 }
 
+/** Breakpoint queries for the two breakpoint-gated placements (same
+ *  breakpoints as index.css: sidebar ≥1280px, mobile ≤768px). */
+const BREAKPOINT_QUERY: Partial<Record<AdPlacement, string>> = {
+  sidebar: '(min-width: 1280px)',
+  mobile: '(max-width: 768px)',
+};
+
+/**
+ * True while the placement's breakpoint matches. Breakpoint-gated
+ * placements (sidebar/mobile) must NOT render their <ins> outside
+ * their breakpoint: a hidden (zero-width), never-pushed ins left in
+ * the DOM makes the AdSense library's scan throw an uncaught
+ * TagError ("No slot size for availableWidth=0") on ANY push on the
+ * page — reproduced 1 Dec 2026 on /bn/class/class-6-8, where the
+ * hidden mobile ins poisoned the banner/sidebar pushes (hiding the
+ * sidebar alone, the banner alone, or both dashboard slots via CSS
+ * did NOT stop it — the ins was still in the DOM). Only not
+ * rendering the hidden ins removes the poison. A resize across the
+ * breakpoint remounts the slot and the push effect runs on mount, so
+ * ads still appear when the viewport crosses the breakpoint. No
+ * matchMedia (SSR, plain node tests) → render (fail-open, as before).
+ */
+function useBreakpointMatches(query: string | undefined): boolean {
+  const [matches, setMatches] = useState<boolean>(() => {
+    if (!query) return true;
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return true;
+    return window.matchMedia(query).matches;
+  });
+  useEffect(() => {
+    if (!query) return undefined;
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return undefined;
+    const mql = window.matchMedia(query);
+    const onChange = () => setMatches(mql.matches);
+    onChange();
+    if (typeof mql.addEventListener === 'function') {
+      mql.addEventListener('change', onChange);
+      return () => mql.removeEventListener('change', onChange);
+    }
+    mql.addListener(onChange);
+    return () => mql.removeListener(onChange);
+  }, [query]);
+  return matches;
+}
+
 export default function AdSlot(props: {
   placement: AdPlacement;
   format?: 'auto' | 'fluid';
@@ -209,6 +253,9 @@ export default function AdSlot(props: {
   // only the label sibling and the wrapper style change, so a fill
   // that lands is never lost.
   const [filled, setFilled] = useState(false);
+  // Breakpoint gate (1 Dec 2026 'sl' fix — see useBreakpointMatches):
+  // outside its breakpoint a sidebar/mobile slot renders nothing.
+  const breakpointMatches = useBreakpointMatches(BREAKPOINT_QUERY[placement]);
 
   const state = getAdRenderState(placement);
 
@@ -305,6 +352,12 @@ export default function AdSlot(props: {
       window.clearTimeout(timer);
     };
   }, [state, props.onUnfilled, props.onFilled]);
+
+  // Breakpoint gate (1 Dec 2026 'sl' fix): outside its breakpoint
+  // a sidebar/mobile slot renders NOTHING — not even the hidden
+  // wrapper — so no zero-width <ins> is ever in the DOM for the
+  // AdSense library's scan to trip over.
+  if (!breakpointMatches) return null;
 
   // Not live and not a preview host: render nothing at all.
   if (state === 'none') return null;

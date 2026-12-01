@@ -9,11 +9,11 @@
 // HONESTY: the verification badge comes ONLY from the verification
 // overlay (src/lib/dictionaryWorld.ts) — a word shows "যাচাইকৃত" only
 // when it sits in a verification batch; every other word shows the
-// "যাচাই হয়নি — AI-খসড়া" badge. A missing field is omitted, never
+// "মানুষের যাচাই চলছে" badge. A missing field is omitted, never
 // invented: no CEFR level, no syllables, no UK/US audio variants, no
-// word-family/collocation/etymology data exists for any word, so those
-// sections are omitted (owner brief §7). An unknown slug renders the
-// honest not-found state, never a guessed entry.
+// collocation/etymology data exists for most words, so those sections
+// are omitted (word-family data shows where it is recorded, Step 4).
+// An unknown slug renders the honest not-found state, never a guessed entry.
 
 import { useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';

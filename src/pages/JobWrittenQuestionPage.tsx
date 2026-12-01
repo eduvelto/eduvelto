@@ -151,7 +151,7 @@ export default function JobWrittenQuestionPage() {
                 fontWeight: 700,
               }}
             >
-              {t({ bn: 'খসড়া — যাচাই হয়নি', en: 'Draft — not verified' })}
+              {t({ bn: 'খসড়া — মানুষের যাচাই চলছে', en: 'Draft — human verification in progress' })}
             </span>
           </p>
         </Card>

@@ -339,7 +339,10 @@ describe('status labelling — unreviewed NEVER renders "verified"', () => {
     const label = VERIFICATION_STATUS_LABEL.unreviewed;
     expect(label.en).not.toContain('Verified');
     expect(label.bn).not.toContain('যাচাইকৃত');
-    expect(label.en).toContain('Unreviewed');
+    // AdSense fix (1 Dec 2026): the "AI-খসড়া" self-label is reworded
+    // to neutral human-verification-in-progress wording.
+    expect(label.en).toBe('Human verification in progress');
+    expect(label.bn).toBe('মানুষের যাচাই চলছে');
   });
 
   it('renders the unreviewed badge without "Verified" (bn + en)', async () => {

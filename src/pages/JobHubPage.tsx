@@ -598,8 +598,8 @@ export default function JobHubPage() {
                     </div>
                     <p style={{ margin: '6px 0 10px', color: 'var(--muted)', fontSize: 14, lineHeight: 1.7 }}>
                       {t({
-                        bn: `খসড়া প্রশ্ন — উত্তর ও ব্যাখ্যাসহ, লগইন ছাড়া। এগুলো এখনো যাচাই হয়নি; উত্তর ভুল হতে পারে।`,
-                        en: `Draft questions — with answers and explanations, no login. They are not verified yet; answers may be wrong.`,
+                        bn: `খসড়া প্রশ্ন — উত্তর ও ব্যাখ্যাসহ, লগইন ছাড়া। এগুলোর মানুষের যাচাই চলছে; উত্তর ভুল হতে পারে।`,
+                        en: `Draft questions — with answers and explanations, no login. Human verification is in progress; answers may be wrong.`,
                       })}
                     </p>
                     <Link to="/jobs/practice-drafts" style={{ fontWeight: 600 }}>

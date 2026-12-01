@@ -560,11 +560,11 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
   '/jobs/practice-drafts': {
     title: 'চাকরি পরীক্ষার অনুশীলন প্রশ্ন — খসড়া প্রশ্ন | Eduvelto',
     description:
-      'বিসিএস, ব্যাংক, প্রাথমিক শিক্ষক, এনটিআরসিএসহ অনুশীলন প্রশ্ন — উত্তর ও ব্যাখ্যাসহ, বিষয় অনুযায়ী। এগুলো খসড়া প্রশ্ন, এখনো যাচাই হয়নি; উত্তর ভুল হতে পারে। সম্পূর্ণ ফ্রি, লগইন ছাড়া।',
+      'বিসিএস, ব্যাংক, প্রাথমিক শিক্ষক, এনটিআরসিএসহ অনুশীলন প্রশ্ন — উত্তর ও ব্যাখ্যাসহ, বিষয় অনুযায়ী। এগুলো খসড়া প্রশ্ন, মানুষের যাচাই চলছে; উত্তর ভুল হতে পারে। সম্পূর্ণ ফ্রি, লগইন ছাড়া।',
     crumb: 'অনুশীলন প্রশ্ন (খসড়া)',
     titleEn: 'Job Exam Practice Questions (Drafts) | Eduvelto',
     descriptionEn:
-      'Practice questions for BCS, Bank, Primary Teacher, NTRCA and more — with answers and explanations, by subject. These are draft questions, not yet verified; answers may be wrong. Completely free, no login.',
+      'Practice questions for BCS, Bank, Primary Teacher, NTRCA and more — with answers and explanations, by subject. These are draft questions, human verification in progress; answers may be wrong. Completely free, no login.',
     crumbEn: 'Practice Questions (Drafts)',
   },
   '/jobs/syllabus-mock': {
@@ -640,11 +640,11 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
   '/admissions/practice-drafts': {
     title: 'ভর্তি পরীক্ষার অনুশীলন প্রশ্ন — খসড়া প্রশ্ন | Eduvelto',
     description:
-      'ঢাকা, চট্টগ্রাম, রাজশাহী, জাহাঙ্গীরনগর, গুচ্ছ, মেডিকেল ও প্রকৌশল ভর্তি পরীক্ষার অনুশীলন প্রশ্ন — উত্তর ও ব্যাখ্যাসহ, বিষয় অনুযায়ী। এগুলো খসড়া প্রশ্ন, এখনো যাচাই হয়নি; উত্তর ভুল হতে পারে। সম্পূর্ণ ফ্রি, লগইন ছাড়া।',
+      'ঢাকা, চট্টগ্রাম, রাজশাহী, জাহাঙ্গীরনগর, গুচ্ছ, মেডিকেল ও প্রকৌশল ভর্তি পরীক্ষার অনুশীলন প্রশ্ন — উত্তর ও ব্যাখ্যাসহ, বিষয় অনুযায়ী। এগুলো খসড়া প্রশ্ন, মানুষের যাচাই চলছে; উত্তর ভুল হতে পারে। সম্পূর্ণ ফ্রি, লগইন ছাড়া।',
     crumb: 'অনুশীলন প্রশ্ন (খসড়া)',
     titleEn: 'Admission Practice Questions (Drafts) | Eduvelto',
     descriptionEn:
-      'Practice questions for DU, CU, RU, JU, GST, Medical and Engineering admission tests — with answers and explanations, by subject. These are draft questions, not yet verified; answers may be wrong. Completely free, no login.',
+      'Practice questions for DU, CU, RU, JU, GST, Medical and Engineering admission tests — with answers and explanations, by subject. These are draft questions, human verification in progress; answers may be wrong. Completely free, no login.',
     crumbEn: 'Practice Questions (Drafts)',
   },
   '/admissions/national-university': {
@@ -765,11 +765,11 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
   '/admissions/nursing/mock': {
     title: 'নার্সিং অনুশীলন মক — BNMC ধরন অনুযায়ী | Eduvelto',
     description:
-      'নার্সিং ভর্তি অনুশীলন মক — বিএসসি ও ডিপ্লোমা, ৫০ প্রশ্ন, অফিসিয়াল অনুপাতে। সব প্রশ্ন অনুশীলন-খসড়া, যাচাই হয়নি।',
+      'নার্সিং ভর্তি অনুশীলন মক — বিএসসি ও ডিপ্লোমা, ৫০ প্রশ্ন, অফিসিয়াল অনুপাতে। সব প্রশ্ন অনুশীলন-খসড়া, মানুষের যাচাই চলছে।',
     crumb: 'নার্সিং মক',
     titleEn: 'Nursing Practice Mock — Per the BNMC Pattern | Eduvelto',
     descriptionEn:
-      'Nursing admission practice mock — BSc and Diploma, 50 questions in the official proportions. All questions are practice drafts, not verified.',
+      'Nursing admission practice mock — BSc and Diploma, 50 questions in the official proportions. All questions are practice drafts, human verification in progress.',
     crumbEn: 'Nursing Mock',
   },
   '/admissions/engineering/buet': {
@@ -1565,13 +1565,13 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
   // English Course (30 Nov 2026): 5-level course, Level 1 complete.
   // Static strings only — lesson titles copied from englishCourse.ts.
   '/english-course': {
-    title: 'ইংরেজি কোর্স — Basic থেকে Advanced | Eduvelto',
+    title: 'ইংরেজি কোর্স — শুরু থেকে ইংরেজি শেখা | Eduvelto',
     description:
-      '৫ লেভেলের ইংরেজি কোর্স — Basic থেকে Advanced, ছবি বর্ণনা, চ্যালেঞ্জ ও পরীক্ষাসহ। লেভেল ১ সম্পূর্ণ ফ্রি। Eduvelto।',
+      'ইংরেজি কোর্স — শুরু থেকে ইংরেজি শেখা, বাংলায় ব্যাখ্যা, ইংরেজি উদাহরণ ও অনুশীলনসহ। লেভেল ১ ও লেভেল ২ সম্পূর্ণ প্রস্তুত। Eduvelto।',
     crumb: 'ইংরেজি কোর্স',
-    titleEn: 'English Course — Basic to Advanced | Eduvelto',
+    titleEn: 'English Course — Learn English from the Start | Eduvelto',
     descriptionEn:
-      'A 5-level English course — Basic to Advanced, with picture description, challenges and exams. Level 1 completely free. Eduvelto.',
+      'English Course — learn English from the start, with Bangla explanations, English examples and practice. Levels 1 and 2 are complete. Eduvelto.',
     crumbEn: 'English Course',
   },
   '/english-course/level-1': {
@@ -1587,42 +1587,12 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
   '/english-course/level-2': {
     title: 'লেভেল ২ — এলিমেন্টারি (Elementary) | Eduvelto',
     description:
-      'ইংরেজি কোর্স লেভেল ২ (Elementary) — শীঘ্রই আসছে। লেভেল ১ এখন সম্পূর্ণ ফ্রি। Eduvelto।',
+      'ইংরেজি কোর্স লেভেল ২ (Elementary) — আসল সংলাপ, বলার মিশন ও ২০ প্রশ্নের পরীক্ষাসহ। সম্পূর্ণ ফ্রি। Eduvelto।',
     crumb: 'লেভেল ২ — এলিমেন্টারি',
     titleEn: 'Level 2 — Elementary | Eduvelto',
     descriptionEn:
-      'English Course Level 2 (Elementary) — coming soon. Level 1 is completely free now. Eduvelto.',
+      'English Course Level 2 (Elementary) — real dialogues, speaking missions and a 20-question exam. Completely free. Eduvelto.',
     crumbEn: 'Level 2 — Elementary',
-  },
-  '/english-course/level-3': {
-    title: 'লেভেল ৩ — ইন্টারমিডিয়েট (Intermediate) | Eduvelto',
-    description:
-      'ইংরেজি কোর্স লেভেল ৩ (Intermediate) — শীঘ্রই আসছে। লেভেল ১ এখন সম্পূর্ণ ফ্রি। Eduvelto।',
-    crumb: 'লেভেল ৩ — ইন্টারমিডিয়েট',
-    titleEn: 'Level 3 — Intermediate | Eduvelto',
-    descriptionEn:
-      'English Course Level 3 (Intermediate) — coming soon. Level 1 is completely free now. Eduvelto.',
-    crumbEn: 'Level 3 — Intermediate',
-  },
-  '/english-course/level-4': {
-    title: 'লেভেল ৪ — আপার ইন্টারমিডিয়েট | Eduvelto',
-    description:
-      'ইংরেজি কোর্স লেভেল ৪ (Upper Intermediate) — শীঘ্রই আসছে। লেভেল ১ এখন সম্পূর্ণ ফ্রি। Eduvelto।',
-    crumb: 'লেভেল ৪ — আপার ইন্টারমিডিয়েট',
-    titleEn: 'Level 4 — Upper Intermediate | Eduvelto',
-    descriptionEn:
-      'English Course Level 4 (Upper Intermediate) — coming soon. Level 1 is completely free now. Eduvelto.',
-    crumbEn: 'Level 4 — Upper Intermediate',
-  },
-  '/english-course/level-5': {
-    title: 'লেভেল ৫ — অ্যাডভান্সড (Advanced) | Eduvelto',
-    description:
-      'ইংরেজি কোর্স লেভেল ৫ (Advanced) — শীঘ্রই আসছে। লেভেল ১ এখন সম্পূর্ণ ফ্রি। Eduvelto।',
-    crumb: 'লেভেল ৫ — অ্যাডভান্সড',
-    titleEn: 'Level 5 — Advanced | Eduvelto',
-    descriptionEn:
-      'English Course Level 5 (Advanced) — coming soon. Level 1 is completely free now. Eduvelto.',
-    crumbEn: 'Level 5 — Advanced',
   },
   '/english-course/level-1/picture-description': {
     title: 'ছবি বর্ণনা — Picture Description | Eduvelto',

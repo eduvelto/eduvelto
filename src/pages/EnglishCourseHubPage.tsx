@@ -1,10 +1,10 @@
-// Eduvelto — English Course hub (Worker C, 30 Nov 2026; Day 3, 1 Dec 2026).
+// Eduvelto — English Course hub (Worker C, 30 Nov 2026; Day 3, 1 Dec 2026;
+// AdSense fix, 1 Dec 2026: only complete levels are shown —
+// unbuilt levels are not displayed and their routes redirect here).
 //
 // Public, static data only (src/lib/englishCourse.ts) — zero
-// Firestore reads, no login. Levels 1–2 are complete; Levels
-// 3–5 are shown as outlines with an honest "coming soon" label
-// and NO fake content. Route (central integration):
-// /english-course under /:lang.
+// Firestore reads, no login. Levels 1–2 are complete. Route
+// (central integration): /english-course under /:lang.
 
 import { Link } from 'react-router-dom';
 import { PageShell } from '../components/PageShell';
@@ -29,8 +29,8 @@ export default function EnglishCourseHubPage() {
       <Breadcrumb items={[{ label: lang === 'bn' ? 'ইংরেজি কোর্স' : 'English Course' }]} />
       <p style={{ color: 'var(--muted-ivory)', margin: '0 0 20px', fontSize: 15, lineHeight: 1.7 }}>
         {lang === 'bn'
-          ? 'একদম শুরু থেকে ইংরেজি শেখার ৫ স্তরের কোর্স — বাংলায় ব্যাখ্যা, ইংরেজি উদাহরণ ও অনুশীলনসহ। লেভেল ১ (বেসিক) ও লেভেল ২ (এলিমেন্টারি) সম্পূর্ণ প্রস্তুত; লেভেল ৩–৫-এর রূপরেখা ও পাঠের তালিকা দেওয়া আছে, পাঠের বিষয়বস্তু এখনো তৈরি হয়নি।'
-          : 'A 5-level English course from the very start — Bangla explanations with English examples and practice. Levels 1 (Basic) and 2 (Elementary) are complete; Levels 3–5 show their outline and lesson lists, and their lesson content is not written yet.'}
+          ? 'একদম শুরু থেকে ইংরেজি শেখার কোর্স — বাংলায় ব্যাখ্যা, ইংরেজি উদাহরণ ও অনুশীলনসহ। লেভেল ১ (বেসিক) ও লেভেল ২ (এলিমেন্টারি) সম্পূর্ণ প্রস্তুত — প্রতিটিতে আসল সংলাপ, বলার মিশন ও পরীক্ষা আছে।'
+          : 'An English course from the very start — Bangla explanations with English examples and practice. Level 1 (Basic) and Level 2 (Elementary) are complete — each with real dialogues, speaking missions and an exam.'}
       </p>
       <p style={{ color: 'var(--muted)', margin: '0 0 24px', fontSize: 14 }}>
         {lang === 'bn'
@@ -38,17 +38,13 @@ export default function EnglishCourseHubPage() {
           : `Level 1: about ${totalMinutes} minutes in total · with picture description, a 14-day speaking challenge and a 20-question exam. Level 2: about ${totalMinutesL2} minutes in total · with real dialogues, speaking missions and a 20-question exam.`}
       </p>
       <div style={{ display: 'grid', gap: 12 }}>
-        {COURSE_LEVELS.map((level) => (
+        {COURSE_LEVELS.filter((level) => level.status === 'complete').map((level) => (
           <Card key={level.slug}>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center', marginBottom: 8 }}>
               <span style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 17 }}>
                 <Link to={level.path}>{lang === 'bn' ? level.titleBn : level.titleEn}</Link>
               </span>
-              {level.status === 'complete' ? (
-                <Chip tone="blue">{lang === 'bn' ? 'সম্পূর্ণ' : 'Complete'}</Chip>
-              ) : (
-                <Chip tone="outline">{lang === 'bn' ? 'শীঘ্রই আসছে' : 'Coming soon'}</Chip>
-              )}
+              <Chip tone="blue">{lang === 'bn' ? 'সম্পূর্ণ' : 'Complete'}</Chip>
             </div>
             <p style={{ margin: '0 0 8px', color: 'var(--muted)', fontSize: 14, lineHeight: 1.7 }}>
               {lang === 'bn' ? level.summaryBn : level.summaryEn}

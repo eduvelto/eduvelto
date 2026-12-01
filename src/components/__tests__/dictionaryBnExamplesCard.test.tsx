@@ -2,8 +2,8 @@
 // Step 3, 1 Dec 2026).
 //
 // Pins DictionaryWordCard's Dictionary tab: verified word 'time'
-// shows its Bangla example translation with the honest "AI-অনুবাদ,
-// যাচাই হয়নি" label; unverified word 'elephant' shows its English
+// shows its Bangla example translation with the honest "অনুবাদ —
+// মানুষের যাচাই চলছে" label; unverified word 'elephant' shows its English
 // example and NO translation and NO label. The Examples tab content
 // is client-side tab state — verified live with Playwright.
 
@@ -55,23 +55,23 @@ async function renderCard(word: string, lang: 'bn' | 'en'): Promise<string> {
 }
 
 describe('DictionaryWordCard Bangla example translation (Step 3, 1 Dec 2026)', () => {
-  it("verified 'time' shows its Bangla translation with the AI label (bn)", async () => {
+  it("verified 'time' shows its Bangla translation with the verification label (bn)", async () => {
     const html = await renderCard('time', 'bn');
     expect(html).toContain('What time is it now?');
     expect(html).toContain('এখন কয়টা বাজে?');
-    expect(html).toContain('AI-অনুবাদ, যাচাই হয়নি');
+    expect(html).toContain('অনুবাদ — মানুষের যাচাই চলছে');
   });
 
-  it("verified 'time' shows the English AI label (en)", async () => {
+  it("verified 'time' shows the English verification label (en)", async () => {
     const html = await renderCard('time', 'en');
     expect(html).toContain('এখন কয়টা বাজে?');
-    expect(html).toContain('AI translation — not verified');
+    expect(html).toContain('Translation — human verification in progress');
   });
 
   it("unverified 'elephant' shows its example and NO translation, NO label (bn)", async () => {
     const html = await renderCard('elephant', 'bn');
     expect(html).toContain('The elephant is very strong.');
-    expect(html).not.toContain('AI-অনুবাদ');
-    expect(html).not.toContain('AI translation');
+    expect(html).not.toContain('অনুবাদ — মানুষের যাচাই চলছে');
+    expect(html).not.toContain('Translation — human verification in progress');
   });
 });

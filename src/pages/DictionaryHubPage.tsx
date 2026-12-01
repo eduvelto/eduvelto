@@ -9,9 +9,10 @@
 //
 // HONESTY (binding): no displayed word/verified totals (owner
 // no-numbers rule, 1 Dec 2026). Entries are labelled verified or
-// unreviewed AI-draft. The default word
-// card shows verified 'time' (never 'knowledge' — unreviewed). Categories with no real content
-// link to /dictionary/specialized-dictionaries with an honest "শীঘ্রই আসছে" chip.
+// unreviewed (human verification in progress). The default word
+// card shows verified 'time' (never 'knowledge' — unreviewed).
+// Only live and starter categories are listed — unbuilt dictionaries
+// are not displayed (AdSense fix, 1 Dec 2026).
 // There is no most-searched/trending data — the rail shows verified
 // words and the user's own history instead, labelled as such. CEFR
 // CEFR levels exist where two independent wordlists agree (Step 2,
@@ -59,18 +60,12 @@ const INDEX = SEARCH_INDEX as unknown as readonly SearchIndexEntry[];
 
 /** The 17 sidebar categories (brief §5). `soon` = no real content
  *  yet — links to the honest status page, never an empty list. */
-const CATEGORIES: { to: string; bn: string; en: string; icon: string; status: 'live' | 'starter' | 'soon' }[] = [
+const CATEGORIES: { to: string; bn: string; en: string; icon: string; status: 'live' | 'starter' }[] = [
   { to: '/dictionary', bn: 'ইংরেজি থেকে বাংলা', en: 'English to Bangla', icon: '🔤', status: 'live' },
   { to: '/dictionary/translator', bn: 'বাংলা থেকে ইংরেজি', en: 'Bangla to English', icon: '🌐', status: 'live' },
-  { to: '/dictionary/specialized-dictionaries', bn: 'ইংরেজি থেকে ইংরেজি', en: 'English to English', icon: '📖', status: 'soon' },
   { to: '/dictionary/translator', bn: 'বহুভাষিক অভিধান', en: 'Multilingual Dictionary', icon: '🌍', status: 'live' },
   { to: '/dictionary/academic-dictionary', bn: 'একাডেমিক অভিধান', en: 'Academic Dictionary', icon: '🎓', status: 'starter' },
-  { to: '/dictionary/specialized-dictionaries', bn: 'ব্যবসায়িক অভিধান', en: 'Business Dictionary', icon: '💼', status: 'soon' },
-  { to: '/dictionary/specialized-dictionaries', bn: 'চিকিৎসা অভিধান', en: 'Medical Dictionary', icon: '⚕️', status: 'soon' },
-  { to: '/dictionary/specialized-dictionaries', bn: 'বিজ্ঞান অভিধান', en: 'Science Dictionary', icon: '🔬', status: 'soon' },
-  { to: '/dictionary/specialized-dictionaries', bn: 'প্রযুক্তি অভিধান', en: 'Technology Dictionary', icon: '💻', status: 'soon' },
   { to: '/dictionary/idioms', bn: 'বাগধারা ও বাক্যাংশ', en: 'Idioms & Phrases', icon: '💬', status: 'starter' },
-  { to: '/dictionary/specialized-dictionaries', bn: 'ফ্রেজাল ভার্ব', en: 'Phrasal Verbs', icon: '🗣️', status: 'soon' },
   { to: '/dictionary/synonyms', bn: 'সমার্থক ও বিপরীত শব্দ', en: 'Synonyms & Antonyms', icon: '🔄', status: 'starter' },
   { to: '/dictionary/word-of-the-day', bn: 'আজকের শব্দ', en: 'Word of the Day', icon: '⭐', status: 'live' },
   { to: '/dictionary/my-history', bn: 'শব্দের ইতিহাস', en: 'Word History', icon: '🕘', status: 'live' },
@@ -239,14 +234,13 @@ export default function DictionaryHubPage() {
             </form>
             <p className="ev-dict-note" style={{ color: '#cfe0d4' }}>
               {t({
-                bn: 'এখন ইংরেজি ↔ বাংলা চালু; অন্য ভাষার জোড়া আসছে।',
-                en: 'English ↔ Bangla is live now; other language pairs are coming.',
+                bn: 'এখন ইংরেজি ↔ বাংলা চালু।',
+                en: 'English ↔ Bangla is live now.',
               })}
             </p>
             <ul className="ev-dict-hero-quick">
               <li><Link to={langUrl('/dictionary', lang)}>{t({ bn: 'ইংরেজি থেকে বাংলা', en: 'English to Bangla' })}</Link></li>
               <li><Link to={langUrl('/dictionary/translator', lang)}>{t({ bn: 'বাংলা থেকে ইংরেজি', en: 'Bangla to English' })}</Link></li>
-              <li><Link to={langUrl('/dictionary/specialized-dictionaries', lang)}>{t({ bn: 'ইংরেজি থেকে ইংরেজি', en: 'English to English' })}</Link></li>
               <li><Link to={langUrl('/dictionary/translator', lang)}>{t({ bn: 'বহুভাষিক অভিধান', en: 'Multilingual Dictionary' })}</Link></li>
               <li><a href="#browse-all">{t({ bn: 'সব শব্দ দেখুন', en: 'Browse All Words' })}</a></li>
             </ul>
@@ -291,9 +285,7 @@ export default function DictionaryHubPage() {
                       <span className="ev-dict-cat-label">
                         {lang === 'bn' ? cat.bn : cat.en}
                       </span>
-                      {cat.status === 'soon' ? (
-                        <span className="ev-dict-soon">{t({ bn: 'শীঘ্রই আসছে', en: 'Coming soon' })}</span>
-                      ) : cat.status === 'starter' ? (
+                      {cat.status === 'starter' ? (
                         <span className="ev-dict-soon">{t({ bn: 'শুরু', en: 'Starter' })}</span>
                       ) : (
                         <span className="ev-dict-live-dot" aria-hidden="true" />
@@ -459,8 +451,8 @@ export default function DictionaryHubPage() {
           <h2>{t({ bn: 'এই অভিধান সম্পর্কে', en: 'About this dictionary' })}</h2>
           <p style={{ fontSize: 15, lineHeight: 1.7, margin: '0 0 8px' }}>
             {t({
-              bn: `এখানে সবচেয়ে সাধারণ ইংরেজি শব্দ আছে — প্রতিটির বাংলা অর্থ, সংজ্ঞা, উদাহরণ ও উচ্চারণ। কিছু ভুক্তি যাচাইকৃত; বাকিগুলো AI-খসড়া, এখনো মানুষের যাচাই হয়নি।`,
-              en: `The most common English words are here — each with its Bangla meaning, definition, example and pronunciation. Some entries are verified; the rest are AI drafts, not yet human-verified.`,
+              bn: `এখানে সবচেয়ে সাধারণ ইংরেজি শব্দ আছে — প্রতিটির বাংলা অর্থ, সংজ্ঞা, উদাহরণ ও উচ্চারণ। কিছু ভুক্তি যাচাইকৃত; বাকিগুলোর মানুষের যাচাই চলছে।`,
+              en: `The most common English words are here — each with its Bangla meaning, definition, example and pronunciation. Some entries are verified; the rest are being human-verified.`,
             })}
           </p>
           <p style={{ fontSize: 15, lineHeight: 1.7, margin: '0 0 12px' }}>

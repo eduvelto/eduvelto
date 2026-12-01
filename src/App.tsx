@@ -859,7 +859,9 @@ export default function App() {
         <Route path="dictionary/submit-word" element={<DictionarySubmitPage />} />
         <Route path="dictionary/:word" element={<DictionaryWordPage />} />
         {/* English Course (30 Nov 2026; Day 3, 1 Dec 2026): Levels 1–2
-            complete, Levels 3–5 structure + titles only. Grammar hub
+            complete. Levels 3–5 are NOT displayed (AdSense fix,
+            1 Dec 2026): their routes redirect to the hub, and the
+            server 301s them too (functions/[[path]].js). Grammar hub
             + Learning Completion Certificate (Day 3). Explicit routes,
             slug/prop pattern. */}
         <Route path="english-course" element={<EnglishCourseHubPage />} />
@@ -867,9 +869,9 @@ export default function App() {
         <Route path="english-course/certificate" element={<EnglishCourseCertificatePage />} />
         <Route path="english-course/level-1" element={<EnglishCourseLevelPage level="level-1" />} />
         <Route path="english-course/level-2" element={<EnglishCourseLevelPage level="level-2" />} />
-        <Route path="english-course/level-3" element={<EnglishCourseLevelPage level="level-3" />} />
-        <Route path="english-course/level-4" element={<EnglishCourseLevelPage level="level-4" />} />
-        <Route path="english-course/level-5" element={<EnglishCourseLevelPage level="level-5" />} />
+        <Route path="english-course/level-3" element={<Navigate to="/english-course" replace />} />
+        <Route path="english-course/level-4" element={<Navigate to="/english-course" replace />} />
+        <Route path="english-course/level-5" element={<Navigate to="/english-course" replace />} />
         <Route path="english-course/level-1/picture-description" element={<EnglishCoursePicturePage />} />
         <Route path="english-course/level-1/challenges" element={<EnglishCourseChallengesPage />} />
         <Route path="english-course/level-1/exam" element={<EnglishCourseExamPage level="level-1" />} />

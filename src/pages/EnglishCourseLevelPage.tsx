@@ -4,14 +4,14 @@
 // /english-course/level-<n>, chosen by the `level` prop — never
 // by a raw URL slug. Levels 1–2 list their 12 full lessons plus
 // exam links (Level 1 also has picture-description and the
-// 14-day challenge). Levels 3–5 list lesson TITLES ONLY with an
-// honest "coming soon" note — no lesson content exists for them
-// and none is faked.
+// 14-day challenge). Levels 3–5 are NOT displayed (AdSense fix,
+// 1 Dec 2026): their routes redirect to the course hub, and this
+// component redirects too if it is ever rendered for one.
 
-import { Link } from 'react-router-dom';
+import { Link, Navigate } from 'react-router-dom';
 import { PageShell, EmptyState } from '../components/PageShell';
 import { Breadcrumb } from '../components/Breadcrumb';
-import { AlertBox, Card, Chip, LinkButton } from '../components/ui';
+import { Card, LinkButton } from '../components/ui';
 import { useLanguage } from '../i18n/LanguageContext';
 import {
   LEVEL1_CHALLENGES_PATH,
@@ -44,7 +44,6 @@ export default function EnglishCourseLevelPage({ level }: { level: string }) {
   const lessons = isL1 ? LEVEL1_LESSONS : isL2 ? LEVEL2_LESSONS : [];
   const exam = isL1 ? LEVEL1_EXAM : LEVEL2_EXAM;
   const examPath = isL1 ? LEVEL1_EXAM_PATH : LEVEL2_EXAM_PATH;
-  const titles = lang === 'bn' ? data.lessonTitlesBn : data.lessonTitlesEn;
   return (
     <PageShell titleBn={data.titleBn} titleEn={data.titleEn} wide maxWidth={960}>
       <Breadcrumb
@@ -100,33 +99,7 @@ export default function EnglishCourseLevelPage({ level }: { level: string }) {
           </div>
         </>
       ) : (
-        <>
-          <AlertBox tone="info">
-            {lang === 'bn'
-              ? 'এই লেভেলের পাঠের বিষয়বস্তু এখনো তৈরি হয়নি। নিচে শুধু পাঠের তালিকা দেওয়া আছে — লেভেল ১ ও ২ শেষ করে অপেক্ষা করুন।'
-              : 'This level’s lesson content is not written yet. Only the lesson list is shown below — finish Levels 1 and 2 and wait for the next levels.'}
-          </AlertBox>
-          <h2 style={{ fontSize: 19, margin: '20px 0 12px', color: 'var(--heading)' }}>
-            {lang === 'bn' ? 'পাঠের তালিকা (শুধু শিরোনাম)' : 'Lesson list (titles only)'}
-          </h2>
-          <div style={{ display: 'grid', gap: 12 }}>
-            {titles.map((title, i) => (
-              <Card key={title}>
-                <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 16 }}>
-                  {i + 1}. {title}
-                </div>
-                <p style={{ margin: '6px 0 0', color: 'var(--muted)', fontSize: 14 }}>
-                  <Chip tone="outline">{lang === 'bn' ? 'শীঘ্রই আসছে' : 'Coming soon'}</Chip>
-                </p>
-              </Card>
-            ))}
-          </div>
-          <div style={{ marginTop: 24 }}>
-            <LinkButton to="/english-course/level-1" variant="primary">
-              {lang === 'bn' ? 'লেভেল ১-এ ফিরে যান' : 'Back to Level 1'}
-            </LinkButton>
-          </div>
-        </>
+        <Navigate to="/english-course" replace />
       )}
     </PageShell>
   );

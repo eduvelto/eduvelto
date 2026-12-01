@@ -118,3 +118,27 @@ describe('bare-route 301s (Day-2 M-AUDIT-2)', () => {
     expect(isKnownRoute('/bn/verified-answers/a/b')).toBe(false);
   });
 });
+
+describe('removed English Course levels 301 to the hub (AdSense fix, 1 Dec 2026)', () => {
+  it.each([
+    ['/english-course/level-3', '/english-course'],
+    ['/bn/english-course/level-3', '/bn/english-course'],
+    ['/en/english-course/level-3', '/en/english-course'],
+    ['/english-course/level-4', '/english-course'],
+    ['/bn/english-course/level-4', '/bn/english-course'],
+    ['/en/english-course/level-4', '/en/english-course'],
+    ['/english-course/level-5', '/english-course'],
+    ['/bn/english-course/level-5', '/bn/english-course'],
+    ['/en/english-course/level-5', '/en/english-course'],
+  ])('%s 301s to %s', async (from, target) => {
+    const res = await onRequest(mockContext(`https://eduvelto.com${from}`));
+    expect(res.status).toBe(301);
+    expect(res.headers.get('Location')).toBe(`https://eduvelto.com${target}`);
+  });
+
+  it('preserves the query string on the level redirect', async () => {
+    const res = await onRequest(mockContext('https://eduvelto.com/bn/english-course/level-3?x=1'));
+    expect(res.status).toBe(301);
+    expect(res.headers.get('Location')).toBe('https://eduvelto.com/bn/english-course?x=1');
+  });
+});

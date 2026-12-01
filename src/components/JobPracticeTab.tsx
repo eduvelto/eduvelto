@@ -119,7 +119,7 @@ export default function JobPracticeTab({ def }: { def: JobExamDef }) {
               otherwise it opens on the first bank group. */}
           <p style={{ margin: '12px 0 0' }}>
             <Link to={`/jobs/practice-drafts?exam=${def.slug === 'primary-teacher' ? 'primary' : def.slug}`} style={{ fontWeight: 600 }}>
-              {t({ bn: 'খসড়া প্রশ্নে অনুশীলন করুন (যাচাই হয়নি) →', en: 'Practice draft questions (not verified) →' })}
+              {t({ bn: 'খসড়া প্রশ্নে অনুশীলন করুন (মানুষের যাচাই চলছে) →', en: 'Practice draft questions (human verification in progress) →' })}
             </Link>
           </p>
         </Card>

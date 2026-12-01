@@ -365,18 +365,16 @@ export const PRERENDER_STATIC_PATHS = [
   '/dictionary/voice-search',
   '/dictionary/specialized-dictionaries',
   '/dictionary/submit-word',
-  // English Course (30 Nov 2026; Day 3, 1 Dec 2026): hub + 5 levels +
-  // Level 1 picture-description / challenges / exam + 12 Level 1
+  // English Course (30 Nov 2026; Day 3, 1 Dec 2026): hub + levels
+  // 1–2 + Level 1 picture-description / challenges / exam + 12 Level 1
   // lessons + Level 2 exam + 12 Level 2 lessons + grammar hub +
-  // certificate page. Levels 3–5 are honest coming-soon pages.
+  // certificate page. Levels 3–5 are NOT published (AdSense fix,
+  // 1 Dec 2026): they redirect to the hub and are not prerendered.
   '/english-course',
   '/english-course/grammar',
   '/english-course/certificate',
   '/english-course/level-1',
   '/english-course/level-2',
-  '/english-course/level-3',
-  '/english-course/level-4',
-  '/english-course/level-5',
   '/english-course/level-1/picture-description',
   '/english-course/level-1/challenges',
   '/english-course/level-1/exam',

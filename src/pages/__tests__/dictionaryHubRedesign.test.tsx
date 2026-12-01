@@ -72,20 +72,14 @@ describe('dictionary hub redesign (30 Nov 2026)', () => {
     expect(html).toContain('খুঁজুন');
   });
 
-  it('lists all 17 categories with honest coming-soon chips (bn)', async () => {
+  it('lists the 11 live/starter categories, no coming-soon chips (bn)', async () => {
     const html = await renderHub('bn');
     for (const label of [
       'ইংরেজি থেকে বাংলা',
       'বাংলা থেকে ইংরেজি',
-      'ইংরেজি থেকে ইংরেজি',
       'বহুভাষিক অভিধান',
       'একাডেমিক অভিধান',
-      'ব্যবসায়িক অভিধান',
-      'চিকিৎসা অভিধান',
-      'বিজ্ঞান অভিধান',
-      'প্রযুক্তি অভিধান',
       'বাগধারা ও বাক্যাংশ',
-      'ফ্রেজাল ভার্ব',
       'সমার্থক ও বিপরীত শব্দ',
       'আজকের শব্দ',
       'শব্দের ইতিহাস',
@@ -95,7 +89,15 @@ describe('dictionary hub redesign (30 Nov 2026)', () => {
     ]) {
       expect(html).toContain(label);
     }
-    expect(html).toContain('শীঘ্রই আসছে');
+    // AdSense fix (1 Dec 2026): unbuilt dictionaries are not
+    // displayed — no coming-soon chip anywhere on the hub.
+    expect(html).not.toContain('শীঘ্রই আসছে');
+    expect(html).not.toContain('ইংরেজি থেকে ইংরেজি');
+    expect(html).not.toContain('ব্যবসায়িক অভিধান');
+    expect(html).not.toContain('ফ্রেজাল ভার্ব');
+    // The specialized-dictionaries page is still linked from the
+    // 12-tab bar (its live/starter entries), just not from the hub
+    // sidebar any more.
     expect(html).toContain('/bn/dictionary/specialized-dictionaries');
   });
 

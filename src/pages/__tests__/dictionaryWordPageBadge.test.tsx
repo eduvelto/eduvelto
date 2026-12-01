@@ -3,12 +3,12 @@
 //
 // The 30 Nov live render check found word pages showed NO verification
 // status at all: /bn/dictionary/apple rendered word/meaning/example
-// with no "যাচাইকৃত" / "AI-খসড়া" label. The hub already states
-// some entries are verified and the rest are AI-draft — the word
+// with no "যাচাইকৃত" / "মানুষের যাচাই চলছে" label. The hub already
+// states some entries are verified and the rest are unreviewed — the word
 // page must say the same about itself. These tests pin it: a
 // verified word ('the', batch 01)
 // renders the green "যাচাইকৃত" badge + its check source; an
-// unreviewed word ('apple') renders the amber "যাচাই হয়নি — AI-খসড়া"
+// unreviewed word ('apple') renders the amber "মানুষের যাচাই চলছে"
 // badge and NEVER the word "যাচাইকৃত".
 //
 // renderToString in plain node (no jsdom), same pattern as
@@ -68,25 +68,27 @@ async function renderWordPage(word: string, lang: 'bn' | 'en'): Promise<string> 
 }
 
 describe('dictionary word page shows its verification status (30 Nov 2026)', () => {
-  it('apple (unreviewed) shows the AI-draft badge in Bangla, never "যাচাইকৃত"', async () => {
+  it('apple (unreviewed) shows the verification-in-progress badge in Bangla, never "যাচাইকৃত"', async () => {
     const html = await renderWordPage('apple', 'bn');
     expect(html).toContain('apple');
-    expect(html).toContain('যাচাই হয়নি — AI-খসড়া');
+    expect(html).toContain('মানুষের যাচাই চলছে');
     expect(html).not.toContain('যাচাইকৃত');
   });
 
-  it('apple (unreviewed) shows the AI-draft badge in English, never "Verified"', async () => {
+  it('apple (unreviewed) shows the verification-in-progress badge in English, never "Verified"', async () => {
     const html = await renderWordPage('apple', 'en');
-    expect(html).toContain('Unreviewed — AI-drafted');
+    expect(html).toContain('Human verification in progress');
     expect(html).not.toContain('Verified');
   });
 
   it('the (verified, batch 01) shows the verified badge + check source in Bangla', async () => {
     const html = await renderWordPage('the', 'bn');
     expect(html).toContain('যাচাইকৃত');
-    // Full badge text: Step 3's honest "AI-অনুবাদ, যাচাই হয়নি" label
-    // on the example translation legitimately contains "যাচাই হয়নি".
-    expect(html).not.toContain('যাচাই হয়নি — AI-খসড়া');
+    // Anchored badge text (Step 3; label reword, 1 Dec 2026): the
+    // "অনুবাদ — মানুষের যাচাই চলছে" pill on the example translation
+    // legitimately contains the same words, so only the badge's own
+    // span ('>…</span>') proves the badge is absent.
+    expect(html).not.toContain('>মানুষের যাচাই চলছে</span>');
     expect(html).toContain('Wiktionary');
     expect(html).toContain('2026-11-30');
   });

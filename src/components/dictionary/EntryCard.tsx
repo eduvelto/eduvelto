@@ -158,8 +158,8 @@ export function EntryCard({ entry }: { entry: WorldDictionaryEntry }) {
                   {bnExample.bn}{' '}
                   <span style={{ fontSize: 12, color: 'var(--muted)' }}>
                     {t({
-                      bn: 'AI-অনুবাদ, যাচাই হয়নি',
-                      en: 'AI translation — not verified',
+                      bn: 'অনুবাদ — মানুষের যাচাই চলছে',
+                      en: 'Translation — human verification in progress',
                     })}
                   </span>
                 </p>

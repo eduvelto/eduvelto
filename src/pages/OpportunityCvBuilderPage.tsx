@@ -403,6 +403,68 @@ export default function OpportunityCvBuilderPage() {
           en: 'Remember: never put false information, fake experience or fake certificates on a CV — if caught, you lose the job and damage every future application.',
         })}
       </AlertBox>
+      {/* Guide (AdSense fix, 1 Dec 2026): cv-builder and
+          cover-letter-builder are aliases of this page, so their
+          structured guides cannot live in TOOL_GUIDE_SECTIONS
+          (ToolsDetailPage returns the alias page before the guide
+          section). The guide lives here instead, rendered on the
+          tool page itself — same substance as the structured guides
+          (how-to, structure, example, FAQs), facts from this page's
+          own form and preview code. */}
+      <section aria-label={t({ bn: 'সিভি ও কভার লেটার গাইড', en: 'CV and cover letter guide' })} style={{ marginTop: 24 }}>
+        <h2 style={{ fontSize: 19, margin: '0 0 8px' }}>{t({ bn: 'সিভি ও কভার লেটার গাইড', en: 'CV and Cover Letter Guide' })}</h2>
+        <p style={{ fontSize: 15, lineHeight: 1.8, margin: '0 0 12px' }}>
+          {t({
+            bn: 'এই পাতায় চাকরির আবেদনের সিভি ও কভার লেটার — দুটোই বানানো যায়। ওপরে দুটি ট্যাব আছে: সিভি ও কভার লেটার। ফরম পূরণ করলেই নিচে সরাসরি প্রিভিউ দেখা যায়; প্রিন্ট করলে (Save as PDF) শুধু সিভি বা চিঠিটাই ছাপা হয়, আর টেক্সট কপি করে অন্য কোথাও ব্যবহার করা যায়। আপনার তথ্য কোথাও সংরক্ষণ হয় না, ব্রাউজারের বাইরে যায় না। সিভিটি ইংরেজিতে তৈরি হয় — চাকরির আবেদনে এটাই সাধারণ।',
+            en: 'On this page you can build both a CV and a cover letter for a job application. There are two tabs above: CV and Cover Letter. Fill in the form and a live preview appears below; printing (Save as PDF) prints only the CV or the letter, and you can copy the text to use elsewhere. Nothing you enter is saved anywhere or leaves your browser. The CV is generated in English — the norm for job applications.',
+          })}
+        </p>
+        <h3 style={{ fontSize: 16, margin: '16px 0 6px' }}>{t({ bn: 'সিভি কীভাবে বানাবেন', en: 'How to build your CV' })}</h3>
+        <ol style={{ fontSize: 15, lineHeight: 1.8, margin: '0 0 12px', paddingLeft: 20 }}>
+          <li>{t({ bn: 'নাম, লক্ষ্য পদ, ফোন, ইমেইল ও ঠিকানা লিখুন।', en: 'Enter your name, target role, phone, email and address.' })}</li>
+          <li>{t({ bn: 'শিক্ষা যোগ করুন — ডিগ্রি বা পরীক্ষা, প্রতিষ্ঠান ও বছর; চাইলে একাধিক সারি যোগ করুন।', en: 'Add your education — degree or exam, institution and year; add more rows if you need them.' })}</li>
+          <li>{t({ bn: 'অভিজ্ঞতা যোগ করুন — পদ, প্রতিষ্ঠান, সময়কাল ও কাজের বিবরণ; দক্ষতা কমা দিয়ে লিখুন, ভাষাও লিখুন।', en: 'Add your experience — role, organisation, period and a short description of the work; list skills separated by commas, and add your languages.' })}</li>
+          <li>{t({ bn: 'প্রিভিউ দেখে প্রিন্ট / PDF হিসেবে সংরক্ষণ করুন, অথবা টেক্সট কপি করুন।', en: 'Check the preview, then Print / Save as PDF, or copy the text.' })}</li>
+        </ol>
+        <h3 style={{ fontSize: 16, margin: '16px 0 6px' }}>{t({ bn: 'সিভির গঠন', en: 'How the CV is structured' })}</h3>
+        <p style={{ fontSize: 15, lineHeight: 1.8, margin: '0 0 12px' }}>
+          {t({
+            bn: 'সিভি এই ক্রমে সাজে — নাম, লক্ষ্য পদ ও যোগাযোগের তথ্য; তারপর সারাংশ (যদি লিখে থাকেন), শিক্ষা, অভিজ্ঞতা, দক্ষতা ও ভাষা। কোনো অংশ ফাঁকা থাকলে সেটি সিভিতে দেখায় না।',
+            en: 'The CV is arranged in this order — name, target role and contact details; then a summary (if you wrote one), education, experience, skills and languages. Any section you leave empty is left out of the CV.',
+          })}
+        </p>
+        <h3 style={{ fontSize: 16, margin: '16px 0 6px' }}>{t({ bn: 'কভার লেটারের গঠন', en: 'How the cover letter is structured' })}</h3>
+        <p style={{ fontSize: 15, lineHeight: 1.8, margin: '0 0 12px' }}>
+          {t({
+            bn: 'চিঠি শুরু হয় সম্বোধনে — নিয়োগকারীর নাম জানা থাকলে “Dear [নাম],” নইলে “Dear Hiring Manager,”। তারপর প্রথম লাইনে কোন পদে, কোন প্রতিষ্ঠানে আবেদন করছেন; এরপর দুটি ছোট অনুচ্ছেদ — এই পদটি কেন চান, আর আপনি কী দিতে পারবেন (একটি বাস্তব উদাহরণসহ); শেষে ধন্যবাদ জানিয়ে নাম ও যোগাযোগের তথ্য।',
+            en: 'The letter starts with the greeting — “Dear [name],” if you know the hiring manager’s name, otherwise “Dear Hiring Manager,”. Then the opening line says which post at which organisation you are applying for; after that come two short paragraphs — why you want this post, and what you bring (with one concrete example); it closes with thanks, then your name and contact details.',
+          })}
+        </p>
+        <h3 style={{ fontSize: 16, margin: '16px 0 6px' }}>{t({ bn: 'উদাহরণ', en: 'Example' })}</h3>
+        <p style={{ fontSize: 15, lineHeight: 1.8, margin: '0 0 12px' }}>
+          {t({
+            bn: 'উদাহরণ: লক্ষ্য পদ Assistant Teacher, শিক্ষায় B.A. (Honours) in English — National University (2027), অভিজ্ঞতায় English Teacher — Tahsinul Ummah International Madrasa (2023 – Present), দক্ষতায় English, MS Word, Communication। কভার লেটারে একই পদের জন্য লিখুন কেন এই স্কুলে পড়াতে চান, আর আপনার শিক্ষকতার অভিজ্ঞতা থেকে একটি উদাহরণ দিন।',
+            en: 'Example: target role Assistant Teacher, education B.A. (Honours) in English — National University (2027), experience English Teacher — Tahsinul Ummah International Madrasa (2023 – Present), skills English, MS Word, Communication. In the cover letter for the same post, write why you want to teach at this school, and give one example from your teaching experience.',
+          })}
+        </p>
+        <h3 style={{ fontSize: 16, margin: '16px 0 6px' }}>{t({ bn: 'সাধারণ প্রশ্ন', en: 'Common questions' })}</h3>
+        <p style={{ fontSize: 15, lineHeight: 1.8, margin: '0 0 8px' }}>
+          <strong>{t({ bn: 'সিভি কি বাংলায় বানানো যায়?', en: 'Can I build the CV in Bangla?' })}</strong>{' '}
+          {t({ bn: 'না, এই টুলে সিভি ইংরেজিতে তৈরি হয় — চাকরির আবেদনে এটাই সাধারণ।', en: 'No, this tool generates the CV in English — the norm for job applications.' })}
+        </p>
+        <p style={{ fontSize: 15, lineHeight: 1.8, margin: '0 0 8px' }}>
+          <strong>{t({ bn: 'একাধিক শিক্ষা বা অভিজ্ঞতা কি যোগ করা যায়?', en: 'Can I add more than one education or experience?' })}</strong>{' '}
+          {t({ bn: 'হ্যাঁ, শিক্ষা ও অভিজ্ঞতার সারি যোগ করা যায় — প্রতিটি সারি সিভিতে আলাদা লাইন হয়।', en: 'Yes, you can add rows for education and experience — each row becomes its own line in the CV.' })}
+        </p>
+        <p style={{ fontSize: 15, lineHeight: 1.8, margin: '0 0 8px' }}>
+          <strong>{t({ bn: 'কভার লেটার কত লম্বা হওয়া উচিত?', en: 'How long should the cover letter be?' })}</strong>{' '}
+          {t({ bn: 'এক পাতার বেশি নয়। সিভির কথা হুবহু পুনরাবৃত্তি করবেন না; প্রতিটি আবেদনের জন্য প্রতিষ্ঠান ও পদের নাম বদলে নিন।', en: 'No longer than one page. Do not repeat the CV word for word; change the organisation and post name for every application.' })}
+        </p>
+        <p style={{ fontSize: 15, lineHeight: 1.8, margin: '0 0 8px' }}>
+          <strong>{t({ bn: 'আমার তথ্য কি সংরক্ষণ হয়?', en: 'Is my information saved?' })}</strong>{' '}
+          {t({ bn: 'না, কিছুই সংরক্ষণ হয় না — সবকিছু আপনার ব্রাউজারেই থাকে।', en: 'No, nothing is saved — everything stays in your browser.' })}
+        </p>
+      </section>
       <p style={{ marginTop: 16 }}>
         <Link to="/opportunities">{lang === 'bn' ? '← সব সুযোগ দেখুন' : '← See all opportunities'}</Link>
       </p>

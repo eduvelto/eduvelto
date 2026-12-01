@@ -56,21 +56,23 @@ function guideWords(content: {
 }
 
 describe('TOOL_GUIDE_SECTIONS (top 20)', () => {
-  it('still covers the 20 chosen slugs — and 259 structured guides in total (27 Nov 2026: J guides + A-tools + PDF to Word + 25 Math + 12 prose conversions + 23 Text + 20 Converters + 15 Finance/Health + 10 Main tables; 28 Nov 2026: the 2 owner-approved duplicate tools, pdf-page-extractor and jpg-to-pdf, were removed with their guides, 261 -> 259)', () => {
+  it('still covers the 20 chosen slugs — and 260 structured guides in total (27 Nov 2026: J guides + A-tools + PDF to Word + 25 Math + 12 prose conversions + 23 Text + 20 Converters + 15 Finance/Health + 10 Main tables; 28 Nov 2026: the 2 owner-approved duplicate tools, pdf-page-extractor and jpg-to-pdf, were removed with their guides, 261 -> 259; 1 Dec 2026: bangla-date-converter gained its structured guide, 259 -> 260)', () => {
     for (const slug of EXPECTED_GUIDE_SLUGS) {
       expect(TOOL_GUIDE_SECTIONS, slug).toHaveProperty(slug);
     }
-    // 259 structured guides here + 12 prose guides in TOOLS_GUIDES =
-    // 259 guided of 265 tools in toolsMeta (170 live + 25 Math + 23 Text
-    // + 20 Converters + 15 Finance/Health + 10 Main tables + 1 words-to-number + 1 bangla-date). The 6 unguided
+    // 260 structured guides here + 12 prose guides in TOOLS_GUIDES =
+    // 260 guided of 265 tools in toolsMeta (170 live + 25 Math + 23 Text
+    // + 20 Converters + 15 Finance/Health + 10 Main tables + 1 words-to-number + 1 bangla-date). The 5 unguided
     // slugs are the 4 aliases (typing-speed-test, cv-builder,
     // cover-letter-builder, unit-converter) which render their alias page,
-    // never a guide, plus words-to-number-converter and
-    // bangla-date-converter, whose guides were not in the held fragments.
+    // never a guide — cv-builder and cover-letter-builder carry their
+    // guide section on the alias page itself (OpportunityCvBuilderPage,
+    // AdSense fix 1 Dec 2026) — plus words-to-number-converter, whose
+    // guide was not in the held fragments.
     // The 12 prose entries remain as a fallback; their structured versions
     // now take precedence. (All held guides are now merged — the Main
     // tables 10 landed with this batch.)
-    expect(Object.keys(TOOL_GUIDE_SECTIONS)).toHaveLength(259);
+    expect(Object.keys(TOOL_GUIDE_SECTIONS)).toHaveLength(260);
   });
 
   it.each([...EXPECTED_GUIDE_SLUGS])('has a complete structured guide for %s', (slug) => {

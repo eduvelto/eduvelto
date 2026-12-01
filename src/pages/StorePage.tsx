@@ -847,6 +847,13 @@ export default function StorePage() {
         })}
       </p>
 
+      <p style={{ lineHeight: 1.8 }}>
+        {t({
+          bn: 'এই স্টোরে চারটি ডিজিটাল প্রোডাক্ট আছে — বিসিএস ইংরেজি প্রিমিয়াম প্রশ্নব্যাংক, ১০০০ অপরিহার্য ইংরেজি শব্দ, ৯০ দিনের পড়ার পরিকল্পনা ও ১০০টি চ্যাটজিপিটি প্রম্পট। প্রতিটি প্রোডাক্ট PDF — কিনলেই ডাউনলোড করা যায়। দাম ৳৪৯ থেকে ৳১৪৯।',
+          en: 'This store has four digital products — the BCS English Premium Question Bank, 1,000 Essential English Words, a 90-Day Study Planner and 100 ChatGPT Prompts. Each product is a PDF — download it right after buying. Prices range from ৳49 to ৳149.',
+        })}
+      </p>
+
       {receipts.length > 0 ? (
         <section aria-label={t({ bn: 'আপনার রিসিপ্ট', en: 'Your receipts' })}>
           <ReceiptCard receipt={receipts[0]} onComplaint={setComplaintProduct} />

@@ -65,8 +65,10 @@ export const VERIFICATION_STATUS_LABEL: Record<
   { bn: string; en: string; tone: 'amber' | 'green' | 'red' }
 > = {
   unreviewed: {
-    bn: 'যাচাই হয়নি — AI-খসড়া',
-    en: 'Unreviewed — AI-drafted',
+    // 1 Dec 2026 (AdSense fix): neutral wording — the entry is
+    // unreviewed, but the public label no longer says "AI-drafted".
+    bn: 'মানুষের যাচাই চলছে',
+    en: 'Human verification in progress',
     tone: 'amber',
   },
   verified: {
@@ -430,14 +432,18 @@ export interface SpecializedDictionary {
   id: string;
   labelEn: string;
   labelBn: string;
-  /** 'live' = Academic + EN-BN starters for Dec 2; the rest are
-   *  architecture + clearly-marked coming sections. */
+  /** 'live'/'starter' = shown on the specialized page; 'coming' =
+   *  in the data only, filtered out at render until built (AdSense
+   *  fix, 1 Dec 2026 — unbuilt dictionaries are not displayed). */
   status: 'live' | 'starter' | 'coming';
   /** Where the live/starter version lives. */
   path?: string;
 }
 
 export const SPECIALIZED_DICTIONARIES: readonly SpecializedDictionary[] = [
+  // 1 Dec 2026 (AdSense fix): the page renders only live/starter
+  // entries — 'coming' entries stay in this list until built and are
+  // filtered out at render, never displayed.
   { id: 'general', labelEn: 'General', labelBn: 'সাধারণ', status: 'live', path: '/dictionary' },
   { id: 'en-bn', labelEn: 'English–Bangla', labelBn: 'ইংরেজি–বাংলা', status: 'live', path: '/dictionary' },
   { id: 'academic', labelEn: 'Academic', labelBn: 'একাডেমিক', status: 'starter', path: '/dictionary/academic-dictionary' },

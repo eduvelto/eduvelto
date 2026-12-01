@@ -37,3 +37,8 @@ export function wordFamilyRecordFor(word: string): WordFamilyRecord | undefined 
 
 /** How many words have a verified word-family record. */
 export const VERIFIED_WORD_FAMILY_COUNT = WORD_FAMILY_MAP.size;
+
+/** All verified word-family records, sorted by word (Explorer page). */
+export const ALL_WORD_FAMILY_RECORDS: readonly WordFamilyRecord[] = [
+  ...WORD_FAMILY_MAP.values(),
+].sort((a, b) => a.w.localeCompare(b.w));

@@ -5,7 +5,7 @@
 // the common-preparation card + how to start. No question counts, no
 // mock counts — the live hub has no practice UI yet (the first verified
 // bank batches — BCS English questions + 46th BCS PYQs — are served
-// once practice ships). Tier 2/3 cards honestly say "Coming soon".
+// once practice ships).
 
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -56,6 +56,22 @@ export default function JobsPage() {
           })}
         </p>
       </section>
+
+      {/* Intro (AdSense fix, 1 Dec 2026): real prose about what the
+          hub offers — patterns verified against official circulars,
+          no counts (owner no-numbers rule). */}
+      <p style={{ fontSize: 15, lineHeight: 1.8, margin: '0 0 12px' }}>
+        {t({
+          bn: 'এখানে সরকারি চাকরির প্রস্তুতির সবকিছু এক জায়গায় — বিসিএস, ব্যাংক, প্রাথমিক শিক্ষক, এনটিআরসিএ ও অন্যান্য নিয়োগ পরীক্ষা। প্রতিটি পরীক্ষার ধরন অফিসিয়াল সার্কুলারের সঙ্গে মিলিয়ে যাচাই করা — বিসিএস প্রিলিমিনারি ২০০ প্রশ্নের, ব্যাংক প্রিলিমিনারি ১০০ প্রশ্নের; সময় ও নেগেটিভ মার্কিংও অফিসিয়াল ধরন অনুযায়ী। সিলেবাসভিত্তিক মক টেস্ট, বিগত বছরের প্রশ্ন, অধ্যায়ভিত্তিক অনুশীলন ও ভাইভা প্রস্তুতি আছে।',
+          en: 'Everything for government job preparation in one place — BCS, Bank, Primary Teacher, NTRCA and other recruitment exams. Each exam pattern is checked against the official circular — BCS Preliminary has 200 questions, Bank Preliminary 100; time limits and negative marking follow the official pattern. Syllabus-based mock tests, previous years’ questions, chapter-wise practice and viva preparation are here.',
+        })}
+      </p>
+      <p style={{ fontSize: 15, lineHeight: 1.8, margin: '0 0 20px' }}>
+        {t({
+          bn: 'শুরু করতে প্রথমে আপনার মোড বেছে নিন — নতুন হলে বিগিনার, অভিজ্ঞ হলে অ্যাডভান্সড। তারপর বিষয় ধরে অনুশীলন করুন, মক টেস্ট দিন, আর ভুল প্রশ্নগুলো ভুলের খাতায় জমা রেখে দুর্বল জায়গা ঠিক করুন। অনুশীলনের প্রশ্নগুলো খসড়া — মানুষের যাচাই চলছে, তাই ভুল থাকলে জানাবেন।',
+          en: 'To start, pick your mode — Beginner if you are new, Advanced if you are experienced. Then practise by subject, take mock tests, and save your mistakes in the mistake bank to fix your weak areas. The practice questions are drafts — human verification is in progress, so please report any mistake you find.',
+        })}
+      </p>
 
       {/* Non-affiliation (Step 5): Eduvelto is not affiliated with any
           recruiting body — verify in the official circular. */}

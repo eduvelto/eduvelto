@@ -8,7 +8,7 @@
 // shows no translation, never a guessed or invented one.
 //
 // HONESTY: every translation here is AI-authored (1 Dec 2026), NOT
-// human-verified. The page MUST show the "AI-অনুবাদ, যাচাই হয়নি"
+// human-verified. The page MUST show the "অনুবাদ — মানুষের যাচাই চলছে"
 // label with each translation. When a teacher/owner verifies a
 // translation, its status moves to 'verified' in a later batch;
 // until then no translation may be presented as checked.

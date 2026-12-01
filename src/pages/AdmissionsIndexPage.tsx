@@ -48,6 +48,21 @@ export default function AdmissionsIndexPage() {
         </p>
       </div>
 
+      {/* Intro (AdSense fix, 1 Dec 2026): real prose about what the
+          hub offers — patterns verified against official circulars. */}
+      <p style={{ margin: '0 0 12px', lineHeight: 1.8, fontSize: 15 }}>
+        {t({
+          bn: 'ভর্তি পরীক্ষার প্রস্তুতি — জাতীয় বিশ্ববিদ্যালয় দিয়ে শুরু, তারপর গুচ্ছ (জিএসটি), ঢাকা, রাজশাহী, চট্টগ্রাম, জাহাঙ্গীরনগর, মেডিকেল, নার্সিং, প্রকৌশল ও কৃষি গুচ্ছ। প্রতিটি পরীক্ষার ধরন অফিসিয়াল সার্কুলারের সঙ্গে মিলিয়ে যাচাই করা — ঢাকা বিশ্ববিদ্যালয় ক ইউনিটে ৬০টি MCQ ও ৪০ নম্বরের লিখিত, মেডিকেলে ১০০টি MCQ, নার্সিংয়ে বিএনএমসির ধরন অনুযায়ী।',
+          en: 'Admission test preparation — starting with National University, then the GST cluster, Dhaka, Rajshahi, Chittagong, Jahangirnagar, Medical, Nursing, Engineering and the Agriculture cluster. Each exam pattern is checked against the official circular — Dhaka University Ka unit has 60 MCQs and 40 marks of written test, Medical has 100 MCQs, Nursing follows the BNMC pattern.',
+        })}
+      </p>
+      <p style={{ margin: '0 0 20px', lineHeight: 1.8, fontSize: 15 }}>
+        {t({
+          bn: 'প্রতিটি প্রতিষ্ঠানে সিলেবাস, প্রশ্নব্যাংক ও মডেল টেস্ট আছে। যাচাইকৃত উত্তর বিভাগে গুরুত্বপূর্ণ প্রশ্নের সরাসরি উত্তর, অফিসিয়াল উৎসের লিংক ও যাচাইয়ের তারিখ দেওয়া আছে — যেমন সরকারি চাকরির বয়সসীমা ও SSC/HSC GPA হিসাব।',
+          en: 'Each institution has a syllabus, question bank and model tests. The Verified Answers section gives direct answers to important questions, with official source links and verification dates — such as the government job age limit and the SSC/HSC GPA calculation.',
+        })}
+      </p>
+
       {/* Day 4 (1 Dec 2026): Eduvelto's own YouTube Short on this
           exact topic — lazy-load embed, no autoplay. */}
       <h2 style={{ fontSize: 19, color: 'var(--heading)', marginTop: 28 }}>

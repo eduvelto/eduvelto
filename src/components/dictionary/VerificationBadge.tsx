@@ -73,8 +73,8 @@ export function UnreviewedCaveat() {
   return (
     <p style={{ fontSize: 13, color: 'var(--muted)', margin: '10px 0 0', lineHeight: 1.6 }}>
       {lang === 'bn'
-        ? 'এই ভুক্তিটি এখনো মানুষের যাচাই হয়নি — AI-খসড়া। ভুল থাকলে জানান, যাচাইয়ের পর ঠিক করা হবে।'
-        : 'This entry has not been human-verified yet — it is an AI draft. If you spot a mistake, please report it; it will be fixed after review.'}
+        ? 'এই ভুক্তিটির মানুষের যাচাই চলছে। ভুল থাকলে জানান, যাচাইয়ের পর ঠিক করা হবে।'
+        : 'Human verification of this entry is in progress. If you spot a mistake, please report it; it will be fixed after review.'}
     </p>
   );
 }

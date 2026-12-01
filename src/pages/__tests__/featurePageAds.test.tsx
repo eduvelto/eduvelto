@@ -100,7 +100,7 @@ describe('ads rollout B4: bottom banner coverage', () => {
   it('eligible pages get the bottom banner, including QPG / Smartboard / hubs / results', () => {
     for (const path of [
       '/',
- '/tools', '/tools/pdf-merger', '/library', '/library/book-1',
+ '/tools', '/tools/pdf-merger', '/library',
       '/question-paper', '/smartboard', '/jobs', '/learn', '/life',
       '/directory', '/progress', '/routine',
       '/quiz/abc/result', '/jobs/result/1',
@@ -116,6 +116,13 @@ describe('ads rollout B4: bottom banner coverage', () => {
       '/quiz/abc', '/exam', '/jobs/mock/1', '/bn/jobs/mock/1',
       '/ai-teacher', '/ai-assistant', '/bn/ai-assistant',
       '/profile',
+      // 1 Dec 2026 (AdSense fix, afb0051): book/chapter reading pages
+      // are login-gated — no banner on pages whose content the
+      // reviewer cannot see. The public library listing ('/library')
+      // keeps its banner (see the eligible list above). /ceo is
+      // admin-gated and /certificate is auth-gated: no banner either.
+      '/library/book-1', '/bn/library/book-1',
+      '/ceo', '/bn/ceo', '/certificate', '/bn/certificate',
     ]) {
       expect(getBannerPlacementForPath(path), path).toBeNull();
     }

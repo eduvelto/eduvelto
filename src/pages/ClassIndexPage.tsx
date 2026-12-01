@@ -125,6 +125,20 @@ export default function ClassIndexPage() {
       <p style={{ color: 'var(--muted-ivory)', margin: '-8px 0 14px', fontSize: 15 }}>
         {t({ bn: 'প্রথমে আপনার শ্রেণি বেছে নিন, তারপর সেই শ্রেণির বই, বিষয়, পাঠ ও পরীক্ষা দেখুন।', en: 'First pick your class, then see its books, subjects, lessons and exams.' })}
       </p>
+      {/* Intro (AdSense fix, 1 Dec 2026): real prose about what the
+          academic section offers. */}
+      <p style={{ fontSize: 15, lineHeight: 1.8, margin: '0 0 12px' }}>
+        {t({
+          bn: 'ষষ্ঠ থেকে দ্বাদশ শ্রেণির পড়াশোনা — এনসিটিবি বই, বিষয়ভিত্তিক পাঠ ও অধ্যায়ভিত্তিক অনুশীলন। প্রতিটি শ্রেণিতে বইয়ের তালিকা, বিষয় ও পরীক্ষার প্রস্তুতি আছে — বই খুলে পড়ুন, তারপর একই অধ্যায়ের প্রশ্নে নিজেকে যাচাই করুন।',
+          en: 'Study from Class 6 to Class 12 — NCTB books, subject-wise lessons and chapter-wise practice. Each class has its book list, subjects and exam preparation — open a book to study, then test yourself on questions from the same chapter.',
+        })}
+      </p>
+      <p style={{ fontSize: 15, lineHeight: 1.8, margin: '0 0 20px' }}>
+        {t({
+          bn: 'অনুশীলনে ভুল হলে সঙ্গে সঙ্গে সঠিক উত্তর ও ব্যাখ্যা দেখা যায়। প্রশ্নপত্র তৈরি দিয়ে নিজের পরীক্ষার পেপারও বানানো যায় — ফ্রি জলছাপসহ, অথবা পরিচ্ছন্ন সংস্করণ নেওয়া যায়।',
+          en: 'When you answer wrong in practice, the correct answer and explanation appear right away. The Question Maker lets you build your own exam paper too — free with a watermark, or a clean version.',
+        })}
+      </p>
       {!loaded ? <SkeletonCards count={3} /> : null}
       {error ? (
         <p style={{ color: 'var(--error)', margin: '0 0 16px' }}>

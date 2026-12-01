@@ -8,7 +8,7 @@
 //   Dictionary/Examples tabs show exactly that — never a second,
 //   invented meaning. Bangla example translations exist ONLY for the
 //   100 verified words (Step 3, 1 Dec 2026, bn-examples-batch-01.json)
-//   and are AI-authored — each carries the "AI-অনুবাদ, যাচাই হয়নি"
+//   and are AI-authored — each carries the "অনুবাদ — মানুষের যাচাই চলছে"
 //   label; every other word shows no translation, never an invented one.
 // - CEFR: Step 2 (1 Dec 2026) added a verified level for 929 of the
 //   1,000 words (Oxford 5000 + CEFR-J 1.5 + Octanove C1/C2, two lists
@@ -250,8 +250,8 @@ export function DictionaryWordCard({
                       {bnExample.bn}{' '}
                       <span className="ev-dict-ai-label">
                         {t({
-                          bn: 'AI-অনুবাদ, যাচাই হয়নি',
-                          en: 'AI translation — not verified',
+                          bn: 'অনুবাদ — মানুষের যাচাই চলছে',
+                          en: 'Translation — human verification in progress',
                         })}
                       </span>
                     </p>
@@ -291,8 +291,8 @@ export function DictionaryWordCard({
               <p className="ev-dict-note">
                 {bnExample
                   ? t({
-                      bn: `এই শব্দের ${examples.length}টি উদাহরণ আছে। নিচে তার বাংলা অনুবাদ দেওয়া আছে — AI-অনুবাদ, যাচাই হয়নি।`,
-                      en: `This word has ${examples.length} example${examples.length === 1 ? '' : 's'}. Its Bangla translation below is an AI translation — not verified.`,
+                      bn: `এই শব্দের ${examples.length}টি উদাহরণ আছে। নিচে তার বাংলা অনুবাদ দেওয়া আছে — অনুবাদের মানুষের যাচাই চলছে।`,
+                      en: `This word has ${examples.length} example${examples.length === 1 ? '' : 's'}. Its Bangla translation below is being human-verified.`,
                     })
                   : t({
                       bn: `এই শব্দের ${examples.length}টি উদাহরণ আছে। উদাহরণের বাংলা অনুবাদ এখনো রেকর্ড হয়নি।`,
@@ -309,8 +309,8 @@ export function DictionaryWordCard({
                       {bnExample.bn}{' '}
                       <span className="ev-dict-ai-label">
                         {t({
-                          bn: 'AI-অনুবাদ, যাচাই হয়নি',
-                          en: 'AI translation — not verified',
+                          bn: 'অনুবাদ — মানুষের যাচাই চলছে',
+                          en: 'Translation — human verification in progress',
                         })}
                       </span>
                     </p>

@@ -66,8 +66,8 @@ export function DictionaryTabLegend() {
   return (
     <p style={{ fontSize: 13, color: 'var(--muted)', margin: '0 0 16px', lineHeight: 1.6 }}>
       {lang === 'bn'
-        ? 'সবুজ বিন্দু = চালু, সোনালি = শুরুর সংস্করণ, ধূসর = আসছে (তথ্য এলে চালু হবে)।'
-        : 'Green dot = live, gold = starter version, grey = coming (goes live when its data arrives).'}
+        ? 'সবুজ বিন্দু = চালু, সোনালি = শুরুর সংস্করণ।'
+        : 'Green dot = live, gold = starter version.'}
     </p>
   );
 }

@@ -25,7 +25,7 @@ const PRODUCTION_HOST = 'eduvelto.web.app';
 async function renderSlot(
   hostname: string,
   placement: AdPlacement,
-  opts: { stored?: string | null } = {},
+  opts: { stored?: string | null; matchMediaMatches?: boolean } = {},
 ): Promise<string> {
   const store: Record<string, string> = {};
   if (opts.stored) store['eduvelto-language'] = opts.stored;
@@ -38,6 +38,18 @@ async function renderSlot(
       },
     },
     history: { replaceState: () => {} },
+    ...(opts.matchMediaMatches === undefined
+      ? {}
+      : {
+          matchMedia: (query: string) => ({
+            matches: opts.matchMediaMatches,
+            media: query,
+            addEventListener: () => {},
+            removeEventListener: () => {},
+            addListener: () => {},
+            removeListener: () => {},
+          }),
+        }),
   };
   (globalThis as unknown as { document: unknown }).document = {
     documentElement: { lang: '' },
@@ -89,6 +101,23 @@ describe('AdSlot rendered HTML', () => {
     expect(html).toContain('ev-ad-slot-sidebar');
     expect(html).toContain('৩০০×২৫০');
     expect(html).not.toContain('adsbygoogle');
+  });
+
+  it('breakpoint gate (1 Dec 2026 sl fix): sidebar renders NOTHING when its breakpoint does not match', async () => {
+    // A hidden (zero-width), never-pushed <ins> left in the DOM makes
+    // the AdSense library's scan throw an uncaught TagError on ANY
+    // push on the page — so outside its breakpoint the slot must not
+    // render at all, not even the hidden wrapper.
+    const html = await renderSlot(PREVIEW_HOST, 'sidebar', { matchMediaMatches: false });
+    expect(html).toBe('');
+    const mobileHtml = await renderSlot(PREVIEW_HOST, 'mobile', { matchMediaMatches: false });
+    expect(mobileHtml).toBe('');
+  });
+
+  it('breakpoint gate: sidebar renders when its breakpoint matches', async () => {
+    const html = await renderSlot(PREVIEW_HOST, 'sidebar', { matchMediaMatches: true });
+    expect(html).toContain('ev-ad-slot-sidebar');
+    expect(html).toContain('৩০০×২৫০');
   });
 
   it('in-content-2: labelled placeholder with the 300×250 size, on a preview host', async () => {

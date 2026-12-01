@@ -238,6 +238,9 @@ function isKnownLangPrefixed(rest) {
       // picture-description/challenges only), level-1..5 lesson/:slug
       // (4). Level numbers are pinned to 1–5 — level-6+ does not exist
       // and must 404, not serve the shell.
+      // 1 Dec 2026 (AdSense fix): levels 3–5 stay known on purpose —
+      // the server 301s them to the hub (TOOL_REDIRECTS above) and
+      // the client Navigate-redirects; they must NOT 404.
       if (rest.length === 1) return true;
       if (rest.length === 2) return /^level-[1-5]$/.test(b) || b === 'grammar' || b === 'certificate';
       if (rest.length === 3) {
@@ -324,6 +327,18 @@ export async function onRequest(context) {
     '/digital-products': '/store',
     '/bn/digital-products': '/bn/store',
     '/en/digital-products': '/en/store',
+    // 1 Dec 2026 (AdSense fix): English Course levels 3–5 are not
+    // published — their URLs 301 to the course hub (bare + both
+    // languages). The client router Navigate-redirects them too.
+    '/english-course/level-3': '/english-course',
+    '/bn/english-course/level-3': '/bn/english-course',
+    '/en/english-course/level-3': '/en/english-course',
+    '/english-course/level-4': '/english-course',
+    '/bn/english-course/level-4': '/bn/english-course',
+    '/en/english-course/level-4': '/en/english-course',
+    '/english-course/level-5': '/english-course',
+    '/bn/english-course/level-5': '/bn/english-course',
+    '/en/english-course/level-5': '/en/english-course',
   };
   const cleanPath = path.length > 1 && path.endsWith('/') ? path.slice(0, -1) : path;
   if (TOOL_REDIRECTS[cleanPath]) {
