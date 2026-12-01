@@ -97,21 +97,21 @@ export default function DictionaryIndexPage() {
 
   return (
     <PageShell
-      titleBn="ইংরেজি–বাংলা অভিধান — ৪,৯৮৭টি শব্দ"
-      titleEn="English–Bangla Dictionary — 4,987 Words"
+      titleBn="ইংরেজি–বাংলা অভিধান — ৫,০৬০টি শব্দ"
+      titleEn="English–Bangla Dictionary — 5,060 Words"
       wide
     >
       <Breadcrumb items={[{ label: lang === 'bn' ? 'অভিধান' : 'Dictionary' }]} />
       <p style={{ fontSize: 15, lineHeight: 1.7, margin: '0 0 8px' }}>
         {t({
-          bn: '৪,৯৮৭টি ইংরেজি শব্দ — প্রতিটির বাংলা অর্থ, সংজ্ঞা, উদাহরণ বাক্য ও উচ্চারণ। শব্দে চাপ দিলে তার নিজের পাতা খুলবে।',
-          en: '4,987 English words — each with its Bangla meaning, definition, example sentence and pronunciation. Tap a word to open its own page.',
+          bn: '৫,০৬০টি ইংরেজি শব্দ — প্রতিটির বাংলা অর্থ, সংজ্ঞা, উদাহরণ বাক্য ও উচ্চারণ। শব্দে চাপ দিলে তার নিজের পাতা খুলবে।',
+          en: '5,060 English words — each with its Bangla meaning, definition, example sentence and pronunciation. Tap a word to open its own page.',
         })}
       </p>
       <p style={{ fontSize: 13, color: 'var(--muted)', margin: '0 0 16px' }}>
         {t({
-          bn: 'সম্পূর্ণ অভিধান নয় — Oxford 5000 তালিকার ৪,৯৮৭টি শব্দ।',
-          en: 'Not a complete dictionary — 4,987 words from the Oxford 5000 list.',
+          bn: 'সম্পূর্ণ অভিধান নয় — Oxford 5000 তালিকার ৪,৯৮৭টি শব্দ ও NGSL-এর ৭৩টি শব্দ।',
+          en: 'Not a complete dictionary — 4,987 words from the Oxford 5000 list and 73 from the NGSL.',
         })}
       </p>
       <label

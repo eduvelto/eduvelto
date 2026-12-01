@@ -7,10 +7,10 @@
 // one column: hero/search, tabs, categories (horizontal scroll), word
 // card, learning cards, browse.
 //
-// HONESTY (binding): 4,987 words (batch 01: 1,000 + batch 02: 3,987),
-// 404 verified, 4,583 labelled unreviewed AI-draft. The default word
+// HONESTY (binding): 5,060 words (batch 01: 1,000 + batch 02: 3,987 + batch 03: 73),
+// 413 verified, 4,647 labelled unreviewed AI-draft. The default word
 // card shows verified 'time' (never 'knowledge' — unreviewed). Categories with no real content
-// link to /dictionary/specialized with an honest "শীঘ্রই আসছে" chip.
+// link to /dictionary/specialized-dictionaries with an honest "শীঘ্রই আসছে" chip.
 // There is no most-searched/trending data — the rail shows verified
 // words and the user's own history instead, labelled as such. CEFR
 // levels exist for 929 of the 1,000 words (Step 2, 1 Dec 2026 —
@@ -63,21 +63,21 @@ const INDEX = SEARCH_INDEX as unknown as readonly SearchIndexEntry[];
 const CATEGORIES: { to: string; bn: string; en: string; icon: string; status: 'live' | 'starter' | 'soon' }[] = [
   { to: '/dictionary', bn: 'ইংরেজি থেকে বাংলা', en: 'English to Bangla', icon: '🔤', status: 'live' },
   { to: '/dictionary/translator', bn: 'বাংলা থেকে ইংরেজি', en: 'Bangla to English', icon: '🌐', status: 'live' },
-  { to: '/dictionary/specialized', bn: 'ইংরেজি থেকে ইংরেজি', en: 'English to English', icon: '📖', status: 'soon' },
+  { to: '/dictionary/specialized-dictionaries', bn: 'ইংরেজি থেকে ইংরেজি', en: 'English to English', icon: '📖', status: 'soon' },
   { to: '/dictionary/translator', bn: 'বহুভাষিক অভিধান', en: 'Multilingual Dictionary', icon: '🌍', status: 'live' },
-  { to: '/dictionary/academic', bn: 'একাডেমিক অভিধান', en: 'Academic Dictionary', icon: '🎓', status: 'starter' },
-  { to: '/dictionary/specialized', bn: 'ব্যবসায়িক অভিধান', en: 'Business Dictionary', icon: '💼', status: 'soon' },
-  { to: '/dictionary/specialized', bn: 'চিকিৎসা অভিধান', en: 'Medical Dictionary', icon: '⚕️', status: 'soon' },
-  { to: '/dictionary/specialized', bn: 'বিজ্ঞান অভিধান', en: 'Science Dictionary', icon: '🔬', status: 'soon' },
-  { to: '/dictionary/specialized', bn: 'প্রযুক্তি অভিধান', en: 'Technology Dictionary', icon: '💻', status: 'soon' },
+  { to: '/dictionary/academic-dictionary', bn: 'একাডেমিক অভিধান', en: 'Academic Dictionary', icon: '🎓', status: 'starter' },
+  { to: '/dictionary/specialized-dictionaries', bn: 'ব্যবসায়িক অভিধান', en: 'Business Dictionary', icon: '💼', status: 'soon' },
+  { to: '/dictionary/specialized-dictionaries', bn: 'চিকিৎসা অভিধান', en: 'Medical Dictionary', icon: '⚕️', status: 'soon' },
+  { to: '/dictionary/specialized-dictionaries', bn: 'বিজ্ঞান অভিধান', en: 'Science Dictionary', icon: '🔬', status: 'soon' },
+  { to: '/dictionary/specialized-dictionaries', bn: 'প্রযুক্তি অভিধান', en: 'Technology Dictionary', icon: '💻', status: 'soon' },
   { to: '/dictionary/idioms', bn: 'বাগধারা ও বাক্যাংশ', en: 'Idioms & Phrases', icon: '💬', status: 'starter' },
-  { to: '/dictionary/specialized', bn: 'ফ্রেজাল ভার্ব', en: 'Phrasal Verbs', icon: '🗣️', status: 'soon' },
+  { to: '/dictionary/specialized-dictionaries', bn: 'ফ্রেজাল ভার্ব', en: 'Phrasal Verbs', icon: '🗣️', status: 'soon' },
   { to: '/dictionary/synonyms', bn: 'সমার্থক ও বিপরীত শব্দ', en: 'Synonyms & Antonyms', icon: '🔄', status: 'starter' },
   { to: '/dictionary/word-of-the-day', bn: 'আজকের শব্দ', en: 'Word of the Day', icon: '⭐', status: 'live' },
   { to: '/dictionary/my-history', bn: 'শব্দের ইতিহাস', en: 'Word History', icon: '🕘', status: 'live' },
   { to: '/dictionary/explorer', bn: 'শব্দ এক্সপ্লোরার', en: 'Word Explorer', icon: '🔍', status: 'live' },
   { to: '/dictionary/vocabulary', bn: 'আমার শব্দভাণ্ডার', en: 'My Vocabulary', icon: '📝', status: 'live' },
-  { to: '/dictionary/submit', bn: 'নতুন শব্দ জমা দিন', en: 'Submit Missing Word', icon: '➕', status: 'live' },
+  { to: '/dictionary/submit-word', bn: 'নতুন শব্দ জমা দিন', en: 'Submit Missing Word', icon: '➕', status: 'live' },
 ];
 
 /** Verified words offered as honest "try these" suggestions — there
@@ -213,7 +213,7 @@ export default function DictionaryHubPage() {
             <p className="ev-dict-hero-sub">
               {lang === 'bn'
                 ? 'Discover Words. Understand Meanings. Improve Your Language.'
-                : 'Search • Learn • Improve — 4,987 words with Bangla meanings, examples and pronunciation.'}
+                : 'Search • Learn • Improve — 5,060 words with Bangla meanings, examples and pronunciation.'}
             </p>
             <ul className="ev-dict-hero-badges" aria-label={t({ bn: 'বৈশিষ্ট্য', en: 'Features' })}>
               <li>{t({ bn: 'ইংরেজি ↔ বাংলা', en: 'English ↔ Bangla' })}</li>
@@ -247,7 +247,7 @@ export default function DictionaryHubPage() {
             <ul className="ev-dict-hero-quick">
               <li><Link to={langUrl('/dictionary', lang)}>{t({ bn: 'ইংরেজি থেকে বাংলা', en: 'English to Bangla' })}</Link></li>
               <li><Link to={langUrl('/dictionary/translator', lang)}>{t({ bn: 'বাংলা থেকে ইংরেজি', en: 'Bangla to English' })}</Link></li>
-              <li><Link to={langUrl('/dictionary/specialized', lang)}>{t({ bn: 'ইংরেজি থেকে ইংরেজি', en: 'English to English' })}</Link></li>
+              <li><Link to={langUrl('/dictionary/specialized-dictionaries', lang)}>{t({ bn: 'ইংরেজি থেকে ইংরেজি', en: 'English to English' })}</Link></li>
               <li><Link to={langUrl('/dictionary/translator', lang)}>{t({ bn: 'বহুভাষিক অভিধান', en: 'Multilingual Dictionary' })}</Link></li>
               <li><a href="#browse-all">{t({ bn: 'সব শব্দ দেখুন', en: 'Browse All Words' })}</a></li>
             </ul>
@@ -476,7 +476,7 @@ export default function DictionaryHubPage() {
           </p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
             <Link
-              to={langUrl('/dictionary/submit', lang)}
+              to={langUrl('/dictionary/submit-word', lang)}
               className="ev-dict-btn ev-dict-btn-primary"
               style={{ display: 'inline-block', textDecoration: 'none' }}
             >

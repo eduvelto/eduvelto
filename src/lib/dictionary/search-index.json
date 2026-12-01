@@ -29920,5 +29920,443 @@
 "slug": "zone",
 "pos": "n",
 "bn": "বলয়"
+},
+{
+"w": "accord",
+"slug": "accord",
+"pos": "n",
+"bn": "চুক্তি"
+},
+{
+"w": "adviser",
+"slug": "adviser",
+"pos": "n",
+"bn": "উপদেষ্টা"
+},
+{
+"w": "alright",
+"slug": "alright",
+"pos": "adj",
+"bn": "ঠিক আছে"
+},
+{
+"w": "amaze",
+"slug": "amaze",
+"pos": "v",
+"bn": "অবাক করা"
+},
+{
+"w": "analyze",
+"slug": "analyze",
+"pos": "v",
+"bn": "বিশ্লেষণ করা"
+},
+{
+"w": "anymore",
+"slug": "anymore",
+"pos": "adv",
+"bn": "আর"
+},
+{
+"w": "behavior",
+"slug": "behavior",
+"pos": "n",
+"bn": "আচরণ"
+},
+{
+"w": "bloody",
+"slug": "bloody",
+"pos": "adj",
+"bn": "রক্তাক্ত"
+},
+{
+"w": "bore",
+"slug": "bore",
+"pos": "v",
+"bn": "বিরক্ত করা"
+},
+{
+"w": "buyer",
+"slug": "buyer",
+"pos": "n",
+"bn": "ক্রেতা"
+},
+{
+"w": "catalog",
+"slug": "catalog",
+"pos": "n",
+"bn": "তালিকা"
+},
+{
+"w": "center",
+"slug": "center",
+"pos": "n",
+"bn": "কেন্দ্র"
+},
+{
+"w": "color",
+"slug": "color",
+"pos": "n",
+"bn": "রঙ"
+},
+{
+"w": "complicate",
+"slug": "complicate",
+"pos": "v",
+"bn": "জটিল করা"
+},
+{
+"w": "cooperation",
+"slug": "cooperation",
+"pos": "n",
+"bn": "সহযোগিতা"
+},
+{
+"w": "cough",
+"slug": "cough",
+"pos": "n",
+"bn": "কাশা"
+},
+{
+"w": "counsel",
+"slug": "counsel",
+"pos": "n",
+"bn": "উপদেশ"
+},
+{
+"w": "criteria",
+"slug": "criteria",
+"pos": "n",
+"bn": "মানদণ্ড"
+},
+{
+"w": "damn",
+"slug": "damn",
+"pos": "v",
+"bn": "নিন্দা করা"
+},
+{
+"w": "dedicate",
+"slug": "dedicate",
+"pos": "v",
+"bn": "উৎসর্গ করা"
+},
+{
+"w": "defense",
+"slug": "defense",
+"pos": "n",
+"bn": "প্রতিরক্ষা"
+},
+{
+"w": "depress",
+"slug": "depress",
+"pos": "v",
+"bn": "বিষণ্ণ করা"
+},
+{
+"w": "dialog",
+"slug": "dialog",
+"pos": "n",
+"bn": "সংলাপ"
+},
+{
+"w": "disk",
+"slug": "disk",
+"pos": "n",
+"bn": "কোনো পদার্থের পাতলা চাকতি"
+},
+{
+"w": "embarrass",
+"slug": "embarrass",
+"pos": "v",
+"bn": "বিব্রত করা"
+},
+{
+"w": "excite",
+"slug": "excite",
+"pos": "v",
+"bn": "উত্তেজিত করা"
+},
+{
+"w": "exhaust",
+"slug": "exhaust",
+"pos": "v",
+"bn": "ক্লান্ত করা"
+},
+{
+"w": "faithfully",
+"slug": "faithfully",
+"pos": "adv",
+"bn": "বিশ্বস্তভাবে"
+},
+{
+"w": "fascinate",
+"slug": "fascinate",
+"pos": "v",
+"bn": "মুগ্ধ করা"
+},
+{
+"w": "favor",
+"slug": "favor",
+"pos": "n",
+"bn": "অনুগ্রহ"
+},
+{
+"w": "favorite",
+"slug": "favorite",
+"pos": "n",
+"bn": "প্রিয়"
+},
+{
+"w": "fulfill",
+"slug": "fulfill",
+"pos": "v",
+"bn": "পূর্ণ করা"
+},
+{
+"w": "gently",
+"slug": "gently",
+"pos": "adv",
+"bn": "শান্তভাবে"
+},
+{
+"w": "grammar",
+"slug": "grammar",
+"pos": "n",
+"bn": "ব্যাকরণ"
+},
+{
+"w": "gray",
+"slug": "gray",
+"pos": "n",
+"bn": "ধূসর"
+},
+{
+"w": "harbor",
+"slug": "harbor",
+"pos": "n",
+"bn": "আশ্রয়"
+},
+{
+"w": "holder",
+"slug": "holder",
+"pos": "n",
+"bn": "ধারণকারী"
+},
+{
+"w": "honor",
+"slug": "honor",
+"pos": "n",
+"bn": "সম্মান"
+},
+{
+"w": "humor",
+"slug": "humor",
+"pos": "n",
+"bn": "হাস্যরস"
+},
+{
+"w": "inquiry",
+"slug": "inquiry",
+"pos": "n",
+"bn": "অনুসন্ধান"
+},
+{
+"w": "insure",
+"slug": "insure",
+"pos": "v",
+"bn": "বিমা করা"
+},
+{
+"w": "judgment",
+"slug": "judgment",
+"pos": "n",
+"bn": "রায়"
+},
+{
+"w": "labor",
+"slug": "labor",
+"pos": "n",
+"bn": "শ্রম"
+},
+{
+"w": "liability",
+"slug": "liability",
+"pos": "n",
+"bn": "দায়বদ্ধতা"
+},
+{
+"w": "lover",
+"slug": "lover",
+"pos": "n",
+"bn": "প্রেমিকা"
+},
+{
+"w": "maker",
+"slug": "maker",
+"pos": "n",
+"bn": "নির্মাণকারী"
+},
+{
+"w": "manufacturer",
+"slug": "manufacturer",
+"pos": "n",
+"bn": "প্রস্তুতকারক"
+},
+{
+"w": "meter",
+"slug": "meter",
+"pos": "n",
+"bn": "মিটার"
+},
+{
+"w": "module",
+"slug": "module",
+"pos": "n",
+"bn": "মডিউল"
+},
+{
+"w": "mom",
+"slug": "mom",
+"pos": "n",
+"bn": "মা"
+},
+{
+"w": "neighbor",
+"slug": "neighbor",
+"pos": "n",
+"bn": "প্রতিবেশী"
+},
+{
+"w": "neighborhood",
+"slug": "neighborhood",
+"pos": "n",
+"bn": "আশপাশ"
+},
+{
+"w": "noun",
+"slug": "noun",
+"pos": "n",
+"bn": "বিশেষ্য পদ"
+},
+{
+"w": "offense",
+"slug": "offense",
+"pos": "n",
+"bn": "অপরাধ"
+},
+{
+"w": "okay",
+"slug": "okay",
+"pos": "adj",
+"bn": "একদম ঠিক"
+},
+{
+"w": "percent",
+"slug": "percent",
+"pos": "n",
+"bn": "শতাংশ"
+},
+{
+"w": "pro",
+"slug": "pro",
+"pos": "n",
+"bn": "কিছু যুক্তির সপক্ষে"
+},
+{
+"w": "publisher",
+"slug": "publisher",
+"pos": "n",
+"bn": "প্রকাশক"
+},
+{
+"w": "server",
+"slug": "server",
+"pos": "n",
+"bn": "সার্ভার"
+},
+{
+"w": "situate",
+"slug": "situate",
+"pos": "v",
+"bn": "স্থাপন করা"
+},
+{
+"w": "stain",
+"slug": "stain",
+"pos": "n",
+"bn": "দাগ"
+},
+{
+"w": "supplier",
+"slug": "supplier",
+"pos": "n",
+"bn": "সরবরাহকারী"
+},
+{
+"w": "surprisingly",
+"slug": "surprisingly",
+"pos": "adv",
+"bn": "আশ্চর্যজনক"
+},
+{
+"w": "theater",
+"slug": "theater",
+"pos": "n",
+"bn": "থিয়েটার"
+},
+{
+"w": "thirst",
+"slug": "thirst",
+"pos": "n",
+"bn": "তৃষ্ণা"
+},
+{
+"w": "tire",
+"slug": "tire",
+"pos": "v",
+"bn": "ক্লান্ত হওয়া"
+},
+{
+"w": "toward",
+"slug": "toward",
+"pos": "prep",
+"bn": "দিকে"
+},
+{
+"w": "unclear",
+"slug": "unclear",
+"pos": "adj",
+"bn": "অস্পষ্ট"
+},
+{
+"w": "underlie",
+"slug": "underlie",
+"pos": "v",
+"bn": "ভিত্তি হওয়া"
+},
+{
+"w": "verb",
+"slug": "verb",
+"pos": "n",
+"bn": "ক্রিয়া"
+},
+{
+"w": "virtually",
+"slug": "virtually",
+"pos": "adv",
+"bn": "প্রায়"
+},
+{
+"w": "voter",
+"slug": "voter",
+"pos": "n",
+"bn": "নির্বাচক"
+},
+{
+"w": "wed",
+"slug": "wed",
+"pos": "v",
+"bn": "বিবাহ করা"
 }
 ]

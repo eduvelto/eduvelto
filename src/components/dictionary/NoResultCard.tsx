@@ -120,7 +120,7 @@ export function NoResultCard({
           en: 'Alternative spellings: none recorded yet. Submitted words join the dictionary only after review and approval.',
         })}
       </p>
-      <Link to={langUrl('/dictionary/submit', lang)} style={{ ...dictButtonPrimaryStyle, display: 'inline-block', textDecoration: 'none' }}>
+      <Link to={langUrl('/dictionary/submit-word', lang)} style={{ ...dictButtonPrimaryStyle, display: 'inline-block', textDecoration: 'none' }}>
         {t({ bn: 'শব্দটি জমা দিন →', en: 'Submit this word →' })}
       </Link>
     </section>

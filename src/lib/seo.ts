@@ -1459,11 +1459,11 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
   '/dictionary': {
     title: 'ওয়ার্ল্ড ডিকশনারি — ইংরেজি–বাংলা অভিধান | Eduvelto',
     description:
-      '৪,৯৮৭টি ইংরেজি শব্দের বাংলা অর্থ, সংজ্ঞা, উদাহরণ বাক্য ও উচ্চারণ। সম্পূর্ণ বিনামূল্যে। Eduvelto।',
+      '৫,০৬০টি ইংরেজি শব্দের বাংলা অর্থ, সংজ্ঞা, উদাহরণ বাক্য ও উচ্চারণ। সম্পূর্ণ বিনামূল্যে। Eduvelto।',
     crumb: 'অভিধান',
     titleEn: 'World Dictionary — English–Bangla Dictionary | Eduvelto',
     descriptionEn:
-      'Bangla meanings, definitions, example sentences and pronunciation for 4,987 English words. Completely free. Eduvelto.',
+      'Bangla meanings, definitions, example sentences and pronunciation for 5,060 English words. Completely free. Eduvelto.',
     crumbEn: 'Dictionary',
   },
   '/dictionary/translator': {
@@ -1506,7 +1506,7 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
     descriptionEn: 'English idioms and phrases — meanings, examples and usage. Completely free. Eduvelto.',
     crumbEn: 'Idioms & Phrases',
   },
-  '/dictionary/academic': {
+  '/dictionary/academic-dictionary': {
     title: 'একাডেমিক অভিধান | Eduvelto',
     description: 'একাডেমিক ইংরেজি শব্দ — পড়াশোনা ও পরীক্ষার জন্য প্রয়োজনীয় শব্দ। সম্পূর্ণ বিনামূল্যে। Eduvelto।',
     crumb: 'একাডেমিক অভিধান',
@@ -1546,7 +1546,7 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
     descriptionEn: 'Search words by speaking — voice search. Works where your device supports it. Eduvelto.',
     crumbEn: 'Voice Search',
   },
-  '/dictionary/specialized': {
+  '/dictionary/specialized-dictionaries': {
     title: 'বিশেষায়িত অভিধান | Eduvelto',
     description: 'বিষয়ভিত্তিক অভিধান — একাডেমিক, ব্যবসা, চিকিৎসা, আইন ও আরও অনেক। Eduvelto।',
     crumb: 'বিশেষায়িত অভিধান',
@@ -1554,7 +1554,7 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
     descriptionEn: 'Subject dictionaries — academic, business, medical, legal and more. Eduvelto.',
     crumbEn: 'Specialized Dictionaries',
   },
-  '/dictionary/submit': {
+  '/dictionary/submit-word': {
     title: 'শব্দ জমা দিন | Eduvelto',
     description: 'অভিধানে নেই এমন শব্দ জমা দিন — যাচাইয়ের পর যোগ করা হবে। Eduvelto।',
     crumb: 'শব্দ জমা দিন',

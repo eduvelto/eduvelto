@@ -82,6 +82,7 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import {
+  DICTIONARY_PRERENDER_LIMIT,
   PRERENDER_STATIC_PATHS,
   canonicalUrl,
   getAcademicPracticePaths,
@@ -242,13 +243,13 @@ const SITEMAP_URLS = [
   '/dictionary/explorer',
   '/dictionary/synonyms',
   '/dictionary/idioms',
-  '/dictionary/academic',
+  '/dictionary/academic-dictionary',
   '/dictionary/vocabulary',
   '/dictionary/my-history',
   '/dictionary/word-of-the-day',
   '/dictionary/voice-search',
-  '/dictionary/specialized',
-  '/dictionary/submit',
+  '/dictionary/specialized-dictionaries',
+  '/dictionary/submit-word',
   '/english-course',
   '/english-course/level-1',
   '/english-course/level-2',
@@ -752,10 +753,11 @@ describe('resolveRouteSeo — public routes', () => {
         ),
       ),
     );
-    // World Dictionary (30 Nov 2026; Batch 02, 1 Dec 2026): the 4,987
-    // word pages are derived from the word batch JSONs the same way
+    // World Dictionary (30 Nov 2026; Batch 02 + Batch 03, 1 Dec 2026):
+    // the FIRST 5,000 word pages (prerender cap, owner decision
+    // 1 Dec 2026) are derived from the word batch JSONs the same way
     // prerender.mjs derives them — the committed sitemap must list
-    // exactly them.
+    // exactly them, and no SPA-only word page.
     const wordsJson = [
       ...JSON.parse(
         readFileSync(
@@ -769,13 +771,19 @@ describe('resolveRouteSeo — public routes', () => {
           'utf8',
         ),
       ),
+      ...JSON.parse(
+        readFileSync(
+          fileURLToPath(new URL('../../../src/lib/dictionary/words-batch-03.json', import.meta.url)),
+          'utf8',
+        ),
+      ),
     ];
     const expected = [
       ...new Set([
         ...PRERENDER_STATIC_PATHS,
         ...getAcademicPracticePaths(academicSource),
         ...getToolPaths(toolsSource),
-        ...getDictionaryWordPaths(wordsJson),
+        ...getDictionaryWordPaths(wordsJson).slice(0, DICTIONARY_PRERENDER_LIMIT),
         ...books.map((b) => `/books/${b.id}`),
       ]),
     ].map((p) => canonicalUrl(p, 'bn'));

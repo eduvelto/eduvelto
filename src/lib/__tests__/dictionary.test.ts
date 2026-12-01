@@ -22,9 +22,11 @@ import React from 'react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import {
+  DICTIONARY_PRERENDER_LIMIT,
   DICTIONARY_WORDS,
   DICTIONARY_WORD_COUNT,
   dictionaryNeighbours,
+  dictionaryPrerenderRoutes,
   dictionaryRoutes,
   dictionarySlug,
   dictionaryWordBySlug,
@@ -85,10 +87,10 @@ async function renderAt(lang: Lang, initialEntry: string, routePath: string, mod
 
 const KNOWN_POS = new Set(['n', 'v', 'adj', 'adv', 'pron', 'prep', 'det', 'num', 'conj', 'aux', 'interj']);
 
-describe('dictionary data — integrity (4,987 entries)', () => {
-  it('has exactly 4,987 entries', () => {
+describe('dictionary data — integrity (5,060 entries)', () => {
+  it('has exactly 5,060 entries', () => {
     expect(DICTIONARY_WORDS).toHaveLength(DICTIONARY_WORD_COUNT);
-    expect(DICTIONARY_WORD_COUNT).toBe(4987);
+    expect(DICTIONARY_WORD_COUNT).toBe(5060);
   });
 
   it('has no duplicate words', () => {
@@ -139,10 +141,10 @@ describe('dictionary lib — lookup and routes', () => {
     expect(dictionaryWordBySlug('')).toBeUndefined();
   });
 
-  it('exposes 4,987 unique /dictionary/<word> routes', () => {
+  it('exposes 5,060 unique /dictionary/<word> routes', () => {
     const routes = dictionaryRoutes();
-    expect(routes).toHaveLength(4987);
-    expect(new Set(routes).size).toBe(4987);
+    expect(routes).toHaveLength(5060);
+    expect(new Set(routes).size).toBe(5060);
     for (const route of routes) {
       expect(route).toMatch(/^\/dictionary\/[a-z0-9]+(-[a-z0-9]+)*$/);
     }
@@ -150,6 +152,24 @@ describe('dictionary lib — lookup and routes', () => {
     expect(routes).toContain('/dictionary/the');
     expect(routes).toContain('/dictionary/is');
     expect(routes).toContain('/dictionary/are');
+  });
+
+  it('prerenders only the first 5,000 word routes (owner decision, 1 Dec 2026)', () => {
+    expect(DICTIONARY_PRERENDER_LIMIT).toBe(5000);
+    const routes = dictionaryRoutes();
+    const prerendered = dictionaryPrerenderRoutes();
+    expect(prerendered).toHaveLength(5000);
+    expect(prerendered).toEqual(routes.slice(0, 5000));
+    // The first 13 NGSL words fill the cap (1,000 + 3,987 + 13 = 5,000):
+    // 'color' is the 13th NGSL word, so it is prerendered; 'complicate'
+    // is the 14th, so it is SPA-served only (search + browse still find it).
+    expect(prerendered).toContain('/dictionary/color');
+    expect(prerendered).not.toContain('/dictionary/complicate');
+    expect(routes).toContain('/dictionary/complicate');
+    // The three unshadowed word pages are inside the cap.
+    expect(prerendered).toContain('/dictionary/academic');
+    expect(prerendered).toContain('/dictionary/specialized');
+    expect(prerendered).toContain('/dictionary/submit');
   });
 
   it('neighbours are the adjacent entries in file order', () => {
@@ -224,7 +244,7 @@ describe('dictionary index page — first paint (both languages)', () => {
   it('lists the words with links to their pages', async () => {
     for (const lang of ['bn', 'en'] as const) {
       const html = await renderAt(lang, `/${lang}/dictionary`, '/:lang/dictionary', '../../pages/DictionaryIndexPage');
-      expect(html, `index (${lang}) count`).toContain(lang === 'bn' ? '৪,৯৮৭' : '4,987');
+      expect(html, `index (${lang}) count`).toContain(lang === 'bn' ? '৫,০৬০' : '5,060');
       expect(html, `index (${lang}) book link`).toContain(`href="/${lang}/dictionary/book"`);
       expect(html, `index (${lang}) honesty note`).toContain(
         lang === 'bn' ? 'সম্পূর্ণ অভিধান নয়' : 'Not a complete dictionary',

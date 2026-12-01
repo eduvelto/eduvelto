@@ -10,6 +10,7 @@ export const TOP_20_TOOL_SLUGS: string[];
 export const PHASED_BARE_PATHS: string[];
 export const DEFAULT_PROJECT_ID: string;
 export const PRERENDER_STATIC_PATHS: string[];
+export const DICTIONARY_PRERENDER_LIMIT: number;
 export const LINK_REWRITE_SEGMENTS: string[];
 
 export type PrerenderBook = {

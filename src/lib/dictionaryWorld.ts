@@ -14,11 +14,14 @@
 // - The 1,000 seed entries are AI-drafted and MUST be labelled
 //   "unreviewed / AI-drafted — not verified" everywhere they appear.
 //   Only entries listed in a verification batch (verification-batch-01.json,
-//   verification-batch-02.json, verification-batch-03.json) may carry the
-//   "verified" status, and only with a recorded source. Batch 03 covers
-//   batch-02 words verified under the 2-source bar (Oxford 5000 headword +
-//   Open English WordNet 2025 + English Wiktionary agreeing; see the
-//   verification-batch-03.json records, which name their sources).
+//   verification-batch-02.json, verification-batch-03.json,
+//   verification-batch-04.json) may carry the "verified" status, and
+//   only with a recorded source. Batch 03 covers batch-02 words verified
+//   under the 2-source bar (Oxford 5000 headword + Open English WordNet
+//   2025 + English Wiktionary agreeing; see the verification-batch-03.json
+//   records, which name their sources). Batch 04 covers batch-03 words
+//   (NGSL headword + Open English WordNet 2025 + English Wiktionary
+//   agreeing; see verification-batch-04.json).
 // - NEVER copy Cambridge / Oxford / Merriam-Webster / Collins copyrighted
 //   databases, definitions, audio or proprietary content. Original
 //   Eduvelto content + legally permitted / licensed sources only, with
@@ -28,6 +31,7 @@ import type { DictionaryWord } from './dictionary';
 import VERIFICATION_BATCH_01 from './dictionary/verification-batch-01.json';
 import VERIFICATION_BATCH_02 from './dictionary/verification-batch-02.json';
 import VERIFICATION_BATCH_03 from './dictionary/verification-batch-03.json';
+import VERIFICATION_BATCH_04 from './dictionary/verification-batch-04.json';
 
 // ---------------------------------------------------------------------------
 // Verification status
@@ -209,6 +213,7 @@ const VERIFICATION_MAP: ReadonlyMap<string, VerificationRecord> = new Map(
       ...VERIFICATION_BATCH_01,
       ...VERIFICATION_BATCH_02,
       ...VERIFICATION_BATCH_03,
+      ...VERIFICATION_BATCH_04,
     ] as unknown as VerificationRecord[]
   ).map((r) => [r.w.toLowerCase(), r]),
 );
@@ -239,6 +244,11 @@ export const VERIFIED_BATCH_02_COUNT = (
 /** Number of entries verified in batch 03 (batch-02 words, 2-source bar). */
 export const VERIFIED_BATCH_03_COUNT = (
   VERIFICATION_BATCH_03 as unknown as VerificationRecord[]
+).length;
+
+/** Number of entries verified in batch 04 (batch-03 NGSL words, 2-source bar). */
+export const VERIFIED_BATCH_04_COUNT = (
+  VERIFICATION_BATCH_04 as unknown as VerificationRecord[]
 ).length;
 
 /** Total verified entries across all batches (the honest verified count). */
@@ -325,9 +335,15 @@ export const LIVE_DICTIONARY_LANGUAGES = DICTIONARY_LANGUAGES.filter(
 //
 // ROUTING NOTE: tab paths are STATIC routes under /dictionary/*, so
 // React Router ranks them above B2's dynamic /dictionary/:word word
-// route. One collision was found and avoided: 'history' IS a top-1000
+// route. Collisions found and avoided: 'history' IS a top-1000
 // word, so the Word History tab lives at /dictionary/my-history —
-// /dictionary/history must keep resolving to B2's word page.
+// /dictionary/history must keep resolving to B2's word page. Batch 03
+// (1 Dec 2026, owner decision): 'academic', 'specialized' and 'submit'
+// are batch-02 words too, so their tabs moved the same way —
+// /dictionary/academic-dictionary, /dictionary/specialized-dictionaries
+// and /dictionary/submit-word — so /dictionary/academic,
+// /dictionary/specialized and /dictionary/submit keep resolving to the
+// word pages.
 // ---------------------------------------------------------------------------
 
 export type DictionaryTabId =
@@ -365,12 +381,12 @@ export const DICTIONARY_TABS: readonly DictionaryTab[] = [
   { id: 'explorer', path: '/dictionary/explorer', labelEn: 'Word Explorer', labelBn: 'শব্দ অন্বেষণ', icon: '🔍', status: 'live' },
   { id: 'synonyms', path: '/dictionary/synonyms', labelEn: 'Synonyms & Antonyms', labelBn: 'সমার্থক ও বিপরীত শব্দ', icon: '🔄', status: 'starter' },
   { id: 'idioms', path: '/dictionary/idioms', labelEn: 'Idioms & Phrases', labelBn: 'বাগধারা ও বাক্যাংশ', icon: '💬', status: 'starter' },
-  { id: 'academic', path: '/dictionary/academic', labelEn: 'Academic Dictionary', labelBn: 'একাডেমিক অভিধান', icon: '🎓', status: 'starter' },
+  { id: 'academic', path: '/dictionary/academic-dictionary', labelEn: 'Academic Dictionary', labelBn: 'একাডেমিক অভিধান', icon: '🎓', status: 'starter' },
   { id: 'vocabulary', path: '/dictionary/vocabulary', labelEn: 'My Vocabulary', labelBn: 'আমার শব্দভাণ্ডার', icon: '📝', status: 'live' },
   { id: 'history', path: '/dictionary/my-history', labelEn: 'Word History', labelBn: 'শব্দের ইতিহাস', icon: '🕘', status: 'live' },
   { id: 'word-of-the-day', path: '/dictionary/word-of-the-day', labelEn: 'Word of the Day', labelBn: 'আজকের শব্দ', icon: '⭐', status: 'live' },
   { id: 'voice-search', path: '/dictionary/voice-search', labelEn: 'Voice Search', labelBn: 'ভয়েসে খুঁজুন', icon: '🎙️', status: 'starter' },
-  { id: 'specialized', path: '/dictionary/specialized', labelEn: 'Specialized Dictionaries', labelBn: 'বিশেষায়িত অভিধান', icon: '📚', status: 'starter' },
+  { id: 'specialized', path: '/dictionary/specialized-dictionaries', labelEn: 'Specialized Dictionaries', labelBn: 'বিশেষায়িত অভিধান', icon: '📚', status: 'starter' },
 ];
 
 export function dictionaryTabById(id: DictionaryTabId): DictionaryTab {
@@ -395,7 +411,7 @@ export interface SpecializedDictionary {
 export const SPECIALIZED_DICTIONARIES: readonly SpecializedDictionary[] = [
   { id: 'general', labelEn: 'General', labelBn: 'সাধারণ', status: 'live', path: '/dictionary' },
   { id: 'en-bn', labelEn: 'English–Bangla', labelBn: 'ইংরেজি–বাংলা', status: 'live', path: '/dictionary' },
-  { id: 'academic', labelEn: 'Academic', labelBn: 'একাডেমিক', status: 'starter', path: '/dictionary/academic' },
+  { id: 'academic', labelEn: 'Academic', labelBn: 'একাডেমিক', status: 'starter', path: '/dictionary/academic-dictionary' },
   { id: 'business', labelEn: 'Business', labelBn: 'ব্যবসা', status: 'coming' },
   { id: 'medical', labelEn: 'Medical', labelBn: 'চিকিৎসা', status: 'coming' },
   { id: 'scientific', labelEn: 'Scientific', labelBn: 'বিজ্ঞান', status: 'coming' },
@@ -430,5 +446,5 @@ export const DICTIONARY_BRAND = {
   goldSoft: '#FBF3DF',
 } as const;
 
-/** Total seed entries (B2's batch 01 + batch 02). The honest live-entry count. */
-export const DICTIONARY_SEED_COUNT = 4987;
+/** Total seed entries (B2's batch 01 + batch 02 + batch 03). The honest live-entry count. */
+export const DICTIONARY_SEED_COUNT = 5060;

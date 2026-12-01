@@ -101,7 +101,7 @@ describe('header nav menus', () => {
     // status page, flagged soon — never at an empty or fake list.
     const soonCount = (text.match(/soon: true/g) ?? []).length;
     expect(soonCount).toBe(6);
-    expect(text).toContain("to: '/dictionary/specialized'");
+    expect(text).toContain("to: '/dictionary/specialized-dictionaries'");
     expect(text).toContain("bn: 'ডিকশনারি'");
     expect(text).toContain("en: 'Dictionary'");
   });

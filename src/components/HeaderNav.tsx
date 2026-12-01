@@ -50,7 +50,7 @@ type MenuItem = {
   to: string;
   bn: string;
   en: string;
-  /** No real content yet — links to the honest status page (/dictionary/specialized). */
+  /** No real content yet — links to the honest status page (/dictionary/specialized-dictionaries). */
   soon?: boolean;
 };
 type Menu = { id: string; bn: string; en: string; items: MenuItem[] };
@@ -380,7 +380,7 @@ const MENUS: Menu[] = [
     // 30 Nov 2026 (owner dictionary brief §2): 16 items exactly.
     // Live destinations link to their pages; the six categories with
     // no real content yet (English to English, Business, Medical,
-    // Science, Technology, Phrasal Verbs) link to /dictionary/specialized
+    // Science, Technology, Phrasal Verbs) link to /dictionary/specialized-dictionaries
     // — the honest status page — with a "শীঘ্রই আসছে" chip, never to
     // an empty or fake list. Pronunciation, Word of the Day and Voice
     // Search stay reachable from the 12-tab bar on every dictionary
@@ -392,19 +392,19 @@ const MENUS: Menu[] = [
       { to: '/dictionary', bn: 'ডিকশনারি হোম', en: 'Dictionary Home' },
       { to: '/dictionary', bn: 'ইংরেজি থেকে বাংলা', en: 'English to Bangla' },
       { to: '/dictionary/translator', bn: 'বাংলা থেকে ইংরেজি', en: 'Bangla to English' },
-      { to: '/dictionary/specialized', bn: 'ইংরেজি থেকে ইংরেজি', en: 'English to English', soon: true },
+      { to: '/dictionary/specialized-dictionaries', bn: 'ইংরেজি থেকে ইংরেজি', en: 'English to English', soon: true },
       { to: '/dictionary/translator', bn: 'বহুভাষিক অভিধান', en: 'Multilingual Dictionary' },
-      { to: '/dictionary/academic', bn: 'একাডেমিক অভিধান', en: 'Academic Dictionary' },
-      { to: '/dictionary/specialized', bn: 'ব্যবসায়িক অভিধান', en: 'Business Dictionary', soon: true },
-      { to: '/dictionary/specialized', bn: 'চিকিৎসা অভিধান', en: 'Medical Dictionary', soon: true },
-      { to: '/dictionary/specialized', bn: 'বিজ্ঞান অভিধান', en: 'Science Dictionary', soon: true },
-      { to: '/dictionary/specialized', bn: 'প্রযুক্তি অভিধান', en: 'Technology Dictionary', soon: true },
+      { to: '/dictionary/academic-dictionary', bn: 'একাডেমিক অভিধান', en: 'Academic Dictionary' },
+      { to: '/dictionary/specialized-dictionaries', bn: 'ব্যবসায়িক অভিধান', en: 'Business Dictionary', soon: true },
+      { to: '/dictionary/specialized-dictionaries', bn: 'চিকিৎসা অভিধান', en: 'Medical Dictionary', soon: true },
+      { to: '/dictionary/specialized-dictionaries', bn: 'বিজ্ঞান অভিধান', en: 'Science Dictionary', soon: true },
+      { to: '/dictionary/specialized-dictionaries', bn: 'প্রযুক্তি অভিধান', en: 'Technology Dictionary', soon: true },
       { to: '/dictionary/idioms', bn: 'বাগধারা ও বাক্যাংশ', en: 'Idioms & Phrases' },
-      { to: '/dictionary/specialized', bn: 'ফ্রেজাল ভার্ব', en: 'Phrasal Verbs', soon: true },
+      { to: '/dictionary/specialized-dictionaries', bn: 'ফ্রেজাল ভার্ব', en: 'Phrasal Verbs', soon: true },
       { to: '/dictionary/synonyms', bn: 'সমার্থক ও বিপরীত শব্দ', en: 'Synonyms & Antonyms' },
       { to: '/dictionary/explorer', bn: 'শব্দ এক্সপ্লোরার', en: 'Word Explorer' },
       { to: '/dictionary/vocabulary', bn: 'আমার শব্দভাণ্ডার', en: 'My Vocabulary' },
-      { to: '/dictionary/submit', bn: 'নতুন শব্দ জমা দিন', en: 'Submit Missing Word' },
+      { to: '/dictionary/submit-word', bn: 'নতুন শব্দ জমা দিন', en: 'Submit Missing Word' },
     ],
   },
   {

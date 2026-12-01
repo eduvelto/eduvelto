@@ -1,5 +1,38 @@
 # Dictionary v1 — INTEGRATION NOTE (exact steps for the central integrator)
 
+## Batch 03 addendum (1 Dec 2026) — READ FIRST
+
+Batch 03 expands the dictionary from 4,987 to 5,060 words (NGSL 1.2
+lemmatized, 2,809 headwords; dedup against all previous batches yields
+only 73 new words — 2,736 already present, mostly US spellings).
+New files: `src/lib/dictionary/words-batch-03.json` (73 entries, same
+shape) + `src/lib/dictionary/verification-batch-04.json` (9 verified
+under the 2-source bar — NGSL headword + Open English WordNet 2025 +
+English Wiktionary agreeing; each record names its `sources`).
+Verified total is now 413 (16 + 84 + 304 + 9); the other 4,647 entries
+are labelled unreviewed AI-draft. 23 words carry Muse-handwritten
+learner definitions and 8 carry hand-written example sentences
+(flagged `muse-handwritten`, never Verified) where the automated sense
+pick was a rare/archaic sense — worst catches: 'center' was falsely
+Verified by a thin 2-word match (rugby sense) and 'toward' picked an
+obsolete adjective sense (no WordNet senses; prep ranked below adj in
+the fallback). `src/lib/dictionary.ts` imports batch 03 and adds
+`DICTIONARY_PRERENDER_LIMIT = 5000` + `dictionaryPrerenderRoutes()`;
+`src/lib/dictionaryWorld.ts` adds batch 04 to the verification map;
+`scripts/prerender.mjs` reads all three batch JSONs and caps the
+prerendered word pages at the first 5,000 (owner decision, 1 Dec 2026
+— file-limit approach (a)); the remaining 60 word pages are
+SPA-served and stay out of the sitemap by design. The three shadowed
+dictionary tabs moved the same day (owner decision): academic →
+/dictionary/academic-dictionary, specialized →
+/dictionary/specialized-dictionaries, submit →
+/dictionary/submit-word; the words' own /dictionary/<word> pages now
+render the words. Batch-03 words have NO CEFR / synonyms / family /
+Bangla-example data yet (Steps 1–4 covered batch-01 words only).
+Work files: `~/workspace/eduorbit/dict-expansion-batch03/`
+(candidates, fetches, builder, overrides, bn-fixes, handwriting,
+review notes, wireup).
+
 ## Batch 02 addendum (1 Dec 2026) — READ FIRST
 
 Batch 02 expands the dictionary from 1,000 to 4,987 words (Oxford 5000

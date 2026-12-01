@@ -843,13 +843,13 @@ export default function App() {
         <Route path="dictionary/explorer" element={<DictionaryExplorerPage />} />
         <Route path="dictionary/synonyms" element={<DictionarySynonymsPage />} />
         <Route path="dictionary/idioms" element={<DictionaryIdiomsPage />} />
-        <Route path="dictionary/academic" element={<DictionaryAcademicPage />} />
+        <Route path="dictionary/academic-dictionary" element={<DictionaryAcademicPage />} />
         <Route path="dictionary/vocabulary" element={<DictionaryVocabularyPage />} />
         <Route path="dictionary/my-history" element={<DictionaryHistoryPage />} />
         <Route path="dictionary/word-of-the-day" element={<DictionaryWordOfDayPage />} />
         <Route path="dictionary/voice-search" element={<DictionaryVoiceSearchPage />} />
-        <Route path="dictionary/specialized" element={<DictionarySpecializedPage />} />
-        <Route path="dictionary/submit" element={<DictionarySubmitPage />} />
+        <Route path="dictionary/specialized-dictionaries" element={<DictionarySpecializedPage />} />
+        <Route path="dictionary/submit-word" element={<DictionarySubmitPage />} />
         <Route path="dictionary/:word" element={<DictionaryWordPage />} />
         {/* English Course (30 Nov 2026): Level 1 complete, Levels 2–5
             structure + titles only. Explicit routes, slug/prop pattern. */}

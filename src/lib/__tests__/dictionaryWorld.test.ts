@@ -20,6 +20,7 @@ import SEARCH_INDEX from '../dictionary/search-index.json';
 import VERIFICATION_BATCH_01 from '../dictionary/verification-batch-01.json';
 import VERIFICATION_BATCH_02 from '../dictionary/verification-batch-02.json';
 import VERIFICATION_BATCH_03 from '../dictionary/verification-batch-03.json';
+import VERIFICATION_BATCH_04 from '../dictionary/verification-batch-04.json';
 import SYNONYMS_BATCH_01 from '../dictionary/synonyms-batch-01.json';
 import CEFR_BATCH_01 from '../dictionary/cefr-batch-01.json';
 import {
@@ -40,6 +41,7 @@ import {
   VERIFIED_BATCH_01_COUNT,
   VERIFIED_BATCH_02_COUNT,
   VERIFIED_BATCH_03_COUNT,
+  VERIFIED_BATCH_04_COUNT,
   VERIFIED_COUNT,
   verificationRecordFor,
   verificationStatusFor,
@@ -194,9 +196,10 @@ describe('data model (36-field entry + verification status)', () => {
     expect(VERIFIED_COUNT).toBe(
       VERIFIED_BATCH_01_COUNT +
         VERIFIED_BATCH_02_COUNT +
-        VERIFIED_BATCH_03_COUNT,
+        VERIFIED_BATCH_03_COUNT +
+        VERIFIED_BATCH_04_COUNT,
     );
-    expect(VERIFIED_COUNT).toBe(404);
+    expect(VERIFIED_COUNT).toBe(413);
     const batch01Words = new Set(
       (VERIFICATION_BATCH_01 as unknown as { w: string }[]).map((r) => r.w),
     );
@@ -235,13 +238,19 @@ describe('data model (36-field entry + verification status)', () => {
   it('verification batch 03 covers batch-02 words, 2-source bar, no overlap', () => {
     // Batch 03 (1 Dec 2026) verified 304 batch-02 words under the
     // 2-source bar (Oxford 5000 headword + Open English WordNet 2025 +
-    // English Wiktionary agreeing). Honest verified total becomes
-    // 16 + 84 + 304 = 404. Every record names the dictionaries that
-    // agreed, so the claim is auditable (owner rule, 1 Dec 2026).
+    // English Wiktionary agreeing). Batch 04 (1 Dec 2026) verified 9
+    // batch-03 NGSL words under the same bar. Honest verified total
+    // becomes 16 + 84 + 304 + 9 = 413. Every record names the
+    // dictionaries that agreed, so the claim is auditable (owner rule,
+    // 1 Dec 2026).
     expect(VERIFIED_BATCH_03_COUNT).toBe(
       (VERIFICATION_BATCH_03 as unknown[]).length,
     );
     expect(VERIFIED_BATCH_03_COUNT).toBe(304);
+    expect(VERIFIED_BATCH_04_COUNT).toBe(
+      (VERIFICATION_BATCH_04 as unknown[]).length,
+    );
+    expect(VERIFIED_BATCH_04_COUNT).toBe(9);
     const earlierWords = new Set([
       ...(VERIFICATION_BATCH_01 as unknown as { w: string }[]).map((r) => r.w),
       ...(VERIFICATION_BATCH_02 as unknown as { w: string }[]).map((r) => r.w),
@@ -284,13 +293,23 @@ describe('data model (36-field entry + verification status)', () => {
     expect(DICTIONARY_LANGUAGES).toHaveLength(11);
     const live = DICTIONARY_LANGUAGES.filter((l) => l.status === 'live').map((l) => l.code);
     expect(live).toEqual(['en', 'bn']);
-    expect(DICTIONARY_SEED_COUNT).toBe(4987);
+    expect(DICTIONARY_SEED_COUNT).toBe(5060);
   });
 
   it('the history tab does not shadow the word page for "history"', () => {
     const historyTab = DICTIONARY_TABS.find((t) => t.id === 'history');
     expect(historyTab?.path).not.toBe('/dictionary/history');
     expect(dictionaryWordBySlug('history')).toBeDefined();
+  });
+
+  it('the moved tabs do not shadow the word pages for "academic", "specialized", "submit" (batch 03)', () => {
+    const academicTab = DICTIONARY_TABS.find((t) => t.id === 'academic');
+    expect(academicTab?.path).toBe('/dictionary/academic-dictionary');
+    const specializedTab = DICTIONARY_TABS.find((t) => t.id === 'specialized');
+    expect(specializedTab?.path).toBe('/dictionary/specialized-dictionaries');
+    for (const word of ['academic', 'specialized', 'submit']) {
+      expect(dictionaryWordBySlug(word)).toBeDefined();
+    }
   });
 });
 
@@ -319,9 +338,9 @@ describe('status labelling — unreviewed NEVER renders "verified"', () => {
 });
 
 describe('compact search index', () => {
-  it('holds 4,987 entries with unique slugs, matching the seed', () => {
-    expect(INDEX).toHaveLength(4987);
-    expect(new Set(INDEX.map((e) => e.slug)).size).toBe(4987);
+  it('holds 5,060 entries with unique slugs, matching the seed', () => {
+    expect(INDEX).toHaveLength(5060);
+    expect(new Set(INDEX.map((e) => e.slug)).size).toBe(5060);
     const seedWords = new Set(DICTIONARY_WORDS.map((e) => e.w));
     for (const entry of INDEX) {
       expect(seedWords.has(entry.w)).toBe(true);

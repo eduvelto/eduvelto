@@ -1389,11 +1389,11 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/dictionary/idioms" />
   </url>
   <url>
-    <loc>https://eduvelto.com/bn/dictionary/academic</loc>
+    <loc>https://eduvelto.com/bn/dictionary/academic-dictionary</loc>
     <lastmod>2026-12-01</lastmod>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/dictionary/academic" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/dictionary/academic" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/dictionary/academic" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/dictionary/academic-dictionary" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/dictionary/academic-dictionary" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/dictionary/academic-dictionary" />
   </url>
   <url>
     <loc>https://eduvelto.com/bn/dictionary/vocabulary</loc>
@@ -1424,18 +1424,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/dictionary/voice-search" />
   </url>
   <url>
-    <loc>https://eduvelto.com/bn/dictionary/specialized</loc>
+    <loc>https://eduvelto.com/bn/dictionary/specialized-dictionaries</loc>
     <lastmod>2026-12-01</lastmod>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/dictionary/specialized" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/dictionary/specialized" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/dictionary/specialized" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/dictionary/specialized-dictionaries" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/dictionary/specialized-dictionaries" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/dictionary/specialized-dictionaries" />
   </url>
   <url>
-    <loc>https://eduvelto.com/bn/dictionary/submit</loc>
+    <loc>https://eduvelto.com/bn/dictionary/submit-word</loc>
     <lastmod>2026-12-01</lastmod>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/dictionary/submit" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/dictionary/submit" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/dictionary/submit" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/dictionary/submit-word" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/dictionary/submit-word" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/dictionary/submit-word" />
   </url>
   <url>
     <loc>https://eduvelto.com/bn/english-course</loc>
@@ -21897,6 +21897,13 @@
     <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/dictionary/abuse" />
     <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/dictionary/abuse" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/dictionary/abuse" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/dictionary/academic</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/dictionary/academic" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/dictionary/academic" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/dictionary/academic" />
   </url>
   <url>
     <loc>https://eduvelto.com/bn/dictionary/academy</loc>
@@ -45342,6 +45349,13 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/dictionary/specialize" />
   </url>
   <url>
+    <loc>https://eduvelto.com/bn/dictionary/specialized</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/dictionary/specialized" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/dictionary/specialized" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/dictionary/specialized" />
+  </url>
+  <url>
     <loc>https://eduvelto.com/bn/dictionary/species</loc>
     <lastmod>2026-12-01</lastmod>
     <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/dictionary/species" />
@@ -46138,6 +46152,13 @@
     <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/dictionary/submission" />
     <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/dictionary/submission" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/dictionary/submission" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/dictionary/submit</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/dictionary/submit" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/dictionary/submit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/dictionary/submit" />
   </url>
   <url>
     <loc>https://eduvelto.com/bn/dictionary/subscriber</loc>
@@ -49694,6 +49715,97 @@
     <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/dictionary/zone" />
     <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/dictionary/zone" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/dictionary/zone" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/dictionary/accord</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/dictionary/accord" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/dictionary/accord" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/dictionary/accord" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/dictionary/adviser</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/dictionary/adviser" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/dictionary/adviser" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/dictionary/adviser" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/dictionary/alright</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/dictionary/alright" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/dictionary/alright" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/dictionary/alright" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/dictionary/amaze</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/dictionary/amaze" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/dictionary/amaze" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/dictionary/amaze" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/dictionary/analyze</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/dictionary/analyze" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/dictionary/analyze" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/dictionary/analyze" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/dictionary/anymore</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/dictionary/anymore" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/dictionary/anymore" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/dictionary/anymore" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/dictionary/behavior</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/dictionary/behavior" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/dictionary/behavior" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/dictionary/behavior" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/dictionary/bloody</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/dictionary/bloody" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/dictionary/bloody" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/dictionary/bloody" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/dictionary/bore</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/dictionary/bore" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/dictionary/bore" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/dictionary/bore" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/dictionary/buyer</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/dictionary/buyer" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/dictionary/buyer" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/dictionary/buyer" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/dictionary/catalog</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/dictionary/catalog" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/dictionary/catalog" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/dictionary/catalog" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/dictionary/center</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/dictionary/center" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/dictionary/center" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/dictionary/center" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/dictionary/color</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/dictionary/color" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/dictionary/color" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/dictionary/color" />
   </url>
   <url>
     <loc>https://eduvelto.com/bn/books/hsc-accounting-1st-paper</loc>

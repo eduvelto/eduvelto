@@ -1,13 +1,14 @@
 // Eduvelto — programmatic dictionary word pages (Dictionary v1, 30 Nov 2026;
-// Batch 02 expansion, 1 Dec 2026).
+// Batch 02 expansion, 1 Dec 2026; Batch 03 expansion, 1 Dec 2026).
 //
-// 4,987 English words as learning entries: one English definition, one
+// 5,060 English words as learning entries: one English definition, one
 // Bangla meaning, one example sentence, and pronunciation (IPA) when the
 // entry carries it. The data lives in ./dictionary/words-batch-01.json
 // (1,000 entries) + ./dictionary/words-batch-02.json (3,987 entries,
-// Oxford 5000 words 1001–5000), each {w, pos, def, bn, ex, ipa?}, and is
-// bundled with the lazily-loaded dictionary pages only — it is NOT
-// imported by lib/seo.ts, so the entry chunk stays small (see
+// Oxford 5000 words 1001–5000) + ./dictionary/words-batch-03.json
+// (73 entries, NGSL words not in Oxford 5000), each {w, pos, def, bn, ex,
+// ipa?}, and is bundled with the lazily-loaded dictionary pages only — it
+// is NOT imported by lib/seo.ts, so the entry chunk stays small (see
 // INTEGRATION.md for the SEO approach).
 //
 // HONESTY: these are standard learning entries, never labelled
@@ -19,6 +20,7 @@
 
 import WORDS_BATCH_01 from './dictionary/words-batch-01.json';
 import WORDS_BATCH_02 from './dictionary/words-batch-02.json';
+import WORDS_BATCH_03 from './dictionary/words-batch-03.json';
 
 export interface DictionaryWord {
   /** The English word (lowercase, URL-safe). */
@@ -35,14 +37,30 @@ export interface DictionaryWord {
   ipa?: string;
 }
 
-/** All 4,987 dictionary words, in data-file order (batch 01, then batch 02). */
+/** All 5,060 dictionary words, in data-file order (batch 01, then batch 02, then batch 03). */
 export const DICTIONARY_WORDS: readonly DictionaryWord[] = [
   ...(WORDS_BATCH_01 as unknown as readonly DictionaryWord[]),
   ...(WORDS_BATCH_02 as unknown as readonly DictionaryWord[]),
+  ...(WORDS_BATCH_03 as unknown as readonly DictionaryWord[]),
 ];
 
 /** Exact word count the data files must hold (guarded by dictionary.test.ts). */
-export const DICTIONARY_WORD_COUNT = 4987;
+export const DICTIONARY_WORD_COUNT = 5060;
+
+/** How many of the most frequent word pages get prerendered HTML +
+ *  a sitemap entry (owner decision, 1 Dec 2026 — file-limit approach
+ *  (a)). Cloudflare Pages allows 20,000 files per deployment; every
+ *  word page costs 2 files (bn + en). The dictionary grows past 5,000
+ *  words, so only the FIRST 5,000 words in data-file order — batch 01
+ *  (Oxford 3000 top 1,000), batch 02 (Oxford 5000 words 1001–5000),
+ *  then the first 13 NGSL words — are prerendered. The remaining word
+ *  pages are served by the SPA shell (client-side routing + the lazily
+ *  loaded word data, which holds ALL words) and are reachable by search
+ *  and browse; the Pages Functions matcher treats every
+ *  /dictionary/<slug> as a known route, so they serve 200, never 404.
+ *  Keep in sync with the cap in scripts/prerender.mjs main() — the
+ *  sitemap-drift test asserts the two agree. */
+export const DICTIONARY_PRERENDER_LIMIT = 5000;
 
 /** Index/browse path (under the /:lang prefix). */
 export const DICTIONARY_INDEX_PATH = '/dictionary';
@@ -98,10 +116,19 @@ export function dictionaryWordPath(word: string): string {
   return `/dictionary/${dictionarySlug(word)}`;
 }
 
-/** Every word-page path (4,987) — the prerender + sitemap source.
- *  Imported by scripts/prerender.mjs (see INTEGRATION.md). */
+/** Every word-page path (5,060) — every word the SPA can serve.
+ *  The prerender + sitemap use only the first
+ *  DICTIONARY_PRERENDER_LIMIT of these (see dictionaryPrerenderRoutes). */
 export function dictionaryRoutes(): string[] {
   return DICTIONARY_WORDS.map((entry) => dictionaryWordPath(entry.w));
+}
+
+/** The word-page paths that get prerendered HTML + a sitemap entry:
+ *  the first DICTIONARY_PRERENDER_LIMIT routes in data-file order
+ *  (the most frequent words). The rest are SPA-served (see
+ *  DICTIONARY_PRERENDER_LIMIT). */
+export function dictionaryPrerenderRoutes(): string[] {
+  return dictionaryRoutes().slice(0, DICTIONARY_PRERENDER_LIMIT);
 }
 
 /** Neighbour entries in data-file order, for the prev/next links on

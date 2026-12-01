@@ -358,13 +358,13 @@ export const PRERENDER_STATIC_PATHS = [
   '/dictionary/explorer',
   '/dictionary/synonyms',
   '/dictionary/idioms',
-  '/dictionary/academic',
+  '/dictionary/academic-dictionary',
   '/dictionary/vocabulary',
   '/dictionary/my-history',
   '/dictionary/word-of-the-day',
   '/dictionary/voice-search',
-  '/dictionary/specialized',
-  '/dictionary/submit',
+  '/dictionary/specialized-dictionaries',
+  '/dictionary/submit-word',
   // English Course (30 Nov 2026): hub + 5 levels + Level 1
   // picture-description / challenges / exam + 12 Level 1 lessons.
   // Levels 2–5 are honest coming-soon pages for now.
@@ -617,6 +617,15 @@ export function getToolPaths(source) {
   }
   return paths;
 }
+
+/** Prerender cap for dictionary word pages (owner decision, 1 Dec 2026
+ *  — file-limit approach (a)): only the FIRST 5,000 word pages in
+ *  data-file order (the most frequent words) get prerendered HTML +
+ *  a sitemap entry. The rest are served by the SPA shell (every
+ *  /dictionary/<slug> is a known route in functions/[[path]].js, so
+ *  they serve 200). Keep in sync with DICTIONARY_PRERENDER_LIMIT in
+ *  src/lib/dictionary.ts — the sitemap-drift test asserts the two agree. */
+export const DICTIONARY_PRERENDER_LIMIT = 5000;
 
 /** Dictionary word-page paths (World Dictionary, 30 Nov 2026):
  *  one `/dictionary/<slug>` per entry in the word batch JSON
@@ -1587,20 +1596,23 @@ async function main() {
   }
 
   // --- Dictionary word paths (World Dictionary, 30 Nov 2026;
-  // Batch 02 expansion, 1 Dec 2026) ---
-  // Derived from the word batch JSONs — the 4,987 word pages join
-  // the static-pages loop below, so they are prerendered +
-  // sitemapped like every other public page. A future batch adds
-  // its pages by adding its file to this list — no prerender-list
-  // edit per word.
+  // Batch 02 expansion, 1 Dec 2026; Batch 03 expansion, 1 Dec 2026) ---
+  // Derived from the word batch JSONs — the FIRST 5,000 word pages
+  // (DICTIONARY_PRERENDER_LIMIT, owner decision 1 Dec 2026) join the
+  // static-pages loop below, so they are prerendered + sitemapped like
+  // every other public page. The remaining word pages are SPA-served
+  // (client routing + lazily loaded data holds all words) and stay out
+  // of the sitemap by design. A future batch adds its pages by adding
+  // its file to this list — no prerender-list edit per word.
   let dictionaryWordPaths = [];
   try {
     const wordsJson = [
       ...JSON.parse(readFileSync(join(root, 'src/lib/dictionary/words-batch-01.json'), 'utf8')),
       ...JSON.parse(readFileSync(join(root, 'src/lib/dictionary/words-batch-02.json'), 'utf8')),
+      ...JSON.parse(readFileSync(join(root, 'src/lib/dictionary/words-batch-03.json'), 'utf8')),
     ];
-    dictionaryWordPaths = getDictionaryWordPaths(wordsJson);
-    console.log(`Dictionary words: ${dictionaryWordPaths.length} paths`);
+    dictionaryWordPaths = getDictionaryWordPaths(wordsJson).slice(0, DICTIONARY_PRERENDER_LIMIT);
+    console.log(`Dictionary words: ${dictionaryWordPaths.length} paths (prerender cap ${DICTIONARY_PRERENDER_LIMIT} of ${wordsJson.length} words)`);
   } catch (err) {
     console.warn(`WARN: could not derive dictionary word paths: ${err.message}`);
   }
@@ -1625,12 +1637,14 @@ async function main() {
   const noindexWarnings = [];
   const sitemapUrls = [];
   // A dictionary word can collide with a static tab path (batch 02,
-  // 1 Dec 2026: 'academic', 'specialized', 'submit' are both tab paths
-  // AND word pages — the static tab route wins in React Router, the
+  // 1 Dec 2026: 'academic', 'specialized', 'submit' were both tab paths
+  // AND word pages — the static tab route won in React Router, the
   // same collision 'history' had before its tab moved to
-  // /dictionary/my-history). The sitemap must list each URL once, so
-  // dedupe by loc here; the word pages stay shadowed (see the batch-02
-  // report) until those tabs move.
+  // /dictionary/my-history). Batch 03 moved those three tabs too
+  // (/dictionary/academic-dictionary, /dictionary/specialized-dictionaries,
+  // /dictionary/submit-word), so no word is shadowed any more — but the
+  // sitemap must list each URL once, so dedupe by loc here as a safety
+  // net anyway.
   const seenSitemapLocs = new Set();
   const pushSitemapUrl = (entry) => {
     if (seenSitemapLocs.has(entry.loc)) return;

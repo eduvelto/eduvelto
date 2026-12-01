@@ -1,0 +1,583 @@
+[
+{
+"w": "accord",
+"pos": "n",
+"def": "Agreement or concurrence of opinion, will, or action.",
+"bn": "চুক্তি",
+"ex": "The Geneva Accord of 1954 ended the French-Indochinese War.",
+"ipa": "/əˈkɔːd/"
+},
+{
+"w": "adviser",
+"pos": "n",
+"def": "an expert who gives advice",
+"bn": "উপদেষ্টা",
+"ex": "an adviser helped students select their courses",
+"ipa": "/ædˈvaɪz.ɚ/"
+},
+{
+"w": "alright",
+"pos": "adj",
+"def": "all right; satisfactory or acceptable",
+"bn": "ঠিক আছে",
+"ex": "The car is all right. It gets me there, anyway.",
+"ipa": "/ɒˈɹaɪt/"
+},
+{
+"w": "amaze",
+"pos": "v",
+"def": "affect with wonder",
+"bn": "অবাক করা",
+"ex": "Your ability to speak six languages amazes me!",
+"ipa": "/əˈmeɪz/"
+},
+{
+"w": "analyze",
+"pos": "v",
+"def": "To subject to analysis.",
+"bn": "বিশ্লেষণ করা",
+"ex": "I was analyzed in Vienna by a famous psychiatrist",
+"ipa": "/ˈæn.ə.laɪz/"
+},
+{
+"w": "anymore",
+"pos": "adv",
+"def": "at the present or from now on; usually used with a negative",
+"bn": "আর",
+"ex": "Alice doesn't live here anymore",
+"ipa": "/ˌæ.niˈmoːɹ/"
+},
+{
+"w": "behavior",
+"pos": "n",
+"def": "manner of acting or controlling yourself",
+"bn": "আচরণ",
+"ex": "He was on his best behavior when her family visited.",
+"ipa": "/[bɪˈheɪvjə]/"
+},
+{
+"w": "bloody",
+"pos": "adj",
+"def": "covered with blood",
+"bn": "রক্তাক্ত",
+"ex": "All that remained of his right hand after the accident was a bloody stump.",
+"ipa": "/ˈblʌ.di/"
+},
+{
+"w": "bore",
+"pos": "v",
+"def": "to make someone feel bored",
+"bn": "বিরক্ত করা",
+"ex": "Reading books really bores me; films are much more exciting.",
+"ipa": "/bɔː/"
+},
+{
+"w": "buyer",
+"pos": "n",
+"def": "a person who buys",
+"bn": "ক্রেতা",
+"ex": "Every person who steps through the door is a potential buyer, so acknowledge their presence.",
+"ipa": "/ˈbaɪ.ə(ɹ)/"
+},
+{
+"w": "catalog",
+"pos": "n",
+"def": "A complete (usually alphabetical) list of items.",
+"bn": "তালিকা",
+"ex": "it does not pretend to be a catalog of his achievements"
+},
+{
+"w": "center",
+"pos": "n",
+"def": "the middle point or part of something",
+"bn": "কেন্দ্র",
+"ex": "it is in the center of town",
+"ipa": "/ˈsɛn.tə(ɹ)/"
+},
+{
+"w": "color",
+"pos": "n",
+"def": "a visual attribute of things that results from the light they emit or transmit or reflect",
+"bn": "রঙ",
+"ex": "Humans and birds can perceive color.",
+"ipa": "/ˈkʌl.ə(ɹ)/"
+},
+{
+"w": "complicate",
+"pos": "v",
+"def": "To make complex; to modify so as to make something intricate or difficult.",
+"bn": "জটিল করা",
+"ex": "There was a new development that complicated the matter",
+"ipa": "/ˈkɒmplɪkeɪt/"
+},
+{
+"w": "cooperation",
+"pos": "n",
+"def": "joint operation or action",
+"bn": "সহযোগিতা",
+"ex": "their cooperation with us was essential for the success of our mission",
+"ipa": "/kowɑpəˈɹejʃən/"
+},
+{
+"w": "cough",
+"pos": "n",
+"def": "A sudden, usually noisy expulsion of air from the lungs, often involuntary.",
+"bn": "কাশা",
+"ex": "Behind me, I heard a distinct, dry cough.",
+"ipa": "/kɑf/"
+},
+{
+"w": "counsel",
+"pos": "n",
+"def": "advice given to someone about a problem or decision",
+"bn": "উপদেশ",
+"ex": "He asked his teacher for counsel about his future.",
+"ipa": "/ˈkaʊn.səl/"
+},
+{
+"w": "criteria",
+"pos": "n",
+"def": "standards used to judge or decide something",
+"bn": "মানদণ্ড",
+"ex": "The school has clear criteria for admission.",
+"ipa": "/kɹaɪˈtɪəɹ.i.ə/"
+},
+{
+"w": "damn",
+"pos": "v",
+"def": "to say that something is bad; to condemn someone",
+"bn": "নিন্দা করা",
+"ex": "The official position is that anyone who does this will be damned for all eternity.",
+"ipa": "/dæm/"
+},
+{
+"w": "dedicate",
+"pos": "v",
+"def": "to give time, effort or attention to something; to devote yourself to it",
+"bn": "উৎসর্গ করা",
+"ex": "She committed herself to the work of God.",
+"ipa": "/ˈdɛdɪkeɪt/"
+},
+{
+"w": "defense",
+"pos": "n",
+"def": "The action of defending or protecting from attack, danger, or injury.",
+"bn": "প্রতিরক্ষা",
+"ex": "sanitation is the best defense against disease",
+"ipa": "/dɪˈfɛns/"
+},
+{
+"w": "depress",
+"pos": "v",
+"def": "lower someone's spirits; make downhearted",
+"bn": "বিষণ্ণ করা",
+"ex": "Winter depresses me.",
+"ipa": "/dɪˈpɹɛs/"
+},
+{
+"w": "dialog",
+"pos": "n",
+"def": "a conversation between two persons",
+"bn": "সংলাপ",
+"ex": "he has read Plato's Dialogues in the original Greek",
+"ipa": "/ˈdaɪəlɒɡ/"
+},
+{
+"w": "disk",
+"pos": "n",
+"def": "A thin, flat, circular plate or similar object.",
+"bn": "কোনো পদার্থের পাতলা চাকতি",
+"ex": "A coin is a disk of metal.",
+"ipa": "/dɪsk/"
+},
+{
+"w": "embarrass",
+"pos": "v",
+"def": "cause to be embarrassed; cause to feel self-conscious",
+"bn": "বিব্রত করা",
+"ex": "The crowd's laughter and jeers embarrassed him.",
+"ipa": "/ɪmˈbæ.ɹəs/"
+},
+{
+"w": "excite",
+"pos": "v",
+"def": "arouse or elicit a feeling",
+"bn": "উত্তেজিত করা",
+"ex": "The book stimulated her imagination",
+"ipa": "/ɪkˈsaɪt/"
+},
+{
+"w": "exhaust",
+"pos": "v",
+"def": "to make someone feel very tired; to use something up completely",
+"bn": "ক্লান্ত করা",
+"ex": "This kind of work exhausts me.",
+"ipa": "/ɪɡˈzɔːst/"
+},
+{
+"w": "faithfully",
+"pos": "adv",
+"def": "In a faithful manner.",
+"bn": "বিশ্বস্তভাবে",
+"ex": "I have been faithfully married for the past twenty years.",
+"ipa": "/ˈfeɪθfəli/"
+},
+{
+"w": "fascinate",
+"pos": "v",
+"def": "cause to be interested or curious",
+"bn": "মুগ্ধ করা",
+"ex": "The snake charmer fascinates the cobra",
+"ipa": "/ˈfæsɪneɪt/"
+},
+{
+"w": "favor",
+"pos": "n",
+"def": "an act of gracious kindness",
+"bn": "অনুগ্রহ",
+"ex": "He did me a favor when he took the time to drive me home.",
+"ipa": "/ˈfeɪvə/"
+},
+{
+"w": "favorite",
+"pos": "n",
+"def": "something regarded with special favor or liking",
+"bn": "প্রিয়",
+"ex": "The teacher's favourite always went first.",
+"ipa": "/ˈfeɪv.ɹɪt/"
+},
+{
+"w": "fulfill",
+"pos": "v",
+"def": "To satisfy, carry out, bring to completion (an obligation, a requirement, etc.).",
+"bn": "পূর্ণ করা",
+"ex": "You made a promise, son, and now you must fulfill it.",
+"ipa": "/fəˈfɪl/"
+},
+{
+"w": "gently",
+"pos": "adv",
+"def": "In a gentle manner",
+"bn": "শান্তভাবে",
+"ex": "he talked gently to the injured animal",
+"ipa": "/ˈdʒɛntli/"
+},
+{
+"w": "grammar",
+"pos": "n",
+"def": "The study of the internal structure of words (morphology) and the use of words in the construction of phrases and sentences (syntax).",
+"bn": "ব্যাকরণ",
+"ex": "a grammar of geography",
+"ipa": "/ˈɡɹæm.ə(ɹ)/"
+},
+{
+"w": "gray",
+"pos": "n",
+"def": "An achromatic colour intermediate between black and white.",
+"bn": "ধূসর",
+"ex": "he was dressed in grey",
+"ipa": "/ɡɹeɪ/"
+},
+{
+"w": "harbor",
+"pos": "n",
+"def": "A sheltered expanse of water, adjacent to land, in which ships may anchor or dock, especially for loading and unloading.",
+"bn": "আশ্রয়",
+"ex": "The neighborhood is a well-known harbor for petty thieves.",
+"ipa": "/ˈhɑːbə/"
+},
+{
+"w": "holder",
+"pos": "n",
+"def": "A person who temporarily or permanently possesses something.",
+"bn": "ধারণকারী",
+"ex": "Permit holders are also required to have a valid business license",
+"ipa": "/ˈhəʊldə/"
+},
+{
+"w": "honor",
+"pos": "n",
+"def": "great respect or admiration for someone",
+"bn": "সম্মান",
+"ex": "The crowds gave the returning general much honor and praise.",
+"ipa": "/ˈɒn.ə/"
+},
+{
+"w": "humor",
+"pos": "n",
+"def": "the quality of being funny; something that makes people laugh",
+"bn": "হাস্যরস",
+"ex": "I fail to see the humor in it.",
+"ipa": "/hjuː.mə(ɹ)/"
+},
+{
+"w": "inquiry",
+"pos": "n",
+"def": "Search for truth, information, or knowledge; examination of facts or principles; research; investigation",
+"bn": "অনুসন্ধান",
+"ex": "we made inquiries of all those who were present",
+"ipa": "/ɪnˈkwaɪəɹi/"
+},
+{
+"w": "insure",
+"pos": "v",
+"def": "to buy insurance for something, so that you receive money if it is lost or damaged",
+"bn": "বিমা করা",
+"ex": "I'm not insured against burglary.",
+"ipa": "/ɪnˈʃɔː/"
+},
+{
+"w": "judgment",
+"pos": "n",
+"def": "The act of judging.",
+"bn": "রায়",
+"ex": "they criticized my judgment of the contestants",
+"ipa": "/ˈdʒʌdʒ.mənt/"
+},
+{
+"w": "labor",
+"pos": "n",
+"def": "hard work, especially physical work done for wages",
+"bn": "শ্রম",
+"ex": "there is a shortage of skilled labor in this field",
+"ipa": "/ˈleɪ.bɚ/"
+},
+{
+"w": "liability",
+"pos": "n",
+"def": "the state of being legally obliged and responsible",
+"bn": "দায়বদ্ধতা",
+"ex": "You're a bloody liability sometimes!",
+"ipa": "/laɪəˈbɪlɪti/"
+},
+{
+"w": "lover",
+"pos": "n",
+"def": "One who loves and cares for another person in a romantic way; a sweetheart, love, soulmate, boyfriend, girlfriend or spouse.",
+"bn": "প্রেমিকা",
+"ex": "All right, me lover?",
+"ipa": "/ˈlʌvə/"
+},
+{
+"w": "maker",
+"pos": "n",
+"def": "Someone who makes; a person or thing that makes or produces something.",
+"bn": "নির্মাণকারী",
+"ex": "He is a maker of fine furniture.",
+"ipa": "/ˈmeɪk.ə/"
+},
+{
+"w": "manufacturer",
+"pos": "n",
+"def": "a business engaged in manufacturing some product",
+"bn": "প্রস্তুতকারক",
+"ex": "The manufacturer produces parts for the car industry",
+"ipa": "/ˌmænjuˈfæktʃɚ(ɹ)ɚ/"
+},
+{
+"w": "meter",
+"pos": "n",
+"def": "the basic unit of length adopted under the Systeme International d'Unites (approximately 1.094 yards)",
+"bn": "মিটার",
+"ex": "a labouring coal-meter",
+"ipa": "/ˈmiːtə/"
+},
+{
+"w": "module",
+"pos": "n",
+"def": "one of the separate parts of a course, machine or system",
+"bn": "মডিউল",
+"ex": "Which modules are you studying next year?",
+"ipa": "/ˈmɒdjuːl/"
+},
+{
+"w": "mom",
+"pos": "n",
+"def": "informal terms for a mother",
+"bn": "মা",
+"ex": "I think Mom likes my new car",
+"ipa": "/mʌm/"
+},
+{
+"w": "neighbor",
+"pos": "n",
+"def": "a person who lives (or is located) near another",
+"bn": "প্রতিবেশী",
+"ex": "Fort Worth is a neighbor of Dallas"
+},
+{
+"w": "neighborhood",
+"pos": "n",
+"def": "a surrounding or nearby region",
+"bn": "আশপাশ",
+"ex": "I will drop in on you the next time I am in this neck of the woods",
+"ipa": "/ˈneɪbə.hʊd/"
+},
+{
+"w": "noun",
+"pos": "n",
+"def": "A word that can be used to refer to a person, animal, place, thing, phenomenon, substance, quality, or idea; one of the basic parts of speech in many languages, including English.",
+"bn": "বিশেষ্য পদ",
+"ex": "‘Dog’ is a noun.",
+"ipa": "/naʊn/"
+},
+{
+"w": "offense",
+"pos": "n",
+"def": "an act that breaks the law; a crime",
+"bn": "অপরাধ",
+"ex": "Driving without a license is an offense.",
+"ipa": "/əˈfɛns/"
+},
+{
+"w": "okay",
+"pos": "adj",
+"def": "all right; fine; acceptable",
+"bn": "একদম ঠিক",
+"ex": "Do you think it's OK to stay here for the night?",
+"ipa": "/ˌəˈkæɪ/"
+},
+{
+"w": "percent",
+"pos": "n",
+"def": "A percentage, a proportion (especially per hundred).",
+"bn": "শতাংশ",
+"ex": "only a small percent attain the top ranks",
+"ipa": "/pəˈsɛnt/"
+},
+{
+"w": "pro",
+"pos": "n",
+"def": "an argument or reason in favor of something; an advantage",
+"bn": "কিছু যুক্তির সপক্ষে",
+"ex": "What are the pros and cons of buying a car?",
+"ipa": "/pɹəʊ/"
+},
+{
+"w": "publisher",
+"pos": "n",
+"def": "a firm in the publishing business",
+"bn": "প্রকাশক",
+"ex": "The publisher released the book last month.",
+"ipa": "/ˈpʌblɪʃɚ/"
+},
+{
+"w": "server",
+"pos": "n",
+"def": "a computer that provides services or data to other computers on a network",
+"bn": "সার্ভার",
+"ex": "The website runs on a fast server.",
+"ipa": "/ˈsɜːvə/"
+},
+{
+"w": "situate",
+"pos": "v",
+"def": "to place something in a particular position",
+"bn": "স্থাপন করা",
+"ex": "The school is situated near the river.",
+"ipa": "/ˈsɪt͡ʃueɪt/"
+},
+{
+"w": "stain",
+"pos": "n",
+"def": "a dirty mark on something that is hard to remove",
+"bn": "দাগ",
+"ex": "the wine left a dark stain",
+"ipa": "/steɪn/"
+},
+{
+"w": "supplier",
+"pos": "n",
+"def": "someone whose business is to supply a particular service or commodity",
+"bn": "সরবরাহকারী",
+"ex": "The supplier delivers fresh vegetables every morning.",
+"ipa": "/səˈplaɪə/"
+},
+{
+"w": "surprisingly",
+"pos": "adv",
+"def": "in a surprising manner",
+"bn": "আশ্চর্যজনক",
+"ex": "Not surprisingly, the electrician didn't come at the time he had said."
+},
+{
+"w": "theater",
+"pos": "n",
+"def": "A place or building, consisting of a stage and seating, in which an audience gathers to watch plays, musical performances, public ceremonies, and so on.",
+"bn": "থিয়েটার",
+"ex": "We went to the theater to watch a play.",
+"ipa": "/ˈθi(ə)tɚ/"
+},
+{
+"w": "thirst",
+"pos": "n",
+"def": "A want and eager desire (for something); a craving or longing.",
+"bn": "তৃষ্ণা",
+"ex": "a thirst for knowledge",
+"ipa": "/θɜːst/"
+},
+{
+"w": "tire",
+"pos": "v",
+"def": "to become tired; to make someone tired",
+"bn": "ক্লান্ত হওয়া",
+"ex": "We wore ourselves out on this hike.",
+"ipa": "/ˈtʌɪ̯ɚ/"
+},
+{
+"w": "toward",
+"pos": "prep",
+"def": "in the direction of something or someone",
+"bn": "দিকে",
+"ex": "She moved toward the door.",
+"ipa": "/tɘ.ˈwoːd/"
+},
+{
+"w": "unclear",
+"pos": "adj",
+"def": "poorly stated or described",
+"bn": "অস্পষ্ট",
+"ex": "I'm still unclear about what she meant by that remark.",
+"ipa": "/ʌnˈklɪɚ/"
+},
+{
+"w": "underlie",
+"pos": "v",
+"def": "be or form the base for",
+"bn": "ভিত্তি হওয়া",
+"ex": "A stratum of clay underlies the surface gravel.",
+"ipa": "/ˌʌn.də(ɹ)ˈlaɪ/"
+},
+{
+"w": "verb",
+"pos": "n",
+"def": "A word that indicates an action, event, or state.",
+"bn": "ক্রিয়া",
+"ex": "The word “speak” is an English verb.",
+"ipa": "/vɜːb/"
+},
+{
+"w": "virtually",
+"pos": "adv",
+"def": "In essence, but not in fact.",
+"bn": "প্রায়",
+"ex": "I'm virtually broke",
+"ipa": "/[ˈvɝt͡ʃuəɫi]/"
+},
+{
+"w": "voter",
+"pos": "n",
+"def": "a citizen who has a legal right to vote",
+"bn": "নির্বাচক",
+"ex": "In your opinion, should we allow 16 and 17 year olds to become voters?",
+"ipa": "/ˈvəʊtə(ɹ)/"
+},
+{
+"w": "wed",
+"pos": "v",
+"def": "to marry someone; to get married",
+"bn": "বিবাহ করা",
+"ex": "She wed her first love.",
+"ipa": "/ˈwɛd/"
+}
+]
