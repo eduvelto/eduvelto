@@ -100,7 +100,8 @@ describe('searchBooks', () => {
     const hits = searchBooks(BOOKS, 'economics');
     expect(hits).toHaveLength(1);
     expect(hits[0].to).toBe('/library/hsc-economics-1st-paper');
-    expect(hits[0].metaBn).toContain('৩টি অধ্যায়');
+    expect(hits[0].metaBn).not.toContain('টি অধ্যায়');
+    expect(hits[0].metaBn).not.toContain('টি প্রশ্ন');
   });
 
   it('matches a book by Bangla title', () => {

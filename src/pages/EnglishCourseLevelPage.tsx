@@ -18,7 +18,6 @@ import {
   LEVEL1_EXAM_PATH,
   LEVEL1_LESSONS,
   LEVEL1_PICTURE_PATH,
-  PICTURE_SCENES,
   courseLevelBySlug,
 } from '../lib/englishCourse';
 
@@ -52,7 +51,7 @@ export default function EnglishCourseLevelPage({ level }: { level: string }) {
         <>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 20 }}>
             <LinkButton to={LEVEL1_PICTURE_PATH} variant="outline">
-              {lang === 'bn' ? `ছবি বর্ণনা (${PICTURE_SCENES.length}টি দৃশ্য)` : `Picture description (${PICTURE_SCENES.length} scenes)`}
+              {lang === 'bn' ? `ছবি বর্ণনা` : `Picture description`}
             </LinkButton>
             <LinkButton to={LEVEL1_CHALLENGES_PATH} variant="outline">
               {lang === 'bn' ? '১৪ দিনের বলার চ্যালেঞ্জ' : '14-day speaking challenge'}

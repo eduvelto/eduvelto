@@ -69,7 +69,7 @@ export default function DictionaryExplorerPage() {
           {t({ bn: 'পদের ধরন অনুযায়ী', en: 'By part of speech' })}
         </h2>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 12 }}>
-          {posList.map(([p, list]) => (
+          {posList.map(([p]) => (
             <button
               key={p}
               type="button"
@@ -82,7 +82,7 @@ export default function DictionaryExplorerPage() {
                 borderColor: pos === p ? '#0a3d2c' : 'var(--line)',
               }}
             >
-              {dictionaryPosLabel(p, lang)} ({list.length})
+              {dictionaryPosLabel(p, lang)}
             </button>
           ))}
         </div>

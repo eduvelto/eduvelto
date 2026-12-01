@@ -74,8 +74,8 @@ export default function LearnHubPage() {
           <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 17 }}>
             <Link to="/jobs/bcs/practice/english" style={{ fontWeight: 700 }}>
               {t({
-                bn: 'বিসিএস ইংরেজি অনুশীলন — ৩৫টি যাচাইকৃত প্রশ্ন',
-                en: 'BCS English practice — 35 verified questions',
+                bn: 'বিসিএস ইংরেজি অনুশীলন — যাচাইকৃত প্রশ্ন',
+                en: 'BCS English practice — verified questions',
               })}
             </Link>
           </div>

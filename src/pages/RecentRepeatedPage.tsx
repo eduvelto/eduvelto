@@ -26,7 +26,7 @@ import { AlertBox, Button, Card, Chip, LinkButton } from '../components/ui';
 import { useLanguage } from '../i18n/LanguageContext';
 import { PUBLIC_BCS_READING_PASSAGE, PUBLIC_BCS_TOPICS } from '../lib/publicBcsEnglish';
 import { PUBLIC_BCS_PYQ_SUBJECTS } from '../lib/publicBcsPyq';
-import { BANK_STATE, RECENT_REPEATED_COUNT, bnDigits } from '../lib/jobAdmissionPrep';
+import { bnDigits } from '../lib/jobAdmissionPrep';
 import { loadAllVerifiedChunks, type ChunkQuestion } from '../lib/verifiedQuestionChunks';
 
 interface RecentRepeatedItem {
@@ -103,15 +103,15 @@ export default function RecentRepeatedPage() {
     <PageShell titleBn="সাম্প্রতিক ও বারবার আসা প্রশ্ন" titleEn="Recent & Most Repeated Questions" wide>
       <p style={{ lineHeight: 1.8, color: 'var(--ink-soft)' }}>
         {t({
-          bn: `এই সংগ্রহে এখন ${bnDigits(RECENT_REPEATED_COUNT)}টি যাচাইকৃত প্রশ্ন আছে — বিসিএস ইংরেজি ব্যাচ ১ (${bnDigits(35)}টি, প্রকাশিত ২২ নভেম্বর ২০২৬) + ৪৬তম বিসিএস প্রিলিমিনারির যাচাইকৃত PYQ (${bnDigits(BANK_STATE.bcs46thPyqInBank)}টি, পরীক্ষা ২৬ এপ্রিল ২০২৪, সেট-০২)। প্রতিটি প্রশ্নের সঠিক উত্তর ও ব্যাখ্যা দেওয়া আছে।`,
-          en: `This collection now holds ${RECENT_REPEATED_COUNT} verified questions — BCS English Batch 1 (35, published 22 Nov 2026) + the verified 46th BCS Preliminary PYQs (${BANK_STATE.bcs46thPyqInBank}, exam 26 Apr 2024, Set-02). Every question shows its correct answer and explanation.`,
+          bn: `এই সংগ্রহে যাচাইকৃত প্রশ্ন আছে — বিসিএস ইংরেজি ব্যাচ ১ (প্রকাশিত ২২ নভেম্বর ২০২৬) + ৪৬তম বিসিএস প্রিলিমিনারির যাচাইকৃত PYQ (পরীক্ষা ২৬ এপ্রিল ২০২৪, সেট-০২)। প্রতিটি প্রশ্নের সঠিক উত্তর ও ব্যাখ্যা দেওয়া আছে।`,
+          en: `This collection holds verified questions — BCS English Batch 1 (published 22 Nov 2026) + the verified 46th BCS Preliminary PYQs (exam 26 Apr 2024, Set-02). Every question shows its correct answer and explanation.`,
         })}
       </p>
 
       <AlertBox tone="info">
         {t({
-          bn: `৪৬তম বিসিএস প্রিলিমিনারির ২০০টি প্রশ্নের মধ্যে যাচাইকৃত ${bnDigits(BANK_STATE.bcs46thPyqInBank)}টি এখানে আছে; বাকি ২৭টি যাচাইকৃত সেটে নেই, তাই সেগুলোর বদলে কোনো প্রশ্ন লেখা হয়নি। ব্যাংকে আরও যাচাইকৃত প্রশ্ন আছে যা এখনো পাবলিক বান্ডেলে প্রকাশিত হয়নি — প্রকাশিত হলেই এখানে যোগ হবে। ব্যাচ ১-এর প্রশ্নে পরীক্ষার বছর লেখা নেই, তাই সেগুলোতে বছর দেখানো হয়নি; PYQ-গুলোতে ২০২৪ সাল দেখানো হয়েছে।`,
-          en: `Of the 46th BCS Preliminary's 200 questions, the ${BANK_STATE.bcs46thPyqInBank} verified ones are here; the other 27 are not in the verified set, so no substitute question was written for them. The bank holds more verified questions that are not yet published to the public bundle — they will be added here once published. No exam year is recorded for the Batch 1 questions, so no year is shown on those; the PYQs show 2024.`,
+          bn: `৪৬তম বিসিএস প্রিলিমিনারির ২০০টি প্রশ্নের মধ্যে যাচাইকৃত প্রশ্ন এখানে আছে; যাচাইকৃত সেটে নেই এমন প্রশ্নের বদলে কোনো প্রশ্ন লেখা হয়নি। ব্যাংকে আরও যাচাইকৃত প্রশ্ন আছে যা এখনো পাবলিক বান্ডেলে প্রকাশিত হয়নি — প্রকাশিত হলেই এখানে যোগ হবে। ব্যাচ ১-এর প্রশ্নে পরীক্ষার বছর লেখা নেই, তাই সেগুলোতে বছর দেখানো হয়নি; PYQ-গুলোতে ২০২৪ সাল দেখানো হয়েছে।`,
+          en: `Of the 46th BCS Preliminary's 200 questions, the verified ones are here; no substitute question was written for questions not in the verified set. The bank holds more verified questions that are not yet published to the public bundle — they will be added here once published. No exam year is recorded for the Batch 1 questions, so no year is shown on those; the PYQs show 2024.`,
         })}
       </AlertBox>
 
@@ -144,7 +144,7 @@ export default function RecentRepeatedPage() {
             fontWeight: topic === 'all' ? 700 : 400,
           }}
         >
-          {t({ bn: `সব (${bnDigits(RECENT_REPEATED_COUNT)})`, en: `All (${RECENT_REPEATED_COUNT})` })}
+          {t({ bn: `সব`, en: `All` })}
         </button>
         {PUBLIC_BCS_TOPICS.map((tp) => (
           <button

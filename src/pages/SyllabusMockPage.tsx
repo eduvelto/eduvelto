@@ -588,8 +588,8 @@ export default function SyllabusMockPage() {
               </p>
               <p style={{ margin: '0 0 10px', lineHeight: 1.8, color: 'var(--ink-soft)' }}>
                 {t({
-                  bn: `${bnDigits(SEEDED_LIVE_QUESTION_COUNT)}টি প্রশ্ন, ${bnDigits(SEEDED_LIVE_MINUTES)} মিনিট, ভুল উত্তরে −${bnDigits(SEEDED_LIVE_NEGATIVE_MARKING.toFixed(2))}। পেপারটি ${bnDigits(RECENT_REPEATED_COUNT)}টি যাচাইকৃত প্রশ্ন থেকে তারিখ + স্লটের বীজ দিয়ে বানানো — একই তারিখে সবাই একই পেপার পায়।`,
-                  en: `${SEEDED_LIVE_QUESTION_COUNT} questions, ${SEEDED_LIVE_MINUTES} minutes, −${SEEDED_LIVE_NEGATIVE_MARKING.toFixed(2)} per wrong answer. The paper is drawn from ${RECENT_REPEATED_COUNT} verified questions by a date + slot seed — everyone on the same date gets the same paper.`,
+                  bn: `${bnDigits(SEEDED_LIVE_QUESTION_COUNT)}টি প্রশ্ন, ${bnDigits(SEEDED_LIVE_MINUTES)} মিনিট, ভুল উত্তরে −${bnDigits(SEEDED_LIVE_NEGATIVE_MARKING.toFixed(2))}। পেপারটি তারিখ + স্লটের বীজ দিয়ে বানানো — একই তারিখে সবাই একই পেপার পায়।`,
+                  en: `${SEEDED_LIVE_QUESTION_COUNT} questions, ${SEEDED_LIVE_MINUTES} minutes, −${SEEDED_LIVE_NEGATIVE_MARKING.toFixed(2)} per wrong answer. The paper is drawn by a date + slot seed — everyone on the same date gets the same paper.`,
                 })}
               </p>
               {readinessByKey.live ? (
@@ -642,8 +642,8 @@ export default function SyllabusMockPage() {
                     <strong>{t({ bn: m.subjectNameBn, en: m.subjectNameEn })}</strong>
                     <br />
                     {t({
-                      bn: `${bnDigits(m.questionCount)}টি প্রশ্ন, ${bnDigits(m.timeMinutes)} মিনিট — ${bnDigits(m.sectionMarks)} নম্বরের বিভাগে ${bnDigits(m.poolSize)}টি যাচাইকৃত প্রশ্ন`,
-                      en: `${m.questionCount} questions, ${m.timeMinutes} minutes — ${m.poolSize} verified questions in a ${m.sectionMarks}-mark section`,
+                      bn: `${bnDigits(m.questionCount)}টি প্রশ্ন, ${bnDigits(m.timeMinutes)} মিনিট — ${bnDigits(m.sectionMarks)} নম্বরের বিভাগে যাচাইকৃত প্রশ্ন`,
+                      en: `${m.questionCount} questions, ${m.timeMinutes} minutes — verified questions in a ${m.sectionMarks}-mark section`,
                     })}
                     {readinessByKey[`section:${m.subjectNameEn}`] ? (
                       <>

@@ -506,24 +506,8 @@ export default function ClassDashboardPage() {
             {t({ bn: def.tagBn, en: def.tagEn })}
           </p>
         </div>
-        {books === null || stats === undefined ? null : (
-          <div className="ev-class-hero-stats">
-            <span>
-              <strong>{bookTotal}</strong>{t({ bn: 'টি বই', en: ' books' })}
-            </span>
-            <span>
-              <strong>{classSubjects.length}</strong>{t({ bn: 'টি বিষয়', en: ' subjects' })}
-            </span>
-            <span>
-              <strong>{totalQuestions}</strong>{t({ bn: 'টি প্রশ্ন', en: ' questions' })}
-            </span>
-            <span>
-              <strong>{quizTotal}</strong>{t({ bn: 'টি পরীক্ষা', en: ' tests' })}
-            </span>
-          </div>
-        )}
-        {/* 28 Nov 2026 (completeness audit): the hero always shows the
-            real counts (0 when empty) — no "coming soon" chip. */}
+        {/* No displayed counts in the hero (owner no-numbers rule,
+            1 Dec 2026) — no "coming soon" chip either. */}
       </section>
 
       {/* Tab bar — Home, Books, Subjects, Practice, Tests, Results, Progress, Profile. */}
@@ -654,11 +638,7 @@ export default function ClassDashboardPage() {
                             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 10 }}>
                               <Chip>{b.department}</Chip>
                               <Chip tone="outline">{b.classLevel}</Chip>
-                              <Chip tone="gold">{t({ bn: `${b.questionCount}টি প্রশ্ন`, en: `${b.questionCount} questions` })}</Chip>
                             </div>
-                            <p style={{ margin: '10px 0 0', color: 'var(--muted)', fontSize: 14 }}>
-                              {t({ bn: `${b.chapterCount}টি পাঠ`, en: `${b.chapterCount} lessons` })}
-                            </p>
                           </Card>
                         </Link>
                       </Reveal>
@@ -666,7 +646,7 @@ export default function ClassDashboardPage() {
                   </div>
                   <p style={{ margin: '12px 0 24px' }}>
                     <Link to={tabHref('books')} style={{ fontWeight: 600 }}>
-                      {t({ bn: `সব ${bookTotal}টি বই দেখুন →`, en: `See all ${bookTotal} books →` })}
+                      {t({ bn: `সব বই দেখুন →`, en: `See all books →` })}
                     </Link>
                   </p>
 
@@ -698,7 +678,7 @@ export default function ClassDashboardPage() {
                                 {b.title}
                               </Link>
                               <p style={{ margin: '8px 0 0', color: 'var(--muted)', fontSize: 14 }}>
-                                {t({ bn: `${b.chapterCount}টি পাঠ · ${b.questionCount}টি প্রশ্ন · সংরক্ষিত`, en: `${b.chapterCount} lessons · ${b.questionCount} questions · saved` })}
+                                {t({ bn: `সংরক্ষিত`, en: `saved` })}
                               </p>
                             </Card>
                           ))}

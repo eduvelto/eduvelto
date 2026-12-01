@@ -5,7 +5,7 @@
 //     VITE_AI_PROXY_URL (getProviderStatus() returns 'ready' — the
 //     Worker at eduvelto-ai-proxy.eduvelto.workers.dev answers it).
 //     Without a proxy URL it says so plainly and stays disabled.
-//   - The 10 tools below work NOW, with zero AI, in the browser.
+//   - The tools below work NOW, with zero AI, in the browser.
 //     Nothing is saved, nothing is sent anywhere, no login needed.
 //
 // Ads: none on this page (directive §4 — no ads on AI pages).
@@ -123,8 +123,8 @@ export default function AiAssistantPage() {
       {!connected ? (
         <AlertBox tone="info">
           {t({
-            bn: 'লাইভ AI এই পাতায় সংযুক্ত নেই — নিচের ১০টি টুল ব্যবহার করুন — এগুলো এখনই কাজ করে, লগইন লাগে না, আপনার লেখা কোথাও পাঠানো হয় না।',
-            en: 'Live AI is not connected on this page — use the 10 tools below — they work right now, need no login, and nothing you type is sent anywhere.',
+            bn: 'লাইভ AI এই পাতায় সংযুক্ত নেই — নিচের টুলগুলো ব্যবহার করুন — এগুলো এখনই কাজ করে, লগইন লাগে না, আপনার লেখা কোথাও পাঠানো হয় না।',
+            en: 'Live AI is not connected on this page — use the tools below — they work right now, need no login, and nothing you type is sent anywhere.',
           })}
         </AlertBox>
       ) : (

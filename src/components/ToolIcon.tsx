@@ -5,8 +5,8 @@
 // project (no lucide-react), so the glyphs below are hand-written
 // inline SVGs: 24x24, stroke-based, white on a gradient tile.
 //
-// The set is deliberately small and curated: ~100 simple glyphs shared
-// by the 141 tools (about 1.4 tools per glyph). Tools that do the same
+// The set is deliberately small and curated: simple glyphs shared
+// across the tools. Tools that do the same
 // thing share a glyph (all format converters share `convert`, all
 // calculators that show a scale share `scale`), while tools whose
 // function is visibly different get their own (merge / split /

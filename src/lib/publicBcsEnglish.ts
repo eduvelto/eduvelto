@@ -78,26 +78,26 @@ export const PUBLIC_BCS_CATEGORIES: Array<{
     category: 'grammar',
     nameBn: 'ব্যাকরণ (Grammar)',
     nameEn: 'Grammar',
-    introBn: 'ব্যাকরণের ২০টি প্রশ্ন — Tense, Voice, Narration, Preposition, Right Form of Verbs, Conditionals ও Articles। প্রতিটি প্রশ্নের সঠিক উত্তর ও ব্যাখ্যা নিচে দেওয়া আছে।',
-    introEn: '20 grammar questions — Tense, Voice, Narration, Preposition, Right Form of Verbs, Conditionals and Articles. Each question shows its correct answer and explanation below.',
+    introBn: 'ব্যাকরণের প্রশ্ন — Tense, Voice, Narration, Preposition, Right Form of Verbs, Conditionals ও Articles। প্রতিটি প্রশ্নের সঠিক উত্তর ও ব্যাখ্যা নিচে দেওয়া আছে।',
+    introEn: 'Grammar questions — Tense, Voice, Narration, Preposition, Right Form of Verbs, Conditionals and Articles. Each question shows its correct answer and explanation below.',
   },
   {
     category: 'vocabulary',
     nameBn: 'শব্দভাণ্ডার (Vocabulary)',
     nameEn: 'Vocabulary',
-    introBn: 'শব্দভাণ্ডারের ১২টি প্রশ্ন — Synonym, Antonym, Spelling, Idiom ও One Word Substitution। প্রতিটি প্রশ্নের সঠিক উত্তর ও ব্যাখ্যা নিচে দেওয়া আছে।',
-    introEn: '12 vocabulary questions — Synonym, Antonym, Spelling, Idiom and One Word Substitution. Each question shows its correct answer and explanation below.',
+    introBn: 'শব্দভাণ্ডারের প্রশ্ন — Synonym, Antonym, Spelling, Idiom ও One Word Substitution। প্রতিটি প্রশ্নের সঠিক উত্তর ও ব্যাখ্যা নিচে দেওয়া আছে।',
+    introEn: 'Vocabulary questions — Synonym, Antonym, Spelling, Idiom and One Word Substitution. Each question shows its correct answer and explanation below.',
   },
   {
     category: 'reading',
     nameBn: 'পাঠ বোঝা (Reading)',
     nameEn: 'Reading',
-    introBn: 'ছোট একটি অনুচ্ছেদ পড়ে ৩টি প্রশ্নের উত্তর — নিচে অনুচ্ছেদটি দেওয়া আছে, তারপর প্রশ্নগুলো। প্রতিটি প্রশ্নের সঠিক উত্তর ও ব্যাখ্যা নিচে দেওয়া আছে।',
-    introEn: '3 questions on a short passage — the passage is printed below, followed by the questions. Each question shows its correct answer and explanation below.',
+    introBn: 'ছোট একটি অনুচ্ছেদ পড়ে প্রশ্নের উত্তর — নিচে অনুচ্ছেদটি দেওয়া আছে, তারপর প্রশ্নগুলো। প্রতিটি প্রশ্নের সঠিক উত্তর ও ব্যাখ্যা নিচে দেওয়া আছে।',
+    introEn: 'Questions on a short passage — the passage is printed below, followed by the questions. Each question shows its correct answer and explanation below.',
   },
 ];
 
-/** The passage the 3 reading questions are based on (verbatim). */
+/** The passage the reading questions are based on (verbatim). */
 export const PUBLIC_BCS_READING_PASSAGE = {
   id: "bcs-eng-passage-01",
   text: "Rahim is a school teacher in a small village. Every morning he walks two kilometres to reach his school. His students love him because he explains every lesson with simple examples. He believes that education can change the life of a poor child. In the evening, he teaches the village children for free.",

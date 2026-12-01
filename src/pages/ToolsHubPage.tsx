@@ -42,10 +42,6 @@ const ACCENTS = [
   { bar: 'linear-gradient(90deg, var(--amber), var(--teal))', badgeBg: 'var(--amber-soft)', badgeText: 'var(--amber-dark-text)' },
 ] as const;
 
-function toBnDigits(n: number): string {
-  return String(n).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[Number(d)]);
-}
-
 export default function ToolsHubPage() {
   const { lang, t } = useLanguage();
   const [query, setQuery] = useState('');
@@ -69,7 +65,6 @@ export default function ToolsHubPage() {
       })).filter((section) => section.tools.length > 0),
     [q, lang],
   );
-  const shownCount = sections.reduce((n, s) => n + s.tools.length, 0);
 
   return (
     <PageShell titleBn="ফ্রি অনলাইন টুলস" titleEn="Free Online Tools" wide hideTitle>
@@ -95,18 +90,6 @@ export default function ToolsHubPage() {
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 10, marginBottom: 10 }}>
           <span
             style={{
-              background: 'var(--amber)',
-              color: 'var(--forest)',
-              fontWeight: 700,
-              fontSize: 13,
-              borderRadius: 999,
-              padding: '4px 12px',
-            }}
-          >
-            {t({ bn: `${toBnDigits(TOOLS_META.length)}টি টুল`, en: `${TOOLS_META.length} tools` })}
-          </span>
-          <span
-            style={{
               border: '1px solid rgba(255,255,255,0.45)',
               color: '#fff',
               fontSize: 13,
@@ -128,8 +111,8 @@ export default function ToolsHubPage() {
         </h1>
         <p style={{ margin: 0, fontSize: 16, lineHeight: 1.6, opacity: 0.95, maxWidth: 640 }}>
           {t({
-            bn: 'পড়াশোনা, চাকরির প্রস্তুতি আর দৈনন্দিন জীবনের দরকারি কাজের জন্য ১০০+ ফ্রি টুল এক জায়গায় — পিডিএফ, ছবি, হিসাব, স্বাস্থ্য, সিভি, লেখা ও আরও অনেক কিছু।',
-            en: '100+ free tools in one place for study, job preparation and everyday life — PDF, images, calculators, health, CVs, writing and more.',
+            bn: 'পড়াশোনা, চাকরির প্রস্তুতি আর দৈনন্দিন জীবনের দরকারি কাজের জন্য ফ্রি টুল এক জায়গায় — পিডিএফ, ছবি, হিসাব, স্বাস্থ্য, সিভি, লেখা ও আরও অনেক কিছু।',
+            en: 'Free tools in one place for study, job preparation and everyday life — PDF, images, calculators, health, CVs, writing and more.',
           })}
         </p>
         <p style={{ margin: '10px 0 0', fontSize: 14, lineHeight: 1.6, opacity: 0.85, maxWidth: 640 }}>
@@ -167,11 +150,6 @@ export default function ToolsHubPage() {
         />
         {q !== '' && (
           <p style={{ color: 'var(--muted)', fontSize: 14, margin: '10px 2px 0' }}>
-            {t({
-              bn: `${toBnDigits(shownCount)}টি টুল পাওয়া গেছে`,
-              en: `${shownCount} tool${shownCount === 1 ? '' : 's'} found`,
-            })}
-            {' — '}
             <button
               type="button"
               onClick={() => setQuery('')}
@@ -202,18 +180,6 @@ export default function ToolsHubPage() {
                 >
                   {t({ bn: category.titleBn, en: category.titleEn })}
                 </h2>
-                <span
-                  style={{
-                    background: accent.badgeBg,
-                    color: accent.badgeText,
-                    fontWeight: 700,
-                    fontSize: 13,
-                    borderRadius: 999,
-                    padding: '2px 10px',
-                  }}
-                >
-                  {t({ bn: `${toBnDigits(tools.length)}টি`, en: `${tools.length}` })}
-                </span>
               </div>
               <div aria-hidden="true" style={{ width: 48, height: 4, borderRadius: 2, background: accent.bar, margin: '0 0 6px' }} />
               <p style={{ color: 'var(--muted)', fontSize: 14, margin: '0 0 12px' }}>

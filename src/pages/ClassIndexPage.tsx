@@ -1,12 +1,12 @@
 // Eduvelto — class index (homepage redesign, 21 Nov 2026).
 //
 // /class: the Academic Learning landing page. The new homepage's
-// "শিক্ষা কার্যক্রম" card links here; the seven class-level cards (with
-// honest per-class book/subject counts) used to live on the homepage
-// itself and now live here, so the homepage stays a 4-section overview
-// as the owner-approved mockups show. Counts are counted from the live
-// published library; levels with no books yet are hidden (28 Nov
-// 2026 completeness audit) and reappear once books are published.
+// "শিক্ষা কার্যক্রম" card links here; the seven class-level cards
+// used to live on the homepage itself and now live here, so the
+// homepage stays a 4-section overview as the owner-approved
+// mockups show. Levels with no books yet are hidden (28 Nov 2026
+// completeness audit) and reappear once books are published. No
+// displayed counts (owner no-numbers rule, 1 Dec 2026).
 
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -21,34 +21,29 @@ import { publicAcademicClassSubjects } from '../lib/publicAcademic';
 import { QPG_GENERAL_CLASSES, qpgSubjectsFor } from '../lib/questionPaper';
 import { useLanguage } from '../i18n/LanguageContext';
 
-function toBnDigits(n: number): string {
-  return String(n).replace(/[0-9]/g, (d) => '০১২৩৪৫৬৭৮৯'[Number(d)]);
-}
-
 /** Practice coverage, one line per class: subjects with verified
- *  practice + question total — derived from the verified pool and
- *  the QPG's class/subject names, never hardcoded. */
+ *  practice — derived from the verified pool and the QPG's
+ *  class/subject names, never hardcoded. No displayed counts
+ *  (owner no-numbers rule, 1 Dec 2026). */
 function academicPracticeSummary(lang: 'bn' | 'en'): string {
-  const byClass = new Map<string, { className: string; subjects: string[]; total: number }>();
+  const byClass = new Map<string, { className: string; subjects: string[] }>();
   for (const r of publicAcademicClassSubjects()) {
     const cls = QPG_GENERAL_CLASSES.find((x) => x.id === r.classId);
     const subj = qpgSubjectsFor('general', r.classId).find((x) => x.id === r.subjectId);
     const row = byClass.get(r.classId) ?? {
       className: lang === 'bn' ? cls?.nameBn ?? r.classId : cls?.nameEn ?? r.classId,
       subjects: [],
-      total: 0,
     };
     row.subjects.push(
       lang === 'bn' ? subj?.nameBn ?? r.subjectId : subj?.nameEn ?? r.subjectId,
     );
-    row.total += r.questionCount;
     byClass.set(r.classId, row);
   }
   return [...byClass.values()]
     .map((row) =>
       lang === 'bn'
-        ? `${row.className} (${row.subjects.join(', ')} — ${toBnDigits(row.total)}টি প্রশ্ন)`
-        : `${row.className} (${row.subjects.join(', ')} — ${row.total} questions)`,
+        ? `${row.className} (${row.subjects.join(', ')})`
+        : `${row.className} (${row.subjects.join(', ')})`,
     )
     .join(' • ');
 }
@@ -145,8 +140,8 @@ export default function ClassIndexPage() {
             {/* 28 Nov 2026 (AdSense cleanup): only classes with live
                 books/subjects are listed — a class with no content
                 (Class 6–8 today) is hidden, not shown as empty. */}
-            {perClass.filter(({ books: bc, subjects: sc }) => bc > 0 || sc > 0).map(({ def, books: bc, subjects: sc }, i) => (
-              <ClassCard key={def.slug} def={def} bookCount={bc} subjectCount={sc} delayMs={Math.min(i, 4) * 60} />
+            {perClass.filter(({ books: bc, subjects: sc }) => bc > 0 || sc > 0).map(({ def, books: bc }, i) => (
+              <ClassCard key={def.slug} def={def} bookCount={bc} delayMs={Math.min(i, 4) * 60} />
             ))}
           </div>
           <p style={{ margin: '4px 0 0' }}>

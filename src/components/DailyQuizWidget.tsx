@@ -13,7 +13,6 @@ import { Link } from 'react-router-dom';
 import { useLanguage } from '../i18n/LanguageContext';
 import {
   DAILY_QUIZ_COUNT,
-  DAILY_QUIZ_POOL_SIZE,
   PUBLIC_BCS_READING_PASSAGE,
   buildDailyQuizShareUrl,
   dailyQuizDateBn,
@@ -25,7 +24,7 @@ import {
 type Phase = 'idle' | 'playing' | 'done';
 
 export default function DailyQuizWidget() {
-  const { t, lang } = useLanguage();
+  const { t } = useLanguage();
   const dateStr = useMemo(() => dailyQuizDateString(), []);
   const questions = useMemo(() => selectDailyQuizQuestions(dateStr), [dateStr]);
   const needsPassage = useMemo(() => dailyQuizNeedsPassage(questions), [questions]);
@@ -73,8 +72,8 @@ export default function DailyQuizWidget() {
         </div>
         <p style={{ margin: '8px 0 0', lineHeight: 1.7, color: 'var(--muted-ivory)', fontSize: 14 }}>
           {t({
-            bn: `৩৫টি যাচাইকৃত বিসিএস ইংরেজি প্রশ্ন থেকে প্রতিদিন ৫টি — লগইন ছাড়াই খেলুন। এটি অনুশীলনের কুইজ, আসল পরীক্ষা বা মক টেস্ট নয়। আজকের তারিখ: ${dateBn}।`,
-            en: `5 questions a day from 35 verified BCS English questions — play without signing in. This is a practice quiz, not a real exam or a mock test. Today's date: ${dateBn}.`,
+            bn: `যাচাইকৃত বিসিএস ইংরেজি প্রশ্ন থেকে প্রতিদিন ৫টি — লগইন ছাড়াই খেলুন। এটি অনুশীলনের কুইজ, আসল পরীক্ষা বা মক টেস্ট নয়। আজকের তারিখ: ${dateBn}।`,
+            en: `5 questions a day from verified BCS English questions — play without signing in. This is a practice quiz, not a real exam or a mock test. Today's date: ${dateBn}.`,
           })}
         </p>
 
@@ -84,7 +83,7 @@ export default function DailyQuizWidget() {
               {t({ bn: 'কুইজ শুরু করুন →', en: 'Start the quiz →' })}
             </button>{' '}
             <Link to="/jobs/bcs/practice/english" style={{ fontWeight: 600, fontSize: 14 }}>
-              {t({ bn: 'সব ৩৫টি প্রশ্ন দেখুন →', en: 'See all 35 questions →' })}
+              {t({ bn: 'সব প্রশ্ন দেখুন →', en: 'See all questions →' })}
             </Link>{' '}
             <Link to="/free-quiz" style={{ fontWeight: 600, fontSize: 14 }}>
               {t({ bn: '১০ প্রশ্নের কুইজ + সার্টিফিকেট →', en: '10-question quiz + certificate →' })}
@@ -161,8 +160,8 @@ export default function DailyQuizWidget() {
             </p>
             <p style={{ margin: '0 0 12px', fontSize: 14, color: 'var(--muted-ivory)' }}>
               {t({
-                bn: `তারিখ: ${dateBn} • ৩৫টি যাচাইকৃত প্রশ্ন থেকে আজকের ৫টি`,
-                en: `Date: ${dateBn} • Today's 5 from 35 verified questions`,
+                bn: `তারিখ: ${dateBn} • আজকের ৫টি`,
+                en: `Date: ${dateBn} • Today's 5`,
               })}
             </p>
             <a
@@ -179,7 +178,7 @@ export default function DailyQuizWidget() {
               {t({ bn: 'আবার খেলুন', en: 'Play again' })}
             </button>{' '}
             <Link to="/jobs/bcs/practice/english" style={{ fontWeight: 600, fontSize: 14 }}>
-              {t({ bn: 'সব ৩৫টি প্রশ্ন অনুশীলন করুন →', en: 'Practise all 35 questions →' })}
+              {t({ bn: 'সব প্রশ্ন অনুশীলন করুন →', en: 'Practise all questions →' })}
             </Link>
             <p style={{ margin: '12px 0 0', fontSize: 13, color: 'var(--muted-ivory)' }}>
               {t({
@@ -189,11 +188,6 @@ export default function DailyQuizWidget() {
             </p>
           </div>
         )}
-        <p style={{ margin: '12px 0 0', fontSize: 13, color: 'var(--muted-ivory)' }}>
-          {lang === 'bn'
-            ? `মোট প্রশ্নের পুল: ${DAILY_QUIZ_POOL_SIZE}টি যাচাইকৃত প্রশ্ন।`
-            : `Total question pool: ${DAILY_QUIZ_POOL_SIZE} verified questions.`}
-        </p>
       </div>
     </section>
   );

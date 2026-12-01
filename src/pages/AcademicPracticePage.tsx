@@ -128,8 +128,8 @@ function PracticeHub() {
           </h3>
           <p style={{ fontSize: 15, lineHeight: 1.75, margin: '0 0 10px' }}>
             {lang === 'bn'
-              ? `${toBnDigits(r.chapterCount)}টি অধ্যায় • ${toBnDigits(r.questionCount)}টি অনুশীলন প্রশ্ন`
-              : `${r.chapterCount} chapters • ${r.questionCount} practice questions`}
+              ? `অধ্যায় ও অনুশীলন প্রশ্ন`
+              : `Chapters and practice questions`}
           </p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
             {publicAcademicChaptersFor(r.classId, r.subjectId).map((c) => (
@@ -179,7 +179,6 @@ function SubjectPage({ classId, subjectId }: { classId: string; subjectId: strin
       </PageShell>
     );
   }
-  const total = chapters.reduce((a, c) => a + c.questionCount, 0);
   return (
     <PageShell titleBn={`${title} — অনুশীলন`} titleEn={`${title} — Practice`} wide>
       <Breadcrumb
@@ -191,8 +190,8 @@ function SubjectPage({ classId, subjectId }: { classId: string; subjectId: strin
       />
       <p style={{ fontSize: 16, lineHeight: 1.75 }}>
         {lang === 'bn'
-          ? `${classLabel(classId, 'bn')} ${subjectLabel(classId, subjectId, 'bn')} — ${toBnDigits(chapters.length)}টি অধ্যায়ে মোট ${toBnDigits(total)}টি অনুশীলন প্রশ্ন। অধ্যায় বেছে নিন, উত্তর দিন, সাথে সাথে সঠিক উত্তর ও ব্যাখ্যা দেখুন।`
-          : `${classLabel(classId, 'en')} ${subjectLabel(classId, subjectId, 'en')} — ${total} practice questions across ${chapters.length} chapters. Pick a chapter, answer, and see the correct answer and explanation right away.`}
+          ? `${classLabel(classId, 'bn')} ${subjectLabel(classId, subjectId, 'bn')} — অধ্যায় বেছে নিন, উত্তর দিন, সাথে সাথে সঠিক উত্তর ও ব্যাখ্যা দেখুন।`
+          : `${classLabel(classId, 'en')} ${subjectLabel(classId, subjectId, 'en')} — pick a chapter, answer, and see the correct answer and explanation right away.`}
       </p>
       <p style={{ margin: '0 0 16px' }}>
         <Chip tone="gold">{lang === 'bn' ? PRACTICE_BADGE_BN : PRACTICE_BADGE_EN}</Chip>
@@ -204,11 +203,6 @@ function SubjectPage({ classId, subjectId }: { classId: string; subjectId: strin
             <h3 style={{ fontSize: 17, margin: '0 0 6px' }}>
               <Link to={`/learn/practice/${classId}/${subjectId}/${c.id}`}>{c.name}</Link>
             </h3>
-            <p style={{ fontSize: 15, lineHeight: 1.75, margin: '0 0 10px' }}>
-              {lang === 'bn'
-                ? `${toBnDigits(c.questionCount)}টি প্রশ্ন`
-                : `${c.questionCount} questions`}
-            </p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
               {c.topics.map((t) => (
                 <Chip key={t.id} tone="blue">

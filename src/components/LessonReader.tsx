@@ -280,9 +280,12 @@ export default function LessonReader(props: {
         <Link to={`/library/${lesson.bookId}`}>{bookTitle}</Link>
       </p>
       <h2 style={{ fontSize: 22, margin: '0 0 4px' }}>{lesson.title}</h2>
-      <p style={{ color: 'var(--ink-soft)', margin: '0 0 16px' }}>
-        {t({ bn: `${lesson.questionCount}টি প্রশ্ন${lesson.part ? ` · পার্ট ${lesson.part}` : ''}${lesson.set > 1 ? ` · সেট ${lesson.set}` : ''}`, en: `${lesson.questionCount} questions${lesson.part ? ` · Part ${lesson.part}` : ''}${lesson.set > 1 ? ` · Set ${lesson.set}` : ''}` })}
-      </p>
+      {(() => {
+        const partSet = t({ bn: `${lesson.part ? `পার্ট ${lesson.part}` : ''}${lesson.part && lesson.set > 1 ? ' · ' : ''}${lesson.set > 1 ? `সেট ${lesson.set}` : ''}`, en: `${lesson.part ? `Part ${lesson.part}` : ''}${lesson.part && lesson.set > 1 ? ' · ' : ''}${lesson.set > 1 ? `Set ${lesson.set}` : ''}` });
+        return partSet ? (
+          <p style={{ color: 'var(--ink-soft)', margin: '0 0 16px' }}>{partSet}</p>
+        ) : null;
+      })()}
 
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 20 }}>
         {user ? (

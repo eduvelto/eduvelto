@@ -685,7 +685,7 @@ export default function App() {
             /jobs/:exam/:tab below. */}
         <Route path="jobs/recent-repeated" element={<RecentRepeatedPage />} />
         {/* Practice drafts (owner order 29 Nov 2026, "sob live koro"):
-            the full Job draft bank (7,768) as PRACTICE — login-free,
+            the full Job draft bank as PRACTICE — login-free,
             static chunks, never Verified. Static route, before
             /jobs/:exam/:tab below. */}
         <Route path="jobs/practice-drafts" element={<PracticeDraftsPage bank="job" />} />

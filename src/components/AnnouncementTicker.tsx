@@ -12,7 +12,7 @@
 // soho dilam"): dark-green strip. Left: gold speaker icon + gold
 // "Eduvelto Spotlight" label (fixed, not scrolling), then a thin
 // vertical divider. Items: a small pill badge before each item's
-// label — gold "NEW" for offers, blue "TOOLS" for the 282 tools,
+// label — gold "NEW" for offers, blue "TOOLS" for the tools,
 // green "Jobs" pill (briefcase icon) for the Jobs feature — then
 // the item text, a ">" chevron, and a thin vertical divider.
 // Right end: gold pill button "Explore Eduvelto →" → /tools. The
@@ -22,8 +22,8 @@
 // CONTENT — ALL of our real features + our running offers + the
 // ayat ONLY (owner 25 Nov 18:01: every app feature in the scroll
 // banner). Feature items link to their real pages; the library item
-// carries the live counts (170 books, 792 chapters, 9,945
-// questions — update them if the library grows). Never any other
+// names the free library, with no counts (owner no-numbers rule,
+// 1 Dec 2026). Never any other
 // site's numbers or claims: their "১২,০০০+ শিক্ষক / ৫ লক্ষ+ প্রশ্ন"
 // stats are THEIRS, not ours, and appear nowhere. NEVER name another
 // website or competitor anywhere (owner 25 Nov 17:28). The ৭০%
@@ -43,7 +43,7 @@
 // track stops and wraps statically, so nothing moves at all.
 //
 // TOOLS IN THE TICKER (owner 27 Nov 2026: every feature in the
-// scroll banner, one by one) — all 141 LIVE tools appear below as
+// scroll banner, one by one) — every LIVE tool appears below as
 // one item each (tool title in bn/en, linking to /tools/<slug>),
 // derived from toolsMeta at runtime so a new tool appears here
 // automatically. The Lab Test Checker joined the ticker at the
@@ -78,13 +78,12 @@ export type AnnouncementTickerItem =
   | { id: string; kind: 'offer'; bn: string; en: string; href: string }
   | { id: string; kind: 'feature'; bn: string; en: string; href: string };
 
-/** All 140 LIVE tools, one ticker item each (owner 27 Nov 2026).
+/** All LIVE tools, one ticker item each (owner 27 Nov 2026).
  *  Derived from toolsMeta at runtime — a new tool appears here
- *  automatically, and a title change flows through. EXCLUDED:
- *  All 141 live tools are included (Lab Test Checker joined at the
- *  27 Nov deploy — owner lifted the MBBS-review gate 12:13). Item
- *  text is the tool's own bn/en title; href is its real
- *  /tools/<slug> page. */
+ *  automatically, and a title change flows through. All live tools
+ *  are included (Lab Test Checker joined at the 27 Nov deploy —
+ *  owner lifted the MBBS-review gate 12:13). Item text is the
+ *  tool's own bn/en title; href is its real /tools/<slug> page. */
 export const TICKER_TOOL_ITEMS: Extract<
   AnnouncementTickerItem,
   { kind: 'feature' }
@@ -97,7 +96,7 @@ export const TICKER_TOOL_ITEMS: Extract<
 }));
 
 /** Rotation order: the ayat leads, then our offers, then every real
- * feature (owner 25 Nov 18:01), then all 141 live tools (owner
+ * feature (owner 25 Nov 18:01), then all live tools (owner
  * 27 Nov 2026) — each links to its page. Feature items are real
  * pages only — no invented features, no invented numbers. */
 export const ANNOUNCEMENT_TICKER_ITEMS: AnnouncementTickerItem[] = [
@@ -127,8 +126,8 @@ export const ANNOUNCEMENT_TICKER_ITEMS: AnnouncementTickerItem[] = [
   {
     id: 'library',
     kind: 'feature',
-    bn: 'ফ্রি লাইব্রেরি — ১৭০টি বই, ৭৯২টি অধ্যায়, ৯,৯৪৫টি প্রশ্ন',
-    en: 'Free library — 170 books, 792 chapters, 9,945 questions',
+    bn: 'ফ্রি লাইব্রেরি — বিনামূল্যে পড়ুন',
+    en: 'Free library — read free',
     href: '/library',
   },
   {
@@ -240,7 +239,7 @@ function TickerItem({ item, lang }: { item: AnnouncementTickerItem; lang: Lang }
     );
   }
   // Mockup 4 badges (30 Nov 2026): gold NEW for offers, blue TOOLS
-  // for the 282 tools, green Jobs pill for the Jobs feature. The other
+  // for the tools, green Jobs pill for the Jobs feature. The other
   // core features carry no badge — their category is the feature itself.
   const badge =
     item.kind === 'offer' ? (

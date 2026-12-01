@@ -40,7 +40,6 @@ import {
   compareDirectoryRows,
   getAllPublishedDirectoryCached,
   listPublishedDirectoryPage,
-  PAGE_SIZE,
   type CascadeSelection,
   type DirectoryFilters,
   type DirectoryRow,
@@ -270,8 +269,6 @@ export default function DirectoryPage() {
   // ---- browsing page ----
   const currentPage = pages[pageIndex];
   const pageRows = currentPage?.items ?? [];
-  const shownFrom = pageRows.length === 0 ? 0 : pageIndex * PAGE_SIZE + 1;
-  const shownTo = pageIndex * PAGE_SIZE + pageRows.length;
 
   async function nextPage() {
     if (!currentPage || !currentPage.hasMore) return;
@@ -304,8 +301,6 @@ export default function DirectoryPage() {
     searchPage * SEARCH_PAGE_SIZE,
     searchPage * SEARCH_PAGE_SIZE + SEARCH_PAGE_SIZE,
   );
-  const searchShownFrom = searchPageRows.length === 0 ? 0 : searchPage * SEARCH_PAGE_SIZE + 1;
-  const searchShownTo = searchPage * SEARCH_PAGE_SIZE + searchPageRows.length;
   const searchHasMore = (searchPage + 1) * SEARCH_PAGE_SIZE < searchResults.length;
 
   return (
@@ -448,8 +443,8 @@ export default function DirectoryPage() {
         <>
           <p style={{ color: 'var(--ink-soft)', margin: '0 0 12px' }}>
             <T
-              bn={`খুঁজছি: “${query.trim()}” — দেখাচ্ছি ${searchShownFrom}–${searchShownTo}`}
-              en={`Searching: “${query.trim()}” — showing ${searchShownFrom}–${searchShownTo}`}
+              bn={`খুঁজছি: “${query.trim()}”`}
+              en={`Searching: “${query.trim()}”`}
             />
           </p>
           {searchLoading ? (
@@ -502,11 +497,6 @@ export default function DirectoryPage() {
               bn="এই বাছাইয়ে কিছু পাওয়া যায়নি। উপরের ধাপ বদলে আবার চেষ্টা করুন।"
               en="Nothing matches these filters. Try different steps above."
             />
-          ) : null}
-          {pages.length > 0 ? (
-            <p style={{ color: 'var(--ink-soft)', margin: '0 0 12px' }}>
-              <T bn={`দেখাচ্ছি ${shownFrom}–${shownTo}`} en={`Showing ${shownFrom}–${shownTo}`} />
-            </p>
           ) : null}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 12 }}>
             {pageRows.map((r, i) => (

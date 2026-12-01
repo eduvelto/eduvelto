@@ -25,7 +25,7 @@ const STATUS_LABEL: Record<string, { bn: string; en: string; bg: string; fg: str
 export default function DictionarySpecializedPage() {
   const { lang, t } = useLanguage();
   return (
-    <PageShell titleBn="বিশেষায়িত অভিধান — ২০টি শাখা" titleEn="Specialized Dictionaries — 20 Branches" wide>
+    <PageShell titleBn="বিশেষায়িত অভিধান" titleEn="Specialized Dictionaries" wide>
       <Breadcrumb
         items={[
           { label: lang === 'bn' ? 'অভিধান' : 'Dictionary', to: '/dictionary' },
@@ -35,8 +35,8 @@ export default function DictionarySpecializedPage() {
       <DictionaryTabs active="specialized" />
       <p style={{ fontSize: 14, color: 'var(--muted)', lineHeight: 1.6, margin: '0 0 16px' }}>
         {t({
-          bn: 'সাধারণ ও ইংরেজি–বাংলা এখন চালু; একাডেমিক ও বাগধারা শুরুর সংস্করণে আছে। বাকি ১৬টি শাখা আসছে — তথ্য যাচাই হলে একে একে চালু হবে। শিশুদের ছবি অভিধান এখন শুধু পরিকল্পনায় আছে, কোনো ছবি এখনো প্রকাশ হয়নি।',
-          en: 'General and English–Bangla are live now; Academic and Idioms are starters. The other 16 branches are coming — they will go live one by one as their data is verified. The Children’s Picture dictionary is architecture only for now; no pictures are published yet.',
+          bn: 'সাধারণ ও ইংরেজি–বাংলা এখন চালু; একাডেমিক ও বাগধারা শুরুর সংস্করণে আছে। বাকি শাখাগুলো আসছে — তথ্য যাচাই হলে একে একে চালু হবে। শিশুদের ছবি অভিধান এখন শুধু পরিকল্পনায় আছে, কোনো ছবি এখনো প্রকাশ হয়নি।',
+          en: 'General and English–Bangla are live now; Academic and Idioms are starters. The other branches are coming — they will go live one by one as their data is verified. The Children’s Picture dictionary is architecture only for now; no pictures are published yet.',
         })}
       </p>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 12 }}>

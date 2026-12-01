@@ -40,15 +40,14 @@ export interface SearchResult {
   descEn: string;
   /** Route the result links to — always a route that exists. */
   to: string;
-  /** Small honest meta line, e.g. "৬টি অধ্যায় · ১২০টি প্রশ্ন". */
+  /** Small meta line, e.g. "চাকরি প্রস্তুতি". Empty when the result
+   *  carries no meta (books show none — owner no-numbers rule,
+   *  1 Dec 2026). */
   metaBn: string;
   metaEn: string;
 }
 
 const BN_DIGITS = '০১২৩৪৫৬৭৮৯';
-function bnDigits(n: number): string {
-  return String(n).replace(/[0-9]/g, (d) => BN_DIGITS[Number(d)]);
-}
 function norm(s: string): string {
   let out = s.toLowerCase();
   for (let i = 0; i < 10; i++) out = out.split(BN_DIGITS[i]).join(String(i));
@@ -97,16 +96,16 @@ const LIFE_TOOLS: { to: string; bn: string; en: string; descBn: string; descEn: 
 ];
 
 const STATIC_PAGES: Omit<SearchResult, 'id'>[] = [
-  { kind: 'job', titleBn: 'চাকরি প্রস্তুতি', titleEn: 'Job Preparation', descBn: 'BCS, ব্যাংক, শিক্ষক নিয়োগসহ ১৫টি পরীক্ষার প্রস্তুতির কাঠামো', descEn: 'Preparation structure for 15 exams including BCS, Bank and teacher recruitment', to: '/jobs', metaBn: 'চাকরি প্রস্তুতি', metaEn: 'Job Preparation' },
+  { kind: 'job', titleBn: 'চাকরি প্রস্তুতি', titleEn: 'Job Preparation', descBn: 'BCS, ব্যাংক, শিক্ষক নিয়োগসহ পরীক্ষার প্রস্তুতির কাঠামো', descEn: 'Preparation structure for exams including BCS, Bank and teacher recruitment', to: '/jobs', metaBn: 'চাকরি প্রস্তুতি', metaEn: 'Job Preparation' },
   { kind: 'job', titleBn: 'ভর্তি প্রস্তুতি', titleEn: 'Admission Preparation', descBn: 'বিশ্ববিদ্যালয়, মেডিকেল, ইঞ্জিনিয়ারিং ও জাতীয় বিশ্ববিদ্যালয় ভর্তি প্রস্তুতি', descEn: 'University, medical, engineering and National University admission preparation', to: '/admissions', metaBn: 'ভর্তি প্রস্তুতি', metaEn: 'Admission Preparation' },
   { kind: 'job', titleBn: 'জাতীয় বিশ্ববিদ্যালয় ভর্তি', titleEn: 'National University Admission', descBn: 'জাতীয় বিশ্ববিদ্যালয় অনার্স ভর্তি — মানবিক, বিজ্ঞান ও ব্যবসায় শিক্ষা', descEn: 'National University honours admission — humanities, science and business studies', to: '/admissions/national-university', metaBn: 'ভর্তি প্রস্তুতি', metaEn: 'Admission Preparation' },
   { kind: 'job', titleBn: 'মডেল টেস্ট', titleEn: 'Model Tests', descBn: 'MCQ পরীক্ষা — লগইন করে পরীক্ষা দিন', descEn: 'MCQ exams — sign in to take a test', to: '/exam', metaBn: 'পরীক্ষা', metaEn: 'Exam' },
-  { kind: 'job', titleBn: 'বিসিএস ইংরেজি অনুশীলন', titleEn: 'BCS English Practice', descBn: '৩৫টি যাচাইকৃত বিসিএস ইংরেজি প্রশ্ন — বিনামূল্যে, লগইন ছাড়াই', descEn: '35 verified BCS English questions — free, no sign-in needed', to: '/jobs/bcs/practice/english', metaBn: '৩৫টি প্রশ্ন', metaEn: '35 questions' },
+  { kind: 'job', titleBn: 'বিসিএস ইংরেজি অনুশীলন', titleEn: 'BCS English Practice', descBn: 'যাচাইকৃত বিসিএস ইংরেজি প্রশ্ন — বিনামূল্যে, লগইন ছাড়াই', descEn: 'Verified BCS English questions — free, no sign-in needed', to: '/jobs/bcs/practice/english', metaBn: 'প্রশ্ন', metaEn: 'Questions' },
   { kind: 'job', titleBn: 'চাকরির বিজ্ঞপ্তি', titleEn: 'Job Circulars', descBn: 'যাচাইকৃত নিয়োগ বিজ্ঞপ্তি — নতুন বিজ্ঞপ্তি যাচাই হলে এখানে দেখাবে', descEn: 'Verified job circulars — new circulars appear here once verified', to: '/jobs/circulars', metaBn: 'বিজ্ঞপ্তি', metaEn: 'Circulars' },
   { kind: 'job', titleBn: 'ভাইভা প্রস্তুতি', titleEn: 'Viva Preparation', descBn: 'চাকরির ভাইভার প্রস্তুতি নির্দেশিকা', descEn: 'Job viva preparation guide', to: '/jobs/viva', metaBn: 'নির্দেশিকা', metaEn: 'Guide' },
   { kind: 'job', titleBn: 'ক্যারিয়ার নির্দেশিকা', titleEn: 'Career Guide', descBn: 'ক্যারিয়ার পরিকল্পনার নির্দেশিকা', descEn: 'Career planning guide', to: '/jobs/career', metaBn: 'নির্দেশিকা', metaEn: 'Guide' },
   { kind: 'job', titleBn: 'সিভি তৈরি', titleEn: 'CV Writing', descBn: 'সিভি লেখার নির্দেশিকা', descEn: 'CV writing guide', to: '/jobs/cv', metaBn: 'নির্দেশিকা', metaEn: 'Guide' },
-  { kind: 'page', titleBn: 'ডিজিটাল লাইব্রেরি', titleEn: 'Digital Library', descBn: '১৭০টি বই, ৭৯২টি অধ্যায় — বিনামূল্যে পড়ুন', descEn: '170 books, 792 chapters — read free', to: '/library', metaBn: 'লাইব্রেরি', metaEn: 'Library' },
+  { kind: 'page', titleBn: 'ডিজিটাল লাইব্রেরি', titleEn: 'Digital Library', descBn: 'বিনামূল্যে পড়ুন', descEn: 'Read free', to: '/library', metaBn: 'লাইব্রেরি', metaEn: 'Library' },
   { kind: 'page', titleBn: 'শিক্ষা নির্দেশিকা', titleEn: 'Education Directory', descBn: 'শ্রেণি ও বিষয় অনুযায়ী বইয়ের নির্দেশিকা', descEn: 'Book directory by class and subject', to: '/directory', metaBn: 'নির্দেশিকা', metaEn: 'Directory' },
   { kind: 'page', titleBn: 'আমার অগ্রগতি', titleEn: 'My Progress', descBn: 'আপনার পড়াশোনার অগ্রগতি — লগইন প্রয়োজন', descEn: 'Your study progress — sign-in required', to: '/progress', metaBn: 'অগ্রগতি', metaEn: 'Progress' },
   { kind: 'page', titleBn: 'BCS ইংরেজি — Tense', titleEn: 'BCS English — Tense', descBn: 'বিনামূল্যে নমুনা পাঠ — Tense', descEn: 'Free sample lesson — Tense', to: '/learn/bcs-english-tense', metaBn: 'নমুনা পাঠ', metaEn: 'Sample lesson' },
@@ -121,7 +120,7 @@ const STATIC_PAGES: Omit<SearchResult, 'id'>[] = [
   { kind: 'opportunity', titleBn: 'উদ্যোক্তা নির্দেশিকা', titleEn: 'Entrepreneurship Guide', descBn: 'উদ্যোক্তা হওয়ার প্রাথমিক নির্দেশিকা', descEn: 'Introductory entrepreneurship guide', to: '/opportunities/entrepreneurship', metaBn: 'নির্দেশিকা', metaEn: 'Guide' },
   { kind: 'opportunity', titleBn: 'আয়ের পথ', titleEn: 'Ways to Earn', descBn: 'অনলাইনে আয়ের বৈধ পথগুলোর নির্দেশিকা', descEn: 'Guide to legitimate ways to earn online', to: '/opportunities/income', metaBn: 'নির্দেশিকা', metaEn: 'Guide' },
   { kind: 'service', titleBn: 'স্বাস্থ্য তথ্য', titleEn: 'Health Information', descBn: 'স্বাস্থ্য বিষয়ক তথ্য — ঔষধ, রোগ, ডাক্তার ও হাসপাতাল', descEn: 'Health information — medicines, diseases, doctors and hospitals', to: '/health', metaBn: 'স্বাস্থ্য', metaEn: 'Health' },
-  { kind: 'service', titleBn: 'দৈনন্দিন জীবনের সেবা', titleEn: 'Everyday Life Services', descBn: 'বাজেট, ক্যালকুলেটর, কনভার্টার, পিডিএফ টুলসসহ ৯টি সেবা', descEn: '9 services including budget, calculators, converters and PDF tools', to: '/life', metaBn: 'জীবন সেবা', metaEn: 'Life Services' },
+  { kind: 'service', titleBn: 'দৈনন্দিন জীবনের সেবা', titleEn: 'Everyday Life Services', descBn: 'বাজেট, ক্যালকুলেটর, কনভার্টার, পিডিএফ টুলসসহ দৈনন্দিন জীবনের সেবা', descEn: 'Everyday life services including budget, calculators, converters and PDF tools', to: '/life', metaBn: 'জীবন সেবা', metaEn: 'Life Services' },
 ];
 
 /** The static catalogue: job exams + class levels + life tools +
@@ -204,8 +203,8 @@ export function searchBooks(books: Book[], rawQuery: string, max = 20): SearchRe
         descBn: [b.classLevel, b.department, b.subject].filter(Boolean).join(' · '),
         descEn: [b.classLevel, b.department, b.subject].filter(Boolean).join(' · '),
         to: `/library/${b.id}`,
-        metaBn: `${bnDigits(b.chapterCount)}টি অধ্যায় · ${bnDigits(b.questionCount)}টি প্রশ্ন`,
-        metaEn: `${b.chapterCount} chapters · ${b.questionCount} questions`,
+        metaBn: '',
+        metaEn: '',
       });
       if (hits.length >= max) break;
     }

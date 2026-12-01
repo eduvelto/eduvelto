@@ -152,12 +152,12 @@ describe('AnnouncementTicker content (owner 25 Nov 10:03 + 18:01)', () => {
     for (const f of features) {
       expect(htmlEn).toContain(esc(f.en));
     }
-    // The library item carries the live counts (real numbers only).
-    expect(html).toContain('১৭০টি বই');
-    expect(html).toContain('৭৯২টি অধ্যায়');
-    expect(html).toContain('৯,৯৪৫টি প্রশ্ন');
-    expect(htmlEn).toContain('170 books');
-    expect(htmlEn).toContain('9,945 questions');
+    // The library item names the free library with no counts
+    // (owner no-numbers rule, 1 Dec 2026).
+    expect(html).toContain('ফ্রি লাইব্রেরি — বিনামূল্যে পড়ুন');
+    expect(htmlEn).toContain('Free library — read free');
+    expect(html).not.toContain('১৭০টি বই');
+    expect(htmlEn).not.toContain('170 books');
   });
 
   it('rotates all 282 live tools, one item each — including the Lab Test Checker (owner lifted the MBBS-review gate 27 Nov 12:13)', async () => {

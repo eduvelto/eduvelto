@@ -160,8 +160,8 @@ function PracticeLinks({ category }: { category: PublicBcsCategory }) {
     <div style={{ display: 'grid', gap: 8, marginTop: 24 }}>
       <LinkButton to="/jobs/bcs/practice/english" variant="outline">
         {lang === 'bn'
-          ? '← সব ৩৫টি প্রশ্নের তালিকা'
-          : '← All 35 questions'}
+          ? '← সব প্রশ্নের তালিকা'
+          : '← All questions'}
       </LinkButton>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
         {siblings.map((s) => (
@@ -218,8 +218,8 @@ function Hub() {
       />
       <p style={{ fontSize: 16, lineHeight: 1.75 }}>
         {lang === 'bn'
-          ? 'বিসিএস প্রিলিমিনারি পরীক্ষায় ইংরেজি ভাষা ও সাহিত্য বিষয়ে ৩৫ নম্বর থাকে। এই পাতায় সেই প্রস্তুতির জন্য ৩৫টি অনুশীলন প্রশ্ন আছে — ব্যাকরণ ২০টি, শব্দভাণ্ডার ১২টি, পাঠ বোঝা ৩টি। প্রশ্নগুলো নতুন করে লেখা অনুশীলন প্রশ্ন — কোনোটাই বিগত বছরের প্রশ্ন নয়। প্রতিটি প্রশ্নের সঙ্গে সঠিক উত্তর ও ব্যাখ্যা দেওয়া আছে, তাই লগইন না করেই এখান থেকে পড়া যায়।'
-          : 'In the BCS Preliminary exam, English Language & Literature carries 35 marks. This page has 35 practice questions for that preparation — 20 grammar, 12 vocabulary and 3 reading. These are newly written practice questions — none of them is a previous-year question. Every question shows its correct answer and explanation, so you can study here without logging in.'}
+          ? 'বিসিএস প্রিলিমিনারি পরীক্ষায় ইংরেজি ভাষা ও সাহিত্য বিষয়ে ৩৫ নম্বর থাকে। এই পাতায় সেই প্রস্তুতির জন্য অনুশীলন প্রশ্ন আছে। প্রশ্নগুলো নতুন করে লেখা অনুশীলন প্রশ্ন — কোনোটাই বিগত বছরের প্রশ্ন নয়। প্রতিটি প্রশ্নের সঙ্গে সঠিক উত্তর ও ব্যাখ্যা দেওয়া আছে, তাই লগইন না করেই এখান থেকে পড়া যায়।'
+          : 'In the BCS Preliminary exam, English Language & Literature carries 35 marks. This page has practice questions for that preparation. These are newly written practice questions — none of them is a previous-year question. Every question shows its correct answer and explanation, so you can study here without logging in.'}
       </p>
       <p style={{ margin: '0 0 16px' }}>
         <Chip tone="gold">
@@ -240,11 +240,7 @@ function Hub() {
             <h3 style={{ fontSize: 17, margin: '0 0 6px' }}>
               <Link to={CATEGORY_PATH[c.category]}>
                 {lang === 'bn' ? c.nameBn : c.nameEn}
-              </Link>{' '}
-              —{' '}
-              {lang === 'bn'
-                ? `${toBnDigits(qs.length)}টি প্রশ্ন`
-                : `${qs.length} questions`}
+              </Link>
             </h3>
             <p style={{ fontSize: 15, lineHeight: 1.75, margin: '0 0 10px' }}>
               {lang === 'bn' ? c.introBn : c.introEn}
@@ -254,8 +250,7 @@ function Hub() {
             >
               {topics.map((t) => (
                 <Chip key={t.topic} tone="blue">
-                  {lang === 'bn' ? t.nameBn : t.nameEn} (
-                  {lang === 'bn' ? toBnDigits(t.count) : t.count})
+                  {lang === 'bn' ? t.nameBn : t.nameEn}
                 </Chip>
               ))}
             </div>
@@ -390,7 +385,7 @@ function NotFound() {
       />
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
         <LinkButton to="/jobs/bcs/practice/english" variant="primary">
-          {lang === 'bn' ? 'সব ৩৫টি প্রশ্ন' : 'All 35 questions'}
+          {lang === 'bn' ? 'সব প্রশ্ন' : 'All questions'}
         </LinkButton>
         {PUBLIC_BCS_CATEGORIES.map((c) => (
           <LinkButton

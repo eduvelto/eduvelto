@@ -45,8 +45,8 @@ export default function GuidesHubPage() {
     <PageShell titleBn="স্টাডি গাইড" titleEn="Study Guides" wide maxWidth={1240}>
       <p style={{ color: 'var(--muted-ivory)', margin: '0 0 20px', fontSize: 15, lineHeight: 1.7 }}>
         {t({
-          bn: 'বিসিএস, প্রাথমিক শিক্ষক, ব্যাংক, NTRCA, ভর্তি পরীক্ষা ও NCTB বই দিয়ে পড়ার বিস্তারিত গাইড — বাংলায় ও ইংরেজিতে, সম্পূর্ণ বিনামূল্যে। প্রতিটি গাইড ৭০০+ শব্দের বিস্তারিত লেখা। পরীক্ষার তারিখ, ফি ও নিয়মের ক্ষেত্রে সবসময় সংশ্লিষ্ট কর্তৃপক্ষের অফিসিয়াল বিজ্ঞপ্তি যাচাই করুন।',
-          en: 'In-depth guides for BCS, primary teacher, bank, NTRCA, admission tests and studying with NCTB books — in Bangla and in English, completely free. Every guide is a detailed 700+ word article. Always verify exam dates, fees and rules against the official circular.',
+          bn: 'বিসিএস, প্রাথমিক শিক্ষক, ব্যাংক, NTRCA, ভর্তি পরীক্ষা ও NCTB বই দিয়ে পড়ার বিস্তারিত গাইড — বাংলায় ও ইংরেজিতে, সম্পূর্ণ বিনামূল্যে। পরীক্ষার তারিখ, ফি ও নিয়মের ক্ষেত্রে সবসময় সংশ্লিষ্ট কর্তৃপক্ষের অফিসিয়াল বিজ্ঞপ্তি যাচাই করুন।',
+          en: 'In-depth guides for BCS, primary teacher, bank, NTRCA, admission tests and studying with NCTB books — in Bangla and in English, completely free. Always verify exam dates, fees and rules against the official circular.',
         })}
       </p>
 

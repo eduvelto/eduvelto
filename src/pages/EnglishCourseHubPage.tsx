@@ -26,8 +26,8 @@ export default function EnglishCourseHubPage() {
       </p>
       <p style={{ color: 'var(--muted)', margin: '0 0 24px', fontSize: 14 }}>
         {lang === 'bn'
-          ? `লেভেল ১: ${LEVEL1_LESSONS.length}টি পাঠ · মোট প্রায় ${totalMinutes} মিনিট · ছবি বর্ণনা, ১৪ দিনের বলার চ্যালেঞ্জ ও ২০ প্রশ্নের পরীক্ষা সহ।`
-          : `Level 1: ${LEVEL1_LESSONS.length} lessons · about ${totalMinutes} minutes in total · with picture description, a 14-day speaking challenge and a 20-question exam.`}
+          ? `লেভেল ১: মোট প্রায় ${totalMinutes} মিনিট · ছবি বর্ণনা, ১৪ দিনের বলার চ্যালেঞ্জ ও ২০ প্রশ্নের পরীক্ষা সহ।`
+          : `Level 1: about ${totalMinutes} minutes in total · with picture description, a 14-day speaking challenge and a 20-question exam.`}
       </p>
       <div style={{ display: 'grid', gap: 12 }}>
         {COURSE_LEVELS.map((level) => (
@@ -47,8 +47,8 @@ export default function EnglishCourseHubPage() {
             </p>
             <p style={{ margin: 0, color: 'var(--muted)', fontSize: 14 }}>
               {lang === 'bn'
-                ? `${level.lessonTitlesBn.length}টি পাঠ: ${level.lessonTitlesBn.slice(0, 3).join(' · ')} …`
-                : `${level.lessonTitlesEn.length} lessons: ${level.lessonTitlesEn.slice(0, 3).join(' · ')} …`}
+                ? `পাঠ: ${level.lessonTitlesBn.slice(0, 3).join(' · ')} …`
+                : `Lessons: ${level.lessonTitlesEn.slice(0, 3).join(' · ')} …`}
             </p>
           </Card>
         ))}

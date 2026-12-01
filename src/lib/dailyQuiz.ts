@@ -13,8 +13,9 @@
 // - Lesson/question content in Firestore (books/chapters/lessons/
 //   questions, job bank, NU bank) is LOGIN-GATED and must never
 //   leak to signed-out users — this widget never reads it.
-// - So the pool is EXACTLY 35 questions, and the UI says so
-//   honestly ("৩৫টি যাচাইকৃত প্রশ্ন থেকে প্রতিদিন ৫টি"). The
+// - So the pool is the verified public BCS English questions, and
+//   the UI says so honestly (no pool size shown — owner no-numbers
+//   rule, 1 Dec 2026). The
 //   widget rotates 5/day DETERMINISTICALLY by local date (seeded
 //   shuffle — same 5 questions for everyone on the same date, a
 //   new set the next day). It is a free practice quiz, NEVER a
@@ -29,14 +30,15 @@ import {
   type PublicBcsQuestion,
 } from './publicBcsEnglish';
 
-/** The whole pool: the 35 verified public BCS English questions. */
+// The whole pool: the verified public BCS English questions (no pool
+// size is displayed anywhere — owner no-numbers rule, 1 Dec 2026). */
 export const DAILY_QUIZ_POOL: PublicBcsQuestion[] = PUBLIC_BCS_ENGLISH_QUESTIONS;
 export const DAILY_QUIZ_POOL_SIZE = PUBLIC_BCS_ENGLISH_QUESTIONS.length; // 35
 export const DAILY_QUIZ_COUNT = 5;
 export const DAILY_QUIZ_SOURCE_BN =
-  '৩৫টি যাচাইকৃত বিসিএস ইংরেজি প্রশ্ন থেকে প্রতিদিন ৫টি';
+  'যাচাইকৃত বিসিএস ইংরেজি প্রশ্ন থেকে প্রতিদিন ৫টি';
 export const DAILY_QUIZ_SOURCE_EN =
-  '5 questions a day from 35 verified BCS English questions';
+  '5 questions a day from verified BCS English questions';
 export const DAILY_QUIZ_HOME_URL = 'https://eduvelto.com/';
 
 export { PUBLIC_BCS_READING_PASSAGE };
@@ -119,13 +121,14 @@ export function dailyQuizDateBn(dateStr: string): string {
 }
 
 /**
- * Share text for the result card. States the score, the date and
- * the honest pool size. NEVER calls the quiz a real exam or a mock.
+ * Share text for the result card. States the score and the date.
+ * NEVER calls the quiz a real exam or a mock. No pool size is
+ * stated (owner no-numbers rule, 1 Dec 2026).
  */
 export function buildDailyQuizShareText(score: number, dateStr: string): string {
   return (
     `আমি Eduvelto-র প্রতিদিনের ফ্রি কুইজে ৫-এর মধ্যে ${score} পেয়েছি ` +
-    `(${dailyQuizDateBn(dateStr)})। ৩৫টি যাচাইকৃত বিসিএস ইংরেজি প্রশ্ন থেকে ` +
+    `(${dailyQuizDateBn(dateStr)})। যাচাইকৃত বিসিএস ইংরেজি প্রশ্ন থেকে ` +
     `প্রতিদিন ৫টি — লগইন ছাড়াই খেলুন: eduvelto.com`
   );
 }

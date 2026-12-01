@@ -2,7 +2,7 @@
 // owner order "sob live koro").
 //
 // PUBLIC, login-free, zero Firestore reads. Serves the full Job
-// (7,768) + Admission (977) draft banks as PRACTICE from the lazy
+// + Admission draft banks as PRACTICE from the lazy
 // per-group JSON chunks (public/practice-questions/), loaded on
 // demand — the page never bundles the banks up front.
 //
@@ -31,12 +31,10 @@ import { PageShell } from '../components/PageShell';
 import { AlertBox, Button, Card, Chip, LinkButton } from '../components/ui';
 import { AiCheckedBadge } from '../components/AiCheckedBadge';
 import { useLanguage } from '../i18n/LanguageContext';
-import { bnDigits } from '../lib/jobAdmissionPrep';
 import {
   loadPracticeChunk,
   loadPracticeManifest,
   practiceGroupsFor,
-  PRACTICE_LIVE,
   type PracticeChunk,
   type PracticeManifest,
 } from '../lib/practiceQuestionChunks';
@@ -56,8 +54,6 @@ export default function PracticeDraftsPage({ bank }: { bank: 'job' | 'admission'
   const [shown, setShown] = useState(PAGE_SIZE);
 
   const isJob = bank === 'job';
-  const total = isJob ? PRACTICE_LIVE.job : PRACTICE_LIVE.admission;
-
   useEffect(() => {
     setLoadError(false);
     loadPracticeManifest()
@@ -132,8 +128,8 @@ export default function PracticeDraftsPage({ bank }: { bank: 'job' | 'admission'
     <PageShell titleBn={titleBn} titleEn={titleEn} wide>
       <p style={{ lineHeight: 1.8, color: 'var(--ink-soft)' }}>
         {t({
-          bn: `এখানে ${bnDigits(total)}টি অনুশীলন প্রশ্ন আছে — ${isJob ? 'চাকরি পরীক্ষার (বিসিএস, ব্যাংক, প্রাথমিক শিক্ষক, এনটিআরসিএসহ)' : 'ভর্তি পরীক্ষার (ঢাকা, চট্টগ্রাম, রাজশাহী, জাহাঙ্গীরনগর, গুচ্ছ, মেডিকেল, প্রকৌশল)'} খসড়া প্রশ্নব্যাংক থেকে। প্রতিটি প্রশ্নে উত্তর ও ব্যাখ্যা দেওয়া আছে।`,
-          en: `Here are ${total} practice questions — from the ${isJob ? 'job exam (BCS, Bank, Primary Teacher, NTRCA and more)' : 'admission (DU, CU, RU, JU, GST, Medical, Engineering)'} draft question bank. Every question shows its answer and explanation.`,
+          bn: `এখানে অনুশীলন প্রশ্ন আছে — ${isJob ? 'চাকরি পরীক্ষার (বিসিএস, ব্যাংক, প্রাথমিক শিক্ষক, এনটিআরসিএসহ)' : 'ভর্তি পরীক্ষার (ঢাকা, চট্টগ্রাম, রাজশাহী, জাহাঙ্গীরনগর, গুচ্ছ, মেডিকেল, প্রকৌশল)'} খসড়া প্রশ্নব্যাংক থেকে। প্রতিটি প্রশ্নে উত্তর ও ব্যাখ্যা দেওয়া আছে।`,
+          en: `Here are practice questions — from the ${isJob ? 'job exam (BCS, Bank, Primary Teacher, NTRCA and more)' : 'admission (DU, CU, RU, JU, GST, Medical, Engineering)'} draft question bank. Every question shows its answer and explanation.`,
         })}
       </p>
 
@@ -146,7 +142,7 @@ export default function PracticeDraftsPage({ bank }: { bank: 'job' | 'admission'
 
       <p style={{ marginTop: 12 }}>
         <LinkButton to="/jobs/recent-repeated" variant="primary">
-          {t({ bn: 'যাচাইকৃত ২০৮টি প্রশ্ন দেখুন →', en: 'See the 208 verified questions →' })}
+          {t({ bn: 'যাচাইকৃত প্রশ্ন দেখুন →', en: 'See the verified questions →' })}
         </LinkButton>
       </p>
 
@@ -211,7 +207,7 @@ export default function PracticeDraftsPage({ bank }: { bank: 'job' | 'admission'
                   fontWeight: groupSlug === g.slug ? 700 : 400,
                 }}
               >
-                {t({ bn: `${g.subjectBn} (${bnDigits(g.count)})`, en: `${g.subject} (${g.count})` })}
+                {t({ bn: `${g.subjectBn}`, en: `${g.subject}` })}
               </button>
             ))}
           </div>
@@ -231,8 +227,8 @@ export default function PracticeDraftsPage({ bank }: { bank: 'job' | 'admission'
             <>
               <p style={{ color: 'var(--ink-soft)', lineHeight: 1.8 }}>
                 {t({
-                  bn: `${chunk.examBn} — ${chunk.subjectBn}: ${bnDigits(chunk.count)}টি অনুশীলন প্রশ্ন। প্রতিটি প্রশ্নে একটি বিকল্প চাপলে উত্তর দেখাবে।`,
-                  en: `${chunk.examBn} — ${chunk.subject}: ${chunk.count} practice questions. Tap an option on any question to reveal its answer.`,
+                  bn: `${chunk.examBn} — ${chunk.subjectBn}। প্রতিটি প্রশ্নে একটি বিকল্প চাপলে উত্তর দেখাবে।`,
+                  en: `${chunk.examBn} — ${chunk.subject}. Tap an option on any question to reveal its answer.`,
                 })}
               </p>
               {visible.map((q, i) => {
@@ -311,8 +307,8 @@ export default function PracticeDraftsPage({ bank }: { bank: 'job' | 'admission'
                 <p style={{ textAlign: 'center' }}>
                   <Button variant="primary" onClick={() => setShown((n) => n + PAGE_SIZE)}>
                     {t({
-                      bn: `আরও ${bnDigits(PAGE_SIZE)}টি দেখুন (${bnDigits(shown)} / ${bnDigits(chunk.questions.length)})`,
-                      en: `Show ${PAGE_SIZE} more (${shown} / ${chunk.questions.length})`,
+                      bn: `আরও দেখুন`,
+                      en: `Show more`,
                     })}
                   </Button>
                 </p>

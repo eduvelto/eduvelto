@@ -155,8 +155,8 @@ export default function NursingMockPage() {
             <ul style={{ margin: 0, paddingLeft: 20, lineHeight: 2 }}>
               <li>
                 {t({
-                  bn: `${plan.questionCount}টি প্রশ্ন, ${plan.timeMinutes} মিনিট (অফিসিয়াল গতি: প্রতি প্রশ্নে ৪৫ সেকেন্ড)। অফিসিয়াল পূর্ণ পত্র ১০০ MCQ, ৭৫ মিনিট — অনুশীলন সংস্করণ ৫০ প্রশ্নের, কারণ খসড়া ব্যাংকে প্রতি বিষয়ে ১৫টি প্রশ্ন আছে।`,
-                  en: `${plan.questionCount} questions, ${plan.timeMinutes} minutes (official pace: 45 seconds per question). The official full paper is 100 MCQs in 75 minutes — this practice version has 50 questions because the draft bank holds 15 per subject.`,
+                  bn: `${plan.questionCount}টি প্রশ্ন, ${plan.timeMinutes} মিনিট (অফিসিয়াল গতি: প্রতি প্রশ্নে ৪৫ সেকেন্ড)। অফিসিয়াল পূর্ণ পত্র ১০০ MCQ, ৭৫ মিনিট — অনুশীলন সংস্করণ ৫০ প্রশ্নের।`,
+                  en: `${plan.questionCount} questions, ${plan.timeMinutes} minutes (official pace: 45 seconds per question). The official full paper is 100 MCQs in 75 minutes — this practice version has 50 questions.`,
                 })}
               </li>
               <li>

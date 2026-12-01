@@ -116,14 +116,15 @@ describe('dictionary hub redesign (30 Nov 2026)', () => {
     expect(html).toContain('যাচাইকৃত শব্দ ঘুরে দেখুন');
   });
 
-  it('shows the CEFR filter with real counts but no fake saved count or popularity claims (bn)', async () => {
-    // Step 2 (1 Dec 2026): the CEFR filter is live with counts from
-    // the verified overlay (929 levelled words of 5,858 — batches 02,
-    // 03, 04 and 05 have no CEFR data yet, so 4,929 words show no level).
+  it('shows the CEFR filter with no counts and no fake saved count or popularity claims (bn)', async () => {
+    // Day-2 no-numbers (1 Dec 2026): the CEFR filter is live but
+    // carries no facet counts (owner rule — remove, do not update).
     const html = await renderHub('bn');
     expect(html).toContain('CEFR');
-    expect(html).toContain('A1 (603)');
-    expect(html).toContain('স্তর নেই (4929টি)');
+    expect(html).toContain('A1');
+    expect(html).toContain('স্তর নেই');
+    expect(html).not.toContain('A1 (603)');
+    expect(html).not.toContain('স্তর নেই (4929টি)');
     expect(html).not.toContain('244 words');
     expect(html).not.toContain('Most Searched');
     expect(html).not.toContain('Trending');

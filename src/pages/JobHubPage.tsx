@@ -56,8 +56,6 @@ import {
   type JobTabSlug,
 } from '../lib/jobExams';
 import { jobSubjectsForExam } from '../lib/jobContent';
-import { bnDigits } from '../lib/jobAdmissionPrep';
-import { PRACTICE_LIVE } from '../lib/practiceQuestionChunks';
 
 /** Honest empty copy per content tab — no fake readiness anywhere. */
 const TAB_EMPTY: Record<Exclude<JobTabSlug, 'home'>, { bn: string; en: string; noteBn: string; noteEn: string }> = {
@@ -589,9 +587,9 @@ export default function JobHubPage() {
                 </Reveal>
                 {/* Practice drafts (owner order 29 Nov 2026, "sob live koro"):
                     the full Job draft bank as PRACTICE — login-free, never
-                    Verified. The count comes from the generated manifest
-                    (PRACTICE_LIVE), so the hub can never drift from the live
-                    chunks. */}
+                    Verified. The bank comes from the generated manifest,
+                    so the hub can never drift from the live chunks. No
+                    displayed counts (owner no-numbers rule, 1 Dec 2026). */}
                 <Reveal delayMs={240}>
                   <Card>
                     <span className="ev-step-num" aria-hidden="true">{t({ bn: '৪', en: '4' })}</span>
@@ -600,8 +598,8 @@ export default function JobHubPage() {
                     </div>
                     <p style={{ margin: '6px 0 10px', color: 'var(--muted)', fontSize: 14, lineHeight: 1.7 }}>
                       {t({
-                        bn: `${bnDigits(PRACTICE_LIVE.job)}টি খসড়া প্রশ্ন — উত্তর ও ব্যাখ্যাসহ, লগইন ছাড়া। এগুলো এখনো যাচাই হয়নি; উত্তর ভুল হতে পারে।`,
-                        en: `${PRACTICE_LIVE.job} draft questions — with answers and explanations, no login. They are not verified yet; answers may be wrong.`,
+                        bn: `খসড়া প্রশ্ন — উত্তর ও ব্যাখ্যাসহ, লগইন ছাড়া। এগুলো এখনো যাচাই হয়নি; উত্তর ভুল হতে পারে।`,
+                        en: `Draft questions — with answers and explanations, no login. They are not verified yet; answers may be wrong.`,
                       })}
                     </p>
                     <Link to="/jobs/practice-drafts" style={{ fontWeight: 600 }}>
@@ -616,7 +614,7 @@ export default function JobHubPage() {
               {/* Timed-mock entry — real pattern time + negative marking
                   where verified; circular-based note otherwise. The
                   cards below are data-driven (D3): published mocks
-                  show their count, unpublished show the honest
+                  show the honest state, unpublished show the honest
                   not-yet state. */}
               <Reveal>
                 <h2 className="ev-section-h2">{t({ bn: 'সময়ভিত্তিক প্রস্তুতি', en: 'Timed preparation' })}</h2>
@@ -638,7 +636,7 @@ export default function JobHubPage() {
                       {publishedMocks === null
                         ? t({ bn: 'মক তালিকা লোড হচ্ছে…', en: 'Loading the mock list…' })
                         : publishedMocks.length > 0
-                          ? t({ bn: `${publishedMocks.length}টি মক প্রকাশিত হয়েছে — আসল ধরনে মক দেওয়া যাবে।`, en: `${publishedMocks.length} mock(s) published — take them in the real pattern.` })
+                          ? t({ bn: `মক প্রকাশিত হয়েছে — আসল ধরনে মক দেওয়া যাবে।`, en: `Mock(s) published — take them in the real pattern.` })
                           : t({ bn: 'এখনো কোনো মক প্রকাশিত হয়নি — মক চালু হলে আসল ধরনে মক দেওয়া যাবে।', en: 'No mock is published yet — once mocks run, they will follow the real pattern.' })}                    </p>
                     <Link to={tabHref('mocks')} style={{ fontWeight: 600 }}>
                       {t({ bn: 'মক টেস্ট দেখুন →', en: 'See mock tests →' })}
@@ -661,7 +659,7 @@ export default function JobHubPage() {
                       {publishedMocks === null
                         ? t({ bn: 'মক তালিকা লোড হচ্ছে…', en: 'Loading the mock list…' })
                         : publishedMocks.length > 0
-                          ? t({ bn: `${publishedMocks.length}টি পূর্ণ মক প্রকাশিত হয়েছে — আসল ধরনে দেওয়া যাবে।`, en: `${publishedMocks.length} full mock(s) published — take them in the real pattern.` })
+                          ? t({ bn: `পূর্ণ মক প্রকাশিত হয়েছে — আসল ধরনে দেওয়া যাবে।`, en: `Full mock(s) published — take them in the real pattern.` })
                           : t({ bn: 'এখনো কোনো মডেল টেস্ট প্রকাশিত হয়নি।', en: 'No model test is published yet.' })}                    </p>
                     {publishedMocks !== null && publishedMocks.length > 0 ? (
                       <Link to={tabHref('mocks')} style={{ fontWeight: 600 }}>
@@ -787,7 +785,7 @@ export default function JobHubPage() {
             </Card>
           </Reveal>
 
-          {/* The 7 "100% preparation" elements — no Coming Soon chips
+          {/* The "100% preparation" elements — no Coming Soon chips
               (23 Nov 2026, AdSense cleanup). Viva is live since Step 16
               (reading pages); BCS English practice is live (the MCQ Bank
               card links to /jobs/bcs/practice/english, scoped to English
@@ -796,7 +794,7 @@ export default function JobHubPage() {
               where a verified subject list exists. The rest carry an
               honest "not running yet" line — never a live claim. */}
           <Reveal>
-            <h2 className="ev-section-h2">{t({ bn: 'প্রস্তুতির ৭টি উপাদান', en: 'The 7 elements of preparation' })}</h2>
+            <h2 className="ev-section-h2">{t({ bn: 'প্রস্তুতির উপাদান', en: 'The elements of preparation' })}</h2>
           </Reveal>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 12, marginBottom: 20 }}>
             {JOB_ELEMENTS.map((el, i) => (

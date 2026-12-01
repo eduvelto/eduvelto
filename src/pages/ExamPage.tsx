@@ -21,7 +21,7 @@ import type { Lang } from '../i18n/strings';
 import { Link, useLocation } from 'react-router-dom';
 import { loginState } from '../lib/loginReturn';
 import { PageShell, EmptyState } from '../components/PageShell';
-import { AlertBox, Card, Chip, LinkButton, SkeletonCards, StatCard } from '../components/ui';
+import { AlertBox, Card, Chip, LinkButton, SkeletonCards } from '../components/ui';
 import LoginWall from '../components/LoginWall';
 import { useAuth } from '../lib/auth';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -30,7 +30,6 @@ import {
   getPublishedQuiz,
   listMyAttempts,
   listPublishedQuizzesPage,
-  QUIZ_PAGE_SIZE,
   type Quiz,
   type QuizAttempt,
   type QuizPageResult,
@@ -171,9 +170,6 @@ export default function ExamPage() {
   // titlesVersion is read so the results list re-renders when titles resolve.
   void titlesVersion;
   const quizById = quizByIdRef.current;
-  const pageQuestions = pageQuizzes.reduce((s, q) => s + q.questionCount, 0);
-  const shownFrom = pageQuizzes.length === 0 ? 0 : pageIndex * QUIZ_PAGE_SIZE + 1;
-  const shownTo = pageIndex * QUIZ_PAGE_SIZE + pageQuizzes.length;
 
   // Reload the first page — retry target for the error AlertBox.
   function reload() {
@@ -236,21 +232,6 @@ export default function ExamPage() {
         <EmptyState bn="এখনো কোনো পরীক্ষা প্রকাশিত হয়নি। কনটেন্ট প্রকাশিত হলে এখানে দেখা যাবে।" en="No exam has been published yet. Content will appear here once it is published." />
       ) : (
         <>
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))',
-              gap: 12,
-              marginBottom: 20,
-            }}
-          >
-            <StatCard value={String(groups.length)} labelBn="বই" labelEn="Books" />
-            <StatCard value={String(pageQuizzes.length)} labelBn="পরীক্ষা" labelEn="Exams" />
-            <StatCard value={String(pageQuestions)} labelBn="প্রশ্ন" labelEn="Questions" tone="gold" />
-          </div>
-          <p style={{ color: 'var(--ink-soft)', marginTop: 0 }}>
-            {t({ bn: `এই পাতায় ${groups.length}টি বই · ${pageQuizzes.length}টি পরীক্ষা · ${pageQuestions}টি প্রশ্ন (দেখাচ্ছি ${shownFrom}–${shownTo})`, en: `This page: ${groups.length} books · ${pageQuizzes.length} exams · ${pageQuestions} questions (showing ${shownFrom}–${shownTo})` })}
-          </p>
           {groups.map((g) => (
             <Card key={g.bookId} style={{ marginBottom: 16 }}>
               <h2 style={{ fontFamily: "'Poppins','Hind Siliguri',system-ui,sans-serif", margin: '0 0 6px', fontSize: 18, color: 'var(--heading)' }}>{g.title}</h2>

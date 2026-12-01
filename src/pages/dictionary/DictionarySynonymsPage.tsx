@@ -19,7 +19,7 @@ import { dictionaryWordPath } from '../../lib/dictionaryPaths';
 import SEARCH_INDEX from '../../lib/dictionary/search-index.json';
 import { searchDictionaryIndex, type SearchIndexEntry } from '../../lib/dictionarySearch';
 import { loadWorldEntry } from '../../lib/dictionaryEntryLoader';
-import { synonymRecordFor, VERIFIED_SYNONYM_COUNT } from '../../lib/dictionarySynonyms';
+import { synonymRecordFor } from '../../lib/dictionarySynonyms';
 import type { WorldDictionaryEntry } from '../../lib/dictionaryWorld';
 import { DictionaryTabs } from '../../components/dictionary/DictionaryTabs';
 import { EntryCard } from '../../components/dictionary/EntryCard';
@@ -70,8 +70,8 @@ export default function DictionarySynonymsPage() {
       <DictionaryTabs active="synonyms" />
       <p style={{ fontSize: 14, color: 'var(--muted)', lineHeight: 1.6, margin: '0 0 16px' }}>
         {t({
-          bn: `শুরুর সংস্করণ — যাচাই করা সমার্থক/বিপরীত শব্দ আছে ${VERIFIED_SYNONYM_COUNT}টি শব্দের। বাকিগুলোর জন্য “এখনো রেকর্ড করা হয়নি” দেখানো হয় — আমরা সমার্থক শব্দ বানিয়ে দিই না।`,
-          en: `Starter version — verified synonyms/antonyms exist for ${VERIFIED_SYNONYM_COUNT} word(s). Other words show “not yet recorded” — we never invent synonyms.`,
+          bn: `শুরুর সংস্করণ — যাচাই করা সমার্থক/বিপরীত শব্দ আছে কিছু শব্দের। বাকিগুলোর জন্য “এখনো রেকর্ড করা হয়নি” দেখানো হয় — আমরা সমার্থক শব্দ বানিয়ে দিই না।`,
+          en: `Starter version — verified synonyms/antonyms exist for some words. Other words show “not yet recorded” — we never invent synonyms.`,
         })}
       </p>
       <label htmlFor="synonyms-query" style={{ display: 'block', fontSize: 14, fontWeight: 700, marginBottom: 6 }}>

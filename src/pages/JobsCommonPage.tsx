@@ -132,12 +132,12 @@ export default function JobsCommonPage() {
             color: '#fff',
           }}
         >
-          {t({ bn: 'কমন প্রস্তুতি — একবার পড়লেই চার পরীক্ষায় কাজে লাগবে', en: 'Common Preparation — study once, use in four exams' })}
+          {t({ bn: 'কমন প্রস্তুতি — একবার পড়লেই সব পরীক্ষায় কাজে লাগবে', en: 'Common Preparation — study once, use in all exams' })}
         </h1>
         <p style={{ margin: 0, color: 'rgba(255,255,255,0.92)', fontSize: 15, lineHeight: 1.7 }}>
           {t({
-            bn: 'BCS, ব্যাংক, প্রাথমিক শিক্ষক ও NTRCA — এই ৪টি পরীক্ষায় যে টপিকগুলো কমন, সেগুলোর অনুশীলন ও নিয়মিত মক টেস্ট এখানে থাকবে।',
-            en: 'BCS, Bank, Primary Teacher and NTRCA — practice and regular mock tests for the topics common to these 4 exams will live here.',
+            bn: 'BCS, ব্যাংক, প্রাথমিক শিক্ষক ও NTRCA — এই পরীক্ষাগুলোয় যে টপিকগুলো কমন, সেগুলোর অনুশীলন ও নিয়মিত মক টেস্ট এখানে থাকবে।',
+            en: 'BCS, Bank, Primary Teacher and NTRCA — practice and regular mock tests for the topics common to these exams will live here.',
           })}
         </p>
       </section>
@@ -281,8 +281,8 @@ export default function JobsCommonPage() {
       </Reveal>
       <p style={{ color: 'var(--muted-ivory)', margin: '-8px 0 14px', fontSize: 14, lineHeight: 1.7 }}>
         {t({
-          bn: '৪টি পরীক্ষার অফিসিয়াল সিলেবাসের ভিত্তিতে সাজানো তালিকা — প্রতি টপিকে লক্ষ্য ~৫০টি প্রশ্ন। কমন টপিকের কোনো প্রশ্ন এখন প্রকাশিত নয়।',
-          en: 'A list arranged against the 4 exams’ official syllabuses. Target ~50 questions per topic. No common-topic questions are published right now.',
+          bn: 'পরীক্ষাগুলোর অফিসিয়াল সিলেবাসের ভিত্তিতে সাজানো তালিকা। কমন টপিকের কোনো প্রশ্ন এখন প্রকাশিত নয়।',
+          en: 'A list arranged against the exams’ official syllabuses. No common-topic questions are published right now.',
         })}
       </p>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 12, marginBottom: 20 }}>

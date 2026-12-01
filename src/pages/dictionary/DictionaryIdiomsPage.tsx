@@ -50,8 +50,8 @@ export default function DictionaryIdiomsPage() {
       <DictionaryTabs active="idioms" />
       <p style={{ fontSize: 14, color: 'var(--muted)', lineHeight: 1.6, margin: '0 0 16px' }}>
         {t({
-          bn: `শুরুর সংস্করণ — ${STARTER.length}টি বহুল ব্যবহৃত বাগধারা, সহজ ইংরেজি ব্যাখ্যা ও বাংলা অর্থসহ। পূর্ণাঙ্গ বাগধারা অভিধান পরে আসবে।`,
-          en: `Starter version — ${STARTER.length} widely-used idioms with plain-English explanations and Bangla meanings. The full Idioms dictionary comes later.`,
+          bn: `শুরুর সংস্করণ — বহুল ব্যবহৃত বাগধারা, সহজ ইংরেজি ব্যাখ্যা ও বাংলা অর্থসহ। পূর্ণাঙ্গ বাগধারা অভিধান পরে আসবে।`,
+          en: `Starter version — widely-used idioms with plain-English explanations and Bangla meanings. The full Idioms dictionary comes later.`,
         })}
       </p>
       <label htmlFor="idioms-query" style={{ display: 'block', fontSize: 14, fontWeight: 700, marginBottom: 6 }}>

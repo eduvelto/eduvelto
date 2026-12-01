@@ -284,11 +284,11 @@ export default function FounderPage() {
         </h3>
         <ul style={{ lineHeight: 2, paddingLeft: 20, margin: '0 0 12px' }}>
           <li>
-            <Link to="/library">{t({ bn: 'ডিজিটাল লাইব্রেরি — ১৭০টি বই, ৭৯২টি অধ্যায়, ৯,৯৪৫টি প্রশ্ন', en: 'Digital Library — 170 books, 792 chapters, 9,945 questions' })}</Link>{' '}
+            <Link to="/library">{t({ bn: 'ডিজিটাল লাইব্রেরি', en: 'Digital Library' })}</Link>{' '}
             <StatusChip label={t({ bn: 'উপলব্ধ এখন', en: 'Available now' })} kind="live" />
           </li>
           <li>
-            <Link to="/exam">{t({ bn: 'পরীক্ষা — ৪৯২টি পরীক্ষা, ফলাফল ও অগ্রগতি পর্যবেক্ষণসহ', en: 'Exams — 492 exams with results and progress tracking' })}</Link>{' '}
+            <Link to="/exam">{t({ bn: 'পরীক্ষা — ফলাফল ও অগ্রগতি পর্যবেক্ষণসহ', en: 'Exams — with results and progress tracking' })}</Link>{' '}
             <StatusChip label={t({ bn: 'উপলব্ধ এখন', en: 'Available now' })} kind="live" />
           </li>
           <li>

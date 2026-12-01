@@ -5,7 +5,7 @@
 // first, then this route moves under the /:lang pattern; see App.tsx).
 //
 // Static content only — no login, no Firestore reads. Everything on
-// this page is an honest claim: verified-only questions (35 BCS English
+// this page is an honest claim: verified-only questions (BCS English
 // today), free 3 papers/month, Pro prices, and the honest limits (no
 // full-bank download; screenshots cannot be fully prevented anywhere
 // on the web — the generator uses deterrence only).
@@ -56,7 +56,7 @@ export default function QuestionMakerLandingPage() {
           <div className="ev-qm-hero-cta">
             <LinkButton to="/question-paper-generator">প্রশ্নপত্র তৈরি শুরু করুন — ফ্রি</LinkButton>
             <LinkButton to="/jobs/bcs/practice/english" variant="outline">
-              যাচাইকৃত ৩৫টি প্রশ্ন দেখুন
+              যাচাইকৃত প্রশ্ন দেখুন
             </LinkButton>
           </div>
           <p style={{ fontSize: 14, margin: 0 }}>
@@ -133,7 +133,7 @@ export default function QuestionMakerLandingPage() {
           প্রাথমিকের ডিফল্ট ৯০ নম্বর; অন্য সংখ্যা চাইলে পেপারে “কাস্টম ভ্যারিয়েন্ট” লেখা থাকবে।
         </p>
         <AlertBox tone="info">
-          সত্য কথা: আজ যাচাইকৃত প্রশ্ন আছে মাত্র ৩৫টি (BCS ইংরেজি)। তাই পূর্ণাঙ্গ মডেল টেস্ট এখনো বানানো
+          সত্য কথা: যাচাইকৃত প্রশ্ন এখনো কম (BCS ইংরেজি)। তাই পূর্ণাঙ্গ মডেল টেস্ট এখনো বানানো
           যায় না — ঘাটতি পূরণে প্রশ্ন বানানো হবে না। যাচাই শেষে প্রশ্ন বাড়বে, তখন পূর্ণাঙ্গ মক খুলবে।
         </AlertBox>
       </Card>

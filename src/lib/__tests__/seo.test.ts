@@ -111,7 +111,6 @@ import { CLASS_LEVELS } from '../classLevels';
 import { OPPORTUNITY_SEED } from '../opportunitySeed';
 import { isPublished } from '../opportunities';
 import { PUBLIC_GUIDES } from '../publicGuides';
-import { TOOLS_META } from '../toolsMeta';
 
 const FORBIDDEN_RANK_CLAIM = /(^|[^ক])১ নম্বর|#1|number 1|নম্বর ১|নাম্বার ১|নাম্বার ওয়ান/i;
 
@@ -493,19 +492,19 @@ describe('resolveRouteSeo — public routes', () => {
     expect(seo!.canonical).toBe(`${SITE_URL}/bn`);
   });
 
-  it('practice hub SEO states the UNIQUE question total, not the summed rows (26 Nov 2026)', () => {
-    // Class 10 shares the Class 9 pool and Class 12 shares the
-    // Class 11 pool, so publicAcademicClassSubjects() repeats the same
-    // 558 + 374 questions under class-10 and class-12; summing the
-    // rows claims 2,774. The hub meta description must state the unique
-    // pool total (1,842) — the number the hub itself renders.
+  it('practice hub SEO states no question total (Day-2 no-numbers, 1 Dec 2026)', () => {
+    // The hub meta description must carry no question total at all —
+    // neither the unique pool total (1,842) nor a summed-rows figure.
     const seo = resolveRouteSeo('/learn/practice');
     expect(seo).not.toBeNull();
-    expect(seo!.description).toContain('1842টি প্রশ্ন');
+    expect(seo!.description).toContain('অধ্যায়ভিত্তিক অনুশীলন');
+    expect(seo!.description).not.toContain('1842টি প্রশ্ন');
     expect(seo!.description).not.toContain('2774টি প্রশ্ন');
+    expect(seo!.description).not.toContain('টি প্রশ্ন');
     const seoEn = resolveRouteSeo('/en/learn/practice', 'en');
     expect(seoEn).not.toBeNull();
-    expect(seoEn!.description).toContain('1842 questions');
+    expect(seoEn!.description).toContain('Chapter-wise practice');
+    expect(seoEn!.description).not.toContain('1842 questions');
     expect(seoEn!.description).not.toContain('2774 questions');
   });
 
@@ -1360,9 +1359,10 @@ describe('resolveRouteSeo — AdSense Part 1 noindex + BCS English practice (23 
     }
   });
 
-  it('practice hub says practice is live (35 verified questions); mocks still in preparation', () => {
+  it('practice hub says practice is live (verified questions, no count); mocks still in preparation', () => {
     const hub = resolveRouteSeo('/jobs/bcs/practice/english')!;
-    expect(hub.description).toContain('৩৫টি যাচাইকৃত প্রশ্ন');
+    expect(hub.description).toContain('যাচাইকৃত প্রশ্ন');
+    expect(hub.description).not.toContain('৩৫টি');
     expect(hub.description).toContain('প্রস্তুত হচ্ছে');
   });
 
@@ -1710,32 +1710,30 @@ describe('resolveRouteSeo — brand-SEO wave 1 (24 Nov 2026)', () => {
     expect(items).toHaveLength(36);
   });
 
-describe('resolveRouteSeo — tools hub live count (28 Nov 2026, SEO/meta batch)', () => {
-  it('/tools hub meta uses the live registry count, never a hardcoded number', () => {
-    // The meta must derive from TOOLS_META.length at build time:
-    // the hardcoded "১৪১টি" went stale while the registry grew to
-    // 275, and the visible copy already said 275.
-    const count = TOOLS_META.length;
-    expect(count).toBeGreaterThan(0);
-    const bnDigits = String(count).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[+d]);
+describe('resolveRouteSeo — tools hub meta carries no count (Day-2 no-numbers, 1 Dec 2026)', () => {
+  it('/tools hub meta names free tools with no count, never a hardcoded number', () => {
     const bn = resolveRouteSeo('/bn/tools')!;
-    expect(bn.description).toContain(`${bnDigits}টি ফ্রি টুল`);
+    expect(bn.description).toContain('ফ্রি টুল');
     expect(bn.description).not.toContain('১৪১টি');
+    expect(bn.description).not.toMatch(/[০-৯]+টি ফ্রি টুল/);
     const en = resolveRouteSeo('/tools', 'en')!;
-    expect(en.description).toContain(`${count} free tools`);
+    expect(en.description).toContain('Free tools');
     expect(en.description).not.toContain('141 free tools');
+    expect(en.description).not.toMatch(/\d+ free tools/);
   });
 
   it('/learn hub no longer makes a blanket draft claim about its guides', () => {
-    // The hub lists 67 published, badge-carrying guides plus the 2
-    // unreviewed lessons — a blanket "খসড়া পাঠ" claim was false
-    // for the guides. The verified BCS English question count stays.
+    // A blanket "খসড়া পাঠ" claim was false for the guides.
+    // The BCS English verified-questions mention stays, count-free
+    // (owner no-numbers rule, 1 Dec 2026).
     const bn = resolveRouteSeo('/learn')!;
     expect(bn.description).not.toContain('খসড়া পাঠ');
-    expect(bn.description).toContain('৩৫টি যাচাইকৃত প্রশ্ন');
+    expect(bn.description).toContain('যাচাইকৃত প্রশ্ন');
+    expect(bn.description).not.toContain('৩৫টি');
     const en = resolveRouteSeo('/learn', 'en')!;
     expect(en.description).not.toContain('awaiting teacher review');
-    expect(en.description).toContain('35 verified questions');
+    expect(en.description).toContain('verified questions');
+    expect(en.description).not.toContain('35 verified questions');
   });
 });
 
@@ -1792,16 +1790,16 @@ describe('buildBookSummary (Phase 2, 25 Nov 2026)', () => {
     questionCount: 26,
   };
 
-  it('builds the rich paragraph in both languages from real metadata', () => {
+  it('builds the paragraph in both languages from real metadata, with no counts', () => {
     expect(buildBookSummary(BOOK, 'bn')).toBe(
-      'History and Culture of Bangladesh and Bengalees (From Ancients to 2000 AD) — Bangla। এই বইটি Eduvelto ডিজিটাল লাইব্রেরিতে সম্পূর্ণ ফ্রিতে পড়ুন। এই বইটিতে মোট 3টি অধ্যায় এবং অনুশীলনের জন্য 26টি প্রশ্ন রয়েছে।',
+      'History and Culture of Bangladesh and Bengalees (From Ancients to 2000 AD) — Bangla। এই বইটি Eduvelto ডিজিটাল লাইব্রেরিতে সম্পূর্ণ ফ্রিতে পড়ুন।',
     );
     expect(buildBookSummary(BOOK, 'en')).toBe(
-      'History and Culture of Bangladesh and Bengalees (From Ancients to 2000 AD) — Bangla. Read this book completely free in the Eduvelto digital library. This book has 3 chapters and 26 practice questions in total.',
+      'History and Culture of Bangladesh and Bengalees (From Ancients to 2000 AD) — Bangla. Read this book completely free in the Eduvelto digital library.',
     );
   });
 
-  it('omits counts it does not have, never invents them', () => {
+  it('never states chapter/question counts, even when the data has them', () => {
     const bare = { id: 'x-1', title: 'Bare Book' };
     expect(buildBookSummary(bare, 'bn')).toBe(
       'Bare Book। এই বইটি Eduvelto ডিজিটাল লাইব্রেরিতে সম্পূর্ণ ফ্রিতে পড়ুন।',
@@ -1810,10 +1808,14 @@ describe('buildBookSummary (Phase 2, 25 Nov 2026)', () => {
       'Bare Book. Read this book completely free in the Eduvelto digital library.',
     );
     const chaptersOnly = { ...bare, chapterCount: 5 };
-    expect(buildBookSummary(chaptersOnly, 'bn')).toContain('মোট 5টি অধ্যায় রয়েছে।');
+    expect(buildBookSummary(chaptersOnly, 'bn')).toBe(
+      'Bare Book। এই বইটি Eduvelto ডিজিটাল লাইব্রেরিতে সম্পূর্ণ ফ্রিতে পড়ুন।',
+    );
     expect(buildBookSummary(chaptersOnly, 'bn')).not.toContain('প্রশ্ন');
     const questionsOnly = { ...bare, questionCount: 40 };
-    expect(buildBookSummary(questionsOnly, 'en')).toContain('40 practice questions in total.');
+    expect(buildBookSummary(questionsOnly, 'en')).toBe(
+      'Bare Book. Read this book completely free in the Eduvelto digital library.',
+    );
     expect(buildBookSummary(questionsOnly, 'en')).not.toContain('chapters');
   });
 

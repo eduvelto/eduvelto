@@ -362,8 +362,8 @@ export default function JobCircularsPage() {
           )}
           <p style={{ color: 'var(--muted)', fontSize: 13, lineHeight: 1.7 }}>
             {t({
-              bn: `দেখানো হচ্ছে ${visible.length}টি বিজ্ঞপ্তি। আবেদনের অবস্থা সরকারি তারিখ থেকে হিসাব করা হয় — কোনো তারিখ অনুমান করা হয় না।`,
-              en: `Showing ${visible.length} circular(s). Application status is computed from the official dates — no date is ever guessed.`,
+              bn: `আবেদনের অবস্থা সরকারি তারিখ থেকে হিসাব করা হয় — কোনো তারিখ অনুমান করা হয় না।`,
+              en: `Application status is computed from the official dates — no date is ever guessed.`,
             })}
           </p>
         </>

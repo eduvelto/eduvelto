@@ -348,8 +348,8 @@ export default function OpportunityHubPage() {
           </div>
           <p style={{ color: 'var(--muted)', fontSize: 13, lineHeight: 1.7 }}>
             {t({
-              bn: `দেখানো হচ্ছে ${visible.length}টি সুযোগ। আবেদনের অবস্থা অফিসিয়াল তারিখ থেকে হিসাব করা হয় — কোনো তারিখ অনুমান করা হয় না।`,
-              en: `Showing ${visible.length} opportunit${visible.length === 1 ? 'y' : 'ies'}. Application status is computed from the official dates — no date is ever guessed.`,
+              bn: `আবেদনের অবস্থা অফিসিয়াল তারিখ থেকে হিসাব করা হয় — কোনো তারিখ অনুমান করা হয় না।`,
+              en: `Application status is computed from the official dates — no date is ever guessed.`,
             })}
             {fromSeed
               ? t({

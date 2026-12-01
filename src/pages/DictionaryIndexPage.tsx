@@ -110,8 +110,8 @@ export default function DictionaryIndexPage() {
       </p>
       <p style={{ fontSize: 13, color: 'var(--muted)', margin: '0 0 16px' }}>
         {t({
-          bn: 'সম্পূর্ণ অভিধান নয় — Oxford 5000 তালিকার ৪,৯৮৭টি শব্দ ও NGSL-এর ৭৩টি শব্দ।',
-          en: 'Not a complete dictionary — 4,987 words from the Oxford 5000 list and 73 from the NGSL.',
+          bn: 'সম্পূর্ণ অভিধান নয় — Oxford 5000 ও NGSL তালিকার শব্দ।',
+          en: 'Not a complete dictionary — words from the Oxford 5000 and NGSL lists.',
         })}
       </p>
       <label
@@ -132,8 +132,8 @@ export default function DictionaryIndexPage() {
         <section aria-label={lang === 'bn' ? 'খোঁজার ফলাফল' : 'Search results'}>
           <h2 style={{ fontSize: 18, margin: '20px 0 10px' }}>
             {lang === 'bn'
-              ? `ফলাফল (${searchResults.length}টি)`
-              : `Results (${searchResults.length})`}
+              ? `ফলাফল`
+              : `Results`}
           </h2>
           {searchResults.length > 0 ? (
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
@@ -161,25 +161,20 @@ export default function DictionaryIndexPage() {
       ) : (
         <>
           <nav style={letterNavStyle} aria-label={lang === 'bn' ? 'অক্ষর অনুযায়ী' : 'By letter'}>
-            {grouped.map(([letter, list]) => (
+            {grouped.map(([letter]) => (
               <a
                 key={letter}
                 href={`#letter-${letter.toLowerCase()}`}
                 style={letterLinkStyle(false)}
-                title={`${list.length} ${lang === 'bn' ? 'টি শব্দ' : 'words'}`}
               >
                 {letter}
               </a>
             ))}
           </nav>
           {grouped.map(([letter, list]) => (
-            <section key={letter} id={`letter-${letter.toLowerCase()}`} aria-label={`${letter} (${list.length})`}>
+            <section key={letter} id={`letter-${letter.toLowerCase()}`} aria-label={`${letter}`}>
               <h2 style={{ fontSize: 20, margin: '24px 0 10px' }}>
                 {letter}
-                <span style={{ fontSize: 14, color: 'var(--muted)', fontWeight: 400 }}>
-                  {' '}
-                  ({list.length} {lang === 'bn' ? 'টি শব্দ' : 'words'})
-                </span>
               </h2>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
                 {list.map((entry) => (

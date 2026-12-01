@@ -37,7 +37,9 @@ function ResultCard({ r }: { r: SearchResult }) {
         <Link to={r.to}>{lang === 'bn' ? r.titleBn : r.titleEn}</Link>
       </h2>
       <p>{lang === 'bn' ? r.descBn : r.descEn}</p>
-      <span className="ev-search-meta">{lang === 'bn' ? r.metaBn : r.metaEn}</span>
+      {(lang === 'bn' ? r.metaBn : r.metaEn) ? (
+        <span className="ev-search-meta">{lang === 'bn' ? r.metaBn : r.metaEn}</span>
+      ) : null}
     </article>
   );
 }
@@ -94,13 +96,13 @@ export default function SearchPage() {
 
   const tabs = useMemo(() => {
     if (!results) return [];
-    const counts: { id: Tab; bn: string; en: string; n: number }[] = [
-      { id: 'all', bn: 'সব', en: 'All', n: results.total },
-      { id: 'book', bn: 'বই', en: 'Books', n: results.books.length },
-      { id: 'job', bn: 'চাকরি ও ভর্তি', en: 'Jobs & Admission', n: results.jobs.length },
-      { id: 'opportunity', bn: 'সুযোগ', en: 'Opportunities', n: results.opportunities.length },
-      { id: 'service', bn: 'সেবা', en: 'Services', n: results.services.length },
-      { id: 'page', bn: 'পাতা', en: 'Pages', n: results.pages.length },
+    const counts: { id: Tab; bn: string; en: string }[] = [
+      { id: 'all', bn: 'সব', en: 'All' },
+      { id: 'book', bn: 'বই', en: 'Books' },
+      { id: 'job', bn: 'চাকরি ও ভর্তি', en: 'Jobs & Admission' },
+      { id: 'opportunity', bn: 'সুযোগ', en: 'Opportunities' },
+      { id: 'service', bn: 'সেবা', en: 'Services' },
+      { id: 'page', bn: 'পাতা', en: 'Pages' },
     ];
     return counts;
   }, [results]);
@@ -157,8 +159,8 @@ export default function SearchPage() {
             {results.total === 0
               ? t({ bn: `“${results.query}”-এর জন্য কিছু পাওয়া যায়নি।`, en: `Nothing found for “${results.query}”.` })
               : t({
-                  bn: `“${results.query}”-এর জন্য ${results.total}টি ফলাফল`,
-                  en: `${results.total} result${results.total === 1 ? '' : 's'} for “${results.query}”`,
+                  bn: `“${results.query}”-এর জন্য ফলাফল পাওয়া গেছে।`,
+                  en: `Results found for “${results.query}”.`,
                 })}
           </p>
           {booksLoading ? (
@@ -183,7 +185,7 @@ export default function SearchPage() {
                     className={`ev-search-tab${tab === tb.id ? ' ev-search-tab-active' : ''}`}
                     onClick={() => setTab(tb.id)}
                   >
-                    {lang === 'bn' ? tb.bn : tb.en} ({tb.n})
+                    {lang === 'bn' ? tb.bn : tb.en}
                   </button>
                 ))}
               </div>

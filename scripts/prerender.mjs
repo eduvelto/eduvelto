@@ -1119,8 +1119,9 @@ export function buildBookHead(book, lang) {
  *  mirror of buildBookSummary() in src/lib/seo.ts. The client-side
  *  BookPage renders the TS version in the book Card; this version
  *  goes into the prerendered HTML. Same formula, same text: only
- *  fields present on the doc are used, counts omitted when absent,
- *  never invented. The book's own title is never translated. */
+ *  fields present on the doc are used. No chapter/question counts
+ *  (owner no-numbers rule, 1 Dec 2026). The book's own title is
+ *  never translated. */
 export function buildBookSummary(book, lang) {
   const facts = [];
   if (book.subject) facts.push(book.subject);
@@ -1129,30 +1130,12 @@ export function buildBookSummary(book, lang) {
   if (book.program) facts.push(book.program);
   if (book.department && book.department !== book.subject) facts.push(book.department);
   if (book.paperCode) facts.push(lang === 'bn' ? `কোড ${book.paperCode}` : `Code ${book.paperCode}`);
-  const hasChapters = typeof book.chapterCount === 'number';
-  const hasQuestions = typeof book.questionCount === 'number';
   if (lang === 'bn') {
     const lead = facts.length > 0 ? `${book.title} — ${facts.join(' · ')}। ` : `${book.title}। `;
-    let counts = '';
-    if (hasChapters && hasQuestions) {
-      counts = ` এই বইটিতে মোট ${book.chapterCount}টি অধ্যায় এবং অনুশীলনের জন্য ${book.questionCount}টি প্রশ্ন রয়েছে।`;
-    } else if (hasChapters) {
-      counts = ` এই বইটিতে মোট ${book.chapterCount}টি অধ্যায় রয়েছে।`;
-    } else if (hasQuestions) {
-      counts = ` এই বইটিতে অনুশীলনের জন্য মোট ${book.questionCount}টি প্রশ্ন রয়েছে।`;
-    }
-    return `${lead}এই বইটি Eduvelto ডিজিটাল লাইব্রেরিতে সম্পূর্ণ ফ্রিতে পড়ুন।${counts}`;
+    return `${lead}এই বইটি Eduvelto ডিজিটাল লাইব্রেরিতে সম্পূর্ণ ফ্রিতে পড়ুন।`;
   }
   const lead = facts.length > 0 ? `${book.title} — ${facts.join(' · ')}. ` : `${book.title}. `;
-  let counts = '';
-  if (hasChapters && hasQuestions) {
-    counts = ` This book has ${book.chapterCount} chapters and ${book.questionCount} practice questions in total.`;
-  } else if (hasChapters) {
-    counts = ` This book has ${book.chapterCount} chapters in total.`;
-  } else if (hasQuestions) {
-    counts = ` This book has ${book.questionCount} practice questions in total.`;
-  }
-  return `${lead}Read this book completely free in the Eduvelto digital library.${counts}`;
+  return `${lead}Read this book completely free in the Eduvelto digital library.`;
 }
 
 /** Visible book summary prepended to the prerendered book page
@@ -1167,10 +1150,6 @@ export function buildBookSummaryHtml(book, lang) {
   if (book.program) facts.push(e(book.program));
   if (book.department && book.department !== book.subject) facts.push(e(book.department));
   if (book.paperCode) facts.push(lang === 'bn' ? `কোড ${e(book.paperCode)}` : `Code ${e(book.paperCode)}`);
-  if (typeof book.chapterCount === 'number')
-    facts.push(lang === 'bn' ? `অধ্যায় ${book.chapterCount}` : `Chapters ${book.chapterCount}`);
-  if (typeof book.questionCount === 'number')
-    facts.push(lang === 'bn' ? `প্রশ্ন ${book.questionCount}` : `Questions ${book.questionCount}`);
   return (
     `<section data-prerender="book-summary" style="max-width:720px;margin:0 auto;padding:24px 16px;font-family:system-ui,sans-serif">` +
     `<h1>${e(book.title)}</h1>` +

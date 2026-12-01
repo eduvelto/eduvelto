@@ -309,6 +309,49 @@ export async function onRequest(context) {
   if (TOOL_REDIRECTS[cleanPath]) {
     return Response.redirect(new URL(`${TOOL_REDIRECTS[cleanPath]}${url.search}`, url), 301);
   }
+  // 1 Dec 2026 (Day-2 core fixes, M-AUDIT-2): bare (locale-less) URLs
+  // of live sections 301 to /bn/... — these sections exist only under
+  // /:lang in the client router, so without this they 404 to search
+  // engines while the SPA client-side redirect renders the page for
+  // users. Query preserved. Only the enumerated sections redirect;
+  // unknown bare paths still fall through to the 404 branch below, and
+  // isKnownRoute/isKnownBare are untouched. /whatsapp → /bn/whatsapp
+  // (the branded redirect page; the firebase.json wa.me 302 does not
+  // fire on Pages). Shapes mirror the matcher: dictionary max 2
+  // segments, english-course levels pinned to 1–5, smartboard max 2,
+  // guides/<slug> only for slugs in GUIDE_SLUGS.
+  const BARE_LANG_REDIRECTS = new Set([
+    'question-paper-generator', 'question-maker', 'pricing', 'omr-evaluator',
+    'custom-paper', 'sheet-builder', 'contribute', 'my-orders', 'whatsapp', 'store',
+  ]);
+  const BARE_PREFIX_REDIRECTS = new Set(['dictionary', 'english-course', 'smartboard']);
+  const bareSegs = cleanPath.split('/').filter(Boolean);
+  if (bareSegs.length > 0 && !SUPPORTED_LANGS.has(bareSegs[0])) {
+    const [bareFirst, bareSecond] = bareSegs;
+    let bareTarget = null;
+    if (bareSegs.length === 1 && BARE_LANG_REDIRECTS.has(bareFirst)) {
+      bareTarget = `/bn/${bareFirst}`;
+    } else if (BARE_PREFIX_REDIRECTS.has(bareFirst)) {
+      if (bareFirst === 'dictionary' && bareSegs.length <= 2) {
+        bareTarget = `/bn${cleanPath}`;
+      } else if (bareFirst === 'smartboard' && bareSegs.length <= 2) {
+        bareTarget = `/bn${cleanPath}`;
+      } else if (bareFirst === 'english-course') {
+        const englishOk =
+          bareSegs.length === 1 ||
+          (bareSegs.length === 2 && /^level-[1-5]$/.test(bareSecond)) ||
+          (bareSegs.length === 3 && bareSecond === 'level-1' &&
+            ['picture-description', 'challenges', 'exam'].includes(bareSegs[2])) ||
+          (bareSegs.length === 4 && bareSecond === 'level-1' && bareSegs[2] === 'lesson');
+        if (englishOk) bareTarget = `/bn${cleanPath}`;
+      }
+    } else if (bareFirst === 'guides' && bareSegs.length === 2 && GUIDE_SLUGS.has(bareSecond)) {
+      bareTarget = `/bn${cleanPath}`;
+    }
+    if (bareTarget) {
+      return Response.redirect(new URL(`${bareTarget}${url.search}`, url), 301);
+    }
+  }
   // FIRST-VISIT GEO-LANGUAGE REDIRECT (28 Nov 2026, phased 8-language
   // rollout). ONLY when ALL of these hold:
   //   - the path is exactly '/' (never a deeper path),

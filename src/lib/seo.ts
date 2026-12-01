@@ -50,11 +50,10 @@ import { isPublished } from './opportunities';
 import { PUBLIC_GUIDE_META } from './publicGuideMeta';
 import { SITE_URL, SUPPORTED_LANGS, canonicalUrl, hreflangUrlsForPage, stripLangPrefix, type SupportedLang } from './langRouting';
 import {
-  PUBLIC_ACADEMIC_QUESTIONS,
   publicAcademicChaptersFor,
 } from './publicAcademic';
 import { QPG_GENERAL_CLASSES, qpgSubjectsFor } from './questionPaper';
-import { TOOLS_META, toolBySlug } from './toolsMeta';
+import { toolBySlug } from './toolsMeta';
 import { routeSeoForLang, toolMetaForLang, TOOL_DESC_SUFFIX, TOOLS_CRUMB } from './toolsMetaI18n';
 import { isPhasedLang } from '../i18n/phasedStrings';
 import { bnEn } from '../i18n/strings';
@@ -548,23 +547,23 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
   // verified questions only; the no-verified-questions exams say so
   // honestly on the page, so their descriptions say so too.
   '/jobs/recent-repeated': {
-    title: 'সাম্প্রতিক ও বহুল পুনরাবৃত্ত প্রশ্ন — ২০৮টি যাচাইকৃত প্রশ্ন | Eduvelto',
+    title: 'সাম্প্রতিক ও বহুল পুনরাবৃত্ত প্রশ্ন | Eduvelto',
     description:
-      '২০৮টি যাচাইকৃত প্রশ্ন — বিসিএস ইংরেজি ব্যাচ ১ (৩৫টি) ও ৪৬তম বিসিএস প্রিলিমিনারি PYQ (১৭৩টি), উত্তর ও ব্যাখ্যাসহ, বিষয় অনুযায়ী। সম্পূর্ণ ফ্রি।',
+      'যাচাইকৃত প্রশ্ন — বিসিএস ইংরেজি ব্যাচ ১ ও ৪৬তম বিসিএস প্রিলিমিনারি PYQ, উত্তর ও ব্যাখ্যাসহ, বিষয় অনুযায়ী। সম্পূর্ণ ফ্রি।',
     crumb: 'সাম্প্রতিক ও বহুল পুনরাবৃত্ত',
-    titleEn: 'Recent & Most Repeated Questions — 208 Verified Questions | Eduvelto',
+    titleEn: 'Recent & Most Repeated Questions | Eduvelto',
     descriptionEn:
-      '208 verified questions — BCS English Batch 1 (35) and 46th BCS Preliminary PYQs (173), with answers and explanations, by topic. Completely free.',
+      'Verified questions — BCS English Batch 1 and 46th BCS Preliminary PYQs, with answers and explanations, by topic. Completely free.',
     crumbEn: 'Recent & Most Repeated',
   },
   '/jobs/practice-drafts': {
-    title: 'চাকরি পরীক্ষার অনুশীলন প্রশ্ন — ৭,৭৬৮টি খসড়া প্রশ্ন | Eduvelto',
+    title: 'চাকরি পরীক্ষার অনুশীলন প্রশ্ন — খসড়া প্রশ্ন | Eduvelto',
     description:
-      'বিসিএস, ব্যাংক, প্রাথমিক শিক্ষক, এনটিআরসিএসহ ৭,৭৬৮টি অনুশীলন প্রশ্ন — উত্তর ও ব্যাখ্যাসহ, বিষয় অনুযায়ী। এগুলো খসড়া প্রশ্ন, এখনো যাচাই হয়নি; উত্তর ভুল হতে পারে। সম্পূর্ণ ফ্রি, লগইন ছাড়া।',
+      'বিসিএস, ব্যাংক, প্রাথমিক শিক্ষক, এনটিআরসিএসহ অনুশীলন প্রশ্ন — উত্তর ও ব্যাখ্যাসহ, বিষয় অনুযায়ী। এগুলো খসড়া প্রশ্ন, এখনো যাচাই হয়নি; উত্তর ভুল হতে পারে। সম্পূর্ণ ফ্রি, লগইন ছাড়া।',
     crumb: 'অনুশীলন প্রশ্ন (খসড়া)',
-    titleEn: 'Job Exam Practice Questions (Drafts) — 7,768 Practice Questions | Eduvelto',
+    titleEn: 'Job Exam Practice Questions (Drafts) | Eduvelto',
     descriptionEn:
-      '7,768 practice questions for BCS, Bank, Primary Teacher, NTRCA and more — with answers and explanations, by subject. These are draft questions, not yet verified; answers may be wrong. Completely free, no login.',
+      'Practice questions for BCS, Bank, Primary Teacher, NTRCA and more — with answers and explanations, by subject. These are draft questions, not yet verified; answers may be wrong. Completely free, no login.',
     crumbEn: 'Practice Questions (Drafts)',
   },
   '/jobs/syllabus-mock': {
@@ -578,11 +577,11 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
     crumbEn: 'Syllabus-Based Mocks',
   },
   '/jobs/syllabus-mock/bcs': {
-    title: 'BCS প্রিলিমিনারি মক পরীক্ষা — ৭টি বিষয়ভিত্তিক মক | Eduvelto',
+    title: 'BCS প্রিলিমিনারি মক পরীক্ষা — বিষয়ভিত্তিক মক | Eduvelto',
     description:
       'BCS প্রিলিমিনারি বিষয়ভিত্তিক মক — ২০০ নম্বর, ১২০ মিনিট, নেগেটিভ −০.৫০। যাচাইকৃত প্রশ্নে অনুশীলন; পূর্ণাঙ্গ মকের ঘাটতি পাতায় সত্যভাবে দেখানো হয়।',
     crumb: 'BCS মক',
-    titleEn: 'BCS Preliminary Mock Exams — 7 Section Mocks | Eduvelto',
+    titleEn: 'BCS Preliminary Mock Exams — Section Mocks | Eduvelto',
     descriptionEn:
       'BCS Preliminary section mocks — 200 marks, 120 minutes, negative marking −0.50. Practice on verified questions; the full-mock shortfall is shown honestly on the page.',
     crumbEn: 'BCS Mocks',
@@ -638,13 +637,13 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
     crumbEn: 'Admission Preparation',
   },
   '/admissions/practice-drafts': {
-    title: 'ভর্তি পরীক্ষার অনুশীলন প্রশ্ন — ৯৭৭টি খসড়া প্রশ্ন | Eduvelto',
+    title: 'ভর্তি পরীক্ষার অনুশীলন প্রশ্ন — খসড়া প্রশ্ন | Eduvelto',
     description:
-      'ঢাকা, চট্টগ্রাম, রাজশাহী, জাহাঙ্গীরনগর, গুচ্ছ, মেডিকেল ও প্রকৌশল ভর্তি পরীক্ষার ৯৭৭টি অনুশীলন প্রশ্ন — উত্তর ও ব্যাখ্যাসহ, বিষয় অনুযায়ী। এগুলো খসড়া প্রশ্ন, এখনো যাচাই হয়নি; উত্তর ভুল হতে পারে। সম্পূর্ণ ফ্রি, লগইন ছাড়া।',
+      'ঢাকা, চট্টগ্রাম, রাজশাহী, জাহাঙ্গীরনগর, গুচ্ছ, মেডিকেল ও প্রকৌশল ভর্তি পরীক্ষার অনুশীলন প্রশ্ন — উত্তর ও ব্যাখ্যাসহ, বিষয় অনুযায়ী। এগুলো খসড়া প্রশ্ন, এখনো যাচাই হয়নি; উত্তর ভুল হতে পারে। সম্পূর্ণ ফ্রি, লগইন ছাড়া।',
     crumb: 'অনুশীলন প্রশ্ন (খসড়া)',
-    titleEn: 'Admission Practice Questions (Drafts) — 977 Practice Questions | Eduvelto',
+    titleEn: 'Admission Practice Questions (Drafts) | Eduvelto',
     descriptionEn:
-      '977 practice questions for DU, CU, RU, JU, GST, Medical and Engineering admission tests — with answers and explanations, by subject. These are draft questions, not yet verified; answers may be wrong. Completely free, no login.',
+      'Practice questions for DU, CU, RU, JU, GST, Medical and Engineering admission tests — with answers and explanations, by subject. These are draft questions, not yet verified; answers may be wrong. Completely free, no login.',
     crumbEn: 'Practice Questions (Drafts)',
   },
   '/admissions/national-university': {
@@ -1138,17 +1137,17 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
   // 100-tools project, Phase 1 (26 Nov 2026) + batch 2 (27 Nov 2026):
   // the Tools hub. The tool pages are dynamic (resolveRouteSeo
   // /tools/:slug below) — only the hub gets a STATIC_ROUTES entry.
-  // The count is read from the tool registry (TOOLS_META.length) at
-  // module load, so the meta can never go stale again the way the
-  // hardcoded "১৪১টি" did (28 Nov 2026: registry at 275, meta at 141).
+  // No tool count in the meta (owner no-numbers rule, 1 Dec 2026) —
+  // the old live count went stale the way the hardcoded "১৪১টি"
+  // did (28 Nov 2026: registry at 275, meta at 141).
   '/tools': {
     title: 'ফ্রি টুলস — PDF, ছবি, হিসাব ও পড়াশোনা | Eduvelto',
     description:
-      `${bnDigits(TOOLS_META.length)}টি ফ্রি টুল — PDF, ছবি, হিসাব, স্বাস্থ্য, পড়াশোনা ও চাকরির প্রস্তুতি। সব কাজ আপনার ব্রাউজারেই হয়, ফাইল কোথাও আপলোড হয় না। Eduvelto।`,
+      `ফ্রি টুল — PDF, ছবি, হিসাব, স্বাস্থ্য, পড়াশোনা ও চাকরির প্রস্তুতি। সব কাজ আপনার ব্রাউজারেই হয়, ফাইল কোথাও আপলোড হয় না। Eduvelto।`,
     crumb: 'টুলস',
     titleEn: 'Free Tools — PDF, Images, Calculators & Study | Eduvelto',
     descriptionEn:
-      `${TOOLS_META.length} free tools — PDF, images, calculators, health, study and job preparation. Everything runs in your browser; files are never uploaded. Eduvelto.`,
+      `Free tools — PDF, images, calculators, health, study and job preparation. Everything runs in your browser; files are never uploaded. Eduvelto.`,
     crumbEn: 'Tools',
   },
   '/free-quiz': {
@@ -1278,12 +1277,12 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
   // removed — the route now 301-redirects to /tools (the section
   // does not exist) and the nav no longer lists it.
   // BCS English practice + lessons (23 Nov 2026, AdSense Part 1):
-  // the first live practice on the site — ৩৫টি যাচাইকৃত প্রশ্ন
+  // the first live practice on the site — verified questions
   // (hub copy) — and the first two public BCS English lessons.
   // These stay INDEXABLE (no robots flag): they have real content,
-  // unlike the other subject pages. Per-section question counts
-  // are NOT claimed here — only the hub's verified total of ৩৫.
-  // Full mocks are still in preparation — the hub says so plainly.
+  // unlike the other subject pages. No question counts are claimed
+  // here (owner no-numbers rule, 1 Dec 2026). Full mocks are still
+  // in preparation — the hub says so plainly.
   // Question Paper Generator (Milestone 2.5, 25 Nov 2026): public SEO
   // landing page + the generator tool itself. Honest counts only —
   // the 35 verified BCS English questions, never a full mock claim.
@@ -1384,12 +1383,12 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
     bareCanonical: true,
   },
   '/jobs/bcs/practice/english': {
-    title: 'বিসিএস ইংরেজি অনুশীলন — ৩৫টি যাচাইকৃত প্রশ্ন | Eduvelto',    description:
-      'বিসিএস ইংরেজি অনুশীলন — ৩৫টি যাচাইকৃত প্রশ্ন: ব্যাকরণ, শব্দভান্ডার ও রিডিং — সম্পূর্ণ বিনামূল্যে। পূর্ণাঙ্গ মক পরীক্ষা এখনো প্রস্তুত হচ্ছে। Eduvelto।',
+    title: 'বিসিএস ইংরেজি অনুশীলন — যাচাইকৃত প্রশ্ন | Eduvelto',    description:
+      'বিসিএস ইংরেজি অনুশীলন — যাচাইকৃত প্রশ্ন: ব্যাকরণ, শব্দভান্ডার ও রিডিং — সম্পূর্ণ বিনামূল্যে। পূর্ণাঙ্গ মক পরীক্ষা এখনো প্রস্তুত হচ্ছে। Eduvelto।',
     crumb: 'ইংরেজি',
-    titleEn: 'BCS English Practice — 35 Verified Questions | Eduvelto',
+    titleEn: 'BCS English Practice — Verified Questions | Eduvelto',
     descriptionEn:
-      'BCS English practice — 35 verified questions: grammar, vocabulary and reading — completely free. Full mock exams are still being prepared. Eduvelto.',
+      'BCS English practice — verified questions: grammar, vocabulary and reading — completely free. Full mock exams are still being prepared. Eduvelto.',
     crumbEn: 'English',
   },
   '/jobs/bcs/practice/english/grammar': {
@@ -1447,11 +1446,11 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
   '/learn': {
     title: 'পাঠ ও গাইড — ফ্রি প্রস্তুতি | Eduvelto',
     description:
-      'ফ্রি পাঠ ও গাইড — চাকরি ও ভর্তি প্রস্তুতি, ইংরেজি, CV, পড়ার কৌশল ও জীবনদক্ষতা। বিসিএস ইংরেজি — ৩৫টি যাচাইকৃত প্রশ্ন।',
+      'ফ্রি পাঠ ও গাইড — চাকরি ও ভর্তি প্রস্তুতি, ইংরেজি, CV, পড়ার কৌশল ও জীবনদক্ষতা। বিসিএস ইংরেজি — যাচাইকৃত প্রশ্ন।',
     crumb: 'পাঠ',
     titleEn: 'Lessons & Guides — Free Preparation | Eduvelto',
     descriptionEn:
-      'Free lessons and guides — job preparation, English, CV and study techniques. BCS English — 35 verified questions.',
+      'Free lessons and guides — job preparation, English, CV and study techniques. BCS English — verified questions.',
     crumbEn: 'Lessons',
   },
   // World Dictionary (30 Nov 2026): 12-tab dictionary hub + word
@@ -1577,11 +1576,11 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
   '/english-course/level-1': {
     title: 'লেভেল ১ — বেসিক (Basic) | Eduvelto',
     description:
-      'ইংরেজি কোর্স লেভেল ১ (Basic) — ১২টি পাঠ, ছবি বর্ণনা, চ্যালেঞ্জ ও পরীক্ষাসহ। সম্পূর্ণ ফ্রি। Eduvelto।',
+      'ইংরেজি কোর্স লেভেল ১ (Basic) — পাঠ, ছবি বর্ণনা, চ্যালেঞ্জ ও পরীক্ষাসহ। সম্পূর্ণ ফ্রি। Eduvelto।',
     crumb: 'লেভেল ১ — বেসিক',
     titleEn: 'Level 1 — Basic | Eduvelto',
     descriptionEn:
-      'English Course Level 1 (Basic) — 12 lessons, picture description, challenges and exam. Completely free. Eduvelto.',
+      'English Course Level 1 (Basic) — lessons, picture description, challenges and exam. Completely free. Eduvelto.',
     crumbEn: 'Level 1 — Basic',
   },
   '/english-course/level-2': {
@@ -1627,11 +1626,11 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
   '/english-course/level-1/picture-description': {
     title: 'ছবি বর্ণনা — Picture Description | Eduvelto',
     description:
-      'ছবি দেখে ইংরেজিতে বর্ণনা করা শিখুন — ৪টি দৃশ্য, প্রশ্ন ও নমুনা বাক্যসহ। সম্পূর্ণ ফ্রি। Eduvelto।',
+      'ছবি দেখে ইংরেজিতে বর্ণনা করা শিখুন — প্রশ্ন ও নমুনা বাক্যসহ। সম্পূর্ণ ফ্রি। Eduvelto।',
     crumb: 'ছবি বর্ণনা',
     titleEn: 'Picture Description | Eduvelto',
     descriptionEn:
-      'Learn to describe pictures in English — 4 scenes with questions and model sentences. Completely free. Eduvelto.',
+      'Learn to describe pictures in English — with questions and model sentences. Completely free. Eduvelto.',
     crumbEn: 'Picture Description',
   },
   '/english-course/level-1/challenges': {
@@ -3048,18 +3047,14 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
     if (practiceMatch) {
       const [, classId, subjectId, chapterId] = practiceMatch;
       if (!classId) {
-        // Grand total = UNIQUE questions. Do NOT sum
-        // publicAcademicClassSubjects() rows: Class 10 shares the
-        // Class 9 pool and Class 12 shares the Class 11 pool, so
-        // their rows repeat the same 558 + 374 questions and
-        // a sum would claim 2,774 instead of 1,842.
-        const total = PUBLIC_ACADEMIC_QUESTIONS.length;
+        // No question total in the meta (owner no-numbers rule,
+        // 1 Dec 2026).
         entry = {
           title: 'অধ্যায়ভিত্তিক অনুশীলন — অনুশীলন প্রশ্ন | Eduvelto',
-          description: `NCTB পাঠের অনুশীলন প্রশ্ন দিয়ে অধ্যায়ভিত্তিক অনুশীলন — ${total}টি প্রশ্ন। উত্তর দিলেই সঠিক উত্তর ও ব্যাখ্যা। সম্পূর্ণ বিনামূল্যে। Eduvelto।`,
+          description: `NCTB পাঠের অনুশীলন প্রশ্ন দিয়ে অধ্যায়ভিত্তিক অনুশীলন। উত্তর দিলেই সঠিক উত্তর ও ব্যাখ্যা। সম্পূর্ণ বিনামূল্যে। Eduvelto।`,
           crumb: 'অনুশীলন',
           titleEn: 'Chapter-wise Practice — Practice Questions | Eduvelto',
-          descriptionEn: `Chapter-wise practice with NCTB practice questions — ${total} questions. See the correct answer and explanation as soon as you answer. Completely free. Eduvelto.`,
+          descriptionEn: `Chapter-wise practice with NCTB practice questions. See the correct answer and explanation as soon as you answer. Completely free. Eduvelto.`,
           crumbEn: 'Practice',
         };
         crumbs =
@@ -3067,7 +3062,6 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
       } else {
         const chapters = publicAcademicChaptersFor(classId, subjectId);
         if (chapters.length === 0) return null;
-        const total = chapters.reduce((a, c) => a + c.questionCount, 0);
         const cls = QPG_GENERAL_CLASSES.find((x) => x.id === classId);
         const subj = qpgSubjectsFor('general', classId).find((x) => x.id === subjectId);
         const classBn = cls?.nameBn ?? classId;
@@ -3076,11 +3070,11 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
         const subjEn = subj?.nameEn ?? subjectId;
         if (!chapterId) {
           entry = {
-            title: `${classBn} ${subjBn} অনুশীলন — ${chapters.length}টি অধ্যায়, ${total}টি অনুশীলন প্রশ্ন | Eduvelto`,
-            description: `${classBn} ${subjBn} — ${chapters.length}টি অধ্যায়ে মোট ${total}টি অনুশীলন প্রশ্ন। অধ্যায় বেছে নিন, উত্তর দিন, সাথে সাথে সঠিক উত্তর ও ব্যাখ্যা দেখুন। সম্পূর্ণ বিনামূল্যে। Eduvelto।`,
+            title: `${classBn} ${subjBn} অনুশীলন | Eduvelto`,
+            description: `${classBn} ${subjBn} — অধ্যায় বেছে নিন, উত্তর দিন, সাথে সাথে সঠিক উত্তর ও ব্যাখ্যা দেখুন। সম্পূর্ণ বিনামূল্যে। Eduvelto।`,
             crumb: `${classBn} ${subjBn}`,
-            titleEn: `${classEn} ${subjEn} Practice — ${chapters.length} chapters, ${total} practice questions | Eduvelto`,
-            descriptionEn: `${classEn} ${subjEn} — ${total} practice questions across ${chapters.length} chapters. Pick a chapter, answer, and see the correct answer and explanation right away. Completely free. Eduvelto.`,
+            titleEn: `${classEn} ${subjEn} Practice | Eduvelto`,
+            descriptionEn: `${classEn} ${subjEn} — pick a chapter, answer, and see the correct answer and explanation right away. Completely free. Eduvelto.`,
             crumbEn: `${classEn} ${subjEn}`,
           };
           crumbs =
@@ -3091,11 +3085,11 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
           const ch = chapters.find((c) => c.id === chapterId);
           if (!ch) return null;
           entry = {
-            title: `${ch.name} — অনুশীলন (${ch.questionCount}টি প্রশ্ন) | Eduvelto`,
-            description: `${classBn} ${subjBn} — ${ch.name}: ${ch.questionCount}টি অনুশীলন প্রশ্ন। উত্তর দিলেই সঠিক উত্তর ও ব্যাখ্যা। সম্পূর্ণ বিনামূল্যে। Eduvelto।`,
+            title: `${ch.name} — অনুশীলন | Eduvelto`,
+            description: `${classBn} ${subjBn} — ${ch.name}। উত্তর দিলেই সঠিক উত্তর ও ব্যাখ্যা। সম্পূর্ণ বিনামূল্যে। Eduvelto।`,
             crumb: ch.name,
-            titleEn: `${ch.name} — Practice (${ch.questionCount} questions) | Eduvelto`,
-            descriptionEn: `${classEn} ${subjEn} — ${ch.name}: ${ch.questionCount} practice questions. See the correct answer and explanation as soon as you answer. Completely free. Eduvelto.`,
+            titleEn: `${ch.name} — Practice | Eduvelto`,
+            descriptionEn: `${classEn} ${subjEn} — ${ch.name}. See the correct answer and explanation as soon as you answer. Completely free. Eduvelto.`,
             crumbEn: ch.name,
           };
           crumbs =
@@ -4088,28 +4082,11 @@ export function buildBookSummary(book: BookSeoDoc, lang: SupportedLang = 'bn'): 
   if (book.program) facts.push(book.program);
   if (book.department && book.department !== book.subject) facts.push(book.department);
   if (book.paperCode) facts.push(lang === 'bn' ? `কোড ${book.paperCode}` : `Code ${book.paperCode}`);
-  const hasChapters = typeof book.chapterCount === 'number';
-  const hasQuestions = typeof book.questionCount === 'number';
+  // No chapter/question counts (owner no-numbers rule, 1 Dec 2026).
   if (lang === 'bn') {
     const lead = facts.length > 0 ? `${book.title} — ${facts.join(' · ')}। ` : `${book.title}। `;
-    let counts = '';
-    if (hasChapters && hasQuestions) {
-      counts = ` এই বইটিতে মোট ${book.chapterCount}টি অধ্যায় এবং অনুশীলনের জন্য ${book.questionCount}টি প্রশ্ন রয়েছে।`;
-    } else if (hasChapters) {
-      counts = ` এই বইটিতে মোট ${book.chapterCount}টি অধ্যায় রয়েছে।`;
-    } else if (hasQuestions) {
-      counts = ` এই বইটিতে অনুশীলনের জন্য মোট ${book.questionCount}টি প্রশ্ন রয়েছে।`;
-    }
-    return `${lead}এই বইটি Eduvelto ডিজিটাল লাইব্রেরিতে সম্পূর্ণ ফ্রিতে পড়ুন।${counts}`;
+    return `${lead}এই বইটি Eduvelto ডিজিটাল লাইব্রেরিতে সম্পূর্ণ ফ্রিতে পড়ুন।`;
   }
   const lead = facts.length > 0 ? `${book.title} — ${facts.join(' · ')}. ` : `${book.title}. `;
-  let counts = '';
-  if (hasChapters && hasQuestions) {
-    counts = ` This book has ${book.chapterCount} chapters and ${book.questionCount} practice questions in total.`;
-  } else if (hasChapters) {
-    counts = ` This book has ${book.chapterCount} chapters in total.`;
-  } else if (hasQuestions) {
-    counts = ` This book has ${book.questionCount} practice questions in total.`;
-  }
-  return `${lead}Read this book completely free in the Eduvelto digital library.${counts}`;
+  return `${lead}Read this book completely free in the Eduvelto digital library.`;
 }

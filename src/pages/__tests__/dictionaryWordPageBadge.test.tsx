@@ -4,8 +4,9 @@
 // The 30 Nov live render check found word pages showed NO verification
 // status at all: /bn/dictionary/apple rendered word/meaning/example
 // with no "যাচাইকৃত" / "AI-খসড়া" label. The hub already states
-// 100 verified / rest AI-draft — the word page must say the same
-// about itself. These tests pin it: a verified word ('the', batch 01)
+// some entries are verified and the rest are AI-draft — the word
+// page must say the same about itself. These tests pin it: a
+// verified word ('the', batch 01)
 // renders the green "যাচাইকৃত" badge + its check source; an
 // unreviewed word ('apple') renders the amber "যাচাই হয়নি — AI-খসড়া"
 // badge and NEVER the word "যাচাইকৃত".

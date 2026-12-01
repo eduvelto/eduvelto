@@ -79,17 +79,15 @@ export default function AboutPage() {
             those features exist — they showed a "coming soon" state. */}
       </div>
 
-      {/* Live counts + what Eduvelto is NOT (24 Nov 2026, brand-SEO
-          wave 1, trust draft §1): the counts are the live library
-          numbers (170 books / 792 chapters / 9,945 questions, after
-          the 30 Nov 2026 Honours deletion),
-          the 35 published BCS English questions and the 7 Opportunity
-          Hub listings. Only classes with books are named (28 Nov 2026:
-          Class 1–5 and 6–8 have no books, so they are not listed). */}
+      {/* What Eduvelto is + what Eduvelto is NOT (24 Nov 2026,
+          brand-SEO wave 1, trust draft §1): no displayed counts
+          (owner no-numbers rule, 1 Dec 2026). Only classes with
+          books are named (28 Nov 2026: Class 1–5 and 6–8 have no
+          books, so they are not listed). */}
       <p style={{ marginTop: 20, lineHeight: 1.7 }}>
         {t({
-          bn: 'আজ Eduvelto-তে আছে: ডিজিটাল লাইব্রেরিতে ১৭০টি বই, ৭৯২টি অধ্যায় ও ৯,৯৪৫টি প্রশ্ন; বিসিএস ইংরেজির ৩৫টি যাচাইকৃত প্রশ্ন; Opportunity Hub-এ ৭টি যাচাইকৃত সুযোগের তালিকা। শ্রেণি ৯–১০ ও এইচএসসির বই লাইব্রেরিতে আছে। পরীক্ষা MCQ ও লিখিত — দুই ধরনেরই আছে। পড়া ও পরীক্ষা দেওয়ার জন্য লগইন করতে হয়; লাইব্রেরি ও তথ্যভিত্তিক পাতা সবার জন্য উন্মুক্ত।',
-          en: 'Eduvelto today: a digital library of 170 books, 792 chapters and 9,945 questions; 35 verified BCS English questions; 7 verified Opportunity Hub listings. Books for Class 9–10 and HSC are in the library. Exams are MCQ and written. Reading and taking exams needs a login; the library and information pages are open to everyone.',
+          bn: 'আজ Eduvelto-তে আছে ডিজিটাল লাইব্রেরি, যাচাইকৃত বিসিএস ইংরেজি প্রশ্ন ও Opportunity Hub-এ যাচাইকৃত সুযোগের তালিকা। শ্রেণি ৯–১০ ও এইচএসসির বই লাইব্রেরিতে আছে। পরীক্ষা MCQ ও লিখিত — দুই ধরনেরই আছে। পড়া ও পরীক্ষা দেওয়ার জন্য লগইন করতে হয়; লাইব্রেরি ও তথ্যভিত্তিক পাতা সবার জন্য উন্মুক্ত।',
+          en: 'Eduvelto today: a digital library, verified BCS English questions and verified Opportunity Hub listings. Books for Class 9–10 and HSC are in the library. Exams are MCQ and written. Reading and taking exams needs a login; the library and information pages are open to everyone.',
         })}
       </p>
 

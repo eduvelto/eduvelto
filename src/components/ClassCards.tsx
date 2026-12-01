@@ -4,8 +4,9 @@
 // Technical, Madrasa). Each card carries its class-wise
 // colour identity (see lib/classLevels.ts for the AA-checked
 // accents), a CSS/SVG illustration only — no photos, no paid
-// assets — the class name, the REAL live book count, and an
-// Explore button to that level's dashboard (/class/<slug>).
+// assets — the class name and an Explore button to that level's
+// dashboard (/class/<slug>). No displayed counts (owner
+// no-numbers rule, 1 Dec 2026).
 // Levels with no books yet are hidden (28 Nov 2026 completeness
 // audit) instead of showing a "coming soon" state — the card
 // reappears automatically once books are published.
@@ -106,14 +107,11 @@ function BookArt() {
 export function ClassCard({
   def,
   bookCount,
-  subjectCount,
   delayMs = 0,
 }: {
   def: ClassLevelDef;
   /** Live Published book count for this level (0 when none exist yet). */
   bookCount: number;
-  /** Live distinct-subject count for this level (0 when none exist yet). */
-  subjectCount: number;
   delayMs?: number;
 }) {
   const ready = bookCount > 0;
@@ -129,7 +127,7 @@ export function ClassCard({
         to={`/class/${def.slug}`}
         className="ev-class-card"
         style={{ background: def.accent, textDecoration: 'none' }}
-        aria-label={t({ bn: `${def.bn}. ${bookCount}টি বই`, en: `${def.en}. ${bookCount} books` })}
+        aria-label={t({ bn: `${def.bn}`, en: `${def.en}` })}
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8 }}>
           <div>
@@ -161,9 +159,6 @@ export function ClassCard({
           <BookArt />
         </div>
         <div style={{ marginTop: 'auto' }}>
-          <p style={{ margin: '0 0 10px', fontSize: 14, color: 'rgba(255,255,255,0.95)', fontWeight: 600 }}>
-            {t({ bn: `${bookCount}টি বই · ${subjectCount}টি বিষয়`, en: `${bookCount} books · ${subjectCount} subjects` })}
-          </p>
           <span
             aria-hidden="true"
             style={{

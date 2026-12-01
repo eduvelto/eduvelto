@@ -238,7 +238,8 @@ describe('daily quiz (Phase 4, Part 2)', () => {
     expect(parsed.searchParams.get('u')).toBe('https://eduvelto.com/');
     const quote = parsed.searchParams.get('quote') ?? '';
     expect(quote).toContain('৫-এর মধ্যে 4');
-    expect(quote).toContain('৩৫টি যাচাইকৃত');
+    expect(quote).toContain('যাচাইকৃত');
+    expect(quote).not.toContain('৩৫টি যাচাইকৃত');
     // Never a real exam or a mock.
     expect(quote).not.toMatch(/মক|আসল পরীক্ষা/);
     expect(buildDailyQuizShareText(5, '2026-11-25')).toContain('৫-এর মধ্যে 5');

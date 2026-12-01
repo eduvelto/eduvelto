@@ -108,10 +108,9 @@ function BookCard({ book }: { book: Book }) {
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 10 }}>
           <Chip>{book.department}</Chip>
           <Chip tone="outline">{book.classLevel}</Chip>
-          <Chip tone="gold">{t({ bn: `${book.questionCount}টি প্রশ্ন`, en: `${book.questionCount} questions` })}</Chip>
         </div>
         <p style={{ margin: '10px 0 0', color: 'var(--muted)', fontSize: 14 }}>
-          {t({ bn: `${book.chapterCount}টি পাঠ · ${book.paperCode ? `কোড ${book.paperCode}` : 'কোড নেই'}`, en: `${book.chapterCount} lessons · ${book.paperCode ? `Code ${book.paperCode}` : 'No code'}` })}
+          {t({ bn: `${book.paperCode ? `কোড ${book.paperCode}` : 'কোড নেই'}`, en: `${book.paperCode ? `Code ${book.paperCode}` : 'No code'}` })}
         </p>
       </Card>
     </Link>
@@ -150,8 +149,6 @@ export function BooksTab({ data }: { data: ClassTabData }) {
   }
   return (
     <>
-      <p style={{ color: 'var(--muted-ivory)', margin: '0 0 12px' }}>
-        {t({ bn: `${data.bookTotal}টি বই · এই শ্রেণির শুধুমাত্র`, en: `${data.bookTotal} books · this class only` })}      </p>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 12 }}>
         {pageBooks.map((b, i) => (
           <div key={b.id} style={{ display: 'contents' }}>
@@ -216,8 +213,6 @@ export function SubjectsTab({ data }: { data: ClassTabData }) {
               <span style={{ fontWeight: 700, fontSize: 17, color: 'var(--heading)' }}>
                 {r.name}
               </span>
-              <p style={{ margin: '8px 0 0', color: 'var(--muted)', fontSize: 14 }}>
-                {t({ bn: `${r.books}টি বই · ${r.chapters}টি পাঠ · ${r.questions}টি প্রশ্ন`, en: `${r.books} books · ${r.chapters} lessons · ${r.questions} questions` })}            </p>
               <p style={{ margin: '10px 0 0', fontWeight: 600, color: 'var(--teal-text)' }}>
                 {t({ bn: 'বিষয়টি দেখুন →', en: 'See this subject →' })}
               </p>
@@ -244,7 +239,7 @@ export function PracticeTab({ data }: { data: ClassTabData }) {
   return (
     <>
       <p style={{ color: 'var(--muted-ivory)', margin: '0 0 12px' }}>
-        {t({ bn: `মোট ${data.totalQuestions}টি অনুশীলন প্রশ্ন · প্রতিটি বইয়ের ভেতরে অধ্যায়ভিত্তিক পাঠ ও প্রশ্ন আছে।`, en: `${data.totalQuestions} practice questions in total · each book has chapter-wise lessons and questions.` })}
+        {t({ bn: `প্রতিটি বইয়ের ভেতরে অধ্যায়ভিত্তিক পাঠ ও প্রশ্ন আছে।`, en: `Each book has chapter-wise lessons and questions.` })}
       </p>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 12 }}>
         {data.books.slice(0, 20).map((b) => (
@@ -253,9 +248,6 @@ export function PracticeTab({ data }: { data: ClassTabData }) {
               <span style={{ fontWeight: 700, fontSize: 16, color: 'var(--heading)', lineHeight: 1.5 }}>
                 {b.title}
               </span>
-              <p style={{ margin: '8px 0 0', color: 'var(--muted)', fontSize: 14 }}>
-                {t({ bn: `${b.questionCount}টি প্রশ্ন · ${b.chapterCount}টি পাঠ`, en: `${b.questionCount} questions · ${b.chapterCount} lessons` })}
-              </p>
               <p style={{ margin: '10px 0 0', fontWeight: 600, color: 'var(--teal-text)' }}>
                 {t({ bn: 'পাঠ ও প্রশ্ন দেখুন →', en: 'See lessons and questions →' })}
               </p>
@@ -266,7 +258,7 @@ export function PracticeTab({ data }: { data: ClassTabData }) {
       {data.bookTotal > 20 ? (
         <p style={{ marginTop: 16 }}>
           <Link to={`/class/${data.def.slug}/books`} style={{ fontWeight: 600 }}>
-            {t({ bn: `সব ${data.bookTotal}টি বই দেখুন →`, en: `See all ${data.bookTotal} books →` })}
+            {t({ bn: `সব বই দেখুন →`, en: `See all books →` })}
           </Link>
         </p>
       ) : null}
@@ -276,9 +268,10 @@ export function PracticeTab({ data }: { data: ClassTabData }) {
 
 export function TestsTab({ data }: { data: ClassTabData }) {
   const { t } = useLanguage();
-  // STATS mode, guest: the quiz COUNT is public (stats doc) but the LIST
-  // stays signed-in-only — show the count + a sign-in prompt, never an
-  // empty "no tests" state for a class that has tests.
+  // STATS mode, guest: the LIST stays signed-in-only — show a
+  // sign-in prompt, never an empty "no tests" state for a class
+  // that has tests. No displayed counts (owner no-numbers rule,
+  // 1 Dec 2026).
   if (!data.signedIn && data.serverPaged) {
     if (data.quizTotal === 0) {
       // 28 Nov 2026 (completeness audit): one honest empty state —
@@ -292,9 +285,6 @@ export function TestsTab({ data }: { data: ClassTabData }) {
     }
     return (
       <>
-        <p style={{ color: '#57616A', margin: '0 0 12px' }}>
-          {t({ bn: `${data.quizTotal}টি পরীক্ষা · এই শ্রেণির শুধুমাত্র`, en: `${data.quizTotal} tests · this class only` })}
-        </p>
         <SignInPrompt what={{ bn: 'পরীক্ষা', en: 'tests' }} />
       </>
     );
@@ -315,8 +305,6 @@ export function TestsTab({ data }: { data: ClassTabData }) {
   }
   return (
     <>
-      <p style={{ color: 'var(--muted-ivory)', margin: '0 0 12px' }}>
-        {t({ bn: `${data.quizTotal}টি পরীক্ষা · এই শ্রেণির শুধুমাত্র`, en: `${data.quizTotal} tests · this class only` })}      </p>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 12 }}>
         {data.quizzes.slice(0, 20).map((q) => (
           <Link key={q.id} to={`/quiz/${q.id}`} style={{ display: 'block', textDecoration: 'none', color: 'var(--heading)' }}>
@@ -327,7 +315,6 @@ export function TestsTab({ data }: { data: ClassTabData }) {
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 10 }}>
                 <Chip>{q.kind === 'mcq' ? 'MCQ' : t({ bn: 'লিখিত', en: 'Written' })}</Chip>
                 <Chip tone="outline">{q.department}</Chip>
-                <Chip tone="gold">{t({ bn: `${q.questionCount}টি প্রশ্ন`, en: `${q.questionCount} questions` })}</Chip>
               </div>
               <p style={{ margin: '10px 0 0', color: 'var(--muted)', fontSize: 14 }}>
                 {t({ bn: `মোট ${q.totalMarks} নম্বর${q.timeLimitMinutes ? ` · ${q.timeLimitMinutes} মিনিট` : ''}`, en: `${q.totalMarks} marks in total${q.timeLimitMinutes ? ` · ${q.timeLimitMinutes} minutes` : ''}` })}
@@ -341,7 +328,7 @@ export function TestsTab({ data }: { data: ClassTabData }) {
       </div>
       {data.quizTotal > 20 ? (
         <p style={{ marginTop: 16, color: 'var(--muted-ivory)' }}>
-          {t({ bn: `আরও ${data.quizTotal - 20}টি পরীক্ষা আছে — সব দেখতে`, en: `${data.quizTotal - 20} more tests — see them all on the` })}{' '}          <Link to="/exam" style={{ fontWeight: 600 }}>
+          {t({ bn: `আরও পরীক্ষা আছে — সব দেখতে`, en: `More tests — see them all on the` })}{' '}          <Link to="/exam" style={{ fontWeight: 600 }}>
             {t({ bn: 'পরীক্ষার পাতায় যান →', en: 'exams page →' })}
           </Link>
         </p>

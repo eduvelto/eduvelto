@@ -114,7 +114,7 @@ function LessonBody({ lesson }: { lesson: PublicLesson }) {
           {lang === 'bn' ? 'ব্যাকরণের প্রশ্নগুলো দেখুন' : 'See the grammar questions'}
         </LinkButton>
         <LinkButton to="/jobs/bcs/practice/english" variant="outline">
-          {lang === 'bn' ? 'সব ৩৫টি প্রশ্ন' : 'All 35 questions'}
+          {lang === 'bn' ? 'সব প্রশ্ন' : 'All questions'}
         </LinkButton>
         <LinkButton to={otherLesson.path} variant="outline">
           {lang === 'bn'
@@ -154,7 +154,7 @@ export default function PublicLessonPage({
           en="There is no lesson at this address."
         />
         <LinkButton to="/jobs/bcs/practice/english" variant="primary">
-          {lang === 'bn' ? 'সব ৩৫টি প্রশ্ন' : 'All 35 questions'}
+          {lang === 'bn' ? 'সব প্রশ্ন' : 'All questions'}
         </LinkButton>
       </PageShell>
     );

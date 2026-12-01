@@ -191,8 +191,8 @@ function VerifiedWordsCard() {
     <div>
       <p className="ev-dict-note" style={{ marginTop: 0 }}>
         {t({
-          bn: 'যাচাইকৃত ১০০টি শব্দ থেকে আজকের কয়েকটি — প্রতিদিন বদলায়।',
-          en: 'A few from the 100 verified words — changes daily.',
+          bn: 'যাচাইকৃত শব্দ থেকে আজকের কয়েকটি — প্রতিদিন বদলায়।',
+          en: 'A few verified words for today — changes daily.',
         })}
       </p>
       <div className="ev-dict-related">

@@ -56,10 +56,10 @@ export default function EnglishCourseExamPage() {
         <AlertBox tone={passed ? 'ok' : 'error'}>
           {lang === 'bn'
             ? passed
-              ? `অভিনন্দন! আপনার নম্বর ${score}/${total} — পাস করেছেন। লেভেল ২-এর জন্য প্রস্তুত হোন।`
+              ? `অভিনন্দন! আপনার নম্বর ${score}/${total} — পাস করেছেন। লেভেল ২-এর পাঠ এখনো তৈরি হচ্ছে; তৈরি হলে এখান থেকেই শুরু করতে পারবেন। আপাতত লেভেল ১-এর পাঠগুলো আবার দেখে নিতে পারেন।`
               : `আপনার নম্বর ${score}/${total} — পাস নম্বর ${LEVEL1_EXAM_PASS_MARK}। ভুল প্রশ্নগুলোর ব্যাখ্যা পড়ে পাঠগুলো আবার দেখুন, তারপর আবার চেষ্টা করুন।`
             : passed
-              ? `Well done! Your score is ${score}/${total} — you passed. Get ready for Level 2.`
+              ? `Well done! Your score is ${score}/${total} — you passed. Level 2 lessons are still being written; you will be able to start them here once they are ready. For now, you can revise the Level 1 lessons.`
               : `Your score is ${score}/${total} — the pass mark is ${LEVEL1_EXAM_PASS_MARK}. Read the explanations for the questions you missed, revise the lessons, and try again.`}
         </AlertBox>
       ) : null}

@@ -7,15 +7,16 @@
 // one column: hero/search, tabs, categories (horizontal scroll), word
 // card, learning cards, browse.
 //
-// HONESTY (binding): 5,858 words (batch 01: 1,000 + batch 02: 3,987 + batch 03: 73 + batch 04: 425 + batch 05: 373),
-// 475 verified, 5,383 labelled unreviewed AI-draft. The default word
+// HONESTY (binding): no displayed word/verified totals (owner
+// no-numbers rule, 1 Dec 2026). Entries are labelled verified or
+// unreviewed AI-draft. The default word
 // card shows verified 'time' (never 'knowledge' — unreviewed). Categories with no real content
 // link to /dictionary/specialized-dictionaries with an honest "শীঘ্রই আসছে" chip.
 // There is no most-searched/trending data — the rail shows verified
 // words and the user's own history instead, labelled as such. CEFR
-// levels exist for 929 of the 1,000 words (Step 2, 1 Dec 2026 —
-// Oxford 5000 + CEFR-J 1.5 + Octanove C1/C2, two lists agreeing,
-// Oxford precedence on conflict); the other 71 show no level.
+// CEFR levels exist where two independent wordlists agree (Step 2,
+// 1 Dec 2026 — Oxford 5000 + CEFR-J 1.5 + Octanove C1/C2, Oxford
+// precedence on conflict); the rest show no level.
 // No syllables, no UK/US audio, no second meanings — those fields
 // do not exist in the data and are omitted, never invented.
 //
@@ -38,8 +39,6 @@ import {
 } from '../lib/dictionarySearch';
 import { loadWorldEntry } from '../lib/dictionaryEntryLoader';
 import {
-  DICTIONARY_SEED_COUNT,
-  VERIFIED_COUNT,
   type WorldDictionaryEntry,
 } from '../lib/dictionaryWorld';
 import {
@@ -311,7 +310,7 @@ export default function DictionaryHubPage() {
               {q !== '' && results.length > 0 ? (
                 <section className="ev-dict-card" aria-label={t({ bn: 'খোঁজার ফলাফল', en: 'Search results' })}>
                   <h2>
-                    {t({ bn: `ফলাফল (${results.length}টি)`, en: `Results (${results.length})` })}
+                    {t({ bn: `ফলাফল`, en: `Results` })}
                   </h2>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
                     {results.map(({ entry, kind, detail }) => (
@@ -374,7 +373,7 @@ export default function DictionaryHubPage() {
                   aria-pressed={cefrFilter === 'all'}
                   onClick={() => setCefrFilter('all')}
                 >
-                  {t({ bn: `সব (${DICTIONARY_SEED_COUNT}টি)`, en: `All (${DICTIONARY_SEED_COUNT})` })}
+                  {t({ bn: `সব`, en: `All` })}
                 </button>
                 {CEFR_LEVELS.filter((level) => CEFR_LEVEL_COUNTS[level] > 0).map((level) => (
                   <button
@@ -384,7 +383,7 @@ export default function DictionaryHubPage() {
                     aria-pressed={cefrFilter === level}
                     onClick={() => setCefrFilter(level)}
                   >
-                    {`${level} (${CEFR_LEVEL_COUNTS[level]})`}
+                    {`${level}`}
                   </button>
                 ))}
                 <button
@@ -394,8 +393,8 @@ export default function DictionaryHubPage() {
                   onClick={() => setCefrFilter('none')}
                 >
                   {t({
-                    bn: `স্তর নেই (${DICTIONARY_SEED_COUNT - CEFR_RECORD_COUNT}টি)`,
-                    en: `No level (${DICTIONARY_SEED_COUNT - CEFR_RECORD_COUNT})`,
+                    bn: `স্তর নেই`,
+                    en: `No level`,
                   })}
                 </button>
               </div>
@@ -408,8 +407,8 @@ export default function DictionaryHubPage() {
             </div>
           ) : null}
           <nav className="ev-dict-letters" aria-label={t({ bn: 'অক্ষর অনুযায়ী', en: 'By letter' })}>
-            {filteredGrouped.map(([letter, list]) => (
-              <a key={letter} href={`#letter-${letter.toLowerCase()}`} title={`${list.length} ${t({ bn: 'টি শব্দ', en: 'words' })}`}>
+            {filteredGrouped.map(([letter]) => (
+              <a key={letter} href={`#letter-${letter.toLowerCase()}`}>
                 {letter}
               </a>
             ))}
@@ -420,13 +419,9 @@ export default function DictionaryHubPage() {
             const prevLetter = li > 0 ? filteredGrouped[li - 1][0] : null;
             const nextLetter = li < filteredGrouped.length - 1 ? filteredGrouped[li + 1][0] : null;
             return (
-              <section key={letter} id={`letter-${letter.toLowerCase()}`} aria-label={`${letter} (${list.length})`}>
+              <section key={letter} id={`letter-${letter.toLowerCase()}`} aria-label={`${letter}`}>
                 <h3 style={{ fontSize: 18, margin: '20px 0 10px' }}>
                   {letter}
-                  <span style={{ fontSize: 14, color: 'var(--muted)', fontWeight: 400 }}>
-                    {' '}
-                    ({list.length} {t({ bn: 'টি শব্দ', en: 'words' })})
-                  </span>
                   <span style={{ fontSize: 13, fontWeight: 400, marginLeft: 12 }}>
                     {prevLetter ? <a href={`#letter-${prevLetter.toLowerCase()}`}>{t({ bn: `← ${prevLetter}`, en: `← ${prevLetter}` })}</a> : null}
                     {' '}
@@ -451,7 +446,7 @@ export default function DictionaryHubPage() {
                     <button type="button" className="ev-dict-btn" onClick={() => toggleLetter(letter)} aria-expanded={expanded}>
                       {expanded
                         ? t({ bn: 'কম দেখান', en: 'Show fewer' })
-                        : t({ bn: `আরও দেখুন (${list.length - LETTER_PAGE_SIZE}টি বাকি)`, en: `Show more (${list.length - LETTER_PAGE_SIZE} more)` })}
+                        : t({ bn: `আরও দেখুন`, en: `Show more` })}
                     </button>
                   </p>
                 ) : null}
@@ -464,8 +459,8 @@ export default function DictionaryHubPage() {
           <h2>{t({ bn: 'এই অভিধান সম্পর্কে', en: 'About this dictionary' })}</h2>
           <p style={{ fontSize: 15, lineHeight: 1.7, margin: '0 0 8px' }}>
             {t({
-              bn: `এখন এখানে ${DICTIONARY_SEED_COUNT}টি সবচেয়ে সাধারণ ইংরেজি শব্দ আছে — প্রতিটির বাংলা অর্থ, সংজ্ঞা, উদাহরণ ও উচ্চারণ। যাচাইকৃত ভুক্তি: ${VERIFIED_COUNT}টি; বাকিগুলো AI-খসড়া, এখনো মানুষের যাচাই হয়নি।`,
-              en: `There are ${DICTIONARY_SEED_COUNT} of the most common English words here right now — each with its Bangla meaning, definition, example and pronunciation. Verified entries: ${VERIFIED_COUNT}; the rest are AI drafts, not yet human-verified.`,
+              bn: `এখানে সবচেয়ে সাধারণ ইংরেজি শব্দ আছে — প্রতিটির বাংলা অর্থ, সংজ্ঞা, উদাহরণ ও উচ্চারণ। কিছু ভুক্তি যাচাইকৃত; বাকিগুলো AI-খসড়া, এখনো মানুষের যাচাই হয়নি।`,
+              en: `The most common English words are here — each with its Bangla meaning, definition, example and pronunciation. Some entries are verified; the rest are AI drafts, not yet human-verified.`,
             })}
           </p>
           <p style={{ fontSize: 15, lineHeight: 1.7, margin: '0 0 12px' }}>

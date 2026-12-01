@@ -66,13 +66,13 @@ describe('homepage pillar cards', () => {
     for (const field of ["to: '", "descBn: '", "descEn: '"]) {
       expect(pillars.match(new RegExp(field.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g'))!.length).toBe(7);
     }
-    // The tools pillar titles are live templates with the real tool
-    // count, not quoted strings — so quoted titleBn/titleEn appear
-    // 6 times each.
+    // The tools pillar title is a plain backtick string with no
+    // live tool-count template (owner no-numbers rule, 1 Dec 2026)
+    // — so quoted titleBn/titleEn still appear 6 times each.
     expect(pillars.match(/titleBn: '/g)!.length).toBe(6);
-    expect(pillars).toContain('titleBn: `${bnNum(TOOLS_COUNT)}টি দরকারি টুল`');
+    expect(pillars).toContain("titleBn: `দরকারি টুল`");
     expect(pillars.match(/titleEn: '/g)!.length).toBe(6);
-    expect(pillars).toContain('titleEn: `${TOOLS_COUNT} Useful Tools`');
+    expect(pillars).toContain('titleEn: `Useful Tools`');
   });
 
   it('the old hub cards are gone', () => {

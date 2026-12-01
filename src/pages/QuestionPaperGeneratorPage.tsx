@@ -100,7 +100,6 @@ import {
   type QpgSetCode,
   type QpgStream,
 } from '../lib/questionPaper';
-import { PUBLIC_BCS_ENGLISH_QUESTIONS } from '../lib/publicBcsEnglish';
 import { qpgExercisesFor } from '../lib/qpgExercises';
 import { clearQpgDraft, loadQpgDraft, saveQpgDraft } from '../lib/questionPaperDraft';
 import { questionsForSet } from '../lib/questionPaperSets';
@@ -973,29 +972,27 @@ export default function QuestionPaperGeneratorPage() {
     setReportDetails('');
   };
 
-  // AlertBox counts are DERIVED from the verified pool, never hand-edited
-  // (landing 27 Nov 2026: the hardcoded "২,৩৫৩টি MCQ … ২,৩১৮টি একাডেমিক,
-  // Class 3–12" went stale the moment the Class 1–5 deletion landed).
-  const qpgMcqTotal = QPG_VERIFIED_POOL.filter((q) => q.type === 'mcq').length;
-  const qpgCqTotal = QPG_VERIFIED_POOL.filter((q) => q.type === 'cq').length;
-  const qpgBcsMcq = PUBLIC_BCS_ENGLISH_QUESTIONS.length;
-  const qpgAcademicMcq = qpgMcqTotal - qpgBcsMcq;
-  const toBnDigits = (n: number): string =>
-    String(n).replace(/[0-9]/g, (d) => '০১২৩৪৫৬৭৮৯'[Number(d)]);
-
   return (
     <PageShell titleBn="প্রশ্নপত্র জেনারেটর" titleEn="Question Paper Generator" wide className="ev-qpg-theme">
       <AlertBox tone="info">
-        অনুশীলন প্রশ্ন: {toBnDigits(qpgMcqTotal)}টি MCQ ({toBnDigits(qpgBcsMcq)}টি যাচাইকৃত BCS ইংরেজি +{' '}
-        {toBnDigits(qpgAcademicMcq)}টি একাডেমিক, Class 6–12) ও {toBnDigits(qpgCqTotal)}টি সৃজনশীল (CQ) প্রশ্ন
+        অনুশীলন প্রশ্ন: MCQ (যাচাইকৃত BCS ইংরেজি + একাডেমিক, Class 6–12) ও সৃজনশীল (CQ) প্রশ্ন
         (Class 9–12)। Class 6–8 + মাদ্রাসার বই সংগ্রহ ও যাচাই চলছে; যাচাই শেষে অধ্যায়ভিত্তিক প্রশ্ন এখানে
         যোগ হবে। একাডেমিক প্রশ্নগুলো NCTB পাঠভিত্তিক অনুশীলন প্রশ্ন (বোর্ড প্রশ্ন নয়)।{' '}
-        <Link to="/jobs/bcs/practice/english">যাচাইকৃত {toBnDigits(qpgBcsMcq)}টি BCS প্রশ্ন দেখুন</Link>
+        <Link to="/jobs/bcs/practice/english">যাচাইকৃত BCS প্রশ্ন দেখুন</Link>
       </AlertBox>
       <p style={{ fontSize: 13, color: '#555', margin: '12px 0 4px' }}>
         ফ্রি: প্রতি মাসে {QPG_FREE_MONTHLY_LIMIT}টি পেপার (এই মাসে ব্যবহার {usage.used}/{usage.limit}
         {usageSource === 'demo' ? ' — ডেমো কোটা, স্থানীয়' : ''})। Pro: প্রতি পেপার ৳{QPG_PRO_PER_PAPER_BDT} অথবা ৳{QPG_PRO_MONTHLY_BDT}/মাস অথবা
         ক্লাসভিত্তিক বার্ষিক ৳{QPG_CHEAPEST_ANNUAL_BDT} থেকে — {QPG_PRICE_CLAIM_BN}।{' '}
+      </p>
+      <p style={{ fontSize: 13, lineHeight: 1.7, margin: '0 0 12px' }}>
+        প্রশ্নপত্র দুইভাবে পাবেন। (১) নিজে বানান — জেনারেটরে ফ্রি ৩টি পেপার/মাস (জলছাপসহ PDF); জলছাপ ছাড়া
+        পরিষ্কার PDF, প্রতিষ্ঠানের লোগো ও Answer Key চাইলে Pro নিন — প্রতি পেপার ৳৪৯ অথবা ৳১৯৯/মাস। (২) আমরা
+        বানিয়ে দিই — কাস্টম প্রশ্নপত্র ৳৪৯/পেপার: নম্বর বণ্টনসহ যা যা লাগবে WhatsApp-এ লিখে অর্ডার করুন, আমাদের
+        টিম হাতে বানিয়ে PDF WhatsApp-এ পাঠিয়ে দেবে। পেমেন্ট: বিকাশ/নগদ ০১৭৫৪২৬৭০০১ নম্বরে পাঠিয়ে TrxID +
+        পাঠানো নম্বরের শেষ ৩ সংখ্যা WhatsApp-এ (অথবা অন-সাইট ফরমে) জানান। পেমেন্ট যাচাইয়ের পর Pro চালু হবে /
+        কাস্টম পেপার তৈরি শুরু হবে — টিম WhatsApp-এ নিশ্চিত করবে। নির্দিষ্ট সময়ের প্রতিশ্রুতি দেওয়া হয় না;
+        কাস্টম পেপার কবে নাগাদ লাগবে তা অর্ডারেই জানান।
       </p>
       <p style={{ fontSize: 13, margin: '0 0 12px' }}>
         <Link to="/sheet-builder">শিট বিল্ডার (অধ্যায় → অনুশীলনী)</Link>

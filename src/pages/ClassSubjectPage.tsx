@@ -108,12 +108,6 @@ export default function ClassSubjectPage() {
     ? (books ?? [])
     : classBooks.filter((b) => b.department === subject);
   const totalBooks = statsMode ? (subjectStat?.bookCount ?? 0) : subjectBooks.length;
-  const totalChapters = statsMode
-    ? (subjectStat?.chapterCount ?? 0)
-    : subjectBooks.reduce((s, b) => s + (b.chapterCount ?? 0), 0);
-  const totalQuestions = statsMode
-    ? (subjectStat?.questionCount ?? 0)
-    : subjectBooks.reduce((s, b) => s + (b.questionCount ?? 0), 0);
   const pageCount = statsMode ? Math.max(1, Math.ceil(totalBooks / 20)) : 1;
 
   return (
@@ -140,8 +134,6 @@ export default function ClassSubjectPage() {
       ) : null}
       {subjectBooks.length > 0 ? (
         <>
-          <p style={{ color: 'var(--muted-ivory)', margin: '0 0 12px' }}>
-            {t({ bn: `${totalBooks}টি বই · ${totalChapters}টি পাঠ · ${totalQuestions}টি প্রশ্ন`, en: `${totalBooks} books · ${totalChapters} lessons · ${totalQuestions} questions` })}          </p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 12 }}>
             {subjectBooks.map((b, i) => (
               <Reveal key={b.id} delayMs={Math.min(i, 3) * 60}>
@@ -153,10 +145,9 @@ export default function ClassSubjectPage() {
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 10 }}>
                       <Chip>{b.department}</Chip>
                       <Chip tone="outline">{b.classLevel}</Chip>
-                      <Chip tone="gold">{t({ bn: `${b.questionCount}টি প্রশ্ন`, en: `${b.questionCount} questions` })}</Chip>
                     </div>
                     <p style={{ margin: '10px 0 0', color: 'var(--muted)', fontSize: 14 }}>
-                      {t({ bn: `${b.chapterCount}টি পাঠ — বই খুলে অধ্যায় দেখুন`, en: `${b.chapterCount} lessons — open the book to see chapters` })}
+                      {t({ bn: `বই খুলে অধ্যায় দেখুন`, en: `Open the book to see chapters` })}
                     </p>
                     <p style={{ margin: '10px 0 0', fontWeight: 600, color: 'var(--teal-text)' }}>
                       {t({ bn: 'বইটি খুলুন →', en: 'Open the book →' })}

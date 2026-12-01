@@ -515,7 +515,6 @@ export default function JobPlannerPage() {
                           <span style={{ color: 'var(--muted)' }}>
                             {' · '}
                             {lang === 'bn' ? MASTERY_BN[item.mastery] ?? item.mastery : MASTERY_EN[item.mastery] ?? item.mastery} · {t({ bn: `সঠিক উত্তরের হার ${item.accuracy}%`, en: `accuracy ${item.accuracy}%` })}
-                            {t({ bn: ` (${item.total}টি প্রশ্ন)`, en: ` (${item.total} questions)` })}
                           </span>
                           {item.bundleDocId ? (
                             <span>

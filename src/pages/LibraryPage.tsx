@@ -231,8 +231,6 @@ export default function LibraryPage() {
 
   const currentPage = pages[pageIndex];
   const pageBooks = currentPage?.items ?? [];
-  const shownFrom = pageBooks.length === 0 ? 0 : pageIndex * PAGE_SIZE + 1;
-  const shownTo = pageIndex * PAGE_SIZE + pageBooks.length;
 
   async function nextPage() {
     if (!currentPage || !currentPage.hasMore) return;
@@ -417,9 +415,11 @@ export default function LibraryPage() {
             </Card>
           ) : searching ? (
             <>
-              <p style={{ color: 'var(--ink-soft)', margin: '0 0 12px' }}>
-                {t({ bn: `খোঁজে ${searchFiltered.length}টি বই পাওয়া গেছে${searchBooks === null ? ' — খুঁজছি…' : ''}`, en: `${searchFiltered.length} books found${searchBooks === null ? ' — searching…' : ''}` })}
-              </p>
+              {searchBooks === null ? (
+                <p style={{ color: 'var(--ink-soft)', margin: '0 0 12px' }}>
+                  {t({ bn: 'খুঁজছি…', en: 'Searching…' })}
+                </p>
+              ) : null}
               {searchBooks !== null && searchFiltered.length === 0 ? (
                 <p>{t({ bn: 'এই খোঁজে কোনো বই পাওয়া যায়নি — ফিল্টার বদলে আবার চেষ্টা করুন।', en: 'No books match — try different filters.' })}</p>
               ) : null}
@@ -434,9 +434,11 @@ export default function LibraryPage() {
                       <Chip tone="outline">{b.classLevel}</Chip>
                       {b.paperCode ? <Chip tone="outline" className="ev-chip-wrap">{t({ bn: `কোড ${b.paperCode}`, en: `Code ${b.paperCode}` })}</Chip> : null}
                     </div>
-                    <p style={{ margin: '10px 0 0', color: 'var(--muted)', fontSize: 14 }}>
-                      {t({ bn: `${b.chapterCount}টি পাঠ · ${b.questionCount}টি প্রশ্ন${b.bilingual ? ' · বাংলা উত্তরসহ' : ''}`, en: `${b.chapterCount} lessons · ${b.questionCount} questions${b.bilingual ? ' · with Bangla answers' : ''}` })}
-                    </p>
+                    {b.bilingual ? (
+                      <p style={{ margin: '10px 0 0', color: 'var(--muted)', fontSize: 14 }}>
+                        {t({ bn: 'বাংলা উত্তরসহ', en: 'with Bangla answers' })}
+                      </p>
+                    ) : null}
                   </Card>
                 ))}
               </div>
@@ -456,9 +458,6 @@ export default function LibraryPage() {
             </>
           ) : (
             <>
-              <p style={{ color: 'var(--ink-soft)', margin: '0 0 12px' }}>
-                {t({ bn: `দেখাচ্ছি ${shownFrom}–${shownTo}`, en: `Showing ${shownFrom}–${shownTo}` })}
-              </p>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 12 }}>
                 {pageBooks.map((b) => (
                   <Card key={b.id} hover>
@@ -470,9 +469,11 @@ export default function LibraryPage() {
                       <Chip tone="outline">{b.classLevel}</Chip>
                       {b.paperCode ? <Chip tone="outline" className="ev-chip-wrap">{t({ bn: `কোড ${b.paperCode}`, en: `Code ${b.paperCode}` })}</Chip> : null}
                     </div>
-                    <p style={{ margin: '10px 0 0', color: 'var(--muted)', fontSize: 14 }}>
-                      {t({ bn: `${b.chapterCount}টি পাঠ · ${b.questionCount}টি প্রশ্ন${b.bilingual ? ' · বাংলা উত্তরসহ' : ''}`, en: `${b.chapterCount} lessons · ${b.questionCount} questions${b.bilingual ? ' · with Bangla answers' : ''}` })}
-                    </p>
+                    {b.bilingual ? (
+                      <p style={{ margin: '10px 0 0', color: 'var(--muted)', fontSize: 14 }}>
+                        {t({ bn: 'বাংলা উত্তরসহ', en: 'with Bangla answers' })}
+                      </p>
+                    ) : null}
                   </Card>
                 ))}
               </div>
@@ -496,12 +497,12 @@ export default function LibraryPage() {
       {/* First in-feed ad slot (library list page). Renders nothing until AdSense is configured. */}
       <AdSlot placement="in-feed" />
       {/* Audit m04 (24 Nov 2026): the old line read as "not built
-          yet" ("যোগ করা হবে"). While loading, say so; once the
-          books are in, say how many are shown. */}
+          yet" ("যোগ করা হবে"). While loading, say so. No displayed
+          counts (owner no-numbers rule, 1 Dec 2026). */}
       <p style={{ marginTop: 16, color: 'var(--muted)', fontSize: 14 }}>
         {loading
           ? t({ bn: 'লাইব্রেরি লোড হচ্ছে…', en: 'Loading the library…' })
-          : t({ bn: 'বই দেখানো হচ্ছে — নিচে স্ক্রল করলে আরও দেখা যাবে।', en: `Showing ${pageBooks.length} books — scroll down to see more.` })}
+          : t({ bn: 'বই দেখানো হচ্ছে — নিচে স্ক্রল করলে আরও দেখা যাবে।', en: 'Books shown below — scroll down to see more.' })}
       </p>
       {/* Second in-feed ad slot, lower down the list — revealed on scroll. Renders nothing until AdSense is configured. */}
       <AdSlot placement="in-feed-2" />

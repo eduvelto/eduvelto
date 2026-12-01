@@ -338,8 +338,8 @@ export default function JobGuidePage({ kind }: { kind: GuideKind }) {
       <Reveal>
         <h2 className="ev-section-h2">
           {t({
-            bn: `${items.length}টি পাঠ — মোট প্রায় ${totalMinutes} মিনিট`,
-            en: `${items.length} lessons — about ${totalMinutes} minutes in total`,
+            bn: `মোট প্রায় ${totalMinutes} মিনিট`,
+            en: `About ${totalMinutes} minutes in total`,
           })}
         </h2>
       </Reveal>
