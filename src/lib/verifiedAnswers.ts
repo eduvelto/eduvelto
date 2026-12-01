@@ -7,12 +7,17 @@
 // Every answer was verified against its official source on
 // 1 Dec 2026 (verification subagent e26be22c + prior circular checks
 // recorded in MEMORY.md). Each entry shows its source link and
-// verification date on the page. Cycle labels are part of the
+// verification date on the page. Batch 01 (1 Dec 2026) added 199
+// more answers the same way — real source + verification date on
+// every entry (see src/lib/verifiedAnswers-batch01.ts for the
+// reconciliation notes). Cycle labels are part of the
 // answer — a pattern from a past cycle is never presented as the
 // current one. Numbers here are the content itself (exam patterns,
 // marks, GPA formulas) — allowed under the owner's no-numbers rule
 // (1 Dec 2026), which bans displayed COUNTS/statistics only; the
 // hub never displays how many answers it holds.
+
+import { VERIFIED_ANSWERS_BATCH01 } from './verifiedAnswers-batch01';
 
 export interface VerifiedAnswerDetail {
   labelBn: string;
@@ -337,6 +342,8 @@ export const VERIFIED_ANSWERS: VerifiedAnswer[] = [
     verifiedDate: '2026-12-01',
     relatedSlugs: ['ssc-gpa-calculation', 'medical-admission-pattern'],
   },
+  // Batch 01 expansion (1 Dec 2026): 199 more verified answers.
+  ...VERIFIED_ANSWERS_BATCH01,
 ];
 
 /** Every public route this hub adds (bn/en share the same path —
