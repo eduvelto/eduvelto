@@ -138,6 +138,13 @@ export function getPageAdType(pathname: string): PageAdType {
     return 'auth';
   }
   if (seg[0] === 'admin') return 'admin';
+  // 1 Dec 2026 (AdSense rejection audit): /ceo is the owner dashboard —
+  // an admin area. Without this branch it fell through to 'unknown' and
+  // the bottom banner rendered on the access-denied page.
+  if (seg[0] === 'ceo') return 'admin';
+  // 1 Dec 2026 (AdSense rejection audit): the certificate page is
+  // login-gated — no banner on a page whose content the reviewer cannot see.
+  if (seg[0] === 'certificate') return 'auth';
   if (seg[0] === 'quiz') {
     return seg[2] === 'result' ? 'exam-result' : 'exam';
   }
@@ -209,7 +216,11 @@ export type BannerPlacement = 'bottom-banner' | 'bottom-banner-small';
  *   (23 Nov 2026: NO ads during exams — the 22 Nov small-banner rule
  *   is superseded), AI Teacher pages (the whole page is a conversation
  *   surface), AI Assistant pages (directive §4, 23 Nov 2026 — no ads
- *   of any kind on AI conversation pages), and profile pages.
+ *   of any kind on AI conversation pages), profile pages, the owner
+ *   dashboard (/ceo), the login-gated certificate page, and book /
+ *   chapter reading pages (1 Dec 2026 AdSense rejection audit: those
+ *   pages are login-gated, so no banner on content the reviewer
+ *   cannot see).
  * - 'bottom-banner': everything else, including quiz/job RESULT pages
  *   (after the quiz ends — "quiz only AFTER the quiz ends").
  * 'bottom-banner-small' is RETAINED as a code path (type, reserve,
@@ -223,7 +234,12 @@ export function getBannerPlacementForPath(pathname: string): BannerPlacement | n
     type === 'exam' ||
     type === 'ai-teacher' ||
     type === 'ai-assistant' ||
-    type === 'profile'
+    type === 'profile' ||
+    // 1 Dec 2026 (AdSense rejection audit): book/chapter reading pages
+    // are login-gated — no banner on pages whose content the reviewer
+    // cannot see. The public library listing ('library') keeps its banner.
+    type === 'book' ||
+    type === 'chapter'
   ) {
     return null;
   }

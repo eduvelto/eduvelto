@@ -75,6 +75,12 @@ describe('getPageAdType', () => {
     expect(getPageAdType('/admin')).toBe('admin');
     expect(getPageAdType('/admin/ads')).toBe('admin');
     expect(getPageAdType('/admin/users/xyz')).toBe('admin');
+    // 1 Dec 2026 (AdSense rejection audit): /ceo is the owner dashboard —
+    // an admin area, not 'unknown'. The certificate page is login-gated.
+    expect(getPageAdType('/ceo')).toBe('admin');
+    expect(getPageAdType('/ceo/dashboard')).toBe('admin');
+    expect(getPageAdType('/bn/ceo')).toBe('admin');
+    expect(getPageAdType('/certificate')).toBe('auth');
   });
 
   it('classifies the exam flow (active quiz, exam page, result)', () => {
@@ -158,8 +164,18 @@ describe('getBannerPlacementForPath — the no-ads-during-exams enforcement poin
     expect(getBannerPlacementForPath('/profile/guardian-links')).toBeNull();
   });
 
-  it('returns null (no ads at all) on the AI assistant page (directive §4, 23 Nov 2026)', () => {
+  it('returns null on the AI assistant page (directive §4, 23 Nov 2026)', () => {
     expect(getBannerPlacementForPath('/ai-assistant')).toBeNull();
+  });
+
+  it('returns null on the owner dashboard, certificate and login-gated book pages (AdSense audit, 1 Dec 2026)', () => {
+    expect(getBannerPlacementForPath('/ceo')).toBeNull();
+    expect(getBannerPlacementForPath('/bn/ceo/dashboard')).toBeNull();
+    expect(getBannerPlacementForPath('/certificate')).toBeNull();
+    expect(getBannerPlacementForPath('/library/abc')).toBeNull();
+    expect(getBannerPlacementForPath('/books/b/chapters/c')).toBeNull();
+    // The public library listing keeps its banner.
+    expect(getBannerPlacementForPath('/library')).toBe('bottom-banner');
   });
 
   it('returns the full banner on result pages — ads only AFTER the quiz ends', () => {
