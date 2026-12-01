@@ -1596,7 +1596,8 @@ async function main() {
   }
 
   // --- Dictionary word paths (World Dictionary, 30 Nov 2026;
-  // Batch 02 expansion, 1 Dec 2026; Batch 03 expansion, 1 Dec 2026) ---
+  // Batch 02 expansion, 1 Dec 2026; Batch 03 expansion, 1 Dec 2026;
+  // Batch 04 expansion, 1 Dec 2026) ---
   // Derived from the word batch JSONs — the FIRST 5,000 word pages
   // (DICTIONARY_PRERENDER_LIMIT, owner decision 1 Dec 2026) join the
   // static-pages loop below, so they are prerendered + sitemapped like
@@ -1610,6 +1611,7 @@ async function main() {
       ...JSON.parse(readFileSync(join(root, 'src/lib/dictionary/words-batch-01.json'), 'utf8')),
       ...JSON.parse(readFileSync(join(root, 'src/lib/dictionary/words-batch-02.json'), 'utf8')),
       ...JSON.parse(readFileSync(join(root, 'src/lib/dictionary/words-batch-03.json'), 'utf8')),
+      ...JSON.parse(readFileSync(join(root, 'src/lib/dictionary/words-batch-04.json'), 'utf8')),
     ];
     dictionaryWordPaths = getDictionaryWordPaths(wordsJson).slice(0, DICTIONARY_PRERENDER_LIMIT);
     console.log(`Dictionary words: ${dictionaryWordPaths.length} paths (prerender cap ${DICTIONARY_PRERENDER_LIMIT} of ${wordsJson.length} words)`);

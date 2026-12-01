@@ -97,15 +97,15 @@ export default function DictionaryIndexPage() {
 
   return (
     <PageShell
-      titleBn="ইংরেজি–বাংলা অভিধান — ৫,০৬০টি শব্দ"
-      titleEn="English–Bangla Dictionary — 5,060 Words"
+      titleBn="ইংরেজি–বাংলা অভিধান — ৫,৪৮৫টি শব্দ"
+      titleEn="English–Bangla Dictionary — 5,485 Words"
       wide
     >
       <Breadcrumb items={[{ label: lang === 'bn' ? 'অভিধান' : 'Dictionary' }]} />
       <p style={{ fontSize: 15, lineHeight: 1.7, margin: '0 0 8px' }}>
         {t({
-          bn: '৫,০৬০টি ইংরেজি শব্দ — প্রতিটির বাংলা অর্থ, সংজ্ঞা, উদাহরণ বাক্য ও উচ্চারণ। শব্দে চাপ দিলে তার নিজের পাতা খুলবে।',
-          en: '5,060 English words — each with its Bangla meaning, definition, example sentence and pronunciation. Tap a word to open its own page.',
+          bn: '৫,৪৮৫টি ইংরেজি শব্দ — প্রতিটির বাংলা অর্থ, সংজ্ঞা, উদাহরণ বাক্য ও উচ্চারণ। শব্দে চাপ দিলে তার নিজের পাতা খুলবে।',
+          en: '5,485 English words — each with its Bangla meaning, definition, example sentence and pronunciation. Tap a word to open its own page.',
         })}
       </p>
       <p style={{ fontSize: 13, color: 'var(--muted)', margin: '0 0 16px' }}>

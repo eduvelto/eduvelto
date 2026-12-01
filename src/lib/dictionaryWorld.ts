@@ -15,13 +15,16 @@
 //   "unreviewed / AI-drafted — not verified" everywhere they appear.
 //   Only entries listed in a verification batch (verification-batch-01.json,
 //   verification-batch-02.json, verification-batch-03.json,
-//   verification-batch-04.json) may carry the "verified" status, and
+//   verification-batch-04.json, verification-batch-05.json) may carry the
+//   "verified" status, and
 //   only with a recorded source. Batch 03 covers batch-02 words verified
 //   under the 2-source bar (Oxford 5000 headword + Open English WordNet
 //   2025 + English Wiktionary agreeing; see the verification-batch-03.json
 //   records, which name their sources). Batch 04 covers batch-03 words
 //   (NGSL headword + Open English WordNet 2025 + English Wiktionary
-//   agreeing; see verification-batch-04.json).
+//   agreeing; see verification-batch-04.json). Batch 05 covers batch-04
+//   words (NAWL headword + Open English WordNet 2025 + English Wiktionary
+//   agreeing; see verification-batch-05.json).
 // - NEVER copy Cambridge / Oxford / Merriam-Webster / Collins copyrighted
 //   databases, definitions, audio or proprietary content. Original
 //   Eduvelto content + legally permitted / licensed sources only, with
@@ -32,6 +35,7 @@ import VERIFICATION_BATCH_01 from './dictionary/verification-batch-01.json';
 import VERIFICATION_BATCH_02 from './dictionary/verification-batch-02.json';
 import VERIFICATION_BATCH_03 from './dictionary/verification-batch-03.json';
 import VERIFICATION_BATCH_04 from './dictionary/verification-batch-04.json';
+import VERIFICATION_BATCH_05 from './dictionary/verification-batch-05.json';
 
 // ---------------------------------------------------------------------------
 // Verification status
@@ -214,6 +218,7 @@ const VERIFICATION_MAP: ReadonlyMap<string, VerificationRecord> = new Map(
       ...VERIFICATION_BATCH_02,
       ...VERIFICATION_BATCH_03,
       ...VERIFICATION_BATCH_04,
+      ...VERIFICATION_BATCH_05,
     ] as unknown as VerificationRecord[]
   ).map((r) => [r.w.toLowerCase(), r]),
 );
@@ -249,6 +254,11 @@ export const VERIFIED_BATCH_03_COUNT = (
 /** Number of entries verified in batch 04 (batch-03 NGSL words, 2-source bar). */
 export const VERIFIED_BATCH_04_COUNT = (
   VERIFICATION_BATCH_04 as unknown as VerificationRecord[]
+).length;
+
+/** Number of entries verified in batch 05 (batch-04 NAWL words, 2-source bar). */
+export const VERIFIED_BATCH_05_COUNT = (
+  VERIFICATION_BATCH_05 as unknown as VerificationRecord[]
 ).length;
 
 /** Total verified entries across all batches (the honest verified count). */
@@ -446,5 +456,5 @@ export const DICTIONARY_BRAND = {
   goldSoft: '#FBF3DF',
 } as const;
 
-/** Total seed entries (B2's batch 01 + batch 02 + batch 03). The honest live-entry count. */
-export const DICTIONARY_SEED_COUNT = 5060;
+/** Total seed entries (batch 01 + batch 02 + batch 03 + batch 04). The honest live-entry count. */
+export const DICTIONARY_SEED_COUNT = 5485;

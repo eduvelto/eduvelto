@@ -1,0 +1,3343 @@
+[
+{
+"w": "abdominal",
+"pos": "n",
+"def": "the muscles of the abdomen",
+"bn": "পেটের",
+"ex": "Sit-ups strengthen the abdominal muscles.",
+"ipa": "/æbˈdɒm.ə.nl̩/"
+},
+{
+"w": "absorption",
+"pos": "n",
+"def": "(chemistry) a process in which one substance permeates another; a fluid permeates or is dissolved by a liquid or solid",
+"bn": "শোষণক্রিয়া",
+"ex": "the absorption of photons by atoms or molecules",
+"ipa": "/əbˈsɔːp.ʃn̩/"
+},
+{
+"w": "acceleration",
+"pos": "n",
+"def": "The act of accelerating, or the state of being accelerated; increase of motion or action; as opposed to retardation or deceleration.",
+"bn": "ত্বরণ",
+"ex": "The boosters produce an acceleration of 20 metres per second per second.",
+"ipa": "/æk.ˌsɛl.ə.ˈɹeɪ.ʃən/"
+},
+{
+"w": "acidic",
+"pos": "adj",
+"def": "Having a pH less than 7, or being sour, or having the strength to neutralize alkalis, or turning a litmus paper red.",
+"bn": "আম্লিক",
+"ex": "The swampland is an extensive pegasse swamp, which is rich in organic matter and intensely acidic",
+"ipa": "/əˈsɪdɪk/"
+},
+{
+"w": "actively",
+"pos": "adv",
+"def": "In an active manner.",
+"bn": "সক্রিয়ভাবে",
+"ex": "He was actively listening."
+},
+{
+"w": "adaptive",
+"pos": "adj",
+"def": "having a capacity for adaptation",
+"bn": "অভিযোজিত",
+"ex": "the adaptive coloring of a chameleon",
+"ipa": "/əˈdæp.tɪv/"
+},
+{
+"w": "aerosol",
+"pos": "n",
+"def": "A mixture of fine solid particles or liquid droplets suspended in a gaseous medium.",
+"bn": "এরোসল",
+"ex": "Examples of common aerosols are mist, fog, and smoke",
+"ipa": "/ˈɛəɹəsɒl/"
+},
+{
+"w": "affirm",
+"pos": "v",
+"def": "establish or strengthen as with new evidence or facts",
+"bn": "নিশ্চিত প্রত্যয় দিয়ে বলা",
+"ex": "The evidence supports the defendant",
+"ipa": "/əˈfɜːm/"
+},
+{
+"w": "afterward",
+"pos": "adv",
+"def": "happening at a time subsequent to a reference time",
+"bn": "পরে",
+"ex": "he's going to the store but he'll be back here later",
+"ipa": "/ˈɑːftə.wəd/"
+},
+{
+"w": "aggregate",
+"pos": "n",
+"def": "A mass, assemblage, or sum of particulars; something consisting of elements but considered as a whole.",
+"bn": "মোট",
+"ex": "The aggregate of the scores was 500."
+},
+{
+"w": "airplane",
+"pos": "n",
+"def": "A powered heavier-than-air aircraft with fixed wings.",
+"bn": "বিমান",
+"ex": "the flight was delayed due to trouble with the airplane",
+"ipa": "/ˈɛəpleɪn/"
+},
+{
+"w": "algebra",
+"pos": "n",
+"def": "the mathematics of generalized arithmetical operations",
+"bn": "বীজগণিত",
+"ex": "Also the rule of false position, with dyuers examples not only vulgar, but some appertaynyng to the rule of Algeber",
+"ipa": "/ˈæl.dʒɪ.bɹə/"
+},
+{
+"w": "algorithm",
+"pos": "n",
+"def": "a precise rule (or set of rules) specifying how to solve some problem",
+"bn": "কলনবিধি",
+"ex": "Mark Zuckerberg: No, I need the algorithm you used to rank chess players. / Eduardo Saverin: Are you OK? / Mark Zuckerberg: We're ranking girls",
+"ipa": "/ˈælɡəɹɪðm̩/"
+},
+{
+"w": "altitude",
+"pos": "n",
+"def": "The absolute height of a location, usually measured from sea level.",
+"bn": "উচ্চতা",
+"ex": "As the altitude increases, the temperature gets lower, so remember to bring warm clothes to the mountains.",
+"ipa": "/ˈælt.ɪˌtjuːd/"
+},
+{
+"w": "aluminum",
+"pos": "n",
+"def": "A metallic chemical element (symbol Al) with an atomic number of 13.",
+"bn": "অ্যালুমিনিয়াম",
+"ex": "The window frames are made of aluminum.",
+"ipa": "/ə.ˈluː.mɨ.nəm/"
+},
+{
+"w": "amino",
+"pos": "n",
+"def": "the radical -NH2",
+"bn": "অ্যামিনো",
+"ex": "The amino group is written as -NH2.",
+"ipa": "/əˈmiːnəʊ/"
+},
+{
+"w": "amongst",
+"pos": "prep",
+"def": "Denotes a mingling or intermixing with distinct or separable objects. See usage note at amidst.",
+"bn": "মধ্যে",
+"ex": "Janek feels very at ease amongst his friends, but gets incredibly nervous when meeting new people.",
+"ipa": "/əˈmʌŋst/"
+},
+{
+"w": "amplitude",
+"pos": "n",
+"def": "The maximum absolute value of the vertical component of a curve or function, especially one that is periodic.",
+"bn": "বিস্তার",
+"ex": "The amplitude of the wave increased as the wind grew stronger.",
+"ipa": "/ˈæm.plɪ.tud/"
+},
+{
+"w": "anthropology",
+"pos": "n",
+"def": "the social science that studies the origins and social relationships of human beings",
+"bn": "নৃতত্ব",
+"ex": "According to anthropology, there are six basic patterns of kinship terminology or kin naming systems",
+"ipa": "/ˌænθɹəˈpɒlədʒi/"
+},
+{
+"w": "anti",
+"pos": "n",
+"def": "A person opposed to a concept or principle.",
+"bn": "বিরুদ্ধ",
+"ex": "the antis smelled victory after a long battle",
+"ipa": "/ˈæn.ti/"
+},
+{
+"w": "antibiotic",
+"pos": "n",
+"def": "Any substance that can destroy or inhibit the growth of bacteria and similar microorganisms, generally transported by the lymphatic system.",
+"bn": "জীবাণুধ্বংসী",
+"ex": "when antibiotics were first discovered they were called wonder drugs",
+"ipa": "/ˌæn.taɪ.baɪˈɒt.ɪk/"
+},
+{
+"w": "antibody",
+"pos": "n",
+"def": "A protein produced by B-lymphocytes that binds to a specific antigen.",
+"bn": "অ্যান্টিবডি",
+"ex": "Each antibody binds to one specific antigen."
+},
+{
+"w": "antiquity",
+"pos": "n",
+"def": "The historical period preceding the Middle Ages (c. 500-1500), primarily relating to European history.",
+"bn": "প্রাচীনত্ব",
+"ex": "Cicero was an eloquent orator of antiquity.",
+"ipa": "/ænˈtɪk.wɪ.ti/"
+},
+{
+"w": "appendix",
+"pos": "n",
+"def": "supplementary material that is collected and appended at the back of a book",
+"bn": "পরিশিষ্ট",
+"ex": "The full data tables are printed in the appendix.",
+"ipa": "/əˈpɛn.dɪks/"
+},
+{
+"w": "applause",
+"pos": "n",
+"def": "The act of applauding; approbation and praise publicly expressed by the clapping of hands, stamping or tapping of the feet, acclamation, huzzas, or other means; marked commendation.",
+"bn": "হাততালি",
+"ex": "The speech ended in loud applause.",
+"ipa": "/əˈplɔːz/"
+},
+{
+"w": "approximate",
+"pos": "v",
+"def": "be close or similar",
+"bn": "প্রায় সদৃশ",
+"ex": "Her results approximate my own"
+},
+{
+"w": "approximation",
+"pos": "n",
+"def": "an approximate calculation of quantity or degree or worth",
+"bn": "প্রায় সঠিক মান",
+"ex": "an estimate of what it would cost",
+"ipa": "/əˌpɹɒksɪˈmeɪʃn/"
+},
+{
+"w": "archaeology",
+"pos": "n",
+"def": "the branch of anthropology that studies prehistoric people and their cultures",
+"bn": "পুরাতত্ত্ব",
+"ex": "The building's developers have asked for some archaeology to be undertaken",
+"ipa": "/ˌɑː.kiˈɒ.lə.dʒi/"
+},
+{
+"w": "artifact",
+"pos": "n",
+"def": "An object made or shaped by human hand or labor.",
+"bn": "হস্তনির্মিত বস্তু",
+"ex": "The spot on his lung turned out to be an artifact of the X-ray process.",
+"ipa": "/ˈɑːtɪfækt/"
+},
+{
+"w": "athletic",
+"pos": "adj",
+"def": "relating to or befitting athletics or athletes",
+"bn": "ক্রীড়াবিষয়ক",
+"ex": "Are you a member of the American Athletic Association?",
+"ipa": "/æθˈlɛt.ɪk/"
+},
+{
+"w": "atom",
+"pos": "n",
+"def": "The smallest possible amount of matter which still retains its identity as a chemical element, now known to consist of a nucleus surrounded by electrons.",
+"bn": "পরমাণু",
+"ex": "In a Venn diagram, an atom is depicted as an area circumscribed by lines but not cut by any line.",
+"ipa": "/ˈatəm/"
+},
+{
+"w": "atomic",
+"pos": "adj",
+"def": "of or relating to or comprising atoms",
+"bn": "পরমাণুসংক্রান্ত",
+"ex": "A stream of atomic hydrogen is emitted.",
+"ipa": "/əˈtɔm.ɪk/"
+},
+{
+"w": "axiom",
+"pos": "n",
+"def": "A seemingly self-evident or necessary truth which is based on assumption; a principle or proposition which cannot actually be proved or disproved.",
+"bn": "সবর্জনবিদিত নীতি",
+"ex": "The axioms of political economy cannot be considered absolute truths.",
+"ipa": "/ˈaks.ɪ.əm/"
+},
+{
+"w": "axis",
+"pos": "n",
+"def": "in World War II the alliance of Germany and Italy in 1936 which later included Japan and other nations",
+"bn": "অক্ষ",
+"ex": "The Earth rotates once a day on its axis",
+"ipa": "/ˈæksəs/"
+},
+{
+"w": "backward",
+"pos": "adj",
+"def": "directed or facing toward the back or rear",
+"bn": "অনগ্রসর",
+"ex": "They left without a backward glance.",
+"ipa": "/ˈbæk.wə(ɹ)d/"
+},
+{
+"w": "bacterial",
+"pos": "adj",
+"def": "Of, relating to, or caused by bacteria.",
+"bn": "ব্যাকটেরিয়া",
+"ex": "bacterial infection",
+"ipa": "/[bækˈtɪəɹɪəɫ]/"
+},
+{
+"w": "bang",
+"pos": "n",
+"def": "A sudden percussive noise.",
+"bn": "সশব্দে প্রবল আঘাত করা",
+"ex": "When he struck it with a hammer, there was a loud bang.",
+"ipa": "/bæŋ(ɡ)/"
+},
+{
+"w": "basin",
+"pos": "n",
+"def": "A shallow bowl used for a single serving of a drink or liquidy food",
+"bn": "গামলা",
+"ex": "she mixed the dough in a large basin",
+"ipa": "/ˈbeɪsɪn/"
+},
+{
+"w": "behavioral",
+"pos": "adj",
+"def": "Of or relating to behavior.",
+"bn": "আচরণগত",
+"ex": "behavioral sciences"
+},
+{
+"w": "bilingual",
+"pos": "n",
+"def": "A person who is able to use two languages.",
+"bn": "দ্বিভাষিক",
+"ex": "As a bilingual, she speaks both English and Bangla fluently.",
+"ipa": "/baɪˈlɪŋ.ɡju.əl/"
+},
+{
+"w": "binary",
+"pos": "n",
+"def": "A satellite system consisting of two stars or other bodies orbiting each other.",
+"bn": "দ্বৈত",
+"ex": "the same source code can be compiled to produce different binaries for different operating systems",
+"ipa": "/ˈbaɪ.nə.ɹɪ/"
+},
+{
+"w": "biodiversity",
+"pos": "n",
+"def": "The diversity (number and variety of species) of plant and animal life within a region.",
+"bn": "জীব বৈচিত্র্য",
+"ex": "a high level of biodiversity is desirable",
+"ipa": "/ˌbaɪoʊdɑɪˈvɚsəti/"
+},
+{
+"w": "biologist",
+"pos": "n",
+"def": "(biology) a scientist who studies living organisms",
+"bn": "জীববিজ্ঞানী",
+"ex": "Not long ago, it was difficult to produce photographs of tiny creatures with every part in focus"
+},
+{
+"w": "bodily",
+"pos": "adj",
+"def": "Of, relating to, or concerning the body.",
+"bn": "শারীরিক",
+"ex": "His bodily deficiencies were a heavy burden to him.",
+"ipa": "/ˈbɒdɪli/"
+},
+{
+"w": "bracket",
+"pos": "n",
+"def": "Any of the characters \"(\", \")\", \"[\", \"]\", \"{\", \"}\", \"<\" and \">\", used in pairs to enclose parenthetic remarks, sections of mathematical expressions, etc.",
+"bn": "দেওয়ালে ঝোলানো তাক",
+"ex": "taxpayers in the $50,000 to $70,000 bracket",
+"ipa": "/ˈbɹækɪt/"
+},
+{
+"w": "bucket",
+"pos": "n",
+"def": "a roughly cylindrical vessel that is open at the top",
+"bn": "বালতি",
+"ex": "I need a bucket to carry the water from the well.",
+"ipa": "/ˈbʌkɪt/"
+},
+{
+"w": "bundle",
+"pos": "n",
+"def": "A package wrapped or tied up for carrying.",
+"bn": "বোঁচকা",
+"ex": "This software bundle includes a wordprocessor, a spreadsheet, and two games.",
+"ipa": "/ˈbʌnd(ə)l/"
+},
+{
+"w": "calcium",
+"pos": "n",
+"def": "The chemical element (Symbol Ca), with an atomic number 20. It is a soft, silvery-white alkaline earth metal which occurs naturally as carbonate in limestone and as silicate in many rocks.",
+"bn": "ক্যালসিয়াম",
+"ex": "Oxygen levels on Earth skyrocketed 2.4 billion years ago, when cyanobacteria evolved photosynthesis",
+"ipa": "/ˈkælsi.əm/"
+},
+{
+"w": "calculator",
+"pos": "n",
+"def": "A mechanical or electronic device that performs mathematical calculations.",
+"bn": "ক্যালকুলেটর",
+"ex": "The calculator on a bookkeeper's desk in the 1950s was an adding machine with mechanical guts",
+"ipa": "/kæl.kjə.leɪ.təɹ/"
+},
+{
+"w": "calculus",
+"pos": "n",
+"def": "a hard lump produced by the concretion of mineral salts; found in hollow organs or ducts of the body",
+"bn": "পাথুরি",
+"ex": "renal calculi can be very painful",
+"ipa": "/ˈkæl.kjʊ.ləs/"
+},
+{
+"w": "capillary",
+"pos": "n",
+"def": "Any of the small blood vessels that connect arteries to veins.",
+"bn": "কৈশিক",
+"ex": "A capillary is the smallest type of blood vessel.",
+"ipa": "/kəˈpɪ.lə.ɹi/"
+},
+{
+"w": "carrier",
+"pos": "n",
+"def": "A person or object that carries someone or something else.",
+"bn": "বহনকারী",
+"ex": "the bonds were transmitted by carrier",
+"ipa": "/ˈkæ.ɹɪ.ə/"
+},
+{
+"w": "censor",
+"pos": "n",
+"def": "One who censures or condemns.",
+"bn": "বিবাচন",
+"ex": "The Ancient Roman censors were part of the cursus honorum, a series of public offices held during a political career, like consuls and praetors",
+"ipa": "/ˈsɛnsə/"
+},
+{
+"w": "characterization",
+"pos": "n",
+"def": "a graphic or vivid verbal description",
+"bn": "বৈশিষ্ট্য",
+"ex": "too often the narrative was interrupted by long word pictures"
+},
+{
+"w": "chemotherapy",
+"pos": "n",
+"def": "Any chemical treatment intended to be therapeutic with respect to a disease state.",
+"bn": "কেমোথেরাপি",
+"ex": "She received chemotherapy to treat the cancer."
+},
+{
+"w": "chess",
+"pos": "n",
+"def": "A board game for two players with each beginning with sixteen chess pieces moving according to fixed rules across a chessboard with the objective to checkmate the opposing king.",
+"bn": "দাবাখেলা",
+"ex": "the balks are laid and covered with chesses to within 1 foot of the trestle",
+"ipa": "/t͡ʃɛs/"
+},
+{
+"w": "chloride",
+"pos": "n",
+"def": "Any salt of hydrochloric acid, such as sodium chloride, or any binary compound of chlorine and another element or radical",
+"bn": "ক্লোরিনের যৌগ",
+"ex": "Sodium chloride is the chemical name for table salt.",
+"ipa": "/ˈklɔːɹaɪd/"
+},
+{
+"w": "chromosome",
+"pos": "n",
+"def": "A linear arrangement of condensed DNA and associated proteins (such as chaperone proteins) which contains the genetic material (genome) of an organism.",
+"bn": "ক্রোমোসোম",
+"ex": "Chromosomes store genetic information.",
+"ipa": "/ˈkɹəʊ.məˌsəʊm/"
+},
+{
+"w": "circa",
+"pos": "prep",
+"def": "about, approximately",
+"bn": "প্রায়",
+"ex": "Julius Caesar visited this area circa 50 BC.",
+"ipa": "/ˈsɜːkə/"
+},
+{
+"w": "clay",
+"pos": "n",
+"def": "A mineral substance made up of small crystals of silica and alumina, that is ductile when moist; the material of pre-fired ceramics.",
+"bn": "মৃত্তিকা",
+"ex": "The French Open is played on clay.",
+"ipa": "/kleɪ/"
+},
+{
+"w": "clone",
+"pos": "n",
+"def": "A living organism (originally a plant) produced asexually from a single ancestor, to which it is genetically identical.",
+"bn": "ক্লোন",
+"ex": "This new species is a clone of the mimosa plant",
+"ipa": "/kləʊn/"
+},
+{
+"w": "coefficient",
+"pos": "n",
+"def": "A number, value or item that serves as a measure of some property or characteristic.",
+"bn": "সহগ",
+"ex": "Definition 3.7. A lattice Λ is called an integral lattice if its Gram matrix has coefficients in ℤ",
+"ipa": "/ˌkəʊ.iˈfɪʃn̩t/"
+},
+{
+"w": "coherent",
+"pos": "adj",
+"def": "Orderly, logical and consistent.",
+"bn": "সুসঙ্গত",
+"ex": "a coherent argument",
+"ipa": "/koːˈhiɹənt/"
+},
+{
+"w": "comma",
+"pos": "n",
+"def": "The punctuation mark ⟨,⟩ used to indicate a set off parts of a sentence or between elements of a list.",
+"bn": "কমা",
+"ex": "Use a comma to separate the items in a list.",
+"ipa": "/ˈkɒm.ə/"
+},
+{
+"w": "communicative",
+"pos": "adj",
+"def": "of or relating to communication",
+"bn": "মনের কথা প্রকাশ করতে ইচ্ছুক",
+"ex": "communicative arts"
+},
+{
+"w": "compact",
+"pos": "n",
+"def": "An agreement or contract.",
+"bn": "পারস্পরিক শর্ত",
+"ex": "The two nations signed a compact on trade.",
+"ipa": "/kəmˈpækt/"
+},
+{
+"w": "composite",
+"pos": "n",
+"def": "a conceptual whole made up of complicated and related parts",
+"bn": "বিমিশ্র",
+"ex": "the complex of shopping malls, houses, and roads created a new town",
+"ipa": "/ˈkɒmpəzɪt/"
+},
+{
+"w": "comprehension",
+"pos": "n",
+"def": "an ability to understand the meaning or importance of something (or the knowledge acquired as a result)",
+"bn": "বোধশক্তি",
+"ex": "how you can do that is beyond my comprehension",
+"ipa": "/kɒmpɹɪˈhɛnʃn̩/"
+},
+{
+"w": "computation",
+"pos": "n",
+"def": "the procedure of calculating; determining something by mathematical or logical methods",
+"bn": "গণনা",
+"ex": "The computation of the total took only a few seconds."
+},
+{
+"w": "conceptual",
+"pos": "adj",
+"def": "being or characterized by concepts or their formation",
+"bn": "ধারণাগত",
+"ex": "We defined a conceptual model before designing the real thing.",
+"ipa": "/kənˈsɛptjʊəl/"
+},
+{
+"w": "conditional",
+"pos": "adj",
+"def": "qualified by reservations",
+"bn": "শর্তযুক্ত",
+"ex": "I made my son a conditional promise: I would buy him a bike if he kept his room tidy.",
+"ipa": "/kənˈdɪʃənəl/"
+},
+{
+"w": "conduction",
+"pos": "n",
+"def": "The conveying of heat or electricity through material.",
+"bn": "পরিবহন",
+"ex": "Metals allow the conduction of heat.",
+"ipa": "/kənˈdʌkʃən/"
+},
+{
+"w": "cone",
+"pos": "n",
+"def": "Anything shaped like a cone.",
+"bn": "শঙ্কু",
+"ex": "The children ate ice cream from a cone.",
+"ipa": "/kəʊn/"
+},
+{
+"w": "confound",
+"pos": "v",
+"def": "be confusing or perplexing to; cause to be unable to think clearly",
+"bn": "হতবুদ্ধি করা",
+"ex": "These questions confuse even the experts",
+"ipa": "/kənˈfaʊnd/"
+},
+{
+"w": "congruent",
+"pos": "adj",
+"def": "Corresponding in character; congruous",
+"bn": "সর্বসম",
+"ex": "The two triangles are congruent in shape and size.",
+"ipa": "/ˈkɒŋ.ɡɹuː.ənt/"
+},
+{
+"w": "connector",
+"pos": "n",
+"def": "an instrumentality that connects",
+"bn": "সংযোজক",
+"ex": "he soldered the connection"
+},
+{
+"w": "connotation",
+"pos": "n",
+"def": "A meaning of a word or phrase that is suggested or implied, as opposed to a denotation, or literal meaning. A characteristic of words or phrases, or of the contexts that words and phrases are used in.",
+"bn": "সংজ্ঞা",
+"ex": "The two expressions \"the morning star\" and \"the evening star\" have different connotations but the same denotation (i.e. the planet Venus).",
+"ipa": "/ˌkɒnəˈteɪʃən/"
+},
+{
+"w": "consonant",
+"pos": "n",
+"def": "A sound that results from the passage of air through restrictions of the oral cavity; any sound that is not the dominant sound of a syllable, the dominant sound generally being a vowel.",
+"bn": "সংগতিপূর্ণ",
+"ex": "The 19 unquestionable consonants in the English alphabet are B, C, D, F, G, H, J, K, L, M, N, P, Q, R, S, T, V, X, Z.",
+"ipa": "/ˈkɒn.sə.nənt/"
+},
+{
+"w": "constrain",
+"pos": "v",
+"def": "To keep within close bounds; to confine.",
+"bn": "বলপ্রয়োগ করে কিছু করানো",
+"ex": "This holds the local until the express passengers change trains",
+"ipa": "/kənˈstɹeɪn/"
+},
+{
+"w": "continuity",
+"pos": "n",
+"def": "uninterrupted connection or union",
+"bn": "ধারাবাহিকতা",
+"ex": "Considerable continuity of attention is needed to read German philosophy.",
+"ipa": "/ˌkɒntɪˈnjuːəti/"
+},
+{
+"w": "contour",
+"pos": "n",
+"def": "A line on a map or chart delineating those points which have the same altitude or other plotted quantity: a contour line or isopleth.",
+"bn": "বহিরবয়ব",
+"ex": "he could barely make out their shapes",
+"ipa": "/-tɔː(ɹ)/"
+},
+{
+"w": "contradict",
+"pos": "v",
+"def": "To deny the truth of (a statement or statements).",
+"bn": "সত্যতা অস্বীকার করা",
+"ex": "The board opposed his motion",
+"ipa": "/kɒntɹəˈdɪkt/"
+},
+{
+"w": "contradictory",
+"pos": "n",
+"def": "Either of a pair of propositions, that cannot both be true or both be false.",
+"bn": "পরস্পরবিরোধী",
+"ex": "The two statements are contradictory, so they cannot both be true.",
+"ipa": "/ˌkɑntɹəˈdɪktəɹi/"
+},
+{
+"w": "converge",
+"pos": "v",
+"def": "be adjacent or come together",
+"bn": "মিলিত হওয়া",
+"ex": "The lines converge at this point",
+"ipa": "/kən.ˈvɜːdʒ/"
+},
+{
+"w": "convergence",
+"pos": "n",
+"def": "the occurrence of two or more things coming together",
+"bn": "অভিসরণ",
+"ex": "We built a homestead at the convergence of two rivers",
+"ipa": "/kɒnˈvɜː(ɹ)d͡ʒəns/"
+},
+{
+"w": "cord",
+"pos": "n",
+"def": "a line made of twisted fibers or threads",
+"bn": "দড়া",
+"ex": "He looped some cord around his fingers.",
+"ipa": "/kɔːd/"
+},
+{
+"w": "coronary",
+"pos": "n",
+"def": "Any of the coronary vessels; a coronary artery or coronary vein.",
+"bn": "মুকুটাকার",
+"ex": "Manny had a coronary last week, followed by a triple bypass",
+"ipa": "/ˈkɒɹən(ə)ɹi/"
+},
+{
+"w": "corpus",
+"pos": "n",
+"def": "A collection of writings, often on a specific topic, of a specific genre, from a specific demographic or a particular author, etc.",
+"bn": "নির্দিষ্ট কোনো বিষয়ের ওপর রচনা সংকলন",
+"ex": "he edited the Hemingway corpus",
+"ipa": "/ˈkɔːpəs/"
+},
+{
+"w": "cortex",
+"pos": "n",
+"def": "The outer layer of an internal organ or body structure, such as the kidney or the brain.",
+"bn": "কর্টেক্স",
+"ex": "The cerebral cortex controls thought and memory.",
+"ipa": "/ˈkɔːtɛks/"
+},
+{
+"w": "cyclic",
+"pos": "adj",
+"def": "Having chains of atoms arranged in a ring.",
+"bn": "চক্রাকারে আবর্তনশীল",
+"ex": "Benzene and cyclohexane are both cyclic compounds.",
+"ipa": "/ˈsaɪklɪk/"
+},
+{
+"w": "cylinder",
+"pos": "n",
+"def": "A solid figure bounded by a cylinder and two parallel planes intersecting the cylinder.",
+"bn": "নল",
+"ex": "A big greyish rounded bulk, the size, perhaps, of a bear, was rising slowly and painfully out of the cylinder",
+"ipa": "/ˈsɪlɪndə(ɹ)/"
+},
+{
+"w": "damp",
+"pos": "n",
+"def": "nucleotide derived from adenine with a deoxyribose sugar and a phosphate group",
+"bn": "আর্দ্র",
+"ex": "What means this chilling damp that clings around me! / Why do I tremble thus!",
+"ipa": "/dæmp/"
+},
+{
+"w": "decay",
+"pos": "n",
+"def": "The process or result of being gradually decomposed.",
+"bn": "স্বাস্থ্য",
+"ex": "the corpse was in an advanced state of decay",
+"ipa": "/dɪˈkeɪ/"
+},
+{
+"w": "deceive",
+"pos": "v",
+"def": "be false to; be dishonest with",
+"bn": "ভুল ধারণা সৃষ্টি করা",
+"ex": "The insurance company deceived me when they told me they were covering my house",
+"ipa": "/dɪˈsiːv/"
+},
+{
+"w": "deflection",
+"pos": "n",
+"def": "a twist or aberration; especially a perverse or abnormal way of judging or acting",
+"bn": "পথবিচ্যুতি",
+"ex": "a diversion from the main highway",
+"ipa": "/dɪˈflɛkʃən/"
+},
+{
+"w": "degrade",
+"pos": "v",
+"def": "reduce the level of land, as by erosion",
+"bn": "পদের অবনতি ঘটানো",
+"ex": "She tends to put down younger women colleagues",
+"ipa": "/diˈɡɹeɪd/"
+},
+{
+"w": "delta",
+"pos": "n",
+"def": "A landform at the mouth of a river where it empties into a body of water.",
+"bn": "গ্রীক বর্ণমালার চতুর্থ অক্ষর",
+"ex": "This will slow the main code path down, but only by delta.",
+"ipa": "/ˈdɛltə/"
+},
+{
+"w": "demonstrator",
+"pos": "n",
+"def": "a teacher or teacher's assistant who demonstrates the principles that are being taught",
+"bn": "প্রদর্শনকারী",
+"ex": "The demonstrator showed the class how the experiment works.",
+"ipa": "/ˈdɛmənstɹeɪtə(ɹ)/"
+},
+{
+"w": "denominator",
+"pos": "n",
+"def": "the divisor of a fraction",
+"bn": "হর",
+"ex": "In the fraction 3/4, the denominator is 4.",
+"ipa": "/dɪˈnɒmɪneɪtə(ɹ)/"
+},
+{
+"w": "denote",
+"pos": "v",
+"def": "be a sign or indication of",
+"bn": "চিহ্নিত করা",
+"ex": "Her smile denoted that she agreed",
+"ipa": "/dɪˈnəʊt/"
+},
+{
+"w": "derivative",
+"pos": "n",
+"def": "A chemical derived from another.",
+"bn": "ব্যুৎপন্ন",
+"ex": "‘electricity’ is a derivative of ‘electric’",
+"ipa": "/dɪˈɹɪvətɪv/"
+},
+{
+"w": "descendent",
+"pos": "n",
+"def": "a person considered as descended from some ancestor",
+"bn": "বংশধর",
+"ex": "Traces of the answer, I submit, are to be discerned in all writings by the daughters of Sappho or the descendents of the tenth muse"
+},
+{
+"w": "descriptor",
+"pos": "n",
+"def": "the phonological or orthographic sound or appearance of a word that can be used to describe or identify something",
+"bn": "বর্ণনাকারী",
+"ex": "the inflected forms of a word can be represented by a stem and a list of inflections to be attached",
+"ipa": "/dɪˈskɹɪptə(ɹ)/"
+},
+{
+"w": "developmental",
+"pos": "adj",
+"def": "of or relating to or constituting development",
+"bn": "বিবর্তনশীল",
+"ex": "Developmental psychology studies how the mind forms as children and adolescents grow.",
+"ipa": "/dɪˌvɛləpˈmɛntəl/"
+},
+{
+"w": "deviation",
+"pos": "n",
+"def": "For interval variables and ratio variables, a measure of difference between the observed value and the mean.",
+"bn": "বিপথগমন",
+"ex": "the deviation from the mean",
+"ipa": "/diviˈeɪʃən/"
+},
+{
+"w": "diagnostic",
+"pos": "adj",
+"def": "concerned with diagnosis; used for furthering diagnosis",
+"bn": "রোগনির্ণয়সংক্রান্ত",
+"ex": "a diagnostic reading test",
+"ipa": "/daɪəˈɡnɒstɪk/"
+},
+{
+"w": "dialect",
+"pos": "n",
+"def": "the usage or vocabulary that is characteristic of a specific group of people",
+"bn": "উপভাষা",
+"ex": "Home computers in the 1980s had many incompatible dialects of BASIC.",
+"ipa": "/ˈdaɪ.əˌlɛkt/"
+},
+{
+"w": "diameter",
+"pos": "n",
+"def": "Any straight line between two points on the circumference of a circle that passes through the centre/center of the circle.",
+"bn": "ব্যাস",
+"ex": "The diameter of the circle is 10 centimetres.",
+"ipa": "/daɪˈæmɪtə(ɹ)/"
+},
+{
+"w": "differential",
+"pos": "n",
+"def": "A qualitative or quantitative difference between similar or comparable things",
+"bn": "পার্থক্যমুলক",
+"ex": "If f(x) = x^2, the differential of f is the function \\operatorname{d",
+"ipa": "/[dɪfəˈɹənʃəɫ]/"
+},
+{
+"w": "differentiation",
+"pos": "n",
+"def": "The process of determining the derived function of a function.",
+"bn": "বিভেদ",
+"ex": "it is necessary to make a distinction between love and infatuation"
+},
+{
+"w": "diffusion",
+"pos": "n",
+"def": "The spread of cultural or linguistic practices, or social institutions, in one or more communities.",
+"bn": "আশ্লেষ",
+"ex": "the dispersion of the troops",
+"ipa": "/dɪˈfjuːʒən/"
+},
+{
+"w": "dilute",
+"pos": "adj",
+"def": "reduced in strength or concentration or quality or purity",
+"bn": "হালকা করা",
+"ex": "Clean the panel with a dilute, neutral cleaner.",
+"ipa": "/daɪˈljuːt/"
+},
+{
+"w": "dimensional",
+"pos": "adj",
+"def": "Having dimension or dimensions; three-dimensional.",
+"bn": "আয়তন",
+"ex": "never matures as a dimensional character: he is pasty, bland, faceless",
+"ipa": "/-ʃnəl/"
+},
+{
+"w": "dioxide",
+"pos": "n",
+"def": "Any oxide containing two oxygen atoms in each molecule.",
+"bn": "ডাইঅক্সাইড",
+"ex": "Discoid lesions and minor subacute involvement may be controlled by freezing with carbon dioxide or a course of atabrine",
+"ipa": "/daɪˈɒksaɪd/"
+},
+{
+"w": "directive",
+"pos": "n",
+"def": "a pronouncement encouraging or banning some activity",
+"bn": "নির্দেশ",
+"ex": "the boss loves to send us directives",
+"ipa": "/daɪˈɹɛk.tɪv/"
+},
+{
+"w": "discrete",
+"pos": "adj",
+"def": "constituting a separate entity or part",
+"bn": "স্বতন্ত্র",
+"ex": "a government with three discrete divisions",
+"ipa": "/dɪsˈkɹiːt/"
+},
+{
+"w": "displacement",
+"pos": "n",
+"def": "The act of displacing, or the state of being displaced; a putting out of place.",
+"bn": "স্থানচ্যুতি",
+"ex": "The displacement of the villagers began after the flood.",
+"ipa": "/dɪsˈpleɪsmɪnt/"
+},
+{
+"w": "dissection",
+"pos": "n",
+"def": "A minute and detailed examination or analysis",
+"bn": "ব্যবচ্ছেদ",
+"ex": "Her dissection of the argument revealed its weak points.",
+"ipa": "/daɪˈsɛkʃən/"
+},
+{
+"w": "dissertation",
+"pos": "n",
+"def": "A formal exposition of a subject, especially a research paper that students write in order to complete the requirements for a doctoral degree; a thesis.",
+"bn": "গবেষণামূলক প্রবন্ধ",
+"ex": "She spent three years writing her doctoral dissertation",
+"ipa": "/ˌdɪsəˈteɪʃən/"
+},
+{
+"w": "disturbance",
+"pos": "n",
+"def": "activity that is a malfunction, intrusion, or interruption",
+"bn": "শান্তিভঙ্গ",
+"ex": "That guy causes a lot of trouble, you know, he's such a disturbance.",
+"ipa": "/dɪˈstɜːbn̩s/"
+},
+{
+"w": "domination",
+"pos": "n",
+"def": "social control by dominating",
+"bn": "আধিপত্য",
+"ex": "The soldiers took cover behind a ruined building.",
+"ipa": "/ˌdɒməˈneɪʃən/"
+},
+{
+"w": "dye",
+"pos": "n",
+"def": "a usually soluble substance for staining or coloring e.g. fabrics or hair",
+"bn": "রং",
+"ex": "She used a natural dye to colour the cloth red.",
+"ipa": "/daɪ/"
+},
+{
+"w": "ecology",
+"pos": "n",
+"def": "The branch of biology dealing with the relationships of organisms with their environment and with each other.",
+"bn": "বাস্তব্যবিদ্যা",
+"ex": "it changed the ecology of the island",
+"ipa": "/ɛˈkɒlədʒi/"
+},
+{
+"w": "economically",
+"pos": "adv",
+"def": "In an economical manner; not wastefully; not extravagantly",
+"bn": "সাশ্রয়কররূপে",
+"ex": "economically this proposal makes no sense"
+},
+{
+"w": "elastic",
+"pos": "n",
+"def": "An elastic material used in clothing, particularly in waistbands and cuffs.",
+"bn": "স্থিতি-স্থাপক",
+"ex": "running shorts use elastic to eliminate the need for a belt",
+"ipa": "/iˈlæstɪk/"
+},
+{
+"w": "elasticity",
+"pos": "n",
+"def": "The property by virtue of which a material deformed under load can regain its original dimensions when unloaded",
+"bn": "স্থিতিস্থাপকতা",
+"ex": "If the sales of an item drop by 5% when the price increases by 10%, its price elasticity is -0.5.",
+"ipa": "/ɪ.læsˈtɪs.ɪ.ti/"
+},
+{
+"w": "electron",
+"pos": "n",
+"def": "The subatomic particle having a negative charge and orbiting the nucleus; the flow of electrons in a conductor constitutes electricity.",
+"bn": "ইলেকট্রন",
+"ex": "An electron carries a negative electric charge.",
+"ipa": "/ɪˈlɛktɹɒn/"
+},
+{
+"w": "elevation",
+"pos": "n",
+"def": "the event of something being raised upward",
+"bn": "উত্তোলন",
+"ex": "A hill is an elevation of the ground.",
+"ipa": "/ˌɛlɪˈveɪʃən/"
+},
+{
+"w": "elimination",
+"pos": "n",
+"def": "The act of discharging or excreting waste products or foreign substances through the various emunctories.",
+"bn": "বাদ",
+"ex": "Everton require at least 3 goals in the second leg to avoid elimination from the FA Cup"
+},
+{
+"w": "emit",
+"pos": "v",
+"def": "To send out or give off",
+"bn": "প্রেরণ করা",
+"ex": "The ozone layer blocks some harmful rays which the sun emits",
+"ipa": "/iˈmɪt/"
+},
+{
+"w": "emperor",
+"pos": "n",
+"def": "The male monarch or ruler of an empire.",
+"bn": "রাজাধিরাজ",
+"ex": "The Investiture Controversy was a conflict between the Emperor and the Pope.",
+"ipa": "/ˈempɘɹɘ/"
+},
+{
+"w": "encode",
+"pos": "v",
+"def": "To convert (plain text) into code.",
+"bn": "সঙ্কেতাক্ষরে লিখা",
+"ex": "encode pictures digitally",
+"ipa": "/ɪnˈkəʊd/"
+},
+{
+"w": "enormously",
+"pos": "adv",
+"def": "vastly",
+"bn": "অতিশয়",
+"ex": "Gloria is enormously pleased with our progress."
+},
+{
+"w": "entrant",
+"pos": "n",
+"def": "a commodity that enters competition with established merchandise",
+"bn": "গৃহে প্রবেশকারী",
+"ex": "a well publicized entrant is the pocket computer",
+"ipa": "/ˈɛntɹənt/"
+},
+{
+"w": "enzyme",
+"pos": "n",
+"def": "any of several complex proteins that are produced by cells and act as catalysts in specific biochemical reactions",
+"bn": "এনজাইম",
+"ex": "An enzyme in saliva begins the digestion of food.",
+"ipa": "/ˈɛn.zaɪm/"
+},
+{
+"w": "epidemiology",
+"pos": "n",
+"def": "The branch of science dealing with the spread and control of diseases, viruses, concepts etc. throughout populations or systems.",
+"bn": "মহামারী - সংক্রান্ত বিদ্যা",
+"ex": "Epidemiology studies how diseases spread through populations.",
+"ipa": "/ˈɛp.ɪ.diːm.iː.ɒl.ə.dʒi/"
+},
+{
+"w": "equilibrium",
+"pos": "n",
+"def": "The state of a reaction in which the rates of the forward and reverse reactions are the same.",
+"bn": "ভারসাম্য বা সমভার অবস্থা",
+"ex": "At equilibrium, the forward and reverse reactions proceed at the same rate.",
+"ipa": "/iːkwɪˈlɪbɹɪəm/"
+},
+{
+"w": "equivalence",
+"pos": "n",
+"def": "The condition of being equivalent or essentially equal.",
+"bn": "সমানতা",
+"ex": "on a par with the best",
+"ipa": "/ɪˈkwɪvələns/"
+},
+{
+"w": "erase",
+"pos": "v",
+"def": "remove from memory or existence",
+"bn": "মুছিয়ে ফেলা",
+"ex": "The Turks erased the Armenians in 1915",
+"ipa": "/ɪˈɹeɪz/"
+},
+{
+"w": "estimation",
+"pos": "n",
+"def": "a document appraising the value of something (as for insurance or taxation)",
+"bn": "হিসাব",
+"ex": "they had a high estimation of his ability",
+"ipa": "/ɛstɪˈmeɪʃən/"
+},
+{
+"w": "ethics",
+"pos": "n",
+"def": "The study of principles relating to right and wrong conduct.",
+"bn": "নীতিশাস্ত্র",
+"ex": "Her decision was guided by her strong personal ethics",
+"ipa": "/ˈɛθ.ɪks/"
+},
+{
+"w": "ex",
+"pos": "n",
+"def": "a man who was formerly a certain woman's husband",
+"bn": "পূর্বের",
+"ex": "Her ex is still sending her flowers, even though she has moved on.",
+"ipa": "/ɛks/"
+},
+{
+"w": "exponential",
+"pos": "n",
+"def": "Any function that has an exponent as an independent variable.",
+"bn": "সূচকীয়",
+"ex": "An exponential grows faster as its value increases.",
+"ipa": "/ˌɛk.spəʊ.ˈnɛn.tʃəl/"
+},
+{
+"w": "facet",
+"pos": "n",
+"def": "A smooth circumscribed surface.",
+"bn": "মণি",
+"ex": "This facet of the diamond was masterfully cut to enhance its value.",
+"ipa": "/ˈfæsɪt/"
+},
+{
+"w": "factorial",
+"pos": "n",
+"def": "The result of multiplying a given number of consecutive integers from 1 to the given number. In equations, it is symbolized by an exclamation mark (!). For example, 5! = 1 × 2 × 3 × 4 × 5 = 120.",
+"bn": "গৌণিক",
+"ex": "1, 2, 6, 24, and 120 are factorials",
+"ipa": "/fækˈtɔːɹi.əl/"
+},
+{
+"w": "fatigue",
+"pos": "n",
+"def": "Material failure, such as cracking or separation, caused by stress on the material.",
+"bn": "শ্রান্তি",
+"ex": "metal fatigue",
+"ipa": "/fəˈtiːɡ/"
+},
+{
+"w": "fertility",
+"pos": "n",
+"def": "The birthrate of a population; the number of live births per 1000 people per year.",
+"bn": "উর্বরতা",
+"ex": "Muckspreading increases the fertility of the soil.",
+"ipa": "/fɚːˈtɪləti/"
+},
+{
+"w": "fetal",
+"pos": "adj",
+"def": "of or relating to a fetus",
+"bn": "ভ্রূণের",
+"ex": "fetal development",
+"ipa": "/ˈfitl̩/"
+},
+{
+"w": "fiber",
+"pos": "n",
+"def": "a slender and greatly elongated substance capable of being spun into yarn",
+"bn": "তন্তু",
+"ex": "The microscope showed a single blue fiber stuck to the sole of the shoe.",
+"ipa": "/ˈfaɪ.bə/"
+},
+{
+"w": "fin",
+"pos": "n",
+"def": "the cardinal number that is the sum of four and one",
+"bn": "মাছের পাখনা",
+"ex": "The fish's fins minimize water flow.",
+"ipa": "/fɪn/"
+},
+{
+"w": "finite",
+"pos": "adj",
+"def": "limited by person or number.",
+"bn": "সান্ত",
+"ex": "The \"goes\" in \"he goes\" is a finite form of a verb",
+"ipa": "/ˈfaɪnaɪt/"
+},
+{
+"w": "flip",
+"pos": "n",
+"def": "a suite of internet protocols, which provide Security transparency, security and network management.",
+"bn": "মৃদু আঘাত করা",
+"ex": "FLIP is a connectionless protocol designed to support transparency, group communication, secure communication and easy network management.",
+"ipa": "/flɪp/"
+},
+{
+"w": "flux",
+"pos": "n",
+"def": "The rate of transfer of energy (or another physical quantity) through a given surface, specifically electric flux, magnetic flux.",
+"bn": "বহ্য",
+"ex": "That high a neutron flux would be lethal in seconds.",
+"ipa": "/flʌks/"
+},
+{
+"w": "footnote",
+"pos": "n",
+"def": "A short piece of text, often numbered, placed at the bottom of a printed page, that adds a comment, citation, reference etc, to a designated part of the main text.",
+"bn": "পাদটীকা",
+"ex": "consult the footnotes for more details",
+"ipa": "/ˈfʊtˌnəʊt/"
+},
+{
+"w": "formally",
+"pos": "adv",
+"def": "In a formal manner.",
+"bn": "যথাবিধি",
+"ex": "He was dressed too formally for the occasion.",
+"ipa": "/ˈfɔːməli/"
+},
+{
+"w": "formulation",
+"pos": "n",
+"def": "a substance prepared according to a formula",
+"bn": "দ্ব্যর্থহীন স্পষ্ট বক্তব্য বা বর্ণনা",
+"ex": "If you liked our old shampoo, you'll love the new kinder, gentler formulation."
+},
+{
+"w": "fracture",
+"pos": "n",
+"def": "breaking of hard tissue such as bone",
+"bn": "ভেঙে যাওয়া",
+"ex": "it was a nasty fracture",
+"ipa": "/ˈfɹæk.tjə/"
+},
+{
+"w": "friction",
+"pos": "n",
+"def": "Conflict, as between persons having dissimilar ideas or interests; clash.",
+"bn": "ঘর্ষণ",
+"ex": "Users have reported friction from having to enter their passwords many times a day",
+"ipa": "/ˈfɹɪkʃən̩/"
+},
+{
+"w": "fringe",
+"pos": "n",
+"def": "the outside boundary or surface of something",
+"bn": "পাড়",
+"ex": "He lives in the fringe of London.",
+"ipa": "/fɹɪndʒ/"
+},
+{
+"w": "fungus",
+"pos": "n",
+"def": "Any member of the kingdom Fungi; a eukaryotic organism typically having chitin cell walls but no chlorophyll or plastids. Fungi may be unicellular or multicellular.",
+"bn": "ছত্রাক",
+"ex": "A fungus grows on the damp wall.",
+"ipa": "/ˈfʌŋ.ɡəs/"
+},
+{
+"w": "fusion",
+"pos": "n",
+"def": "an occurrence that involves the production of a union",
+"bn": "সংযোজন",
+"ex": "The fusion of the two companies created a larger firm.",
+"ipa": "/ˈfjuː.ʒən/"
+},
+{
+"w": "gauge",
+"pos": "n",
+"def": "A thickness of sheet metal or wire designated by any of several numbering schemes.",
+"bn": "প্রমাণ মাপ বা মাণক",
+"ex": "A vessel has the weather gauge of another when on the windward side of it, and the lee gauge when on the lee side of it.",
+"ipa": "/ˈɡeɪdʒ/"
+},
+{
+"w": "generalization",
+"pos": "n",
+"def": "Inductive reasoning from detailed facts to general principles.",
+"bn": "সামান্যীকরণ",
+"ex": "A hypersphere is a generalization of a sphere across more than three dimensions."
+},
+{
+"w": "generalize",
+"pos": "v",
+"def": "To speak in generalities, or in vague terms.",
+"bn": "সার্বজনীন তত্ত্ব বা নিয়মে পরিণত করা",
+"ex": "They popularized coffee in Washington State"
+},
+{
+"w": "genetically",
+"pos": "adv",
+"def": "by genetic mechanisms",
+"bn": "জেনেটিকালি",
+"ex": "Genetically modified crops."
+},
+{
+"w": "genetics",
+"pos": "n",
+"def": "The branch of biology that deals with the transmission and variation of inherited characteristics, in particular chromosomes and DNA.",
+"bn": "জীনতত্ত্ব",
+"ex": "As a result of your father’s, mother’s, and their parents genetics, you are born with a genetic structure that is dealt to you at conception",
+"ipa": "/dʒɛˈnɛ.tɪks/"
+},
+{
+"w": "gradient",
+"pos": "n",
+"def": "The rate at which a physical quantity increases or decreases relative to change in a given variable, especially distance.",
+"bn": "নতিমাত্রা",
+"ex": "a five-degree gradient"
+},
+{
+"w": "gram",
+"pos": "n",
+"def": "A unit of mass equal to one-thousandth of a kilogram. Symbol: g",
+"bn": "ছোলা",
+"ex": "The next class of farinaceous foods are the Pulses, as peas, beans, and lentils of this country, and the dholls and grams of India",
+"ipa": "/ɡɹæm/"
+},
+{
+"w": "grammatical",
+"pos": "adj",
+"def": "Of or pertaining to grammar.",
+"bn": "ব্যাকরণ-সংক্রান্ত",
+"ex": "The writing was measured for both grammatical complexity and accuracy factors.",
+"ipa": "/ɡɹəˈmætɪkəl/"
+},
+{
+"w": "graph",
+"pos": "v",
+"def": "represent by means of a graph",
+"bn": "গ্রাফ",
+"ex": "The teacher graphed the results on the board.",
+"ipa": "/ɡɹæf/"
+},
+{
+"w": "gross",
+"pos": "n",
+"def": "Twelve dozen = 144.",
+"bn": "বারো ডজন",
+"ex": "We need to order three gross of Torx screws for next week",
+"ipa": "/ɡɹəʊs/"
+},
+{
+"w": "handout",
+"pos": "n",
+"def": "an announcement distributed to members of the press in order to supplement or replace an oral presentation",
+"bn": "বিলিপত্র",
+"ex": "It's a place to get a hand up, not a handout.",
+"ipa": "/ˈhændaʊt/"
+},
+{
+"w": "hawk",
+"pos": "n",
+"def": "A diurnal predatory bird of the family Accipitridae, smaller than an eagle.",
+"bn": "বাজপাখি",
+"ex": "It is illegal to hunt hawks or other raptors in many parts of the world.",
+"ipa": "/hɔːk/"
+},
+{
+"w": "headquarter",
+"pos": "v",
+"def": "To provide (an organization) with headquarters.",
+"bn": "সদর দপ্তর স্থাপন করা",
+"ex": "the company is headquartered in New Jersey"
+},
+{
+"w": "hedge",
+"pos": "n",
+"def": "A thicket of bushes or other shrubbery, especially one planted as a fence between two portions of land, or to separate the parts of a garden.",
+"bn": "প্রতিবন্ধক",
+"ex": "He trims the hedge once a week.",
+"ipa": "/hɛdʒ/"
+},
+{
+"w": "helix",
+"pos": "n",
+"def": "A curve on the surface of a cylinder or cone such that its angle to a plane perpendicular to the axis is constant; the three-dimensional curve seen in a screw or a spiral staircase.",
+"bn": "স্ক্রুর ন্যায় পেঁচাল কিছু",
+"ex": "a coil of rope",
+"ipa": "/ˈhiːlɪks/"
+},
+{
+"w": "hepatitis",
+"pos": "n",
+"def": "Inflammation of the liver, sometimes caused by a viral infection.",
+"bn": "যকৃতের প্রদাহ",
+"ex": "Hepatitis is an inflammation of the liver.",
+"ipa": "/ˌhɛpəˈtaɪ̯tɪs/"
+},
+{
+"w": "herbicide",
+"pos": "n",
+"def": "a chemical agent that destroys plants or inhibits their growth",
+"bn": "উদ্ভিদনাশক",
+"ex": "The farmer sprayed herbicide to kill the weeds."
+},
+{
+"w": "historically",
+"pos": "adv",
+"def": "throughout history",
+"bn": "ঐতিহাসিকভাবে",
+"ex": "Historically speaking, this company has always collected payment before starting work."
+},
+{
+"w": "horizontal",
+"pos": "n",
+"def": "something that is oriented horizontally",
+"bn": "অনুভূমিক",
+"ex": "Draw a horizontal across the page.",
+"ipa": "/ˌhɒɹɪˈzɒntəl/"
+},
+{
+"w": "hormone",
+"pos": "n",
+"def": "Any substance produced by one tissue and conveyed by the bloodstream to another to effect physiological activity.",
+"bn": "প্রাণীদেহজ রসবিশেষ",
+"ex": "I'm going to be going to slightly higher doses of hormones soon",
+"ipa": "/ˈhɔːməʊn/"
+},
+{
+"w": "implicit",
+"pos": "adj",
+"def": "Implied indirectly, without being directly expressed",
+"bn": "সূচিত",
+"ex": "an implicit agreement not to raise the subject",
+"ipa": "/ɪmˈplɪsɪt/"
+},
+{
+"w": "importantly",
+"pos": "adv",
+"def": "in an important way or to an important degree",
+"bn": "গুরুত্বপূর্ণ ভাবে",
+"ex": "for centuries jellies have figured importantly among English desserts, particularly upon festive occasion"
+},
+{
+"w": "impulse",
+"pos": "n",
+"def": "an instinctive motive",
+"bn": "ধাক্কা",
+"ex": "The impulse to learn drove me to study night and day.",
+"ipa": "/ˈɪmpʌls/"
+},
+{
+"w": "incline",
+"pos": "n",
+"def": "an elevated geological formation",
+"bn": "ঢালু করা",
+"ex": "To reach the building, we had to climb a steep incline."
+},
+{
+"w": "incumbent",
+"pos": "n",
+"def": "the official who holds an office",
+"bn": "আপতিত",
+"ex": "Just as interest grew under previous incumbent-but-one",
+"ipa": "/ɪnˈkʌmbənt/"
+},
+{
+"w": "independently",
+"pos": "adv",
+"def": "on your own; without outside help",
+"bn": "স্বাধীনভাবে",
+"ex": "the children worked on the project independently",
+"ipa": "/ˌɪndɪˈpɛndəntli/"
+},
+{
+"w": "indifference",
+"pos": "n",
+"def": "unbiased impartial unconcern",
+"bn": "অযত্ন",
+"ex": "His daughter's indifference towards the sexist group made him wonder if she was even human.",
+"ipa": "/ɪnˈdɪf.ə.ɹəns/"
+},
+{
+"w": "individually",
+"pos": "adv",
+"def": "apart from others",
+"bn": "স্বতন্ত্রভাবে",
+"ex": "taken individually, the rooms were, in fact, square"
+},
+{
+"w": "induction",
+"pos": "n",
+"def": "a formal entry into an organization or position or office",
+"bn": "আবেশন",
+"ex": "his initiation into the club",
+"ipa": "/ɪnˈdʌkʃən/"
+},
+{
+"w": "industrialization",
+"pos": "n",
+"def": "the development of industry on an extensive scale",
+"bn": "শিল্পায়ন",
+"ex": "It was during this period of industrialization that the individualistic world view of classical liberalism became the dominant ideology of capitalism"
+},
+{
+"w": "industrialize",
+"pos": "v",
+"def": "To develop industry; to become industrial.",
+"bn": "শিল্পসমৃদ্ধ করা",
+"ex": "The nations of South East Asia will quickly industrialize and catch up with the West"
+},
+{
+"w": "inevitably",
+"pos": "adv",
+"def": "in such a manner as could not be otherwise",
+"bn": "অবধারিতরূপে",
+"ex": "Despite the town's best efforts, the dam inevitably gave way.",
+"ipa": "/ɪˈnɛvətəbli/"
+},
+{
+"w": "infectious",
+"pos": "adj",
+"def": "caused by infection or capable of causing infection",
+"bn": "সংক্রামক",
+"ex": "Cancer is not infectious."
+},
+{
+"w": "inference",
+"pos": "n",
+"def": "the reasoning involved in drawing a conclusion or making a logical judgment on the basis of circumstantial evidence and prior conclusions rather than on the basis of direct observation",
+"bn": "অনুমান",
+"ex": "From the wet ground, she drew the inference that it had rained.",
+"ipa": "/ˈɪn.fə.ɹəns/"
+},
+{
+"w": "inferior",
+"pos": "n",
+"def": "one of lesser rank or station or quality",
+"bn": "নিম্নপদস্থ",
+"ex": "As you are my inferior, I can tell you to do anything I want.",
+"ipa": "/ɪnˈfɪəɹɪə/"
+},
+{
+"w": "infinite",
+"pos": "n",
+"def": "the unlimited expanse in which everything is located",
+"bn": "অসীম",
+"ex": "they tested his ability to locate objects in space",
+"ipa": "/ˈɪnfɪnɪt/"
+},
+{
+"w": "infinity",
+"pos": "n",
+"def": "time without end",
+"bn": "অন্তহীনতা",
+"ex": "The desert stretched out toward the horizon as if into infinity",
+"ipa": "/ɪnˈfɪnɪti/"
+},
+{
+"w": "inhibition",
+"pos": "n",
+"def": "(psychology) the conscious exclusion of unacceptable thoughts or desires",
+"bn": "নিষেধ",
+"ex": "the inhibition of the heart by the vagus nerve"
+},
+{
+"w": "initiation",
+"pos": "n",
+"def": "a formal entry into an organization or position or office",
+"bn": "দীক্ষা",
+"ex": "his initiation into the club",
+"ipa": "/ɪ.nɪ.ʃi.ˈeɪ.ʃən/"
+},
+{
+"w": "innate",
+"pos": "adj",
+"def": "not established by conditioning or learning",
+"bn": "জন্মগত",
+"ex": "an innate talent",
+"ipa": "/ɪˈneɪt/"
+},
+{
+"w": "instability",
+"pos": "n",
+"def": "an unstable order",
+"bn": "স্থায়িত্বের অভাব",
+"ex": "Political instability followed the election."
+},
+{
+"w": "interestingly",
+"pos": "adv",
+"def": "in an interesting manner",
+"bn": "উত্সাহের",
+"ex": "when he ceases to be just interestingly neurotic and … gets locked up"
+},
+{
+"w": "interviewer",
+"pos": "n",
+"def": "a person who conducts an interview",
+"bn": "সাক্ষাত্কার",
+"ex": "“I don't consider myself a nebbish,” Woody told interviewers early in his career, “but everyone else does.”",
+"ipa": "/ˈɪntəvjuːə/"
+},
+{
+"w": "inversion",
+"pos": "n",
+"def": "the layer of air near the earth is cooler than an overlying layer",
+"bn": "বিপর্যয়",
+"ex": "We can seldom, therefore, congratulate ourselves on the success of any \"cure\" of inversion",
+"ipa": "/ɪnˈvɜːʃən/"
+},
+{
+"w": "invert",
+"pos": "v",
+"def": "make an inversion (in a musical composition)",
+"bn": "ত্তলটান",
+"ex": "here the theme is inverted"
+},
+{
+"w": "ion",
+"pos": "n",
+"def": "An atom or group of atoms bearing an electrical charge, such as the sodium and chlorine atoms in a salt solution.",
+"bn": "আয়ন",
+"ex": "A sodium ion carries a positive charge.",
+"ipa": "/ˈaɪɒn/"
+},
+{
+"w": "irrigation",
+"pos": "n",
+"def": "supplying dry land with water by means of ditches etc",
+"bn": "জলসেচন",
+"ex": "“My father had ideas about conservation long before the United States took it up",
+"ipa": "/ˌɪɹəˈɡeɪʃən/"
+},
+{
+"w": "kilometer",
+"pos": "n",
+"def": "An SI unit of length equal to 103 metres. Symbol: km",
+"bn": "কিলোমিটার",
+"ex": "One kilometer equals one thousand metres.",
+"ipa": "/kɪˈlɒmɪtə/"
+},
+{
+"w": "lateral",
+"pos": "n",
+"def": "a pass to a receiver upfield from the passer",
+"bn": "পার্শ্বিক",
+"ex": "Two-thirds of the drownings, or 103, occurred along the back of the canal or lateral",
+"ipa": "/ˈlæt.ɹəl/"
+},
+{
+"w": "lecturer",
+"pos": "n",
+"def": "a public lecturer at certain universities",
+"bn": "প্রভাষক",
+"ex": "The lecturer explained the theory to the class.",
+"ipa": "/ˈlɛktʃəɹə/"
+},
+{
+"w": "lever",
+"pos": "n",
+"def": "a rigid bar pivoted about a fulcrum",
+"bn": "ভারোত্তোলন-দণ্ড",
+"ex": "We do not appear at Phœbus's Levér",
+"ipa": "/ˈliː.vɚ/"
+},
+{
+"w": "lexical",
+"pos": "adj",
+"def": "of or relating to words",
+"bn": "কোনো ভাষার শব্দ বা শব্দভাণ্ডার সম্পর্কিত",
+"ex": "lexical decision task",
+"ipa": "/ˈlɛksɪkəl/"
+},
+{
+"w": "linguistic",
+"pos": "adj",
+"def": "Of or relating to language.",
+"bn": "ভাষা সংক্রান্ত",
+"ex": "linguistic theory",
+"ipa": "/lɪŋˈɡwɪstɪk/"
+},
+{
+"w": "linguistics",
+"pos": "n",
+"def": "The scientific study of language.",
+"bn": "ভাষাবিদ্যা",
+"ex": "a branch of linguistics",
+"ipa": "/liŋˈɡwɪstɪks/"
+},
+{
+"w": "liter",
+"pos": "n",
+"def": "The metric unit of fluid measure, equal to one cubic decimetre. Symbols: l, L, ℓ",
+"bn": "লিটার",
+"ex": "You should be able to fill four cups with one litre of water.",
+"ipa": "/ˈliː.tə/"
+},
+{
+"w": "locally",
+"pos": "adv",
+"def": "In a restricted part of the body.",
+"bn": "স্থানীয়ভাবে",
+"ex": "To be applied locally"
+},
+{
+"w": "locus",
+"pos": "n",
+"def": "A place or locality, especially a centre of activity or the scene of a crime.",
+"bn": "স্থান",
+"ex": "The cafeteria was the locus of activity.",
+"ipa": "/ˈləʊkəs/"
+},
+{
+"w": "longitudinal",
+"pos": "adj",
+"def": "of or relating to lines of longitude",
+"bn": "অনুদৈঘ্র্য",
+"ex": "longitudinal reckoning by the navigator",
+"ipa": "/lɔŋɡəˈt͡ʃʉːdənəl/"
+},
+{
+"w": "lump",
+"pos": "n",
+"def": "a compact mass",
+"bn": "ডেলা",
+"ex": "Stir the gravy until there are no more lumps.",
+"ipa": "/lʌmp/"
+},
+{
+"w": "manual",
+"pos": "n",
+"def": "a small handbook",
+"bn": "ম্যানুয়াল",
+"ex": "The dishwasher isn't working; can you remember where we put the manual?",
+"ipa": "/ˈman.j(ʊ)əl/"
+},
+{
+"w": "marble",
+"pos": "n",
+"def": "A rock of crystalline limestone.",
+"bn": "মার্বেল পাথর",
+"ex": "The Elgin Marbles were originally part of the temple of the Parthenon.",
+"ipa": "/ˈmɑːbəl/"
+},
+{
+"w": "marrow",
+"pos": "n",
+"def": "the fatty network of connective tissue that fills the cavities of bones",
+"bn": "মজ্জা",
+"ex": "This patient will have a marrow today.",
+"ipa": "/ˈmæɹəʊ/"
+},
+{
+"w": "maternal",
+"pos": "adj",
+"def": "characteristic of a mother",
+"bn": "মাতৃবৎ",
+"ex": "His weakness seemed to bring out her maternal instincts.",
+"ipa": "/məˈtɜːnəl/"
+},
+{
+"w": "matrix",
+"pos": "n",
+"def": "(mathematics) a rectangular array of quantities or expressions set out by rows and columns; treated as a single element and manipulated according to rules",
+"bn": "ছাঁচ",
+"ex": "Check that the \\mathcal{A",
+"ipa": "/ˈmeɪtɹɪks/"
+},
+{
+"w": "mediate",
+"pos": "v",
+"def": "To resolve differences, or to bring about a settlement, between conflicting parties.",
+"bn": "মধ্য",
+"ex": "He interceded in the family dispute",
+"ipa": "/ˈmidi.ət/"
+},
+{
+"w": "membrane",
+"pos": "n",
+"def": "a thin pliable sheet of material",
+"bn": "ঝিল্লি বা অতি পাতলা পর্দা",
+"ex": "Water passes through the thin membrane.",
+"ipa": "/ˈmembɹeɪn/"
+},
+{
+"w": "memorize",
+"pos": "v",
+"def": "To learn by heart, commit to memory.",
+"bn": "মুখস্থ করা",
+"ex": "Have you memorized your lines for the play yet?",
+"ipa": "/ˈmɛm.əɹˌaɪ̯z/"
+},
+{
+"w": "mercury",
+"pos": "n",
+"def": "a heavy silvery toxic univalent and bivalent metallic element; the only metal that is liquid at ordinary temperatures",
+"bn": "পারদ",
+"ex": "the mercury was falling rapidly",
+"ipa": "/ˈməː.kjʊ.ɹi/"
+},
+{
+"w": "messenger",
+"pos": "n",
+"def": "a person who carries a message",
+"bn": "বার্তাবহ",
+"ex": "a messenger of doom",
+"ipa": "/ˈmɛs.n̩.d͡ʒə/"
+},
+{
+"w": "metabolism",
+"pos": "n",
+"def": "The chemical processes that occur within a living organism in order to maintain life.",
+"bn": "দেহমধ্যে সজীব উত্পাদনের রাসায়নিক পরিবর্তন",
+"ex": "The metabolisms of aerobic bacteria require oxygen",
+"ipa": "/mɪˈtab.əl.ɪz.əm/"
+},
+{
+"w": "micro",
+"pos": "adj",
+"def": "extremely small in scale or scope or capability",
+"bn": "ছোটো",
+"ex": "At the micro level he was a good manager. At the macro level he failed.",
+"ipa": "/ˈmaɪ.kɹoʊ/"
+},
+{
+"w": "mid",
+"pos": "adj",
+"def": "used in combination to denote the middle",
+"bn": "মধ্যস্থিত",
+"ex": "midmorning",
+"ipa": "/mɪd/"
+},
+{
+"w": "migrate",
+"pos": "v",
+"def": "To relocate periodically from one region to another, usually according to the seasons.",
+"bn": "দেশান্তরে যাওয়া",
+"ex": "Many Germans migrated to South America in the mid-19th century",
+"ipa": "/maɪ.ˈɡɹeɪt/"
+},
+{
+"w": "millimeter",
+"pos": "n",
+"def": "An SI/MKS unit of measure, the length of 1/1000 of a meter. Symbol: mm",
+"bn": "এক মিটারের এক সহশ্রাংশ",
+"ex": "A millimeter is one thousandth of a metre."
+},
+{
+"w": "minus",
+"pos": "n",
+"def": "an arithmetic operation in which the difference between two numbers is calculated",
+"bn": "বিয়োগ চিহৃ",
+"ex": "the subtraction of three from four leaves one",
+"ipa": "/ˈmaɪnəs/"
+},
+{
+"w": "mole",
+"pos": "n",
+"def": "The unit used in chemistry to measure the amount of a substance.",
+"bn": "মোল",
+"ex": "One mole of carbon has a mass of 12 grams.",
+"ipa": "/mɔʊl/"
+},
+{
+"w": "molecular",
+"pos": "adj",
+"def": "relating to or produced by or consisting of molecules",
+"bn": "আণবিক",
+"ex": "molecular structure",
+"ipa": "/məˈlɛkjʊlə/"
+},
+{
+"w": "molecule",
+"pos": "n",
+"def": "The smallest particle of a specific element or compound that retains the chemical properties of that element or compound; two or more atoms held together by chemical bonds.",
+"bn": "অণু",
+"ex": "Hydrogen chloride is a diatomic molecule, consisting of a hydrogen atom and a chlorine atom.",
+"ipa": "/ˈmɒləkjuːl/"
+},
+{
+"w": "monetary",
+"pos": "adj",
+"def": "relating to or involving money",
+"bn": "অর্থ সম্বন্ধীয়",
+"ex": "monetary rewards",
+"ipa": "/ˈmʌnɪtəɹi/"
+},
+{
+"w": "morphological",
+"pos": "adj",
+"def": "relating to or concerned with the formation of admissible words in a language",
+"bn": "অঙ্গসংস্থানসংক্রান্ত",
+"ex": "geomorphological features of the Black Hills",
+"ipa": "/ˌmɔːfəˈlɒd͡ʒɪkəl/"
+},
+{
+"w": "morphology",
+"pos": "n",
+"def": "the branch of biology that deals with the structure of animals and plants",
+"bn": "অঙ্গসংস্থানবিদ্যা",
+"ex": "Morphology is the study of the structure of living things.",
+"ipa": "/mɔɹˈfɑlədʒi/"
+},
+{
+"w": "mortality",
+"pos": "n",
+"def": "The state or quality of being mortal.",
+"bn": "নশ্বরতা",
+"ex": "Some of the objects of enquiry would be",
+"ipa": "/mɔɹˈtælɪti/"
+},
+{
+"w": "motif",
+"pos": "n",
+"def": "A decorative figure that is repeated in a design or pattern.",
+"bn": "নকশা",
+"ex": "See how the artist repeats the scroll motif throughout the work?",
+"ipa": "/moʊˈtiːf/"
+},
+{
+"w": "multinational",
+"pos": "adj",
+"def": "involving or operating in several nations or nationalities",
+"bn": "বহুজাতিক",
+"ex": "multinational corporations"
+},
+{
+"w": "mutation",
+"pos": "n",
+"def": "Any heritable change of the base-pair sequence of genetic material.",
+"bn": "পরিবর্তন",
+"ex": "Plant breeding is always a numbers game",
+"ipa": "/mjuˈteɪʃən/"
+},
+{
+"w": "nationalism",
+"pos": "n",
+"def": "love of country and willingness to sacrifice for it",
+"bn": "জাতীয়তাবাদ",
+"ex": "British nationalism was in the air and patriotic sentiments ran high",
+"ipa": "/ˈnæʃənəlɪzəm/"
+},
+{
+"w": "neo",
+"pos": "adj",
+"def": "(used as a combining form) recent or new",
+"bn": "নব্য",
+"ex": "‘neo’ is a combining form in words like ‘neocolonialism’",
+"ipa": "/ˈniːəʊ/"
+},
+{
+"w": "neural",
+"pos": "adj",
+"def": "Of, or relating to the nerves, neurons or the nervous system.",
+"bn": "স্নায়ুসংক্রান্ত",
+"ex": "neural disorder",
+"ipa": "/ˈnjəɹəl/"
+},
+{
+"w": "neuron",
+"pos": "n",
+"def": "A cell of the nervous system, which conducts nerve impulses; consisting of an axon and several dendrites. Neurons are connected by synapses.",
+"bn": "স্নায়ুকোষ ও তার শাখাপ্রশাখা",
+"ex": "A neuron carries signals through the nervous system.",
+"ipa": "/ˈnjəɹɑn/"
+},
+{
+"w": "nicely",
+"pos": "adv",
+"def": "in a nice way",
+"bn": "চমত্কারভাবে",
+"ex": "a nicely painted house",
+"ipa": "/ˈnʌɪsli/"
+},
+{
+"w": "nitrogen",
+"pos": "n",
+"def": "The chemical element (symbol N) with an atomic number of 7 and atomic weight of 14.0067. It is a colorless and odorless gas.",
+"bn": "যবক্ষারজান",
+"ex": "The two nitrogens are located next to one another on the ring.",
+"ipa": "/ˈnaɪ.tɹə.dʒən/"
+},
+{
+"w": "node",
+"pos": "n",
+"def": "a connecting point at which several lines come together",
+"bn": "সংযোগস্থল",
+"ex": "Each computer in the network is a node."
+},
+{
+"w": "nominal",
+"pos": "n",
+"def": "a phrase that can function as the subject or object of a verb",
+"bn": "বিশেষ্য পদসম্বন্ধীয়",
+"ex": "This sentence contains two nominals.",
+"ipa": "/ˈnɑm.ɪnl̩/"
+},
+{
+"w": "non",
+"pos": "adv",
+"def": "negation of a word or group of words",
+"bn": "শব্দের পূর্বে প্রযুক্ত না-সূচক উপসর্গ",
+"ex": "I felt none the worse for my recent illness."
+},
+{
+"w": "nonlinear",
+"pos": "adj",
+"def": "designating or involving an equation whose terms are not of the first degree",
+"bn": "অরৈখিক",
+"ex": "a film with a nonlinear plot"
+},
+{
+"w": "notation",
+"pos": "n",
+"def": "A system of characters, symbols, or abbreviated expressions used in an art or science or in mathematics or logic to express technical facts or quantities.",
+"bn": "স্বরলিপি",
+"ex": "The notations used in the two books differed. (Using notation would be incorrect).",
+"ipa": "/noʊˈteɪʃən/"
+},
+{
+"w": "novice",
+"pos": "n",
+"def": "A new member of a religious order accepted on a conditional basis, prior to confirmation.",
+"bn": "ব্রতী",
+"ex": "I'm only a novice at coding, and my programs frequently have bugs that more experienced programmers would avoid.",
+"ipa": "/ˈnɒvɪs/"
+},
+{
+"w": "nucleus",
+"pos": "n",
+"def": "The massive, positively charged central part of an atom, made up of protons and neutrons.",
+"bn": "নিউক্লিয়াস",
+"ex": "This collection will form the nucleus of a new library.",
+"ipa": "/ˈnjuː.kli.əs/"
+},
+{
+"w": "null",
+"pos": "n",
+"def": "a quantity of no importance; thing (object:), singular, negative pronoun; pronoun, thing, singular; quantifier: negative existential",
+"bn": "বাতিল",
+"ex": "I didn't hear zilch about it",
+"ipa": "/nʌl/"
+},
+{
+"w": "numerical",
+"pos": "adj",
+"def": "measured or expressed in numbers",
+"bn": "সংখ্যাগত",
+"ex": "numerical value",
+"ipa": "/n(j)uˈmɛɹɪkəl/"
+},
+{
+"w": "nutrient",
+"pos": "n",
+"def": "A source of nourishment, such as food, that can be metabolized by an organism to give energy and build tissue.",
+"bn": "পরিপোষক",
+"ex": "Calcium is an important nutrient for bones.",
+"ipa": "/ˈnjuː.tɹi.ənt/"
+},
+{
+"w": "obscure",
+"pos": "v",
+"def": "To render obscure; to darken; to make dim; to keep in the dark; to hide; to make less visible, intelligible, legible, glorious, beautiful, or illustrious.",
+"bn": "অন্ধকার",
+"ex": "The stars are obscured by the clouds",
+"ipa": "/əbˈskjɔː(ɹ)/"
+},
+{
+"w": "onset",
+"pos": "n",
+"def": "the beginning or early stages",
+"bn": "সূত্রপাত",
+"ex": "the onset of pneumonia",
+"ipa": "/ˈɒnˌsɛt/"
+},
+{
+"w": "onwards",
+"pos": "adv",
+"def": "in a forward direction",
+"bn": "অগ্রে",
+"ex": "the train moved ahead slowly"
+},
+{
+"w": "optimal",
+"pos": "adj",
+"def": "most desirable possible under a restriction expressed or implied",
+"bn": "সন্তোষজনক",
+"ex": "Finding the optimal balance between features and price is a common problem.",
+"ipa": "/ˈɒptɪməl/"
+},
+{
+"w": "optimum",
+"pos": "n",
+"def": "The best or most favorable condition, or the greatest amount or degree possible under specific sets of comparable circumstances.",
+"bn": "সবচেয়ে অনুকূল",
+"ex": "The optimum for this plant is a warm, sunny place.",
+"ipa": "/ˈɒptɪməm/"
+},
+{
+"w": "organism",
+"pos": "n",
+"def": "A discrete and complete living thing, such as animal, plant, fungus or microorganism.",
+"bn": "জীবসত্তা",
+"ex": "the social organism",
+"ipa": "/ˈɔː.ɡən.ɪ.zəm/"
+},
+{
+"w": "orient",
+"pos": "n",
+"def": "the hemisphere that includes Eurasia and Africa and Australia",
+"bn": "প্রাচী",
+"ex": "I, from the orient to the drooping weſt, / Making the wind my poſthorſe, ſtill unfold / The acts commenced on this ball of earth",
+"ipa": "/ˈɔː.ɹɪ.ənt/"
+},
+{
+"w": "oscillation",
+"pos": "n",
+"def": "A regular periodic fluctuation in value about some mean",
+"bn": "দোলন",
+"ex": "a year constitutes a cycle of the seasons"
+},
+{
+"w": "overhead",
+"pos": "n",
+"def": "the expense of maintaining property (e.g., paying property taxes and utilities and insurance); it does not include depreciation or the cost of financing or income taxes",
+"bn": "মাথার ওপরে",
+"ex": "There was no room left in the overheads for our luggage, our seats did not recline, and the washrooms were right behind us",
+"ipa": "/ˈəʊvəˌhɛd/"
+},
+{
+"w": "overlap",
+"pos": "n",
+"def": "a representation of common ground between theories or phenomena",
+"bn": "কোনোকিছুকে অংশত ঢেকে রাখা",
+"ex": "there was no overlap between their proposals",
+"ipa": "/ˈəʊvəˌlæp/"
+},
+{
+"w": "overview",
+"pos": "n",
+"def": "a general summary of a subject",
+"bn": "পরিদর্শন",
+"ex": "the treasurer gave a brief overview of the financial consequences",
+"ipa": "/ˈəʊvə(ɹ)ˌvjuː/"
+},
+{
+"w": "oxidize",
+"pos": "v",
+"def": "To combine with oxygen or otherwise make an oxide.",
+"bn": "জারিত হওয়া",
+"ex": "This metal oxidizes easily",
+"ipa": "/ˈɒksɪdaɪz/"
+},
+{
+"w": "par",
+"pos": "n",
+"def": "An administrative subdivision in the U.S. state of Louisiana that is equivalent to a county in other U.S. states.",
+"bn": "সমাবস্থা",
+"ex": "He needs to make this shot for par.",
+"ipa": "/pɑː/"
+},
+{
+"w": "paradigm",
+"pos": "n",
+"def": "A set of all forms which contain a common element, especially the set of all inflectional forms of a word or a particular grammatical category.",
+"bn": "উদাহরণ",
+"ex": "The paradigm of \"go\" is \"go, went, gone.\"",
+"ipa": "/ˈpæ.ɹə.daɪm/"
+},
+{
+"w": "paradox",
+"pos": "n",
+"def": "(logic) a statement that contradicts itself",
+"bn": "কূটাভাস",
+"ex": "It is an interesting paradox that drinking a lot of water can often make you feel thirsty.",
+"ipa": "/ˈpaɹədɒks/"
+},
+{
+"w": "parcel",
+"pos": "n",
+"def": "a wrapped container",
+"bn": "অংশ",
+"ex": "I saw a brown paper parcel on my doorstep.",
+"ipa": "/[ˈpʰaː.səɫ]/"
+},
+{
+"w": "pardon",
+"pos": "n",
+"def": "the act of excusing a mistake or offense",
+"bn": "ক্ষমা",
+"ex": "He asked for pardon after his mistake.",
+"ipa": "/ˈpɑɹ.dən/"
+},
+{
+"w": "parenthesis",
+"pos": "n",
+"def": "Either of a pair of brackets, especially round brackets, ( and ) (used to enclose parenthetical material in a text).",
+"bn": "লঘুবন্ধনী",
+"ex": "The extra detail is given in parenthesis.",
+"ipa": "/pəˈɹɛnθəsɪs/"
+},
+{
+"w": "particle",
+"pos": "n",
+"def": "(nontechnical usage) a tiny piece of anything",
+"bn": "অতি ক্ষুদ্র অংশ বা ভাগ",
+"ex": "Not every exasperated petty bourgeois could have become Hitler, but a particle of Hitler is lodged in every exasperated petty bourgeois",
+"ipa": "/ˈpɑːtɪk(ə)l/"
+},
+{
+"w": "partition",
+"pos": "n",
+"def": "An action which divides a thing into parts, or separates one thing from another.",
+"bn": "বিভাজন",
+"ex": "Monarchies where partition isn't prohibited risk weakening trough parcellation and civil wars between the heirs",
+"ipa": "/pɑɹˈtɪʃən/"
+},
+{
+"w": "periodic",
+"pos": "adj",
+"def": "Occurring at regular intervals.",
+"bn": "নির্দিষ্ট সময় অন্তর-অন্তর ঘটে এমন",
+"ex": "the periodic appearance of the seventeen-year locust",
+"ipa": "/ˌpɪə-/"
+},
+{
+"w": "peripheral",
+"pos": "n",
+"def": "electronic equipment external to the circuit board that contains the CPU of a computer",
+"bn": "প্রান্তস্থ",
+"ex": "disk drives and printers are important peripherals",
+"ipa": "/pəˈɹɪf(ə)ɹ(ə)l/"
+},
+{
+"w": "pest",
+"pos": "n",
+"def": "a serious (sometimes fatal) infection of rodents caused by Yersinia pestis and accidentally transmitted to humans by the bite of a flea that has bitten an infected animal",
+"bn": "মড়ক",
+"ex": "he sprayed the garden to get rid of pests",
+"ipa": "/pɛst/"
+},
+{
+"w": "pesticide",
+"pos": "n",
+"def": "a chemical used to kill pests (as rodents or insects)",
+"bn": "ক্ষতিকর কীটপতঙ্গাদি নাশক পদার্থ",
+"ex": "Too much pesticide was applied and then washed from the fields by rains and surface runoff",
+"ipa": "/ˈpɛstɨsaɪd/"
+},
+{
+"w": "phenomenal",
+"pos": "adj",
+"def": "of or relating to a phenomenon",
+"bn": "বাহ্যব্যাপার সংক্রান্ত",
+"ex": "phenomenal science"
+},
+{
+"w": "phonological",
+"pos": "adj",
+"def": "Of or relating to phonology.",
+"bn": "শব্দ - বিদ্যাগত",
+"ex": "the phonological component of language"
+},
+{
+"w": "phosphate",
+"pos": "n",
+"def": "Any salt or ester of phosphoric acid.",
+"bn": "ফসফরাস ঘটিত আম্লিক লবণবিশেষ",
+"ex": "Phosphate is an important nutrient for plants.",
+"ipa": "/ˈfɒsfeɪt/"
+},
+{
+"w": "photographic",
+"pos": "adj",
+"def": "relating to photography or obtained by using photography",
+"bn": "ফোটোগ্রাফিক",
+"ex": "My horoscopes I read last week were surprisingly accurate.",
+"ipa": "/ˌfoʊtəˈɡɹæfɪk/"
+},
+{
+"w": "physically",
+"pos": "adv",
+"def": "in accord with physical laws",
+"bn": "শারীরিকভাবে",
+"ex": "it is physically impossible",
+"ipa": "/ˈfɪzɪkli/"
+},
+{
+"w": "physiological",
+"pos": "adj",
+"def": "Of, or relating to physiology.",
+"bn": "শারীরবৃত্তীয়",
+"ex": "Pavlov's physiological theories",
+"ipa": "/ˌfɪzi.əˈlɑdʒɪkəl/"
+},
+{
+"w": "pi",
+"pos": "n",
+"def": "An irrational and transcendental constant representing the ratio of the circumference of a Euclidean circle to its diameter; approximately 3.14159; usually written π.",
+"bn": "পাই",
+"ex": "Pi is approximately equal to 3.14.",
+"ipa": "/paɪ/"
+},
+{
+"w": "planner",
+"pos": "n",
+"def": "A notebook or software in which one keeps reminders of items such as appointments, tasks, projects, and contacts.",
+"bn": "পরিকল্পক",
+"ex": "Johnny is a good planner. He starts his work in time to get it finished by the deadline.",
+"ipa": "/ˈplænɚ/"
+},
+{
+"w": "plantation",
+"pos": "n",
+"def": "A large farm; estate or area of land designated for agricultural growth. Often includes housing for the owner and workers.",
+"bn": "চাষ",
+"ex": "the practice of sending convicted criminals to serve on the Plantations was common in the 17th century",
+"ipa": "/plænˈteɪʃən/"
+},
+{
+"w": "plausible",
+"pos": "adj",
+"def": "apparently reasonable and credible, and therefore convincing",
+"bn": "বিশ্বাসযোগ্য",
+"ex": "a plausible excuse",
+"ipa": "/ˈplɔːz.ə.bəl/"
+},
+{
+"w": "plural",
+"pos": "n",
+"def": "A word in the form in which it potentially refers to something other than one person or thing; and other than two things if the language has a dual form.",
+"bn": "একাধিকসংখ্যক",
+"ex": "The plural of 'cat' is 'cats', but the plural of 'child' is 'children'",
+"ipa": "/ˈplɔː.ɹəl/"
+},
+{
+"w": "polar",
+"pos": "adj",
+"def": "having a pair of equal and opposite charges",
+"bn": "মেরু",
+"ex": "Antarctica is the only polar continent",
+"ipa": "/ˈpəʊ̯lə(ɹ)/"
+},
+{
+"w": "politically",
+"pos": "adv",
+"def": "with regard to social relationships involving authority",
+"bn": "রাজনৈতিকভাবে",
+"ex": "politically correct clothing"
+},
+{
+"w": "portrayal",
+"pos": "n",
+"def": "a word picture of a person's appearance and character",
+"bn": "চিত্রাঙ্কন",
+"ex": "the photographer made excellent portraits",
+"ipa": "/ˌpɔɹˈtɹeɪ.əl/"
+},
+{
+"w": "positively",
+"pos": "adv",
+"def": "In a positive manner.",
+"bn": "সুস্পষ্টভাবে",
+"ex": "He approached the interview positively.",
+"ipa": "/ˈpɒzɪtɪvli/"
+},
+{
+"w": "postgraduate",
+"pos": "n",
+"def": "a student who continues studies after graduation",
+"bn": "স্নাতকোত্তর",
+"ex": "He is a postgraduate at Dhaka University."
+},
+{
+"w": "potassium",
+"pos": "n",
+"def": "A soft, waxy, silvery reactive metal that is never found unbound in nature; an element (symbol K) with an atomic number of 19 and atomic weight of 39.0983. The symbol is derived from the Latin kalium.",
+"bn": "পটাসিয়াম",
+"ex": "We all need potassium, and green vegetables are a good source",
+"ipa": "/pəˈtæsiəm/"
+},
+{
+"w": "pragmatic",
+"pos": "adj",
+"def": "Practical, concerned with making decisions and actions that are useful in practice, not just theory.",
+"bn": "বাস্তববাদী",
+"ex": "The sturdy furniture in the student lounge was pragmatic, but unattractive.",
+"ipa": "/pɹæɡˈmætɪk/"
+},
+{
+"w": "precipitate",
+"pos": "v",
+"def": "To separate a substance out of a liquid solution into solid form.",
+"bn": "নিচের দিকে মাথা করাইয়া ছুড়িয়া ফেলা",
+"ex": "The crisis precipitated by Russia's revolution",
+"ipa": "/pɹəˈsɪpɪteɪt/"
+},
+{
+"w": "precipitation",
+"pos": "n",
+"def": "the quantity of water falling to earth at a specific place within a specified period of time",
+"bn": "হঠকারিতাপূর্ণ ত্বরা",
+"ex": "the storm brought several inches of precipitation",
+"ipa": "/pɹɪˌsɪpɪˈteɪʃən/"
+},
+{
+"w": "primer",
+"pos": "n",
+"def": "an introductory textbook",
+"bn": "সাধারণলোকের ব্যবহার্য্য প্রার্থনা পুস্তক",
+"ex": "1545, The A.B.C. Primers",
+"ipa": "/ˈpɹaɪ.mə(ɹ)/"
+},
+{
+"w": "primitive",
+"pos": "n",
+"def": "An original or primary word; a word not derived from another, as opposed to derivative.",
+"bn": "আদিম",
+"ex": "‘pick’ is the primitive from which ‘picket’ is derived",
+"ipa": "/ˈpɹɪmɪtɪv/"
+},
+{
+"w": "progression",
+"pos": "n",
+"def": "a series with a definite pattern of advance",
+"bn": "শ্রেণী",
+"ex": "he listened for the progress of the troops"
+},
+{
+"w": "proton",
+"pos": "n",
+"def": "a stable particle with positive charge equal to the negative charge of an electron",
+"bn": "প্রোটন",
+"ex": "a, b. Prota of primitive segments (protovertebræ)",
+"ipa": "/ˈpɹəʊ.tɒn/"
+},
+{
+"w": "qualitative",
+"pos": "adj",
+"def": "involving distinctions based on qualities",
+"bn": "গুণগত",
+"ex": "qualitative change",
+"ipa": "/ˈkwɒl.ɪ.tə.tɪv/"
+},
+{
+"w": "quantitative",
+"pos": "adj",
+"def": "Of a measurement based on some quantity or number rather than on some quality",
+"bn": "পরিমেয়",
+"ex": "The medieval transition from classical quantitative verse to accentual verse",
+"ipa": "/ˈkwɒntətɪv/"
+},
+{
+"w": "quantum",
+"pos": "n",
+"def": "The total amount of something; quantity.",
+"bn": "পরিমেয় বৈশিষ্ট্য প্রয়োজনীয় বা বাঞ্ছিত পরিমাণ",
+"ex": "Developing for quantum has never been more accessible",
+"ipa": "/[ˈkwɑɾ̃əm]/"
+},
+{
+"w": "quiz",
+"pos": "n",
+"def": "an examination consisting of a few short questions",
+"bn": "কুইজ",
+"ex": "We came second in the pub quiz.",
+"ipa": "/kwɪz/"
+},
+{
+"w": "rack",
+"pos": "n",
+"def": "rib section of a forequarter of veal or pork or especially lamb or mutton",
+"bn": "কাঠবা কোনো ধাতুর তৈরি তাক",
+"ex": "I bought a rack of lamb at the butcher's yesterday.",
+"ipa": "/ɹæk/"
+},
+{
+"w": "radius",
+"pos": "n",
+"def": "A line segment between any point of a circle or sphere and its center.",
+"bn": "ব্যাসার্ধ",
+"ex": "they located it within a radius of 2 miles",
+"ipa": "/ˈɹeɪ.di.əs/"
+},
+{
+"w": "rainfall",
+"pos": "n",
+"def": "water falling in drops from vapor condensed in the atmosphere",
+"bn": "বৃষ্টিপাত",
+"ex": "The region receives heavy rainfall in July."
+},
+{
+"w": "randomize",
+"pos": "v",
+"def": "To arrange randomly; to make random",
+"bn": "এলোমেলো করা",
+"ex": "Randomize the order of the numbers"
+},
+{
+"w": "randomly",
+"pos": "adv",
+"def": "In a random manner.",
+"bn": "যথেচ্ছভাবে",
+"ex": "the houses were randomly scattered",
+"ipa": "/ˈɹændm̩li/"
+},
+{
+"w": "rationality",
+"pos": "n",
+"def": "the state of having good sense and sound judgment",
+"bn": "যৌক্তিকতা",
+"ex": "His sudden loss of rationality was brought on by excess drink."
+},
+{
+"w": "reactive",
+"pos": "adj",
+"def": "That readily takes part in reactions",
+"bn": "প্রতিক্রিয়াশীল",
+"ex": "sodium is a reactive metal"
+},
+{
+"w": "reactor",
+"pos": "n",
+"def": "an electrical device used to introduce reactance into a circuit",
+"bn": "পারমাণবিক চুল্লী",
+"ex": "It limits the rights of nonweapon countries to develop an export business in civilian reactor technology",
+"ipa": "/ɹiːˈæktə/"
+},
+{
+"w": "realism",
+"pos": "n",
+"def": "the attribute of accepting the facts of life and favoring practicality and literal truth",
+"bn": "বাস্তবতা",
+"ex": "the reality of his situation slowly dawned on him",
+"ipa": "/ɹi.əlɪzm/"
+},
+{
+"w": "receptor",
+"pos": "n",
+"def": "a cellular structure that is postulated to exist in order to mediate between a chemical agent that acts on nervous tissue and the physiological response",
+"bn": "রিসেপটর",
+"ex": "The kind Receptors of the Fugitiues after the Detection",
+"ipa": "/ɹɪˈsɛp.tə/"
+},
+{
+"w": "reconstruct",
+"pos": "v",
+"def": "reassemble mentally",
+"bn": "পুনর্গঠন করা",
+"ex": "The house was rebuilt after it was hit by a bomb"
+},
+{
+"w": "regression",
+"pos": "n",
+"def": "an abnormal state in which development has stopped prematurely",
+"bn": "পশ্চাদপসরণ",
+"ex": "After the accident, the child showed signs of regression.",
+"ipa": "/ɹəˈɡɹɛʃən/"
+},
+{
+"w": "repertoire",
+"pos": "n",
+"def": "A list of dramas, operas, pieces, parts, etc., which a company or a person has rehearsed and is prepared to perform or display.",
+"bn": "নাট্যসম্ভার",
+"ex": "The conjurer expanded his repertoire with some new tricks.",
+"ipa": "/ˈɹɛp.ə.twɑː/"
+},
+{
+"w": "replicate",
+"pos": "v",
+"def": "bend or turn backward",
+"bn": "চিত্রের প্রতিলিপি করা",
+"ex": "He could never replicate his brilliant performance of the magic trick",
+"ipa": "/ˈɹɛpləˌkeɪt/"
+},
+{
+"w": "replication",
+"pos": "n",
+"def": "The process of producing replicas of DNA or RNA molecules.",
+"bn": "প্রতিলিপি",
+"ex": "Gutenberg's reproduction of holy texts was far more efficient",
+"ipa": "/ɹɛplɪˈkeɪʃən/"
+},
+{
+"w": "reservoir",
+"pos": "n",
+"def": "A large natural or artificial lake used as a source of water supply.",
+"bn": "চৌবাচ্চা",
+"ex": "a reservoir of talent",
+"ipa": "/ˈɹɛz.ə.vwɑː(ɹ)/"
+},
+{
+"w": "residual",
+"pos": "n",
+"def": "something left after other parts have been taken away",
+"bn": "অবশিষ্ট",
+"ex": "there was no remainder",
+"ipa": "/ɹɪˈzɪdjəl/"
+},
+{
+"w": "resistant",
+"pos": "adj",
+"def": "relating to or conferring immunity (to disease or infection)",
+"bn": "রোধী",
+"ex": "The infection is resistant to antibiotics."
+},
+{
+"w": "respiratory",
+"pos": "adj",
+"def": "pertaining to respiration",
+"bn": "নিঃশ্বাসপ্রশ্বাস সম্পর্কিত",
+"ex": "respiratory assistance",
+"ipa": "/ɹɪˈspɪɹət(ə)ɹi/"
+},
+{
+"w": "rewrite",
+"pos": "n",
+"def": "Something that has been written again.",
+"bn": "আবার লেখা",
+"ex": "The film script underwent a rewrite for the European market.",
+"ipa": "/ˈɹiː.ɹaɪt/"
+},
+{
+"w": "ruler",
+"pos": "n",
+"def": "A person who rules or governs; someone or something that exercises dominion or controlling power over others.",
+"bn": "শাসক",
+"ex": "swayer of the universe",
+"ipa": "/ˈɹuːlə(ɹ)/"
+},
+{
+"w": "scatter",
+"pos": "n",
+"def": "The act of scattering or dispersing.",
+"bn": "ইতস্তত ছাড়িয়ে দেওয়া",
+"ex": "The plot of all our sea-level index points shows a scatter of data points that do not overlap",
+"ipa": "/ˈskætə/"
+},
+{
+"w": "scripture",
+"pos": "n",
+"def": "A sacred writing or holy book.",
+"bn": "শাস্ত্র",
+"ex": "The primary scripture in Zoroastrianism is the Avesta.",
+"ipa": "/ˈskɹɪptʃə/"
+},
+{
+"w": "scroll",
+"pos": "n",
+"def": "a round shape formed by a series of concentric circles (as formed by leaves or flower petals)",
+"bn": "গোটানো কাগজ বা পার্চমেন্ট",
+"ex": "I ordered a glass of lemonade and a coffee scroll.",
+"ipa": "/skɹoʊl/"
+},
+{
+"w": "secrete",
+"pos": "v",
+"def": "generate and separate from cells or bodily fluids",
+"bn": "ঝরানো",
+"ex": "The money was secreted from his children",
+"ipa": "/sɪˈkɹiːt/"
+},
+{
+"w": "sediment",
+"pos": "n",
+"def": "matter that has been deposited by some natural process",
+"bn": "পলল",
+"ex": "The Nile delta is composed of sediment that was washed down and deposited at the mouth of the river.",
+"ipa": "/ˈsɛd.ɪ.mənt/"
+},
+{
+"w": "semantic",
+"pos": "adj",
+"def": "of or relating to meaning or the study of meaning",
+"bn": "ভাষার অর্থসংক্রান্ত",
+"ex": "semantic analysis",
+"ipa": "/sɪˈmæntɪk/"
+},
+{
+"w": "semester",
+"pos": "n",
+"def": "Half of a school year or academic year such as fall or spring semester.",
+"bn": "সেমেস্ত্র",
+"ex": "I will graduate at the end of the spring semester",
+"ipa": "/sɪˈmɛstə/"
+},
+{
+"w": "semi",
+"pos": "n",
+"def": "A semitrailer; a tractor-trailer; an eighteen-wheeler; an artic.",
+"bn": "অর্ধ",
+"ex": "The roads were lined with cramped little semis and 1960s bungalows: Britain's cheapest houses, in their flimsy, pebble-dashed glory",
+"ipa": "/ˈsɛmi/"
+},
+{
+"w": "sensory",
+"pos": "adj",
+"def": "of a nerve fiber or impulse originating outside and passing toward the central nervous system",
+"bn": "সংবেদন বা ইন্দ্রিয় সংক্রান্ত",
+"ex": "sensory neurons",
+"ipa": "/ˈsɛnsəɹi/"
+},
+{
+"w": "separately",
+"pos": "adv",
+"def": "apart from others",
+"bn": "আলাদা করে",
+"ex": "We've been living separately for three years.",
+"ipa": "/ˈsɛpəɹətli/"
+},
+{
+"w": "shuttle",
+"pos": "n",
+"def": "The part of a loom that carries the woof back and forth between the warp threads.",
+"bn": "তুরি",
+"ex": "The shuttle bus runs to the airport on a half-hourly basis from the central station"
+},
+{
+"w": "simplify",
+"pos": "v",
+"def": "To make simpler, either by reducing in complexity, reducing to component parts, or making easier to understand.",
+"bn": "সহজতর করা",
+"ex": "We had to simplify the instructions",
+"ipa": "/ˈsɪmpləfaɪ/"
+},
+{
+"w": "singular",
+"pos": "n",
+"def": "A form of a word that refers to only one person or thing.",
+"bn": "একবচন",
+"ex": "The singular of 'children' is 'child'.",
+"ipa": "/ˈsɪŋɡjʊlə/"
+},
+{
+"w": "slab",
+"pos": "n",
+"def": "block consisting of a thick piece of something",
+"bn": "ফলক",
+"ex": "Next week they'll pour the slab that the shed will sit on",
+"ipa": "/slæb/"
+},
+{
+"w": "sneeze",
+"pos": "n",
+"def": "a symptom consisting of the involuntary expulsion of air from the nose",
+"bn": "হাঁচি",
+"ex": "Jared's hay fever gives him terrible sneezes",
+"ipa": "/sniːz/"
+},
+{
+"w": "sniff",
+"pos": "n",
+"def": "sensing an odor by inhaling through the nose",
+"bn": "শোঁকা",
+"ex": "She gave the flowers a quick sniff to check they were real.",
+"ipa": "/snɪf/"
+},
+{
+"w": "socialize",
+"pos": "v",
+"def": "To interact with others",
+"bn": "সমাজতান্ত্রিক করা",
+"ex": "He never socializes with his colleagues"
+},
+{
+"w": "socially",
+"pos": "adv",
+"def": "In a social manner; sociably.",
+"bn": "সামাজিকভাবে",
+"ex": "socially unpopular"
+},
+{
+"w": "sodium",
+"pos": "n",
+"def": "The chemical element (symbol Na) with an atomic number of 11 and atomic weight of 22.98977. It is a soft, waxy, silvery, reactive alkali metal that is never found unbound in nature.",
+"bn": "সোডিয়াম",
+"ex": "Sodium is a soft metal that reacts with water.",
+"ipa": "/ˈsəʊdɪəm/"
+},
+{
+"w": "soluble",
+"pos": "adj",
+"def": "Able to be solved or explained.",
+"bn": "দ্রবণীয়",
+"ex": "That mystery should be easily soluble.",
+"ipa": "/[ˈsɔɫ.jʊ.bəɫ]/"
+},
+{
+"w": "solute",
+"pos": "n",
+"def": "Any substance that is dissolved in a liquid solvent to create a solution",
+"bn": "দ্রবীভূত পদার্থ",
+"ex": "Salt is the solute in salt water."
+},
+{
+"w": "solvent",
+"pos": "n",
+"def": "a liquid substance capable of dissolving other substances",
+"bn": "দ্রাবক",
+"ex": "the solvent does not change its state in forming a solution",
+"ipa": "/[ˈsɒlvənt]/"
+},
+{
+"w": "sophisticate",
+"pos": "n",
+"def": "A worldly-wise person.",
+"bn": "মার্জিত ব্যক্তি",
+"ex": "She is a sophisticate who has travelled the world.",
+"ipa": "/[səˈfɪstɪkeɪt]/"
+},
+{
+"w": "spatial",
+"pos": "adj",
+"def": "Pertaining to (the dimension of) space.",
+"bn": "স্থান - সংক্রান্ত",
+"ex": "the first dimension to concentrate on is the spatial one",
+"ipa": "/ˈspeɪʃəl/"
+},
+{
+"w": "specialty",
+"pos": "n",
+"def": "an asset of special worth or utility",
+"bn": "বিশিষ্টতা",
+"ex": "They cook well overall, but their true specialty is pasta.",
+"ipa": "/ˈspɛʃəlti/"
+},
+{
+"w": "sperm",
+"pos": "n",
+"def": "The reproductive cell or gamete of the male; a spermatozoon.",
+"bn": "শুক্রাণু",
+"ex": "a sperm is mostly a nucleus surrounded by little other cellular material",
+"ipa": "/spɜːm/"
+},
+{
+"w": "splice",
+"pos": "n",
+"def": "A junction or joining of ropes made by splicing them together.",
+"bn": "সংযুক্ত করান",
+"ex": "the break was due to an imperfect splice",
+"ipa": "/splaɪs/"
+},
+{
+"w": "spontaneous",
+"pos": "adj",
+"def": "Self-generated; happening without any apparent external cause.",
+"bn": "স্বাভাবিক",
+"ex": "He made a spontaneous offer of help.",
+"ipa": "/spɒnˈteɪ.ni.əs/"
+},
+{
+"w": "spray",
+"pos": "n",
+"def": "a pesticide in suspension or solution; intended for spraying",
+"bn": "স্প্রে",
+"ex": "The sailor could feel the spray from the waves.",
+"ipa": "/spɹeɪ/"
+},
+{
+"w": "stack",
+"pos": "n",
+"def": "A large amount of an object.",
+"bn": "গাদা",
+"ex": "They paid him a stack of money to keep quiet.",
+"ipa": "/stæk/"
+},
+{
+"w": "standardize",
+"pos": "v",
+"def": "To make to conform to a standard.",
+"bn": "প্রমিত করা",
+"ex": "The weights and measures were standardized",
+"ipa": "/ˈstændə(ɹ)daɪz/"
+},
+{
+"w": "static",
+"pos": "n",
+"def": "Interference on a broadcast signal caused by atmospheric disturbances; heard as crackles on radio, or seen as random specks on television.",
+"bn": "স্থির",
+"ex": "they will probably give you a lot of static about your editorial",
+"ipa": "/ˈstæt.ɪk/"
+},
+{
+"w": "statistically",
+"pos": "adv",
+"def": "with respect to statistics",
+"bn": "পরিসংখ্যাকিয়",
+"ex": "He made his point statistically.",
+"ipa": "/stəˈtɪstɪkl̩i/"
+},
+{
+"w": "statistics",
+"pos": "n",
+"def": "A mathematical science concerned with data collection, presentation, analysis, and interpretation.",
+"bn": "পরিসংখ্যান",
+"ex": "Statistics is the only mathematical field required for many social sciences.",
+"ipa": "/stəˈtɪstɪks/"
+},
+{
+"w": "stripe",
+"pos": "n",
+"def": "an adornment consisting of a strip of a contrasting color or material",
+"bn": "ডোরা",
+"ex": "they earned their stripes in Kuwait",
+"ipa": "/st(ʃ)ɹʌɪp/"
+},
+{
+"w": "sub",
+"pos": "n",
+"def": "A submarine sandwich: a sandwich made on a long bun.",
+"bn": "সাবমেরিন স্যান্ডউইচ",
+"ex": "We can get subs at that deli.",
+"ipa": "/sʌb/"
+},
+{
+"w": "subjective",
+"pos": "adj",
+"def": "taking place within the mind and modified by individual bias",
+"bn": "বিষয়ী",
+"ex": "a subjective judgment",
+"ipa": "/səbˈdʒɛktɪv/"
+},
+{
+"w": "subset",
+"pos": "n",
+"def": "a set whose members are members of another set; a set contained within another set",
+"bn": "উপসেট",
+"ex": "We asked a subset of the population of the town for their opinion.",
+"ipa": "/ˈsʌbˌsɛt/"
+},
+{
+"w": "substrate",
+"pos": "n",
+"def": "A surface on which an organism grows, or to which an organism or an item is attached.",
+"bn": "স্তর",
+"ex": "The rock surface of a rockpool is the substrate for a sessile organism such as a limpet.",
+"ipa": "/ˈsʌbstɹeɪt/"
+},
+{
+"w": "subtract",
+"pos": "v",
+"def": "make a subtraction",
+"bn": "বিয়োগ করা",
+"ex": "If you subtract the $100 for gas from the total cost, it was a fairly inexpensive trip.",
+"ipa": "/səbˈtɹækt/"
+},
+{
+"w": "susceptible",
+"pos": "adj",
+"def": "(often followed by ‘of’ or ‘to’) yielding readily to or capable of",
+"bn": "সমর্থ",
+"ex": "He was susceptible to minor ailments.",
+"ipa": "/səˈsɛptɪbl̩/"
+},
+{
+"w": "swap",
+"pos": "v",
+"def": "To exchange or give (something) in an exchange (for something else).",
+"bn": "বিনিময়",
+"ex": "The Shah wanted to swap oil for more arms",
+"ipa": "/swɒp/"
+},
+{
+"w": "swell",
+"pos": "v",
+"def": "increase in size, magnitude, number, or intensity",
+"bn": "চিতান",
+"ex": "The music swelled to a crescendo",
+"ipa": "/swɛl/"
+},
+{
+"w": "syllable",
+"pos": "n",
+"def": "a unit of spoken language larger than a phoneme",
+"bn": "দল",
+"ex": "the word ‘pocket’ has two syllables",
+"ipa": "/ˈsɪləbəl/"
+},
+{
+"w": "syllabus",
+"pos": "n",
+"def": "A summary of topics which will be covered during an academic course, or a text or lecture.",
+"bn": "পাঠ্যনির্ঘণ্ট",
+"ex": "he was admitted to a new program at the university",
+"ipa": "/ˈsɪləbəs/"
+},
+{
+"w": "syntactic",
+"pos": "adj",
+"def": "of or relating to or conforming to the rules of syntax",
+"bn": "অন্বিত",
+"ex": "The sentence “I saw he” contains a syntactic mistake.",
+"ipa": "/sɪnˈtæktɪk/"
+},
+{
+"w": "syntax",
+"pos": "n",
+"def": "A set of rules that govern how words are combined to form phrases and sentences.",
+"bn": "শব্দবিন্যাস",
+"ex": "English syntax puts the subject before the verb.",
+"ipa": "/ˈsɪn.tæks/"
+},
+{
+"w": "synthetic",
+"pos": "n",
+"def": "a compound made artificially by chemical reactions",
+"bn": "কৃত্রিম",
+"ex": "Nylon is a synthetic used in clothing.",
+"ipa": "/sɪnˈθɛtɪk/"
+},
+{
+"w": "tech",
+"pos": "n",
+"def": "a school teaching mechanical and industrial arts and the applied sciences",
+"bn": "প্রযুক্তি",
+"ex": "I can't understand all this new tech",
+"ipa": "/tɛk/"
+},
+{
+"w": "technically",
+"pos": "adv",
+"def": "with regard to technique",
+"bn": "টেকনিক্যালি",
+"ex": "Technically he was Canadian, but everyone assumed he was American.",
+"ipa": "/ˈtɛknɪkli/"
+},
+{
+"w": "temporal",
+"pos": "n",
+"def": "the semantic role of the noun phrase that designates the time of the state or action denoted by the verb",
+"bn": "সময়গত",
+"ex": "In the sentence, 'yesterday' has a temporal role.",
+"ipa": "/ˈtɛm.pəɹ.əl/"
+},
+{
+"w": "tense",
+"pos": "n",
+"def": "a grammatical category of verbs used to express distinctions of time",
+"bn": "ক্রিয়ার কাল",
+"ex": "English only has a present tense and a past tense; it has no future tense.",
+"ipa": "/tɛns/"
+},
+{
+"w": "terminology",
+"pos": "n",
+"def": "a system of words used to name things in a particular discipline",
+"bn": "পরিভাষা",
+"ex": "legal terminology",
+"ipa": "/ˌtɜːməˈnɒləd͡ʒi/"
+},
+{
+"w": "theorem",
+"pos": "n",
+"def": "a proposition deducible from basic postulates",
+"bn": "উপপাদ্য",
+"ex": "Pythagoras' theorem relates the sides of a right-angled triangle.",
+"ipa": "/ˈθiː.ə.ɹəm/"
+},
+{
+"w": "theorist",
+"pos": "n",
+"def": "Someone who constructs theories, especially in the arts or sciences.",
+"bn": "তত্ত্ববিদ",
+"ex": "The theorist proposed a new model of the atom.",
+"ipa": "/ˈθiːəɹəst/"
+},
+{
+"w": "thermal",
+"pos": "n",
+"def": "A column of rising air in the lower atmosphere created by uneven heating of Earth's surface.",
+"bn": "তপ্ত",
+"ex": "The hawk had mounted its thermal by the time he got to the yard, flapping its wings violently against the updraft",
+"ipa": "/ˈθɝməl/"
+},
+{
+"w": "thickness",
+"pos": "n",
+"def": "the dimension through an object as opposed to its length or width",
+"bn": "বেধ",
+"ex": "The thickness of the Earth's crust varies from two to 70 kilometres.",
+"ipa": "/ˈθɪknəs/"
+},
+{
+"w": "tract",
+"pos": "n",
+"def": "an extended area of land",
+"bn": "বিস্তার",
+"ex": "an unexplored tract of sea",
+"ipa": "/tɹækt/"
+},
+{
+"w": "traditionally",
+"pos": "adv",
+"def": "In a traditional manner.",
+"bn": "ঐতিহ্যগতভাবে",
+"ex": "traditionally, we eat fried foods on Hanukah",
+"ipa": "/tɹəˈdɪʃənli/"
+},
+{
+"w": "trajectory",
+"pos": "n",
+"def": "The path an object takes as it moves.",
+"bn": "গতিপথ",
+"ex": "The rocket followed a curved trajectory.",
+"ipa": "/tɹəˈdʒɛktəɹɪ/"
+},
+{
+"w": "transcribe",
+"pos": "v",
+"def": "write out from speech, notes, etc.",
+"bn": "নকল করা",
+"ex": "Transcribe the oral history of this tribe",
+"ipa": "/trænˈskɹaɪb/"
+},
+{
+"w": "transcription",
+"pos": "n",
+"def": "The synthesis of RNA under the direction of DNA.",
+"bn": "প্রতিলিপি",
+"ex": "she watched the recording from a sound-proof booth",
+"ipa": "/tɹænˈskɹɪpʃən/"
+},
+{
+"w": "transplant",
+"pos": "n",
+"def": "An operation in which tissue or an organ is transplanted.",
+"bn": "অন্যত্র স্থাপন করা",
+"ex": "he had a kidney transplant"
+},
+{
+"w": "triangle",
+"pos": "n",
+"def": "A polygon with three sides and three angles.",
+"bn": "ত্রিভুজ",
+"ex": "the coastline of Chile and Argentina and Brazil forms two legs of a triangle",
+"ipa": "/ˈtɹaɪəŋɡəl/"
+},
+{
+"w": "tricky",
+"pos": "adj",
+"def": "not to be trusted",
+"bn": "চতুর",
+"ex": "They were in a tricky situation.",
+"ipa": "/tɹɪki/"
+},
+{
+"w": "trivial",
+"pos": "adj",
+"def": "(informal) small and of little importance",
+"bn": "তুচ্ছ",
+"ex": "a fiddling sum of money",
+"ipa": "/ˈtɹɪ.vi.əl/"
+},
+{
+"w": "tumor",
+"pos": "n",
+"def": "an abnormal new mass of tissue that serves no purpose",
+"bn": "টিউমার",
+"ex": "The doctors found a small tumor in the lung.",
+"ipa": "/tjuː.mə/"
+},
+{
+"w": "turbulent",
+"pos": "adj",
+"def": "characterized by unrest or disorder or insubordination",
+"bn": "অবাধ্য",
+"ex": "It is dangerous to sail in turbulent seas.",
+"ipa": "/ˈtɜːbjələnt/"
+},
+{
+"w": "tutor",
+"pos": "n",
+"def": "a person who gives private instruction (as in singing, acting, etc.)",
+"bn": "গৃহশিক্ষক",
+"ex": "He passed the difficult class with help from his tutor.",
+"ipa": "/ˈtjuːtə/"
+},
+{
+"w": "underneath",
+"pos": "adv",
+"def": "on the lower or downward side; on the underside of",
+"bn": "নিম্নদেশে",
+"ex": "a chest of drawers all scratched underneath",
+"ipa": "/ʌndəˈniθ/"
+},
+{
+"w": "unintelligible",
+"pos": "adj",
+"def": "poorly articulated or enunciated, or drowned by noise",
+"bn": "অপাচ্য",
+"ex": "unintelligible speech",
+"ipa": "/ˌʌnɪnˈtɛlɨdʒɨbəl/"
+},
+{
+"w": "unstable",
+"pos": "adj",
+"def": "lacking stability or fixity or firmness",
+"bn": "অস্থির",
+"ex": "unstable political conditions",
+"ipa": "/ʌnˈsteɪbəɫ/"
+},
+{
+"w": "uplift",
+"pos": "n",
+"def": "A tectonic upheaval, especially one that takes place in the process of mountain building.",
+"bn": "উত্তোলন",
+"ex": "Recent uplift of the Maine and Oregon coasts has not been enough to \"undrown\" the larger valleys; the shorelines are still submergent"
+},
+{
+"w": "upward",
+"pos": "adj",
+"def": "directed up",
+"bn": "উর্ধ্বগামী",
+"ex": "the cards were face upward",
+"ipa": "/ˈʌpwəd/"
+},
+{
+"w": "urine",
+"pos": "n",
+"def": "liquid excretory product",
+"bn": "প্রস্রাব",
+"ex": "there was blood in his urine",
+"ipa": "/ˈjʉːəɹɪn/"
+},
+{
+"w": "utterance",
+"pos": "n",
+"def": "the use of uttered sounds for auditory communication",
+"bn": "বাচন",
+"ex": "He has a good utterance.",
+"ipa": "/ˈʌtəɹəns/"
+},
+{
+"w": "valve",
+"pos": "n",
+"def": "A device that controls the flow of a gas or fluid through a pipe.",
+"bn": "কপাটক",
+"ex": "An oil refinery has an impressively vast number and variety of valves",
+"ipa": "/ˈvælv/"
+},
+{
+"w": "variability",
+"pos": "n",
+"def": "the quality of being subject to variation",
+"bn": "পরিবর্তনশীলতা",
+"ex": "The experiment showed considerable variability in the results",
+"ipa": "/ˌvæɹ.i.ə.ˈbɪl.ə.ti (ɪ.ti)/"
+},
+{
+"w": "variance",
+"pos": "n",
+"def": "an event that departs from expectations",
+"bn": "অনৈক্য",
+"ex": "a growing divergence of opinion",
+"ipa": "/ˈvɛːɹi.əns/"
+},
+{
+"w": "variant",
+"pos": "n",
+"def": "an event that departs from expectations",
+"bn": "বৈকল্পিক",
+"ex": "All breeds of dog are variants of the species “Canis lupus familiaris”.",
+"ipa": "/ˈvɛəɹi.ənt/"
+},
+{
+"w": "vector",
+"pos": "n",
+"def": "A directed quantity, one with both magnitude and direction; the signed difference between two points.",
+"bn": "ভেক্টর",
+"ex": "mosquitos are vectors of malaria and yellow fever",
+"ipa": "/ˈvɛktə/"
+},
+{
+"w": "vegetation",
+"pos": "n",
+"def": "The act or process of vegetating, or growing as a plant does; vegetable growth.",
+"bn": "গাছপালা",
+"ex": "There were large amounts of vegetation in the forest.",
+"ipa": "/ˌvɛd͡ʒəˈteɪʃən/"
+},
+{
+"w": "velocity",
+"pos": "n",
+"def": "A vector quantity that denotes the rate of change of position with respect to time, or a speed with the directional component.",
+"bn": "বেগ",
+"ex": "A car racing in a circle may retain the same speed while continually changing its velocity",
+"ipa": "/vəˈlɒsəti/"
+},
+{
+"w": "vocabulary",
+"pos": "n",
+"def": "The stock of words used in a particular field.",
+"bn": "শব্দভাণ্ডার",
+"ex": "The vocabulary of social sciences is often incomprehensible to ordinary people.",
+"ipa": "/vəʊˈkabjʊləɹɪ/"
+},
+{
+"w": "volition",
+"pos": "n",
+"def": "A conscious choice or decision.",
+"bn": "সাধ",
+"ex": "Out of all the factors that can influence a person’s decision, none can match the power of his or her own volition.",
+"ipa": "/vəˈlɪʃ(ə)n/"
+},
+{
+"w": "vowel",
+"pos": "n",
+"def": "A sound produced by the vocal cords with relatively little restriction of the oral cavity, forming the prominent sound of a syllable.",
+"bn": "স্বরবর্ণ",
+"ex": "The word 'cat' has one vowel.",
+"ipa": "/vaʊl/"
+},
+{
+"w": "watershed",
+"pos": "n",
+"def": "The topographical boundary dividing two adjacent catchment basins, such as a ridge or a crest.",
+"bn": "জলবিভাজিকা",
+"ex": "flood control in the Missouri basin",
+"ipa": "/ˈwɔːtəʃɛd/"
+},
+{
+"w": "wavelength",
+"pos": "n",
+"def": "The length of a single cycle of a wave, as measured by the distance between one peak or trough of a wave and the next; it is often designated in physics as λ, and corresponds to the velocity of the wave divided by its frequency.",
+"bn": "তরঙ্গদৈর্ঘ্য",
+"ex": "they are on the same wavelength",
+"ipa": "/ˈweɪvlɛŋ(k)θ/"
+},
+{
+"w": "whichever",
+"pos": "det",
+"def": "Which ever",
+"bn": "যে কোনও",
+"ex": "Good heavens! Whichever button did you press to make that happen?!",
+"ipa": "/wɪtʃˈɛvɚ/"
+},
+{
+"w": "yeast",
+"pos": "n",
+"def": "An often humid, yellowish froth produced by fermenting malt worts, and used to brew beer, leaven bread, and also used in certain medicines.",
+"bn": "খামির",
+"ex": "Yeast makes the bread rise.",
+"ipa": "/iːst/"
+}
+]

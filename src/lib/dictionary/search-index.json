@@ -14829,7 +14829,7 @@
 "w": "feather",
 "slug": "feather",
 "pos": "n",
-"bn": "পাখির পালক । 2. পালকশোভিত করা"
+"bn": "পালক"
 },
 {
 "w": "feature",
@@ -26265,7 +26265,7 @@
 "w": "spell",
 "slug": "spell",
 "pos": "n",
-"bn": "ব্যাপ্তিকাল। 2. বানান করা"
+"bn": "জাদু"
 },
 {
 "w": "spelling",
@@ -26757,7 +26757,7 @@
 "w": "strike",
 "slug": "strike",
 "pos": "n",
-"bn": "ধর্মঘট। 2. আঘাত করা"
+"bn": "ধর্মঘট"
 },
 {
 "w": "striking",
@@ -30358,5 +30358,2555 @@
 "slug": "wed",
 "pos": "v",
 "bn": "বিবাহ করা"
+},
+{
+"w": "abdominal",
+"slug": "abdominal",
+"pos": "n",
+"bn": "পেটের"
+},
+{
+"w": "absorption",
+"slug": "absorption",
+"pos": "n",
+"bn": "শোষণক্রিয়া"
+},
+{
+"w": "acceleration",
+"slug": "acceleration",
+"pos": "n",
+"bn": "ত্বরণ"
+},
+{
+"w": "acidic",
+"slug": "acidic",
+"pos": "adj",
+"bn": "আম্লিক"
+},
+{
+"w": "actively",
+"slug": "actively",
+"pos": "adv",
+"bn": "সক্রিয়ভাবে"
+},
+{
+"w": "adaptive",
+"slug": "adaptive",
+"pos": "adj",
+"bn": "অভিযোজিত"
+},
+{
+"w": "aerosol",
+"slug": "aerosol",
+"pos": "n",
+"bn": "এরোসল"
+},
+{
+"w": "affirm",
+"slug": "affirm",
+"pos": "v",
+"bn": "নিশ্চিত প্রত্যয় দিয়ে বলা"
+},
+{
+"w": "afterward",
+"slug": "afterward",
+"pos": "adv",
+"bn": "পরে"
+},
+{
+"w": "aggregate",
+"slug": "aggregate",
+"pos": "n",
+"bn": "মোট"
+},
+{
+"w": "airplane",
+"slug": "airplane",
+"pos": "n",
+"bn": "বিমান"
+},
+{
+"w": "algebra",
+"slug": "algebra",
+"pos": "n",
+"bn": "বীজগণিত"
+},
+{
+"w": "algorithm",
+"slug": "algorithm",
+"pos": "n",
+"bn": "কলনবিধি"
+},
+{
+"w": "altitude",
+"slug": "altitude",
+"pos": "n",
+"bn": "উচ্চতা"
+},
+{
+"w": "aluminum",
+"slug": "aluminum",
+"pos": "n",
+"bn": "অ্যালুমিনিয়াম"
+},
+{
+"w": "amino",
+"slug": "amino",
+"pos": "n",
+"bn": "অ্যামিনো"
+},
+{
+"w": "amongst",
+"slug": "amongst",
+"pos": "prep",
+"bn": "মধ্যে"
+},
+{
+"w": "amplitude",
+"slug": "amplitude",
+"pos": "n",
+"bn": "বিস্তার"
+},
+{
+"w": "anthropology",
+"slug": "anthropology",
+"pos": "n",
+"bn": "নৃতত্ব"
+},
+{
+"w": "anti",
+"slug": "anti",
+"pos": "n",
+"bn": "বিরুদ্ধ"
+},
+{
+"w": "antibiotic",
+"slug": "antibiotic",
+"pos": "n",
+"bn": "জীবাণুধ্বংসী"
+},
+{
+"w": "antibody",
+"slug": "antibody",
+"pos": "n",
+"bn": "অ্যান্টিবডি"
+},
+{
+"w": "antiquity",
+"slug": "antiquity",
+"pos": "n",
+"bn": "প্রাচীনত্ব"
+},
+{
+"w": "appendix",
+"slug": "appendix",
+"pos": "n",
+"bn": "পরিশিষ্ট"
+},
+{
+"w": "applause",
+"slug": "applause",
+"pos": "n",
+"bn": "হাততালি"
+},
+{
+"w": "approximate",
+"slug": "approximate",
+"pos": "v",
+"bn": "প্রায় সদৃশ"
+},
+{
+"w": "approximation",
+"slug": "approximation",
+"pos": "n",
+"bn": "প্রায় সঠিক মান"
+},
+{
+"w": "archaeology",
+"slug": "archaeology",
+"pos": "n",
+"bn": "পুরাতত্ত্ব"
+},
+{
+"w": "artifact",
+"slug": "artifact",
+"pos": "n",
+"bn": "হস্তনির্মিত বস্তু"
+},
+{
+"w": "athletic",
+"slug": "athletic",
+"pos": "adj",
+"bn": "ক্রীড়াবিষয়ক"
+},
+{
+"w": "atom",
+"slug": "atom",
+"pos": "n",
+"bn": "পরমাণু"
+},
+{
+"w": "atomic",
+"slug": "atomic",
+"pos": "adj",
+"bn": "পরমাণুসংক্রান্ত"
+},
+{
+"w": "axiom",
+"slug": "axiom",
+"pos": "n",
+"bn": "সবর্জনবিদিত নীতি"
+},
+{
+"w": "axis",
+"slug": "axis",
+"pos": "n",
+"bn": "অক্ষ"
+},
+{
+"w": "backward",
+"slug": "backward",
+"pos": "adj",
+"bn": "অনগ্রসর"
+},
+{
+"w": "bacterial",
+"slug": "bacterial",
+"pos": "adj",
+"bn": "ব্যাকটেরিয়া"
+},
+{
+"w": "bang",
+"slug": "bang",
+"pos": "n",
+"bn": "সশব্দে প্রবল আঘাত করা"
+},
+{
+"w": "basin",
+"slug": "basin",
+"pos": "n",
+"bn": "গামলা"
+},
+{
+"w": "behavioral",
+"slug": "behavioral",
+"pos": "adj",
+"bn": "আচরণগত"
+},
+{
+"w": "bilingual",
+"slug": "bilingual",
+"pos": "n",
+"bn": "দ্বিভাষিক"
+},
+{
+"w": "binary",
+"slug": "binary",
+"pos": "n",
+"bn": "দ্বৈত"
+},
+{
+"w": "biodiversity",
+"slug": "biodiversity",
+"pos": "n",
+"bn": "জীব বৈচিত্র্য"
+},
+{
+"w": "biologist",
+"slug": "biologist",
+"pos": "n",
+"bn": "জীববিজ্ঞানী"
+},
+{
+"w": "bodily",
+"slug": "bodily",
+"pos": "adj",
+"bn": "শারীরিক"
+},
+{
+"w": "bracket",
+"slug": "bracket",
+"pos": "n",
+"bn": "দেওয়ালে ঝোলানো তাক"
+},
+{
+"w": "bucket",
+"slug": "bucket",
+"pos": "n",
+"bn": "বালতি"
+},
+{
+"w": "bundle",
+"slug": "bundle",
+"pos": "n",
+"bn": "বোঁচকা"
+},
+{
+"w": "calcium",
+"slug": "calcium",
+"pos": "n",
+"bn": "ক্যালসিয়াম"
+},
+{
+"w": "calculator",
+"slug": "calculator",
+"pos": "n",
+"bn": "ক্যালকুলেটর"
+},
+{
+"w": "calculus",
+"slug": "calculus",
+"pos": "n",
+"bn": "পাথুরি"
+},
+{
+"w": "capillary",
+"slug": "capillary",
+"pos": "n",
+"bn": "কৈশিক"
+},
+{
+"w": "carrier",
+"slug": "carrier",
+"pos": "n",
+"bn": "বহনকারী"
+},
+{
+"w": "censor",
+"slug": "censor",
+"pos": "n",
+"bn": "বিবাচন"
+},
+{
+"w": "characterization",
+"slug": "characterization",
+"pos": "n",
+"bn": "বৈশিষ্ট্য"
+},
+{
+"w": "chemotherapy",
+"slug": "chemotherapy",
+"pos": "n",
+"bn": "কেমোথেরাপি"
+},
+{
+"w": "chess",
+"slug": "chess",
+"pos": "n",
+"bn": "দাবাখেলা"
+},
+{
+"w": "chloride",
+"slug": "chloride",
+"pos": "n",
+"bn": "ক্লোরিনের যৌগ"
+},
+{
+"w": "chromosome",
+"slug": "chromosome",
+"pos": "n",
+"bn": "ক্রোমোসোম"
+},
+{
+"w": "circa",
+"slug": "circa",
+"pos": "prep",
+"bn": "প্রায়"
+},
+{
+"w": "clay",
+"slug": "clay",
+"pos": "n",
+"bn": "মৃত্তিকা"
+},
+{
+"w": "clone",
+"slug": "clone",
+"pos": "n",
+"bn": "ক্লোন"
+},
+{
+"w": "coefficient",
+"slug": "coefficient",
+"pos": "n",
+"bn": "সহগ"
+},
+{
+"w": "coherent",
+"slug": "coherent",
+"pos": "adj",
+"bn": "সুসঙ্গত"
+},
+{
+"w": "comma",
+"slug": "comma",
+"pos": "n",
+"bn": "কমা"
+},
+{
+"w": "communicative",
+"slug": "communicative",
+"pos": "adj",
+"bn": "মনের কথা প্রকাশ করতে ইচ্ছুক"
+},
+{
+"w": "compact",
+"slug": "compact",
+"pos": "n",
+"bn": "পারস্পরিক শর্ত"
+},
+{
+"w": "composite",
+"slug": "composite",
+"pos": "n",
+"bn": "বিমিশ্র"
+},
+{
+"w": "comprehension",
+"slug": "comprehension",
+"pos": "n",
+"bn": "বোধশক্তি"
+},
+{
+"w": "computation",
+"slug": "computation",
+"pos": "n",
+"bn": "গণনা"
+},
+{
+"w": "conceptual",
+"slug": "conceptual",
+"pos": "adj",
+"bn": "ধারণাগত"
+},
+{
+"w": "conditional",
+"slug": "conditional",
+"pos": "adj",
+"bn": "শর্তযুক্ত"
+},
+{
+"w": "conduction",
+"slug": "conduction",
+"pos": "n",
+"bn": "পরিবহন"
+},
+{
+"w": "cone",
+"slug": "cone",
+"pos": "n",
+"bn": "শঙ্কু"
+},
+{
+"w": "confound",
+"slug": "confound",
+"pos": "v",
+"bn": "হতবুদ্ধি করা"
+},
+{
+"w": "congruent",
+"slug": "congruent",
+"pos": "adj",
+"bn": "সর্বসম"
+},
+{
+"w": "connector",
+"slug": "connector",
+"pos": "n",
+"bn": "সংযোজক"
+},
+{
+"w": "connotation",
+"slug": "connotation",
+"pos": "n",
+"bn": "সংজ্ঞা"
+},
+{
+"w": "consonant",
+"slug": "consonant",
+"pos": "n",
+"bn": "সংগতিপূর্ণ"
+},
+{
+"w": "constrain",
+"slug": "constrain",
+"pos": "v",
+"bn": "বলপ্রয়োগ করে কিছু করানো"
+},
+{
+"w": "continuity",
+"slug": "continuity",
+"pos": "n",
+"bn": "ধারাবাহিকতা"
+},
+{
+"w": "contour",
+"slug": "contour",
+"pos": "n",
+"bn": "বহিরবয়ব"
+},
+{
+"w": "contradict",
+"slug": "contradict",
+"pos": "v",
+"bn": "সত্যতা অস্বীকার করা"
+},
+{
+"w": "contradictory",
+"slug": "contradictory",
+"pos": "n",
+"bn": "পরস্পরবিরোধী"
+},
+{
+"w": "converge",
+"slug": "converge",
+"pos": "v",
+"bn": "মিলিত হওয়া"
+},
+{
+"w": "convergence",
+"slug": "convergence",
+"pos": "n",
+"bn": "অভিসরণ"
+},
+{
+"w": "cord",
+"slug": "cord",
+"pos": "n",
+"bn": "দড়া"
+},
+{
+"w": "coronary",
+"slug": "coronary",
+"pos": "n",
+"bn": "মুকুটাকার"
+},
+{
+"w": "corpus",
+"slug": "corpus",
+"pos": "n",
+"bn": "নির্দিষ্ট কোনো বিষয়ের ওপর রচনা সংকলন"
+},
+{
+"w": "cortex",
+"slug": "cortex",
+"pos": "n",
+"bn": "কর্টেক্স"
+},
+{
+"w": "cyclic",
+"slug": "cyclic",
+"pos": "adj",
+"bn": "চক্রাকারে আবর্তনশীল"
+},
+{
+"w": "cylinder",
+"slug": "cylinder",
+"pos": "n",
+"bn": "নল"
+},
+{
+"w": "damp",
+"slug": "damp",
+"pos": "n",
+"bn": "আর্দ্র"
+},
+{
+"w": "decay",
+"slug": "decay",
+"pos": "n",
+"bn": "স্বাস্থ্য"
+},
+{
+"w": "deceive",
+"slug": "deceive",
+"pos": "v",
+"bn": "ভুল ধারণা সৃষ্টি করা"
+},
+{
+"w": "deflection",
+"slug": "deflection",
+"pos": "n",
+"bn": "পথবিচ্যুতি"
+},
+{
+"w": "degrade",
+"slug": "degrade",
+"pos": "v",
+"bn": "পদের অবনতি ঘটানো"
+},
+{
+"w": "delta",
+"slug": "delta",
+"pos": "n",
+"bn": "গ্রীক বর্ণমালার চতুর্থ অক্ষর"
+},
+{
+"w": "demonstrator",
+"slug": "demonstrator",
+"pos": "n",
+"bn": "প্রদর্শনকারী"
+},
+{
+"w": "denominator",
+"slug": "denominator",
+"pos": "n",
+"bn": "হর"
+},
+{
+"w": "denote",
+"slug": "denote",
+"pos": "v",
+"bn": "চিহ্নিত করা"
+},
+{
+"w": "derivative",
+"slug": "derivative",
+"pos": "n",
+"bn": "ব্যুৎপন্ন"
+},
+{
+"w": "descendent",
+"slug": "descendent",
+"pos": "n",
+"bn": "বংশধর"
+},
+{
+"w": "descriptor",
+"slug": "descriptor",
+"pos": "n",
+"bn": "বর্ণনাকারী"
+},
+{
+"w": "developmental",
+"slug": "developmental",
+"pos": "adj",
+"bn": "বিবর্তনশীল"
+},
+{
+"w": "deviation",
+"slug": "deviation",
+"pos": "n",
+"bn": "বিপথগমন"
+},
+{
+"w": "diagnostic",
+"slug": "diagnostic",
+"pos": "adj",
+"bn": "রোগনির্ণয়সংক্রান্ত"
+},
+{
+"w": "dialect",
+"slug": "dialect",
+"pos": "n",
+"bn": "উপভাষা"
+},
+{
+"w": "diameter",
+"slug": "diameter",
+"pos": "n",
+"bn": "ব্যাস"
+},
+{
+"w": "differential",
+"slug": "differential",
+"pos": "n",
+"bn": "পার্থক্যমুলক"
+},
+{
+"w": "differentiation",
+"slug": "differentiation",
+"pos": "n",
+"bn": "বিভেদ"
+},
+{
+"w": "diffusion",
+"slug": "diffusion",
+"pos": "n",
+"bn": "আশ্লেষ"
+},
+{
+"w": "dilute",
+"slug": "dilute",
+"pos": "adj",
+"bn": "হালকা করা"
+},
+{
+"w": "dimensional",
+"slug": "dimensional",
+"pos": "adj",
+"bn": "আয়তন"
+},
+{
+"w": "dioxide",
+"slug": "dioxide",
+"pos": "n",
+"bn": "ডাইঅক্সাইড"
+},
+{
+"w": "directive",
+"slug": "directive",
+"pos": "n",
+"bn": "নির্দেশ"
+},
+{
+"w": "discrete",
+"slug": "discrete",
+"pos": "adj",
+"bn": "স্বতন্ত্র"
+},
+{
+"w": "displacement",
+"slug": "displacement",
+"pos": "n",
+"bn": "স্থানচ্যুতি"
+},
+{
+"w": "dissection",
+"slug": "dissection",
+"pos": "n",
+"bn": "ব্যবচ্ছেদ"
+},
+{
+"w": "dissertation",
+"slug": "dissertation",
+"pos": "n",
+"bn": "গবেষণামূলক প্রবন্ধ"
+},
+{
+"w": "disturbance",
+"slug": "disturbance",
+"pos": "n",
+"bn": "শান্তিভঙ্গ"
+},
+{
+"w": "domination",
+"slug": "domination",
+"pos": "n",
+"bn": "আধিপত্য"
+},
+{
+"w": "dye",
+"slug": "dye",
+"pos": "n",
+"bn": "রং"
+},
+{
+"w": "ecology",
+"slug": "ecology",
+"pos": "n",
+"bn": "বাস্তব্যবিদ্যা"
+},
+{
+"w": "economically",
+"slug": "economically",
+"pos": "adv",
+"bn": "সাশ্রয়কররূপে"
+},
+{
+"w": "elastic",
+"slug": "elastic",
+"pos": "n",
+"bn": "স্থিতি-স্থাপক"
+},
+{
+"w": "elasticity",
+"slug": "elasticity",
+"pos": "n",
+"bn": "স্থিতিস্থাপকতা"
+},
+{
+"w": "electron",
+"slug": "electron",
+"pos": "n",
+"bn": "ইলেকট্রন"
+},
+{
+"w": "elevation",
+"slug": "elevation",
+"pos": "n",
+"bn": "উত্তোলন"
+},
+{
+"w": "elimination",
+"slug": "elimination",
+"pos": "n",
+"bn": "বাদ"
+},
+{
+"w": "emit",
+"slug": "emit",
+"pos": "v",
+"bn": "প্রেরণ করা"
+},
+{
+"w": "emperor",
+"slug": "emperor",
+"pos": "n",
+"bn": "রাজাধিরাজ"
+},
+{
+"w": "encode",
+"slug": "encode",
+"pos": "v",
+"bn": "সঙ্কেতাক্ষরে লিখা"
+},
+{
+"w": "enormously",
+"slug": "enormously",
+"pos": "adv",
+"bn": "অতিশয়"
+},
+{
+"w": "entrant",
+"slug": "entrant",
+"pos": "n",
+"bn": "গৃহে প্রবেশকারী"
+},
+{
+"w": "enzyme",
+"slug": "enzyme",
+"pos": "n",
+"bn": "এনজাইম"
+},
+{
+"w": "epidemiology",
+"slug": "epidemiology",
+"pos": "n",
+"bn": "মহামারী - সংক্রান্ত বিদ্যা"
+},
+{
+"w": "equilibrium",
+"slug": "equilibrium",
+"pos": "n",
+"bn": "ভারসাম্য বা সমভার অবস্থা"
+},
+{
+"w": "equivalence",
+"slug": "equivalence",
+"pos": "n",
+"bn": "সমানতা"
+},
+{
+"w": "erase",
+"slug": "erase",
+"pos": "v",
+"bn": "মুছিয়ে ফেলা"
+},
+{
+"w": "estimation",
+"slug": "estimation",
+"pos": "n",
+"bn": "হিসাব"
+},
+{
+"w": "ethics",
+"slug": "ethics",
+"pos": "n",
+"bn": "নীতিশাস্ত্র"
+},
+{
+"w": "ex",
+"slug": "ex",
+"pos": "n",
+"bn": "পূর্বের"
+},
+{
+"w": "exponential",
+"slug": "exponential",
+"pos": "n",
+"bn": "সূচকীয়"
+},
+{
+"w": "facet",
+"slug": "facet",
+"pos": "n",
+"bn": "মণি"
+},
+{
+"w": "factorial",
+"slug": "factorial",
+"pos": "n",
+"bn": "গৌণিক"
+},
+{
+"w": "fatigue",
+"slug": "fatigue",
+"pos": "n",
+"bn": "শ্রান্তি"
+},
+{
+"w": "fertility",
+"slug": "fertility",
+"pos": "n",
+"bn": "উর্বরতা"
+},
+{
+"w": "fetal",
+"slug": "fetal",
+"pos": "adj",
+"bn": "ভ্রূণের"
+},
+{
+"w": "fiber",
+"slug": "fiber",
+"pos": "n",
+"bn": "তন্তু"
+},
+{
+"w": "fin",
+"slug": "fin",
+"pos": "n",
+"bn": "মাছের পাখনা"
+},
+{
+"w": "finite",
+"slug": "finite",
+"pos": "adj",
+"bn": "সান্ত"
+},
+{
+"w": "flip",
+"slug": "flip",
+"pos": "n",
+"bn": "মৃদু আঘাত করা"
+},
+{
+"w": "flux",
+"slug": "flux",
+"pos": "n",
+"bn": "বহ্য"
+},
+{
+"w": "footnote",
+"slug": "footnote",
+"pos": "n",
+"bn": "পাদটীকা"
+},
+{
+"w": "formally",
+"slug": "formally",
+"pos": "adv",
+"bn": "যথাবিধি"
+},
+{
+"w": "formulation",
+"slug": "formulation",
+"pos": "n",
+"bn": "দ্ব্যর্থহীন স্পষ্ট বক্তব্য বা বর্ণনা"
+},
+{
+"w": "fracture",
+"slug": "fracture",
+"pos": "n",
+"bn": "ভেঙে যাওয়া"
+},
+{
+"w": "friction",
+"slug": "friction",
+"pos": "n",
+"bn": "ঘর্ষণ"
+},
+{
+"w": "fringe",
+"slug": "fringe",
+"pos": "n",
+"bn": "পাড়"
+},
+{
+"w": "fungus",
+"slug": "fungus",
+"pos": "n",
+"bn": "ছত্রাক"
+},
+{
+"w": "fusion",
+"slug": "fusion",
+"pos": "n",
+"bn": "সংযোজন"
+},
+{
+"w": "gauge",
+"slug": "gauge",
+"pos": "n",
+"bn": "প্রমাণ মাপ বা মাণক"
+},
+{
+"w": "generalization",
+"slug": "generalization",
+"pos": "n",
+"bn": "সামান্যীকরণ"
+},
+{
+"w": "generalize",
+"slug": "generalize",
+"pos": "v",
+"bn": "সার্বজনীন তত্ত্ব বা নিয়মে পরিণত করা"
+},
+{
+"w": "genetically",
+"slug": "genetically",
+"pos": "adv",
+"bn": "জেনেটিকালি"
+},
+{
+"w": "genetics",
+"slug": "genetics",
+"pos": "n",
+"bn": "জীনতত্ত্ব"
+},
+{
+"w": "gradient",
+"slug": "gradient",
+"pos": "n",
+"bn": "নতিমাত্রা"
+},
+{
+"w": "gram",
+"slug": "gram",
+"pos": "n",
+"bn": "ছোলা"
+},
+{
+"w": "grammatical",
+"slug": "grammatical",
+"pos": "adj",
+"bn": "ব্যাকরণ-সংক্রান্ত"
+},
+{
+"w": "graph",
+"slug": "graph",
+"pos": "v",
+"bn": "গ্রাফ"
+},
+{
+"w": "gross",
+"slug": "gross",
+"pos": "n",
+"bn": "বারো ডজন"
+},
+{
+"w": "handout",
+"slug": "handout",
+"pos": "n",
+"bn": "বিলিপত্র"
+},
+{
+"w": "hawk",
+"slug": "hawk",
+"pos": "n",
+"bn": "বাজপাখি"
+},
+{
+"w": "headquarter",
+"slug": "headquarter",
+"pos": "v",
+"bn": "সদর দপ্তর স্থাপন করা"
+},
+{
+"w": "hedge",
+"slug": "hedge",
+"pos": "n",
+"bn": "প্রতিবন্ধক"
+},
+{
+"w": "helix",
+"slug": "helix",
+"pos": "n",
+"bn": "স্ক্রুর ন্যায় পেঁচাল কিছু"
+},
+{
+"w": "hepatitis",
+"slug": "hepatitis",
+"pos": "n",
+"bn": "যকৃতের প্রদাহ"
+},
+{
+"w": "herbicide",
+"slug": "herbicide",
+"pos": "n",
+"bn": "উদ্ভিদনাশক"
+},
+{
+"w": "historically",
+"slug": "historically",
+"pos": "adv",
+"bn": "ঐতিহাসিকভাবে"
+},
+{
+"w": "horizontal",
+"slug": "horizontal",
+"pos": "n",
+"bn": "অনুভূমিক"
+},
+{
+"w": "hormone",
+"slug": "hormone",
+"pos": "n",
+"bn": "প্রাণীদেহজ রসবিশেষ"
+},
+{
+"w": "implicit",
+"slug": "implicit",
+"pos": "adj",
+"bn": "সূচিত"
+},
+{
+"w": "importantly",
+"slug": "importantly",
+"pos": "adv",
+"bn": "গুরুত্বপূর্ণ ভাবে"
+},
+{
+"w": "impulse",
+"slug": "impulse",
+"pos": "n",
+"bn": "ধাক্কা"
+},
+{
+"w": "incline",
+"slug": "incline",
+"pos": "n",
+"bn": "ঢালু করা"
+},
+{
+"w": "incumbent",
+"slug": "incumbent",
+"pos": "n",
+"bn": "আপতিত"
+},
+{
+"w": "independently",
+"slug": "independently",
+"pos": "adv",
+"bn": "স্বাধীনভাবে"
+},
+{
+"w": "indifference",
+"slug": "indifference",
+"pos": "n",
+"bn": "অযত্ন"
+},
+{
+"w": "individually",
+"slug": "individually",
+"pos": "adv",
+"bn": "স্বতন্ত্রভাবে"
+},
+{
+"w": "induction",
+"slug": "induction",
+"pos": "n",
+"bn": "আবেশন"
+},
+{
+"w": "industrialization",
+"slug": "industrialization",
+"pos": "n",
+"bn": "শিল্পায়ন"
+},
+{
+"w": "industrialize",
+"slug": "industrialize",
+"pos": "v",
+"bn": "শিল্পসমৃদ্ধ করা"
+},
+{
+"w": "inevitably",
+"slug": "inevitably",
+"pos": "adv",
+"bn": "অবধারিতরূপে"
+},
+{
+"w": "infectious",
+"slug": "infectious",
+"pos": "adj",
+"bn": "সংক্রামক"
+},
+{
+"w": "inference",
+"slug": "inference",
+"pos": "n",
+"bn": "অনুমান"
+},
+{
+"w": "inferior",
+"slug": "inferior",
+"pos": "n",
+"bn": "নিম্নপদস্থ"
+},
+{
+"w": "infinite",
+"slug": "infinite",
+"pos": "n",
+"bn": "অসীম"
+},
+{
+"w": "infinity",
+"slug": "infinity",
+"pos": "n",
+"bn": "অন্তহীনতা"
+},
+{
+"w": "inhibition",
+"slug": "inhibition",
+"pos": "n",
+"bn": "নিষেধ"
+},
+{
+"w": "initiation",
+"slug": "initiation",
+"pos": "n",
+"bn": "দীক্ষা"
+},
+{
+"w": "innate",
+"slug": "innate",
+"pos": "adj",
+"bn": "জন্মগত"
+},
+{
+"w": "instability",
+"slug": "instability",
+"pos": "n",
+"bn": "স্থায়িত্বের অভাব"
+},
+{
+"w": "interestingly",
+"slug": "interestingly",
+"pos": "adv",
+"bn": "উত্সাহের"
+},
+{
+"w": "interviewer",
+"slug": "interviewer",
+"pos": "n",
+"bn": "সাক্ষাত্কার"
+},
+{
+"w": "inversion",
+"slug": "inversion",
+"pos": "n",
+"bn": "বিপর্যয়"
+},
+{
+"w": "invert",
+"slug": "invert",
+"pos": "v",
+"bn": "ত্তলটান"
+},
+{
+"w": "ion",
+"slug": "ion",
+"pos": "n",
+"bn": "আয়ন"
+},
+{
+"w": "irrigation",
+"slug": "irrigation",
+"pos": "n",
+"bn": "জলসেচন"
+},
+{
+"w": "kilometer",
+"slug": "kilometer",
+"pos": "n",
+"bn": "কিলোমিটার"
+},
+{
+"w": "lateral",
+"slug": "lateral",
+"pos": "n",
+"bn": "পার্শ্বিক"
+},
+{
+"w": "lecturer",
+"slug": "lecturer",
+"pos": "n",
+"bn": "প্রভাষক"
+},
+{
+"w": "lever",
+"slug": "lever",
+"pos": "n",
+"bn": "ভারোত্তোলন-দণ্ড"
+},
+{
+"w": "lexical",
+"slug": "lexical",
+"pos": "adj",
+"bn": "কোনো ভাষার শব্দ বা শব্দভাণ্ডার সম্পর্কিত"
+},
+{
+"w": "linguistic",
+"slug": "linguistic",
+"pos": "adj",
+"bn": "ভাষা সংক্রান্ত"
+},
+{
+"w": "linguistics",
+"slug": "linguistics",
+"pos": "n",
+"bn": "ভাষাবিদ্যা"
+},
+{
+"w": "liter",
+"slug": "liter",
+"pos": "n",
+"bn": "লিটার"
+},
+{
+"w": "locally",
+"slug": "locally",
+"pos": "adv",
+"bn": "স্থানীয়ভাবে"
+},
+{
+"w": "locus",
+"slug": "locus",
+"pos": "n",
+"bn": "স্থান"
+},
+{
+"w": "longitudinal",
+"slug": "longitudinal",
+"pos": "adj",
+"bn": "অনুদৈঘ্র্য"
+},
+{
+"w": "lump",
+"slug": "lump",
+"pos": "n",
+"bn": "ডেলা"
+},
+{
+"w": "manual",
+"slug": "manual",
+"pos": "n",
+"bn": "ম্যানুয়াল"
+},
+{
+"w": "marble",
+"slug": "marble",
+"pos": "n",
+"bn": "মার্বেল পাথর"
+},
+{
+"w": "marrow",
+"slug": "marrow",
+"pos": "n",
+"bn": "মজ্জা"
+},
+{
+"w": "maternal",
+"slug": "maternal",
+"pos": "adj",
+"bn": "মাতৃবৎ"
+},
+{
+"w": "matrix",
+"slug": "matrix",
+"pos": "n",
+"bn": "ছাঁচ"
+},
+{
+"w": "mediate",
+"slug": "mediate",
+"pos": "v",
+"bn": "মধ্য"
+},
+{
+"w": "membrane",
+"slug": "membrane",
+"pos": "n",
+"bn": "ঝিল্লি বা অতি পাতলা পর্দা"
+},
+{
+"w": "memorize",
+"slug": "memorize",
+"pos": "v",
+"bn": "মুখস্থ করা"
+},
+{
+"w": "mercury",
+"slug": "mercury",
+"pos": "n",
+"bn": "পারদ"
+},
+{
+"w": "messenger",
+"slug": "messenger",
+"pos": "n",
+"bn": "বার্তাবহ"
+},
+{
+"w": "metabolism",
+"slug": "metabolism",
+"pos": "n",
+"bn": "দেহমধ্যে সজীব উত্পাদনের রাসায়নিক পরিবর্তন"
+},
+{
+"w": "micro",
+"slug": "micro",
+"pos": "adj",
+"bn": "ছোটো"
+},
+{
+"w": "mid",
+"slug": "mid",
+"pos": "adj",
+"bn": "মধ্যস্থিত"
+},
+{
+"w": "migrate",
+"slug": "migrate",
+"pos": "v",
+"bn": "দেশান্তরে যাওয়া"
+},
+{
+"w": "millimeter",
+"slug": "millimeter",
+"pos": "n",
+"bn": "এক মিটারের এক সহশ্রাংশ"
+},
+{
+"w": "minus",
+"slug": "minus",
+"pos": "n",
+"bn": "বিয়োগ চিহৃ"
+},
+{
+"w": "mole",
+"slug": "mole",
+"pos": "n",
+"bn": "মোল"
+},
+{
+"w": "molecular",
+"slug": "molecular",
+"pos": "adj",
+"bn": "আণবিক"
+},
+{
+"w": "molecule",
+"slug": "molecule",
+"pos": "n",
+"bn": "অণু"
+},
+{
+"w": "monetary",
+"slug": "monetary",
+"pos": "adj",
+"bn": "অর্থ সম্বন্ধীয়"
+},
+{
+"w": "morphological",
+"slug": "morphological",
+"pos": "adj",
+"bn": "অঙ্গসংস্থানসংক্রান্ত"
+},
+{
+"w": "morphology",
+"slug": "morphology",
+"pos": "n",
+"bn": "অঙ্গসংস্থানবিদ্যা"
+},
+{
+"w": "mortality",
+"slug": "mortality",
+"pos": "n",
+"bn": "নশ্বরতা"
+},
+{
+"w": "motif",
+"slug": "motif",
+"pos": "n",
+"bn": "নকশা"
+},
+{
+"w": "multinational",
+"slug": "multinational",
+"pos": "adj",
+"bn": "বহুজাতিক"
+},
+{
+"w": "mutation",
+"slug": "mutation",
+"pos": "n",
+"bn": "পরিবর্তন"
+},
+{
+"w": "nationalism",
+"slug": "nationalism",
+"pos": "n",
+"bn": "জাতীয়তাবাদ"
+},
+{
+"w": "neo",
+"slug": "neo",
+"pos": "adj",
+"bn": "নব্য"
+},
+{
+"w": "neural",
+"slug": "neural",
+"pos": "adj",
+"bn": "স্নায়ুসংক্রান্ত"
+},
+{
+"w": "neuron",
+"slug": "neuron",
+"pos": "n",
+"bn": "স্নায়ুকোষ ও তার শাখাপ্রশাখা"
+},
+{
+"w": "nicely",
+"slug": "nicely",
+"pos": "adv",
+"bn": "চমত্কারভাবে"
+},
+{
+"w": "nitrogen",
+"slug": "nitrogen",
+"pos": "n",
+"bn": "যবক্ষারজান"
+},
+{
+"w": "node",
+"slug": "node",
+"pos": "n",
+"bn": "সংযোগস্থল"
+},
+{
+"w": "nominal",
+"slug": "nominal",
+"pos": "n",
+"bn": "বিশেষ্য পদসম্বন্ধীয়"
+},
+{
+"w": "non",
+"slug": "non",
+"pos": "adv",
+"bn": "শব্দের পূর্বে প্রযুক্ত না-সূচক উপসর্গ"
+},
+{
+"w": "nonlinear",
+"slug": "nonlinear",
+"pos": "adj",
+"bn": "অরৈখিক"
+},
+{
+"w": "notation",
+"slug": "notation",
+"pos": "n",
+"bn": "স্বরলিপি"
+},
+{
+"w": "novice",
+"slug": "novice",
+"pos": "n",
+"bn": "ব্রতী"
+},
+{
+"w": "nucleus",
+"slug": "nucleus",
+"pos": "n",
+"bn": "নিউক্লিয়াস"
+},
+{
+"w": "null",
+"slug": "null",
+"pos": "n",
+"bn": "বাতিল"
+},
+{
+"w": "numerical",
+"slug": "numerical",
+"pos": "adj",
+"bn": "সংখ্যাগত"
+},
+{
+"w": "nutrient",
+"slug": "nutrient",
+"pos": "n",
+"bn": "পরিপোষক"
+},
+{
+"w": "obscure",
+"slug": "obscure",
+"pos": "v",
+"bn": "অন্ধকার"
+},
+{
+"w": "onset",
+"slug": "onset",
+"pos": "n",
+"bn": "সূত্রপাত"
+},
+{
+"w": "onwards",
+"slug": "onwards",
+"pos": "adv",
+"bn": "অগ্রে"
+},
+{
+"w": "optimal",
+"slug": "optimal",
+"pos": "adj",
+"bn": "সন্তোষজনক"
+},
+{
+"w": "optimum",
+"slug": "optimum",
+"pos": "n",
+"bn": "সবচেয়ে অনুকূল"
+},
+{
+"w": "organism",
+"slug": "organism",
+"pos": "n",
+"bn": "জীবসত্তা"
+},
+{
+"w": "orient",
+"slug": "orient",
+"pos": "n",
+"bn": "প্রাচী"
+},
+{
+"w": "oscillation",
+"slug": "oscillation",
+"pos": "n",
+"bn": "দোলন"
+},
+{
+"w": "overhead",
+"slug": "overhead",
+"pos": "n",
+"bn": "মাথার ওপরে"
+},
+{
+"w": "overlap",
+"slug": "overlap",
+"pos": "n",
+"bn": "কোনোকিছুকে অংশত ঢেকে রাখা"
+},
+{
+"w": "overview",
+"slug": "overview",
+"pos": "n",
+"bn": "পরিদর্শন"
+},
+{
+"w": "oxidize",
+"slug": "oxidize",
+"pos": "v",
+"bn": "জারিত হওয়া"
+},
+{
+"w": "par",
+"slug": "par",
+"pos": "n",
+"bn": "সমাবস্থা"
+},
+{
+"w": "paradigm",
+"slug": "paradigm",
+"pos": "n",
+"bn": "উদাহরণ"
+},
+{
+"w": "paradox",
+"slug": "paradox",
+"pos": "n",
+"bn": "কূটাভাস"
+},
+{
+"w": "parcel",
+"slug": "parcel",
+"pos": "n",
+"bn": "অংশ"
+},
+{
+"w": "pardon",
+"slug": "pardon",
+"pos": "n",
+"bn": "ক্ষমা"
+},
+{
+"w": "parenthesis",
+"slug": "parenthesis",
+"pos": "n",
+"bn": "লঘুবন্ধনী"
+},
+{
+"w": "particle",
+"slug": "particle",
+"pos": "n",
+"bn": "অতি ক্ষুদ্র অংশ বা ভাগ"
+},
+{
+"w": "partition",
+"slug": "partition",
+"pos": "n",
+"bn": "বিভাজন"
+},
+{
+"w": "periodic",
+"slug": "periodic",
+"pos": "adj",
+"bn": "নির্দিষ্ট সময় অন্তর-অন্তর ঘটে এমন"
+},
+{
+"w": "peripheral",
+"slug": "peripheral",
+"pos": "n",
+"bn": "প্রান্তস্থ"
+},
+{
+"w": "pest",
+"slug": "pest",
+"pos": "n",
+"bn": "মড়ক"
+},
+{
+"w": "pesticide",
+"slug": "pesticide",
+"pos": "n",
+"bn": "ক্ষতিকর কীটপতঙ্গাদি নাশক পদার্থ"
+},
+{
+"w": "phenomenal",
+"slug": "phenomenal",
+"pos": "adj",
+"bn": "বাহ্যব্যাপার সংক্রান্ত"
+},
+{
+"w": "phonological",
+"slug": "phonological",
+"pos": "adj",
+"bn": "শব্দ - বিদ্যাগত"
+},
+{
+"w": "phosphate",
+"slug": "phosphate",
+"pos": "n",
+"bn": "ফসফরাস ঘটিত আম্লিক লবণবিশেষ"
+},
+{
+"w": "photographic",
+"slug": "photographic",
+"pos": "adj",
+"bn": "ফোটোগ্রাফিক"
+},
+{
+"w": "physically",
+"slug": "physically",
+"pos": "adv",
+"bn": "শারীরিকভাবে"
+},
+{
+"w": "physiological",
+"slug": "physiological",
+"pos": "adj",
+"bn": "শারীরবৃত্তীয়"
+},
+{
+"w": "pi",
+"slug": "pi",
+"pos": "n",
+"bn": "পাই"
+},
+{
+"w": "planner",
+"slug": "planner",
+"pos": "n",
+"bn": "পরিকল্পক"
+},
+{
+"w": "plantation",
+"slug": "plantation",
+"pos": "n",
+"bn": "চাষ"
+},
+{
+"w": "plausible",
+"slug": "plausible",
+"pos": "adj",
+"bn": "বিশ্বাসযোগ্য"
+},
+{
+"w": "plural",
+"slug": "plural",
+"pos": "n",
+"bn": "একাধিকসংখ্যক"
+},
+{
+"w": "polar",
+"slug": "polar",
+"pos": "adj",
+"bn": "মেরু"
+},
+{
+"w": "politically",
+"slug": "politically",
+"pos": "adv",
+"bn": "রাজনৈতিকভাবে"
+},
+{
+"w": "portrayal",
+"slug": "portrayal",
+"pos": "n",
+"bn": "চিত্রাঙ্কন"
+},
+{
+"w": "positively",
+"slug": "positively",
+"pos": "adv",
+"bn": "সুস্পষ্টভাবে"
+},
+{
+"w": "postgraduate",
+"slug": "postgraduate",
+"pos": "n",
+"bn": "স্নাতকোত্তর"
+},
+{
+"w": "potassium",
+"slug": "potassium",
+"pos": "n",
+"bn": "পটাসিয়াম"
+},
+{
+"w": "pragmatic",
+"slug": "pragmatic",
+"pos": "adj",
+"bn": "বাস্তববাদী"
+},
+{
+"w": "precipitate",
+"slug": "precipitate",
+"pos": "v",
+"bn": "নিচের দিকে মাথা করাইয়া ছুড়িয়া ফেলা"
+},
+{
+"w": "precipitation",
+"slug": "precipitation",
+"pos": "n",
+"bn": "হঠকারিতাপূর্ণ ত্বরা"
+},
+{
+"w": "primer",
+"slug": "primer",
+"pos": "n",
+"bn": "সাধারণলোকের ব্যবহার্য্য প্রার্থনা পুস্তক"
+},
+{
+"w": "primitive",
+"slug": "primitive",
+"pos": "n",
+"bn": "আদিম"
+},
+{
+"w": "progression",
+"slug": "progression",
+"pos": "n",
+"bn": "শ্রেণী"
+},
+{
+"w": "proton",
+"slug": "proton",
+"pos": "n",
+"bn": "প্রোটন"
+},
+{
+"w": "qualitative",
+"slug": "qualitative",
+"pos": "adj",
+"bn": "গুণগত"
+},
+{
+"w": "quantitative",
+"slug": "quantitative",
+"pos": "adj",
+"bn": "পরিমেয়"
+},
+{
+"w": "quantum",
+"slug": "quantum",
+"pos": "n",
+"bn": "পরিমেয় বৈশিষ্ট্য প্রয়োজনীয় বা বাঞ্ছিত পরিমাণ"
+},
+{
+"w": "quiz",
+"slug": "quiz",
+"pos": "n",
+"bn": "কুইজ"
+},
+{
+"w": "rack",
+"slug": "rack",
+"pos": "n",
+"bn": "কাঠবা কোনো ধাতুর তৈরি তাক"
+},
+{
+"w": "radius",
+"slug": "radius",
+"pos": "n",
+"bn": "ব্যাসার্ধ"
+},
+{
+"w": "rainfall",
+"slug": "rainfall",
+"pos": "n",
+"bn": "বৃষ্টিপাত"
+},
+{
+"w": "randomize",
+"slug": "randomize",
+"pos": "v",
+"bn": "এলোমেলো করা"
+},
+{
+"w": "randomly",
+"slug": "randomly",
+"pos": "adv",
+"bn": "যথেচ্ছভাবে"
+},
+{
+"w": "rationality",
+"slug": "rationality",
+"pos": "n",
+"bn": "যৌক্তিকতা"
+},
+{
+"w": "reactive",
+"slug": "reactive",
+"pos": "adj",
+"bn": "প্রতিক্রিয়াশীল"
+},
+{
+"w": "reactor",
+"slug": "reactor",
+"pos": "n",
+"bn": "পারমাণবিক চুল্লী"
+},
+{
+"w": "realism",
+"slug": "realism",
+"pos": "n",
+"bn": "বাস্তবতা"
+},
+{
+"w": "receptor",
+"slug": "receptor",
+"pos": "n",
+"bn": "রিসেপটর"
+},
+{
+"w": "reconstruct",
+"slug": "reconstruct",
+"pos": "v",
+"bn": "পুনর্গঠন করা"
+},
+{
+"w": "regression",
+"slug": "regression",
+"pos": "n",
+"bn": "পশ্চাদপসরণ"
+},
+{
+"w": "repertoire",
+"slug": "repertoire",
+"pos": "n",
+"bn": "নাট্যসম্ভার"
+},
+{
+"w": "replicate",
+"slug": "replicate",
+"pos": "v",
+"bn": "চিত্রের প্রতিলিপি করা"
+},
+{
+"w": "replication",
+"slug": "replication",
+"pos": "n",
+"bn": "প্রতিলিপি"
+},
+{
+"w": "reservoir",
+"slug": "reservoir",
+"pos": "n",
+"bn": "চৌবাচ্চা"
+},
+{
+"w": "residual",
+"slug": "residual",
+"pos": "n",
+"bn": "অবশিষ্ট"
+},
+{
+"w": "resistant",
+"slug": "resistant",
+"pos": "adj",
+"bn": "রোধী"
+},
+{
+"w": "respiratory",
+"slug": "respiratory",
+"pos": "adj",
+"bn": "নিঃশ্বাসপ্রশ্বাস সম্পর্কিত"
+},
+{
+"w": "rewrite",
+"slug": "rewrite",
+"pos": "n",
+"bn": "আবার লেখা"
+},
+{
+"w": "ruler",
+"slug": "ruler",
+"pos": "n",
+"bn": "শাসক"
+},
+{
+"w": "scatter",
+"slug": "scatter",
+"pos": "n",
+"bn": "ইতস্তত ছাড়িয়ে দেওয়া"
+},
+{
+"w": "scripture",
+"slug": "scripture",
+"pos": "n",
+"bn": "শাস্ত্র"
+},
+{
+"w": "scroll",
+"slug": "scroll",
+"pos": "n",
+"bn": "গোটানো কাগজ বা পার্চমেন্ট"
+},
+{
+"w": "secrete",
+"slug": "secrete",
+"pos": "v",
+"bn": "ঝরানো"
+},
+{
+"w": "sediment",
+"slug": "sediment",
+"pos": "n",
+"bn": "পলল"
+},
+{
+"w": "semantic",
+"slug": "semantic",
+"pos": "adj",
+"bn": "ভাষার অর্থসংক্রান্ত"
+},
+{
+"w": "semester",
+"slug": "semester",
+"pos": "n",
+"bn": "সেমেস্ত্র"
+},
+{
+"w": "semi",
+"slug": "semi",
+"pos": "n",
+"bn": "অর্ধ"
+},
+{
+"w": "sensory",
+"slug": "sensory",
+"pos": "adj",
+"bn": "সংবেদন বা ইন্দ্রিয় সংক্রান্ত"
+},
+{
+"w": "separately",
+"slug": "separately",
+"pos": "adv",
+"bn": "আলাদা করে"
+},
+{
+"w": "shuttle",
+"slug": "shuttle",
+"pos": "n",
+"bn": "তুরি"
+},
+{
+"w": "simplify",
+"slug": "simplify",
+"pos": "v",
+"bn": "সহজতর করা"
+},
+{
+"w": "singular",
+"slug": "singular",
+"pos": "n",
+"bn": "একবচন"
+},
+{
+"w": "slab",
+"slug": "slab",
+"pos": "n",
+"bn": "ফলক"
+},
+{
+"w": "sneeze",
+"slug": "sneeze",
+"pos": "n",
+"bn": "হাঁচি"
+},
+{
+"w": "sniff",
+"slug": "sniff",
+"pos": "n",
+"bn": "শোঁকা"
+},
+{
+"w": "socialize",
+"slug": "socialize",
+"pos": "v",
+"bn": "সমাজতান্ত্রিক করা"
+},
+{
+"w": "socially",
+"slug": "socially",
+"pos": "adv",
+"bn": "সামাজিকভাবে"
+},
+{
+"w": "sodium",
+"slug": "sodium",
+"pos": "n",
+"bn": "সোডিয়াম"
+},
+{
+"w": "soluble",
+"slug": "soluble",
+"pos": "adj",
+"bn": "দ্রবণীয়"
+},
+{
+"w": "solute",
+"slug": "solute",
+"pos": "n",
+"bn": "দ্রবীভূত পদার্থ"
+},
+{
+"w": "solvent",
+"slug": "solvent",
+"pos": "n",
+"bn": "দ্রাবক"
+},
+{
+"w": "sophisticate",
+"slug": "sophisticate",
+"pos": "n",
+"bn": "মার্জিত ব্যক্তি"
+},
+{
+"w": "spatial",
+"slug": "spatial",
+"pos": "adj",
+"bn": "স্থান - সংক্রান্ত"
+},
+{
+"w": "specialty",
+"slug": "specialty",
+"pos": "n",
+"bn": "বিশিষ্টতা"
+},
+{
+"w": "sperm",
+"slug": "sperm",
+"pos": "n",
+"bn": "শুক্রাণু"
+},
+{
+"w": "splice",
+"slug": "splice",
+"pos": "n",
+"bn": "সংযুক্ত করান"
+},
+{
+"w": "spontaneous",
+"slug": "spontaneous",
+"pos": "adj",
+"bn": "স্বাভাবিক"
+},
+{
+"w": "spray",
+"slug": "spray",
+"pos": "n",
+"bn": "স্প্রে"
+},
+{
+"w": "stack",
+"slug": "stack",
+"pos": "n",
+"bn": "গাদা"
+},
+{
+"w": "standardize",
+"slug": "standardize",
+"pos": "v",
+"bn": "প্রমিত করা"
+},
+{
+"w": "static",
+"slug": "static",
+"pos": "n",
+"bn": "স্থির"
+},
+{
+"w": "statistically",
+"slug": "statistically",
+"pos": "adv",
+"bn": "পরিসংখ্যাকিয়"
+},
+{
+"w": "statistics",
+"slug": "statistics",
+"pos": "n",
+"bn": "পরিসংখ্যান"
+},
+{
+"w": "stripe",
+"slug": "stripe",
+"pos": "n",
+"bn": "ডোরা"
+},
+{
+"w": "sub",
+"slug": "sub",
+"pos": "n",
+"bn": "সাবমেরিন স্যান্ডউইচ"
+},
+{
+"w": "subjective",
+"slug": "subjective",
+"pos": "adj",
+"bn": "বিষয়ী"
+},
+{
+"w": "subset",
+"slug": "subset",
+"pos": "n",
+"bn": "উপসেট"
+},
+{
+"w": "substrate",
+"slug": "substrate",
+"pos": "n",
+"bn": "স্তর"
+},
+{
+"w": "subtract",
+"slug": "subtract",
+"pos": "v",
+"bn": "বিয়োগ করা"
+},
+{
+"w": "susceptible",
+"slug": "susceptible",
+"pos": "adj",
+"bn": "সমর্থ"
+},
+{
+"w": "swap",
+"slug": "swap",
+"pos": "v",
+"bn": "বিনিময়"
+},
+{
+"w": "swell",
+"slug": "swell",
+"pos": "v",
+"bn": "চিতান"
+},
+{
+"w": "syllable",
+"slug": "syllable",
+"pos": "n",
+"bn": "দল"
+},
+{
+"w": "syllabus",
+"slug": "syllabus",
+"pos": "n",
+"bn": "পাঠ্যনির্ঘণ্ট"
+},
+{
+"w": "syntactic",
+"slug": "syntactic",
+"pos": "adj",
+"bn": "অন্বিত"
+},
+{
+"w": "syntax",
+"slug": "syntax",
+"pos": "n",
+"bn": "শব্দবিন্যাস"
+},
+{
+"w": "synthetic",
+"slug": "synthetic",
+"pos": "n",
+"bn": "কৃত্রিম"
+},
+{
+"w": "tech",
+"slug": "tech",
+"pos": "n",
+"bn": "প্রযুক্তি"
+},
+{
+"w": "technically",
+"slug": "technically",
+"pos": "adv",
+"bn": "টেকনিক্যালি"
+},
+{
+"w": "temporal",
+"slug": "temporal",
+"pos": "n",
+"bn": "সময়গত"
+},
+{
+"w": "tense",
+"slug": "tense",
+"pos": "n",
+"bn": "ক্রিয়ার কাল"
+},
+{
+"w": "terminology",
+"slug": "terminology",
+"pos": "n",
+"bn": "পরিভাষা"
+},
+{
+"w": "theorem",
+"slug": "theorem",
+"pos": "n",
+"bn": "উপপাদ্য"
+},
+{
+"w": "theorist",
+"slug": "theorist",
+"pos": "n",
+"bn": "তত্ত্ববিদ"
+},
+{
+"w": "thermal",
+"slug": "thermal",
+"pos": "n",
+"bn": "তপ্ত"
+},
+{
+"w": "thickness",
+"slug": "thickness",
+"pos": "n",
+"bn": "বেধ"
+},
+{
+"w": "tract",
+"slug": "tract",
+"pos": "n",
+"bn": "বিস্তার"
+},
+{
+"w": "traditionally",
+"slug": "traditionally",
+"pos": "adv",
+"bn": "ঐতিহ্যগতভাবে"
+},
+{
+"w": "trajectory",
+"slug": "trajectory",
+"pos": "n",
+"bn": "গতিপথ"
+},
+{
+"w": "transcribe",
+"slug": "transcribe",
+"pos": "v",
+"bn": "নকল করা"
+},
+{
+"w": "transcription",
+"slug": "transcription",
+"pos": "n",
+"bn": "প্রতিলিপি"
+},
+{
+"w": "transplant",
+"slug": "transplant",
+"pos": "n",
+"bn": "অন্যত্র স্থাপন করা"
+},
+{
+"w": "triangle",
+"slug": "triangle",
+"pos": "n",
+"bn": "ত্রিভুজ"
+},
+{
+"w": "tricky",
+"slug": "tricky",
+"pos": "adj",
+"bn": "চতুর"
+},
+{
+"w": "trivial",
+"slug": "trivial",
+"pos": "adj",
+"bn": "তুচ্ছ"
+},
+{
+"w": "tumor",
+"slug": "tumor",
+"pos": "n",
+"bn": "টিউমার"
+},
+{
+"w": "turbulent",
+"slug": "turbulent",
+"pos": "adj",
+"bn": "অবাধ্য"
+},
+{
+"w": "tutor",
+"slug": "tutor",
+"pos": "n",
+"bn": "গৃহশিক্ষক"
+},
+{
+"w": "underneath",
+"slug": "underneath",
+"pos": "adv",
+"bn": "নিম্নদেশে"
+},
+{
+"w": "unintelligible",
+"slug": "unintelligible",
+"pos": "adj",
+"bn": "অপাচ্য"
+},
+{
+"w": "unstable",
+"slug": "unstable",
+"pos": "adj",
+"bn": "অস্থির"
+},
+{
+"w": "uplift",
+"slug": "uplift",
+"pos": "n",
+"bn": "উত্তোলন"
+},
+{
+"w": "upward",
+"slug": "upward",
+"pos": "adj",
+"bn": "উর্ধ্বগামী"
+},
+{
+"w": "urine",
+"slug": "urine",
+"pos": "n",
+"bn": "প্রস্রাব"
+},
+{
+"w": "utterance",
+"slug": "utterance",
+"pos": "n",
+"bn": "বাচন"
+},
+{
+"w": "valve",
+"slug": "valve",
+"pos": "n",
+"bn": "কপাটক"
+},
+{
+"w": "variability",
+"slug": "variability",
+"pos": "n",
+"bn": "পরিবর্তনশীলতা"
+},
+{
+"w": "variance",
+"slug": "variance",
+"pos": "n",
+"bn": "অনৈক্য"
+},
+{
+"w": "variant",
+"slug": "variant",
+"pos": "n",
+"bn": "বৈকল্পিক"
+},
+{
+"w": "vector",
+"slug": "vector",
+"pos": "n",
+"bn": "ভেক্টর"
+},
+{
+"w": "vegetation",
+"slug": "vegetation",
+"pos": "n",
+"bn": "গাছপালা"
+},
+{
+"w": "velocity",
+"slug": "velocity",
+"pos": "n",
+"bn": "বেগ"
+},
+{
+"w": "vocabulary",
+"slug": "vocabulary",
+"pos": "n",
+"bn": "শব্দভাণ্ডার"
+},
+{
+"w": "volition",
+"slug": "volition",
+"pos": "n",
+"bn": "সাধ"
+},
+{
+"w": "vowel",
+"slug": "vowel",
+"pos": "n",
+"bn": "স্বরবর্ণ"
+},
+{
+"w": "watershed",
+"slug": "watershed",
+"pos": "n",
+"bn": "জলবিভাজিকা"
+},
+{
+"w": "wavelength",
+"slug": "wavelength",
+"pos": "n",
+"bn": "তরঙ্গদৈর্ঘ্য"
+},
+{
+"w": "whichever",
+"slug": "whichever",
+"pos": "det",
+"bn": "যে কোনও"
+},
+{
+"w": "yeast",
+"slug": "yeast",
+"pos": "n",
+"bn": "খামির"
 }
 ]

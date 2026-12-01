@@ -1,5 +1,33 @@
 # Dictionary v1 — INTEGRATION NOTE (exact steps for the central integrator)
 
+## Batch 04 addendum (1 Dec 2026) — READ FIRST
+
+Batch 04 expands the dictionary from 5,060 to 5,485 words (NAWL 1.2,
+957 headwords; dedup against all previous batches yields 428
+candidates; 3 prefix-only headwords — `multi`, `pre`, `trans` — are
+dropped, see review notes, so 425 new words land).
+New files: `src/lib/dictionary/words-batch-04.json` (425 entries, same
+shape) + `src/lib/dictionary/verification-batch-05.json` (28 verified
+under the 2-source bar — NAWL headword + Open English WordNet 2025 +
+English Wiktionary agreeing; each record names its `sources`).
+Verified total is now 441 (16 + 84 + 304 + 9 + 28); the other 5,044
+entries are labelled unreviewed AI-draft. 9 words carry overrides
+(verbatim dictionary text hand-selected, or a Muse-written learner
+definition for `mole` — flagged `muse-handwritten`, never Verified),
+34 carry hand-written Bangla meanings and 70 carry hand-written example
+sentences where no dictionary example existed in the entry's POS.
+Worst catches: `ruler` and `velocity` were BOTH falsely Verified by thin
+2-word matches (device sense vs person bn/ex; economics sense vs physics
+bn/ex) — both overridden, Verified removed. `mole` (spy def vs skin bn),
+`pi` (detective def vs maths bn) and `pragmatic` (imperial-decree noun
+vs the common practical adjective) were def/bn sense mismatches, all
+overridden to the common sense. `src/lib/dictionary.ts` imports batch 04;
+`DICTIONARY_PRERENDER_LIMIT = 5000` is UNCHANGED — batch-04 words are
+SPA-served, sitemap stays 7,263 locs. Full curation record:
+`~/workspace/eduorbit/dict-expansion-batch04/batch04-review-notes.md`.
+The en2bn Hindi-contamination sweep (owed from batch 03) is DONE — see
+`hindi-sweep-fixes.json` + `src/lib/__tests__/dictionaryHindiContamination.test.ts`.
+
 ## Batch 03 addendum (1 Dec 2026) — READ FIRST
 
 Batch 03 expands the dictionary from 4,987 to 5,060 words (NGSL 1.2

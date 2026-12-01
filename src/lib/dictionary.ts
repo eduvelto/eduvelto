@@ -1,12 +1,14 @@
 // Eduvelto — programmatic dictionary word pages (Dictionary v1, 30 Nov 2026;
-// Batch 02 expansion, 1 Dec 2026; Batch 03 expansion, 1 Dec 2026).
+// Batch 02 expansion, 1 Dec 2026; Batch 03 expansion, 1 Dec 2026;
+// Batch 04 expansion, 1 Dec 2026).
 //
-// 5,060 English words as learning entries: one English definition, one
+// 5,485 English words as learning entries: one English definition, one
 // Bangla meaning, one example sentence, and pronunciation (IPA) when the
 // entry carries it. The data lives in ./dictionary/words-batch-01.json
 // (1,000 entries) + ./dictionary/words-batch-02.json (3,987 entries,
 // Oxford 5000 words 1001–5000) + ./dictionary/words-batch-03.json
-// (73 entries, NGSL words not in Oxford 5000), each {w, pos, def, bn, ex,
+// (73 entries, NGSL words not in Oxford 5000) + ./dictionary/words-batch-04.json
+// (425 entries, NAWL words not in batches 01–03), each {w, pos, def, bn, ex,
 // ipa?}, and is bundled with the lazily-loaded dictionary pages only — it
 // is NOT imported by lib/seo.ts, so the entry chunk stays small (see
 // INTEGRATION.md for the SEO approach).
@@ -21,6 +23,7 @@
 import WORDS_BATCH_01 from './dictionary/words-batch-01.json';
 import WORDS_BATCH_02 from './dictionary/words-batch-02.json';
 import WORDS_BATCH_03 from './dictionary/words-batch-03.json';
+import WORDS_BATCH_04 from './dictionary/words-batch-04.json';
 
 export interface DictionaryWord {
   /** The English word (lowercase, URL-safe). */
@@ -37,15 +40,16 @@ export interface DictionaryWord {
   ipa?: string;
 }
 
-/** All 5,060 dictionary words, in data-file order (batch 01, then batch 02, then batch 03). */
+/** All 5,485 dictionary words, in data-file order (batch 01, then batch 02, then batch 03, then batch 04). */
 export const DICTIONARY_WORDS: readonly DictionaryWord[] = [
   ...(WORDS_BATCH_01 as unknown as readonly DictionaryWord[]),
   ...(WORDS_BATCH_02 as unknown as readonly DictionaryWord[]),
   ...(WORDS_BATCH_03 as unknown as readonly DictionaryWord[]),
+  ...(WORDS_BATCH_04 as unknown as readonly DictionaryWord[]),
 ];
 
 /** Exact word count the data files must hold (guarded by dictionary.test.ts). */
-export const DICTIONARY_WORD_COUNT = 5060;
+export const DICTIONARY_WORD_COUNT = 5485;
 
 /** How many of the most frequent word pages get prerendered HTML +
  *  a sitemap entry (owner decision, 1 Dec 2026 — file-limit approach
@@ -116,7 +120,7 @@ export function dictionaryWordPath(word: string): string {
   return `/dictionary/${dictionarySlug(word)}`;
 }
 
-/** Every word-page path (5,060) — every word the SPA can serve.
+/** Every word-page path (5,485) — every word the SPA can serve.
  *  The prerender + sitemap use only the first
  *  DICTIONARY_PRERENDER_LIMIT of these (see dictionaryPrerenderRoutes). */
 export function dictionaryRoutes(): string[] {

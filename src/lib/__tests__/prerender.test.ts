@@ -88,7 +88,7 @@ describe('PRERENDER_STATIC_PATHS', () => {
       ...PRERENDER_STATIC_PATHS,
       ...getAcademicPracticePaths(academicSource),
       ...getToolPaths(toolsSource),
-      // World Dictionary (30 Nov 2026; Batch 02 + Batch 03, 1 Dec 2026):
+      // World Dictionary (30 Nov 2026; Batch 02 + Batch 03 + Batch 04, 1 Dec 2026):
       // the FIRST 5,000 word pages (prerender cap, owner decision
       // 1 Dec 2026) are derived from the word batch JSONs the same way
       // prerender.mjs derives them — the committed sitemap must list
@@ -97,6 +97,7 @@ describe('PRERENDER_STATIC_PATHS', () => {
         ...JSON.parse(readFileSync(join(process.cwd(), 'src', 'lib', 'dictionary', 'words-batch-01.json'), 'utf8')),
         ...JSON.parse(readFileSync(join(process.cwd(), 'src', 'lib', 'dictionary', 'words-batch-02.json'), 'utf8')),
         ...JSON.parse(readFileSync(join(process.cwd(), 'src', 'lib', 'dictionary', 'words-batch-03.json'), 'utf8')),
+        ...JSON.parse(readFileSync(join(process.cwd(), 'src', 'lib', 'dictionary', 'words-batch-04.json'), 'utf8')),
       ]).slice(0, DICTIONARY_PRERENDER_LIMIT),
     ]);
     const { books } = normalizeBooksFixture(JSON.parse(readFileSync(FIXTURE_PATH, 'utf8')));
@@ -809,7 +810,7 @@ describe('getToolPaths — 100-tools project (26 Nov 2026)', () => {
 });
 
 describe('getDictionaryWordPaths — World Dictionary (30 Nov 2026)', () => {
-  it('derives one /dictionary/<slug> per word in the batch JSONs (5,060 words)', () => {
+  it('derives one /dictionary/<slug> per word in the batch JSONs (5,485 words)', () => {
     // Same sources the prerender script reads. A future batch adds its
     // pages by adding its file — no prerender-list edit per word. The slug
     // formula must match dictionarySlug in src/lib/dictionary.ts
@@ -825,9 +826,12 @@ describe('getDictionaryWordPaths — World Dictionary (30 Nov 2026)', () => {
       ...JSON.parse(
         readFileSync(join(process.cwd(), 'src', 'lib', 'dictionary', 'words-batch-03.json'), 'utf8'),
       ),
+      ...JSON.parse(
+        readFileSync(join(process.cwd(), 'src', 'lib', 'dictionary', 'words-batch-04.json'), 'utf8'),
+      ),
     ];
     const paths = getDictionaryWordPaths(wordsJson);
-    expect(paths).toHaveLength(5060);
+    expect(paths).toHaveLength(5485);
     expect(new Set(paths).size).toBe(paths.length);
     expect(paths).toContain('/dictionary/the');
     expect(paths).toContain('/dictionary/international');

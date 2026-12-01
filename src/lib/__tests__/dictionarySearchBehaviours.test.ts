@@ -1,6 +1,6 @@
 // Eduvelto — dictionary search behaviours, verified for real against
-// the 5,060-word index (owner brief §4 + §18, 30 Nov 2026; Batch 02 +
-// Batch 03, 1 Dec 2026).
+// the 5,485-word index (owner brief §4 + §18, 30 Nov 2026; Batch 02 +
+// Batch 03 + Batch 04, 1 Dec 2026).
 //
 // Each behaviour the brief lists is asserted here against the real
 // search-index.json — exact, partial/prefix, Bangla, inflected forms
@@ -24,7 +24,7 @@ import {
 const INDEX = SEARCH_INDEX as unknown as readonly SearchIndexEntry[];
 const words = (rs: { entry: SearchIndexEntry }[]) => rs.map((r) => r.entry.w);
 
-describe('dictionary search behaviours (real 5,060-word index)', () => {
+describe('dictionary search behaviours (real 5,485-word index)', () => {
   it('exact match comes first', () => {
     const rs = searchDictionaryIndex('time', INDEX);
     expect(rs.length).toBeGreaterThan(0);
