@@ -177,6 +177,16 @@ export const SPORTS_DAY_FETCH_GAP_MS = 1_200;
  *  failures are transient (the same day usually loads on retry). */
 export const SPORTS_DAY_FETCH_RETRY_MS = 3_000;
 
+/** Second-pass delay (ms). If days still fail after the inline
+ *  retry, they are retried once more after this pause, once the
+ *  rest of the load is done: by then the burst of badge-image
+ *  requests from the rendered cards has settled. Refined diagnosis
+ *  (2 Dec 2026): 15 sequential urllib calls succeed right after
+ *  the browser's calls fail — so the limit is the browser path
+ *  (many concurrent connections: API + badge images + Firestore +
+ *  ads through one proxy), not a server-side call count. */
+export const SPORTS_DAY_FETCH_RETRY2_MS = 10_000;
+
 export function sportsLivescoreUrl(sport: SportKind): string {
   return `${SPORTS_API_BASE}/livescore.php?s=${SPORTS_API_SPORT[sport]}`;
 }

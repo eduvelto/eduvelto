@@ -37,6 +37,7 @@ import {
   sportLabel,
   SPORTS_DAY_FETCH_GAP_MS,
   SPORTS_DAY_FETCH_RETRY_MS,
+  SPORTS_DAY_FETCH_RETRY2_MS,
   SPORTS_FIXTURE_OFFSETS,
   SPORTS_RESULT_OFFSETS,
   statusLabel,
@@ -168,10 +169,12 @@ export default function SportsHubPage() {
       // days): one day at a time, in order, so the shared demo key
       // is never hit with a burst of parallel calls. The first day
       // renders immediately; the rest stream in below it. Day
-      // fetches are spaced out (SPORTS_DAY_FETCH_GAP_MS) and a
-      // failed day is retried once — the feed fails bursts with
-      // net::ERR_FAILED/CORS errors, and the same day usually
-      // loads on retry (verified 2 Dec 2026).
+      // fetches are spaced out (SPORTS_DAY_FETCH_GAP_MS); a failed
+      // day is retried once after 3s, and failed days get one more
+      // attempt in a second pass after a 10s pause — the feed fails
+      // bursts with net::ERR_FAILED/CORS errors in the browser,
+      // and the same day usually loads once the burst settles
+      // (verified 2 Dec 2026).
       const offsets = t === 'fixtures' ? SPORTS_FIXTURE_OFFSETS : SPORTS_RESULT_OFFSETS;
       const filter = t === 'fixtures' ? isFixture : isResult;
       const from = dhakaDayStartMs(0);
@@ -183,6 +186,23 @@ export default function SportsHubPage() {
       // Honest freshness: the oldest day actually fetched in this
       // load (cached days keep their original fetchedAt).
       let oldestFetchedAt = Number.POSITIVE_INFINITY;
+      const appendDay = (day: SportPayload) => {
+        oldestFetchedAt = Math.min(oldestFetchedAt, day.fetchedAt);
+        for (const m of day.matches) {
+          const keep =
+            t === 'fixtures'
+              ? filter(m) && parseEventMs(m.timestampUtc) >= from
+              : filter(m);
+          if (!keep) continue;
+          const key = `${m.sport}-${m.id}`;
+          if (seen.has(key)) continue;
+          seen.add(key);
+          acc.push(m);
+        }
+        acc = [...acc].sort(t === 'fixtures' ? sortByTimeAsc : sortByTimeDesc);
+        setPayload({ matches: acc, fetchedAt: oldestFetchedAt });
+      };
+      const failedOffsets: number[] = [];
       for (let i = 0; i < offsets.length; i++) {
         const off = offsets[i];
         if (reqId.current !== id) return;
@@ -206,31 +226,41 @@ export default function SportsHubPage() {
             return;
           }
           // A later day failed twice: keep the days already loaded
-          // and say so honestly instead of silently dropping them.
-          anyDayFailed = true;
+          // and retry it in the second pass below instead of
+          // silently dropping it.
+          failedOffsets.push(off);
           setDaysLoaded((n) => n + 1);
           continue;
         }
-        oldestFetchedAt = Math.min(oldestFetchedAt, day.fetchedAt);
-        for (const m of day.matches) {
-          const keep =
-            t === 'fixtures'
-              ? filter(m) && parseEventMs(m.timestampUtc) >= from
-              : filter(m);
-          if (!keep) continue;
-          const key = `${m.sport}-${m.id}`;
-          if (seen.has(key)) continue;
-          seen.add(key);
-          acc.push(m);
-        }
-        acc = [...acc].sort(t === 'fixtures' ? sortByTimeAsc : sortByTimeDesc);
-        setPayload({ matches: acc, fetchedAt: oldestFetchedAt });
+        appendDay(day);
         setDaysLoaded((n) => n + 1);
         if (!firstDayDone) {
           firstDayDone = true;
           setLoading(false);
           setLoadingMore(true);
         }
+      }
+      if (reqId.current !== id) return;
+      if (failedOffsets.length > 0) {
+        // Second pass: one more attempt per failed day, after a
+        // pause — by now the burst of badge-image requests from
+        // the rendered cards has settled, and the same day usually
+        // loads (verified 2 Dec 2026: sequential calls succeed
+        // right after the browser's burst fails).
+        await sleep(SPORTS_DAY_FETCH_RETRY2_MS);
+        if (reqId.current !== id) return;
+        const stillFailed: number[] = [];
+        for (const off of failedOffsets) {
+          if (reqId.current !== id) return;
+          try {
+            appendDay(await fetchEventsDay(s, dhakaDayString(off), force));
+          } catch {
+            stillFailed.push(off);
+          }
+          if (reqId.current !== id) return;
+          await sleep(SPORTS_DAY_FETCH_GAP_MS);
+        }
+        anyDayFailed = stillFailed.length > 0;
       }
       if (reqId.current !== id) return;
       setPartialFailed(anyDayFailed);
