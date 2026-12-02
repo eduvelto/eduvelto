@@ -187,6 +187,7 @@ const SportsMatchPage = lazy(() => import('./pages/SportsMatchPage'));
 const GamesHubPage = lazy(() => import('./pages/GamesHubPage'));
 const WordleGamePage = lazy(() => import('./pages/games/WordleGamePage'));
 const CircleGamePage = lazy(() => import('./pages/games/CircleGamePage'));
+const LifeSimGamePage = lazy(() => import('./pages/games/LifeSimGamePage'));
 /* Phase 2 (25 Nov 2026): Study Guides hub — /guides lists the 15
    long-form bilingual guides; each has an explicit route below,
    same pattern as the /learn guides (slug prop, never a raw URL). */
@@ -1176,10 +1177,12 @@ export default function App() {
         <Route path="sports" element={<SportsHubPage />} />
         <Route path="sports/match/:sport/:id" element={<SportsMatchPage />} />
         {/* Eduvelto Games (2 Dec 2026): Brain Games hub — Wordle +
-            Draw a Perfect Circle first (see src/lib/games.ts). */}
+            Draw a Perfect Circle + "আমার জীবন" life simulator
+            (levels 1–20 prototype, see src/lib/games.ts). */}
         <Route path="games" element={<GamesHubPage />} />
         <Route path="games/wordle" element={<WordleGamePage />} />
         <Route path="games/circle" element={<CircleGamePage />} />
+        <Route path="games/life" element={<LifeSimGamePage />} />
         <Route path="news/hsc-supplementary-exams-begin-2026" element={<NewsArticlePage slug="hsc-supplementary-exams-begin-2026" />} />
         <Route path="news/hsc-reassessment-results-2026" element={<NewsArticlePage slug="hsc-reassessment-results-2026" />} />
         <Route path="news/medical-admission-test-18-december-2026" element={<NewsArticlePage slug="medical-admission-test-18-december-2026" />} />

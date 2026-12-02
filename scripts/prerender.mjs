@@ -667,11 +667,12 @@ export const PRERENDER_STATIC_PATHS = [
   // are dynamic (TheSportsDB event ids) — not prerendered, the SPA
   // renders them client-side; the Pages Function matcher knows them.
   '/sports',
-  // Eduvelto Games (2 Dec 2026): hub + Wordle + Circle. All three
-  // are static pages; the Pages Function matcher knows them.
+  // Eduvelto Games (2 Dec 2026): hub + Wordle + Circle + Life Sim.
+  // All four are static pages; the Pages Function matcher knows them.
   '/games',
   '/games/wordle',
   '/games/circle',
+  '/games/life',
 ];
 
 // ---------------------------------------------------------------------------

@@ -403,9 +403,9 @@ function isKnownLangPrefixed(rest) {
       if (rest.length === 1) return true;
       return rest.length === 4 && b === 'match' && (c === 'cricket' || c === 'soccer');
     case 'games':
-      // Eduvelto Games (2 Dec 2026): hub (1) + wordle/circle (2).
+      // Eduvelto Games (2 Dec 2026): hub (1) + wordle/circle/life (2).
       // Unknown slugs must 404.
-      return rest.length === 1 || (rest.length === 2 && (b === 'wordle' || b === 'circle'));
+      return rest.length === 1 || (rest.length === 2 && (b === 'wordle' || b === 'circle' || b === 'life'));
     case 'opportunities':
     case 'library':
     case 'lessons':

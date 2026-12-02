@@ -1,10 +1,10 @@
 // Eduvelto Games — Brain Games hub (2 Dec 2026, owner order).
 //
-// Wordle + Draw a Perfect Circle first; more games follow (the
-// "আমার জীবন" life simulator is the NEXT build, not this one).
-// No login to play; streaks and best scores live in localStorage;
-// shareable result cards via the Web Share API with a clipboard
-// fallback. No Firestore, no paid API, no rules change.
+// Wordle + Draw a Perfect Circle + "আমার জীবন" life simulator
+// (levels 1–20 prototype). No login to play; streaks and best
+// scores live in localStorage; shareable result cards via the Web
+// Share API with a clipboard fallback. No Firestore, no paid API,
+// no rules change.
 //
 // This module is pure logic + the tiny game registry. It does NOT
 // import the dictionary: the Wordle word lists live in
@@ -12,7 +12,7 @@
 // so the homepage highlight can import this registry without
 // pulling the whole dictionary into the homepage bundle.
 
-export type GameId = 'wordle' | 'circle';
+export type GameId = 'wordle' | 'circle' | 'life';
 
 export interface GameInfo {
   id: GameId;
@@ -47,6 +47,16 @@ export const GAMES: readonly GameInfo[] = [
     nameEn: 'Draw a Perfect Circle',
     descBn: 'মাউস বা আঙুলে বৃত্ত আঁকুন — কতটা নিখুঁত হলো, স্কোর দেখুন।',
     descEn: 'Draw a circle with mouse or finger — see how perfect it is.',
+  },
+  {
+    id: 'life',
+    slug: 'life',
+    path: '/games/life',
+    icon: '🌱',
+    nameBn: 'আমার জীবন',
+    nameEn: 'My Life',
+    descBn: 'শূন্য থেকে শিখরে — জন্ম থেকে প্রথম চাকরি পর্যন্ত আপনার জীবনের গল্প।',
+    descEn: 'From zero to the top — your life story, from birth to your first job.',
   },
 ];
 

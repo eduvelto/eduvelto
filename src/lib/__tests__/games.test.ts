@@ -36,8 +36,8 @@ function circlePoints(
 }
 
 describe('game registry', () => {
-  it('lists exactly the two built games, with real routes', () => {
-    expect(GAMES.map((g) => g.slug)).toEqual(['wordle', 'circle']);
+  it('lists exactly the three built games, with real routes', () => {
+    expect(GAMES.map((g) => g.slug)).toEqual(['wordle', 'circle', 'life']);
     for (const g of GAMES) {
       expect(g.path).toBe(`/games/${g.slug}`);
       expect(g.nameBn.length).toBeGreaterThan(0);
@@ -45,6 +45,7 @@ describe('game registry', () => {
     }
     expect(gameBySlug('wordle')?.id).toBe('wordle');
     expect(gameBySlug('circle')?.id).toBe('circle');
+    expect(gameBySlug('life')?.id).toBe('life');
     expect(gameBySlug('nope')).toBeUndefined();
   });
 });

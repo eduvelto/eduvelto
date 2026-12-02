@@ -1185,6 +1185,16 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
       'Draw a Perfect Circle — draw a circle with mouse or finger and see your score. How perfect is it?',
     crumbEn: 'Perfect Circle',
   },
+  '/games/life': {
+    title: 'আমার জীবন — শূন্য থেকে শিখরে | Eduvelto Games',
+    description:
+      'আমার জীবন — জন্ম থেকে প্রথম চাকরি পর্যন্ত আপনার জীবনের গল্প। সিদ্ধান্ত নিন, বিপদ থেকে কামব্যাক করুন। লগইন ছাড়াই খেলুন।',
+    crumb: 'আমার জীবন',
+    titleEn: 'My Life — From Zero to the Top | Eduvelto Games',
+    descriptionEn:
+      'My Life — your life story from birth to your first job. Make decisions, come back from crisis. Play without login.',
+    crumbEn: 'My Life',
+  },
   // 100-tools project, Phase 1 (26 Nov 2026) + batch 2 (27 Nov 2026):
   // the Tools hub. The tool pages are dynamic (resolveRouteSeo
   // /tools/:slug below) — only the hub gets a STATIC_ROUTES entry.
