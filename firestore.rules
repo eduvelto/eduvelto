@@ -1023,6 +1023,31 @@ service cloud.firestore {
     function jobReceiptExamSessionData(attemptId) {
       return get(/databases/$(database)/documents/users/$(uid())/jobExamSessions/$(attemptId)).data;
     }
+    // D2 diet (2 Dec 2026, Speak Batch 2): the three anchor checks
+    // used to call their Data helper 3–4 times each — every call
+    // inlines the get() at compile time. Each anchor is now fetched
+    // ONCE inside its exists()-guarded branch and passed to a small
+    // field-check helper. Same checks, same guards, fewer bytes.
+    // (The fetch must stay inside the branch: a practice receipt
+    // has no exam-attempt doc, so fetching all three anchors up
+    // front would error the rule into a deny.)
+    function jobReceiptExamAttemptOk(bundleId, a) {
+      return a.status == 'submitted'
+        && a.bundleId == bundleId
+        && a.userId == uid()
+        && a.kind == 'mock';
+    }
+    function jobReceiptExamSessionOk(bundleId, a) {
+      return a.status == 'submitted'
+        && a.bundleId == bundleId
+        && a.kind == 'mock';
+    }
+    function jobReceiptAttemptOk(bundleId, a) {
+      return a.status == 'submitted'
+        && a.bundleId == bundleId
+        && a.userId == uid()
+        && a.kind == 'practice';
+    }
     function hasFreshJobReceipt(bundleId, receipt, bundle) {
       return signedIn() && callerActive()
         && receipt.createdAt > request.time - duration.value(10, 'm')
@@ -1043,21 +1068,13 @@ service cloud.firestore {
         && ((bundle.kind in ['mock', 'daily', 'weekly']
               && receipt.purpose == 'exam_review'
               && ((exists(/databases/$(database)/documents/users/$(uid())/jobExamAttempts/$(receipt.attemptId))
-                    && jobReceiptExamAttemptData(receipt.attemptId).status == 'submitted'
-                    && jobReceiptExamAttemptData(receipt.attemptId).bundleId == bundleId
-                    && jobReceiptExamAttemptData(receipt.attemptId).userId == uid()
-                    && jobReceiptExamAttemptData(receipt.attemptId).kind == 'mock')
+                    && jobReceiptExamAttemptOk(bundleId, jobReceiptExamAttemptData(receipt.attemptId)))
                   || (exists(/databases/$(database)/documents/users/$(uid())/jobExamSessions/$(receipt.attemptId))
-                    && jobReceiptExamSessionData(receipt.attemptId).status == 'submitted'
-                    && jobReceiptExamSessionData(receipt.attemptId).bundleId == bundleId
-                    && jobReceiptExamSessionData(receipt.attemptId).kind == 'mock')))
+                    && jobReceiptExamSessionOk(bundleId, jobReceiptExamSessionData(receipt.attemptId)))))
             || (bundle.kind in ['topic', 'previous']
               && receipt.purpose == 'practice_review'
               && exists(/databases/$(database)/documents/users/$(uid())/jobAttempts/$(receipt.attemptId))
-              && jobReceiptAttemptData(receipt.attemptId).status == 'submitted'
-              && jobReceiptAttemptData(receipt.attemptId).bundleId == bundleId
-              && jobReceiptAttemptData(receipt.attemptId).userId == uid()
-              && jobReceiptAttemptData(receipt.attemptId).kind == 'practice'));
+              && jobReceiptAttemptOk(bundleId, jobReceiptAttemptData(receipt.attemptId))));
     }
 
     // Step 9 closure (open question 1 — anchored receipt RE-ISSUE):
@@ -2110,13 +2127,15 @@ service cloud.firestore {
     // (percentage == score * 5), passed (>= 60%) and certificateEligible
     // (>= 70%) are all re-checked here. No update/delete.
     // Shared shape (both rules): english course level 1 or 2, or the
-    // Speak course units 'greetings' and 'introducing-yourself', and
-    // the percentage math — the attempt's own create rule
-    // additionally pins totalQuestions == 20 and score <= 20.
+    // Speak course units 'greetings', 'introducing-yourself',
+    // 'numbers-time-days', 'my-family-my-home' and 'daily-routine'
+    // (Batch 2, 2 Dec 2026), and the percentage math — the attempt's
+    // own create rule additionally pins totalQuestions == 20 and
+    // score <= 20.
     function courseExamShapeOk(d) {
       return d.percentage is int
         && d.percentage == d.score * 5
-        && (d.courseId == 'english' ? d.levelId in ['level-1', 'level-2'] : d.courseId == 'speak' && d.levelId in ['greetings', 'introducing-yourself']);
+        && (d.courseId == 'english' ? d.levelId in ['level-1', 'level-2'] : d.courseId == 'speak' && d.levelId in ['greetings', 'introducing-yourself', 'numbers-time-days', 'my-family-my-home', 'daily-routine']);
     }
     match /users/{userId}/examAttempts/{attemptId} {
       allow read: if isOwner(userId) || isModerator();
@@ -2170,7 +2189,7 @@ service cloud.firestore {
     }
     function englishCertProgressData(levelId) {
       // Speak progress lives in the 'english-course-speak' subject
-      // doc, not 'english-course-greetings' — both Speak units map
+      // doc, not 'english-course-greetings' — all Speak units map
       // to it. Only level-1/level-2 keep their own subject doc, so
       // the check names them and defaults the rest to 'speak'.
       // courseExamShapeOk has already validated levelId by the time
@@ -2189,22 +2208,22 @@ service cloud.firestore {
           ? p.lessonsRead.hasAll(['present-continuous', 'future-plans', 'making-comparisons', 'giving-opinions', 'talking-on-the-phone', 'invitations-suggestions', 'past-experiences', 'everyday-problems', 'ordering-food', 'talking-about-travel', 'talking-about-weather', 'short-story'])
           // Speak units: lessons are always <unit>-1/2/3, so the
           // required list is computed from the level id — one
-          // branch covers 'greetings' and 'introducing-yourself'
-          // (and any later Speak unit) without growing the rules.
+          // branch covers every Speak unit (and any later one)
+          // without growing the rules.
           : p.lessonsRead.hasAll([levelId + '-1', levelId + '-2', levelId + '-3']);
     }
     match /certificates/{certificateId} {
       // Rules strings have no startsWith; the doc id is <uid>_<levelId>
       // and levels are enumerated (courseExamShapeOk allows level-1,
-      // level-2 and Speak 'greetings' + 'introducing-yourself'), so
-      // exact equality is the read check. (A matches() regex with a
-      // runtime-built pattern was tried 2 Dec 2026 and ERRORS in the
-      // emulator — regex patterns must be literals here — so the
-      // explicit list stays despite its compiled-size cost.)
+      // level-2 and Speak units 1–5), so exact equality is the read
+      // check. (A matches() regex with a runtime-built pattern was
+      // tried 2 Dec 2026 and ERRORS in the emulator — regex patterns
+      // must be literals here — so the explicit list stays despite
+      // its compiled-size cost.)
       // signedIn() first: uid() is null for guests and string
       // concatenation with null errors.
       allow read: if signedIn()
-        && (certificateId in [uid() + '_level-1', uid() + '_level-2', uid() + '_greetings', uid() + '_introducing-yourself']
+        && (certificateId in [uid() + '_level-1', uid() + '_level-2', uid() + '_greetings', uid() + '_introducing-yourself', uid() + '_numbers-time-days', uid() + '_my-family-my-home', uid() + '_daily-routine']
             || isModerator());
       allow create: if signedIn() && callerActive()
         && certificateId == uid() + '_' + request.resource.data.levelId

@@ -646,4 +646,55 @@ describeOrSkip('english course examAttempts + certificates (Day 3)', () => {
       ),
     );
   });
+
+  // ---------- Speak Batch 2 (EV-SPK, Units 3–5, 2 Dec 2026) ----------
+  const SPEAK_B2_UNITS = ['numbers-time-days', 'my-family-my-home', 'daily-routine'];
+
+  it('s15: owner create with a valid attempt succeeds for each Batch 2 unit', async () => {
+    const db = user1Db();
+    for (const unit of SPEAK_B2_UNITS) {
+      await assertSucceeds(
+        setDoc(
+          doc(db, 'users', 'user-1', 'examAttempts', `attempt-s15-${unit}`),
+          speakAttempt({ levelId: unit }),
+        ),
+      );
+    }
+  });
+
+  it('s16: owner create Speak certificate with a real >= 70% attempt + all 3 lessons succeeds for each Batch 2 unit', async () => {
+    const db = user1Db();
+    for (const unit of SPEAK_B2_UNITS) {
+      await seedAttempt(`attempt-speak-${unit}`, speakAttempt({ levelId: unit }));
+      await seedSpeakProgress([`${unit}-1`, `${unit}-2`, `${unit}-3`]);
+      await assertSucceeds(
+        setDoc(
+          doc(db, 'certificates', `user-1_${unit}`),
+          speakCert({ levelId: unit, attemptId: `attempt-speak-${unit}` }),
+        ),
+      );
+    }
+  });
+
+  it('s17: owner read of each Batch 2 certificate succeeds; another user read fails', async () => {
+    const db = user1Db();
+    for (const unit of SPEAK_B2_UNITS) {
+      await seedAttempt(`attempt-speak-${unit}`, speakAttempt({ levelId: unit }));
+      await seedSpeakProgress([`${unit}-1`, `${unit}-2`, `${unit}-3`]);
+      await asAdmin(async (adb) => {
+        await deleteDoc(doc(adb, 'certificates', `user-1_${unit}`));
+      });
+      await assertSucceeds(
+        setDoc(
+          doc(db, 'certificates', `user-1_${unit}`),
+          speakCert({ levelId: unit, attemptId: `attempt-speak-${unit}` }),
+        ),
+      );
+      const snap = await assertSucceeds(
+        getDoc(doc(db, 'certificates', `user-1_${unit}`)),
+      );
+      expect(snap.data()?.certificateId).toBe('EV-SPK-A3F9K2');
+      await assertFails(getDoc(doc(user2Db(), 'certificates', `user-1_${unit}`)));
+    }
+  });
 });
