@@ -129,11 +129,11 @@ describe('smart filters — honest zeros', () => {
 
   it('source filter splits verified vs practice (29 Nov 2026)', () => {
     // Only the 35 owner-verified BCS English questions carry
-    // 'verified-batch'; the 2,201 Academic practice questions carry
+    // 'verified-batch'; the 2,225 Academic practice questions carry
     // 'practice-batch' — the filter can no longer pass practice off
-    // as verified.
+    // as verified. (1,866 MCQ + 359 CQ after batch 02, 2 Dec 2026.)
     expect(QPG_VERIFIED_POOL.filter((q) => q.source === 'verified-batch')).toHaveLength(35);
-    expect(QPG_VERIFIED_POOL.filter((q) => q.source === 'practice-batch')).toHaveLength(2201);
+    expect(QPG_VERIFIED_POOL.filter((q) => q.source === 'practice-batch')).toHaveLength(2225);
     const practiceOpt = QPG_SOURCE_OPTIONS.find((o) => o.id === 'practice-batch');
     expect(practiceOpt?.disabled).toBe(false);
     expect(practiceOpt?.nameBn).toBe('অনুশীলন প্রশ্ন (একাডেমিক)');

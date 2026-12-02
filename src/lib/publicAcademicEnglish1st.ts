@@ -1,11 +1,14 @@
 // Eduvelto — Academic English 1st Paper practice questions (Class 9),
 // verified against the Dakhil NCTB books (review 26 Nov 2026).
 //
-// Static data ONLY — zero Firestore reads. The 22 questions are the
+// Static data ONLY — zero Firestore reads. The 46 questions are the
 // Academic Class 9 English 1st Paper drafts AFTER review (see
 // review-academic-c9-english-1st-verdicts.json and
 // review-academic-c9-fixes-applied.md in
-// ~/workspace/eduorbit/sprint-1week-2026-11-25/).
+// ~/workspace/eduorbit/sprint-1week-2026-11-25/, plus batch 02:
+// ~/workspace/eduorbit/render-check-2026-12-02-qpg-fix/
+// review-c9-english-1st-batch02.md — 24 new MCQs, ACAD-0101–0124,
+// 10 grounded in the 2024 EFT book, 14 standard, all VERIFIED).
 //
 // CAVEAT: the Class 9 review was verified against DAKHIL editions —
 // no general NCTB Class 9-10 book set exists in the workspace. The
@@ -480,4 +483,493 @@ export const PUBLIC_ACADEMIC_ENGLISH_1ST_QUESTIONS: PublicAcademicQuestion[] = [
     difficulty: "medium",
     sourceNote: "NCTB English For Today — Unit: Sports",
   },
+  // ---- Batch 02 (QPG fix, 2 Dec 2026): +24 MCQs, ACAD-0101–0124.
+  // 10 grounded in NCTB English For Today, Classes IX–X (Oct 2024) via
+  // corrected-lesson-10-short-questions.md; 14 standard (same style as
+  // the existing verified batch). Review record:
+  // ~/workspace/eduorbit/render-check-2026-12-02-qpg-fix/review-c9-english-1st-batch02.md
+  // topic-9 (Letter) deliberately gets NO new question — the 24 Nov audit
+  // found no letter lesson in the 2024 book and no letter in the real SSC
+  // 1st Paper. NO new CQ: the real paper has no CQ section (audit §2).
+  {
+    id: "ACAD-0101",
+    classId: "class-9",
+    subjectId: "english-1st",
+    chapterId: "acad-class-9-eng-1st-topic-1",
+    chapterName: "Reading — Good citizens",
+    unitNumber: 1,
+    topicId: "topic-1",
+    questionText: "In 'Mr. Moti', what does Ameen announce one Monday evening after supper?",
+    options: [
+            { letter: "A", text: "He will leave school" },
+      { letter: "B", text: "He will go to war" },
+      { letter: "C", text: "He will sell Moti at the fair" },
+      { letter: "D", text: "He will move to Dhaka" }
+    ],
+    correctLetter: "B",
+    explanation: "Ameen, a seventeen-year-old boy, announces after supper that he will go to war and be back soon after the training.",
+    difficulty: "easy",
+    sourceNote: "NCTB English For Today, Classes IX–X (Oct 2024) — Unit One: Sense of Self, Lesson 1 'Mr. Moti' (book p. 2)"
+  },
+  {
+    id: "ACAD-0102",
+    classId: "class-9",
+    subjectId: "english-1st",
+    chapterId: "acad-class-9-eng-1st-topic-1",
+    chapterName: "Reading — Good citizens",
+    unitNumber: 1,
+    topicId: "topic-1",
+    questionText: "Why does Sonabhan refuse to lend Moti to the boys?",
+    options: [
+            { letter: "A", text: "Moti is like a son to her" },
+      { letter: "B", text: "Moti is too old to fight" },
+      { letter: "C", text: "Ameen forbade her to lend him" },
+      { letter: "D", text: "She wants to sell Moti herself" }
+    ],
+    correctLetter: "A",
+    explanation: "Moti is Ameen's 12-week-old cockerel. Sonabhan refuses because Moti is like a son to her — 'He is my son.'",
+    difficulty: "easy",
+    sourceNote: "NCTB English For Today, Classes IX–X (Oct 2024) — Unit One: Sense of Self, Lesson 1 'Mr. Moti' (book pp. 2–3)"
+  },
+  {
+    id: "ACAD-0103",
+    classId: "class-9",
+    subjectId: "english-1st",
+    chapterId: "acad-class-9-eng-1st-topic-2",
+    chapterName: "Vocabulary",
+    unitNumber: 2,
+    topicId: "topic-2",
+    questionText: "Choose the synonym of 'happy'.",
+    options: [
+            { letter: "A", text: "Sad" },
+      { letter: "B", text: "Angry" },
+      { letter: "C", text: "Joyful" },
+      { letter: "D", text: "Tired" }
+    ],
+    correctLetter: "C",
+    explanation: "'Joyful' means full of joy — the same meaning as 'happy'.",
+    difficulty: "easy",
+    sourceNote: "NCTB English For Today, Classes IX–X — vocabulary"
+  },
+  {
+    id: "ACAD-0104",
+    classId: "class-9",
+    subjectId: "english-1st",
+    chapterId: "acad-class-9-eng-1st-topic-2",
+    chapterName: "Vocabulary",
+    unitNumber: 2,
+    topicId: "topic-2",
+    questionText: "Choose the antonym of 'brave'.",
+    options: [
+            { letter: "A", text: "Fearless" },
+      { letter: "B", text: "Bold" },
+      { letter: "C", text: "Strong" },
+      { letter: "D", text: "Cowardly" }
+    ],
+    correctLetter: "D",
+    explanation: "'Cowardly' means lacking courage — the opposite of 'brave'.",
+    difficulty: "easy",
+    sourceNote: "NCTB English For Today, Classes IX–X — vocabulary"
+  },
+  {
+    id: "ACAD-0105",
+    classId: "class-9",
+    subjectId: "english-1st",
+    chapterId: "acad-class-9-eng-1st-topic-3",
+    chapterName: "Reading — Environment",
+    unitNumber: 3,
+    topicId: "topic-3",
+    questionText: "What is global warming?",
+    options: [
+            { letter: "A", text: "A fall in the sea level" },
+      { letter: "B", text: "A rise in the Earth's average temperature" },
+      { letter: "C", text: "More rainfall in deserts" },
+      { letter: "D", text: "Cooling of the oceans" }
+    ],
+    correctLetter: "B",
+    explanation: "Global warming is the long-term rise in the Earth's average temperature, mainly from greenhouse gases.",
+    difficulty: "medium",
+    sourceNote: "NCTB English For Today, Classes IX–X (Oct 2024) — Unit Two: Climate Change"
+  },
+  {
+    id: "ACAD-0106",
+    classId: "class-9",
+    subjectId: "english-1st",
+    chapterId: "acad-class-9-eng-1st-topic-4",
+    chapterName: "Reading — Pastimes",
+    unitNumber: 4,
+    topicId: "topic-4",
+    questionText: "Which one is an outdoor pastime?",
+    options: [
+            { letter: "A", text: "Playing cricket" },
+      { letter: "B", text: "Reading a novel" },
+      { letter: "C", text: "Solving a puzzle" },
+      { letter: "D", text: "Watching television" }
+    ],
+    correctLetter: "A",
+    explanation: "Cricket is played outdoors; reading, puzzles and television are indoor pastimes.",
+    difficulty: "easy",
+    sourceNote: "NCTB English For Today, Classes IX–X (Oct 2024) — Unit Three: Pastimes"
+  },
+  {
+    id: "ACAD-0107",
+    classId: "class-9",
+    subjectId: "english-1st",
+    chapterId: "acad-class-9-eng-1st-topic-5",
+    chapterName: "Reading — May Day",
+    unitNumber: 5,
+    topicId: "topic-5",
+    questionText: "May Day is observed on —",
+    options: [
+            { letter: "A", text: "1 January" },
+      { letter: "B", text: "21 February" },
+      { letter: "C", text: "16 December" },
+      { letter: "D", text: "1 May" }
+    ],
+    correctLetter: "D",
+    explanation: "May Day (International Workers' Day) is observed on 1 May every year.",
+    difficulty: "easy",
+    sourceNote: "NCTB English For Today, Classes IX–X — Unit: May Day"
+  },
+  {
+    id: "ACAD-0108",
+    classId: "class-9",
+    subjectId: "english-1st",
+    chapterId: "acad-class-9-eng-1st-topic-6",
+    chapterName: "Reading — Education",
+    unitNumber: 6,
+    topicId: "topic-6",
+    questionText: "A good student should —",
+    options: [
+            { letter: "A", text: "memorise without understanding" },
+      { letter: "B", text: "avoid asking questions" },
+      { letter: "C", text: "attend classes regularly and study every day" },
+      { letter: "D", text: "study only before the exam" }
+    ],
+    correctLetter: "C",
+    explanation: "Regular attendance and daily study build real understanding; cramming and memorising without understanding do not.",
+    difficulty: "easy",
+    sourceNote: "NCTB English For Today, Classes IX–X — Unit: Education and life"
+  },
+  {
+    id: "ACAD-0109",
+    classId: "class-9",
+    subjectId: "english-1st",
+    chapterId: "acad-class-9-eng-1st-topic-7",
+    chapterName: "Grammar in context",
+    unitNumber: 7,
+    topicId: "topic-7",
+    questionText: "Choose the correct sentence.",
+    options: [
+            { letter: "A", text: "He is a honest man." },
+      { letter: "B", text: "He is an honest man." },
+      { letter: "C", text: "He is a honest men." },
+      { letter: "D", text: "He is honest a man." }
+    ],
+    correctLetter: "B",
+    explanation: "'An' is used before 'honest' because the 'h' is silent, so the word begins with a vowel sound.",
+    difficulty: "medium",
+    sourceNote: "NCTB English For Today, Classes IX–X — grammar in context: articles"
+  },
+  {
+    id: "ACAD-0110",
+    classId: "class-9",
+    subjectId: "english-1st",
+    chapterId: "acad-class-9-eng-1st-topic-7",
+    chapterName: "Grammar in context",
+    unitNumber: 7,
+    topicId: "topic-7",
+    questionText: "Fill in the blank: I have been waiting ___ two hours.",
+    options: [
+            { letter: "A", text: "for" },
+      { letter: "B", text: "since" },
+      { letter: "C", text: "from" },
+      { letter: "D", text: "at" }
+    ],
+    correctLetter: "A",
+    explanation: "'For' is used with a period of time (two hours); 'since' is used with a point in time (2 o'clock).",
+    difficulty: "medium",
+    sourceNote: "NCTB English For Today, Classes IX–X — grammar in context: prepositions of time"
+  },
+  {
+    id: "ACAD-0111",
+    classId: "class-9",
+    subjectId: "english-1st",
+    chapterId: "acad-class-9-eng-1st-topic-8",
+    chapterName: "Reading — Media",
+    unitNumber: 8,
+    topicId: "topic-8",
+    questionText: "What is e-learning?",
+    options: [
+            { letter: "A", text: "Learning only from books" },
+      { letter: "B", text: "Learning in a physical classroom only" },
+      { letter: "C", text: "Learning without any teacher or material" },
+      { letter: "D", text: "Learning through the computer and the internet" }
+    ],
+    correctLetter: "D",
+    explanation: "E-learning means learning through the computer and the internet, without sitting in a physical classroom.",
+    difficulty: "easy",
+    sourceNote: "NCTB English For Today, Classes IX–X (Oct 2024) — Unit Fifteen: Media and Modes of E-communication, e-learning lesson (book p. 193)"
+  },
+  {
+    id: "ACAD-0112",
+    classId: "class-9",
+    subjectId: "english-1st",
+    chapterId: "acad-class-9-eng-1st-topic-10",
+    chapterName: "Reading — Festivals",
+    unitNumber: 10,
+    topicId: "topic-10",
+    questionText: "Why do we observe 21 February as International Mother Language Day?",
+    options: [
+            { letter: "A", text: "Bangladesh became independent on this day" },
+      { letter: "B", text: "UNESCO was founded on this day" },
+      { letter: "C", text: "On this day in 1952 people gave their lives for Bangla" },
+      { letter: "D", text: "The first Bangla book was printed on this day" }
+    ],
+    correctLetter: "C",
+    explanation: "On 21 February 1952 the people of East Pakistan gave their lives for the Bangla language; UNESCO later declared the day International Mother Language Day.",
+    difficulty: "medium",
+    sourceNote: "NCTB English For Today, Classes IX–X (Oct 2024) — Unit Four: Events and Festivals, International Mother Language Day lesson (book p. 43)"
+  },
+  {
+    id: "ACAD-0113",
+    classId: "class-9",
+    subjectId: "english-1st",
+    chapterId: "acad-class-9-eng-1st-topic-10",
+    chapterName: "Reading — Festivals",
+    unitNumber: 10,
+    topicId: "topic-10",
+    questionText: "Pahela Boishakh is —",
+    options: [
+            { letter: "A", text: "the last day of the Bangla year" },
+      { letter: "B", text: "the first day of the Bangla new year" },
+      { letter: "C", text: "a religious festival only" },
+      { letter: "D", text: "the day Bangladesh became independent" }
+    ],
+    correctLetter: "B",
+    explanation: "Pahela Boishakh is the first day of the Bangla new year, celebrated with traditional festivities across Bangladesh.",
+    difficulty: "easy",
+    sourceNote: "NCTB English For Today, Classes IX–X (Oct 2024) — Unit Four: Events and Festivals, Lesson 6 'Pahela Boishakh' (book p. 47)"
+  },
+  {
+    id: "ACAD-0114",
+    classId: "class-9",
+    subjectId: "english-1st",
+    chapterId: "acad-class-9-eng-1st-topic-11",
+    chapterName: "Reading — Health",
+    unitNumber: 11,
+    topicId: "topic-11",
+    questionText: "Which food is a good source of vitamin C?",
+    options: [
+            { letter: "A", text: "Lemon" },
+      { letter: "B", text: "Rice" },
+      { letter: "C", text: "Sugar" },
+      { letter: "D", text: "Salt" }
+    ],
+    correctLetter: "A",
+    explanation: "Citrus fruits like lemon are rich in vitamin C; rice, sugar and salt are not.",
+    difficulty: "easy",
+    sourceNote: "NCTB English For Today, Classes IX–X — Unit: Health"
+  },
+  {
+    id: "ACAD-0115",
+    classId: "class-9",
+    subjectId: "english-1st",
+    chapterId: "acad-class-9-eng-1st-topic-12",
+    chapterName: "Reading — Science",
+    unitNumber: 12,
+    topicId: "topic-12",
+    questionText: "According to Mr APJ Abdul Kalam, why must mankind use solar energy in future?",
+    options: [
+            { letter: "A", text: "The sun never sets anywhere on Earth" },
+      { letter: "B", text: "Wood and bio-mass will last forever" },
+      { letter: "C", text: "Coal reserves will never run out" },
+      { letter: "D", text: "The age of oil and natural gas will soon be over, and burning coal harms the environment" }
+    ],
+    correctLetter: "D",
+    explanation: "Kalam said the age of wood and bio-mass has almost ended and the age of oil and natural gas will soon be over; coal burning gives out the highest amount of carbon in the air.",
+    difficulty: "medium",
+    sourceNote: "NCTB English For Today, Classes IX–X (Oct 2024) — Unit Fourteen: Renewable Energy, Lesson 1 (book p. 176)"
+  },
+  {
+    id: "ACAD-0116",
+    classId: "class-9",
+    subjectId: "english-1st",
+    chapterId: "acad-class-9-eng-1st-topic-12",
+    chapterName: "Reading — Science",
+    unitNumber: 12,
+    topicId: "topic-12",
+    questionText: "Solar panels convert sunlight into —",
+    options: [
+            { letter: "A", text: "heat only" },
+      { letter: "B", text: "water" },
+      { letter: "C", text: "electricity" },
+      { letter: "D", text: "sound" }
+    ],
+    correctLetter: "C",
+    explanation: "Solar panels (photovoltaic cells) convert sunlight directly into electricity.",
+    difficulty: "easy",
+    sourceNote: "NCTB English For Today, Classes IX–X (Oct 2024) — Unit Fourteen: Renewable Energy"
+  },
+  {
+    id: "ACAD-0117",
+    classId: "class-9",
+    subjectId: "english-1st",
+    chapterId: "acad-class-9-eng-1st-topic-13",
+    chapterName: "Reading — Nature",
+    unitNumber: 13,
+    topicId: "topic-13",
+    questionText: "Cox's Bazar is famous for —",
+    options: [
+            { letter: "A", text: "the largest mangrove forest" },
+      { letter: "B", text: "the longest natural sea beach in the world" },
+      { letter: "C", text: "the highest mountain" },
+      { letter: "D", text: "the biggest tea garden" }
+    ],
+    correctLetter: "B",
+    explanation: "Cox's Bazar has the longest natural sea beach in the world.",
+    difficulty: "easy",
+    sourceNote: "NCTB English For Today, Classes IX–X — Unit: Nature"
+  },
+  {
+    id: "ACAD-0118",
+    classId: "class-9",
+    subjectId: "english-1st",
+    chapterId: "acad-class-9-eng-1st-topic-14",
+    chapterName: "Reading — Travel",
+    unitNumber: 14,
+    topicId: "topic-14",
+    questionText: "In 'The Ferry Boat', how did Jamil cross the big river?",
+    options: [
+            { letter: "A", text: "By a ferry boat" },
+      { letter: "B", text: "By a train" },
+      { letter: "C", text: "By swimming" },
+      { letter: "D", text: "By a bus" }
+    ],
+    correctLetter: "A",
+    explanation: "Jamil, a schoolboy in class 6, crossed the river by a ferry boat with people carrying their shopping bags and baskets.",
+    difficulty: "easy",
+    sourceNote: "NCTB English For Today, Classes IX–X (Oct 2024) — Unit Five: Problems Around Us, Lesson 1 'The Ferry Boat' (book p. 51)"
+  },
+  {
+    id: "ACAD-0119",
+    classId: "class-9",
+    subjectId: "english-1st",
+    chapterId: "acad-class-9-eng-1st-topic-14",
+    chapterName: "Reading — Travel",
+    unitNumber: 14,
+    topicId: "topic-14",
+    questionText: "In 'The Ferry Boat', how long did the crossing take?",
+    options: [
+            { letter: "A", text: "2 to 3 minutes" },
+      { letter: "B", text: "Half an hour" },
+      { letter: "C", text: "A whole day" },
+      { letter: "D", text: "8 to 10 minutes" }
+    ],
+    correctLetter: "D",
+    explanation: "The crossing took 8 to 10 minutes; just after sunset the weather turned bad.",
+    difficulty: "easy",
+    sourceNote: "NCTB English For Today, Classes IX–X (Oct 2024) — Unit Five: Problems Around Us, Lesson 1 'The Ferry Boat' (book p. 51)"
+  },
+  {
+    id: "ACAD-0120",
+    classId: "class-9",
+    subjectId: "english-1st",
+    chapterId: "acad-class-9-eng-1st-topic-15",
+    chapterName: "Reading — People Who Stand Out",
+    unitNumber: 15,
+    topicId: "topic-15",
+    questionText: "What does the table in Unit Nine say about Sayeed Kamal's character?",
+    options: [
+            { letter: "A", text: "Rich and famous" },
+      { letter: "B", text: "Strict and unfriendly" },
+      { letter: "C", text: "Simple, diligent, loving nature and caring" },
+      { letter: "D", text: "Lazy and careless" }
+    ],
+    correctLetter: "C",
+    explanation: "The table lists his good aspects as simple, diligent, loving nature and caring; his unconventional aspects are old fashioned and a loner.",
+    difficulty: "medium",
+    sourceNote: "NCTB English For Today, Classes IX–X (Oct 2024) — Unit Nine: Unconventional Jobs, Lesson 1, exercise D table (book p. 116)"
+  },
+  {
+    id: "ACAD-0121",
+    classId: "class-9",
+    subjectId: "english-1st",
+    chapterId: "acad-class-9-eng-1st-topic-15",
+    chapterName: "Reading — People Who Stand Out",
+    unitNumber: 15,
+    topicId: "topic-15",
+    questionText: "What is a floral career?",
+    options: [
+            { letter: "A", text: "Working only as a guard in a flower shop" },
+      { letter: "B", text: "Working with flowers — growing, arranging and selling them" },
+      { letter: "C", text: "Painting pictures of flowers only" },
+      { letter: "D", text: "Studying flowers in a laboratory" }
+    ],
+    correctLetter: "B",
+    explanation: "A floral career means working with flowers — growing them, arranging them and selling them; it is creative work and can become a business.",
+    difficulty: "easy",
+    sourceNote: "NCTB English For Today, Classes IX–X (Oct 2024) — Unit Nine: Unconventional Jobs, Lesson 3 'Floral career' (book p. 120)"
+  },
+  {
+    id: "ACAD-0122",
+    classId: "class-9",
+    subjectId: "english-1st",
+    chapterId: "acad-class-9-eng-1st-topic-16",
+    chapterName: "Reading — Disasters",
+    unitNumber: 16,
+    topicId: "topic-16",
+    questionText: "Which one is a natural disaster?",
+    options: [
+            { letter: "A", text: "Cyclone" },
+      { letter: "B", text: "A road accident" },
+      { letter: "C", text: "A power cut" },
+      { letter: "D", text: "A traffic jam" }
+    ],
+    correctLetter: "A",
+    explanation: "A cyclone is a natural disaster; road accidents, power cuts and traffic jams are man-made problems.",
+    difficulty: "easy",
+    sourceNote: "NCTB English For Today, Classes IX–X — Unit: Natural disasters"
+  },
+  {
+    id: "ACAD-0123",
+    classId: "class-9",
+    subjectId: "english-1st",
+    chapterId: "acad-class-9-eng-1st-topic-17",
+    chapterName: "Reading — Dialogue",
+    unitNumber: 17,
+    topicId: "topic-17",
+    questionText: "In a dialogue, the words spoken by a person are written —",
+    options: [
+            { letter: "A", text: "inside square brackets [ ]" },
+      { letter: "B", text: "in capital letters only" },
+      { letter: "C", text: "without any punctuation" },
+      { letter: "D", text: "inside inverted commas (\"........\")" }
+    ],
+    correctLetter: "D",
+    explanation: "In a dialogue the speaker's words are written inside inverted commas.",
+    difficulty: "easy",
+    sourceNote: "NCTB English For Today, Classes IX–X — writing: dialogue"
+  },
+  {
+    id: "ACAD-0124",
+    classId: "class-9",
+    subjectId: "english-1st",
+    chapterId: "acad-class-9-eng-1st-topic-18",
+    chapterName: "Reading — Sports",
+    unitNumber: 18,
+    topicId: "topic-18",
+    questionText: "How many players of a football team play on the field?",
+    options: [
+            { letter: "A", text: "9" },
+      { letter: "B", text: "10" },
+      { letter: "C", text: "11" },
+      { letter: "D", text: "12" }
+    ],
+    correctLetter: "C",
+    explanation: "A football team has 11 players on the field (including the goalkeeper).",
+    difficulty: "easy",
+    sourceNote: "NCTB English For Today, Classes IX–X — Unit: Sports"
+  }
+
 ];

@@ -808,10 +808,19 @@ export async function renderOmrSheetCanvases(
   }
 }
 
+/** PDF image format for paper pages (2 Dec 2026 fix): JPEG at 0.92.
+ *  A 3-page free watermarked paper was 27 MB as PNG (lossless, 2x
+ *  canvases) — JPEG at 0.92 brings it to ~1–2 MB with no visible
+ *  difference: the pages are black text on white at 2x scale, and
+ *  JPEG artifacts at quality 0.92 are invisible at print size. The
+ *  quality lives in toDataURL — jsPDF just embeds the JPEG bytes. */
+export const QPG_PDF_IMAGE_FORMAT = 'JPEG';
+export const QPG_PDF_IMAGE_QUALITY = 0.92;
+
 /** Write one canvas per PDF page via jsPDF. Each canvas IS one A4
  *  page — no slicing, so no seam can cut content in half. jsPDF is
  *  dynamically imported here — never in the main bundle. */
-async function canvasPagesToPdf(
+export async function canvasPagesToPdf(
   canvases: HTMLCanvasElement[],
   fileName: string,
 ): Promise<void> {
@@ -833,13 +842,15 @@ type QpgPdfWriter = {
   save(fileName: string): void;
 };
 
-/** Append one canvas per A4 page to an open jsPDF document. */
-function addCanvasPagesToPdf(pdf: QpgPdfWriter, canvases: HTMLCanvasElement[]): void {
+/** Append one canvas per A4 page to an open jsPDF document.
+ *  JPEG at 0.92 (see QPG_PDF_IMAGE_FORMAT above) — PNG was 27 MB
+ *  for a 3-page paper. */
+export function addCanvasPagesToPdf(pdf: QpgPdfWriter, canvases: HTMLCanvasElement[]): void {
   const pageWidth = 210;
   canvases.forEach((c, i) => {
     if (i > 0) pdf.addPage();
-    const img = c.toDataURL('image/png');
-    pdf.addImage(img, 'PNG', 0, 0, pageWidth, (c.height / c.width) * pageWidth);
+    const img = c.toDataURL(`image/${QPG_PDF_IMAGE_FORMAT.toLowerCase() as 'jpeg'}`, QPG_PDF_IMAGE_QUALITY);
+    pdf.addImage(img, QPG_PDF_IMAGE_FORMAT, 0, 0, pageWidth, (c.height / c.width) * pageWidth);
   });
 }
 

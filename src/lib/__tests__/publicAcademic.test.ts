@@ -68,7 +68,7 @@ const PER_CLASS_SUBJECT: Record<string, { questions: number; chapters: number }>
   'class-9/chemistry-depth': { questions: 35, chapters: 12 },
   'class-9/civics': { questions: 22, chapters: 13 },
   'class-9/economics': { questions: 22, chapters: 12 },
-  'class-9/english-1st': { questions: 22, chapters: 18 },
+  'class-9/english-1st': { questions: 46, chapters: 18 }, // batch 02 (2 Dec 2026): +24 MCQs, 22 -> 46
   'class-9/english-2nd': { questions: 21, chapters: 13 },
   'class-9/finance': { questions: 22, chapters: 17 },
   'class-9/geography': { questions: 20, chapters: 12 },
@@ -101,15 +101,15 @@ const PER_CLASS_SUBJECT: Record<string, { questions: number; chapters: number }>
 };
 
 describe('combined verified Academic pool (Classes 6–12, thirty-five subjects)', () => {
-  it('holds exactly the 1,842 reviewed questions (333 + 325 + 252 + 558 + 374)', () => {
-    expect(PUBLIC_ACADEMIC_QUESTIONS).toHaveLength(1842);
-    expect(new Set(PUBLIC_ACADEMIC_QUESTIONS.map((q) => q.id)).size).toBe(1842);
+  it('holds exactly the 1,866 reviewed questions (333 + 325 + 252 + 582 + 374)', () => { // batch 02 (2 Dec 2026): +24 Class 9 English 1st MCQs
+    expect(PUBLIC_ACADEMIC_QUESTIONS).toHaveLength(1866);
+    expect(new Set(PUBLIC_ACADEMIC_QUESTIONS.map((q) => q.id)).size).toBe(1866);
     const byClass = (classId: string) =>
       PUBLIC_ACADEMIC_QUESTIONS.filter((q) => q.classId === classId);
     expect(byClass('class-6')).toHaveLength(333);
     expect(byClass('class-7')).toHaveLength(325);
     expect(byClass('class-8')).toHaveLength(252);
-    expect(byClass('class-9')).toHaveLength(558);
+    expect(byClass('class-9')).toHaveLength(582); // batch 02: +24 English 1st MCQs
     // Class 10 shares the Class 9 pool — no questions are stored
     // under class-10 (the lookup helpers map it to class-9).
     expect(byClass('class-10')).toHaveLength(0);
@@ -144,7 +144,7 @@ describe('combined verified Academic pool (Classes 6–12, thirty-five subjects)
     expect(bySubject('history')).toHaveLength(43);
     expect(bySubject('economics')).toHaveLength(44);
     expect(bySubject('geography')).toHaveLength(42);
-    expect(bySubject('english-1st')).toHaveLength(22);
+    expect(bySubject('english-1st')).toHaveLength(46); // batch 02 (2 Dec 2026): +24 MCQs
     expect(bySubject('english-2nd')).toHaveLength(21);
     expect(bySubject('higher-math')).toHaveLength(40);
     expect(bySubject('higher-math-depth')).toHaveLength(19);

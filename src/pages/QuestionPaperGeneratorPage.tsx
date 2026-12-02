@@ -64,6 +64,8 @@ import {
   normalizeQpgClassId,
   qpgChaptersFor,
   qpgClassesFor,
+  qpgCombinedPaperGeneratable,
+  qpgCombinedPaperQuestions,
   qpgCombinedPaperReady,
   qpgCombinedSectionAvailable,
   qpgDefaultSectionHeading,
@@ -87,6 +89,7 @@ import {
   type QpgCognitiveLevel,
   type QpgModelTest,
   type QpgPaper,
+  type QpgCombinedPaper,
   type QpgPaperSection,
   type QpgPaperSetup,
   type QpgPrimaryTerm,
@@ -294,6 +297,11 @@ export default function QuestionPaperGeneratorPage() {
 
   // --- Generated paper + preview ------------------------------------
   const [paper, setPaper] = useState<QpgPaper | null>(null);
+  /** Pool a bundle paper's questions come from (set by
+   *  generateBundlePaper, cleared by the normal flow) — the marks
+   *  editor's extras + question lookups need the bundle's pool, not
+   *  the wizard's chapter selection. */
+  const [bundlePool, setBundlePool] = useState<QpgQuestion[]>([]);
   const [previewUrls, setPreviewUrls] = useState<string[]>([]);
   const [previewBusy, setPreviewBusy] = useState(false);
   const [previewError, setPreviewError] = useState('');
@@ -469,6 +477,7 @@ export default function QuestionPaperGeneratorPage() {
   const pickStream = (s: QpgStream) => {
     setStream(s);
     setPaper(null);
+    setBundlePool([]);
     setPreviewUrls([]);
     setTerm('first');
     setExamKind('half-yearly');
@@ -497,6 +506,7 @@ export default function QuestionPaperGeneratorPage() {
     setExamKind('half-yearly');
     setQKind('mcq');
     setPaper(null);
+    setBundlePool([]);
     setPreviewUrls([]);
     setOverrides({});
   };
@@ -507,6 +517,7 @@ export default function QuestionPaperGeneratorPage() {
     setTopicIds([]);
     setExerciseIds([]);
     setPaper(null);
+    setBundlePool([]);
     setPreviewUrls([]);
     setOverrides({});
   };
@@ -517,6 +528,7 @@ export default function QuestionPaperGeneratorPage() {
     setTopicIds([]);
     setExerciseIds([]);
     setPaper(null);
+    setBundlePool([]);
     setPreviewUrls([]);
   };
 
@@ -729,6 +741,7 @@ export default function QuestionPaperGeneratorPage() {
 
   const generateChapterPaper = async () => {
     if (selectedQuestions.length === 0) return;
+    setBundlePool([]);
     const runId = ++genRunRef.current;
     const startedAt = Date.now();
     const isCurrent = () => genRunRef.current === runId;
@@ -797,6 +810,59 @@ export default function QuestionPaperGeneratorPage() {
     await renderPreview(built, startedAt, runId);
   };
 
+  /** Bundle → paper (2 Dec 2026): build a Class-8 scholarship bundle
+   *  into a paper the same way the normal flow does — sections from
+   *  the bundle, questions of each section's own type, preview with
+   *  marks editor, download modal, free watermarked PDF. Empty
+   *  sections print with their honest "not yet prepared" note (the
+   *  established pattern). The questions stay in chapter order — a
+   *  scholarship paper is not shuffled, and the section question ids
+   *  must match the flat list order the marks editor expects.
+   *  Total marks are the ACTUAL marks (questions × marks), never the
+   *  100-mark bundle target — a partial bundle is labelled
+   *  "কাস্টম ভ্যারিয়েন্ট" (isCustomVariant) until its sections fill
+   *  to their marks. */
+  const generateBundlePaper = async (bundle: QpgCombinedPaper) => {
+    const dropped = droppedSections[bundle.id] ?? [];
+    const { sections, questions } = qpgCombinedPaperQuestions(bundle, dropped);
+    if (questions.length === 0) return;
+    const runId = ++genRunRef.current;
+    const startedAt = Date.now();
+    const isCurrent = () => genRunRef.current === runId;
+    let phaseStartedAt = startedAt;
+    setGenProgress({ phase: 'selecting', donePages: 0, totalPages: 0 });
+    await waitGenProgressPhase(phaseStartedAt);
+    if (!isCurrent()) return;
+    phaseStartedAt = Date.now();
+    setGenProgress({ phase: 'building', donePages: 0, totalPages: 0 });
+    const built = buildQpgPaper({
+      setup: defaultPaperSetup({
+        title: `${bundle.nameBn} — বৃত্তি পরীক্ষার প্রশ্নপত্র`,
+        subject: bundle.nameBn,
+        classLabel: '৮ম শ্রেণি',
+        questionCount: Math.max(questions.length, 1),
+        marksPerQuestion: 1,
+        timeMinutes: bundle.timeMinutes,
+        sectionHeading: sections[0]?.headingBn ?? 'ক-বিভাগ',
+        totalMarks: qpgMultiSectionTotalMarks(sections),
+        setCode,
+        seed,
+      }),
+      questions,
+      sections,
+      isCustomVariant: !qpgCombinedPaperReady(bundle, dropped),
+      kind: 'bundle-paper',
+      patternLabelBn: 'বৃত্তি পরীক্ষার সমন্বিত প্রশ্নপত্র — অনুশীলন প্রশ্ন',
+      patternLabelEn: 'Scholarship combined paper — practice questions',
+    });
+    setBundlePool(questions);
+    setPaper(built);
+    rememberPaperKey(built);
+    await waitGenProgressPhase(phaseStartedAt);
+    if (!isCurrent()) return;
+    await renderPreview(built, startedAt, runId);
+  };
+
   /** Post-generation rebuild (pattern 4): same paper, new questions
    *  and/or setup — re-renders the preview with real progress.
    *  No 'selecting' phase here (the questions are already chosen);
@@ -831,7 +897,12 @@ export default function QuestionPaperGeneratorPage() {
 
   /** The verified pool the current paper draws extras from — the
    *  academic chapter pool, or the Job subject pool for Track 3. */
-  const paperPool = stream === 'job_admission' ? jobAvailable : availableQuestions;
+  const paperPool =
+    stream === 'job_admission'
+      ? jobAvailable
+      : bundlePool.length > 0
+        ? bundlePool
+        : availableQuestions;
 
   /** Whether the current chapter selection is ONLY the owner-verified
    *  BCS English batch (29 Nov 2026): chapter-picker / question-picker
@@ -1011,18 +1082,22 @@ export default function QuestionPaperGeneratorPage() {
           Class 8 MCQs arrived 26 Nov 2026, so each section shows its
           real verified count — but bundle generation itself (the button
           handler) is NOT built yet, so the button stays disabled with
-          the honest reason. Never enable it on the ready flag alone:
-          the pool holds MCQs only, and the creative / short-answer
-          marks cannot be filled from it. No questions are invented to
-          fill a bundle. */}
+          the honest reason. Ready (every kept section has questions)
+          is NOT the same as generatable (at least one kept section
+          has questions): a bundle with an empty section still builds
+          — the empty section prints with its honest "not yet prepared"
+          note. Availability counts ONLY questions of the section's own
+          type, so a creative section is never "filled" by MCQs.
+          No questions are invented to fill a bundle. */}
       <Card style={{ marginBottom: 16 }}>
         <h2 style={{ margin: '0 0 4px', fontSize: 16 }}>
           প্রস্তুত পেপার — Class 8 স্কলারশিপ বান্ডল (১০০ নম্বর · ৩ ঘণ্টা)
         </h2>
         <p style={{ fontSize: 13, color: '#555', margin: '0 0 12px' }}>
-          পুরো বান্ডল একবারে — সেকশন বাদ দিতে পারবেন (টিক উঠিয়ে দিন)। ৮ম শ্রেণির অনুশীলন প্রশ্ন
-          এসেছে, প্রতিটি সেকশনে অনুশীলন প্রশ্নের সংখ্যা দেখানো হচ্ছে; বান্ডল থেকে পেপার বানানো এখনো
-          চালু হয়নি।
+          পুরো বান্ডল একবারে — সেকশন বাদ দিতে পারবেন (টিক উঠিয়ে দিন)। প্রতিটি সেকশনে অনুশীলন
+          প্রশ্নের সংখ্যা দেখানো হচ্ছে; বান্ডল থেকে সরাসরি পেপার বানানো যায় — প্রিভিউ, নম্বর
+          সম্পাদনা ও বিনামূল্যে PDF ডাউনলোড সহ। যে সেকশনে এখনো প্রশ্ন নেই, সেটি পেপারে শিরোনামসহ
+          ছাপা হবে এবং 'এখনো তৈরি হয়নি' লেখা থাকবে।
         </p>
         {QPG_COMBINED_PAPERS.map((bundle) => {
           const dropped = droppedSections[bundle.id] ?? [];
@@ -1054,24 +1129,33 @@ export default function QuestionPaperGeneratorPage() {
                       }
                     />{' '}
                     {sec.headingBn} — {sec.marks} নম্বর · অনুশীলন {available}টি প্রশ্ন
+                    {available === 0 ? ' — এখনো তৈরি হয়নি' : ''}
                   </label>
                 );
               })}
               <div style={{ marginTop: 8 }}>
-                {/* No generation handler exists yet (26 Nov 2026): the
-                    button stays disabled even when `ready` is true.
-                    Enable it only together with the handler. */}
-                <Button variant="outline" size="sm" disabled>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  disabled={!qpgCombinedPaperGeneratable(bundle, dropped)}
+                  onClick={() => void generateBundlePaper(bundle)}
+                >
                   এই বান্ডল থেকে পেপার বানান
                 </Button>{' '}
-                {!ready ? (
+                {!qpgCombinedPaperGeneratable(bundle, dropped) ? (
                   <span style={{ fontSize: 12, color: '#666' }}>
-                    অনুশীলন প্রশ্ন নেই (০টি) — Class 8-এর প্রশ্ন এলে তৈরি করা যাবে। প্রশ্ন
+                    রাখা কোনো সেকশনেই এখনো প্রশ্ন নেই — প্রশ্ন এলে তৈরি করা যাবে। প্রশ্ন
                     বানিয়ে ঘাটতি পূরণ করা হবে না।
+                  </span>
+                ) : !ready ? (
+                  <span style={{ fontSize: 12, color: '#666' }}>
+                    কিছু সেকশনে এখনো প্রশ্ন নেই — সেগুলো পেপারে শিরোনামসহ ছাপা হবে, 'এখনো
+                    তৈরি হয়নি' লেখাসহ। পেপারের মোট নম্বর হবে আসল প্রশ্নের নম্বর (১০০
+                    নম্বরের লক্ষ্য নয়)।
                   </span>
                 ) : (
                   <span style={{ fontSize: 12, color: '#666' }}>
-                    অনুশীলন প্রশ্ন এসেছে — তবে বান্ডল থেকে পেপার বানানো এখনো চালু হয়নি।
+                    সব সেকশনে প্রশ্ন প্রস্তুত — পেপার বানানো যাবে।
                   </span>
                 )}
               </div>

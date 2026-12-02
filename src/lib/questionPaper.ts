@@ -1492,7 +1492,7 @@ export interface QpgPaper {
    *  variant", never a real exam pattern. */
   isCustomVariant: boolean;
   /** Track that produced the paper (academic chapter paper vs model test). */
-  kind: 'chapter-paper' | 'model-test-section';
+  kind: 'chapter-paper' | 'model-test-section' | 'bundle-paper';
   /** Verified-pattern label shown on the paper, or the custom-variant label. */
   patternLabelBn: string;
   patternLabelEn: string;
@@ -1858,10 +1858,11 @@ export const QPG_PENDING_TRACK3_EXAMS: Array<{
 // Pre-built combined papers (pattern 6, sprint 27 Nov 2026): Class 8
 // scholarship bundles — 100 marks / 3 hours, sections droppable.
 // The STRUCTURE (subjects, sections, marks, time) is fixed and
-// honest; GENERATION stays gated on verified questions — today every
-// bundle holds 0 verified questions (no Class 8 questions are
-// verified yet), so each card shows the shortfall and its generate
-// button stays disabled. No questions are invented to fill a bundle.
+// honest; GENERATION is built (2 Dec 2026) — a bundle builds a paper
+// from the verified questions of each section's own type, and a
+// section with no questions yet prints with its honest "not yet
+// prepared" note instead of being silently dropped. No questions are
+// invented to fill a bundle.
 // ---------------------------------------------------------------------
 
 export interface QpgCombinedSection {
@@ -1870,6 +1871,12 @@ export interface QpgCombinedSection {
   headingEn: string;
   /** Subject id in the general stream (see GENERAL_SUBJECTS_BY_BAND). */
   subjectId: string;
+  /** Question type this section draws from — availability counts
+   *  ONLY questions of this type, so a creative section (marks 50)
+   *  is NOT filled by MCQs (2 Dec 2026 fix: the old count ignored
+   *  type and reported 22 MCQs "available" for a 50-mark creative
+   *  section that can never be built from them). */
+  type: QpgSectionType;
   marks: number;
 }
 
@@ -1892,8 +1899,8 @@ export const QPG_COMBINED_PAPERS: QpgCombinedPaper[] = [
     totalMarks: 100,
     timeMinutes: 180,
     sections: [
-      { id: 'bangla-lit', headingBn: 'সাহিত্য-কণিকা (গদ্য ও কবিতা)', headingEn: 'Literature (Prose & Poetry)', subjectId: 'bangla', marks: 50 },
-      { id: 'bangla-grammar', headingBn: 'ব্যাকরণ ও নির্মিতি', headingEn: 'Grammar & Composition', subjectId: 'bangla', marks: 50 },
+      { id: 'bangla-lit', headingBn: 'সাহিত্য-কণিকা (গদ্য ও কবিতা)', headingEn: 'Literature (Prose & Poetry)', subjectId: 'bangla', type: 'mcq', marks: 50 },
+      { id: 'bangla-grammar', headingBn: 'ব্যাকরণ ও নির্মিতি', headingEn: 'Grammar & Composition', subjectId: 'bangla-grammar', type: 'mcq', marks: 50 },
     ],
   },
   {
@@ -1904,8 +1911,8 @@ export const QPG_COMBINED_PAPERS: QpgCombinedPaper[] = [
     totalMarks: 100,
     timeMinutes: 180,
     sections: [
-      { id: 'english-1st', headingBn: 'English 1st Paper', headingEn: 'English 1st Paper', subjectId: 'english', marks: 50 },
-      { id: 'english-2nd', headingBn: 'English 2nd Paper (Grammar & Composition)', headingEn: 'English 2nd Paper (Grammar & Composition)', subjectId: 'english', marks: 50 },
+      { id: 'english-1st', headingBn: 'English 1st Paper', headingEn: 'English 1st Paper', subjectId: 'english', type: 'mcq', marks: 50 },
+      { id: 'english-2nd', headingBn: 'English 2nd Paper (Grammar & Composition)', headingEn: 'English 2nd Paper (Grammar & Composition)', subjectId: 'english', type: 'written', marks: 50 },
     ],
   },
   {
@@ -1916,9 +1923,9 @@ export const QPG_COMBINED_PAPERS: QpgCombinedPaper[] = [
     totalMarks: 100,
     timeMinutes: 180,
     sections: [
-      { id: 'math-mcq', headingBn: 'বহুনির্বাচনী প্রশ্ন', headingEn: 'MCQ', subjectId: 'math', marks: 30 },
-      { id: 'math-short', headingBn: 'সংক্ষিপ্ত-উত্তর প্রশ্ন', headingEn: 'Short Answer', subjectId: 'math', marks: 20 },
-      { id: 'math-creative', headingBn: 'সৃজনশীল প্রশ্ন', headingEn: 'Creative', subjectId: 'math', marks: 50 },
+      { id: 'math-mcq', headingBn: 'বহুনির্বাচনী প্রশ্ন', headingEn: 'MCQ', subjectId: 'math', type: 'mcq', marks: 30 },
+      { id: 'math-short', headingBn: 'সংক্ষিপ্ত-উত্তর প্রশ্ন', headingEn: 'Short Answer', subjectId: 'math', type: 'short', marks: 20 },
+      { id: 'math-creative', headingBn: 'সৃজনশীল প্রশ্ন', headingEn: 'Creative', subjectId: 'math', type: 'cq', marks: 50 },
     ],
   },
   {
@@ -1929,34 +1936,90 @@ export const QPG_COMBINED_PAPERS: QpgCombinedPaper[] = [
     totalMarks: 100,
     timeMinutes: 180,
     sections: [
-      { id: 'science', headingBn: 'বিজ্ঞান', headingEn: 'Science', subjectId: 'science', marks: 50 },
-      { id: 'bgs', headingBn: 'বাংলাদেশ ও বিশ্বপরিচয়', headingEn: 'Bangladesh & Global Studies', subjectId: 'bgs', marks: 50 },
+      { id: 'science', headingBn: 'বিজ্ঞান', headingEn: 'Science', subjectId: 'science', type: 'mcq', marks: 50 },
+      { id: 'bgs', headingBn: 'বাংলাদেশ ও বিশ্বপরিচয়', headingEn: 'Bangladesh & Global Studies', subjectId: 'bgs', type: 'mcq', marks: 50 },
     ],
   },
 ];
 
+/** The question type a combined section draws from. */
+export function qpgCombinedSectionQuestionType(section: QpgCombinedSection): QpgQuestionType {
+  return qpgSectionTypeById(section.type)?.questionType ?? 'mcq';
+}
+
 /** Verified questions available for one combined-paper section today
- *  (Class 8 Academic MCQs, verified 26 Nov 2026 — Bangla 20, English 20,
- *  Math 22, Science 24, BGS 16). Section marks are the TARGET, never the
- *  availability: a section can hold verified MCQs and still not be
- *  generatable as a whole (e.g. its creative / short-answer marks need
- *  question types the pool does not hold yet). */
+ *  (Class 8 Academic, verified 26 Nov 2026 — Bangla lit 20 MCQ, Bangla
+ *  grammar 15 MCQ, English 1st 20 MCQ, Math 22 MCQ, Science 24 MCQ,
+ *  BGS 16 MCQ; Math short 0, Math creative 0, English 2nd written 0).
+ *  Availability counts ONLY questions of the section's own type
+ *  (2 Dec 2026 fix — the old count summed the chapter's verifiedCount
+ *  for every section, so the 50-mark creative section reported 22
+ *  "available" MCQs it can never use). Section marks are the TARGET,
+ *  never the availability. */
 export function qpgCombinedSectionAvailable(section: QpgCombinedSection): number {
-  return qpgChaptersFor('general', 'class-8', section.subjectId).reduce(
-    (sum, ch) => sum + ch.verifiedCount,
-    0,
+  const type = qpgCombinedSectionQuestionType(section);
+  return qpgQuestionsForSubject('class-8', section.subjectId).filter(
+    (q) => q.type === type,
+  ).length;
+}
+
+/** All verified questions of one class+subject, in chapter order
+ *  (chapter order = the order the chapters are listed in, which is
+ *  the book's unit order for NCTB subjects). Within a chapter the
+ *  pool order is kept. */
+export function qpgQuestionsForSubject(classId: string, subjectId: string): QpgQuestion[] {
+  const chapters = qpgChaptersFor('general', classId, subjectId);
+  const order = new Map(chapters.map((c, i) => [c.id, i]));
+  return QPG_VERIFIED_POOL.filter((q) => order.has(q.chapterId)).sort(
+    (a, b) => (order.get(a.chapterId) ?? 0) - (order.get(b.chapterId) ?? 0),
   );
 }
 
-/** A bundle is generatable only when every KEPT section has at least
- *  one verified question. NOTE: this flag means "verified questions
- *  exist per section", NOT "generatable" — the pool holds MCQs only,
- *  so creative / short-answer marks cannot be filled from it, and the
- *  QPG page's bundle button has NO click handler yet. The button stays
- *  disabled with honest copy until bundle generation is wired as its
- *  own task — do NOT enable it on this flag alone. (Class 8 packs were
- *  verified 26 Nov 2026, so the flag is true for the four Class 8
- *  bundles; the button still stays disabled.) */
+/** Build the paper content for a bundle: per kept section, the
+ *  verified questions of the section's own type, in chapter order.
+ *  Sections with no questions are INCLUDED with an empty question
+ *  list — the renderer prints their heading + the honest "not yet
+ *  prepared" note (the established pattern), so the paper is never
+ *  silently short of its named sections. Marks per question: CQ 10,
+ *  everything else 1 (matching the normal flow's marksPerQuestion). */
+export function qpgCombinedPaperQuestions(
+  paper: QpgCombinedPaper,
+  droppedSectionIds: string[] = [],
+): { sections: QpgPaperSection[]; questions: QpgQuestion[] } {
+  const sections: QpgPaperSection[] = [];
+  const questions: QpgQuestion[] = [];
+  for (const sec of paper.sections) {
+    if (droppedSectionIds.includes(sec.id)) continue;
+    const type = qpgCombinedSectionQuestionType(sec);
+    const qs = qpgQuestionsForSubject(paper.classId, sec.subjectId).filter(
+      (q) => q.type === type,
+    );
+    sections.push({
+      id: sec.id,
+      headingBn: sec.headingBn,
+      type: sec.type,
+      questionIds: qs.map((q) => q.id),
+      marksPerQuestion: type === 'cq' ? 10 : 1,
+    });
+    questions.push(...qs);
+  }
+  return { sections, questions };
+}
+
+/** A bundle is READY (every kept section has at least one question
+ *  of its own type) when every kept section has questions. Ready is
+ *  NOT the same as generatable: a bundle with an empty section (e.g.
+ *  English 2nd / Math creative today) is still generatable — the
+ *  empty section prints with its honest note — so the button enables
+ *  on qpgCombinedPaperGeneratable, not on this flag. */
+export function qpgCombinedPaperGeneratable(
+  paper: QpgCombinedPaper,
+  droppedSectionIds: string[] = [],
+): boolean {
+  const kept = paper.sections.filter((s) => !droppedSectionIds.includes(s.id));
+  return kept.length > 0 && kept.some((s) => qpgCombinedSectionAvailable(s) > 0);
+}
+
 export function qpgCombinedPaperReady(
   paper: QpgCombinedPaper,
   droppedSectionIds: string[] = [],

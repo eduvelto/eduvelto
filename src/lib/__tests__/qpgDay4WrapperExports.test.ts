@@ -125,10 +125,13 @@ describe('(6) Free export — rasterized, watermarked, dynamic imports only', ()
     expect(PDF_LIB_SRC).not.toContain("from 'jspdf'");
     expect(DIALOG_SRC).not.toContain("from 'html2canvas'");
     expect(DIALOG_SRC).not.toContain("from 'jspdf'");
-    // Rasterized: canvases embedded as PNG images, so PDF text is
-    // not selectable/editable.
-    expect(PDF_LIB_SRC).toContain("c.toDataURL('image/png')");
-    expect(PDF_LIB_SRC).toContain("pdf.addImage(img, 'PNG'");
+    // Rasterized: canvases embedded as JPEG images (0.92), so PDF
+    // text is not selectable/editable — and a 3-page free paper is
+    // ~1-2 MB instead of 27 MB as PNG (2 Dec 2026 fix).
+    expect(PDF_LIB_SRC).toContain("QPG_PDF_IMAGE_FORMAT = 'JPEG'");
+    expect(PDF_LIB_SRC).toContain('QPG_PDF_IMAGE_QUALITY = 0.92');
+    expect(PDF_LIB_SRC).toContain('c.toDataURL(`image/${QPG_PDF_IMAGE_FORMAT.toLowerCase()');
+    expect(PDF_LIB_SRC).toContain('pdf.addImage(img, QPG_PDF_IMAGE_FORMAT');
   });
 
   it('every free page carries the centered watermark + the border credit inside the question box', () => {

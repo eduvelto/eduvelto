@@ -29,11 +29,11 @@ import {
 } from '../questionPaper';
 
 describe('verified pool (MVP content)', () => {
-  it('holds the 35 owner-verified BCS English questions + 1,842 verified Academic MCQ (Classes 6–12, thirty-five subjects) + 359 reviewed CQ (Classes 9–12)', () => {
-    expect(QPG_VERIFIED_POOL).toHaveLength(2236);
-    expect(new Set(QPG_VERIFIED_POOL.map((q) => q.id)).size).toBe(2236);
+  it('holds the 35 owner-verified BCS English questions + 1,866 verified Academic MCQ (Classes 6–12, thirty-five subjects) + 359 reviewed CQ (Classes 9–12)', () => {
+    expect(QPG_VERIFIED_POOL).toHaveLength(2260);
+    expect(new Set(QPG_VERIFIED_POOL.map((q) => q.id)).size).toBe(2260);
     expect(QPG_VERIFIED_POOL.filter((q) => q.chapterId === QPG_VERIFIED_CHAPTER_ID)).toHaveLength(35);
-    expect(QPG_VERIFIED_POOL.filter((q) => q.chapterId.startsWith('acad-') && q.type === 'mcq')).toHaveLength(1842);
+    expect(QPG_VERIFIED_POOL.filter((q) => q.chapterId.startsWith('acad-') && q.type === 'mcq')).toHaveLength(1866);
     expect(QPG_VERIFIED_POOL.filter((q) => q.type === 'cq')).toHaveLength(359);
   });
 
@@ -418,36 +418,78 @@ describe('two-flow prefill (pattern 2, sprint 26 Nov 2026)', () => {
 
 describe('pre-built combined papers (pattern 6, sprint 27 Nov 2026)', () => {
   it('holds the 4 Class 8 scholarship bundles, 100 marks / 3 hours each', async () => {
-    const { QPG_COMBINED_PAPERS, qpgCombinedPaperReady, qpgCombinedSectionAvailable } =
-      await import('../questionPaper');
+    const {
+      QPG_COMBINED_PAPERS,
+      qpgCombinedSectionAvailable,
+      qpgCombinedPaperReady,
+      qpgCombinedPaperGeneratable,
+      qpgCombinedPaperQuestions,
+    } = await import('../questionPaper');
     expect(QPG_COMBINED_PAPERS).toHaveLength(4);
+    // Availability is TYPE-AWARE (2 Dec 2026 fix): a section counts
+    // only questions of its own type. Class 8 pool (verified 26 Nov
+    // 2026): Bangla lit 20 MCQ, Bangla grammar 15 MCQ, English 1st
+    // 20 MCQ, Math 22 MCQ, Science 24 MCQ, BGS 16 MCQ; Math short 0,
+    // Math creative 0, English 2nd written 0.
+    const expectedBySectionId: Record<string, number> = {
+      'bangla-lit': 20,
+      'bangla-grammar': 15,
+      'english-1st': 20,
+      'english-2nd': 0,
+      'math-mcq': 22,
+      'math-short': 0,
+      'math-creative': 0,
+      science: 24,
+      bgs: 16,
+    };
+    const expectedQuestionsByBundle: Record<string, number> = {
+      'class-8-scholarship-bangla': 35,
+      'class-8-scholarship-english': 20,
+      'class-8-scholarship-math': 22,
+      'class-8-scholarship-science-bgs': 40,
+    };
+    // Ready = EVERY kept section has questions. Only the two
+    // all-MCQ bundles are ready; English (2nd paper empty) and Math
+    // (short + creative empty) are NOT ready — but they ARE
+    // generatable: the empty sections print with their honest note.
+    const expectedReady: Record<string, boolean> = {
+      'class-8-scholarship-bangla': true,
+      'class-8-scholarship-english': false,
+      'class-8-scholarship-math': false,
+      'class-8-scholarship-science-bgs': true,
+    };
     for (const p of QPG_COMBINED_PAPERS) {
       expect(p.classId).toBe('class-8');
       expect(p.totalMarks).toBe(100);
       expect(p.timeMinutes).toBe(180);
       expect(p.sections.reduce((s, sec) => s + sec.marks, 0)).toBe(100);
-      // Content gate (26 Nov 2026): Class 8 Academic MCQs are verified
-      // now, so every section reports its real verified count and the
-      // lib's ready flag is true — Bangla 20, English 20, Math 22,
-      // Science 24, BGS 16. NOTE: ready here means "verified questions
-      // exist per section", NOT "the bundle is generatable": the pool
-      // holds MCQs only, so the creative / short-answer marks cannot be
-      // filled yet, and the page button still has no generation handler
-      // — it stays disabled until bundle generation is built (see
-      // QuestionPaperGeneratorPage). Do not enable it on this flag alone.
-      const expected: Record<string, number> = {
-        bangla: 20,
-        english: 20,
-        math: 22,
-        science: 24,
-        bgs: 16,
-      };
       for (const sec of p.sections) {
-        expect(qpgCombinedSectionAvailable(sec)).toBe(expected[sec.subjectId]);
+        expect(qpgCombinedSectionAvailable(sec)).toBe(expectedBySectionId[sec.id]);
       }
-      expect(qpgCombinedPaperReady(p)).toBe(true);
+      expect(qpgCombinedPaperReady(p)).toBe(expectedReady[p.id]);
+      expect(qpgCombinedPaperGeneratable(p)).toBe(true);
       expect(qpgCombinedPaperReady(p, p.sections.map((s) => s.id))).toBe(false);
+      expect(qpgCombinedPaperGeneratable(p, p.sections.map((s) => s.id))).toBe(false);
+      const { sections, questions } = qpgCombinedPaperQuestions(p);
+      expect(questions).toHaveLength(expectedQuestionsByBundle[p.id]);
+      // Every section is present in the paper — empty ones included
+      // with an empty question list (renderer prints the honest note).
+      expect(sections.map((s) => s.id)).toEqual(p.sections.map((s) => s.id));
+      for (const sec of sections) {
+        expect(sec.marksPerQuestion).toBe(sec.type === 'cq' ? 10 : 1); // CQ 10 marks, everything else 1
+        expect(sec.questionIds.length).toBe(expectedBySectionId[sec.id]);
+      }
+      // All questions are verified MCQs from the Class 8 pool.
+      expect(questions.every((q) => q.type === 'mcq' && q.verified)).toBe(true);
     }
+    // Dropping the empty sections makes Math ready; dropping
+    // everything makes nothing generatable.
+    const math = QPG_COMBINED_PAPERS.find((p) => p.id === 'class-8-scholarship-math')!;
+    expect(qpgCombinedPaperReady(math, ['math-short', 'math-creative'])).toBe(true);
+    const english = QPG_COMBINED_PAPERS.find((p) => p.id === 'class-8-scholarship-english')!;
+    expect(qpgCombinedPaperReady(english, ['english-2nd'])).toBe(true);
+    const { questions: mathKept } = qpgCombinedPaperQuestions(math, ['math-short', 'math-creative']);
+    expect(mathKept).toHaveLength(22);
   });
 });
 

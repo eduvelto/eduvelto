@@ -357,8 +357,8 @@ describe('swap candidates: verified-only, same-chapter, not already in the paper
     expect(candidates.every((c) => c.chapterId === 'acad-class-6-mat-chapter-1')).toBe(true);
     expect(candidates.every((c) => c.verified === true)).toBe(true);
     const allAcad = QPG_VERIFIED_POOL.filter((q) => q.chapterId.startsWith('acad-'));
-    expect(allAcad).toHaveLength(2201); // 1,842 MCQ + 359 CQ
-    expect(allAcad.filter((q) => q.type === 'mcq')).toHaveLength(1842);
+    expect(allAcad).toHaveLength(2225); // 1,866 MCQ + 359 CQ (batch 02, 2 Dec 2026: +24)
+    expect(allAcad.filter((q) => q.type === 'mcq')).toHaveLength(1866);
     expect(allAcad.filter((q) => q.type === 'cq')).toHaveLength(359);
   });
 
