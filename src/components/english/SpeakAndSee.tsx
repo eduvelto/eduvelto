@@ -7,8 +7,14 @@
 // the component says so plainly. No audio is recorded or uploaded;
 // recognition runs in the browser. When the browser does not
 // support it, the component says so and offers typing instead.
+//
+// Dead-end rule (2 Dec 2026): a tap must never end in silence.
+// When recognition ends with NO transcript and NO error, the screen
+// now says plainly that nothing was heard, instead of showing
+// nothing new. Mic-permission errors say plainly to allow the mic
+// in the browser — no raw error codes shown to the learner.
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 
 type RecognitionConstructor = new () => {
@@ -30,17 +36,16 @@ function getRecognitionConstructor(): RecognitionConstructor | null {
   return w.SpeechRecognition ?? w.webkitSpeechRecognition ?? null;
 }
 
-interface SpeakAndSeeProps {
-  /** The model sentence the learner is trying to say. */
-  modelEn: string;
-}
-
-export default function SpeakAndSee({ modelEn }: SpeakAndSeeProps) {
+export default function SpeakAndSee({ modelEn }: { modelEn: string }) {
   const { t } = useLanguage();
   const [heard, setHeard] = useState('');
   const [listening, setListening] = useState(false);
   const [error, setError] = useState('');
   const supported = getRecognitionConstructor() !== null;
+  // Refs so onend (which fires after onerror too) can tell whether this
+  // attempt produced a transcript or an error.
+  const gotResultRef = useRef(false);
+  const gotErrorRef = useRef(false);
 
   function startListening(): void {
     const Ctor = getRecognitionConstructor();
@@ -55,23 +60,57 @@ export default function SpeakAndSee({ modelEn }: SpeakAndSeeProps) {
     }
     setError('');
     setHeard('');
+    gotResultRef.current = false;
+    gotErrorRef.current = false;
     const rec = new Ctor();
     rec.lang = 'en-US';
     rec.interimResults = false;
     rec.onresult = (event) => {
       const transcript = event.results[0]?.[0]?.transcript ?? '';
-      setHeard(transcript.trim());
+      if (transcript.trim() !== '') {
+        gotResultRef.current = true;
+        setHeard(transcript.trim());
+      }
     };
     rec.onerror = (event) => {
+      gotErrorRef.current = true;
       setListening(false);
-      setError(
-        t({
-          bn: `শোনা যায়নি (${event.error}) — আবার চেষ্টা করুন।`,
-          en: `Could not hear (${event.error}) — try again.`,
-        }),
-      );
+      if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
+        setError(
+          t({
+            bn: 'মাইক ব্যবহারের অনুমতি দেওয়া হয়নি — ব্রাউজারে মাইকের অনুমতি দিন, তারপর আবার চেষ্টা করুন।',
+            en: 'Microphone access was not allowed — allow the mic in your browser, then try again.',
+          }),
+        );
+      } else if (event.error === 'no-speech') {
+        setError(
+          t({
+            bn: 'কিছু শোনা যায়নি — আবার চেষ্টা করুন।',
+            en: 'Nothing heard — try again.',
+          }),
+        );
+      } else {
+        setError(
+          t({
+            bn: 'শোনা যায়নি — আবার চেষ্টা করুন।',
+            en: 'Could not hear — try again.',
+          }),
+        );
+      }
     };
-    rec.onend = () => setListening(false);
+    rec.onend = () => {
+      setListening(false);
+      // Silent dead end: recognition stopped with no transcript and no
+      // error — say so plainly instead of showing nothing new.
+      if (!gotResultRef.current && !gotErrorRef.current) {
+        setError(
+          t({
+            bn: 'কিছু শোনা যায়নি — আবার চেষ্টা করুন।',
+            en: 'Nothing heard — try again.',
+          }),
+        );
+      }
+    };
     try {
       rec.start();
       setListening(true);

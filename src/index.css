@@ -4630,6 +4630,18 @@ html[data-theme="dark"] .ev-qpg-theme a {
   color: var(--muted);
   cursor: default;
 }
+.ev-listen-no-voice {
+  margin: 0 0 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--muted);
+  background: transparent;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.ev-listen-no-voice p { margin: 0; }
+.ev-listen-no-voice p + p { margin-top: 6px; }
 .ev-dialogue-line {
   display: flex;
   gap: 10px;

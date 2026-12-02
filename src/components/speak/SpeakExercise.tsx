@@ -177,7 +177,7 @@ function FillView({
         {parts[1] ?? ''}
       </p>
       <p style={{ fontSize: 14, color: 'var(--muted)', margin: '0 0 16px' }}>
-        {lang === 'bn' ? exercise.sentenceBn : exercise.sentence}
+        {lang === 'bn' ? exercise.sentenceBn : (exercise.sentenceMeaningEn ?? exercise.sentence)}
       </p>
       <div style={{ display: 'grid', gap: 8 }}>
         {exercise.options.map((opt, i) => (

@@ -4,6 +4,16 @@
 // by the device's speech engine — every section that uses this
 // button labels it as generated audio. No recording, no server,
 // no paid API.
+//
+// Voice rule (2 Dec 2026): the button must NEVER be a dead tap.
+// speechSynthesis with only utterance.lang set can run silently on
+// Android Chrome when the phone has no English voice installed —
+// the button flips to "Stop" but the learner hears nothing. So the
+// button picks an EXPLICIT English voice (en-US preferred, any en-*
+// as fallback), watches voiceschanged because voices load async on
+// mobile, and when the device has no English voice at all it shows
+// a plain message (how to install one) plus the written sentence,
+// instead of a button that does nothing.
 
 import { useEffect, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
@@ -18,6 +28,13 @@ interface ListenButtonProps {
   labelEn?: string;
 }
 
+/** Prefer a US English voice, fall back to any English voice. */
+export function pickEnglishVoice(voices: SpeechSynthesisVoice[]): SpeechSynthesisVoice | null {
+  const us = voices.find((v) => v.lang.toLowerCase() === 'en-us');
+  if (us) return us;
+  return voices.find((v) => v.lang.toLowerCase().startsWith('en')) ?? null;
+}
+
 export default function ListenButton({
   text,
   rate = 1,
@@ -27,29 +44,58 @@ export default function ListenButton({
   const { t } = useLanguage();
   const [speaking, setSpeaking] = useState(false);
   const [supported, setSupported] = useState(false);
+  // English voice on this device: undefined = not determined yet
+  // (voices load async on mobile), null = determined, none available.
+  const [voice, setVoice] = useState<SpeechSynthesisVoice | null | undefined>(undefined);
 
   useEffect(() => {
-    setSupported(
-      typeof window !== 'undefined' && 'speechSynthesis' in window,
-    );
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+    setSupported(true);
+    const synth = window.speechSynthesis;
+    const refresh = (): void => {
+      const voices = synth.getVoices();
+      if (voices.length === 0) return; // not loaded yet — wait for voiceschanged
+      setVoice(pickEnglishVoice(voices));
+    };
+    refresh();
+    synth.addEventListener('voiceschanged', refresh);
+    // Safety net: if voiceschanged never fires, resolve once with
+    // whatever is available so the button never stays in limbo.
+    const timer = window.setTimeout(() => {
+      setVoice((v) => (v === undefined ? pickEnglishVoice(synth.getVoices()) : v));
+    }, 2000);
     return () => {
-      if (typeof window !== 'undefined' && window.speechSynthesis) {
-        window.speechSynthesis.cancel();
-      }
+      synth.removeEventListener('voiceschanged', refresh);
+      window.clearTimeout(timer);
+      synth.cancel();
     };
   }, []);
 
   function play(): void {
     if (!supported) return;
     const synth = window.speechSynthesis;
+    // Resolve the voice fresh at tap time — voices may have loaded since mount.
+    const fresh = pickEnglishVoice(synth.getVoices());
+    if (!fresh) {
+      // No English voice on this device: do NOT speak silently. Show the
+      // no-voice message instead of a dead button.
+      setVoice(null);
+      return;
+    }
+    setVoice(fresh);
     synth.cancel();
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = 'en-US';
+    utterance.voice = fresh;
     utterance.rate = rate;
     utterance.onend = () => setSpeaking(false);
     utterance.onerror = () => setSpeaking(false);
     setSpeaking(true);
-    synth.speak(utterance);
+    try {
+      synth.speak(utterance);
+    } catch {
+      setSpeaking(false);
+    }
   }
 
   function stop(): void {
@@ -64,6 +110,22 @@ export default function ListenButton({
       <span className="ev-listen-btn ev-listen-btn--disabled">
         {t({ bn: 'এই ব্রাউজারে অডিও নেই', en: 'Audio not available in this browser' })}
       </span>
+    );
+  }
+
+  if (voice === null) {
+    return (
+      <div className="ev-listen-no-voice">
+        <p>
+          {t({
+            bn: 'এই ফোনে ইংরেজি ভয়েস ইনস্টল নেই, তাই অডিও শোনা যাচ্ছে না। Android-এ ইংরেজি ভয়েস যোগ করতে: Settings → Language / Text-to-speech → ইংরেজি ভয়েস ইনস্টল করুন।',
+            en: 'This phone has no English voice installed, so no audio can play. To add one on Android: Settings → Language / Text-to-speech → install an English voice.',
+          })}
+        </p>
+        <p>
+          <strong>{t({ bn: 'বাক্য:', en: 'Sentence:' })}</strong> {text}
+        </p>
+      </div>
     );
   }
 

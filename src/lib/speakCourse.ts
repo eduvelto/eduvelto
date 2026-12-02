@@ -112,6 +112,10 @@ export interface FillExercise extends SpeakExerciseBase {
   /** Sentence with ___ for the missing word. */
   sentence: string;
   sentenceBn: string;
+  /** Plain-English meaning of the sentence, shown as the subtitle in
+      English UI. Without it the subtitle would repeat the raw ___
+      template line above it. */
+  sentenceMeaningEn?: string;
   options: string[];
   answerIndex: number;
 }
@@ -287,6 +291,7 @@ export const SPEAK_UNITS: SpeakUnit[] = [
             promptEn: 'Fill in the missing word',
             sentence: '___ afternoon, Rina!',
             sentenceBn: 'বিকেলে রিনাকে শুভেচ্ছা জানানো হচ্ছে।',
+            sentenceMeaningEn: 'Greetings to Rina in the afternoon.',
             options: ['Thank', 'Sorry', 'Good', 'Bye'],
             answerIndex: 2,
             explanationBn: 'দুপুরে বলি "Good afternoon" — সকালে Good morning, সন্ধ্যায় Good evening।',
@@ -398,6 +403,7 @@ export const SPEAK_UNITS: SpeakUnit[] = [
             promptEn: 'Fill in the missing word',
             sentence: 'I am ___, thank you.',
             sentenceBn: 'আমি ভালো আছি, ধন্যবাদ।',
+            sentenceMeaningEn: 'I am fine, thank you.',
             options: ['morning', 'sorry', 'bye', 'fine'],
             answerIndex: 3,
             explanationBn: EX_HOWAREYOU_BN,
@@ -496,7 +502,7 @@ export const SPEAK_UNITS: SpeakUnit[] = [
             promptEn: 'Match the English words with their Bangla meanings',
             pairs: [
               { en: 'thank you', bn: 'ধন্যবাদ' },
-              { en: 'you are welcome', bn: 'আপনাকেও স্বাগতম' },
+              { en: 'you are welcome', bn: 'আপনাকে স্বাগতম' },
               { en: 'sorry', bn: 'দুঃখিত' },
               { en: 'goodbye', bn: 'বিদায়' },
             ],
@@ -530,6 +536,7 @@ export const SPEAK_UNITS: SpeakUnit[] = [
             promptEn: 'Fill in the missing word',
             sentence: '___ you tomorrow.',
             sentenceBn: 'আগামীকাল দেখা হবে।',
+            sentenceMeaningEn: 'See you tomorrow.',
             options: ['Good', 'Thank', 'See', 'Sorry'],
             answerIndex: 2,
             explanationBn: EX_BYE_BN,
@@ -608,7 +615,7 @@ export const SPEAK_UNITS: SpeakUnit[] = [
         { en: 'Thank you for your help.', bn: 'সাহায্যের জন্য ধন্যবাদ।' },
         { en: 'Sorry, I am late.', bn: 'দুঃখিত, আমার দেরি হয়ে গেছে।' },
         { en: 'Goodbye! See you tomorrow.', bn: 'বিদায়! আগামীকাল দেখা হবে।' },
-        { en: 'You are welcome!', bn: 'আপনাকেও স্বাগতম!' },
+        { en: 'You are welcome!', bn: 'আপনাকে স্বাগতম!' },
         { en: 'Have a nice day!', bn: 'তোমার দিনটি সুন্দর হোক!' },
       ],
       tipsBn: [

@@ -41,7 +41,7 @@ export default function SpeakUnitPage({ unit: unitSlug }: { unit: string }) {
         items={[
           { label: lang === 'bn' ? 'ইংরেজি কোর্স' : 'English Course', to: '/english-course' },
           { label: 'Eduvelto Speak', to: '/english-course/speak' },
-          { label: unit.titleBn },
+          { label: lang === 'bn' ? unit.titleBn : unit.titleEn },
         ]}
       />
       <div style={{ display: 'flex', gap: 16, alignItems: 'center', margin: '8px 0 20px', flexWrap: 'wrap' }}>

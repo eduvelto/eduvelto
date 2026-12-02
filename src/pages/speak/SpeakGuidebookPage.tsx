@@ -41,7 +41,7 @@ export default function SpeakGuidebookPage({ unit: unitSlug }: { unit: string })
         items={[
           { label: lang === 'bn' ? 'ইংরেজি কোর্স' : 'English Course', to: '/english-course' },
           { label: 'Eduvelto Speak', to: '/english-course/speak' },
-          { label: unit.titleBn, to: unit.path },
+          { label: lang === 'bn' ? unit.titleBn : unit.titleEn, to: unit.path },
           { label: lang === 'bn' ? 'গাইডবুক' : 'Guidebook' },
         ]}
       />

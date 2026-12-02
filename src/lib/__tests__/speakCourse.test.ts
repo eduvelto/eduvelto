@@ -65,6 +65,41 @@ describe('speak course data', () => {
     }
   });
 
+  it('fill exercises carry an English meaning line (not the raw ___ template)', () => {
+    for (const { lesson } of allSpeakLessons()) {
+      for (const ex of lesson.exercises) {
+        if (ex.kind !== 'fill') continue;
+        // The English subtitle must be a plain meaning sentence, never the
+        // raw template — otherwise the subtitle duplicates the line above it.
+        expect(ex.sentenceMeaningEn).toBeTruthy();
+        expect(ex.sentenceMeaningEn).not.toContain('___');
+        expect(ex.sentenceMeaningEn).not.toBe(ex.sentence);
+      }
+    }
+  });
+
+  it('"you are welcome" never maps to the wrong "আপনাকেও স্বাগতম"', () => {
+    for (const { lesson } of allSpeakLessons()) {
+      for (const ex of lesson.exercises) {
+        if (ex.kind !== 'match') continue;
+        for (const p of ex.pairs) {
+          expect(p.bn).not.toContain('আপনাকেও');
+        }
+      }
+    }
+    for (const unit of SPEAK_UNITS) {
+      for (const p of unit.guidebook.phrases) {
+        expect(p.bn).not.toContain('আপনাকেও');
+      }
+    }
+    const { lesson } = speakLessonById('greetings-3')!;
+    const match = lesson.exercises.find((e) => e.id === 'g3-e3');
+    expect(match?.kind).toBe('match');
+    if (match?.kind === 'match') {
+      expect(match.pairs.find((p) => p.en === 'you are welcome')?.bn).toBe('আপনাকে স্বাগতম');
+    }
+  });
+
   it('matching exercises have 4 pairs with distinct English and Bangla sides', () => {
     for (const { lesson } of allSpeakLessons()) {
       for (const ex of lesson.exercises) {

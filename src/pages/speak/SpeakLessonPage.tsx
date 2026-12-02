@@ -165,8 +165,8 @@ export default function SpeakLessonPage({ lesson: lessonSlug }: { lesson: string
         items={[
           { label: lang === 'bn' ? 'ইংরেজি কোর্স' : 'English Course', to: '/english-course' },
           { label: 'Eduvelto Speak', to: '/english-course/speak' },
-          { label: unit.titleBn, to: unit.path },
-          { label: lesson.titleBn },
+          { label: lang === 'bn' ? unit.titleBn : unit.titleEn, to: unit.path },
+          { label: lang === 'bn' ? lesson.titleBn : lesson.titleEn },
         ]}
       />
 
