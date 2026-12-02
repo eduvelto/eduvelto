@@ -19,6 +19,7 @@ import YouTubeEmbed from '../components/YouTubeEmbed';
 import SuggestionPdfCard from '../components/SuggestionPdfCard';
 import { NU_DASHBOARD_ROUTE, NU_HUB_ROUTE } from '../lib/nuStructure';
 import { ADMISSION_STRUCTURE } from '../lib/jobAdmissionPrep';
+import AdmissionsMap from '../components/AdmissionsMap';
 
 const LATER_INSTITUTIONS: { bn: string; en: string }[] = [
   { bn: 'প্রাইভেট বিশ্ববিদ্যালয়', en: 'Private universities' },
@@ -62,6 +63,11 @@ export default function AdmissionsIndexPage() {
           en: 'Each institution has a syllabus, question bank and model tests. The Verified Answers section gives direct answers to important questions, with official source links and verification dates — such as the government job age limit and the SSC/HSC GPA calculation.',
         })}
       </p>
+
+      {/* Admissions map (2 Dec 2026, owner order "map chai"): interactive
+          Bangladesh map with a marker per institution. The video embed
+          below is untouched (owner dropped the video, old Short stays). */}
+      <AdmissionsMap />
 
       {/* Day 4 (1 Dec 2026): Eduvelto's own YouTube Short on this
           exact topic — lazy-load embed, no autoplay. */}
