@@ -203,7 +203,7 @@ export default function AdmissionsMap() {
           {selectedPos && (
             <p style={{ margin: '12px 0 0', fontSize: 13, color: 'var(--muted-ivory)', lineHeight: 1.7 }}>
               {t({
-                bn: 'অবস্থান যাচাইকৃত — ঢাকার চিহ্নগুলো চাপা যায় মতো সামান্য ছড়িয়ে দেখানো হয়েছে।',
+                bn: 'অবস্থান যাচাইকৃত — ঢাকার চিহ্নগুলো চাপ দেওয়া যায় মতো সামান্য ছড়িয়ে দেখানো হয়েছে।',
                 en: 'Locations verified — Dhaka markers are spread slightly so each stays tappable.',
               })}
             </p>
