@@ -69,6 +69,10 @@ describe('bare-route 301s (Day-2 M-AUDIT-2)', () => {
     ['/english-course/speak/roleplay', '/bn/english-course/speak/roleplay'],
     ['/english-course/speak/shop', '/bn/english-course/speak/shop'],
     ['/english-course/speak/games', '/bn/english-course/speak/games'],
+    // Spoken certificate (2 Dec 2026): exam + certificate pages —
+    // bare URLs 301 to /bn/... like the rest of the English course.
+    ['/english-course/speak/exam/greetings', '/bn/english-course/speak/exam/greetings'],
+    ['/english-course/speak/certificate', '/bn/english-course/speak/certificate'],
     ['/english-course/speak/games/word-matching', '/bn/english-course/speak/games/word-matching'],
     ['/english-course/speak/games/spelling', '/bn/english-course/speak/games/spelling'],
     ['/english-course/speak/games/sentence-builder', '/bn/english-course/speak/games/sentence-builder'],

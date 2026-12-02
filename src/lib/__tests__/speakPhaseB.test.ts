@@ -304,3 +304,23 @@ describe('matcher parity — Phase B routes', () => {
     expect(isKnownRoute('/bn/english-course/speak/no-such-page')).toBe(false);
   });
 });
+
+describe('matcher parity — Spoken certificate routes (2 Dec 2026)', () => {
+  it('the exam + certificate routes are known to the Pages Function matcher', () => {
+    const routes = [
+      '/english-course/speak/exam/greetings',
+      '/english-course/speak/certificate',
+    ];
+    for (const r of routes) {
+      expect(isKnownRoute(`/bn${r}`), r).toBe(true);
+      expect(isKnownRoute(`/en${r}`), r).toBe(true);
+    }
+    // Bare (no-language) exam/certificate URLs 301 to /bn/... — the
+    // matcher must know them too, or the redirect never fires.
+    expect(isKnownRoute('/english-course/speak/exam/greetings')).toBe(false);
+    expect(isKnownRoute('/english-course/speak/certificate')).toBe(false);
+    // Negative: exam with no unit, certificate with an extra segment.
+    expect(isKnownRoute('/bn/english-course/speak/exam')).toBe(false);
+    expect(isKnownRoute('/bn/english-course/speak/certificate/extra')).toBe(false);
+  });
+});

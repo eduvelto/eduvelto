@@ -365,17 +365,21 @@ function isKnownLangPrefixed(rest) {
       // 1 Dec 2026 (Eduvelto Speak): speak hub (2), review +
       // placement + daily + roleplay + shop + games (3), unit/lesson/
       // guidebook + slug (4), games/<slug> (4, Phase B).
+      // 2 Dec 2026 (Spoken certificate): speak/certificate (3) and
+      // speak/exam/<unit> (4). The exam page needs the matcher too —
+      // without it the route served HTTP 404 after the a001cdd deploy
+      // even though the page was prerendered.
       if (rest.length === 1) return true;
       if (rest.length === 2) return /^level-[1-5]$/.test(b) || b === 'grammar' || b === 'certificate' || b === 'speak';
       if (rest.length === 3) {
-        if (b === 'speak') return c === 'review' || c === 'placement' || c === 'daily' || c === 'roleplay' || c === 'shop' || c === 'games';
+        if (b === 'speak') return c === 'review' || c === 'placement' || c === 'daily' || c === 'roleplay' || c === 'shop' || c === 'games' || c === 'certificate';
         if (!/^level-[1-5]$/.test(b)) return false;
         if (c === 'exam') return true;
         return b === 'level-1' && (c === 'picture-description' || c === 'challenges');
       }
       if (rest.length === 4) {
         if (b === 'speak') {
-          if (c === 'unit' || c === 'lesson' || c === 'guidebook') return true;
+          if (c === 'unit' || c === 'lesson' || c === 'guidebook' || c === 'exam') return true;
           const d = rest[3];
           return c === 'games' && SPEAK_GAME_SLUGS.has(d);
         }
@@ -519,10 +523,10 @@ export async function onRequest(context) {
             (bareSegs[2] === 'exam' ||
               (bareSecond === 'level-1' && ['picture-description', 'challenges'].includes(bareSegs[2])))) ||
           (bareSegs.length === 3 && bareSecond === 'speak' &&
-            (['review', 'placement', 'daily', 'roleplay', 'shop', 'games'].includes(bareSegs[2]))) ||
+            (['review', 'placement', 'daily', 'roleplay', 'shop', 'games', 'certificate'].includes(bareSegs[2]))) ||
           (bareSegs.length === 4 && /^level-[1-5]$/.test(bareSecond) && bareSegs[2] === 'lesson') ||
           (bareSegs.length === 4 && bareSecond === 'speak' &&
-            (['unit', 'lesson', 'guidebook'].includes(bareSegs[2]) ||
+            (['unit', 'lesson', 'guidebook', 'exam'].includes(bareSegs[2]) ||
               (bareSegs[2] === 'games' && SPEAK_GAME_SLUGS.has(bareSegs[3]))));
         if (englishOk) bareTarget = `/bn${cleanPath}`;
       } else if (bareFirst === 'verified-answers') {
