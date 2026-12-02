@@ -10,13 +10,18 @@ import { describe, expect, it } from 'vitest';
 import { isKnownRoute } from '../../../functions/[[path]].js';
 import { resolveRouteSeo } from '../seo';
 import {
+  dhakaDateOf,
   dhakaDayString,
+  formatDayHeading,
   formatUpdatedAgo,
+  groupMatchesByDay,
   isFixture,
   isLiveStatus,
   isResult,
   isStale,
   normalizeSportEvent,
+  SPORTS_FIXTURE_OFFSETS,
+  SPORTS_RESULT_OFFSETS,
   sportsEventsDayUrl,
   sportsLivescoreUrl,
   sportsMatchUrl,
@@ -159,6 +164,46 @@ describe('freshness labels', () => {
     expect(new Date(`${tomorrow}T00:00:00+06:00`).getTime()).toBe(
       new Date(`${today}T00:00:00+06:00`).getTime() + 86_400_000,
     );
+  });
+});
+
+describe('7-day windows + day grouping (all-matches expansion, 2 Dec 2026)', () => {
+  it('fixture offsets cover today + next 6 days; result offsets cover today + past 7 days', () => {
+    expect(SPORTS_FIXTURE_OFFSETS).toEqual([0, 1, 2, 3, 4, 5, 6]);
+    expect(SPORTS_RESULT_OFFSETS).toEqual([0, -1, -2, -3, -4, -5, -6, -7]);
+  });
+
+  it('dhakaDateOf shifts a late UTC kick-off to the next Dhaka day', () => {
+    expect(dhakaDateOf('2026-12-02T11:00:00')).toBe('2026-12-02');
+    expect(dhakaDateOf('2026-12-02T01:00:00')).toBe('2026-12-02');
+    // 20:00 UTC = 02:00 Dhaka the next day.
+    expect(dhakaDateOf('2026-12-01T20:00:00')).toBe('2026-12-02');
+    expect(dhakaDateOf('not-a-date')).toBe('');
+  });
+
+  it('groupMatchesByDay groups by Dhaka day, days + times in the given direction', () => {
+    const a = normalizeSportEvent({ ...SOCCER_EVENT, idEvent: '1', strTimestamp: '2026-12-02T11:00:00' }, 'soccer')!;
+    const b = normalizeSportEvent({ ...SOCCER_EVENT, idEvent: '2', strTimestamp: '2026-12-02T14:00:00' }, 'soccer')!;
+    // 20:00 UTC 1 Dec = 02:00 Dhaka 2 Dec — same Dhaka day as a/b.
+    const c = normalizeSportEvent({ ...SOCCER_EVENT, idEvent: '3', strTimestamp: '2026-12-01T20:00:00' }, 'soccer')!;
+    const d = normalizeSportEvent({ ...SOCCER_EVENT, idEvent: '4', strTimestamp: '2026-12-03T09:00:00' }, 'soccer')!;
+    const asc = groupMatchesByDay([d, b, c, a], 'asc');
+    expect(asc.map((g) => g.day)).toEqual(['2026-12-02', '2026-12-03']);
+    expect(asc[0].matches.map((m) => m.id)).toEqual(['3', '1', '2']);
+    const desc = groupMatchesByDay([d, b, c, a], 'desc');
+    expect(desc.map((g) => g.day)).toEqual(['2026-12-03', '2026-12-02']);
+    expect(desc[1].matches.map((m) => m.id)).toEqual(['2', '1', '3']);
+  });
+
+  it('formatDayHeading labels today / tomorrow / yesterday, plain date otherwise', () => {
+    expect(formatDayHeading('2026-12-02', 'en', '2026-12-02')).toBe('Today • 2 Dec');
+    expect(formatDayHeading('2026-12-03', 'en', '2026-12-02')).toBe('Tomorrow • 3 Dec');
+    expect(formatDayHeading('2026-12-01', 'en', '2026-12-02')).toBe('Yesterday • 1 Dec');
+    expect(formatDayHeading('2026-12-05', 'en', '2026-12-02')).toBe('5 Dec');
+    expect(formatDayHeading('2026-12-02', 'bn', '2026-12-02')).toContain('আজ');
+    expect(formatDayHeading('2026-12-03', 'bn', '2026-12-02')).toContain('আগামীকাল');
+    expect(formatDayHeading('2026-12-01', 'bn', '2026-12-02')).toContain('গতকাল');
+    expect(formatDayHeading('2026-12-05', 'bn', '2026-12-02')).not.toContain('আজ');
   });
 });
 

@@ -44,6 +44,93 @@ export const SPORTS_STALE_AFTER_MS = 120_000;
 // Live tab polls this often while the page is open.
 export const SPORTS_POLL_MS = 45_000;
 
+// Fixture window: today + the next 6 days (7 days total). Result
+// window: today + the past 7 days (8 day-fetches). The hub fetches
+// one day at a time, in order, so the shared demo key is never
+// hit with a burst of parallel calls.
+export const SPORTS_FIXTURE_OFFSETS: number[] = [0, 1, 2, 3, 4, 5, 6];
+export const SPORTS_RESULT_OFFSETS: number[] = [0, -1, -2, -3, -4, -5, -6, -7];
+
+/** Dhaka calendar date ('YYYY-MM-DD') of an event timestamp. The
+ *  API timestamp is UTC; a 01:00 UTC kick-off is 07:00 the same
+ *  day in Dhaka, but a 20:00 UTC kick-off is 02:00 the NEXT day. */
+export function dhakaDateOf(isoUtc: string): string {
+  const ms = parseEventMs(isoUtc);
+  if (Number.isNaN(ms)) return '';
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Dhaka',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).formatToParts(new Date(ms));
+  const get = (t: string) => parts.find((p) => p.type === t)?.value ?? '';
+  return `${get('year')}-${get('month')}-${get('day')}`;
+}
+
+export interface SportDayGroup {
+  day: string; // Dhaka 'YYYY-MM-DD'
+  matches: SportMatch[];
+}
+
+/** Group matches by their Dhaka start day. Days run in the given
+ *  direction; matches inside a day run by kick-off in the same
+ *  direction. */
+export function groupMatchesByDay(
+  matches: SportMatch[],
+  direction: 'asc' | 'desc',
+): SportDayGroup[] {
+  const byDay = new Map<string, SportMatch[]>();
+  for (const m of matches) {
+    const day = dhakaDateOf(m.timestampUtc);
+    if (!day) continue;
+    const list = byDay.get(day);
+    if (list) list.push(m);
+    else byDay.set(day, [m]);
+  }
+  const days = [...byDay.keys()].sort((a, b) => (direction === 'asc' ? (a < b ? -1 : 1) : a > b ? -1 : 1));
+  return days.map((day) => {
+    const list = [...(byDay.get(day) ?? [])].sort((a, b) =>
+      direction === 'asc' ? sortTimeAsc(a, b) : sortTimeAsc(b, a),
+    );
+    return { day, matches: list };
+  });
+}
+
+function sortTimeAsc(a: SportMatch, b: SportMatch): number {
+  return parseEventMs(a.timestampUtc) - parseEventMs(b.timestampUtc);
+}
+
+/** Day heading: "আজ • ২ ডিসেম্বর" / "Today • 2 Dec", with
+ *  "আগামীকাল/Tomorrow" and "গতকাল/Yesterday" for the neighbouring
+ *  days. `today` is the Dhaka 'YYYY-MM-DD' of the reader's today. */
+export function formatDayHeading(day: string, lang: 'bn' | 'en', today: string): string {
+  const ms = new Date(`${day}T12:00:00+06:00`).getTime();
+  const datePart = Number.isNaN(ms)
+    ? day
+    : new Intl.DateTimeFormat(lang === 'bn' ? 'bn-BD' : 'en-GB', {
+        timeZone: 'Asia/Dhaka',
+        day: 'numeric',
+        month: 'short',
+      }).format(new Date(ms));
+  const todayMs = new Date(`${today}T12:00:00+06:00`).getTime();
+  const diffDays = Math.round((ms - todayMs) / 86_400_000);
+  const rel =
+    diffDays === 0
+      ? lang === 'bn'
+        ? 'আজ'
+        : 'Today'
+      : diffDays === 1
+        ? lang === 'bn'
+          ? 'আগামীকাল'
+          : 'Tomorrow'
+        : diffDays === -1
+          ? lang === 'bn'
+            ? 'গতকাল'
+            : 'Yesterday'
+          : null;
+  return rel ? `${rel} • ${datePart}` : datePart;
+}
+
 export interface SportMatch {
   id: string;
   sport: SportKind;

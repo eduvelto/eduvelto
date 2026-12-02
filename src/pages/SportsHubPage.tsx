@@ -26,13 +26,17 @@ import {
   dhakaDayString,
   fetchEventsDay,
   fetchLiveScores,
+  formatDayHeading,
   formatMatchTime,
   formatUpdatedAgo,
+  groupMatchesByDay,
   isFixture,
   isResult,
   isStale,
   parseEventMs,
   sportLabel,
+  SPORTS_FIXTURE_OFFSETS,
+  SPORTS_RESULT_OFFSETS,
   statusLabel,
   SPORTS_POLL_MS,
   type SportKind,
@@ -129,6 +133,10 @@ export default function SportsHubPage() {
   const [tab, setTab] = useState<SportsTab>('live');
   const [payload, setPayload] = useState<SportPayload | null>(null);
   const [loading, setLoading] = useState(true);
+  const [loadingMore, setLoadingMore] = useState(false);
+  const [partialFailed, setPartialFailed] = useState(false);
+  const [daysLoaded, setDaysLoaded] = useState(0);
+  const [daysTotal, setDaysTotal] = useState(0);
   const [failed, setFailed] = useState(false);
   const [now, setNow] = useState(() => Date.now());
   const reqId = useRef(0);
@@ -136,38 +144,73 @@ export default function SportsHubPage() {
   const load = useCallback(async (s: SportKind, t: SportsTab) => {
     const id = ++reqId.current;
     setLoading(true);
+    setLoadingMore(false);
+    setPartialFailed(false);
+    setDaysLoaded(0);
+    setDaysTotal(0);
     setFailed(false);
     try {
-      let next: SportPayload;
       if (t === 'live') {
-        next = await fetchLiveScores(s);
-      } else if (t === 'fixtures') {
-        // UTC yesterday + today + tomorrow: covers every match whose
-        // Dhaka start time falls today or tomorrow.
-        const days = await Promise.all([
-          fetchEventsDay(s, dhakaDayString(-1)),
-          fetchEventsDay(s, dhakaDayString(0)),
-          fetchEventsDay(s, dhakaDayString(1)),
-        ]);
-        const from = dhakaDayStartMs(0);
-        const list = days
-          .flatMap((d) => d.matches)
-          .filter((m) => isFixture(m) && parseEventMs(m.timestampUtc) >= from)
-          .sort(sortByTimeAsc);
-        next = { matches: list, fetchedAt: Date.now() };
-      } else {
-        const days = await Promise.all([
-          fetchEventsDay(s, dhakaDayString(-2)),
-          fetchEventsDay(s, dhakaDayString(-1)),
-        ]);
-        const list = days
-          .flatMap((d) => d.matches)
-          .filter(isResult)
-          .sort(sortByTimeDesc);
-        next = { matches: list, fetchedAt: Date.now() };
+        // Live tab unchanged: one call, polled every 45s.
+        const next = await fetchLiveScores(s);
+        if (reqId.current !== id) return;
+        setPayload(next);
+        setFailed(false);
+        return;
+      }
+      // Fixtures (today + next 6 days) and results (today + past 7
+      // days): one day at a time, in order, so the shared demo key
+      // is never hit with a burst of parallel calls. The first day
+      // renders immediately; the rest stream in below it.
+      const offsets = t === 'fixtures' ? SPORTS_FIXTURE_OFFSETS : SPORTS_RESULT_OFFSETS;
+      const filter = t === 'fixtures' ? isFixture : isResult;
+      const from = dhakaDayStartMs(0);
+      setDaysTotal(offsets.length);
+      const seen = new Set<string>();
+      let acc: SportMatch[] = [];
+      let firstDayDone = false;
+      let anyDayFailed = false;
+      for (const off of offsets) {
+        if (reqId.current !== id) return;
+        try {
+          const day = await fetchEventsDay(s, dhakaDayString(off));
+          if (reqId.current !== id) return;
+          for (const m of day.matches) {
+            const keep =
+              t === 'fixtures'
+                ? filter(m) && parseEventMs(m.timestampUtc) >= from
+                : filter(m);
+            if (!keep) continue;
+            const key = `${m.sport}-${m.id}`;
+            if (seen.has(key)) continue;
+            seen.add(key);
+            acc.push(m);
+          }
+          acc = [...acc].sort(t === 'fixtures' ? sortByTimeAsc : sortByTimeDesc);
+          setPayload({ matches: acc, fetchedAt: Date.now() });
+          setDaysLoaded((n) => n + 1);
+          if (!firstDayDone) {
+            firstDayDone = true;
+            setLoading(false);
+            setLoadingMore(true);
+          }
+        } catch {
+          if (reqId.current !== id) return;
+          if (!firstDayDone) {
+            // First day failed and nothing loaded yet: hard failure.
+            setFailed(true);
+            setLoading(false);
+            return;
+          }
+          // A later day failed: keep the days already loaded and
+          // say so honestly instead of silently dropping them.
+          anyDayFailed = true;
+          setDaysLoaded((n) => n + 1);
+        }
       }
       if (reqId.current !== id) return;
-      setPayload(next);
+      setPartialFailed(anyDayFailed);
+      setLoadingMore(false);
       setFailed(false);
     } catch {
       if (reqId.current !== id) return;
@@ -305,7 +348,7 @@ export default function SportsHubPage() {
         </Card>
       ) : null}
 
-      {payload && payload.matches.length === 0 && !loading ? (
+      {payload && payload.matches.length === 0 && !loading && !loadingMore ? (
         <Card>
           <p style={{ margin: 0, color: 'var(--muted)', fontSize: 15, lineHeight: 1.7 }}>
             {tab === 'live'
@@ -323,18 +366,43 @@ export default function SportsHubPage() {
         </Card>
       ) : null}
 
+      {loadingMore ? (
+        <p style={{ color: 'var(--muted)', fontSize: 13, margin: '0 0 12px' }}>
+          {bn
+            ? `আরও দিনের ম্যাচ আসছে… (${daysLoaded}/${daysTotal} দিন)`
+            : `Loading more days… (${daysLoaded}/${daysTotal} days)`}
+        </p>
+      ) : null}
+
+      {partialFailed && payload && payload.matches.length > 0 ? (
+        <p style={{ color: '#b45309', fontSize: 13, margin: '0 0 12px' }}>
+          {bn
+            ? 'কিছু দিনের তথ্য আসেনি — রিফ্রেশ করলে আবার চেষ্টা করা হবে।'
+            : 'Some days failed to load — refresh to retry them.'}
+        </p>
+      ) : null}
+
       {payload && payload.matches.length > 0 ? (
-        <div style={{ display: 'grid', gap: 12 }}>
-          {payload.matches.map((m) => (
-            <MatchCard key={`${m.sport}-${m.id}`} m={m} />
+        <div style={{ display: 'grid', gap: 16 }}>
+          {groupMatchesByDay(payload.matches, tab === 'results' ? 'desc' : 'asc').map((g) => (
+            <section key={g.day} aria-label={formatDayHeading(g.day, bn ? 'bn' : 'en', dhakaDayString(0))}>
+              <h2 style={{ fontSize: 16, fontWeight: 800, color: 'var(--heading)', margin: '0 0 10px' }}>
+                {formatDayHeading(g.day, bn ? 'bn' : 'en', dhakaDayString(0))}
+              </h2>
+              <div style={{ display: 'grid', gap: 12 }}>
+                {g.matches.map((m) => (
+                  <MatchCard key={`${m.sport}-${m.id}`} m={m} />
+                ))}
+              </div>
+            </section>
           ))}
         </div>
       ) : null}
 
       <p style={{ fontSize: 13, lineHeight: 1.7, marginTop: 20, color: 'var(--muted)' }}>
         {bn
-          ? 'স্কোর ফ্রি ফিড (TheSportsDB) থেকে আসে; লাইভ স্কোর ৩০–৬০ সেকেন্ডে আপডেট হয়। বল-বাই-বল ধারাভাষ্য ও বিস্তারিত স্কোরকার্ড এই ফিডে নেই।'
-          : 'Scores come from a free feed (TheSportsDB); live scores update every 30–60 seconds. Ball-by-ball commentary and detailed scorecards are not in this feed.'}
+          ? 'স্কোর ফ্রি ফিড (TheSportsDB) থেকে আসে; লাইভ স্কোর ৩০–৬০ সেকেন্ডে আপডেট হয়। আসন্ন ম্যাচ আগামী ৭ দিনের, ফলাফল গত ৭ দিনের। ফ্রি ফিডে প্রতিদিন অল্প কিছু ম্যাচ আসে — সব লিগের সব ম্যাচ এখানে নাও থাকতে পারে। বল-বাই-বল ধারাভাষ্য ও বিস্তারিত স্কোরকার্ড এই ফিডে নেই।'
+          : 'Scores come from a free feed (TheSportsDB); live scores update every 30–60 seconds. Fixtures cover the next 7 days; results cover the past 7 days. The free feed returns only a small sample of matches per day — not every league\u2019s every match may appear. Ball-by-ball commentary and detailed scorecards are not in this feed.'}
       </p>
     </PageShell>
   );
