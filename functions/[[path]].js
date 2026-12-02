@@ -271,6 +271,10 @@ const NEWS_SLUGS = new Set([
   'medical-admission-test-18-december-2026', 'buet-admission-circular-2026-27',
   'dhaka-university-admission-tests-december-2026', 'government-school-admission-2027',
   'stipend-programme-nearly-one-crore-students', 'pisa-2025-east-asia-leads-global-scores-fall',
+  'medical-admission-no-deadline-extension', 'university-applications-open-december-2026',
+  'hsc-girls-lead-pass-rate-trail-gpa5', 'ntrca-ninth-teacher-recruitment-exam-december',
+  'junior-scholarship-exams-8-december-2026', 'non-government-school-admissions-december-2026',
+  'commonwealth-shared-scholarships-deadline-8-december', 'ssc-2027-routine-14-march',
 ]);
 // speak/games/<slug> pages (App.tsx game routes, Phase B, 1 Dec
 // 2026). MUST match the game slugs in SpeakGamesPage + App.tsx —

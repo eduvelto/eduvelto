@@ -38,6 +38,25 @@
 // (1 Dec 2026), which bans displayed COUNTS/statistics only; the
 // News pages never display how many items they hold.
 
+// Batch 02 (2 Dec 2026, 8 items, 16 total):
+// - Item 1 (medical): DG said on 1 Dec the 3 Dec deadline will NOT
+//   be extended (live DGME page, updated 1 Dec 19:17). Second-timer
+//   -3 / admitted-last-session -5 marks from the BMDC policy via
+//   the same page. AFMC separate test 15 Jan 2027 (apply 29 Nov-4 Jan).
+// - Item 2 (universities): DU closed 28 Nov, 248,224 applicants for
+//   6,125 seats (calendar page, refreshed 29 Nov). 1 Dec 2026 is a
+//   Tuesday.
+// - Item 4 (NTRCA): December timing is a PLAN, not confirmed —
+//   uncertainty field kept. 200,000+ vacancies from the minister's
+//   18 Nov Parliament statement.
+// - Item 7 (Commonwealth): 8 Dec 16:00 GMT deadline from the CSC
+//   listing checked 1 Dec 2026; confirm on the official CSC page.
+// - Item 8 (SSC 2027): REVISED routine of 24 Aug 2026; the first
+//   routine's 7 Jan start no longer applies.
+// - Weekdays verified with `date -d` (Asia/Dhaka): 31 Oct 2026 Sat,
+//   3 Dec Thu, 4 Dec Fri, 5 Dec Sat, 8 Dec Tue, 18 Dec Fri,
+//   14 Mar 2027 Sun, 15 Apr 2027 Thu.
+
 export interface NewsItem {
   slug: string;
   categoryBn: string;
@@ -278,6 +297,230 @@ export const NEWS_ITEMS: NewsItem[] = [
     sourceNameBn: 'ওইসিডি — পিসা ২০২৫',
     sourceNameEn: 'OECD — PISA 2025',
     sourceUrl: 'https://www.edtechreview.in/research/pisa-2025-in-plain-words-reading-at-a-record-low-screens-and-the-ai-gap/',
+    verifiedDate: '2026-12-02',
+  },
+  {
+    slug: 'medical-admission-no-deadline-extension',
+    categoryBn: 'ভর্তি',
+    categoryEn: 'Admissions',
+    date: '2026-12-01',
+    headlineBn: 'মেডিকেল ভর্তির আবেদনের সময় বাড়ছে না; শেষ তারিখ ৩ ডিসেম্বর',
+    headlineEn: 'Medical Admission Deadline Will Not Be Extended; Apply by 3 December',
+    summaryBn:
+      'স্বাস্থ্য শিক্ষা অধিদপ্তর জানিয়েছে, ২০২৬-২৭ শিক্ষাবর্ষের এমবিবিএস ও বিডিএস ভর্তির আবেদনের সময় বাড়ানো হবে না। অনলাইন আবেদন ৩ ডিসেম্বর রাত ১১:৫৯-এ শেষ হবে; ফি ১,০০০ টাকা ৪ ডিসেম্বরের মধ্যে দিতে হবে। ভর্তি পরীক্ষা ১৮ ডিসেম্বর।',
+    summaryEn:
+      'The Directorate General of Health Education has said the application window for MBBS and BDS admission for the 2026-27 session will not be extended. Online applications close at 11:59 pm on 3 December, the Tk 1,000 fee must be paid by 4 December, and the admission test is on 18 December.',
+    storyBn: [
+      '২০২৬-২৭ শিক্ষাবর্ষের মেডিকেল ও ডেন্টাল ভর্তির আবেদন নির্ধারিত সময়েই শেষ হবে — বৃহস্পতিবার, ৩ ডিসেম্বর ২০২৬ রাত ১১:৫৯-এ — এবং সময় বাড়ানো হবে না। স্বাস্থ্য শিক্ষা অধিদপ্তরের মহাপরিচালক ১ ডিসেম্বর জানিয়েছেন, ১৮ ডিসেম্বরের পরীক্ষার প্রস্তুতি সময়মতো শেষ করতে হবে বলেই আবেদনের সময় বাড়ানো যাবে না। আবেদন ফি ১,০০০ টাকা টেলিটকের মাধ্যমে শুক্রবার, ৪ ডিসেম্বর রাত ১১:৫৯-এর মধ্যে জমা দিতে হবে এবং প্রবেশপত্র পাওয়া যাবে ১৪ থেকে ১৭ ডিসেম্বর।',
+      'এমবিবিএস ও বিডিএসের একক ভর্তি পরীক্ষা হবে শুক্রবার, ১৮ ডিসেম্বর, সকাল ১০টা থেকে ১১:১৫ পর্যন্ত। এতে ১০০টি বহুনির্বাচনি প্রশ্ন, মোট ১০০ নম্বর: জীববিজ্ঞান ৩০, রসায়ন ২৫, পদার্থবিজ্ঞান ১৫, ইংরেজি ১৫ এবং সাধারণ জ্ঞান, পেশাগত যোগ্যতা ও মানবিক গুণাবলি ১৫। প্রতিটি ভুল উত্তরে ০.২৫ নম্বর কাটা যাবে এবং পাস নম্বর ৪০। সরকারি মেডিকেল কলেজে ৪০টি কলেজে মোট ৫,২৭০টি এমবিবিএস আসন এবং ৫৪৫টি বিডিএস আসন রয়েছে। মেধা তালিকা হবে ২০০ নম্বরের — পরীক্ষার নম্বর, সঙ্গে এসএসসি জিপিএর ৮ গুণ ও এইচএসসি জিপিএর ১২ গুণ। দ্বিতীয়বারের প্রার্থীদের (এইচএসসি ২০২৫) ৩ নম্বর এবং গত শিক্ষাবর্ষে সরকারি মেডিকেল বা ডেন্টাল কলেজে ভর্তি হওয়া শিক্ষার্থীদের ৫ নম্বর কাটা যাবে।',
+      'আবেদনের জন্য এসএসসি ও এইচএসসি মিলিয়ে কমপক্ষে ৮.৫০ জিপিএ এবং এইচএসসি জীববিজ্ঞানে কমপক্ষে ৩.৫০ লাগবে (সুবিধাবঞ্চিত গোষ্ঠীর জন্য ৮.০০ ও ৩.০০); বিজ্ঞান বিভাগে এইচএসসি ২০২৫ বা ২০২৬ সালে পাস হতে হবে। সশস্ত্র বাহিনীর মেডিকেল কলেজগুলোর আলাদা পরীক্ষা হবে ১৫ জানুয়ারি ২০২৭, আবেদন ২৯ নভেম্বর থেকে ৪ জানুয়ারি পর্যন্ত। পরীক্ষার তারিখ ৪ ডিসেম্বর থেকে সরানো হয়েছিল — এইচএসসি ফল দেরিতে আসায় এবং ৫১তম বিসিএস লিখিত পরীক্ষা ১১ ডিসেম্বর থাকায়; ২৩ নভেম্বর সুপ্রিম কোর্ট হাইকোর্টের সেই আদেশ স্থগিত করে, যে আদেশে ৩১ ডিসেম্বরের আগে ভর্তি পরীক্ষা বন্ধ ছিল। আবেদনের আগে প্রার্থীদের ডিজিএমইর ভর্তি পোর্টালে পূর্ণ বিজ্ঞপ্তি পড়া উচিত।',
+    ],
+    storyEn: [
+      'Medical admission applications for the 2026-27 session will close on schedule at 11:59 pm on Thursday, 3 December 2026, and the deadline will not be extended. The Director General of Health Education said on 1 December that the window must close on time because preparations for the 18 December test have to be completed on schedule. The Tk 1,000 application fee must be paid through Teletalk by 11:59 pm on Friday, 4 December, and admit cards can be downloaded from 14 to 17 December.',
+      'The single MBBS and BDS test will be held on Friday, 18 December, from 10:00 to 11:15 am. It has 100 multiple-choice questions worth 100 marks: Biology 30, Chemistry 25, Physics 15, English 15, and general knowledge, professional aptitude and human qualities 15. Each wrong answer costs 0.25 marks, and the pass mark is 40. Government medical colleges have 5,270 MBBS seats across 40 colleges, and there are 545 BDS seats. The merit score is out of 200 — the test score plus 8 times the SSC GPA and 12 times the HSC GPA. Second-time candidates (HSC 2025) lose 3 marks, and students admitted to a government medical or dental college last session lose 5 marks.',
+      'To apply, candidates need a combined SSC and HSC GPA of at least 8.50 and at least 3.50 in HSC Biology (8.00 and 3.00 for disadvantaged groups), with HSC passed in 2025 or 2026 in the science group. The armed forces medical colleges hold a separate test on 15 January 2027, with applications from 29 November to 4 January. The test date was moved from 4 December after the HSC results came late and because the 51st BCS written examination falls on 11 December; on 23 November the Supreme Court stayed a High Court order that had barred admission tests before 31 December, clearing the way for the 18 December test. Candidates should read the full circular on the DGME admission portal before applying.',
+    ],
+    uncertaintyBn:
+      'সম্পূরক পরীক্ষায় এইচএসসি পাস করা শিক্ষার্থীদের যোগ্যতা নিয়ে এখনো চূড়ান্ত সিদ্ধান্ত হয়নি — বিএমডিসির নীতিতে বলা আছে উভয় পরীক্ষা নিয়মিতভাবে পাস করতে হবে। আবেদনের আগে ভর্তি পোর্টালের নির্দেশনা দেখুন।',
+    uncertaintyEn:
+      'Eligibility for students who passed the HSC through the supplementary examination is not yet finally decided — the BMDC policy says both examinations must be passed regularly. Check the instructions on the admission portal before applying.',
+    sourceNameBn: 'ডিজিএমই ভর্তি বিজ্ঞপ্তি ২০২৬-২৭',
+    sourceNameEn: 'DGME Admission Circular 2026-27',
+    sourceUrl: 'https://newsblog.bd/medical-admission/',
+    verifiedDate: '2026-12-02',
+  },
+  {
+    slug: 'university-applications-open-december-2026',
+    categoryBn: 'ভর্তি',
+    categoryEn: 'Admissions',
+    date: '2026-12-01',
+    headlineBn: 'ছয় বিশ্ববিদ্যালয়ে ভর্তির আবেদন শুরু ১ ডিসেম্বর থেকে',
+    headlineEn: 'Six Universities Open Admission Applications from 1 December',
+    summaryBn:
+      'ঢাকা বিশ্ববিদ্যালয়ের আবেদন ২৮ নভেম্বর শেষ হয়েছে — ৬,১২৫ আসনের বিপরীতে আবেদন করেছে ২,৪৮,২২৪ জন। বুয়েট, বুটেক্স ও বিইউপির আবেদন ১ ডিসেম্বর শুরু হয়েছে; চট্টগ্রাম ও কুমিল্লা বিশ্ববিদ্যালয় ১০ ডিসেম্বর এবং রুয়েট ১২ ডিসেম্বর থেকে আবেদন নেবে।',
+    summaryEn:
+      'Dhaka University applications closed on 28 November, with 248,224 applicants for 6,125 seats. BUET, BUTEX and BUP opened applications on 1 December; Chittagong and Comilla universities open on 10 December, and RUET from 12 December.',
+    storyBn: [
+      '২০২৬-২৭ শিক্ষাবর্ষে ছয়টি পাবলিক বিশ্ববিদ্যালয় ১ থেকে ১২ ডিসেম্বরের মধ্যে স্নাতক ভর্তির আবেদন নিচ্ছে। বুয়েট, বাংলাদেশ টেক্সটাইল বিশ্ববিদ্যালয় (বুটেক্স) ও বাংলাদেশ ইউনিভার্সিটি অব প্রফেশনালস (বিইউপি) মঙ্গলবার, ১ ডিসেম্বর আবেদন শুরু করেছে — শেষ হবে যথাক্রমে ৭ জানুয়ারি, ১০ জানুয়ারি ও ৫ জানুয়ারি। চট্টগ্রাম বিশ্ববিদ্যালয় ও কুমিল্লা বিশ্ববিদ্যালয় ১০ ডিসেম্বর থেকে এবং রুয়েট ১২ ডিসেম্বর থেকে আবেদন নেবে, শেষ ৭ জানুয়ারি। জগন্নাথ বিশ্ববিদ্যালয়ের আবেদন চলবে ১০ ডিসেম্বর পর্যন্ত।',
+      'ঢাকা বিশ্ববিদ্যালয়ের আবেদন ২৮ নভেম্বর শেষ হয়েছে — পাঁচটি ইউনিটে ৬,১২৫ আসনের বিপরীতে আবেদন করেছে ২,৪৮,২২৪ জন। ঢাবির পরীক্ষা শুরু হবে আইবিএ ইউনিট দিয়ে, শনিবার, ৫ ডিসেম্বর; এরপর বিজ্ঞান ১২ ডিসেম্বর, কলা, আইন ও সামাজিক বিজ্ঞান ১৯ ডিসেম্বর, চারুকলা ২২ ডিসেম্বর এবং ব্যবসায় শিক্ষা ২৬ ডিসেম্বর। মেডিকেল ও ডেন্টাল ভর্তি পরীক্ষা হবে শুক্রবার, ১৮ ডিসেম্বর।',
+      'চট্টগ্রাম ও কুমিল্লা বিশ্ববিদ্যালয় আবেদনের সময় পিছিয়ে ১০ ডিসেম্বর করেছে, যাতে এইচএসসি সম্পূরক পরীক্ষায় (১–১৫ ডিসেম্বর) বসা শিক্ষার্থীরাও আবেদন করতে পারে। এইচএসসি ফল দেরিতে আসা ও আদালতের আদেশের কারণে এ বছর বেশ কয়েকটি বিশ্ববিদ্যালয় তাদের তারিখ বদলেছে, তাই যাতায়াত বা ফি দেওয়ার আগে প্রতিটি বিশ্ববিদ্যালয়ের নিজের ওয়েবসাইটে সর্বশেষ তারিখ দেখে নেওয়া উচিত।',
+    ],
+    storyEn: [
+      'Six public universities are opening undergraduate admission applications between 1 and 12 December for the 2026-27 session. BUET, the Bangladesh University of Textiles (BUTEX) and Bangladesh University of Professionals (BUP) opened applications on Tuesday, 1 December — closing on 7 January, 10 January and 5 January respectively. Chittagong University and Comilla University open on 10 December, and RUET opens on 12 December, closing on 7 January. Jagannath University applications run until 10 December.',
+      'Dhaka University closed its applications on 28 November, drawing 248,224 applicants for 6,125 seats across its five units. Its tests begin with the IBA unit on Saturday, 5 December, followed by Science on 12 December, Arts, Law and Social Science on 19 December, Fine Arts on 22 December and Business Studies on 26 December. The medical and dental admission test follows on Friday, 18 December.',
+      'Chittagong and Comilla universities moved their application windows to 10 December so that students sitting the HSC supplementary examinations (1–15 December) can apply. Several universities changed their dates this year after the HSC results came late and a court order affected December tests, so candidates should confirm every date and deadline on each university’s own website before they travel or pay a fee.',
+    ],
+    sourceNameBn: 'বিশ্ববিদ্যালয় ভর্তি ক্যালেন্ডার ২০২৬-২৭',
+    sourceNameEn: 'University Admission Calendar 2026-27',
+    sourceUrl: 'https://newsblog.bd/admission-calendar/',
+    verifiedDate: '2026-12-02',
+  },
+  {
+    slug: 'hsc-girls-lead-pass-rate-trail-gpa5',
+    categoryBn: 'পরীক্ষার ফল',
+    categoryEn: 'Exam Results',
+    date: '2026-12-01',
+    headlineBn: 'এইচএসসিতে পাসের হারে মেয়েরা এগিয়ে, জিপিএ-৫-এ ছেলেরা',
+    headlineEn: 'Girls Lead HSC Pass Rate, Boys Ahead in GPA-5',
+    summaryBn:
+      'এ বছরের এইচএসসি ও সমমান পরীক্ষায় মেয়ে শিক্ষার্থীদের পাসের হার ৫৬.৩১ শতাংশ, ছেলেদের ৪৭.৭৫ শতাংশ। তবে জিপিএ-৫ পেয়েছে ২০,৩৬৩ ছেলে ও ১৯,৭২১ মেয়ে। মোট ১২,৪০,৭৯৮ জন পরীক্ষা দিয়েছে, পাস করেছে ৬,৪৬,৬৮৫ জন — পাসের হার ৫২.১২ শতাংশ।',
+    summaryEn:
+      'Female students recorded a pass rate of 56.31 per cent in this year’s HSC and equivalent examinations, against 47.75 per cent for male students. But boys led in GPA-5 — 20,363 boys against 19,721 girls. Of the 1,240,798 candidates, 646,685 passed, an overall pass rate of 52.12 per cent.',
+    storyBn: [
+      'এ বছরের উচ্চমাধ্যমিক সার্টিফিকেট (এইচএসসি) ও সমমান পরীক্ষায় মেয়ে শিক্ষার্থীরা পাসের হারে ছেলেদের চেয়ে এগিয়ে থাকলেও সর্বোচ্চ গ্রেড জিপিএ-৫ পাওয়ার ক্ষেত্রে পিছিয়ে আছে। শনিবার, ৩১ অক্টোবর প্রকাশিত ফল দেশের ১১টি শিক্ষা বোর্ডের অধীনে অনুষ্ঠিত পরীক্ষার।',
+      'এ বছর মোট ১২,৪০,৭৯৮ জন পরীক্ষার্থী পরীক্ষায় বসেছিল, তাদের মধ্যে পাস করেছে ৬,৪৬,৬৮৫ জন — সামগ্রিক পাসের হার ৫২.১২ শতাংশ, ২০০৪ সালের পর সর্বনিম্ন। সফল পরীক্ষার্থীদের মধ্যে মেয়ে শিক্ষার্থীদের পাসের হার ৫৬.৩১ শতাংশ, ছেলেদের ৪৭.৭৫ শতাংশ। জিপিএ-৫ পেয়েছে মোট ৪০,০৮৪ জন — আগের বছরের ৬৯,০৯৭ জনের তুলনায় কম — তাদের মধ্যে ২০,৩৬৩ ছেলে ও ১৯,৭২১ মেয়ে।',
+      'শিক্ষামন্ত্রী এ এন এম এহছানুল হক মিলন ও প্রধানমন্ত্রীর শিক্ষা উপদেষ্টা মাহদী আমিন সচিবালয়ে সংবাদ সম্মেলনে ফল উপস্থাপন করেন। এক বা দুই বিষয়ে অকৃতকার্য শিক্ষার্থীরা ১ থেকে ১৫ ডিসেম্বর সম্পূরক পরীক্ষা দিচ্ছে এবং ২৩ নভেম্বর প্রকাশিত পুনর্নিরীক্ষণের ফলে ২৩,১৪৫ জন শিক্ষার্থীর ফল বদলেছে।',
+    ],
+    storyEn: [
+      'Female students have outperformed male students in the pass rate of this year’s Higher Secondary Certificate (HSC) and equivalent examinations, but they lag behind boys in securing the highest grade, GPA-5. The results, published on Saturday, 31 October, cover examinations held under all 11 education boards across the country.',
+      'A total of 1,240,798 candidates appeared in the examinations this year, of whom 646,685 passed — an overall pass rate of 52.12 per cent, the lowest since 2004. Among the successful candidates, female students recorded a pass rate of 56.31 per cent, compared with 47.75 per cent among male students. A total of 40,084 candidates achieved GPA-5, down from 69,097 in the previous year — including 20,363 boys and 19,721 girls.',
+      'Education Minister ANM Ehsanul Haque Milon and the Prime Minister’s Education Adviser Mahdi Amin presented the results at a press conference at the Secretariat. Students who failed in one or two subjects are sitting supplementary examinations from 1 to 15 December, and 23,145 students saw their results change after reassessment, published on 23 November.',
+    ],
+    sourceNameBn: 'বিডি রিপোর্ট',
+    sourceNameEn: 'BD Report',
+    sourceUrl: 'https://www.bd-report.com/article/details/homeland/female-students-lead-hsc-pass-rate-but-trail-in-gpa-5-results',
+    verifiedDate: '2026-12-02',
+  },
+  {
+    slug: 'ntrca-ninth-teacher-recruitment-exam-december',
+    categoryBn: 'চাকরি',
+    categoryEn: 'Jobs',
+    date: '2026-11-18',
+    headlineBn: 'শিক্ষক নিয়োগের নবম পরীক্ষা ডিসেম্বরে হতে পারে; খালি ২ লাখের বেশি পদ',
+    headlineEn: 'Ninth Teacher Recruitment Exam May Be Held in December; Over 200,000 Posts Vacant',
+    summaryBn:
+      'বেসরকারি স্কুল-কলেজ-মাদ্রাসায় শিক্ষক নিয়োগের নবম পরীক্ষা ডিসেম্বরে হতে পারে — প্রতিষ্ঠান প্রধানদের মৌখিক পরীক্ষা ৯ ডিসেম্বর শেষ হওয়ার পর। এটাই প্রথমবার সরাসরি নিয়োগের পরীক্ষা হবে, শুধু নিবন্ধন নয়। দেশে মাধ্যমিক স্তরে ২ লাখের বেশি শিক্ষক পদ খালি আছে।',
+    summaryEn:
+      'The ninth teacher recruitment exam for non-government schools, colleges and madrasas may be held in December, after oral exams for institution heads end on 9 December. For the first time, the exam will appoint teachers directly rather than only certify them. More than 200,000 teacher posts are vacant at the secondary level.',
+    storyBn: [
+      'বেসরকারি শিক্ষক নিবন্ধন ও প্রত্যয়ন কর্তৃপক্ষ (এনটিআরসিএ) জানিয়েছে, নবম শিক্ষক নিয়োগ পরীক্ষা ডিসেম্বরে হতে পারে। প্রতিষ্ঠান প্রধান ও সহকারী প্রধান নিয়োগের মৌখিক পরীক্ষা ৯ ডিসেম্বর শেষ হওয়ার ওপর সময় নির্ভর করছে। শিক্ষা মন্ত্রণালয়ের অনুমোদন পেলেই চূড়ান্ত সিদ্ধান্ত হবে।',
+      'এবারের পরীক্ষায় বড় পরিবর্তন আসছে। এতদিন এনটিআরসিএ নিবন্ধন পরীক্ষার মাধ্যমে প্রার্থীদের যোগ্যতা যাচাই করে সনদ দিত। এবার পরীক্ষার মাধ্যমে সরাসরি শিক্ষক নিয়োগ দেওয়া হবে — তাই ১৯তম শিক্ষক নিবন্ধন পরীক্ষা না বলে একে নবম শিক্ষক নিয়োগ পরীক্ষা বলা হচ্ছে। ২০২৫ সালের নতুন নিয়মে পরীক্ষা হবে শূন্যপদ ও চাহিদার ভিত্তিতে, আগের নিয়মের মতো প্রতি পঞ্জিকা বছরে অন্তত একবার নয়।',
+      'চাহিদা অনেক বড়: শিক্ষামন্ত্রী এ এন এম এহছানুল হক মিলন ১৮ নভেম্বর সংসদে জানিয়েছেন, সরকারি ও বেসরকারি মাধ্যমিক স্কুল, কারিগরি প্রতিষ্ঠান ও মাদ্রাসায় ২ লাখের বেশি শিক্ষক পদ খালি আছে। সরকারি মাধ্যমিক স্কুলের শূন্যপদ পূরণের জন্য পাবলিক সার্ভিস কমিশনে প্রস্তাব পাঠানো হচ্ছে, আর বেসরকারি স্কুলের নিয়োগ করছে এনটিআরসিএ। সর্বশেষ নিবন্ধন বিজ্ঞপ্তি, ১৮তম, প্রকাশিত হয়েছিল ২ নভেম্বর ২০২৩ এবং এর চূড়ান্ত ফল ও ই-সনদ দেওয়া হয় ২০২৬ সালের আগস্টে।',
+    ],
+    storyEn: [
+      'The Non-Government Teachers’ Registration and Certification Authority (NTRCA) says its ninth teacher recruitment examination could be held in December. The timing depends on the completion of oral examinations for the recruitment of institution heads and assistant heads, which are due to finish on 9 December. A final decision will be taken only once the Ministry of Education gives its approval.',
+      'This round marks a major change. Until now, NTRCA assessed candidates’ eligibility through a registration examination and issued certificates. This time, the examination will be used to appoint teachers directly — which is why it is being called the ninth teacher recruitment exam instead of continuing the earlier numbering as the 19th teacher registration exam. Under the new registration rules of 2025, examinations will be held based on vacancies and demand, rather than at least once every calendar year as the old rules required.',
+      'The need is large: Education Minister ANM Ehsanul Hoque Milon told Parliament on 18 November that more than 200,000 teacher posts are vacant in government and non-government secondary schools, technical institutions and madrasas. Vacancies in government secondary schools are being sent to the Public Service Commission, while NTRCA is conducting recruitment for non-government schools. The last registration circular, the 18th, was published on 2 November 2023, and its final results and e-certificates were released in August 2026.',
+    ],
+    uncertaintyBn:
+      'ডিসেম্বরের সময় এখনো পরিকল্পনা, নিশ্চিত তারিখ নয় — মন্ত্রণালয়ের অনুমোদন ও অফিসিয়াল বিজ্ঞপ্তি না আসা পর্যন্ত কোনো তারিখ, ফি বা বয়সসীমা চূড়ান্ত নয়।',
+    uncertaintyEn:
+      'The December timing is a plan, not a confirmed date — no date, fee or age limit is final until the Ministry of Education approves and the official circular is published.',
+    sourceNameBn: 'বিডিনিউজ',
+    sourceNameEn: 'bdnews24',
+    sourceUrl: 'https://bdnews.mobile/news/bangladesh-ninth-teacher-recruitment-exam-december-ntrca-1bc72f',
+    verifiedDate: '2026-12-02',
+  },
+  {
+    slug: 'junior-scholarship-exams-8-december-2026',
+    categoryBn: 'পরীক্ষা',
+    categoryEn: 'Exams',
+    date: '2026-12-02',
+    headlineBn: 'জুনিয়র বৃত্তি পরীক্ষা ৮ ডিসেম্বর থেকে',
+    headlineEn: 'Junior Scholarship Exams Begin on 8 December',
+    summaryBn:
+      'মাধ্যমিক ও উচ্চশিক্ষা অধিদপ্তর ২০২৬ সালের জুনিয়র বৃত্তি পরীক্ষা ৮ থেকে ১৫ ডিসেম্বর নির্ধারণ করেছে। প্রতিটি পরীক্ষা সকাল ১০টা থেকে দুপুর ১টা পর্যন্ত হবে; প্রথমে বাংলা, এরপর ইংরেজি, গণিত এবং বিজ্ঞান ও বাংলাদেশ এবং বিশ্বপরিচয়। অষ্টম শ্রেণির ২০ থেকে ৪০ শতাংশ শিক্ষার্থী এতে অংশ নিতে পারবে।',
+    summaryEn:
+      'The Directorate of Secondary and Higher Education has set the 2026 junior scholarship examination for 8 to 15 December. Each paper runs from 10:00 am to 1:00 pm, opening with Bangla, followed by English, mathematics, and science with Bangladesh and world identity. Between 20 and 40 per cent of Class 8 students are eligible.',
+    storyBn: [
+      '২০২৬ সালের জুনিয়র বৃত্তি পরীক্ষা ৮ থেকে ১৫ ডিসেম্বর অনুষ্ঠিত হবে বলে নির্ধারণ করেছে মাধ্যমিক ও উচ্চশিক্ষা অধিদপ্তর (ডিএসএইচই)। প্রতিটি পরীক্ষা সকাল ১০টা থেকে দুপুর ১টা পর্যন্ত চলবে। প্রথমে বাংলা, এরপর ইংরেজি, গণিত এবং বিজ্ঞান ও বাংলাদেশ এবং বিশ্বপরিচয় পরীক্ষা হবে।',
+      'শিক্ষা মন্ত্রণালয়ের জারি করা জুনিয়র বৃত্তি পরীক্ষা নীতি অনুযায়ী, অষ্টম শ্রেণির ২০ থেকে ৪০ শতাংশ শিক্ষার্থী এই পরীক্ষায় অংশ নিতে পারবে; পরীক্ষা হবে ৪০০ নম্বরের। এ বছরের পরীক্ষার ফরম পূরণ চলেছিল ১ থেকে ১২ সেপ্টেম্বর ২০২৬।',
+      'জুনিয়র বৃত্তি পরীক্ষা অষ্টম শ্রেণির শিক্ষার্থীদের জন্য মেধাভিত্তিক বৃত্তির প্রধান পথ এবং এর ফল পরবর্তী বৃত্তি ও ভর্তির সিদ্ধান্তে কাজে লাগে। নিজের বিষয়ের তারিখ ও কেন্দ্র স্কুলের নোটিশ বা প্রবেশপত্রে দেখে নেওয়া উচিত, কারণ সময়সূচি স্কুলভেদে বদলাতে পারে।',
+    ],
+    storyEn: [
+      'The 2026 junior scholarship examination will be held from 8 to 15 December, the Directorate of Secondary and Higher Education (DSHE) has set. Each paper runs from 10:00 am to 1:00 pm. Bangla opens the examinations, followed by English, mathematics, and science with Bangladesh and world identity.',
+      'Under the junior scholarship examination policy issued by the Ministry of Education, between 20 and 40 per cent of Class 8 students are eligible for the examination, which is held on 400 marks. Form fill-up for this year’s examination ran from 1 to 12 September 2026.',
+      'The junior scholarship examination is the main merit-based scholarship route for Class 8 students in Bangladesh, and its results feed into later scholarship and admission decisions. Candidates should confirm their own subject dates and centre on their school notice or admit card, as the schedule can vary by school.',
+    ],
+    sourceNameBn: 'স্টুডেন্টস বিডি — শিক্ষা সংবাদ',
+    sourceNameEn: 'Students BD — Education News',
+    sourceUrl: 'https://students.bd/en/news?page=47',
+    verifiedDate: '2026-12-02',
+  },
+  {
+    slug: 'non-government-school-admissions-december-2026',
+    categoryBn: 'ভর্তি',
+    categoryEn: 'Admissions',
+    date: '2026-12-01',
+    headlineBn: 'বেসরকারি স্কুলে ভর্তি চলছে ১–২৭ ডিসেম্বর; প্রতিটি স্কুলের নিজের তারিখ',
+    headlineEn: 'Non-Government School Admissions Run 1–27 December; Each School Sets Its Own Dates',
+    summaryBn:
+      'সরকারি স্কুলের ভর্তি কেন্দ্রীয় জিএসএ পোর্টালে হলেও বেসরকারি স্কুলগুলো নিজ নিজ নিয়মে ভর্তি নিচ্ছে — ১ ডিসেম্বর থেকে ফরম, ২৭ ডিসেম্বরের মধ্যে পরীক্ষা। প্রথম শ্রেণির লটারি কেন্দ্রীয়ভাবে ১৫ ডিসেম্বর।',
+    summaryEn:
+      'While government schools admit through the central GSA portal, non-government schools are running their own admissions — forms from 1 December and tests by 27 December. The Class 1 lottery is held centrally on 15 December.',
+    storyBn: [
+      '২০২৭ শিক্ষাবর্ষে বেসরকারি স্কুলে ভর্তি চলছে ১ থেকে ২৭ ডিসেম্বর ২০২৬ পর্যন্ত। ১ ডিসেম্বর থেকে ফরম পাওয়া যাচ্ছে এবং প্রতিটি স্কুল ২৭ ডিসেম্বরের মধ্যে নিজের পরীক্ষা নেবে। সরকারি স্কুল কেন্দ্রীয় জিএসএ পোর্টালে ভর্তি নিলেও বেসরকারি স্কুলগুলো নিজের তারিখ, পরীক্ষা ও ফলের দিন ঠিক করে।',
+      'প্রথম শ্রেণির ক্ষেত্রে প্রক্রিয়া কেন্দ্রীয়: সরকারি ও বেসরকারি উভয় স্কুলের ডিজিটাল লটারি ১৫ ডিসেম্বর ২০২৬ সকাল ১১টায় জিএসএ পোর্টালের মাধ্যমে হবে। দ্বিতীয় থেকে নবম শ্রেণিতে বেসরকারি স্কুলগুলো নিজের লিখিত পরীক্ষা নেবে। উদাহরণ হিসেবে, আইডিয়াল স্কুল অ্যান্ড কলেজে চতুর্থ থেকে ষষ্ঠ শ্রেণির পরীক্ষা ১৮ ডিসেম্বর, দ্বিতীয় ও তৃতীয় শ্রেণির ২১ ডিসেম্বর এবং সপ্তম থেকে নবম শ্রেণির ২৩ ডিসেম্বর; ফল যথাক্রমে ২৪, ২৬ ও ২৭ ডিসেম্বর।',
+      'কোন স্কুলে আবেদন করছেন, সেই স্কুলের নোটিশ দেখে নেওয়া উচিত — তারিখ, ফি ও ফলের দিন স্কুলভেদে আলাদা। সরকারি স্কুলের আবেদন চলবে জিএসএ পোর্টালে ৩ থেকে ১১ ডিসেম্বর; ঢাকায় দ্বিতীয় থেকে নবম শ্রেণির লিখিত পরীক্ষা ১৭ থেকে ১৯ ডিসেম্বর এবং ঢাকার বাইরে ২১ থেকে ২৩ ডিসেম্বর।',
+    ],
+    storyEn: [
+      'Admissions to non-government schools for the 2027 academic year are open from 1 to 27 December 2026. Forms have been available since 1 December, and each school holds its own test by 27 December. Unlike government schools, which admit through the central GSA portal, non-government schools set their own dates, tests and result days.',
+      'For Class 1, the process is central: the digital lottery for both government and non-government schools is held on 15 December 2026 at 11:00 am through the GSA portal. For Classes 2 to 9, non-government schools run their own written tests. As an example, Ideal School and College holds tests on 18 December for Classes 4 to 6, 21 December for Classes 2 and 3, and 23 December for Classes 7 to 9, with results on 24, 26 and 27 December respectively.',
+      'Parents should check the notice of the school they are applying to, because dates, fees and result days differ from school to school. Government school applications, by contrast, run through the GSA portal from 3 to 11 December, with Class 2 to 9 written tests in Dhaka on 17 to 19 December and outside Dhaka on 21 to 23 December.',
+    ],
+    uncertaintyBn:
+      'বেসরকারি স্কুলের তারিখ প্রতিটি স্কুল নিজে ঠিক করে — এখানে দেওয়া তারিখগুলো উদাহরণ; নিজের স্কুলের নোটিশই চূড়ান্ত।',
+    uncertaintyEn:
+      'Each non-government school sets its own dates — the dates here are examples; your school’s own notice is final.',
+    sourceNameBn: 'জিএসএ টেলিটক বিডি — স্কুল ভর্তি',
+    sourceNameEn: 'GSA Teletalk BD — School Admission',
+    sourceUrl: 'https://gsateletalkbd.com/chittagong-govt-school-admission-result/',
+    verifiedDate: '2026-12-02',
+  },
+  {
+    slug: 'commonwealth-shared-scholarships-deadline-8-december',
+    categoryBn: 'বৃত্তি',
+    categoryEn: 'Scholarships',
+    date: '2026-12-01',
+    headlineBn: 'কমনওয়েলথ শেয়ার্ড বৃত্তির আবেদন শেষ ৮ ডিসেম্বর',
+    headlineEn: 'Commonwealth Shared Scholarships Close on 8 December',
+    summaryBn:
+      'যুক্তরাজ্যে স্নাতকোত্তর পড়ার জন্য কমনওয়েলথ শেয়ার্ড বৃত্তির আবেদন ৮ ডিসেম্বর ২০২৬ বিকেল ৪টা (জিএমটি) পর্যন্ত চলবে। বাংলাদেশসহ যোগ্য কমনওয়েলথ দেশের শিক্ষার্থীরা আবেদন করতে পারবে; টিউশন ফি ও থাকার খরচ যুক্তরাজ্য সরকার ও বিশ্ববিদ্যালয় যৌথভাবে দেবে।',
+    summaryEn:
+      'Applications for the Commonwealth Shared Scholarships, for Master’s study in the UK, close at 4:00 pm GMT on 8 December 2026. Students from eligible Commonwealth countries, including Bangladesh, can apply; tuition and living costs are funded jointly by the UK government and UK universities.',
+    storyBn: [
+      'যুক্তরাজ্যে স্নাতকোত্তর পড়ার জন্য কমনওয়েলথ শেয়ার্ড বৃত্তির আবেদন শেষ হবে মঙ্গলবার, ৮ ডিসেম্বর ২০২৬ বিকেল ৪টায় (জিএমটি); পড়া শুরু হবে ২০২৭ সালের সেপ্টেম্বর বা অক্টোবরে। এই বৃত্তি যুক্তরাজ্যের বিশ্ববিদ্যালয়ে পূর্ণকালীন স্নাতকোত্তর ডিগ্রির জন্য — যুক্তরাজ্য সরকার ও বিশ্ববিদ্যালয় যৌথভাবে খরচ দেবে — এবং এটি সেইসব যোগ্য কমনওয়েলথ দেশের শিক্ষার্থীদের জন্য, যারা নিজের খরচে যুক্তরাজ্যে পড়তে পারবে না। বাংলাদেশ যোগ্য দেশগুলোর মধ্যে আছে।',
+      'আবেদনকারীর ২০২৭ সালের সেপ্টেম্বরের মধ্যে কমপক্ষে ২:১ প্রথম ডিগ্রি (অথবা ২:২ সঙ্গে প্রাসঙ্গিক স্নাতকোত্তর যোগ্যতা) থাকতে হবে এবং তাকে যোগ্য কমনওয়েলথ দেশের নাগরিক (অথবা শরণার্থী মর্যাদাপ্রাপ্ত) ও সেখানে স্থায়ী বাসিন্দা হতে হবে। বৃত্তিতে টিউশন ফি, মাসিক থাকার ভাতা, যাওয়া-আসার বিমান ভাড়া ও অন্যান্য ভাতা দেওয়া হয়।',
+      '২০২৭-২৮ শিক্ষাবর্ষের অন্য বড় যুক্তরাজ্য বৃত্তিগুলো ইতিমধ্যে বন্ধ হয়ে গেছে: চেভেনিং ৬ অক্টোবর ২০২৬ এবং কমনওয়েলথ স্নাতকোত্তর বৃত্তি ২০ অক্টোবর ২০২৬ বন্ধ হয়েছে; পরের রাউন্ড ২০২৭ সালের আগস্ট থেকে অক্টোবরের দিকে আসবে বলে আশা করা হচ্ছে। হাঙ্গেরির স্টাইপেন্ডিয়াম হাঙ্গেরিকাম বৃত্তি ১৫ জানুয়ারি ২০২৭ বন্ধ হবে বলে আশা করা হচ্ছে। আবেদনের আগে প্রতিটি সময়সীমা বৃত্তিদাতার নিজের পেজে নিশ্চিত করে নেওয়া উচিত।',
+    ],
+    storyEn: [
+      'The Commonwealth Shared Scholarships close at 4:00 pm GMT on Tuesday, 8 December 2026, for study starting in September or October 2027. The scholarships are for full-time taught Master’s degrees at UK universities, funded jointly by the UK government and the universities themselves, for students from eligible Commonwealth countries who could not otherwise afford to study in the UK. Bangladesh is among the eligible countries.',
+      'Applicants need at least a 2:1 first degree (or a 2:2 plus a relevant postgraduate qualification) by September 2027, and must be a citizen of, or have been granted refugee status by, an eligible Commonwealth country and permanently resident there. The award covers tuition fees, a monthly living allowance, return flights and other allowances.',
+      'The other big UK scholarships for 2027-28 have already closed: Chevening closed on 6 October 2026 and the Commonwealth Master’s Scholarships closed on 20 October 2026, with the next rounds expected around August to October 2027. The Stipendium Hungaricum scholarship for Hungary is expected to close on 15 January 2027. Applicants should confirm every deadline on the funder’s own page before applying.',
+    ],
+    uncertaintyBn:
+      'আবেদনের আগে কমনওয়েলথ বৃত্তি কমিশনের অফিসিয়াল পেজে সময়সীমা ও যোগ্যতা নিশ্চিত করে নিন।',
+    uncertaintyEn:
+      'Confirm the deadline and eligibility on the Commonwealth Scholarship Commission’s official page before applying.',
+    sourceNameBn: 'স্টুডেন্ট স্টার্লিং — ইউকে বৃত্তি',
+    sourceNameEn: 'Student Sterling — UK Scholarships',
+    sourceUrl: 'https://studentsterling.co.uk/scholarships/international-students/',
+    verifiedDate: '2026-12-02',
+  },
+  {
+    slug: 'ssc-2027-routine-14-march',
+    categoryBn: 'পরীক্ষা',
+    categoryEn: 'Exams',
+    date: '2026-08-24',
+    headlineBn: 'এসএসসি ২০২৭ পরীক্ষা শুরু ১৪ মার্চ',
+    headlineEn: 'SSC 2027 Exams Begin on 14 March',
+    summaryBn:
+      'শিক্ষা বোর্ডগুলো এসএসসি ও সমমান ২০২৭ পরীক্ষার সংশোধিত রুটিন প্রকাশ করেছে — লিখিত পরীক্ষা ১৪ মার্চ থেকে ১৫ এপ্রিল ২০২৭ পর্যন্ত চলবে, ব্যবহারিক পরীক্ষা ২২ এপ্রিলের মধ্যে শেষ হবে। প্রতিটি পরীক্ষা সকাল ১০টায় শুরু হবে, পূর্ণ সিলেবাসে।',
+    summaryEn:
+      'The education boards have published the revised routine for the SSC and equivalent examinations 2027 — written exams run from 14 March to 15 April 2027, with practical exams to finish by 22 April. Every paper starts at 10:00 am, on the full syllabus.',
+    storyBn: [
+      '২০২৭ সালের মাধ্যমিক স্কুল সার্টিফিকেট (এসএসসি) ও সমমান পরীক্ষা শুরু হবে রবিবার, ১৪ মার্চ ২০২৭, বাংলা প্রথম পত্র দিয়ে এবং চলবে বৃহস্পতিবার, ১৫ এপ্রিল ২০২৭ পর্যন্ত। ব্যবহারিক পরীক্ষা ২২ এপ্রিল ২০২৭-এর মধ্যে শেষ করতে হবে। প্রতিটি পরীক্ষা সকাল ১০টায় শুরু হবে এবং ১১টি শিক্ষা বোর্ডে — নয়টি সাধারণ বোর্ড, মাদ্রাসা ও কারিগরি বোর্ড — একই দিনে একই সময়ে পূর্ণ সিলেবাসে অনুষ্ঠিত হবে।',
+      'প্রথম দিকের পরীক্ষাগুলো হলো: বাংলা প্রথম পত্র ১৪ মার্চ, বাংলা দ্বিতীয় পত্র ১৬ মার্চ, ইংরেজি প্রথম পত্র ১৮ মার্চ, ইংরেজি দ্বিতীয় পত্র ২১ মার্চ, আইসিটি ২২ মার্চ, গণিত ২৫ মার্চ এবং বাংলাদেশ ও বিশ্বপরিচয় ২৮ মার্চ। বিভাগভিত্তিক ও ঐচ্ছিক বিষয়গুলো ১৫ এপ্রিল পর্যন্ত চলবে। ফল প্রকাশিত হবে অফিসিয়াল ফল পোর্টাল educationboardresults.gov.bd-তে।',
+      'এটি সংশোধিত রুটিন, প্রকাশিত হয়েছে ২৪ আগস্ট ২০২৬। প্রথম রুটিনে (১৫ আগস্ট) পরীক্ষা ৭ জানুয়ারি থেকে শুরু হওয়ার কথা ছিল; আন্তঃশিক্ষা বোর্ড সমন্বয় কমিটি রমজান ও ঈদুল ফিতরের জন্য শুরুর তারিখ পিছিয়ে দেয় — তাই জানুয়ারির তারিখগুলো আর প্রযোজ্য নয়। পরীক্ষার আগে নিজের বোর্ডের ওয়েবসাইটে চূড়ান্ত রুটিন দেখে নেওয়া উচিত।',
+    ],
+    storyEn: [
+      'The Secondary School Certificate (SSC) and equivalent examinations for 2027 will begin on Sunday, 14 March 2027, with Bangla First Paper, and run until Thursday, 15 April 2027. Practical examinations must be completed by 22 April 2027. Every paper starts at 10:00 am, and the examinations are held on the full syllabus across all 11 education boards — nine general boards plus the Madrasah and Technical boards — on the same day at the same time.',
+      'The opening papers are Bangla First Paper on 14 March, Bangla Second Paper on 16 March, English First Paper on 18 March, English Second Paper on 21 March, ICT on 22 March, Mathematics on 25 March and Bangladesh and Global Studies on 28 March. Group-based and optional subjects run until 15 April. Results are published on the official results portal at educationboardresults.gov.bd.',
+      'This is the revised routine, published on 24 August 2026. The first routine, published on 15 August, had the examinations starting on 7 January; the Inter-Education Board Coordination Committee moved the start for Ramadan and Eid-ul-Fitr, so the January dates no longer apply. Candidates should confirm the final routine on their own board’s website before the examination.',
+    ],
+    sourceNameBn: 'শিক্ষা ওয়েব — এসএসসি রুটিন ২০২৭',
+    sourceNameEn: 'ShikkhaWeb — SSC Routine 2027',
+    sourceUrl: 'https://www.shikkhaweb.com/en/ssc/routine',
     verifiedDate: '2026-12-02',
   },
 ];

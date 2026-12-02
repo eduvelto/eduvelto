@@ -652,6 +652,14 @@ export const PRERENDER_STATIC_PATHS = [
   '/news/government-school-admission-2027',
   '/news/stipend-programme-nearly-one-crore-students',
   '/news/pisa-2025-east-asia-leads-global-scores-fall',
+  '/news/medical-admission-no-deadline-extension',
+  '/news/university-applications-open-december-2026',
+  '/news/hsc-girls-lead-pass-rate-trail-gpa5',
+  '/news/ntrca-ninth-teacher-recruitment-exam-december',
+  '/news/junior-scholarship-exams-8-december-2026',
+  '/news/non-government-school-admissions-december-2026',
+  '/news/commonwealth-shared-scholarships-deadline-8-december',
+  '/news/ssc-2027-routine-14-march',
 ];
 
 // ---------------------------------------------------------------------------

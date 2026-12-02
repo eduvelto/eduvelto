@@ -1168,6 +1168,14 @@ export default function App() {
         <Route path="news/government-school-admission-2027" element={<NewsArticlePage slug="government-school-admission-2027" />} />
         <Route path="news/stipend-programme-nearly-one-crore-students" element={<NewsArticlePage slug="stipend-programme-nearly-one-crore-students" />} />
         <Route path="news/pisa-2025-east-asia-leads-global-scores-fall" element={<NewsArticlePage slug="pisa-2025-east-asia-leads-global-scores-fall" />} />
+        <Route path="news/medical-admission-no-deadline-extension" element={<NewsArticlePage slug="medical-admission-no-deadline-extension" />} />
+        <Route path="news/university-applications-open-december-2026" element={<NewsArticlePage slug="university-applications-open-december-2026" />} />
+        <Route path="news/hsc-girls-lead-pass-rate-trail-gpa5" element={<NewsArticlePage slug="hsc-girls-lead-pass-rate-trail-gpa5" />} />
+        <Route path="news/ntrca-ninth-teacher-recruitment-exam-december" element={<NewsArticlePage slug="ntrca-ninth-teacher-recruitment-exam-december" />} />
+        <Route path="news/junior-scholarship-exams-8-december-2026" element={<NewsArticlePage slug="junior-scholarship-exams-8-december-2026" />} />
+        <Route path="news/non-government-school-admissions-december-2026" element={<NewsArticlePage slug="non-government-school-admissions-december-2026" />} />
+        <Route path="news/commonwealth-shared-scholarships-deadline-8-december" element={<NewsArticlePage slug="commonwealth-shared-scholarships-deadline-8-december" />} />
+        <Route path="news/ssc-2027-routine-14-march" element={<NewsArticlePage slug="ssc-2027-routine-14-march" />} />
         {/* Phase 2 (25 Nov 2026): Study Guides blog — /guides hub +
             15 long-form bilingual guides, one explicit route per
             slug (see PublicGuidePage). Same data file, same detail

@@ -101,6 +101,7 @@ import { CLASS_LEVELS } from '../lib/classLevels';
 import { COURSE_LEVELS } from '../lib/englishCourse';
 import { QPG_PRO_PER_PAPER_BDT } from '../lib/questionPaper';
 import { PUBLIC_GUIDE_META, type PublicGuideCategory } from '../lib/publicGuideMeta';
+import { newsPath, newsSorted } from '../lib/news';
 import '../components/home-redesign.css';
 
 function SearchIcon() {
@@ -1169,6 +1170,38 @@ export default function HomePage() {
                 {p.statBn ? <span className="ev-rd-hub-stat">{t({ bn: p.statBn, en: p.statEn })}</span> : null}
               </Link>
             ))}
+          </div>
+        </section>
+
+        {/* Eduvelto News on the homepage (owner 2 Dec 2026 07:21:
+            "home page a tab rhako sobai deke moto" — a News section
+            everyone can see, not just the nav tab). Latest 4 stories,
+            newest first; the whole card is the link. No displayed
+            counts (owner no-numbers rule, 1 Dec 2026). Placed after
+            Explore and before the trio — the mockup order
+            (hubs → trio → courses → QPG) is preserved. */}
+        <section className="ev-rd-section" aria-label={t({ bn: 'শিক্ষার খবর', en: 'Education News' })}>
+          <div className="ev-rd-head">
+            <h2>📰 {t({ bn: 'শিক্ষার খবর', en: 'Education News' })}</h2>
+            <Link to="/news">{t({ bn: 'সব খবর →', en: 'All news →' })}</Link>
+          </div>
+          <div className="ev-home-news">
+            {newsSorted()
+              .slice(0, 4)
+              .map((n) => (
+                <Link key={n.slug} to={newsPath(n.slug)} className="ev-home-news-item">
+                  <span className="ev-home-news-cat">{t({ bn: n.categoryBn, en: n.categoryEn })}</span>
+                  <span className="ev-home-news-title">{t({ bn: n.headlineBn, en: n.headlineEn })}</span>
+                  <span className="ev-home-news-summary">{t({ bn: n.summaryBn, en: n.summaryEn })}</span>
+                  <span className="ev-home-news-date">
+                    {new Intl.DateTimeFormat(lang === 'bn' ? 'bn-BD' : 'en-GB', {
+                      day: 'numeric',
+                      month: 'long',
+                      year: 'numeric',
+                    }).format(new Date(`${n.date}T00:00:00`))}
+                  </span>
+                </Link>
+              ))}
           </div>
         </section>
 
