@@ -2452,10 +2452,10 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
     crumbEn: 'Shopping & Market',
   },
   '/english-course/speak/lesson/shopping-market-1': {
-    title: 'দাম জানা — Eduvelto Speak | Eduvelto',
+    title: 'দাম জিজ্ঞাসা — Eduvelto Speak | Eduvelto',
     description:
       'দাম জানা — How much is this? How much are these? দিয়ে দাম জিজ্ঞাসা। খেলে শিখুন। Eduvelto।',
-    crumb: 'দাম জানা',
+    crumb: 'দাম জিজ্ঞাসা',
     titleEn: 'Asking the Price — Eduvelto Speak | Eduvelto',
     descriptionEn:
       'Asking prices — ask how much with How much is this? How much are these? Learn by playing. Eduvelto.',
@@ -2566,10 +2566,10 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
     description:
       'ছবি বর্ণনা ইউনিট — There is/There are, কী করছে, রং ও আকার। তিনটি ছোট পাঠ। সম্পূর্ণ ফ্রি। Eduvelto।',
     crumb: 'ছবি বর্ণনা',
-    titleEn: 'Picture Description — Eduvelto Speak | Eduvelto',
+    titleEn: 'Describing Pictures — Eduvelto Speak | Eduvelto',
     descriptionEn:
-      'Picture Description unit — There is/There are, what people are doing, colours and sizes. Three tiny lessons. Completely free. Eduvelto.',
-    crumbEn: 'Picture Description',
+      'Describing Pictures unit — There is/There are, what people are doing, colours and sizes. Three tiny lessons. Completely free. Eduvelto.',
+    crumbEn: 'Describing Pictures',
   },
   '/english-course/speak/lesson/picture-description-basics-1': {
     title: 'There is / There are — Eduvelto Speak | Eduvelto',
@@ -2582,14 +2582,14 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
     crumbEn: 'There Is / There Are',
   },
   '/english-course/speak/lesson/picture-description-basics-2': {
-    title: 'কী করছে — Eduvelto Speak | Eduvelto',
+    title: 'মানুষ কী করছে — Eduvelto Speak | Eduvelto',
     description:
       'কী করছে — am/is/are + verb-ing দিয়ে বলা: A boy is playing.। খেলে শিখুন। Eduvelto।',
-    crumb: 'কী করছে',
-    titleEn: 'What They Are Doing — Eduvelto Speak | Eduvelto',
+    crumb: 'মানুষ কী করছে',
+    titleEn: 'What People Are Doing — Eduvelto Speak | Eduvelto',
     descriptionEn:
       'What they are doing — am/is/are + verb-ing: A boy is playing. Learn by playing. Eduvelto.',
-    crumbEn: 'What They Are Doing',
+    crumbEn: 'What People Are Doing',
   },
   '/english-course/speak/lesson/picture-description-basics-3': {
     title: 'রং আর অনুভূতি — Eduvelto Speak | Eduvelto',
@@ -2606,9 +2606,9 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
     description:
       'ছবি বর্ণনা ইউনিটের গাইডবুক — মূল বাক্য, নিয়ম ও মনে রাখার কথা। সম্পূর্ণ ফ্রি। Eduvelto।',
     crumb: 'গাইডবুক',
-    titleEn: 'Guidebook · Picture Description — Eduvelto Speak | Eduvelto',
+    titleEn: 'Guidebook · Describing Pictures — Eduvelto Speak | Eduvelto',
     descriptionEn:
-      'Picture Description unit guidebook — key phrases, rules and things to remember. Completely free. Eduvelto.',
+      'Describing Pictures unit guidebook — key phrases, rules and things to remember. Completely free. Eduvelto.',
     crumbEn: 'Guidebook',
   },
   '/english-course/speak/exam/picture-description-basics': {
@@ -2616,9 +2616,9 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
     description:
       'ছবি বর্ণনা ইউনিটের চূড়ান্ত পরীক্ষা — ২০টি MCQ। ৭০% পেলে Spoken সার্টিফিকেটের জন্য যোগ্য হবেন। সম্পূর্ণ ফ্রি। Eduvelto।',
     crumb: 'চূড়ান্ত পরীক্ষা',
-    titleEn: 'Final Test — Picture Description — Eduvelto Speak',
+    titleEn: 'Final Test — Describing Pictures — Eduvelto Speak',
     descriptionEn:
-      'Picture Description unit final test — 20 MCQs. Score 70% to qualify for the Spoken certificate. Completely free. Eduvelto.',
+      'Describing Pictures unit final test — 20 MCQs. Score 70% to qualify for the Spoken certificate. Completely free. Eduvelto.',
     crumbEn: 'Final Test',
   },
   '/english-course/speak/certificate': {
