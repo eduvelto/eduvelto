@@ -2456,16 +2456,16 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
     description:
       'দাম জানা — How much is this? How much are these? দিয়ে দাম জিজ্ঞাসা। খেলে শিখুন। Eduvelto।',
     crumb: 'দাম জানা',
-    titleEn: 'Asking Prices — Eduvelto Speak | Eduvelto',
+    titleEn: 'Asking the Price — Eduvelto Speak | Eduvelto',
     descriptionEn:
       'Asking prices — ask how much with How much is this? How much are these? Learn by playing. Eduvelto.',
-    crumbEn: 'Asking Prices',
+    crumbEn: 'Asking the Price',
   },
   '/english-course/speak/lesson/shopping-market-2': {
-    title: 'দরদাম — Eduvelto Speak | Eduvelto',
+    title: 'দরদাম করা — Eduvelto Speak | Eduvelto',
     description:
       'দরদাম — It is too expensive. Can you give a discount? দিয়ে ছাড় চাওয়া। খেলে শিখুন। Eduvelto।',
-    crumb: 'দরদাম',
+    crumb: 'দরদাম করা',
     titleEn: 'Bargaining — Eduvelto Speak | Eduvelto',
     descriptionEn:
       'Bargaining — ask for a lower price with It is too expensive. Can you give a discount? Learn by playing. Eduvelto.',
@@ -2522,14 +2522,14 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
     crumbEn: 'Asking the Way',
   },
   '/english-course/speak/lesson/directions-places-2': {
-    title: 'কাছে-দূরে — Eduvelto Speak | Eduvelto',
+    title: 'কাছে না দূরে — Eduvelto Speak | Eduvelto',
     description:
       'কাছে-দূরে — It is near. It is far. next to, in front of, behind দিয়ে অবস্থান। খেলে শিখুন। Eduvelto।',
-    crumb: 'কাছে-দূরে',
-    titleEn: 'Near & Far — Eduvelto Speak | Eduvelto',
+    crumb: 'কাছে না দূরে',
+    titleEn: 'Near or Far — Eduvelto Speak | Eduvelto',
     descriptionEn:
       'Near and far — It is near. It is far. Positions with next to, in front of, behind. Learn by playing. Eduvelto.',
-    crumbEn: 'Near & Far',
+    crumbEn: 'Near or Far',
   },
   '/english-course/speak/lesson/directions-places-3': {
     title: 'জায়গার নাম — Eduvelto Speak | Eduvelto',
@@ -2572,10 +2572,10 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
     crumbEn: 'Picture Description',
   },
   '/english-course/speak/lesson/picture-description-basics-1': {
-    title: 'There is/There are — Eduvelto Speak | Eduvelto',
+    title: 'There is / There are — Eduvelto Speak | Eduvelto',
     description:
       'There is/There are — একটি জিনিস থাকলে There is, একাধিক থাকলে There are। খেলে শিখুন। Eduvelto।',
-    crumb: 'There is/There are',
+    crumb: 'There is / There are',
     titleEn: 'There Is / There Are — Eduvelto Speak | Eduvelto',
     descriptionEn:
       'There is / There are — one thing There is, more than one There are. Learn by playing. Eduvelto.',
@@ -2592,14 +2592,14 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
     crumbEn: 'What They Are Doing',
   },
   '/english-course/speak/lesson/picture-description-basics-3': {
-    title: 'রং ও শেষকথা — Eduvelto Speak | Eduvelto',
+    title: 'রং আর অনুভূতি — Eduvelto Speak | Eduvelto',
     description:
       'রং ও শেষকথা — The sky is blue. The trees are green. I like this picture.। খেলে শিখুন। Eduvelto।',
-    crumb: 'রং ও শেষকথা',
-    titleEn: 'Colours & Finishing — Eduvelto Speak | Eduvelto',
+    crumb: 'রং আর অনুভূতি',
+    titleEn: 'Colours & Feelings — Eduvelto Speak | Eduvelto',
     descriptionEn:
       'Colours and finishing — The sky is blue. The trees are green. I like this picture. Learn by playing. Eduvelto.',
-    crumbEn: 'Colours & Finishing',
+    crumbEn: 'Colours & Feelings',
   },
   '/english-course/speak/guidebook/picture-description-basics': {
     title: 'গাইডবুক · ছবি বর্ণনা — Eduvelto Speak | Eduvelto',

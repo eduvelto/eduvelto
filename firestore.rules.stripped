@@ -460,7 +460,7 @@ service cloud.firestore {
     function jobContentStateOk(d) { return d.get('status', null) in ['draft', 'published'] && isJobExamReviewState(d.get('reviewStatus', null)) && jobExamStatesConsistent(d); }
     function jobQuestionStateOk(d) { return d.get('status', null) in ['draft', 'published'] && isJobQuestionReviewState(d.get('reviewStatus', null)) && jobExamStatesConsistent(d); }
     function jobContentChecks() { return jobContentSecondEye(resource.data, request.resource.data) && jobContentPublishTransition(resource.data, request.resource.data); }
-    function validJobQuestionV2(d) {
+    function validJobQuestionV2(d, o, s, y) {
       return !('examSlug' in d) && !('chapterId' in d)
         && !('questionText' in d) && !('correctLetter' in d)
         && !('isPreviousYear' in d) && !('sourceUrl' in d)
@@ -483,17 +483,17 @@ service cloud.firestore {
         && (d.get('verificationStatus', null) == 'verified')
              == (d.get('status', null) == 'published')
         && d.get('isActive', null) is bool
-        && d.get('origin', null) in ['admin-practice', 'verified-previous',
+        && o in ['admin-practice', 'verified-previous',
              'ai-generated-practice', 'teacher-submitted', 'imported']
-        && d.get('source', null) is map
-        && d.get('source', null).get('type', null) in ['original-practice',
+        && s is map
+        && s.get('type', null) in ['original-practice',
              'previous-year', 'ai-generated', 'teacher-submitted', 'imported']
-        && (d.get('origin', null) == 'verified-previous')
-             == (d.get('source', null).get('type', null) == 'previous-year')
-        && (d.get('origin', null) != 'verified-previous'
-            || (d.get('examYear', null) is int
-                && d.get('examYear', null) >= 1900 && d.get('examYear', null) <= 2100
-                && d.get('source', null).get('url', null) is string))
+        && (o == 'verified-previous')
+             == (s.get('type', null) == 'previous-year')
+        && (o != 'verified-previous'
+            || (y is int
+                && y >= 1900 && y <= 2100
+                && s.get('url', null) is string))
         && d.get('tags', null) is list
         && (d.get('passageId', null) == null || d.get('passageId', null) is string)
         && isStr(d.get('duplicateHash', null), 200)
@@ -516,7 +516,7 @@ service cloud.firestore {
     }
     function validJobQuestion(d) {
       return ('questionId' in d)
-        ? validJobQuestionV2(d) : validJobQuestionLegacy(d);
+        ? validJobQuestionV2(d, d.get('origin', null), d.get('source', null), d.get('examYear', null)) : validJobQuestionLegacy(d);
     }
     function validJobQuestionLegacy(d) {
       return !('questionId' in d) && !('duplicateHashV2' in d)
@@ -817,7 +817,7 @@ service cloud.firestore {
         && d.get('endsAt', null) == null
         && d.get('clientEndsAtMillis', null) == null;
     }
-    function validJobExamSessionCreate(d, sessionId, bundle, manifest, def, lockAfter) {
+    function validJobExamSessionCreate(d, sessionId, bundle, manifest, def, lockAfter, q) {
       return d.keys().hasOnly(['kind', 'mockId', 'bundleId', 'examSlug',
              'definitionId', 'questionSetId', 'bundleVersion', 'status',
              'startedAt', 'endsAt', 'questionRefs', 'answers',
@@ -838,11 +838,11 @@ service cloud.firestore {
         && d.get('startedAt', null) == request.time
         && d.get('endsAt', null) == null
         && isListType(d, 'questionRefs')
-        && d.get('questionRefs', []).size() >= 1
+        && q.size() >= 1
         && d.get('answers', null) is map
-        && d.get('answers', {}).size() == d.get('questionRefs', []).size()
+        && d.get('answers', {}).size() == q.size()
         && isPosInt(d, 'currentQuestion')
-        && d.get('currentQuestion', 0) <= d.get('questionRefs', []).size()
+        && d.get('currentQuestion', 0) <= q.size()
         && isIntType(d, 'revision') && d.get('revision', 0) == 1
         && isTsType(d, 'lastSyncedAt')
         && isOptNum(d, 'clientEndsAtMillis')
@@ -857,8 +857,8 @@ service cloud.firestore {
         && manifest.get('status', null) == 'published'
         && manifest.get('mockId', null) == d.get('mockId', null)
         && manifest.get('examSlug', null) == d.get('examSlug', null)
-        && manifest.get('questionRefs', null) == d.get('questionRefs', null)
-        && manifest.get('questionCount', null) == d.get('questionRefs', []).size()
+        && manifest.get('questionRefs', null) == q
+        && manifest.get('questionCount', null) == q.size()
         && def.get('status', null) == 'published'
         && def.get('bundleId', null) == d.get('bundleId', '')
         && def.get('questionSetId', null) == d.get('questionSetId', '')
@@ -1192,7 +1192,7 @@ service cloud.firestore {
     function courseExamShapeOk(d) {
       return d.percentage is int
         && d.percentage == d.score * 5
-        && (d.courseId == 'english' ? d.levelId in ['level-1', 'level-2'] : d.courseId == 'speak' && d.levelId in ['greetings', 'introducing-yourself', 'numbers-time-days', 'my-family-my-home', 'daily-routine', 'simple-present', 'simple-past', 'asking-questions']);
+        && (d.courseId == 'english' ? d.levelId in ['level-1', 'level-2'] : d.courseId == 'speak' && d.levelId in ['greetings', 'introducing-yourself', 'numbers-time-days', 'my-family-my-home', 'daily-routine', 'simple-present', 'simple-past', 'asking-questions', 'shopping-market', 'directions-places', 'picture-description-basics']);
     }
     match /users/{userId}/examAttempts/{attemptId} {
       allow read: if isOwner(userId) || isModerator();
@@ -1233,7 +1233,7 @@ service cloud.firestore {
     }
     match /certificates/{certificateId} {
       allow read: if signedIn()
-        && (certificateId in [uid() + '_level-1', uid() + '_level-2', uid() + '_greetings', uid() + '_introducing-yourself', uid() + '_numbers-time-days', uid() + '_my-family-my-home', uid() + '_daily-routine', uid() + '_simple-present', uid() + '_simple-past', uid() + '_asking-questions']
+        && (certificateId in [uid() + '_level-1', uid() + '_level-2', uid() + '_greetings', uid() + '_introducing-yourself', uid() + '_numbers-time-days', uid() + '_my-family-my-home', uid() + '_daily-routine', uid() + '_simple-present', uid() + '_simple-past', uid() + '_asking-questions', uid() + '_shopping-market', uid() + '_directions-places', uid() + '_picture-description-basics']
             || isModerator());
       allow create: if signedIn() && callerActive()
         && certificateId == uid() + '_' + request.resource.data.levelId
@@ -2454,25 +2454,25 @@ service cloud.firestore {
         : coll == 'jobTopics' ? ['nameBn', 'nameEn', 'order', 'isCommon', 'commonExams', 'commonStatus', 'questionTarget', 'publishedQuestionCount', 'status', 'reviewStatus', 'verifiedBy', 'verifiedAt', 'updatedAt']
         : ['titleBn', 'titleEn', 'body', 'bodyEn', 'order', 'status', 'reviewStatus', 'verifiedBy', 'verifiedAt', 'updatedAt'];
     }
-    function jobContentIdOk(coll, docId, d) {
+    function jobContentIdOk(coll, docId, d, e, s, c, t) {
       return coll == 'jobSubjects'
         ? (docId in canonicalJobSubjectIds()
-           &&docId.matches('^' + d.get('examSlug', '') + '__[a-z0-9-]+$')
-           && (d.get('slug', null) == null || docId == d.get('examSlug', '') + '__' + d.get('slug', '')))
+           &&docId.matches('^' + e + '__[a-z0-9-]+$')
+           && (d.get('slug', null) == null || docId == e + '__' + d.get('slug', '')))
         : coll == 'jobChapters'
-        ? (docId.matches('^' + d.get('subjectId', '') + '__[a-z0-9-]+$')
-           &&d.get('subjectId', '').matches('^' + d.get('examSlug', '') + '__[a-z0-9-]+$')
-           && exists(/databases/$(database)/documents/jobSubjects/$(d.get('subjectId', ''))))
+        ? (docId.matches('^' + s + '__[a-z0-9-]+$')
+           &&s.matches('^' + e + '__[a-z0-9-]+$')
+           && exists(/databases/$(database)/documents/jobSubjects/$(s)))
         : coll == 'jobTopics'
-        ? (docId.matches('^' + d.get('chapterId', '') + '__[a-z0-9-]+$')
-           &&d.get('subjectId', '').matches('^' + d.get('examSlug', '') + '__[a-z0-9-]+$')
-           &&d.get('chapterId', '').matches('^' + d.get('subjectId', '') + '__[a-z0-9-]+$')
-           && exists(/databases/$(database)/documents/jobChapters/$(d.get('chapterId', ''))))
+        ? (docId.matches('^' + c + '__[a-z0-9-]+$')
+           &&s.matches('^' + e + '__[a-z0-9-]+$')
+           &&c.matches('^' + s + '__[a-z0-9-]+$')
+           && exists(/databases/$(database)/documents/jobChapters/$(c)))
         : (d.get('lessonType', '') == 'lesson'
-           &&d.get('subjectId', '').matches('^' + d.get('examSlug', '') + '__[a-z0-9-]+$')
-           &&d.get('chapterId', '').matches('^' + d.get('subjectId', '') + '__[a-z0-9-]+$')
-           &&d.get('topicId', '').matches('^' + d.get('chapterId', '') + '__[a-z0-9-]+$')
-           && exists(/databases/$(database)/documents/jobTopics/$(d.get('topicId', ''))));
+           &&s.matches('^' + e + '__[a-z0-9-]+$')
+           &&c.matches('^' + s + '__[a-z0-9-]+$')
+           &&t.matches('^' + c + '__[a-z0-9-]+$')
+           && exists(/databases/$(database)/documents/jobTopics/$(t)));
     }
     match /{jobColl}/{docId} {
       allow read: if jobColl.matches('^job(Subjects|Chapters|Topics|Lessons)$')
@@ -2483,7 +2483,11 @@ service cloud.firestore {
         && (jobColl == 'jobSubjects' ? isAdmin() : isVerifiedJobBankAuthor())
         && jobContentCreateCommon(request.resource.data)
         && validJobContent(jobColl, request.resource.data)
-        && jobContentIdOk(jobColl, docId, request.resource.data);
+        && jobContentIdOk(jobColl, docId, request.resource.data,
+             request.resource.data.get('examSlug', ''),
+             request.resource.data.get('subjectId', ''),
+             request.resource.data.get('chapterId', ''),
+             request.resource.data.get('topicId', ''));
       allow update: if jobColl.matches('^job(Subjects|Chapters|Topics|Lessons)$')
         && ((jobTeacherDraftUpdate()
              && changedKeys().hasOnly(jobContentTeacherKeys(jobColl)))
@@ -3010,7 +3014,8 @@ service cloud.firestore {
              jobBundleData(request.resource.data.get('bundleId', '')),
              jobManifestData(request.resource.data.get('questionSetId', '')),
              jobExamDefinitionData(request.resource.data.get('definitionId', '')),
-             getAfter(/databases/$(database)/documents/jobExamUserLocks/$(uid() + '_' + request.resource.data.get('examSlug', ''))).data);
+             getAfter(/databases/$(database)/documents/jobExamUserLocks/$(uid() + '_' + request.resource.data.get('examSlug', ''))).data,
+             request.resource.data.get('questionRefs', []));
       allow update: if isOwner(userId) && callerActive()
         && resource.data.get('status', '') == 'in-progress'
         && changedKeys()
