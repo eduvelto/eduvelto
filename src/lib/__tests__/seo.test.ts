@@ -285,6 +285,28 @@ const SITEMAP_URLS = [
   '/english-course/speak/lesson/introducing-yourself-3',
   '/english-course/speak/guidebook/introducing-yourself',
   '/english-course/speak/exam/introducing-yourself',
+  // Speak Batch 2 (2 Dec 2026): Units 3–5 — Numbers, Time and
+  // Days; My Family, My Home; Daily Routine (unit + 3 lessons +
+  // guidebook + final exam each). Sitemap grows by 36 URLs
+  // (18 routes × bn/en).
+  '/english-course/speak/unit/numbers-time-days',
+  '/english-course/speak/lesson/numbers-time-days-1',
+  '/english-course/speak/lesson/numbers-time-days-2',
+  '/english-course/speak/lesson/numbers-time-days-3',
+  '/english-course/speak/guidebook/numbers-time-days',
+  '/english-course/speak/exam/numbers-time-days',
+  '/english-course/speak/unit/my-family-my-home',
+  '/english-course/speak/lesson/my-family-my-home-1',
+  '/english-course/speak/lesson/my-family-my-home-2',
+  '/english-course/speak/lesson/my-family-my-home-3',
+  '/english-course/speak/guidebook/my-family-my-home',
+  '/english-course/speak/exam/my-family-my-home',
+  '/english-course/speak/unit/daily-routine',
+  '/english-course/speak/lesson/daily-routine-1',
+  '/english-course/speak/lesson/daily-routine-2',
+  '/english-course/speak/lesson/daily-routine-3',
+  '/english-course/speak/guidebook/daily-routine',
+  '/english-course/speak/exam/daily-routine',
   '/english-course/speak/review',
   '/english-course/speak/placement',
   // Eduvelto Speak Phase B (1 Dec 2026): Daily Challenge,
@@ -2042,8 +2064,8 @@ describe('resolveRouteSeo — English SEO (24 Nov 2026, language system)', () =>
 });
 
 describe('resolveRouteSeo — brand-SEO wave 2 (24 Nov 2026)', () => {
-  it('sitemap has 350 URLs (120 wave-9/10 + audit-M12 + 16 Phase 2 guides + /support, Phase 3 + 6 Day 1 audit fix, 26 Nov 2026 + 1 Day 6 /suggestions store + 106 100-tools, Phase 1, 26 Nov 2026 + 35 100-tools, Phase 2 batch 2, 27 Nov 2026 − 2 owner-approved duplicate tools removed 28 Nov 2026 + 1 /free-quiz, phased 8-language rollout, 28 Nov 2026 − 1 /class/honours-masters removed 30 Nov 2026, Honours deletion + 13 World Dictionary hub/tabs + 21 English Course routes, 30 Nov 2026 − 3 English Course levels 3–5 removed 1 Dec 2026, AdSense fix + 8 Eduvelto Speak routes, 1 Dec 2026 + 12 Eduvelto Speak Phase B routes, 1 Dec 2026 + 4 Eduvelto Games batch 2 routes, 2 Dec 2026 + 6 Eduvelto Games no-code batch routes, 2 Dec 2026 + 6 Eduvelto Speak Unit 2 routes, 2 Dec 2026)', () => {
-    expect(SITEMAP_URLS.length).toBe(350);
+  it('sitemap has 368 URLs (120 wave-9/10 + audit-M12 + 16 Phase 2 guides + /support, Phase 3 + 6 Day 1 audit fix, 26 Nov 2026 + 1 Day 6 /suggestions store + 106 100-tools, Phase 1, 26 Nov 2026 + 35 100-tools, Phase 2 batch 2, 27 Nov 2026 − 2 owner-approved duplicate tools removed 28 Nov 2026 + 1 /free-quiz, phased 8-language rollout, 28 Nov 2026 − 1 /class/honours-masters removed 30 Nov 2026, Honours deletion + 13 World Dictionary hub/tabs + 21 English Course routes, 30 Nov 2026 − 3 English Course levels 3–5 removed 1 Dec 2026, AdSense fix + 8 Eduvelto Speak routes, 1 Dec 2026 + 12 Eduvelto Speak Phase B routes, 1 Dec 2026 + 4 Eduvelto Games batch 2 routes, 2 Dec 2026 + 6 Eduvelto Games no-code batch routes, 2 Dec 2026 + 6 Eduvelto Speak Unit 2 routes, 2 Dec 2026 + 18 Eduvelto Speak Batch 2 routes, 2 Dec 2026)', () => {
+    expect(SITEMAP_URLS.length).toBe(368);
   });
 
   it('English home title drops "Best"; Bangla title is unchanged', () => {

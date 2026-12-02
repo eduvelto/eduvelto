@@ -25,22 +25,34 @@ import {
 } from '../speakCourse';
 
 describe('speak course data', () => {
-  it('has two beginner units (Greetings, Introducing Yourself) with three lessons each', () => {
-    expect(SPEAK_UNITS).toHaveLength(2);
-    expect(SPEAK_UNITS.map((u) => u.slug)).toEqual(['greetings', 'introducing-yourself']);
+  it('has five units with three lessons each (Batch 2: Units 3–5, 2 Dec 2026)', () => {
+    expect(SPEAK_UNITS).toHaveLength(5);
+    expect(SPEAK_UNITS.map((u) => u.slug)).toEqual([
+      'greetings',
+      'introducing-yourself',
+      'numbers-time-days',
+      'my-family-my-home',
+      'daily-routine',
+    ]);
+    const levels = new Map(SPEAK_UNITS.map((u) => [u.slug, u.level]));
+    expect(levels.get('greetings')).toBe('beginner');
+    expect(levels.get('introducing-yourself')).toBe('beginner');
+    expect(levels.get('numbers-time-days')).toBe('elementary');
+    expect(levels.get('my-family-my-home')).toBe('elementary');
+    expect(levels.get('daily-routine')).toBe('elementary');
     for (const unit of SPEAK_UNITS) {
-      expect(unit.level).toBe('beginner');
       expect(unit.lessons).toHaveLength(3);
     }
   });
 
   it('levels exist and only levels with units are shown', () => {
-    // Level 1 has both units; later levels have none yet, so the
-    // hub must not render their headings (no empty placeholders).
+    // Level 1 has two units and Level 2 has three; later levels
+    // have none yet, so the hub must not render their headings
+    // (no empty placeholders).
     expect(SPEAK_LEVELS.map((l) => l.id)).toEqual(['beginner', 'elementary', 'intermediate', 'advanced']);
     const unitsByLevel = new Map(SPEAK_LEVELS.map((l) => [l.id, SPEAK_UNITS.filter((u) => u.level === l.id).length]));
     expect(unitsByLevel.get('beginner')).toBe(2);
-    expect(unitsByLevel.get('elementary')).toBe(0);
+    expect(unitsByLevel.get('elementary')).toBe(3);
     expect(unitsByLevel.get('intermediate')).toBe(0);
     expect(unitsByLevel.get('advanced')).toBe(0);
   });
@@ -50,14 +62,28 @@ describe('speak course data', () => {
     expect(speakLessonLocked([], 'greetings-1')).toBe(false);
     expect(speakLessonLocked([], 'greetings-2')).toBe(true);
     expect(speakLessonLocked([], 'introducing-yourself-1')).toBe(true);
+    expect(speakLessonLocked([], 'numbers-time-days-1')).toBe(true);
     // Unit 1 done: Unit 2 lesson 1 opens, lesson 2 stays locked.
     const done1 = ['greetings-1', 'greetings-2', 'greetings-3'];
     expect(speakLessonLocked(done1, 'introducing-yourself-1')).toBe(false);
     expect(speakLessonLocked(done1, 'introducing-yourself-2')).toBe(true);
+    expect(speakLessonLocked(done1, 'numbers-time-days-1')).toBe(true);
+    // Units 1–2 done: Unit 3 lesson 1 opens.
+    const done2 = [...done1, 'introducing-yourself-1', 'introducing-yourself-2', 'introducing-yourself-3'];
+    expect(speakLessonLocked(done2, 'numbers-time-days-1')).toBe(false);
+    expect(speakLessonLocked(done2, 'numbers-time-days-2')).toBe(true);
+    expect(speakLessonLocked(done2, 'my-family-my-home-1')).toBe(true);
     // First unfinished lesson is the current one.
     expect(speakCurrentLessonId([])).toBe('greetings-1');
     expect(speakCurrentLessonId(done1)).toBe('introducing-yourself-1');
-    expect(speakCurrentLessonId(['greetings-1', 'greetings-2', 'greetings-3', 'introducing-yourself-1', 'introducing-yourself-2', 'introducing-yourself-3'])).toBeNull();
+    expect(speakCurrentLessonId(done2)).toBe('numbers-time-days-1');
+    expect(speakCurrentLessonId([
+      'greetings-1', 'greetings-2', 'greetings-3',
+      'introducing-yourself-1', 'introducing-yourself-2', 'introducing-yourself-3',
+      'numbers-time-days-1', 'numbers-time-days-2', 'numbers-time-days-3',
+      'my-family-my-home-1', 'my-family-my-home-2', 'my-family-my-home-3',
+      'daily-routine-1', 'daily-routine-2', 'daily-routine-3',
+    ])).toBeNull();
   });
 
   it('every lesson has 10 exercises with unique ids', () => {

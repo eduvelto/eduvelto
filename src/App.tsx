@@ -925,10 +925,30 @@ export default function App() {
         <Route path="english-course/speak/lesson/introducing-yourself-2" element={<SpeakLessonPage lesson="introducing-yourself-2" />} />
         <Route path="english-course/speak/lesson/introducing-yourself-3" element={<SpeakLessonPage lesson="introducing-yourself-3" />} />
         <Route path="english-course/speak/guidebook/introducing-yourself" element={<SpeakGuidebookPage unit="introducing-yourself" />} />
+        {/* Speak Batch 2 (2 Dec 2026): Units 3–5 — Numbers, Time and
+            Days; My Family, My Home; Daily Routine. */}
+        <Route path="english-course/speak/unit/numbers-time-days" element={<SpeakUnitPage unit="numbers-time-days" />} />
+        <Route path="english-course/speak/lesson/numbers-time-days-1" element={<SpeakLessonPage lesson="numbers-time-days-1" />} />
+        <Route path="english-course/speak/lesson/numbers-time-days-2" element={<SpeakLessonPage lesson="numbers-time-days-2" />} />
+        <Route path="english-course/speak/lesson/numbers-time-days-3" element={<SpeakLessonPage lesson="numbers-time-days-3" />} />
+        <Route path="english-course/speak/guidebook/numbers-time-days" element={<SpeakGuidebookPage unit="numbers-time-days" />} />
+        <Route path="english-course/speak/unit/my-family-my-home" element={<SpeakUnitPage unit="my-family-my-home" />} />
+        <Route path="english-course/speak/lesson/my-family-my-home-1" element={<SpeakLessonPage lesson="my-family-my-home-1" />} />
+        <Route path="english-course/speak/lesson/my-family-my-home-2" element={<SpeakLessonPage lesson="my-family-my-home-2" />} />
+        <Route path="english-course/speak/lesson/my-family-my-home-3" element={<SpeakLessonPage lesson="my-family-my-home-3" />} />
+        <Route path="english-course/speak/guidebook/my-family-my-home" element={<SpeakGuidebookPage unit="my-family-my-home" />} />
+        <Route path="english-course/speak/unit/daily-routine" element={<SpeakUnitPage unit="daily-routine" />} />
+        <Route path="english-course/speak/lesson/daily-routine-1" element={<SpeakLessonPage lesson="daily-routine-1" />} />
+        <Route path="english-course/speak/lesson/daily-routine-2" element={<SpeakLessonPage lesson="daily-routine-2" />} />
+        <Route path="english-course/speak/lesson/daily-routine-3" element={<SpeakLessonPage lesson="daily-routine-3" />} />
+        <Route path="english-course/speak/guidebook/daily-routine" element={<SpeakGuidebookPage unit="daily-routine" />} />
         <Route path="english-course/speak/review" element={<SpeakReviewPage />} />
         <Route path="english-course/speak/placement" element={<SpeakPlacementPage />} />
         <Route path="english-course/speak/exam/greetings" element={<SpeakExamPage unit="greetings" />} />
         <Route path="english-course/speak/exam/introducing-yourself" element={<SpeakExamPage unit="introducing-yourself" />} />
+        <Route path="english-course/speak/exam/numbers-time-days" element={<SpeakExamPage unit="numbers-time-days" />} />
+        <Route path="english-course/speak/exam/my-family-my-home" element={<SpeakExamPage unit="my-family-my-home" />} />
+        <Route path="english-course/speak/exam/daily-routine" element={<SpeakExamPage unit="daily-routine" />} />
         <Route path="english-course/speak/certificate" element={<SpeakCertificatePage />} />
         <Route path="english-course/speak/daily" element={<SpeakDailyPage />} />
         <Route path="english-course/speak/roleplay" element={<SpeakRoleplayPage />} />

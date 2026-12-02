@@ -2077,6 +2077,188 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
       'Introducing Yourself unit final test — 20 MCQs. Score 70% to qualify for the Spoken certificate. Completely free. Eduvelto.',
     crumbEn: 'Final Test',
   },
+  // Speak Batch 2 (2 Dec 2026): Units 3–5 — Numbers, Time and Days;
+  // My Family, My Home; Daily Routine. Level 2 (Elementary).
+  '/english-course/speak/unit/numbers-time-days': {
+    title: 'সংখ্যা, সময় ও দিন — Eduvelto Speak | Eduvelto',
+    description:
+      'সংখ্যা, সময় ও দিন ইউনিট — ১–১০০ সংখ্যা, ঘড়ির সময়, সপ্তাহের দিন ও মাসের নাম। তিনটি ছোট পাঠ। সম্পূর্ণ ফ্রি। Eduvelto।',
+    crumb: 'সংখ্যা, সময় ও দিন',
+    titleEn: 'Numbers, Time and Days — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'Numbers, Time and Days unit — numbers 1–100, telling the time, days of the week and months. Three tiny lessons. Completely free. Eduvelto.',
+    crumbEn: 'Numbers, Time and Days',
+  },
+  '/english-course/speak/lesson/numbers-time-days-1': {
+    title: 'সংখ্যা গোনা — Eduvelto Speak | Eduvelto',
+    description:
+      '১ থেকে ১০০ পর্যন্ত সংখ্যা গোনা আর লেখা — one, two, twenty-five। খেলে শিখুন। Eduvelto।',
+    crumb: 'সংখ্যা গোনা',
+    titleEn: 'Counting Numbers — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'Count and write the numbers from 1 to 100 — one, two, twenty-five. Learn by playing. Eduvelto.',
+    crumbEn: 'Counting Numbers',
+  },
+  '/english-course/speak/lesson/numbers-time-days-2': {
+    title: 'সময় বলা — Eduvelto Speak | Eduvelto',
+    description:
+      'ঘড়ির সময় বলা আর জিজ্ঞাসা করা — It is five o’clock, half past, quarter past। খেলে শিখুন। Eduvelto।',
+    crumb: 'সময় বলা',
+    titleEn: 'Telling the Time — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'Tell the time and ask what time it is — It is five o’clock, half past, quarter past. Learn by playing. Eduvelto.',
+    crumbEn: 'Telling the Time',
+  },
+  '/english-course/speak/lesson/numbers-time-days-3': {
+    title: 'দিন ও মাস — Eduvelto Speak | Eduvelto',
+    description:
+      'সপ্তাহের দিন, মাসের নাম আর জন্মদিনের কথা — Today is Monday, My birthday is in January। খেলে শিখুন। Eduvelto।',
+    crumb: 'দিন ও মাস',
+    titleEn: 'Days and Months — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'Days of the week, months of the year and birthdays — Today is Monday, My birthday is in January. Learn by playing. Eduvelto.',
+    crumbEn: 'Days and Months',
+  },
+  '/english-course/speak/guidebook/numbers-time-days': {
+    title: 'গাইডবুক · সংখ্যা, সময় ও দিন — Eduvelto Speak | Eduvelto',
+    description:
+      'সংখ্যা, সময় ও দিন ইউনিটের গাইডবুক — মূল বাক্য, নিয়ম ও মনে রাখার কথা। সম্পূর্ণ ফ্রি। Eduvelto।',
+    crumb: 'গাইডবুক',
+    titleEn: 'Guidebook · Numbers, Time, Days — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'Numbers, Time and Days unit guidebook — key phrases, rules and things to remember. Completely free. Eduvelto.',
+    crumbEn: 'Guidebook',
+  },
+  '/english-course/speak/exam/numbers-time-days': {
+    title: 'চূড়ান্ত পরীক্ষা — সংখ্যা ও সময় — Eduvelto Speak | Eduvelto',
+    description:
+      'সংখ্যা, সময় ও দিন ইউনিটের চূড়ান্ত পরীক্ষা — ২০টি MCQ। ৭০% পেলে Spoken সার্টিফিকেটের জন্য যোগ্য হবেন। সম্পূর্ণ ফ্রি। Eduvelto।',
+    crumb: 'চূড়ান্ত পরীক্ষা',
+    titleEn: 'Final Test — Numbers, Time and Days — Eduvelto Speak',
+    descriptionEn:
+      'Numbers, Time and Days unit final test — 20 MCQs. Score 70% to qualify for the Spoken certificate. Completely free. Eduvelto.',
+    crumbEn: 'Final Test',
+  },
+  '/english-course/speak/unit/my-family-my-home': {
+    title: 'আমার পরিবার, আমার বাড়ি — Eduvelto Speak | Eduvelto',
+    description:
+      'আমার পরিবার, আমার বাড়ি ইউনিট — পরিবারের সদস্য, বাড়ির ঘর ও জিনিসপত্র। তিনটি ছোট পাঠ। সম্পূর্ণ ফ্রি। Eduvelto।',
+    crumb: 'আমার পরিবার, আমার বাড়ি',
+    titleEn: 'My Family, My Home — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'My Family, My Home unit — family members, rooms of the house and things in it. Three tiny lessons. Completely free. Eduvelto.',
+    crumbEn: 'My Family, My Home',
+  },
+  '/english-course/speak/lesson/my-family-my-home-1': {
+    title: 'আমার পরিবার — Eduvelto Speak | Eduvelto',
+    description:
+      'পরিবারের সদস্যদের নাম আর পরিচয় — This is my father, I have two brothers। খেলে শিখুন। Eduvelto।',
+    crumb: 'আমার পরিবার',
+    titleEn: 'My Family — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'Name the members of your family and introduce them — This is my father, I have two brothers. Learn by playing. Eduvelto.',
+    crumbEn: 'My Family',
+  },
+  '/english-course/speak/lesson/my-family-my-home-2': {
+    title: 'বাড়ির ঘর — Eduvelto Speak | Eduvelto',
+    description:
+      'শোবার ঘর, রান্নাঘর, বসার ঘর — ঘরের নাম বলা। খেলে শিখুন। Eduvelto।',
+    crumb: 'বাড়ির ঘর',
+    titleEn: 'Rooms of the House — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'Name the rooms of a house — bedroom, kitchen, living room. Learn by playing. Eduvelto.',
+    crumbEn: 'Rooms of the House',
+  },
+  '/english-course/speak/lesson/my-family-my-home-3': {
+    title: 'This is / That is — পরিচয় করানো — Eduvelto Speak | Eduvelto',
+    description:
+      'কাছের ও দূরের জিনিসের পরিচয় দেওয়া — This is my sister, That is my house। খেলে শিখুন। Eduvelto।',
+    crumb: 'This is / That is — পরিচয় করানো',
+    titleEn: 'This Is / That Is — Introducing — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'Introduce things near and far — This is my sister, That is my house. Learn by playing. Eduvelto.',
+    crumbEn: 'This Is / That Is',
+  },
+  '/english-course/speak/guidebook/my-family-my-home': {
+    title: 'গাইডবুক · পরিবার ও বাড়ি — Eduvelto Speak | Eduvelto',
+    description:
+      'আমার পরিবার, আমার বাড়ি ইউনিটের গাইডবুক — মূল বাক্য, নিয়ম ও মনে রাখার কথা। সম্পূর্ণ ফ্রি। Eduvelto।',
+    crumb: 'গাইডবুক',
+    titleEn: 'Guidebook · My Family, My Home — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'My Family, My Home unit guidebook — key phrases, rules and things to remember. Completely free. Eduvelto.',
+    crumbEn: 'Guidebook',
+  },
+  '/english-course/speak/exam/my-family-my-home': {
+    title: 'চূড়ান্ত পরীক্ষা — পরিবার — Eduvelto Speak | Eduvelto',
+    description:
+      'আমার পরিবার, আমার বাড়ি ইউনিটের চূড়ান্ত পরীক্ষা — ২০টি MCQ। ৭০% পেলে Spoken সার্টিফিকেটের জন্য যোগ্য হবেন। সম্পূর্ণ ফ্রি। Eduvelto।',
+    crumb: 'চূড়ান্ত পরীক্ষা',
+    titleEn: 'Final Test — My Family, My Home — Eduvelto Speak',
+    descriptionEn:
+      'My Family, My Home unit final test — 20 MCQs. Score 70% to qualify for the Spoken certificate. Completely free. Eduvelto.',
+    crumbEn: 'Final Test',
+  },
+  '/english-course/speak/unit/daily-routine': {
+    title: 'প্রতিদিনের রুটিন — Eduvelto Speak | Eduvelto',
+    description:
+      'প্রতিদিনের রুটিন ইউনিট — ঘুম থেকে ওঠা থেকে ঘুমাতে যাওয়া। তিনটি ছোট পাঠ। সম্পূর্ণ ফ্রি। Eduvelto।',
+    crumb: 'প্রতিদিনের রুটিন',
+    titleEn: 'Daily Routine — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'Daily Routine unit — from waking up to going to bed. Three tiny lessons. Completely free. Eduvelto.',
+    crumbEn: 'Daily Routine',
+  },
+  '/english-course/speak/lesson/daily-routine-1': {
+    title: 'সকালে যা করি — Eduvelto Speak | Eduvelto',
+    description:
+      'ঘুম থেকে ওঠা, দাঁত মাজা, নাশতা খাওয়া — I wake up at six o’clock। খেলে শিখুন। Eduvelto।',
+    crumb: 'সকালে যা করি',
+    titleEn: 'My Morning — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'Waking up, brushing teeth, eating breakfast — I wake up at six o’clock. Learn by playing. Eduvelto.',
+    crumbEn: 'My Morning',
+  },
+  '/english-course/speak/lesson/daily-routine-2': {
+    title: 'দিনের বাকি সময় — Eduvelto Speak | Eduvelto',
+    description:
+      'স্কুলে যাওয়া, বাড়ি ফেরা, বাড়ির কাজ আর ঘুম — I go to school at eight o’clock। খেলে শিখুন। Eduvelto।',
+    crumb: 'দিনের বাকি সময়',
+    titleEn: 'The Rest of My Day — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'Going to school, coming home, homework and bed — I go to school at eight o’clock. Learn by playing. Eduvelto.',
+    crumbEn: 'The Rest of My Day',
+  },
+  '/english-course/speak/lesson/daily-routine-3': {
+    title: 'আমার রুটিন বলি — Eduvelto Speak | Eduvelto',
+    description:
+      'first, then, after that দিয়ে পুরো রুটিন বলা। খেলে শিখুন। Eduvelto।',
+    crumb: 'আমার রুটিন বলি',
+    titleEn: 'Telling My Routine — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'Tell the whole routine with first, then, after that. Learn by playing. Eduvelto.',
+    crumbEn: 'Telling My Routine',
+  },
+  '/english-course/speak/guidebook/daily-routine': {
+    title: 'গাইডবুক · প্রতিদিনের রুটিন — Eduvelto Speak | Eduvelto',
+    description:
+      'প্রতিদিনের রুটিন ইউনিটের গাইডবুক — মূল বাক্য, নিয়ম ও মনে রাখার কথা। সম্পূর্ণ ফ্রি। Eduvelto।',
+    crumb: 'গাইডবুক',
+    titleEn: 'Guidebook · Daily Routine — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'Daily Routine unit guidebook — key phrases, rules and things to remember. Completely free. Eduvelto.',
+    crumbEn: 'Guidebook',
+  },
+  '/english-course/speak/exam/daily-routine': {
+    title: 'চূড়ান্ত পরীক্ষা — রুটিন — Eduvelto Speak | Eduvelto',
+    description:
+      'প্রতিদিনের রুটিন ইউনিটের চূড়ান্ত পরীক্ষা — ২০টি MCQ। ৭০% পেলে Spoken সার্টিফিকেটের জন্য যোগ্য হবেন। সম্পূর্ণ ফ্রি। Eduvelto।',
+    crumb: 'চূড়ান্ত পরীক্ষা',
+    titleEn: 'Final Test — Daily Routine — Eduvelto Speak',
+    descriptionEn:
+      'Daily Routine unit final test — 20 MCQs. Score 70% to qualify for the Spoken certificate. Completely free. Eduvelto.',
+    crumbEn: 'Final Test',
+  },
   '/english-course/speak/certificate': {
     title: 'Spoken সার্টিফিকেট — Eduvelto Speak | Eduvelto',
     description:
