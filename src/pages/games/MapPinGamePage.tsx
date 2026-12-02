@@ -206,8 +206,12 @@ export default function MapPinGamePage() {
       ],
       { color: '#dc2626', weight: 3, dashArray: '6 6' },
     ).addTo(map);
+    // Snap instantly (animate: false): Leaflet swallows map clicks
+    // while a fitBounds fly-to animation is running, which made the
+    // next round's first click flakily miss.
     map.fitBounds(
       L.latLngBounds([guess.lat, guess.lng], [place.lat, place.lng]).pad(0.5),
+      { animate: false },
     );
   };
 
