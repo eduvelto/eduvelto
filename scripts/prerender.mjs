@@ -663,6 +663,10 @@ export const PRERENDER_STATIC_PATHS = [
   '/news/non-government-school-admissions-december-2026',
   '/news/commonwealth-shared-scholarships-deadline-8-december',
   '/news/ssc-2027-routine-14-march',
+  // Eduvelto Sports (2 Dec 2026): live-score hub only. Match pages
+  // are dynamic (TheSportsDB event ids) — not prerendered, the SPA
+  // renders them client-side; the Pages Function matcher knows them.
+  '/sports',
 ];
 
 // ---------------------------------------------------------------------------

@@ -658,6 +658,11 @@ export default function HeaderNav() {
           <NavLink to={langUrl('/news', tabLang)} className={({ isActive }) => `ev-hnav-home${isActive ? ' ev-hnav-home-active' : ''}`}>
             {tTab({ bn: 'খবর', en: 'News' })}
           </NavLink>
+          {/* Eduvelto Sports (2 Dec 2026): a bare tab like News — the
+              live-score hub is a top-level section, not a dropdown. */}
+          <NavLink to={langUrl('/sports', tabLang)} className={({ isActive }) => `ev-hnav-home${isActive ? ' ev-hnav-home-active' : ''}`}>
+            {tTab({ bn: 'লাইভ স্কোর', en: 'Live Score' })}
+          </NavLink>
           {MENUS.map((menu) => {
             const open = openMenu === menu.id;
             const active = menuIsActive(menu, location.pathname);

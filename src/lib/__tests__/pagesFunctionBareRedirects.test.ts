@@ -88,6 +88,10 @@ describe('bare-route 301s (Day-2 M-AUDIT-2)', () => {
     ['/news', '/bn/news'],
     ['/news/hsc-supplementary-exams-begin-2026', '/bn/news/hsc-supplementary-exams-begin-2026'],
     ['/news/medical-admission-test-18-december-2026', '/bn/news/medical-admission-test-18-december-2026'],
+    // Eduvelto Sports (2 Dec 2026): hub + match pages.
+    ['/sports', '/bn/sports'],
+    ['/sports/match/cricket/2627153', '/bn/sports/match/cricket/2627153'],
+    ['/sports/match/soccer/2426842', '/bn/sports/match/soccer/2426842'],
     ['/smartboard', '/bn/smartboard'],
     ['/smartboard/abc123', '/bn/smartboard/abc123'],
     ['/guides/bcs-bangla-preparation', '/bn/guides/bcs-bangla-preparation'],
@@ -117,6 +121,9 @@ describe('bare-route 301s (Day-2 M-AUDIT-2)', () => {
     '/verified-answers/a/b',
     '/news/no-such-story',
     '/news/a/b',
+    '/sports/match/tennis/1',
+    '/sports/match/soccer',
+    '/sports/a/b',
     '/guides/no-such-guide',
     '/asdfgh',
     '/pricingg',
@@ -164,6 +171,17 @@ describe('bare-route 301s (Day-2 M-AUDIT-2)', () => {
     expect(isKnownRoute('/bn/news/no-such-story')).toBe(false);
     expect(isKnownRoute('/bn/news/a/b')).toBe(false);
     expect(isKnownRoute('/news')).toBe(false);
+  });
+
+  it('isKnownRoute covers the Eduvelto Sports routes (2 Dec 2026)', () => {
+    expect(isKnownRoute('/bn/sports')).toBe(true);
+    expect(isKnownRoute('/en/sports')).toBe(true);
+    expect(isKnownRoute('/bn/sports/match/soccer/2426842')).toBe(true);
+    expect(isKnownRoute('/bn/sports/match/cricket/2627153')).toBe(true);
+    expect(isKnownRoute('/bn/sports/match/tennis/1')).toBe(false);
+    expect(isKnownRoute('/bn/sports/match/soccer')).toBe(false);
+    expect(isKnownRoute('/bn/sports/a/b')).toBe(false);
+    expect(isKnownRoute('/sports')).toBe(false);
   });
 });
 

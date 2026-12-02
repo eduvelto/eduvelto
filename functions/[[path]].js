@@ -396,6 +396,12 @@ function isKnownLangPrefixed(rest) {
       // slug (2). Unknown slugs render the not-found card, so they
       // must 404.
       return rest.length === 1 || (rest.length === 2 && NEWS_SLUGS.has(b));
+    case 'sports':
+      // Eduvelto Sports (2 Dec 2026): hub (1) + match scorecard (4):
+      // sports/match/:sport/:id — sport is cricket|soccer, id is the
+      // TheSportsDB event id. Unknown shapes must 404.
+      if (rest.length === 1) return true;
+      return rest.length === 4 && b === 'match' && (c === 'cricket' || c === 'soccer');
     case 'opportunities':
     case 'library':
     case 'lessons':
@@ -502,7 +508,7 @@ export async function onRequest(context) {
     'question-paper-generator', 'question-maker', 'pricing', 'omr-evaluator',
     'custom-paper', 'sheet-builder', 'contribute', 'my-orders', 'whatsapp', 'store',
   ]);
-  const BARE_PREFIX_REDIRECTS = new Set(['dictionary', 'english-course', 'smartboard', 'verified-answers', 'news']);
+  const BARE_PREFIX_REDIRECTS = new Set(['dictionary', 'english-course', 'smartboard', 'verified-answers', 'news', 'sports']);
   const bareSegs = cleanPath.split('/').filter(Boolean);
   if (bareSegs.length > 0 && !SUPPORTED_LANGS.has(bareSegs[0])) {
     const [bareFirst, bareSecond] = bareSegs;
@@ -537,6 +543,17 @@ export async function onRequest(context) {
       } else if (bareFirst === 'news') {
         // Eduvelto News (2 Dec 2026): hub + known story slugs only.
         if (bareSegs.length === 1 || (bareSegs.length === 2 && NEWS_SLUGS.has(bareSecond))) {
+          bareTarget = `/bn${cleanPath}`;
+        }
+      } else if (bareFirst === 'sports') {
+        // Eduvelto Sports (2 Dec 2026): hub + match pages only
+        // (sports/match/:sport/:id, sport cricket|soccer).
+        if (
+          bareSegs.length === 1 ||
+          (bareSegs.length === 4 &&
+            bareSegs[1] === 'match' &&
+            (bareSegs[2] === 'cricket' || bareSegs[2] === 'soccer'))
+        ) {
           bareTarget = `/bn${cleanPath}`;
         }
       }

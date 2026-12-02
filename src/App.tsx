@@ -182,6 +182,8 @@ const VerifiedAnswerPage = lazy(() => import('./pages/VerifiedAnswerPage'));
    data file, same slug/prop pattern as Verified Answers. */
 const NewsHubPage = lazy(() => import('./pages/NewsHubPage'));
 const NewsArticlePage = lazy(() => import('./pages/NewsArticlePage'));
+const SportsHubPage = lazy(() => import('./pages/SportsHubPage'));
+const SportsMatchPage = lazy(() => import('./pages/SportsMatchPage'));
 /* Phase 2 (25 Nov 2026): Study Guides hub — /guides lists the 15
    long-form bilingual guides; each has an explicit route below,
    same pattern as the /learn guides (slug prop, never a raw URL). */
@@ -1164,6 +1166,12 @@ export default function App() {
         {/* Eduvelto News (2 Dec 2026): hub + one explicit route per
             story (see src/lib/news.ts). */}
         <Route path="news" element={<NewsHubPage />} />
+        {/* Eduvelto Sports (2 Dec 2026): live cricket + football
+            scores hub + match scorecard view (see src/lib/sports.ts).
+            Match ids are TheSportsDB event ids — dynamic, so only
+            the hub is prerendered. */}
+        <Route path="sports" element={<SportsHubPage />} />
+        <Route path="sports/match/:sport/:id" element={<SportsMatchPage />} />
         <Route path="news/hsc-supplementary-exams-begin-2026" element={<NewsArticlePage slug="hsc-supplementary-exams-begin-2026" />} />
         <Route path="news/hsc-reassessment-results-2026" element={<NewsArticlePage slug="hsc-reassessment-results-2026" />} />
         <Route path="news/medical-admission-test-18-december-2026" element={<NewsArticlePage slug="medical-admission-test-18-december-2026" />} />

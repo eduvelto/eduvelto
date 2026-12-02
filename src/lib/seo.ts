@@ -1138,6 +1138,20 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
       'Free everyday tools — budget, EMI and interest calculations, currency and unit conversion, planner, PDF tools, and health and government-service guides.',
     crumbEn: 'Life Services',
   },
+  // Eduvelto Sports (2 Dec 2026): live cricket + football scores
+  // hub. Match pages are dynamic (/sports/match/:sport/:id, ids are
+  // TheSportsDB event ids) — their generic SEO lives in the
+  // resolveRouteSeo fallback below, not here.
+  '/sports': {
+    title: 'Eduvelto Sports — লাইভ ক্রিকেট ও ফুটবল স্কোর | Eduvelto',
+    description:
+      'লাইভ ক্রিকেট ও ফুটবল স্কোর — চলমান ম্যাচ, আসন্ন ম্যাচ ও ফলাফল। ফ্রি ফিড থেকে স্কোর আসে, লগইন ছাড়াই দেখা যায়।',
+    crumb: 'লাইভ স্কোর',
+    titleEn: 'Eduvelto Sports — Live Cricket & Football Scores | Eduvelto',
+    descriptionEn:
+      'Live cricket and football scores — matches in progress, upcoming fixtures and results. Free feed, no login needed.',
+    crumbEn: 'Live Score',
+  },
   // 100-tools project, Phase 1 (26 Nov 2026) + batch 2 (27 Nov 2026):
   // the Tools hub. The tool pages are dynamic (resolveRouteSeo
   // /tools/:slug below) — only the hub gets a STATIC_ROUTES entry.
@@ -3260,6 +3274,28 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
             lang === 'bn' ? ['Eduvelto News', item.categoryBn] : ['Eduvelto News', item.categoryEn];
         }
       }
+    }
+  }
+
+  if (!entry) {
+    // /sports/match/:sport/:id (Eduvelto Sports, 2 Dec 2026).
+    // Generic SEO — match ids are TheSportsDB event ids, not
+    // content slugs, so there is no per-match entry. An unknown
+    // sport resolves to null (not a page — it must never look
+    // indexable).
+    const sportsMatch = path.match(/^\/sports\/match\/(cricket|soccer)\/([^/]+)$/);
+    if (sportsMatch) {
+      entry = {
+        title: 'ম্যাচের স্কোর — লাইভ স্কোর | Eduvelto',
+        description:
+          'ম্যাচের লাইভ স্কোর — দল, লিগ, ভেন্যু ও শুরুর সময়সহ। ফ্রি ফিড থেকে স্কোর আসে, লগইন ছাড়াই দেখা যায়।',
+        crumb: 'ম্যাচের স্কোর',
+        titleEn: 'Match Score — Live Score | Eduvelto',
+        descriptionEn:
+          'Live match score — teams, league, venue and start time. Free feed, no login needed.',
+        crumbEn: 'Match Score',
+      };
+      crumbs = lang === 'bn' ? ['লাইভ স্কোর', 'ম্যাচের স্কোর'] : ['Live Score', 'Match Score'];
     }
   }
 
