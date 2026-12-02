@@ -727,9 +727,38 @@ describeOrSkip('english course examAttempts + certificates (Day 3)', () => {
     }
   });
 
-  it('s20: owner read of each Batch 3 certificate succeeds; another user read fails', async () => {
+  // ---------- Speak Batch 4 (EV-SPK, Units 9–11, 3 Dec 2026) ----------
+  const SPEAK_B4_UNITS = ['shopping-market', 'directions-places', 'picture-description-basics'];
+
+  it('s21: owner create with a valid attempt succeeds for each Batch 4 unit', async () => {
     const db = user1Db();
-    for (const unit of SPEAK_B3_UNITS) {
+    for (const unit of SPEAK_B4_UNITS) {
+      await assertSucceeds(
+        setDoc(
+          doc(db, 'users', 'user-1', 'examAttempts', `attempt-s21-${unit}`),
+          speakAttempt({ levelId: unit }),
+        ),
+      );
+    }
+  });
+
+  it('s22: owner create Speak certificate with a real >= 70% attempt + all 3 lessons succeeds for each Batch 4 unit', async () => {
+    const db = user1Db();
+    for (const unit of SPEAK_B4_UNITS) {
+      await seedAttempt(`attempt-speak-${unit}`, speakAttempt({ levelId: unit }));
+      await seedSpeakProgress([`${unit}-1`, `${unit}-2`, `${unit}-3`]);
+      await assertSucceeds(
+        setDoc(
+          doc(db, 'certificates', `user-1_${unit}`),
+          speakCert({ levelId: unit, attemptId: `attempt-speak-${unit}` }),
+        ),
+      );
+    }
+  });
+
+  it('s23: owner read of each Batch 4 certificate succeeds; another user read fails', async () => {
+    const db = user1Db();
+    for (const unit of SPEAK_B4_UNITS) {
       await seedAttempt(`attempt-speak-${unit}`, speakAttempt({ levelId: unit }));
       await seedSpeakProgress([`${unit}-1`, `${unit}-2`, `${unit}-3`]);
       await asAdmin(async (adb) => {
