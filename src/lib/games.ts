@@ -1,10 +1,12 @@
 // Eduvelto Games — Brain Games hub (2 Dec 2026, owner order).
 //
-// Wordle + Draw a Perfect Circle + "আমার জীবন" life simulator
-// (levels 1–20 prototype) + 2048 + Sudoku + Reaction Time +
-// Math Duel. No login to play; streaks and best scores live in
-// localStorage; shareable result cards via the Web Share API with
-// a clipboard fallback. No Firestore, no paid API, no rules change.
+// Wordle + Draw a Perfect Circle + "আমার জীবন" visual idle-tycoon
+// life simulator (rebuilt 2 Dec from the AI Mode code — canvas
+// town, per-second + offline income, 100 levels) + 2048 + Sudoku
+// + Reaction Time + Math Duel. No login to play; streaks and best
+// scores live in localStorage; shareable result cards via the Web
+// Share API with a clipboard fallback. No Firestore, no paid API,
+// no rules change.
 //
 // This module is pure logic + the tiny game registry. It does NOT
 // import the dictionary: the Wordle word lists live in
@@ -13,7 +15,7 @@
 // pulling the whole dictionary into the homepage bundle.
 // Sudoku's generator/solver live in ./sudoku.ts (same pattern).
 
-export type GameId = 'wordle' | 'circle' | 'life' | 'game2048' | 'sudoku' | 'reaction' | 'math-duel';
+export type GameId = 'wordle' | 'circle' | 'amar-jibon' | 'game2048' | 'sudoku' | 'reaction' | 'math-duel';
 
 export interface GameInfo {
   id: GameId;
@@ -50,14 +52,14 @@ export const GAMES: readonly GameInfo[] = [
     descEn: 'Draw a circle with mouse or finger — see how perfect it is.',
   },
   {
-    id: 'life',
-    slug: 'life',
-    path: '/games/life',
+    id: 'amar-jibon',
+    slug: 'amar-jibon',
+    path: '/games/amar-jibon',
     icon: '🌱',
     nameBn: 'আমার জীবন',
     nameEn: 'My Life',
-    descBn: 'শূন্য থেকে শিখরে — জন্ম থেকে প্রথম চাকরি পর্যন্ত আপনার জীবনের গল্প।',
-    descEn: 'From zero to the top — your life story, from birth to your first job.',
+    descBn: 'ছোট চায়ের দোকান থেকে সাম্রাজ্য — প্রতি সেকেন্ডে আয়, বিয়ে, সন্তান, বাড়ি আর দেশের সেবা।',
+    descEn: 'From a small tea shop to an empire — earn every second, marry, raise children, buy a home and serve the country.',
   },
   {
     id: 'game2048',

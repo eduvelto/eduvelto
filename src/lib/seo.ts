@@ -1185,14 +1185,14 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
       'Draw a Perfect Circle — draw a circle with mouse or finger and see your score. How perfect is it?',
     crumbEn: 'Perfect Circle',
   },
-  '/games/life': {
-    title: 'আমার জীবন — শূন্য থেকে শিখরে | Eduvelto Games',
+  '/games/amar-jibon': {
+    title: 'আমার জীবন: শূন্য থেকে শিখরে | Eduvelto Games',
     description:
-      'আমার জীবন — জন্ম থেকে প্রথম চাকরি পর্যন্ত আপনার জীবনের গল্প। সিদ্ধান্ত নিন, বিপদ থেকে কামব্যাক করুন। লগইন ছাড়াই খেলুন।',
+      'আমার জীবন — ছোট চায়ের দোকান থেকে সাম্রাজ্য। প্রতি সেকেন্ডে আয় করুন, বাবা-মায়ের সেবা করুন, বিয়ে করুন, সন্তান লালন করুন, বাড়ি কিনুন আর দেশের সেবা করুন। লগইন ছাড়াই খেলুন।',
     crumb: 'আমার জীবন',
-    titleEn: 'My Life — From Zero to the Top | Eduvelto Games',
+    titleEn: 'My Life: Zero to Empire | Real-Life Tycoon Simulator - Eduvelto',
     descriptionEn:
-      'My Life — your life story from birth to your first job. Make decisions, come back from crisis. Play without login.',
+      'My Life — from a small tea shop to an empire. Earn every second, care for your parents, marry, raise children, buy a home and serve the country. Play without login.',
     crumbEn: 'My Life',
   },
   '/games/2048': {

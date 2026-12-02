@@ -187,7 +187,7 @@ const SportsMatchPage = lazy(() => import('./pages/SportsMatchPage'));
 const GamesHubPage = lazy(() => import('./pages/GamesHubPage'));
 const WordleGamePage = lazy(() => import('./pages/games/WordleGamePage'));
 const CircleGamePage = lazy(() => import('./pages/games/CircleGamePage'));
-const LifeSimGamePage = lazy(() => import('./pages/games/LifeSimGamePage'));
+const AmarJibonGamePage = lazy(() => import('./pages/games/AmarJibonGamePage'));
 const Game2048Page = lazy(() => import('./pages/games/Game2048Page'));
 const SudokuGamePage = lazy(() => import('./pages/games/SudokuGamePage'));
 const ReactionGamePage = lazy(() => import('./pages/games/ReactionGamePage'));
@@ -1181,13 +1181,16 @@ export default function App() {
         <Route path="sports" element={<SportsHubPage />} />
         <Route path="sports/match/:sport/:id" element={<SportsMatchPage />} />
         {/* Eduvelto Games (2 Dec 2026): Brain Games hub — Wordle +
-            Draw a Perfect Circle + "আমার জীবন" life simulator
-            (levels 1–20 prototype) + 2048 + Sudoku + Reaction Time
-            + Math Duel (see src/lib/games.ts). */}
+            Draw a Perfect Circle + "আমার জীবন" visual idle-tycoon
+            life simulator (rebuilt from the AI Mode code) + 2048 +
+            Sudoku + Reaction Time + Math Duel (see src/lib/games.ts).
+            The old text-story /games/life 301s to /games/amar-jibon
+            (server + client, 2 Dec 2026). */}
         <Route path="games" element={<GamesHubPage />} />
         <Route path="games/wordle" element={<WordleGamePage />} />
         <Route path="games/circle" element={<CircleGamePage />} />
-        <Route path="games/life" element={<LifeSimGamePage />} />
+        <Route path="games/amar-jibon" element={<AmarJibonGamePage />} />
+        <Route path="games/life" element={<Navigate to="../games/amar-jibon" replace />} />
         <Route path="games/2048" element={<Game2048Page />} />
         <Route path="games/sudoku" element={<SudokuGamePage />} />
         <Route path="games/reaction" element={<ReactionGamePage />} />

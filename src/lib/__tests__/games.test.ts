@@ -57,7 +57,7 @@ describe('game registry', () => {
     expect(GAMES.map((g) => g.slug)).toEqual([
       'wordle',
       'circle',
-      'life',
+      'amar-jibon',
       '2048',
       'sudoku',
       'reaction',
@@ -70,7 +70,7 @@ describe('game registry', () => {
     }
     expect(gameBySlug('wordle')?.id).toBe('wordle');
     expect(gameBySlug('circle')?.id).toBe('circle');
-    expect(gameBySlug('life')?.id).toBe('life');
+    expect(gameBySlug('amar-jibon')?.id).toBe('amar-jibon');
     expect(gameBySlug('2048')?.id).toBe('game2048');
     expect(gameBySlug('sudoku')?.id).toBe('sudoku');
     expect(gameBySlug('reaction')?.id).toBe('reaction');
@@ -232,15 +232,17 @@ describe('games routes (matcher parity)', () => {
     expect(isKnownRoute('/en/games')).toBe(true);
     expect(isKnownRoute('/bn/games/wordle')).toBe(true);
     expect(isKnownRoute('/en/games/circle')).toBe(true);
-    expect(isKnownRoute('/bn/games/life')).toBe(true);
+    expect(isKnownRoute('/bn/games/amar-jibon')).toBe(true);
     expect(isKnownRoute('/en/games/2048')).toBe(true);
     expect(isKnownRoute('/bn/games/sudoku')).toBe(true);
     expect(isKnownRoute('/en/games/reaction')).toBe(true);
     expect(isKnownRoute('/bn/games/math-duel')).toBe(true);
   });
 
-  it('404s unknown game shapes', () => {
+  it('404s unknown game shapes — including the removed /games/life', () => {
     expect(isKnownRoute('/bn/games/nope')).toBe(false);
+    expect(isKnownRoute('/bn/games/life')).toBe(false);
+    expect(isKnownRoute('/en/games/life')).toBe(false);
     expect(isKnownRoute('/bn/games/wordle/x')).toBe(false);
     expect(isKnownRoute('/bn/games/circle/extra')).toBe(false);
     expect(isKnownRoute('/bn/games/wordle/circle')).toBe(false);

@@ -403,9 +403,11 @@ function isKnownLangPrefixed(rest) {
       if (rest.length === 1) return true;
       return rest.length === 4 && b === 'match' && (c === 'cricket' || c === 'soccer');
     case 'games':
-      // Eduvelto Games (2 Dec 2026): hub (1) + wordle/circle/life/
-      // 2048/sudoku/reaction/math-duel (2). Unknown slugs must 404.
-      return rest.length === 1 || (rest.length === 2 && (b === 'wordle' || b === 'circle' || b === 'life' || b === '2048' || b === 'sudoku' || b === 'reaction' || b === 'math-duel'));
+      // Eduvelto Games (2 Dec 2026): hub (1) + wordle/circle/
+      // amar-jibon/2048/sudoku/reaction/math-duel (2). Unknown
+      // slugs must 404. (/games/life 301s to /games/amar-jibon —
+      // see TOOL_REDIRECTS above.)
+      return rest.length === 1 || (rest.length === 2 && (b === 'wordle' || b === 'circle' || b === 'amar-jibon' || b === '2048' || b === 'sudoku' || b === 'reaction' || b === 'math-duel'));
     case 'opportunities':
     case 'library':
     case 'lessons':
@@ -490,6 +492,12 @@ export async function onRequest(context) {
     '/english-course/level-5': '/english-course',
     '/bn/english-course/level-5': '/bn/english-course',
     '/en/english-course/level-5': '/en/english-course',
+    // 2 Dec 2026 (life-sim rebuild): the old text-story /games/life
+    // is replaced by the visual idle-tycoon /games/amar-jibon —
+    // the old URL 301s to the new one (bare + both languages).
+    '/games/life': '/bn/games/amar-jibon',
+    '/bn/games/life': '/bn/games/amar-jibon',
+    '/en/games/life': '/en/games/amar-jibon',
   };
   const cleanPath = path.length > 1 && path.endsWith('/') ? path.slice(0, -1) : path;
   if (TOOL_REDIRECTS[cleanPath]) {
@@ -562,10 +570,12 @@ export async function onRequest(context) {
         }
       } else if (bareFirst === 'games') {
         // Eduvelto Games (2 Dec 2026): hub + all seven games.
+        // (/games/life 301s to /games/amar-jibon — TOOL_REDIRECTS
+        // above runs first, so 'life' is not in this list.)
         if (
           bareSegs.length === 1 ||
           (bareSegs.length === 2 &&
-            ['wordle', 'circle', 'life', '2048', 'sudoku', 'reaction', 'math-duel'].includes(bareSegs[1]))
+            ['wordle', 'circle', 'amar-jibon', '2048', 'sudoku', 'reaction', 'math-duel'].includes(bareSegs[1]))
         ) {
           bareTarget = `/bn${cleanPath}`;
         }

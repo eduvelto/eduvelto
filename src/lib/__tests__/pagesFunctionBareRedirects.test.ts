@@ -96,7 +96,7 @@ describe('bare-route 301s (Day-2 M-AUDIT-2)', () => {
     ['/games', '/bn/games'],
     ['/games/wordle', '/bn/games/wordle'],
     ['/games/circle', '/bn/games/circle'],
-    ['/games/life', '/bn/games/life'],
+    ['/games/amar-jibon', '/bn/games/amar-jibon'],
     ['/games/2048', '/bn/games/2048'],
     ['/games/sudoku', '/bn/games/sudoku'],
     ['/games/reaction', '/bn/games/reaction'],
@@ -219,5 +219,23 @@ describe('removed English Course levels 301 to the hub (AdSense fix, 1 Dec 2026)
     const res = await onRequest(mockContext('https://eduvelto.com/bn/english-course/level-3?x=1'));
     expect(res.status).toBe(301);
     expect(res.headers.get('Location')).toBe('https://eduvelto.com/bn/english-course?x=1');
+  });
+});
+
+describe('removed /games/life 301s to /games/amar-jibon (life-sim rebuild, 2 Dec 2026)', () => {
+  it.each([
+    ['/games/life', '/bn/games/amar-jibon'],
+    ['/bn/games/life', '/bn/games/amar-jibon'],
+    ['/en/games/life', '/en/games/amar-jibon'],
+  ])('%s 301s to %s', async (from, target) => {
+    const res = await onRequest(mockContext(`https://eduvelto.com${from}`));
+    expect(res.status).toBe(301);
+    expect(res.headers.get('Location')).toBe(`https://eduvelto.com${target}`);
+  });
+
+  it('preserves the query string on the life redirect', async () => {
+    const res = await onRequest(mockContext('https://eduvelto.com/bn/games/life?x=1'));
+    expect(res.status).toBe(301);
+    expect(res.headers.get('Location')).toBe('https://eduvelto.com/bn/games/amar-jibon?x=1');
   });
 });
