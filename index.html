@@ -75,18 +75,26 @@
     </style>
     <!-- Google AdSense ownership verification (22 Nov 2026) — the meta
          tag stays: it is what links this site to the AdSense account.
-         The AdSense library itself is NOT loaded here: it loads only
-         through the gated loader in src/components/AdSlot.tsx, which
-         runs only when a slot's state is 'ad' — i.e. the master switch
+         The AdSense library itself used to load ONLY through the gated
+         loader in src/components/AdSlot.tsx, which runs only when a
+         slot's state is 'ad' — i.e. the master switch
          (ADS_MASTER_ENABLED, lib/adsConfig.ts) is ON and real AdSense
-         IDs are configured. A static <script> tag here would load the
+         IDs are configured. A static <script> tag here loads the
          library on every page and, with Auto ads ON in the AdSense
          account, could serve ads the moment Google approves the site —
-         bypassing the master flag entirely. Never re-add it. (Verified
-         23 Nov 2026 on the /ai-assistant preview: a static tag
-         auto-created an ad slot even on no-ads pages — a hidden <ins>
-         + 4 ad requests with no AdSlot mounted.) -->
+         bypassing the master flag entirely. (Verified 23 Nov 2026 on
+         the /ai-assistant preview: a static tag auto-created an ad
+         slot even on no-ads pages — a hidden <ins> + 4 ad requests
+         with no AdSlot mounted.)
+         2 Dec 2026 — OWNER ORDER (x3, after being warned of the above):
+         the static AdSense script tag below is installed anyway, as
+         AdSense's own verification asks for it. The bypass risk above
+         is real and stands. The AdSlot loader's double-load guard
+         (loadAdsenseScript returns early if a pagead2 adsbygoogle.js
+         script already exists) prevents double-loading — do not remove
+         the runtime loader. -->
     <meta name="google-adsense-account" content="ca-pub-6571267788512484" />
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6571267788512484" crossorigin="anonymous"></script>
   </head>
   <body>
     <div id="root">
