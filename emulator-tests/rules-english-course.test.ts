@@ -560,4 +560,90 @@ describeOrSkip('english course examAttempts + certificates (Day 3)', () => {
     expect(snap.data()?.certificateId).toBe('EV-SPK-A3F9K2');
     await assertFails(getDoc(doc(user2Db(), 'certificates', 'user-1_greetings')));
   });
+
+  // ---------- Speak Unit 2 (EV-SPK, 'introducing-yourself', 2 Dec 2026) ----------
+  const SPEAK_U2_SLUGS = ['introducing-yourself-1', 'introducing-yourself-2', 'introducing-yourself-3'];
+
+  it('s9: owner create with a valid Speak Unit 2 attempt succeeds', async () => {
+    const db = user1Db();
+    await assertSucceeds(
+      setDoc(
+        doc(db, 'users', 'user-1', 'examAttempts', 'attempt-s9'),
+        speakAttempt({ levelId: 'introducing-yourself' }),
+      ),
+    );
+  });
+
+  it('s10: owner create Speak Unit 2 certificate with a real >= 70% attempt + all 3 Unit 2 lessons succeeds', async () => {
+    await seedAttempt('attempt-speak-u2', speakAttempt({ levelId: 'introducing-yourself' }));
+    await seedSpeakProgress(SPEAK_U2_SLUGS);
+    const db = user1Db();
+    await assertSucceeds(
+      setDoc(
+        doc(db, 'certificates', 'user-1_introducing-yourself'),
+        speakCert({ levelId: 'introducing-yourself', attemptId: 'attempt-speak-u2' }),
+      ),
+    );
+  });
+
+  it('s11: Speak Unit 2 certificate with only Greetings lessons fails (wrong unit)', async () => {
+    await seedAttempt('attempt-speak-u2', speakAttempt({ levelId: 'introducing-yourself' }));
+    await seedSpeakProgress(SPEAK_SLUGS);
+    const db = user1Db();
+    await assertFails(
+      setDoc(
+        doc(db, 'certificates', 'user-1_introducing-yourself'),
+        speakCert({ levelId: 'introducing-yourself', attemptId: 'attempt-speak-u2' }),
+      ),
+    );
+  });
+
+  it('s12: owner read of the Speak Unit 2 certificate succeeds; another user read fails', async () => {
+    await seedAttempt('attempt-speak-u2', speakAttempt({ levelId: 'introducing-yourself' }));
+    await seedSpeakProgress(SPEAK_U2_SLUGS);
+    await asAdmin(async (db) => {
+      await deleteDoc(doc(db, 'certificates', 'user-1_introducing-yourself'));
+    });
+    const db = user1Db();
+    await assertSucceeds(
+      setDoc(
+        doc(db, 'certificates', 'user-1_introducing-yourself'),
+        speakCert({ levelId: 'introducing-yourself', attemptId: 'attempt-speak-u2' }),
+      ),
+    );
+    const snap = await assertSucceeds(
+      getDoc(doc(db, 'certificates', 'user-1_introducing-yourself')),
+    );
+    expect(snap.data()?.certificateId).toBe('EV-SPK-A3F9K2');
+    await assertFails(getDoc(doc(user2Db(), 'certificates', 'user-1_introducing-yourself')));
+  });
+
+  it('s13: Speak certificate with no progress doc at all fails', async () => {
+    // Pins the guard-free englishCertLessonsDone: a missing progress
+    // doc makes p.lessonsRead error, and a rules error denies.
+    await seedAttempt('attempt-speak-u2', speakAttempt({ levelId: 'introducing-yourself' }));
+    await asAdmin(async (db) => {
+      await deleteDoc(doc(db, 'progress', 'user-1__english-course-speak'));
+    });
+    const db = user1Db();
+    await assertFails(
+      setDoc(
+        doc(db, 'certificates', 'user-1_introducing-yourself'),
+        speakCert({ levelId: 'introducing-yourself', attemptId: 'attempt-speak-u2' }),
+      ),
+    );
+  });
+
+  it('s14: Speak certificate with no attempt doc at all fails', async () => {
+    // Pins the guard-free englishCertAttemptOk: a missing attempt
+    // makes a.userId error, and a rules error denies.
+    await seedSpeakProgress(SPEAK_U2_SLUGS);
+    const db = user1Db();
+    await assertFails(
+      setDoc(
+        doc(db, 'certificates', 'user-1_introducing-yourself'),
+        speakCert({ levelId: 'introducing-yourself', attemptId: 'attempt-never-seeded' }),
+      ),
+    );
+  });
 });

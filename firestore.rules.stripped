@@ -1180,18 +1180,17 @@ service cloud.firestore {
             && request.resource.data.answers is list
             && request.resource.data.answers.size() == resource.data.answers.size());
     }
-    function englishExamShapeOk(d) {
-      return d.courseId == 'english'
-        && d.levelId in ['level-1', 'level-2']
-        && d.percentage is int
-        && d.percentage == d.score * 5;
+    function courseExamShapeOk(d) {
+      return d.percentage is int
+        && d.percentage == d.score * 5
+        && (d.courseId == 'english' ? d.levelId in ['level-1', 'level-2'] : d.courseId == 'speak' && d.levelId in ['greetings', 'introducing-yourself']);
     }
     match /users/{userId}/examAttempts/{attemptId} {
       allow read: if isOwner(userId) || isModerator();
       allow create: if isOwner(userId) && callerActive()
         && request.resource.data.keys().hasOnly(['userId', 'courseId', 'levelId', 'score', 'totalQuestions', 'percentage', 'passed', 'attemptedAt', 'attemptNumber', 'certificateEligible'])
         && request.resource.data.userId == userId
-        && englishExamShapeOk(request.resource.data)
+        && courseExamShapeOk(request.resource.data)
         && request.resource.data.score is int
         && request.resource.data.score >= 0
         && request.resource.data.totalQuestions == 20
@@ -1206,39 +1205,37 @@ service cloud.firestore {
       return get(/databases/$(database)/documents/users/$(uid())/examAttempts/$(attemptId)).data;
     }
     function englishCertAttemptOk(d, a) {
-      return a != null
-        && a.userId == uid()
+      return a.userId == uid()
+        && a.courseId == d.courseId
         && a.levelId == d.levelId
         && a.score == d.score
         && a.totalQuestions == d.totalQuestions
-        && a.percentage == d.percentage
-        && a.percentage >= 70;
+        && a.percentage == d.percentage;
     }
     function englishCertProgressData(levelId) {
-      return get(/databases/$(database)/documents/progress/$(uid() + '__english-course-' + levelId)).data;
+      return get(/databases/$(database)/documents/progress/$(uid() + '__english-course-' + (levelId in ['level-1', 'level-2'] ? levelId : 'speak'))).data;
     }
     function englishCertLessonsDone(levelId, p) {
-      return p != null
-        && p.lessonsRead is list
-        && (levelId == 'level-1'
-          ? p.lessonsRead.hasAll(['alphabet-sounds', 'greetings', 'introducing-yourself', 'numbers-time-days', 'my-family-my-home', 'daily-routine', 'simple-present', 'simple-past', 'asking-questions', 'shopping-market', 'directions-places', 'picture-description-basics'])
-          : p.lessonsRead.hasAll(['present-continuous', 'future-plans', 'making-comparisons', 'giving-opinions', 'talking-on-the-phone', 'invitations-suggestions', 'past-experiences', 'everyday-problems', 'ordering-food', 'talking-about-travel', 'talking-about-weather', 'short-story']));
+      return levelId == 'level-1'
+        ? p.lessonsRead.hasAll(['alphabet-sounds', 'greetings', 'introducing-yourself', 'numbers-time-days', 'my-family-my-home', 'daily-routine', 'simple-present', 'simple-past', 'asking-questions', 'shopping-market', 'directions-places', 'picture-description-basics'])
+        : levelId == 'level-2'
+          ? p.lessonsRead.hasAll(['present-continuous', 'future-plans', 'making-comparisons', 'giving-opinions', 'talking-on-the-phone', 'invitations-suggestions', 'past-experiences', 'everyday-problems', 'ordering-food', 'talking-about-travel', 'talking-about-weather', 'short-story'])
+          : p.lessonsRead.hasAll([levelId + '-1', levelId + '-2', levelId + '-3']);
     }
     match /certificates/{certificateId} {
       allow read: if signedIn()
-        && (certificateId == uid() + '_level-1'
-            || certificateId == uid() + '_level-2'
+        && (certificateId in [uid() + '_level-1', uid() + '_level-2', uid() + '_greetings', uid() + '_introducing-yourself']
             || isModerator());
       allow create: if signedIn() && callerActive()
         && certificateId == uid() + '_' + request.resource.data.levelId
         && request.resource.data.keys().hasOnly(['certificateId', 'userId', 'courseId', 'levelId', 'attemptId', 'recipientName', 'score', 'totalQuestions', 'percentage', 'issuedAt', 'verifyUrl'])
-        && request.resource.data.certificateId.matches('^EV-ENG[12]-[A-Z0-9]{6}$')
+        && request.resource.data.certificateId.matches('^EV-(ENG[12]|SPK)-[A-Z0-9]{6}$')
         && request.resource.data.userId == uid()
-        && englishExamShapeOk(request.resource.data)
+        && courseExamShapeOk(request.resource.data)
         && request.resource.data.recipientName is string
         && request.resource.data.percentage >= 70
         && request.resource.data.issuedAt is timestamp
-        && request.resource.data.verifyUrl == 'https://eduvelto.com/english-course/certificate'
+        && request.resource.data.verifyUrl == 'https://eduvelto.com/english-course/' + (request.resource.data.courseId == 'speak' ? 'speak/certificate' : 'certificate')
         && englishCertAttemptOk(request.resource.data, englishCertAttemptData(request.resource.data.attemptId))
         && englishCertLessonsDone(request.resource.data.levelId, englishCertProgressData(request.resource.data.levelId));
     }
