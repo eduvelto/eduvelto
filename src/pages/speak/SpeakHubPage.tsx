@@ -356,6 +356,22 @@ export default function SpeakHubPage() {
             {lang === 'bn' ? 'অনুশীলন করুন' : 'Practise'}
           </LinkButton>
         </Card>
+        {/* Spoken certificate (2 Dec 2026): finish a unit + 70% in
+            its final test to earn Eduvelto's official
+            course-completion certificate. */}
+        <Card>
+          <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 16, marginBottom: 6 }}>
+            {lang === 'bn' ? 'সার্টিফিকেট' : 'Certificate'}
+          </div>
+          <p style={{ margin: '0 0 10px', color: 'var(--muted)', fontSize: 14, lineHeight: 1.7 }}>
+            {lang === 'bn'
+              ? 'ইউনিটের সব পাঠ শেষ করে চূড়ান্ত পরীক্ষায় ৭০% পেলেই Eduvelto-র অফিসিয়াল কোর্স-সমাপনী সার্টিফিকেট পাবেন।'
+              : 'Finish all lessons of a unit and score 70% in its final test to earn Eduvelto’s official course-completion certificate.'}
+          </p>
+          <LinkButton to="/english-course/speak/certificate" variant="outline">
+            {lang === 'bn' ? 'সার্টিফিকেট দেখুন' : 'See the certificate'}
+          </LinkButton>
+        </Card>
       </div>
 
       <div style={{ marginTop: 28 }}>

@@ -158,6 +158,8 @@ const SpeakLessonPage = lazy(() => import('./pages/speak/SpeakLessonPage'));
 const SpeakGuidebookPage = lazy(() => import('./pages/speak/SpeakGuidebookPage'));
 const SpeakReviewPage = lazy(() => import('./pages/speak/SpeakReviewPage'));
 const SpeakPlacementPage = lazy(() => import('./pages/speak/SpeakPlacementPage'));
+const SpeakExamPage = lazy(() => import('./pages/speak/SpeakExamPage'));
+const SpeakCertificatePage = lazy(() => import('./pages/speak/SpeakCertificatePage'));
 const SpeakDailyPage = lazy(() => import('./pages/speak/SpeakDailyPage'));
 const SpeakRoleplayPage = lazy(() => import('./pages/speak/SpeakRoleplayPage'));
 const SpeakShopPage = lazy(() => import('./pages/speak/SpeakShopPage'));
@@ -900,6 +902,8 @@ export default function App() {
         <Route path="english-course/speak/guidebook/greetings" element={<SpeakGuidebookPage unit="greetings" />} />
         <Route path="english-course/speak/review" element={<SpeakReviewPage />} />
         <Route path="english-course/speak/placement" element={<SpeakPlacementPage />} />
+        <Route path="english-course/speak/exam/greetings" element={<SpeakExamPage unit="greetings" />} />
+        <Route path="english-course/speak/certificate" element={<SpeakCertificatePage />} />
         <Route path="english-course/speak/daily" element={<SpeakDailyPage />} />
         <Route path="english-course/speak/roleplay" element={<SpeakRoleplayPage />} />
         <Route path="english-course/speak/shop" element={<SpeakShopPage />} />
@@ -1296,7 +1300,8 @@ export default function App() {
         <Route path="terms" element={<TermsPage />} />
         {/* Brand-SEO wave 1 (24 Nov 2026, F-08): trust/policy pages
             Google expects — editorial policy, content accuracy,
-            certificate policy (no certificates of any kind) and
+            certificate policy (quiz + Academy + Speak certificates;
+            none is a government/academic credential) and
             disclaimer. All linked from the footer. */}
         <Route path="editorial-policy" element={<EditorialPolicyPage />} />
         <Route path="content-accuracy" element={<ContentAccuracyPage />} />

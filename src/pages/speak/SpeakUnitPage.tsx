@@ -30,6 +30,8 @@ export default function SpeakUnitPage({ unit: unitSlug }: { unit: string }) {
   }
 
   let locked = false;
+  const doneCount = unit.lessons.filter((l) => state.completedLessons.includes(l.id)).length;
+  const allDone = doneCount === unit.lessons.length;
   return (
     <PageShell
       titleBn={`ইউনিট ${unit.order} · ${unit.titleBn}`}
@@ -91,6 +93,34 @@ export default function SpeakUnitPage({ unit: unitSlug }: { unit: string }) {
           );
         })}
       </div>
+      {/* Final test + certificate (2 Dec 2026, Spoken certificate):
+          the test unlocks when every lesson of the unit is done;
+          70% in the test earns the official course-completion
+          certificate. */}
+      <Card>
+        <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 17 }}>
+          {lang === 'bn' ? 'চূড়ান্ত পরীক্ষা ও সার্টিফিকেট' : 'Final test & certificate'}
+        </div>
+        <p style={{ margin: '6px 0 12px', color: 'var(--muted)', fontSize: 14, lineHeight: 1.7 }}>
+          {allDone
+            ? lang === 'bn'
+              ? 'সব পাঠ শেষ! এখন চূড়ান্ত পরীক্ষা দিন — ২০টি MCQ, ৭০% পেলেই Spoken সার্টিফিকেট পাবেন।'
+              : 'All lessons done! Now take the final test — 20 MCQs, and 70% earns the Spoken certificate.'
+            : lang === 'bn'
+              ? `চূড়ান্ত পরীক্ষা খুলবে যখন এই ইউনিটের সব পাঠ শেষ হবে (${doneCount}/${unit.lessons.length}টি শেষ হয়েছে)।`
+              : `The final test unlocks when all lessons of this unit are done (${doneCount}/${unit.lessons.length} done).`}
+        </p>
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+          {allDone ? (
+            <LinkButton to={`/english-course/speak/exam/${unit.slug}`} variant="primary">
+              {lang === 'bn' ? 'চূড়ান্ত পরীক্ষা দিন' : 'Take the final test'}
+            </LinkButton>
+          ) : null}
+          <LinkButton to="/english-course/speak/certificate" variant="outline">
+            {lang === 'bn' ? 'সার্টিফিকেট দেখুন' : 'See the certificate'}
+          </LinkButton>
+        </div>
+      </Card>
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 24 }}>
         <LinkButton to={`/english-course/speak/guidebook/${unit.slug}`} variant="outline">
           {lang === 'bn' ? 'গাইডবুক — মূল বাক্য ও নিয়ম' : 'Guidebook — key phrases and rules'}

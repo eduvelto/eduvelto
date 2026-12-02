@@ -2103,26 +2103,27 @@ service cloud.firestore {
             && request.resource.data.answers.size() == resource.data.answers.size());
     }
 
-    // ---------- English Course examAttempts + certificates (Day 3, 1 Dec 2026)
+    // ---------- English Course + Speak examAttempts + certificates
+    // (Day 3, 1 Dec 2026; Speak added 2 Dec 2026)
     // examAttempts: create-only; the learner can never rewrite a score —
     // the exact keys, the 20-question total, the percentage math
     // (percentage == score * 5), passed (>= 60%) and certificateEligible
     // (>= 70%) are all re-checked here. No update/delete.
-    // Shared shape (both rules): english course, level 1 or 2, and the
-    // percentage math — the attempt's own create rule additionally
-    // pins totalQuestions == 20 and score <= 20.
-    function englishExamShapeOk(d) {
-      return d.courseId == 'english'
-        && d.levelId in ['level-1', 'level-2']
-        && d.percentage is int
-        && d.percentage == d.score * 5;
+    // Shared shape (both rules): english course level 1 or 2, or the
+    // Speak course unit 'greetings', and the percentage math — the
+    // attempt's own create rule additionally pins totalQuestions == 20
+    // and score <= 20.
+    function courseExamShapeOk(d) {
+      return d.percentage is int
+        && d.percentage == d.score * 5
+        && (d.courseId == 'english' ? d.levelId in ['level-1', 'level-2'] : d.courseId == 'speak' && d.levelId == 'greetings');
     }
     match /users/{userId}/examAttempts/{attemptId} {
       allow read: if isOwner(userId) || isModerator();
       allow create: if isOwner(userId) && callerActive()
         && request.resource.data.keys().hasOnly(['userId', 'courseId', 'levelId', 'score', 'totalQuestions', 'percentage', 'passed', 'attemptedAt', 'attemptNumber', 'certificateEligible'])
         && request.resource.data.userId == userId
-        && englishExamShapeOk(request.resource.data)
+        && courseExamShapeOk(request.resource.data)
         && request.resource.data.score is int
         && request.resource.data.score >= 0
         && request.resource.data.totalQuestions == 20
@@ -2135,20 +2136,27 @@ service cloud.firestore {
     }
 
     // certificates: one per learner per level (doc id <uid>_<levelId>,
-    // display ID EV-ENG[12]-XXXXXX). Create requires a real exam
-    // attempt at >= 70% naming this level + score, and all 12 lesson
-    // slugs of the level in the learner's progress lessonsRead
-    // (progress writes are loose, so size alone is NOT proof —
-    // hasAll on the real slugs is). No update/delete: a certificate
-    // is never rewritten. The attempt/progress gets are fetched ONCE
-    // here and passed in; the exists-guards short-circuit before
-    // any get(), so a missing doc denies cleanly.
+    // display ID EV-ENG[12]-XXXXXX for English, EV-SPK-XXXXXX for
+    // Speak). The rule checks the ID family/format only; the
+    // prefix<->course pairing is enforced by the app's ID builders
+    // (buildEnglishCertificateId / buildSpeakCertificateId) — a
+    // per-course regex in the rule costs ~650 compiled bytes the file
+    // no longer has (limit 256,000; see the step17 probe).
+    // Create requires a real exam attempt at >= 70% naming
+    // this level + score, and all lesson slugs of the level in the
+    // learner's progress lessonsRead (progress writes are loose, so
+    // size alone is NOT proof — hasAll on the real slugs is). No
+    // update/delete: a certificate is never rewritten. The
+    // attempt/progress gets are fetched ONCE here and passed in; the
+    // exists-guards short-circuit before any get(), so a missing doc
+    // denies cleanly.
     function englishCertAttemptData(attemptId) {
       return get(/databases/$(database)/documents/users/$(uid())/examAttempts/$(attemptId)).data;
     }
     function englishCertAttemptOk(d, a) {
       return a != null
         && a.userId == uid()
+        && a.courseId == d.courseId
         && a.levelId == d.levelId
         && a.score == d.score
         && a.totalQuestions == d.totalQuestions
@@ -2156,31 +2164,35 @@ service cloud.firestore {
         && a.percentage >= 70;
     }
     function englishCertProgressData(levelId) {
-      return get(/databases/$(database)/documents/progress/$(uid() + '__english-course-' + levelId)).data;
+      // Speak progress lives in the 'english-course-speak' subject
+      // doc, not 'english-course-greetings'.
+      return get(/databases/$(database)/documents/progress/$(uid() + '__english-course-' + (levelId == 'greetings' ? 'speak' : levelId))).data;
     }
     function englishCertLessonsDone(levelId, p) {
       return p != null
         && p.lessonsRead is list
         && (levelId == 'level-1'
           ? p.lessonsRead.hasAll(['alphabet-sounds', 'greetings', 'introducing-yourself', 'numbers-time-days', 'my-family-my-home', 'daily-routine', 'simple-present', 'simple-past', 'asking-questions', 'shopping-market', 'directions-places', 'picture-description-basics'])
-          : p.lessonsRead.hasAll(['present-continuous', 'future-plans', 'making-comparisons', 'giving-opinions', 'talking-on-the-phone', 'invitations-suggestions', 'past-experiences', 'everyday-problems', 'ordering-food', 'talking-about-travel', 'talking-about-weather', 'short-story']));
+          : levelId == 'level-2'
+            ? p.lessonsRead.hasAll(['present-continuous', 'future-plans', 'making-comparisons', 'giving-opinions', 'talking-on-the-phone', 'invitations-suggestions', 'past-experiences', 'everyday-problems', 'ordering-food', 'talking-about-travel', 'talking-about-weather', 'short-story'])
+            : p.lessonsRead.hasAll(['greetings-1', 'greetings-2', 'greetings-3']));
     }
     match /certificates/{certificateId} {
       // Rules strings have no startsWith; the doc id is <uid>_<levelId>
-      // and levels are enumerated (englishExamShapeOk allows level-1
-      // and level-2 only), so exact equality is the read check.
+      // and levels are enumerated (courseExamShapeOk allows level-1,
+      // level-2 and Speak 'greetings' only), so exact equality is
+      // the read check.
       // signedIn() first: uid() is null for guests and string
       // concatenation with null errors.
       allow read: if signedIn()
-        && (certificateId == uid() + '_level-1'
-            || certificateId == uid() + '_level-2'
+        && (certificateId in [uid() + '_level-1', uid() + '_level-2', uid() + '_greetings']
             || isModerator());
       allow create: if signedIn() && callerActive()
         && certificateId == uid() + '_' + request.resource.data.levelId
         && request.resource.data.keys().hasOnly(['certificateId', 'userId', 'courseId', 'levelId', 'attemptId', 'recipientName', 'score', 'totalQuestions', 'percentage', 'issuedAt', 'verifyUrl'])
-        && request.resource.data.certificateId.matches('^EV-ENG[12]-[A-Z0-9]{6}$')
+        && request.resource.data.certificateId.matches('^EV-(ENG[12]|SPK)-[A-Z0-9]{6}$')
         && request.resource.data.userId == uid()
-        && englishExamShapeOk(request.resource.data)
+        && courseExamShapeOk(request.resource.data)
         && request.resource.data.recipientName is string
         // score/totalQuestions bounds are NOT re-checked here: the
         // attempt binding below ties them to a real attempt, and the
@@ -2188,7 +2200,7 @@ service cloud.firestore {
         // totalQuestions == 20 and the percentage math there.
         && request.resource.data.percentage >= 70
         && request.resource.data.issuedAt is timestamp
-        && request.resource.data.verifyUrl == 'https://eduvelto.com/english-course/certificate'
+        && request.resource.data.verifyUrl == 'https://eduvelto.com/english-course/' + (request.resource.data.courseId == 'speak' ? 'speak/certificate' : 'certificate')
         && englishCertAttemptOk(request.resource.data, englishCertAttemptData(request.resource.data.attemptId))
         && englishCertLessonsDone(request.resource.data.levelId, englishCertProgressData(request.resource.data.levelId));
     }

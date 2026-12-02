@@ -1739,6 +1739,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/english-course/speak/roleplay" />
   </url>
   <url>
+    <loc>https://eduvelto.com/bn/english-course/speak/exam/greetings</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/english-course/speak/exam/greetings" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/english-course/speak/exam/greetings" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/english-course/speak/exam/greetings" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/english-course/speak/certificate</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/english-course/speak/certificate" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/english-course/speak/certificate" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/english-course/speak/certificate" />
+  </url>
+  <url>
     <loc>https://eduvelto.com/bn/english-course/speak/shop</loc>
     <lastmod>2026-12-02</lastmod>
     <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/english-course/speak/shop" />

@@ -416,6 +416,9 @@ export const PRERENDER_STATIC_PATHS = [
   '/english-course/speak/placement',
   '/english-course/speak/daily',
   '/english-course/speak/roleplay',
+  // Spoken certificate (2 Dec 2026): final exam + certificate page.
+  '/english-course/speak/exam/greetings',
+  '/english-course/speak/certificate',
   '/english-course/speak/shop',
   '/english-course/speak/games',
   '/english-course/speak/games/word-matching',

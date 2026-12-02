@@ -1030,8 +1030,10 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
   },
   // Trust pages (24 Nov 2026, brand-SEO wave 1, F-08): the four
   // policy pages Google expects — editorial policy, content
-  // accuracy, certificate policy (plain: no certificates of any
-  // kind) and disclaimer. Each has a real page + footer link.
+  // accuracy, certificate policy (which certificates Eduvelto
+  // issues — quiz, Academy, Speak — and that none is a
+  // government/academic credential) and disclaimer. Each has a
+  // real page + footer link.
   '/editorial-policy': {
     title: 'সম্পাদকীয় নীতি | Eduvelto',
     description:
@@ -1055,11 +1057,11 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
   '/certificate-policy': {
     title: 'সার্টিফিকেট নীতি | Eduvelto',
     description:
-      'Eduvelto কোনো সার্টিফিকেট দেয় না — অনুশীলন পরীক্ষার নম্বর শুধু নিজের মূল্যায়নের জন্য।',
+      'Eduvelto কোন কোন সার্টিফিকেট দেয় — কুইজ, ইংরেজি কোর্স ও Speak কোর্স-সমাপনী সার্টিফিকেট — এবং এর কোনোটিই সরকারি বা একাডেমিক সার্টিফিকেট নয়।',
     crumb: 'সার্টিফিকেট নীতি',
     titleEn: 'Certificate Policy | Eduvelto',
     descriptionEn:
-      'Eduvelto issues no certificates — practice test scores are for self-assessment only.',
+      'Which certificates Eduvelto issues — quiz, English Course and Speak course-completion certificates — and that none is a government or academic credential.',
     crumbEn: 'Certificate Policy',
   },
   '/disclaimer': {
@@ -1802,6 +1804,27 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
     descriptionEn:
       'Greetings unit placement test — pass and Unit 1 is complete. Completely free. Eduvelto.',
     crumbEn: 'Placement Test',
+  },
+  // Spoken certificate (2 Dec 2026): final test + certificate page.
+  '/english-course/speak/exam/greetings': {
+    title: 'চূড়ান্ত পরীক্ষা — শুভেচ্ছা — Eduvelto Speak | Eduvelto',
+    description:
+      'শুভেচ্ছা ইউনিটের চূড়ান্ত পরীক্ষা — ২০টি MCQ। ৭০% পেলে Spoken সার্টিফিকেটের জন্য যোগ্য হবেন। সম্পূর্ণ ফ্রি। Eduvelto।',
+    crumb: 'চূড়ান্ত পরীক্ষা',
+    titleEn: 'Final Test — Greetings — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'Greetings unit final test — 20 MCQs. Score 70% to qualify for the Spoken certificate. Completely free. Eduvelto.',
+    crumbEn: 'Final Test',
+  },
+  '/english-course/speak/certificate': {
+    title: 'Spoken সার্টিফিকেট — Eduvelto Speak | Eduvelto',
+    description:
+      'Eduvelto Speak-এর অফিসিয়াল কোর্স-সমাপনী সার্টিফিকেট — সব পাঠ শেষ করে চূড়ান্ত পরীক্ষায় ৭০% পেলেই পাবেন। সরকারি বা একাডেমিক সার্টিফিকেট নয়। Eduvelto।',
+    crumb: 'সার্টিফিকেট',
+    titleEn: 'Spoken Certificate — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'Eduvelto Speak official course-completion certificate — finish all lessons and score 70% in the final test. Not a government or academic credential. Eduvelto.',
+    crumbEn: 'Certificate',
   },
   // Eduvelto Speak Phase B (1 Dec 2026): Daily Challenge, roleplay,
   // shop, games hub + 8 games. Static strings only.
