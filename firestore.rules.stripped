@@ -1192,7 +1192,7 @@ service cloud.firestore {
     function courseExamShapeOk(d) {
       return d.percentage is int
         && d.percentage == d.score * 5
-        && (d.courseId == 'english' ? d.levelId in ['level-1', 'level-2'] : d.courseId == 'speak' && d.levelId in ['greetings', 'introducing-yourself', 'numbers-time-days', 'my-family-my-home', 'daily-routine']);
+        && (d.courseId == 'english' ? d.levelId in ['level-1', 'level-2'] : d.courseId == 'speak' && d.levelId in ['greetings', 'introducing-yourself', 'numbers-time-days', 'my-family-my-home', 'daily-routine', 'simple-present', 'simple-past', 'asking-questions']);
     }
     match /users/{userId}/examAttempts/{attemptId} {
       allow read: if isOwner(userId) || isModerator();
@@ -1233,7 +1233,7 @@ service cloud.firestore {
     }
     match /certificates/{certificateId} {
       allow read: if signedIn()
-        && (certificateId in [uid() + '_level-1', uid() + '_level-2', uid() + '_greetings', uid() + '_introducing-yourself', uid() + '_numbers-time-days', uid() + '_my-family-my-home', uid() + '_daily-routine']
+        && (certificateId in [uid() + '_level-1', uid() + '_level-2', uid() + '_greetings', uid() + '_introducing-yourself', uid() + '_numbers-time-days', uid() + '_my-family-my-home', uid() + '_daily-routine', uid() + '_simple-present', uid() + '_simple-past', uid() + '_asking-questions']
             || isModerator());
       allow create: if signedIn() && callerActive()
         && certificateId == uid() + '_' + request.resource.data.levelId
@@ -1254,15 +1254,18 @@ service cloud.firestore {
     function quizReceiptAttemptData(attemptId) {
       return get(/databases/$(database)/documents/users/$(uid())/quizAttempts/$(attemptId)).data;
     }
+    function quizReceiptAttemptOk(quizId, a) {
+      return a.status == 'submitted'
+        && a.quizId == quizId
+        && a.userId == uid();
+    }
     function hasFreshReceipt(quizId, receipt) {
       return signedIn() && callerActive()
         && receipt.createdAt > request.time - duration.value(10, 'm')
         && receipt.createdAt <= request.time
         && receipt.attemptId is string
         && exists(/databases/$(database)/documents/users/$(uid())/quizAttempts/$(receipt.attemptId))
-        && quizReceiptAttemptData(receipt.attemptId).status == 'submitted'
-        && quizReceiptAttemptData(receipt.attemptId).quizId == quizId
-        && quizReceiptAttemptData(receipt.attemptId).userId == uid();
+        && quizReceiptAttemptOk(quizId, quizReceiptAttemptData(receipt.attemptId));
     }
     match /quizKeys/{quizId} {
       allow read: if isModerator()
@@ -2227,27 +2230,32 @@ service cloud.firestore {
     function nuQuestionData(questionId) {
       return get(/databases/$(database)/documents/nuQuestions/$(questionId)).data;
     }
+    function nuQuestionUnderReviewOk(q) {
+      return q.status == 'under_review'
+        && q.reviewedBy == uid();
+    }
+    function nuQuestionDraftVersionOk(version, q) {
+      return q.status == 'draft'
+        && q.version == version;
+    }
     match /nuQuestionDraftKeys/{questionId} {
       allow read: if isAdmin() || (isVerifiedTeacher() && resource.data.createdBy == uid())
         || (isVerifiedTeacher()
             && exists(/databases/$(database)/documents/nuQuestions/$(questionId))
-            && nuQuestionData(questionId).status == 'under_review'
-            && nuQuestionData(questionId).reviewedBy == uid());
+            && nuQuestionUnderReviewOk(nuQuestionData(questionId)));
       allow create: if (isAdmin() || isVerifiedTeacher())
         && request.resource.data.questionId == questionId
         && request.resource.data.createdBy == uid()
         && isValidNuQuestionDraftKey(request.resource.data)
         && exists(/databases/$(database)/documents/nuQuestions/$(questionId))
-        && nuQuestionData(questionId).status == 'draft'
-        && nuQuestionData(questionId).version == request.resource.data.version;
+        && nuQuestionDraftVersionOk(request.resource.data.version, nuQuestionData(questionId));
       allow update: if adminOrOwnTeacher()
         && request.resource.data.questionId == questionId
         && request.resource.data.version == resource.data.version
         && sameCreator()
         && isValidNuQuestionDraftKey(request.resource.data)
         && exists(/databases/$(database)/documents/nuQuestions/$(questionId))
-        && nuQuestionData(questionId).status == 'draft'
-        && nuQuestionData(questionId).version == request.resource.data.version;
+        && nuQuestionDraftVersionOk(request.resource.data.version, nuQuestionData(questionId));
     }
     match /nuQuestionBundles/{bundleId} {
       allow read: if (signedIn() && resource.data.status == 'published') || isAdmin();
@@ -2349,6 +2357,12 @@ service cloud.firestore {
         && request.resource.data.status in ['in_progress', 'submitted'];
       allow delete: if isOwner(uid) && resource.data.status == 'submitted';
     }
+    function nuReviewQuestionOk(d, q) {
+      return q.createdBy != uid()
+        && d.questionVersion == q.version
+        && q.status == 'under_review'
+        && q.reviewedBy == uid();
+    }
     function validNuReviewCreate(d) {
       return (isAdmin() || isVerifiedTeacher())
         && d.reviewerId == uid()
@@ -2359,11 +2373,8 @@ service cloud.firestore {
         && (d.decision == 'approved'
             || d.get('reason', '').size() >= 10)
         && exists(/databases/$(database)/documents/nuQuestions/$(d.questionId))
-        && nuQuestionData(d.questionId).createdBy != uid()
         && d.questionVersion is int
-        && d.questionVersion == nuQuestionData(d.questionId).version
-        && nuQuestionData(d.questionId).status == 'under_review'
-        && nuQuestionData(d.questionId).reviewedBy == uid()
+        && nuReviewQuestionOk(d, nuQuestionData(d.questionId))
         && d.checks is map
         && d.checks.questionCorrect is bool
         && d.checks.correctAnswerCorrect is bool
@@ -2376,6 +2387,10 @@ service cloud.firestore {
       allow read: if isAdmin() || (signedIn() && resource.data.reviewerId == uid());
       allow create: if validNuReviewCreate(request.resource.data);
     }
+    function nuPublicationQuestionOk(version, action, q) {
+      return q.version == version
+        && q.status == action;
+    }
     match /nuPublications/{publicationId} {
       allow read: if isAdmin();
       allow create: if isAdmin()
@@ -2386,11 +2401,7 @@ service cloud.firestore {
         && request.resource.data.questionId is string
         && request.resource.data.questionVersion is int
         && exists(/databases/$(database)/documents/nuQuestions/$(request.resource.data.questionId))
-        && request.resource.data.questionVersion == nuQuestionData(request.resource.data.questionId).version
-        && ((request.resource.data.action == 'published'
-             && nuQuestionData(request.resource.data.questionId).status == 'published')
-            || (request.resource.data.action == 'withdrawn'
-             && nuQuestionData(request.resource.data.questionId).status == 'withdrawn'));
+        && nuPublicationQuestionOk(request.resource.data.questionVersion, request.resource.data.action, nuQuestionData(request.resource.data.questionId));
     }
     match /nuNotices/{noticeId} {
       allow read: if resource.data.status == 'published' || isAdmin();

@@ -2128,14 +2128,15 @@ service cloud.firestore {
     // (>= 70%) are all re-checked here. No update/delete.
     // Shared shape (both rules): english course level 1 or 2, or the
     // Speak course units 'greetings', 'introducing-yourself',
-    // 'numbers-time-days', 'my-family-my-home' and 'daily-routine'
-    // (Batch 2, 2 Dec 2026), and the percentage math — the attempt's
-    // own create rule additionally pins totalQuestions == 20 and
-    // score <= 20.
+    // 'numbers-time-days', 'my-family-my-home', 'daily-routine',
+    // 'simple-present', 'simple-past' and 'asking-questions'
+    // (Speak units 1–8; Batch 3, 2 Dec 2026), and the percentage math
+    // — the attempt's own create rule additionally pins
+    // totalQuestions == 20 and score <= 20.
     function courseExamShapeOk(d) {
       return d.percentage is int
         && d.percentage == d.score * 5
-        && (d.courseId == 'english' ? d.levelId in ['level-1', 'level-2'] : d.courseId == 'speak' && d.levelId in ['greetings', 'introducing-yourself', 'numbers-time-days', 'my-family-my-home', 'daily-routine']);
+        && (d.courseId == 'english' ? d.levelId in ['level-1', 'level-2'] : d.courseId == 'speak' && d.levelId in ['greetings', 'introducing-yourself', 'numbers-time-days', 'my-family-my-home', 'daily-routine', 'simple-present', 'simple-past', 'asking-questions']);
     }
     match /users/{userId}/examAttempts/{attemptId} {
       allow read: if isOwner(userId) || isModerator();
@@ -2215,7 +2216,7 @@ service cloud.firestore {
     match /certificates/{certificateId} {
       // Rules strings have no startsWith; the doc id is <uid>_<levelId>
       // and levels are enumerated (courseExamShapeOk allows level-1,
-      // level-2 and Speak units 1–5), so exact equality is the read
+      // level-2 and Speak units 1–8), so exact equality is the read
       // check. (A matches() regex with a runtime-built pattern was
       // tried 2 Dec 2026 and ERRORS in the emulator — regex patterns
       // must be literals here — so the explicit list stays despite
@@ -2223,7 +2224,7 @@ service cloud.firestore {
       // signedIn() first: uid() is null for guests and string
       // concatenation with null errors.
       allow read: if signedIn()
-        && (certificateId in [uid() + '_level-1', uid() + '_level-2', uid() + '_greetings', uid() + '_introducing-yourself', uid() + '_numbers-time-days', uid() + '_my-family-my-home', uid() + '_daily-routine']
+        && (certificateId in [uid() + '_level-1', uid() + '_level-2', uid() + '_greetings', uid() + '_introducing-yourself', uid() + '_numbers-time-days', uid() + '_my-family-my-home', uid() + '_daily-routine', uid() + '_simple-present', uid() + '_simple-past', uid() + '_asking-questions']
             || isModerator());
       allow create: if signedIn() && callerActive()
         && certificateId == uid() + '_' + request.resource.data.levelId
@@ -2263,15 +2264,22 @@ service cloud.firestore {
     // read): the exists-guard at the call site short-circuits
     // before the get(). The anchor attempt is fetched per check
     // below, keyed by receipt.attemptId.
+    // D2 diet (2 Dec 2026, Speak Batch 3): hasFreshReceipt called
+    // quizReceiptAttemptData 3× — every call inlines the get() at
+    // compile time. The anchor is now fetched ONCE and passed to a
+    // small field-check helper. Same checks, same guards.
+    function quizReceiptAttemptOk(quizId, a) {
+      return a.status == 'submitted'
+        && a.quizId == quizId
+        && a.userId == uid();
+    }
     function hasFreshReceipt(quizId, receipt) {
       return signedIn() && callerActive()
         && receipt.createdAt > request.time - duration.value(10, 'm')
         && receipt.createdAt <= request.time
         && receipt.attemptId is string
         && exists(/databases/$(database)/documents/users/$(uid())/quizAttempts/$(receipt.attemptId))
-        && quizReceiptAttemptData(receipt.attemptId).status == 'submitted'
-        && quizReceiptAttemptData(receipt.attemptId).quizId == quizId
-        && quizReceiptAttemptData(receipt.attemptId).userId == uid();
+        && quizReceiptAttemptOk(quizId, quizReceiptAttemptData(receipt.attemptId));
     }
     match /quizKeys/{quizId} {
       // The receipt is fetched ONCE here and passed in (same
@@ -3837,27 +3845,38 @@ service cloud.firestore {
     function nuQuestionData(questionId) {
       return get(/databases/$(database)/documents/nuQuestions/$(questionId)).data;
     }
+    // D2 diet (2 Dec 2026, Speak Batch 3): the three
+    // nuQuestionDraftKeys rules each called nuQuestionData 2× —
+    // every call inlines the get() at compile time. Each anchor is
+    // now fetched ONCE and passed to a small field-check helper.
+    // Same checks, same guards (the fetch stays after the
+    // exists()-guard in the && chain).
+    function nuQuestionUnderReviewOk(q) {
+      return q.status == 'under_review'
+        && q.reviewedBy == uid();
+    }
+    function nuQuestionDraftVersionOk(version, q) {
+      return q.status == 'draft'
+        && q.version == version;
+    }
     match /nuQuestionDraftKeys/{questionId} {
       allow read: if isAdmin() || (isVerifiedTeacher() && resource.data.createdBy == uid())
         || (isVerifiedTeacher()
             && exists(/databases/$(database)/documents/nuQuestions/$(questionId))
-            && nuQuestionData(questionId).status == 'under_review'
-            && nuQuestionData(questionId).reviewedBy == uid());
+            && nuQuestionUnderReviewOk(nuQuestionData(questionId)));
       allow create: if (isAdmin() || isVerifiedTeacher())
         && request.resource.data.questionId == questionId
         && request.resource.data.createdBy == uid()
         && isValidNuQuestionDraftKey(request.resource.data)
         && exists(/databases/$(database)/documents/nuQuestions/$(questionId))
-        && nuQuestionData(questionId).status == 'draft'
-        && nuQuestionData(questionId).version == request.resource.data.version;
+        && nuQuestionDraftVersionOk(request.resource.data.version, nuQuestionData(questionId));
       allow update: if adminOrOwnTeacher()
         && request.resource.data.questionId == questionId
         && request.resource.data.version == resource.data.version
         && sameCreator()
         && isValidNuQuestionDraftKey(request.resource.data)
         && exists(/databases/$(database)/documents/nuQuestions/$(questionId))
-        && nuQuestionData(questionId).status == 'draft'
-        && nuQuestionData(questionId).version == request.resource.data.version;
+        && nuQuestionDraftVersionOk(request.resource.data.version, nuQuestionData(questionId));
     }
 
     // nuQuestionBundles (§19.3.3): the student-facing layer (questions
@@ -4037,6 +4056,17 @@ service cloud.firestore {
     // the rules below pin who may write the records and that they
     // can never change.
     // validNuReviewCreate(d) — compaction 27 Nov 2026: the create allow below, extracted verbatim with request.resource.data -> d (pure substitution; semantics identical).
+    // D2 diet (2 Dec 2026, Speak Batch 3): the four
+    // nuQuestionData(d.questionId) calls each inline the get() at
+    // compile time. The anchor is now fetched ONCE (after the
+    // exists()-guard) and passed to a small field-check helper.
+    // Same checks, same guards.
+    function nuReviewQuestionOk(d, q) {
+      return q.createdBy != uid()
+        && d.questionVersion == q.version
+        && q.status == 'under_review'
+        && q.reviewedBy == uid();
+    }
     function validNuReviewCreate(d) {
       return (isAdmin() || isVerifiedTeacher())
         && d.reviewerId == uid()
@@ -4047,11 +4077,8 @@ service cloud.firestore {
         && (d.decision == 'approved'
             || d.get('reason', '').size() >= 10)
         && exists(/databases/$(database)/documents/nuQuestions/$(d.questionId))
-        && nuQuestionData(d.questionId).createdBy != uid()
         && d.questionVersion is int
-        && d.questionVersion == nuQuestionData(d.questionId).version
-        && nuQuestionData(d.questionId).status == 'under_review'
-        && nuQuestionData(d.questionId).reviewedBy == uid()
+        && nuReviewQuestionOk(d, nuQuestionData(d.questionId))
         && d.checks is map
         && d.checks.questionCorrect is bool
         && d.checks.correctAnswerCorrect is bool
@@ -4064,6 +4091,19 @@ service cloud.firestore {
       allow read: if isAdmin() || (signedIn() && resource.data.reviewerId == uid());
       allow create: if validNuReviewCreate(request.resource.data);
     }
+    // D2 diet (2 Dec 2026, Speak Batch 3): the three
+    // nuQuestionData(...) calls each inline the get() at compile
+    // time. The anchor is now fetched ONCE (after the
+    // exists()-guard) and passed to a small field-check helper.
+    // Same checks, same guards — the status check is written as
+    // q.status == action, which is exactly the old
+    // (published&&published)||(withdrawn&&withdrawn) once the
+    // action-in-['published','withdrawn'] check above it (same &&
+    // chain, evaluated first) holds.
+    function nuPublicationQuestionOk(version, action, q) {
+      return q.version == version
+        && q.status == action;
+    }
     match /nuPublications/{publicationId} {
       allow read: if isAdmin();
       allow create: if isAdmin()
@@ -4074,11 +4114,7 @@ service cloud.firestore {
         && request.resource.data.questionId is string
         && request.resource.data.questionVersion is int
         && exists(/databases/$(database)/documents/nuQuestions/$(request.resource.data.questionId))
-        && request.resource.data.questionVersion == nuQuestionData(request.resource.data.questionId).version
-        && ((request.resource.data.action == 'published'
-             && nuQuestionData(request.resource.data.questionId).status == 'published')
-            || (request.resource.data.action == 'withdrawn'
-             && nuQuestionData(request.resource.data.questionId).status == 'withdrawn'));
+        && nuPublicationQuestionOk(request.resource.data.questionVersion, request.resource.data.action, nuQuestionData(request.resource.data.questionId));
     }
 
     // nuNotices / nuCalendarEvents (§19.2.12): published notices only.
