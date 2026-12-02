@@ -25,14 +25,17 @@ import {
 } from '../speakCourse';
 
 describe('speak course data', () => {
-  it('has five units with three lessons each (Batch 2: Units 3–5, 2 Dec 2026)', () => {
-    expect(SPEAK_UNITS).toHaveLength(5);
+  it('has eight units with three lessons each (Batch 3: Units 6–8, 3 Dec 2026)', () => {
+    expect(SPEAK_UNITS).toHaveLength(8);
     expect(SPEAK_UNITS.map((u) => u.slug)).toEqual([
       'greetings',
       'introducing-yourself',
       'numbers-time-days',
       'my-family-my-home',
       'daily-routine',
+      'simple-present',
+      'simple-past',
+      'asking-questions',
     ]);
     const levels = new Map(SPEAK_UNITS.map((u) => [u.slug, u.level]));
     expect(levels.get('greetings')).toBe('beginner');
@@ -40,19 +43,22 @@ describe('speak course data', () => {
     expect(levels.get('numbers-time-days')).toBe('elementary');
     expect(levels.get('my-family-my-home')).toBe('elementary');
     expect(levels.get('daily-routine')).toBe('elementary');
+    expect(levels.get('simple-present')).toBe('elementary');
+    expect(levels.get('simple-past')).toBe('elementary');
+    expect(levels.get('asking-questions')).toBe('elementary');
     for (const unit of SPEAK_UNITS) {
       expect(unit.lessons).toHaveLength(3);
     }
   });
 
   it('levels exist and only levels with units are shown', () => {
-    // Level 1 has two units and Level 2 has three; later levels
+    // Level 1 has two units and Level 2 has six; later levels
     // have none yet, so the hub must not render their headings
     // (no empty placeholders).
     expect(SPEAK_LEVELS.map((l) => l.id)).toEqual(['beginner', 'elementary', 'intermediate', 'advanced']);
     const unitsByLevel = new Map(SPEAK_LEVELS.map((l) => [l.id, SPEAK_UNITS.filter((u) => u.level === l.id).length]));
     expect(unitsByLevel.get('beginner')).toBe(2);
-    expect(unitsByLevel.get('elementary')).toBe(3);
+    expect(unitsByLevel.get('elementary')).toBe(6);
     expect(unitsByLevel.get('intermediate')).toBe(0);
     expect(unitsByLevel.get('advanced')).toBe(0);
   });
@@ -73,16 +79,41 @@ describe('speak course data', () => {
     expect(speakLessonLocked(done2, 'numbers-time-days-1')).toBe(false);
     expect(speakLessonLocked(done2, 'numbers-time-days-2')).toBe(true);
     expect(speakLessonLocked(done2, 'my-family-my-home-1')).toBe(true);
+    // Units 1–5 done: Unit 6 lesson 1 opens, Unit 7 stays locked.
+    const done5 = [
+      ...done2,
+      'numbers-time-days-1', 'numbers-time-days-2', 'numbers-time-days-3',
+      'my-family-my-home-1', 'my-family-my-home-2', 'my-family-my-home-3',
+      'daily-routine-1', 'daily-routine-2', 'daily-routine-3',
+    ];
+    expect(speakLessonLocked(done5, 'simple-present-1')).toBe(false);
+    expect(speakLessonLocked(done5, 'simple-present-2')).toBe(true);
+    expect(speakLessonLocked(done5, 'simple-past-1')).toBe(true);
+    // Units 1–6 done: Unit 7 lesson 1 opens.
+    const done6 = [...done5, 'simple-present-1', 'simple-present-2', 'simple-present-3'];
+    expect(speakLessonLocked(done6, 'simple-past-1')).toBe(false);
+    expect(speakLessonLocked(done6, 'simple-past-2')).toBe(true);
+    expect(speakLessonLocked(done6, 'asking-questions-1')).toBe(true);
+    // Units 1–7 done: Unit 8 lesson 1 opens.
+    const done7 = [...done6, 'simple-past-1', 'simple-past-2', 'simple-past-3'];
+    expect(speakLessonLocked(done7, 'asking-questions-1')).toBe(false);
+    expect(speakLessonLocked(done7, 'asking-questions-2')).toBe(true);
     // First unfinished lesson is the current one.
     expect(speakCurrentLessonId([])).toBe('greetings-1');
     expect(speakCurrentLessonId(done1)).toBe('introducing-yourself-1');
     expect(speakCurrentLessonId(done2)).toBe('numbers-time-days-1');
+    expect(speakCurrentLessonId(done5)).toBe('simple-present-1');
+    expect(speakCurrentLessonId(done6)).toBe('simple-past-1');
+    expect(speakCurrentLessonId(done7)).toBe('asking-questions-1');
     expect(speakCurrentLessonId([
       'greetings-1', 'greetings-2', 'greetings-3',
       'introducing-yourself-1', 'introducing-yourself-2', 'introducing-yourself-3',
       'numbers-time-days-1', 'numbers-time-days-2', 'numbers-time-days-3',
       'my-family-my-home-1', 'my-family-my-home-2', 'my-family-my-home-3',
       'daily-routine-1', 'daily-routine-2', 'daily-routine-3',
+      'simple-present-1', 'simple-present-2', 'simple-present-3',
+      'simple-past-1', 'simple-past-2', 'simple-past-3',
+      'asking-questions-1', 'asking-questions-2', 'asking-questions-3',
     ])).toBeNull();
   });
 

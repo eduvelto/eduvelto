@@ -47,7 +47,10 @@ export type SpeakUnitId =
   | 'introducing-yourself'
   | 'numbers-time-days'
   | 'my-family-my-home'
-  | 'daily-routine';
+  | 'daily-routine'
+  | 'simple-present'
+  | 'simple-past'
+  | 'asking-questions';
 
 export const SPEAK_FINAL_TOTAL = 20;
 export const SPEAK_FINAL_PASS_MARK = 12; // 60%

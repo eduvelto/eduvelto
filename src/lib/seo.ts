@@ -2259,6 +2259,188 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
       'Daily Routine unit final test — 20 MCQs. Score 70% to qualify for the Spoken certificate. Completely free. Eduvelto.',
     crumbEn: 'Final Test',
   },
+  // Speak Batch 3 (3 Dec 2026): Units 6–8 — Simple Present;
+  // Simple Past; Asking Questions. Level 2 (Elementary).
+  '/english-course/speak/unit/simple-present': {
+    title: 'সাধারণ বর্তমান কাল — Eduvelto Speak | Eduvelto',
+    description:
+      'সাধারণ বর্তমান কাল ইউনিট — প্রতিদিনের অভ্যাস, he/she-এর সঙ্গে s/es আর চিরন্তন সত্য। তিনটি ছোট পাঠ। সম্পূর্ণ ফ্রি। Eduvelto।',
+    crumb: 'সাধারণ বর্তমান কাল',
+    titleEn: 'Simple Present — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'Simple Present unit — daily habits, he/she + s/es and eternal truths. Three tiny lessons. Completely free. Eduvelto.',
+    crumbEn: 'Simple Present',
+  },
+  '/english-course/speak/lesson/simple-present-1': {
+    title: 'অভ্যাসের বাক্য — Eduvelto Speak | Eduvelto',
+    description:
+      'I/We/They-এর সঙ্গে অভ্যাসের বাক্য — I eat rice every day, They play football। খেলে শিখুন। Eduvelto।',
+    crumb: 'অভ্যাসের বাক্য',
+    titleEn: 'Habits — I, We, They — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'Habits with I, We, They — I eat rice every day, They play football. Learn by playing. Eduvelto.',
+    crumbEn: 'Habits — I, We, They',
+  },
+  '/english-course/speak/lesson/simple-present-2': {
+    title: 'সে + s/es — Eduvelto Speak | Eduvelto',
+    description:
+      'he/she/it-এর সঙ্গে s/es — She plays, He watches, It rains। খেলে শিখুন। Eduvelto।',
+    crumb: 'সে + s/es',
+    titleEn: 'He, She, It + s/es — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'He, She, It + s/es — She plays, He watches, It rains. Learn by playing. Eduvelto.',
+    crumbEn: 'He, She, It + s/es',
+  },
+  '/english-course/speak/lesson/simple-present-3': {
+    title: 'চিরন্তন সত্য ও রুটিন — Eduvelto Speak | Eduvelto',
+    description:
+      'চিরন্তন সত্য আর Do/Does দিয়ে প্রশ্ন — The sun rises in the east, Does he play?। খেলে শিখুন। Eduvelto।',
+    crumb: 'চিরন্তন সত্য ও রুটিন',
+    titleEn: 'Facts and Routines — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'Eternal truths and Do/Does questions — The sun rises in the east, Does he play? Learn by playing. Eduvelto.',
+    crumbEn: 'Facts and Routines',
+  },
+  '/english-course/speak/guidebook/simple-present': {
+    title: 'গাইডবুক · সাধারণ বর্তমান কাল — Eduvelto Speak | Eduvelto',
+    description:
+      'সাধারণ বর্তমান কাল ইউনিটের গাইডবুক — মূল বাক্য, নিয়ম ও মনে রাখার কথা। সম্পূর্ণ ফ্রি। Eduvelto।',
+    crumb: 'গাইডবুক',
+    titleEn: 'Guidebook · Simple Present — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'Simple Present unit guidebook — key phrases, rules and things to remember. Completely free. Eduvelto.',
+    crumbEn: 'Guidebook',
+  },
+  '/english-course/speak/exam/simple-present': {
+    title: 'চূড়ান্ত পরীক্ষা — বর্তমান কাল — Eduvelto Speak | Eduvelto',
+    description:
+      'সাধারণ বর্তমান কাল ইউনিটের চূড়ান্ত পরীক্ষা — ২০টি MCQ। ৭০% পেলে Spoken সার্টিফিকেটের জন্য যোগ্য হবেন। সম্পূর্ণ ফ্রি। Eduvelto।',
+    crumb: 'চূড়ান্ত পরীক্ষা',
+    titleEn: 'Final Test — Simple Present — Eduvelto Speak',
+    descriptionEn:
+      'Simple Present unit final test — 20 MCQs. Score 70% to qualify for the Spoken certificate. Completely free. Eduvelto.',
+    crumbEn: 'Final Test',
+  },
+  '/english-course/speak/unit/simple-past': {
+    title: 'সাধারণ অতীত কাল — Eduvelto Speak | Eduvelto',
+    description:
+      'সাধারণ অতীত কাল ইউনিট — গতকালের কথা, was/were আর yesterday, last night, ago। তিনটি ছোট পাঠ। সম্পূর্ণ ফ্রি। Eduvelto।',
+    crumb: 'সাধারণ অতীত কাল',
+    titleEn: 'Simple Past — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'Simple Past unit — yesterday’s stories, was/were, yesterday, last night, ago. Three tiny lessons. Completely free. Eduvelto.',
+    crumbEn: 'Simple Past',
+  },
+  '/english-course/speak/lesson/simple-past-1': {
+    title: 'গতকাল — নিয়মিত ক্রিয়া — Eduvelto Speak | Eduvelto',
+    description:
+      'নিয়মিত ক্রিয়ায় -ed — played, watched, liked, studied। খেলে শিখুন। Eduvelto।',
+    crumb: 'গতকাল — নিয়মিত ক্রিয়া',
+    titleEn: 'Yesterday — Regular Verbs — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'Regular past verbs with -ed — played, watched, liked, studied. Learn by playing. Eduvelto.',
+    crumbEn: 'Yesterday — Regular Verbs',
+  },
+  '/english-course/speak/lesson/simple-past-2': {
+    title: 'অনিয়মিত ক্রিয়া — Eduvelto Speak | Eduvelto',
+    description:
+      'অনিয়মিত past রূপ — went, ate, saw, bought, did। খেলে শিখুন। Eduvelto।',
+    crumb: 'অনিয়মিত ক্রিয়া',
+    titleEn: 'Irregular Verbs — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'Irregular past forms — went, ate, saw, bought, did. Learn by playing. Eduvelto.',
+    crumbEn: 'Irregular Verbs',
+  },
+  '/english-course/speak/lesson/simple-past-3': {
+    title: 'was/were আর সময় — Eduvelto Speak | Eduvelto',
+    description:
+      'was/were আর সময়ের কথা — I was at home yesterday, They were happy। খেলে শিখুন। Eduvelto।',
+    crumb: 'was/were আর সময়',
+    titleEn: 'Was/Were + Time Words — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'Was/were and time words — I was at home yesterday, They were happy. Learn by playing. Eduvelto.',
+    crumbEn: 'Was/Were + Time Words',
+  },
+  '/english-course/speak/guidebook/simple-past': {
+    title: 'গাইডবুক · সাধারণ অতীত কাল — Eduvelto Speak | Eduvelto',
+    description:
+      'সাধারণ অতীত কাল ইউনিটের গাইডবুক — মূল বাক্য, নিয়ম ও মনে রাখার কথা। সম্পূর্ণ ফ্রি। Eduvelto।',
+    crumb: 'গাইডবুক',
+    titleEn: 'Guidebook · Simple Past — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'Simple Past unit guidebook — key phrases, rules and things to remember. Completely free. Eduvelto.',
+    crumbEn: 'Guidebook',
+  },
+  '/english-course/speak/exam/simple-past': {
+    title: 'চূড়ান্ত পরীক্ষা — অতীত কাল — Eduvelto Speak | Eduvelto',
+    description:
+      'সাধারণ অতীত কাল ইউনিটের চূড়ান্ত পরীক্ষা — ২০টি MCQ। ৭০% পেলে Spoken সার্টিফিকেটের জন্য যোগ্য হবেন। সম্পূর্ণ ফ্রি। Eduvelto।',
+    crumb: 'চূড়ান্ত পরীক্ষা',
+    titleEn: 'Final Test — Simple Past — Eduvelto Speak',
+    descriptionEn:
+      'Simple Past unit final test — 20 MCQs. Score 70% to qualify for the Spoken certificate. Completely free. Eduvelto.',
+    crumbEn: 'Final Test',
+  },
+  '/english-course/speak/unit/asking-questions': {
+    title: 'প্রশ্ন করা — Eduvelto Speak | Eduvelto',
+    description:
+      'প্রশ্ন করা ইউনিট — What, Where, When, Who, Why, How আর do/does/did। তিনটি ছোট পাঠ। সম্পূর্ণ ফ্রি। Eduvelto।',
+    crumb: 'প্রশ্ন করা',
+    titleEn: 'Asking Questions — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'Asking Questions unit — What, Where, When, Who, Why, How and do/does/did. Three tiny lessons. Completely free. Eduvelto.',
+    crumbEn: 'Asking Questions',
+  },
+  '/english-course/speak/lesson/asking-questions-1': {
+    title: 'Wh-প্রশ্ন — Eduvelto Speak | Eduvelto',
+    description:
+      'Wh-প্রশ্ন — What, Where, When, Who দিয়ে তথ্য জানতে চাওয়া। খেলে শিখুন। Eduvelto।',
+    crumb: 'Wh-প্রশ্ন',
+    titleEn: 'Wh-Questions — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'Wh-questions — ask for information with What, Where, When, Who. Learn by playing. Eduvelto.',
+    crumbEn: 'Wh-Questions',
+  },
+  '/english-course/speak/lesson/asking-questions-2': {
+    title: 'কেন/কীভাবে + Do/Does — Eduvelto Speak | Eduvelto',
+    description:
+      'Why, How আর Do/Does দিয়ে হ্যাঁ/না প্রশ্ন — Do you like tea? Does she play?। খেলে শিখুন। Eduvelto।',
+    crumb: 'কেন/কীভাবে + Do/Does',
+    titleEn: 'Why/How + Do/Does — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'Why, How and Do/Does Yes/No questions — Do you like tea? Does she play? Learn by playing. Eduvelto.',
+    crumbEn: 'Why/How + Do/Does',
+  },
+  '/english-course/speak/lesson/asking-questions-3': {
+    title: 'Did + অতীতের প্রশ্ন — Eduvelto Speak | Eduvelto',
+    description:
+      'Did + মূল ক্রিয়া দিয়ে অতীতের প্রশ্ন — Did you go? What did you eat?। খেলে শিখুন। Eduvelto।',
+    crumb: 'Did + অতীতের প্রশ্ন',
+    titleEn: 'Did + Past Questions — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'Past questions with Did + base verb — Did you go? What did you eat? Learn by playing. Eduvelto.',
+    crumbEn: 'Did + Past Questions',
+  },
+  '/english-course/speak/guidebook/asking-questions': {
+    title: 'গাইডবুক · প্রশ্ন করা — Eduvelto Speak | Eduvelto',
+    description:
+      'প্রশ্ন করা ইউনিটের গাইডবুক — মূল বাক্য, নিয়ম ও মনে রাখার কথা। সম্পূর্ণ ফ্রি। Eduvelto।',
+    crumb: 'গাইডবুক',
+    titleEn: 'Guidebook · Asking Questions — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'Asking Questions unit guidebook — key phrases, rules and things to remember. Completely free. Eduvelto.',
+    crumbEn: 'Guidebook',
+  },
+  '/english-course/speak/exam/asking-questions': {
+    title: 'চূড়ান্ত পরীক্ষা — প্রশ্ন করা — Eduvelto Speak | Eduvelto',
+    description:
+      'প্রশ্ন করা ইউনিটের চূড়ান্ত পরীক্ষা — ২০টি MCQ। ৭০% পেলে Spoken সার্টিফিকেটের জন্য যোগ্য হবেন। সম্পূর্ণ ফ্রি। Eduvelto।',
+    crumb: 'চূড়ান্ত পরীক্ষা',
+    titleEn: 'Final Test — Asking Questions — Eduvelto Speak',
+    descriptionEn:
+      'Asking Questions unit final test — 20 MCQs. Score 70% to qualify for the Spoken certificate. Completely free. Eduvelto.',
+    crumbEn: 'Final Test',
+  },
   '/english-course/speak/certificate': {
     title: 'Spoken সার্টিফিকেট — Eduvelto Speak | Eduvelto',
     description:
