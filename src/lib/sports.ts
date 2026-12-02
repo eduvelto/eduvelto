@@ -154,7 +154,28 @@ export interface SportMatch {
 export interface SportPayload {
   matches: SportMatch[];
   fetchedAt: number; // Date.now() at successful parse
+  /** True when this payload came from the in-memory day cache. */
+  fromCache?: boolean;
 }
+
+// In-memory cache for eventsday payloads. One day's fixtures/results
+// change slowly, and the shared demo key fails bursts: verified
+// 2 Dec 2026, after ~11 rapid calls the next calls failed with
+// net::ERR_FAILED / CORS errors, while 25 sequential calls from a
+// quiet client all succeeded. The cache keeps tab/sport switches
+// from re-fetching days already loaded; the page also spaces day
+// fetches out (see SPORTS_DAY_FETCH_GAP_MS in SportsHubPage) and
+// retries a failed day once.
+const SPORTS_DAY_CACHE_TTL_MS = 5 * 60_000;
+const eventsDayCache = new Map<string, SportPayload>();
+
+/** Gap (ms) between successive day fetches in one tab load — keeps
+ *  the shared demo key out of burst-failure territory. */
+export const SPORTS_DAY_FETCH_GAP_MS = 1_200;
+
+/** One retry after this long (ms) when a day fetch fails — the
+ *  failures are transient (the same day usually loads on retry). */
+export const SPORTS_DAY_FETCH_RETRY_MS = 3_000;
 
 export function sportsLivescoreUrl(sport: SportKind): string {
   return `${SPORTS_API_BASE}/livescore.php?s=${SPORTS_API_SPORT[sport]}`;
@@ -242,10 +263,27 @@ export async function fetchLiveScores(sport: SportKind): Promise<SportPayload> {
 }
 
 /** All events (fixtures + results) for one sport on one UTC date
- *  (YYYY-MM-DD). The caller splits fixtures vs results. */
-export async function fetchEventsDay(sport: SportKind, yyyyMmDd: string): Promise<SportPayload> {
+ *  (YYYY-MM-DD). The caller splits fixtures vs results. Day payloads
+ *  are cached in memory for 5 minutes (see above); `force` skips the
+ *  cache (the Refresh button). `fetchedAt` is the time the day was
+ *  actually fetched — cached payloads keep their original time, so
+ *  the page's freshness label stays honest. */
+export async function fetchEventsDay(
+  sport: SportKind,
+  yyyyMmDd: string,
+  force = false,
+): Promise<SportPayload> {
+  const key = `${sport}:${yyyyMmDd}`;
+  if (!force) {
+    const hit = eventsDayCache.get(key);
+    if (hit && Date.now() - hit.fetchedAt < SPORTS_DAY_CACHE_TTL_MS) {
+      return { matches: hit.matches, fetchedAt: hit.fetchedAt, fromCache: true };
+    }
+  }
   const json = await fetchJson(sportsEventsDayUrl(sport, yyyyMmDd));
-  return { matches: normalizeEventList(json, sport), fetchedAt: Date.now() };
+  const payload: SportPayload = { matches: normalizeEventList(json, sport), fetchedAt: Date.now() };
+  eventsDayCache.set(key, payload);
+  return payload;
 }
 
 /** One match by TheSportsDB event id (the scorecard view). Null =
