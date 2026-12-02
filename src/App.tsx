@@ -192,6 +192,10 @@ const Game2048Page = lazy(() => import('./pages/games/Game2048Page'));
 const SudokuGamePage = lazy(() => import('./pages/games/SudokuGamePage'));
 const ReactionGamePage = lazy(() => import('./pages/games/ReactionGamePage'));
 const MathDuelGamePage = lazy(() => import('./pages/games/MathDuelGamePage'));
+const PerfectCircleGamePage = lazy(() => import('./pages/games/PerfectCircleGamePage'));
+const InfiniteAlchemyGamePage = lazy(() => import('./pages/games/InfiniteAlchemyGamePage'));
+const HumanBenchmarkGamePage = lazy(() => import('./pages/games/HumanBenchmarkGamePage'));
+const SpendBillionGamePage = lazy(() => import('./pages/games/SpendBillionGamePage'));
 /* Phase 2 (25 Nov 2026): Study Guides hub — /guides lists the 15
    long-form bilingual guides; each has an explicit route below,
    same pattern as the /learn guides (slug prop, never a raw URL). */
@@ -1183,7 +1187,9 @@ export default function App() {
         {/* Eduvelto Games (2 Dec 2026): Brain Games hub — Wordle +
             Draw a Perfect Circle + "আমার জীবন" visual idle-tycoon
             life simulator (rebuilt from the AI Mode code) + 2048 +
-            Sudoku + Reaction Time + Math Duel (see src/lib/games.ts).
+            Sudoku + Reaction Time + Math Duel + Perfect Circle (AI
+            variance scoring) + Infinite Alchemy + Human Benchmark
+            4-in-1 + Spend $100 Billion (see src/lib/games.ts).
             The old text-story /games/life 301s to /games/amar-jibon
             (server + client, 2 Dec 2026). */}
         <Route path="games" element={<GamesHubPage />} />
@@ -1195,6 +1201,10 @@ export default function App() {
         <Route path="games/sudoku" element={<SudokuGamePage />} />
         <Route path="games/reaction" element={<ReactionGamePage />} />
         <Route path="games/math-duel" element={<MathDuelGamePage />} />
+        <Route path="games/perfect-circle" element={<PerfectCircleGamePage />} />
+        <Route path="games/infinite-alchemy" element={<InfiniteAlchemyGamePage />} />
+        <Route path="games/human-benchmark" element={<HumanBenchmarkGamePage />} />
+        <Route path="games/spend-billionaire-money" element={<SpendBillionGamePage />} />
         <Route path="news/hsc-supplementary-exams-begin-2026" element={<NewsArticlePage slug="hsc-supplementary-exams-begin-2026" />} />
         <Route path="news/hsc-reassessment-results-2026" element={<NewsArticlePage slug="hsc-reassessment-results-2026" />} />
         <Route path="news/medical-admission-test-18-december-2026" element={<NewsArticlePage slug="medical-admission-test-18-december-2026" />} />

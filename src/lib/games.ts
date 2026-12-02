@@ -1,12 +1,17 @@
 // Eduvelto Games — Brain Games hub (2 Dec 2026, owner order).
 //
-// Wordle + Draw a Perfect Circle + "আমার জীবন" visual idle-tycoon
-// life simulator (rebuilt 2 Dec from the AI Mode code — canvas
-// town, per-second + offline income, 100 levels) + 2048 + Sudoku
-// + Reaction Time + Math Duel. No login to play; streaks and best
-// scores live in localStorage; shareable result cards via the Web
-// Share API with a clipboard fallback. No Firestore, no paid API,
-// no rules change.
+// Wordle + Draw a Perfect Circle (least-squares) + "আমার জীবন"
+// visual idle-tycoon life simulator (rebuilt 2 Dec from the AI
+// Mode code — canvas town, per-second + offline income, 100 levels)
+// + 2048 + Sudoku + Reaction Time + Math Duel — plus the 2 Dec
+// AI-code batch: Draw a Perfect Circle (variance scoring, NEW page
+// /games/perfect-circle — the older /games/circle game stays live
+// untouched) + Infinite Alchemy + Human Benchmark 4-in-1 + Spend
+// $100 Billion (see src/lib/perfectCircle.ts, alchemy.ts,
+// humanBenchmark.ts, spendBillion.ts, gameStreak.ts). No login to
+// play; streaks and best scores live in localStorage; shareable
+// result cards via the Web Share API with a clipboard fallback.
+// No Firestore, no paid API, no rules change.
 //
 // This module is pure logic + the tiny game registry. It does NOT
 // import the dictionary: the Wordle word lists live in
@@ -15,7 +20,21 @@
 // pulling the whole dictionary into the homepage bundle.
 // Sudoku's generator/solver live in ./sudoku.ts (same pattern).
 
-export type GameId = 'wordle' | 'circle' | 'amar-jibon' | 'game2048' | 'sudoku' | 'reaction' | 'math-duel';
+export type GameId =
+  | 'wordle'
+  | 'circle'
+  | 'amar-jibon'
+  | 'game2048'
+  | 'sudoku'
+  | 'reaction'
+  | 'math-duel'
+  | 'perfect-circle'
+  | 'infinite-alchemy'
+  | 'human-benchmark'
+  | 'spend-billionaire-money';
+
+/** Hub filter categories — the AI Games Hub code's own five tabs. */
+export type GameCategory = 'viral' | 'simulation' | 'brain' | 'puzzle';
 
 export interface GameInfo {
   id: GameId;
@@ -28,6 +47,13 @@ export interface GameInfo {
   nameEn: string;
   descBn: string;
   descEn: string;
+  /** Hub filter category (AI Hub code). */
+  cat: GameCategory;
+  /** Tag pill on the hub card (AI Hub code). */
+  tag: string;
+  tagBn: string;
+  /** Card-banner gradient (AI Hub code). */
+  bg: string;
 }
 
 export const GAMES: readonly GameInfo[] = [
@@ -40,6 +66,10 @@ export const GAMES: readonly GameInfo[] = [
     nameEn: 'Wordle',
     descBn: '৫ অক্ষরের শব্দটি ৬ চেষ্টায় ধরুন — Eduvelto অভিধানের শব্দে।',
     descEn: 'Guess the 5-letter word in 6 tries — from the Eduvelto dictionary.',
+    cat: 'puzzle',
+    tag: 'DAILY',
+    tagBn: 'দৈনিক',
+    bg: 'linear-gradient(135deg, #fce7f3, #f9a8d4)',
   },
   {
     id: 'circle',
@@ -50,6 +80,10 @@ export const GAMES: readonly GameInfo[] = [
     nameEn: 'Draw a Perfect Circle',
     descBn: 'মাউস বা আঙুলে বৃত্ত আঁকুন — কতটা নিখুঁত হলো, স্কোর দেখুন।',
     descEn: 'Draw a circle with mouse or finger — see how perfect it is.',
+    cat: 'viral',
+    tag: 'VIRAL HIT',
+    tagBn: 'ভাইরাল',
+    bg: 'linear-gradient(135deg, #e0f2fe, #7dd3fc)',
   },
   {
     id: 'amar-jibon',
@@ -60,6 +94,10 @@ export const GAMES: readonly GameInfo[] = [
     nameEn: 'My Life',
     descBn: 'ছোট চায়ের দোকান থেকে সাম্রাজ্য — প্রতি সেকেন্ডে আয়, বিয়ে, সন্তান, বাড়ি আর দেশের সেবা।',
     descEn: 'From a small tea shop to an empire — earn every second, marry, raise children, buy a home and serve the country.',
+    cat: 'simulation',
+    tag: '100 LEVELS',
+    tagBn: '১০০ লেভেল',
+    bg: 'linear-gradient(135deg, #dcfce7, #86efac)',
   },
   {
     id: 'game2048',
@@ -70,6 +108,10 @@ export const GAMES: readonly GameInfo[] = [
     nameEn: '2048',
     descBn: 'টাইল সরিয়ে একই সংখ্যা মেলান — ২০৪৮ বানাতে পারবেন?',
     descEn: 'Slide the tiles and merge matching numbers — can you reach 2048?',
+    cat: 'puzzle',
+    tag: 'CLASSIC',
+    tagBn: 'ক্লাসিক',
+    bg: 'linear-gradient(135deg, #ffedd5, #fdba74)',
   },
   {
     id: 'sudoku',
@@ -80,6 +122,10 @@ export const GAMES: readonly GameInfo[] = [
     nameEn: 'Sudoku',
     descBn: '৯×৯ ছকে ১–৯ বসান — প্রতিটি সারি, কলাম আর বাক্সে একবার করে।',
     descEn: 'Fill the 9×9 grid with 1–9 — once in every row, column and box.',
+    cat: 'puzzle',
+    tag: 'LOGIC',
+    tagBn: 'যুক্তি',
+    bg: 'linear-gradient(135deg, #ecfdf5, #6ee7b7)',
   },
   {
     id: 'reaction',
@@ -90,6 +136,10 @@ export const GAMES: readonly GameInfo[] = [
     nameEn: 'Reaction Time',
     descBn: 'সবুজ হলেই চাপ দিন — আপনার প্রতিক্রিয়ার গতি কত মিলিসেকেন্ড?',
     descEn: 'Tap as soon as it turns green — how fast are your reflexes, in milliseconds?',
+    cat: 'brain',
+    tag: 'REFLEX',
+    tagBn: 'রিফ্লেক্স',
+    bg: 'linear-gradient(135deg, #fef2f2, #fca5a5)',
   },
   {
     id: 'math-duel',
@@ -100,6 +150,74 @@ export const GAMES: readonly GameInfo[] = [
     nameEn: 'Math Duel',
     descBn: '৬০ সেকেন্ডে যত বেশি অঙ্ক পারো — ধারাবাহিক সঠিক উত্তরে বোনাস!',
     descEn: 'How many sums can you solve in 60 seconds — streaks earn bonus points!',
+    cat: 'brain',
+    tag: 'SPEED MATH',
+    tagBn: 'দ্রুত অঙ্ক',
+    bg: 'linear-gradient(135deg, #f3e8ff, #d8b4fe)',
+  },
+  {
+    // AI Mode code, turn 15 (2 Dec 2026): variance-based scoring —
+    // a DIFFERENT formula from the older least-squares /games/circle
+    // game, which stays live untouched. The hub lists THIS card
+    // (the AI Hub catalog has one circle card).
+    id: 'perfect-circle',
+    slug: 'perfect-circle',
+    path: '/games/perfect-circle',
+    icon: '⭕',
+    nameBn: 'পারফেক্ট সার্কেল চ্যালেঞ্জ',
+    nameEn: 'Draw a Perfect Circle',
+    descBn: 'হাতে কি ৯৯% নিখুঁত বৃত্ত আঁকতে পারবেন? আপনার নিখুঁততার মাপ দেখুন।',
+    descEn: 'Can you draw a 99% perfect circle freehand? Test your hand precision and beat your best score.',
+    cat: 'viral',
+    tag: 'VIRAL HIT',
+    tagBn: 'ভাইরাল হিট',
+    bg: 'linear-gradient(135deg, #e0f2fe, #7dd3fc)',
+  },
+  {
+    // AI Mode code, turn 15 (2 Dec 2026): 62 recipes as listed.
+    id: 'infinite-alchemy',
+    slug: 'infinite-alchemy',
+    path: '/games/infinite-alchemy',
+    icon: '🧪',
+    nameBn: 'ইনফিনিট অ্যালকেমি',
+    nameEn: 'Infinite Alchemy',
+    descBn: 'পানি, আগুন, মাটি আর বাতাস মিলিয়ে জীবন, AI, রকেটসহ লুকানো মৌল আবিষ্কার করুন।',
+    descEn: 'Combine Water, Fire, Earth & Wind to discover Life, AI, Rockets, and 65+ hidden elements.',
+    cat: 'puzzle',
+    tag: 'ADDICTIVE',
+    tagBn: 'নেশা ধরানো',
+    bg: 'linear-gradient(135deg, #e0e7ff, #a5b4fc)',
+  },
+  {
+    // AI Mode code, turn 16 (2 Dec 2026): Reaction + Number Memory
+    // + Chimp Test + Aim Trainer, one page.
+    id: 'human-benchmark',
+    slug: 'human-benchmark',
+    path: '/games/human-benchmark',
+    icon: '🧠',
+    nameBn: 'হিউম্যান বেঞ্চমার্ক',
+    nameEn: 'Human Benchmark (4-in-1)',
+    descBn: 'প্রতিক্রিয়ার গতি, সংখ্যার স্মৃতি, চিম্পের কাজের স্মৃতি আর লক্ষ্যভেদের নিখুঁততা মাপুন।',
+    descEn: 'Measure your reaction speed, number memory, chimp working memory, and aim accuracy.',
+    cat: 'brain',
+    tag: 'IQ & REFLEX',
+    tagBn: 'আইকিউ ও রিফ্লেক্স',
+    bg: 'linear-gradient(135deg, #dbeafe, #93c5fd)',
+  },
+  {
+    // AI Mode code, turn 16 (2 Dec 2026): 15 items, code order.
+    id: 'spend-billionaire-money',
+    slug: 'spend-billionaire-money',
+    path: '/games/spend-billionaire-money',
+    icon: '🤑',
+    nameBn: '১০০ বিলিয়ন ডলার খরচ করুন',
+    nameEn: 'Spend $100 Billion',
+    descBn: '১০০ বিলিয়ন ডলার দিয়ে কী কিনবেন? সুপারকার, জেট, দ্বীপ কিনুন আর রসিদ ছাপান!',
+    descEn: 'What would you buy with $100,000,000,000? Buy supercars, jets, islands & print your receipt!',
+    cat: 'viral',
+    tag: 'FUN SIM',
+    tagBn: 'মজার সিম',
+    bg: 'linear-gradient(135deg, #fef9c3, #fde047)',
   },
 ];
 

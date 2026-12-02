@@ -292,6 +292,14 @@ const SITEMAP_URLS = [
   '/english-course/speak/games/word-catch',
   '/english-course/speak/games/speed-quiz',
   '/english-course/speak/games/adventure-path',
+  // Eduvelto Games batch 2 (2 Dec 2026): Perfect Circle (AI
+  // variance scoring) + Infinite Alchemy + Human Benchmark 4-in-1
+  // + Spend $100 Billion — all real public pages with SEO in
+  // src/lib/seo.ts. Sitemap grows by 8 URLs (4 routes × bn/en).
+  '/games/perfect-circle',
+  '/games/infinite-alchemy',
+  '/games/human-benchmark',
+  '/games/spend-billionaire-money',
   // 7-day sprint, Day 6 (26 Nov 2026): real /:lang/suggestions
   // page — the Suggestion PDF Store (coming soon, no PDF for
   // sale yet). Sitemap grows 143 -> 144 URLs.
@@ -2016,8 +2024,8 @@ describe('resolveRouteSeo — English SEO (24 Nov 2026, language system)', () =>
 });
 
 describe('resolveRouteSeo — brand-SEO wave 2 (24 Nov 2026)', () => {
-  it('sitemap has 334 URLs (120 wave-9/10 + audit-M12 + 16 Phase 2 guides + /support, Phase 3 + 6 Day 1 audit fix, 26 Nov 2026 + 1 Day 6 /suggestions store + 106 100-tools, Phase 1, 26 Nov 2026 + 35 100-tools, Phase 2 batch 2, 27 Nov 2026 − 2 owner-approved duplicate tools removed 28 Nov 2026 + 1 /free-quiz, phased 8-language rollout, 28 Nov 2026 − 1 /class/honours-masters removed 30 Nov 2026, Honours deletion + 13 World Dictionary hub/tabs + 21 English Course routes, 30 Nov 2026 − 3 English Course levels 3–5 removed 1 Dec 2026, AdSense fix + 8 Eduvelto Speak routes, 1 Dec 2026 + 12 Eduvelto Speak Phase B routes, 1 Dec 2026)', () => {
-    expect(SITEMAP_URLS.length).toBe(334);
+  it('sitemap has 338 URLs (120 wave-9/10 + audit-M12 + 16 Phase 2 guides + /support, Phase 3 + 6 Day 1 audit fix, 26 Nov 2026 + 1 Day 6 /suggestions store + 106 100-tools, Phase 1, 26 Nov 2026 + 35 100-tools, Phase 2 batch 2, 27 Nov 2026 − 2 owner-approved duplicate tools removed 28 Nov 2026 + 1 /free-quiz, phased 8-language rollout, 28 Nov 2026 − 1 /class/honours-masters removed 30 Nov 2026, Honours deletion + 13 World Dictionary hub/tabs + 21 English Course routes, 30 Nov 2026 − 3 English Course levels 3–5 removed 1 Dec 2026, AdSense fix + 8 Eduvelto Speak routes, 1 Dec 2026 + 12 Eduvelto Speak Phase B routes, 1 Dec 2026 + 4 Eduvelto Games batch 2 routes, 2 Dec 2026)', () => {
+    expect(SITEMAP_URLS.length).toBe(338);
   });
 
   it('English home title drops "Best"; Bangla title is unchanged', () => {

@@ -1209,8 +1209,8 @@ export default function HomePage() {
         {/* Eduvelto Games on the homepage (owner 2 Dec 2026 09:12:
             "Eduvelto games highlights korte hobe website a" — a
             Games section everyone can see, like the News section).
-            Only games that exist are linked (Wordle + Circle +
-            "আমার জীবন") — never a dead link. Placed after News, before the trio. */}
+            Only games that exist are linked — never a dead link.
+            Placed after News, before the trio. */}
         <section className="ev-rd-section" aria-label={t({ bn: 'Eduvelto গেমস', en: 'Eduvelto Games' })}>
           <div className="ev-rd-head">
             <h2>🎮 {t({ bn: 'Eduvelto গেমস', en: 'Eduvelto Games' })}</h2>

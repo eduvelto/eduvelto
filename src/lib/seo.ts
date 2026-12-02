@@ -1235,6 +1235,46 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
       'Math Duel — how many sums can you solve in 60 seconds? Streaks earn bonus points. Play without login.',
     crumbEn: 'Math Duel',
   },
+  '/games/perfect-circle': {
+    title: 'পারফেক্ট সার্কেল — নিখুঁত বৃত্ত আঁকুন | Eduvelto Games',
+    description:
+      'পারফেক্ট সার্কেল চ্যালেঞ্জ — মাঝের ডট ঘিরে হাতে বৃত্ত আঁকুন আর তাৎক্ষণিক নিখুঁততার শতাংশ দেখুন। স্কোর সংরক্ষিত থাকে। লগইন ছাড়াই খেলুন।',
+    crumb: 'পারফেক্ট সার্কেল',
+    titleEn: 'Draw a Perfect Circle — Free Viral Brain Game | Eduvelto',
+    descriptionEn:
+      'Can you draw a 99% perfect circle freehand? Test your precision and challenge your friends on Eduvelto!',
+    crumbEn: 'Perfect Circle',
+  },
+  '/games/infinite-alchemy': {
+    title: 'ইনফিনিট অ্যালকেমি — মৌল মিলিয়ে আবিষ্কার | Eduvelto Games',
+    description:
+      'ইনফিনিট অ্যালকেমি — পানি, আগুন, মাটি আর বাতাস মিলিয়ে জীবন, প্রযুক্তি, সাম্রাজ্যসহ লুকানো মৌল আবিষ্কার করুন। লগইন ছাড়াই খেলুন।',
+    crumb: 'ইনফিনিট অ্যালকেমি',
+    titleEn: 'Infinite Alchemy — Craft Everything from Scratch | Eduvelto',
+    descriptionEn:
+      'Combine Water, Fire, Earth, and Wind to discover Life, Technology, Empire, and 80+ hidden items in Infinite Alchemy!',
+    crumbEn: 'Infinite Alchemy',
+  },
+  '/games/human-benchmark': {
+    title: 'হিউম্যান বেঞ্চমার্ক — মস্তিষ্কের পরীক্ষা | Eduvelto Games',
+    description:
+      'হিউম্যান বেঞ্চমার্ক — প্রতিক্রিয়ার গতি, সংখ্যার স্মৃতি, চিম্প টেস্ট আর লক্ষ্যভেদের নিখুঁততা এক পেজে মাপুন। লগইন ছাড়াই খেলুন।',
+    crumb: 'হিউম্যান বেঞ্চমার্ক',
+    titleEn: 'Human Benchmark — 4-in-1 Brain & Memory Test | Eduvelto',
+    descriptionEn:
+      'Measure your brain speed, reaction time, number memory, and visual reflexes. Challenge your friends on Eduvelto!',
+    crumbEn: 'Human Benchmark',
+  },
+  '/games/spend-billionaire-money': {
+    title: '১০০ বিলিয়ন ডলার খরচ করুন | Eduvelto Games',
+    description:
+      '১০০ বিলিয়ন ডলার খরচ করুন — সুপারকার, জেট, দ্বীপ কিনুন আর অফিসিয়াল রসিদ দেখুন। মজার সিমুলেটর, লগইন ছাড়াই খেলুন।',
+    crumb: '১০০ বিলিয়ন ডলার',
+    titleEn: 'Spend $100 Billion — Billionaire Money Simulator | Eduvelto',
+    descriptionEn:
+      'What would you buy with $100,000,000,000? Buy supercars, mansions, jets, and sports teams in this fun simulator on Eduvelto!',
+    crumbEn: 'Spend $100 Billion',
+  },
   // 100-tools project, Phase 1 (26 Nov 2026) + batch 2 (27 Nov 2026):
   // the Tools hub. The tool pages are dynamic (resolveRouteSeo
   // /tools/:slug below) — only the hub gets a STATIC_ROUTES entry.

@@ -53,7 +53,7 @@ function circlePoints(
 }
 
 describe('game registry', () => {
-  it('lists exactly the seven built games, with real routes', () => {
+  it('lists exactly the eleven built games, with real routes', () => {
     expect(GAMES.map((g) => g.slug)).toEqual([
       'wordle',
       'circle',
@@ -62,11 +62,21 @@ describe('game registry', () => {
       'sudoku',
       'reaction',
       'math-duel',
+      'perfect-circle',
+      'infinite-alchemy',
+      'human-benchmark',
+      'spend-billionaire-money',
     ]);
     for (const g of GAMES) {
       expect(g.path).toBe(`/games/${g.slug}`);
       expect(g.nameBn.length).toBeGreaterThan(0);
       expect(g.nameEn.length).toBeGreaterThan(0);
+      expect(g.descBn.length).toBeGreaterThan(0);
+      expect(g.descEn.length).toBeGreaterThan(0);
+      expect(['viral', 'simulation', 'brain', 'puzzle']).toContain(g.cat);
+      expect(g.tag.length).toBeGreaterThan(0);
+      expect(g.tagBn.length).toBeGreaterThan(0);
+      expect(g.bg).toContain('linear-gradient');
     }
     expect(gameBySlug('wordle')?.id).toBe('wordle');
     expect(gameBySlug('circle')?.id).toBe('circle');
@@ -75,6 +85,10 @@ describe('game registry', () => {
     expect(gameBySlug('sudoku')?.id).toBe('sudoku');
     expect(gameBySlug('reaction')?.id).toBe('reaction');
     expect(gameBySlug('math-duel')?.id).toBe('math-duel');
+    expect(gameBySlug('perfect-circle')?.id).toBe('perfect-circle');
+    expect(gameBySlug('infinite-alchemy')?.id).toBe('infinite-alchemy');
+    expect(gameBySlug('human-benchmark')?.id).toBe('human-benchmark');
+    expect(gameBySlug('spend-billionaire-money')?.id).toBe('spend-billionaire-money');
     expect(gameBySlug('nope')).toBeUndefined();
   });
 });

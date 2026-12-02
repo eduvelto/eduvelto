@@ -668,7 +668,9 @@ export const PRERENDER_STATIC_PATHS = [
   // renders them client-side; the Pages Function matcher knows them.
   '/sports',
   // Eduvelto Games (2 Dec 2026): hub + Wordle + Circle + Life Sim
-  // (visual idle tycoon) + 2048 + Sudoku + Reaction + Math Duel.
+  // (visual idle tycoon) + 2048 + Sudoku + Reaction + Math Duel +
+  // Perfect Circle (AI variance scoring) + Infinite Alchemy +
+  // Human Benchmark + Spend $100 Billion.
   // All are static pages; the Pages Function matcher knows them.
   '/games',
   '/games/wordle',
@@ -678,6 +680,10 @@ export const PRERENDER_STATIC_PATHS = [
   '/games/sudoku',
   '/games/reaction',
   '/games/math-duel',
+  '/games/perfect-circle',
+  '/games/infinite-alchemy',
+  '/games/human-benchmark',
+  '/games/spend-billionaire-money',
 ];
 
 // ---------------------------------------------------------------------------
