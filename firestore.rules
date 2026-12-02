@@ -2141,15 +2141,16 @@ service cloud.firestore {
     // Speak course units 'greetings', 'introducing-yourself',
     // 'numbers-time-days', 'my-family-my-home', 'daily-routine',
     // 'simple-present', 'simple-past', 'asking-questions',
-    // 'shopping-market', 'directions-places' and
-    // 'picture-description-basics'
-    // (Speak units 1–11; Batch 4, 3 Dec 2026), and the percentage math
+    // 'shopping-market', 'directions-places',
+    // 'picture-description-basics', 'plans-and-future',
+    // 'polite-requests-opinions' and 'small-talk-conversations'
+    // (Speak units 1–14; Batch 5, 3 Dec 2026), and the percentage math
     // — the attempt's own create rule additionally pins
     // totalQuestions == 20 and score <= 20.
     function courseExamShapeOk(d) {
       return d.percentage is int
         && d.percentage == d.score * 5
-        && (d.courseId == 'english' ? d.levelId in ['level-1', 'level-2'] : d.courseId == 'speak' && d.levelId in ['greetings', 'introducing-yourself', 'numbers-time-days', 'my-family-my-home', 'daily-routine', 'simple-present', 'simple-past', 'asking-questions', 'shopping-market', 'directions-places', 'picture-description-basics']);
+        && (d.courseId == 'english' ? d.levelId in ['level-1', 'level-2'] : d.courseId == 'speak' && d.levelId in ['greetings', 'introducing-yourself', 'numbers-time-days', 'my-family-my-home', 'daily-routine', 'simple-present', 'simple-past', 'asking-questions', 'shopping-market', 'directions-places', 'picture-description-basics', 'plans-and-future', 'polite-requests-opinions', 'small-talk-conversations']);
     }
     match /users/{userId}/examAttempts/{attemptId} {
       allow read: if isOwner(userId) || isModerator();
@@ -2229,7 +2230,7 @@ service cloud.firestore {
     match /certificates/{certificateId} {
       // Rules strings have no startsWith; the doc id is <uid>_<levelId>
       // and levels are enumerated (courseExamShapeOk allows level-1,
-      // level-2 and Speak units 1–11), so exact equality is the read
+      // level-2 and Speak units 1–14), so exact equality is the read
       // check. (A matches() regex with a runtime-built pattern was
       // tried 2 Dec 2026 and ERRORS in the emulator — regex patterns
       // must be literals here — so the explicit list stays despite
@@ -2237,7 +2238,7 @@ service cloud.firestore {
       // signedIn() first: uid() is null for guests and string
       // concatenation with null errors.
       allow read: if signedIn()
-        && (certificateId in [uid() + '_level-1', uid() + '_level-2', uid() + '_greetings', uid() + '_introducing-yourself', uid() + '_numbers-time-days', uid() + '_my-family-my-home', uid() + '_daily-routine', uid() + '_simple-present', uid() + '_simple-past', uid() + '_asking-questions', uid() + '_shopping-market', uid() + '_directions-places', uid() + '_picture-description-basics']
+        && (certificateId in [uid() + '_level-1', uid() + '_level-2', uid() + '_greetings', uid() + '_introducing-yourself', uid() + '_numbers-time-days', uid() + '_my-family-my-home', uid() + '_daily-routine', uid() + '_simple-present', uid() + '_simple-past', uid() + '_asking-questions', uid() + '_shopping-market', uid() + '_directions-places', uid() + '_picture-description-basics', uid() + '_plans-and-future', uid() + '_polite-requests-opinions', uid() + '_small-talk-conversations']
             || isModerator());
       allow create: if signedIn() && callerActive()
         && certificateId == uid() + '_' + request.resource.data.levelId
