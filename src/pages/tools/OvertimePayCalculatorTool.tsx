@@ -1,0 +1,135 @@
+// Eduvelto — Overtime Pay Calculator tool UI (2 Dec 2026).
+//
+// Bangladesh Labour Act 2006 §108: overtime is paid at TWICE the
+// ordinary rate of basic wage. The ordinary hourly rate is commonly
+// worked out as monthly basic ÷ 208 (26 working days × 8 hours).
+// The multiplier and divisor are user-editable because employers and
+// contracts vary. The result is an estimate — the user's employer's
+// contract and the Labour Act as it applies to them are final.
+import { useMemo, useState } from 'react';
+import { useLanguage } from '../../i18n/LanguageContext';
+import { CopyBtn, LoadExampleBtn, Tiles, ToolSection, errorStyle, gridStyle, inputStyle, labelStyle, noteStyle, resultStyle } from './eduToolUi';
+import { DEFAULT_HOURS_DIVISOR, LABOUR_ACT_OVERTIME_MULTIPLIER, calculateOvertimePay } from '../../lib/tools/overtimePay';
+
+function fmtBdt(value: number): string {
+  return `৳${value.toLocaleString('en-US', { maximumFractionDigits: 2, minimumFractionDigits: 2 })}`;
+}
+
+export function OvertimePayCalculatorTool() {
+  const { t } = useLanguage();
+  const [monthlyBasic, setMonthlyBasic] = useState('20000');
+  const [overtimeHours, setOvertimeHours] = useState('20');
+  const [multiplier, setMultiplier] = useState(String(LABOUR_ACT_OVERTIME_MULTIPLIER));
+  const [divisor, setDivisor] = useState(String(DEFAULT_HOURS_DIVISOR));
+
+  const outcome = useMemo(() => {
+    try {
+      const result = calculateOvertimePay({
+        monthlyBasic: Number(monthlyBasic),
+        overtimeHours: Number(overtimeHours),
+        multiplier: Number(multiplier),
+        divisor: Number(divisor),
+      });
+      return { kind: 'ok' as const, result };
+    } catch (err) {
+      return { kind: 'error' as const, message: err instanceof Error ? err.message : 'error' };
+    }
+  }, [monthlyBasic, overtimeHours, multiplier, divisor]);
+
+  function loadExample() {
+    setMonthlyBasic('20000');
+    setOvertimeHours('20');
+    setMultiplier(String(LABOUR_ACT_OVERTIME_MULTIPLIER));
+    setDivisor(String(DEFAULT_HOURS_DIVISOR));
+  }
+
+  return (
+    <ToolSection id="overtime-pay-calculator-title" titleBn="ওভারটাইম বেতন ক্যালকুলেটর" titleEn="Overtime Pay Calculator"
+      descBn="মূল বেতন ও ওভারটাইম ঘণ্টা থেকে ওভারটাইমের টাকা বের করুন — শ্রম আইনের হারসহ।"
+      descEn="Work out overtime pay from basic salary and overtime hours — with labour-law rates.">
+      <p style={noteStyle}>
+        {t({
+          bn: 'বাংলাদেশ শ্রম আইন ২০০৬-এর ১০৮ ধারা অনুযায়ী ওভারটাইমের মজুরি মূল বেতনের সাধারণ হারের দ্বিগুণ। সাধারণ ঘণ্টাপ্রতি হার সাধারণত মাসিক মূল বেতন ÷ ২০৮ (২৬ কর্মদিবস × ৮ ঘণ্টা) ধরে বের করা হয়। এটি একটি আনুমানিক হিসাব — আপনার নিয়োগকর্তার চুক্তি ও আপনার ক্ষেত্রে প্রযোজ্য শ্রম আইনই চূড়ান্ত।',
+          en: 'Under Bangladesh Labour Act 2006 §108, overtime is paid at twice the ordinary rate of basic wage. The ordinary hourly rate is commonly worked out as monthly basic ÷ 208 (26 working days × 8 hours). This is an estimate — your employer\u2019s contract and the Labour Act as it applies to you are final.',
+        })}
+      </p>
+
+      <div style={gridStyle}>
+        <div>
+          <label style={labelStyle} htmlFor="ot-basic">
+            {t({ bn: 'মাসিক মূল বেতন (৳)', en: 'Monthly basic wage (৳)' })}
+          </label>
+          <input id="ot-basic" style={inputStyle} type="number" min="0" step="any" value={monthlyBasic}
+            onChange={(e) => setMonthlyBasic(e.target.value)} />
+        </div>
+        <div>
+          <label style={labelStyle} htmlFor="ot-hours">
+            {t({ bn: 'ওভারটাইম ঘণ্টা', en: 'Overtime hours' })}
+          </label>
+          <input id="ot-hours" style={inputStyle} type="number" min="0" step="any" value={overtimeHours}
+            onChange={(e) => setOvertimeHours(e.target.value)} />
+        </div>
+        <div>
+          <label style={labelStyle} htmlFor="ot-multiplier">
+            {t({ bn: `ওভারটাইম গুণক (শ্রম আইন: ${LABOUR_ACT_OVERTIME_MULTIPLIER}×)`, en: `Overtime multiplier (Labour Act: ${LABOUR_ACT_OVERTIME_MULTIPLIER}×)` })}
+          </label>
+          <input id="ot-multiplier" style={inputStyle} type="number" min="0" step="any" value={multiplier}
+            onChange={(e) => setMultiplier(e.target.value)} />
+        </div>
+        <div>
+          <label style={labelStyle} htmlFor="ot-divisor">
+            {t({ bn: `ভাজক — মাসে ঘণ্টা (সাধারণ: ${DEFAULT_HOURS_DIVISOR})`, en: `Divisor — hours per month (usual: ${DEFAULT_HOURS_DIVISOR})` })}
+          </label>
+          <input id="ot-divisor" style={inputStyle} type="number" min="0" step="any" value={divisor}
+            onChange={(e) => setDivisor(e.target.value)} />
+        </div>
+      </div>
+
+      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 12 }}>
+        <LoadExampleBtn onLoad={loadExample} />
+      </div>
+
+      <div style={resultStyle} role="status">
+        {outcome.kind === 'error' ? (
+          <p style={{ ...errorStyle, margin: 0 }}>
+            {t({
+              bn: 'হিসাব করা যায়নি — মূল বেতন, ওভারটাইম ঘণ্টা, গুণক আর ভাজক ঠিক আছে কি না দেখুন। গুণক ও ভাজক ০-এর বেশি হতে হবে।',
+              en: 'Could not calculate — check that the basic wage, overtime hours, multiplier and divisor are correct. The multiplier and divisor must be above 0.',
+            })}
+          </p>
+        ) : (
+          <>
+            <p style={{ margin: '0 0 6px', fontSize: 16 }}>
+              {t({ bn: 'আপনার ওভারটাইমের টাকা', en: 'Your overtime pay' })}
+            </p>
+            <p style={{ margin: '0 0 6px', fontSize: 30, fontWeight: 700, color: 'var(--heading)', fontFamily: 'var(--font-head)' }}>
+              {fmtBdt(outcome.result.overtimePay)}
+            </p>
+            <Tiles items={[
+              { label: t({ bn: 'সাধারণ ঘণ্টাপ্রতি হার', en: 'Ordinary hourly rate' }), value: fmtBdt(outcome.result.ordinaryHourlyRate) },
+              { label: t({ bn: 'ওভারটাইম ঘণ্টাপ্রতি হার', en: 'Overtime hourly rate' }), value: fmtBdt(outcome.result.overtimeHourlyRate) },
+              { label: t({ bn: 'ওভারটাইম ঘণ্টা', en: 'Overtime hours' }), value: String(overtimeHours) },
+            ]} />
+            <p style={noteStyle}>
+              {t({
+                bn: `হিসাব: (${monthlyBasic} ÷ ${divisor}) × ${multiplier} × ${overtimeHours} ঘণ্টা। গুণক ও ভাজক বদলাতে পারেন — নিয়োগকর্তা ও চুক্তিভেদে ভিন্ন হতে পারে।`,
+                en: `Maths: (${monthlyBasic} ÷ ${divisor}) × ${multiplier} × ${overtimeHours} hours. You can change the multiplier and divisor — they vary by employer and contract.`,
+              })}
+            </p>
+            <div style={{ marginTop: 12 }}>
+              <CopyBtn
+                text={`Overtime pay: ${fmtBdt(outcome.result.overtimePay)} (${overtimeHours} hours at ${fmtBdt(outcome.result.overtimeHourlyRate)}/hour; ordinary rate ${fmtBdt(outcome.result.ordinaryHourlyRate)}/hour).`}
+                labelBn="ফল কপি করুন" labelEn="Copy result" />
+            </div>
+          </>
+        )}
+        <p style={noteStyle}>
+          {t({
+            bn: 'আনুমানিক হিসাব — আপনার নিয়োগকর্তার চুক্তি ও আপনার ক্ষেত্রে প্রযোজ্য শ্রম আইনই চূড়ান্ত।',
+            en: 'Estimate — your employer\u2019s contract and the Labour Act as it applies to you are final.',
+          })}
+        </p>
+      </div>
+    </ToolSection>
+  );
+}

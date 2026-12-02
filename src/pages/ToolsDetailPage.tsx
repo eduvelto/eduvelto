@@ -336,6 +336,31 @@ import { HookTitleGeneratorTool } from './tools/HookTitleGeneratorTool';
 import { AiTextHumanizerTool } from './tools/AiTextHumanizerTool';
 import { FreelancerHourlyRateTool } from './tools/FreelancerHourlyRateTool';
 import { LoanEmiComparisonTool } from './tools/LoanEmiComparisonTool';
+// Tools batch 24 (2 Dec 2026, owner order — 288 -> 312).
+import { LengthConverterTool } from './tools/LengthConverterTool';
+import { WeightConverterTool } from './tools/WeightConverterTool';
+import { TemperatureConverterTool } from './tools/TemperatureConverterTool';
+import { SpeedConverterTool } from './tools/SpeedConverterTool';
+import { AreaUnitConverterTool } from './tools/AreaUnitConverterTool';
+import { PdfToTextConverterTool } from './tools/PdfToTextConverterTool';
+import { IeltsBandCalculatorTool } from './tools/IeltsBandCalculatorTool';
+import { BloodPressureCheckerTool } from './tools/BloodPressureCheckerTool';
+import { BloodSugarCheckerTool } from './tools/BloodSugarCheckerTool';
+import { GasBillCalculatorTool } from './tools/GasBillCalculatorTool';
+import { EPassportFeeCalculatorTool } from './tools/EPassportFeeCalculatorTool';
+import { GoldValueCalculatorTool } from './tools/GoldValueCalculatorTool';
+import { TextSummarizerTool } from './tools/TextSummarizerTool';
+import { SpellCheckerTool } from './tools/SpellCheckerTool';
+import { LessonPlanMakerTool } from './tools/LessonPlanMakerTool';
+import { CronExpressionExplainerTool } from './tools/CronExpressionExplainerTool';
+import { SvgToPngConverterTool } from './tools/SvgToPngConverterTool';
+import { ImageGridSplitterTool } from './tools/ImageGridSplitterTool';
+import { OvertimePayCalculatorTool } from './tools/OvertimePayCalculatorTool';
+import { CgpaTargetPlannerTool } from './tools/CgpaTargetPlannerTool';
+import { StudyAbroadCostEstimatorTool } from './tools/StudyAbroadCostEstimatorTool';
+import { WeddingBudgetPlannerTool } from './tools/WeddingBudgetPlannerTool';
+import { SloganGeneratorTool } from './tools/SloganGeneratorTool';
+import { BusinessNameGeneratorTool } from './tools/BusinessNameGeneratorTool';
 import ToolGuide from './tools/ToolGuide';
 
 // ---------------------------------------------------------------------------
@@ -650,6 +675,31 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   'ai-text-humanizer': AiTextHumanizerTool,
   'freelancer-hourly-rate-calculator': FreelancerHourlyRateTool,
   'loan-emi-comparison-calculator': LoanEmiComparisonTool,
+  // Tools batch 24 (24, 2 Dec 2026, owner order).
+  'length-converter': LengthConverterTool,
+  'weight-converter': WeightConverterTool,
+  'temperature-converter': TemperatureConverterTool,
+  'speed-converter': SpeedConverterTool,
+  'area-unit-converter': AreaUnitConverterTool,
+  'pdf-to-text-converter': PdfToTextConverterTool,
+  'ielts-band-calculator': IeltsBandCalculatorTool,
+  'blood-pressure-checker': BloodPressureCheckerTool,
+  'blood-sugar-checker': BloodSugarCheckerTool,
+  'gas-bill-calculator': GasBillCalculatorTool,
+  'e-passport-fee-calculator': EPassportFeeCalculatorTool,
+  'gold-value-calculator': GoldValueCalculatorTool,
+  'text-summarizer': TextSummarizerTool,
+  'spell-checker': SpellCheckerTool,
+  'lesson-plan-maker': LessonPlanMakerTool,
+  'cron-expression-explainer': CronExpressionExplainerTool,
+  'svg-to-png-converter': SvgToPngConverterTool,
+  'image-grid-splitter': ImageGridSplitterTool,
+  'overtime-pay-calculator': OvertimePayCalculatorTool,
+  'cgpa-target-planner': CgpaTargetPlannerTool,
+  'study-abroad-cost-estimator': StudyAbroadCostEstimatorTool,
+  'wedding-budget-planner': WeddingBudgetPlannerTool,
+  'slogan-generator': SloganGeneratorTool,
+  'business-name-generator': BusinessNameGeneratorTool,
 };
 
 const gridStyle: CSSProperties = {

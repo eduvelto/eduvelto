@@ -1,0 +1,174 @@
+// Eduvelto — Slogan Generator + Business Name Generator logic (2 Dec 2026).
+//
+// TEMPLATE-BASED ONLY: no AI, no network. Slogans come from fixed
+// BN+EN template banks with a {keyword} slot, picked by style;
+// business names come from prefix / core / suffix banks combined
+// around the keyword, by business type and style. Generation is
+// deterministic: results rotate by a seed (default 0), so the same
+// seed always gives the same list and tests can pin the output.
+// Label on the pages: template-based suggestions — pick and adapt;
+// name ideas only — check domain, trademark and trade-licence
+// availability yourself before using a name.
+// Pure logic: no React, no network, no storage.
+
+export type GeneratorLang = 'bn' | 'en';
+
+export type SloganStyle = 'punchy' | 'trustworthy' | 'fun' | 'premium';
+
+export type BusinessType = 'shop' | 'food' | 'fashion' | 'tech' | 'service' | 'general';
+
+export type BusinessNameStyle = 'modern' | 'traditional' | 'premium' | 'playful';
+
+/** How many slogans / names a generation returns by default. */
+export const DEFAULT_GENERATE_COUNT = 10;
+
+const SLOGAN_TEMPLATES: Record<SloganStyle, Record<GeneratorLang, string[]>> = {
+  punchy: {
+    bn: ['{keyword} — ছোট, কিন্তু মনে রাখার মতো', '{keyword}: একটাই নাম, একটাই ভরসা', '{keyword} — আজই, এখনই', '{keyword} মানেই সেরা', '{keyword} — সহজ, সরল, সেরা', '{keyword}: আপনার পছন্দ, আমাদের প্রতিশ্রুতি'],
+    en: ['{keyword} — small, but unforgettable', '{keyword}: one name, one promise', '{keyword} — today, right now', '{keyword} means the best', '{keyword} — simple, honest, best', '{keyword}: your choice, our promise'],
+  },
+  trustworthy: {
+    bn: ['{keyword} — ভরসার আরেক নাম', '{keyword}: বিশ্বাসই আমাদের পরিচয়', '{keyword} — বছরের পর বছর ভরসা', '{keyword} মানেই নিশ্চিন্ত', '{keyword}: মানের নিশ্চয়তা, প্রতিবার', '{keyword} — আপনার আস্থা, আমাদের অঙ্গীকার'],
+    en: ['{keyword} — another name for trust', '{keyword}: trust is our identity', '{keyword} — trusted year after year', '{keyword} means peace of mind', '{keyword}: quality assured, every time', '{keyword} — your trust, our commitment'],
+  },
+  fun: {
+    bn: ['{keyword} — মজা এখানেই!', '{keyword}: হাসি আর আনন্দের ঠিকানা', '{keyword} — একবার এলে বারবার আসবেন', '{keyword} মানেই উৎসব', '{keyword}: মজার শুরু এখান থেকে', '{keyword} — ভালো লাগার গ্যারান্টি'],
+    en: ['{keyword} — the fun starts here!', '{keyword}: home of smiles and joy', '{keyword} — come once, come back again', '{keyword} means celebration', '{keyword}: where the fun begins', '{keyword} — guaranteed to make you smile'],
+  },
+  premium: {
+    bn: ['{keyword} — সেরাদের পছন্দ', '{keyword}: মানের শীর্ষে', '{keyword} — অভিজাত মানের নিশ্চয়তা', '{keyword} মানেই শ্রেষ্ঠত্ব', '{keyword}: যেখানে মানই প্রথম', '{keyword} — সেরা মানের প্রতিশ্রুতি'],
+    en: ['{keyword} — the choice of the best', '{keyword}: at the top of quality', '{keyword} — a mark of fine quality', '{keyword} means excellence', '{keyword}: where quality comes first', '{keyword} — a promise of the finest quality'],
+  },
+};
+
+const NAME_PREFIXES: Record<BusinessNameStyle, Record<GeneratorLang, string[]>> = {
+  modern: {
+    bn: ['নেক্সট', 'স্মার্ট', 'ডিজিটাল', 'নতুন', 'প্রো', 'ইজি'],
+    en: ['Next', 'Smart', 'Digital', 'Neo', 'Pro', 'Easy'],
+  },
+  traditional: {
+    bn: ['সোনার', 'ঐতিহ্য', 'গ্রাম', 'আপন', 'দেশি', 'সেরা'],
+    en: ['Golden', 'Heritage', 'Classic', 'Homely', 'Deshi', 'Prime'],
+  },
+  premium: {
+    bn: ['রয়েল', 'সেরা', 'অভিজাত', 'সোনালি', 'রাজকীয়', 'উত্তম'],
+    en: ['Royal', 'Elite', 'Premium', 'Golden', 'Regal', 'Supreme'],
+  },
+  playful: {
+    bn: ['মজার', 'রঙিন', 'ঝলমলে', 'হাসি', 'চমক', 'খুশি'],
+    en: ['Funky', 'Bright', 'Zippy', 'Happy', 'Sunny', 'Jolly'],
+  },
+};
+
+const NAME_SUFFIXES: Record<BusinessType, Record<GeneratorLang, string[]>> = {
+  shop: {
+    bn: ['স্টোর', 'বাজার', 'মার্ট', 'হাট', 'দোকান', 'পয়েন্ট'],
+    en: ['Store', 'Bazaar', 'Mart', 'Hub', 'Point', 'Shop'],
+  },
+  food: {
+    bn: ['খাবার', 'রেস্টুরেন্ট', 'ক্যাফে', 'ভোজ', 'স্বাদ', 'ডাইন'],
+    en: ['Foods', 'Kitchen', 'Cafe', 'Eats', 'Bites', 'Dine'],
+  },
+  fashion: {
+    bn: ['ফ্যাশন', 'স্টাইল', 'বুটিক', 'পরিধান', 'লুক', 'ট্রেন্ড'],
+    en: ['Fashion', 'Style', 'Boutique', 'Wear', 'Look', 'Trend'],
+  },
+  tech: {
+    bn: ['টেক', 'সফট', 'ল্যাব', 'সলিউশন', 'আইটি', 'ডিজিটাল'],
+    en: ['Tech', 'Soft', 'Labs', 'Solutions', 'IT', 'Digital'],
+  },
+  service: {
+    bn: ['সার্ভিস', 'সেবা', 'হেল্প', 'কেয়ার', 'সাপোর্ট', 'সেন্টার'],
+    en: ['Services', 'Care', 'Help', 'Support', 'Centre', 'Works'],
+  },
+  general: {
+    bn: ['এন্টারপ্রাইজ', 'ট্রেডার্স', 'হাউস', 'গ্রুপ', 'কোম্পানি', 'সেন্টার'],
+    en: ['Enterprise', 'Traders', 'House', 'Group', 'Company', 'Centre'],
+  },
+};
+
+/**
+ * Deterministic rotation: with seed s, template i is used at position
+ * (s + position) mod bank length, so the same seed always gives the
+ * same list and a different seed gives a different ordering.
+ */
+function pickRotated<T>(bank: T[], seed: number, position: number): T {
+  const index = ((seed + position) % bank.length + bank.length) % bank.length;
+  return bank[index];
+}
+
+function fillKeyword(template: string, keyword: string): string {
+  return template.split('{keyword}').join(keyword);
+}
+
+/**
+ * Generate slogans from the template bank for a style and language.
+ *
+ * Hand-check: keyword "মিষ্টি ঘর", style 'punchy', lang 'bn', count 3,
+ * seed 0 → the first three punchy BN templates with the keyword filled
+ * in, in bank order.
+ */
+export function generateSlogans(
+  keyword: string,
+  style: SloganStyle,
+  lang: GeneratorLang,
+  count: number = DEFAULT_GENERATE_COUNT,
+  seed = 0,
+): string[] {
+  const clean = keyword.trim();
+  if (clean === '') throw new Error('keyword must not be empty');
+  if (!Number.isInteger(count) || count <= 0) {
+    throw new Error('count must be a whole number greater than 0');
+  }
+  const bank = SLOGAN_TEMPLATES[style]?.[lang];
+  if (!bank) throw new Error(`unknown slogan style or language: ${style}/${lang}`);
+  const out: string[] = [];
+  for (let i = 0; i < count; i += 1) {
+    out.push(fillKeyword(pickRotated(bank, seed, i), clean));
+  }
+  return out;
+}
+
+/**
+ * Generate business-name ideas from prefix / keyword / suffix banks.
+ * Even positions use "prefix + keyword", odd positions use
+ * "keyword + suffix", so one generation shows both shapes.
+ *
+ * Hand-check: keyword "আলো", type 'shop', style 'modern', lang 'bn',
+ * count 2, seed 0 → ["নেক্সট আলো", "আলো স্টোর"].
+ */
+export function generateBusinessNames(
+  keyword: string,
+  type: BusinessType,
+  style: BusinessNameStyle,
+  lang: GeneratorLang,
+  count: number = DEFAULT_GENERATE_COUNT,
+  seed = 0,
+): string[] {
+  const clean = keyword.trim();
+  if (clean === '') throw new Error('keyword must not be empty');
+  if (!Number.isInteger(count) || count <= 0) {
+    throw new Error('count must be a whole number greater than 0');
+  }
+  const prefixes = NAME_PREFIXES[style]?.[lang];
+  const suffixes = NAME_SUFFIXES[type]?.[lang];
+  if (!prefixes || !suffixes) {
+    throw new Error(`unknown business name style or type: ${style}/${type}`);
+  }
+  const out: string[] = [];
+  for (let i = 0; i < count; i += 1) {
+    if (i % 2 === 0) {
+      // Each shape rotates through its own bank: the first prefix is
+      // bank[seed], the first suffix is bank[seed] — so seed 0, count 2
+      // gives ["নেক্সট আলো", "আলো স্টোর"] for shop/modern/bn.
+      out.push(`${pickRotated(prefixes, seed, i / 2)} ${clean}`);
+    } else {
+      out.push(`${clean} ${pickRotated(suffixes, seed, (i - 1) / 2)}`);
+    }
+  }
+  return out;
+}
+
+export const SLOGAN_STYLES: SloganStyle[] = ['punchy', 'trustworthy', 'fun', 'premium'];
+export const BUSINESS_TYPES: BusinessType[] = ['shop', 'food', 'fashion', 'tech', 'service', 'general'];
+export const BUSINESS_NAME_STYLES: BusinessNameStyle[] = ['modern', 'traditional', 'premium', 'playful'];

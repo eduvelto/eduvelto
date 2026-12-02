@@ -1,0 +1,106 @@
+// Eduvelto — Blood Pressure Checker tool UI (2 Dec 2026).
+//
+// HEALTH INFORMATION ONLY: this tool classifies a reading against the
+// American Heart Association categories (2025 guideline). It never
+// diagnoses anyone — a doctor's diagnosis is what counts, and a
+// crisis reading means seeking urgent care.
+import { useMemo, useState } from 'react';
+import { useLanguage } from '../../i18n/LanguageContext';
+import { CopyBtn, LoadExampleBtn, Tiles, ToolSection, errorStyle, gridStyle, inputStyle, labelStyle, noteStyle, resultStyle } from './eduToolUi';
+import { BP_CATEGORY_LABELS, BP_CATEGORY_MEANINGS, classifyBloodPressure } from '../../lib/tools/healthVitals';
+
+export function BloodPressureCheckerTool() {
+  const { t } = useLanguage();
+  const [systolic, setSystolic] = useState('118');
+  const [diastolic, setDiastolic] = useState('76');
+
+  const outcome = useMemo(() => {
+    try {
+      const result = classifyBloodPressure(Number(systolic), Number(diastolic));
+      return { kind: 'ok' as const, result };
+    } catch (err) {
+      return { kind: 'error' as const, message: err instanceof Error ? err.message : 'error' };
+    }
+  }, [systolic, diastolic]);
+
+  function loadExample() {
+    setSystolic('118');
+    setDiastolic('76');
+  }
+
+  return (
+    <ToolSection id="blood-pressure-checker-title" titleBn="রক্তচাপ পরীক্ষক" titleEn="Blood Pressure Checker"
+      descBn="আপনার রক্তচাপের রিডিং কোন শ্রেণিতে পড়ে দেখুন — স্বাভাবিক, উচ্চ নাকি সতর্কতার স্তর।"
+      descEn="See which category your blood pressure reading falls in — normal, elevated or a warning level.">
+      <p style={noteStyle}>
+        {t({
+          bn: 'এটি সাধারণ তথ্য মাত্র, চিকিৎসা পরামর্শ নয় — রোগ নির্ণয় করবেন ডাক্তারই। সংকটজনক রিডিং পেলে জরুরি চিকিৎসা নিন। শ্রেণিবিভাগ: আমেরিকান হার্ট অ্যাসোসিয়েশন নির্দেশিকা, ২০২৫।',
+          en: 'General information only, not medical advice — a doctor\u2019s diagnosis is what counts. A crisis reading means seeking urgent care. Categories: American Heart Association guideline, 2025.',
+        })}
+      </p>
+
+      <div style={gridStyle}>
+        <div>
+          <label style={labelStyle} htmlFor="bp-systolic">
+            {t({ bn: 'সিস্টোলিক (উপরের সংখ্যা, mmHg)', en: 'Systolic (upper number, mmHg)' })}
+          </label>
+          <input id="bp-systolic" style={inputStyle} type="number" min="1" step="1" value={systolic}
+            placeholder={t({ bn: 'যেমন ১২০', en: 'e.g. 120' })}
+            onChange={(e) => setSystolic(e.target.value)} />
+        </div>
+        <div>
+          <label style={labelStyle} htmlFor="bp-diastolic">
+            {t({ bn: 'ডায়াস্টোলিক (নিচের সংখ্যা, mmHg)', en: 'Diastolic (lower number, mmHg)' })}
+          </label>
+          <input id="bp-diastolic" style={inputStyle} type="number" min="1" step="1" value={diastolic}
+            placeholder={t({ bn: 'যেমন ৮০', en: 'e.g. 80' })}
+            onChange={(e) => setDiastolic(e.target.value)} />
+        </div>
+      </div>
+
+      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 12 }}>
+        <LoadExampleBtn onLoad={loadExample} />
+      </div>
+
+      <div style={resultStyle} role="status">
+        {outcome.kind === 'error' ? (
+          <p style={{ ...errorStyle, margin: 0 }}>
+            {t({
+              bn: 'হিসাব করা যায়নি — সিস্টোলিক ও ডায়াস্টোলিক দুটোই ০-এর বেশি সংখ্যা হতে হবে।',
+              en: 'Could not check — systolic and diastolic must both be numbers above 0.',
+            })}
+          </p>
+        ) : (
+          <>
+            <p style={{ margin: '0 0 6px', fontSize: 16 }}>
+              {t({ bn: 'আপনার রক্তচাপের শ্রেণি', en: 'Your blood pressure category' })}
+            </p>
+            <p style={{ margin: '0 0 6px', fontSize: 30, fontWeight: 700, color: 'var(--heading)', fontFamily: 'var(--font-head)' }}>
+              {t(BP_CATEGORY_LABELS[outcome.result.category])}
+            </p>
+            <p style={{ margin: '0 0 12px' }}>
+              {t(BP_CATEGORY_MEANINGS[outcome.result.category])}
+            </p>
+            <Tiles items={[
+              { label: t({ bn: 'রিডিং', en: 'Reading' }), value: `${outcome.result.systolic}/${outcome.result.diastolic} mmHg` },
+              { label: t({ bn: 'স্বাভাবিক', en: 'Normal' }), value: t({ bn: '১২০/৮০-এর নিচে', en: 'Below 120/80' }) },
+              { label: t({ bn: 'স্টেজ ২ শুরু', en: 'Stage 2 starts at' }), value: t({ bn: '১৪০/৯০', en: '140/90' }) },
+              { label: t({ bn: 'সংকটজনক', en: 'Crisis' }), value: t({ bn: '১৮০/১২০-এর উপরে', en: 'Above 180/120' }) },
+            ]} />
+            <p style={noteStyle}>
+              {t({
+                bn: 'সিস্টোলিক ও ডায়াস্টোলিকের শ্রেণি না মিললে বেশি শ্রেণিটিই ধরা হয়। একবারের রিডিং দিয়ে রোগ নির্ণয় হয় না — সন্দেহ হলে ডাক্তারের সঙ্গে কথা বলুন।',
+                en: 'When systolic and diastolic disagree, the higher category wins. One reading does not diagnose anything — talk to a doctor if you are unsure.',
+              })}
+            </p>
+            <div style={{ marginTop: 12 }}>
+              <CopyBtn
+                text={`Blood pressure ${outcome.result.systolic}/${outcome.result.diastolic} mmHg — ${BP_CATEGORY_LABELS[outcome.result.category].en}. General information only, not medical advice.`}
+                labelBn="ফল কপি করুন" labelEn="Copy result" />
+            </div>
+          </>
+        )}
+      </div>
+    </ToolSection>
+  );
+}

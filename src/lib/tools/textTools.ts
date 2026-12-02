@@ -791,3 +791,197 @@ export function wordsToNumber(text: string): number | null {
   if (en !== null) return en;
   return wordsToNumberBn(text);
 }
+
+// ---------------------------------------------------------------------------
+// Text Summarizer + Spell Checker (Group C, 2 Dec 2026)
+// ---------------------------------------------------------------------------
+// HONESTY: the summarizer is EXTRACTIVE only — it scores sentences by
+// word frequency and returns the top sentences in their original order.
+// It does NOT rewrite, paraphrase, or use AI. The spell checker checks
+// against the built-in COMMON_MISSPELLINGS list below (120+ common
+// mistakes) plus repeated words — it is NOT a full dictionary and will
+// miss rare words. No network, no storage.
+
+/** Common English words that carry no topic signal for frequency scoring. */
+export const SUMMARIZER_STOPWORDS: ReadonlySet<string> = new Set([
+  'a', 'an', 'the', 'and', 'or', 'but', 'if', 'then', 'else', 'when', 'at', 'by', 'for', 'with',
+  'about', 'against', 'between', 'into', 'through', 'during', 'before', 'after', 'above', 'below',
+  'to', 'from', 'up', 'down', 'in', 'out', 'on', 'off', 'over', 'under', 'again', 'further', 'once',
+  'here', 'there', 'all', 'any', 'both', 'each', 'few', 'more', 'most', 'other', 'some', 'such',
+  'no', 'nor', 'not', 'only', 'own', 'same', 'so', 'than', 'too', 'very', 'can', 'will', 'just',
+  'should', 'now', 'is', 'am', 'are', 'was', 'were', 'be', 'been', 'being', 'have', 'has', 'had',
+  'having', 'do', 'does', 'did', 'doing', 'would', 'shall', 'could', 'ought', 'i', 'you', 'he',
+  'she', 'it', 'we', 'they', 'me', 'him', 'her', 'us', 'them', 'my', 'your', 'his', 'its', 'our',
+  'their', 'this', 'that', 'these', 'those', 'what', 'which', 'who', 'whom', 'how', 'why', 'of', 'as',
+]);
+
+/** Splits text into sentences on . ! ? followed by whitespace. Empty text → []. */
+export function splitSentences(text: string): string[] {
+  return text
+    .split(/(?<=[.!?])\s+/)
+    .map((s) => s.trim())
+    .filter((s) => s !== '');
+}
+
+export interface SummaryResult {
+  /** Top sentences, in their ORIGINAL order in the text. */
+  summary: string[];
+  /** How many sentences the input had. */
+  totalSentences: number;
+}
+
+/**
+ * Extractive summary: scores each sentence by the summed frequency of
+ * its non-stopwords across the whole text, keeps the top `maxSentences`
+ * (default 3), and returns them in original order. Hand-check: in
+ * "The cat sat on the mat. Dogs are loyal animals and dogs love their
+ * owners. Dogs need food, water and care every day. The sun is bright
+ * today." the word "dogs" occurs 3×, so the two dog sentences outscore
+ * the cat/sun sentences and are returned first, in order.
+ */
+export function summarizeText(text: string, maxSentences = 3): SummaryResult {
+  const sentences = splitSentences(text);
+  if (sentences.length === 0) return { summary: [], totalSentences: 0 };
+  const wanted = Math.max(1, Math.min(Math.floor(maxSentences) || 1, sentences.length));
+  if (sentences.length <= wanted) return { summary: sentences, totalSentences: sentences.length };
+  const frequencies = new Map<string, number>();
+  for (const sentence of sentences) {
+    const words = sentence.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
+    for (const word of words) {
+      if (SUMMARIZER_STOPWORDS.has(word)) continue;
+      frequencies.set(word, (frequencies.get(word) ?? 0) + 1);
+    }
+  }
+  const scored = sentences.map((sentence, index) => {
+    const words = sentence.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
+    let score = 0;
+    for (const word of words) {
+      if (SUMMARIZER_STOPWORDS.has(word)) continue;
+      score += frequencies.get(word) ?? 0;
+    }
+    return { sentence, index, score };
+  });
+  const picked = [...scored]
+    .sort((a, b) => b.score - a.score || a.index - b.index)
+    .slice(0, wanted)
+    .sort((a, b) => a.index - b.index);
+  return { summary: picked.map((p) => p.sentence), totalSentences: sentences.length };
+}
+
+// ---------------------------------------------------------------------------
+// Spell Checker — built-in list of commonly misspelled English words.
+// ---------------------------------------------------------------------------
+
+/**
+ * Misspelled form (lowercase) → correct spelling. 120+ entries, all
+ * hand-listed common mistakes; NOT a dictionary — rare words are not
+ * covered and are never flagged. Keys are lowercase; lookup lowercases
+ * the input word, so "Recieve" is still caught.
+ */
+export const COMMON_MISSPELLINGS: Record<string, string> = {
+  recieve: 'receive', adress: 'address', seperate: 'separate', definately: 'definitely',
+  occured: 'occurred', goverment: 'government', enviroment: 'environment', tommorow: 'tomorrow',
+  writting: 'writing', untill: 'until', wich: 'which', thier: 'their', beleive: 'believe',
+  freind: 'friend', freinds: 'friends', happend: 'happened', neccessary: 'necessary',
+  accomodate: 'accommodate', accomodation: 'accommodation', existance: 'existence',
+  independant: 'independent', knowlege: 'knowledge', libary: 'library', libaries: 'libraries',
+  maintainance: 'maintenance', maintanance: 'maintenance', millenium: 'millennium',
+  noticable: 'noticeable', ocasionally: 'occasionally', ocasional: 'occasional',
+  posession: 'possession', prefered: 'preferred', prefering: 'preferring',
+  publically: 'publicly', refered: 'referred', refering: 'referring', rember: 'remember',
+  rythm: 'rhythm', succesful: 'successful', sucess: 'success', suprise: 'surprise',
+  tendancy: 'tendency', truely: 'truly', unforseen: 'unforeseen', withold: 'withhold',
+  arguement: 'argument', arguements: 'arguments', basicly: 'basically', comming: 'coming',
+  dissapear: 'disappear', embarass: 'embarrass', exellent: 'excellent', febuary: 'february',
+  finaly: 'finally', foriegn: 'foreign', grammer: 'grammar', happyness: 'happiness',
+  imediately: 'immediately', interupt: 'interrupt', lisence: 'license',
+  mischievious: 'mischievous', neigbor: 'neighbor', neigborhood: 'neighborhood',
+  nothern: 'northern', peice: 'piece', persue: 'pursue', persistance: 'persistence',
+  pronounciation: 'pronunciation', questionaire: 'questionnaire', reccomend: 'recommend',
+  repitition: 'repetition', secratary: 'secretary', sieze: 'seize', similiar: 'similar',
+  speach: 'speech', stoping: 'stopping', transfered: 'transferred', useage: 'usage',
+  vaccum: 'vacuum', wierd: 'weird', writen: 'written', yatch: 'yacht', acheive: 'achieve',
+  agressive: 'aggressive', apparant: 'apparent', apparantly: 'apparently',
+  assasination: 'assassination', buisness: 'business', calender: 'calendar',
+  cemetary: 'cemetery', changable: 'changeable', collegue: 'colleague',
+  commited: 'committed', commitee: 'committee', concious: 'conscious',
+  definate: 'definite', defenitely: 'definitely', dissapoint: 'disappoint',
+  equiped: 'equipped', experiance: 'experience', familar: 'familiar', fourty: 'forty',
+  guarrantee: 'guarantee', harassement: 'harassment', harrass: 'harass',
+  liesure: 'leisure', lonley: 'lonely', miniscule: 'minuscule', mispell: 'misspell',
+  omision: 'omission', pasttime: 'pastime', pavillion: 'pavilion', preceed: 'precede',
+  restaraunt: 'restaurant', tatoo: 'tattoo', aquire: 'acquire', begginer: 'beginner',
+  brocolli: 'broccoli', completly: 'completely', decieve: 'deceive', desparate: 'desperate',
+  exilerate: 'exhilarate', flourecent: 'fluorescent', forseeable: 'foreseeable',
+  guidence: 'guidance', humerous: 'humorous', intresting: 'interesting',
+  neccessarily: 'necessarily', occassion: 'occasion', oppinion: 'opinion',
+  seperated: 'separated', enviromental: 'environmental', govermental: 'governmental',
+};
+
+export type SpellingIssueType = 'misspelling' | 'repeated';
+
+export interface SpellingIssue {
+  /** The word as written in the text. */
+  word: string;
+  /** Suggested replacement (for a repeated word, the single word itself). */
+  suggestion: string;
+  /** Character index of the word in the text. */
+  index: number;
+  type: SpellingIssueType;
+}
+
+const WORD_RE = /[A-Za-z]+(?:'[A-Za-z]+)?/g;
+
+/**
+ * Finds misspellings from the built-in list plus repeated words
+ * ("the the"). Issues come back in text order. A word is only flagged
+ * when its lowercase form is in the list, so correct words are never
+ * flagged; words NOT in the list are never flagged either (the list is
+ * not a dictionary). Repeated-word detection only counts two identical
+ * words separated by whitespace alone.
+ */
+export function findSpellingIssues(text: string): SpellingIssue[] {
+  const issues: SpellingIssue[] = [];
+  const tokens: Array<{ word: string; index: number }> = [];
+  let match: RegExpExecArray | null;
+  WORD_RE.lastIndex = 0;
+  while ((match = WORD_RE.exec(text)) !== null) {
+    tokens.push({ word: match[0], index: match.index });
+  }
+  for (let i = 0; i < tokens.length; i++) {
+    const { word, index } = tokens[i];
+    const lower = word.toLowerCase();
+    const correction = COMMON_MISSPELLINGS[lower];
+    if (correction) {
+      issues.push({ word, suggestion: correction, index, type: 'misspelling' });
+      continue;
+    }
+    if (i > 0) {
+      const prev = tokens[i - 1];
+      if (prev.word.toLowerCase() === lower) {
+        // Only whitespace (no punctuation) between the two words.
+        const between = text.slice(prev.index + prev.word.length, index);
+        if (/^\s+$/.test(between)) {
+          issues.push({ word, suggestion: word, index, type: 'repeated' });
+        }
+      }
+    }
+  }
+  return issues.sort((a, b) => a.index - b.index);
+}
+
+/** Applies the built-in corrections and collapses repeated words. */
+export function fixSpelling(text: string): string {
+  // Collapse repeated words first ("the the" -> "the").
+  let out = text.replace(/\b([A-Za-z]+)(\s+)\1\b/g, '$1');
+  out = out.replace(WORD_RE, (word) => {
+    const correction = COMMON_MISSPELLINGS[word.toLowerCase()];
+    if (!correction) return word;
+    // Keep an initial capital ("Recieve" -> "Receive").
+    if (word[0] === word[0].toUpperCase()) {
+      return correction.charAt(0).toUpperCase() + correction.slice(1);
+    }
+    return correction;
+  });
+  return out;
+}

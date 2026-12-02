@@ -1,0 +1,153 @@
+// Eduvelto — E-Passport Fee Calculator tool UI (2 Dec 2026).
+//
+// In-country fees from the Department of Immigration & Passports
+// (epassport.gov.bd), including 15% VAT. Missions abroad charge
+// different fees — confirm on epassport.gov.bd before paying.
+// 10-year validity only for applicants aged 18 and above.
+import { useMemo, useState } from 'react';
+import { useLanguage } from '../../i18n/LanguageContext';
+import { CopyBtn, LoadExampleBtn, Tiles, ToolSection, errorStyle, gridStyle, inputStyle, labelStyle, noteStyle, resultStyle } from './eduToolUi';
+import {
+  PASSPORT_DELIVERY_LABELS,
+  PASSPORT_DELIVERY_TIMES,
+  lookupPassportFee,
+  totalPassportFee,
+  type PassportDelivery,
+  type PassportPages,
+  type PassportValidityYears,
+} from '../../lib/tools/passportFee';
+
+function fmtBdt(value: number): string {
+  return `৳${value.toLocaleString('en-US')}`;
+}
+
+export function EPassportFeeCalculatorTool() {
+  const { t } = useLanguage();
+  const [pages, setPages] = useState<PassportPages>(48);
+  const [validity, setValidity] = useState<PassportValidityYears>(10);
+  const [delivery, setDelivery] = useState<PassportDelivery>('express');
+  const [applicants, setApplicants] = useState('1');
+  const [age, setAge] = useState('25');
+
+  const outcome = useMemo(() => {
+    try {
+      const feePerPerson = lookupPassportFee({
+        pages,
+        validityYears: validity,
+        delivery,
+        ageYears: age.trim() === '' ? undefined : Number(age),
+      });
+      const total = totalPassportFee(feePerPerson, Number(applicants));
+      return { kind: 'ok' as const, feePerPerson, total };
+    } catch (err) {
+      return { kind: 'error' as const, message: err instanceof Error ? err.message : 'error' };
+    }
+  }, [pages, validity, delivery, applicants, age]);
+
+  function loadExample() {
+    setPages(48);
+    setValidity(10);
+    setDelivery('express');
+    setApplicants('1');
+    setAge('25');
+  }
+
+  return (
+    <ToolSection id="e-passport-fee-calculator-title" titleBn="ই-পাসপোর্ট ফি ক্যালকুলেটর" titleEn="E-Passport Fee Calculator"
+      descBn="৪৮/৬৪ পাতা, ৫/১০ বছর, রেগুলার/এক্সপ্রেস — সরকারি হারে ই-পাসপোর্টের ফি বের করুন।"
+      descEn="Work out the official e-passport fee — 48/64 pages, 5/10 years, regular/express.">
+      <p style={noteStyle}>
+        {t({
+          bn: 'দেশের ভেতরের ফি মাত্র (১৫% ভ্যাটসহ) — বিদেশের মিশনে ফি আলাদা। টাকা দেওয়ার আগে epassport.gov.bd-তে মিলিয়ে নিন। ১০ বছরের মেয়াদ শুধু ১৮ বছর বা তার বেশি বয়সীদের জন্য।',
+          en: 'In-country fees only (including 15% VAT) — missions abroad charge different fees. Confirm on epassport.gov.bd before paying. 10-year validity is only for applicants aged 18 and above.',
+        })}
+      </p>
+
+      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 12 }}>
+        <button type="button" className="ev-btn ev-btn-outline" style={{ minHeight: 44 }}
+          aria-pressed={pages === 48} onClick={() => setPages(48)}>
+          {t({ bn: '৪৮ পাতা', en: '48 pages' })}
+        </button>
+        <button type="button" className="ev-btn ev-btn-outline" style={{ minHeight: 44 }}
+          aria-pressed={pages === 64} onClick={() => setPages(64)}>
+          {t({ bn: '৬৪ পাতা', en: '64 pages' })}
+        </button>
+        <button type="button" className="ev-btn ev-btn-outline" style={{ minHeight: 44 }}
+          aria-pressed={validity === 5} onClick={() => setValidity(5)}>
+          {t({ bn: '৫ বছর', en: '5 years' })}
+        </button>
+        <button type="button" className="ev-btn ev-btn-outline" style={{ minHeight: 44 }}
+          aria-pressed={validity === 10} onClick={() => setValidity(10)}>
+          {t({ bn: '১০ বছর (১৮+)', en: '10 years (18+)' })}
+        </button>
+      </div>
+
+      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 12 }}>
+        {(['regular', 'express', 'superExpress'] as PassportDelivery[]).map((d) => (
+          <button key={d} type="button" className="ev-btn ev-btn-outline" style={{ minHeight: 44 }}
+            aria-pressed={delivery === d} onClick={() => setDelivery(d)}>
+            {t(PASSPORT_DELIVERY_LABELS[d])}
+          </button>
+        ))}
+      </div>
+
+      <div style={gridStyle}>
+        <div>
+          <label style={labelStyle} htmlFor="passport-age">
+            {t({ bn: 'আবেদনকারীর বয়স (বছর)', en: 'Applicant\u2019s age (years)' })}
+          </label>
+          <input id="passport-age" style={inputStyle} type="number" min="0" step="1" value={age}
+            onChange={(e) => setAge(e.target.value)} />
+        </div>
+        <div>
+          <label style={labelStyle} htmlFor="passport-applicants">
+            {t({ bn: 'আবেদনকারীর সংখ্যা', en: 'Number of applicants' })}
+          </label>
+          <input id="passport-applicants" style={inputStyle} type="number" min="1" step="1" value={applicants}
+            onChange={(e) => setApplicants(e.target.value)} />
+        </div>
+      </div>
+
+      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 12 }}>
+        <LoadExampleBtn onLoad={loadExample} />
+      </div>
+
+      <div style={resultStyle} role="status">
+        {outcome.kind === 'error' ? (
+          <p style={{ ...errorStyle, margin: 0 }}>
+            {t({
+              bn: 'হিসাব করা যায়নি — ১০ বছরের মেয়াদ শুধু ১৮ বছর বা তার বেশি বয়সীদের জন্য; আর আবেদনকারীর সংখ্যা ১ বা তার বেশি হতে হবে।',
+              en: 'Could not calculate — 10-year validity is only for applicants aged 18 and above, and the number of applicants must be 1 or more.',
+            })}
+          </p>
+        ) : (
+          <>
+            <p style={{ margin: '0 0 6px', fontSize: 16 }}>
+              {t({ bn: 'প্রতি জনের ফি', en: 'Fee per person' })}
+            </p>
+            <p style={{ margin: '0 0 6px', fontSize: 30, fontWeight: 700, color: 'var(--heading)', fontFamily: 'var(--font-head)' }}>
+              {fmtBdt(outcome.feePerPerson)}
+            </p>
+            <Tiles items={[
+              { label: t({ bn: 'মোট ফি', en: 'Total fee' }), value: fmtBdt(outcome.total) },
+              { label: t({ bn: 'আবেদনকারী', en: 'Applicants' }), value: applicants },
+              { label: t({ bn: 'ডেলিভারি সময়', en: 'Delivery time' }), value: t(PASSPORT_DELIVERY_TIMES[delivery]) },
+              { label: t({ bn: 'পাতা / মেয়াদ', en: 'Pages / validity' }), value: t({ bn: `${pages} পাতা / ${validity} বছর`, en: `${pages} pages / ${validity} years` }) },
+            ]} />
+            <p style={noteStyle}>
+              {t({
+                bn: 'ফি-তে ১৫% ভ্যাট ধরা আছে। এক্সপ্রেস ও সুপার এক্সপ্রেসের ডেলিভারি সময় কর্মদিবসে গোনা হয় — ছুটির দিন বাদে।',
+                en: 'The fee includes 15% VAT. Express and Super Express delivery times count working days — holidays excluded.',
+              })}
+            </p>
+            <div style={{ marginTop: 12 }}>
+              <CopyBtn
+                text={`E-passport fee: ${fmtBdt(outcome.feePerPerson)} per person (${pages} pages, ${validity} years, ${PASSPORT_DELIVERY_LABELS[delivery].en}), total ${fmtBdt(outcome.total)} for ${applicants} applicant(s). Delivery: ${PASSPORT_DELIVERY_TIMES[delivery].en}. In-country fees only.`}
+                labelBn="ফল কপি করুন" labelEn="Copy result" />
+            </div>
+          </>
+        )}
+      </div>
+    </ToolSection>
+  );
+}
