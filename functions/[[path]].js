@@ -405,10 +405,11 @@ function isKnownLangPrefixed(rest) {
     case 'games':
       // Eduvelto Games (2 Dec 2026): hub (1) + wordle/circle/
       // amar-jibon/2048/sudoku/reaction/math-duel/perfect-circle/
-      // infinite-alchemy/human-benchmark/spend-billionaire-money (2).
-      // Unknown slugs must 404. (/games/life 301s to
-      // /games/amar-jibon — see TOOL_REDIRECTS above.)
-      return rest.length === 1 || (rest.length === 2 && (b === 'wordle' || b === 'circle' || b === 'amar-jibon' || b === '2048' || b === 'sudoku' || b === 'reaction' || b === 'math-duel' || b === 'perfect-circle' || b === 'infinite-alchemy' || b === 'human-benchmark' || b === 'spend-billionaire-money'));
+      // infinite-alchemy/human-benchmark/spend-billionaire-money/
+      // suika/password-game/higher-or-lower/map-pin/runner/
+      // color-blind (2). Unknown slugs must 404. (/games/life
+      // 301s to /games/amar-jibon — see TOOL_REDIRECTS above.)
+      return rest.length === 1 || (rest.length === 2 && (b === 'wordle' || b === 'circle' || b === 'amar-jibon' || b === '2048' || b === 'sudoku' || b === 'reaction' || b === 'math-duel' || b === 'perfect-circle' || b === 'infinite-alchemy' || b === 'human-benchmark' || b === 'spend-billionaire-money' || b === 'suika' || b === 'password-game' || b === 'higher-or-lower' || b === 'map-pin' || b === 'runner' || b === 'color-blind'));
     case 'opportunities':
     case 'library':
     case 'lessons':
@@ -570,13 +571,13 @@ export async function onRequest(context) {
           bareTarget = `/bn${cleanPath}`;
         }
       } else if (bareFirst === 'games') {
-        // Eduvelto Games (2 Dec 2026): hub + all eleven games.
+        // Eduvelto Games (2 Dec 2026): hub + all seventeen games.
         // (/games/life 301s to /games/amar-jibon — TOOL_REDIRECTS
         // above runs first, so 'life' is not in this list.)
         if (
           bareSegs.length === 1 ||
           (bareSegs.length === 2 &&
-            ['wordle', 'circle', 'amar-jibon', '2048', 'sudoku', 'reaction', 'math-duel', 'perfect-circle', 'infinite-alchemy', 'human-benchmark', 'spend-billionaire-money'].includes(bareSegs[1]))
+            ['wordle', 'circle', 'amar-jibon', '2048', 'sudoku', 'reaction', 'math-duel', 'perfect-circle', 'infinite-alchemy', 'human-benchmark', 'spend-billionaire-money', 'suika', 'password-game', 'higher-or-lower', 'map-pin', 'runner', 'color-blind'].includes(bareSegs[1]))
         ) {
           bareTarget = `/bn${cleanPath}`;
         }

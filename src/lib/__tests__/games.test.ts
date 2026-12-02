@@ -53,7 +53,7 @@ function circlePoints(
 }
 
 describe('game registry', () => {
-  it('lists exactly the eleven built games, with real routes', () => {
+  it('lists exactly the seventeen built games, with real routes', () => {
     expect(GAMES.map((g) => g.slug)).toEqual([
       'wordle',
       'circle',
@@ -66,6 +66,12 @@ describe('game registry', () => {
       'infinite-alchemy',
       'human-benchmark',
       'spend-billionaire-money',
+      'suika',
+      'password-game',
+      'higher-or-lower',
+      'map-pin',
+      'runner',
+      'color-blind',
     ]);
     for (const g of GAMES) {
       expect(g.path).toBe(`/games/${g.slug}`);
@@ -89,6 +95,12 @@ describe('game registry', () => {
     expect(gameBySlug('infinite-alchemy')?.id).toBe('infinite-alchemy');
     expect(gameBySlug('human-benchmark')?.id).toBe('human-benchmark');
     expect(gameBySlug('spend-billionaire-money')?.id).toBe('spend-billionaire-money');
+    expect(gameBySlug('suika')?.id).toBe('suika');
+    expect(gameBySlug('password-game')?.id).toBe('password-game');
+    expect(gameBySlug('higher-or-lower')?.id).toBe('higher-or-lower');
+    expect(gameBySlug('map-pin')?.id).toBe('map-pin');
+    expect(gameBySlug('runner')?.id).toBe('runner');
+    expect(gameBySlug('color-blind')?.id).toBe('color-blind');
     expect(gameBySlug('nope')).toBeUndefined();
   });
 });

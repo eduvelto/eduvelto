@@ -684,6 +684,12 @@ export const PRERENDER_STATIC_PATHS = [
   '/games/infinite-alchemy',
   '/games/human-benchmark',
   '/games/spend-billionaire-money',
+  '/games/suika',
+  '/games/password-game',
+  '/games/higher-or-lower',
+  '/games/map-pin',
+  '/games/runner',
+  '/games/color-blind',
 ];
 
 // ---------------------------------------------------------------------------

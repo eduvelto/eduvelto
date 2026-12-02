@@ -196,6 +196,12 @@ const PerfectCircleGamePage = lazy(() => import('./pages/games/PerfectCircleGame
 const InfiniteAlchemyGamePage = lazy(() => import('./pages/games/InfiniteAlchemyGamePage'));
 const HumanBenchmarkGamePage = lazy(() => import('./pages/games/HumanBenchmarkGamePage'));
 const SpendBillionGamePage = lazy(() => import('./pages/games/SpendBillionGamePage'));
+const SuikaGamePage = lazy(() => import('./pages/games/SuikaGamePage'));
+const PasswordGamePage = lazy(() => import('./pages/games/PasswordGamePage'));
+const HigherLowerGamePage = lazy(() => import('./pages/games/HigherLowerGamePage'));
+const MapPinGamePage = lazy(() => import('./pages/games/MapPinGamePage'));
+const RunnerGamePage = lazy(() => import('./pages/games/RunnerGamePage'));
+const ColorBlindGamePage = lazy(() => import('./pages/games/ColorBlindGamePage'));
 /* Phase 2 (25 Nov 2026): Study Guides hub — /guides lists the 15
    long-form bilingual guides; each has an explicit route below,
    same pattern as the /learn guides (slug prop, never a raw URL). */
@@ -1205,6 +1211,12 @@ export default function App() {
         <Route path="games/infinite-alchemy" element={<InfiniteAlchemyGamePage />} />
         <Route path="games/human-benchmark" element={<HumanBenchmarkGamePage />} />
         <Route path="games/spend-billionaire-money" element={<SpendBillionGamePage />} />
+        <Route path="games/suika" element={<SuikaGamePage />} />
+        <Route path="games/password-game" element={<PasswordGamePage />} />
+        <Route path="games/higher-or-lower" element={<HigherLowerGamePage />} />
+        <Route path="games/map-pin" element={<MapPinGamePage />} />
+        <Route path="games/runner" element={<RunnerGamePage />} />
+        <Route path="games/color-blind" element={<ColorBlindGamePage />} />
         <Route path="news/hsc-supplementary-exams-begin-2026" element={<NewsArticlePage slug="hsc-supplementary-exams-begin-2026" />} />
         <Route path="news/hsc-reassessment-results-2026" element={<NewsArticlePage slug="hsc-reassessment-results-2026" />} />
         <Route path="news/medical-admission-test-18-december-2026" element={<NewsArticlePage slug="medical-admission-test-18-december-2026" />} />

@@ -1275,6 +1275,70 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
       'What would you buy with $100,000,000,000? Buy supercars, mansions, jets, and sports teams in this fun simulator on Eduvelto!',
     crumbEn: 'Spend $100 Billion',
   },
+  // Eduvelto Games no-code batch (2 Dec 2026, turn-8 blueprints):
+  // Suika + Password Game + Higher or Lower + Map Pin + Runner +
+  // Color Blind — all real public pages. Sitemap grows by 12 URLs
+  // (6 routes × bn/en).
+  '/games/suika': {
+    title: 'সুইকা — ফল মেলান | Eduvelto Games',
+    description:
+      'ফল ফেলে মেলান — চেরি থেকে তরমুজ বানাতে পারবেন? লাল দাগ ছুঁয়ে ৩ সেকেন্ড থাকলে খেলা শেষ! লগইন ছাড়াই খেলুন।',
+    crumb: 'সুইকা',
+    titleEn: 'Suika — Fruit Merge Game | Eduvelto',
+    descriptionEn:
+      'Drop and merge fruits — can you go from a cherry to a watermelon? Touch the red line for 3 seconds and it is over! Play free, no login.',
+    crumbEn: 'Suika',
+  },
+  '/games/password-game': {
+    title: 'পাসওয়ার্ড গেম | Eduvelto Games',
+    description:
+      'এমন পাসওয়ার্ড বানান যা ১৮টি শর্ত মানে — সংখ্যার যোগফল ২৫, জেলার নাম, রোমান সংখ্যা… পারবেন? লগইন ছাড়াই খেলুন।',
+    crumb: 'পাসওয়ার্ড গেম',
+    titleEn: 'The Password Game — Free Viral Brain Game | Eduvelto',
+    descriptionEn:
+      'Build a password that satisfies 18 rules — digits adding to 25, a district name, a Roman numeral… Can you win? Play free, no login.',
+    crumbEn: 'Password Game',
+  },
+  '/games/higher-or-lower': {
+    title: 'বেশি না কম | Eduvelto Games',
+    description:
+      'বামের মান দেখে ডানেরটি বেশি না কম, আন্দাজ করুন — জনসংখ্যা, উচ্চতা, দৈর্ঘ্য, আয়তন! লগইন ছাড়াই খেলুন।',
+    crumb: 'বেশি না কম',
+    titleEn: 'Higher or Lower — Free Viral Brain Game | Eduvelto',
+    descriptionEn:
+      'See the left value and guess whether the right one is higher or lower — population, height, length, area! Play free, no login.',
+    crumbEn: 'Higher or Lower',
+  },
+  '/games/map-pin': {
+    title: 'ম্যাপ পিন | Eduvelto Games',
+    description:
+      'জায়গার নাম দেখে মানচিত্রে পিন বসান — আসল জায়গার যত কাছে, তত পয়েন্ট! বাংলাদেশ আর বিশ্বের ৫০টি জায়গা, ৫ রাউন্ড।',
+    crumb: 'ম্যাপ পিন',
+    titleEn: 'Map Pin — GeoGuessr Lite | Eduvelto',
+    descriptionEn:
+      'Read the place name and drop a pin on the map — the closer to the real spot, the more points! 50 places in Bangladesh and the world, 5 rounds.',
+    crumbEn: 'Map Pin',
+  },
+  '/games/runner': {
+    title: 'রানার | Eduvelto Games',
+    description:
+      'ট্যাপ করে ছোট্ট বইটি উড়ান — বাধা পেরোলেই পয়েন্ট, প্রতি ১০ পয়েন্টে দিন থেকে সন্ধ্যা, তারপর রাত! লগইন ছাড়াই খেলুন।',
+    crumb: 'রানার',
+    titleEn: 'Runner — Flappy Book Game | Eduvelto',
+    descriptionEn:
+      'Tap to flap the little book — every obstacle passed is a point, and the sky changes from day to sunset to night every 10 points! Play free, no login.',
+    crumbEn: 'Runner',
+  },
+  '/games/color-blind': {
+    title: 'কালার ব্লাইন্ড | Eduvelto Games',
+    description:
+      'সব রঙের মধ্যে একটিই একটু হালকা — ৬০ সেকেন্ডে খুঁজে বের করুন! ভুল চাপে ৩ সেকেন্ড কাটা যাবে। লগইন ছাড়াই খেলুন।',
+    crumb: 'কালার ব্লাইন্ড',
+    titleEn: 'Color Blind — Odd One Out Game | Eduvelto',
+    descriptionEn:
+      'One square is just slightly lighter than the rest — find it in 60 seconds! A wrong tap costs 3 seconds. Play free, no login.',
+    crumbEn: 'Color Blind',
+  },
   // 100-tools project, Phase 1 (26 Nov 2026) + batch 2 (27 Nov 2026):
   // the Tools hub. The tool pages are dynamic (resolveRouteSeo
   // /tools/:slug below) — only the hub gets a STATIC_ROUTES entry.

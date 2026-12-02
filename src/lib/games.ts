@@ -8,9 +8,13 @@
 // /games/perfect-circle — the older /games/circle game stays live
 // untouched) + Infinite Alchemy + Human Benchmark 4-in-1 + Spend
 // $100 Billion (see src/lib/perfectCircle.ts, alchemy.ts,
-// humanBenchmark.ts, spendBillion.ts, gameStreak.ts). No login to
-// play; streaks and best scores live in localStorage; shareable
-// result cards via the Web Share API with a clipboard fallback.
+// humanBenchmark.ts, spendBillion.ts, gameStreak.ts) + the 2 Dec
+// no-code batch from the turn-8 blueprints: Suika + Password Game
+// + Higher or Lower + Map Pin + Runner + Color Blind (see
+// src/lib/suika.ts, passwordGame.ts, higherLower.ts, mapPin.ts,
+// runner.ts, colorBlind.ts, gameSounds.ts). No login to play;
+// streaks and best scores live in localStorage; shareable result
+// cards via the Web Share API with a clipboard fallback.
 // No Firestore, no paid API, no rules change.
 //
 // This module is pure logic + the tiny game registry. It does NOT
@@ -31,7 +35,13 @@ export type GameId =
   | 'perfect-circle'
   | 'infinite-alchemy'
   | 'human-benchmark'
-  | 'spend-billionaire-money';
+  | 'spend-billionaire-money'
+  | 'suika'
+  | 'password-game'
+  | 'higher-or-lower'
+  | 'map-pin'
+  | 'runner'
+  | 'color-blind';
 
 /** Hub filter categories — the AI Games Hub code's own five tabs. */
 export type GameCategory = 'viral' | 'simulation' | 'brain' | 'puzzle';
@@ -218,6 +228,102 @@ export const GAMES: readonly GameInfo[] = [
     tag: 'FUN SIM',
     tagBn: 'মজার সিম',
     bg: 'linear-gradient(135deg, #fef9c3, #fde047)',
+  },
+  {
+    // No-code games batch, turn-8 blueprints (2 Dec 2026):
+    // Matter.js physics, 11 fruit stages, danger line.
+    id: 'suika',
+    slug: 'suika',
+    path: '/games/suika',
+    icon: '🍉',
+    nameBn: 'সুইকা',
+    nameEn: 'Suika — Fruit Merge',
+    descBn: 'ফল ফেলে মেলান — চেরি থেকে তরমুজ বানাতে পারবেন? লাল দাগ ছুঁলেই খেলা শেষ!',
+    descEn: 'Drop and merge fruits — can you go from a cherry to a watermelon? Touch the red line and it is over!',
+    cat: 'puzzle',
+    tag: 'PHYSICS',
+    tagBn: 'পদার্থবিদ্যা',
+    bg: 'linear-gradient(135deg, #fef3c7, #fbbf24)',
+  },
+  {
+    // No-code games batch, turn-8 blueprints (2 Dec 2026):
+    // 18 sequential rules, one unlocks the next.
+    id: 'password-game',
+    slug: 'password-game',
+    path: '/games/password-game',
+    icon: '🔐',
+    nameBn: 'পাসওয়ার্ড গেম',
+    nameEn: 'The Password Game',
+    descBn: 'এমন পাসওয়ার্ড বানান যা ১৮টি শর্ত মানে — সংখ্যার যোগফল ২৫, জেলার নাম, রোমান সংখ্যা…',
+    descEn: 'Build a password that satisfies 18 rules — digits adding to 25, a district name, a Roman numeral…',
+    cat: 'brain',
+    tag: 'VIRAL HIT',
+    tagBn: 'ভাইরাল হিট',
+    bg: 'linear-gradient(135deg, #e0e7ff, #818cf8)',
+  },
+  {
+    // No-code games batch, turn-8 blueprints (2 Dec 2026):
+    // 200 real data points, split-screen guessing.
+    id: 'higher-or-lower',
+    slug: 'higher-or-lower',
+    path: '/games/higher-or-lower',
+    icon: '🔼🔽',
+    nameBn: 'বেশি না কম',
+    nameEn: 'Higher or Lower',
+    descBn: 'বামের মান দেখে ডানেরটি বেশি না কম, আন্দাজ করুন — জনসংখ্যা, উচ্চতা, দৈর্ঘ্য, আয়তন!',
+    descEn: 'See the left value and guess whether the right one is higher or lower — population, height, length, area!',
+    cat: 'brain',
+    tag: 'KNOWLEDGE',
+    tagBn: 'জ্ঞান',
+    bg: 'linear-gradient(135deg, #dbeafe, #60a5fa)',
+  },
+  {
+    // No-code games batch, turn-8 blueprints (2 Dec 2026):
+    // Leaflet + OpenStreetMap, 50 real places, 5 rounds.
+    id: 'map-pin',
+    slug: 'map-pin',
+    path: '/games/map-pin',
+    icon: '📍',
+    nameBn: 'ম্যাপ পিন',
+    nameEn: 'Map Pin',
+    descBn: 'জায়গার নাম দেখে মানচিত্রে পিন বসান — আসল জায়গার যত কাছে, তত পয়েন্ট!',
+    descEn: 'Read the place name and drop a pin on the map — the closer to the real spot, the more points!',
+    cat: 'brain',
+    tag: 'GEOGRAPHY',
+    tagBn: 'ভূগোল',
+    bg: 'linear-gradient(135deg, #dcfce7, #4ade80)',
+  },
+  {
+    // No-code games batch, turn-8 blueprints (2 Dec 2026):
+    // canvas + requestAnimationFrame, day→night every 10 points.
+    id: 'runner',
+    slug: 'runner',
+    path: '/games/runner',
+    icon: '📖',
+    nameBn: 'রানার',
+    nameEn: 'Runner',
+    descBn: 'ট্যাপ করে ছোট্ট বইটি উড়ান — বাধা পেরোলেই পয়েন্ট, প্রতি ১০ পয়েন্টে দিন থেকে রাত!',
+    descEn: 'Tap to flap the little book — every obstacle passed is a point, and the sky changes every 10 points!',
+    cat: 'viral',
+    tag: 'FLAPPY',
+    tagBn: 'ফ্ল্যাপি',
+    bg: 'linear-gradient(135deg, #ffedd5, #fb923c)',
+  },
+  {
+    // No-code games batch, turn-8 blueprints (2 Dec 2026):
+    // HSL 50% vs 52%, 60 seconds, grid grows 2×2 → 8×8.
+    id: 'color-blind',
+    slug: 'color-blind',
+    path: '/games/color-blind',
+    icon: '🎨',
+    nameBn: 'কালার ব্লাইন্ড',
+    nameEn: 'Color Blind',
+    descBn: 'সব রঙের মধ্যে একটিই একটু হালকা — ৬০ সেকেন্ডে খুঁজে বের করুন!',
+    descEn: 'One square is just slightly lighter than the rest — find it in 60 seconds!',
+    cat: 'brain',
+    tag: 'EYE TEST',
+    tagBn: 'চোখের পরীক্ষা',
+    bg: 'linear-gradient(135deg, #fce7f3, #f472b6)',
   },
 ];
 

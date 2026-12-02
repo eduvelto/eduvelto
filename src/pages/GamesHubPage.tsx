@@ -26,6 +26,12 @@ import { AMAR_JIBON_KEY, AMAR_JIBON_KEY_EN } from '../lib/amarJibon';
 import { PERFECT_CIRCLE_BEST_KEY } from '../lib/perfectCircle';
 import { ALCHEMY_KEY, ALCHEMY_TOTAL } from '../lib/alchemy';
 import { BENCHMARK_KEY } from '../lib/humanBenchmark';
+import { SUIKA_BEST_KEY } from '../lib/suika';
+import { PASSWORD_BEST_KEY } from '../lib/passwordGame';
+import { HIGHER_LOWER_BEST_KEY } from '../lib/higherLower';
+import { MAP_PIN_BEST_KEY } from '../lib/mapPin';
+import { RUNNER_BEST_KEY } from '../lib/runner';
+import { COLOR_BLIND_BEST_KEY } from '../lib/colorBlind';
 import {
   gameStreakLabel,
   loadGameStreak,
@@ -143,6 +149,78 @@ function gameStat(g: GameInfo, lang: 'bn' | 'en'): string {
       }
       case 'spend-billionaire-money':
         return bn ? '$১০০B প্রস্তুত' : '$100B Ready';
+      case 'suika': {
+        const b = window.localStorage.getItem(SUIKA_BEST_KEY);
+        if (!b) return bn ? 'এখনো খেলা হয়নি' : 'Unplayed';
+        const v = parseInt(b, 10);
+        return Number.isFinite(v) && v > 0
+          ? bn
+            ? `সেরা: ${toBnDigits(v)}`
+            : `Best: ${v}`
+          : bn
+            ? 'এখনো খেলা হয়নি'
+            : 'Unplayed';
+      }
+      case 'password-game': {
+        const raw = window.localStorage.getItem(PASSWORD_BEST_KEY);
+        if (!raw) return bn ? 'এখনো খেলা হয়নি' : 'Unplayed';
+        const maxRules = (JSON.parse(raw) as { maxRules?: number }).maxRules;
+        return typeof maxRules === 'number' && maxRules > 0
+          ? bn
+            ? `সেরা: ${toBnDigits(maxRules)}/১৮`
+            : `Best: ${maxRules}/18`
+          : bn
+            ? 'এখনো খেলা হয়নি'
+            : 'Unplayed';
+      }
+      case 'higher-or-lower': {
+        const b = window.localStorage.getItem(HIGHER_LOWER_BEST_KEY);
+        if (!b) return bn ? 'এখনো খেলা হয়নি' : 'Unplayed';
+        const v = parseInt(b, 10);
+        return Number.isFinite(v) && v > 0
+          ? bn
+            ? `সেরা ধারাবাহিক: ${toBnDigits(v)}`
+            : `Best streak: ${v}`
+          : bn
+            ? 'এখনো খেলা হয়নি'
+            : 'Unplayed';
+      }
+      case 'map-pin': {
+        const b = window.localStorage.getItem(MAP_PIN_BEST_KEY);
+        if (!b) return bn ? 'এখনো খেলা হয়নি' : 'Unplayed';
+        const v = parseInt(b, 10);
+        return Number.isFinite(v) && v > 0
+          ? bn
+            ? `সেরা: ${toBnDigits(v)}`
+            : `Best: ${v}`
+          : bn
+            ? 'এখনো খেলা হয়নি'
+            : 'Unplayed';
+      }
+      case 'runner': {
+        const b = window.localStorage.getItem(RUNNER_BEST_KEY);
+        if (!b) return bn ? 'এখনো খেলা হয়নি' : 'Unplayed';
+        const v = parseInt(b, 10);
+        return Number.isFinite(v) && v > 0
+          ? bn
+            ? `সেরা: ${toBnDigits(v)}`
+            : `Best: ${v}`
+          : bn
+            ? 'এখনো খেলা হয়নি'
+            : 'Unplayed';
+      }
+      case 'color-blind': {
+        const b = window.localStorage.getItem(COLOR_BLIND_BEST_KEY);
+        if (!b) return bn ? 'এখনো খেলা হয়নি' : 'Unplayed';
+        const v = parseInt(b, 10);
+        return Number.isFinite(v) && v > 0
+          ? bn
+            ? `সেরা: ${toBnDigits(v)}`
+            : `Best: ${v}`
+          : bn
+            ? 'এখনো খেলা হয়নি'
+            : 'Unplayed';
+      }
       case 'wordle':
         return bn ? 'দৈনিক ধাঁধা' : 'Daily Puzzle';
       case 'game2048':
