@@ -2441,6 +2441,186 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
       'Asking Questions unit final test — 20 MCQs. Score 70% to qualify for the Spoken certificate. Completely free. Eduvelto.',
     crumbEn: 'Final Test',
   },
+  '/english-course/speak/unit/shopping-market': {
+    title: 'বাজার ও কেনাকাটা — Eduvelto Speak | Eduvelto',
+    description:
+      'বাজার ও কেনাকাটা ইউনিট — দাম জানা, দরদাম করা, টাকা দেওয়া। তিনটি ছোট পাঠ। সম্পূর্ণ ফ্রি। Eduvelto।',
+    crumb: 'বাজার ও কেনাকাটা',
+    titleEn: 'Shopping & Market — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'Shopping & Market unit — ask prices, bargain, pay. Three tiny lessons. Completely free. Eduvelto.',
+    crumbEn: 'Shopping & Market',
+  },
+  '/english-course/speak/lesson/shopping-market-1': {
+    title: 'দাম জানা — Eduvelto Speak | Eduvelto',
+    description:
+      'দাম জানা — How much is this? How much are these? দিয়ে দাম জিজ্ঞাসা। খেলে শিখুন। Eduvelto।',
+    crumb: 'দাম জানা',
+    titleEn: 'Asking Prices — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'Asking prices — ask how much with How much is this? How much are these? Learn by playing. Eduvelto.',
+    crumbEn: 'Asking Prices',
+  },
+  '/english-course/speak/lesson/shopping-market-2': {
+    title: 'দরদাম — Eduvelto Speak | Eduvelto',
+    description:
+      'দরদাম — It is too expensive. Can you give a discount? দিয়ে ছাড় চাওয়া। খেলে শিখুন। Eduvelto।',
+    crumb: 'দরদাম',
+    titleEn: 'Bargaining — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'Bargaining — ask for a lower price with It is too expensive. Can you give a discount? Learn by playing. Eduvelto.',
+    crumbEn: 'Bargaining',
+  },
+  '/english-course/speak/lesson/shopping-market-3': {
+    title: 'টাকা দেওয়া — Eduvelto Speak | Eduvelto',
+    description:
+      'টাকা দেওয়া — Here is the money. Do you have change? কেজিতে কেনা। খেলে শিখুন। Eduvelto।',
+    crumb: 'টাকা দেওয়া',
+    titleEn: 'Paying — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'Paying — Here is the money. Do you have change? Buy by the kilo. Learn by playing. Eduvelto.',
+    crumbEn: 'Paying',
+  },
+  '/english-course/speak/guidebook/shopping-market': {
+    title: 'গাইডবুক · বাজার ও কেনাকাটা — Eduvelto Speak | Eduvelto',
+    description:
+      'বাজার ও কেনাকাটা ইউনিটের গাইডবুক — মূল বাক্য, নিয়ম ও মনে রাখার কথা। সম্পূর্ণ ফ্রি। Eduvelto।',
+    crumb: 'গাইডবুক',
+    titleEn: 'Guidebook · Shopping & Market — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'Shopping & Market unit guidebook — key phrases, rules and things to remember. Completely free. Eduvelto.',
+    crumbEn: 'Guidebook',
+  },
+  '/english-course/speak/exam/shopping-market': {
+    title: 'চূড়ান্ত পরীক্ষা — বাজার ও কেনাকাটা — Eduvelto Speak',
+    description:
+      'বাজার ও কেনাকাটা ইউনিটের চূড়ান্ত পরীক্ষা — ২০টি MCQ। ৭০% পেলে Spoken সার্টিফিকেটের জন্য যোগ্য হবেন। সম্পূর্ণ ফ্রি। Eduvelto।',
+    crumb: 'চূড়ান্ত পরীক্ষা',
+    titleEn: 'Final Test — Shopping & Market — Eduvelto Speak',
+    descriptionEn:
+      'Shopping & Market unit final test — 20 MCQs. Score 70% to qualify for the Spoken certificate. Completely free. Eduvelto.',
+    crumbEn: 'Final Test',
+  },
+  '/english-course/speak/unit/directions-places': {
+    title: 'পথ ও জায়গা — Eduvelto Speak | Eduvelto',
+    description:
+      'পথ ও জায়গা ইউনিট — Where is the...? পথ জিজ্ঞাসা, কাছে-দূরে, জায়গার নাম। তিনটি ছোট পাঠ। সম্পূর্ণ ফ্রি। Eduvelto।',
+    crumb: 'পথ ও জায়গা',
+    titleEn: 'Directions & Places — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'Directions & Places unit — ask Where is the...? Near, far and place names. Three tiny lessons. Completely free. Eduvelto.',
+    crumbEn: 'Directions & Places',
+  },
+  '/english-course/speak/lesson/directions-places-1': {
+    title: 'পথ জিজ্ঞাসা — Eduvelto Speak | Eduvelto',
+    description:
+      'পথ জিজ্ঞাসা — Excuse me, where is the hospital? Go straight. Turn left. Turn right.। খেলে শিখুন। Eduvelto।',
+    crumb: 'পথ জিজ্ঞাসা',
+    titleEn: 'Asking the Way — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'Asking the way — Excuse me, where is the hospital? Go straight. Turn left. Turn right. Learn by playing. Eduvelto.',
+    crumbEn: 'Asking the Way',
+  },
+  '/english-course/speak/lesson/directions-places-2': {
+    title: 'কাছে-দূরে — Eduvelto Speak | Eduvelto',
+    description:
+      'কাছে-দূরে — It is near. It is far. next to, in front of, behind দিয়ে অবস্থান। খেলে শিখুন। Eduvelto।',
+    crumb: 'কাছে-দূরে',
+    titleEn: 'Near & Far — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'Near and far — It is near. It is far. Positions with next to, in front of, behind. Learn by playing. Eduvelto.',
+    crumbEn: 'Near & Far',
+  },
+  '/english-course/speak/lesson/directions-places-3': {
+    title: 'জায়গার নাম — Eduvelto Speak | Eduvelto',
+    description:
+      'জায়গার নাম — hospital, school, market, bank, mosque, station, post office। খেলে শিখুন। Eduvelto।',
+    crumb: 'জায়গার নাম',
+    titleEn: 'Place Names — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'Place names — hospital, school, market, bank, mosque, station, post office. Learn by playing. Eduvelto.',
+    crumbEn: 'Place Names',
+  },
+  '/english-course/speak/guidebook/directions-places': {
+    title: 'গাইডবুক · পথ ও জায়গা — Eduvelto Speak | Eduvelto',
+    description:
+      'পথ ও জায়গা ইউনিটের গাইডবুক — মূল বাক্য, নিয়ম ও মনে রাখার কথা। সম্পূর্ণ ফ্রি। Eduvelto।',
+    crumb: 'গাইডবুক',
+    titleEn: 'Guidebook · Directions & Places — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'Directions & Places unit guidebook — key phrases, rules and things to remember. Completely free. Eduvelto.',
+    crumbEn: 'Guidebook',
+  },
+  '/english-course/speak/exam/directions-places': {
+    title: 'চূড়ান্ত পরীক্ষা — পথ ও জায়গা — Eduvelto Speak | Eduvelto',
+    description:
+      'পথ ও জায়গা ইউনিটের চূড়ান্ত পরীক্ষা — ২০টি MCQ। ৭০% পেলে Spoken সার্টিফিকেটের জন্য যোগ্য হবেন। সম্পূর্ণ ফ্রি। Eduvelto।',
+    crumb: 'চূড়ান্ত পরীক্ষা',
+    titleEn: 'Final Test — Directions & Places — Eduvelto Speak',
+    descriptionEn:
+      'Directions & Places unit final test — 20 MCQs. Score 70% to qualify for the Spoken certificate. Completely free. Eduvelto.',
+    crumbEn: 'Final Test',
+  },
+  '/english-course/speak/unit/picture-description-basics': {
+    title: 'ছবি বর্ণনা — Eduvelto Speak | Eduvelto',
+    description:
+      'ছবি বর্ণনা ইউনিট — There is/There are, কী করছে, রং ও আকার। তিনটি ছোট পাঠ। সম্পূর্ণ ফ্রি। Eduvelto।',
+    crumb: 'ছবি বর্ণনা',
+    titleEn: 'Picture Description — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'Picture Description unit — There is/There are, what people are doing, colours and sizes. Three tiny lessons. Completely free. Eduvelto.',
+    crumbEn: 'Picture Description',
+  },
+  '/english-course/speak/lesson/picture-description-basics-1': {
+    title: 'There is/There are — Eduvelto Speak | Eduvelto',
+    description:
+      'There is/There are — একটি জিনিস থাকলে There is, একাধিক থাকলে There are। খেলে শিখুন। Eduvelto।',
+    crumb: 'There is/There are',
+    titleEn: 'There Is / There Are — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'There is / There are — one thing There is, more than one There are. Learn by playing. Eduvelto.',
+    crumbEn: 'There Is / There Are',
+  },
+  '/english-course/speak/lesson/picture-description-basics-2': {
+    title: 'কী করছে — Eduvelto Speak | Eduvelto',
+    description:
+      'কী করছে — am/is/are + verb-ing দিয়ে বলা: A boy is playing.। খেলে শিখুন। Eduvelto।',
+    crumb: 'কী করছে',
+    titleEn: 'What They Are Doing — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'What they are doing — am/is/are + verb-ing: A boy is playing. Learn by playing. Eduvelto.',
+    crumbEn: 'What They Are Doing',
+  },
+  '/english-course/speak/lesson/picture-description-basics-3': {
+    title: 'রং ও শেষকথা — Eduvelto Speak | Eduvelto',
+    description:
+      'রং ও শেষকথা — The sky is blue. The trees are green. I like this picture.। খেলে শিখুন। Eduvelto।',
+    crumb: 'রং ও শেষকথা',
+    titleEn: 'Colours & Finishing — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'Colours and finishing — The sky is blue. The trees are green. I like this picture. Learn by playing. Eduvelto.',
+    crumbEn: 'Colours & Finishing',
+  },
+  '/english-course/speak/guidebook/picture-description-basics': {
+    title: 'গাইডবুক · ছবি বর্ণনা — Eduvelto Speak | Eduvelto',
+    description:
+      'ছবি বর্ণনা ইউনিটের গাইডবুক — মূল বাক্য, নিয়ম ও মনে রাখার কথা। সম্পূর্ণ ফ্রি। Eduvelto।',
+    crumb: 'গাইডবুক',
+    titleEn: 'Guidebook · Picture Description — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'Picture Description unit guidebook — key phrases, rules and things to remember. Completely free. Eduvelto.',
+    crumbEn: 'Guidebook',
+  },
+  '/english-course/speak/exam/picture-description-basics': {
+    title: 'চূড়ান্ত পরীক্ষা — ছবি বর্ণনা — Eduvelto Speak | Eduvelto',
+    description:
+      'ছবি বর্ণনা ইউনিটের চূড়ান্ত পরীক্ষা — ২০টি MCQ। ৭০% পেলে Spoken সার্টিফিকেটের জন্য যোগ্য হবেন। সম্পূর্ণ ফ্রি। Eduvelto।',
+    crumb: 'চূড়ান্ত পরীক্ষা',
+    titleEn: 'Final Test — Picture Description — Eduvelto Speak',
+    descriptionEn:
+      'Picture Description unit final test — 20 MCQs. Score 70% to qualify for the Spoken certificate. Completely free. Eduvelto.',
+    crumbEn: 'Final Test',
+  },
   '/english-course/speak/certificate': {
     title: 'Spoken সার্টিফিকেট — Eduvelto Speak | Eduvelto',
     description:

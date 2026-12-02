@@ -25,8 +25,8 @@ import {
 } from '../speakCourse';
 
 describe('speak course data', () => {
-  it('has eight units with three lessons each (Batch 3: Units 6–8, 3 Dec 2026)', () => {
-    expect(SPEAK_UNITS).toHaveLength(8);
+  it('has eleven units with three lessons each (Batch 4: Units 9–11, 3 Dec 2026)', () => {
+    expect(SPEAK_UNITS).toHaveLength(11);
     expect(SPEAK_UNITS.map((u) => u.slug)).toEqual([
       'greetings',
       'introducing-yourself',
@@ -36,6 +36,9 @@ describe('speak course data', () => {
       'simple-present',
       'simple-past',
       'asking-questions',
+      'shopping-market',
+      'directions-places',
+      'picture-description-basics',
     ]);
     const levels = new Map(SPEAK_UNITS.map((u) => [u.slug, u.level]));
     expect(levels.get('greetings')).toBe('beginner');
@@ -46,21 +49,24 @@ describe('speak course data', () => {
     expect(levels.get('simple-present')).toBe('elementary');
     expect(levels.get('simple-past')).toBe('elementary');
     expect(levels.get('asking-questions')).toBe('elementary');
+    expect(levels.get('shopping-market')).toBe('intermediate');
+    expect(levels.get('directions-places')).toBe('intermediate');
+    expect(levels.get('picture-description-basics')).toBe('advanced');
     for (const unit of SPEAK_UNITS) {
       expect(unit.lessons).toHaveLength(3);
     }
   });
 
   it('levels exist and only levels with units are shown', () => {
-    // Level 1 has two units and Level 2 has six; later levels
-    // have none yet, so the hub must not render their headings
-    // (no empty placeholders).
+    // Level 1 has two units, Level 2 has six, Level 3 has
+    // two and Level 4 has one; no level is empty now, so the hub
+    // renders all four headings (Batch 4: Units 9–11, 3 Dec 2026).
     expect(SPEAK_LEVELS.map((l) => l.id)).toEqual(['beginner', 'elementary', 'intermediate', 'advanced']);
     const unitsByLevel = new Map(SPEAK_LEVELS.map((l) => [l.id, SPEAK_UNITS.filter((u) => u.level === l.id).length]));
     expect(unitsByLevel.get('beginner')).toBe(2);
     expect(unitsByLevel.get('elementary')).toBe(6);
-    expect(unitsByLevel.get('intermediate')).toBe(0);
-    expect(unitsByLevel.get('advanced')).toBe(0);
+    expect(unitsByLevel.get('intermediate')).toBe(2);
+    expect(unitsByLevel.get('advanced')).toBe(1);
   });
 
   it('lesson lock chains across units (linear path)', () => {
@@ -98,6 +104,20 @@ describe('speak course data', () => {
     const done7 = [...done6, 'simple-past-1', 'simple-past-2', 'simple-past-3'];
     expect(speakLessonLocked(done7, 'asking-questions-1')).toBe(false);
     expect(speakLessonLocked(done7, 'asking-questions-2')).toBe(true);
+    // Units 1–8 done: Unit 9 lesson 1 opens, Unit 10 stays locked.
+    const done8 = [...done7, 'asking-questions-1', 'asking-questions-2', 'asking-questions-3'];
+    expect(speakLessonLocked(done8, 'shopping-market-1')).toBe(false);
+    expect(speakLessonLocked(done8, 'shopping-market-2')).toBe(true);
+    expect(speakLessonLocked(done8, 'directions-places-1')).toBe(true);
+    // Units 1–9 done: Unit 10 lesson 1 opens.
+    const done9 = [...done8, 'shopping-market-1', 'shopping-market-2', 'shopping-market-3'];
+    expect(speakLessonLocked(done9, 'directions-places-1')).toBe(false);
+    expect(speakLessonLocked(done9, 'directions-places-2')).toBe(true);
+    expect(speakLessonLocked(done9, 'picture-description-basics-1')).toBe(true);
+    // Units 1–10 done: Unit 11 lesson 1 opens.
+    const done10 = [...done9, 'directions-places-1', 'directions-places-2', 'directions-places-3'];
+    expect(speakLessonLocked(done10, 'picture-description-basics-1')).toBe(false);
+    expect(speakLessonLocked(done10, 'picture-description-basics-2')).toBe(true);
     // First unfinished lesson is the current one.
     expect(speakCurrentLessonId([])).toBe('greetings-1');
     expect(speakCurrentLessonId(done1)).toBe('introducing-yourself-1');
@@ -105,6 +125,9 @@ describe('speak course data', () => {
     expect(speakCurrentLessonId(done5)).toBe('simple-present-1');
     expect(speakCurrentLessonId(done6)).toBe('simple-past-1');
     expect(speakCurrentLessonId(done7)).toBe('asking-questions-1');
+    expect(speakCurrentLessonId(done8)).toBe('shopping-market-1');
+    expect(speakCurrentLessonId(done9)).toBe('directions-places-1');
+    expect(speakCurrentLessonId(done10)).toBe('picture-description-basics-1');
     expect(speakCurrentLessonId([
       'greetings-1', 'greetings-2', 'greetings-3',
       'introducing-yourself-1', 'introducing-yourself-2', 'introducing-yourself-3',
@@ -114,6 +137,9 @@ describe('speak course data', () => {
       'simple-present-1', 'simple-present-2', 'simple-present-3',
       'simple-past-1', 'simple-past-2', 'simple-past-3',
       'asking-questions-1', 'asking-questions-2', 'asking-questions-3',
+      'shopping-market-1', 'shopping-market-2', 'shopping-market-3',
+      'directions-places-1', 'directions-places-2', 'directions-places-3',
+      'picture-description-basics-1', 'picture-description-basics-2', 'picture-description-basics-3',
     ])).toBeNull();
   });
 
