@@ -36,6 +36,32 @@ import { workHoursCalculatorSpec } from './workHoursCalculator';
 import { contrastRatioCheckerSpec } from './contrastRatioChecker';
 import { colorPaletteGeneratorSpec } from './colorPaletteGenerator';
 import { hourlyToSalaryConverterSpec } from './hourlyToSalaryConverter';
+// Batch 04 (3 Dec 2026): converters / finance / health specs.
+import { windChillCalculatorSpec } from './windChillCalculator';
+import { heatIndexCalculatorSpec } from './heatIndexCalculator';
+import { dewPointCalculatorSpec } from './dewPointCalculator';
+import { decibelCalculatorSpec } from './decibelCalculator';
+import { flowRateConverterSpec } from './flowRateConverter';
+import { cagrCalculatorSpec } from './cagrCalculator';
+import { ruleOf72CalculatorSpec } from './ruleOf72Calculator';
+import { stockAverageCalculatorSpec } from './stockAverageCalculator';
+import { dividendYieldCalculatorSpec } from './dividendYieldCalculator';
+import { loanBalanceCalculatorSpec } from './loanBalanceCalculator';
+import { salaryIncrementCalculatorSpec } from './salaryIncrementCalculator';
+import { waistToHeightRatioCalculatorSpec } from './waistToHeightRatioCalculator';
+// Batch 05 (3 Dec 2026): health / education / home specs.
+import { dailyProteinCalculatorSpec } from './dailyProteinCalculator';
+import { cholesterolCheckerSpec } from './cholesterolChecker';
+import { bloodDonationEligibilityCheckerSpec } from './bloodDonationEligibilityChecker';
+import { bookReadingGoalCalculatorSpec } from './bookReadingGoalCalculator';
+import { presentationTimeCalculatorSpec } from './presentationTimeCalculator';
+import { libraryFineCalculatorSpec } from './libraryFineCalculator';
+import { paintNeededCalculatorSpec } from './paintNeededCalculator';
+import { tileCalculatorSpec } from './tileCalculator';
+import { concreteCalculatorSpec } from './concreteCalculator';
+import { brickCalculatorSpec } from './brickCalculator';
+import { solarPanelCalculatorSpec } from './solarPanelCalculator';
+import { upsBackupCalculatorSpec } from './upsBackupCalculator';
 
 export const GENERATED_TOOL_SPECS: GeneratedToolSpec[] = [
   percentageCalculatorSpec,
@@ -62,6 +88,30 @@ export const GENERATED_TOOL_SPECS: GeneratedToolSpec[] = [
   contrastRatioCheckerSpec,
   colorPaletteGeneratorSpec,
   hourlyToSalaryConverterSpec,
+  windChillCalculatorSpec,
+  heatIndexCalculatorSpec,
+  dewPointCalculatorSpec,
+  decibelCalculatorSpec,
+  flowRateConverterSpec,
+  cagrCalculatorSpec,
+  ruleOf72CalculatorSpec,
+  stockAverageCalculatorSpec,
+  dividendYieldCalculatorSpec,
+  loanBalanceCalculatorSpec,
+  salaryIncrementCalculatorSpec,
+  waistToHeightRatioCalculatorSpec,
+  dailyProteinCalculatorSpec,
+  cholesterolCheckerSpec,
+  bloodDonationEligibilityCheckerSpec,
+  bookReadingGoalCalculatorSpec,
+  presentationTimeCalculatorSpec,
+  libraryFineCalculatorSpec,
+  paintNeededCalculatorSpec,
+  tileCalculatorSpec,
+  concreteCalculatorSpec,
+  brickCalculatorSpec,
+  solarPanelCalculatorSpec,
+  upsBackupCalculatorSpec,
 ];
 
 export function generatedToolBySlug(slug: string): GeneratedToolSpec | undefined {
