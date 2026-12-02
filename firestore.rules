@@ -2110,13 +2110,13 @@ service cloud.firestore {
     // (percentage == score * 5), passed (>= 60%) and certificateEligible
     // (>= 70%) are all re-checked here. No update/delete.
     // Shared shape (both rules): english course level 1 or 2, or the
-    // Speak course unit 'greetings', and the percentage math — the
-    // attempt's own create rule additionally pins totalQuestions == 20
-    // and score <= 20.
+    // Speak course units 'greetings' and 'introducing-yourself', and
+    // the percentage math — the attempt's own create rule
+    // additionally pins totalQuestions == 20 and score <= 20.
     function courseExamShapeOk(d) {
       return d.percentage is int
         && d.percentage == d.score * 5
-        && (d.courseId == 'english' ? d.levelId in ['level-1', 'level-2'] : d.courseId == 'speak' && d.levelId == 'greetings');
+        && (d.courseId == 'english' ? d.levelId in ['level-1', 'level-2'] : d.courseId == 'speak' && d.levelId in ['greetings', 'introducing-yourself']);
     }
     match /users/{userId}/examAttempts/{attemptId} {
       allow read: if isOwner(userId) || isModerator();
@@ -2165,8 +2165,9 @@ service cloud.firestore {
     }
     function englishCertProgressData(levelId) {
       // Speak progress lives in the 'english-course-speak' subject
-      // doc, not 'english-course-greetings'.
-      return get(/databases/$(database)/documents/progress/$(uid() + '__english-course-' + (levelId == 'greetings' ? 'speak' : levelId))).data;
+      // doc, not 'english-course-greetings' — both Speak units map
+      // to it ('greetings' and 'introducing-yourself').
+      return get(/databases/$(database)/documents/progress/$(uid() + '__english-course-' + (levelId in ['greetings', 'introducing-yourself'] ? 'speak' : levelId))).data;
     }
     function englishCertLessonsDone(levelId, p) {
       return p != null
@@ -2175,7 +2176,9 @@ service cloud.firestore {
           ? p.lessonsRead.hasAll(['alphabet-sounds', 'greetings', 'introducing-yourself', 'numbers-time-days', 'my-family-my-home', 'daily-routine', 'simple-present', 'simple-past', 'asking-questions', 'shopping-market', 'directions-places', 'picture-description-basics'])
           : levelId == 'level-2'
             ? p.lessonsRead.hasAll(['present-continuous', 'future-plans', 'making-comparisons', 'giving-opinions', 'talking-on-the-phone', 'invitations-suggestions', 'past-experiences', 'everyday-problems', 'ordering-food', 'talking-about-travel', 'talking-about-weather', 'short-story'])
-            : p.lessonsRead.hasAll(['greetings-1', 'greetings-2', 'greetings-3']));
+            : levelId == 'introducing-yourself'
+              ? p.lessonsRead.hasAll(['introducing-yourself-1', 'introducing-yourself-2', 'introducing-yourself-3'])
+              : p.lessonsRead.hasAll(['greetings-1', 'greetings-2', 'greetings-3']));
     }
     match /certificates/{certificateId} {
       // Rules strings have no startsWith; the doc id is <uid>_<levelId>

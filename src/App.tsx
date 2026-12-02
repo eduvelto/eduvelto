@@ -920,9 +920,15 @@ export default function App() {
         <Route path="english-course/speak/lesson/greetings-2" element={<SpeakLessonPage lesson="greetings-2" />} />
         <Route path="english-course/speak/lesson/greetings-3" element={<SpeakLessonPage lesson="greetings-3" />} />
         <Route path="english-course/speak/guidebook/greetings" element={<SpeakGuidebookPage unit="greetings" />} />
+        <Route path="english-course/speak/unit/introducing-yourself" element={<SpeakUnitPage unit="introducing-yourself" />} />
+        <Route path="english-course/speak/lesson/introducing-yourself-1" element={<SpeakLessonPage lesson="introducing-yourself-1" />} />
+        <Route path="english-course/speak/lesson/introducing-yourself-2" element={<SpeakLessonPage lesson="introducing-yourself-2" />} />
+        <Route path="english-course/speak/lesson/introducing-yourself-3" element={<SpeakLessonPage lesson="introducing-yourself-3" />} />
+        <Route path="english-course/speak/guidebook/introducing-yourself" element={<SpeakGuidebookPage unit="introducing-yourself" />} />
         <Route path="english-course/speak/review" element={<SpeakReviewPage />} />
         <Route path="english-course/speak/placement" element={<SpeakPlacementPage />} />
         <Route path="english-course/speak/exam/greetings" element={<SpeakExamPage unit="greetings" />} />
+        <Route path="english-course/speak/exam/introducing-yourself" element={<SpeakExamPage unit="introducing-yourself" />} />
         <Route path="english-course/speak/certificate" element={<SpeakCertificatePage />} />
         <Route path="english-course/speak/daily" element={<SpeakDailyPage />} />
         <Route path="english-course/speak/roleplay" element={<SpeakRoleplayPage />} />

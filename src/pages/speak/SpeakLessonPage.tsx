@@ -26,7 +26,9 @@ import {
   speakLessonBySlug,
 } from '../../lib/speakCourse';
 import { completeLesson, loadSpeakState, type SpeakState } from '../../lib/speakProgress';
+import { playSpeakComplete, playSpeakFail } from '../../lib/speakSound';
 import MithuMascot from '../../components/speak/MithuMascot';
+import SpeakSoundToggle from '../../components/speak/SpeakSoundToggle';
 import SpeakExercise, { type ExerciseResult } from '../../components/speak/SpeakExercise';
 
 function HeartRow({ hearts }: { hearts: number }) {
@@ -102,6 +104,7 @@ export default function SpeakLessonPage({ lesson: lessonSlug }: { lesson: string
     const { state, reward: rw, usedFreeze, earnedFreeze, newAchievements } = completeLesson(loadSpeakState(), lessonId, finalMistakes);
     setReward({ state, xp: rw.xp, gems: rw.gems, perfect: rw.perfect, usedFreeze, earnedFreeze, newAchievements });
     setPhase('complete');
+    playSpeakComplete();
     if (user) {
       try {
         await markLessonComplete(user.uid, SPEAK_SUBJECT, lessonId, finalAnswered, finalAnswered - finalMistakes);
@@ -126,6 +129,7 @@ export default function SpeakLessonPage({ lesson: lessonSlug }: { lesson: string
       const nextHearts = hearts - 1;
       setHearts(nextHearts);
       if (nextHearts <= 0) {
+        playSpeakFail();
         setPhase('failed');
       }
     }
@@ -180,6 +184,7 @@ export default function SpeakLessonPage({ lesson: lessonSlug }: { lesson: string
               />
             </div>
             <HeartRow hearts={hearts} />
+            <SpeakSoundToggle />
           </div>
           <p style={{ fontSize: 14, color: 'var(--muted)', margin: '0 0 20px' }}>
             {lang === 'bn'

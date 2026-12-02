@@ -1986,6 +1986,56 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
       'Greetings unit guidebook — key phrases, rules and things to remember. Completely free. Eduvelto.',
     crumbEn: 'Guidebook',
   },
+  '/english-course/speak/unit/introducing-yourself': {
+    title: 'নিজের পরিচয় — Eduvelto Speak | Eduvelto',
+    description:
+      'নিজের পরিচয় ইউনিট — নাম বলা, কোথায় থাকেন, কী করেন আর কী পছন্দ করেন। তিনটি ছোট পাঠ। সম্পূর্ণ ফ্রি। Eduvelto।',
+    crumb: 'নিজের পরিচয়',
+    titleEn: 'Introducing Yourself — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'Introducing Yourself unit — saying your name, where you live, what you do and what you like. Three tiny lessons. Completely free. Eduvelto.',
+    crumbEn: 'Introducing Yourself',
+  },
+  '/english-course/speak/lesson/introducing-yourself-1': {
+    title: 'আমার নাম — Eduvelto Speak | Eduvelto',
+    description:
+      'নিজের নাম বলা আর অন্যের নাম জানা — My name is, What is your name? খেলে শিখুন। Eduvelto।',
+    crumb: 'আমার নাম',
+    titleEn: 'My Name — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'Say your own name and ask someone else’s — My name is, What is your name? Learn by playing. Eduvelto.',
+    crumbEn: 'My Name',
+  },
+  '/english-course/speak/lesson/introducing-yourself-2': {
+    title: 'আমি কোথায় থাকি — Eduvelto Speak | Eduvelto',
+    description:
+      'নিজের বাড়ি, শহর আর দেশের কথা বলা — I live in, Where do you live? খেলে শিখুন। Eduvelto।',
+    crumb: 'আমি কোথায় থাকি',
+    titleEn: 'Where I Live — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'Say where you live — your home, your town, your country. I live in, Where do you live? Learn by playing. Eduvelto.',
+    crumbEn: 'Where I Live',
+  },
+  '/english-course/speak/lesson/introducing-yourself-3': {
+    title: 'আমি কী করি, কী পছন্দ করি — Eduvelto Speak | Eduvelto',
+    description:
+      'নিজের কাজ আর পছন্দের কথা বলে পরিচয় শেষ করা — I am a teacher, I like reading books। খেলে শিখুন। Eduvelto।',
+    crumb: 'আমি কী করি, কী পছন্দ করি',
+    titleEn: 'What I Do and What I Like — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'Finish your introduction with what you do and what you like — I am a teacher, I like reading books. Learn by playing. Eduvelto.',
+    crumbEn: 'What I Do and What I Like',
+  },
+  '/english-course/speak/guidebook/introducing-yourself': {
+    title: 'গাইডবুক · নিজের পরিচয় — Eduvelto Speak | Eduvelto',
+    description:
+      'নিজের পরিচয় ইউনিটের গাইডবুক — মূল বাক্য, নিয়ম ও মনে রাখার কথা। সম্পূর্ণ ফ্রি। Eduvelto।',
+    crumb: 'গাইডবুক',
+    titleEn: 'Guidebook · Introducing Yourself — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'Introducing Yourself unit guidebook — key phrases, rules and things to remember. Completely free. Eduvelto.',
+    crumbEn: 'Guidebook',
+  },
   '/english-course/speak/review': {
     title: 'ভুলগুলো আবার — Eduvelto Speak | Eduvelto',
     description:
@@ -2015,6 +2065,16 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
     titleEn: 'Final Test — Greetings — Eduvelto Speak | Eduvelto',
     descriptionEn:
       'Greetings unit final test — 20 MCQs. Score 70% to qualify for the Spoken certificate. Completely free. Eduvelto.',
+    crumbEn: 'Final Test',
+  },
+  '/english-course/speak/exam/introducing-yourself': {
+    title: 'চূড়ান্ত পরীক্ষা — নিজের পরিচয় — Eduvelto Speak | Eduvelto',
+    description:
+      'নিজের পরিচয় ইউনিটের চূড়ান্ত পরীক্ষা — ২০টি MCQ। ৭০% পেলে Spoken সার্টিফিকেটের জন্য যোগ্য হবেন। সম্পূর্ণ ফ্রি। Eduvelto।',
+    crumb: 'চূড়ান্ত পরীক্ষা',
+    titleEn: 'Final Test — Introducing Yourself — Eduvelto Speak',
+    descriptionEn:
+      'Introducing Yourself unit final test — 20 MCQs. Score 70% to qualify for the Spoken certificate. Completely free. Eduvelto.',
     crumbEn: 'Final Test',
   },
   '/english-course/speak/certificate': {

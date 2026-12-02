@@ -42,7 +42,7 @@ import {
 } from './speakCourse';
 
 /** Speak unit ids with a final test. Later units extend this union. */
-export type SpeakUnitId = 'greetings';
+export type SpeakUnitId = 'greetings' | 'introducing-yourself';
 
 export const SPEAK_FINAL_TOTAL = 20;
 export const SPEAK_FINAL_PASS_MARK = 12; // 60%

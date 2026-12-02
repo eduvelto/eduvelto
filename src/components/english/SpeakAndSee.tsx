@@ -16,6 +16,7 @@
 
 import { useRef, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
+import ListenButton from './ListenButton';
 
 type RecognitionConstructor = new () => {
   lang: string;
@@ -130,6 +131,10 @@ export default function SpeakAndSee({ modelEn }: { modelEn: string }) {
       <p className="ev-speak-see__model">
         <strong>{t({ bn: 'বলুন:', en: 'Say:' })}</strong> {modelEn}
       </p>
+      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 12 }}>
+        <ListenButton text={modelEn} labelBn="মডেল বাক্য শুনুন" labelEn="Hear the model sentence" />
+        <ListenButton text={modelEn} rate={0.7} labelBn="ধীরে শুনুন" labelEn="Hear it slowly" />
+      </div>
       {supported ? (
         <button
           type="button"

@@ -153,11 +153,16 @@ export interface SpeakGuidebookPhrase {
   bn: string;
 }
 
+/** Course level (Duolingo-style path section). A level heading is
+    only shown when it has at least one unit — no empty placeholders. */
+export type SpeakLevelId = 'beginner' | 'elementary' | 'intermediate' | 'advanced';
+
 export interface SpeakUnit {
   id: string;
   slug: string;
   path: string;
   order: number;
+  level: SpeakLevelId;
   titleBn: string;
   titleEn: string;
   summaryBn: string;
@@ -205,6 +210,19 @@ const EX_SORRY_BN = 'ভুল হলে বলি "Sorry" — কাউকে �
 const EX_SORRY_EN = 'When we make a mistake we say "Sorry" — "Excuse me" is used to get attention or ask the way.';
 const EX_BYE_BN = 'বিদায়ের সময় বলি "Goodbye" বা "Bye" — পরে দেখা হবে বলতে "See you tomorrow"।';
 const EX_BYE_EN = 'When we leave, we say "Goodbye" or "Bye" — and "See you tomorrow" when we will meet again.';
+// Unit 2 — Introducing Yourself (content: L1 dialogue, Rina & Karim).
+const EX_NAME_BN = 'নিজের নাম বলতে "My name is" দিয়ে শুরু করি — যেমন "My name is Rina"। অন্যের নাম জানতে জিজ্ঞাসা করি "What is your name?"।';
+const EX_NAME_EN = 'To say your name, start with "My name is" — for example "My name is Rina". To ask someone else’s name, say "What is your name?"';
+const EX_NICETOMEET_BN = '"Nice to meet you" — নতুন কারো সঙ্গে পরিচিত হলে বলি। উত্তরে বলি "Nice to meet you too"।';
+const EX_NICETOMEET_EN = '"Nice to meet you" is what we say when we meet someone new. The reply is "Nice to meet you too".';
+const EX_LIVE_BN = '"I live in Chattogram" — কোথায় থাকি বলতে "I live in" + জায়গার নাম। শহর বা দেশের নামের আগে "in" বসে।';
+const EX_LIVE_EN = '"I live in Chattogram" — to say where you live, use "I live in" + the place. "in" comes before a town or a country.';
+const EX_WHERE_BN = '"Where do you live?" — "তুমি কোথায় থাকো?" জিজ্ঞাসা করতে "Where" দিয়ে প্রশ্ন শুরু করি।';
+const EX_WHERE_EN = '"Where do you live?" — to ask where someone lives, start the question with "Where".';
+const EX_DO_BN = '"What do you do?" — "তুমি কী করো?" জিজ্ঞাসা করতে এই প্রশ্নটি করি। উত্তরে বলি "I am a student" বা "I am a teacher"।';
+const EX_DO_EN = '"What do you do?" is how we ask what someone does. Answer with "I am a student" or "I am a teacher".';
+const EX_LIKE_BN = '"I like reading books" — পছন্দের কথা বলতে "I like" + কাজের নাম (-ing)। যেমন: I like playing cricket.';
+const EX_LIKE_EN = '"I like reading books" — to say what you like, use "I like" + the activity (-ing). For example: I like playing cricket.';
 
 export const SPEAK_UNITS: SpeakUnit[] = [
   {
@@ -212,6 +230,7 @@ export const SPEAK_UNITS: SpeakUnit[] = [
     slug: 'greetings',
     path: '/english-course/speak/unit/greetings',
     order: 1,
+    level: 'beginner',
     titleBn: 'শুভেচ্ছা জানানো',
     titleEn: 'Greetings',
     summaryBn: 'হ্যালো বলা, কেমন আছো জিজ্ঞাসা করা, ধন্যবাদ ও বিদায় — দিনের প্রথম কথাগুলো ইংরেজিতে।',
@@ -630,6 +649,427 @@ export const SPEAK_UNITS: SpeakUnit[] = [
       ],
     },
   },
+  {
+    id: 'introducing-yourself',
+    slug: 'introducing-yourself',
+    path: '/english-course/speak/unit/introducing-yourself',
+    order: 2,
+    level: 'beginner',
+    titleBn: 'নিজের পরিচয়',
+    titleEn: 'Introducing Yourself',
+    summaryBn: 'নিজের নাম, বাড়ি, কাজ আর পছন্দের কথা বলা — I am, My name is, I live in, I like দিয়ে নিজের পরিচয় দিন।',
+    summaryEn: 'Say your name, where you live, what you do and what you like — introduce yourself with I am, My name is, I live in, I like.',
+    tint: 'gold',
+    lessons: [
+      {
+        id: 'introducing-yourself-1',
+        slug: 'introducing-yourself-1',
+        path: '/english-course/speak/lesson/introducing-yourself-1',
+        order: 1,
+        titleBn: 'আমার নাম',
+        titleEn: 'My Name',
+        summaryBn: 'নিজের নাম বলা আর অন্যের নাম জানা।',
+        summaryEn: 'Say your own name and ask someone else’s.',
+        exercises: [
+          {
+            id: 'i1-e1',
+            kind: 'mcq',
+            promptBn: 'সঠিক উত্তরটি বেছে নিন',
+            promptEn: 'Pick the correct answer',
+            question: '"What is your name?"-র উত্তরে কী বলি?',
+            options: ['Goodbye.', 'My name is Rina.', 'Thank you.', 'Sorry.'],
+            answerIndex: 1,
+            explanationBn: EX_NAME_BN,
+            explanationEn: EX_NAME_EN,
+          },
+          {
+            id: 'i1-e2',
+            kind: 'mcq',
+            promptBn: 'ইংরেজি করুন',
+            promptEn: 'Say it in English',
+            question: '“তোমার নাম কী?”-এর ইংরেজি কী?',
+            options: ['What is your name?', 'How are you?', 'Where do you live?', 'What do you like?'],
+            answerIndex: 0,
+            explanationBn: EX_NAME_BN,
+            explanationEn: EX_NAME_EN,
+          },
+          {
+            id: 'i1-e3',
+            kind: 'match',
+            promptBn: 'ইংরেজি শব্দের সঙ্গে বাংলা মেলান',
+            promptEn: 'Match the English words with their Bangla meanings',
+            pairs: [
+              { en: 'my name is', bn: 'আমার নাম' },
+              { en: 'your name', bn: 'তোমার নাম' },
+              { en: 'nice to meet you', bn: 'পরিচিত হয়ে ভালো লাগলো' },
+              { en: 'student', bn: 'ছাত্র / ছাত্রী' },
+            ],
+            explanationBn: EX_NAME_BN,
+            explanationEn: EX_NAME_EN,
+          },
+          {
+            id: 'i1-e4',
+            kind: 'listen',
+            promptBn: 'শুনুন, তারপর যা শুনলেন লিখুন',
+            promptEn: 'Listen, then type what you hear',
+            text: 'My name is Rina.',
+            textBn: 'আমার নাম রিনা।',
+            explanationBn: EX_NAME_BN,
+            explanationEn: EX_NAME_EN,
+          },
+          {
+            id: 'i1-e5',
+            kind: 'speak',
+            promptBn: 'মাইকে বলুন',
+            promptEn: 'Say it into the mic',
+            modelEn: 'Hello! My name is Rina.',
+            modelBn: 'হ্যালো! আমার নাম রিনা।',
+            explanationBn: EX_NAME_BN,
+            explanationEn: EX_NAME_EN,
+          },
+          {
+            id: 'i1-e6',
+            kind: 'fill',
+            promptBn: 'খালি জায়গায় সঠিক শব্দ বসান',
+            promptEn: 'Fill in the missing word',
+            sentence: '___ name is Karim.',
+            sentenceBn: 'আমার নাম করিম।',
+            sentenceMeaningEn: 'My name is Karim.',
+            options: ['My', 'Your', 'His', 'Her'],
+            answerIndex: 0,
+            explanationBn: EX_NAME_BN,
+            explanationEn: EX_NAME_EN,
+          },
+          {
+            id: 'i1-e7',
+            kind: 'order',
+            promptBn: 'শব্দগুলো সঠিক ক্রমে সাজান',
+            promptEn: 'Put the words in the right order',
+            tiles: ['name', 'My', 'Rina', 'is', '.'],
+            answerTiles: ['My', 'name', 'is', 'Rina', '.'],
+            explanationBn: EX_NAME_BN,
+            explanationEn: EX_NAME_EN,
+          },
+          {
+            id: 'i1-e8',
+            kind: 'mcq',
+            promptBn: 'বাংলা অর্থ কী?',
+            promptEn: 'What does it mean in Bangla?',
+            question: '“Nice to meet you” মানে কী?',
+            options: ['বিদায়', 'ধন্যবাদ', 'পরিচিত হয়ে ভালো লাগলো', 'দুঃখিত'],
+            answerIndex: 2,
+            explanationBn: EX_NICETOMEET_BN,
+            explanationEn: EX_NICETOMEET_EN,
+          },
+          {
+            id: 'i1-e9',
+            kind: 'listen',
+            promptBn: 'শুনুন, তারপর যা শুনলেন লিখুন',
+            promptEn: 'Listen, then type what you hear',
+            text: 'What is your name?',
+            textBn: 'তোমার নাম কী?',
+            explanationBn: EX_NAME_BN,
+            explanationEn: EX_NAME_EN,
+          },
+          {
+            id: 'i1-e10',
+            kind: 'speak',
+            promptBn: 'মাইকে বলুন',
+            promptEn: 'Say it into the mic',
+            modelEn: 'My name is Karim. What is your name?',
+            modelBn: 'আমার নাম করিম। তোমার নাম কী?',
+            explanationBn: EX_NAME_BN,
+            explanationEn: EX_NAME_EN,
+          },
+        ],
+      },
+      {
+        id: 'introducing-yourself-2',
+        slug: 'introducing-yourself-2',
+        path: '/english-course/speak/lesson/introducing-yourself-2',
+        order: 2,
+        titleBn: 'আমি কোথায় থাকি',
+        titleEn: 'Where I Live',
+        summaryBn: 'নিজের বাড়ি, শহর আর দেশের কথা বলা।',
+        summaryEn: 'Say where you live — your home, your town, your country.',
+        exercises: [
+          {
+            id: 'i2-e1',
+            kind: 'mcq',
+            promptBn: 'বাংলা অর্থ কী?',
+            promptEn: 'What does it mean in Bangla?',
+            question: '“Where do you live?” মানে কী?',
+            options: ['তুমি কী করো?', 'তুমি কোথায় থাকো?', 'তোমার নাম কী?', 'তুমি কেমন আছো?'],
+            answerIndex: 1,
+            explanationBn: EX_WHERE_BN,
+            explanationEn: EX_WHERE_EN,
+          },
+          {
+            id: 'i2-e2',
+            kind: 'match',
+            promptBn: 'ইংরেজি শব্দের সঙ্গে বাংলা মেলান',
+            promptEn: 'Match the English words with their Bangla meanings',
+            pairs: [
+              { en: 'live', bn: 'থাকা' },
+              { en: 'in Chattogram', bn: 'চট্টগ্রামে' },
+              { en: 'where', bn: 'কোথায়' },
+              { en: 'home', bn: 'বাড়ি' },
+            ],
+            explanationBn: EX_LIVE_BN,
+            explanationEn: EX_LIVE_EN,
+          },
+          {
+            id: 'i2-e3',
+            kind: 'listen',
+            promptBn: 'শুনুন, তারপর যা শুনলেন লিখুন',
+            promptEn: 'Listen, then type what you hear',
+            text: 'I live in Chattogram.',
+            textBn: 'আমি চট্টগ্রামে থাকি।',
+            explanationBn: EX_LIVE_BN,
+            explanationEn: EX_LIVE_EN,
+          },
+          {
+            id: 'i2-e4',
+            kind: 'speak',
+            promptBn: 'মাইকে বলুন',
+            promptEn: 'Say it into the mic',
+            modelEn: 'I live in Chattogram.',
+            modelBn: 'আমি চট্টগ্রামে থাকি।',
+            explanationBn: EX_LIVE_BN,
+            explanationEn: EX_LIVE_EN,
+          },
+          {
+            id: 'i2-e5',
+            kind: 'fill',
+            promptBn: 'খালি জায়গায় সঠিক শব্দ বসান',
+            promptEn: 'Fill in the missing word',
+            sentence: 'Where do you ___?',
+            sentenceBn: 'তুমি কোথায় থাকো?',
+            sentenceMeaningEn: 'Where do you live?',
+            options: ['live', 'name', 'like', 'do'],
+            answerIndex: 0,
+            explanationBn: EX_WHERE_BN,
+            explanationEn: EX_WHERE_EN,
+          },
+          {
+            id: 'i2-e6',
+            kind: 'order',
+            promptBn: 'শব্দগুলো সঠিক ক্রমে সাজান',
+            promptEn: 'Put the words in the right order',
+            tiles: ['in', 'I', 'live', 'Dhaka', '.'],
+            answerTiles: ['I', 'live', 'in', 'Dhaka', '.'],
+            explanationBn: EX_LIVE_BN,
+            explanationEn: EX_LIVE_EN,
+          },
+          {
+            id: 'i2-e7',
+            kind: 'mcq',
+            promptBn: 'ইংরেজি করুন',
+            promptEn: 'Say it in English',
+            question: '“আমি ঢাকায় থাকি”-এর ইংরেজি কী?',
+            options: ['I live in Dhaka.', 'I am in Dhaka.', 'My name is Dhaka.', 'I like Dhaka.'],
+            answerIndex: 0,
+            explanationBn: EX_LIVE_BN,
+            explanationEn: EX_LIVE_EN,
+          },
+          {
+            id: 'i2-e8',
+            kind: 'mcq',
+            promptBn: 'সঠিক উত্তরটি বেছে নিন',
+            promptEn: 'Pick the correct answer',
+            question: 'শহরের নামের আগে কোন শব্দ বসে? "I live ___ Chattogram."',
+            options: ['at', 'on', 'in', 'to'],
+            answerIndex: 2,
+            explanationBn: EX_LIVE_BN,
+            explanationEn: EX_LIVE_EN,
+          },
+          {
+            id: 'i2-e9',
+            kind: 'listen',
+            promptBn: 'শুনুন, তারপর যা শুনলেন লিখুন',
+            promptEn: 'Listen, then type what you hear',
+            text: 'Where do you live?',
+            textBn: 'তুমি কোথায় থাকো?',
+            explanationBn: EX_WHERE_BN,
+            explanationEn: EX_WHERE_EN,
+          },
+          {
+            id: 'i2-e10',
+            kind: 'speak',
+            promptBn: 'মাইকে বলুন',
+            promptEn: 'Say it into the mic',
+            modelEn: 'I live in Cox’s Bazar.',
+            modelBn: 'আমি কক্সবাজারে থাকি।',
+            explanationBn: EX_LIVE_BN,
+            explanationEn: EX_LIVE_EN,
+          },
+        ],
+      },
+      {
+        id: 'introducing-yourself-3',
+        slug: 'introducing-yourself-3',
+        path: '/english-course/speak/lesson/introducing-yourself-3',
+        order: 3,
+        titleBn: 'আমি কী করি, কী পছন্দ করি',
+        titleEn: 'What I Do and What I Like',
+        summaryBn: 'নিজের কাজ আর পছন্দের কথা বলে পরিচয় শেষ করা।',
+        summaryEn: 'Finish your introduction with what you do and what you like.',
+        exercises: [
+          {
+            id: 'i3-e1',
+            kind: 'mcq',
+            promptBn: 'বাংলা অর্থ কী?',
+            promptEn: 'What does it mean in Bangla?',
+            question: '“What do you do?” মানে কী?',
+            options: ['তুমি কোথায় থাকো?', 'তুমি কী করো?', 'তোমার নাম কী?', 'তুমি কী পছন্দ করো?'],
+            answerIndex: 1,
+            explanationBn: EX_DO_BN,
+            explanationEn: EX_DO_EN,
+          },
+          {
+            id: 'i3-e2',
+            kind: 'match',
+            promptBn: 'ইংরেজি শব্দের সঙ্গে বাংলা মেলান',
+            promptEn: 'Match the English words with their Bangla meanings',
+            pairs: [
+              { en: 'teacher', bn: 'শিক্ষক' },
+              { en: 'student', bn: 'ছাত্র / ছাত্রী' },
+              { en: 'reading books', bn: 'বই পড়া' },
+              { en: 'playing cricket', bn: 'ক্রিকেট খেলা' },
+            ],
+            explanationBn: EX_DO_BN,
+            explanationEn: EX_DO_EN,
+          },
+          {
+            id: 'i3-e3',
+            kind: 'listen',
+            promptBn: 'শুনুন, তারপর যা শুনলেন লিখুন',
+            promptEn: 'Listen, then type what you hear',
+            text: 'I am a teacher.',
+            textBn: 'আমি একজন শিক্ষক।',
+            explanationBn: EX_DO_BN,
+            explanationEn: EX_DO_EN,
+          },
+          {
+            id: 'i3-e4',
+            kind: 'speak',
+            promptBn: 'মাইকে বলুন',
+            promptEn: 'Say it into the mic',
+            modelEn: 'I am a student. I like reading books.',
+            modelBn: 'আমি একজন ছাত্র। আমি বই পড়তে পছন্দ করি।',
+            explanationBn: EX_LIKE_BN,
+            explanationEn: EX_LIKE_EN,
+          },
+          {
+            id: 'i3-e5',
+            kind: 'fill',
+            promptBn: 'খালি জায়গায় সঠিক শব্দ বসান',
+            promptEn: 'Fill in the missing word',
+            sentence: 'I ___ reading books.',
+            sentenceBn: 'আমি বই পড়তে পছন্দ করি।',
+            sentenceMeaningEn: 'I like reading books.',
+            options: ['likes', 'like', 'am', 'live'],
+            answerIndex: 1,
+            explanationBn: EX_LIKE_BN,
+            explanationEn: EX_LIKE_EN,
+          },
+          {
+            id: 'i3-e6',
+            kind: 'order',
+            promptBn: 'শব্দগুলো সঠিক ক্রমে সাজান',
+            promptEn: 'Put the words in the right order',
+            tiles: ['cricket', 'playing', 'like', 'I', '.'],
+            answerTiles: ['I', 'like', 'playing', 'cricket', '.'],
+            explanationBn: EX_LIKE_BN,
+            explanationEn: EX_LIKE_EN,
+          },
+          {
+            id: 'i3-e7',
+            kind: 'order',
+            promptBn: 'কথোপকথনটি সঠিক ক্রমে সাজান',
+            promptEn: 'Put the conversation in the right order',
+            tiles: [
+              'I live in Chattogram.',
+              'My name is Rina. I am a student.',
+              'Hello! What is your name?',
+              'I like playing cricket and reading books.',
+            ],
+            answerTiles: [
+              'Hello! What is your name?',
+              'My name is Rina. I am a student.',
+              'I live in Chattogram.',
+              'I like playing cricket and reading books.',
+            ],
+            explanationBn: 'কথোপকথন শুভেচ্ছা দিয়ে শুরু হয়, তারপর নাম, বাড়ি আর পছন্দের কথা আসে — এই ক্রমেই নিজের পরিচয় দিতে হয়।',
+            explanationEn: 'A conversation starts with a greeting, then comes the name, home and likes — that is the order to introduce yourself in.',
+          },
+          {
+            id: 'i3-e8',
+            kind: 'mcq',
+            promptBn: 'বাংলা অর্থ কী?',
+            promptEn: 'What does it mean in Bangla?',
+            question: '“I like playing cricket” মানে কী?',
+            options: ['আমি ক্রিকেট খেলি', 'আমি ক্রিকেট খেলতে পছন্দ করি', 'আমি ক্রিকেট দেখি', 'আমি ক্রিকেট শিখি'],
+            answerIndex: 1,
+            explanationBn: EX_LIKE_BN,
+            explanationEn: EX_LIKE_EN,
+          },
+          {
+            id: 'i3-e9',
+            kind: 'listen',
+            promptBn: 'শুনুন, তারপর যা শুনলেন লিখুন',
+            promptEn: 'Listen, then type what you hear',
+            text: 'I like playing cricket and reading books.',
+            textBn: 'আমি ক্রিকেট খেলতে ও বই পড়তে পছন্দ করি।',
+            explanationBn: EX_LIKE_BN,
+            explanationEn: EX_LIKE_EN,
+          },
+          {
+            id: 'i3-e10',
+            kind: 'speak',
+            promptBn: 'মাইকে বলুন',
+            promptEn: 'Say it into the mic',
+            modelEn: 'Hello! My name is Rina. I am a student. I live in Chattogram. I like playing cricket.',
+            modelBn: 'হ্যালো! আমার নাম রিনা। আমি একজন ছাত্রী। আমি চট্টগ্রামে থাকি। আমি ক্রিকেট খেলতে পছন্দ করি।',
+            explanationBn: 'নিজের পরিচয় এই ছকে দিন: "I am … I live in … I like …"।',
+            explanationEn: 'Introduce yourself with this frame: "I am … I live in … I like …".',
+          },
+        ],
+      },
+    ],
+    guidebook: {
+      introBn: [
+        'নিজের পরিচয় দিতে তিনটি কথা লাগে — নাম, বাড়ি আর কাজ। প্রথমে বলি "My name is …", তারপর "I live in …", তারপর "I am a …"।',
+        'অন্যের পরিচয় জানতে প্রশ্ন করি: "What is your name?", "Where do you live?", "What do you do?"। প্রশ্নের উত্তরে নিজের কথা বলি — নাম, শহর, পেশা।',
+        'পছন্দের কথা বলতে "I like" ব্যবহার করি: "I like reading books", "I like playing cricket"। নতুন কারো সঙ্গে পরিচিত হলে বলি "Nice to meet you" — উত্তরে "Nice to meet you too"।',
+      ],
+      introEn: [
+        'An introduction needs three things — name, home and work. First say "My name is …", then "I live in …", then "I am a …".',
+        'To learn about someone else, ask: "What is your name?", "Where do you live?", "What do you do?" Then answer with your own name, town and job.',
+        'To say what you like, use "I like": "I like reading books", "I like playing cricket". When you meet someone new, say "Nice to meet you" — the reply is "Nice to meet you too".',
+      ],
+      phrases: [
+        { en: 'Hello! What is your name?', bn: 'হ্যালো! তোমার নাম কী?' },
+        { en: 'My name is Rina. I am a student.', bn: 'আমার নাম রিনা। আমি একজন ছাত্রী।' },
+        { en: 'Nice to meet you, Rina.', bn: 'তোমার সঙ্গে পরিচিত হয়ে ভালো লাগলো, রিনা।' },
+        { en: 'Where do you live?', bn: 'তুমি কোথায় থাকো?' },
+        { en: 'I live in Chattogram.', bn: 'আমি চট্টগ্রামে থাকি।' },
+        { en: 'What do you do?', bn: 'তুমি কী করো?' },
+        { en: 'I am a teacher. I like reading books.', bn: 'আমি একজন শিক্ষক। আমি বই পড়তে পছন্দ করি।' },
+        { en: 'I like playing cricket and reading books.', bn: 'আমি ক্রিকেট খেলতে ও বই পড়তে পছন্দ করি।' },
+      ],
+      tipsBn: [
+        'নাম বলার সময় প্রতিটি বর্ণ স্পষ্ট করে বলুন — "R-I-N-A"।',
+        '"I live in" — শহর বা দেশের নামের আগে সবসময় "in"।',
+        'নিজের পরিচয় এই ছকে বলুন: "I am … I live in … I like …"।',
+      ],
+      tipsEn: [
+        'Say each letter clearly when you spell your name — "R-I-N-A".',
+        '"I live in" — always "in" before a town or a country.',
+        'Introduce yourself with this frame: "I am … I live in … I like …".',
+      ],
+    },
+  },
 ];
 
 export function speakUnitBySlug(slug: string): SpeakUnit | undefined {
@@ -655,6 +1095,64 @@ export function speakLessonBySlug(slug: string): { unit: SpeakUnit; lesson: Spea
 /** All lessons in path order. */
 export function allSpeakLessons(): { unit: SpeakUnit; lesson: SpeakLesson }[] {
   return SPEAK_UNITS.flatMap((unit) => unit.lessons.map((lesson) => ({ unit, lesson })));
+}
+
+/** Course levels (Duolingo-style path sections). A level heading is
+    only shown when it has at least one unit — no empty placeholders. */
+export interface SpeakLevel {
+  id: SpeakLevelId;
+  titleBn: string;
+  titleEn: string;
+  summaryBn: string;
+  summaryEn: string;
+}
+
+export const SPEAK_LEVELS: SpeakLevel[] = [
+  {
+    id: 'beginner',
+    titleBn: 'স্তর ১ · শুরুর কথা',
+    titleEn: 'Level 1 · First Words',
+    summaryBn: 'একদম শুরু থেকে — শুভেচ্ছা, পরিচয় আর সহজ বাক্য।',
+    summaryEn: 'From the very start — greetings, introductions and simple sentences.',
+  },
+  {
+    id: 'elementary',
+    titleBn: 'স্তর ২ · প্রতিদিনের ইংরেজি',
+    titleEn: 'Level 2 · Everyday English',
+    summaryBn: 'প্রতিদিনের জীবনে যা লাগে — সংখ্যা, সময়, পরিবার, বাড়ি।',
+    summaryEn: 'What everyday life needs — numbers, time, family, home.',
+  },
+  {
+    id: 'intermediate',
+    titleBn: 'স্তর ৩ · কথোপকথন',
+    titleEn: 'Level 3 · Conversations',
+    summaryBn: 'বাজার, রাস্তা আর প্রশ্নোত্তরে আত্মবিশ্বাসী কথোপকথন।',
+    summaryEn: 'Confident conversations — shopping, directions and questions.',
+  },
+  {
+    id: 'advanced',
+    titleBn: 'স্তর ৪ · গভীরে যাওয়া',
+    titleEn: 'Level 4 · Going Deeper',
+    summaryBn: 'ছবি বর্ণনা, গল্প আর নিজের কথায় বলা।',
+    summaryEn: 'Describing pictures, telling stories, speaking in your own words.',
+  },
+];
+
+/** A lesson unlocks only when every earlier lesson on the whole
+    path is done (linear Duolingo-style progression — the lock
+    chains across units, not just inside one unit). */
+export function speakLessonLocked(completedIds: string[], lessonId: string): boolean {
+  const order = allSpeakLessons().map(({ lesson }) => lesson.id);
+  const idx = order.indexOf(lessonId);
+  if (idx <= 0) return false;
+  return order.slice(0, idx).some((id) => !completedIds.includes(id));
+}
+
+/** The first unfinished lesson on the path (the "next lesson"),
+    or null when the whole path is done. */
+export function speakCurrentLessonId(completedIds: string[]): string | null {
+  const order = allSpeakLessons().map(({ lesson }) => lesson.id);
+  return order.find((id) => !completedIds.includes(id)) ?? null;
 }
 
 type MockLetter = 'A' | 'B' | 'C' | 'D';

@@ -1,9 +1,8 @@
 // Eduvelto Speak — final test (2 Dec 2026, Spoken certificate).
 //
-// Route: /english-course/speak/exam/<unit> (currently only
-// /english-course/speak/exam/greetings), chosen by the `unit`
-// prop — never by a raw URL slug. MCQ-based, like every exam on
-// this platform: 20 questions drawn from the unit's own lesson
+// Route: /english-course/speak/exam/<unit> (greetings and
+// introducing-yourself), chosen by the `unit` prop — never by a
+// raw URL slug. MCQ-based, like every exam on this platform: 20 questions drawn from the unit's own lesson
 // exercises, pass mark 12/20 (60%), explanations shown after
 // submitting.
 //

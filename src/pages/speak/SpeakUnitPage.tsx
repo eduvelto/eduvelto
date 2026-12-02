@@ -9,7 +9,7 @@ import { PageShell, EmptyState } from '../../components/PageShell';
 import { Breadcrumb } from '../../components/Breadcrumb';
 import { Card, LinkButton } from '../../components/ui';
 import { useLanguage } from '../../i18n/LanguageContext';
-import { speakUnitBySlug } from '../../lib/speakCourse';
+import { speakLessonLocked, speakUnitBySlug } from '../../lib/speakCourse';
 import { loadSpeakState } from '../../lib/speakProgress';
 import MithuMascot from '../../components/speak/MithuMascot';
 
@@ -29,7 +29,6 @@ export default function SpeakUnitPage({ unit: unitSlug }: { unit: string }) {
     );
   }
 
-  let locked = false;
   const doneCount = unit.lessons.filter((l) => state.completedLessons.includes(l.id)).length;
   const allDone = doneCount === unit.lessons.length;
   return (
@@ -55,8 +54,9 @@ export default function SpeakUnitPage({ unit: unitSlug }: { unit: string }) {
       <div style={{ display: 'grid', gap: 12 }}>
         {unit.lessons.map((lesson, i) => {
           const done = state.completedLessons.includes(lesson.id);
-          const isLocked = locked;
-          if (!done) locked = true;
+          // The lock chains across the whole path: lesson 1 of a
+          // later unit stays locked until every earlier lesson is done.
+          const isLocked = !done && speakLessonLocked(state.completedLessons, lesson.id);
           return (
             <Card key={lesson.id}>
               <div style={{ display: 'flex', gap: 12, alignItems: 'flex-start', flexWrap: 'wrap' }}>

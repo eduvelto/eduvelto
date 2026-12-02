@@ -9,6 +9,7 @@
 
 import { describe, expect, it } from 'vitest';
 import {
+  SPEAK_LEVELS,
   SPEAK_PLACEMENT_PASS_MARK,
   SPEAK_PLACEMENT_QUESTIONS,
   SPEAK_UNITS,
@@ -16,16 +17,47 @@ import {
   exerciseToMockQuestion,
   joinTiles,
   normaliseSpoken,
+  speakCurrentLessonId,
   speakLessonById,
   speakLessonBySlug,
+  speakLessonLocked,
   speakUnitBySlug,
 } from '../speakCourse';
 
 describe('speak course data', () => {
-  it('has exactly one pilot unit (Greetings) with three lessons', () => {
-    expect(SPEAK_UNITS).toHaveLength(1);
-    expect(SPEAK_UNITS[0].slug).toBe('greetings');
-    expect(SPEAK_UNITS[0].lessons).toHaveLength(3);
+  it('has two beginner units (Greetings, Introducing Yourself) with three lessons each', () => {
+    expect(SPEAK_UNITS).toHaveLength(2);
+    expect(SPEAK_UNITS.map((u) => u.slug)).toEqual(['greetings', 'introducing-yourself']);
+    for (const unit of SPEAK_UNITS) {
+      expect(unit.level).toBe('beginner');
+      expect(unit.lessons).toHaveLength(3);
+    }
+  });
+
+  it('levels exist and only levels with units are shown', () => {
+    // Level 1 has both units; later levels have none yet, so the
+    // hub must not render their headings (no empty placeholders).
+    expect(SPEAK_LEVELS.map((l) => l.id)).toEqual(['beginner', 'elementary', 'intermediate', 'advanced']);
+    const unitsByLevel = new Map(SPEAK_LEVELS.map((l) => [l.id, SPEAK_UNITS.filter((u) => u.level === l.id).length]));
+    expect(unitsByLevel.get('beginner')).toBe(2);
+    expect(unitsByLevel.get('elementary')).toBe(0);
+    expect(unitsByLevel.get('intermediate')).toBe(0);
+    expect(unitsByLevel.get('advanced')).toBe(0);
+  });
+
+  it('lesson lock chains across units (linear path)', () => {
+    // Nothing done: only the very first lesson is open.
+    expect(speakLessonLocked([], 'greetings-1')).toBe(false);
+    expect(speakLessonLocked([], 'greetings-2')).toBe(true);
+    expect(speakLessonLocked([], 'introducing-yourself-1')).toBe(true);
+    // Unit 1 done: Unit 2 lesson 1 opens, lesson 2 stays locked.
+    const done1 = ['greetings-1', 'greetings-2', 'greetings-3'];
+    expect(speakLessonLocked(done1, 'introducing-yourself-1')).toBe(false);
+    expect(speakLessonLocked(done1, 'introducing-yourself-2')).toBe(true);
+    // First unfinished lesson is the current one.
+    expect(speakCurrentLessonId([])).toBe('greetings-1');
+    expect(speakCurrentLessonId(done1)).toBe('introducing-yourself-1');
+    expect(speakCurrentLessonId(['greetings-1', 'greetings-2', 'greetings-3', 'introducing-yourself-1', 'introducing-yourself-2', 'introducing-yourself-3'])).toBeNull();
   });
 
   it('every lesson has 10 exercises with unique ids', () => {

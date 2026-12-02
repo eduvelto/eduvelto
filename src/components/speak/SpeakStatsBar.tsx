@@ -8,6 +8,7 @@
 import { useLanguage } from '../../i18n/LanguageContext';
 import { SPEAK_DAILY_GOAL_XP, SPEAK_STREAK_FREEZE_COST } from '../../lib/speakCourse';
 import { buyStreakFreeze, type SpeakState } from '../../lib/speakProgress';
+import SpeakSoundToggle from './SpeakSoundToggle';
 
 /** Daily-goal ring: today's XP against the 20 XP goal (SVG circle). */
 function DailyGoalRing({ todayXp }: { todayXp: number }) {
@@ -63,6 +64,7 @@ export default function SpeakStatsBar({
         <span aria-hidden="true">◆</span> {state.gems}
       </span>
       <DailyGoalRing todayXp={state.todayXp} />
+      <SpeakSoundToggle />
       <button
         type="button"
         className="ev-speak-freeze"

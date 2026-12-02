@@ -24,8 +24,9 @@ import { Breadcrumb } from '../../components/Breadcrumb';
 import { Card, LinkButton } from '../../components/ui';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { loadMistakeBank } from '../../lib/mistakeBank';
-import { SPEAK_UNITS, type McqExercise } from '../../lib/speakCourse';
+import { SPEAK_LEVELS, SPEAK_UNITS, speakCurrentLessonId, speakLessonLocked, type McqExercise } from '../../lib/speakCourse';
 import { SPEAK_ACHIEVEMENTS } from '../../lib/speakAchievements';
+import { playSpeakCorrect, playSpeakWrong } from '../../lib/speakSound';
 import {
   completeFirstWin,
   daysBetween,
@@ -90,9 +91,12 @@ function FirstWinCard({
                     onClick={() => {
                       setPicked(i);
                       if (i === question.answerIndex) {
+                        playSpeakCorrect();
                         const awarded = completeFirstWin(state);
                         onChanged(awarded.state);
                         setDone(true);
+                      } else {
+                        playSpeakWrong();
                       }
                     }}
                     style={
@@ -186,75 +190,86 @@ export default function SpeakHubPage() {
         </div>
       ) : null}
 
-      {SPEAK_UNITS.map((unit) => {
-        let locked = false;
-        let currentMarked = false;
+      {SPEAK_LEVELS.map((level) => {
+        const levelUnits = SPEAK_UNITS.filter((u) => u.level === level.id);
+        if (levelUnits.length === 0) return null;
+        const currentId = speakCurrentLessonId(state.completedLessons);
         return (
-          <div key={unit.id} style={{ marginTop: 24 }}>
-            <h2 style={{ fontSize: 19, margin: '0 0 4px', color: 'var(--heading)' }}>
-              {lang === 'bn' ? `ইউনিট ${unit.order} · ${unit.titleBn}` : `Unit ${unit.order} · ${unit.titleEn}`}
+          <div key={level.id} style={{ marginTop: 28 }}>
+            <h2 style={{ fontSize: 20, margin: '0 0 4px', color: 'var(--heading)' }}>
+              {lang === 'bn' ? level.titleBn : level.titleEn}
             </h2>
-            <p style={{ fontSize: 14, color: 'var(--muted)', margin: '0 0 16px', lineHeight: 1.7 }}>
-              {lang === 'bn' ? unit.summaryBn : unit.summaryEn}
+            <p style={{ fontSize: 14, color: 'var(--muted)', margin: '0 0 8px', lineHeight: 1.7 }}>
+              {lang === 'bn' ? level.summaryBn : level.summaryEn}
             </p>
-            <div className="ev-speak-path">
-              {unit.lessons.map((lesson, i) => {
-                const done = state.completedLessons.includes(lesson.id);
-                const isLocked = locked;
-                if (!done) locked = true;
-                const isCurrent = !done && !isLocked && !currentMarked;
-                if (isCurrent) currentMarked = true;
-                const nodeClass = done
-                  ? 'ev-speak-node ev-speak-node--done'
-                  : isLocked
-                    ? 'ev-speak-node ev-speak-node--locked'
-                    : isCurrent
-                      ? 'ev-speak-node ev-speak-node--open ev-speak-node--current'
-                      : 'ev-speak-node ev-speak-node--open';
-                const inner = (
-                  <>
-                    <span className="ev-speak-node__circle" aria-hidden="true">
-                      {done ? '✓' : isLocked ? '🔒' : String(i + 1)}
-                    </span>
-                    <span className="ev-speak-node__label">
-                      {lang === 'bn' ? lesson.titleBn : lesson.titleEn}
-                    </span>
-                    {isCurrent ? (
-                      <span className="ev-speak-node__next">
-                        {lang === 'bn' ? 'পরের পাঠ' : 'Next lesson'}
-                      </span>
-                    ) : null}
-                  </>
-                );
-                return (
-                  <div
-                    key={lesson.id}
-                    className={`ev-speak-path__step ev-speak-path__step--${i % 2 === 0 ? 'left' : 'right'}`}
-                  >
-                    {isCurrent ? (
-                      <div className="ev-speak-path__mithu" aria-hidden="true">
-                        <MithuMascot mood="happy" size={44} accessory={state.activeAccessory} />
-                      </div>
-                    ) : null}
-                    {isLocked ? (
-                      <span className={nodeClass}>{inner}</span>
-                    ) : (
-                      <Link to={lesson.path} className={nodeClass}>
-                        {inner}
-                      </Link>
-                    )}
+            {levelUnits.map((unit) => {
+              return (
+                <div key={unit.id} style={{ marginTop: 20 }}>
+                  <h3 style={{ fontSize: 18, margin: '0 0 4px', color: 'var(--heading)' }}>
+                    {lang === 'bn' ? `ইউনিট ${unit.order} · ${unit.titleBn}` : `Unit ${unit.order} · ${unit.titleEn}`}
+                  </h3>
+                  <p style={{ fontSize: 14, color: 'var(--muted)', margin: '0 0 16px', lineHeight: 1.7 }}>
+                    {lang === 'bn' ? unit.summaryBn : unit.summaryEn}
+                  </p>
+                  <div className="ev-speak-path">
+                    {unit.lessons.map((lesson, i) => {
+                      const done = state.completedLessons.includes(lesson.id);
+                      const isLocked = !done && speakLessonLocked(state.completedLessons, lesson.id);
+                      const isCurrent = lesson.id === currentId;
+                      const nodeClass = done
+                        ? 'ev-speak-node ev-speak-node--done'
+                        : isLocked
+                          ? 'ev-speak-node ev-speak-node--locked'
+                          : isCurrent
+                            ? 'ev-speak-node ev-speak-node--open ev-speak-node--current'
+                            : 'ev-speak-node ev-speak-node--open';
+                      const inner = (
+                        <>
+                          <span className="ev-speak-node__circle" aria-hidden="true">
+                            {done ? '✓' : isLocked ? '🔒' : String(i + 1)}
+                          </span>
+                          <span className="ev-speak-node__label">
+                            {lang === 'bn' ? lesson.titleBn : lesson.titleEn}
+                          </span>
+                          {isCurrent ? (
+                            <span className="ev-speak-node__next">
+                              {lang === 'bn' ? 'পরের পাঠ' : 'Next lesson'}
+                            </span>
+                          ) : null}
+                        </>
+                      );
+                      return (
+                        <div
+                          key={lesson.id}
+                          className={`ev-speak-path__step ev-speak-path__step--${i % 2 === 0 ? 'left' : 'right'}`}
+                        >
+                          {isCurrent ? (
+                            <div className="ev-speak-path__mithu" aria-hidden="true">
+                              <MithuMascot mood="happy" size={44} accessory={state.activeAccessory} />
+                            </div>
+                          ) : null}
+                          {isLocked ? (
+                            <span className={nodeClass}>{inner}</span>
+                          ) : (
+                            <Link to={lesson.path} className={nodeClass}>
+                              {inner}
+                            </Link>
+                          )}
+                        </div>
+                      );
+                    })}
                   </div>
-                );
-              })}
-            </div>
-            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 16 }}>
-              <LinkButton to={unit.path} variant="outline">
-                {lang === 'bn' ? 'ইউনিটটি দেখুন' : 'View the unit'}
-              </LinkButton>
-              <LinkButton to={`/english-course/speak/guidebook/${unit.slug}`} variant="outline">
-                {lang === 'bn' ? 'গাইডবুক' : 'Guidebook'}
-              </LinkButton>
-            </div>
+                  <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 16 }}>
+                    <LinkButton to={unit.path} variant="outline">
+                      {lang === 'bn' ? 'ইউনিটটি দেখুন' : 'View the unit'}
+                    </LinkButton>
+                    <LinkButton to={`/english-course/speak/guidebook/${unit.slug}`} variant="outline">
+                      {lang === 'bn' ? 'গাইডবুক' : 'Guidebook'}
+                    </LinkButton>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         );
       })}

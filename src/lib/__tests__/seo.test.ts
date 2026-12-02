@@ -276,6 +276,15 @@ const SITEMAP_URLS = [
   '/english-course/speak/lesson/greetings-2',
   '/english-course/speak/lesson/greetings-3',
   '/english-course/speak/guidebook/greetings',
+  // Speak Unit 2 (2 Dec 2026): Introducing Yourself (unit + 3
+  // lessons + guidebook + final exam). Sitemap grows by 12 URLs
+  // (6 routes × bn/en).
+  '/english-course/speak/unit/introducing-yourself',
+  '/english-course/speak/lesson/introducing-yourself-1',
+  '/english-course/speak/lesson/introducing-yourself-2',
+  '/english-course/speak/lesson/introducing-yourself-3',
+  '/english-course/speak/guidebook/introducing-yourself',
+  '/english-course/speak/exam/introducing-yourself',
   '/english-course/speak/review',
   '/english-course/speak/placement',
   // Eduvelto Speak Phase B (1 Dec 2026): Daily Challenge,
@@ -2033,8 +2042,8 @@ describe('resolveRouteSeo — English SEO (24 Nov 2026, language system)', () =>
 });
 
 describe('resolveRouteSeo — brand-SEO wave 2 (24 Nov 2026)', () => {
-  it('sitemap has 344 URLs (120 wave-9/10 + audit-M12 + 16 Phase 2 guides + /support, Phase 3 + 6 Day 1 audit fix, 26 Nov 2026 + 1 Day 6 /suggestions store + 106 100-tools, Phase 1, 26 Nov 2026 + 35 100-tools, Phase 2 batch 2, 27 Nov 2026 − 2 owner-approved duplicate tools removed 28 Nov 2026 + 1 /free-quiz, phased 8-language rollout, 28 Nov 2026 − 1 /class/honours-masters removed 30 Nov 2026, Honours deletion + 13 World Dictionary hub/tabs + 21 English Course routes, 30 Nov 2026 − 3 English Course levels 3–5 removed 1 Dec 2026, AdSense fix + 8 Eduvelto Speak routes, 1 Dec 2026 + 12 Eduvelto Speak Phase B routes, 1 Dec 2026 + 4 Eduvelto Games batch 2 routes, 2 Dec 2026 + 6 Eduvelto Games no-code batch routes, 2 Dec 2026)', () => {
-    expect(SITEMAP_URLS.length).toBe(344);
+  it('sitemap has 350 URLs (120 wave-9/10 + audit-M12 + 16 Phase 2 guides + /support, Phase 3 + 6 Day 1 audit fix, 26 Nov 2026 + 1 Day 6 /suggestions store + 106 100-tools, Phase 1, 26 Nov 2026 + 35 100-tools, Phase 2 batch 2, 27 Nov 2026 − 2 owner-approved duplicate tools removed 28 Nov 2026 + 1 /free-quiz, phased 8-language rollout, 28 Nov 2026 − 1 /class/honours-masters removed 30 Nov 2026, Honours deletion + 13 World Dictionary hub/tabs + 21 English Course routes, 30 Nov 2026 − 3 English Course levels 3–5 removed 1 Dec 2026, AdSense fix + 8 Eduvelto Speak routes, 1 Dec 2026 + 12 Eduvelto Speak Phase B routes, 1 Dec 2026 + 4 Eduvelto Games batch 2 routes, 2 Dec 2026 + 6 Eduvelto Games no-code batch routes, 2 Dec 2026 + 6 Eduvelto Speak Unit 2 routes, 2 Dec 2026)', () => {
+    expect(SITEMAP_URLS.length).toBe(350);
   });
 
   it('English home title drops "Best"; Bangla title is unchanged', () => {

@@ -26,6 +26,9 @@ interface ListenButtonProps {
   /** Button label (Bangla shown first in the UI). */
   labelBn?: string;
   labelEn?: string;
+  /** 'icon' renders a small speaker button (tap-to-hear on words,
+      tiles and options); 'default' is the full labelled button. */
+  variant?: 'default' | 'icon';
 }
 
 /** Prefer a US English voice, fall back to any English voice. */
@@ -35,11 +38,44 @@ export function pickEnglishVoice(voices: SpeechSynthesisVoice[]): SpeechSynthesi
   return voices.find((v) => v.lang.toLowerCase().startsWith('en')) ?? null;
 }
 
+/**
+ * Speak one English sentence with the explicit-voice rule (shared
+ * by ListenButton and by tap-to-hear spots that have no button of
+ * their own — word tiles, matching words). Returns false when
+ * nothing can play (no speechSynthesis, or no English voice on
+ * this device) — callers must not pretend it played. `onDone`
+ * fires on end or error so callers can reset their UI.
+ */
+export function speakEnglish(
+  text: string,
+  rate = 1,
+  onDone?: () => void,
+): boolean {
+  try {
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return false;
+    const synth = window.speechSynthesis;
+    const voice = pickEnglishVoice(synth.getVoices());
+    if (!voice) return false;
+    synth.cancel();
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = 'en-US';
+    utterance.voice = voice;
+    utterance.rate = rate;
+    utterance.onend = () => onDone?.();
+    utterance.onerror = () => onDone?.();
+    synth.speak(utterance);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export default function ListenButton({
   text,
   rate = 1,
   labelBn = 'শুনুন',
   labelEn = 'Listen',
+  variant = 'default',
 }: ListenButtonProps) {
   const { t } = useLanguage();
   const [speaking, setSpeaking] = useState(false);
@@ -73,9 +109,8 @@ export default function ListenButton({
 
   function play(): void {
     if (!supported) return;
-    const synth = window.speechSynthesis;
     // Resolve the voice fresh at tap time — voices may have loaded since mount.
-    const fresh = pickEnglishVoice(synth.getVoices());
+    const fresh = pickEnglishVoice(window.speechSynthesis.getVoices());
     if (!fresh) {
       // No English voice on this device: do NOT speak silently. Show the
       // no-voice message instead of a dead button.
@@ -83,19 +118,8 @@ export default function ListenButton({
       return;
     }
     setVoice(fresh);
-    synth.cancel();
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = 'en-US';
-    utterance.voice = fresh;
-    utterance.rate = rate;
-    utterance.onend = () => setSpeaking(false);
-    utterance.onerror = () => setSpeaking(false);
     setSpeaking(true);
-    try {
-      synth.speak(utterance);
-    } catch {
-      setSpeaking(false);
-    }
+    speakEnglish(text, rate, () => setSpeaking(false));
   }
 
   function stop(): void {
@@ -114,6 +138,21 @@ export default function ListenButton({
   }
 
   if (voice === null) {
+    if (variant === 'icon') {
+      // Compact variant: a disabled speaker (never a dead tap) —
+      // the full no-voice message lives on the lesson's Listen
+      // exercises, which always use the default variant.
+      return (
+        <span
+          className="ev-listen-btn ev-listen-btn--icon"
+          aria-disabled="true"
+          aria-label={t({ bn: 'এই ফোনে ইংরেজি ভয়েস নেই', en: 'No English voice on this phone' })}
+          title={t({ bn: 'এই ফোনে ইংরেজি ভয়েস নেই', en: 'No English voice on this phone' })}
+        >
+          🔇
+        </span>
+      );
+    }
     return (
       <div className="ev-listen-no-voice">
         <p>
@@ -126,6 +165,20 @@ export default function ListenButton({
           <strong>{t({ bn: 'বাক্য:', en: 'Sentence:' })}</strong> {text}
         </p>
       </div>
+    );
+  }
+
+  if (variant === 'icon') {
+    return (
+      <button
+        type="button"
+        className="ev-listen-btn ev-listen-btn--icon"
+        onClick={speaking ? stop : play}
+        aria-label={speaking ? t({ bn: 'থামান', en: 'Stop' }) : t({ bn: labelBn, en: labelEn })}
+        title={t({ bn: labelBn, en: labelEn })}
+      >
+        {speaking ? '⏸' : '🔊'}
+      </button>
     );
   }
 
