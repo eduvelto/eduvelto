@@ -8,7 +8,7 @@
 // only by the lazy tool pages. Keep this file LIGHT.
 //
 // Source of truth for all tools (live count: TOOLS_META.length —
-// 282 on 28 Nov 2026; never hardcode the count in copy, see
+// 288 on 2 Dec 2026; never hardcode the count in copy, see
 // lib/seo.ts /tools entry): 10 categories x 10 tools
 // + 5 video/music tools + 35 second-batch tools + later batches
 // (see ~/workspace/eduorbit/final-100-tools.md).
@@ -3188,6 +3188,76 @@ export const TOOLS_META: ToolMeta[] = [
     crumbBn: 'ক্যালেন্ডার ৩-ইন-১',
     crumbEn: 'Calendar 3-in-1',
     relatedSlugs: ['bangla-date-converter', 'prayer-times', 'age-calculator'],
+  },
+  // ---- 16. Six tools batch (2 Dec 2026, owner order — the 6 missing
+  // tools from his 20-tool ranking list, gap-checked against the 282
+  // live slugs). All 6 are pure browser computation: no API, no live
+  // data, no upload. 282 -> 288.
+  {
+    slug: 'passport-visa-photo-maker',
+    category: 'image',
+    titleBn: 'পাসপোর্ট ও ভিসা ছবি মেকার',
+    titleEn: 'Passport & Visa Photo Maker',
+    descriptionBn: 'পাসপোর্ট ও ভিসার ছবি সঠিক মাপে কেটে ডাউনলোড করুন — ছবি আপনার ব্রাউজারেই থাকে, কোথাও আপলোড হয় না।',
+    descriptionEn: 'Crop your passport and visa photo to the exact size and download it — your photo stays in your browser, never uploaded.',
+    crumbBn: 'পাসপোর্ট ও ভিসা ছবি',
+    crumbEn: 'Passport & Visa Photo',
+    relatedSlugs: ['image-resizer', 'image-compressor', 'image-cropper'],
+  },
+  {
+    slug: 'ai-prompt-builder',
+    category: 'text',
+    titleBn: 'এআই প্রম্পট বিল্ডার',
+    titleEn: 'AI Prompt Builder',
+    descriptionBn: 'রোল, কাজ ও প্রসঙ্গ বসিয়ে সুন্দর প্রম্পট বানান — বাংলা ও ইংরেজি টেমপ্লেটসহ।',
+    descriptionEn: 'Build a well-structured prompt from role, task and context — with Bangla and English templates.',
+    crumbBn: 'এআই প্রম্পট বিল্ডার',
+    crumbEn: 'AI Prompt Builder',
+    relatedSlugs: ['ai-grammar-checker', 'cv-builder', 'application-letter-writer'],
+  },
+  {
+    slug: 'hook-title-generator',
+    category: 'text',
+    titleBn: 'হুক ও টাইটেল জেনারেটর',
+    titleEn: 'Hook & Title Generator',
+    descriptionBn: 'ইউটিউব, শর্টস, টিকটক ও রিলসের জন্য আকর্ষণীয় টাইটেল ও প্রথম ৩ সেকেন্ডের হুক লাইন বানান।',
+    descriptionEn: 'Make catchy titles and first-3-seconds hook lines for YouTube, Shorts, TikTok and Reels.',
+    crumbBn: 'হুক ও টাইটেল',
+    crumbEn: 'Hook & Title',
+    relatedSlugs: ['ai-grammar-checker', 'cv-builder', 'application-letter-writer'],
+  },
+  {
+    slug: 'ai-text-humanizer',
+    category: 'text',
+    titleBn: 'এআই টেক্সট হিউম্যানাইজার',
+    titleEn: 'AI Text Humanizer',
+    descriptionBn: 'এআই-লেখা খসড়াকে স্বাভাবিক, মানুষের মতো লেখায় সাজান — লেখার ধরন উন্নত করার টুল।',
+    descriptionEn: 'Make an AI draft read naturally, like human writing — a writing-style improver.',
+    crumbBn: 'এআই টেক্সট হিউম্যানাইজার',
+    crumbEn: 'AI Text Humanizer',
+    relatedSlugs: ['ai-grammar-checker', 'cv-builder', 'application-letter-writer'],
+  },
+  {
+    slug: 'freelancer-hourly-rate-calculator',
+    category: 'job',
+    titleBn: 'ফ্রিল্যান্সার ঘণ্টা-রেট ক্যালকুলেটর',
+    titleEn: 'Freelancer Hourly Rate Calculator',
+    descriptionBn: 'লক্ষ্য আয়, ট্যাক্স, খরচ ও প্ল্যাটফর্ম ফি থেকে আপনার ঘণ্টা-রেট বের করুন — টাকায়।',
+    descriptionEn: 'Work out your hourly rate from target income, tax, costs and platform fee — in taka.',
+    crumbBn: 'ঘণ্টা-রেট ক্যালকুলেটর',
+    crumbEn: 'Hourly Rate Calculator',
+    relatedSlugs: ['salary-to-hourly-converter', 'income-tax-calculator', 'invoice-generator'],
+  },
+  {
+    slug: 'loan-emi-comparison-calculator',
+    category: 'finance',
+    titleBn: 'লোন ও ইএমআই তুলনা ক্যালকুলেটর',
+    titleEn: 'Loan & EMI Comparison Calculator',
+    descriptionBn: '৩টি লোন পাশাপাশি তুলনা করুন — ইএমআই, মোট সুদ ও মোট খরচ, ব্যাংক রেটসহ।',
+    descriptionEn: 'Compare up to 3 loans side by side — EMI, total interest and total cost, with bank rates.',
+    crumbBn: 'লোন ও ইএমআই তুলনা',
+    crumbEn: 'Loan & EMI Comparison',
+    relatedSlugs: ['loan-emi-calculator', 'bank-emi-dps-fdr-calculator', 'mortgage-calculator'],
   },
 ];
 

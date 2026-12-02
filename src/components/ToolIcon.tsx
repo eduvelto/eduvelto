@@ -1090,6 +1090,13 @@ export const TOOL_ICON_BY_SLUG: Record<string, ToolIconName> = {
   'interview-questions': 'quote',
   'application-letter-writer': 'envelope',
   'calendar-3-in-1': 'calendarCheck',
+  // Six tools batch (2 Dec 2026, owner order).
+  'passport-visa-photo-maker': 'idCard',
+  'ai-prompt-builder': 'sparkles',
+  'hook-title-generator': 'speaker',
+  'ai-text-humanizer': 'penSign',
+  'freelancer-hourly-rate-calculator': 'clock',
+  'loan-emi-comparison-calculator': 'calendarCoin',
 };
 
 // Category fallback — used only for a slug with no explicit entry

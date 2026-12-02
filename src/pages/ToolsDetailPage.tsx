@@ -328,6 +328,14 @@ import { JobCircularLinksTool } from './tools/JobCircularLinksTool';
 import { InterviewQuestionsTool } from './tools/InterviewQuestionsTool';
 import { ApplicationLetterWriterTool } from './tools/ApplicationLetterWriterTool';
 import { Calendar3In1Tool } from './tools/Calendar3In1Tool';
+// Six tools batch (2 Dec 2026, owner order): the 6 missing tools from
+// his 20-tool ranking list.
+import { PassportVisaPhotoTool } from './tools/PassportVisaPhotoTool';
+import { AiPromptBuilderTool } from './tools/AiPromptBuilderTool';
+import { HookTitleGeneratorTool } from './tools/HookTitleGeneratorTool';
+import { AiTextHumanizerTool } from './tools/AiTextHumanizerTool';
+import { FreelancerHourlyRateTool } from './tools/FreelancerHourlyRateTool';
+import { LoanEmiComparisonTool } from './tools/LoanEmiComparisonTool';
 import ToolGuide from './tools/ToolGuide';
 
 // ---------------------------------------------------------------------------
@@ -635,6 +643,13 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   'interview-questions': InterviewQuestionsTool,
   'application-letter-writer': ApplicationLetterWriterTool,
   'calendar-3-in-1': Calendar3In1Tool,
+  // Six tools batch (6, 2 Dec 2026, owner order).
+  'passport-visa-photo-maker': PassportVisaPhotoTool,
+  'ai-prompt-builder': AiPromptBuilderTool,
+  'hook-title-generator': HookTitleGeneratorTool,
+  'ai-text-humanizer': AiTextHumanizerTool,
+  'freelancer-hourly-rate-calculator': FreelancerHourlyRateTool,
+  'loan-emi-comparison-calculator': LoanEmiComparisonTool,
 };
 
 const gridStyle: CSSProperties = {
