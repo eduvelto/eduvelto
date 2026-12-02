@@ -974,6 +974,21 @@ export default function App() {
         <Route path="english-course/speak/lesson/picture-description-basics-2" element={<SpeakLessonPage lesson="picture-description-basics-2" />} />
         <Route path="english-course/speak/lesson/picture-description-basics-3" element={<SpeakLessonPage lesson="picture-description-basics-3" />} />
         <Route path="english-course/speak/guidebook/picture-description-basics" element={<SpeakGuidebookPage unit="picture-description-basics" />} />
+        <Route path="english-course/speak/unit/plans-and-future" element={<SpeakUnitPage unit="plans-and-future" />} />
+        <Route path="english-course/speak/lesson/plans-and-future-1" element={<SpeakLessonPage lesson="plans-and-future-1" />} />
+        <Route path="english-course/speak/lesson/plans-and-future-2" element={<SpeakLessonPage lesson="plans-and-future-2" />} />
+        <Route path="english-course/speak/lesson/plans-and-future-3" element={<SpeakLessonPage lesson="plans-and-future-3" />} />
+        <Route path="english-course/speak/guidebook/plans-and-future" element={<SpeakGuidebookPage unit="plans-and-future" />} />
+        <Route path="english-course/speak/unit/polite-requests-opinions" element={<SpeakUnitPage unit="polite-requests-opinions" />} />
+        <Route path="english-course/speak/lesson/polite-requests-opinions-1" element={<SpeakLessonPage lesson="polite-requests-opinions-1" />} />
+        <Route path="english-course/speak/lesson/polite-requests-opinions-2" element={<SpeakLessonPage lesson="polite-requests-opinions-2" />} />
+        <Route path="english-course/speak/lesson/polite-requests-opinions-3" element={<SpeakLessonPage lesson="polite-requests-opinions-3" />} />
+        <Route path="english-course/speak/guidebook/polite-requests-opinions" element={<SpeakGuidebookPage unit="polite-requests-opinions" />} />
+        <Route path="english-course/speak/unit/small-talk-conversations" element={<SpeakUnitPage unit="small-talk-conversations" />} />
+        <Route path="english-course/speak/lesson/small-talk-conversations-1" element={<SpeakLessonPage lesson="small-talk-conversations-1" />} />
+        <Route path="english-course/speak/lesson/small-talk-conversations-2" element={<SpeakLessonPage lesson="small-talk-conversations-2" />} />
+        <Route path="english-course/speak/lesson/small-talk-conversations-3" element={<SpeakLessonPage lesson="small-talk-conversations-3" />} />
+        <Route path="english-course/speak/guidebook/small-talk-conversations" element={<SpeakGuidebookPage unit="small-talk-conversations" />} />
         <Route path="english-course/speak/review" element={<SpeakReviewPage />} />
         <Route path="english-course/speak/placement" element={<SpeakPlacementPage />} />
         <Route path="english-course/speak/exam/greetings" element={<SpeakExamPage unit="greetings" />} />
@@ -987,6 +1002,9 @@ export default function App() {
         <Route path="english-course/speak/exam/shopping-market" element={<SpeakExamPage unit="shopping-market" />} />
         <Route path="english-course/speak/exam/directions-places" element={<SpeakExamPage unit="directions-places" />} />
         <Route path="english-course/speak/exam/picture-description-basics" element={<SpeakExamPage unit="picture-description-basics" />} />
+        <Route path="english-course/speak/exam/plans-and-future" element={<SpeakExamPage unit="plans-and-future" />} />
+        <Route path="english-course/speak/exam/polite-requests-opinions" element={<SpeakExamPage unit="polite-requests-opinions" />} />
+        <Route path="english-course/speak/exam/small-talk-conversations" element={<SpeakExamPage unit="small-talk-conversations" />} />
         <Route path="english-course/speak/certificate" element={<SpeakCertificatePage />} />
         <Route path="english-course/speak/daily" element={<SpeakDailyPage />} />
         <Route path="english-course/speak/roleplay" element={<SpeakRoleplayPage />} />

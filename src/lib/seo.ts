@@ -2621,6 +2621,186 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
       'Describing Pictures unit final test — 20 MCQs. Score 70% to qualify for the Spoken certificate. Completely free. Eduvelto.',
     crumbEn: 'Final Test',
   },
+  '/english-course/speak/unit/plans-and-future': {
+    title: 'ভবিষ্যৎ পরিকল্পনা — Eduvelto Speak | Eduvelto',
+    description:
+      'ভবিষ্যৎ পরিকল্পনা ইউনিট — will, going to, tomorrow, next week। তিনটি ছোট পাঠ। সম্পূর্ণ ফ্রি। Eduvelto।',
+    crumb: 'ভবিষ্যৎ পরিকল্পনা',
+    titleEn: 'Plans and the Future — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'Plans and the Future unit — will, going to, tomorrow, next week. Three tiny lessons. Completely free. Eduvelto.',
+    crumbEn: 'Plans and the Future',
+  },
+  '/english-course/speak/lesson/plans-and-future-1': {
+    title: 'will দিয়ে ভবিষ্যৎ — Eduvelto Speak | Eduvelto',
+    description:
+      'will দিয়ে ভবিষ্যৎ — I will go to Dhaka tomorrow.। খেলে শিখুন। Eduvelto।',
+    crumb: 'will দিয়ে ভবিষ্যৎ',
+    titleEn: 'The Future with "will" — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'The future with "will" — I will go to Dhaka tomorrow. Learn by playing. Eduvelto.',
+    crumbEn: 'The Future with "will"',
+  },
+  '/english-course/speak/lesson/plans-and-future-2': {
+    title: 'going to দিয়ে পরিকল্পনা — Eduvelto Speak | Eduvelto',
+    description:
+      'going to দিয়ে পরিকল্পনা — I am going to visit my grandmother.। খেলে শিখুন। Eduvelto।',
+    crumb: 'going to দিয়ে পরিকল্পনা',
+    titleEn: 'Plans with "going to" — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'Plans with "going to" — I am going to visit my grandmother. Learn by playing. Eduvelto.',
+    crumbEn: 'Plans with "going to"',
+  },
+  '/english-course/speak/lesson/plans-and-future-3': {
+    title: 'পরিকল্পনা করা — Eduvelto Speak | Eduvelto',
+    description:
+      'পরিকল্পনা করা — tomorrow, next week, next Friday। খেলে শিখুন। Eduvelto।',
+    crumb: 'পরিকল্পনা করা',
+    titleEn: 'Making Plans — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'Making plans — tomorrow, next week, next Friday. Learn by playing. Eduvelto.',
+    crumbEn: 'Making Plans',
+  },
+  '/english-course/speak/guidebook/plans-and-future': {
+    title: 'গাইডবুক · ভবিষ্যৎ পরিকল্পনা — Eduvelto Speak | Eduvelto',
+    description:
+      'ভবিষ্যৎ পরিকল্পনা ইউনিটের গাইডবুক — মূল বাক্য, নিয়ম ও মনে রাখার কথা। সম্পূর্ণ ফ্রি। Eduvelto।',
+    crumb: 'গাইডবুক',
+    titleEn: 'Guidebook · Plans and the Future — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'Plans and the Future unit guidebook — key phrases, rules and things to remember. Completely free. Eduvelto.',
+    crumbEn: 'Guidebook',
+  },
+  '/english-course/speak/exam/plans-and-future': {
+    title: 'চূড়ান্ত পরীক্ষা — ভবিষ্যৎ পরিকল্পনা — Eduvelto Speak',
+    description:
+      'ভবিষ্যৎ পরিকল্পনা ইউনিটের চূড়ান্ত পরীক্ষা — ২০টি MCQ। ৭০% পেলে Spoken সার্টিফিকেটের জন্য যোগ্য হবেন। সম্পূর্ণ ফ্রি। Eduvelto।',
+    crumb: 'চূড়ান্ত পরীক্ষা',
+    titleEn: 'Final Test — Plans and the Future — Eduvelto Speak',
+    descriptionEn:
+      'Plans and the Future unit final test — 20 MCQs. Score 70% to qualify for the Spoken certificate. Completely free. Eduvelto.',
+    crumbEn: 'Final Test',
+  },
+  '/english-course/speak/unit/polite-requests-opinions': {
+    title: 'ভদ্র অনুরোধ ও মতামত — Eduvelto Speak | Eduvelto',
+    description:
+      'ভদ্র অনুরোধ ও মতামত ইউনিট — Could you...?, Please, I think...। তিনটি ছোট পাঠ। সম্পূর্ণ ফ্রি। Eduvelto।',
+    crumb: 'ভদ্র অনুরোধ ও মতামত',
+    titleEn: 'Polite Requests and Opinions — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'Polite Requests and Opinions unit — Could you...?, Please, I think... Three tiny lessons. Completely free. Eduvelto.',
+    crumbEn: 'Polite Requests and Opinions',
+  },
+  '/english-course/speak/lesson/polite-requests-opinions-1': {
+    title: 'Could you...? দিয়ে অনুরোধ — Eduvelto Speak | Eduvelto',
+    description:
+      'Could you...? দিয়ে অনুরোধ — Could you help me, please?। খেলে শিখুন। Eduvelto।',
+    crumb: 'Could you...? দিয়ে অনুরোধ',
+    titleEn: 'Asking Politely with "Could you...?" — Eduvelto Speak',
+    descriptionEn:
+      'Asking politely with "Could you...?" — Could you help me, please? Learn by playing. Eduvelto.',
+    crumbEn: 'Asking Politely with "Could you...?"',
+  },
+  '/english-course/speak/lesson/polite-requests-opinions-2': {
+    title: 'ভদ্র শব্দ — Eduvelto Speak | Eduvelto',
+    description:
+      'ভদ্র শব্দ — Please, Thank you, Sorry, Excuse me। খেলে শিখুন। Eduvelto।',
+    crumb: 'ভদ্র শব্দ',
+    titleEn: 'Please, Thank You, Sorry — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'Please, Thank You, Sorry — polite words for every day. Learn by playing. Eduvelto.',
+    crumbEn: 'Please, Thank You, Sorry',
+  },
+  '/english-course/speak/lesson/polite-requests-opinions-3': {
+    title: 'মতামত — Eduvelto Speak | Eduvelto',
+    description:
+      'মতামত — I think it is good. What do you think?। খেলে শিখুন। Eduvelto।',
+    crumb: 'মতামত',
+    titleEn: 'Sharing Opinions — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'Sharing opinions — I think it is good. What do you think? Learn by playing. Eduvelto.',
+    crumbEn: 'Sharing Opinions',
+  },
+  '/english-course/speak/guidebook/polite-requests-opinions': {
+    title: 'গাইডবুক · ভদ্র অনুরোধ ও মতামত — Eduvelto Speak | Eduvelto',
+    description:
+      'ভদ্র অনুরোধ ও মতামত ইউনিটের গাইডবুক — মূল বাক্য, নিয়ম ও মনে রাখার কথা। সম্পূর্ণ ফ্রি। Eduvelto।',
+    crumb: 'গাইডবুক',
+    titleEn: 'Guidebook · Polite Requests and Opinions — Eduvelto Speak',
+    descriptionEn:
+      'Polite Requests and Opinions unit guidebook — key phrases, rules and things to remember. Completely free. Eduvelto.',
+    crumbEn: 'Guidebook',
+  },
+  '/english-course/speak/exam/polite-requests-opinions': {
+    title: 'চূড়ান্ত পরীক্ষা — ভদ্র অনুরোধ ও মতামত — Eduvelto Speak',
+    description:
+      'ভদ্র অনুরোধ ও মতামত ইউনিটের চূড়ান্ত পরীক্ষা — ২০টি MCQ। ৭০% পেলে Spoken সার্টিফিকেটের জন্য যোগ্য হবেন। সম্পূর্ণ ফ্রি। Eduvelto।',
+    crumb: 'চূড়ান্ত পরীক্ষা',
+    titleEn: 'Final Test — Polite Requests and Opinions — Eduvelto Speak',
+    descriptionEn:
+      'Polite Requests and Opinions unit final test — 20 MCQs. Score 70% to qualify for the Spoken certificate. Completely free. Eduvelto.',
+    crumbEn: 'Final Test',
+  },
+  '/english-course/speak/unit/small-talk-conversations': {
+    title: 'ছোট কথা ও আসল কথোপকথন — Eduvelto Speak | Eduvelto',
+    description:
+      'ছোট কথা ও আসল কথোপকথন ইউনিট — ফোন, দাওয়াত, বিদায়। তিনটি ছোট পাঠ। সম্পূর্ণ ফ্রি। Eduvelto।',
+    crumb: 'ছোট কথা ও আসল কথোপকথন',
+    titleEn: 'Small Talk and Real Conversations — Eduvelto Speak',
+    descriptionEn:
+      'Small Talk and Real Conversations unit — phones, invitations, goodbyes. Three tiny lessons. Completely free. Eduvelto.',
+    crumbEn: 'Small Talk and Real Conversations',
+  },
+  '/english-course/speak/lesson/small-talk-conversations-1': {
+    title: 'ফোনে কথা — Eduvelto Speak | Eduvelto',
+    description:
+      'ফোনে কথা — Hello, this is Rina. May I speak to Karim?। খেলে শিখুন। Eduvelto।',
+    crumb: 'ফোনে কথা',
+    titleEn: 'On the Phone — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'On the phone — Hello, this is Rina. May I speak to Karim? Learn by playing. Eduvelto.',
+    crumbEn: 'On the Phone',
+  },
+  '/english-course/speak/lesson/small-talk-conversations-2': {
+    title: 'দাওয়াত ও সময় — Eduvelto Speak | Eduvelto',
+    description:
+      'দাওয়াত ও সময় — Come to my house tomorrow.। খেলে শিখুন। Eduvelto।',
+    crumb: 'দাওয়াত ও সময়',
+    titleEn: 'Invitations and Appointments — Eduvelto Speak | Eduvelto',
+    descriptionEn:
+      'Invitations and appointments — Come to my house tomorrow. Learn by playing. Eduvelto.',
+    crumbEn: 'Invitations and Appointments',
+  },
+  '/english-course/speak/lesson/small-talk-conversations-3': {
+    title: 'দেখা ও বিদায় — Eduvelto Speak | Eduvelto',
+    description:
+      'দেখা ও বিদায় — How is your family? Goodbye, see you soon.। খেলে শিখুন। Eduvelto।',
+    crumb: 'দেখা ও বিদায়',
+    titleEn: 'Meeting People and Saying Goodbye — Eduvelto Speak',
+    descriptionEn:
+      'Meeting people and saying goodbye — How is your family? Goodbye, see you soon. Learn by playing. Eduvelto.',
+    crumbEn: 'Meeting People and Saying Goodbye',
+  },
+  '/english-course/speak/guidebook/small-talk-conversations': {
+    title: 'গাইডবুক · ছোট কথা ও আসল কথোপকথন — Eduvelto Speak',
+    description:
+      'ছোট কথা ও আসল কথোপকথন ইউনিটের গাইডবুক — মূল বাক্য, নিয়ম ও মনে রাখার কথা। সম্পূর্ণ ফ্রি। Eduvelto।',
+    crumb: 'গাইডবুক',
+    titleEn: 'Guidebook · Small Talk and Real Conversations — Eduvelto',
+    descriptionEn:
+      'Small Talk and Real Conversations unit guidebook — key phrases, rules and things to remember. Completely free. Eduvelto.',
+    crumbEn: 'Guidebook',
+  },
+  '/english-course/speak/exam/small-talk-conversations': {
+    title: 'চূড়ান্ত পরীক্ষা — ছোট কথা ও আসল কথোপকথন — Eduvelto Speak',
+    description:
+      'ছোট কথা ও আসল কথোপকথন ইউনিটের চূড়ান্ত পরীক্ষা — ২০টি MCQ। ৭০% পেলে Spoken সার্টিফিকেটের জন্য যোগ্য হবেন। সম্পূর্ণ ফ্রি। Eduvelto।',
+    crumb: 'চূড়ান্ত পরীক্ষা',
+    titleEn: 'Final Test — Small Talk and Real Conversations',
+    descriptionEn:
+      'Small Talk and Real Conversations unit final test — 20 MCQs. Score 70% to qualify for the Spoken certificate. Completely free. Eduvelto.',
+    crumbEn: 'Final Test',
+  },
   '/english-course/speak/certificate': {
     title: 'Spoken সার্টিফিকেট — Eduvelto Speak | Eduvelto',
     description:
