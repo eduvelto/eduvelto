@@ -2,8 +2,8 @@
 //
 // Route: /english-course/speak/exam/<unit> (greetings and
 // introducing-yourself), chosen by the `unit` prop — never by a
-// raw URL slug. MCQ-based, like every exam on this platform: 20 questions drawn from the unit's own lesson
-// exercises, pass mark 12/20 (60%), explanations shown after
+// raw URL slug. MCQ-based, like every exam on this platform: 20 fresh questions on what the unit taught — new sentences and
+// scenarios, never the lesson questions themselves — pass mark 12/20 (60%), explanations shown after
 // submitting.
 //
 // The result is STORED for signed-in learners in
@@ -112,8 +112,8 @@ export default function SpeakExamPage({ unit: unitSlug }: { unit: string }) {
       />
       <p style={{ color: 'var(--muted-ivory)', margin: '0 0 16px', fontSize: 15, lineHeight: 1.7 }}>
         {lang === 'bn'
-          ? `${total}টি বহুনির্বাচনি প্রশ্ন (MCQ) — এই ইউনিটের পাঠগুলো থেকেই। পাস নম্বর ${SPEAK_FINAL_PASS_MARK}/${total}। সব প্রশ্নের উত্তর দিয়ে "জমা দিন" চাপুন — প্রতিটি প্রশ্নের ব্যাখ্যা দেখানো হবে। সাইন ইন থাকলে আপনার ফলাফল সংরক্ষণ করা হবে; সাইন ইন না থাকলে ফলাফল কোথাও সংরক্ষণ করা হয় না।`
-          : `${total} multiple-choice questions (MCQ) — from this unit's lessons. Pass mark ${SPEAK_FINAL_PASS_MARK}/${total}. Answer all questions and press "Submit" — an explanation is shown for every question. If you are signed in, your result is saved; if not, it is not stored anywhere.`}
+          ? `${total}টি বহুনির্বাচনি প্রশ্ন (MCQ) — এই ইউনিটে যা শিখেছেন, তার উপর নতুন প্রশ্ন। পাস নম্বর ${SPEAK_FINAL_PASS_MARK}/${total}। সব প্রশ্নের উত্তর দিয়ে "জমা দিন" চাপুন — প্রতিটি প্রশ্নের ব্যাখ্যা দেখানো হবে। সাইন ইন থাকলে আপনার ফলাফল সংরক্ষণ করা হবে; সাইন ইন না থাকলে ফলাফল কোথাও সংরক্ষণ করা হয় না।`
+          : `${total} multiple-choice questions (MCQ) — fresh questions on what this unit taught. Pass mark ${SPEAK_FINAL_PASS_MARK}/${total}. Answer all questions and press "Submit" — an explanation is shown for every question. If you are signed in, your result is saved; if not, it is not stored anywhere.`}
       </p>
       <ProgressBar value={total ? (answered / total) * 100 : 0} label={lang === 'bn' ? `উত্তর দেওয়া হয়েছে: ${answered}/${total}` : `Answered: ${answered}/${total}`} />
       {submitted ? (

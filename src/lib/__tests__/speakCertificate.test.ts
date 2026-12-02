@@ -1,8 +1,10 @@
 // Eduvelto Speak — final test + certificate tests (2 Dec 2026).
 //
 // Guards the Spoken certificate criteria: the final test is 20
-// MCQs built only from the unit's own lesson exercises, spread
-// evenly across lessons; the certificate needs all lessons done
+// FRESH MCQs per unit, testing the unit's own patterns and
+// vocabulary with new sentences (never the lesson questions
+// themselves — 3 Dec 2026 fresh-exam change), spread evenly
+// across lessons; the certificate needs all lessons done
 // and a best attempt >= 70%; the display ID is EV-SPK-XXXXXX and
 // deterministic per learner + unit.
 
@@ -18,7 +20,7 @@ import {
   computeSpeakCertificateEligibility,
   speakUnitLessonIds,
 } from '../speakCertificate';
-import { SPEAK_UNITS } from '../speakCourse';
+import { SPEAK_UNITS, joinTiles, normaliseSpoken } from '../speakCourse';
 import type { SpeakExamAttempt } from '../speakExam';
 
 function attempt(percentage: number): SpeakExamAttempt {
@@ -45,7 +47,7 @@ describe('buildSpeakFinalQuestions', () => {
   });
 
   // Speak Batch 2 (2 Dec 2026): Units 3–5 each build a 20-question
-  // final from their own lessons only (7 + 7 + 6).
+  // fresh final on their own lessons' patterns (7 + 7 + 6).
   it.each(['numbers-time-days', 'my-family-my-home', 'daily-routine'] as const)(
     'builds exactly 20 questions for %s (7 + 7 + 6)',
     (unitId) => {
@@ -61,7 +63,7 @@ describe('buildSpeakFinalQuestions', () => {
   );
 
   // Speak Batch 3 (3 Dec 2026): Units 6–8 each build a 20-question
-  // final from their own lessons only (7 + 7 + 6).
+  // fresh final on their own lessons' patterns (7 + 7 + 6).
   it.each(['simple-present', 'simple-past', 'asking-questions'] as const)(
     'builds exactly 20 questions for %s (7 + 7 + 6)',
     (unitId) => {
@@ -102,6 +104,49 @@ describe('buildSpeakFinalQuestions', () => {
       expect(q.options[q.answerIndex]).toBeTruthy();
       expect(q.explanationBn).toBeTruthy();
       expect(q.explanationEn).toBeTruthy();
+    }
+  });
+
+  // Fresh finals (3 Dec 2026): no final question may repeat a lesson
+  // exercise's own text — the final tests understanding, not memory
+  // of the lesson questions. Compared normalised (case, spaces and
+  // punctuation ignored) against every exercise text in the unit.
+  it('asks fresh questions — none repeats a lesson exercise text', () => {
+    for (const unit of SPEAK_UNITS) {
+      const lessonTexts = new Set<string>();
+      for (const lesson of unit.lessons) {
+        for (const ex of lesson.exercises) {
+          if (ex.kind === 'mcq') lessonTexts.add(normaliseSpoken(ex.question));
+          if (ex.kind === 'fill') lessonTexts.add(normaliseSpoken(ex.sentence));
+          if (ex.kind === 'listen') lessonTexts.add(normaliseSpoken(ex.text));
+          if (ex.kind === 'speak') lessonTexts.add(normaliseSpoken(ex.modelEn));
+          if (ex.kind === 'order')
+            lessonTexts.add(normaliseSpoken(joinTiles(ex.answerTiles)));
+          if (ex.kind === 'match')
+            for (const p of ex.pairs) lessonTexts.add(normaliseSpoken(p.en));
+        }
+      }
+      const qs = buildSpeakFinalQuestions(unit.id);
+      expect(qs.length).toBe(SPEAK_FINAL_TOTAL);
+      for (const q of qs) {
+        expect(lessonTexts.has(normaliseSpoken(q.question))).toBe(false);
+      }
+    }
+  });
+
+  it('has unique questions, unique options, and varied answer positions', () => {
+    for (const unit of SPEAK_UNITS) {
+      const qs = buildSpeakFinalQuestions(unit.id);
+      const seen = new Set(qs.map((q) => normaliseSpoken(q.question)));
+      expect(seen.size).toBe(qs.length);
+      for (const q of qs) {
+        const opts = new Set(q.options.map((o) => normaliseSpoken(o)));
+        expect(opts.size).toBe(q.options.length);
+      }
+      // The old converter put most correct answers first; fresh
+      // finals must spread them across positions.
+      const positions = new Set(qs.map((q) => q.answerIndex));
+      expect(positions.size).toBeGreaterThanOrEqual(3);
     }
   });
 
