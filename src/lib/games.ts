@@ -1,18 +1,19 @@
 // Eduvelto Games — Brain Games hub (2 Dec 2026, owner order).
 //
 // Wordle + Draw a Perfect Circle + "আমার জীবন" life simulator
-// (levels 1–20 prototype). No login to play; streaks and best
-// scores live in localStorage; shareable result cards via the Web
-// Share API with a clipboard fallback. No Firestore, no paid API,
-// no rules change.
+// (levels 1–20 prototype) + 2048 + Sudoku + Reaction Time +
+// Math Duel. No login to play; streaks and best scores live in
+// localStorage; shareable result cards via the Web Share API with
+// a clipboard fallback. No Firestore, no paid API, no rules change.
 //
 // This module is pure logic + the tiny game registry. It does NOT
 // import the dictionary: the Wordle word lists live in
 // ./wordleWords.ts (derived from the 6,795 dictionary entries),
 // so the homepage highlight can import this registry without
 // pulling the whole dictionary into the homepage bundle.
+// Sudoku's generator/solver live in ./sudoku.ts (same pattern).
 
-export type GameId = 'wordle' | 'circle' | 'life';
+export type GameId = 'wordle' | 'circle' | 'life' | 'game2048' | 'sudoku' | 'reaction' | 'math-duel';
 
 export interface GameInfo {
   id: GameId;
@@ -57,6 +58,46 @@ export const GAMES: readonly GameInfo[] = [
     nameEn: 'My Life',
     descBn: 'শূন্য থেকে শিখরে — জন্ম থেকে প্রথম চাকরি পর্যন্ত আপনার জীবনের গল্প।',
     descEn: 'From zero to the top — your life story, from birth to your first job.',
+  },
+  {
+    id: 'game2048',
+    slug: '2048',
+    path: '/games/2048',
+    icon: '🔢',
+    nameBn: '২০৪৮',
+    nameEn: '2048',
+    descBn: 'টাইল সরিয়ে একই সংখ্যা মেলান — ২০৪৮ বানাতে পারবেন?',
+    descEn: 'Slide the tiles and merge matching numbers — can you reach 2048?',
+  },
+  {
+    id: 'sudoku',
+    slug: 'sudoku',
+    path: '/games/sudoku',
+    icon: '🧩',
+    nameBn: 'সুডোকু',
+    nameEn: 'Sudoku',
+    descBn: '৯×৯ ছকে ১–৯ বসান — প্রতিটি সারি, কলাম আর বাক্সে একবার করে।',
+    descEn: 'Fill the 9×9 grid with 1–9 — once in every row, column and box.',
+  },
+  {
+    id: 'reaction',
+    slug: 'reaction',
+    path: '/games/reaction',
+    icon: '⚡',
+    nameBn: 'রিঅ্যাকশন টাইম',
+    nameEn: 'Reaction Time',
+    descBn: 'সবুজ হলেই চাপ দিন — আপনার প্রতিক্রিয়ার গতি কত মিলিসেকেন্ড?',
+    descEn: 'Tap as soon as it turns green — how fast are your reflexes, in milliseconds?',
+  },
+  {
+    id: 'math-duel',
+    slug: 'math-duel',
+    path: '/games/math-duel',
+    icon: '➗',
+    nameBn: 'গণিতের লড়াই',
+    nameEn: 'Math Duel',
+    descBn: '৬০ সেকেন্ডে যত বেশি অঙ্ক পারো — ধারাবাহিক সঠিক উত্তরে বোনাস!',
+    descEn: 'How many sums can you solve in 60 seconds — streaks earn bonus points!',
   },
 ];
 
@@ -370,4 +411,300 @@ export function circleShareText(score: number, best: number, lang: 'bn' | 'en'):
     return `⭕ Eduvelto নিখুঁত বৃত্ত — আমার স্কোর ${toBnDigits(score)}/১০০!\n${circleScoreLabel(score, 'bn')}\nসেরা: ${toBnDigits(best)}/১০০\nআপনিও চেষ্টা করুন: eduvelto.com/games/circle`;
   }
   return `⭕ Eduvelto Perfect Circle — I scored ${score}/100!\n${circleScoreLabel(score, 'en')}\nBest: ${best}/100\nTry it: eduvelto.com/games/circle`;
+}
+
+// ---------------------------------------------------------------------------
+// 2048
+// ---------------------------------------------------------------------------
+
+export type Direction2048 = 'up' | 'down' | 'left' | 'right';
+
+/** Flat 4×4 board, row-major, 0 = empty. */
+export type Board2048 = number[];
+
+export const EMPTY_BOARD_2048: Board2048 = new Array(16).fill(0);
+
+/** Slide one line left: compact, merge each equal pair once, pad with 0. */
+export function slideLine2048(line: readonly number[]): { line: number[]; gained: number } {
+  const compact = line.filter((v) => v !== 0);
+  const out: number[] = [];
+  let gained = 0;
+  for (let i = 0; i < compact.length; i++) {
+    if (i + 1 < compact.length && compact[i] === compact[i + 1]) {
+      const merged = compact[i] * 2;
+      out.push(merged);
+      gained += merged;
+      i += 1;
+    } else {
+      out.push(compact[i]);
+    }
+  }
+  while (out.length < 4) out.push(0);
+  return { line: out, gained };
+}
+
+export interface Move2048Result {
+  board: Board2048;
+  /** Points earned by merges this move. */
+  gained: number;
+  /** Did any tile move or merge? (No move → no new tile spawns.) */
+  moved: boolean;
+}
+
+/** Slide the whole board in a direction. Pure — never mutates the input. */
+export function move2048(board: Board2048, dir: Direction2048): Move2048Result {
+  const next = [...board];
+  let gained = 0;
+  const lines: number[][] =
+    dir === 'left' || dir === 'right'
+      ? [0, 1, 2, 3].map((r) => [r * 4, r * 4 + 1, r * 4 + 2, r * 4 + 3])
+      : [0, 1, 2, 3].map((c) => [c, c + 4, c + 8, c + 12]);
+  for (const cells of lines) {
+    const values = cells.map((i) => board[i]);
+    const oriented = dir === 'right' || dir === 'down' ? [...values].reverse() : values;
+    const slid = slideLine2048(oriented);
+    const placed = dir === 'right' || dir === 'down' ? [...slid.line].reverse() : slid.line;
+    gained += slid.gained;
+    cells.forEach((idx, k) => {
+      next[idx] = placed[k];
+    });
+  }
+  return { board: next, gained, moved: next.some((v, i) => v !== board[i]) };
+}
+
+/** Drop a 2 (90%) or 4 (10%) into a random empty cell. Returns null when full. */
+export function spawnTile2048(board: Board2048, rng: () => number = Math.random): Board2048 | null {
+  const empty: number[] = [];
+  board.forEach((v, i) => {
+    if (v === 0) empty.push(i);
+  });
+  if (empty.length === 0) return null;
+  const next = [...board];
+  next[empty[Math.floor(rng() * empty.length)]] = rng() < 0.1 ? 4 : 2;
+  return next;
+}
+
+/** A fresh game: empty board with two spawned tiles. */
+export function newGame2048(rng: () => number = Math.random): Board2048 {
+  const once = spawnTile2048(EMPTY_BOARD_2048, rng);
+  const twice = once ? spawnTile2048(once, rng) : null;
+  return twice ?? EMPTY_BOARD_2048;
+}
+
+/** Any legal move left? (An empty cell, or two equal neighbours.) */
+export function canMove2048(board: Board2048): boolean {
+  if (board.includes(0)) return true;
+  for (let r = 0; r < 4; r++) {
+    for (let c = 0; c < 4; c++) {
+      const v = board[r * 4 + c];
+      if (c < 3 && board[r * 4 + c + 1] === v) return true;
+      if (r < 3 && board[(r + 1) * 4 + c] === v) return true;
+    }
+  }
+  return false;
+}
+
+export function hasWon2048(board: Board2048): boolean {
+  return board.some((v) => v >= 2048);
+}
+
+export interface Stats2048 {
+  played: number;
+  best: number;
+}
+
+export const STATS_2048_KEY = 'eduvelto-games-2048-v1';
+
+export function load2048Stats(): Stats2048 {
+  return loadJson<Stats2048>(STATS_2048_KEY, { played: 0, best: 0 });
+}
+
+export function record2048Start(stats: Stats2048): Stats2048 {
+  const next: Stats2048 = { played: stats.played + 1, best: stats.best };
+  saveJson(STATS_2048_KEY, next);
+  return next;
+}
+
+export function record2048Best(stats: Stats2048, score: number): Stats2048 {
+  const next: Stats2048 = { played: stats.played, best: Math.max(stats.best, score) };
+  saveJson(STATS_2048_KEY, next);
+  return next;
+}
+
+export function game2048ShareText(score: number, best: number, lang: 'bn' | 'en'): string {
+  if (lang === 'bn') {
+    return `🔢 Eduvelto ২০৪৮ — আমার স্কোর ${toBnDigits(score)}!\nসেরা: ${toBnDigits(best)}\nআপনিও খেলুন: eduvelto.com/games/2048`;
+  }
+  return `🔢 Eduvelto 2048 — I scored ${score}!\nBest: ${best}\nPlay it: eduvelto.com/games/2048`;
+}
+
+// ---------------------------------------------------------------------------
+// Reaction Time Test
+// ---------------------------------------------------------------------------
+
+export const REACTION_ROUNDS = 5;
+
+export interface ReactionStats {
+  /** Rounds played in total. */
+  rounds: number;
+  /** Best single round, ms (0 = none yet). */
+  bestMs: number;
+  /** Best 5-round average, ms (0 = none yet). */
+  bestAvgMs: number;
+}
+
+export const REACTION_STATS_KEY = 'eduvelto-games-reaction-v1';
+
+export function loadReactionStats(): ReactionStats {
+  return loadJson<ReactionStats>(REACTION_STATS_KEY, { rounds: 0, bestMs: 0, bestAvgMs: 0 });
+}
+
+/** Whole-millisecond average of a finished set of rounds. */
+export function reactionAverage(timesMs: readonly number[]): number {
+  if (timesMs.length === 0) return 0;
+  return Math.round(timesMs.reduce((a, b) => a + b, 0) / timesMs.length);
+}
+
+export function recordReactionGame(stats: ReactionStats, timesMs: readonly number[]): ReactionStats {
+  if (timesMs.length === 0) return stats;
+  const avg = reactionAverage(timesMs);
+  const bestSingle = Math.min(...timesMs);
+  const next: ReactionStats = {
+    rounds: stats.rounds + timesMs.length,
+    bestMs: stats.bestMs === 0 ? bestSingle : Math.min(stats.bestMs, bestSingle),
+    bestAvgMs: stats.bestAvgMs === 0 ? avg : Math.min(stats.bestAvgMs, avg),
+  };
+  saveJson(REACTION_STATS_KEY, next);
+  return next;
+}
+
+export function reactionShareText(avgMs: number, bestMs: number, lang: 'bn' | 'en'): string {
+  if (lang === 'bn') {
+    return `⚡ Eduvelto রিঅ্যাকশন টাইম — আমার গড় ${toBnDigits(avgMs)} মিলিসেকেন্ড!\nসেরা একক: ${toBnDigits(bestMs)} মিলিসেকেন্ড\nআপনিও চেষ্টা করুন: eduvelto.com/games/reaction`;
+  }
+  return `⚡ Eduvelto Reaction Time — my average is ${avgMs} ms!\nBest single round: ${bestMs} ms\nTry it: eduvelto.com/games/reaction`;
+}
+
+// ---------------------------------------------------------------------------
+// Math Duel — 60-second arithmetic sprint
+// ---------------------------------------------------------------------------
+
+export type MathOp = '+' | '−' | '×';
+
+export interface MathQuestion {
+  a: number;
+  b: number;
+  op: MathOp;
+  answer: number;
+  /** 4 unique options, correct one shuffled in. */
+  choices: number[];
+}
+
+export const MATH_DUEL_SECONDS = 60;
+
+/** Difficulty from the current correct-answer streak: 1 (<5), 2 (<10), 3 (10+). */
+export function mathDuelLevel(streak: number): 1 | 2 | 3 {
+  if (streak < 5) return 1;
+  if (streak < 10) return 2;
+  return 3;
+}
+
+/** Points for a correct answer at this streak (streak counts the answer just given). */
+export function mathDuelPoints(streak: number): number {
+  return 10 + Math.min(streak, 5) * 2;
+}
+
+function pickOp(rng: () => number, level: 1 | 2 | 3): MathOp {
+  if (level === 1) return rng() < 0.5 ? '+' : '−';
+  const r = rng();
+  if (r < 0.4) return '+';
+  if (r < 0.7) return '−';
+  return '×';
+}
+
+/**
+ * Generate one question. All operands are drawn from fixed ranges
+ * by level — no external data, nothing invented. Subtraction is
+ * built so the answer is never negative.
+ */
+export function generateMathQuestion(streak: number, rng: () => number = Math.random): MathQuestion {
+  const level = mathDuelLevel(streak);
+  const op = pickOp(rng, level);
+  let a: number;
+  let b: number;
+  if (op === '×') {
+    const max = level === 2 ? 6 : 12;
+    a = 2 + Math.floor(rng() * (max - 1));
+    b = 2 + Math.floor(rng() * (max - 1));
+  } else if (level === 1) {
+    a = 2 + Math.floor(rng() * 19);
+    b = 2 + Math.floor(rng() * 19);
+  } else if (level === 2) {
+    a = 10 + Math.floor(rng() * 41);
+    b = 10 + Math.floor(rng() * 41);
+  } else {
+    a = 20 + Math.floor(rng() * 80);
+    b = 20 + Math.floor(rng() * 80);
+  }
+  if (op === '−' && b > a) [a, b] = [b, a];
+  const answer = op === '+' ? a + b : op === '−' ? a - b : a * b;
+  // Distractors: near misses, unique, never the answer, never negative.
+  const distractors = new Set<number>();
+  const candidates = [answer + 1, answer - 1, answer + 2, answer - 2, answer + 10, answer - 10, answer + 5, answer * 2, answer + 3];
+  for (const c of shuffledCandidates(candidates, rng)) {
+    if (distractors.size >= 3) break;
+    if (c === answer || c < 0 || distractors.has(c)) continue;
+    distractors.add(c);
+  }
+  // Fallback (tiny answers): keep stepping up until we have 3.
+  let step = 4;
+  while (distractors.size < 3) {
+    const c = answer + step;
+    if (!distractors.has(c)) distractors.add(c);
+    step += 1;
+  }
+  const choices = [...distractors, answer];
+  for (let i = choices.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [choices[i], choices[j]] = [choices[j], choices[i]];
+  }
+  return { a, b, op, answer, choices };
+}
+
+function shuffledCandidates(items: readonly number[], rng: () => number): number[] {
+  const out = [...items];
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
+}
+
+export interface MathDuelStats {
+  played: number;
+  best: number;
+  bestStreak: number;
+}
+
+export const MATH_DUEL_STATS_KEY = 'eduvelto-games-math-duel-v1';
+
+export function loadMathDuelStats(): MathDuelStats {
+  return loadJson<MathDuelStats>(MATH_DUEL_STATS_KEY, { played: 0, best: 0, bestStreak: 0 });
+}
+
+export function recordMathDuelGame(stats: MathDuelStats, score: number, bestStreak: number): MathDuelStats {
+  const next: MathDuelStats = {
+    played: stats.played + 1,
+    best: Math.max(stats.best, score),
+    bestStreak: Math.max(stats.bestStreak, bestStreak),
+  };
+  saveJson(MATH_DUEL_STATS_KEY, next);
+  return next;
+}
+
+export function mathDuelShareText(score: number, correct: number, lang: 'bn' | 'en'): string {
+  if (lang === 'bn') {
+    return `➗ Eduvelto গণিতের লড়াই — ৬০ সেকেন্ডে আমার স্কোর ${toBnDigits(score)} (${toBnDigits(correct)}টি সঠিক)!\nআপনিও খেলুন: eduvelto.com/games/math-duel`;
+  }
+  return `➗ Eduvelto Math Duel — I scored ${score} in 60 seconds (${correct} correct)!\nPlay it: eduvelto.com/games/math-duel`;
 }

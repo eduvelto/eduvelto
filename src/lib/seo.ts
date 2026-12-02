@@ -1195,6 +1195,46 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
       'My Life — your life story from birth to your first job. Make decisions, come back from crisis. Play without login.',
     crumbEn: 'My Life',
   },
+  '/games/2048': {
+    title: '২০৪৮ — টাইল মেলানোর খেলা | Eduvelto Games',
+    description:
+      '২০৪৮ — টাইল সরিয়ে একই সংখ্যা মেলান, ২০৪৮ বানান। কীবোর্ড, টাচ বা বোতামে খেলুন, লগইন ছাড়াই।',
+    crumb: '২০৪৮',
+    titleEn: '2048 — Sliding Tile Puzzle Game | Eduvelto Games',
+    descriptionEn:
+      '2048 — slide the tiles, merge matching numbers, reach 2048. Play with keyboard, touch or buttons, no login needed.',
+    crumbEn: '2048',
+  },
+  '/games/sudoku': {
+    title: 'সুডোকু — ৯×৯ সংখ্যার ধাঁধা | Eduvelto Games',
+    description:
+      'সুডোকু — সহজ, মাঝারি, কঠিন — তিন মাত্রায় খেলুন। প্রতিটি ধাঁধা এখানেই তৈরি, একটাই সমাধান। লগইন ছাড়াই খেলুন।',
+    crumb: 'সুডোকু',
+    titleEn: 'Sudoku — 9×9 Number Puzzle | Eduvelto Games',
+    descriptionEn:
+      'Sudoku — easy, medium, hard. Every puzzle is generated here with exactly one solution. Play without login.',
+    crumbEn: 'Sudoku',
+  },
+  '/games/reaction': {
+    title: 'রিঅ্যাকশন টাইম — প্রতিক্রিয়ার গতি মাপুন | Eduvelto Games',
+    description:
+      'রিঅ্যাকশন টাইম — সবুজ হলেই চাপ দিন, ৫ রাউন্ডের গড় দেখুন। আপনার প্রতিক্রিয়া কত মিলিসেকেন্ড? লগইন ছাড়াই খেলুন।',
+    crumb: 'রিঅ্যাকশন টাইম',
+    titleEn: 'Reaction Time — Test Your Reflexes | Eduvelto Games',
+    descriptionEn:
+      'Reaction Time — tap as soon as it turns green and see your 5-round average. How fast are your reflexes? Play without login.',
+    crumbEn: 'Reaction Time',
+  },
+  '/games/math-duel': {
+    title: 'গণিতের লড়াই — ৬০ সেকেন্ডের অঙ্কের খেলা | Eduvelto Games',
+    description:
+      'গণিতের লড়াই — ৬০ সেকেন্ডে যত বেশি অঙ্ক পারো। ধারাবাহিক সঠিক উত্তরে বোনাস। লগইন ছাড়াই খেলুন।',
+    crumb: 'গণিতের লড়াই',
+    titleEn: 'Math Duel — 60-Second Arithmetic Sprint | Eduvelto Games',
+    descriptionEn:
+      'Math Duel — how many sums can you solve in 60 seconds? Streaks earn bonus points. Play without login.',
+    crumbEn: 'Math Duel',
+  },
   // 100-tools project, Phase 1 (26 Nov 2026) + batch 2 (27 Nov 2026):
   // the Tools hub. The tool pages are dynamic (resolveRouteSeo
   // /tools/:slug below) — only the hub gets a STATIC_ROUTES entry.

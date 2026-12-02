@@ -1,17 +1,34 @@
 // Eduvelto Games — logic tests (2 Dec 2026).
 import { describe, expect, it } from 'vitest';
 import {
+  canMove2048,
   circleScoreLabel,
   circleShareText,
   emptyWordleStats,
   evaluateGuess,
   fitCircle,
+  game2048ShareText,
   gameBySlug,
   GAMES,
+  generateMathQuestion,
+  hasWon2048,
+  load2048Stats,
+  mathDuelLevel,
+  mathDuelPoints,
   mergeKeyStates,
+  move2048,
+  newGame2048,
+  reactionAverage,
+  reactionShareText,
   recordCircleScore,
+  record2048Best,
+  record2048Start,
+  recordMathDuelGame,
+  recordReactionGame,
   recordWordleResult,
   scoreCircle,
+  slideLine2048,
+  spawnTile2048,
   wordleShareText,
   type CirclePoint,
 } from '../games';
@@ -36,8 +53,16 @@ function circlePoints(
 }
 
 describe('game registry', () => {
-  it('lists exactly the three built games, with real routes', () => {
-    expect(GAMES.map((g) => g.slug)).toEqual(['wordle', 'circle', 'life']);
+  it('lists exactly the seven built games, with real routes', () => {
+    expect(GAMES.map((g) => g.slug)).toEqual([
+      'wordle',
+      'circle',
+      'life',
+      '2048',
+      'sudoku',
+      'reaction',
+      'math-duel',
+    ]);
     for (const g of GAMES) {
       expect(g.path).toBe(`/games/${g.slug}`);
       expect(g.nameBn.length).toBeGreaterThan(0);
@@ -46,6 +71,10 @@ describe('game registry', () => {
     expect(gameBySlug('wordle')?.id).toBe('wordle');
     expect(gameBySlug('circle')?.id).toBe('circle');
     expect(gameBySlug('life')?.id).toBe('life');
+    expect(gameBySlug('2048')?.id).toBe('game2048');
+    expect(gameBySlug('sudoku')?.id).toBe('sudoku');
+    expect(gameBySlug('reaction')?.id).toBe('reaction');
+    expect(gameBySlug('math-duel')?.id).toBe('math-duel');
     expect(gameBySlug('nope')).toBeUndefined();
   });
 });
@@ -198,11 +227,16 @@ describe('fitCircle / scoreCircle', () => {
 });
 
 describe('games routes (matcher parity)', () => {
-  it('knows the hub and the two games, in both languages', () => {
+  it('knows the hub and all seven games, in both languages', () => {
     expect(isKnownRoute('/bn/games')).toBe(true);
     expect(isKnownRoute('/en/games')).toBe(true);
     expect(isKnownRoute('/bn/games/wordle')).toBe(true);
     expect(isKnownRoute('/en/games/circle')).toBe(true);
+    expect(isKnownRoute('/bn/games/life')).toBe(true);
+    expect(isKnownRoute('/en/games/2048')).toBe(true);
+    expect(isKnownRoute('/bn/games/sudoku')).toBe(true);
+    expect(isKnownRoute('/en/games/reaction')).toBe(true);
+    expect(isKnownRoute('/bn/games/math-duel')).toBe(true);
   });
 
   it('404s unknown game shapes', () => {
@@ -210,5 +244,103 @@ describe('games routes (matcher parity)', () => {
     expect(isKnownRoute('/bn/games/wordle/x')).toBe(false);
     expect(isKnownRoute('/bn/games/circle/extra')).toBe(false);
     expect(isKnownRoute('/bn/games/wordle/circle')).toBe(false);
+    expect(isKnownRoute('/bn/games/2048/x')).toBe(false);
+  });
+});
+
+describe('2048', () => {
+  it('slides and merges a line left, each pair once', () => {
+    expect(slideLine2048([2, 2, 0, 0])).toEqual({ line: [4, 0, 0, 0], gained: 4 });
+    expect(slideLine2048([2, 2, 2, 2])).toEqual({ line: [4, 4, 0, 0], gained: 8 });
+    expect(slideLine2048([4, 4, 8, 8])).toEqual({ line: [8, 16, 0, 0], gained: 24 });
+    expect(slideLine2048([2, 0, 4, 0])).toEqual({ line: [2, 4, 0, 0], gained: 0 });
+    expect(slideLine2048([0, 0, 0, 0])).toEqual({ line: [0, 0, 0, 0], gained: 0 });
+  });
+
+  it('moves the board in all four directions', () => {
+    const board = [2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+    const left = move2048(board, 'left');
+    expect(left.board[0]).toBe(4);
+    expect(left.gained).toBe(4);
+    expect(left.moved).toBe(true);
+    const right = move2048(board, 'right');
+    expect(right.board[3]).toBe(4);
+    expect(right.moved).toBe(true);
+    const down = move2048([2, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 'down');
+    expect(down.board[12]).toBe(4);
+    // A full board with no equal neighbours cannot move.
+    const stuck = [2, 4, 2, 4, 4, 2, 4, 2, 2, 4, 2, 4, 4, 2, 4, 2];
+    expect(canMove2048(stuck)).toBe(false);
+    expect(move2048(stuck, 'left').moved).toBe(false);
+    expect(canMove2048(board)).toBe(true);
+  });
+
+  it('spawns a tile and starts a fresh game with two tiles', () => {
+    const rng = () => 0.5; // always picks a middle cell, value 2
+    const spawned = spawnTile2048(new Array(16).fill(0), rng);
+    expect(spawned?.filter((v) => v !== 0)).toEqual([2]);
+    expect(spawnTile2048(new Array(16).fill(2), rng)).toBeNull();
+    const fresh = newGame2048(rng);
+    expect(fresh.filter((v) => v !== 0).length).toBe(2);
+  });
+
+  it('detects the 2048 win and tracks stats', () => {
+    expect(hasWon2048([2048, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])).toBe(true);
+    expect(hasWon2048([1024, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])).toBe(false);
+    let s = record2048Start({ played: 0, best: 0 });
+    expect(s.played).toBe(1);
+    s = record2048Best(s, 120);
+    expect(s.best).toBe(120);
+    s = record2048Best(s, 40);
+    expect(s.best).toBe(120);
+    expect(load2048Stats().played).toBeGreaterThanOrEqual(0);
+    expect(game2048ShareText(120, 120, 'en')).toContain('120');
+    expect(game2048ShareText(120, 120, 'bn')).toContain('১২০');
+  });
+});
+
+describe('reaction time', () => {
+  it('averages rounds and tracks bests', () => {
+    expect(reactionAverage([])).toBe(0);
+    expect(reactionAverage([200, 250, 300])).toBe(250);
+    let s = recordReactionGame({ rounds: 0, bestMs: 0, bestAvgMs: 0 }, [200, 240, 260, 220, 230]);
+    expect(s.rounds).toBe(5);
+    expect(s.bestMs).toBe(200);
+    expect(s.bestAvgMs).toBe(230);
+    s = recordReactionGame(s, [300, 310, 320, 330, 340]);
+    expect(s.bestMs).toBe(200); // slower set does not beat the best
+    expect(s.bestAvgMs).toBe(230);
+    expect(reactionShareText(230, 200, 'en')).toContain('230 ms');
+    expect(reactionShareText(230, 200, 'bn')).toContain('২৩০');
+  });
+});
+
+describe('math duel', () => {
+  it('generates valid questions with 4 unique choices incl. the answer', () => {
+    const rng = () => 0.5;
+    for (let streak = 0; streak < 15; streak++) {
+      const q = generateMathQuestion(streak, rng);
+      const expected = q.op === '+' ? q.a + q.b : q.op === '−' ? q.a - q.b : q.a * q.b;
+      expect(q.answer).toBe(expected);
+      expect(q.answer).toBeGreaterThanOrEqual(0);
+      expect(q.choices).toHaveLength(4);
+      expect(new Set(q.choices).size).toBe(4);
+      expect(q.choices).toContain(q.answer);
+    }
+  });
+
+  it('scales difficulty and points with the streak', () => {
+    expect(mathDuelLevel(0)).toBe(1);
+    expect(mathDuelLevel(4)).toBe(1);
+    expect(mathDuelLevel(5)).toBe(2);
+    expect(mathDuelLevel(10)).toBe(3);
+    expect(mathDuelPoints(1)).toBe(12);
+    expect(mathDuelPoints(5)).toBe(20);
+    expect(mathDuelPoints(99)).toBe(20); // capped at +10 bonus
+    let s = recordMathDuelGame({ played: 0, best: 0, bestStreak: 0 }, 150, 7);
+    expect(s).toEqual({ played: 1, best: 150, bestStreak: 7 });
+    s = recordMathDuelGame(s, 100, 9);
+    expect(s.best).toBe(150);
+    expect(s.bestStreak).toBe(9);
   });
 });

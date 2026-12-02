@@ -92,10 +92,15 @@ describe('bare-route 301s (Day-2 M-AUDIT-2)', () => {
     ['/sports', '/bn/sports'],
     ['/sports/match/cricket/2627153', '/bn/sports/match/cricket/2627153'],
     ['/sports/match/soccer/2426842', '/bn/sports/match/soccer/2426842'],
-    // Eduvelto Games (2 Dec 2026): hub + Wordle + Circle.
+    // Eduvelto Games (2 Dec 2026): hub + Wordle + Circle + Life + 2048 + Sudoku + Reaction + Math Duel.
     ['/games', '/bn/games'],
     ['/games/wordle', '/bn/games/wordle'],
     ['/games/circle', '/bn/games/circle'],
+    ['/games/life', '/bn/games/life'],
+    ['/games/2048', '/bn/games/2048'],
+    ['/games/sudoku', '/bn/games/sudoku'],
+    ['/games/reaction', '/bn/games/reaction'],
+    ['/games/math-duel', '/bn/games/math-duel'],
     ['/smartboard', '/bn/smartboard'],
     ['/smartboard/abc123', '/bn/smartboard/abc123'],
     ['/guides/bcs-bangla-preparation', '/bn/guides/bcs-bangla-preparation'],

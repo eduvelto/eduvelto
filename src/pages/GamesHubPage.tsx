@@ -1,9 +1,10 @@
 // Eduvelto Games — Brain Games hub (2 Dec 2026, owner order).
 //
 // Wordle + Draw a Perfect Circle + "আমার জীবন" life simulator
-// (levels 1–20 prototype). No login to play; streaks and best
-// scores live in localStorage; more games follow. Only games
-// that exist are listed — never a dead link.
+// (levels 1–20 prototype) + 2048 + Sudoku + Reaction Time +
+// Math Duel. No login to play; streaks and best scores live in
+// localStorage; more games follow. Only games that exist are
+// listed — never a dead link.
 
 import { Link } from 'react-router-dom';
 import { PageShell } from '../components/PageShell';
@@ -65,8 +66,8 @@ export default function GamesHubPage() {
 
       <p style={{ fontSize: 13, lineHeight: 1.7, marginTop: 20, color: 'var(--muted)' }}>
         {bn
-          ? 'আরও গেম আসছে — ২০৪৮ আর সুডোকুর কাজ চলছে।'
-          : 'More games are on the way — 2048 and Sudoku are being built.'}
+          ? 'আরও গেম আসছে — শীঘ্রই আরও মজার খেলা যোগ হবে।'
+          : 'More games are on the way — more fun games coming soon.'}
       </p>
     </PageShell>
   );
