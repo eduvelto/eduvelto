@@ -43,6 +43,7 @@ import {
   safeJsonForInlineScript,
 } from '../../../scripts/prerender.mjs';
 import { CLASS_LEVELS, booksForClass, subjectsForClass } from '../classLevels';
+import { TOOLS_META } from '../toolsMeta';
 import { DICTIONARY_PRERENDER_LIMIT as TS_DICTIONARY_PRERENDER_LIMIT } from '../dictionary';
 import type { Book } from '../content';
 import { bookSeoData, buildBookSummary as buildBookSummaryTs } from '../seo';
@@ -775,11 +776,11 @@ describe('getAcademicPracticePaths — Education Hub (26 Nov 2026)', () => {
 });
 
 describe('getToolPaths — 100-tools project (26 Nov 2026)', () => {
-  it('derives the hub + one path per tool from toolsMeta.ts (313: /tools + 312 live tools)', () => {
+  it('derives the hub + one path per tool from toolsMeta.ts (/tools + every live tool)', () => {
     // Same source the prerender script reads. A future tool adds its
     // path here automatically — no prerender-list edit per tool.
-    // 2 Dec 2026: 312 slugs in toolsMeta.ts (288 + 24 tools batch),
-    // INCLUDING the Lab Test Result Checker — owner
+    // 2 Dec 2026: 312 handwritten slugs (288 + 24 tools batch) +
+    // the tools-generator specs, INCLUDING the Lab Test Result Checker — owner
     // lifted the MBBS-review gate 12:13, so PRERENDER_EXCLUDED_TOOL_SLUGS
     // is empty and the checker prerenders + sitemaps like every other
     // tool — and PDF to Word, the 172nd tool, added the same day.
@@ -787,7 +788,7 @@ describe('getToolPaths — 100-tools project (26 Nov 2026)', () => {
     // jpg-to-pdf, were removed 28 Nov 2026: 267 -> 265.)
     const source = readFileSync(join(process.cwd(), 'src', 'lib', 'toolsMeta.ts'), 'utf8');
     const paths = getToolPaths(source);
-    expect(paths).toHaveLength(313);
+    expect(paths).toHaveLength(TOOLS_META.length + 1);
     expect(paths[0]).toBe('/tools');
     expect(paths).toContain('/tools/lab-test-result-checker');
     expect(new Set(paths).size).toBe(paths.length);

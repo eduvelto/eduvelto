@@ -7,6 +7,7 @@
 // src/lib/toolsGuides.ts: each guide is 300-400 words in both languages.
 import { describe, it, expect } from 'vitest';
 import { TOOLS_META } from '../toolsMeta';
+import { GENERATED_TOOL_SPECS } from '../tools/specs/index';
 import { TOOLS_GUIDES } from '../toolsGuides';
 import { toolIconFor, TOOL_ICON_NAMES, TOOL_ICON_BY_SLUG, CATEGORY_ICON } from '../../components/ToolIcon';
 
@@ -29,8 +30,12 @@ function wordCount(text: string): number {
 }
 
 describe('TOOLS_META', () => {
-  it('has exactly 312 slugs', () => {
-    expect(TOOLS_META.length).toBe(312);
+  it('has exactly 312 handwritten slugs plus every generated spec', () => {
+    // 312 handwritten (2 Dec 2026) + the spec-driven tools from the
+    // tools-generator — the count grows with GENERATED_TOOL_SPECS, so a
+    // future batch needs no test edit. A dropped handwritten slug still
+    // fails here (312 is the handwritten baseline).
+    expect(TOOLS_META.length).toBe(312 + GENERATED_TOOL_SPECS.length);
   });
 
   it('has no duplicate slugs', () => {

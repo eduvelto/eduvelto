@@ -1,0 +1,96 @@
+// Eduvelto — Gratuity Calculator (generated tool, tools-generator batch 02, 2 Dec 2026).
+//
+// Bangladesh Labour Act 2006, s.2(10): gratuity is at least 30 days' wages
+// for each completed year of service (or part over six months), and 45 days'
+// wages per year where service exceeds ten years, at the last drawn wage.
+// End-of-service payment needs at least one year of continuous service.
+import type { GeneratedToolSpec } from './types';
+
+function fmt(n: number): string {
+  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+}
+
+export const gratuityCalculatorSpec: GeneratedToolSpec = {
+  slug: 'gratuity-calculator',
+  category: 'finance',
+  titleBn: 'গ্র্যাচুইটি ক্যালকুলেটর',
+  titleEn: 'Gratuity Calculator',
+  descriptionBn: 'চাকরির মেয়াদ ও শেষ মূল বেতন থেকে প্রাপ্য গ্র্যাচুইটি হিসাব করুন।',
+  descriptionEn: 'Work out the gratuity due from your last basic pay and years of service.',
+  crumbBn: 'গ্র্যাচুইটি',
+  crumbEn: 'Gratuity',
+  relatedSlugs: ['retirement-savings-planner', 'salary-to-hourly-converter', 'overtime-pay-calculator'],
+  icon: 'medal',
+  keywords: [
+    'gratuity calculator bangladesh', 'gratuity calculation', 'labour act gratuity',
+    'গ্র্যাচুইটি ক্যালকুলেটর', 'গ্র্যাচুইটি হিসাব', 'অবসর ভাতা হিসাব',
+  ],
+  sourceNote: {
+    bn: 'বাংলাদেশ শ্রম আইন ২০০৬, ধারা ২(১০): প্রতি পূর্ণ বছরে অন্তত ৩০ দিনের মজুরি, ১০ বছরের বেশি চাকরিতে প্রতি বছরে ৪৫ দিন; চাকরি শেষের অর্থ পেতে অন্তত ১ বছর একটানা চাকরি থাকতে হয়। নির্দেশক হিসাব — আইনি পরামর্শ নয়।',
+    en: 'Bangladesh Labour Act 2006, s.2(10): at least 30 days\u2019 wages for each completed year of service, 45 days per year where service exceeds ten years; at least one year of continuous service is needed for the end-of-service payment. Indicative estimate — not legal advice.',
+  },
+  fields: [
+    {
+      key: 'monthlyBasic',
+      kind: 'number',
+      label: { bn: 'মাসিক মূল বেতন / মজুরি (৳)', en: 'Monthly basic / wages (৳)' },
+      min: 0,
+      step: 1,
+      defaultValue: 30000,
+    },
+    {
+      key: 'years',
+      kind: 'number',
+      label: { bn: 'পূর্ণ চাকরির বছর', en: 'Completed years of service' },
+      min: 0,
+      max: 60,
+      step: 1,
+      defaultValue: 12,
+    },
+  ],
+  example: { inputs: { monthlyBasic: 30000, years: 12 }, headline: '৳540,000' },
+  compute: (inputs) => {
+    const basic = Number(inputs.monthlyBasic);
+    const years = Math.floor(Number(inputs.years));
+    if (!Number.isFinite(basic) || !Number.isFinite(Number(inputs.years)) || basic < 0 || Number(inputs.years) < 0) {
+      return {
+        ok: false,
+        error: {
+          bn: 'মাসিক মূল বেতন ও চাকরির বছর ঠিকভাবে বসান।',
+          en: 'Enter your monthly basic pay and years of service correctly.',
+        },
+      };
+    }
+    if (years < 1) {
+      return {
+        ok: false,
+        error: {
+          bn: 'গ্র্যাচুইটি পেতে অন্তত ১ বছর একটানা চাকরি থাকতে হয় — আপনার মেয়াদ ১ বছরের কম।',
+          en: 'At least one year of continuous service is needed for gratuity — your service is under one year.',
+        },
+      };
+    }
+    const daysPerYear = years > 10 ? 45 : 30;
+    const perYear = (basic * daysPerYear) / 30;
+    const total = perYear * years;
+    return {
+      ok: true,
+      headline: `৳${fmt(total)}`,
+      headlineLabel: { bn: 'প্রাপ্য গ্র্যাচুইটি', en: 'Gratuity amount' },
+      tiles: [
+        { label: { bn: 'প্রতি বছরে', en: 'Per year' }, value: `৳${fmt(perYear)}` },
+        { label: { bn: 'চাকরির বছর', en: 'Years of service' }, value: fmt(years) },
+        { label: { bn: 'হার', en: 'Rate' }, value: `${fmt(daysPerYear)} দিন/বছর` },
+      ],
+      note: {
+        bn: years > 10
+          ? `চাকরি ১০ বছরের বেশি হওয়ায় প্রতি বছরে ৪৫ দিনের মজুরি ধরা হয়েছে। শেষ মাসের মূল বেতনের ভিত্তিতে হিসাব।`
+          : `প্রতি বছরে ৩০ দিনের মজুরি ধরা হয়েছে; চাকরি ১০ বছরের বেশি হলে হার ৪৫ দিন হয়। শেষ মাসের মূল বেতনের ভিত্তিতে হিসাব।`,
+        en: years > 10
+          ? `Service exceeds ten years, so 45 days\u2019 wages per year are used. Based on the last drawn monthly basic pay.`
+          : `30 days\u2019 wages per year are used; the rate rises to 45 days once service exceeds ten years. Based on the last drawn monthly basic pay.`,
+      },
+      copyText: `Gratuity: ৳${fmt(perYear)} per year x ${years} years = ৳${fmt(total)}`,
+    };
+  },
+};

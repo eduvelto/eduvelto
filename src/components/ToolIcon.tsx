@@ -1122,6 +1122,32 @@ export const TOOL_ICON_BY_SLUG: Record<string, ToolIconName> = {
   'wedding-budget-planner': 'cake',
   'slogan-generator': 'speaker',
   'business-name-generator': 'tag',
+  // GENERATED TOOLS (tools-generator) — BEGIN
+  'percentage-calculator': 'tagPercent',
+  'vat-calculator': 'receipt',
+  'salary-net-pay-calculator': 'calculator',
+  'festival-bonus-calculator': 'calendarCoin',
+  'gratuity-calculator': 'medal',
+  'provident-fund-calculator': 'vault',
+  'loan-eligibility-calculator': 'calendarCoin',
+  'calorie-burn-calculator': 'flame',
+  'waist-to-hip-ratio-calculator': 'scale',
+  'one-rep-max-calculator': 'trophy',
+  'vo2-max-estimator': 'pulse',
+  'exam-marks-needed-calculator': 'gradCap',
+  'study-hours-planner': 'clock',
+  'tuition-fee-calculator': 'calculator',
+  'density-converter': 'scale',
+  'force-converter': 'bolt',
+  'torque-converter': 'gauge',
+  'apr-calculator': 'receipt',
+  'depreciation-calculator': 'chartCheck',
+  'moon-phase-calculator': 'moon',
+  'work-hours-calculator': 'clock',
+  'contrast-ratio-checker': 'eyedropper',
+  'color-palette-generator': 'palette',
+  'hourly-to-salary-converter': 'calendarCoin',
+  // GENERATED TOOLS — END
 };
 
 // Category fallback — used only for a slug with no explicit entry

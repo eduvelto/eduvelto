@@ -361,6 +361,11 @@ import { StudyAbroadCostEstimatorTool } from './tools/StudyAbroadCostEstimatorTo
 import { WeddingBudgetPlannerTool } from './tools/WeddingBudgetPlannerTool';
 import { SloganGeneratorTool } from './tools/SloganGeneratorTool';
 import { BusinessNameGeneratorTool } from './tools/BusinessNameGeneratorTool';
+// Generated tools (tools-generator, 2 Dec 2026): spec-driven tools render
+// through ONE shared component — no per-tool import or registry entry.
+// The dispatch below falls back to it for any spec slug.
+import { GeneratedToolPage } from './tools/GeneratedToolPage';
+import { generatedToolBySlug } from '../lib/tools/specs/index';
 import ToolGuide from './tools/ToolGuide';
 
 // ---------------------------------------------------------------------------
@@ -768,7 +773,9 @@ export default function ToolsDetailPage() {
   const faqJsonLd = guideSections
     ? faqPageJsonLd(guideSections[lang === 'bn' ? 'bn' : 'en'].faq, `${SITE_URL}/${lang}/tools/${meta.slug}`)
     : undefined;
-  const ToolUI = TOOL_COMPONENTS[meta.slug];
+  const ToolUI =
+    TOOL_COMPONENTS[meta.slug] ??
+    (generatedToolBySlug(meta.slug) ? GeneratedToolPage : undefined);
   // Phased 8-language rollout (28 Nov 2026): the top-20 tools resolve
   // their title/description/crumb through the overlay; other tools
   // fall back to English.
