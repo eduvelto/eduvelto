@@ -102,6 +102,7 @@ import { COURSE_LEVELS } from '../lib/englishCourse';
 import { QPG_PRO_PER_PAPER_BDT } from '../lib/questionPaper';
 import { PUBLIC_GUIDE_META, type PublicGuideCategory } from '../lib/publicGuideMeta';
 import { newsPath, newsSorted } from '../lib/news';
+import { GAMES } from '../lib/games';
 import '../components/home-redesign.css';
 
 function SearchIcon() {
@@ -1202,6 +1203,30 @@ export default function HomePage() {
                   </span>
                 </Link>
               ))}
+          </div>
+        </section>
+
+        {/* Eduvelto Games on the homepage (owner 2 Dec 2026 09:12:
+            "Eduvelto games highlights korte hobe website a" — a
+            Games section everyone can see, like the News section).
+            Only games that exist are linked (Wordle + Circle) —
+            never a dead link. Placed after News, before the trio. */}
+        <section className="ev-rd-section" aria-label={t({ bn: 'Eduvelto গেমস', en: 'Eduvelto Games' })}>
+          <div className="ev-rd-head">
+            <h2>🎮 {t({ bn: 'Eduvelto গেমস', en: 'Eduvelto Games' })}</h2>
+            <Link to="/games">{t({ bn: 'সব গেম →', en: 'All games →' })}</Link>
+          </div>
+          <div className="ev-home-games">
+            {GAMES.map((g) => (
+              <Link key={g.id} to={g.path} className="ev-home-game-item">
+                <span className="ev-home-game-icon" aria-hidden="true">
+                  {g.icon}
+                </span>
+                <span className="ev-home-game-title">{t({ bn: g.nameBn, en: g.nameEn })}</span>
+                <span className="ev-home-game-desc">{t({ bn: g.descBn, en: g.descEn })}</span>
+                <span className="ev-home-game-cta">{t({ bn: 'খেলুন →', en: 'Play →' })}</span>
+              </Link>
+            ))}
           </div>
         </section>
 

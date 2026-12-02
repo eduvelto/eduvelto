@@ -663,6 +663,12 @@ export default function HeaderNav() {
           <NavLink to={langUrl('/sports', tabLang)} className={({ isActive }) => `ev-hnav-home${isActive ? ' ev-hnav-home-active' : ''}`}>
             {tTab({ bn: 'লাইভ স্কোর', en: 'Live Score' })}
           </NavLink>
+          {/* Eduvelto Games (2 Dec 2026): a bare tab like Sports —
+              the Brain Games hub (Wordle + Circle) is a top-level
+              section, not a dropdown. */}
+          <NavLink to={langUrl('/games', tabLang)} className={({ isActive }) => `ev-hnav-home${isActive ? ' ev-hnav-home-active' : ''}`}>
+            {tTab({ bn: 'গেমস', en: 'Games' })}
+          </NavLink>
           {MENUS.map((menu) => {
             const open = openMenu === menu.id;
             const active = menuIsActive(menu, location.pathname);

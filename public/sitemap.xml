@@ -3419,6 +3419,27 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/sports" />
   </url>
   <url>
+    <loc>https://eduvelto.com/bn/games</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/games" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/games" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/games" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/games/wordle</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/games/wordle" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/games/wordle" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/games/wordle" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/games/circle</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/games/circle" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/games/circle" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/games/circle" />
+  </url>
+  <url>
     <loc>https://eduvelto.com/bn/learn/practice</loc>
     <lastmod>2026-12-02</lastmod>
     <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/learn/practice" />

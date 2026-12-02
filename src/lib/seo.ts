@@ -1152,6 +1152,39 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
       'Live cricket and football scores — matches in progress, upcoming fixtures and results. Free feed, no login needed.',
     crumbEn: 'Live Score',
   },
+  // Eduvelto Games (2 Dec 2026): Brain Games hub — Wordle + Draw a
+  // Perfect Circle first. No login to play; streaks live in
+  // localStorage.
+  '/games': {
+    title: 'Eduvelto Games — মস্তিষ্কের খেলা: ওয়ার্ডল, নিখুঁত বৃত্ত | Eduvelto',
+    description:
+      'Eduvelto Games — ওয়ার্ডল ও নিখুঁত বৃত্ত আঁকার খেলা। লগইন ছাড়াই খেলুন, ফলাফল শেয়ার করুন।',
+    crumb: 'গেমস',
+    titleEn: 'Eduvelto Games — Brain Games: Wordle, Perfect Circle | Eduvelto',
+    descriptionEn:
+      'Eduvelto Games — Wordle and Draw a Perfect Circle. Play without login, share your result.',
+    crumbEn: 'Games',
+  },
+  '/games/wordle': {
+    title: 'ওয়ার্ডল — ৫ অক্ষরের শব্দের খেলা | Eduvelto Games',
+    description:
+      'Eduvelto Wordle — ৫ অক্ষরের শব্দটি ৬ চেষ্টায় ধরুন। শব্দগুলো Eduvelto অভিধান থেকে নেওয়া। প্রতিদিন নতুন শব্দ।',
+    crumb: 'ওয়ার্ডল',
+    titleEn: 'Wordle — 5-Letter Word Game | Eduvelto Games',
+    descriptionEn:
+      'Eduvelto Wordle — guess the 5-letter word in 6 tries. Words come from the Eduvelto dictionary. A new word every day.',
+    crumbEn: 'Wordle',
+  },
+  '/games/circle': {
+    title: 'নিখুঁত বৃত্ত আঁকুন — মজার খেলা | Eduvelto Games',
+    description:
+      'নিখুঁত বৃত্ত আঁকুন — মাউস বা আঙুলে বৃত্ত এঁকে স্কোর দেখুন। কতটা নিখুঁত হলো?',
+    crumb: 'নিখুঁত বৃত্ত',
+    titleEn: 'Draw a Perfect Circle — Fun Game | Eduvelto Games',
+    descriptionEn:
+      'Draw a Perfect Circle — draw a circle with mouse or finger and see your score. How perfect is it?',
+    crumbEn: 'Perfect Circle',
+  },
   // 100-tools project, Phase 1 (26 Nov 2026) + batch 2 (27 Nov 2026):
   // the Tools hub. The tool pages are dynamic (resolveRouteSeo
   // /tools/:slug below) — only the hub gets a STATIC_ROUTES entry.

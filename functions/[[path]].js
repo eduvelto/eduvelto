@@ -402,6 +402,10 @@ function isKnownLangPrefixed(rest) {
       // TheSportsDB event id. Unknown shapes must 404.
       if (rest.length === 1) return true;
       return rest.length === 4 && b === 'match' && (c === 'cricket' || c === 'soccer');
+    case 'games':
+      // Eduvelto Games (2 Dec 2026): hub (1) + wordle/circle (2).
+      // Unknown slugs must 404.
+      return rest.length === 1 || (rest.length === 2 && (b === 'wordle' || b === 'circle'));
     case 'opportunities':
     case 'library':
     case 'lessons':
@@ -508,7 +512,7 @@ export async function onRequest(context) {
     'question-paper-generator', 'question-maker', 'pricing', 'omr-evaluator',
     'custom-paper', 'sheet-builder', 'contribute', 'my-orders', 'whatsapp', 'store',
   ]);
-  const BARE_PREFIX_REDIRECTS = new Set(['dictionary', 'english-course', 'smartboard', 'verified-answers', 'news', 'sports']);
+  const BARE_PREFIX_REDIRECTS = new Set(['dictionary', 'english-course', 'smartboard', 'verified-answers', 'news', 'sports', 'games']);
   const bareSegs = cleanPath.split('/').filter(Boolean);
   if (bareSegs.length > 0 && !SUPPORTED_LANGS.has(bareSegs[0])) {
     const [bareFirst, bareSecond] = bareSegs;
@@ -553,6 +557,14 @@ export async function onRequest(context) {
           (bareSegs.length === 4 &&
             bareSegs[1] === 'match' &&
             (bareSegs[2] === 'cricket' || bareSegs[2] === 'soccer'))
+        ) {
+          bareTarget = `/bn${cleanPath}`;
+        }
+      } else if (bareFirst === 'games') {
+        // Eduvelto Games (2 Dec 2026): hub + wordle/circle only.
+        if (
+          bareSegs.length === 1 ||
+          (bareSegs.length === 2 && (bareSegs[1] === 'wordle' || bareSegs[1] === 'circle'))
         ) {
           bareTarget = `/bn${cleanPath}`;
         }

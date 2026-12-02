@@ -539,6 +539,18 @@ html[data-theme="dark"] .ev-home-tab:hover { background: rgba(92, 200, 184, 0.15
 .ev-home-news-summary { font-size: 13.5px; line-height: 1.6; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .ev-home-news-date { font-size: 12.5px; color: var(--muted-ivory); }
 html[data-theme="dark"] .ev-home-news-cat { background: var(--home-tint-amber); border-color: var(--home-tint-amber-border); color: #f3d98b; }
+/* Eduvelto Games on the homepage (2 Dec 2026): mirrors the News
+   grid above — two game cards, whole card is the link. */
+.ev-home-games { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 12px; }
+@media (min-width: 720px) {
+  .ev-home-games { grid-template-columns: repeat(2, 1fr); }
+}
+.ev-home-game-item { display: flex; flex-direction: column; gap: 6px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--card); padding: 14px 16px; text-decoration: none; color: var(--ink); min-width: 0; }
+.ev-home-game-item:hover { border-color: var(--line-strong); box-shadow: var(--shadow-sm); text-decoration: none; }
+.ev-home-game-icon { font-size: 32px; line-height: 1; }
+.ev-home-game-title { font-size: 16px; font-weight: 700; line-height: 1.45; color: var(--heading); }
+.ev-home-game-desc { font-size: 13.5px; line-height: 1.6; color: var(--muted); }
+.ev-home-game-cta { font-size: 13.5px; font-weight: 700; color: #0a3d2c; }
 .ev-home-trio-empty { margin: 0; font-size: 14px; color: var(--muted-ivory); line-height: 1.6; }
 /* Promo card: text left, graduation photo right. */
 .ev-home-trio-promo { display: flex; gap: 12px; background: #e6f4ea; border-color: #cfe8d8; }
