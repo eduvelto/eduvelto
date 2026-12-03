@@ -62,6 +62,31 @@ import { concreteCalculatorSpec } from './concreteCalculator';
 import { brickCalculatorSpec } from './brickCalculator';
 import { solarPanelCalculatorSpec } from './solarPanelCalculator';
 import { upsBackupCalculatorSpec } from './upsBackupCalculator';
+// Batch 06 (3 Dec 2026): converters / finance / health / education / utility / developer specs.
+import { illuminanceConverterSpec } from './illuminanceConverter';
+import { angularVelocityConverterSpec } from './angularVelocityConverter';
+import { paperSizeConverterSpec } from './paperSizeConverter';
+import { tyreSizeCalculatorSpec } from './tyreSizeCalculator';
+import { downloadTimeCalculatorSpec } from './downloadTimeCalculator';
+import { ringSizeConverterSpec } from './ringSizeConverter';
+import { batteryLifeCalculatorSpec } from './batteryLifeCalculator';
+import { videoFileSizeCalculatorSpec } from './videoFileSizeCalculator';
+import { subnetCalculatorSpec } from './subnetCalculator';
+import { onlineClassDataCalculatorSpec } from './onlineClassDataCalculator';
+import { vocabularyGoalCalculatorSpec } from './vocabularyGoalCalculator';
+import { classPercentileCalculatorSpec } from './classPercentileCalculator';
+import { sipCalculatorSpec } from './sipCalculator';
+import { loanPrepaymentCalculatorSpec } from './loanPrepaymentCalculator';
+import { rentVsBuyCalculatorSpec } from './rentVsBuyCalculator';
+import { emergencyFundCalculatorSpec } from './emergencyFundCalculator';
+import { childEducationFundCalculatorSpec } from './childEducationFundCalculator';
+import { realSalaryIncreaseCalculatorSpec } from './realSalaryIncreaseCalculator';
+import { sleepDebtCalculatorSpec } from './sleepDebtCalculator';
+import { calorieDeficitCalculatorSpec } from './calorieDeficitCalculator';
+import { stepsToDistanceCalculatorSpec } from './stepsToDistanceCalculator';
+import { smokingCostCalculatorSpec } from './smokingCostCalculator';
+import { caffeineIntakeCalculatorSpec } from './caffeineIntakeCalculator';
+import { syllabusCompletionCalculatorSpec } from './syllabusCompletionCalculator';
 
 export const GENERATED_TOOL_SPECS: GeneratedToolSpec[] = [
   percentageCalculatorSpec,
@@ -112,6 +137,30 @@ export const GENERATED_TOOL_SPECS: GeneratedToolSpec[] = [
   brickCalculatorSpec,
   solarPanelCalculatorSpec,
   upsBackupCalculatorSpec,
+  illuminanceConverterSpec,
+  angularVelocityConverterSpec,
+  paperSizeConverterSpec,
+  tyreSizeCalculatorSpec,
+  downloadTimeCalculatorSpec,
+  ringSizeConverterSpec,
+  batteryLifeCalculatorSpec,
+  videoFileSizeCalculatorSpec,
+  subnetCalculatorSpec,
+  onlineClassDataCalculatorSpec,
+  vocabularyGoalCalculatorSpec,
+  classPercentileCalculatorSpec,
+  sipCalculatorSpec,
+  loanPrepaymentCalculatorSpec,
+  rentVsBuyCalculatorSpec,
+  emergencyFundCalculatorSpec,
+  childEducationFundCalculatorSpec,
+  realSalaryIncreaseCalculatorSpec,
+  sleepDebtCalculatorSpec,
+  calorieDeficitCalculatorSpec,
+  stepsToDistanceCalculatorSpec,
+  smokingCostCalculatorSpec,
+  caffeineIntakeCalculatorSpec,
+  syllabusCompletionCalculatorSpec,
 ];
 
 export function generatedToolBySlug(slug: string): GeneratedToolSpec | undefined {

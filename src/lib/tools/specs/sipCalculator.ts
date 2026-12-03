@@ -1,0 +1,122 @@
+// Eduvelto — SIP Calculator (generated tool, tools-generator batch 03, 3 Dec 2026).
+//
+// Systematic Investment Plan maturity value (annuity due): monthly
+// instalments paid at the start of each month, compounded monthly —
+// FV = P × ((1+i)^n − 1) ÷ i × (1+i), i = annual return ÷ 12 ÷ 100,
+// n = years × 12. An estimate, not a forecast: real returns vary.
+import type { GeneratedToolSpec } from './types';
+
+function fmt(n: number): string {
+  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+}
+
+export const sipCalculatorSpec: GeneratedToolSpec = {
+  slug: 'sip-calculator',
+  category: 'finance',
+  titleBn: 'এসআইপি ক্যালকুলেটর',
+  titleEn: 'SIP Calculator',
+  descriptionBn: 'মাসিক কিস্তি, প্রত্যাশিত বার্ষিক রিটার্ন ও মেয়াদের ভিত্তিতে এসআইপির ম্যাচিউরিটি মূল্য হিসাব করুন।',
+  descriptionEn: 'Work out the maturity value of a monthly SIP from the monthly amount, expected annual return and years.',
+  crumbBn: 'এসআইপি',
+  crumbEn: 'SIP',
+  relatedSlugs: ['compound-interest-calculator', 'retirement-savings-planner', 'cagr-calculator'],
+  icon: 'growth',
+  keywords: [
+    'sip calculator', 'systematic investment plan', 'sip maturity value',
+    'এসআইপি ক্যালকুলেটর', 'মাসিক সঞ্চয় হিসাব', 'sip return calculator',
+  ],
+  sourceNote: {
+    bn: 'সূত্র: মাসিক কিস্তির চক্রবৃদ্ধি সুদের মানক সূত্র (annuity due) — ভবিষ্যৎ মূল্য = কিস্তি × ((১+i)^n − ১) ÷ i × (১+i) (ডিসেম্বর ২০২৬)।',
+    en: 'Formula: the standard annuity-due formula for monthly instalments — FV = P × ((1+i)^n − 1) ÷ i × (1+i) (December 2026).',
+  },
+  fields: [
+    {
+      key: 'monthly',
+      kind: 'number',
+      label: { bn: 'মাসিক কিস্তি (৳)', en: 'Monthly instalment (৳)' },
+      min: 0,
+      step: 1,
+      defaultValue: 5000,
+    },
+    {
+      key: 'rate',
+      kind: 'number',
+      label: { bn: 'প্রত্যাশিত বার্ষিক রিটার্ন (%)', en: 'Expected annual return (%)' },
+      min: 0,
+      max: 100,
+      step: 0.1,
+      defaultValue: 12,
+    },
+    {
+      key: 'years',
+      kind: 'number',
+      label: { bn: 'মেয়াদ (বছর)', en: 'Duration (years)' },
+      min: 0,
+      max: 50,
+      step: 1,
+      defaultValue: 10,
+    },
+  ],
+  example: { inputs: { monthly: 5000, rate: 12, years: 10 }, headline: '৳1,161,695.38' },
+  compute: (inputs) => {
+    const monthly = Number(inputs.monthly);
+    const rate = Number(inputs.rate);
+    const years = Number(inputs.years);
+    if (!Number.isFinite(monthly) || !Number.isFinite(rate) || !Number.isFinite(years)) {
+      return {
+        ok: false,
+        error: {
+          bn: 'তিনটি সংখ্যাই ঠিকভাবে বসান।',
+          en: 'Enter all three numbers correctly.',
+        },
+      };
+    }
+    if (monthly <= 0) {
+      return {
+        ok: false,
+        error: {
+          bn: 'মাসিক কিস্তি ০-এর বেশি হতে হবে।',
+          en: 'The monthly instalment must be greater than 0.',
+        },
+      };
+    }
+    if (rate < 0 || rate > 100) {
+      return {
+        ok: false,
+        error: {
+          bn: 'বার্ষিক রিটার্ন ০% থেকে ১০০%-এর মধ্যে হতে হবে।',
+          en: 'The annual return must be between 0% and 100%.',
+        },
+      };
+    }
+    if (years <= 0 || years > 50) {
+      return {
+        ok: false,
+        error: {
+          bn: 'মেয়াদ ০ বছরের বেশি ও ৫০ বছরের মধ্যে হতে হবে।',
+          en: 'The duration must be more than 0 and up to 50 years.',
+        },
+      };
+    }
+    const i = rate / 12 / 100;
+    const n = years * 12;
+    const invested = monthly * n;
+    const fv = i === 0 ? invested : monthly * ((Math.pow(1 + i, n) - 1) / i) * (1 + i);
+    const returns = fv - invested;
+    return {
+      ok: true,
+      headline: `৳${fmt(fv)}`,
+      headlineLabel: { bn: 'ম্যাচিউরিটি মূল্য (আনুমানিক)', en: 'Maturity value (estimated)' },
+      tiles: [
+        { label: { bn: 'মোট বিনিয়োগ', en: 'Total invested' }, value: `৳${fmt(invested)}` },
+        { label: { bn: 'আনুমানিক রিটার্ন', en: 'Estimated returns' }, value: `৳${fmt(returns)}` },
+        { label: { bn: 'বৃদ্ধির গুণক', en: 'Growth multiple' }, value: `${fmt(fv / invested)}×` },
+      ],
+      note: {
+        bn: 'এটি একটি আনুমানিক হিসাব — আসল রিটার্ন বাজারের ওঠানামায় কমবেশি হতে পারে; এটি ভবিষ্যতের পূর্বাভাস নয়।',
+        en: 'This is an estimate — real returns rise and fall with the market; it is not a forecast of the future.',
+      },
+      copyText: `SIP of ৳${fmt(monthly)}/month at ${fmt(rate)}% for ${fmt(years)} years = maturity value ৳${fmt(fv)} (invested ৳${fmt(invested)}, returns ৳${fmt(returns)})`,
+    };
+  },
+};

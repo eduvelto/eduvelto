@@ -1,0 +1,125 @@
+// Eduvelto — Sleep Debt Calculator (generated tool, tools-generator batch 03, 3 Dec 2026).
+//
+// Sleep debt = (target hours per night − average hours slept) ×
+// nights. The target comes from the National Sleep Foundation's
+// 2015 guidance: adults aged 18–64 need 7–9 hours a night.
+import type { GeneratedToolSpec } from './types';
+
+function fmt(n: number): string {
+  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+}
+
+export const sleepDebtCalculatorSpec: GeneratedToolSpec = {
+  slug: 'sleep-debt-calculator',
+  category: 'health',
+  titleBn: 'ঘুমের ঘাটতি ক্যালকুলেটর',
+  titleEn: 'Sleep Debt Calculator',
+  descriptionBn: 'প্রতি রাতে কত ঘণ্টা ঘুমান আর লক্ষ্য কত, সেই হিসেবে মোট ঘুমের ঘাটতি বের করুন।',
+  descriptionEn: 'Work out your total sleep debt from how long you sleep each night against your nightly target.',
+  crumbBn: 'ঘুমের ঘাটতি',
+  crumbEn: 'Sleep Debt',
+  relatedSlugs: ['sleep-cycle-calculator', 'bmi-calculator', 'water-intake-calculator'],
+  icon: 'moon',
+  keywords: [
+    'sleep debt calculator', 'how much sleep do i owe', 'sleep deficit hours',
+    'ঘুমের ঘাটতি ক্যালকুলেটর', 'ঘুমের ঋণ', 'কত ঘণ্টা ঘুম দরকার',
+  ],
+  sourceNote: {
+    bn: 'নির্দেশনা: প্রাপ্তবয়স্কদের (১৮–৬৪ বছর) প্রতি রাতে ৭–৯ ঘণ্টা ঘুমের পরামর্শ — National Sleep Foundation, ২০১৫ (ডিসেম্বর ২০২৬)।',
+    en: 'Guidance: adults aged 18–64 are advised to sleep 7–9 hours a night — National Sleep Foundation, 2015 (December 2026).',
+  },
+  fields: [
+    {
+      key: 'hours',
+      kind: 'number',
+      label: { bn: 'প্রতি রাতে গড়ে ঘুম (ঘণ্টা)', en: 'Average sleep per night (hours)' },
+      min: 0,
+      max: 24,
+      step: 0.5,
+      defaultValue: 6,
+    },
+    {
+      key: 'nights',
+      kind: 'number',
+      label: { bn: 'কত রাত', en: 'Number of nights' },
+      min: 1,
+      max: 365,
+      step: 1,
+      defaultValue: 7,
+    },
+    {
+      key: 'target',
+      kind: 'select',
+      label: { bn: 'লক্ষ্য (প্রতি রাতে ঘণ্টা)', en: 'Target (hours per night)' },
+      options: [
+        { value: '7', label: { bn: '৭ ঘণ্টা', en: '7 hours' } },
+        { value: '8', label: { bn: '৮ ঘণ্টা', en: '8 hours' } },
+        { value: '9', label: { bn: '৯ ঘণ্টা', en: '9 hours' } },
+      ],
+    },
+  ],
+  example: { inputs: { hours: 6, nights: 7, target: '8' }, headline: '14 hours' },
+  compute: (inputs) => {
+    const hours = Number(inputs.hours);
+    const nights = Number(inputs.nights);
+    const target = Number(inputs.target);
+    if (!Number.isFinite(hours) || !Number.isFinite(nights) || !Number.isFinite(target)) {
+      return {
+        ok: false,
+        error: {
+          bn: 'ঘুমের ঘণ্টা, রাতের সংখ্যা ও লক্ষ্য ঠিকভাবে বসান।',
+          en: 'Enter the sleep hours, number of nights and target correctly.',
+        },
+      };
+    }
+    if (hours < 0 || hours > 24) {
+      return {
+        ok: false,
+        error: {
+          bn: 'প্রতি রাতের ঘুম ০ থেকে ২৪ ঘণ্টার মধ্যে হতে হবে।',
+          en: 'Sleep per night must be between 0 and 24 hours.',
+        },
+      };
+    }
+    if (nights < 1 || nights > 365) {
+      return {
+        ok: false,
+        error: {
+          bn: 'রাতের সংখ্যা ১ থেকে ৩৬৫-এর মধ্যে হতে হবে।',
+          en: 'The number of nights must be between 1 and 365.',
+        },
+      };
+    }
+    if (target !== 7 && target !== 8 && target !== 9) {
+      return {
+        ok: false,
+        error: {
+          bn: 'লক্ষ্য ৭, ৮ বা ৯ ঘণ্টার মধ্যে একটা বাছুন।',
+          en: 'Choose 7, 8 or 9 hours as the target.',
+        },
+      };
+    }
+    const debt = (target - hours) * nights;
+    const actualTotal = hours * nights;
+    const targetTotal = target * nights;
+    const inDebt = debt > 0;
+    return {
+      ok: true,
+      headline: `${fmt(Math.max(0, debt))} hours`,
+      headlineLabel: { bn: 'মোট ঘুমের ঘাটতি', en: 'Total sleep debt' },
+      tiles: [
+        { label: { bn: 'লক্ষ্য মোট ঘুম', en: 'Target total sleep' }, value: `${fmt(targetTotal)} hours` },
+        { label: { bn: 'আসল মোট ঘুম', en: 'Actual total sleep' }, value: `${fmt(actualTotal)} hours` },
+        {
+          label: { bn: 'অবস্থা', en: 'Status' },
+          value: inDebt ? 'ঘাটতিতে / In debt' : debt < 0 ? 'উদ্বৃত্ত / Surplus' : 'লক্ষ্য পূরণ / On target',
+        },
+      ],
+      note: {
+        bn: 'ঘুমের ঘাটতি এক রাতে পুরোপুরি পূরণ হয় না — কয়েক রাত ধরে নিয়মিত ঘুমিয়ে ধীরে ধীরে পূরণ করুন।',
+        en: 'Sleep debt is not repaid in a single night — catch up gradually over several nights of regular sleep.',
+      },
+      copyText: `Sleep debt: ${fmt(Math.max(0, debt))} hours over ${fmt(nights)} nights (slept ${fmt(hours)}h/night, target ${fmt(target)}h/night)`,
+    };
+  },
+};
