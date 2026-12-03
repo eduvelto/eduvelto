@@ -6,7 +6,7 @@
   "examBn": "১১–২০ গ্রেড",
   "subject": "ICT and Computer",
   "subjectBn": "আইসিটি ও কম্পিউটার",
-  "count": 42,
+  "count": 36,
   "questions": [
     {
       "id": "JOBQ-J958",
@@ -139,33 +139,6 @@
       ],
       "correctLetter": "B",
       "explanation": "1 বাইট = ৮ বিট।",
-      "topic": "কম্পিউটার",
-      "difficulty": "easy",
-      "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern, grades and typing speeds vary by post/circular — check the specific circular."
-    },
-    {
-      "id": "JOBQ-J964",
-      "questionText": "কম্পিউটার ভাইরাস থেকে রক্ষার জন্য কী ব্যবহৃত হয়?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "স্প্রেডশিট"
-        },
-        {
-          "letter": "B",
-          "text": "অ্যান্টিভাইরাস"
-        },
-        {
-          "letter": "C",
-          "text": "ফায়ারওয়াল"
-        },
-        {
-          "letter": "D",
-          "text": "ব্রাউজার"
-        }
-      ],
-      "correctLetter": "B",
-      "explanation": "ভাইরাস থেকে রক্ষার জন্য অ্যান্টিভাইরাস ব্যবহৃত হয়।",
       "topic": "কম্পিউটার",
       "difficulty": "easy",
       "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern, grades and typing speeds vary by post/circular — check the specific circular."
@@ -333,33 +306,6 @@
       "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern, grades and typing speeds vary by post/circular — check the specific circular."
     },
     {
-      "id": "JOBQ-J971",
-      "questionText": "অফিস সহকারী কাম কম্পিউটার মুদ্রাক্ষরিক পদের জন্য নির্ধারিত কম্পিউটার টাইপিং গতি বাংলা ও ইংরেজিতে কত?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "বাংলা ২০ ও ইংরেজি ২০ শব্দ/মিনিট"
-        },
-        {
-          "letter": "B",
-          "text": "বাংলা ২৫ ও ইংরেজি ৩০ শব্দ/মিনিট"
-        },
-        {
-          "letter": "C",
-          "text": "বাংলা ১৫ ও ইংরেজি ১৫ শব্দ/মিনিট"
-        },
-        {
-          "letter": "D",
-          "text": "বাংলা ৪৫ ও ইংরেজি ৭০ শব্দ/মিনিট"
-        }
-      ],
-      "correctLetter": "A",
-      "explanation": "সরকারি বিজ্ঞপ্তি অনুযায়ী অফিস সহকারী কাম কম্পিউটার মুদ্রাক্ষরিক পদের টাইপিং গতি বাংলা ২০ ও ইংরেজি ২০ শব্দ/মিনিট।",
-      "topic": "অফিস জ্ঞান",
-      "difficulty": "medium",
-      "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern, grades and typing speeds vary by post/circular — check the specific circular."
-    },
-    {
       "id": "JOBQ-J972",
       "questionText": "স্টেনো-টাইপিস্ট কাম কম্পিউটার অপারেটর পদের শর্টহ্যান্ড গতি বাংলা ও ইংরেজিতে কত?",
       "options": [
@@ -409,87 +355,6 @@
       ],
       "correctLetter": "C",
       "explanation": "সরকারি বিজ্ঞপ্তি অনুযায়ী স্টেনো-টাইপিস্ট পদের টাইপিং গতি বাংলা ২৫ ও ইংরেজি ৩০ শব্দ/মিনিট।",
-      "topic": "অফিস জ্ঞান",
-      "difficulty": "medium",
-      "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern, grades and typing speeds vary by post/circular — check the specific circular."
-    },
-    {
-      "id": "JOBQ-J974",
-      "questionText": "ডেটা এন্ট্রি/কন্ট্রোল অপারেটর পদের টাইপিং গতি বাংলা ও ইংরেজিতে কত?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "বাংলা ২০ ও ইংরেজি ২০ শব্দ/মিনিট"
-        },
-        {
-          "letter": "B",
-          "text": "বাংলা ৪৫ ও ইংরেজি ৭০ শব্দ/মিনিট"
-        },
-        {
-          "letter": "C",
-          "text": "বাংলা ২০ ও ইংরেজি ২৫ শব্দ/মিনিট"
-        },
-        {
-          "letter": "D",
-          "text": "বাংলা ২৫ ও ইংরেজি ৩০ শব্দ/মিনিট"
-        }
-      ],
-      "correctLetter": "C",
-      "explanation": "সরকারি বিজ্ঞপ্তি অনুযায়ী ডেটা এন্ট্রি অপারেটর পদের টাইপিং গতি বাংলা ২০ ও ইংরেজি ২৫ শব্দ/মিনিট এবং অপারেটর স্ট্যান্ডার্ড অ্যাপটিটিউড টেস্টে উত্তীর্ণ হতে হয়।",
-      "topic": "অফিস জ্ঞান",
-      "difficulty": "medium",
-      "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern, grades and typing speeds vary by post/circular — check the specific circular."
-    },
-    {
-      "id": "JOBQ-J975",
-      "questionText": "স্টেনো-টাইপিস্ট কাম কম্পিউটার অপারেটর পদ কোন গ্রেডের?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "১৩তম গ্রেড"
-        },
-        {
-          "letter": "B",
-          "text": "২০তম গ্রেড"
-        },
-        {
-          "letter": "C",
-          "text": "১৪তম গ্রেড"
-        },
-        {
-          "letter": "D",
-          "text": "১৬তম গ্রেড"
-        }
-      ],
-      "correctLetter": "A",
-      "explanation": "স্টেনো-টাইপিস্ট কাম কম্পিউটার অপারেটর ১৩তম গ্রেডের পদ।",
-      "topic": "অফিস জ্ঞান",
-      "difficulty": "medium",
-      "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern, grades and typing speeds vary by post/circular — check the specific circular."
-    },
-    {
-      "id": "JOBQ-J976",
-      "questionText": "ডেটা এন্ট্রি/কন্ট্রোল অপারেটর পদ কোন গ্রেডের?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "২০তম গ্রেড"
-        },
-        {
-          "letter": "B",
-          "text": "১৬তম গ্রেড"
-        },
-        {
-          "letter": "C",
-          "text": "১৪তম গ্রেড"
-        },
-        {
-          "letter": "D",
-          "text": "১৩তম গ্রেড"
-        }
-      ],
-      "correctLetter": "C",
-      "explanation": "ডেটা এন্ট্রি/কন্ট্রোল অপারেটর ১৪তম গ্রেডের পদ।",
       "topic": "অফিস জ্ঞান",
       "difficulty": "medium",
       "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern, grades and typing speeds vary by post/circular — check the specific circular."
@@ -843,33 +708,6 @@
       "explanation": "সরকারি চাকরিতে প্রবেশের সর্বোচ্চ বয়সসীমা সাধারণ প্রার্থীদের জন্য ৩২ বছর।",
       "topic": "অফিস জ্ঞান",
       "difficulty": "medium",
-      "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern, grades and typing speeds vary by post/circular — check the specific circular."
-    },
-    {
-      "id": "JOBQ-J990",
-      "questionText": "সরকারি অফিসের সাধারণ কর্মঘণ্টা কত?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "সকাল ৯টা থেকে দুপুর ২টা"
-        },
-        {
-          "letter": "B",
-          "text": "সকাল ৯টা থেকে বিকেল ৫টা"
-        },
-        {
-          "letter": "C",
-          "text": "সকাল ১০টা থেকে বিকেল ৬টা"
-        },
-        {
-          "letter": "D",
-          "text": "সকাল ৮টা থেকে বিকেল ৪টা"
-        }
-      ],
-      "correctLetter": "B",
-      "explanation": "সরকারি অফিসের সাধারণ কর্মঘণ্টা সকাল ৯টা থেকে বিকেল ৫টা।",
-      "topic": "অফিস জ্ঞান",
-      "difficulty": "easy",
       "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern, grades and typing speeds vary by post/circular — check the specific circular."
     },
     {

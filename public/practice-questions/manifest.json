@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-11-30T05:57:28.021Z",
+  "generatedAt": "2026-12-03T02:50:51.085Z",
   "generator": "scripts/generate-practice-question-chunks.mjs",
-  "jobTotal": 7768,
-  "admissionTotal": 1097,
-  "total": 8865,
+  "jobTotal": 7607,
+  "admissionTotal": 1094,
+  "total": 8701,
   "jobGroups": 49,
   "admissionGroups": 56,
-  "aiCheckedTotal": 3175,
+  "aiCheckedTotal": 3118,
   "groups": [
     {
       "slug": "admission-cu-bangla",
@@ -55,7 +55,7 @@
       "examBn": "চট্টগ্রাম বিশ্ববিদ্যালয়",
       "subject": "General Knowledge",
       "subjectBn": "সাধারণ জ্ঞান",
-      "count": 25,
+      "count": 24,
       "file": "admission-cu-general-knowledge.json"
     },
     {
@@ -135,7 +135,7 @@
       "examBn": "ঢাকা বিশ্ববিদ্যালয়",
       "subject": "General Knowledge",
       "subjectBn": "সাধারণ জ্ঞান",
-      "count": 20,
+      "count": 19,
       "file": "admission-du-general-knowledge.json"
     },
     {
@@ -335,7 +335,7 @@
       "examBn": "জাহাঙ্গীরনগর বিশ্ববিদ্যালয়",
       "subject": "General Knowledge",
       "subjectBn": "সাধারণ জ্ঞান",
-      "count": 15,
+      "count": 14,
       "file": "admission-ju-general-knowledge.json"
     },
     {
@@ -585,7 +585,7 @@
       "examBn": "ব্যাংক",
       "subject": "Bangla",
       "subjectBn": "বাংলা",
-      "count": 285,
+      "count": 283,
       "file": "job-bank-bangla.json"
     },
     {
@@ -595,7 +595,7 @@
       "examBn": "ব্যাংক",
       "subject": "Banking and Financial Knowledge",
       "subjectBn": "ব্যাংকিং ও আর্থিক জ্ঞান",
-      "count": 88,
+      "count": 87,
       "file": "job-bank-banking-and-financial-knowledge.json"
     },
     {
@@ -605,7 +605,7 @@
       "examBn": "ব্যাংক",
       "subject": "computer-ict",
       "subjectBn": "computer-ict",
-      "count": 37,
+      "count": 36,
       "file": "job-bank-computer-ict.json"
     },
     {
@@ -615,7 +615,7 @@
       "examBn": "ব্যাংক",
       "subject": "English",
       "subjectBn": "ইংরেজি",
-      "count": 287,
+      "count": 283,
       "file": "job-bank-english.json"
     },
     {
@@ -625,7 +625,7 @@
       "examBn": "ব্যাংক",
       "subject": "General Knowledge",
       "subjectBn": "সাধারণ জ্ঞান",
-      "count": 129,
+      "count": 124,
       "file": "job-bank-general-knowledge.json"
     },
     {
@@ -635,7 +635,7 @@
       "examBn": "ব্যাংক",
       "subject": "ICT and Computer",
       "subjectBn": "আইসিটি ও কম্পিউটার",
-      "count": 54,
+      "count": 51,
       "file": "job-bank-ict-and-computer.json"
     },
     {
@@ -645,7 +645,7 @@
       "examBn": "ব্যাংক",
       "subject": "Mathematics",
       "subjectBn": "গণিত",
-      "count": 292,
+      "count": 290,
       "file": "job-bank-mathematics.json"
     },
     {
@@ -655,7 +655,7 @@
       "examBn": "বিসিএস",
       "subject": "Bangla",
       "subjectBn": "বাংলা",
-      "count": 473,
+      "count": 465,
       "file": "job-bcs-bangla.json"
     },
     {
@@ -665,7 +665,7 @@
       "examBn": "বিসিএস",
       "subject": "Bangladesh Affairs",
       "subjectBn": "বাংলাদেশ বিষয়াবলি",
-      "count": 431,
+      "count": 424,
       "file": "job-bcs-bangladesh-affairs.json"
     },
     {
@@ -685,7 +685,7 @@
       "examBn": "বিসিএস",
       "subject": "English",
       "subjectBn": "ইংরেজি",
-      "count": 517,
+      "count": 515,
       "file": "job-bcs-english.json"
     },
     {
@@ -695,7 +695,7 @@
       "examBn": "বিসিএস",
       "subject": "ethics",
       "subjectBn": "ethics",
-      "count": 32,
+      "count": 31,
       "file": "job-bcs-ethics.json"
     },
     {
@@ -705,7 +705,7 @@
       "examBn": "বিসিএস",
       "subject": "Ethics, Values and Good Governance",
       "subjectBn": "নৈতিকতা, মূল্যবোধ ও সুশাসন",
-      "count": 94,
+      "count": 93,
       "file": "job-bcs-ethics-values-and-good-governance.json"
     },
     {
@@ -715,7 +715,7 @@
       "examBn": "বিসিএস",
       "subject": "General Science",
       "subjectBn": "সাধারণ বিজ্ঞান",
-      "count": 299,
+      "count": 286,
       "file": "job-bcs-general-science.json"
     },
     {
@@ -725,7 +725,7 @@
       "examBn": "বিসিএস",
       "subject": "geography",
       "subjectBn": "geography",
-      "count": 38,
+      "count": 36,
       "file": "job-bcs-geography.json"
     },
     {
@@ -735,7 +735,7 @@
       "examBn": "বিসিএস",
       "subject": "Geography, Environment and Disaster Management",
       "subjectBn": "ভূগোল, পরিবেশ ও দুর্যোগ ব্যবস্থাপনা",
-      "count": 139,
+      "count": 125,
       "file": "job-bcs-geography-environment-and-disaster-management.json"
     },
     {
@@ -745,7 +745,7 @@
       "examBn": "বিসিএস",
       "subject": "ict",
       "subjectBn": "ict",
-      "count": 51,
+      "count": 50,
       "file": "job-bcs-ict.json"
     },
     {
@@ -755,7 +755,7 @@
       "examBn": "বিসিএস",
       "subject": "ICT and Computer",
       "subjectBn": "আইসিটি ও কম্পিউটার",
-      "count": 199,
+      "count": 193,
       "file": "job-bcs-ict-and-computer.json"
     },
     {
@@ -765,7 +765,7 @@
       "examBn": "বিসিএস",
       "subject": "International Affairs",
       "subjectBn": "আন্তর্জাতিক বিষয়াবলি",
-      "count": 354,
+      "count": 341,
       "file": "job-bcs-international-affairs.json"
     },
     {
@@ -785,7 +785,7 @@
       "examBn": "বিসিএস",
       "subject": "Mental Ability",
       "subjectBn": "মানসিক দক্ষতা",
-      "count": 259,
+      "count": 256,
       "file": "job-bcs-mental-ability.json"
     },
     {
@@ -795,7 +795,7 @@
       "examBn": "১১–২০ গ্রেড",
       "subject": "Bangla",
       "subjectBn": "বাংলা",
-      "count": 111,
+      "count": 105,
       "file": "job-grade11-20-bangla.json"
     },
     {
@@ -805,7 +805,7 @@
       "examBn": "১১–২০ গ্রেড",
       "subject": "English",
       "subjectBn": "ইংরেজি",
-      "count": 109,
+      "count": 108,
       "file": "job-grade11-20-english.json"
     },
     {
@@ -815,7 +815,7 @@
       "examBn": "১১–২০ গ্রেড",
       "subject": "General Knowledge",
       "subjectBn": "সাধারণ জ্ঞান",
-      "count": 82,
+      "count": 79,
       "file": "job-grade11-20-general-knowledge.json"
     },
     {
@@ -825,7 +825,7 @@
       "examBn": "১১–২০ গ্রেড",
       "subject": "ICT and Computer",
       "subjectBn": "আইসিটি ও কম্পিউটার",
-      "count": 42,
+      "count": 36,
       "file": "job-grade11-20-ict-and-computer.json"
     },
     {
@@ -855,7 +855,7 @@
       "examBn": "১১–২০ গ্রেড",
       "subject": "Office, Typing and Accounts",
       "subjectBn": "অফিস, টাইপিং ও হিসাব",
-      "count": 46,
+      "count": 41,
       "file": "job-grade11-20-office-typing-and-accounts.json"
     },
     {
@@ -865,7 +865,7 @@
       "examBn": "মন্ত্রণালয়",
       "subject": "Bangla",
       "subjectBn": "বাংলা",
-      "count": 125,
+      "count": 124,
       "file": "job-ministries-bangla.json"
     },
     {
@@ -885,7 +885,7 @@
       "examBn": "মন্ত্রণালয়",
       "subject": "General Knowledge",
       "subjectBn": "সাধারণ জ্ঞান",
-      "count": 117,
+      "count": 115,
       "file": "job-ministries-general-knowledge.json"
     },
     {
@@ -905,7 +905,7 @@
       "examBn": "এনটিআরসিএ",
       "subject": "bangla",
       "subjectBn": "bangla",
-      "count": 267,
+      "count": 259,
       "file": "job-ntrca-bangla.json"
     },
     {
@@ -915,7 +915,7 @@
       "examBn": "এনটিআরসিএ",
       "subject": "english",
       "subjectBn": "english",
-      "count": 262,
+      "count": 256,
       "file": "job-ntrca-english.json"
     },
     {
@@ -925,7 +925,7 @@
       "examBn": "এনটিআরসিএ",
       "subject": "general-knowledge",
       "subjectBn": "general-knowledge",
-      "count": 212,
+      "count": 207,
       "file": "job-ntrca-general-knowledge.json"
     },
     {
@@ -935,7 +935,7 @@
       "examBn": "এনটিআরসিএ",
       "subject": "mathematics",
       "subjectBn": "mathematics",
-      "count": 220,
+      "count": 217,
       "file": "job-ntrca-mathematics.json"
     },
     {
@@ -945,7 +945,7 @@
       "examBn": "প্রাথমিক শিক্ষক",
       "subject": "Bangla",
       "subjectBn": "বাংলা",
-      "count": 248,
+      "count": 241,
       "file": "job-primary-bangla.json"
     },
     {
@@ -975,7 +975,7 @@
       "examBn": "প্রাথমিক শিক্ষক",
       "subject": "General Knowledge",
       "subjectBn": "সাধারণ জ্ঞান",
-      "count": 181,
+      "count": 173,
       "file": "job-primary-general-knowledge.json"
     },
     {
@@ -1005,7 +1005,7 @@
       "examBn": "সাধারণ ভাণ্ডার",
       "subject": "Bangla",
       "subjectBn": "বাংলা",
-      "count": 54,
+      "count": 52,
       "file": "job-shared-pool-bangla.json"
     },
     {
@@ -1015,7 +1015,7 @@
       "examBn": "সাধারণ ভাণ্ডার",
       "subject": "English",
       "subjectBn": "ইংরেজি",
-      "count": 58,
+      "count": 57,
       "file": "job-shared-pool-english.json"
     },
     {
@@ -1025,7 +1025,7 @@
       "examBn": "সাধারণ ভাণ্ডার",
       "subject": "General Knowledge",
       "subjectBn": "সাধারণ জ্ঞান",
-      "count": 137,
+      "count": 132,
       "file": "job-shared-pool-general-knowledge.json"
     },
     {
@@ -1035,7 +1035,7 @@
       "examBn": "সাধারণ ভাণ্ডার",
       "subject": "General Science",
       "subjectBn": "সাধারণ বিজ্ঞান",
-      "count": 34,
+      "count": 32,
       "file": "job-shared-pool-general-science.json"
     },
     {
@@ -1045,7 +1045,7 @@
       "examBn": "সাধারণ ভাণ্ডার",
       "subject": "ICT and Computer",
       "subjectBn": "আইসিটি ও কম্পিউটার",
-      "count": 29,
+      "count": 28,
       "file": "job-shared-pool-ict-and-computer.json"
     },
     {

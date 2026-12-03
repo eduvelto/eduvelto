@@ -6,7 +6,7 @@
   "examBn": "মন্ত্রণালয়",
   "subject": "General Knowledge",
   "subjectBn": "সাধারণ জ্ঞান",
-  "count": 117,
+  "count": 115,
   "questions": [
     {
       "id": "JOBQ-0373",
@@ -1350,33 +1350,6 @@
       "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
     },
     {
-      "id": "JOBQ-J631",
-      "questionText": "মুক্তিযুদ্ধের ১ নম্বর সেক্টরের কমান্ডার কে ছিলেন?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "আবু তাহের"
-        },
-        {
-          "letter": "B",
-          "text": "কে এম শফিউল্লাহ"
-        },
-        {
-          "letter": "C",
-          "text": "জিয়াউর রহমান"
-        },
-        {
-          "letter": "D",
-          "text": "খালেদ মোশাররফ"
-        }
-      ],
-      "correctLetter": "C",
-      "explanation": "১ নম্বর সেক্টরের কমান্ডার ছিলেন মেজর জিয়াউর রহমান।",
-      "topic": "বাংলাদেশ",
-      "difficulty": "medium",
-      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
-    },
-    {
       "id": "JOBQ-J632",
       "questionText": "মুক্তিযুদ্ধের ২ নম্বর সেক্টরের কমান্ডার কে ছিলেন?",
       "options": [
@@ -1858,33 +1831,6 @@
       ],
       "correctLetter": "B",
       "explanation": "লালবাগ কেল্লা নির্মাণ শুরু করেন শায়েস্তা খাঁ।",
-      "topic": "বাংলাদেশ",
-      "difficulty": "medium",
-      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
-    },
-    {
-      "id": "JOBQ-J650",
-      "questionText": "বাংলাদেশের জাতীয় উদ্যান কোনটি?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "সুন্দরবন"
-        },
-        {
-          "letter": "B",
-          "text": "ভাওয়াল জাতীয় উদ্যান"
-        },
-        {
-          "letter": "C",
-          "text": "লাউয়াছড়া"
-        },
-        {
-          "letter": "D",
-          "text": "মধুপুর বন"
-        }
-      ],
-      "correctLetter": "B",
-      "explanation": "বাংলাদেশের জাতীয় উদ্যান ভাওয়াল জাতীয় উদ্যান (গাজীপুর)।",
       "topic": "বাংলাদেশ",
       "difficulty": "medium",
       "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."

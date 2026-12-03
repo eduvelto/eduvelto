@@ -6,7 +6,7 @@
   "examBn": "বিসিএস",
   "subject": "ethics",
   "subjectBn": "ethics",
-  "count": 32,
+  "count": 31,
   "questions": [
     {
       "id": "PYQ-BCS43-191",
@@ -571,33 +571,6 @@
       ],
       "correctLetter": "D",
       "explanation": "শর্তহীন আদেশ (categorical imperative) ইমানুয়েল কান্টের নীতিশাস্ত্রের মূল ধারণা।",
-      "topic": "Ethics",
-      "difficulty": "medium",
-      "source": "45th BCS Preliminary, 2023"
-    },
-    {
-      "id": "PYQ-BCS45-198",
-      "questionText": "মূল্যবোধের উৎস কোনটি?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "ধর্ম"
-        },
-        {
-          "letter": "B",
-          "text": "সমাজ"
-        },
-        {
-          "letter": "C",
-          "text": "নৈতিক চেতনা"
-        },
-        {
-          "letter": "D",
-          "text": "রাষ্ট্র"
-        }
-      ],
-      "correctLetter": "A",
-      "explanation": "ধর্ম মানুষের আচরণের নৈতিক মানদণ্ড দেয়, তাই মূল্যবোধের প্রধান উৎস হিসেবে ধর্মকে ধরা হয়।",
       "topic": "Ethics",
       "difficulty": "medium",
       "source": "45th BCS Preliminary, 2023"

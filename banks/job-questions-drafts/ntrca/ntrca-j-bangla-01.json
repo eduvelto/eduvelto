@@ -936,45 +936,6 @@
     "_landing_shuffled": "eduvelto-landing-2026-11-27-v1"
   },
   {
-    "id": "JOBQ-J025",
-    "exam_canonical": "ntrca",
-    "subject_canonical": "Bangla",
-    "subject_slug": "bangla",
-    "topic": "কারক",
-    "difficulty": "medium",
-    "question": "'আমাকে একটা কলম দাও।' — 'আমাকে' কোন কারক?",
-    "options": [
-      "করণকারক",
-      "কর্মকারক",
-      "কর্তৃকারক",
-      "সম্প্রদান কারক"
-    ],
-    "correct_index": 1,
-    "correct_answer": "কর্মকারক",
-    "explanation": "'আমাকে' ক্রিয়ার কর্ম — কর্মকারক।",
-    "source_status": "generic-textbook-mention-only",
-    "source_detail": "NCTB বাংলা ব্যাকরণ (নবম-দশম শ্রেণি) ও প্রমিত বাংলা সাহিত্যের তথ্য",
-    "syllabus_source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%. 19th NTRCA 200-mark pattern UNVERIFIED — not used.",
-    "tags": [
-      "bangla",
-      "ntrca",
-      "কারক",
-      "ব্যাকরণ"
-    ],
-    "source_stream": "ntrca",
-    "source_file": "ntrca/ntrca-j-bangla-01.json",
-    "applies_to": [
-      "ntrca"
-    ],
-    "review_verdict": "NEEDS-REVIEW",
-    "review_reason": "Answer-position bias fixed by seeded shuffle (landing 27 Nov 2026, seed eduvelto-landing-2026-11-27-v1); options now ~25% per position. Content not yet substantively reviewed.",
-    "review_batch": null,
-    "shuffle_required": false,
-    "is_previous_year": false,
-    "exam_year": null,
-    "_landing_shuffled": "eduvelto-landing-2026-11-27-v1"
-  },
-  {
     "id": "JOBQ-J026",
     "exam_canonical": "ntrca",
     "subject_canonical": "Bangla",

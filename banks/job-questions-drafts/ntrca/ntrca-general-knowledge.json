@@ -273,45 +273,6 @@
     "_landing_shuffled": "eduvelto-landing-2026-11-27-v1"
   },
   {
-    "id": "JOBQ-0336",
-    "exam_canonical": "ntrca",
-    "subject_canonical": "General Knowledge",
-    "subject_slug": "general-knowledge",
-    "topic": "নোবেল পুরস্কার",
-    "difficulty": "medium",
-    "question": "নোবেল পুরস্কার কোন দেশ থেকে দেওয়া হয়?",
-    "options": [
-      "যুক্তরাষ্ট্র",
-      "সুইডেন",
-      "যুক্তরাজ্য",
-      "ফ্রান্স"
-    ],
-    "correct_index": 1,
-    "correct_answer": "সুইডেন",
-    "explanation": "নোবেল পুরস্কার সুইডেন থেকে দেওয়া হয়; শুধু শান্তি পুরস্কার নরওয়ে থেকে দেওয়া হয়।",
-    "source_status": "generic-textbook-mention-only",
-    "source_detail": "NCTB Class 9-10 Bangladesh and Global Studies (NCTB) and standard general knowledge — standard facts",
-    "syllabus_source": "NTRCA 18th Teacher Registration Preliminary Syllabus (ntrca.gov.bd) — 100 MCQ, 1 hr: Bangla 25, English 25, General Mathematics 25, General Knowledge 25; pass 40%",
-    "tags": [
-      "general-knowledge",
-      "gk",
-      "nobel",
-      "ntrca"
-    ],
-    "source_stream": "ntrca",
-    "source_file": "ntrca/ntrca-general-knowledge.json",
-    "applies_to": [
-      "ntrca"
-    ],
-    "review_verdict": "VERIFIED",
-    "review_reason": "Substantively spot-checked 27 Nov 2026 (C-job stratified sample, n=174); marked answer verified correct.",
-    "review_batch": "C-job spot sample 27 Nov 2026",
-    "shuffle_required": false,
-    "is_previous_year": false,
-    "exam_year": null,
-    "_landing_shuffled": "eduvelto-landing-2026-11-27-v1"
-  },
-  {
     "id": "JOBQ-0337",
     "exam_canonical": "ntrca",
     "subject_canonical": "General Knowledge",

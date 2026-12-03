@@ -4329,43 +4329,6 @@
   "exam_year": null
  },
  {
-  "id": "JOBQ-I119",
-  "exam_canonical": "bank",
-  "subject_canonical": "Bangla",
-  "subject_slug": "bangla",
-  "topic": "কারক",
-  "difficulty": "medium",
-  "question": "'সে স্কুলে যায়।' — 'স্কুলে' কোন কারক?",
-  "options": [
-   "অধিকরণ কারক",
-   "করণ কারক",
-   "অপাদান কারক",
-   "কর্ম কারক"
-  ],
-  "correct_index": 0,
-  "correct_answer": "অধিকরণ কারক",
-  "explanation": "স্থান বোঝালে অধিকরণ কারক হয়।",
-  "source_status": "circular-citation-only",
-  "source_detail": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
-  "syllabus_source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
-  "tags": [
-   "bangla",
-   "bank",
-   "karak"
-  ],
-  "source_stream": "bank",
-  "source_file": "bank-i-bangla-01.json",
-  "applies_to": [
-   "bank"
-  ],
-  "review_verdict": "NEEDS-REVIEW",
-  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
-  "review_batch": null,
-  "shuffle_required": false,
-  "is_previous_year": false,
-  "exam_year": null
- },
- {
   "id": "JOBQ-I120",
   "exam_canonical": "bank",
   "subject_canonical": "Bangla",

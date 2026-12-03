@@ -152,44 +152,6 @@
   "exam_year": null
  },
  {
-  "id": "JOBQ-I445",
-  "exam_canonical": "bank",
-  "subject_canonical": "ICT and Computer",
-  "subject_slug": "ict-computer",
-  "topic": "ICT",
-  "difficulty": "easy",
-  "question": "How many bytes are there in one kilobyte (KB)?",
-  "options": [
-   "1000",
-   "2048",
-   "1024",
-   "512"
-  ],
-  "correct_index": 2,
-  "correct_answer": "1024",
-  "explanation": "One kilobyte equals 1024 bytes.",
-  "source_status": "circular-citation-only",
-  "source_detail": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
-  "syllabus_source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
-  "tags": [
-   "bank",
-   "gk",
-   "ict",
-   "ict-computer"
-  ],
-  "source_stream": "bank",
-  "source_file": "bank-i-ict-analytical-01.json",
-  "applies_to": [
-   "bank"
-  ],
-  "review_verdict": "NEEDS-REVIEW",
-  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
-  "review_batch": null,
-  "shuffle_required": false,
-  "is_previous_year": false,
-  "exam_year": null
- },
- {
   "id": "JOBQ-I446",
   "exam_canonical": "bank",
   "subject_canonical": "ICT and Computer",
@@ -890,44 +852,6 @@
   "correct_index": 2,
   "correct_answer": "@",
   "explanation": "Every email address contains the @ symbol.",
-  "source_status": "circular-citation-only",
-  "source_detail": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
-  "syllabus_source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
-  "tags": [
-   "bank",
-   "gk",
-   "ict",
-   "ict-computer"
-  ],
-  "source_stream": "bank",
-  "source_file": "bank-i-ict-analytical-01.json",
-  "applies_to": [
-   "bank"
-  ],
-  "review_verdict": "NEEDS-REVIEW",
-  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
-  "review_batch": null,
-  "shuffle_required": false,
-  "is_previous_year": false,
-  "exam_year": null
- },
- {
-  "id": "JOBQ-I465",
-  "exam_canonical": "bank",
-  "subject_canonical": "ICT and Computer",
-  "subject_slug": "ict-computer",
-  "topic": "ICT",
-  "difficulty": "easy",
-  "question": "What is the first computer in the world generally called?",
-  "options": [
-   "ENIAC",
-   "UNIVAC",
-   "IBM PC",
-   "EDVAC"
-  ],
-  "correct_index": 0,
-  "correct_answer": "ENIAC",
-  "explanation": "ENIAC is generally regarded as the first general-purpose electronic computer.",
   "source_status": "circular-citation-only",
   "source_detail": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
   "syllabus_source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",

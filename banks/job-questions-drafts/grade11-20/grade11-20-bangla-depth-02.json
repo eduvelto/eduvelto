@@ -798,44 +798,6 @@
     "exam_year": null
   },
   {
-    "id": "JOBQ-L372",
-    "exam_canonical": "grade11-20",
-    "subject_canonical": "Bangla",
-    "subject_slug": "bangla",
-    "topic": "এক কথায় প্রকাশ",
-    "difficulty": "easy",
-    "question": "'যা বলা হয়েছে' — এক কথায় কী হবে?",
-    "options": [
-      "অনুক্ত",
-      "উক্ত",
-      "কথিত",
-      "ভাষিত"
-    ],
-    "correct_index": 1,
-    "correct_answer": "উক্ত",
-    "explanation": "যা বলা হয়েছে — উক্ত।",
-    "source_status": "generic-textbook-mention-only",
-    "source_detail": "NCTB বাংলা ব্যাকরণ (নবম-দশম শ্রেণি) + বাংলা সাহিত্যের প্রমিত তথ্য",
-    "syllabus_source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)",
-    "tags": [
-      "bangla",
-      "grade11-20",
-      "এককথায়",
-      "ব্যাকরণ"
-    ],
-    "source_stream": "grade11-20",
-    "source_file": "grade11-20/grade11-20-bangla-depth-02.json",
-    "applies_to": [
-      "grade11-20"
-    ],
-    "review_verdict": "NEEDS-REVIEW",
-    "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
-    "review_batch": null,
-    "shuffle_required": false,
-    "is_previous_year": false,
-    "exam_year": null
-  },
-  {
     "id": "JOBQ-L373",
     "exam_canonical": "grade11-20",
     "subject_canonical": "Bangla",
@@ -852,44 +814,6 @@
     "correct_index": 1,
     "correct_answer": "দৃশ্য",
     "explanation": "যা দেখা যায় — দৃশ্য।",
-    "source_status": "generic-textbook-mention-only",
-    "source_detail": "NCTB বাংলা ব্যাকরণ (নবম-দশম শ্রেণি) + বাংলা সাহিত্যের প্রমিত তথ্য",
-    "syllabus_source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)",
-    "tags": [
-      "bangla",
-      "grade11-20",
-      "এককথায়",
-      "ব্যাকরণ"
-    ],
-    "source_stream": "grade11-20",
-    "source_file": "grade11-20/grade11-20-bangla-depth-02.json",
-    "applies_to": [
-      "grade11-20"
-    ],
-    "review_verdict": "NEEDS-REVIEW",
-    "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
-    "review_batch": null,
-    "shuffle_required": false,
-    "is_previous_year": false,
-    "exam_year": null
-  },
-  {
-    "id": "JOBQ-L374",
-    "exam_canonical": "grade11-20",
-    "subject_canonical": "Bangla",
-    "subject_slug": "bangla",
-    "topic": "এক কথায় প্রকাশ",
-    "difficulty": "medium",
-    "question": "'ইতিহাস জানেন যিনি' — এক কথায় কী হবে?",
-    "options": [
-      "ইতিহাসবিদ",
-      "ঐতিহাসিক",
-      "প্রত্নতাত্ত্বিক",
-      "গবেষক"
-    ],
-    "correct_index": 1,
-    "correct_answer": "ঐতিহাসিক",
-    "explanation": "ইতিহাস জানেন যিনি — ঐতিহাসিক।",
     "source_status": "generic-textbook-mention-only",
     "source_detail": "NCTB বাংলা ব্যাকরণ (নবম-দশম শ্রেণি) + বাংলা সাহিত্যের প্রমিত তথ্য",
     "syllabus_source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)",

@@ -280,46 +280,6 @@
     "_landing_shuffled": "eduvelto-landing-2026-11-27-v1"
   },
   {
-    "id": "JOBQ-D189",
-    "exam_canonical": "bcs",
-    "subject_canonical": "General Science",
-    "subject_slug": "general-science",
-    "topic": "রসায়ন — অম্ল-ক্ষার",
-    "difficulty": "medium",
-    "question": "বিশুদ্ধ পানির pH মান কত?",
-    "options": [
-      "৭",
-      "০",
-      "৯",
-      "৫"
-    ],
-    "correct_index": 0,
-    "correct_answer": "৭",
-    "explanation": "বিশুদ্ধ পানি নিরপেক্ষ; এর pH = ৭। pH ৭-এর কম হলে অম্লীয়, বেশি হলে ক্ষারীয়।",
-    "source_status": "generic-textbook-mention-only",
-    "source_detail": "NCTB Class 9-10 Science / Physics / Chemistry / Biology textbooks (NCTB) — standard facts",
-    "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-    "tags": [
-      "bcs",
-      "chemistry",
-      "general-science",
-      "ph",
-      "science"
-    ],
-    "source_stream": "bcs",
-    "source_file": "bcs-general-science-depth-01.json",
-    "applies_to": [
-      "bcs"
-    ],
-    "review_verdict": "NEEDS-REVIEW",
-    "review_reason": "Answer-position bias fixed by seeded shuffle (landing 27 Nov 2026, seed eduvelto-landing-2026-11-27-v1); options now ~25% per position. Content not yet substantively reviewed.",
-    "review_batch": null,
-    "shuffle_required": false,
-    "is_previous_year": false,
-    "exam_year": null,
-    "_landing_shuffled": "eduvelto-landing-2026-11-27-v1"
-  },
-  {
     "id": "JOBQ-D190",
     "exam_canonical": "bcs",
     "subject_canonical": "General Science",
@@ -503,47 +463,6 @@
       "bcs",
       "biology",
       "bones",
-      "general-science",
-      "human-body",
-      "science"
-    ],
-    "source_stream": "bcs",
-    "source_file": "bcs-general-science-depth-01.json",
-    "applies_to": [
-      "bcs"
-    ],
-    "review_verdict": "NEEDS-REVIEW",
-    "review_reason": "Answer-position bias fixed by seeded shuffle (landing 27 Nov 2026, seed eduvelto-landing-2026-11-27-v1); options now ~25% per position. Content not yet substantively reviewed.",
-    "review_batch": null,
-    "shuffle_required": false,
-    "is_previous_year": false,
-    "exam_year": null,
-    "_landing_shuffled": "eduvelto-landing-2026-11-27-v1"
-  },
-  {
-    "id": "JOBQ-D195",
-    "exam_canonical": "bcs",
-    "subject_canonical": "General Science",
-    "subject_slug": "general-science",
-    "topic": "জীববিজ্ঞান — মানবদেহ",
-    "difficulty": "medium",
-    "question": "মানুষের স্বাভাবিক রক্তচাপ কত?",
-    "options": [
-      "১৪০/৯০",
-      "১২০/৮০",
-      "১০০/৭০",
-      "১৬০/১০০"
-    ],
-    "correct_index": 1,
-    "correct_answer": "১২০/৮০",
-    "explanation": "প্রাপ্তবয়স্ক মানুষের স্বাভাবিক রক্তচাপ প্রায় ১২০/৮০ mmHg।",
-    "source_status": "generic-textbook-mention-only",
-    "source_detail": "NCTB Class 9-10 Science / Physics / Chemistry / Biology textbooks (NCTB) — standard facts",
-    "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-    "tags": [
-      "bcs",
-      "biology",
-      "blood-pressure",
       "general-science",
       "human-body",
       "science"

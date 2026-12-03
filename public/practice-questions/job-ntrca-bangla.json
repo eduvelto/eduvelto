@@ -6,7 +6,7 @@
   "examBn": "এনটিআরসিএ",
   "subject": "bangla",
   "subjectBn": "bangla",
-  "count": 267,
+  "count": 259,
   "questions": [
     {
       "id": "PYQ-NTRCA18-COL-002",
@@ -2655,33 +2655,6 @@
       "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
     },
     {
-      "id": "JOBQ-N577",
-      "questionText": "'অর্ধচন্দ্র' কোন সমাসের উদাহরণ?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "দ্বন্দ্ব"
-        },
-        {
-          "letter": "B",
-          "text": "কর্মধারয়"
-        },
-        {
-          "letter": "C",
-          "text": "দ্বিগু"
-        },
-        {
-          "letter": "D",
-          "text": "বহুব্রীহি"
-        }
-      ],
-      "correctLetter": "B",
-      "explanation": "অর্ধ যে চন্দ্র — কর্মধারয় সমাস।",
-      "topic": "সমাস",
-      "difficulty": "medium",
-      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
-    },
-    {
       "id": "JOBQ-N578",
       "questionText": "'যুগান্তর' কোন সমাসের উদাহরণ?",
       "options": [
@@ -2760,33 +2733,6 @@
       "explanation": "কাটার উপায় ছুরি — করণ কারক।",
       "topic": "কারক",
       "difficulty": "easy",
-      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
-    },
-    {
-      "id": "JOBQ-N581",
-      "questionText": "'ভয়ে কাঁপছে' — 'ভয়ে' কোন কারক?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "করণ"
-        },
-        {
-          "letter": "B",
-          "text": "অপাদান"
-        },
-        {
-          "letter": "C",
-          "text": "অধিকরণ"
-        },
-        {
-          "letter": "D",
-          "text": "সম্প্রদান"
-        }
-      ],
-      "correctLetter": "B",
-      "explanation": "ভয় হেতু কাঁপা — হেতু অর্থে অপাদান কারক।",
-      "topic": "কারক",
-      "difficulty": "medium",
       "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
     },
     {
@@ -3824,38 +3770,6 @@
       }
     },
     {
-      "id": "JOBQ-0290",
-      "questionText": "'যা কখনো নষ্ট হয় না' — এক কথায় কী হবে?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "অবিনাশী"
-        },
-        {
-          "letter": "B",
-          "text": "অক্ষয়"
-        },
-        {
-          "letter": "C",
-          "text": "অমর"
-        },
-        {
-          "letter": "D",
-          "text": "অবিনশ্বর"
-        }
-      ],
-      "correctLetter": "D",
-      "explanation": "'যা কখনো নষ্ট হয় না' = অবিনশ্বর।",
-      "topic": "বাক্য সংকোচন",
-      "difficulty": "medium",
-      "source": "NTRCA 18th Teacher Registration Preliminary Syllabus (ntrca.gov.bd) — 100 MCQ, 1 hr: Bangla 25, English 25, General Mathematics 25, General Knowledge 25; pass 40%",
-      "aiCheck": {
-        "status": "ai-checked",
-        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
-        "checkedAt": "2026-11-30T01:21:05.482Z"
-      }
-    },
-    {
       "id": "JOBQ-0291",
       "questionText": "'নদী' শব্দের সমার্থক শব্দ কোনটি?",
       "options": [
@@ -4724,33 +4638,6 @@
       "correctLetter": "D",
       "explanation": "পথ হতে ভ্রষ্ট — অপাদান তৎপুরুষ।",
       "topic": "সমাস",
-      "difficulty": "medium",
-      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%. 19th NTRCA 200-mark pattern UNVERIFIED — not used."
-    },
-    {
-      "id": "JOBQ-J025",
-      "questionText": "'আমাকে একটা কলম দাও।' — 'আমাকে' কোন কারক?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "করণকারক"
-        },
-        {
-          "letter": "B",
-          "text": "কর্মকারক"
-        },
-        {
-          "letter": "C",
-          "text": "কর্তৃকারক"
-        },
-        {
-          "letter": "D",
-          "text": "সম্প্রদান কারক"
-        }
-      ],
-      "correctLetter": "B",
-      "explanation": "'আমাকে' ক্রিয়ার কর্ম — কর্মকারক।",
-      "topic": "কারক",
       "difficulty": "medium",
       "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%. 19th NTRCA 200-mark pattern UNVERIFIED — not used."
     },
@@ -6510,33 +6397,6 @@
       "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%. 19th NTRCA 200-mark pattern UNVERIFIED — not used."
     },
     {
-      "id": "JOBQ-J091",
-      "questionText": "'যার তুলনা নেই' — এক কথায় কী হবে?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "অতুলনীয়"
-        },
-        {
-          "letter": "B",
-          "text": "অনুপম"
-        },
-        {
-          "letter": "C",
-          "text": "শ্রেষ্ঠ"
-        },
-        {
-          "letter": "D",
-          "text": "অদ্বিতীয়"
-        }
-      ],
-      "correctLetter": "A",
-      "explanation": "যার তুলনা নেই = অতুলনীয়।",
-      "topic": "বাক্য সংকোচন",
-      "difficulty": "medium",
-      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%. 19th NTRCA 200-mark pattern UNVERIFIED — not used."
-    },
-    {
       "id": "JOBQ-J092",
       "questionText": "'যা জয় করা যায় না' — এক কথায় কী হবে?",
       "options": [
@@ -6591,33 +6451,6 @@
       "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%. 19th NTRCA 200-mark pattern UNVERIFIED — not used."
     },
     {
-      "id": "JOBQ-J094",
-      "questionText": "'পড়ার যোগ্য' — এক কথায় কী হবে?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "পাঠ"
-        },
-        {
-          "letter": "B",
-          "text": "পুস্তক"
-        },
-        {
-          "letter": "C",
-          "text": "পঠনীয়"
-        },
-        {
-          "letter": "D",
-          "text": "পাঠ্য"
-        }
-      ],
-      "correctLetter": "D",
-      "explanation": "পড়ার যোগ্য = পাঠ্য।",
-      "topic": "বাক্য সংকোচন",
-      "difficulty": "medium",
-      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%. 19th NTRCA 200-mark pattern UNVERIFIED — not used."
-    },
-    {
       "id": "JOBQ-J095",
       "questionText": "‘যা চিরকাল থাকে’ — এক কথায় কী হবে?",
       "options": [
@@ -6640,33 +6473,6 @@
       ],
       "correctLetter": "A",
       "explanation": "‘যা চিরকাল থাকে’ তাকে এক কথায় ‘চিরন্তন’ বলে।",
-      "topic": "বাক্য সংকোচন",
-      "difficulty": "medium",
-      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%. 19th NTRCA 200-mark pattern UNVERIFIED — not used."
-    },
-    {
-      "id": "JOBQ-J096",
-      "questionText": "'যার শেষ নেই' — এক কথায় কী হবে?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "অনন্ত"
-        },
-        {
-          "letter": "B",
-          "text": "অফুরন্ত"
-        },
-        {
-          "letter": "C",
-          "text": "অসীম"
-        },
-        {
-          "letter": "D",
-          "text": "অনাদি"
-        }
-      ],
-      "correctLetter": "A",
-      "explanation": "যার শেষ নেই = অনন্ত।",
       "topic": "বাক্য সংকোচন",
       "difficulty": "medium",
       "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%. 19th NTRCA 200-mark pattern UNVERIFIED — not used."
@@ -7180,33 +6986,6 @@
       ],
       "correctLetter": "B",
       "explanation": "চর্যাপদ আবিষ্কার করেন হরপ্রসাদ শাস্ত্রী (১৯০৭)।",
-      "topic": "সাহিত্য",
-      "difficulty": "medium",
-      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%. 19th NTRCA 200-mark pattern UNVERIFIED — not used."
-    },
-    {
-      "id": "JOBQ-J117",
-      "questionText": "বাংলা সাহিত্যের প্রথম উপন্যাস কোনটি?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "আলালের ঘরের দুলাল"
-        },
-        {
-          "letter": "B",
-          "text": "কপালকুণ্ডলা"
-        },
-        {
-          "letter": "C",
-          "text": "দুর্গেশনন্দিনী"
-        },
-        {
-          "letter": "D",
-          "text": "পথের পাঁচালী"
-        }
-      ],
-      "correctLetter": "A",
-      "explanation": "প্যারীচাঁদ মিত্রের 'আলালের ঘরের দুলাল' বাংলা সাহিত্যের প্রথম উপন্যাস।",
       "topic": "সাহিত্য",
       "difficulty": "medium",
       "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%. 19th NTRCA 200-mark pattern UNVERIFIED — not used."

@@ -6,7 +6,7 @@
   "examBn": "বিসিএস",
   "subject": "Geography, Environment and Disaster Management",
   "subjectBn": "ভূগোল, পরিবেশ ও দুর্যোগ ব্যবস্থাপনা",
-  "count": 139,
+  "count": 125,
   "questions": [
     {
       "id": "JOBQ-D220",
@@ -612,38 +612,6 @@
       }
     },
     {
-      "id": "JOBQ-D573",
-      "questionText": "বাংলাদেশের দীর্ঘতম নদী কোনটি?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "ব্রহ্মপুত্র"
-        },
-        {
-          "letter": "B",
-          "text": "পদ্মা"
-        },
-        {
-          "letter": "C",
-          "text": "মেঘনা"
-        },
-        {
-          "letter": "D",
-          "text": "যমুনা"
-        }
-      ],
-      "correctLetter": "A",
-      "explanation": "ব্রহ্মপুত্র বাংলাদেশের দীর্ঘতম নদী; বাংলাদেশে এটি যমুনা নামে প্রবাহিত হয়।",
-      "topic": "বাংলাদেশের ভূগোল",
-      "difficulty": "medium",
-      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-      "aiCheck": {
-        "status": "ai-checked",
-        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
-        "checkedAt": "2026-11-30T02:17:36.213Z"
-      }
-    },
-    {
       "id": "JOBQ-D574",
       "questionText": "বাংলাদেশে মৌসুমি বায়ু কোন দিক থেকে আসে?",
       "options": [
@@ -932,38 +900,6 @@
       }
     },
     {
-      "id": "JOBQ-D583",
-      "questionText": "গ্রিনহাউস গ্যাসের মধ্যে প্রধান কোনটি?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "কার্বন ডাইঅক্সাইড"
-        },
-        {
-          "letter": "B",
-          "text": "অক্সিজেন"
-        },
-        {
-          "letter": "C",
-          "text": "নাইট্রোজেন"
-        },
-        {
-          "letter": "D",
-          "text": "হাইড্রোজেন"
-        }
-      ],
-      "correctLetter": "A",
-      "explanation": "কার্বন ডাইঅক্সাইড প্রধান গ্রিনহাউস গ্যাস; মিথেন ও নাইট্রাস অক্সাইডও গ্রিনহাউস গ্যাস।",
-      "topic": "পরিবেশ",
-      "difficulty": "medium",
-      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-      "aiCheck": {
-        "status": "ai-checked",
-        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
-        "checkedAt": "2026-11-30T02:17:38.146Z"
-      }
-    },
-    {
       "id": "JOBQ-H820",
       "questionText": "বাংলাদেশের শীতলতম মাস কোনটি?",
       "options": [
@@ -1052,38 +988,6 @@
       "explanation": "জানুয়ারি বাংলাদেশের সবচেয়ে শীতল মাস।",
       "topic": "বাংলাদেশ — জলবায়ু",
       "difficulty": "easy",
-      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-      "aiCheck": {
-        "status": "ai-checked",
-        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
-        "checkedAt": "2026-11-30T03:33:37.515Z"
-      }
-    },
-    {
-      "id": "JOBQ-H823",
-      "questionText": "বাংলাদেশে সবচেয়ে বেশি বৃষ্টিপাত হয় কোন অঞ্চলে?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "রাজশাহী"
-        },
-        {
-          "letter": "B",
-          "text": "সিলেট (শ্রীমঙ্গল/লালখান)"
-        },
-        {
-          "letter": "C",
-          "text": "ঢাকা"
-        },
-        {
-          "letter": "D",
-          "text": "খুলনা"
-        }
-      ],
-      "correctLetter": "B",
-      "explanation": "সিলেট অঞ্চলে সবচেয়ে বেশি বৃষ্টিপাত হয়।",
-      "topic": "বাংলাদেশ — জলবায়ু",
-      "difficulty": "medium",
       "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
       "aiCheck": {
         "status": "ai-checked",
@@ -1663,70 +1567,6 @@
       }
     },
     {
-      "id": "JOBQ-H842",
-      "questionText": "বিশ্বের বৃহত্তম বনভূমি কোন মহাদেশে?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "এশিয়া"
-        },
-        {
-          "letter": "B",
-          "text": "উত্তর আমেরিকা"
-        },
-        {
-          "letter": "C",
-          "text": "দক্ষিণ আমেরিকা (আমাজন)"
-        },
-        {
-          "letter": "D",
-          "text": "আফ্রিকা"
-        }
-      ],
-      "correctLetter": "C",
-      "explanation": "আমাজন বন দক্ষিণ আমেরিকায় অবস্থিত।",
-      "topic": "বিশ্ব ভূগোল — বন",
-      "difficulty": "easy",
-      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-      "aiCheck": {
-        "status": "ai-checked",
-        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
-        "checkedAt": "2026-11-30T03:34:08.013Z"
-      }
-    },
-    {
-      "id": "JOBQ-H843",
-      "questionText": "বাংলাদেশের বনভূমির পরিমাণ মোট আয়তনের প্রায় কত শতাংশ?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "প্রায় ৩০%"
-        },
-        {
-          "letter": "B",
-          "text": "প্রায় ১৭%"
-        },
-        {
-          "letter": "C",
-          "text": "প্রায় ২৫%"
-        },
-        {
-          "letter": "D",
-          "text": "প্রায় ১০%"
-        }
-      ],
-      "correctLetter": "B",
-      "explanation": "বাংলাদেশের বনভূমি মোট আয়তনের প্রায় ১৭%।",
-      "topic": "বাংলাদেশ — বন",
-      "difficulty": "medium",
-      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-      "aiCheck": {
-        "status": "ai-checked",
-        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
-        "checkedAt": "2026-11-30T03:34:08.013Z"
-      }
-    },
-    {
       "id": "JOBQ-H844",
       "questionText": "বাংলাদেশের বৃহত্তম বন কোনটি?",
       "options": [
@@ -1820,38 +1660,6 @@
         "status": "ai-checked",
         "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
         "checkedAt": "2026-11-30T03:34:08.013Z"
-      }
-    },
-    {
-      "id": "JOBQ-H847",
-      "questionText": "বাংলাদেশের একমাত্র জলপ্রপাত কোনটি?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "হামহাম"
-        },
-        {
-          "letter": "B",
-          "text": "মাধবকুণ্ড জলপ্রপাত"
-        },
-        {
-          "letter": "C",
-          "text": "নাফাখুম"
-        },
-        {
-          "letter": "D",
-          "text": "সাজেক"
-        }
-      ],
-      "correctLetter": "B",
-      "explanation": "মাধবকুণ্ড বাংলাদেশের বৃহত্তম জলপ্রপাত হিসেবে পরিচিত।",
-      "topic": "বাংলাদেশ — জলপ্রপাত",
-      "difficulty": "medium",
-      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-      "aiCheck": {
-        "status": "ai-checked",
-        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
-        "checkedAt": "2026-11-30T03:34:30.326Z"
       }
     },
     {
@@ -2399,38 +2207,6 @@
       }
     },
     {
-      "id": "JOBQ-H865",
-      "questionText": "আর্সেনিক দূষণ বাংলাদেশের কোন অঞ্চলে বেশি?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "উত্তরাঞ্চল"
-        },
-        {
-          "letter": "B",
-          "text": "পার্বত্য অঞ্চল"
-        },
-        {
-          "letter": "C",
-          "text": "পূর্বাঞ্চল"
-        },
-        {
-          "letter": "D",
-          "text": "দক্ষিণ-পশ্চিমাঞ্চল"
-        }
-      ],
-      "correctLetter": "D",
-      "explanation": "দক্ষিণ-পশ্চিমাঞ্চলের ভূগর্ভস্থ পানিতে আর্সেনিক বেশি।",
-      "topic": "পরিবেশ — দূষণ",
-      "difficulty": "medium",
-      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-      "aiCheck": {
-        "status": "ai-checked",
-        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
-        "checkedAt": "2026-11-30T03:34:41.231Z"
-      }
-    },
-    {
       "id": "JOBQ-H866",
       "questionText": "বাংলাদেশের একমাত্র ম্যানগ্রোভ বন কোনটি?",
       "options": [
@@ -2719,33 +2495,6 @@
       }
     },
     {
-      "id": "JOBQ-H875",
-      "questionText": "বাংলাদেশের বৃহত্তম প্রাকৃতিক হ্রদ কোনটি?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "হাকালুকি হাওর"
-        },
-        {
-          "letter": "B",
-          "text": "বগা লেক"
-        },
-        {
-          "letter": "C",
-          "text": "কাপ্তাই হ্রদ"
-        },
-        {
-          "letter": "D",
-          "text": "টাঙ্গুয়ার হাওর"
-        }
-      ],
-      "correctLetter": "B",
-      "explanation": "বগা লেক বাংলাদেশের বৃহত্তম প্রাকৃতিক হ্রদগুলোর একটি।",
-      "topic": "বাংলাদেশ — হ্রদ",
-      "difficulty": "hard",
-      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
-    },
-    {
       "id": "JOBQ-H876",
       "questionText": "বগা লেক কোন জেলায় অবস্থিত?",
       "options": [
@@ -2935,65 +2684,6 @@
         "status": "ai-checked",
         "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
         "checkedAt": "2026-11-30T03:34:47.996Z"
-      }
-    },
-    {
-      "id": "JOBQ-H882",
-      "questionText": "বাংলাদেশের সবচেয়ে উঁচু স্থান কোনটি?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "সাকা হাফং"
-        },
-        {
-          "letter": "B",
-          "text": "চিম্বুক"
-        },
-        {
-          "letter": "C",
-          "text": "তাজিংডং"
-        },
-        {
-          "letter": "D",
-          "text": "কেওক্রাডং"
-        }
-      ],
-      "correctLetter": "C",
-      "explanation": "তাজিংডং (প্রায় ১,২৮০ মিটার) বাংলাদেশের সবচেয়ে উঁচু স্থান।",
-      "topic": "বাংলাদেশ — পর্বত",
-      "difficulty": "medium",
-      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
-    },
-    {
-      "id": "JOBQ-H883",
-      "questionText": "বাংলাদেশের সবচেয়ে নিচু স্থান কোনটি?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "ঢাকা"
-        },
-        {
-          "letter": "B",
-          "text": "সমুদ্রপৃষ্ঠের কাছাকাছি উপকূলীয় অঞ্চল"
-        },
-        {
-          "letter": "C",
-          "text": "সিলেট"
-        },
-        {
-          "letter": "D",
-          "text": "রংপুর"
-        }
-      ],
-      "correctLetter": "B",
-      "explanation": "বাংলাদেশের উপকূলীয় অঞ্চল সমুদ্রপৃষ্ঠের কাছাকাছি নিচু ভূমি।",
-      "topic": "বাংলাদেশ — ভূমি",
-      "difficulty": "easy",
-      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-      "aiCheck": {
-        "status": "ai-checked",
-        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
-        "checkedAt": "2026-11-30T03:34:54.448Z"
       }
     },
     {
@@ -3317,38 +3007,6 @@
       }
     },
     {
-      "id": "JOBQ-H894",
-      "questionText": "বিশ্বের বৃহত্তম ব-দ্বীপ কোন দেশে অবস্থিত?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "মিসর"
-        },
-        {
-          "letter": "B",
-          "text": "ভিয়েতনাম"
-        },
-        {
-          "letter": "C",
-          "text": "বাংলাদেশ"
-        },
-        {
-          "letter": "D",
-          "text": "ভারত"
-        }
-      ],
-      "correctLetter": "C",
-      "explanation": "গঙ্গা-ব্রহ্মপুত্র ব-দ্বীপ বাংলাদেশে অবস্থিত।",
-      "topic": "বিশ্ব ভূগোল — ব-দ্বীপ",
-      "difficulty": "easy",
-      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-      "aiCheck": {
-        "status": "ai-checked",
-        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
-        "checkedAt": "2026-11-30T03:34:59.735Z"
-      }
-    },
-    {
       "id": "JOBQ-H895",
       "questionText": "বাংলাদেশকে 'নদীমাতৃক দেশ' বলা হয় কেন?",
       "options": [
@@ -3378,38 +3036,6 @@
         "status": "ai-checked",
         "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
         "checkedAt": "2026-11-30T03:34:59.735Z"
-      }
-    },
-    {
-      "id": "JOBQ-H896",
-      "questionText": "বাংলাদেশে মোট কয়টি নদী আছে (প্রায়)?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "প্রায় ৭০০টি"
-        },
-        {
-          "letter": "B",
-          "text": "প্রায় ১০০টি"
-        },
-        {
-          "letter": "C",
-          "text": "প্রায় ৩০০টি"
-        },
-        {
-          "letter": "D",
-          "text": "প্রায় ১০০০টি"
-        }
-      ],
-      "correctLetter": "A",
-      "explanation": "বাংলাদেশে প্রায় ৭০০টি নদ-নদী আছে।",
-      "topic": "বাংলাদেশ — নদী",
-      "difficulty": "medium",
-      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-      "aiCheck": {
-        "status": "ai-checked",
-        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
-        "checkedAt": "2026-11-30T03:35:05.452Z"
       }
     },
     {
@@ -3468,38 +3094,6 @@
       "correctLetter": "C",
       "explanation": "বান্দরবান অঞ্চলে পাহাড়ি ঝরনা বেশি।",
       "topic": "বাংলাদেশ — ভূমি",
-      "difficulty": "medium",
-      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-      "aiCheck": {
-        "status": "ai-checked",
-        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
-        "checkedAt": "2026-11-30T03:35:05.452Z"
-      }
-    },
-    {
-      "id": "JOBQ-H899",
-      "questionText": "বাংলাদেশের সবচেয়ে বড় ঝরনা কোনটি?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "জাদিপাই"
-        },
-        {
-          "letter": "B",
-          "text": "মাধবকুণ্ড"
-        },
-        {
-          "letter": "C",
-          "text": "নাফাখুম"
-        },
-        {
-          "letter": "D",
-          "text": "হামহাম"
-        }
-      ],
-      "correctLetter": "B",
-      "explanation": "মাধবকুণ্ড বাংলাদেশের বৃহত্তম জলপ্রপাত।",
-      "topic": "বাংলাদেশ — জলপ্রপাত",
       "difficulty": "medium",
       "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
       "aiCheck": {
@@ -3981,38 +3575,6 @@
       "explanation": "দোয়েল সারা দেশেই দেখা যায়।",
       "topic": "বাংলাদেশ — বন্যপ্রাণী",
       "difficulty": "easy",
-      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-      "aiCheck": {
-        "status": "ai-checked",
-        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
-        "checkedAt": "2026-11-30T03:35:17.155Z"
-      }
-    },
-    {
-      "id": "JOBQ-H915",
-      "questionText": "বাংলাদেশের ইলিশ মাছের প্রধান প্রজনন ক্ষেত্র কোনটি?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "সুরমা"
-        },
-        {
-          "letter": "B",
-          "text": "পদ্মা-মেঘনা মোহনা"
-        },
-        {
-          "letter": "C",
-          "text": "কর্ণফুলী"
-        },
-        {
-          "letter": "D",
-          "text": "তিস্তা"
-        }
-      ],
-      "correctLetter": "B",
-      "explanation": "পদ্মা-মেঘনা মোহনা ইলিশের প্রধান প্রজনন ক্ষেত্র।",
-      "topic": "বাংলাদেশ — মৎস্য",
-      "difficulty": "medium",
       "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
       "aiCheck": {
         "status": "ai-checked",

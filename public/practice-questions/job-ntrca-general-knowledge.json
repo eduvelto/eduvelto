@@ -6,7 +6,7 @@
   "examBn": "এনটিআরসিএ",
   "subject": "general-knowledge",
   "subjectBn": "general-knowledge",
-  "count": 212,
+  "count": 207,
   "questions": [
     {
       "id": "PYQ-NTRCA18-COL-076",
@@ -1224,33 +1224,6 @@
       "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
     },
     {
-      "id": "PYQ-NTRCA18-SCH-077",
-      "questionText": "বাংলাদেশের বৃহত্তম ব-দ্বীপ কোন জেলা?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "ভোলা"
-        },
-        {
-          "letter": "B",
-          "text": "সাতক্ষীরা"
-        },
-        {
-          "letter": "C",
-          "text": "চাঁদপুর"
-        },
-        {
-          "letter": "D",
-          "text": "নোয়াখালী"
-        }
-      ],
-      "correctLetter": "A",
-      "explanation": "ভোলা দেশের বৃহত্তম দ্বীপ-জেলা।",
-      "topic": "general-knowledge",
-      "difficulty": "medium",
-      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
-    },
-    {
       "id": "PYQ-NTRCA18-SCH-078",
       "questionText": "কোন সাময়িকী প্রধানমন্ত্রী শেখ হাসিনাকে এশিয়ার আয়রন লেডি খেতাবে ভূষিত করে?",
       "options": [
@@ -2033,38 +2006,6 @@
       "correctLetter": "B",
       "explanation": "আন্তর্জাতিক আদালত নেদারল্যান্ডসের হেগ শহরে অবস্থিত।",
       "topic": "আন্তর্জাতিক আদালত",
-      "difficulty": "medium",
-      "source": "NTRCA 18th Teacher Registration Preliminary Syllabus (ntrca.gov.bd) — 100 MCQ, 1 hr: Bangla 25, English 25, General Mathematics 25, General Knowledge 25; pass 40%",
-      "aiCheck": {
-        "status": "ai-checked",
-        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
-        "checkedAt": "2026-11-30T01:25:06.306Z"
-      }
-    },
-    {
-      "id": "JOBQ-0336",
-      "questionText": "নোবেল পুরস্কার কোন দেশ থেকে দেওয়া হয়?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "যুক্তরাষ্ট্র"
-        },
-        {
-          "letter": "B",
-          "text": "সুইডেন"
-        },
-        {
-          "letter": "C",
-          "text": "যুক্তরাজ্য"
-        },
-        {
-          "letter": "D",
-          "text": "ফ্রান্স"
-        }
-      ],
-      "correctLetter": "B",
-      "explanation": "নোবেল পুরস্কার সুইডেন থেকে দেওয়া হয়; শুধু শান্তি পুরস্কার নরওয়ে থেকে দেওয়া হয়।",
-      "topic": "নোবেল পুরস্কার",
       "difficulty": "medium",
       "source": "NTRCA 18th Teacher Registration Preliminary Syllabus (ntrca.gov.bd) — 100 MCQ, 1 hr: Bangla 25, English 25, General Mathematics 25, General Knowledge 25; pass 40%",
       "aiCheck": {
@@ -2991,33 +2932,6 @@
       "correctLetter": "A",
       "explanation": "বঙ্গবন্ধুর ৭ মার্চের ভাষণ প্রায় ১৯ মিনিটের ছিল; এটি ১৯৭১ সালের ৭ মার্চ ঢাকার রেসকোর্স ময়দানে দেওয়া হয়।",
       "topic": "মুক্তিযুদ্ধ",
-      "difficulty": "medium",
-      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
-    },
-    {
-      "id": "JOBQ-N694",
-      "questionText": "বাংলাদেশের প্রথম পররাষ্ট্রমন্ত্রী কে ছিলেন?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "আবদুস সামাদ আজাদ"
-        },
-        {
-          "letter": "B",
-          "text": "তাজউদ্দীন আহমদ"
-        },
-        {
-          "letter": "C",
-          "text": "কামাল হোসেন"
-        },
-        {
-          "letter": "D",
-          "text": "সৈয়দ নজরুল ইসলাম"
-        }
-      ],
-      "correctLetter": "A",
-      "explanation": "বাংলাদেশের প্রথম পররাষ্ট্রমন্ত্রী ছিলেন আবদুস সামাদ আজাদ।",
-      "topic": "বাংলাদেশের ইতিহাস",
       "difficulty": "medium",
       "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20"
     },
@@ -5393,60 +5307,6 @@
       ],
       "correctLetter": "A",
       "explanation": "প্রাপ্তবয়স্ক মানুষের দেহে হাড় ২০৬টি।",
-      "topic": "বিজ্ঞান",
-      "difficulty": "medium",
-      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Knowledge 25: Bangladesh-related topics, international topics and current events, science, technology, environment and diseases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
-    },
-    {
-      "id": "JOBQ-J386",
-      "questionText": "মানবদেহের স্বাভাবিক তাপমাত্রা কত?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "১০০° ফারেনহাইট"
-        },
-        {
-          "letter": "B",
-          "text": "৯৬.৪° ফারেনহাইট"
-        },
-        {
-          "letter": "C",
-          "text": "৯৮.৪° ফারেনহাইট"
-        },
-        {
-          "letter": "D",
-          "text": "৯৮.৬° সেলসিয়াস"
-        }
-      ],
-      "correctLetter": "C",
-      "explanation": "মানবদেহের স্বাভাবিক তাপমাত্রা ৯৮.৪° ফারেনহাইট (৩৭° সেলসিয়াস)।",
-      "topic": "বিজ্ঞান",
-      "difficulty": "easy",
-      "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Knowledge 25: Bangladesh-related topics, international topics and current events, science, technology, environment and diseases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."
-    },
-    {
-      "id": "JOBQ-J387",
-      "questionText": "বিদ্যুৎ বাল্ব আবিষ্কার করেন কে?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "টমাস আলভা এডিসন"
-        },
-        {
-          "letter": "B",
-          "text": "মাইকেল ফ্যারাডে"
-        },
-        {
-          "letter": "C",
-          "text": "আইজাক নিউটন"
-        },
-        {
-          "letter": "D",
-          "text": "গ্যালিলিও গ্যালিলি"
-        }
-      ],
-      "correctLetter": "A",
-      "explanation": "বিদ্যুৎ বাল্ব আবিষ্কার করেন টমাস আলভা এডিসন।",
       "topic": "বিজ্ঞান",
       "difficulty": "medium",
       "source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — General Knowledge 25: Bangladesh-related topics, international topics and current events, science, technology, environment and diseases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used."

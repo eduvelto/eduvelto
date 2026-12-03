@@ -149,30 +149,6 @@
     "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
-    "id": "PYQ-BCS45-065",
-    "exam_canonical": "bcs",
-    "subject_canonical": "english",
-    "topic": "English",
-    "difficulty": "medium",
-    "question": "Put the right word in the blank.",
-    "options": [
-      "abattoir",
-      "acme",
-      "admonish",
-      "abdicate"
-    ],
-    "correct_index": 1,
-    "explanation": "",
-    "syllabus_source": "45th BCS Preliminary, 2023",
-    "source_detail": "45th BCS Preliminary, 2023, question 65",
-    "source": "45th BCS Preliminary, 2023 — https://www.prottoyacademy.com/-19-05-2023-2023 (options + marked key); cross-checked against https://jobstestbd.com/45-bcs-question-solved-2023/ and https://bdresults24.com/45th-bcs-preli-question-with-solution-2023/",
-    "source_status": "mirror-not-official",
-    "source_note": "mirror-not-official",
-    "review_verdict": "NEEDS-REVIEW",
-    "is_previous_year": true,
-    "exam_year": 2023
-  },
-  {
     "id": "PYQ-BCS45-064",
     "exam_canonical": "bcs",
     "subject_canonical": "english",
@@ -873,30 +849,6 @@
     "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
-    "id": "PYQ-BCS45-181",
-    "exam_canonical": "bcs",
-    "subject_canonical": "mental-ability",
-    "topic": "Mental Ability",
-    "difficulty": "medium",
-    "question": "কোনটি ভারসাম্যপূর্ণ অবস্থা?",
-    "options": [
-      "(ক)",
-      "(খ)",
-      "(গ)",
-      "(ঘ)"
-    ],
-    "correct_index": 0,
-    "explanation": "",
-    "syllabus_source": "45th BCS Preliminary, 2023",
-    "source_detail": "45th BCS Preliminary, 2023, question 181",
-    "source": "45th BCS Preliminary, 2023 — https://www.prottoyacademy.com/-19-05-2023-2023 (options + marked key); cross-checked against https://jobstestbd.com/45-bcs-question-solved-2023/ and https://bdresults24.com/45th-bcs-preli-question-with-solution-2023/",
-    "source_status": "mirror-not-official",
-    "source_note": "mirror-not-official",
-    "review_verdict": "NEEDS-REVIEW",
-    "is_previous_year": true,
-    "exam_year": 2023
-  },
-  {
     "id": "PYQ-BCS45-190",
     "exam_canonical": "bcs",
     "subject_canonical": "mental-ability",
@@ -963,30 +915,6 @@
     "explanation": "",
     "syllabus_source": "45th BCS Preliminary, 2023",
     "source_detail": "45th BCS Preliminary, 2023, question 188",
-    "source": "45th BCS Preliminary, 2023 — https://www.prottoyacademy.com/-19-05-2023-2023 (options + marked key); cross-checked against https://jobstestbd.com/45-bcs-question-solved-2023/ and https://bdresults24.com/45th-bcs-preli-question-with-solution-2023/",
-    "source_status": "mirror-not-official",
-    "source_note": "mirror-not-official",
-    "review_verdict": "NEEDS-REVIEW",
-    "is_previous_year": true,
-    "exam_year": 2023
-  },
-  {
-    "id": "PYQ-BCS45-185",
-    "exam_canonical": "bcs",
-    "subject_canonical": "mental-ability",
-    "topic": "Mental Ability",
-    "difficulty": "medium",
-    "question": "যদি চ x G = ৪২ হয় তবে J × ট = ?",
-    "options": [
-      "১২০",
-      "৯২",
-      "১১৫",
-      "১১০"
-    ],
-    "correct_index": 3,
-    "explanation": "",
-    "syllabus_source": "45th BCS Preliminary, 2023",
-    "source_detail": "45th BCS Preliminary, 2023, question 185",
     "source": "45th BCS Preliminary, 2023 — https://www.prottoyacademy.com/-19-05-2023-2023 (options + marked key); cross-checked against https://jobstestbd.com/45-bcs-question-solved-2023/ and https://bdresults24.com/45th-bcs-preli-question-with-solution-2023/",
     "source_status": "mirror-not-official",
     "source_note": "mirror-not-official",
@@ -1094,30 +1022,6 @@
     "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
-    "id": "PYQ-BCS45-178",
-    "exam_canonical": "bcs",
-    "subject_canonical": "mental-ability",
-    "topic": "Mental Ability",
-    "difficulty": "medium",
-    "question": "মনে কর প্রথম দুটি উক্তি সত্য। তবে শেষের উক্তিটি -",
-    "options": [
-      "সত্য",
-      "মিথ্যা",
-      "অনিশ্চিত",
-      "আংশিক সত্য"
-    ],
-    "correct_index": 2,
-    "explanation": "",
-    "syllabus_source": "45th BCS Preliminary, 2023",
-    "source_detail": "45th BCS Preliminary, 2023, question 178",
-    "source": "45th BCS Preliminary, 2023 — https://www.prottoyacademy.com/-19-05-2023-2023 (options + marked key); cross-checked against https://jobstestbd.com/45-bcs-question-solved-2023/ and https://bdresults24.com/45th-bcs-preli-question-with-solution-2023/",
-    "source_status": "mirror-not-official",
-    "source_note": "mirror-not-official",
-    "review_verdict": "NEEDS-REVIEW",
-    "is_previous_year": true,
-    "exam_year": 2023
-  },
-  {
     "id": "PYQ-BCS45-177",
     "exam_canonical": "bcs",
     "subject_canonical": "mental-ability",
@@ -1141,30 +1045,6 @@
     "is_previous_year": true,
     "exam_year": 2023,
     "explanation_source": "ai-drafted-2026-11-29-unverified"
-  },
-  {
-    "id": "PYQ-BCS45-176",
-    "exam_canonical": "bcs",
-    "subject_canonical": "mental-ability",
-    "topic": "Mental Ability",
-    "difficulty": "medium",
-    "question": "কোন সংখ্যাটি পরে আসবে?৪ ২ ১ ১২ ১৪ ??",
-    "options": [
-      "১৮",
-      "১৪",
-      "১৫",
-      "১৬"
-    ],
-    "correct_index": 0,
-    "explanation": "",
-    "syllabus_source": "45th BCS Preliminary, 2023",
-    "source_detail": "45th BCS Preliminary, 2023, question 176",
-    "source": "45th BCS Preliminary, 2023 — https://www.prottoyacademy.com/-19-05-2023-2023 (options + marked key); cross-checked against https://jobstestbd.com/45-bcs-question-solved-2023/ and https://bdresults24.com/45th-bcs-preli-question-with-solution-2023/",
-    "source_status": "mirror-not-official",
-    "source_note": "mirror-not-official",
-    "review_verdict": "NEEDS-REVIEW",
-    "is_previous_year": true,
-    "exam_year": 2023
   },
   {
     "id": "PYQ-BCS45-150",
@@ -2289,30 +2169,6 @@
     "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
-    "id": "PYQ-BCS45-169",
-    "exam_canonical": "bcs",
-    "subject_canonical": "mathematics",
-    "topic": "Mathematics",
-    "difficulty": "medium",
-    "question": "13,-1,3 .... ধারাটির পঞ্চম পদ কত?",
-    "options": [
-      "-3",
-      "9",
-      "-93",
-      "33"
-    ],
-    "correct_index": 3,
-    "explanation": "",
-    "syllabus_source": "45th BCS Preliminary, 2023",
-    "source_detail": "45th BCS Preliminary, 2023, question 169",
-    "source": "45th BCS Preliminary, 2023 — https://www.prottoyacademy.com/-19-05-2023-2023 (options + marked key); cross-checked against https://jobstestbd.com/45-bcs-question-solved-2023/ and https://bdresults24.com/45th-bcs-preli-question-with-solution-2023/",
-    "source_status": "mirror-not-official",
-    "source_note": "mirror-not-official",
-    "review_verdict": "NEEDS-REVIEW",
-    "is_previous_year": true,
-    "exam_year": 2023
-  },
-  {
     "id": "PYQ-BCS45-168",
     "exam_canonical": "bcs",
     "subject_canonical": "mathematics",
@@ -2329,30 +2185,6 @@
     "explanation": "",
     "syllabus_source": "45th BCS Preliminary, 2023",
     "source_detail": "45th BCS Preliminary, 2023, question 168",
-    "source": "45th BCS Preliminary, 2023 — https://www.prottoyacademy.com/-19-05-2023-2023 (options + marked key); cross-checked against https://jobstestbd.com/45-bcs-question-solved-2023/ and https://bdresults24.com/45th-bcs-preli-question-with-solution-2023/",
-    "source_status": "mirror-not-official",
-    "source_note": "mirror-not-official",
-    "review_verdict": "NEEDS-REVIEW",
-    "is_previous_year": true,
-    "exam_year": 2023
-  },
-  {
-    "id": "PYQ-BCS45-167",
-    "exam_canonical": "bcs",
-    "subject_canonical": "mathematics",
-    "topic": "Mathematics",
-    "difficulty": "medium",
-    "question": "যদি logab + logba +=log(a+b) হয় তবে -",
-    "options": [
-      "a + b = 1",
-      "a - b = 1",
-      "a = b",
-      "a2-b2=1"
-    ],
-    "correct_index": 0,
-    "explanation": "",
-    "syllabus_source": "45th BCS Preliminary, 2023",
-    "source_detail": "45th BCS Preliminary, 2023, question 167",
     "source": "45th BCS Preliminary, 2023 — https://www.prottoyacademy.com/-19-05-2023-2023 (options + marked key); cross-checked against https://jobstestbd.com/45-bcs-question-solved-2023/ and https://bdresults24.com/45th-bcs-preli-question-with-solution-2023/",
     "source_status": "mirror-not-official",
     "source_note": "mirror-not-official",
@@ -3506,31 +3338,6 @@
     "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
-    "id": "PYQ-BCS45-080",
-    "exam_canonical": "bcs",
-    "subject_canonical": "bangladesh-affairs",
-    "topic": "Bangladesh Affairs",
-    "difficulty": "medium",
-    "question": "বাংলাদেশের কয়টি জেলার সাথে 'সুন্দরবন' সংযুক্ত আছে ?",
-    "options": [
-      "৪ (চার) টি",
-      "৫ (পাঁচ) টি",
-      "৭ (সাত) টি",
-      "৬ (ছয়) টি"
-    ],
-    "correct_index": 1,
-    "explanation": "সুন্দরবন খুলনা, সাতক্ষীরা, বাগেরহাট, পটুয়াখালী ও বরগুনা—এই পাঁচ জেলার সঙ্গে সংযুক্ত।",
-    "syllabus_source": "45th BCS Preliminary, 2023",
-    "source_detail": "45th BCS Preliminary, 2023, question 80",
-    "source": "45th BCS Preliminary, 2023 — https://www.prottoyacademy.com/-19-05-2023-2023 (options + marked key); cross-checked against https://jobstestbd.com/45-bcs-question-solved-2023/ and https://bdresults24.com/45th-bcs-preli-question-with-solution-2023/",
-    "source_status": "mirror-not-official",
-    "source_note": "mirror-not-official; key filled by matching mirror answer text to options (prottoy card had no marked key)",
-    "review_verdict": "NEEDS-REVIEW",
-    "is_previous_year": true,
-    "exam_year": 2023,
-    "explanation_source": "ai-drafted-2026-11-29-unverified"
-  },
-  {
     "id": "PYQ-BCS45-079",
     "exam_canonical": "bcs",
     "subject_canonical": "bangladesh-affairs",
@@ -4657,31 +4464,6 @@
     "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
-    "id": "PYQ-BCS45-198",
-    "exam_canonical": "bcs",
-    "subject_canonical": "ethics",
-    "topic": "Ethics",
-    "difficulty": "medium",
-    "question": "মূল্যবোধের উৎস কোনটি?",
-    "options": [
-      "ধর্ম",
-      "সমাজ",
-      "নৈতিক চেতনা",
-      "রাষ্ট্র"
-    ],
-    "correct_index": 0,
-    "explanation": "ধর্ম মানুষের আচরণের নৈতিক মানদণ্ড দেয়, তাই মূল্যবোধের প্রধান উৎস হিসেবে ধর্মকে ধরা হয়।",
-    "syllabus_source": "45th BCS Preliminary, 2023",
-    "source_detail": "45th BCS Preliminary, 2023, question 198",
-    "source": "45th BCS Preliminary, 2023 — https://www.prottoyacademy.com/-19-05-2023-2023 (options + marked key); cross-checked against https://jobstestbd.com/45-bcs-question-solved-2023/ and https://bdresults24.com/45th-bcs-preli-question-with-solution-2023/",
-    "source_status": "mirror-not-official",
-    "source_note": "mirror-not-official; key conflict: prottoy key (ক) 'ধর্ম' vs jobstestbd answer 'গ. নৈতিক চেতনা'; prottoy key kept, owner to verify | key conflict: prottoy key (ক) 'ধর্ম' vs bdresults24 answer 'নৈতিক চেতনা'; prottoy key kept, owner to verify",
-    "review_verdict": "NEEDS-REVIEW",
-    "is_previous_year": true,
-    "exam_year": 2023,
-    "explanation_source": "ai-drafted-2026-11-29-unverified"
-  },
-  {
     "id": "PYQ-BCS45-197",
     "exam_canonical": "bcs",
     "subject_canonical": "ethics",
@@ -4804,30 +4586,6 @@
     "is_previous_year": true,
     "exam_year": 2023,
     "explanation_source": "ai-drafted-2026-11-29-unverified"
-  },
-  {
-    "id": "PYQ-BCS45-192",
-    "exam_canonical": "bcs",
-    "subject_canonical": "ethics",
-    "topic": "Ethics",
-    "difficulty": "medium",
-    "question": "শাসনের পূর্বশর্ত কী?",
-    "options": [
-      "নিরপেক্ষ আইন ব্যবস্থা",
-      "নিরপেক্ষ বিচার ব্যবস্থা",
-      "প্রশাসনের নিরপেক্ষতা",
-      "মত প্রকাশের স্বাধীনতা"
-    ],
-    "correct_index": 3,
-    "explanation": "",
-    "syllabus_source": "45th BCS Preliminary, 2023",
-    "source_detail": "45th BCS Preliminary, 2023, question 192",
-    "source": "45th BCS Preliminary, 2023 — https://www.prottoyacademy.com/-19-05-2023-2023 (options + marked key); cross-checked against https://jobstestbd.com/45-bcs-question-solved-2023/ and https://bdresults24.com/45th-bcs-preli-question-with-solution-2023/",
-    "source_status": "mirror-not-official",
-    "source_note": "mirror-not-official; paper number from jobstestbd by fuzzy stem match (ratio 0.95); verify",
-    "review_verdict": "NEEDS-REVIEW",
-    "is_previous_year": true,
-    "exam_year": 2023
   },
   {
     "id": "PYQ-BCS45-191",

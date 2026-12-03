@@ -190,44 +190,6 @@
     "_landing_shuffled": "eduvelto-landing-2026-11-27-v1"
   },
   {
-    "id": "JOBQ-J631",
-    "exam_canonical": "ministries",
-    "subject_canonical": "General Knowledge",
-    "subject_slug": "general-knowledge",
-    "topic": "বাংলাদেশ",
-    "difficulty": "medium",
-    "question": "মুক্তিযুদ্ধের ১ নম্বর সেক্টরের কমান্ডার কে ছিলেন?",
-    "options": [
-      "আবু তাহের",
-      "কে এম শফিউল্লাহ",
-      "জিয়াউর রহমান",
-      "খালেদ মোশাররফ"
-    ],
-    "correct_index": 2,
-    "correct_answer": "জিয়াউর রহমান",
-    "explanation": "১ নম্বর সেক্টরের কমান্ডার ছিলেন মেজর জিয়াউর রহমান।",
-    "source_status": "generic-textbook-mention-only",
-    "source_detail": "বাংলাদেশের সংবিধান, বাংলাদেশের ইতিহাস (মুক্তিযুদ্ধ, ভাষা আন্দোলন), NCTB সাধারণ জ্ঞান ও প্রমিত বিশ্বকোষীয় তথ্য",
-    "syllabus_source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular.",
-    "tags": [
-      "general-knowledge",
-      "ministries",
-      "মুক্তিযুদ্ধ"
-    ],
-    "source_stream": "ministries",
-    "source_file": "ministries/ministries-j-gk-01.json",
-    "applies_to": [
-      "ministries"
-    ],
-    "review_verdict": "NEEDS-REVIEW",
-    "review_reason": "Answer-position bias fixed by seeded shuffle (landing 27 Nov 2026, seed eduvelto-landing-2026-11-27-v1); options now ~25% per position. Content not yet substantively reviewed.",
-    "review_batch": null,
-    "shuffle_required": false,
-    "is_previous_year": false,
-    "exam_year": null,
-    "_landing_shuffled": "eduvelto-landing-2026-11-27-v1"
-  },
-  {
     "id": "JOBQ-J632",
     "exam_canonical": "ministries",
     "subject_canonical": "General Knowledge",
@@ -897,44 +859,6 @@
       "general-knowledge",
       "ministries",
       "ইতিহাস"
-    ],
-    "source_stream": "ministries",
-    "source_file": "ministries/ministries-j-gk-01.json",
-    "applies_to": [
-      "ministries"
-    ],
-    "review_verdict": "NEEDS-REVIEW",
-    "review_reason": "Answer-position bias fixed by seeded shuffle (landing 27 Nov 2026, seed eduvelto-landing-2026-11-27-v1); options now ~25% per position. Content not yet substantively reviewed.",
-    "review_batch": null,
-    "shuffle_required": false,
-    "is_previous_year": false,
-    "exam_year": null,
-    "_landing_shuffled": "eduvelto-landing-2026-11-27-v1"
-  },
-  {
-    "id": "JOBQ-J650",
-    "exam_canonical": "ministries",
-    "subject_canonical": "General Knowledge",
-    "subject_slug": "general-knowledge",
-    "topic": "বাংলাদেশ",
-    "difficulty": "medium",
-    "question": "বাংলাদেশের জাতীয় উদ্যান কোনটি?",
-    "options": [
-      "সুন্দরবন",
-      "ভাওয়াল জাতীয় উদ্যান",
-      "লাউয়াছড়া",
-      "মধুপুর বন"
-    ],
-    "correct_index": 1,
-    "correct_answer": "ভাওয়াল জাতীয় উদ্যান",
-    "explanation": "বাংলাদেশের জাতীয় উদ্যান ভাওয়াল জাতীয় উদ্যান (গাজীপুর)।",
-    "source_status": "generic-textbook-mention-only",
-    "source_detail": "বাংলাদেশের সংবিধান, বাংলাদেশের ইতিহাস (মুক্তিযুদ্ধ, ভাষা আন্দোলন), NCTB সাধারণ জ্ঞান ও প্রমিত বিশ্বকোষীয় তথ্য",
-    "syllabus_source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular.",
-    "tags": [
-      "general-knowledge",
-      "ministries",
-      "ভূগোল"
     ],
     "source_stream": "ministries",
     "source_file": "ministries/ministries-j-gk-01.json",

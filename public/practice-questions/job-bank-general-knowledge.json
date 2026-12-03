@@ -6,7 +6,7 @@
   "examBn": "ব্যাংক",
   "subject": "General Knowledge",
   "subjectBn": "সাধারণ জ্ঞান",
-  "count": 129,
+  "count": 124,
   "questions": [
     {
       "id": "JOBQ-D323",
@@ -525,33 +525,6 @@
       ],
       "correctLetter": "D",
       "explanation": "Rangamati is the largest district of Bangladesh by area.",
-      "topic": "Bangladesh affairs",
-      "difficulty": "easy",
-      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
-    },
-    {
-      "id": "JOBQ-I371",
-      "questionText": "Which is the smallest district of Bangladesh by area?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "Meherpur"
-        },
-        {
-          "letter": "B",
-          "text": "Jhalokati"
-        },
-        {
-          "letter": "C",
-          "text": "Narayanganj"
-        },
-        {
-          "letter": "D",
-          "text": "Barguna"
-        }
-      ],
-      "correctLetter": "C",
-      "explanation": "Narayanganj is the smallest district of Bangladesh by area.",
       "topic": "Bangladesh affairs",
       "difficulty": "easy",
       "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
@@ -1313,33 +1286,6 @@
       "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
     },
     {
-      "id": "JOBQ-I400",
-      "questionText": "Who was the first Prime Minister of Bangladesh?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "Tajuddin Ahmad"
-        },
-        {
-          "letter": "B",
-          "text": "M. Mansur Ali"
-        },
-        {
-          "letter": "C",
-          "text": "Sheikh Mujibur Rahman"
-        },
-        {
-          "letter": "D",
-          "text": "Syed Nazrul Islam"
-        }
-      ],
-      "correctLetter": "A",
-      "explanation": "Tajuddin Ahmad was the first Prime Minister of Bangladesh.",
-      "topic": "Liberation War",
-      "difficulty": "easy",
-      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
-    },
-    {
       "id": "JOBQ-I401",
       "questionText": "Who was the first President of Bangladesh?",
       "options": [
@@ -1471,33 +1417,6 @@
       "correctLetter": "A",
       "explanation": "The Sundarbans is famous for the Royal Bengal Tiger.",
       "topic": "Geography",
-      "difficulty": "easy",
-      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
-    },
-    {
-      "id": "JOBQ-I406",
-      "questionText": "Which gas field is the largest in Bangladesh?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "Rashidpur"
-        },
-        {
-          "letter": "B",
-          "text": "Bibiyana"
-        },
-        {
-          "letter": "C",
-          "text": "Habiganj"
-        },
-        {
-          "letter": "D",
-          "text": "Titas"
-        }
-      ],
-      "correctLetter": "D",
-      "explanation": "Titas is the largest gas field of Bangladesh.",
-      "topic": "Economy",
       "difficulty": "easy",
       "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
     },
@@ -2096,33 +2015,6 @@
       "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
     },
     {
-      "id": "PYQ-BANK-2025-072",
-      "questionText": "How many countries are members of the ASEAN?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "10"
-        },
-        {
-          "letter": "B",
-          "text": "15"
-        },
-        {
-          "letter": "C",
-          "text": "7"
-        },
-        {
-          "letter": "D",
-          "text": "9"
-        }
-      ],
-      "correctLetter": "A",
-      "explanation": "পরীক্ষার সময় আসিয়ানের সদস্য দেশ ছিল ১০টি।",
-      "topic": "general-knowledge",
-      "difficulty": "medium",
-      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
-    },
-    {
       "id": "PYQ-BANK-2025-073",
       "questionText": "Which city is known as the ‘Big Apple’?",
       "options": [
@@ -2280,33 +2172,6 @@
       ],
       "correctLetter": "A",
       "explanation": "আয়তনে বাংলাদেশের বৃহত্তম বিভাগ চট্টগ্রাম।",
-      "topic": "general-knowledge",
-      "difficulty": "medium",
-      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
-    },
-    {
-      "id": "PYQ-BANK-2025-079",
-      "questionText": "How many scheduled banks are there in Bangladesh?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "45"
-        },
-        {
-          "letter": "B",
-          "text": "56"
-        },
-        {
-          "letter": "C",
-          "text": "62"
-        },
-        {
-          "letter": "D",
-          "text": "79"
-        }
-      ],
-      "correctLetter": "C",
-      "explanation": "বাংলাদেশ ব্যাংকের তালিকায় তফসিলি ব্যাংক ৬২টি।",
       "topic": "general-knowledge",
       "difficulty": "medium",
       "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"

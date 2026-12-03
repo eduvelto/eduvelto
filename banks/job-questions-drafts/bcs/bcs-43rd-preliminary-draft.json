@@ -2823,31 +2823,6 @@
     "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
-    "id": "PYQ-BCS43-115",
-    "exam_canonical": "bcs",
-    "subject_canonical": "international-affairs",
-    "topic": "International Affairs",
-    "difficulty": "medium",
-    "question": "ব্যাডমিন্টন কোন দেশেরে জাতীয় খেলা?",
-    "options": [
-      "মালয়েশিয়া",
-      "ইন্দোনেশিয়া",
-      "চীন",
-      "ইংল্যান্ড"
-    ],
-    "correct_index": 0,
-    "explanation": "মালয়েশিয়ায় ব্যাডমিন্টন জাতীয় খেলা হিসেবে পরিচিত।",
-    "syllabus_source": "43rd BCS Preliminary, 2021",
-    "source_detail": "43rd BCS Preliminary, 2021, question 115",
-    "source": "43rd BCS Preliminary, 2021 — https://jobbd365.com/post-detail/1753 (GK, Geography, Science, ICT, Ethics parts)",
-    "source_status": "mirror-not-official",
-    "source_note": "mirror-not-official",
-    "review_verdict": "NEEDS-REVIEW",
-    "is_previous_year": true,
-    "exam_year": 2021,
-    "explanation_source": "ai-drafted-2026-11-29-unverified"
-  },
-  {
     "id": "PYQ-BCS43-116",
     "exam_canonical": "bcs",
     "subject_canonical": "international-affairs",
@@ -3014,31 +2989,6 @@
     "explanation": "বাংলাদেশ ভূমিকম্পপ্রবণ অঞ্চলে অবস্থিত বলে সাম্প্রতিক সময়ে ভূমিকম্পের ঝুঁকি বাড়ছে বলে ধরা হয়।",
     "syllabus_source": "43rd BCS Preliminary, 2021",
     "source_detail": "43rd BCS Preliminary, 2021, question 122",
-    "source": "43rd BCS Preliminary, 2021 — https://jobbd365.com/post-detail/1753 (GK, Geography, Science, ICT, Ethics parts)",
-    "source_status": "mirror-not-official",
-    "source_note": "mirror-not-official",
-    "review_verdict": "NEEDS-REVIEW",
-    "is_previous_year": true,
-    "exam_year": 2021,
-    "explanation_source": "ai-drafted-2026-11-29-unverified"
-  },
-  {
-    "id": "PYQ-BCS43-123",
-    "exam_canonical": "bcs",
-    "subject_canonical": "geography",
-    "topic": "Geography",
-    "difficulty": "medium",
-    "question": "নিম্নের কোন দুর্যোগ Hydro-meteorological দুর্যোগ হিসেবে পরিচিত?",
-    "options": [
-      "বন্যা",
-      "খরা",
-      "ঘূর্ণিঝড়",
-      "ভূমিধস"
-    ],
-    "correct_index": 0,
-    "explanation": "বন্যা পানি ও আবহাওয়াজনিত দুর্যোগ, তাই এটি hydro-meteorological দুর্যোগ।",
-    "syllabus_source": "43rd BCS Preliminary, 2021",
-    "source_detail": "43rd BCS Preliminary, 2021, question 123",
     "source": "43rd BCS Preliminary, 2021 — https://jobbd365.com/post-detail/1753 (GK, Geography, Science, ICT, Ethics parts)",
     "source_status": "mirror-not-official",
     "source_note": "mirror-not-official",
@@ -3971,30 +3921,6 @@
     "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
-    "id": "PYQ-BCS43-161",
-    "exam_canonical": "bcs",
-    "subject_canonical": "mathematics",
-    "topic": "Mathematics",
-    "difficulty": "medium",
-    "question": "একটি নৌকা পানির লেভেলে বাঁধা দড়ি দ্বারা একটি ডকের দিকে হয়। নৌকাটি যখন ডক থেকে ১২ ফুট দূরে থা , তখন নৌকা ডক পর্যন্ত দড়ির দৈর্ঘ্য পানির উপর ডকের উচ্চতায় দ্বিগুণের চেয়ে লম্বা হয়। তাহলে ডকের উচ্চতা কত?",
-    "options": [
-      "৯ ফুট",
-      "৮ ফুট",
-      "৫ ফুট",
-      "৪ ফুট"
-    ],
-    "correct_index": 2,
-    "explanation": "",
-    "syllabus_source": "43rd BCS Preliminary, 2021",
-    "source_detail": "43rd BCS Preliminary, 2021, question 161",
-    "source": "43rd BCS Preliminary, 2021 — https://jobbd365.com/post-detail/1752 (Mathematics + Mental Ability parts)",
-    "source_status": "mirror-not-official",
-    "source_note": "mirror-not-official",
-    "review_verdict": "NEEDS-REVIEW",
-    "is_previous_year": true,
-    "exam_year": 2021
-  },
-  {
     "id": "PYQ-BCS43-162",
     "exam_canonical": "bcs",
     "subject_canonical": "mathematics",
@@ -4291,30 +4217,6 @@
     "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
-    "id": "PYQ-BCS43-174",
-    "exam_canonical": "bcs",
-    "subject_canonical": "mathematics",
-    "topic": "Mathematics",
-    "difficulty": "medium",
-    "question": "O কেন্দ্র বিশিষ্ট বৃত্তে x কোণের মান কত?",
-    "options": [
-      "54°",
-      "72°",
-      "108°",
-      "126°"
-    ],
-    "correct_index": 3,
-    "explanation": "",
-    "syllabus_source": "43rd BCS Preliminary, 2021",
-    "source_detail": "43rd BCS Preliminary, 2021, question 174",
-    "source": "43rd BCS Preliminary, 2021 — https://jobbd365.com/post-detail/1752 (Mathematics + Mental Ability parts)",
-    "source_status": "mirror-not-official",
-    "source_note": "mirror-not-official",
-    "review_verdict": "NEEDS-REVIEW",
-    "is_previous_year": true,
-    "exam_year": 2021
-  },
-  {
     "id": "PYQ-BCS43-175",
     "exam_canonical": "bcs",
     "subject_canonical": "mathematics",
@@ -4438,55 +4340,6 @@
     "is_previous_year": true,
     "exam_year": 2021,
     "explanation_source": "ai-drafted-2026-11-29-unverified"
-  },
-  {
-    "id": "PYQ-BCS43-180",
-    "exam_canonical": "bcs",
-    "subject_canonical": "mental-ability",
-    "topic": "Mental Ability",
-    "difficulty": "medium",
-    "question": "যদি ROSE কে লেকা হয় 6821, CHAIR কে হয় 73456 এবং PREACH লেখা হয় 961473 তাহলে–এর কোড কত?",
-    "options": [
-      "246173",
-      "214673",
-      "214763",
-      "216473"
-    ],
-    "correct_index": 1,
-    "explanation": "অক্ষরগুলোর কোড: S=2, E=1, A=4, R=6, C=7, H=3; তাই SEARCH = 214673।",
-    "syllabus_source": "43rd BCS Preliminary, 2021",
-    "source_detail": "43rd BCS Preliminary, 2021, question 180",
-    "source": "43rd BCS Preliminary, 2021 — https://jobbd365.com/post-detail/1752 (Mathematics + Mental Ability parts)",
-    "source_status": "mirror-not-official",
-    "source_note": "mirror-not-official; paper number from bdresults24 crosswalk ordering (mirror-reconstructed); verify",
-    "review_verdict": "NEEDS-REVIEW",
-    "is_previous_year": true,
-    "exam_year": 2021,
-    "explanation_source": "ai-drafted-2026-11-29-unverified"
-  },
-  {
-    "id": "PYQ-BCS43-181",
-    "exam_canonical": "bcs",
-    "subject_canonical": "mental-ability",
-    "topic": "Mental Ability",
-    "difficulty": "medium",
-    "question": "প্রশ্নবোধক চিহ্নিত স্থানে কোন সংখ্যা বসবে?",
-    "options": [
-      "20",
-      "26",
-      "30",
-      "25"
-    ],
-    "correct_index": 1,
-    "explanation": "",
-    "syllabus_source": "43rd BCS Preliminary, 2021",
-    "source_detail": "43rd BCS Preliminary, 2021, question 181",
-    "source": "43rd BCS Preliminary, 2021 — https://jobbd365.com/post-detail/1752 (Mathematics + Mental Ability parts)",
-    "source_status": "mirror-not-official",
-    "source_note": "mirror-not-official; paper number from bdresults24 crosswalk ordering (mirror-reconstructed); verify",
-    "review_verdict": "NEEDS-REVIEW",
-    "is_previous_year": true,
-    "exam_year": 2021
   },
   {
     "id": "PYQ-BCS43-182",
@@ -4862,29 +4715,5 @@
     "is_previous_year": true,
     "exam_year": 2021,
     "explanation_source": "ai-drafted-2026-11-29-unverified"
-  },
-  {
-    "id": "PYQ-BCS43-X01",
-    "exam_canonical": "bcs",
-    "subject_canonical": "mental-ability",
-    "topic": "Mental Ability",
-    "difficulty": "medium",
-    "question": "লিভার (lever) –এর ভারসাম্য ঠিক রাখতে প্রশ্নবোধক। স্থানে কত পাউন্ড ওজন স্থাপন করতে হবে?",
-    "options": [
-      "30 পাউন্ড",
-      "25 পাউন্ড",
-      "40 পাউন্ড",
-      "35 পাউন্ড"
-    ],
-    "correct_index": 3,
-    "explanation": "",
-    "syllabus_source": "43rd BCS Preliminary, 2021",
-    "source_detail": "43rd BCS Preliminary, 2021, question number unverified (mirror-reconstructed)",
-    "source": "43rd BCS Preliminary, 2021 — https://jobbd365.com/post-detail/1752 (Mathematics + Mental Ability parts)",
-    "source_status": "mirror-not-official",
-    "source_note": "mirror-not-official; paper number unverified: stem unmatched in the bdresults24 crosswalk; verify",
-    "review_verdict": "NEEDS-REVIEW",
-    "is_previous_year": true,
-    "exam_year": 2021
   }
 ]

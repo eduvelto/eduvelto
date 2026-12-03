@@ -6,7 +6,7 @@
   "examBn": "বিসিএস",
   "subject": "English",
   "subjectBn": "ইংরেজি",
-  "count": 517,
+  "count": 515,
   "questions": [
     {
       "id": "JOBQ-D031",
@@ -9222,38 +9222,6 @@
       }
     },
     {
-      "id": "JOBQ-G926",
-      "questionText": "Choose the correct sentence. — \"He is taller than I.\"",
-      "options": [
-        {
-          "letter": "A",
-          "text": "He is taller than I."
-        },
-        {
-          "letter": "B",
-          "text": "He is tallest than I."
-        },
-        {
-          "letter": "C",
-          "text": "He is taller than me."
-        },
-        {
-          "letter": "D",
-          "text": "He is more taller than I."
-        }
-      ],
-      "correctLetter": "A",
-      "explanation": "'He is taller than I.' is grammatically correct.",
-      "topic": "Correct sentence",
-      "difficulty": "medium",
-      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-      "aiCheck": {
-        "status": "ai-checked",
-        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
-        "checkedAt": "2026-11-30T02:47:25.641Z"
-      }
-    },
-    {
       "id": "JOBQ-G927",
       "questionText": "Choose the correct sentence. — \"Neither of the boys has come.\"",
       "options": [
@@ -12611,33 +12579,6 @@
       ],
       "correctLetter": "D",
       "explanation": "'but' এখানে দুটি clause যুক্ত করেছে, তাই এটি conjunction।",
-      "topic": "English",
-      "difficulty": "medium",
-      "source": "44th BCS Preliminary, 2022"
-    },
-    {
-      "id": "PYQ-BCS44-059",
-      "questionText": "Select the appropriate preposition: Are you doing anything special ——the weekend?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "at"
-        },
-        {
-          "letter": "B",
-          "text": "with"
-        },
-        {
-          "letter": "C",
-          "text": "on"
-        },
-        {
-          "letter": "D",
-          "text": "fog"
-        }
-      ],
-      "correctLetter": "A",
-      "explanation": "British English-এ 'at the weekend' ব্যবহৃত হয়।",
       "topic": "English",
       "difficulty": "medium",
       "source": "44th BCS Preliminary, 2022"

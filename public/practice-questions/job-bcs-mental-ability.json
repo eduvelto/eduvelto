@@ -6,7 +6,7 @@
   "examBn": "বিসিএস",
   "subject": "Mental Ability",
   "subjectBn": "মানসিক দক্ষতা",
-  "count": 259,
+  "count": 256,
   "questions": [
     {
       "id": "JOBQ-G201",
@@ -6716,70 +6716,6 @@
       }
     },
     {
-      "id": "JOBQ-D505",
-      "questionText": "A-এর মা B-এর বোন হলে B, A-এর কে?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "বাবা"
-        },
-        {
-          "letter": "B",
-          "text": "চাচা"
-        },
-        {
-          "letter": "C",
-          "text": "মামা"
-        },
-        {
-          "letter": "D",
-          "text": "ভাই"
-        }
-      ],
-      "correctLetter": "C",
-      "explanation": "A-এর মায়ের ভাই B — তাই B, A-এর মামা।",
-      "topic": "রক্তের সম্পর্ক",
-      "difficulty": "medium",
-      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-      "aiCheck": {
-        "status": "ai-checked",
-        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
-        "checkedAt": "2026-11-30T02:16:46.391Z"
-      }
-    },
-    {
-      "id": "JOBQ-D506",
-      "questionText": "রিনা করিমের স্ত্রীর মেয়ে হলে রিনা করিমের কে?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "স্ত্রী"
-        },
-        {
-          "letter": "B",
-          "text": "বোন"
-        },
-        {
-          "letter": "C",
-          "text": "ভাগ্নি"
-        },
-        {
-          "letter": "D",
-          "text": "মেয়ে"
-        }
-      ],
-      "correctLetter": "D",
-      "explanation": "করিমের স্ত্রীর মেয়ে রিনা — তাই রিনা করিমের মেয়ে।",
-      "topic": "রক্তের সম্পর্ক",
-      "difficulty": "easy",
-      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-      "aiCheck": {
-        "status": "ai-checked",
-        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
-        "checkedAt": "2026-11-30T02:16:46.391Z"
-      }
-    },
-    {
       "id": "JOBQ-D507",
       "questionText": "'সব কলমই লাল। এটি একটি কলম।' — তাহলে এটি কেমন?",
       "options": [
@@ -7011,33 +6947,6 @@
       ],
       "correctLetter": "A",
       "explanation": "মোট কর্মচারী ৬০০ জন হলে আন্ডারগ্রাজুয়েট ২৪০, অবশিষ্ট ৩৬০-এর অর্ধেক ১৮০ গ্রাজুয়েট ও বাকি ১৮০ পোস্টগ্রাজুয়েট মেলে।",
-      "topic": "Mental Ability",
-      "difficulty": "medium",
-      "source": "43rd BCS Preliminary, 2021"
-    },
-    {
-      "id": "PYQ-BCS43-180",
-      "questionText": "যদি ROSE কে লেকা হয় 6821, CHAIR কে হয় 73456 এবং PREACH লেখা হয় 961473 তাহলে–এর কোড কত?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "246173"
-        },
-        {
-          "letter": "B",
-          "text": "214673"
-        },
-        {
-          "letter": "C",
-          "text": "214763"
-        },
-        {
-          "letter": "D",
-          "text": "216473"
-        }
-      ],
-      "correctLetter": "B",
-      "explanation": "অক্ষরগুলোর কোড: S=2, E=1, A=4, R=6, C=7, H=3; তাই SEARCH = 214673।",
       "topic": "Mental Ability",
       "difficulty": "medium",
       "source": "43rd BCS Preliminary, 2021"

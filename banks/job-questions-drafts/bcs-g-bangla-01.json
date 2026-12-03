@@ -4366,43 +4366,6 @@
   "exam_year": null
  },
  {
-  "id": "JOBQ-G553",
-  "exam_canonical": "bcs",
-  "subject_canonical": "Bangla",
-  "subject_slug": "bangla",
-  "topic": "বাগধারা",
-  "difficulty": "medium",
-  "question": "‘দিন আনা দিন খাওয়া’ বাগধারাটির অর্থ কী?",
-  "options": [
-   "সাধারণ ঘটনা",
-   "কঠিন কাজ",
-   "সুখের জীবন",
-   "অত্যন্ত দরিদ্র"
-  ],
-  "correct_index": 3,
-  "correct_answer": "অত্যন্ত দরিদ্র",
-  "explanation": "‘দিন আনা দিন খাওয়া’ বাগধারার অর্থ — অত্যন্ত দরিদ্র।",
-  "source_status": "generic-textbook-mention-only",
-  "source_detail": "NCTB Class 9-10 / 11-12 Bangla textbooks (NCTB) — grammar and literary history; standard Bangla literary histories",
-  "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-  "tags": [
-   "bangla",
-   "bcs",
-   "idiom"
-  ],
-  "source_stream": "bcs",
-  "source_file": "bcs-g-bangla-01.json",
-  "applies_to": [
-   "bcs"
-  ],
-  "review_verdict": "VERIFIED",
-  "review_reason": "Substantively reviewed 26 Nov 2026 (BCS review program, methodology v1).",
-  "review_batch": "BATCH-06",
-  "shuffle_required": false,
-  "is_previous_year": false,
-  "exam_year": null
- },
- {
   "id": "JOBQ-G555",
   "exam_canonical": "bcs",
   "subject_canonical": "Bangla",
@@ -6845,43 +6808,6 @@
   "exam_year": null
  },
  {
-  "id": "JOBQ-G621",
-  "exam_canonical": "bcs",
-  "subject_canonical": "Bangla",
-  "subject_slug": "bangla",
-  "topic": "সমাস",
-  "difficulty": "medium",
-  "question": "‘নীলাম্বর’ কোন সমাস?",
-  "options": [
-   "বহুব্রীহি সমাস",
-   "তৎপুরুষ সমাস",
-   "দ্বন্দ্ব সমাস",
-   "কর্মধারয় সমাস"
-  ],
-  "correct_index": 0,
-  "correct_answer": "বহুব্রীহি সমাস",
-  "explanation": "‘নীলাম্বর’ বহুব্রীহি সমাস।",
-  "source_status": "generic-textbook-mention-only",
-  "source_detail": "NCTB Class 9-10 / 11-12 Bangla textbooks (NCTB) — grammar and literary history; standard Bangla literary histories",
-  "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-  "tags": [
-   "bangla",
-   "bcs",
-   "samas"
-  ],
-  "source_stream": "bcs",
-  "source_file": "bcs-g-bangla-01.json",
-  "applies_to": [
-   "bcs"
-  ],
-  "review_verdict": "VERIFIED",
-  "review_reason": "Substantively reviewed 26 Nov 2026 (BCS review program, methodology v1).",
-  "review_batch": "BATCH-07",
-  "shuffle_required": false,
-  "is_previous_year": false,
-  "exam_year": null
- },
- {
   "id": "JOBQ-G622",
   "exam_canonical": "bcs",
   "subject_canonical": "Bangla",
@@ -7400,43 +7326,6 @@
   "exam_year": null
  },
  {
-  "id": "JOBQ-G636",
-  "exam_canonical": "bcs",
-  "subject_canonical": "Bangla",
-  "subject_slug": "bangla",
-  "topic": "কারক",
-  "difficulty": "medium",
-  "question": "‘সে ঢাকা যায়’ — ‘ঢাকা’ কোন কারক?",
-  "options": [
-   "করণ কারক",
-   "কর্তৃ কারক",
-   "অপাদান কারক",
-   "কর্ম কারক"
-  ],
-  "correct_index": 3,
-  "correct_answer": "কর্ম কারক",
-  "explanation": "উক্ত বাক্যে কর্ম কারক হয়েছে।",
-  "source_status": "generic-textbook-mention-only",
-  "source_detail": "NCTB Class 9-10 / 11-12 Bangla textbooks (NCTB) — grammar and literary history; standard Bangla literary histories",
-  "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-  "tags": [
-   "bangla",
-   "bcs",
-   "karok"
-  ],
-  "source_stream": "bcs",
-  "source_file": "bcs-g-bangla-01.json",
-  "applies_to": [
-   "bcs"
-  ],
-  "review_verdict": "VERIFIED",
-  "review_reason": "Substantively reviewed 26 Nov 2026 (BCS review program, methodology v1).",
-  "review_batch": "BATCH-07",
-  "shuffle_required": false,
-  "is_previous_year": false,
-  "exam_year": null
- },
- {
   "id": "JOBQ-G637",
   "exam_canonical": "bcs",
   "subject_canonical": "Bangla",
@@ -7490,80 +7379,6 @@
   "correct_index": 0,
   "correct_answer": "করণ কারক",
   "explanation": "উক্ত বাক্যে করণ কারক হয়েছে।",
-  "source_status": "generic-textbook-mention-only",
-  "source_detail": "NCTB Class 9-10 / 11-12 Bangla textbooks (NCTB) — grammar and literary history; standard Bangla literary histories",
-  "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-  "tags": [
-   "bangla",
-   "bcs",
-   "karok"
-  ],
-  "source_stream": "bcs",
-  "source_file": "bcs-g-bangla-01.json",
-  "applies_to": [
-   "bcs"
-  ],
-  "review_verdict": "VERIFIED",
-  "review_reason": "Substantively reviewed 26 Nov 2026 (BCS review program, methodology v1).",
-  "review_batch": "BATCH-07",
-  "shuffle_required": false,
-  "is_previous_year": false,
-  "exam_year": null
- },
- {
-  "id": "JOBQ-G639",
-  "exam_canonical": "bcs",
-  "subject_canonical": "Bangla",
-  "subject_slug": "bangla",
-  "topic": "কারক",
-  "difficulty": "medium",
-  "question": "‘বাবা ছেলেকে বই দিলেন’ — ‘ছেলেকে’ কোন কারক?",
-  "options": [
-   "কর্তৃ কারক",
-   "করণ কারক",
-   "কর্ম কারক",
-   "অপাদান কারক"
-  ],
-  "correct_index": 2,
-  "correct_answer": "কর্ম কারক",
-  "explanation": "উক্ত বাক্যে কর্ম কারক হয়েছে।",
-  "source_status": "generic-textbook-mention-only",
-  "source_detail": "NCTB Class 9-10 / 11-12 Bangla textbooks (NCTB) — grammar and literary history; standard Bangla literary histories",
-  "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-  "tags": [
-   "bangla",
-   "bcs",
-   "karok"
-  ],
-  "source_stream": "bcs",
-  "source_file": "bcs-g-bangla-01.json",
-  "applies_to": [
-   "bcs"
-  ],
-  "review_verdict": "VERIFIED",
-  "review_reason": "Substantively reviewed 26 Nov 2026 (BCS review program, methodology v1).",
-  "review_batch": "BATCH-07",
-  "shuffle_required": false,
-  "is_previous_year": false,
-  "exam_year": null
- },
- {
-  "id": "JOBQ-G640",
-  "exam_canonical": "bcs",
-  "subject_canonical": "Bangla",
-  "subject_slug": "bangla",
-  "topic": "কারক",
-  "difficulty": "medium",
-  "question": "‘ছাত্রটি বিদ্যালয়ে যায়’ — ‘বিদ্যালয়ে’ কোন কারক?",
-  "options": [
-   "অধিকরণ কারক",
-   "কর্তৃ কারক",
-   "কর্ম কারক",
-   "করণ কারক"
-  ],
-  "correct_index": 0,
-  "correct_answer": "অধিকরণ কারক",
-  "explanation": "উক্ত বাক্যে অধিকরণ কারক হয়েছে।",
   "source_status": "generic-textbook-mention-only",
   "source_detail": "NCTB Class 9-10 / 11-12 Bangla textbooks (NCTB) — grammar and literary history; standard Bangla literary histories",
   "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
@@ -7749,43 +7564,6 @@
   "correct_index": 2,
   "correct_answer": "করণ কারক",
   "explanation": "উক্ত বাক্যে করণ কারক হয়েছে।",
-  "source_status": "generic-textbook-mention-only",
-  "source_detail": "NCTB Class 9-10 / 11-12 Bangla textbooks (NCTB) — grammar and literary history; standard Bangla literary histories",
-  "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-  "tags": [
-   "bangla",
-   "bcs",
-   "karok"
-  ],
-  "source_stream": "bcs",
-  "source_file": "bcs-g-bangla-01.json",
-  "applies_to": [
-   "bcs"
-  ],
-  "review_verdict": "VERIFIED",
-  "review_reason": "Substantively reviewed 26 Nov 2026 (BCS review program, methodology v1).",
-  "review_batch": "BATCH-07",
-  "shuffle_required": false,
-  "is_previous_year": false,
-  "exam_year": null
- },
- {
-  "id": "JOBQ-G646",
-  "exam_canonical": "bcs",
-  "subject_canonical": "Bangla",
-  "subject_slug": "bangla",
-  "topic": "কারক",
-  "difficulty": "medium",
-  "question": "‘মা শিশুকে দুধ খাওয়ান’ — ‘শিশুকে’ কোন কারক?",
-  "options": [
-   "কর্ম কারক",
-   "কর্তৃ কারক",
-   "অপাদান কারক",
-   "করণ কারক"
-  ],
-  "correct_index": 0,
-  "correct_answer": "কর্ম কারক",
-  "explanation": "উক্ত বাক্যে কর্ম কারক হয়েছে।",
   "source_status": "generic-textbook-mention-only",
   "source_detail": "NCTB Class 9-10 / 11-12 Bangla textbooks (NCTB) — grammar and literary history; standard Bangla literary histories",
   "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",

@@ -6,7 +6,7 @@
   "examBn": "১১–২০ গ্রেড",
   "subject": "English",
   "subjectBn": "ইংরেজি",
-  "count": 109,
+  "count": 108,
   "questions": [
     {
       "id": "JOBQ-L382",
@@ -301,33 +301,6 @@
       ],
       "correctLetter": "B",
       "explanation": "Empty-এর antonym Full।",
-      "topic": "Antonym",
-      "difficulty": "easy",
-      "source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
-    },
-    {
-      "id": "JOBQ-L393",
-      "questionText": "The antonym of 'Cheap' is —",
-      "options": [
-        {
-          "letter": "A",
-          "text": "Low"
-        },
-        {
-          "letter": "B",
-          "text": "Expensive"
-        },
-        {
-          "letter": "C",
-          "text": "Cheap"
-        },
-        {
-          "letter": "D",
-          "text": "Dear"
-        }
-      ],
-      "correctLetter": "B",
-      "explanation": "Cheap-এর antonym Expensive।",
       "topic": "Antonym",
       "difficulty": "easy",
       "source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"

@@ -396,50 +396,6 @@
   "exam_year": null
  },
  {
-  "id": "JOBQ-R200",
-  "exam_canonical": "shared-pool",
-  "subject_canonical": "General Knowledge",
-  "subject_slug": "general-knowledge",
-  "topic": "Liberation War",
-  "difficulty": "hard",
-  "question": "The surrender of Pakistani forces took place at —",
-  "options": [
-   "Suhrawardy Udyan",
-   "Racecourse Maidan",
-   "Ramna Park",
-   "Curzon Hall"
-  ],
-  "correct_index": 0,
-  "correct_answer": "Suhrawardy Udyan",
-  "explanation": "The surrender ceremony was held at the Racecourse Maidan, now Suhrawardy Udyan, Dhaka, on 16 December 1971.",
-  "source_status": "generic-textbook-mention-only",
-  "source_detail": "Bangladesh Constitution (1972, as amended); NCTB Class 9-10 Bangladesh O Bishwo Porichoy (NCTB); Banglapedia (Asiatic Society of Bangladesh)",
-  "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer",
-  "tags": [
-   "general-knowledge",
-   "gk",
-   "liberation-war",
-   "shared-pool",
-   "surrender"
-  ],
-  "source_stream": "recurring",
-  "source_file": "recurring-gk-bangladesh-01.json",
-  "applies_to": [
-   "bcs",
-   "bank",
-   "primary",
-   "ntrca",
-   "grade11-20",
-   "ministries"
-  ],
-  "review_verdict": "NEEDS-REVIEW",
-  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
-  "review_batch": null,
-  "shuffle_required": false,
-  "is_previous_year": false,
-  "exam_year": null
- },
- {
   "id": "JOBQ-R201",
   "exam_canonical": "shared-pool",
   "subject_canonical": "General Knowledge",
@@ -544,50 +500,6 @@
   "correct_index": 2,
   "correct_answer": "7",
   "explanation": "Seven freedom fighters received the Bir Sreshtho award.",
-  "source_status": "generic-textbook-mention-only",
-  "source_detail": "Bangladesh Constitution (1972, as amended); NCTB Class 9-10 Bangladesh O Bishwo Porichoy (NCTB); Banglapedia (Asiatic Society of Bangladesh)",
-  "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer",
-  "tags": [
-   "awards",
-   "general-knowledge",
-   "gk",
-   "liberation-war",
-   "shared-pool"
-  ],
-  "source_stream": "recurring",
-  "source_file": "recurring-gk-bangladesh-01.json",
-  "applies_to": [
-   "bcs",
-   "bank",
-   "primary",
-   "ntrca",
-   "grade11-20",
-   "ministries"
-  ],
-  "review_verdict": "NEEDS-REVIEW",
-  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
-  "review_batch": null,
-  "shuffle_required": false,
-  "is_previous_year": false,
-  "exam_year": null
- },
- {
-  "id": "JOBQ-R204",
-  "exam_canonical": "shared-pool",
-  "subject_canonical": "General Knowledge",
-  "subject_slug": "general-knowledge",
-  "topic": "Liberation War",
-  "difficulty": "medium",
-  "question": "Who was the first Bir Sreshtho of the Liberation War?",
-  "options": [
-   "Mohiuddin Jahangir",
-   "Matiur Rahman",
-   "Mostafa Kamal",
-   "Hamidur Rahman"
-  ],
-  "correct_index": 1,
-  "correct_answer": "Matiur Rahman",
-  "explanation": "Flight Lieutenant Matiur Rahman was the first to receive the Bir Sreshtho (martyred 20 August 1971).",
   "source_status": "generic-textbook-mention-only",
   "source_detail": "Bangladesh Constitution (1972, as amended); NCTB Class 9-10 Bangladesh O Bishwo Porichoy (NCTB); Banglapedia (Asiatic Society of Bangladesh)",
   "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer",
@@ -1693,50 +1605,6 @@
   "exam_year": null
  },
  {
-  "id": "JOBQ-R230",
-  "exam_canonical": "shared-pool",
-  "subject_canonical": "General Knowledge",
-  "subject_slug": "general-knowledge",
-  "topic": "Geography",
-  "difficulty": "medium",
-  "question": "Which is the largest river of Bangladesh by water flow?",
-  "options": [
-   "Padma",
-   "Jamuna",
-   "Meghna",
-   "Karnaphuli"
-  ],
-  "correct_index": 2,
-  "correct_answer": "Meghna",
-  "explanation": "The Meghna carries the largest volume of water among Bangladesh's rivers.",
-  "source_status": "generic-textbook-mention-only",
-  "source_detail": "Bangladesh Constitution (1972, as amended); NCTB Class 9-10 Bangladesh O Bishwo Porichoy (NCTB); Banglapedia (Asiatic Society of Bangladesh)",
-  "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer",
-  "tags": [
-   "general-knowledge",
-   "geography",
-   "gk",
-   "rivers",
-   "shared-pool"
-  ],
-  "source_stream": "recurring",
-  "source_file": "recurring-gk-bangladesh-01.json",
-  "applies_to": [
-   "bcs",
-   "bank",
-   "primary",
-   "ntrca",
-   "grade11-20",
-   "ministries"
-  ],
-  "review_verdict": "NEEDS-REVIEW",
-  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
-  "review_batch": null,
-  "shuffle_required": false,
-  "is_previous_year": false,
-  "exam_year": null
- },
- {
   "id": "JOBQ-R231",
   "exam_canonical": "shared-pool",
   "subject_canonical": "General Knowledge",
@@ -2113,50 +1981,6 @@
    "general-knowledge",
    "geography",
    "gk",
-   "shared-pool"
-  ],
-  "source_stream": "recurring",
-  "source_file": "recurring-gk-bangladesh-01.json",
-  "applies_to": [
-   "bcs",
-   "bank",
-   "primary",
-   "ntrca",
-   "grade11-20",
-   "ministries"
-  ],
-  "review_verdict": "NEEDS-REVIEW",
-  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
-  "review_batch": null,
-  "shuffle_required": false,
-  "is_previous_year": false,
-  "exam_year": null
- },
- {
-  "id": "JOBQ-R240",
-  "exam_canonical": "shared-pool",
-  "subject_canonical": "General Knowledge",
-  "subject_slug": "general-knowledge",
-  "topic": "Geography",
-  "difficulty": "medium",
-  "question": "The highest peak of Bangladesh is —",
-  "options": [
-   "Keokradong",
-   "Tazingdong",
-   "Saka Haphong",
-   "Mowdok Mual"
-  ],
-  "correct_index": 2,
-  "correct_answer": "Saka Haphong",
-  "explanation": "Saka Haphong (1,052 m) in Bandarban is the highest peak of Bangladesh.",
-  "source_status": "generic-textbook-mention-only",
-  "source_detail": "Bangladesh Constitution (1972, as amended); NCTB Class 9-10 Bangladesh O Bishwo Porichoy (NCTB); Banglapedia (Asiatic Society of Bangladesh)",
-  "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer",
-  "tags": [
-   "general-knowledge",
-   "geography",
-   "gk",
-   "peaks",
    "shared-pool"
   ],
   "source_stream": "recurring",

@@ -751,53 +751,6 @@
       "shuffle_required": false
     },
     {
-      "id": "ADMQ-CU067",
-      "status": "NEEDS-REVIEW",
-      "exam": "CU",
-      "subject": "General Knowledge",
-      "topic": "মুক্তিযুদ্ধ",
-      "difficulty": "medium",
-      "question": "‘জয় বাংলা’ স্লোগানটি প্রথম কবে ব্যবহৃত হয় বলে ধরা হয়?",
-      "options": [
-        "১৯৫২ সালের ভাষা আন্দোলনে",
-        "১৯৭০ সালের নির্বাচনী প্রচারে",
-        "১৯৬৬ সালের ছয় দফায়",
-        "১৯৭১ সালের ডিসেম্বরে"
-      ],
-      "correct_index": 1,
-      "explanation": "‘জয় বাংলা’ স্লোগান ১৯৭০ সালের নির্বাচনী প্রচারে ব্যাপকভাবে ব্যবহৃত হয় এবং মুক্তিযুদ্ধে জাতীয় স্লোগানে পরিণত হয়।",
-      "syllabus_source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; B unit: Bangla 30, English 30, General Knowledge 40",
-      "fact_reference": "NCTB HSC ইতিহাস — জয় বাংলা স্লোগান",
-      "tags": [
-        "gk",
-        "liberation-war",
-        "joy-bangla",
-        "cu",
-        "admission",
-        "university:CU",
-        "unit:B",
-        "cycle:2025-26",
-        "pyq:false",
-        "verified:false",
-        "subject:general-knowledge"
-      ],
-      "examTags": [
-        "CU",
-        "general-knowledge"
-      ],
-      "subjectSlug": "general-knowledge",
-      "unit": "B",
-      "reviewStatus": "needs-review",
-      "reviewReason": "Structurally clean; content correctness NOT yet verified — subject-expert check still required.",
-      "reviewDate": "2026-11-27",
-      "reviewer": "B-admission (automated structural pass v2 + manual sample)",
-      "hasSource": true,
-      "priority": "P2",
-      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; B unit: Bangla 30, English 30, General Knowledge 40",
-      "sourceQuality": "B+ chapter-level",
-      "shuffle_required": false
-    },
-    {
       "id": "ADMQ-CU068",
       "status": "NEEDS-REVIEW",
       "exam": "CU",

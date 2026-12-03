@@ -8251,43 +8251,6 @@
   "exam_year": null
  },
  {
-  "id": "JOBQ-G926",
-  "exam_canonical": "bcs",
-  "subject_canonical": "English",
-  "subject_slug": "english",
-  "topic": "Correct sentence",
-  "difficulty": "medium",
-  "question": "Choose the correct sentence. — \"He is taller than I.\"",
-  "options": [
-   "He is taller than I.",
-   "He is tallest than I.",
-   "He is taller than me.",
-   "He is more taller than I."
-  ],
-  "correct_index": 0,
-  "correct_answer": "He is taller than I.",
-  "explanation": "'He is taller than I.' is grammatically correct.",
-  "source_status": "generic-textbook-mention-only",
-  "source_detail": "NCTB Class 9-10 / 11-12 English textbooks (NCTB) — grammar, vocabulary and literary history; standard English grammar references",
-  "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-  "tags": [
-   "bcs",
-   "english",
-   "grammar"
-  ],
-  "source_stream": "bcs",
-  "source_file": "bcs-g-english-01.json",
-  "applies_to": [
-   "bcs"
-  ],
-  "review_verdict": "VERIFIED",
-  "review_reason": "Substantively reviewed 26 Nov 2026 (BCS review program, methodology v1).",
-  "review_batch": "BATCH-03",
-  "shuffle_required": false,
-  "is_previous_year": false,
-  "exam_year": null
- },
- {
   "id": "JOBQ-G927",
   "exam_canonical": "bcs",
   "subject_canonical": "English",

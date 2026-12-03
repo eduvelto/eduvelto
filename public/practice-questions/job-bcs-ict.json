@@ -6,7 +6,7 @@
   "examBn": "বিসিএস",
   "subject": "ict",
   "subjectBn": "ict",
-  "count": 51,
+  "count": 50,
   "questions": [
     {
       "id": "PYQ-BCS43-146",
@@ -517,33 +517,6 @@
       ],
       "correctLetter": "C",
       "explanation": "Ransomware কম্পিউটার আটকে দিয়ে ব্যবহার-উপযোগী করতে মুক্তিপণ দাবি করে।",
-      "topic": "ICT",
-      "difficulty": "medium",
-      "source": "44th BCS Preliminary, 2022"
-    },
-    {
-      "id": "PYQ-BCS44-136",
-      "questionText": "SCSF-এর পূর্ণরূপ কী?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "Small Computer System Interface"
-        },
-        {
-          "letter": "B",
-          "text": "Small Computer Software Interface"
-        },
-        {
-          "letter": "C",
-          "text": "Small Computer Storage Interface"
-        },
-        {
-          "letter": "D",
-          "text": "Small Computer Standard Interface"
-        }
-      ],
-      "correctLetter": "A",
-      "explanation": "SCSI-এর পূর্ণরূপ Small Computer System Interface।",
       "topic": "ICT",
       "difficulty": "medium",
       "source": "44th BCS Preliminary, 2022"

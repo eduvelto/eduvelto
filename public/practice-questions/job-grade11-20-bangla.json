@@ -6,7 +6,7 @@
   "examBn": "১১–২০ গ্রেড",
   "subject": "Bangla",
   "subjectBn": "বাংলা",
-  "count": 111,
+  "count": 105,
   "questions": [
     {
       "id": "JOBQ-L351",
@@ -576,33 +576,6 @@
       "source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
     },
     {
-      "id": "JOBQ-L372",
-      "questionText": "'যা বলা হয়েছে' — এক কথায় কী হবে?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "অনুক্ত"
-        },
-        {
-          "letter": "B",
-          "text": "উক্ত"
-        },
-        {
-          "letter": "C",
-          "text": "কথিত"
-        },
-        {
-          "letter": "D",
-          "text": "ভাষিত"
-        }
-      ],
-      "correctLetter": "B",
-      "explanation": "যা বলা হয়েছে — উক্ত।",
-      "topic": "এক কথায় প্রকাশ",
-      "difficulty": "easy",
-      "source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
-    },
-    {
       "id": "JOBQ-L373",
       "questionText": "'যা দেখা যায়' — এক কথায় কী হবে?",
       "options": [
@@ -625,33 +598,6 @@
       ],
       "correctLetter": "B",
       "explanation": "যা দেখা যায় — দৃশ্য।",
-      "topic": "এক কথায় প্রকাশ",
-      "difficulty": "medium",
-      "source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
-    },
-    {
-      "id": "JOBQ-L374",
-      "questionText": "'ইতিহাস জানেন যিনি' — এক কথায় কী হবে?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "ইতিহাসবিদ"
-        },
-        {
-          "letter": "B",
-          "text": "ঐতিহাসিক"
-        },
-        {
-          "letter": "C",
-          "text": "প্রত্নতাত্ত্বিক"
-        },
-        {
-          "letter": "D",
-          "text": "গবেষক"
-        }
-      ],
-      "correctLetter": "B",
-      "explanation": "ইতিহাস জানেন যিনি — ঐতিহাসিক।",
       "topic": "এক কথায় প্রকাশ",
       "difficulty": "medium",
       "source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
@@ -1254,38 +1200,6 @@
         "status": "ai-checked",
         "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
         "checkedAt": "2026-11-30T01:24:09.099Z"
-      }
-    },
-    {
-      "id": "JOBQ-0209",
-      "questionText": "'সোনার বাংলা' গানটি প্রথম কোন পত্রিকায় প্রকাশিত হয়?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "সমাচার দর্পণ"
-        },
-        {
-          "letter": "B",
-          "text": "বঙ্গদর্শন"
-        },
-        {
-          "letter": "C",
-          "text": "তত্ত্ববোধিনী"
-        },
-        {
-          "letter": "D",
-          "text": "সংবাদ প্রভাকর"
-        }
-      ],
-      "correctLetter": "B",
-      "explanation": "'আমার সোনার বাংলা' গানটি ১৯০৫ সালে বঙ্গদর্শন পত্রিকায় প্রকাশিত হয়।",
-      "topic": "বাংলা সাহিত্য",
-      "difficulty": "medium",
-      "source": "Ministry/Department 11-20 grade recruitment circulars (per-post; Teletalk) — common written pattern: Bangla, English, Mathematics, General Knowledge (e.g. DGFood Office Assistant-cum-Computer Typist MCQ 100: Bangla 30, English 30, Math 20, GK 20 + viva 10); practical typing test for computer posts",
-      "aiCheck": {
-        "status": "ai-checked",
-        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
-        "checkedAt": "2026-11-30T01:24:14.712Z"
       }
     },
     {
@@ -1994,33 +1908,6 @@
       "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern and typing speeds vary by post/circular — check the specific circular."
     },
     {
-      "id": "JOBQ-J720",
-      "questionText": "'হাতের নাগালে' বাগধারাটির অর্থ কী?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "হাতে ধরা"
-        },
-        {
-          "letter": "B",
-          "text": "আয়ত্তে"
-        },
-        {
-          "letter": "C",
-          "text": "নাগালের বাইরে"
-        },
-        {
-          "letter": "D",
-          "text": "হাতের কাছে"
-        }
-      ],
-      "correctLetter": "B",
-      "explanation": "হাতের নাগালে = আয়ত্তে, নিকটে।",
-      "topic": "বাগধারা",
-      "difficulty": "medium",
-      "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern and typing speeds vary by post/circular — check the specific circular."
-    },
-    {
       "id": "JOBQ-J721",
       "questionText": "'কানে কানে' বাগধারাটির অর্থ কী?",
       "options": [
@@ -2642,33 +2529,6 @@
       "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern and typing speeds vary by post/circular — check the specific circular."
     },
     {
-      "id": "JOBQ-J744",
-      "questionText": "'যা সহজে জয় করা যায় না' — এক কথায় কী হবে?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "অজেয়"
-        },
-        {
-          "letter": "B",
-          "text": "দুর্জয়"
-        },
-        {
-          "letter": "C",
-          "text": "অপরাজেয়"
-        },
-        {
-          "letter": "D",
-          "text": "দুর্গম"
-        }
-      ],
-      "correctLetter": "B",
-      "explanation": "যা সহজে জয় করা যায় না = দুর্জয়।",
-      "topic": "বাক্য সংকোচন",
-      "difficulty": "medium",
-      "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern and typing speeds vary by post/circular — check the specific circular."
-    },
-    {
       "id": "JOBQ-J745",
       "questionText": "'যার আদি নেই' — এক কথায় কী হবে?",
       "options": [
@@ -2691,33 +2551,6 @@
       ],
       "correctLetter": "B",
       "explanation": "যার আদি নেই = অনাদি।",
-      "topic": "বাক্য সংকোচন",
-      "difficulty": "medium",
-      "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern and typing speeds vary by post/circular — check the specific circular."
-    },
-    {
-      "id": "JOBQ-J746",
-      "questionText": "'খাওয়ার যোগ্য' — এক কথায় কী হবে?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "খাবার"
-        },
-        {
-          "letter": "B",
-          "text": "ভোজ্য"
-        },
-        {
-          "letter": "C",
-          "text": "অন্ন"
-        },
-        {
-          "letter": "D",
-          "text": "খাদ্য"
-        }
-      ],
-      "correctLetter": "D",
-      "explanation": "খাওয়ার যোগ্য = খাদ্য।",
       "topic": "বাক্য সংকোচন",
       "difficulty": "medium",
       "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern and typing speeds vary by post/circular — check the specific circular."

@@ -6,7 +6,7 @@
   "examBn": "সাধারণ ভাণ্ডার",
   "subject": "ICT and Computer",
   "subjectBn": "আইসিটি ও কম্পিউটার",
-  "count": 29,
+  "count": 28,
   "questions": [
     {
       "id": "JOBQ-R332",
@@ -708,33 +708,6 @@
       "explanation": "ENIAC was completed in 1945.",
       "topic": "Computer History",
       "difficulty": "hard",
-      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
-    },
-    {
-      "id": "JOBQ-R363",
-      "questionText": "What does 'VIRUS' stand for in computing?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "Vital Information Resources Under Siege"
-        },
-        {
-          "letter": "B",
-          "text": "Virtual Information Resource Under System"
-        },
-        {
-          "letter": "C",
-          "text": "Vital Information Record Under Siege"
-        },
-        {
-          "letter": "D",
-          "text": "Virtual Intelligence Resource Under Siege"
-        }
-      ],
-      "correctLetter": "A",
-      "explanation": "VIRUS is commonly expanded as Vital Information Resources Under Siege.",
-      "topic": "Security",
-      "difficulty": "medium",
       "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
     },
     {

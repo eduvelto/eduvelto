@@ -6,7 +6,7 @@
   "examBn": "১১–২০ গ্রেড",
   "subject": "Office, Typing and Accounts",
   "subjectBn": "অফিস, টাইপিং ও হিসাব",
-  "count": 46,
+  "count": 41,
   "questions": [
     {
       "id": "JOBQ-J941",
@@ -468,60 +468,6 @@
       "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern, grades and typing speeds vary by post/circular — check the specific circular."
     },
     {
-      "id": "JOBQ-L321",
-      "questionText": "অফিস সহকারী কাম কম্পিউটার মুদ্রাক্ষরিক পদের জন্য বাংলায় টাইপের ন্যূনতম গতি কত?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "১৫ শব্দ/মিনিট"
-        },
-        {
-          "letter": "B",
-          "text": "২০ শব্দ/মিনিট"
-        },
-        {
-          "letter": "C",
-          "text": "২৫ শব্দ/মিনিট"
-        },
-        {
-          "letter": "D",
-          "text": "৩০ শব্দ/মিনিট"
-        }
-      ],
-      "correctLetter": "B",
-      "explanation": "অফিস সহকারী কাম কম্পিউটার মুদ্রাক্ষরিক পদের জন্য বাংলা ও ইংরেজিতে টাইপের গতি ২০ শব্দ/মিনিট (তথ্য ও যোগাযোগ প্রযুক্তি বিভাগ ও প্রতিরক্ষা মন্ত্রণালয়ের বিজ্ঞপ্তি অনুযায়ী)।",
-      "topic": "পদ ও গ্রেড",
-      "difficulty": "easy",
-      "source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
-    },
-    {
-      "id": "JOBQ-L322",
-      "questionText": "অফিস সহকারী কাম কম্পিউটার মুদ্রাক্ষরিক পদের জন্য ইংরেজিতে টাইপের ন্যূনতম গতি কত?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "১৫ শব্দ/মিনিট"
-        },
-        {
-          "letter": "B",
-          "text": "২০ শব্দ/মিনিট"
-        },
-        {
-          "letter": "C",
-          "text": "২৫ শব্দ/মিনিট"
-        },
-        {
-          "letter": "D",
-          "text": "৩০ শব্দ/মিনিট"
-        }
-      ],
-      "correctLetter": "B",
-      "explanation": "অফিস সহকারী কাম কম্পিউটার মুদ্রাক্ষরিক পদের জন্য ইংরেজিতে টাইপের গতি ২০ শব্দ/মিনিট।",
-      "topic": "পদ ও গ্রেড",
-      "difficulty": "easy",
-      "source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
-    },
-    {
       "id": "JOBQ-L323",
       "questionText": "স্টেনো-টাইপিস্ট কাম কম্পিউটার অপারেটর পদের জন্য বাংলায় সাঁটলিপির ন্যূনতম গতি কত?",
       "options": [
@@ -576,33 +522,6 @@
       "source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
     },
     {
-      "id": "JOBQ-L325",
-      "questionText": "কম্পিউটার অপারেটর পদের জন্য ইংরেজিতে টাইপের ন্যূনতম গতি কত?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "২০ শব্দ/মিনিট"
-        },
-        {
-          "letter": "B",
-          "text": "২৫ শব্দ/মিনিট"
-        },
-        {
-          "letter": "C",
-          "text": "৩০ শব্দ/মিনিট"
-        },
-        {
-          "letter": "D",
-          "text": "৩৫ শব্দ/মিনিট"
-        }
-      ],
-      "correctLetter": "C",
-      "explanation": "কম্পিউটার অপারেটর পদের জন্য ইংরেজিতে টাইপের গতি ৩০ শব্দ/মিনিট ও বাংলায় ২৫ শব্দ/মিনিট।",
-      "topic": "পদ ও গ্রেড",
-      "difficulty": "easy",
-      "source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
-    },
-    {
       "id": "JOBQ-L326",
       "questionText": "অফিস সহায়ক (Office Sohayok) পদ কোন গ্রেডের?",
       "options": [
@@ -652,60 +571,6 @@
       ],
       "correctLetter": "C",
       "explanation": "অফিস সহকারী কাম কম্পিউটার মুদ্রাক্ষরিক পদ ১৬তম গ্রেডের।",
-      "topic": "পদ ও গ্রেড",
-      "difficulty": "easy",
-      "source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
-    },
-    {
-      "id": "JOBQ-L328",
-      "questionText": "কম্পিউটার অপারেটর পদ কোন গ্রেডের?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "গ্রেড ১৩"
-        },
-        {
-          "letter": "B",
-          "text": "গ্রেড ১৪"
-        },
-        {
-          "letter": "C",
-          "text": "গ্রেড ১৬"
-        },
-        {
-          "letter": "D",
-          "text": "গ্রেড ২০"
-        }
-      ],
-      "correctLetter": "A",
-      "explanation": "কম্পিউটার অপারেটর পদ ১৩তম গ্রেডের।",
-      "topic": "পদ ও গ্রেড",
-      "difficulty": "easy",
-      "source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
-    },
-    {
-      "id": "JOBQ-L329",
-      "questionText": "ডাটা এন্ট্রি/কন্ট্রোল অপারেটর পদ কোন গ্রেডের?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "গ্রেড ১৩"
-        },
-        {
-          "letter": "B",
-          "text": "গ্রেড ১৪"
-        },
-        {
-          "letter": "C",
-          "text": "গ্রেড ১৬"
-        },
-        {
-          "letter": "D",
-          "text": "গ্রেড ২০"
-        }
-      ],
-      "correctLetter": "C",
-      "explanation": "ডাটা এন্ট্রি/কন্ট্রোল অপারেটর পদ ১৬তম গ্রেডের।",
       "topic": "পদ ও গ্রেড",
       "difficulty": "easy",
       "source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"

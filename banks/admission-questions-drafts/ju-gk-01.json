@@ -2,52 +2,6 @@
   "header": "NEEDS-REVIEW — original practice drafts only. NOT previous-year questions. Verify every answer against the cited NCTB HSC textbook / official JU circular before import. Pattern: JU 2026-27, 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90. Source: JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5",
   "questions": [
     {
-      "id": "ADMQ-JU106",
-      "status": "NEEDS-REVIEW",
-      "exam": "JU",
-      "subject": "General Knowledge",
-      "topic": "বাংলাদেশের ইতিহাস",
-      "difficulty": "easy",
-      "question": "বাংলাদেশ স্বাধীন হয় কবে?",
-      "options": [
-        "২৬ মার্চ ১৯৭১",
-        "৭ মার্চ ১৯৭১",
-        "১০ এপ্রিল ১৯৭১",
-        "১৬ ডিসেম্বর ১৯৭১"
-      ],
-      "correct_index": 3,
-      "explanation": "১৬ ডিসেম্বর ১৯৭১ বিজয় দিবস; স্বাধীনতা ঘোষণা ২৬ মার্চ ১৯৭১।",
-      "syllabus_source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5",
-      "fact_reference": "NCTB HSC ইতিহাস — মুক্তিযুদ্ধ",
-      "tags": [
-        "gk",
-        "victory-day",
-        "ju",
-        "admission",
-        "university:JU",
-        "unit:B",
-        "cycle:2025-26",
-        "pyq:false",
-        "verified:false",
-        "subject:general-knowledge"
-      ],
-      "examTags": [
-        "JU",
-        "general-knowledge"
-      ],
-      "subjectSlug": "general-knowledge",
-      "unit": "B",
-      "reviewStatus": "needs-review",
-      "reviewReason": "Structurally clean; content correctness NOT yet verified — subject-expert check still required.",
-      "reviewDate": "2026-11-27",
-      "reviewer": "B-admission (automated structural pass v2 + manual sample)",
-      "hasSource": true,
-      "priority": "P2",
-      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5",
-      "sourceQuality": "B+ chapter-level",
-      "shuffle_required": false
-    },
-    {
       "id": "ADMQ-JU107",
       "status": "NEEDS-REVIEW",
       "exam": "JU",

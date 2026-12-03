@@ -6,7 +6,7 @@
   "examBn": "বিসিএস",
   "subject": "International Affairs",
   "subjectBn": "আন্তর্জাতিক বিষয়াবলি",
-  "count": 354,
+  "count": 341,
   "questions": [
     {
       "id": "JOBQ-H251",
@@ -1023,38 +1023,6 @@
       ],
       "correctLetter": "B",
       "explanation": "ইথিওপিয়া-এর রাজধানী আদ্দিস আবাবা।",
-      "topic": "বিশ্ব ভূগোল — রাজধানী",
-      "difficulty": "easy",
-      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-      "aiCheck": {
-        "status": "ai-checked",
-        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
-        "checkedAt": "2026-11-30T02:53:05.761Z"
-      }
-    },
-    {
-      "id": "JOBQ-H283",
-      "questionText": "দক্ষিণ আফ্রিকা-এর রাজধানী কোনটি?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "প্রিটোরিয়া"
-        },
-        {
-          "letter": "B",
-          "text": "নমপেন"
-        },
-        {
-          "letter": "C",
-          "text": "লন্ডন"
-        },
-        {
-          "letter": "D",
-          "text": "সিঙ্গাপুর"
-        }
-      ],
-      "correctLetter": "A",
-      "explanation": "দক্ষিণ আফ্রিকা-এর রাজধানী প্রিটোরিয়া।",
       "topic": "বিশ্ব ভূগোল — রাজধানী",
       "difficulty": "easy",
       "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
@@ -4725,38 +4693,6 @@
       }
     },
     {
-      "id": "JOBQ-H401",
-      "questionText": "বিশ্বের বৃহত্তম স্বাদু পানির হ্রদ কোনটি?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "সুপিরিয়র হ্রদ"
-        },
-        {
-          "letter": "B",
-          "text": "বৈকাল হ্রদ"
-        },
-        {
-          "letter": "C",
-          "text": "ভিক্টোরিয়া হ্রদ"
-        },
-        {
-          "letter": "D",
-          "text": "টাঙ্গানিকা হ্রদ"
-        }
-      ],
-      "correctLetter": "A",
-      "explanation": "সুপিরিয়র হ্রদ বিশ্বের বৃহত্তম স্বাদু পানির হ্রদ।",
-      "topic": "বিশ্ব ভূগোল — হ্রদ",
-      "difficulty": "medium",
-      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-      "aiCheck": {
-        "status": "ai-checked",
-        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
-        "checkedAt": "2026-11-30T02:54:29.503Z"
-      }
-    },
-    {
       "id": "JOBQ-H402",
       "questionText": "বিশ্বের দ্বিতীয় গভীরতম হ্রদ কোনটি?",
       "options": [
@@ -5035,38 +4971,6 @@
       ],
       "correctLetter": "B",
       "explanation": "নিরক্ষরেখা ইন্দোনেশিয়া, ব্রাজিল ও কেনিয়ার মধ্য দিয়ে যায়; ভারতের মধ্য দিয়ে যায় না।",
-      "topic": "বিশ্ব ভূগোল — রেখা",
-      "difficulty": "medium",
-      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-      "aiCheck": {
-        "status": "ai-checked",
-        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
-        "checkedAt": "2026-11-30T02:54:34.748Z"
-      }
-    },
-    {
-      "id": "JOBQ-H411",
-      "questionText": "কর্কটক্রান্তি রেখা বাংলাদেশের কোন অঞ্চলের মধ্য দিয়ে যায়?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "দক্ষিণাঞ্চল (ঢাকা বিভাগের দক্ষিণ দিয়ে)"
-        },
-        {
-          "letter": "B",
-          "text": "উত্তরাঞ্চল"
-        },
-        {
-          "letter": "C",
-          "text": "পূর্বাঞ্চল"
-        },
-        {
-          "letter": "D",
-          "text": "পশ্চিমাঞ্চল"
-        }
-      ],
-      "correctLetter": "A",
-      "explanation": "কর্কটক্রান্তি রেখা বাংলাদেশের দক্ষিণাঞ্চলের মধ্য দিয়ে যায়।",
       "topic": "বিশ্ব ভূগোল — রেখা",
       "difficulty": "medium",
       "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
@@ -5552,38 +5456,6 @@
       }
     },
     {
-      "id": "JOBQ-H427",
-      "questionText": "বিশ্বের বৃহত্তম বন্দর কোনটি?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "সাংহাই বন্দর"
-        },
-        {
-          "letter": "B",
-          "text": "সিঙ্গাপুর বন্দর"
-        },
-        {
-          "letter": "C",
-          "text": "রটারডাম বন্দর"
-        },
-        {
-          "letter": "D",
-          "text": "দুবাই বন্দর"
-        }
-      ],
-      "correctLetter": "A",
-      "explanation": "সাংহাই বিশ্বের বৃহত্তম কনটেইনার বন্দর।",
-      "topic": "আন্তর্জাতিক অর্থনীতি",
-      "difficulty": "medium",
-      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-      "aiCheck": {
-        "status": "ai-checked",
-        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
-        "checkedAt": "2026-11-30T02:54:48.311Z"
-      }
-    },
-    {
       "id": "JOBQ-H428",
       "questionText": "বিশ্বের বৃহত্তম বিমানবন্দর কোনটি (যাত্রী সংখ্যায়)?",
       "options": [
@@ -5645,38 +5517,6 @@
         "status": "ai-checked",
         "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
         "checkedAt": "2026-11-30T02:54:48.311Z"
-      }
-    },
-    {
-      "id": "JOBQ-H430",
-      "questionText": "বিশ্বের প্রাচীনতম বিশ্ববিদ্যালয় কোনটি?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "আল-আজহার বিশ্ববিদ্যালয়"
-        },
-        {
-          "letter": "B",
-          "text": "আল-কারাউইন বিশ্ববিদ্যালয়"
-        },
-        {
-          "letter": "C",
-          "text": "অক্সফোর্ড বিশ্ববিদ্যালয়"
-        },
-        {
-          "letter": "D",
-          "text": "বোলোগনা বিশ্ববিদ্যালয়"
-        }
-      ],
-      "correctLetter": "B",
-      "explanation": "মরক্কোর আল-কারাউইন (৮৫৯ সালে প্রতিষ্ঠিত) বিশ্বের প্রাচীনতম বিদ্যমান বিশ্ববিদ্যালয় হিসেবে গণ্য হয়।",
-      "topic": "বিশ্ব ইতিহাস",
-      "difficulty": "hard",
-      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-      "aiCheck": {
-        "status": "ai-checked",
-        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
-        "checkedAt": "2026-11-30T02:54:54.005Z"
       }
     },
     {
@@ -6539,33 +6379,6 @@
       }
     },
     {
-      "id": "JOBQ-H458",
-      "questionText": "বিশ্বের বৃহত্তম বন কোনটি?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "তাইগা"
-        },
-        {
-          "letter": "B",
-          "text": "আমাজন বন"
-        },
-        {
-          "letter": "C",
-          "text": "কঙ্গো বন"
-        },
-        {
-          "letter": "D",
-          "text": "সুন্দরবন"
-        }
-      ],
-      "correctLetter": "B",
-      "explanation": "আমাজন বিশ্বের বৃহত্তম গ্রীষ্মমণ্ডলীয় বন।",
-      "topic": "বিশ্ব ভূগোল — বন",
-      "difficulty": "easy",
-      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
-    },
-    {
       "id": "JOBQ-H459",
       "questionText": "সুন্দরবন কোন দুটি দেশে বিস্তৃত?",
       "options": [
@@ -6653,65 +6466,6 @@
       "correctLetter": "C",
       "explanation": "আরব উপদ্বীপ বিশ্বের বৃহত্তম উপদ্বীপ।",
       "topic": "বিশ্ব ভূগোল — উপদ্বীপ",
-      "difficulty": "medium",
-      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-      "aiCheck": {
-        "status": "ai-checked",
-        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
-        "checkedAt": "2026-11-30T02:55:17.020Z"
-      }
-    },
-    {
-      "id": "JOBQ-H462",
-      "questionText": "বিশ্বের বৃহত্তম জলপ্রপাত কোনটি?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "অ্যাঞ্জেল জলপ্রপাত"
-        },
-        {
-          "letter": "B",
-          "text": "ভিক্টোরিয়া জলপ্রপাত"
-        },
-        {
-          "letter": "C",
-          "text": "নায়াগ্রা জলপ্রপাত"
-        },
-        {
-          "letter": "D",
-          "text": "ইগুয়াসু জলপ্রপাত"
-        }
-      ],
-      "correctLetter": "B",
-      "explanation": "ভিক্টোরিয়া জলপ্রপাত বিশ্বের বৃহত্তম জলপ্রপাত (প্রস্থ ও উচ্চতার সমন্বয়ে)।",
-      "topic": "বিশ্ব ভূগোল — জলপ্রপাত",
-      "difficulty": "medium",
-      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
-    },
-    {
-      "id": "JOBQ-H463",
-      "questionText": "বিশ্বের দ্বিতীয় সর্বোচ্চ জলপ্রপাত কোনটি?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "টুগেলা জলপ্রপাত"
-        },
-        {
-          "letter": "B",
-          "text": "নায়াগ্রা জলপ্রপাত"
-        },
-        {
-          "letter": "C",
-          "text": "ভিক্টোরিয়া জলপ্রপাত"
-        },
-        {
-          "letter": "D",
-          "text": "ইগুয়াজু জলপ্রপাত"
-        }
-      ],
-      "correctLetter": "A",
-      "explanation": "দক্ষিণ আফ্রিকার টুগেলা জলপ্রপাত বিশ্বের দ্বিতীয় সর্বোচ্চ জলপ্রপাত।",
-      "topic": "বিশ্ব ভূগোল — জলপ্রপাত",
       "difficulty": "medium",
       "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
       "aiCheck": {
@@ -7966,33 +7720,6 @@
       }
     },
     {
-      "id": "JOBQ-D452",
-      "questionText": "ব্রিকস (BRICS) কত সালে প্রতিষ্ঠিত হয়?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "২০০৯"
-        },
-        {
-          "letter": "B",
-          "text": "২০০১"
-        },
-        {
-          "letter": "C",
-          "text": "২০০৬"
-        },
-        {
-          "letter": "D",
-          "text": "২০১৪"
-        }
-      ],
-      "correctLetter": "A",
-      "explanation": "ব্রিকসের প্রথম শীর্ষ সম্মেলন ২০০৯ সালে রাশিয়ার ইয়েকাতেরিনবুর্গে অনুষ্ঠিত হয়।",
-      "topic": "আঞ্চলিক সংস্থা",
-      "difficulty": "medium",
-      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
-    },
-    {
       "id": "JOBQ-D453",
       "questionText": "বাংলাদেশ কমনওয়েলথের সদস্যপদ লাভ করে কবে?",
       "options": [
@@ -8782,33 +8509,6 @@
       ],
       "correctLetter": "B",
       "explanation": "World Development Report বিশ্বব্যাংকের বার্ষিক প্রকাশনা।",
-      "topic": "International Affairs",
-      "difficulty": "medium",
-      "source": "43rd BCS Preliminary, 2021"
-    },
-    {
-      "id": "PYQ-BCS43-115",
-      "questionText": "ব্যাডমিন্টন কোন দেশেরে জাতীয় খেলা?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "মালয়েশিয়া"
-        },
-        {
-          "letter": "B",
-          "text": "ইন্দোনেশিয়া"
-        },
-        {
-          "letter": "C",
-          "text": "চীন"
-        },
-        {
-          "letter": "D",
-          "text": "ইংল্যান্ড"
-        }
-      ],
-      "correctLetter": "A",
-      "explanation": "মালয়েশিয়ায় ব্যাডমিন্টন জাতীয় খেলা হিসেবে পরিচিত।",
       "topic": "International Affairs",
       "difficulty": "medium",
       "source": "43rd BCS Preliminary, 2021"
@@ -10137,33 +9837,6 @@
       "source": "47th BCS Preliminary, 2025"
     },
     {
-      "id": "PYQ-BCS47-109",
-      "questionText": "যুক্তরাষ্ট্রের পরিচালিত অপারেশন মিশনটাও হ্যামার ইরানে কবে হামলা করে?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "২০ জুন ২০২৫"
-        },
-        {
-          "letter": "B",
-          "text": "২১ জুন ২০২৫"
-        },
-        {
-          "letter": "C",
-          "text": "২২ জুন ২০২৫"
-        },
-        {
-          "letter": "D",
-          "text": "২৩ জুন ২০২৫"
-        }
-      ],
-      "correctLetter": "C",
-      "explanation": "যুক্তরাষ্ট্রের অপারেশন মিডনাইট হ্যামার ২০২৫ সালের ২২ জুন ইরানে হামলা করে।",
-      "topic": "International Affairs",
-      "difficulty": "medium",
-      "source": "47th BCS Preliminary, 2025"
-    },
-    {
       "id": "PYQ-BCS47-111",
       "questionText": "আফগানিস্তানের তালেবান সরকারকে বৈধ কর্তৃপক্ষ হিসেবে স্বীকৃতি প্রদানকারী প্রথম রাষ্ট্র কোনটি?",
       "options": [
@@ -10294,60 +9967,6 @@
       ],
       "correctLetter": "A",
       "explanation": "ভারত-পাকিস্তান সিন্ধু পানিবণ্টন চুক্তি স্বাক্ষরিত হয় ১৯৬০ সালে।",
-      "topic": "International Affairs",
-      "difficulty": "medium",
-      "source": "47th BCS Preliminary, 2025"
-    },
-    {
-      "id": "PYQ-BCS47-117",
-      "questionText": "UNOPS এর পূর্ণরূপ কী?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "United Nations Organization for Peace and Security"
-        },
-        {
-          "letter": "B",
-          "text": "United Nations Office for Public Service"
-        },
-        {
-          "letter": "C",
-          "text": "United Nations Office for Project Service"
-        },
-        {
-          "letter": "D",
-          "text": "United Nations Operations and planning system"
-        }
-      ],
-      "correctLetter": "C",
-      "explanation": "UNOPS-এর পূর্ণরূপ United Nations Office for Project Services।",
-      "topic": "International Affairs",
-      "difficulty": "medium",
-      "source": "47th BCS Preliminary, 2025"
-    },
-    {
-      "id": "PYQ-BCS47-118",
-      "questionText": "বর্তমান অর্থনীতির ব্যাপ্তি অনুসারে বিশ্বের বৃহত্তম অর্থনৈতিক জোট কোনটি?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "EU"
-        },
-        {
-          "letter": "B",
-          "text": "WTO"
-        },
-        {
-          "letter": "C",
-          "text": "RCEP"
-        },
-        {
-          "letter": "D",
-          "text": "AU"
-        }
-      ],
-      "correctLetter": "C",
-      "explanation": "RCEP বিশ্বের বৃহত্তম অর্থনৈতিক জোট—এর সদস্য দেশগুলোর সম্মিলিত অর্থনীতি ও জনসংখ্যা সবচেয়ে বেশি।",
       "topic": "International Affairs",
       "difficulty": "medium",
       "source": "47th BCS Preliminary, 2025"

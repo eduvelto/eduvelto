@@ -418,44 +418,6 @@
   "exam_year": null
  },
  {
-  "id": "JOBQ-L393",
-  "exam_canonical": "grade11-20",
-  "subject_canonical": "English",
-  "subject_slug": "english",
-  "topic": "Antonym",
-  "difficulty": "easy",
-  "question": "The antonym of 'Cheap' is —",
-  "options": [
-   "Low",
-   "Expensive",
-   "Cheap",
-   "Dear"
-  ],
-  "correct_index": 1,
-  "correct_answer": "Expensive",
-  "explanation": "Cheap-এর antonym Expensive।",
-  "source_status": "generic-textbook-mention-only",
-  "source_detail": "NCTB English Grammar (Class 9-10) + standard English grammar and literature references",
-  "syllabus_source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)",
-  "tags": [
-   "antonym",
-   "english",
-   "grade11-20",
-   "vocabulary"
-  ],
-  "source_stream": "grade11-20",
-  "source_file": "grade11-20/grade11-20-english-depth-02.json",
-  "applies_to": [
-   "grade11-20"
-  ],
-  "review_verdict": "NEEDS-REVIEW",
-  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
-  "review_batch": null,
-  "shuffle_required": false,
-  "is_previous_year": false,
-  "exam_year": null
- },
- {
   "id": "JOBQ-L394",
   "exam_canonical": "grade11-20",
   "subject_canonical": "English",

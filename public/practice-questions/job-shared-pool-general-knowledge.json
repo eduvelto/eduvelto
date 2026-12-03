@@ -6,7 +6,7 @@
   "examBn": "সাধারণ ভাণ্ডার",
   "subject": "General Knowledge",
   "subjectBn": "সাধারণ জ্ঞান",
-  "count": 137,
+  "count": 132,
   "questions": [
     {
       "id": "JOBQ-R191",
@@ -252,33 +252,6 @@
       "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
     },
     {
-      "id": "JOBQ-R200",
-      "questionText": "The surrender of Pakistani forces took place at —",
-      "options": [
-        {
-          "letter": "A",
-          "text": "Suhrawardy Udyan"
-        },
-        {
-          "letter": "B",
-          "text": "Racecourse Maidan"
-        },
-        {
-          "letter": "C",
-          "text": "Ramna Park"
-        },
-        {
-          "letter": "D",
-          "text": "Curzon Hall"
-        }
-      ],
-      "correctLetter": "A",
-      "explanation": "The surrender ceremony was held at the Racecourse Maidan, now Suhrawardy Udyan, Dhaka, on 16 December 1971.",
-      "topic": "Liberation War",
-      "difficulty": "hard",
-      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
-    },
-    {
       "id": "JOBQ-R201",
       "questionText": "Who received the surrender on behalf of the joint forces on 16 December 1971?",
       "options": [
@@ -357,33 +330,6 @@
       "explanation": "Seven freedom fighters received the Bir Sreshtho award.",
       "topic": "Liberation War",
       "difficulty": "easy",
-      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
-    },
-    {
-      "id": "JOBQ-R204",
-      "questionText": "Who was the first Bir Sreshtho of the Liberation War?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "Mohiuddin Jahangir"
-        },
-        {
-          "letter": "B",
-          "text": "Matiur Rahman"
-        },
-        {
-          "letter": "C",
-          "text": "Mostafa Kamal"
-        },
-        {
-          "letter": "D",
-          "text": "Hamidur Rahman"
-        }
-      ],
-      "correctLetter": "B",
-      "explanation": "Flight Lieutenant Matiur Rahman was the first to receive the Bir Sreshtho (martyred 20 August 1971).",
-      "topic": "Liberation War",
-      "difficulty": "medium",
       "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
     },
     {
@@ -1062,33 +1008,6 @@
       "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
     },
     {
-      "id": "JOBQ-R230",
-      "questionText": "Which is the largest river of Bangladesh by water flow?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "Padma"
-        },
-        {
-          "letter": "B",
-          "text": "Jamuna"
-        },
-        {
-          "letter": "C",
-          "text": "Meghna"
-        },
-        {
-          "letter": "D",
-          "text": "Karnaphuli"
-        }
-      ],
-      "correctLetter": "C",
-      "explanation": "The Meghna carries the largest volume of water among Bangladesh's rivers.",
-      "topic": "Geography",
-      "difficulty": "medium",
-      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
-    },
-    {
       "id": "JOBQ-R231",
       "questionText": "The Jamuna river is known as the Brahmaputra in —",
       "options": [
@@ -1327,33 +1246,6 @@
       ],
       "correctLetter": "A",
       "explanation": "Cox's Bazar has the longest natural unbroken sea beach in the world (about 120 km).",
-      "topic": "Geography",
-      "difficulty": "medium",
-      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
-    },
-    {
-      "id": "JOBQ-R240",
-      "questionText": "The highest peak of Bangladesh is —",
-      "options": [
-        {
-          "letter": "A",
-          "text": "Keokradong"
-        },
-        {
-          "letter": "B",
-          "text": "Tazingdong"
-        },
-        {
-          "letter": "C",
-          "text": "Saka Haphong"
-        },
-        {
-          "letter": "D",
-          "text": "Mowdok Mual"
-        }
-      ],
-      "correctLetter": "C",
-      "explanation": "Saka Haphong (1,052 m) in Bandarban is the highest peak of Bangladesh.",
       "topic": "Geography",
       "difficulty": "medium",
       "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
@@ -3190,33 +3082,6 @@
       ],
       "correctLetter": "C",
       "explanation": "The Pacific Ocean is the largest ocean in the world.",
-      "topic": "World Geography",
-      "difficulty": "easy",
-      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
-    },
-    {
-      "id": "JOBQ-R311",
-      "questionText": "The longest river in the world is —",
-      "options": [
-        {
-          "letter": "A",
-          "text": "Amazon"
-        },
-        {
-          "letter": "B",
-          "text": "Nile"
-        },
-        {
-          "letter": "C",
-          "text": "Yangtze"
-        },
-        {
-          "letter": "D",
-          "text": "Mississippi"
-        }
-      ],
-      "correctLetter": "B",
-      "explanation": "The Nile (about 6,650 km) is generally regarded as the longest river in the world.",
       "topic": "World Geography",
       "difficulty": "easy",
       "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"

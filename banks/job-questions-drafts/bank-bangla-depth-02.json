@@ -273,45 +273,6 @@
     "_landing_shuffled": "eduvelto-landing-2026-11-27-v1"
   },
   {
-    "id": "JOBQ-D592",
-    "exam_canonical": "bank",
-    "subject_canonical": "Bangla",
-    "subject_slug": "bangla",
-    "topic": "ব্যাকরণ — এক কথায় প্রকাশ",
-    "difficulty": "medium",
-    "question": "'যা পূর্বে ছিল এখন নেই' — এক কথায় কী হবে?",
-    "options": [
-      "প্রাক্তন",
-      "ভূতপূর্ব",
-      "সাবেক",
-      "অতীত"
-    ],
-    "correct_index": 1,
-    "correct_answer": "ভূতপূর্ব",
-    "explanation": "যা পূর্বে ছিল এখন নেই তাকে 'ভূতপূর্ব' বলে।",
-    "source_status": "generic-textbook-mention-only",
-    "source_detail": "NCTB Class 9-10 / 11-12 Bangla textbooks (NCTB) — grammar and literary history",
-    "syllabus_source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer",
-    "tags": [
-      "bangla",
-      "bank",
-      "grammar",
-      "one-word"
-    ],
-    "source_stream": "bank",
-    "source_file": "bank-bangla-depth-02.json",
-    "applies_to": [
-      "bank"
-    ],
-    "review_verdict": "NEEDS-REVIEW",
-    "review_reason": "Answer-position bias fixed by seeded shuffle (landing 27 Nov 2026, seed eduvelto-landing-2026-11-27-v1); options now ~25% per position. Content not yet substantively reviewed.",
-    "review_batch": null,
-    "shuffle_required": false,
-    "is_previous_year": false,
-    "exam_year": null,
-    "_landing_shuffled": "eduvelto-landing-2026-11-27-v1"
-  },
-  {
     "id": "JOBQ-D593",
     "exam_canonical": "bank",
     "subject_canonical": "Bangla",

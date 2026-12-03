@@ -41,11 +41,11 @@ const banksDir = join(root, 'banks');
 const outDir = join(root, 'public', 'practice-questions');
 
 // Pinned live counts (29 Nov 2026 cleanup — owner order "sob live
-// koro" + audit-fix order 11:52): Job = 7,878 bank items − 110
-// mirror drafts still with no explanation = 7,768. Admission = 977
-// + 120 Nursing drafts (BNMC, 29 Nov 2026) = 1,097, all with keys
-// + explanations.
-const EXPECTED = { job: 7768, admission: 1097, mirrorDropped: 110 };
+// koro" + audit-fix order 11:52; 3 Dec 2026 owner order "সেগুলো বাদ
+// দিয়ে দাও" removed 199 disputed questions): Job = 7,682 bank items
+// − 75 mirror drafts still with no explanation = 7,607. Admission =
+// 1,094 (1,097 − 3 removed), all with keys + explanations.
+const EXPECTED = { job: 7607, admission: 1094, mirrorDropped: 75 };
 
 // AI-checked map (30 Nov 2026, owner order 07:08 + Worker E):
 // questions that PASSED the strict AI check carry an optional

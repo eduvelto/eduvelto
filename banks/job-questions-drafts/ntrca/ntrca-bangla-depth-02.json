@@ -190,44 +190,6 @@
   "exam_year": null
  },
  {
-  "id": "JOBQ-N577",
-  "exam_canonical": "ntrca",
-  "subject_canonical": "Bangla",
-  "subject_slug": "bangla",
-  "topic": "সমাস",
-  "difficulty": "medium",
-  "question": "'অর্ধচন্দ্র' কোন সমাসের উদাহরণ?",
-  "options": [
-   "দ্বন্দ্ব",
-   "কর্মধারয়",
-   "দ্বিগু",
-   "বহুব্রীহি"
-  ],
-  "correct_index": 1,
-  "correct_answer": "কর্মধারয়",
-  "explanation": "অর্ধ যে চন্দ্র — কর্মধারয় সমাস।",
-  "source_status": "generic-textbook-mention-only",
-  "source_detail": "NCTB বাংলা ব্যাকরণ (নবম-দশম শ্রেণি) + বাংলা সাহিত্যের প্রমিত তথ্য",
-  "syllabus_source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20",
-  "tags": [
-   "bangla",
-   "ntrca",
-   "ব্যাকরণ",
-   "সমাস"
-  ],
-  "source_stream": "ntrca",
-  "source_file": "ntrca/ntrca-bangla-depth-02.json",
-  "applies_to": [
-   "ntrca"
-  ],
-  "review_verdict": "NEEDS-REVIEW",
-  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
-  "review_batch": null,
-  "shuffle_required": false,
-  "is_previous_year": false,
-  "exam_year": null
- },
- {
   "id": "JOBQ-N578",
   "exam_canonical": "ntrca",
   "subject_canonical": "Bangla",
@@ -320,44 +282,6 @@
   "correct_index": 1,
   "correct_answer": "করণ",
   "explanation": "কাটার উপায় ছুরি — করণ কারক।",
-  "source_status": "generic-textbook-mention-only",
-  "source_detail": "NCTB বাংলা ব্যাকরণ (নবম-দশম শ্রেণি) + বাংলা সাহিত্যের প্রমিত তথ্য",
-  "syllabus_source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20",
-  "tags": [
-   "bangla",
-   "ntrca",
-   "কারক",
-   "ব্যাকরণ"
-  ],
-  "source_stream": "ntrca",
-  "source_file": "ntrca/ntrca-bangla-depth-02.json",
-  "applies_to": [
-   "ntrca"
-  ],
-  "review_verdict": "NEEDS-REVIEW",
-  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
-  "review_batch": null,
-  "shuffle_required": false,
-  "is_previous_year": false,
-  "exam_year": null
- },
- {
-  "id": "JOBQ-N581",
-  "exam_canonical": "ntrca",
-  "subject_canonical": "Bangla",
-  "subject_slug": "bangla",
-  "topic": "কারক",
-  "difficulty": "medium",
-  "question": "'ভয়ে কাঁপছে' — 'ভয়ে' কোন কারক?",
-  "options": [
-   "করণ",
-   "অপাদান",
-   "অধিকরণ",
-   "সম্প্রদান"
-  ],
-  "correct_index": 1,
-  "correct_answer": "অপাদান",
-  "explanation": "ভয় হেতু কাঁপা — হেতু অর্থে অপাদান কারক।",
   "source_status": "generic-textbook-mention-only",
   "source_detail": "NCTB বাংলা ব্যাকরণ (নবম-দশম শ্রেণি) + বাংলা সাহিত্যের প্রমিত তথ্য",
   "syllabus_source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20",

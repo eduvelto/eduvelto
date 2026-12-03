@@ -6,7 +6,7 @@
   "examBn": "বিসিএস",
   "subject": "General Science",
   "subjectBn": "সাধারণ বিজ্ঞান",
-  "count": 299,
+  "count": 286,
   "questions": [
     {
       "id": "JOBQ-D182",
@@ -233,38 +233,6 @@
       }
     },
     {
-      "id": "JOBQ-D189",
-      "questionText": "বিশুদ্ধ পানির pH মান কত?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "৭"
-        },
-        {
-          "letter": "B",
-          "text": "০"
-        },
-        {
-          "letter": "C",
-          "text": "৯"
-        },
-        {
-          "letter": "D",
-          "text": "৫"
-        }
-      ],
-      "correctLetter": "A",
-      "explanation": "বিশুদ্ধ পানি নিরপেক্ষ; এর pH = ৭। pH ৭-এর কম হলে অম্লীয়, বেশি হলে ক্ষারীয়।",
-      "topic": "রসায়ন — অম্ল-ক্ষার",
-      "difficulty": "medium",
-      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-      "aiCheck": {
-        "status": "ai-checked",
-        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
-        "checkedAt": "2026-11-30T02:13:04.160Z"
-      }
-    },
-    {
       "id": "JOBQ-D190",
       "questionText": "ভিনেগারে কোন অম্ল থাকে?",
       "options": [
@@ -422,38 +390,6 @@
         "status": "ai-checked",
         "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
         "checkedAt": "2026-11-30T02:13:04.160Z"
-      }
-    },
-    {
-      "id": "JOBQ-D195",
-      "questionText": "মানুষের স্বাভাবিক রক্তচাপ কত?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "১৪০/৯০"
-        },
-        {
-          "letter": "B",
-          "text": "১২০/৮০"
-        },
-        {
-          "letter": "C",
-          "text": "১০০/৭০"
-        },
-        {
-          "letter": "D",
-          "text": "১৬০/১০০"
-        }
-      ],
-      "correctLetter": "B",
-      "explanation": "প্রাপ্তবয়স্ক মানুষের স্বাভাবিক রক্তচাপ প্রায় ১২০/৮০ mmHg।",
-      "topic": "জীববিজ্ঞান — মানবদেহ",
-      "difficulty": "medium",
-      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-      "aiCheck": {
-        "status": "ai-checked",
-        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
-        "checkedAt": "2026-11-30T02:13:09.815Z"
       }
     },
     {
@@ -3465,70 +3401,6 @@
       }
     },
     {
-      "id": "JOBQ-H543",
-      "questionText": "তড়িৎ চুম্বকত্বের জনক কে?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "মাইকেল ফ্যারাডে"
-        },
-        {
-          "letter": "B",
-          "text": "থমাস এডিসন"
-        },
-        {
-          "letter": "C",
-          "text": "নিকোলা টেসলা"
-        },
-        {
-          "letter": "D",
-          "text": "জেমস ওয়াট"
-        }
-      ],
-      "correctLetter": "A",
-      "explanation": "মাইকেল ফ্যারাডে তড়িৎ চুম্বকীয় আবেশ আবিষ্কার করেন।",
-      "topic": "পদার্থবিজ্ঞান — বিদ্যুৎ",
-      "difficulty": "medium",
-      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-      "aiCheck": {
-        "status": "ai-checked",
-        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
-        "checkedAt": "2026-11-30T02:56:04.864Z"
-      }
-    },
-    {
-      "id": "JOBQ-H544",
-      "questionText": "বৈদ্যুতিক বাল্ব কে আবিষ্কার করেন?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "মাইকেল ফ্যারাডে"
-        },
-        {
-          "letter": "B",
-          "text": "নিকোলা টেসলা"
-        },
-        {
-          "letter": "C",
-          "text": "আলেকজান্ডার গ্রাহাম বেল"
-        },
-        {
-          "letter": "D",
-          "text": "থমাস এডিসন"
-        }
-      ],
-      "correctLetter": "D",
-      "explanation": "থমাস এডিসন বৈদ্যুতিক বাল্বের ব্যবহারিক রূপ দেন।",
-      "topic": "পদার্থবিজ্ঞান — আবিষ্কার",
-      "difficulty": "easy",
-      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-      "aiCheck": {
-        "status": "ai-checked",
-        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
-        "checkedAt": "2026-11-30T02:56:04.864Z"
-      }
-    },
-    {
       "id": "JOBQ-H545",
       "questionText": "টেলিফোন কে আবিষ্কার করেন?",
       "options": [
@@ -3745,38 +3617,6 @@
       "explanation": "যকৃৎ মানবদেহের সবচেয়ে বড় অভ্যন্তরীণ অঙ্গ।",
       "topic": "জীববিজ্ঞান — মানবদেহ",
       "difficulty": "medium",
-      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-      "aiCheck": {
-        "status": "ai-checked",
-        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
-        "checkedAt": "2026-11-30T02:56:10.654Z"
-      }
-    },
-    {
-      "id": "JOBQ-H552",
-      "questionText": "মানবদেহের সবচেয়ে শক্তিশালী পেশি কোনটি?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "হৃৎপিণ্ডের পেশি"
-        },
-        {
-          "letter": "B",
-          "text": "পায়ের পেশি"
-        },
-        {
-          "letter": "C",
-          "text": "হাতের পেশি"
-        },
-        {
-          "letter": "D",
-          "text": "চোয়ালের পেশি (ম্যাসেটার)"
-        }
-      ],
-      "correctLetter": "D",
-      "explanation": "চোয়ালের ম্যাসেটার পেশি শক্তির দিক থেকে সবচেয়ে শক্তিশালী হিসেবে গণ্য হয়।",
-      "topic": "জীববিজ্ঞান — মানবদেহ",
-      "difficulty": "hard",
       "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
       "aiCheck": {
         "status": "ai-checked",
@@ -4585,70 +4425,6 @@
       }
     },
     {
-      "id": "JOBQ-H580",
-      "questionText": "মানবদেহের স্বাভাবিক রক্তচাপ কত?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "১৪০/৯০ mmHg"
-        },
-        {
-          "letter": "B",
-          "text": "১০০/৬০ mmHg"
-        },
-        {
-          "letter": "C",
-          "text": "১৬০/১০০ mmHg"
-        },
-        {
-          "letter": "D",
-          "text": "১২০/৮০ mmHg"
-        }
-      ],
-      "correctLetter": "D",
-      "explanation": "স্বাভাবিক রক্তচাপ প্রায় ১২০/৮০ mmHg।",
-      "topic": "জীববিজ্ঞান — মানবদেহ",
-      "difficulty": "medium",
-      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-      "aiCheck": {
-        "status": "ai-checked",
-        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
-        "checkedAt": "2026-11-30T02:56:28.237Z"
-      }
-    },
-    {
-      "id": "JOBQ-H581",
-      "questionText": "মানবদেহে স্বাভাবিক রক্তচাপ কত?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "১২০/৮০ মিমি পারদ"
-        },
-        {
-          "letter": "B",
-          "text": "১৪০/৯০ মিমি পারদ"
-        },
-        {
-          "letter": "C",
-          "text": "৯০/৬০ মিমি পারদ"
-        },
-        {
-          "letter": "D",
-          "text": "১৬০/১০০ মিমি পারদ"
-        }
-      ],
-      "correctLetter": "A",
-      "explanation": "সুস্থ প্রাপ্তবয়স্কের স্বাভাবিক রক্তচাপ প্রায় ১২০/৮০ মিমি পারদ।",
-      "topic": "জীববিজ্ঞান — মানবদেহ",
-      "difficulty": "easy",
-      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-      "aiCheck": {
-        "status": "ai-checked",
-        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
-        "checkedAt": "2026-11-30T02:56:28.237Z"
-      }
-    },
-    {
       "id": "JOBQ-H582",
       "questionText": "শ্বসনে কোন গ্যাস গ্রহণ করা হয়?",
       "options": [
@@ -4969,38 +4745,6 @@
       }
     },
     {
-      "id": "JOBQ-H592",
-      "questionText": "পৃথিবীর নিকটতম গ্রহ কোনটি?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "মঙ্গল"
-        },
-        {
-          "letter": "B",
-          "text": "বুধ"
-        },
-        {
-          "letter": "C",
-          "text": "বৃহস্পতি"
-        },
-        {
-          "letter": "D",
-          "text": "শুক্র"
-        }
-      ],
-      "correctLetter": "D",
-      "explanation": "শুক্র পৃথিবীর নিকটতম গ্রহ।",
-      "topic": "মহাকাশ বিজ্ঞান — গ্রহ",
-      "difficulty": "easy",
-      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-      "aiCheck": {
-        "status": "ai-checked",
-        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
-        "checkedAt": "2026-11-30T02:56:39.268Z"
-      }
-    },
-    {
       "id": "JOBQ-H593",
       "questionText": "কোন গ্রহকে 'লাল গ্রহ' বলা হয়?",
       "options": [
@@ -5280,38 +5024,6 @@
       "correctLetter": "C",
       "explanation": "বঙ্গবন্ধু-১ ২০১৮ সালের ১২ মে উৎক্ষেপণ করা হয়।",
       "topic": "মহাকাশ বিজ্ঞান — বাংলাদেশ",
-      "difficulty": "medium",
-      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-      "aiCheck": {
-        "status": "ai-checked",
-        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
-        "checkedAt": "2026-11-30T02:56:44.543Z"
-      }
-    },
-    {
-      "id": "JOBQ-H602",
-      "questionText": "বিদ্যুৎ আবিষ্কারের সঙ্গে কোন বিজ্ঞানীর নাম জড়িত?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "চার্লস ডারউইন"
-        },
-        {
-          "letter": "B",
-          "text": "মাইকেল ফ্যারাডে"
-        },
-        {
-          "letter": "C",
-          "text": "আইজ্যাক নিউটন"
-        },
-        {
-          "letter": "D",
-          "text": "আলবার্ট আইনস্টাইন"
-        }
-      ],
-      "correctLetter": "B",
-      "explanation": "ফ্যারাডে তড়িৎ চুম্বকীয় আবেশ আবিষ্কার করেন, যা বিদ্যুৎ উৎপাদনের ভিত্তি।",
-      "topic": "পদার্থবিজ্ঞান — বিদ্যুৎ",
       "difficulty": "medium",
       "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
       "aiCheck": {
@@ -7433,38 +7145,6 @@
       }
     },
     {
-      "id": "JOBQ-H669",
-      "questionText": "বাংলাদেশের বৃহত্তম তাপবিদ্যুৎ কেন্দ্র কোনটি?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "ঘোড়াশাল"
-        },
-        {
-          "letter": "B",
-          "text": "সিদ্ধিরগঞ্জ"
-        },
-        {
-          "letter": "C",
-          "text": "পায়রা তাপবিদ্যুৎ কেন্দ্র"
-        },
-        {
-          "letter": "D",
-          "text": "আশুগঞ্জ"
-        }
-      ],
-      "correctLetter": "C",
-      "explanation": "পায়রা তাপবিদ্যুৎ কেন্দ্র দেশের বৃহত্তম তাপবিদ্যুৎ কেন্দ্রগুলোর একটি।",
-      "topic": "বাংলাদেশ — শক্তি",
-      "difficulty": "medium",
-      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-      "aiCheck": {
-        "status": "ai-checked",
-        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
-        "checkedAt": "2026-11-30T02:57:46.298Z"
-      }
-    },
-    {
       "id": "PYQ-BCS43-132",
       "questionText": "RFID বলতে বোঝায়",
       "options": [
@@ -8059,33 +7739,6 @@
       "source": "44th BCS Preliminary, 2022"
     },
     {
-      "id": "PYQ-BCS44-124",
-      "questionText": "ধারালাে যন্ত্রপাতি জীবাণুমুক্ত করার ভাল পদ্ধতি—-",
-      "options": [
-        {
-          "letter": "A",
-          "text": "বয়লিং"
-        },
-        {
-          "letter": "B",
-          "text": "বেনজিন ওয়াশ"
-        },
-        {
-          "letter": "C",
-          "text": "ফরমালিন ওয়াশ"
-        },
-        {
-          "letter": "D",
-          "text": "কেমিক্যাল স্টেরিলাইজেশন"
-        }
-      ],
-      "correctLetter": "D",
-      "explanation": "ধারালো যন্ত্রপাতি গরমে বা ফুটিয়ে নষ্ট হতে পারে বলে রাসায়নিক পদ্ধতিতে জীবাণুমুক্ত করা ভালো।",
-      "topic": "General Science",
-      "difficulty": "medium",
-      "source": "44th BCS Preliminary, 2022"
-    },
-    {
       "id": "PYQ-BCS44-125",
       "questionText": "সাবানের আয়নিক  গ্রুপ হলাে—",
       "options": [
@@ -8135,33 +7788,6 @@
       ],
       "correctLetter": "C",
       "explanation": "ব্যাকটেরিয়া আবিষ্কার করেন লিউয়েনহুক, রবার্ট হুক নন; হুক 'কোষ' নামটি দেন। তাই জোড়াটি বেমানান।",
-      "topic": "General Science",
-      "difficulty": "medium",
-      "source": "44th BCS Preliminary, 2022"
-    },
-    {
-      "id": "PYQ-BCS44-127",
-      "questionText": "এনজাইম, অ্যান্টিবড়ি এবং হরমােন-এর মৌলিক উপাদান—",
-      "options": [
-        {
-          "letter": "A",
-          "text": "প্রোটিন"
-        },
-        {
-          "letter": "B",
-          "text": "ক্যালসিয়াম"
-        },
-        {
-          "letter": "C",
-          "text": "ভিটামিন"
-        },
-        {
-          "letter": "D",
-          "text": "লবণ"
-        }
-      ],
-      "correctLetter": "A",
-      "explanation": "এনজাইম, অ্যান্টিবডি ও হরমোনের মৌলিক উপাদান প্রোটিন।",
       "topic": "General Science",
       "difficulty": "medium",
       "source": "44th BCS Preliminary, 2022"
@@ -8783,33 +8409,6 @@
       ],
       "correctLetter": "B",
       "explanation": "EPI-এর পূর্ণরূপ Expanded Program on Immunization (সম্প্রসারিত টিকাদান কর্মসূচি)।",
-      "topic": "General Science",
-      "difficulty": "medium",
-      "source": "47th BCS Preliminary, 2025"
-    },
-    {
-      "id": "PYQ-BCS47-137",
-      "questionText": "কোন স্পেস টেলিস্কোপ ২০২১ সালে হাবল টেলিস্কোপের স্থলাভিষিক্ত হয়?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "জেমস ওয়েব"
-        },
-        {
-          "letter": "B",
-          "text": "পাথ ফাইন্ডার"
-        },
-        {
-          "letter": "C",
-          "text": "স্পিটজার"
-        },
-        {
-          "letter": "D",
-          "text": "জন কেপলার"
-        }
-      ],
-      "correctLetter": "A",
-      "explanation": "২০২১ সালে উৎক্ষেপিত জেমস ওয়েব স্পেস টেলিস্কোপ হাবলের স্থলাভিষিক্ত হয়।",
       "topic": "General Science",
       "difficulty": "medium",
       "source": "47th BCS Preliminary, 2025"

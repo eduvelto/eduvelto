@@ -6,7 +6,7 @@
   "examBn": "প্রাথমিক শিক্ষক",
   "subject": "General Knowledge",
   "subjectBn": "সাধারণ জ্ঞান",
-  "count": 181,
+  "count": 173,
   "questions": [
     {
       "id": "JOBQ-I901",
@@ -900,60 +900,6 @@
       "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
     },
     {
-      "id": "JOBQ-I934",
-      "questionText": "What is the full form of UNO?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "Universal Nations Organization"
-        },
-        {
-          "letter": "B",
-          "text": "United Nations Organization"
-        },
-        {
-          "letter": "C",
-          "text": "United National Organization"
-        },
-        {
-          "letter": "D",
-          "text": "Union of Nations Organization"
-        }
-      ],
-      "correctLetter": "B",
-      "explanation": "UNO stands for United Nations Organization.",
-      "topic": "International affairs",
-      "difficulty": "easy",
-      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
-    },
-    {
-      "id": "JOBQ-I935",
-      "questionText": "What is the full form of UNICEF?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "United International Children's Emergency Fund"
-        },
-        {
-          "letter": "B",
-          "text": "United Nations International Children's Emergency Fund"
-        },
-        {
-          "letter": "C",
-          "text": "United Nations Industrial Child Education Fund"
-        },
-        {
-          "letter": "D",
-          "text": "United Nations International Child Education Fund"
-        }
-      ],
-      "correctLetter": "B",
-      "explanation": "UNICEF stands for United Nations International Children's Emergency Fund.",
-      "topic": "International affairs",
-      "difficulty": "easy",
-      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
-    },
-    {
       "id": "JOBQ-I936",
       "questionText": "Which gas do plants absorb from the air for photosynthesis?",
       "options": [
@@ -1548,33 +1494,6 @@
       "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
     },
     {
-      "id": "JOBQ-I958",
-      "questionText": "Who designed the national flag of Bangladesh?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "Kamrul Hasan"
-        },
-        {
-          "letter": "B",
-          "text": "Zainul Abedin"
-        },
-        {
-          "letter": "C",
-          "text": "Hamidur Rahman"
-        },
-        {
-          "letter": "D",
-          "text": "Syed Mainul Hossain"
-        }
-      ],
-      "correctLetter": "A",
-      "explanation": "The national flag of Bangladesh was designed by Kamrul Hasan.",
-      "topic": "Bangladesh affairs",
-      "difficulty": "easy",
-      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
-    },
-    {
       "id": "JOBQ-I959",
       "questionText": "In which year was the national flag of Bangladesh adopted?",
       "options": [
@@ -2164,33 +2083,6 @@
       ],
       "correctLetter": "C",
       "explanation": "The Chittagong Hill Tracts comprise Rangamati, Bandarban and Khagrachari.",
-      "topic": "Geography",
-      "difficulty": "easy",
-      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
-    },
-    {
-      "id": "JOBQ-I981",
-      "questionText": "Which waterfall is commonly cited as the highest in Bangladesh?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "Shuvolong"
-        },
-        {
-          "letter": "B",
-          "text": "Jadipai"
-        },
-        {
-          "letter": "C",
-          "text": "Nafa-khum"
-        },
-        {
-          "letter": "D",
-          "text": "Madhabkunda"
-        }
-      ],
-      "correctLetter": "D",
-      "explanation": "Madhabkunda waterfall in Moulvibazar is commonly cited as the highest in Bangladesh.",
       "topic": "Geography",
       "difficulty": "easy",
       "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
@@ -4240,60 +4132,6 @@
       "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
     },
     {
-      "id": "JOBQ-P544",
-      "questionText": "বাংলাদেশের জাতীয় প্রতীকের নকশা করেন কে?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "কামরুল হাসান"
-        },
-        {
-          "letter": "B",
-          "text": "জয়নুল আবেদিন"
-        },
-        {
-          "letter": "C",
-          "text": "শিব নারায়ণ দাস"
-        },
-        {
-          "letter": "D",
-          "text": "হাশেম খান"
-        }
-      ],
-      "correctLetter": "A",
-      "explanation": "বাংলাদেশের জাতীয় প্রতীকের নকশা করেন শিল্পী কামরুল হাসান।",
-      "topic": "জাতীয় প্রতীক",
-      "difficulty": "medium",
-      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
-    },
-    {
-      "id": "JOBQ-P545",
-      "questionText": "বাংলাদেশের সংবিধানের জনক হিসেবে কে পরিচিত?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "ড. কামাল হোসেন"
-        },
-        {
-          "letter": "B",
-          "text": "তাজউদ্দীন আহমদ"
-        },
-        {
-          "letter": "C",
-          "text": "সৈয়দ নজরুল ইসলাম"
-        },
-        {
-          "letter": "D",
-          "text": "এ. এস. এম. সায়েম"
-        }
-      ],
-      "correctLetter": "A",
-      "explanation": "সংবিধান প্রণয়ন কমিটির প্রধান ড. কামাল হোসেন সংবিধানের জনক হিসেবে পরিচিত।",
-      "topic": "সংবিধান",
-      "difficulty": "medium",
-      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
-    },
-    {
       "id": "JOBQ-P546",
       "questionText": "সর্বকনিষ্ঠ বীরশ্রেষ্ঠ কে?",
       "options": [
@@ -4424,33 +4262,6 @@
       ],
       "correctLetter": "B",
       "explanation": "বৃহস্পতির উপগ্রহ গ্যানিমিড সৌরজগতের বৃহত্তম উপগ্রহ।",
-      "topic": "ভূগোল",
-      "difficulty": "easy",
-      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
-    },
-    {
-      "id": "JOBQ-P551",
-      "questionText": "বাংলাদেশের সবচেয়ে দীর্ঘ নদী কোনটি?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "পদ্মা"
-        },
-        {
-          "letter": "B",
-          "text": "মেঘনা"
-        },
-        {
-          "letter": "C",
-          "text": "যমুনা"
-        },
-        {
-          "letter": "D",
-          "text": "কর্ণফুলী"
-        }
-      ],
-      "correctLetter": "B",
-      "explanation": "বাংলাদেশের দীর্ঘতম নদী মেঘনা।",
       "topic": "ভূগোল",
       "difficulty": "easy",
       "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
@@ -4965,33 +4776,6 @@
       "correctLetter": "B",
       "explanation": "বাংলাদেশের ৫ টাকার নোটে কুসুম্বা মসজিদের ছবি থাকে।",
       "topic": "মুদ্রা",
-      "difficulty": "easy",
-      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
-    },
-    {
-      "id": "JOBQ-P571",
-      "questionText": "বাংলাদেশের জাতীয় পতাকার নকশা করেন কে?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "জয়নুল আবেদিন"
-        },
-        {
-          "letter": "B",
-          "text": "কামরুল হাসান"
-        },
-        {
-          "letter": "C",
-          "text": "এস এম সুলতান"
-        },
-        {
-          "letter": "D",
-          "text": "কাইয়ুম চৌধুরী"
-        }
-      ],
-      "correctLetter": "B",
-      "explanation": "বাংলাদেশের জাতীয় পতাকার নকশা করেন শিল্পী কামরুল হাসান।",
-      "topic": "জাতীয় পতাকা",
       "difficulty": "easy",
       "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
     }

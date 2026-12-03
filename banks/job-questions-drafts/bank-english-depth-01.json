@@ -407,43 +407,6 @@
   "exam_year": null
  },
  {
-  "id": "JOBQ-D271",
-  "exam_canonical": "bank",
-  "subject_canonical": "English",
-  "subject_slug": "english",
-  "topic": "Grammar — Voice",
-  "difficulty": "medium",
-  "question": "Choose the passive form: 'Who broke the window?'",
-  "options": [
-   "By whom was the window broken?",
-   "Who was the window broken by?",
-   "By whom is the window broken?",
-   "Whom was the window broken by?"
-  ],
-  "correct_index": 0,
-  "correct_answer": "By whom was the window broken?",
-  "explanation": "In passive questions, 'who' becomes 'by whom' and the verb takes 'was + past participle'.",
-  "source_status": "generic-textbook-mention-only",
-  "source_detail": "Standard English grammar and English literary history (NCTB Class 9-10 / 11-12 English)",
-  "syllabus_source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer",
-  "tags": [
-   "bank",
-   "english",
-   "voice"
-  ],
-  "source_stream": "bank",
-  "source_file": "bank-english-depth-01.json",
-  "applies_to": [
-   "bank"
-  ],
-  "review_verdict": "NEEDS-REVIEW",
-  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
-  "review_batch": null,
-  "shuffle_required": false,
-  "is_previous_year": false,
-  "exam_year": null
- },
- {
   "id": "JOBQ-D272",
   "exam_canonical": "bank",
   "subject_canonical": "English",
@@ -652,43 +615,6 @@
    "bank",
    "conditional",
    "english"
-  ],
-  "source_stream": "bank",
-  "source_file": "bank-english-depth-01.json",
-  "applies_to": [
-   "bank"
-  ],
-  "review_verdict": "NEEDS-REVIEW",
-  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
-  "review_batch": null,
-  "shuffle_required": false,
-  "is_previous_year": false,
-  "exam_year": null
- },
- {
-  "id": "JOBQ-D278",
-  "exam_canonical": "bank",
-  "subject_canonical": "English",
-  "subject_slug": "english",
-  "topic": "Grammar — One word",
-  "difficulty": "medium",
-  "question": "One who hates mankind is called —",
-  "options": [
-   "Misanthrope",
-   "Philanthropist",
-   "Misanthropist",
-   "Humanist"
-  ],
-  "correct_index": 0,
-  "correct_answer": "Misanthrope",
-  "explanation": "A misanthrope hates mankind; a philanthropist loves mankind.",
-  "source_status": "generic-textbook-mention-only",
-  "source_detail": "Standard English grammar and English literary history (NCTB Class 9-10 / 11-12 English)",
-  "syllabus_source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer",
-  "tags": [
-   "bank",
-   "english",
-   "one-word"
   ],
   "source_stream": "bank",
   "source_file": "bank-english-depth-01.json",

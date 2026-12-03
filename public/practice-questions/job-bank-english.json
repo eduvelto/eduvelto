@@ -6,7 +6,7 @@
   "examBn": "ব্যাংক",
   "subject": "English",
   "subjectBn": "ইংরেজি",
-  "count": 287,
+  "count": 283,
   "questions": [
     {
       "id": "JOBQ-D260",
@@ -361,38 +361,6 @@
       }
     },
     {
-      "id": "JOBQ-D271",
-      "questionText": "Choose the passive form: 'Who broke the window?'",
-      "options": [
-        {
-          "letter": "A",
-          "text": "By whom was the window broken?"
-        },
-        {
-          "letter": "B",
-          "text": "Who was the window broken by?"
-        },
-        {
-          "letter": "C",
-          "text": "By whom is the window broken?"
-        },
-        {
-          "letter": "D",
-          "text": "Whom was the window broken by?"
-        }
-      ],
-      "correctLetter": "A",
-      "explanation": "In passive questions, 'who' becomes 'by whom' and the verb takes 'was + past participle'.",
-      "topic": "Grammar — Voice",
-      "difficulty": "medium",
-      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer",
-      "aiCheck": {
-        "status": "ai-checked",
-        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
-        "checkedAt": "2026-11-30T02:14:00.798Z"
-      }
-    },
-    {
       "id": "JOBQ-D272",
       "questionText": "Choose the indirect speech: She said, \"I will come tomorrow.\"",
       "options": [
@@ -577,38 +545,6 @@
       "explanation": "First conditional: 'If + present simple, will + verb'.",
       "topic": "Grammar — Conditional",
       "difficulty": "easy",
-      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer",
-      "aiCheck": {
-        "status": "ai-checked",
-        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
-        "checkedAt": "2026-11-30T02:14:06.106Z"
-      }
-    },
-    {
-      "id": "JOBQ-D278",
-      "questionText": "One who hates mankind is called —",
-      "options": [
-        {
-          "letter": "A",
-          "text": "Misanthrope"
-        },
-        {
-          "letter": "B",
-          "text": "Philanthropist"
-        },
-        {
-          "letter": "C",
-          "text": "Misanthropist"
-        },
-        {
-          "letter": "D",
-          "text": "Humanist"
-        }
-      ],
-      "correctLetter": "A",
-      "explanation": "A misanthrope hates mankind; a philanthropist loves mankind.",
-      "topic": "Grammar — One word",
-      "difficulty": "medium",
       "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer",
       "aiCheck": {
         "status": "ai-checked",
@@ -3039,33 +2975,6 @@
       ],
       "correctLetter": "B",
       "explanation": "The antonym of 'arrival' is 'departure'.",
-      "topic": "Vocabulary",
-      "difficulty": "medium",
-      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
-    },
-    {
-      "id": "JOBQ-I153",
-      "questionText": "Choose the antonym of 'bright'.",
-      "options": [
-        {
-          "letter": "A",
-          "text": "dull"
-        },
-        {
-          "letter": "B",
-          "text": "dark"
-        },
-        {
-          "letter": "C",
-          "text": "small"
-        },
-        {
-          "letter": "D",
-          "text": "hot"
-        }
-      ],
-      "correctLetter": "A",
-      "explanation": "The opposite of 'bright' is 'dull'.",
       "topic": "Vocabulary",
       "difficulty": "medium",
       "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
@@ -6690,33 +6599,6 @@
       ],
       "correctLetter": "B",
       "explanation": "‘Lament’ অর্থ বিলাপ করা; এর সমার্থক শব্দ ‘bemoan’।",
-      "topic": "english",
-      "difficulty": "medium",
-      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
-    },
-    {
-      "id": "PYQ-BANK-2025G-029",
-      "questionText": "If you dilly-dally, you____.",
-      "options": [
-        {
-          "letter": "A",
-          "text": "do your work dlllgently"
-        },
-        {
-          "letter": "B",
-          "text": "do your work slowly"
-        },
-        {
-          "letter": "C",
-          "text": "hesitate to do your work"
-        },
-        {
-          "letter": "D",
-          "text": "do your work quickly"
-        }
-      ],
-      "correctLetter": "B",
-      "explanation": "‘Dilly-dally’ অর্থ সময় নষ্ট করে ধীরে ধীরে কাজ করা।",
       "topic": "english",
       "difficulty": "medium",
       "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"

@@ -1373,31 +1373,6 @@
     "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
-    "id": "PYQ-BCS44-059",
-    "exam_canonical": "bcs",
-    "subject_canonical": "english",
-    "topic": "English",
-    "difficulty": "medium",
-    "question": "Select the appropriate preposition: Are you doing anything special ——the weekend?",
-    "options": [
-      "at",
-      "with",
-      "on",
-      "fog"
-    ],
-    "correct_index": 0,
-    "explanation": "British English-এ 'at the weekend' ব্যবহৃত হয়।",
-    "syllabus_source": "44th BCS Preliminary, 2022",
-    "source_detail": "44th BCS Preliminary, 2022, Set 4 (হেমন্ত), question 59",
-    "source": "44th BCS Preliminary, 2022, Set 4 (হেমন্ত) — https://jobstestbd.com/44-bcs-mcq-question-solution/",
-    "source_status": "mirror-not-official",
-    "source_note": "mirror-not-official",
-    "review_verdict": "NEEDS-REVIEW",
-    "is_previous_year": true,
-    "exam_year": 2022,
-    "explanation_source": "ai-drafted-2026-11-29-unverified"
-  },
-  {
     "id": "PYQ-BCS44-060",
     "exam_canonical": "bcs",
     "subject_canonical": "english",
@@ -2697,31 +2672,6 @@
     "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
-    "id": "PYQ-BCS44-115",
-    "exam_canonical": "bcs",
-    "subject_canonical": "geography",
-    "topic": "Geography",
-    "difficulty": "medium",
-    "question": "ডাউকি ফল্ট বরাবর একটি প্রচণ্ড ভূমিকম্পের পর বাংলাদেশের কোন নদী তার গতিপথ পরিবর্তন করে?",
-    "options": [
-      "ব্রহ্মপুত্র নদী",
-      "পদ্মা নদী",
-      "কর্ণফুলি নদী",
-      "মেঘনা নদী"
-    ],
-    "correct_index": 0,
-    "explanation": "ডাউকি ফল্ট বরাবর প্রচণ্ড ভূমিকম্পের পর ব্রহ্মপুত্র নদ তার গতিপথ পরিবর্তন করে।",
-    "syllabus_source": "44th BCS Preliminary, 2022",
-    "source_detail": "44th BCS Preliminary, 2022, Set 4 (হেমন্ত), question 115",
-    "source": "44th BCS Preliminary, 2022, Set 4 (হেমন্ত) — https://jobstestbd.com/44-bcs-mcq-question-solution/",
-    "source_status": "mirror-not-official",
-    "source_note": "mirror-not-official",
-    "review_verdict": "NEEDS-REVIEW",
-    "is_previous_year": true,
-    "exam_year": 2022,
-    "explanation_source": "ai-drafted-2026-11-29-unverified"
-  },
-  {
     "id": "PYQ-BCS44-116",
     "exam_canonical": "bcs",
     "subject_canonical": "general-science",
@@ -2922,31 +2872,6 @@
     "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
-    "id": "PYQ-BCS44-124",
-    "exam_canonical": "bcs",
-    "subject_canonical": "general-science",
-    "topic": "General Science",
-    "difficulty": "medium",
-    "question": "ধারালাে যন্ত্রপাতি জীবাণুমুক্ত করার ভাল পদ্ধতি—-",
-    "options": [
-      "বয়লিং",
-      "বেনজিন ওয়াশ",
-      "ফরমালিন ওয়াশ",
-      "কেমিক্যাল স্টেরিলাইজেশন"
-    ],
-    "correct_index": 3,
-    "explanation": "ধারালো যন্ত্রপাতি গরমে বা ফুটিয়ে নষ্ট হতে পারে বলে রাসায়নিক পদ্ধতিতে জীবাণুমুক্ত করা ভালো।",
-    "syllabus_source": "44th BCS Preliminary, 2022",
-    "source_detail": "44th BCS Preliminary, 2022, Set 4 (হেমন্ত), question 124",
-    "source": "44th BCS Preliminary, 2022, Set 4 (হেমন্ত) — https://jobstestbd.com/44-bcs-mcq-question-solution/",
-    "source_status": "mirror-not-official",
-    "source_note": "mirror-not-official",
-    "review_verdict": "NEEDS-REVIEW",
-    "is_previous_year": true,
-    "exam_year": 2022,
-    "explanation_source": "ai-drafted-2026-11-29-unverified"
-  },
-  {
     "id": "PYQ-BCS44-125",
     "exam_canonical": "bcs",
     "subject_canonical": "general-science",
@@ -2988,31 +2913,6 @@
     "explanation": "ব্যাকটেরিয়া আবিষ্কার করেন লিউয়েনহুক, রবার্ট হুক নন; হুক 'কোষ' নামটি দেন। তাই জোড়াটি বেমানান।",
     "syllabus_source": "44th BCS Preliminary, 2022",
     "source_detail": "44th BCS Preliminary, 2022, Set 4 (হেমন্ত), question 126",
-    "source": "44th BCS Preliminary, 2022, Set 4 (হেমন্ত) — https://jobstestbd.com/44-bcs-mcq-question-solution/",
-    "source_status": "mirror-not-official",
-    "source_note": "mirror-not-official",
-    "review_verdict": "NEEDS-REVIEW",
-    "is_previous_year": true,
-    "exam_year": 2022,
-    "explanation_source": "ai-drafted-2026-11-29-unverified"
-  },
-  {
-    "id": "PYQ-BCS44-127",
-    "exam_canonical": "bcs",
-    "subject_canonical": "general-science",
-    "topic": "General Science",
-    "difficulty": "medium",
-    "question": "এনজাইম, অ্যান্টিবড়ি এবং হরমােন-এর মৌলিক উপাদান—",
-    "options": [
-      "প্রোটিন",
-      "ক্যালসিয়াম",
-      "ভিটামিন",
-      "লবণ"
-    ],
-    "correct_index": 0,
-    "explanation": "এনজাইম, অ্যান্টিবডি ও হরমোনের মৌলিক উপাদান প্রোটিন।",
-    "syllabus_source": "44th BCS Preliminary, 2022",
-    "source_detail": "44th BCS Preliminary, 2022, Set 4 (হেমন্ত), question 127",
     "source": "44th BCS Preliminary, 2022, Set 4 (হেমন্ত) — https://jobstestbd.com/44-bcs-mcq-question-solution/",
     "source_status": "mirror-not-official",
     "source_note": "mirror-not-official",
@@ -3221,31 +3121,6 @@
     "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
-    "id": "PYQ-BCS44-136",
-    "exam_canonical": "bcs",
-    "subject_canonical": "ict",
-    "topic": "ICT",
-    "difficulty": "medium",
-    "question": "SCSF-এর পূর্ণরূপ কী?",
-    "options": [
-      "Small Computer System Interface",
-      "Small Computer Software Interface",
-      "Small Computer Storage Interface",
-      "Small Computer Standard Interface"
-    ],
-    "correct_index": 0,
-    "explanation": "SCSI-এর পূর্ণরূপ Small Computer System Interface।",
-    "syllabus_source": "44th BCS Preliminary, 2022",
-    "source_detail": "44th BCS Preliminary, 2022, Set 4 (হেমন্ত), question 136",
-    "source": "44th BCS Preliminary, 2022, Set 4 (হেমন্ত) — https://jobstestbd.com/44-bcs-mcq-question-solution/",
-    "source_status": "mirror-not-official",
-    "source_note": "mirror-not-official",
-    "review_verdict": "NEEDS-REVIEW",
-    "is_previous_year": true,
-    "exam_year": 2022,
-    "explanation_source": "ai-drafted-2026-11-29-unverified"
-  },
-  {
     "id": "PYQ-BCS44-137",
     "exam_canonical": "bcs",
     "subject_canonical": "ict",
@@ -3419,30 +3294,6 @@
     "is_previous_year": true,
     "exam_year": 2022,
     "explanation_source": "ai-drafted-2026-11-29-unverified"
-  },
-  {
-    "id": "PYQ-BCS44-144",
-    "exam_canonical": "bcs",
-    "subject_canonical": "ict",
-    "topic": "ICT",
-    "difficulty": "medium",
-    "question": "নিচের কোন প্রতিষ্ঠানটি 4G Standard প্রস্তুতকরণে সম্পৃক্ত?",
-    "options": [
-      "ISO",
-      "ITU",
-      "3GPP",
-      "ETSI"
-    ],
-    "correct_index": 3,
-    "explanation": "",
-    "syllabus_source": "44th BCS Preliminary, 2022",
-    "source_detail": "44th BCS Preliminary, 2022, Set 4 (হেমন্ত), question 144",
-    "source": "44th BCS Preliminary, 2022, Set 4 (হেমন্ত) — https://jobstestbd.com/44-bcs-mcq-question-solution/",
-    "source_status": "mirror-not-official",
-    "source_note": "mirror-not-official",
-    "review_verdict": "NEEDS-REVIEW",
-    "is_previous_year": true,
-    "exam_year": 2022
   },
   {
     "id": "PYQ-BCS44-145",
@@ -4468,30 +4319,6 @@
     "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
-    "id": "PYQ-BCS44-186",
-    "exam_canonical": "bcs",
-    "subject_canonical": "mental-ability",
-    "topic": "Mental Ability",
-    "difficulty": "medium",
-    "question": "প্রশ্নবােধক চিহ্নের স্থানে কোন চিত্রটি বসবে?",
-    "options": [
-      "১",
-      "২",
-      "৩",
-      "৪"
-    ],
-    "correct_index": 1,
-    "explanation": "",
-    "syllabus_source": "44th BCS Preliminary, 2022",
-    "source_detail": "44th BCS Preliminary, 2022, Set 4 (হেমন্ত), question 186",
-    "source": "44th BCS Preliminary, 2022, Set 4 (হেমন্ত) — https://jobstestbd.com/44-bcs-mcq-question-solution/",
-    "source_status": "mirror-not-official",
-    "source_note": "mirror-not-official",
-    "review_verdict": "NEEDS-REVIEW",
-    "is_previous_year": true,
-    "exam_year": 2022
-  },
-  {
     "id": "PYQ-BCS44-187",
     "exam_canonical": "bcs",
     "subject_canonical": "mental-ability",
@@ -4567,54 +4394,6 @@
     "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
-    "id": "PYQ-BCS44-190",
-    "exam_canonical": "bcs",
-    "subject_canonical": "mental-ability",
-    "topic": "Mental Ability",
-    "difficulty": "medium",
-    "question": "নিচের চিত্রে মোট কতটি ত্রিভুজ আছে?",
-    "options": [
-      "১০টি",
-      "১২টি",
-      "১৪টি",
-      "১৬টি"
-    ],
-    "correct_index": 3,
-    "explanation": "",
-    "syllabus_source": "44th BCS Preliminary, 2022",
-    "source_detail": "44th BCS Preliminary, 2022, Set 4 (হেমন্ত), question 190",
-    "source": "44th BCS Preliminary, 2022, Set 4 (হেমন্ত) — https://jobstestbd.com/44-bcs-mcq-question-solution/",
-    "source_status": "mirror-not-official",
-    "source_note": "mirror-not-official",
-    "review_verdict": "NEEDS-REVIEW",
-    "is_previous_year": true,
-    "exam_year": 2022
-  },
-  {
-    "id": "PYQ-BCS44-191",
-    "exam_canonical": "bcs",
-    "subject_canonical": "mental-ability",
-    "topic": "Mental Ability",
-    "difficulty": "medium",
-    "question": "ভারসাম্য রক্ষা করতে নিচের চিত্রের বামদিকে কত ওজন রাখতে হবে?",
-    "options": [
-      "৪ কেজি",
-      "৬ কেজি",
-      "৮ কেজি",
-      "১০ কেজি"
-    ],
-    "correct_index": 1,
-    "explanation": "",
-    "syllabus_source": "44th BCS Preliminary, 2022",
-    "source_detail": "44th BCS Preliminary, 2022, Set 4 (হেমন্ত), question 191",
-    "source": "44th BCS Preliminary, 2022, Set 4 (হেমন্ত) — https://jobstestbd.com/44-bcs-mcq-question-solution/",
-    "source_status": "mirror-not-official",
-    "source_note": "mirror-not-official",
-    "review_verdict": "NEEDS-REVIEW",
-    "is_previous_year": true,
-    "exam_year": 2022
-  },
-  {
     "id": "PYQ-BCS44-192",
     "exam_canonical": "bcs",
     "subject_canonical": "mental-ability",
@@ -4663,30 +4442,6 @@
     "is_previous_year": true,
     "exam_year": 2022,
     "explanation_source": "ai-drafted-2026-11-29-unverified"
-  },
-  {
-    "id": "PYQ-BCS44-195",
-    "exam_canonical": "bcs",
-    "subject_canonical": "mental-ability",
-    "topic": "Mental Ability",
-    "difficulty": "medium",
-    "question": "প্রশ্ন-চিহ্নিত স্থানে কোন সংখ্যা বসবে?",
-    "options": [
-      "৬৪",
-      "৬৬",
-      "৬৮",
-      "৭২"
-    ],
-    "correct_index": 2,
-    "explanation": "",
-    "syllabus_source": "44th BCS Preliminary, 2022",
-    "source_detail": "44th BCS Preliminary, 2022, Set 4 (হেমন্ত), question 195",
-    "source": "44th BCS Preliminary, 2022, Set 4 (হেমন্ত) — https://jobstestbd.com/44-bcs-mcq-question-solution/",
-    "source_status": "mirror-not-official",
-    "source_note": "mirror-not-official",
-    "review_verdict": "NEEDS-REVIEW",
-    "is_previous_year": true,
-    "exam_year": 2022
   },
   {
     "id": "PYQ-BCS44-196",

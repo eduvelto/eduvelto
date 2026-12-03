@@ -156,45 +156,6 @@
   "exam_year": null
  },
  {
-  "id": "JOBQ-D573",
-  "exam_canonical": "bcs",
-  "subject_canonical": "Geography, Environment and Disaster Management",
-  "subject_slug": "geography-environment",
-  "topic": "বাংলাদেশের ভূগোল",
-  "difficulty": "medium",
-  "question": "বাংলাদেশের দীর্ঘতম নদী কোনটি?",
-  "options": [
-   "ব্রহ্মপুত্র",
-   "পদ্মা",
-   "মেঘনা",
-   "যমুনা"
-  ],
-  "correct_index": 0,
-  "correct_answer": "ব্রহ্মপুত্র",
-  "explanation": "ব্রহ্মপুত্র বাংলাদেশের দীর্ঘতম নদী; বাংলাদেশে এটি যমুনা নামে প্রবাহিত হয়।",
-  "source_status": "generic-textbook-mention-only",
-  "source_detail": "NCTB Class 9-10 Geography and Environment textbook (NCTB); Bangladesh geography references",
-  "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-  "tags": [
-   "bangladesh",
-   "bcs",
-   "geography",
-   "geography-environment",
-   "rivers"
-  ],
-  "source_stream": "bcs",
-  "source_file": "bcs-geography-environment-depth-02.json",
-  "applies_to": [
-   "bcs"
-  ],
-  "review_verdict": "NEEDS-REVIEW",
-  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
-  "review_batch": null,
-  "shuffle_required": false,
-  "is_previous_year": false,
-  "exam_year": null
- },
- {
   "id": "JOBQ-D574",
   "exam_canonical": "bcs",
   "subject_canonical": "Geography, Environment and Disaster Management",
@@ -541,45 +502,6 @@
   "review_verdict": "NEEDS-REVIEW",
   "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
   "review_batch": null,
-  "shuffle_required": false,
-  "is_previous_year": false,
-  "exam_year": null
- },
- {
-  "id": "JOBQ-D583",
-  "exam_canonical": "bcs",
-  "subject_canonical": "Geography, Environment and Disaster Management",
-  "subject_slug": "geography-environment",
-  "topic": "পরিবেশ",
-  "difficulty": "medium",
-  "question": "গ্রিনহাউস গ্যাসের মধ্যে প্রধান কোনটি?",
-  "options": [
-   "কার্বন ডাইঅক্সাইড",
-   "অক্সিজেন",
-   "নাইট্রোজেন",
-   "হাইড্রোজেন"
-  ],
-  "correct_index": 0,
-  "correct_answer": "কার্বন ডাইঅক্সাইড",
-  "explanation": "কার্বন ডাইঅক্সাইড প্রধান গ্রিনহাউস গ্যাস; মিথেন ও নাইট্রাস অক্সাইডও গ্রিনহাউস গ্যাস।",
-  "source_status": "generic-textbook-mention-only",
-  "source_detail": "NCTB Class 9-10 Geography and Environment textbook (NCTB); Bangladesh geography references",
-  "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-  "tags": [
-   "bcs",
-   "environment",
-   "geography",
-   "geography-environment",
-   "greenhouse"
-  ],
-  "source_stream": "bcs",
-  "source_file": "bcs-geography-environment-depth-02.json",
-  "applies_to": [
-   "bcs"
-  ],
-  "review_verdict": "VERIFIED",
-  "review_reason": "Substantively spot-checked 27 Nov 2026 (C-job stratified sample, n=174); marked answer verified correct.",
-  "review_batch": "C-job spot sample 27 Nov 2026",
   "shuffle_required": false,
   "is_previous_year": false,
   "exam_year": null

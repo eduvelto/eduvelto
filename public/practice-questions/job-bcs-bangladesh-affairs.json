@@ -6,7 +6,7 @@
   "examBn": "বিসিএস",
   "subject": "Bangladesh Affairs",
   "subjectBn": "বাংলাদেশ বিষয়াবলি",
-  "count": 431,
+  "count": 424,
   "questions": [
     {
       "id": "JOBQ-D061",
@@ -2202,38 +2202,6 @@
       "topic": "মুক্তিযুদ্ধ — খেতাব",
       "difficulty": "easy",
       "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
-    },
-    {
-      "id": "JOBQ-H013",
-      "questionText": "বীরশ্রেষ্ঠদের মধ্যে প্রথম শহীদ কে?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "ল্যান্স নায়েক মুন্সি আব্দুর রউফ"
-        },
-        {
-          "letter": "B",
-          "text": "সিপাহি হামিদুর রহমান"
-        },
-        {
-          "letter": "C",
-          "text": "ফ্লাইট লেফটেন্যান্ট মতিউর রহমান"
-        },
-        {
-          "letter": "D",
-          "text": "সিপাহি মোহাম্মদ মোস্তফা কামাল"
-        }
-      ],
-      "correctLetter": "D",
-      "explanation": "বীরশ্রেষ্ঠ মোস্তফা কামাল ১৮ এপ্রিল ১৯৭১ আখাউড়ায় শহীদ হন; তিনিই প্রথম বীরশ্রেষ্ঠ শহীদ হিসেবে গণ্য হন।",
-      "topic": "মুক্তিযুদ্ধ — বীরশ্রেষ্ঠ",
-      "difficulty": "hard",
-      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-      "aiCheck": {
-        "status": "ai-checked",
-        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
-        "checkedAt": "2026-11-30T02:48:43.035Z"
-      }
     },
     {
       "id": "JOBQ-H014",
@@ -6356,33 +6324,6 @@
       }
     },
     {
-      "id": "JOBQ-H147",
-      "questionText": "বাংলাদেশের সর্বোচ্চ পর্বতশৃঙ্গ কোনটি?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "চিম্বুক"
-        },
-        {
-          "letter": "B",
-          "text": "তাজিংডং"
-        },
-        {
-          "letter": "C",
-          "text": "কেওক্রাডং"
-        },
-        {
-          "letter": "D",
-          "text": "সাকা হাফং"
-        }
-      ],
-      "correctLetter": "B",
-      "explanation": "তাজিংডং বাংলাদেশের সর্বোচ্চ পর্বতশৃঙ্গ (প্রায় ১,২৮০ মিটার)।",
-      "topic": "ভূগোল — পর্বত",
-      "difficulty": "medium",
-      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
-    },
-    {
       "id": "JOBQ-H148",
       "questionText": "কেওক্রাডং কোন জেলায় অবস্থিত?",
       "options": [
@@ -6542,33 +6483,6 @@
       "explanation": "ঢাকার কমলাপুর রেলস্টেশন দেশের বৃহত্তম রেলস্টেশন।",
       "topic": "অবকাঠামো — পরিবহন",
       "difficulty": "medium",
-      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
-    },
-    {
-      "id": "JOBQ-H154",
-      "questionText": "বাংলাদেশ জাতীয় জাদুঘর প্রতিষ্ঠিত হয় কত সালে?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "১৯৪৭"
-        },
-        {
-          "letter": "B",
-          "text": "১৯৫৫"
-        },
-        {
-          "letter": "C",
-          "text": "১৯১৩"
-        },
-        {
-          "letter": "D",
-          "text": "১৯৭২"
-        }
-      ],
-      "correctLetter": "C",
-      "explanation": "বাংলাদেশ জাতীয় জাদুঘর ১৯১৩ সালে ঢাকা জাদুঘর নামে প্রতিষ্ঠিত হয়।",
-      "topic": "সংস্কৃতি — প্রতিষ্ঠান",
-      "difficulty": "easy",
       "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
     },
     {
@@ -7044,38 +6958,6 @@
         "status": "ai-checked",
         "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
         "checkedAt": "2026-11-30T02:51:40.806Z"
-      }
-    },
-    {
-      "id": "JOBQ-H170",
-      "questionText": "বাংলাদেশের প্রথম সংবাদপত্র কোনটি?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "ইত্তেফাক"
-        },
-        {
-          "letter": "B",
-          "text": "সংবাদ"
-        },
-        {
-          "letter": "C",
-          "text": "সমাচার দর্পণ"
-        },
-        {
-          "letter": "D",
-          "text": "আজাদ"
-        }
-      ],
-      "correctLetter": "C",
-      "explanation": "সমাচার দর্পণ (১৮১৮) বাংলা ভাষার প্রথম সংবাদপত্র হিসেবে গণ্য হয়।",
-      "topic": "সংবাদমাধ্যম",
-      "difficulty": "medium",
-      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-      "aiCheck": {
-        "status": "ai-checked",
-        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
-        "checkedAt": "2026-11-30T02:51:45.933Z"
       }
     },
     {
@@ -7770,38 +7652,6 @@
       "explanation": "জাতীয় সংসদ ভবন ঢাকার শেরেবাংলা নগরে অবস্থিত।",
       "topic": "স্থাপত্য",
       "difficulty": "easy",
-      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-      "aiCheck": {
-        "status": "ai-checked",
-        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
-        "checkedAt": "2026-11-30T02:52:03.634Z"
-      }
-    },
-    {
-      "id": "JOBQ-H193",
-      "questionText": "বাংলাদেশের সবচেয়ে পুরনো মসজিদ কোনটি?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "লালবাগ মসজিদ"
-        },
-        {
-          "letter": "B",
-          "text": "তারা মসজিদ"
-        },
-        {
-          "letter": "C",
-          "text": "বায়তুল মুকাররম"
-        },
-        {
-          "letter": "D",
-          "text": "ষাট গম্বুজ মসজিদ"
-        }
-      ],
-      "correctLetter": "D",
-      "explanation": "ষাট গম্বুজ মসজিদ (১৫শ শতাব্দী) দেশের অন্যতম প্রাচীন মসজিদ।",
-      "topic": "ইতিহাস — স্থাপত্য",
-      "difficulty": "medium",
       "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
       "aiCheck": {
         "status": "ai-checked",
@@ -8715,38 +8565,6 @@
       "explanation": "ভারতের সঙ্গে বাংলাদেশের সীমান্ত সবচেয়ে দীর্ঘ (প্রায় ৪,১৫৬ কিমি)।",
       "topic": "ভূগোল — সীমান্ত",
       "difficulty": "easy",
-      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-      "aiCheck": {
-        "status": "ai-checked",
-        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
-        "checkedAt": "2026-11-30T02:52:26.251Z"
-      }
-    },
-    {
-      "id": "JOBQ-H223",
-      "questionText": "বাংলাদেশের মোট সীমান্ত দৈর্ঘ্য প্রায় কত?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "৩,০০০ কিমি"
-        },
-        {
-          "letter": "B",
-          "text": "৫,১৩৮ কিমি"
-        },
-        {
-          "letter": "C",
-          "text": "৪,০০০ কিমি"
-        },
-        {
-          "letter": "D",
-          "text": "৬,০০০ কিমি"
-        }
-      ],
-      "correctLetter": "B",
-      "explanation": "বাংলাদেশের মোট স্থলসীমান্ত প্রায় ৪,৪২৭ কিমি (ভারত ও মিয়ানমার মিলিয়ে) এবং উপকূলসহ হিসাব ভিন্ন হয়; প্রচলিত মোট সীমান্ত প্রায় ৫,১৩৮ কিমি।",
-      "topic": "ভূগোল — সীমান্ত",
-      "difficulty": "hard",
       "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
       "aiCheck": {
         "status": "ai-checked",
@@ -11651,33 +11469,6 @@
       ],
       "correctLetter": "A",
       "explanation": "মুক্তিযুদ্ধের সময় ঢাকা ২ নম্বর সেক্টরের অন্তর্ভুক্ত ছিল।",
-      "topic": "Bangladesh Affairs",
-      "difficulty": "medium",
-      "source": "45th BCS Preliminary, 2023"
-    },
-    {
-      "id": "PYQ-BCS45-080",
-      "questionText": "বাংলাদেশের কয়টি জেলার সাথে 'সুন্দরবন' সংযুক্ত আছে ?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "৪ (চার) টি"
-        },
-        {
-          "letter": "B",
-          "text": "৫ (পাঁচ) টি"
-        },
-        {
-          "letter": "C",
-          "text": "৭ (সাত) টি"
-        },
-        {
-          "letter": "D",
-          "text": "৬ (ছয়) টি"
-        }
-      ],
-      "correctLetter": "B",
-      "explanation": "সুন্দরবন খুলনা, সাতক্ষীরা, বাগেরহাট, পটুয়াখালী ও বরগুনা—এই পাঁচ জেলার সঙ্গে সংযুক্ত।",
       "topic": "Bangladesh Affairs",
       "difficulty": "medium",
       "source": "45th BCS Preliminary, 2023"

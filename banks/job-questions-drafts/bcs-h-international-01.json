@@ -1184,43 +1184,6 @@
   "exam_year": null
  },
  {
-  "id": "JOBQ-H283",
-  "exam_canonical": "bcs",
-  "subject_canonical": "International Affairs",
-  "subject_slug": "international-affairs",
-  "topic": "বিশ্ব ভূগোল — রাজধানী",
-  "difficulty": "easy",
-  "question": "দক্ষিণ আফ্রিকা-এর রাজধানী কোনটি?",
-  "options": [
-   "প্রিটোরিয়া",
-   "নমপেন",
-   "লন্ডন",
-   "সিঙ্গাপুর"
-  ],
-  "correct_index": 0,
-  "correct_answer": "প্রিটোরিয়া",
-  "explanation": "দক্ষিণ আফ্রিকা-এর রাজধানী প্রিটোরিয়া।",
-  "source_status": "generic-textbook-mention-only",
-  "source_detail": "NCTB textbooks (Bangladesh and World Civilisation / Bangladesh Studies / General Science / ICT) and standard Bangladesh-studies references",
-  "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-  "tags": [
-   "bcs",
-   "capital",
-   "international-affairs"
-  ],
-  "source_stream": "bcs",
-  "source_file": "bcs-h-international-01.json",
-  "applies_to": [
-   "bcs"
-  ],
-  "review_verdict": "NEEDS-REVIEW",
-  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
-  "review_batch": null,
-  "shuffle_required": false,
-  "is_previous_year": false,
-  "exam_year": null
- },
- {
   "id": "JOBQ-H284",
   "exam_canonical": "bcs",
   "subject_canonical": "International Affairs",
@@ -5476,43 +5439,6 @@
   "exam_year": null
  },
  {
-  "id": "JOBQ-H401",
-  "exam_canonical": "bcs",
-  "subject_canonical": "International Affairs",
-  "subject_slug": "international-affairs",
-  "topic": "বিশ্ব ভূগোল — হ্রদ",
-  "difficulty": "medium",
-  "question": "বিশ্বের বৃহত্তম স্বাদু পানির হ্রদ কোনটি?",
-  "options": [
-   "সুপিরিয়র হ্রদ",
-   "বৈকাল হ্রদ",
-   "ভিক্টোরিয়া হ্রদ",
-   "টাঙ্গানিকা হ্রদ"
-  ],
-  "correct_index": 0,
-  "correct_answer": "সুপিরিয়র হ্রদ",
-  "explanation": "সুপিরিয়র হ্রদ বিশ্বের বৃহত্তম স্বাদু পানির হ্রদ।",
-  "source_status": "generic-textbook-mention-only",
-  "source_detail": "NCTB textbooks (Bangladesh and World Civilisation / Bangladesh Studies / General Science / ICT) and standard Bangladesh-studies references",
-  "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-  "tags": [
-   "bcs",
-   "international-affairs",
-   "jobq-h"
-  ],
-  "source_stream": "bcs",
-  "source_file": "bcs-h-international-01.json",
-  "applies_to": [
-   "bcs"
-  ],
-  "review_verdict": "NEEDS-REVIEW",
-  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
-  "review_batch": null,
-  "shuffle_required": false,
-  "is_previous_year": false,
-  "exam_year": null
- },
- {
   "id": "JOBQ-H402",
   "exam_canonical": "bcs",
   "subject_canonical": "International Affairs",
@@ -5825,43 +5751,6 @@
   "correct_index": 1,
   "correct_answer": "ভারত",
   "explanation": "নিরক্ষরেখা ইন্দোনেশিয়া, ব্রাজিল ও কেনিয়ার মধ্য দিয়ে যায়; ভারতের মধ্য দিয়ে যায় না।",
-  "source_status": "generic-textbook-mention-only",
-  "source_detail": "NCTB textbooks (Bangladesh and World Civilisation / Bangladesh Studies / General Science / ICT) and standard Bangladesh-studies references",
-  "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-  "tags": [
-   "bcs",
-   "international-affairs",
-   "jobq-h"
-  ],
-  "source_stream": "bcs",
-  "source_file": "bcs-h-international-01.json",
-  "applies_to": [
-   "bcs"
-  ],
-  "review_verdict": "NEEDS-REVIEW",
-  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
-  "review_batch": null,
-  "shuffle_required": false,
-  "is_previous_year": false,
-  "exam_year": null
- },
- {
-  "id": "JOBQ-H411",
-  "exam_canonical": "bcs",
-  "subject_canonical": "International Affairs",
-  "subject_slug": "international-affairs",
-  "topic": "বিশ্ব ভূগোল — রেখা",
-  "difficulty": "medium",
-  "question": "কর্কটক্রান্তি রেখা বাংলাদেশের কোন অঞ্চলের মধ্য দিয়ে যায়?",
-  "options": [
-   "দক্ষিণাঞ্চল (ঢাকা বিভাগের দক্ষিণ দিয়ে)",
-   "উত্তরাঞ্চল",
-   "পূর্বাঞ্চল",
-   "পশ্চিমাঞ্চল"
-  ],
-  "correct_index": 0,
-  "correct_answer": "দক্ষিণাঞ্চল (ঢাকা বিভাগের দক্ষিণ দিয়ে)",
-  "explanation": "কর্কটক্রান্তি রেখা বাংলাদেশের দক্ষিণাঞ্চলের মধ্য দিয়ে যায়।",
   "source_status": "generic-textbook-mention-only",
   "source_detail": "NCTB textbooks (Bangladesh and World Civilisation / Bangladesh Studies / General Science / ICT) and standard Bangladesh-studies references",
   "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
@@ -6438,43 +6327,6 @@
   "exam_year": null
  },
  {
-  "id": "JOBQ-H427",
-  "exam_canonical": "bcs",
-  "subject_canonical": "International Affairs",
-  "subject_slug": "international-affairs",
-  "topic": "আন্তর্জাতিক অর্থনীতি",
-  "difficulty": "medium",
-  "question": "বিশ্বের বৃহত্তম বন্দর কোনটি?",
-  "options": [
-   "সাংহাই বন্দর",
-   "সিঙ্গাপুর বন্দর",
-   "রটারডাম বন্দর",
-   "দুবাই বন্দর"
-  ],
-  "correct_index": 0,
-  "correct_answer": "সাংহাই বন্দর",
-  "explanation": "সাংহাই বিশ্বের বৃহত্তম কনটেইনার বন্দর।",
-  "source_status": "generic-textbook-mention-only",
-  "source_detail": "NCTB textbooks (Bangladesh and World Civilisation / Bangladesh Studies / General Science / ICT) and standard Bangladesh-studies references",
-  "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-  "tags": [
-   "bcs",
-   "international-affairs",
-   "jobq-h"
-  ],
-  "source_stream": "bcs",
-  "source_file": "bcs-h-international-01.json",
-  "applies_to": [
-   "bcs"
-  ],
-  "review_verdict": "NEEDS-REVIEW",
-  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
-  "review_batch": null,
-  "shuffle_required": false,
-  "is_previous_year": false,
-  "exam_year": null
- },
- {
   "id": "JOBQ-H428",
   "exam_canonical": "bcs",
   "subject_canonical": "International Affairs",
@@ -6528,43 +6380,6 @@
   "correct_index": 2,
   "correct_answer": "২১,১৯৬ কিলোমিটার",
   "explanation": "চীনের মহাপ্রাচীরের দৈর্ঘ্য প্রায় ২১,১৯৬ কিলোমিটার।",
-  "source_status": "generic-textbook-mention-only",
-  "source_detail": "NCTB textbooks (Bangladesh and World Civilisation / Bangladesh Studies / General Science / ICT) and standard Bangladesh-studies references",
-  "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-  "tags": [
-   "bcs",
-   "international-affairs",
-   "jobq-h"
-  ],
-  "source_stream": "bcs",
-  "source_file": "bcs-h-international-01.json",
-  "applies_to": [
-   "bcs"
-  ],
-  "review_verdict": "NEEDS-REVIEW",
-  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
-  "review_batch": null,
-  "shuffle_required": false,
-  "is_previous_year": false,
-  "exam_year": null
- },
- {
-  "id": "JOBQ-H430",
-  "exam_canonical": "bcs",
-  "subject_canonical": "International Affairs",
-  "subject_slug": "international-affairs",
-  "topic": "বিশ্ব ইতিহাস",
-  "difficulty": "hard",
-  "question": "বিশ্বের প্রাচীনতম বিশ্ববিদ্যালয় কোনটি?",
-  "options": [
-   "আল-আজহার বিশ্ববিদ্যালয়",
-   "আল-কারাউইন বিশ্ববিদ্যালয়",
-   "অক্সফোর্ড বিশ্ববিদ্যালয়",
-   "বোলোগনা বিশ্ববিদ্যালয়"
-  ],
-  "correct_index": 1,
-  "correct_answer": "আল-কারাউইন বিশ্ববিদ্যালয়",
-  "explanation": "মরক্কোর আল-কারাউইন (৮৫৯ সালে প্রতিষ্ঠিত) বিশ্বের প্রাচীনতম বিদ্যমান বিশ্ববিদ্যালয় হিসেবে গণ্য হয়।",
   "source_status": "generic-textbook-mention-only",
   "source_detail": "NCTB textbooks (Bangladesh and World Civilisation / Bangladesh Studies / General Science / ICT) and standard Bangladesh-studies references",
   "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
@@ -7585,43 +7400,6 @@
   "exam_year": null
  },
  {
-  "id": "JOBQ-H458",
-  "exam_canonical": "bcs",
-  "subject_canonical": "International Affairs",
-  "subject_slug": "international-affairs",
-  "topic": "বিশ্ব ভূগোল — বন",
-  "difficulty": "easy",
-  "question": "বিশ্বের বৃহত্তম বন কোনটি?",
-  "options": [
-   "তাইগা",
-   "আমাজন বন",
-   "কঙ্গো বন",
-   "সুন্দরবন"
-  ],
-  "correct_index": 1,
-  "correct_answer": "আমাজন বন",
-  "explanation": "আমাজন বিশ্বের বৃহত্তম গ্রীষ্মমণ্ডলীয় বন।",
-  "source_status": "generic-textbook-mention-only",
-  "source_detail": "NCTB textbooks (Bangladesh and World Civilisation / Bangladesh Studies / General Science / ICT) and standard Bangladesh-studies references",
-  "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-  "tags": [
-   "bcs",
-   "international-affairs",
-   "jobq-h"
-  ],
-  "source_stream": "bcs",
-  "source_file": "bcs-h-international-01.json",
-  "applies_to": [
-   "bcs"
-  ],
-  "review_verdict": "NEEDS-REVIEW",
-  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
-  "review_batch": null,
-  "shuffle_required": false,
-  "is_previous_year": false,
-  "exam_year": null
- },
- {
   "id": "JOBQ-H459",
   "exam_canonical": "bcs",
   "subject_canonical": "International Affairs",
@@ -7712,80 +7490,6 @@
   "correct_index": 2,
   "correct_answer": "আরব উপদ্বীপ",
   "explanation": "আরব উপদ্বীপ বিশ্বের বৃহত্তম উপদ্বীপ।",
-  "source_status": "generic-textbook-mention-only",
-  "source_detail": "NCTB textbooks (Bangladesh and World Civilisation / Bangladesh Studies / General Science / ICT) and standard Bangladesh-studies references",
-  "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-  "tags": [
-   "bcs",
-   "international-affairs",
-   "jobq-h"
-  ],
-  "source_stream": "bcs",
-  "source_file": "bcs-h-international-01.json",
-  "applies_to": [
-   "bcs"
-  ],
-  "review_verdict": "NEEDS-REVIEW",
-  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
-  "review_batch": null,
-  "shuffle_required": false,
-  "is_previous_year": false,
-  "exam_year": null
- },
- {
-  "id": "JOBQ-H462",
-  "exam_canonical": "bcs",
-  "subject_canonical": "International Affairs",
-  "subject_slug": "international-affairs",
-  "topic": "বিশ্ব ভূগোল — জলপ্রপাত",
-  "difficulty": "medium",
-  "question": "বিশ্বের বৃহত্তম জলপ্রপাত কোনটি?",
-  "options": [
-   "অ্যাঞ্জেল জলপ্রপাত",
-   "ভিক্টোরিয়া জলপ্রপাত",
-   "নায়াগ্রা জলপ্রপাত",
-   "ইগুয়াসু জলপ্রপাত"
-  ],
-  "correct_index": 1,
-  "correct_answer": "ভিক্টোরিয়া জলপ্রপাত",
-  "explanation": "ভিক্টোরিয়া জলপ্রপাত বিশ্বের বৃহত্তম জলপ্রপাত (প্রস্থ ও উচ্চতার সমন্বয়ে)।",
-  "source_status": "generic-textbook-mention-only",
-  "source_detail": "NCTB textbooks (Bangladesh and World Civilisation / Bangladesh Studies / General Science / ICT) and standard Bangladesh-studies references",
-  "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-  "tags": [
-   "bcs",
-   "international-affairs",
-   "jobq-h"
-  ],
-  "source_stream": "bcs",
-  "source_file": "bcs-h-international-01.json",
-  "applies_to": [
-   "bcs"
-  ],
-  "review_verdict": "NEEDS-REVIEW",
-  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
-  "review_batch": null,
-  "shuffle_required": false,
-  "is_previous_year": false,
-  "exam_year": null
- },
- {
-  "id": "JOBQ-H463",
-  "exam_canonical": "bcs",
-  "subject_canonical": "International Affairs",
-  "subject_slug": "international-affairs",
-  "topic": "বিশ্ব ভূগোল — জলপ্রপাত",
-  "difficulty": "medium",
-  "question": "বিশ্বের দ্বিতীয় সর্বোচ্চ জলপ্রপাত কোনটি?",
-  "options": [
-   "টুগেলা জলপ্রপাত",
-   "নায়াগ্রা জলপ্রপাত",
-   "ভিক্টোরিয়া জলপ্রপাত",
-   "ইগুয়াজু জলপ্রপাত"
-  ],
-  "correct_index": 0,
-  "correct_answer": "টুগেলা জলপ্রপাত",
-  "explanation": "দক্ষিণ আফ্রিকার টুগেলা জলপ্রপাত বিশ্বের দ্বিতীয় সর্বোচ্চ জলপ্রপাত।",
   "source_status": "generic-textbook-mention-only",
   "source_detail": "NCTB textbooks (Bangladesh and World Civilisation / Bangladesh Studies / General Science / ICT) and standard Bangladesh-studies references",
   "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",

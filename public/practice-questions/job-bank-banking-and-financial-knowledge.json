@@ -6,7 +6,7 @@
   "examBn": "ব্যাংক",
   "subject": "Banking and Financial Knowledge",
   "subjectBn": "ব্যাংকিং ও আর্থিক জ্ঞান",
-  "count": 88,
+  "count": 87,
   "questions": [
     {
       "id": "JOBQ-D310",
@@ -1903,33 +1903,6 @@
       ],
       "correctLetter": "C",
       "explanation": "Savings accounts earn interest and are for individuals; current accounts suit frequent business transactions.",
-      "topic": "Banking knowledge",
-      "difficulty": "medium",
-      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
-    },
-    {
-      "id": "JOBQ-I424",
-      "questionText": "What is interest in Islamic banking usually called?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "Dividend"
-        },
-        {
-          "letter": "B",
-          "text": "Fee"
-        },
-        {
-          "letter": "C",
-          "text": "Rent"
-        },
-        {
-          "letter": "D",
-          "text": "Profit"
-        }
-      ],
-      "correctLetter": "D",
-      "explanation": "Islamic banking avoids interest and uses profit-sharing instead.",
       "topic": "Banking knowledge",
       "difficulty": "medium",
       "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"

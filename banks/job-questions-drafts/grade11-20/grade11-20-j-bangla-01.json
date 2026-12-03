@@ -741,45 +741,6 @@
     "_landing_shuffled": "eduvelto-landing-2026-11-27-v1"
   },
   {
-    "id": "JOBQ-J720",
-    "exam_canonical": "grade11-20",
-    "subject_canonical": "Bangla",
-    "subject_slug": "bangla",
-    "topic": "বাগধারা",
-    "difficulty": "medium",
-    "question": "'হাতের নাগালে' বাগধারাটির অর্থ কী?",
-    "options": [
-      "হাতে ধরা",
-      "আয়ত্তে",
-      "নাগালের বাইরে",
-      "হাতের কাছে"
-    ],
-    "correct_index": 1,
-    "correct_answer": "আয়ত্তে",
-    "explanation": "হাতের নাগালে = আয়ত্তে, নিকটে।",
-    "source_status": "generic-textbook-mention-only",
-    "source_detail": "NCTB বাংলা ব্যাকরণ (নবম-দশম শ্রেণি) ও প্রমিত বাংলা সাহিত্যের তথ্য",
-    "syllabus_source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern and typing speeds vary by post/circular — check the specific circular.",
-    "tags": [
-      "bangla",
-      "grade11-20",
-      "বাগধারা",
-      "ব্যাকরণ"
-    ],
-    "source_stream": "grade11-20",
-    "source_file": "grade11-20/grade11-20-j-bangla-01.json",
-    "applies_to": [
-      "grade11-20"
-    ],
-    "review_verdict": "NEEDS-REVIEW",
-    "review_reason": "Answer-position bias fixed by seeded shuffle (landing 27 Nov 2026, seed eduvelto-landing-2026-11-27-v1); options now ~25% per position. Content not yet substantively reviewed.",
-    "review_batch": null,
-    "shuffle_required": false,
-    "is_previous_year": false,
-    "exam_year": null,
-    "_landing_shuffled": "eduvelto-landing-2026-11-27-v1"
-  },
-  {
     "id": "JOBQ-J721",
     "exam_canonical": "grade11-20",
     "subject_canonical": "Bangla",
@@ -1677,45 +1638,6 @@
     "_landing_shuffled": "eduvelto-landing-2026-11-27-v1"
   },
   {
-    "id": "JOBQ-J744",
-    "exam_canonical": "grade11-20",
-    "subject_canonical": "Bangla",
-    "subject_slug": "bangla",
-    "topic": "বাক্য সংকোচন",
-    "difficulty": "medium",
-    "question": "'যা সহজে জয় করা যায় না' — এক কথায় কী হবে?",
-    "options": [
-      "অজেয়",
-      "দুর্জয়",
-      "অপরাজেয়",
-      "দুর্গম"
-    ],
-    "correct_index": 1,
-    "correct_answer": "দুর্জয়",
-    "explanation": "যা সহজে জয় করা যায় না = দুর্জয়।",
-    "source_status": "generic-textbook-mention-only",
-    "source_detail": "NCTB বাংলা ব্যাকরণ (নবম-দশম শ্রেণি) ও প্রমিত বাংলা সাহিত্যের তথ্য",
-    "syllabus_source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern and typing speeds vary by post/circular — check the specific circular.",
-    "tags": [
-      "bangla",
-      "grade11-20",
-      "বাক্য সংকোচন",
-      "ব্যাকরণ"
-    ],
-    "source_stream": "grade11-20",
-    "source_file": "grade11-20/grade11-20-j-bangla-01.json",
-    "applies_to": [
-      "grade11-20"
-    ],
-    "review_verdict": "NEEDS-REVIEW",
-    "review_reason": "Answer-position bias fixed by seeded shuffle (landing 27 Nov 2026, seed eduvelto-landing-2026-11-27-v1); options now ~25% per position. Content not yet substantively reviewed.",
-    "review_batch": null,
-    "shuffle_required": false,
-    "is_previous_year": false,
-    "exam_year": null,
-    "_landing_shuffled": "eduvelto-landing-2026-11-27-v1"
-  },
-  {
     "id": "JOBQ-J745",
     "exam_canonical": "grade11-20",
     "subject_canonical": "Bangla",
@@ -1732,45 +1654,6 @@
     "correct_index": 1,
     "correct_answer": "অনাদি",
     "explanation": "যার আদি নেই = অনাদি।",
-    "source_status": "generic-textbook-mention-only",
-    "source_detail": "NCTB বাংলা ব্যাকরণ (নবম-দশম শ্রেণি) ও প্রমিত বাংলা সাহিত্যের তথ্য",
-    "syllabus_source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern and typing speeds vary by post/circular — check the specific circular.",
-    "tags": [
-      "bangla",
-      "grade11-20",
-      "বাক্য সংকোচন",
-      "ব্যাকরণ"
-    ],
-    "source_stream": "grade11-20",
-    "source_file": "grade11-20/grade11-20-j-bangla-01.json",
-    "applies_to": [
-      "grade11-20"
-    ],
-    "review_verdict": "NEEDS-REVIEW",
-    "review_reason": "Answer-position bias fixed by seeded shuffle (landing 27 Nov 2026, seed eduvelto-landing-2026-11-27-v1); options now ~25% per position. Content not yet substantively reviewed.",
-    "review_batch": null,
-    "shuffle_required": false,
-    "is_previous_year": false,
-    "exam_year": null,
-    "_landing_shuffled": "eduvelto-landing-2026-11-27-v1"
-  },
-  {
-    "id": "JOBQ-J746",
-    "exam_canonical": "grade11-20",
-    "subject_canonical": "Bangla",
-    "subject_slug": "bangla",
-    "topic": "বাক্য সংকোচন",
-    "difficulty": "medium",
-    "question": "'খাওয়ার যোগ্য' — এক কথায় কী হবে?",
-    "options": [
-      "খাবার",
-      "ভোজ্য",
-      "অন্ন",
-      "খাদ্য"
-    ],
-    "correct_index": 3,
-    "correct_answer": "খাদ্য",
-    "explanation": "খাওয়ার যোগ্য = খাদ্য।",
     "source_status": "generic-textbook-mention-only",
     "source_detail": "NCTB বাংলা ব্যাকরণ (নবম-দশম শ্রেণি) ও প্রমিত বাংলা সাহিত্যের তথ্য",
     "syllabus_source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern and typing speeds vary by post/circular — check the specific circular.",

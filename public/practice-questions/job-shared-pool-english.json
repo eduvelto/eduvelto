@@ -6,7 +6,7 @@
   "examBn": "সাধারণ ভাণ্ডার",
   "subject": "English",
   "subjectBn": "ইংরেজি",
-  "count": 58,
+  "count": 57,
   "questions": [
     {
       "id": "JOBQ-R061",
@@ -411,33 +411,6 @@
       "explanation": "'Look for' means to search for something.",
       "topic": "Grammar — Prepositions",
       "difficulty": "easy",
-      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
-    },
-    {
-      "id": "JOBQ-R078",
-      "questionText": "He died ___ a road accident.",
-      "options": [
-        {
-          "letter": "A",
-          "text": "of"
-        },
-        {
-          "letter": "B",
-          "text": "from"
-        },
-        {
-          "letter": "C",
-          "text": "by"
-        },
-        {
-          "letter": "D",
-          "text": "in"
-        }
-      ],
-      "correctLetter": "B",
-      "explanation": "'Die from' is used for an accident or external cause; 'die of' is used for a disease.",
-      "topic": "Grammar — Prepositions",
-      "difficulty": "medium",
       "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
     },
     {

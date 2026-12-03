@@ -111,43 +111,6 @@
   "exam_year": null
  },
  {
-  "id": "JOBQ-0386",
-  "exam_canonical": "primary",
-  "subject_canonical": "Bangla",
-  "subject_slug": "bangla",
-  "topic": "বাংলা সাহিত্যের ইতিহাস",
-  "difficulty": "medium",
-  "question": "বাংলা ভাষার জন্ম কোন শতকে বলে ধরা হয়?",
-  "options": [
-   "সপ্তম শতক",
-   "দশম শতক",
-   "পঞ্চদশ শতক",
-   "অষ্টাদশ শতক"
-  ],
-  "correct_index": 0,
-  "correct_answer": "সপ্তম শতক",
-  "explanation": "বাংলা ভাষার জন্ম সপ্তম শতকের দিকে বলে ভাষাবিদরা মনে করেন।",
-  "source_status": "generic-textbook-mention-only",
-  "source_detail": "NCTB Class 6-10 Bangla Grammar and Bangla textbooks (NCTB) — standard facts",
-  "syllabus_source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
-  "tags": [
-   "bangla",
-   "language-history",
-   "primary"
-  ],
-  "source_stream": "primary",
-  "source_file": "primary/primary-bangla.json",
-  "applies_to": [
-   "primary"
-  ],
-  "review_verdict": "NEEDS-REVIEW",
-  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
-  "review_batch": null,
-  "shuffle_required": false,
-  "is_previous_year": false,
-  "exam_year": null
- },
- {
   "id": "JOBQ-0387",
   "exam_canonical": "primary",
   "subject_canonical": "Bangla",
@@ -586,44 +549,6 @@
    "bangla",
    "gender",
    "grammar",
-   "primary"
-  ],
-  "source_stream": "primary",
-  "source_file": "primary/primary-bangla.json",
-  "applies_to": [
-   "primary"
-  ],
-  "review_verdict": "NEEDS-REVIEW",
-  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
-  "review_batch": null,
-  "shuffle_required": false,
-  "is_previous_year": false,
-  "exam_year": null
- },
- {
-  "id": "JOBQ-0399",
-  "exam_canonical": "primary",
-  "subject_canonical": "Bangla",
-  "subject_slug": "bangla",
-  "topic": "বাংলা ব্যাকরণ — বচন",
-  "difficulty": "easy",
-  "question": "'গরু' শব্দের বহুবচন কোনটি?",
-  "options": [
-   "গরুগুলো",
-   "গরুটি",
-   "গরুরা",
-   "গরুগণ"
-  ],
-  "correct_index": 0,
-  "correct_answer": "গরুগুলো",
-  "explanation": "প্রাণীবাচক শব্দে বহুবচনে 'গুলো' ব্যবহৃত হয়: গরুগুলো।",
-  "source_status": "generic-textbook-mention-only",
-  "source_detail": "NCTB Class 6-10 Bangla Grammar and Bangla textbooks (NCTB) — standard facts",
-  "syllabus_source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
-  "tags": [
-   "bangla",
-   "grammar",
-   "number",
    "primary"
   ],
   "source_stream": "primary",

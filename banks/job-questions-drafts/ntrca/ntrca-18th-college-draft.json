@@ -1096,30 +1096,6 @@
     "exam_year": 2024
   },
   {
-    "id": "PYQ-NTRCA18-COL-047",
-    "exam_canonical": "ntrca",
-    "subject_canonical": "english",
-    "topic": "english",
-    "difficulty": "medium",
-    "question": "ধূমপান স্বাস্থ্যের জন্য ক্ষতিকর- Correct translation in English:",
-    "options": [
-      "Smoking is bad for health.",
-      "Smoking is telling upon health.",
-      "Smoking was a bad habit.",
-      "Smoking is dangerous for health."
-    ],
-    "correct_index": 1,
-    "explanation": "",
-    "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
-    "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q47",
-    "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
-    "source_status": "mirror-not-official",
-    "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
-    "review_verdict": "NEEDS-REVIEW",
-    "is_previous_year": true,
-    "exam_year": 2024
-  },
-  {
     "id": "PYQ-NTRCA18-COL-048",
     "exam_canonical": "ntrca",
     "subject_canonical": "english",
@@ -1711,31 +1687,6 @@
     "explanation": "দৈর্ঘ্য + প্রস্থ = ৪৪ ÷ ২ = ২২ এবং দৈর্ঘ্য = প্রস্থ + ৪ হলে দৈর্ঘ্য ১৩ ও প্রস্থ ৯; অনুপাত ১৩:৯।",
     "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
     "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q71",
-    "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
-    "source_status": "mirror-not-official",
-    "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
-    "review_verdict": "NEEDS-REVIEW",
-    "is_previous_year": true,
-    "exam_year": 2024,
-    "explanation_source": "ai-drafted-2026-11-29-unverified"
-  },
-  {
-    "id": "PYQ-NTRCA18-COL-072",
-    "exam_canonical": "ntrca",
-    "subject_canonical": "mathematics",
-    "topic": "mathematics",
-    "difficulty": "medium",
-    "question": "একটি ট্রাপিজিয়ামের সমান্তরাল বাহুদ্বয়ের দৈর্ঘ্য 10 সে.মি. ও ৪ সেমি.। উহার ক্ষেত্রফল 63 বর্গ সেমি. হলে, সমান্তরাল বাহুদ্বয়ের মধ্যবর্তী দূরত্ব কত সেমি.",
-    "options": [
-      "7",
-      "14",
-      "21",
-      "63"
-    ],
-    "correct_index": 0,
-    "explanation": "ট্রাপিজিয়ামের ক্ষেত্রফল ½ × (১০ + ৮) × উচ্চতা = ৬৩, তাই উচ্চতা = ৭ সেমি।",
-    "syllabus_source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024",
-    "source_detail": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024, Set Joba (Code-1), printed Q72",
     "source": "18th NTRCA Preliminary (MCQ) Exam, College Level, 15 March 2024 — transcribed solution page: https://jobstestbd.com/18-ntrca-college-question-solved-2024/",
     "source_status": "mirror-not-official",
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",

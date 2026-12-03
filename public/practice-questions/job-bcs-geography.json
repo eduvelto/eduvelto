@@ -6,7 +6,7 @@
   "examBn": "বিসিএস",
   "subject": "geography",
   "subjectBn": "geography",
-  "count": 38,
+  "count": 36,
   "questions": [
     {
       "id": "PYQ-BCS43-121",
@@ -58,33 +58,6 @@
       ],
       "correctLetter": "A",
       "explanation": "বাংলাদেশ ভূমিকম্পপ্রবণ অঞ্চলে অবস্থিত বলে সাম্প্রতিক সময়ে ভূমিকম্পের ঝুঁকি বাড়ছে বলে ধরা হয়।",
-      "topic": "Geography",
-      "difficulty": "medium",
-      "source": "43rd BCS Preliminary, 2021"
-    },
-    {
-      "id": "PYQ-BCS43-123",
-      "questionText": "নিম্নের কোন দুর্যোগ Hydro-meteorological দুর্যোগ হিসেবে পরিচিত?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "বন্যা"
-        },
-        {
-          "letter": "B",
-          "text": "খরা"
-        },
-        {
-          "letter": "C",
-          "text": "ঘূর্ণিঝড়"
-        },
-        {
-          "letter": "D",
-          "text": "ভূমিধস"
-        }
-      ],
-      "correctLetter": "A",
-      "explanation": "বন্যা পানি ও আবহাওয়াজনিত দুর্যোগ, তাই এটি hydro-meteorological দুর্যোগ।",
       "topic": "Geography",
       "difficulty": "medium",
       "source": "43rd BCS Preliminary, 2021"
@@ -463,33 +436,6 @@
       ],
       "correctLetter": "D",
       "explanation": "ঘন ঘন বন্যা, সমুদ্র দূষণ ও ত্রুটিপূর্ণ সমুদ্র শাসন—সবই ব্লু-ইকোনমির চ্যালেঞ্জ, তাই 'চ্যালেঞ্জ নয়' এমন কোনোটি নেই।",
-      "topic": "Geography",
-      "difficulty": "medium",
-      "source": "44th BCS Preliminary, 2022"
-    },
-    {
-      "id": "PYQ-BCS44-115",
-      "questionText": "ডাউকি ফল্ট বরাবর একটি প্রচণ্ড ভূমিকম্পের পর বাংলাদেশের কোন নদী তার গতিপথ পরিবর্তন করে?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "ব্রহ্মপুত্র নদী"
-        },
-        {
-          "letter": "B",
-          "text": "পদ্মা নদী"
-        },
-        {
-          "letter": "C",
-          "text": "কর্ণফুলি নদী"
-        },
-        {
-          "letter": "D",
-          "text": "মেঘনা নদী"
-        }
-      ],
-      "correctLetter": "A",
-      "explanation": "ডাউকি ফল্ট বরাবর প্রচণ্ড ভূমিকম্পের পর ব্রহ্মপুত্র নদ তার গতিপথ পরিবর্তন করে।",
       "topic": "Geography",
       "difficulty": "medium",
       "source": "44th BCS Preliminary, 2022"

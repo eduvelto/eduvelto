@@ -6,7 +6,7 @@
   "examBn": "ব্যাংক",
   "subject": "ICT and Computer",
   "subjectBn": "আইসিটি ও কম্পিউটার",
-  "count": 54,
+  "count": 51,
   "questions": [
     {
       "id": "JOBQ-I441",
@@ -112,33 +112,6 @@
       ],
       "correctLetter": "D",
       "explanation": "One byte consists of 8 bits.",
-      "topic": "ICT",
-      "difficulty": "easy",
-      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
-    },
-    {
-      "id": "JOBQ-I445",
-      "questionText": "How many bytes are there in one kilobyte (KB)?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "1000"
-        },
-        {
-          "letter": "B",
-          "text": "2048"
-        },
-        {
-          "letter": "C",
-          "text": "1024"
-        },
-        {
-          "letter": "D",
-          "text": "512"
-        }
-      ],
-      "correctLetter": "C",
-      "explanation": "One kilobyte equals 1024 bytes.",
       "topic": "ICT",
       "difficulty": "easy",
       "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
@@ -657,33 +630,6 @@
       "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
     },
     {
-      "id": "JOBQ-I465",
-      "questionText": "What is the first computer in the world generally called?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "ENIAC"
-        },
-        {
-          "letter": "B",
-          "text": "UNIVAC"
-        },
-        {
-          "letter": "C",
-          "text": "IBM PC"
-        },
-        {
-          "letter": "D",
-          "text": "EDVAC"
-        }
-      ],
-      "correctLetter": "A",
-      "explanation": "ENIAC is generally regarded as the first general-purpose electronic computer.",
-      "topic": "ICT",
-      "difficulty": "easy",
-      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
-    },
-    {
       "id": "JOBQ-D330",
       "questionText": "১ গিগাবাইট (GB) সমান কত মেগাবাইট?",
       "options": [
@@ -771,38 +717,6 @@
       "correctLetter": "A",
       "explanation": "HTML দিয়ে ওয়েবপেজের কাঠামো তৈরি করা হয়; HTTP তথ্য আদান-প্রদানের প্রটোকল।",
       "topic": "ICT — HTML",
-      "difficulty": "medium",
-      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer",
-      "aiCheck": {
-        "status": "ai-checked",
-        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
-        "checkedAt": "2026-11-30T02:14:41.014Z"
-      }
-    },
-    {
-      "id": "JOBQ-D333",
-      "questionText": "ইন্টারনেটের পূর্ণরূপ কী?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "Interconnected Network"
-        },
-        {
-          "letter": "B",
-          "text": "International Network"
-        },
-        {
-          "letter": "C",
-          "text": "Internal Network"
-        },
-        {
-          "letter": "D",
-          "text": "Intercontinental Network"
-        }
-      ],
-      "correctLetter": "A",
-      "explanation": "Internet শব্দটি Interconnected Network থেকে এসেছে; এটি বিশ্বব্যাপী সংযুক্ত কম্পিউটার নেটওয়ার্ক।",
-      "topic": "ICT — ইন্টারনেট",
       "difficulty": "medium",
       "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer",
       "aiCheck": {

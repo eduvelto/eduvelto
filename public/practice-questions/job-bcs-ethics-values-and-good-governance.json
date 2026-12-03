@@ -6,7 +6,7 @@
   "examBn": "বিসিএস",
   "subject": "Ethics, Values and Good Governance",
   "subjectBn": "নৈতিকতা, মূল্যবোধ ও সুশাসন",
-  "count": 94,
+  "count": 93,
   "questions": [
     {
       "id": "JOBQ-D162",
@@ -1025,38 +1025,6 @@
       "explanation": "স্বচ্ছতা ও জবাবদিহির অভাব দুর্নীতির অন্যতম প্রধান কারণ।",
       "topic": "দুর্নীতি — কারণ",
       "difficulty": "medium",
-      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-      "aiCheck": {
-        "status": "ai-checked",
-        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
-        "checkedAt": "2026-11-30T02:17:02.039Z"
-      }
-    },
-    {
-      "id": "JOBQ-D525",
-      "questionText": "টেকসই উন্নয়নের ধারণা প্রথম কোন কমিশনের প্রতিবেদনে আসে?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "ব্রান্ডটল্যান্ড কমিশন"
-        },
-        {
-          "letter": "B",
-          "text": "বিশ্বব্যাংক কমিশন"
-        },
-        {
-          "letter": "C",
-          "text": "জাতিসংঘ কমিশন"
-        },
-        {
-          "letter": "D",
-          "text": "ইউনেস্কো কমিশন"
-        }
-      ],
-      "correctLetter": "A",
-      "explanation": "১৯৮৭ সালে ব্রান্ডটল্যান্ড কমিশনের 'আওয়ার কমন ফিউচার' প্রতিবেদনে টেকসই উন্নয়নের ধারণা দেওয়া হয়।",
-      "topic": "টেকসই উন্নয়ন",
-      "difficulty": "hard",
       "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
       "aiCheck": {
         "status": "ai-checked",

@@ -560,46 +560,6 @@
     "_landing_shuffled": "eduvelto-landing-2026-11-27-v1"
   },
   {
-    "id": "JOBQ-D525",
-    "exam_canonical": "bcs",
-    "subject_canonical": "Ethics, Values and Good Governance",
-    "subject_slug": "ethics-governance",
-    "topic": "টেকসই উন্নয়ন",
-    "difficulty": "hard",
-    "question": "টেকসই উন্নয়নের ধারণা প্রথম কোন কমিশনের প্রতিবেদনে আসে?",
-    "options": [
-      "ব্রান্ডটল্যান্ড কমিশন",
-      "বিশ্বব্যাংক কমিশন",
-      "জাতিসংঘ কমিশন",
-      "ইউনেস্কো কমিশন"
-    ],
-    "correct_index": 0,
-    "correct_answer": "ব্রান্ডটল্যান্ড কমিশন",
-    "explanation": "১৯৮৭ সালে ব্রান্ডটল্যান্ড কমিশনের 'আওয়ার কমন ফিউচার' প্রতিবেদনে টেকসই উন্নয়নের ধারণা দেওয়া হয়।",
-    "source_status": "generic-textbook-mention-only",
-    "source_detail": "Bangladesh Constitution (1972); Right to Information Act 2009; Anti-Corruption Commission Act 2004; UNDP good-governance characteristics; standard ethics references",
-    "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-    "tags": [
-      "bcs",
-      "brundtland",
-      "ethics",
-      "ethics-governance",
-      "sdg"
-    ],
-    "source_stream": "bcs",
-    "source_file": "bcs-ethics-depth-02.json",
-    "applies_to": [
-      "bcs"
-    ],
-    "review_verdict": "NEEDS-REVIEW",
-    "review_reason": "Answer-position bias fixed by seeded shuffle (landing 27 Nov 2026, seed eduvelto-landing-2026-11-27-v1); options now ~25% per position. Content not yet substantively reviewed.",
-    "review_batch": null,
-    "shuffle_required": false,
-    "is_previous_year": false,
-    "exam_year": null,
-    "_landing_shuffled": "eduvelto-landing-2026-11-27-v1"
-  },
-  {
     "id": "JOBQ-D526",
     "exam_canonical": "bcs",
     "subject_canonical": "Ethics, Values and Good Governance",

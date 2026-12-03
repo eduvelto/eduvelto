@@ -1872,45 +1872,6 @@
     "_landing_shuffled": "eduvelto-landing-2026-11-27-v1"
   },
   {
-    "id": "JOBQ-J229",
-    "exam_canonical": "ntrca",
-    "subject_canonical": "English",
-    "subject_slug": "english",
-    "topic": "Translation",
-    "difficulty": "easy",
-    "question": "Choose the correct English of: 'সে গান গায়।'",
-    "options": [
-      "He sings songs.",
-      "He sings song.",
-      "He sing songs.",
-      "He singing songs."
-    ],
-    "correct_index": 0,
-    "correct_answer": "He sings songs.",
-    "explanation": "Third person singular takes 'sings', so 'He sings songs.' is correct.",
-    "source_status": "generic-textbook-mention-only",
-    "source_detail": "Standard English grammar (NCTB English Grammar / Wren & Martin) and standard dictionaries",
-    "syllabus_source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — English 25: Errors in composition, fill in the blanks with appropriate preposition, uses of article, verbs, translation from Bengali to English, transformation of sentences, synonyms and antonyms, completing sentences, idioms and phrases. Total prelim 100 MCQ, 1 hr, pass 40%. 19th 200-mark pattern UNVERIFIED — not used.",
-    "tags": [
-      "english",
-      "grammar",
-      "ntrca",
-      "translation"
-    ],
-    "source_stream": "ntrca",
-    "source_file": "ntrca/ntrca-j-english-02.json",
-    "applies_to": [
-      "ntrca"
-    ],
-    "review_verdict": "VERIFIED",
-    "review_reason": "Substantively spot-checked 27 Nov 2026 (C-job stratified sample, n=174); marked answer verified correct.",
-    "review_batch": "C-job spot sample 27 Nov 2026",
-    "shuffle_required": false,
-    "is_previous_year": false,
-    "exam_year": null,
-    "_landing_shuffled": "eduvelto-landing-2026-11-27-v1"
-  },
-  {
     "id": "JOBQ-J230",
     "exam_canonical": "ntrca",
     "subject_canonical": "English",

@@ -81,11 +81,13 @@ export interface PracticeManifest {
   groups: PracticeGroupMeta[];
 }
 
-/** Pinned live counts — must match the generated manifest exactly. */
+/** Pinned live counts — must match the generated manifest exactly.
+ * 3 Dec 2026: 199 disputed questions removed by owner order
+ * ("সেগুলো বাদ দিয়ে দাও") — Job 7,768 → 7,607, Admission 1,097 → 1,094. */
 export const PRACTICE_LIVE = {
-  job: 7768,
-  admission: 1097,
-  total: 8865,
+  job: 7607,
+  admission: 1094,
+  total: 8701,
   jobGroups: 49,
   admissionGroups: 56,
 } as const;

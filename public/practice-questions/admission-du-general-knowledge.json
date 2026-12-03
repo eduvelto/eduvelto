@@ -6,7 +6,7 @@
   "examBn": "ঢাকা বিশ্ববিদ্যালয়",
   "subject": "General Knowledge",
   "subjectBn": "সাধারণ জ্ঞান",
-  "count": 20,
+  "count": 19,
   "questions": [
     {
       "id": "ADMQ-DU166",
@@ -114,33 +114,6 @@
       "explanation": "Dhaka is the capital of Bangladesh.",
       "topic": "GK — Bangladesh",
       "difficulty": "easy",
-      "source": ""
-    },
-    {
-      "id": "ADMQ-DU170",
-      "questionText": "The largest river of Bangladesh is —",
-      "options": [
-        {
-          "letter": "A",
-          "text": "Brahmaputra"
-        },
-        {
-          "letter": "B",
-          "text": "Jamuna"
-        },
-        {
-          "letter": "C",
-          "text": "Padma"
-        },
-        {
-          "letter": "D",
-          "text": "Meghna"
-        }
-      ],
-      "correctLetter": "D",
-      "explanation": "The Meghna is the widest/largest river of Bangladesh by discharge; Padma is also major. (Review note: verify wording before use.)",
-      "topic": "GK — Bangladesh Geography",
-      "difficulty": "medium",
       "source": ""
     },
     {

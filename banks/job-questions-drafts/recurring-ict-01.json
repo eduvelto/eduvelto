@@ -1118,49 +1118,6 @@
   "exam_year": null
  },
  {
-  "id": "JOBQ-R363",
-  "exam_canonical": "shared-pool",
-  "subject_canonical": "ICT and Computer",
-  "subject_slug": "ict-computer",
-  "topic": "Security",
-  "difficulty": "medium",
-  "question": "What does 'VIRUS' stand for in computing?",
-  "options": [
-   "Vital Information Resources Under Siege",
-   "Virtual Information Resource Under System",
-   "Vital Information Record Under Siege",
-   "Virtual Intelligence Resource Under Siege"
-  ],
-  "correct_index": 0,
-  "correct_answer": "Vital Information Resources Under Siege",
-  "explanation": "VIRUS is commonly expanded as Vital Information Resources Under Siege.",
-  "source_status": "generic-textbook-mention-only",
-  "source_detail": "NCTB Class 9-10 / 11-12 Information and Communication Technology textbooks (NCTB)",
-  "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer",
-  "tags": [
-   "ict",
-   "ict-computer",
-   "security",
-   "shared-pool"
-  ],
-  "source_stream": "recurring",
-  "source_file": "recurring-ict-01.json",
-  "applies_to": [
-   "bcs",
-   "bank",
-   "primary",
-   "ntrca",
-   "grade11-20",
-   "ministries"
-  ],
-  "review_verdict": "NEEDS-REVIEW",
-  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
-  "review_batch": null,
-  "shuffle_required": false,
-  "is_previous_year": false,
-  "exam_year": null
- },
- {
   "id": "JOBQ-R364",
   "exam_canonical": "shared-pool",
   "subject_canonical": "ICT and Computer",

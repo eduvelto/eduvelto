@@ -1254,82 +1254,6 @@
   "exam_year": null
  },
  {
-  "id": "JOBQ-I934",
-  "exam_canonical": "primary",
-  "subject_canonical": "General Knowledge",
-  "subject_slug": "general-knowledge",
-  "topic": "International affairs",
-  "difficulty": "easy",
-  "question": "What is the full form of UNO?",
-  "options": [
-   "Universal Nations Organization",
-   "United Nations Organization",
-   "United National Organization",
-   "Union of Nations Organization"
-  ],
-  "correct_index": 1,
-  "correct_answer": "United Nations Organization",
-  "explanation": "UNO stands for United Nations Organization.",
-  "source_status": "circular-citation-only",
-  "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
-  "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
-  "tags": [
-   "general-knowledge",
-   "gk",
-   "international-affairs",
-   "primary"
-  ],
-  "source_stream": "primary",
-  "source_file": "primary-i-gk-01.json",
-  "applies_to": [
-   "primary"
-  ],
-  "review_verdict": "VERIFIED",
-  "review_reason": "Substantively spot-checked 27 Nov 2026 (C-job stratified sample, n=174); marked answer verified correct.",
-  "review_batch": "C-job spot sample 27 Nov 2026",
-  "shuffle_required": false,
-  "is_previous_year": false,
-  "exam_year": null
- },
- {
-  "id": "JOBQ-I935",
-  "exam_canonical": "primary",
-  "subject_canonical": "General Knowledge",
-  "subject_slug": "general-knowledge",
-  "topic": "International affairs",
-  "difficulty": "easy",
-  "question": "What is the full form of UNICEF?",
-  "options": [
-   "United International Children's Emergency Fund",
-   "United Nations International Children's Emergency Fund",
-   "United Nations Industrial Child Education Fund",
-   "United Nations International Child Education Fund"
-  ],
-  "correct_index": 1,
-  "correct_answer": "United Nations International Children's Emergency Fund",
-  "explanation": "UNICEF stands for United Nations International Children's Emergency Fund.",
-  "source_status": "circular-citation-only",
-  "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
-  "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
-  "tags": [
-   "general-knowledge",
-   "gk",
-   "international-affairs",
-   "primary"
-  ],
-  "source_stream": "primary",
-  "source_file": "primary-i-gk-01.json",
-  "applies_to": [
-   "primary"
-  ],
-  "review_verdict": "NEEDS-REVIEW",
-  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
-  "review_batch": null,
-  "shuffle_required": false,
-  "is_previous_year": false,
-  "exam_year": null
- },
- {
   "id": "JOBQ-I936",
   "exam_canonical": "primary",
   "subject_canonical": "General Knowledge",
@@ -2166,44 +2090,6 @@
   "exam_year": null
  },
  {
-  "id": "JOBQ-I958",
-  "exam_canonical": "primary",
-  "subject_canonical": "General Knowledge",
-  "subject_slug": "general-knowledge",
-  "topic": "Bangladesh affairs",
-  "difficulty": "easy",
-  "question": "Who designed the national flag of Bangladesh?",
-  "options": [
-   "Kamrul Hasan",
-   "Zainul Abedin",
-   "Hamidur Rahman",
-   "Syed Mainul Hossain"
-  ],
-  "correct_index": 0,
-  "correct_answer": "Kamrul Hasan",
-  "explanation": "The national flag of Bangladesh was designed by Kamrul Hasan.",
-  "source_status": "circular-citation-only",
-  "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
-  "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
-  "tags": [
-   "bangladesh-affairs",
-   "general-knowledge",
-   "gk",
-   "primary"
-  ],
-  "source_stream": "primary",
-  "source_file": "primary-i-gk-01.json",
-  "applies_to": [
-   "primary"
-  ],
-  "review_verdict": "NEEDS-REVIEW",
-  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
-  "review_batch": null,
-  "shuffle_required": false,
-  "is_previous_year": false,
-  "exam_year": null
- },
- {
   "id": "JOBQ-I959",
   "exam_canonical": "primary",
   "subject_canonical": "General Knowledge",
@@ -3018,44 +2904,6 @@
   "correct_index": 2,
   "correct_answer": "Rangamati, Bandarban and Khagrachari",
   "explanation": "The Chittagong Hill Tracts comprise Rangamati, Bandarban and Khagrachari.",
-  "source_status": "circular-citation-only",
-  "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
-  "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
-  "tags": [
-   "general-knowledge",
-   "geography",
-   "gk",
-   "primary"
-  ],
-  "source_stream": "primary",
-  "source_file": "primary-i-gk-01.json",
-  "applies_to": [
-   "primary"
-  ],
-  "review_verdict": "NEEDS-REVIEW",
-  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
-  "review_batch": null,
-  "shuffle_required": false,
-  "is_previous_year": false,
-  "exam_year": null
- },
- {
-  "id": "JOBQ-I981",
-  "exam_canonical": "primary",
-  "subject_canonical": "General Knowledge",
-  "subject_slug": "general-knowledge",
-  "topic": "Geography",
-  "difficulty": "easy",
-  "question": "Which waterfall is commonly cited as the highest in Bangladesh?",
-  "options": [
-   "Shuvolong",
-   "Jadipai",
-   "Nafa-khum",
-   "Madhabkunda"
-  ],
-  "correct_index": 3,
-  "correct_answer": "Madhabkunda",
-  "explanation": "Madhabkunda waterfall in Moulvibazar is commonly cited as the highest in Bangladesh.",
   "source_status": "circular-citation-only",
   "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
   "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",

@@ -2043,30 +2043,6 @@
     "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
-    "id": "PYQ-BCS47-083",
-    "exam_canonical": "bcs",
-    "subject_canonical": "bangladesh-affairs",
-    "topic": "Bangladesh Affairs",
-    "difficulty": "medium",
-    "question": "বাংলাদেশের মতো উন্নয়নশীল দেশগুলোর ক্ষেত্রে মূল্যস্ফীতির সহনশীল মাত্রা হলো—",
-    "options": [
-      "০৬-০৮ শতাংশ",
-      "০১-০৫ শতাংশ",
-      "০৯-১২ শতাংশ",
-      "১৩-১৫ শতাংশ"
-    ],
-    "correct_index": 0,
-    "explanation": "",
-    "syllabus_source": "47th BCS Preliminary, 2025",
-    "source_detail": "47th BCS Preliminary, 2025, Set-01 (রক্তকমল), question 83",
-    "source": "47th BCS Preliminary, 2025, Set-01 (রক্তকমল) — https://jobstestbd.com/47-bcs-mcq-question-solved-2025/",
-    "source_status": "mirror-not-official",
-    "source_note": "mirror-not-official",
-    "review_verdict": "NEEDS-REVIEW",
-    "is_previous_year": true,
-    "exam_year": 2025
-  },
-  {
     "id": "PYQ-BCS47-084",
     "exam_canonical": "bcs",
     "subject_canonical": "bangladesh-affairs",
@@ -2339,30 +2315,6 @@
     "is_previous_year": true,
     "exam_year": 2025,
     "explanation_source": "ai-drafted-2026-11-29-unverified"
-  },
-  {
-    "id": "PYQ-BCS47-095",
-    "exam_canonical": "bcs",
-    "subject_canonical": "bangladesh-affairs",
-    "topic": "Bangladesh Affairs",
-    "difficulty": "medium",
-    "question": "ঢাকা বিশ্ববিদ্যালয় বিল কত সালে আইনে পরিণত হয়?",
-    "options": [
-      "০৭ মার্চ ১৯১৭",
-      "১৮ মার্চ ১৯২০",
-      "২১ মার্চ ১৯১৯",
-      "১১ মার্চ ১৯১৮"
-    ],
-    "correct_index": 1,
-    "explanation": "",
-    "syllabus_source": "47th BCS Preliminary, 2025",
-    "source_detail": "47th BCS Preliminary, 2025, Set-01 (রক্তকমল), question 95",
-    "source": "47th BCS Preliminary, 2025, Set-01 (রক্তকমল) — https://jobstestbd.com/47-bcs-mcq-question-solved-2025/",
-    "source_status": "mirror-not-official",
-    "source_note": "mirror-not-official",
-    "review_verdict": "NEEDS-REVIEW",
-    "is_previous_year": true,
-    "exam_year": 2025
   },
   {
     "id": "PYQ-BCS47-096",
@@ -2689,31 +2641,6 @@
     "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
-    "id": "PYQ-BCS47-109",
-    "exam_canonical": "bcs",
-    "subject_canonical": "international-affairs",
-    "topic": "International Affairs",
-    "difficulty": "medium",
-    "question": "যুক্তরাষ্ট্রের পরিচালিত অপারেশন মিশনটাও হ্যামার ইরানে কবে হামলা করে?",
-    "options": [
-      "২০ জুন ২০২৫",
-      "২১ জুন ২০২৫",
-      "২২ জুন ২০২৫",
-      "২৩ জুন ২০২৫"
-    ],
-    "correct_index": 2,
-    "explanation": "যুক্তরাষ্ট্রের অপারেশন মিডনাইট হ্যামার ২০২৫ সালের ২২ জুন ইরানে হামলা করে।",
-    "syllabus_source": "47th BCS Preliminary, 2025",
-    "source_detail": "47th BCS Preliminary, 2025, Set-01 (রক্তকমল), question 109",
-    "source": "47th BCS Preliminary, 2025, Set-01 (রক্তকমল) — https://jobstestbd.com/47-bcs-mcq-question-solved-2025/",
-    "source_status": "mirror-not-official",
-    "source_note": "mirror-not-official",
-    "review_verdict": "NEEDS-REVIEW",
-    "is_previous_year": true,
-    "exam_year": 2025,
-    "explanation_source": "ai-drafted-2026-11-29-unverified"
-  },
-  {
     "id": "PYQ-BCS47-111",
     "exam_canonical": "bcs",
     "subject_canonical": "international-affairs",
@@ -2854,56 +2781,6 @@
     "explanation": "ভারত-পাকিস্তান সিন্ধু পানিবণ্টন চুক্তি স্বাক্ষরিত হয় ১৯৬০ সালে।",
     "syllabus_source": "47th BCS Preliminary, 2025",
     "source_detail": "47th BCS Preliminary, 2025, Set-01 (রক্তকমল), question 116",
-    "source": "47th BCS Preliminary, 2025, Set-01 (রক্তকমল) — https://jobstestbd.com/47-bcs-mcq-question-solved-2025/",
-    "source_status": "mirror-not-official",
-    "source_note": "mirror-not-official",
-    "review_verdict": "NEEDS-REVIEW",
-    "is_previous_year": true,
-    "exam_year": 2025,
-    "explanation_source": "ai-drafted-2026-11-29-unverified"
-  },
-  {
-    "id": "PYQ-BCS47-117",
-    "exam_canonical": "bcs",
-    "subject_canonical": "international-affairs",
-    "topic": "International Affairs",
-    "difficulty": "medium",
-    "question": "UNOPS এর পূর্ণরূপ কী?",
-    "options": [
-      "United Nations Organization for Peace and Security",
-      "United Nations Office for Public Service",
-      "United Nations Office for Project Service",
-      "United Nations Operations and planning system"
-    ],
-    "correct_index": 2,
-    "explanation": "UNOPS-এর পূর্ণরূপ United Nations Office for Project Services।",
-    "syllabus_source": "47th BCS Preliminary, 2025",
-    "source_detail": "47th BCS Preliminary, 2025, Set-01 (রক্তকমল), question 117",
-    "source": "47th BCS Preliminary, 2025, Set-01 (রক্তকমল) — https://jobstestbd.com/47-bcs-mcq-question-solved-2025/",
-    "source_status": "mirror-not-official",
-    "source_note": "mirror-not-official",
-    "review_verdict": "NEEDS-REVIEW",
-    "is_previous_year": true,
-    "exam_year": 2025,
-    "explanation_source": "ai-drafted-2026-11-29-unverified"
-  },
-  {
-    "id": "PYQ-BCS47-118",
-    "exam_canonical": "bcs",
-    "subject_canonical": "international-affairs",
-    "topic": "International Affairs",
-    "difficulty": "medium",
-    "question": "বর্তমান অর্থনীতির ব্যাপ্তি অনুসারে বিশ্বের বৃহত্তম অর্থনৈতিক জোট কোনটি?",
-    "options": [
-      "EU",
-      "WTO",
-      "RCEP",
-      "AU"
-    ],
-    "correct_index": 2,
-    "explanation": "RCEP বিশ্বের বৃহত্তম অর্থনৈতিক জোট—এর সদস্য দেশগুলোর সম্মিলিত অর্থনীতি ও জনসংখ্যা সবচেয়ে বেশি।",
-    "syllabus_source": "47th BCS Preliminary, 2025",
-    "source_detail": "47th BCS Preliminary, 2025, Set-01 (রক্তকমল), question 118",
     "source": "47th BCS Preliminary, 2025, Set-01 (রক্তকমল) — https://jobstestbd.com/47-bcs-mcq-question-solved-2025/",
     "source_status": "mirror-not-official",
     "source_note": "mirror-not-official",
@@ -3363,31 +3240,6 @@
     "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
-    "id": "PYQ-BCS47-137",
-    "exam_canonical": "bcs",
-    "subject_canonical": "general-science",
-    "topic": "General Science",
-    "difficulty": "medium",
-    "question": "কোন স্পেস টেলিস্কোপ ২০২১ সালে হাবল টেলিস্কোপের স্থলাভিষিক্ত হয়?",
-    "options": [
-      "জেমস ওয়েব",
-      "পাথ ফাইন্ডার",
-      "স্পিটজার",
-      "জন কেপলার"
-    ],
-    "correct_index": 0,
-    "explanation": "২০২১ সালে উৎক্ষেপিত জেমস ওয়েব স্পেস টেলিস্কোপ হাবলের স্থলাভিষিক্ত হয়।",
-    "syllabus_source": "47th BCS Preliminary, 2025",
-    "source_detail": "47th BCS Preliminary, 2025, Set-01 (রক্তকমল), question 137",
-    "source": "47th BCS Preliminary, 2025, Set-01 (রক্তকমল) — https://jobstestbd.com/47-bcs-mcq-question-solved-2025/",
-    "source_status": "mirror-not-official",
-    "source_note": "mirror-not-official",
-    "review_verdict": "NEEDS-REVIEW",
-    "is_previous_year": true,
-    "exam_year": 2025,
-    "explanation_source": "ai-drafted-2026-11-29-unverified"
-  },
-  {
     "id": "PYQ-BCS47-138",
     "exam_canonical": "bcs",
     "subject_canonical": "general-science",
@@ -3660,30 +3512,6 @@
     "is_previous_year": true,
     "exam_year": 2025,
     "explanation_source": "ai-drafted-2026-11-29-unverified"
-  },
-  {
-    "id": "PYQ-BCS47-150",
-    "exam_canonical": "bcs",
-    "subject_canonical": "ict",
-    "topic": "ICT",
-    "difficulty": "medium",
-    "question": "নিচের কোন ডিভাইসটি প্রধানত এনালগ ডিজিটাল সিস্টেম নাব্যতা হয়?",
-    "options": [
-      "রাউটার",
-      "সুপার কম্পিউটার",
-      "হাই-আয়ড সার্জার",
-      "মাইক্রোকন্ট্রোলার"
-    ],
-    "correct_index": 3,
-    "explanation": "",
-    "syllabus_source": "47th BCS Preliminary, 2025",
-    "source_detail": "47th BCS Preliminary, 2025, Set-01 (রক্তকমল), question 150",
-    "source": "47th BCS Preliminary, 2025, Set-01 (রক্তকমল) — https://jobstestbd.com/47-bcs-mcq-question-solved-2025/",
-    "source_status": "mirror-not-official",
-    "source_note": "mirror-not-official",
-    "review_verdict": "NEEDS-REVIEW",
-    "is_previous_year": true,
-    "exam_year": 2025
   },
   {
     "id": "PYQ-BCS47-151",
@@ -4356,54 +4184,6 @@
     "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
-    "id": "PYQ-BCS47-178",
-    "exam_canonical": "bcs",
-    "subject_canonical": "mental-ability",
-    "topic": "Mental Ability",
-    "difficulty": "medium",
-    "question": "প্রদত্ত চিত্রে ত্রিভুজের সংখ্যা নির্নয় করুন?",
-    "options": [
-      "15",
-      "16",
-      "7",
-      "9"
-    ],
-    "correct_index": 1,
-    "explanation": "",
-    "syllabus_source": "47th BCS Preliminary, 2025",
-    "source_detail": "47th BCS Preliminary, 2025, Set-01 (রক্তকমল), question 178",
-    "source": "47th BCS Preliminary, 2025, Set-01 (রক্তকমল) — https://jobstestbd.com/47-bcs-mcq-question-solved-2025/",
-    "source_status": "mirror-not-official",
-    "source_note": "mirror-not-official",
-    "review_verdict": "NEEDS-REVIEW",
-    "is_previous_year": true,
-    "exam_year": 2025
-  },
-  {
-    "id": "PYQ-BCS47-179",
-    "exam_canonical": "bcs",
-    "subject_canonical": "mental-ability",
-    "topic": "Mental Ability",
-    "difficulty": "medium",
-    "question": "কোনটি প্রবাহকের চিহ্ন সঠিক হবে?",
-    "options": [
-      "১৮",
-      "১২",
-      "৯",
-      "৬"
-    ],
-    "correct_index": 2,
-    "explanation": "",
-    "syllabus_source": "47th BCS Preliminary, 2025",
-    "source_detail": "47th BCS Preliminary, 2025, Set-01 (রক্তকমল), question 179",
-    "source": "47th BCS Preliminary, 2025, Set-01 (রক্তকমল) — https://jobstestbd.com/47-bcs-mcq-question-solved-2025/",
-    "source_status": "mirror-not-official",
-    "source_note": "mirror-not-official",
-    "review_verdict": "NEEDS-REVIEW",
-    "is_previous_year": true,
-    "exam_year": 2025
-  },
-  {
     "id": "PYQ-BCS47-181",
     "exam_canonical": "bcs",
     "subject_canonical": "mental-ability",
@@ -4468,30 +4248,6 @@
     "explanation": "",
     "syllabus_source": "47th BCS Preliminary, 2025",
     "source_detail": "47th BCS Preliminary, 2025, Set-01 (রক্তকমল), question 183",
-    "source": "47th BCS Preliminary, 2025, Set-01 (রক্তকমল) — https://jobstestbd.com/47-bcs-mcq-question-solved-2025/",
-    "source_status": "mirror-not-official",
-    "source_note": "mirror-not-official",
-    "review_verdict": "NEEDS-REVIEW",
-    "is_previous_year": true,
-    "exam_year": 2025
-  },
-  {
-    "id": "PYQ-BCS47-184",
-    "exam_canonical": "bcs",
-    "subject_canonical": "mental-ability",
-    "topic": "Mental Ability",
-    "difficulty": "medium",
-    "question": " হাত, চোখ ও মস্তিষ্কের কার্যাবলি এতটাই কালের প্রথম দিকে হাতের ব্যবহার সম্পূর্ণ যে শৈশব বিকাশকে ত্বরান্বিত করতে সাহায্য করে। উপরের ফাঁকা যায়গাগুলো নিম্নে উল্লিখিত জোড়াশব্দ দিয়ে পূরণ করুন।",
-    "options": [
-      "অপরিবর্তনীয়-বুদ্ধিসম্পর্কিত",
-      "রহস্যময়-মনস্তাত্ত্বিক",
-      "নিয়ন্ত্রিত-কিশোর",
-      "ঘনিষ্টভাবে যুক্ত প্রত্যক্ষণমূলক"
-    ],
-    "correct_index": 3,
-    "explanation": "",
-    "syllabus_source": "47th BCS Preliminary, 2025",
-    "source_detail": "47th BCS Preliminary, 2025, Set-01 (রক্তকমল), question 184",
     "source": "47th BCS Preliminary, 2025, Set-01 (রক্তকমল) — https://jobstestbd.com/47-bcs-mcq-question-solved-2025/",
     "source_status": "mirror-not-official",
     "source_note": "mirror-not-official",
@@ -4598,54 +4354,6 @@
     "is_previous_year": true,
     "exam_year": 2025,
     "explanation_source": "ai-drafted-2026-11-29-unverified"
-  },
-  {
-    "id": "PYQ-BCS47-190",
-    "exam_canonical": "bcs",
-    "subject_canonical": "mental-ability",
-    "topic": "Mental Ability",
-    "difficulty": "medium",
-    "question": "প্রশ্নোবোধক চিহ্নিত ঘরে কোন সংখ্যাটি বসবে?",
-    "options": [
-      "৪",
-      "৫",
-      "৬",
-      "৭"
-    ],
-    "correct_index": 0,
-    "explanation": "",
-    "syllabus_source": "47th BCS Preliminary, 2025",
-    "source_detail": "47th BCS Preliminary, 2025, Set-01 (রক্তকমল), question 190",
-    "source": "47th BCS Preliminary, 2025, Set-01 (রক্তকমল) — https://jobstestbd.com/47-bcs-mcq-question-solved-2025/",
-    "source_status": "mirror-not-official",
-    "source_note": "mirror-not-official",
-    "review_verdict": "NEEDS-REVIEW",
-    "is_previous_year": true,
-    "exam_year": 2025
-  },
-  {
-    "id": "PYQ-BCS47-191",
-    "exam_canonical": "bcs",
-    "subject_canonical": "ethics",
-    "topic": "Ethics",
-    "difficulty": "medium",
-    "question": "নিচের কোনটি পেশাগত নৈতিকতার উদাহরণ?",
-    "options": [
-      "স্বচ্ছতা",
-      "সহযোগিতা",
-      "দায়িত্ব",
-      "দক্ষতা"
-    ],
-    "correct_index": 3,
-    "explanation": "",
-    "syllabus_source": "47th BCS Preliminary, 2025",
-    "source_detail": "47th BCS Preliminary, 2025, Set-01 (রক্তকমল), question 191",
-    "source": "47th BCS Preliminary, 2025, Set-01 (রক্তকমল) — https://jobstestbd.com/47-bcs-mcq-question-solved-2025/",
-    "source_status": "mirror-not-official",
-    "source_note": "mirror-not-official",
-    "review_verdict": "NEEDS-REVIEW",
-    "is_previous_year": true,
-    "exam_year": 2025
   },
   {
     "id": "PYQ-BCS47-192",

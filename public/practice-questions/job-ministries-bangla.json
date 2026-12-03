@@ -6,7 +6,7 @@
   "examBn": "মন্ত্রণালয়",
   "subject": "Bangla",
   "subjectBn": "বাংলা",
-  "count": 125,
+  "count": 124,
   "questions": [
     {
       "id": "JOBQ-M221",
@@ -3370,33 +3370,6 @@
       ],
       "correctLetter": "B",
       "explanation": "'পদ্মা নদীর মাঝি' মানিক বন্দ্যোপাধ্যায়ের রচনা।",
-      "topic": "সাহিত্য",
-      "difficulty": "medium",
-      "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."
-    },
-    {
-      "id": "JOBQ-J474",
-      "questionText": "বাংলা সাহিত্যের প্রথম নাটক কোনটি?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "শর্মিষ্ঠা"
-        },
-        {
-          "letter": "B",
-          "text": "ভদ্রার্জুন"
-        },
-        {
-          "letter": "C",
-          "text": "কৃষ্ণকুমারী"
-        },
-        {
-          "letter": "D",
-          "text": "নীলদর্পণ"
-        }
-      ],
-      "correctLetter": "B",
-      "explanation": "তারাচরণ শিকদারের 'ভদ্রার্জুন' বাংলা সাহিত্যের প্রথম নাটক।",
       "topic": "সাহিত্য",
       "difficulty": "medium",
       "source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular."

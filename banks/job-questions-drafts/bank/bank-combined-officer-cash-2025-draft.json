@@ -300,30 +300,6 @@
     "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
-    "id": "PYQ-BANK-2025-014",
-    "exam_canonical": "bank",
-    "subject_canonical": "english",
-    "topic": "fill-in-the-blank",
-    "difficulty": "medium",
-    "question": "The concert was cancelled____the heavy rain.",
-    "options": [
-      "owing to",
-      "because",
-      "because of",
-      "due to"
-    ],
-    "correct_index": 3,
-    "explanation": "",
-    "syllabus_source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)",
-    "source_detail": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS, Job ID 10203), Set B, printed Q14",
-    "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS, Job ID 10203) — transcribed solution page: https://jobstestbd.com/5-bank-officer-cash-mcq-solution-2025/",
-    "source_status": "mirror-not-official",
-    "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
-    "review_verdict": "NEEDS-REVIEW",
-    "is_previous_year": true,
-    "exam_year": 2025
-  },
-  {
     "id": "PYQ-BANK-2025-015",
     "exam_canonical": "bank",
     "subject_canonical": "english",
@@ -1248,31 +1224,6 @@
     "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
-    "id": "PYQ-BANK-2025-052",
-    "exam_canonical": "bank",
-    "subject_canonical": "mathematics",
-    "topic": "mathematics",
-    "difficulty": "medium",
-    "question": "If measures of the angles in a triangle are in the ratio of 1:26, then the degree in the largest angle:",
-    "options": [
-      "20 ডিগ্রি",
-      "40 ডিগ্রি",
-      "90 ডিগ্রি",
-      "120 ডিগ্রি"
-    ],
-    "correct_index": 3,
-    "explanation": "কোণগুলোর অনুপাত ১:২:৬ ধরলে মোট ৯ ভাগ; এক ভাগ ১৮০/৯=২০°, বৃহত্তম কোণ ৬×২০°=১২০°।",
-    "syllabus_source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)",
-    "source_detail": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS, Job ID 10203), Set B, printed Q52",
-    "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS, Job ID 10203) — transcribed solution page: https://jobstestbd.com/5-bank-officer-cash-mcq-solution-2025/",
-    "source_status": "mirror-not-official",
-    "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
-    "review_verdict": "NEEDS-REVIEW",
-    "is_previous_year": true,
-    "exam_year": 2025,
-    "explanation_source": "ai-drafted-2026-11-29-unverified"
-  },
-  {
     "id": "PYQ-BANK-2025-053",
     "exam_canonical": "bank",
     "subject_canonical": "mathematics",
@@ -1339,31 +1290,6 @@
     "explanation": "(x+y)²=x²+2xy+y²=২৫, তাই x+y=±৫।",
     "syllabus_source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)",
     "source_detail": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS, Job ID 10203), Set B, printed Q55",
-    "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS, Job ID 10203) — transcribed solution page: https://jobstestbd.com/5-bank-officer-cash-mcq-solution-2025/",
-    "source_status": "mirror-not-official",
-    "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
-    "review_verdict": "NEEDS-REVIEW",
-    "is_previous_year": true,
-    "exam_year": 2025,
-    "explanation_source": "ai-drafted-2026-11-29-unverified"
-  },
-  {
-    "id": "PYQ-BANK-2025-056",
-    "exam_canonical": "bank",
-    "subject_canonical": "mathematics",
-    "topic": "mathematics",
-    "difficulty": "medium",
-    "question": "If a right-angled isosceles triangle has base 4cm, then height is:",
-    "options": [
-      "2cm",
-      "4cm",
-      "6cm",
-      "8cm"
-    ],
-    "correct_index": 1,
-    "explanation": "সমকোণী সমদ্বিবাহু ত্রিভুজের দুই বাহু সমান; ভূমি ৪ সেমি হলে উচ্চতাও ৪ সেমি।",
-    "syllabus_source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)",
-    "source_detail": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS, Job ID 10203), Set B, printed Q56",
     "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS, Job ID 10203) — transcribed solution page: https://jobstestbd.com/5-bank-officer-cash-mcq-solution-2025/",
     "source_status": "mirror-not-official",
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
@@ -1748,31 +1674,6 @@
     "explanation_source": "ai-drafted-2026-11-29-unverified"
   },
   {
-    "id": "PYQ-BANK-2025-072",
-    "exam_canonical": "bank",
-    "subject_canonical": "general-knowledge",
-    "topic": "general-knowledge",
-    "difficulty": "medium",
-    "question": "How many countries are members of the ASEAN?",
-    "options": [
-      "10",
-      "15",
-      "7",
-      "9"
-    ],
-    "correct_index": 0,
-    "explanation": "পরীক্ষার সময় আসিয়ানের সদস্য দেশ ছিল ১০টি।",
-    "syllabus_source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)",
-    "source_detail": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS, Job ID 10203), Set B, printed Q72",
-    "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS, Job ID 10203) — transcribed solution page: https://jobstestbd.com/5-bank-officer-cash-mcq-solution-2025/",
-    "source_status": "mirror-not-official",
-    "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
-    "review_verdict": "NEEDS-REVIEW",
-    "is_previous_year": true,
-    "exam_year": 2025,
-    "explanation_source": "ai-drafted-2026-11-29-unverified"
-  },
-  {
     "id": "PYQ-BANK-2025-073",
     "exam_canonical": "bank",
     "subject_canonical": "general-knowledge",
@@ -1914,31 +1815,6 @@
     "explanation": "আয়তনে বাংলাদেশের বৃহত্তম বিভাগ চট্টগ্রাম।",
     "syllabus_source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)",
     "source_detail": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS, Job ID 10203), Set B, printed Q78",
-    "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS, Job ID 10203) — transcribed solution page: https://jobstestbd.com/5-bank-officer-cash-mcq-solution-2025/",
-    "source_status": "mirror-not-official",
-    "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
-    "review_verdict": "NEEDS-REVIEW",
-    "is_previous_year": true,
-    "exam_year": 2025,
-    "explanation_source": "ai-drafted-2026-11-29-unverified"
-  },
-  {
-    "id": "PYQ-BANK-2025-079",
-    "exam_canonical": "bank",
-    "subject_canonical": "general-knowledge",
-    "topic": "general-knowledge",
-    "difficulty": "medium",
-    "question": "How many scheduled banks are there in Bangladesh?",
-    "options": [
-      "45",
-      "56",
-      "62",
-      "79"
-    ],
-    "correct_index": 2,
-    "explanation": "বাংলাদেশ ব্যাংকের তালিকায় তফসিলি ব্যাংক ৬২টি।",
-    "syllabus_source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)",
-    "source_detail": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS, Job ID 10203), Set B, printed Q79",
     "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS, Job ID 10203) — transcribed solution page: https://jobstestbd.com/5-bank-officer-cash-mcq-solution-2025/",
     "source_status": "mirror-not-official",
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",

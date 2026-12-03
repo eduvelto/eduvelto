@@ -208,54 +208,6 @@
       "shuffle_required": false
     },
     {
-      "id": "ADMQ-DU170",
-      "exam": "DU",
-      "unit": "Kha (B)",
-      "subject": "General Knowledge",
-      "subjectSlug": "general-knowledge",
-      "topic": "GK — Bangladesh Geography",
-      "difficulty": "medium",
-      "question": "The largest river of Bangladesh is —",
-      "options": [
-        "Brahmaputra",
-        "Jamuna",
-        "Padma",
-        "Meghna"
-      ],
-      "correctOptionIndex": 3,
-      "correctAnswer": "Meghna",
-      "explanation": "The Meghna is the widest/largest river of Bangladesh by discharge; Padma is also major. (Review note: verify wording before use.)",
-      "source": "DU Admission Circular 2025-26, admission.eis.du.ac.bd — HSC syllabus topic (see file header for unit pattern)",
-      "sourceType": "official-syllabus-topic",
-      "isPreviousYear": false,
-      "isVerified": false,
-      "status": "NEEDS-REVIEW",
-      "tags": [
-        "HSC-GK",
-        "DU-Kha",
-        "university:DU",
-        "unit:Kha (B)",
-        "cycle:2025-26",
-        "pyq:false",
-        "verified:false",
-        "subject:general-knowledge"
-      ],
-      "examTags": [
-        "ADMQ-DU",
-        "DU-Kha",
-        "HSC-GK",
-        "HSC-gk"
-      ],
-      "reviewStatus": "needs-review",
-      "reviewReason": "Structurally clean; content correctness NOT yet verified — subject-expert check still required.",
-      "reviewDate": "2026-11-27",
-      "reviewer": "B-admission (automated structural pass v2 + manual sample)",
-      "hasSource": true,
-      "priority": "P2",
-      "sourceQuality": "B exam-level",
-      "shuffle_required": false
-    },
-    {
       "id": "ADMQ-DU171",
       "exam": "DU",
       "unit": "Kha (B)",

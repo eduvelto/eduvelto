@@ -6,7 +6,7 @@
   "examBn": "১১–২০ গ্রেড",
   "subject": "General Knowledge",
   "subjectBn": "সাধারণ জ্ঞান",
-  "count": 82,
+  "count": 79,
   "questions": [
     {
       "id": "JOBQ-0261",
@@ -1027,60 +1027,6 @@
       "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern, grades and typing speeds vary by post/circular — check the specific circular."
     },
     {
-      "id": "JOBQ-J893",
-      "questionText": "বাংলাদেশের উচ্চতম পাহাড় কোনটি?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "কেওক্রাডং"
-        },
-        {
-          "letter": "B",
-          "text": "সাকা হাফং"
-        },
-        {
-          "letter": "C",
-          "text": "চিম্বুক"
-        },
-        {
-          "letter": "D",
-          "text": "তাজিংডং"
-        }
-      ],
-      "correctLetter": "D",
-      "explanation": "বাংলাদেশের উচ্চতম পাহাড় তাজিংডং (বিজয়)।",
-      "topic": "বাংলাদেশ",
-      "difficulty": "medium",
-      "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern, grades and typing speeds vary by post/circular — check the specific circular."
-    },
-    {
-      "id": "JOBQ-J894",
-      "questionText": "বাংলাদেশের বৃহত্তম জলপ্রপাত কোনটি?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "শুভলং"
-        },
-        {
-          "letter": "B",
-          "text": "মাধবকুণ্ড"
-        },
-        {
-          "letter": "C",
-          "text": "রিছাং"
-        },
-        {
-          "letter": "D",
-          "text": "হামহাম"
-        }
-      ],
-      "correctLetter": "B",
-      "explanation": "বাংলাদেশের বৃহত্তম জলপ্রপাত মাধবকুণ্ড।",
-      "topic": "বাংলাদেশ",
-      "difficulty": "medium",
-      "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern, grades and typing speeds vary by post/circular — check the specific circular."
-    },
-    {
       "id": "JOBQ-J895",
       "questionText": "বাংলাদেশের প্রথম নারী প্রধানমন্ত্রী কে?",
       "options": [
@@ -2023,33 +1969,6 @@
       "explanation": "উদ্ভিদের সবুজ রঙের জন্য দায়ী ক্লোরোফিল।",
       "topic": "বিজ্ঞান",
       "difficulty": "easy",
-      "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern, grades and typing speeds vary by post/circular — check the specific circular."
-    },
-    {
-      "id": "JOBQ-J930",
-      "questionText": "ভিটামিন 'বি'-এর অভাবে কোন রোগ হয়?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "রিকেট"
-        },
-        {
-          "letter": "B",
-          "text": "রাতকানা"
-        },
-        {
-          "letter": "C",
-          "text": "স্কার্ভি"
-        },
-        {
-          "letter": "D",
-          "text": "বেরিবেরি"
-        }
-      ],
-      "correctLetter": "D",
-      "explanation": "ভিটামিন বি-এর অভাবে বেরিবেরি রোগ হয়।",
-      "topic": "বিজ্ঞান",
-      "difficulty": "medium",
       "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern, grades and typing speeds vary by post/circular — check the specific circular."
     },
     {

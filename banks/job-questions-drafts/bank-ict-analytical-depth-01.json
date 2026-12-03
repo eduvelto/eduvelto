@@ -114,44 +114,6 @@
   "exam_year": null
  },
  {
-  "id": "JOBQ-D333",
-  "exam_canonical": "bank",
-  "subject_canonical": "ICT and Computer",
-  "subject_slug": "ict-computer",
-  "topic": "ICT — ইন্টারনেট",
-  "difficulty": "medium",
-  "question": "ইন্টারনেটের পূর্ণরূপ কী?",
-  "options": [
-   "Interconnected Network",
-   "International Network",
-   "Internal Network",
-   "Intercontinental Network"
-  ],
-  "correct_index": 0,
-  "correct_answer": "Interconnected Network",
-  "explanation": "Internet শব্দটি Interconnected Network থেকে এসেছে; এটি বিশ্বব্যাপী সংযুক্ত কম্পিউটার নেটওয়ার্ক।",
-  "source_status": "generic-textbook-mention-only",
-  "source_detail": "NCTB Class 9-10 / 11-12 ICT textbooks (NCTB); standard analytical-reasoning references",
-  "syllabus_source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer",
-  "tags": [
-   "bank",
-   "ict",
-   "ict-computer",
-   "url"
-  ],
-  "source_stream": "bank",
-  "source_file": "bank-ict-analytical-depth-01.json",
-  "applies_to": [
-   "bank"
-  ],
-  "review_verdict": "NEEDS-REVIEW",
-  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
-  "review_batch": null,
-  "shuffle_required": false,
-  "is_previous_year": false,
-  "exam_year": null
- },
- {
   "id": "JOBQ-D334",
   "exam_canonical": "bank",
   "subject_canonical": "ICT and Computer",

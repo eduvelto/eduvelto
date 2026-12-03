@@ -684,44 +684,6 @@
     "exam_year": null
   },
   {
-    "id": "JOBQ-N631",
-    "exam_canonical": "ntrca",
-    "subject_canonical": "English",
-    "subject_slug": "english",
-    "topic": "Narration",
-    "difficulty": "medium",
-    "question": "She said, 'I will help you.' The indirect speech is —",
-    "options": [
-      "She said that she will help you.",
-      "She said that she would help me.",
-      "She said that I would help you.",
-      "She said that she helped me."
-    ],
-    "correct_index": 1,
-    "correct_answer": "She said that she would help me.",
-    "explanation": "will → would; you → me।",
-    "source_status": "generic-textbook-mention-only",
-    "source_detail": "NCTB English Grammar (Class 9-10) + standard English grammar and literature references",
-    "syllabus_source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20",
-    "tags": [
-      "english",
-      "grammar",
-      "narration",
-      "ntrca"
-    ],
-    "source_stream": "ntrca",
-    "source_file": "ntrca/ntrca-english-depth-02.json",
-    "applies_to": [
-      "ntrca"
-    ],
-    "review_verdict": "NEEDS-REVIEW",
-    "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
-    "review_batch": null,
-    "shuffle_required": false,
-    "is_previous_year": false,
-    "exam_year": null
-  },
-  {
     "id": "JOBQ-N632",
     "exam_canonical": "ntrca",
     "subject_canonical": "English",
@@ -974,82 +936,6 @@
       "ntrca",
       "one-word",
       "vocabulary"
-    ],
-    "source_stream": "ntrca",
-    "source_file": "ntrca/ntrca-english-depth-02.json",
-    "applies_to": [
-      "ntrca"
-    ],
-    "review_verdict": "NEEDS-REVIEW",
-    "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
-    "review_batch": null,
-    "shuffle_required": false,
-    "is_previous_year": false,
-    "exam_year": null
-  },
-  {
-    "id": "JOBQ-N640",
-    "exam_canonical": "ntrca",
-    "subject_canonical": "English",
-    "subject_slug": "english",
-    "topic": "Translation",
-    "difficulty": "easy",
-    "question": "Choose the correct English of: 'তিনি একজন ডাক্তার।'",
-    "options": [
-      "He is a doctor.",
-      "He is doctor.",
-      "He are a doctor.",
-      "He is an doctor."
-    ],
-    "correct_index": 0,
-    "correct_answer": "He is a doctor.",
-    "explanation": "সঠিক অনুবাদ: He is a doctor।",
-    "source_status": "generic-textbook-mention-only",
-    "source_detail": "NCTB English Grammar (Class 9-10) + standard English grammar and literature references",
-    "syllabus_source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20",
-    "tags": [
-      "english",
-      "grammar",
-      "ntrca",
-      "translation"
-    ],
-    "source_stream": "ntrca",
-    "source_file": "ntrca/ntrca-english-depth-02.json",
-    "applies_to": [
-      "ntrca"
-    ],
-    "review_verdict": "NEEDS-REVIEW",
-    "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
-    "review_batch": null,
-    "shuffle_required": false,
-    "is_previous_year": false,
-    "exam_year": null
-  },
-  {
-    "id": "JOBQ-N641",
-    "exam_canonical": "ntrca",
-    "subject_canonical": "English",
-    "subject_slug": "english",
-    "topic": "Translation",
-    "difficulty": "easy",
-    "question": "Choose the correct English of: 'সে বই পড়ে।'",
-    "options": [
-      "He read a book.",
-      "He reads a book.",
-      "He reading a book.",
-      "He is read a book."
-    ],
-    "correct_index": 1,
-    "correct_answer": "He reads a book.",
-    "explanation": "সঠিক অনুবাদ: He reads a book।",
-    "source_status": "generic-textbook-mention-only",
-    "source_detail": "NCTB English Grammar (Class 9-10) + standard English grammar and literature references",
-    "syllabus_source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20",
-    "tags": [
-      "english",
-      "grammar",
-      "ntrca",
-      "translation"
     ],
     "source_stream": "ntrca",
     "source_file": "ntrca/ntrca-english-depth-02.json",

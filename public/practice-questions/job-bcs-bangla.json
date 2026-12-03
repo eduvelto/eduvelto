@@ -6,7 +6,7 @@
   "examBn": "বিসিএস",
   "subject": "Bangla",
   "subjectBn": "বাংলা",
-  "count": 473,
+  "count": 465,
   "questions": [
     {
       "id": "JOBQ-D001",
@@ -452,38 +452,6 @@
       }
     },
     {
-      "id": "JOBQ-D017",
-      "questionText": "'নীলদর্পণ' নাটকের ইংরেজি অনুবাদ কে করেন?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "মাইকেল মধুসূদন দত্ত"
-        },
-        {
-          "letter": "B",
-          "text": "ঈশ্বরচন্দ্র বিদ্যাসাগর"
-        },
-        {
-          "letter": "C",
-          "text": "বঙ্কিমচন্দ্র চট্টোপাধ্যায়"
-        },
-        {
-          "letter": "D",
-          "text": "দীনবন্ধু মিত্র"
-        }
-      ],
-      "correctLetter": "A",
-      "explanation": "'নীলদর্পণ'-এর ইংরেজি অনুবাদ করেন মাইকেল মধুসূদন দত্ত।",
-      "topic": "বাংলা সাহিত্য — নাটক",
-      "difficulty": "medium",
-      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-      "aiCheck": {
-        "status": "ai-checked",
-        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
-        "checkedAt": "2026-11-30T01:23:13.605Z"
-      }
-    },
-    {
       "id": "JOBQ-D018",
       "questionText": "'রক্তকরবী' নাটকের রচয়িতা কে?",
       "options": [
@@ -706,33 +674,6 @@
         "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
         "checkedAt": "2026-11-30T01:23:19.189Z"
       }
-    },
-    {
-      "id": "JOBQ-D025",
-      "questionText": "'গঙ্গা' শব্দের সন্ধি বিচ্ছেদ কোনটি?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "গং + গা"
-        },
-        {
-          "letter": "B",
-          "text": "গন্ + গা"
-        },
-        {
-          "letter": "C",
-          "text": "গ + ঙ্গা"
-        },
-        {
-          "letter": "D",
-          "text": "গম্ + গা"
-        }
-      ],
-      "correctLetter": "D",
-      "explanation": "‘গঙ্গা’ শব্দের সন্ধি বিচ্ছেদ গম্ + গা।",
-      "topic": "ব্যাকরণ — সন্ধি",
-      "difficulty": "medium",
-      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
     },
     {
       "id": "JOBQ-D026",
@@ -5904,38 +5845,6 @@
       }
     },
     {
-      "id": "JOBQ-G553",
-      "questionText": "‘দিন আনা দিন খাওয়া’ বাগধারাটির অর্থ কী?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "সাধারণ ঘটনা"
-        },
-        {
-          "letter": "B",
-          "text": "কঠিন কাজ"
-        },
-        {
-          "letter": "C",
-          "text": "সুখের জীবন"
-        },
-        {
-          "letter": "D",
-          "text": "অত্যন্ত দরিদ্র"
-        }
-      ],
-      "correctLetter": "D",
-      "explanation": "‘দিন আনা দিন খাওয়া’ বাগধারার অর্থ — অত্যন্ত দরিদ্র।",
-      "topic": "বাগধারা",
-      "difficulty": "medium",
-      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-      "aiCheck": {
-        "status": "ai-checked",
-        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
-        "checkedAt": "2026-11-30T02:42:55.914Z"
-      }
-    },
-    {
       "id": "JOBQ-G555",
       "questionText": "‘পরীক্ষা’ শব্দটির শুদ্ধ বানান কোনটি?",
       "options": [
@@ -8003,33 +7912,6 @@
       }
     },
     {
-      "id": "JOBQ-G621",
-      "questionText": "‘নীলাম্বর’ কোন সমাস?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "বহুব্রীহি সমাস"
-        },
-        {
-          "letter": "B",
-          "text": "তৎপুরুষ সমাস"
-        },
-        {
-          "letter": "C",
-          "text": "দ্বন্দ্ব সমাস"
-        },
-        {
-          "letter": "D",
-          "text": "কর্মধারয় সমাস"
-        }
-      ],
-      "correctLetter": "A",
-      "explanation": "‘নীলাম্বর’ বহুব্রীহি সমাস।",
-      "topic": "সমাস",
-      "difficulty": "medium",
-      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
-    },
-    {
       "id": "JOBQ-G622",
       "questionText": "‘সিংহাসন’ কোন সমাস?",
       "options": [
@@ -8478,38 +8360,6 @@
       }
     },
     {
-      "id": "JOBQ-G636",
-      "questionText": "‘সে ঢাকা যায়’ — ‘ঢাকা’ কোন কারক?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "করণ কারক"
-        },
-        {
-          "letter": "B",
-          "text": "কর্তৃ কারক"
-        },
-        {
-          "letter": "C",
-          "text": "অপাদান কারক"
-        },
-        {
-          "letter": "D",
-          "text": "কর্ম কারক"
-        }
-      ],
-      "correctLetter": "D",
-      "explanation": "উক্ত বাক্যে কর্ম কারক হয়েছে।",
-      "topic": "কারক",
-      "difficulty": "medium",
-      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-      "aiCheck": {
-        "status": "ai-checked",
-        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
-        "checkedAt": "2026-11-30T02:43:44.620Z"
-      }
-    },
-    {
       "id": "JOBQ-G637",
       "questionText": "‘গাছ থেকে ফল পড়ে’ — ‘গাছ থেকে’ কোন কারক?",
       "options": [
@@ -8564,70 +8414,6 @@
       ],
       "correctLetter": "A",
       "explanation": "উক্ত বাক্যে করণ কারক হয়েছে।",
-      "topic": "কারক",
-      "difficulty": "medium",
-      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-      "aiCheck": {
-        "status": "ai-checked",
-        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
-        "checkedAt": "2026-11-30T02:43:44.620Z"
-      }
-    },
-    {
-      "id": "JOBQ-G639",
-      "questionText": "‘বাবা ছেলেকে বই দিলেন’ — ‘ছেলেকে’ কোন কারক?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "কর্তৃ কারক"
-        },
-        {
-          "letter": "B",
-          "text": "করণ কারক"
-        },
-        {
-          "letter": "C",
-          "text": "কর্ম কারক"
-        },
-        {
-          "letter": "D",
-          "text": "অপাদান কারক"
-        }
-      ],
-      "correctLetter": "C",
-      "explanation": "উক্ত বাক্যে কর্ম কারক হয়েছে।",
-      "topic": "কারক",
-      "difficulty": "medium",
-      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-      "aiCheck": {
-        "status": "ai-checked",
-        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
-        "checkedAt": "2026-11-30T02:43:44.620Z"
-      }
-    },
-    {
-      "id": "JOBQ-G640",
-      "questionText": "‘ছাত্রটি বিদ্যালয়ে যায়’ — ‘বিদ্যালয়ে’ কোন কারক?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "অধিকরণ কারক"
-        },
-        {
-          "letter": "B",
-          "text": "কর্তৃ কারক"
-        },
-        {
-          "letter": "C",
-          "text": "কর্ম কারক"
-        },
-        {
-          "letter": "D",
-          "text": "করণ কারক"
-        }
-      ],
-      "correctLetter": "A",
-      "explanation": "উক্ত বাক্যে অধিকরণ কারক হয়েছে।",
       "topic": "কারক",
       "difficulty": "medium",
       "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
@@ -8788,38 +8574,6 @@
       ],
       "correctLetter": "C",
       "explanation": "উক্ত বাক্যে করণ কারক হয়েছে।",
-      "topic": "কারক",
-      "difficulty": "medium",
-      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-      "aiCheck": {
-        "status": "ai-checked",
-        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
-        "checkedAt": "2026-11-30T02:43:50.404Z"
-      }
-    },
-    {
-      "id": "JOBQ-G646",
-      "questionText": "‘মা শিশুকে দুধ খাওয়ান’ — ‘শিশুকে’ কোন কারক?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "কর্ম কারক"
-        },
-        {
-          "letter": "B",
-          "text": "কর্তৃ কারক"
-        },
-        {
-          "letter": "C",
-          "text": "অপাদান কারক"
-        },
-        {
-          "letter": "D",
-          "text": "করণ কারক"
-        }
-      ],
-      "correctLetter": "A",
-      "explanation": "উক্ত বাক্যে কর্ম কারক হয়েছে।",
       "topic": "কারক",
       "difficulty": "medium",
       "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",

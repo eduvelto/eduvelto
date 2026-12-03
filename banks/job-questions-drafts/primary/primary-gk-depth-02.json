@@ -38,82 +38,6 @@
   "exam_year": null
  },
  {
-  "id": "JOBQ-P544",
-  "exam_canonical": "primary",
-  "subject_canonical": "General Knowledge",
-  "subject_slug": "general-knowledge",
-  "topic": "জাতীয় প্রতীক",
-  "difficulty": "medium",
-  "question": "বাংলাদেশের জাতীয় প্রতীকের নকশা করেন কে?",
-  "options": [
-   "কামরুল হাসান",
-   "জয়নুল আবেদিন",
-   "শিব নারায়ণ দাস",
-   "হাশেম খান"
-  ],
-  "correct_index": 0,
-  "correct_answer": "কামরুল হাসান",
-  "explanation": "বাংলাদেশের জাতীয় প্রতীকের নকশা করেন শিল্পী কামরুল হাসান।",
-  "source_status": "generic-textbook-mention-only",
-  "source_detail": "বাংলাদেশের সংবিধান, মুক্তিযুদ্ধের প্রমিত ইতিহাস ও সাধারণ জ্ঞানের প্রমিত তথ্য",
-  "syllabus_source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
-  "tags": [
-   "general-knowledge",
-   "primary",
-   "জাতীয় প্রতীক",
-   "বাংলাদেশ"
-  ],
-  "source_stream": "primary",
-  "source_file": "primary/primary-gk-depth-02.json",
-  "applies_to": [
-   "primary"
-  ],
-  "review_verdict": "NEEDS-REVIEW",
-  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
-  "review_batch": null,
-  "shuffle_required": false,
-  "is_previous_year": false,
-  "exam_year": null
- },
- {
-  "id": "JOBQ-P545",
-  "exam_canonical": "primary",
-  "subject_canonical": "General Knowledge",
-  "subject_slug": "general-knowledge",
-  "topic": "সংবিধান",
-  "difficulty": "medium",
-  "question": "বাংলাদেশের সংবিধানের জনক হিসেবে কে পরিচিত?",
-  "options": [
-   "ড. কামাল হোসেন",
-   "তাজউদ্দীন আহমদ",
-   "সৈয়দ নজরুল ইসলাম",
-   "এ. এস. এম. সায়েম"
-  ],
-  "correct_index": 0,
-  "correct_answer": "ড. কামাল হোসেন",
-  "explanation": "সংবিধান প্রণয়ন কমিটির প্রধান ড. কামাল হোসেন সংবিধানের জনক হিসেবে পরিচিত।",
-  "source_status": "generic-textbook-mention-only",
-  "source_detail": "বাংলাদেশের সংবিধান, মুক্তিযুদ্ধের প্রমিত ইতিহাস ও সাধারণ জ্ঞানের প্রমিত তথ্য",
-  "syllabus_source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
-  "tags": [
-   "general-knowledge",
-   "primary",
-   "বাংলাদেশ",
-   "সংবিধান"
-  ],
-  "source_stream": "primary",
-  "source_file": "primary/primary-gk-depth-02.json",
-  "applies_to": [
-   "primary"
-  ],
-  "review_verdict": "NEEDS-REVIEW",
-  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
-  "review_batch": null,
-  "shuffle_required": false,
-  "is_previous_year": false,
-  "exam_year": null
- },
- {
   "id": "JOBQ-P546",
   "exam_canonical": "primary",
   "subject_canonical": "General Knowledge",
@@ -282,44 +206,6 @@
   "correct_index": 1,
   "correct_answer": "গ্যানিমিড",
   "explanation": "বৃহস্পতির উপগ্রহ গ্যানিমিড সৌরজগতের বৃহত্তম উপগ্রহ।",
-  "source_status": "generic-textbook-mention-only",
-  "source_detail": "বাংলাদেশের সংবিধান, মুক্তিযুদ্ধের প্রমিত ইতিহাস ও সাধারণ জ্ঞানের প্রমিত তথ্য",
-  "syllabus_source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
-  "tags": [
-   "general-knowledge",
-   "primary",
-   "বাংলাদেশ",
-   "ভূগোল"
-  ],
-  "source_stream": "primary",
-  "source_file": "primary/primary-gk-depth-02.json",
-  "applies_to": [
-   "primary"
-  ],
-  "review_verdict": "NEEDS-REVIEW",
-  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
-  "review_batch": null,
-  "shuffle_required": false,
-  "is_previous_year": false,
-  "exam_year": null
- },
- {
-  "id": "JOBQ-P551",
-  "exam_canonical": "primary",
-  "subject_canonical": "General Knowledge",
-  "subject_slug": "general-knowledge",
-  "topic": "ভূগোল",
-  "difficulty": "easy",
-  "question": "বাংলাদেশের সবচেয়ে দীর্ঘ নদী কোনটি?",
-  "options": [
-   "পদ্মা",
-   "মেঘনা",
-   "যমুনা",
-   "কর্ণফুলী"
-  ],
-  "correct_index": 1,
-  "correct_answer": "মেঘনা",
-  "explanation": "বাংলাদেশের দীর্ঘতম নদী মেঘনা।",
   "source_status": "generic-textbook-mention-only",
   "source_detail": "বাংলাদেশের সংবিধান, মুক্তিযুদ্ধের প্রমিত ইতিহাস ও সাধারণ জ্ঞানের প্রমিত তথ্য",
   "syllabus_source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
@@ -1050,44 +936,6 @@
    "primary",
    "বাংলাদেশ",
    "মুদ্রা"
-  ],
-  "source_stream": "primary",
-  "source_file": "primary/primary-gk-depth-02.json",
-  "applies_to": [
-   "primary"
-  ],
-  "review_verdict": "NEEDS-REVIEW",
-  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
-  "review_batch": null,
-  "shuffle_required": false,
-  "is_previous_year": false,
-  "exam_year": null
- },
- {
-  "id": "JOBQ-P571",
-  "exam_canonical": "primary",
-  "subject_canonical": "General Knowledge",
-  "subject_slug": "general-knowledge",
-  "topic": "জাতীয় পতাকা",
-  "difficulty": "easy",
-  "question": "বাংলাদেশের জাতীয় পতাকার নকশা করেন কে?",
-  "options": [
-   "জয়নুল আবেদিন",
-   "কামরুল হাসান",
-   "এস এম সুলতান",
-   "কাইয়ুম চৌধুরী"
-  ],
-  "correct_index": 1,
-  "correct_answer": "কামরুল হাসান",
-  "explanation": "বাংলাদেশের জাতীয় পতাকার নকশা করেন শিল্পী কামরুল হাসান।",
-  "source_status": "generic-textbook-mention-only",
-  "source_detail": "বাংলাদেশের সংবিধান, মুক্তিযুদ্ধের প্রমিত ইতিহাস ও সাধারণ জ্ঞানের প্রমিত তথ্য",
-  "syllabus_source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
-  "tags": [
-   "general-knowledge",
-   "primary",
-   "জাতীয় প্রতীক",
-   "বাংলাদেশ"
   ],
   "source_stream": "primary",
   "source_file": "primary/primary-gk-depth-02.json",

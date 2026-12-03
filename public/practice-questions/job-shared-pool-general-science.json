@@ -6,7 +6,7 @@
   "examBn": "সাধারণ ভাণ্ডার",
   "subject": "General Science",
   "subjectBn": "সাধারণ বিজ্ঞান",
-  "count": 34,
+  "count": 32,
   "questions": [
     {
       "id": "JOBQ-R366",
@@ -708,60 +708,6 @@
       "explanation": "The normal human body temperature is about 37°C (98.6°F).",
       "topic": "Biology",
       "difficulty": "medium",
-      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
-    },
-    {
-      "id": "JOBQ-R392",
-      "questionText": "Which blood group is known as the universal donor?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "A"
-        },
-        {
-          "letter": "B",
-          "text": "B"
-        },
-        {
-          "letter": "C",
-          "text": "AB"
-        },
-        {
-          "letter": "D",
-          "text": "O"
-        }
-      ],
-      "correctLetter": "D",
-      "explanation": "Blood group O (negative) is the universal donor.",
-      "topic": "Biology",
-      "difficulty": "hard",
-      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
-    },
-    {
-      "id": "JOBQ-R393",
-      "questionText": "Which blood group is known as the universal recipient?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "A"
-        },
-        {
-          "letter": "B",
-          "text": "B"
-        },
-        {
-          "letter": "C",
-          "text": "AB"
-        },
-        {
-          "letter": "D",
-          "text": "O"
-        }
-      ],
-      "correctLetter": "C",
-      "explanation": "Blood group AB is the universal recipient.",
-      "topic": "Biology",
-      "difficulty": "hard",
       "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
     },
     {

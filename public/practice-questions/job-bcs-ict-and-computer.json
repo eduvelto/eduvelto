@@ -6,7 +6,7 @@
   "examBn": "বিসিএস",
   "subject": "ICT and Computer",
   "subjectBn": "আইসিটি ও কম্পিউটার",
-  "count": 199,
+  "count": 193,
   "questions": [
     {
       "id": "JOBQ-H670",
@@ -1161,70 +1161,6 @@
       }
     },
     {
-      "id": "JOBQ-H706",
-      "questionText": "প্রথম ইলেকট্রনিক কম্পিউটার ENIAC তৈরি হয় কত সালে?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "১৯৪৫ সালে"
-        },
-        {
-          "letter": "B",
-          "text": "১৯৪৬ সালে"
-        },
-        {
-          "letter": "C",
-          "text": "১৯৫০ সালে"
-        },
-        {
-          "letter": "D",
-          "text": "১৯৩৯ সালে"
-        }
-      ],
-      "correctLetter": "B",
-      "explanation": "ENIAC ১৯৪৬ সালে তৈরি হয় এবং এটিকে প্রথম সাধারণ উদ্দেশ্যের ইলেকট্রনিক কম্পিউটার ধরা হয়।",
-      "topic": "কম্পিউটার — ইতিহাস",
-      "difficulty": "easy",
-      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-      "aiCheck": {
-        "status": "ai-checked",
-        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
-        "checkedAt": "2026-11-30T02:58:08.472Z"
-      }
-    },
-    {
-      "id": "JOBQ-H707",
-      "questionText": "প্রথম ইলেকট্রনিক কম্পিউটারের নাম কী?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "IBM 360"
-        },
-        {
-          "letter": "B",
-          "text": "ENIAC"
-        },
-        {
-          "letter": "C",
-          "text": "UNIVAC"
-        },
-        {
-          "letter": "D",
-          "text": "EDVAC"
-        }
-      ],
-      "correctLetter": "B",
-      "explanation": "ENIAC (১৯৪৫) প্রথম সাধারণ উদ্দেশ্যের ইলেকট্রনিক কম্পিউটার।",
-      "topic": "কম্পিউটার — ইতিহাস",
-      "difficulty": "medium",
-      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-      "aiCheck": {
-        "status": "ai-checked",
-        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
-        "checkedAt": "2026-11-30T02:58:08.472Z"
-      }
-    },
-    {
       "id": "JOBQ-H708",
       "questionText": "CPU-তে কোন অংশটি গাণিতিক হিসাব করে?",
       "options": [
@@ -2345,38 +2281,6 @@
       }
     },
     {
-      "id": "JOBQ-H743",
-      "questionText": "Wi-Fi-এর পূর্ণরূপ কী?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "Wireless File"
-        },
-        {
-          "letter": "B",
-          "text": "Wireless Fidelity"
-        },
-        {
-          "letter": "C",
-          "text": "Wireless Function"
-        },
-        {
-          "letter": "D",
-          "text": "Wide Fidelity"
-        }
-      ],
-      "correctLetter": "B",
-      "explanation": "Wi-Fi = Wireless Fidelity।",
-      "topic": "নেটওয়ার্ক — বেতার",
-      "difficulty": "medium",
-      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-      "aiCheck": {
-        "status": "ai-checked",
-        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
-        "checkedAt": "2026-11-30T02:58:47.835Z"
-      }
-    },
-    {
       "id": "JOBQ-H744",
       "questionText": "ব্লুটুথ কী?",
       "options": [
@@ -3360,38 +3264,6 @@
       "correctLetter": "B",
       "explanation": "হার্ড ডিস্কে তথ্য স্থায়ীভাবে সংরক্ষিত থাকে; বিদ্যুৎ বন্ধ হলেও তা মুছে যায় না।",
       "topic": "কম্পিউটার — সংযোগ",
-      "difficulty": "medium",
-      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-      "aiCheck": {
-        "status": "ai-checked",
-        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
-        "checkedAt": "2026-11-30T02:59:26.334Z"
-      }
-    },
-    {
-      "id": "JOBQ-H775",
-      "questionText": "কম্পিউটারের গতি মাপার একক কী?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "ওয়াট"
-        },
-        {
-          "letter": "B",
-          "text": "হার্টজ"
-        },
-        {
-          "letter": "C",
-          "text": "বাইট"
-        },
-        {
-          "letter": "D",
-          "text": "বিট"
-        }
-      ],
-      "correctLetter": "B",
-      "explanation": "CPU-এর গতি হার্টজ (GHz) এককে মাপা হয়।",
-      "topic": "কম্পিউটার — CPU",
       "difficulty": "medium",
       "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
       "aiCheck": {
@@ -5161,38 +5033,6 @@
       }
     },
     {
-      "id": "JOBQ-D211",
-      "questionText": "Wi-Fi-এর সম্পূর্ণ রূপ কোনটি?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "Wireless Fidelity"
-        },
-        {
-          "letter": "B",
-          "text": "Wired Fidelity"
-        },
-        {
-          "letter": "C",
-          "text": "Wireless Function"
-        },
-        {
-          "letter": "D",
-          "text": "Wide Fidelity"
-        }
-      ],
-      "correctLetter": "A",
-      "explanation": "Wi-Fi-এর সম্পূর্ণ রূপ Wireless Fidelity।",
-      "topic": "নেটওয়ার্ক",
-      "difficulty": "medium",
-      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-      "aiCheck": {
-        "status": "ai-checked",
-        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
-        "checkedAt": "2026-11-30T02:13:20.299Z"
-      }
-    },
-    {
       "id": "JOBQ-D212",
       "questionText": "কোন ডিভাইস একাধিক নেটওয়ার্ককে সংযুক্ত করে?",
       "options": [
@@ -5478,38 +5318,6 @@
         "status": "ai-checked",
         "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
         "checkedAt": "2026-11-30T02:17:14.262Z"
-      }
-    },
-    {
-      "id": "JOBQ-D550",
-      "questionText": "প্রথম ইলেকট্রনিক কম্পিউটার কোনটি?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "UNIVAC"
-        },
-        {
-          "letter": "B",
-          "text": "EDVAC"
-        },
-        {
-          "letter": "C",
-          "text": "IBM PC"
-        },
-        {
-          "letter": "D",
-          "text": "ENIAC"
-        }
-      ],
-      "correctLetter": "D",
-      "explanation": "ENIAC (১৯৪৬) প্রথম সাধারণ উদ্দেশ্যের ইলেকট্রনিক কম্পিউটার।",
-      "topic": "কম্পিউটার ইতিহাস",
-      "difficulty": "medium",
-      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-      "aiCheck": {
-        "status": "ai-checked",
-        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
-        "checkedAt": "2026-11-30T02:17:19.726Z"
       }
     },
     {

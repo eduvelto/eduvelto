@@ -6,7 +6,7 @@
   "examBn": "ব্যাংক",
   "subject": "Bangla",
   "subjectBn": "বাংলা",
-  "count": 285,
+  "count": 283,
   "questions": [
     {
       "id": "JOBQ-D235",
@@ -827,38 +827,6 @@
       "correctLetter": "D",
       "explanation": "'কানকাটা' অর্থ নির্লজ্জ ব্যক্তি।",
       "topic": "ব্যাকরণ — বাগধারা",
-      "difficulty": "medium",
-      "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer",
-      "aiCheck": {
-        "status": "ai-checked",
-        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
-        "checkedAt": "2026-11-30T02:17:43.802Z"
-      }
-    },
-    {
-      "id": "JOBQ-D592",
-      "questionText": "'যা পূর্বে ছিল এখন নেই' — এক কথায় কী হবে?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "প্রাক্তন"
-        },
-        {
-          "letter": "B",
-          "text": "ভূতপূর্ব"
-        },
-        {
-          "letter": "C",
-          "text": "সাবেক"
-        },
-        {
-          "letter": "D",
-          "text": "অতীত"
-        }
-      ],
-      "correctLetter": "B",
-      "explanation": "যা পূর্বে ছিল এখন নেই তাকে 'ভূতপূর্ব' বলে।",
-      "topic": "ব্যাকরণ — এক কথায় প্রকাশ",
       "difficulty": "medium",
       "source": "BSCS Combined Bank Senior Officer (General) MCQ, Circular 348/2026 (exam 13 Nov 2026) — English 20, Bangla 20, Math 20, Financial & Banking Knowledge 10, Analytical Skills 20, ICT 10; total 100, 1 hr, -0.25 per wrong answer",
       "aiCheck": {
@@ -5504,33 +5472,6 @@
       ],
       "correctLetter": "D",
       "explanation": "দান গ্রহণকারী সম্প্রদান কারক হয়।",
-      "topic": "কারক",
-      "difficulty": "medium",
-      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
-    },
-    {
-      "id": "JOBQ-I119",
-      "questionText": "'সে স্কুলে যায়।' — 'স্কুলে' কোন কারক?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "অধিকরণ কারক"
-        },
-        {
-          "letter": "B",
-          "text": "করণ কারক"
-        },
-        {
-          "letter": "C",
-          "text": "অপাদান কারক"
-        },
-        {
-          "letter": "D",
-          "text": "কর্ম কারক"
-        }
-      ],
-      "correctLetter": "A",
-      "explanation": "স্থান বোঝালে অধিকরণ কারক হয়।",
       "topic": "কারক",
       "difficulty": "medium",
       "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"

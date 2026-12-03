@@ -532,44 +532,6 @@
   "exam_year": null
  },
  {
-  "id": "JOBQ-D017",
-  "exam_canonical": "bcs",
-  "subject_canonical": "Bangla",
-  "subject_slug": "bangla",
-  "topic": "বাংলা সাহিত্য — নাটক",
-  "difficulty": "medium",
-  "question": "'নীলদর্পণ' নাটকের ইংরেজি অনুবাদ কে করেন?",
-  "options": [
-   "মাইকেল মধুসূদন দত্ত",
-   "ঈশ্বরচন্দ্র বিদ্যাসাগর",
-   "বঙ্কিমচন্দ্র চট্টোপাধ্যায়",
-   "দীনবন্ধু মিত্র"
-  ],
-  "correct_index": 0,
-  "correct_answer": "মাইকেল মধুসূদন দত্ত",
-  "explanation": "'নীলদর্পণ'-এর ইংরেজি অনুবাদ করেন মাইকেল মধুসূদন দত্ত।",
-  "source_status": "generic-textbook-mention-only",
-  "source_detail": "NCTB Class 9-10 / 11-12 Bangla textbooks (NCTB) — grammar and literary history; standard Bangla literary histories",
-  "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-  "tags": [
-   "bangla",
-   "bcs",
-   "dinabandhu",
-   "drama"
-  ],
-  "source_stream": "bcs",
-  "source_file": "bcs-bangla-depth-01.json",
-  "applies_to": [
-   "bcs"
-  ],
-  "review_verdict": "VERIFIED",
-  "review_reason": "Substantively reviewed 26 Nov 2026 (BCS review program, methodology v1).",
-  "review_batch": "BATCH-08",
-  "shuffle_required": false,
-  "is_previous_year": false,
-  "exam_year": null
- },
- {
   "id": "JOBQ-D018",
   "exam_canonical": "bcs",
   "subject_canonical": "Bangla",
@@ -814,44 +776,6 @@
   "correct_index": 0,
   "correct_answer": "নর + অধম",
   "explanation": "নর + অধম = নরাধম (অ + অ = আ)।",
-  "source_status": "generic-textbook-mention-only",
-  "source_detail": "NCTB Class 9-10 / 11-12 Bangla textbooks (NCTB) — grammar and literary history; standard Bangla literary histories",
-  "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-  "tags": [
-   "bangla",
-   "bcs",
-   "grammar",
-   "sandhi"
-  ],
-  "source_stream": "bcs",
-  "source_file": "bcs-bangla-depth-01.json",
-  "applies_to": [
-   "bcs"
-  ],
-  "review_verdict": "VERIFIED",
-  "review_reason": "Substantively reviewed 26 Nov 2026 (BCS review program, methodology v1).",
-  "review_batch": "BATCH-08",
-  "shuffle_required": false,
-  "is_previous_year": false,
-  "exam_year": null
- },
- {
-  "id": "JOBQ-D025",
-  "exam_canonical": "bcs",
-  "subject_canonical": "Bangla",
-  "subject_slug": "bangla",
-  "topic": "ব্যাকরণ — সন্ধি",
-  "difficulty": "medium",
-  "question": "'গঙ্গা' শব্দের সন্ধি বিচ্ছেদ কোনটি?",
-  "options": [
-   "গং + গা",
-   "গন্ + গা",
-   "গ + ঙ্গা",
-   "গম্ + গা"
-  ],
-  "correct_index": 3,
-  "correct_answer": "গম্ + গা",
-  "explanation": "‘গঙ্গা’ শব্দের সন্ধি বিচ্ছেদ গম্ + গা।",
   "source_status": "generic-textbook-mention-only",
   "source_detail": "NCTB Class 9-10 / 11-12 Bangla textbooks (NCTB) — grammar and literary history; standard Bangla literary histories",
   "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",

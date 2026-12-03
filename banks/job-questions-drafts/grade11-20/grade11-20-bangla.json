@@ -502,44 +502,6 @@
     "_landing_shuffled": "eduvelto-landing-2026-11-27-v1"
   },
   {
-    "id": "JOBQ-0209",
-    "exam_canonical": "grade11-20",
-    "subject_canonical": "Bangla",
-    "subject_slug": "bangla",
-    "topic": "বাংলা সাহিত্য",
-    "difficulty": "medium",
-    "question": "'সোনার বাংলা' গানটি প্রথম কোন পত্রিকায় প্রকাশিত হয়?",
-    "options": [
-      "সমাচার দর্পণ",
-      "বঙ্গদর্শন",
-      "তত্ত্ববোধিনী",
-      "সংবাদ প্রভাকর"
-    ],
-    "correct_index": 1,
-    "correct_answer": "বঙ্গদর্শন",
-    "explanation": "'আমার সোনার বাংলা' গানটি ১৯০৫ সালে বঙ্গদর্শন পত্রিকায় প্রকাশিত হয়।",
-    "source_status": "generic-textbook-mention-only",
-    "source_detail": "NCTB Class 9-10 Bangla Grammar and Bangla literary history (NCTB) — standard facts",
-    "syllabus_source": "Ministry/Department 11-20 grade recruitment circulars (per-post; Teletalk) — common written pattern: Bangla, English, Mathematics, General Knowledge (e.g. DGFood Office Assistant-cum-Computer Typist MCQ 100: Bangla 30, English 30, Math 20, GK 20 + viva 10); practical typing test for computer posts",
-    "tags": [
-      "bangla",
-      "grade11-20",
-      "literature"
-    ],
-    "source_stream": "grade11-20",
-    "source_file": "grade11-20/grade11-20-bangla.json",
-    "applies_to": [
-      "grade11-20"
-    ],
-    "review_verdict": "NEEDS-REVIEW",
-    "review_reason": "Answer-position bias fixed by seeded shuffle (landing 27 Nov 2026, seed eduvelto-landing-2026-11-27-v1); options now ~25% per position. Content not yet substantively reviewed.",
-    "review_batch": null,
-    "shuffle_required": false,
-    "is_previous_year": false,
-    "exam_year": null,
-    "_landing_shuffled": "eduvelto-landing-2026-11-27-v1"
-  },
-  {
     "id": "JOBQ-0210",
     "exam_canonical": "grade11-20",
     "subject_canonical": "Bangla",

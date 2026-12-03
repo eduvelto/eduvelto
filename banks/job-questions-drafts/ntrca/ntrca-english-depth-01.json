@@ -380,44 +380,6 @@
   "exam_year": null
  },
  {
-  "id": "JOBQ-N156",
-  "exam_canonical": "ntrca",
-  "subject_canonical": "English",
-  "subject_slug": "english",
-  "topic": "Idioms",
-  "difficulty": "medium",
-  "question": "'At home' means —",
-  "options": [
-   "at one's house",
-   "comfortable and at ease",
-   "at work",
-   "at school"
-  ],
-  "correct_index": 1,
-  "correct_answer": "comfortable and at ease",
-  "explanation": "At home অর্থ স্বচ্ছন্দে / স্বস্তিতে থাকা।",
-  "source_status": "generic-textbook-mention-only",
-  "source_detail": "NCTB English Grammar (Class 9-10) + standard English grammar and literature references",
-  "syllabus_source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20",
-  "tags": [
-   "english",
-   "idiom",
-   "ntrca",
-   "vocabulary"
-  ],
-  "source_stream": "ntrca",
-  "source_file": "ntrca/ntrca-english-depth-01.json",
-  "applies_to": [
-   "ntrca"
-  ],
-  "review_verdict": "NEEDS-REVIEW",
-  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
-  "review_batch": null,
-  "shuffle_required": false,
-  "is_previous_year": false,
-  "exam_year": null
- },
- {
   "id": "JOBQ-N157",
   "exam_canonical": "ntrca",
   "subject_canonical": "English",

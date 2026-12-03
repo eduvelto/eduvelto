@@ -2847,45 +2847,6 @@
     "_landing_shuffled": "eduvelto-landing-2026-11-27-v1"
   },
   {
-    "id": "JOBQ-J474",
-    "exam_canonical": "ministries",
-    "subject_canonical": "Bangla",
-    "subject_slug": "bangla",
-    "topic": "সাহিত্য",
-    "difficulty": "medium",
-    "question": "বাংলা সাহিত্যের প্রথম নাটক কোনটি?",
-    "options": [
-      "শর্মিষ্ঠা",
-      "ভদ্রার্জুন",
-      "কৃষ্ণকুমারী",
-      "নীলদর্পণ"
-    ],
-    "correct_index": 1,
-    "correct_answer": "ভদ্রার্জুন",
-    "explanation": "তারাচরণ শিকদারের 'ভদ্রার্জুন' বাংলা সাহিত্যের প্রথম নাটক।",
-    "source_status": "generic-textbook-mention-only",
-    "source_detail": "NCTB বাংলা ব্যাকরণ (নবম-দশম শ্রেণি) ও প্রমিত বাংলা সাহিত্যের তথ্য",
-    "syllabus_source": "Ministry/department recruitment circulars (official ministry websites & teletalk portals) — common 11-20 grade pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical test + viva. Pattern varies by ministry/circular — check the specific circular.",
-    "tags": [
-      "bangla",
-      "ministries",
-      "সাহিত্য",
-      "সাহিত্যের ইতিহাস"
-    ],
-    "source_stream": "ministries",
-    "source_file": "ministries/ministries-j-bangla-01.json",
-    "applies_to": [
-      "ministries"
-    ],
-    "review_verdict": "NEEDS-REVIEW",
-    "review_reason": "Answer-position bias fixed by seeded shuffle (landing 27 Nov 2026, seed eduvelto-landing-2026-11-27-v1); options now ~25% per position. Content not yet substantively reviewed.",
-    "review_batch": null,
-    "shuffle_required": false,
-    "is_previous_year": false,
-    "exam_year": null,
-    "_landing_shuffled": "eduvelto-landing-2026-11-27-v1"
-  },
-  {
     "id": "JOBQ-J475",
     "exam_canonical": "ministries",
     "subject_canonical": "Bangla",

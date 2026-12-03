@@ -450,43 +450,6 @@
   "exam_year": null
  },
  {
-  "id": "JOBQ-D452",
-  "exam_canonical": "bcs",
-  "subject_canonical": "International Affairs",
-  "subject_slug": "international-affairs",
-  "topic": "আঞ্চলিক সংস্থা",
-  "difficulty": "medium",
-  "question": "ব্রিকস (BRICS) কত সালে প্রতিষ্ঠিত হয়?",
-  "options": [
-   "২০০৯",
-   "২০০১",
-   "২০০৬",
-   "২০১৪"
-  ],
-  "correct_index": 0,
-  "correct_answer": "২০০৯",
-  "explanation": "ব্রিকসের প্রথম শীর্ষ সম্মেলন ২০০৯ সালে রাশিয়ার ইয়েকাতেরিনবুর্গে অনুষ্ঠিত হয়।",
-  "source_status": "generic-textbook-mention-only",
-  "source_detail": "Standard international affairs references (UN Charter and UN system facts; SAARC/BIMSTEC/ASEAN/EU charters; standard world history references)",
-  "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-  "tags": [
-   "bcs",
-   "brics",
-   "international-affairs"
-  ],
-  "source_stream": "bcs",
-  "source_file": "bcs-international-affairs-depth-02.json",
-  "applies_to": [
-   "bcs"
-  ],
-  "review_verdict": "NEEDS-REVIEW",
-  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
-  "review_batch": null,
-  "shuffle_required": false,
-  "is_previous_year": false,
-  "exam_year": null
- },
- {
   "id": "JOBQ-D453",
   "exam_canonical": "bcs",
   "subject_canonical": "International Affairs",

@@ -6,7 +6,7 @@
   "examBn": "এনটিআরসিএ",
   "subject": "mathematics",
   "subjectBn": "mathematics",
-  "count": 220,
+  "count": 217,
   "questions": [
     {
       "id": "PYQ-NTRCA18-COL-051",
@@ -576,33 +576,6 @@
       "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
     },
     {
-      "id": "PYQ-NTRCA18-COL-072",
-      "questionText": "একটি ট্রাপিজিয়ামের সমান্তরাল বাহুদ্বয়ের দৈর্ঘ্য 10 সে.মি. ও ৪ সেমি.। উহার ক্ষেত্রফল 63 বর্গ সেমি. হলে, সমান্তরাল বাহুদ্বয়ের মধ্যবর্তী দূরত্ব কত সেমি.",
-      "options": [
-        {
-          "letter": "A",
-          "text": "7"
-        },
-        {
-          "letter": "B",
-          "text": "14"
-        },
-        {
-          "letter": "C",
-          "text": "21"
-        },
-        {
-          "letter": "D",
-          "text": "63"
-        }
-      ],
-      "correctLetter": "A",
-      "explanation": "ট্রাপিজিয়ামের ক্ষেত্রফল ½ × (১০ + ৮) × উচ্চতা = ৬৩, তাই উচ্চতা = ৭ সেমি।",
-      "topic": "mathematics",
-      "difficulty": "medium",
-      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
-    },
-    {
       "id": "PYQ-NTRCA18-COL-073",
       "questionText": "একটি বৃত্তের ক্ষেত্রফলের দ্বিগুণের সাথে পরিধির অনুপাত হলো-",
       "options": [
@@ -922,33 +895,6 @@
       ],
       "correctLetter": "D",
       "explanation": "log₄₉7 = ১/২ ও log_√₇7 = ২; যোগফল ১/২+২ = ৫/২।",
-      "topic": "mathematics",
-      "difficulty": "medium",
-      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
-    },
-    {
-      "id": "PYQ-NTRCA18-SCH2-061",
-      "questionText": "4(a + b), 10(a – b) এবং 12( a^2 – b^2 এর গ. সা.গু কত?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "a-b"
-        },
-        {
-          "letter": "B",
-          "text": "a + b"
-        },
-        {
-          "letter": "C",
-          "text": "12(a^2 – b^2)"
-        },
-        {
-          "letter": "D",
-          "text": "2"
-        }
-      ],
-      "correctLetter": "D",
-      "explanation": "সহগ ৪, ১০ ও ১২-এর গ.সা.গু ২; (a+b) ও (a−b) তিনটিতে সাধারণ নয়, তাই গ.সা.গু ২।",
       "topic": "mathematics",
       "difficulty": "medium",
       "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
@@ -1408,33 +1354,6 @@
       ],
       "correctLetter": "A",
       "explanation": "অনুপাত ৫:১-এ পার্থক্য ৪ অংশ = ৮ লিটার, তাই ১ অংশ = ২ লিটার; পানির পরিমাণ ২ লিটার।",
-      "topic": "mathematics",
-      "difficulty": "medium",
-      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
-    },
-    {
-      "id": "PYQ-NTRCA18-SCH-008",
-      "questionText": "x^3 + 6x ^2y + 11x y^2 + 6y^2 এর উৎপাদক নিচের কোনটি?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "(x + y)(x + 2y)(x + 3y)"
-        },
-        {
-          "letter": "B",
-          "text": "(x + y)(x – 2y)(x – 3y)"
-        },
-        {
-          "letter": "C",
-          "text": "(x – y)(x – 2y)(x + 3y)"
-        },
-        {
-          "letter": "D",
-          "text": "(x – y)(x + 2y)(x – 3y)"
-        }
-      ],
-      "correctLetter": "A",
-      "explanation": "(x + y)(x + ২y)(x + ৩y) গুণ করলে x³ + ৬x²y + ১১xy² + ৬y³ পাওয়া যায়।",
       "topic": "mathematics",
       "difficulty": "medium",
       "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"

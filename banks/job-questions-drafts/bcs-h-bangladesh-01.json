@@ -407,43 +407,6 @@
   "exam_year": null
  },
  {
-  "id": "JOBQ-H013",
-  "exam_canonical": "bcs",
-  "subject_canonical": "Bangladesh Affairs",
-  "subject_slug": "bangladesh-affairs",
-  "topic": "মুক্তিযুদ্ধ — বীরশ্রেষ্ঠ",
-  "difficulty": "hard",
-  "question": "বীরশ্রেষ্ঠদের মধ্যে প্রথম শহীদ কে?",
-  "options": [
-   "ল্যান্স নায়েক মুন্সি আব্দুর রউফ",
-   "সিপাহি হামিদুর রহমান",
-   "ফ্লাইট লেফটেন্যান্ট মতিউর রহমান",
-   "সিপাহি মোহাম্মদ মোস্তফা কামাল"
-  ],
-  "correct_index": 3,
-  "correct_answer": "সিপাহি মোহাম্মদ মোস্তফা কামাল",
-  "explanation": "বীরশ্রেষ্ঠ মোস্তফা কামাল ১৮ এপ্রিল ১৯৭১ আখাউড়ায় শহীদ হন; তিনিই প্রথম বীরশ্রেষ্ঠ শহীদ হিসেবে গণ্য হন।",
-  "source_status": "generic-textbook-mention-only",
-  "source_detail": "NCTB textbooks (Bangladesh and World Civilisation / Bangladesh Studies / General Science / ICT) and standard Bangladesh-studies references",
-  "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-  "tags": [
-   "bangladesh-affairs",
-   "bcs",
-   "jobq-h"
-  ],
-  "source_stream": "bcs",
-  "source_file": "bcs-h-bangladesh-01.json",
-  "applies_to": [
-   "bcs"
-  ],
-  "review_verdict": "NEEDS-REVIEW",
-  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
-  "review_batch": null,
-  "shuffle_required": false,
-  "is_previous_year": false,
-  "exam_year": null
- },
- {
   "id": "JOBQ-H014",
   "exam_canonical": "bcs",
   "subject_canonical": "Bangladesh Affairs",
@@ -5254,43 +5217,6 @@
   "exam_year": null
  },
  {
-  "id": "JOBQ-H147",
-  "exam_canonical": "bcs",
-  "subject_canonical": "Bangladesh Affairs",
-  "subject_slug": "bangladesh-affairs",
-  "topic": "ভূগোল — পর্বত",
-  "difficulty": "medium",
-  "question": "বাংলাদেশের সর্বোচ্চ পর্বতশৃঙ্গ কোনটি?",
-  "options": [
-   "চিম্বুক",
-   "তাজিংডং",
-   "কেওক্রাডং",
-   "সাকা হাফং"
-  ],
-  "correct_index": 1,
-  "correct_answer": "তাজিংডং",
-  "explanation": "তাজিংডং বাংলাদেশের সর্বোচ্চ পর্বতশৃঙ্গ (প্রায় ১,২৮০ মিটার)।",
-  "source_status": "generic-textbook-mention-only",
-  "source_detail": "NCTB textbooks (Bangladesh and World Civilisation / Bangladesh Studies / General Science / ICT) and standard Bangladesh-studies references",
-  "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-  "tags": [
-   "bangladesh-affairs",
-   "bcs",
-   "jobq-h"
-  ],
-  "source_stream": "bcs",
-  "source_file": "bcs-h-bangladesh-01.json",
-  "applies_to": [
-   "bcs"
-  ],
-  "review_verdict": "NEEDS-REVIEW",
-  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
-  "review_batch": null,
-  "shuffle_required": false,
-  "is_previous_year": false,
-  "exam_year": null
- },
- {
   "id": "JOBQ-H148",
   "exam_canonical": "bcs",
   "subject_canonical": "Bangladesh Affairs",
@@ -5492,43 +5418,6 @@
   "correct_index": 3,
   "correct_answer": "কমলাপুর রেলস্টেশন",
   "explanation": "ঢাকার কমলাপুর রেলস্টেশন দেশের বৃহত্তম রেলস্টেশন।",
-  "source_status": "generic-textbook-mention-only",
-  "source_detail": "NCTB textbooks (Bangladesh and World Civilisation / Bangladesh Studies / General Science / ICT) and standard Bangladesh-studies references",
-  "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-  "tags": [
-   "bangladesh-affairs",
-   "bcs",
-   "jobq-h"
-  ],
-  "source_stream": "bcs",
-  "source_file": "bcs-h-bangladesh-01.json",
-  "applies_to": [
-   "bcs"
-  ],
-  "review_verdict": "NEEDS-REVIEW",
-  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
-  "review_batch": null,
-  "shuffle_required": false,
-  "is_previous_year": false,
-  "exam_year": null
- },
- {
-  "id": "JOBQ-H154",
-  "exam_canonical": "bcs",
-  "subject_canonical": "Bangladesh Affairs",
-  "subject_slug": "bangladesh-affairs",
-  "topic": "সংস্কৃতি — প্রতিষ্ঠান",
-  "difficulty": "easy",
-  "question": "বাংলাদেশ জাতীয় জাদুঘর প্রতিষ্ঠিত হয় কত সালে?",
-  "options": [
-   "১৯৪৭",
-   "১৯৫৫",
-   "১৯১৩",
-   "১৯৭২"
-  ],
-  "correct_index": 2,
-  "correct_answer": "১৯১৩",
-  "explanation": "বাংলাদেশ জাতীয় জাদুঘর ১৯১৩ সালে ঢাকা জাদুঘর নামে প্রতিষ্ঠিত হয়।",
   "source_status": "generic-textbook-mention-only",
   "source_detail": "NCTB textbooks (Bangladesh and World Civilisation / Bangladesh Studies / General Science / ICT) and standard Bangladesh-studies references",
   "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
@@ -6084,43 +5973,6 @@
   "correct_index": 3,
   "correct_answer": "কিশোর কবি",
   "explanation": "সুকান্ত ভট্টাচার্য 'কিশোর কবি' নামে পরিচিত।",
-  "source_status": "generic-textbook-mention-only",
-  "source_detail": "NCTB textbooks (Bangladesh and World Civilisation / Bangladesh Studies / General Science / ICT) and standard Bangladesh-studies references",
-  "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-  "tags": [
-   "bangladesh-affairs",
-   "bcs",
-   "jobq-h"
-  ],
-  "source_stream": "bcs",
-  "source_file": "bcs-h-bangladesh-01.json",
-  "applies_to": [
-   "bcs"
-  ],
-  "review_verdict": "NEEDS-REVIEW",
-  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
-  "review_batch": null,
-  "shuffle_required": false,
-  "is_previous_year": false,
-  "exam_year": null
- },
- {
-  "id": "JOBQ-H170",
-  "exam_canonical": "bcs",
-  "subject_canonical": "Bangladesh Affairs",
-  "subject_slug": "bangladesh-affairs",
-  "topic": "সংবাদমাধ্যম",
-  "difficulty": "medium",
-  "question": "বাংলাদেশের প্রথম সংবাদপত্র কোনটি?",
-  "options": [
-   "ইত্তেফাক",
-   "সংবাদ",
-   "সমাচার দর্পণ",
-   "আজাদ"
-  ],
-  "correct_index": 2,
-  "correct_answer": "সমাচার দর্পণ",
-  "explanation": "সমাচার দর্পণ (১৮১৮) বাংলা ভাষার প্রথম সংবাদপত্র হিসেবে গণ্য হয়।",
   "source_status": "generic-textbook-mention-only",
   "source_detail": "NCTB textbooks (Bangladesh and World Civilisation / Bangladesh Studies / General Science / ICT) and standard Bangladesh-studies references",
   "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
@@ -6935,43 +6787,6 @@
   "correct_index": 0,
   "correct_answer": "শেরেবাংলা নগর",
   "explanation": "জাতীয় সংসদ ভবন ঢাকার শেরেবাংলা নগরে অবস্থিত।",
-  "source_status": "generic-textbook-mention-only",
-  "source_detail": "NCTB textbooks (Bangladesh and World Civilisation / Bangladesh Studies / General Science / ICT) and standard Bangladesh-studies references",
-  "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-  "tags": [
-   "bangladesh-affairs",
-   "bcs",
-   "jobq-h"
-  ],
-  "source_stream": "bcs",
-  "source_file": "bcs-h-bangladesh-01.json",
-  "applies_to": [
-   "bcs"
-  ],
-  "review_verdict": "NEEDS-REVIEW",
-  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
-  "review_batch": null,
-  "shuffle_required": false,
-  "is_previous_year": false,
-  "exam_year": null
- },
- {
-  "id": "JOBQ-H193",
-  "exam_canonical": "bcs",
-  "subject_canonical": "Bangladesh Affairs",
-  "subject_slug": "bangladesh-affairs",
-  "topic": "ইতিহাস — স্থাপত্য",
-  "difficulty": "medium",
-  "question": "বাংলাদেশের সবচেয়ে পুরনো মসজিদ কোনটি?",
-  "options": [
-   "লালবাগ মসজিদ",
-   "তারা মসজিদ",
-   "বায়তুল মুকাররম",
-   "ষাট গম্বুজ মসজিদ"
-  ],
-  "correct_index": 3,
-  "correct_answer": "ষাট গম্বুজ মসজিদ",
-  "explanation": "ষাট গম্বুজ মসজিদ (১৫শ শতাব্দী) দেশের অন্যতম প্রাচীন মসজিদ।",
   "source_status": "generic-textbook-mention-only",
   "source_detail": "NCTB textbooks (Bangladesh and World Civilisation / Bangladesh Studies / General Science / ICT) and standard Bangladesh-studies references",
   "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
@@ -8045,43 +7860,6 @@
   "correct_index": 2,
   "correct_answer": "ভারত",
   "explanation": "ভারতের সঙ্গে বাংলাদেশের সীমান্ত সবচেয়ে দীর্ঘ (প্রায় ৪,১৫৬ কিমি)।",
-  "source_status": "generic-textbook-mention-only",
-  "source_detail": "NCTB textbooks (Bangladesh and World Civilisation / Bangladesh Studies / General Science / ICT) and standard Bangladesh-studies references",
-  "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-  "tags": [
-   "bangladesh-affairs",
-   "bcs",
-   "jobq-h"
-  ],
-  "source_stream": "bcs",
-  "source_file": "bcs-h-bangladesh-01.json",
-  "applies_to": [
-   "bcs"
-  ],
-  "review_verdict": "NEEDS-REVIEW",
-  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
-  "review_batch": null,
-  "shuffle_required": false,
-  "is_previous_year": false,
-  "exam_year": null
- },
- {
-  "id": "JOBQ-H223",
-  "exam_canonical": "bcs",
-  "subject_canonical": "Bangladesh Affairs",
-  "subject_slug": "bangladesh-affairs",
-  "topic": "ভূগোল — সীমান্ত",
-  "difficulty": "hard",
-  "question": "বাংলাদেশের মোট সীমান্ত দৈর্ঘ্য প্রায় কত?",
-  "options": [
-   "৩,০০০ কিমি",
-   "৫,১৩৮ কিমি",
-   "৪,০০০ কিমি",
-   "৬,০০০ কিমি"
-  ],
-  "correct_index": 1,
-  "correct_answer": "৫,১৩৮ কিমি",
-  "explanation": "বাংলাদেশের মোট স্থলসীমান্ত প্রায় ৪,৪২৭ কিমি (ভারত ও মিয়ানমার মিলিয়ে) এবং উপকূলসহ হিসাব ভিন্ন হয়; প্রচলিত মোট সীমান্ত প্রায় ৫,১৩৮ কিমি।",
   "source_status": "generic-textbook-mention-only",
   "source_detail": "NCTB textbooks (Bangladesh and World Civilisation / Bangladesh Studies / General Science / ICT) and standard Bangladesh-studies references",
   "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",

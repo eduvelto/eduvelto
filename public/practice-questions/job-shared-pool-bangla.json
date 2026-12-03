@@ -6,7 +6,7 @@
   "examBn": "সাধারণ ভাণ্ডার",
   "subject": "Bangla",
   "subjectBn": "বাংলা",
-  "count": 54,
+  "count": 52,
   "questions": [
     {
       "id": "JOBQ-R001",
@@ -1251,33 +1251,6 @@
       "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
     },
     {
-      "id": "JOBQ-R053",
-      "questionText": "'একুশে ফেব্রুয়ারি' কবিতার রচয়িতা কে?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "আল মাহমুদ"
-        },
-        {
-          "letter": "B",
-          "text": "শামসুর রাহমান"
-        },
-        {
-          "letter": "C",
-          "text": "আলাউদ্দিন আল আজাদ"
-        },
-        {
-          "letter": "D",
-          "text": "হাসান হাফিজুর রহমান"
-        }
-      ],
-      "correctLetter": "A",
-      "explanation": "'একুশে ফেব্রুয়ারি' (১৯৫২) কবিতার রচয়িতা আল মাহমুদ।",
-      "topic": "সাহিত্য — ভাষা আন্দোলন",
-      "difficulty": "medium",
-      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
-    },
-    {
       "id": "JOBQ-R054",
       "questionText": "'আরেক ফাল্গুন' উপন্যাসের লেখক কে?",
       "options": [
@@ -1435,33 +1408,6 @@
       ],
       "correctLetter": "A",
       "explanation": "'বীর'-এর স্ত্রীলিঙ্গ 'বীরাঙ্গনা'।",
-      "topic": "ব্যাকরণ — লিঙ্গ ও বচন",
-      "difficulty": "easy",
-      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
-    },
-    {
-      "id": "JOBQ-R060",
-      "questionText": "'বালক' শব্দের বহুবচন কোনটি?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "বালকগণ"
-        },
-        {
-          "letter": "B",
-          "text": "বালকেরা"
-        },
-        {
-          "letter": "C",
-          "text": "বালকসমূহ"
-        },
-        {
-          "letter": "D",
-          "text": "বালকবৃন্দ"
-        }
-      ],
-      "correctLetter": "B",
-      "explanation": "প্রাণিবাচক শব্দের বহুবচনে 'রা/এরা' যুক্ত হয় — 'বালকেরা'।",
       "topic": "ব্যাকরণ — লিঙ্গ ও বচন",
       "difficulty": "easy",
       "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"

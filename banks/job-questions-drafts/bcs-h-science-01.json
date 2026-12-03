@@ -2627,80 +2627,6 @@
   "exam_year": null
  },
  {
-  "id": "JOBQ-H543",
-  "exam_canonical": "bcs",
-  "subject_canonical": "General Science",
-  "subject_slug": "general-science",
-  "topic": "পদার্থবিজ্ঞান — বিদ্যুৎ",
-  "difficulty": "medium",
-  "question": "তড়িৎ চুম্বকত্বের জনক কে?",
-  "options": [
-   "মাইকেল ফ্যারাডে",
-   "থমাস এডিসন",
-   "নিকোলা টেসলা",
-   "জেমস ওয়াট"
-  ],
-  "correct_index": 0,
-  "correct_answer": "মাইকেল ফ্যারাডে",
-  "explanation": "মাইকেল ফ্যারাডে তড়িৎ চুম্বকীয় আবেশ আবিষ্কার করেন।",
-  "source_status": "generic-textbook-mention-only",
-  "source_detail": "NCTB textbooks (Bangladesh and World Civilisation / Bangladesh Studies / General Science / ICT) and standard Bangladesh-studies references",
-  "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-  "tags": [
-   "bcs",
-   "general-science",
-   "jobq-h"
-  ],
-  "source_stream": "bcs",
-  "source_file": "bcs-h-science-01.json",
-  "applies_to": [
-   "bcs"
-  ],
-  "review_verdict": "NEEDS-REVIEW",
-  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
-  "review_batch": null,
-  "shuffle_required": false,
-  "is_previous_year": false,
-  "exam_year": null
- },
- {
-  "id": "JOBQ-H544",
-  "exam_canonical": "bcs",
-  "subject_canonical": "General Science",
-  "subject_slug": "general-science",
-  "topic": "পদার্থবিজ্ঞান — আবিষ্কার",
-  "difficulty": "easy",
-  "question": "বৈদ্যুতিক বাল্ব কে আবিষ্কার করেন?",
-  "options": [
-   "মাইকেল ফ্যারাডে",
-   "নিকোলা টেসলা",
-   "আলেকজান্ডার গ্রাহাম বেল",
-   "থমাস এডিসন"
-  ],
-  "correct_index": 3,
-  "correct_answer": "থমাস এডিসন",
-  "explanation": "থমাস এডিসন বৈদ্যুতিক বাল্বের ব্যবহারিক রূপ দেন।",
-  "source_status": "generic-textbook-mention-only",
-  "source_detail": "NCTB textbooks (Bangladesh and World Civilisation / Bangladesh Studies / General Science / ICT) and standard Bangladesh-studies references",
-  "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-  "tags": [
-   "bcs",
-   "general-science",
-   "jobq-h"
-  ],
-  "source_stream": "bcs",
-  "source_file": "bcs-h-science-01.json",
-  "applies_to": [
-   "bcs"
-  ],
-  "review_verdict": "NEEDS-REVIEW",
-  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
-  "review_batch": null,
-  "shuffle_required": false,
-  "is_previous_year": false,
-  "exam_year": null
- },
- {
   "id": "JOBQ-H545",
   "exam_canonical": "bcs",
   "subject_canonical": "General Science",
@@ -2939,43 +2865,6 @@
   "correct_index": 0,
   "correct_answer": "যকৃৎ",
   "explanation": "যকৃৎ মানবদেহের সবচেয়ে বড় অভ্যন্তরীণ অঙ্গ।",
-  "source_status": "generic-textbook-mention-only",
-  "source_detail": "NCTB textbooks (Bangladesh and World Civilisation / Bangladesh Studies / General Science / ICT) and standard Bangladesh-studies references",
-  "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-  "tags": [
-   "bcs",
-   "general-science",
-   "jobq-h"
-  ],
-  "source_stream": "bcs",
-  "source_file": "bcs-h-science-01.json",
-  "applies_to": [
-   "bcs"
-  ],
-  "review_verdict": "NEEDS-REVIEW",
-  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
-  "review_batch": null,
-  "shuffle_required": false,
-  "is_previous_year": false,
-  "exam_year": null
- },
- {
-  "id": "JOBQ-H552",
-  "exam_canonical": "bcs",
-  "subject_canonical": "General Science",
-  "subject_slug": "general-science",
-  "topic": "জীববিজ্ঞান — মানবদেহ",
-  "difficulty": "hard",
-  "question": "মানবদেহের সবচেয়ে শক্তিশালী পেশি কোনটি?",
-  "options": [
-   "হৃৎপিণ্ডের পেশি",
-   "পায়ের পেশি",
-   "হাতের পেশি",
-   "চোয়ালের পেশি (ম্যাসেটার)"
-  ],
-  "correct_index": 3,
-  "correct_answer": "চোয়ালের পেশি (ম্যাসেটার)",
-  "explanation": "চোয়ালের ম্যাসেটার পেশি শক্তির দিক থেকে সবচেয়ে শক্তিশালী হিসেবে গণ্য হয়।",
   "source_status": "generic-textbook-mention-only",
   "source_detail": "NCTB textbooks (Bangladesh and World Civilisation / Bangladesh Studies / General Science / ICT) and standard Bangladesh-studies references",
   "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
@@ -3922,80 +3811,6 @@
   "exam_year": null
  },
  {
-  "id": "JOBQ-H580",
-  "exam_canonical": "bcs",
-  "subject_canonical": "General Science",
-  "subject_slug": "general-science",
-  "topic": "জীববিজ্ঞান — মানবদেহ",
-  "difficulty": "medium",
-  "question": "মানবদেহের স্বাভাবিক রক্তচাপ কত?",
-  "options": [
-   "১৪০/৯০ mmHg",
-   "১০০/৬০ mmHg",
-   "১৬০/১০০ mmHg",
-   "১২০/৮০ mmHg"
-  ],
-  "correct_index": 3,
-  "correct_answer": "১২০/৮০ mmHg",
-  "explanation": "স্বাভাবিক রক্তচাপ প্রায় ১২০/৮০ mmHg।",
-  "source_status": "generic-textbook-mention-only",
-  "source_detail": "NCTB textbooks (Bangladesh and World Civilisation / Bangladesh Studies / General Science / ICT) and standard Bangladesh-studies references",
-  "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-  "tags": [
-   "bcs",
-   "general-science",
-   "jobq-h"
-  ],
-  "source_stream": "bcs",
-  "source_file": "bcs-h-science-01.json",
-  "applies_to": [
-   "bcs"
-  ],
-  "review_verdict": "NEEDS-REVIEW",
-  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
-  "review_batch": null,
-  "shuffle_required": false,
-  "is_previous_year": false,
-  "exam_year": null
- },
- {
-  "id": "JOBQ-H581",
-  "exam_canonical": "bcs",
-  "subject_canonical": "General Science",
-  "subject_slug": "general-science",
-  "topic": "জীববিজ্ঞান — মানবদেহ",
-  "difficulty": "easy",
-  "question": "মানবদেহে স্বাভাবিক রক্তচাপ কত?",
-  "options": [
-   "১২০/৮০ মিমি পারদ",
-   "১৪০/৯০ মিমি পারদ",
-   "৯০/৬০ মিমি পারদ",
-   "১৬০/১০০ মিমি পারদ"
-  ],
-  "correct_index": 0,
-  "correct_answer": "১২০/৮০ মিমি পারদ",
-  "explanation": "সুস্থ প্রাপ্তবয়স্কের স্বাভাবিক রক্তচাপ প্রায় ১২০/৮০ মিমি পারদ।",
-  "source_status": "generic-textbook-mention-only",
-  "source_detail": "NCTB textbooks (Bangladesh and World Civilisation / Bangladesh Studies / General Science / ICT) and standard Bangladesh-studies references",
-  "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-  "tags": [
-   "bcs",
-   "general-science",
-   "jobq-h"
-  ],
-  "source_stream": "bcs",
-  "source_file": "bcs-h-science-01.json",
-  "applies_to": [
-   "bcs"
-  ],
-  "review_verdict": "NEEDS-REVIEW",
-  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
-  "review_batch": null,
-  "shuffle_required": false,
-  "is_previous_year": false,
-  "exam_year": null
- },
- {
   "id": "JOBQ-H582",
   "exam_canonical": "bcs",
   "subject_canonical": "General Science",
@@ -4366,43 +4181,6 @@
   "exam_year": null
  },
  {
-  "id": "JOBQ-H592",
-  "exam_canonical": "bcs",
-  "subject_canonical": "General Science",
-  "subject_slug": "general-science",
-  "topic": "মহাকাশ বিজ্ঞান — গ্রহ",
-  "difficulty": "easy",
-  "question": "পৃথিবীর নিকটতম গ্রহ কোনটি?",
-  "options": [
-   "মঙ্গল",
-   "বুধ",
-   "বৃহস্পতি",
-   "শুক্র"
-  ],
-  "correct_index": 3,
-  "correct_answer": "শুক্র",
-  "explanation": "শুক্র পৃথিবীর নিকটতম গ্রহ।",
-  "source_status": "generic-textbook-mention-only",
-  "source_detail": "NCTB textbooks (Bangladesh and World Civilisation / Bangladesh Studies / General Science / ICT) and standard Bangladesh-studies references",
-  "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-  "tags": [
-   "bcs",
-   "general-science",
-   "jobq-h"
-  ],
-  "source_stream": "bcs",
-  "source_file": "bcs-h-science-01.json",
-  "applies_to": [
-   "bcs"
-  ],
-  "review_verdict": "NEEDS-REVIEW",
-  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
-  "review_batch": null,
-  "shuffle_required": false,
-  "is_previous_year": false,
-  "exam_year": null
- },
- {
   "id": "JOBQ-H593",
   "exam_canonical": "bcs",
   "subject_canonical": "General Science",
@@ -4715,43 +4493,6 @@
   "correct_index": 2,
   "correct_answer": "২০১৮",
   "explanation": "বঙ্গবন্ধু-১ ২০১৮ সালের ১২ মে উৎক্ষেপণ করা হয়।",
-  "source_status": "generic-textbook-mention-only",
-  "source_detail": "NCTB textbooks (Bangladesh and World Civilisation / Bangladesh Studies / General Science / ICT) and standard Bangladesh-studies references",
-  "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-  "tags": [
-   "bcs",
-   "general-science",
-   "jobq-h"
-  ],
-  "source_stream": "bcs",
-  "source_file": "bcs-h-science-01.json",
-  "applies_to": [
-   "bcs"
-  ],
-  "review_verdict": "NEEDS-REVIEW",
-  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
-  "review_batch": null,
-  "shuffle_required": false,
-  "is_previous_year": false,
-  "exam_year": null
- },
- {
-  "id": "JOBQ-H602",
-  "exam_canonical": "bcs",
-  "subject_canonical": "General Science",
-  "subject_slug": "general-science",
-  "topic": "পদার্থবিজ্ঞান — বিদ্যুৎ",
-  "difficulty": "medium",
-  "question": "বিদ্যুৎ আবিষ্কারের সঙ্গে কোন বিজ্ঞানীর নাম জড়িত?",
-  "options": [
-   "চার্লস ডারউইন",
-   "মাইকেল ফ্যারাডে",
-   "আইজ্যাক নিউটন",
-   "আলবার্ট আইনস্টাইন"
-  ],
-  "correct_index": 1,
-  "correct_answer": "মাইকেল ফ্যারাডে",
-  "explanation": "ফ্যারাডে তড়িৎ চুম্বকীয় আবেশ আবিষ্কার করেন, যা বিদ্যুৎ উৎপাদনের ভিত্তি।",
   "source_status": "generic-textbook-mention-only",
   "source_detail": "NCTB textbooks (Bangladesh and World Civilisation / Bangladesh Studies / General Science / ICT) and standard Bangladesh-studies references",
   "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
@@ -7194,43 +6935,6 @@
   "correct_index": 3,
   "correct_answer": "কর্ণফুলী",
   "explanation": "কাপ্তাই জলবিদ্যুৎ কেন্দ্র কর্ণফুলী নদীতে অবস্থিত।",
-  "source_status": "generic-textbook-mention-only",
-  "source_detail": "NCTB textbooks (Bangladesh and World Civilisation / Bangladesh Studies / General Science / ICT) and standard Bangladesh-studies references",
-  "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-  "tags": [
-   "bcs",
-   "general-science",
-   "jobq-h"
-  ],
-  "source_stream": "bcs",
-  "source_file": "bcs-h-science-01.json",
-  "applies_to": [
-   "bcs"
-  ],
-  "review_verdict": "NEEDS-REVIEW",
-  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
-  "review_batch": null,
-  "shuffle_required": false,
-  "is_previous_year": false,
-  "exam_year": null
- },
- {
-  "id": "JOBQ-H669",
-  "exam_canonical": "bcs",
-  "subject_canonical": "General Science",
-  "subject_slug": "general-science",
-  "topic": "বাংলাদেশ — শক্তি",
-  "difficulty": "medium",
-  "question": "বাংলাদেশের বৃহত্তম তাপবিদ্যুৎ কেন্দ্র কোনটি?",
-  "options": [
-   "ঘোড়াশাল",
-   "সিদ্ধিরগঞ্জ",
-   "পায়রা তাপবিদ্যুৎ কেন্দ্র",
-   "আশুগঞ্জ"
-  ],
-  "correct_index": 2,
-  "correct_answer": "পায়রা তাপবিদ্যুৎ কেন্দ্র",
-  "explanation": "পায়রা তাপবিদ্যুৎ কেন্দ্র দেশের বৃহত্তম তাপবিদ্যুৎ কেন্দ্রগুলোর একটি।",
   "source_status": "generic-textbook-mention-only",
   "source_detail": "NCTB textbooks (Bangladesh and World Civilisation / Bangladesh Studies / General Science / ICT) and standard Bangladesh-studies references",
   "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",

@@ -6,35 +6,8 @@
   "examBn": "জাহাঙ্গীরনগর বিশ্ববিদ্যালয়",
   "subject": "General Knowledge",
   "subjectBn": "সাধারণ জ্ঞান",
-  "count": 15,
+  "count": 14,
   "questions": [
-    {
-      "id": "ADMQ-JU106",
-      "questionText": "বাংলাদেশ স্বাধীন হয় কবে?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "২৬ মার্চ ১৯৭১"
-        },
-        {
-          "letter": "B",
-          "text": "৭ মার্চ ১৯৭১"
-        },
-        {
-          "letter": "C",
-          "text": "১০ এপ্রিল ১৯৭১"
-        },
-        {
-          "letter": "D",
-          "text": "১৬ ডিসেম্বর ১৯৭১"
-        }
-      ],
-      "correctLetter": "D",
-      "explanation": "১৬ ডিসেম্বর ১৯৭১ বিজয় দিবস; স্বাধীনতা ঘোষণা ২৬ মার্চ ১৯৭১।",
-      "topic": "বাংলাদেশের ইতিহাস",
-      "difficulty": "easy",
-      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
-    },
     {
       "id": "ADMQ-JU107",
       "questionText": "মুক্তিযুদ্ধে বীরশ্রেষ্ঠ খেতাবপ্রাপ্ত কতজন?",

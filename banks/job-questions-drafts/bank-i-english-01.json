@@ -1216,44 +1216,6 @@
     "exam_year": null
   },
   {
-    "id": "JOBQ-I153",
-    "exam_canonical": "bank",
-    "subject_canonical": "English",
-    "subject_slug": "english",
-    "topic": "Vocabulary",
-    "difficulty": "medium",
-    "question": "Choose the antonym of 'bright'.",
-    "options": [
-      "dull",
-      "dark",
-      "small",
-      "hot"
-    ],
-    "correct_index": 0,
-    "correct_answer": "dull",
-    "explanation": "The opposite of 'bright' is 'dull'.",
-    "source_status": "circular-citation-only",
-    "source_detail": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
-    "syllabus_source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
-    "tags": [
-      "antonym",
-      "bank",
-      "english",
-      "vocabulary"
-    ],
-    "source_stream": "bank",
-    "source_file": "bank-i-english-01.json",
-    "applies_to": [
-      "bank"
-    ],
-    "review_verdict": "NEEDS-REVIEW",
-    "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
-    "review_batch": null,
-    "shuffle_required": false,
-    "is_previous_year": false,
-    "exam_year": null
-  },
-  {
     "id": "JOBQ-I154",
     "exam_canonical": "bank",
     "subject_canonical": "English",

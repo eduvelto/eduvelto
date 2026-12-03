@@ -439,46 +439,6 @@
     "_landing_shuffled": "eduvelto-landing-2026-11-27-v1"
   },
   {
-    "id": "JOBQ-D211",
-    "exam_canonical": "bcs",
-    "subject_canonical": "ICT and Computer",
-    "subject_slug": "ict-computer",
-    "topic": "নেটওয়ার্ক",
-    "difficulty": "medium",
-    "question": "Wi-Fi-এর সম্পূর্ণ রূপ কোনটি?",
-    "options": [
-      "Wireless Fidelity",
-      "Wired Fidelity",
-      "Wireless Function",
-      "Wide Fidelity"
-    ],
-    "correct_index": 0,
-    "correct_answer": "Wireless Fidelity",
-    "explanation": "Wi-Fi-এর সম্পূর্ণ রূপ Wireless Fidelity।",
-    "source_status": "generic-textbook-mention-only",
-    "source_detail": "NCTB Class 9-10 / 11-12 ICT textbooks (NCTB) — computer fundamentals",
-    "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-    "tags": [
-      "bcs",
-      "ict",
-      "ict-computer",
-      "lan",
-      "network"
-    ],
-    "source_stream": "bcs",
-    "source_file": "bcs-ict-depth-01.json",
-    "applies_to": [
-      "bcs"
-    ],
-    "review_verdict": "NEEDS-REVIEW",
-    "review_reason": "Answer-position bias fixed by seeded shuffle (landing 27 Nov 2026, seed eduvelto-landing-2026-11-27-v1); options now ~25% per position. Content not yet substantively reviewed.",
-    "review_batch": null,
-    "shuffle_required": false,
-    "is_previous_year": false,
-    "exam_year": null,
-    "_landing_shuffled": "eduvelto-landing-2026-11-27-v1"
-  },
-  {
     "id": "JOBQ-D212",
     "exam_canonical": "bcs",
     "subject_canonical": "ICT and Computer",

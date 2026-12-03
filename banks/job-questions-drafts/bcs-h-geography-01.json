@@ -111,43 +111,6 @@
   "exam_year": null
  },
  {
-  "id": "JOBQ-H823",
-  "exam_canonical": "bcs",
-  "subject_canonical": "Geography, Environment and Disaster Management",
-  "subject_slug": "geography-environment",
-  "topic": "বাংলাদেশ — জলবায়ু",
-  "difficulty": "medium",
-  "question": "বাংলাদেশে সবচেয়ে বেশি বৃষ্টিপাত হয় কোন অঞ্চলে?",
-  "options": [
-   "রাজশাহী",
-   "সিলেট (শ্রীমঙ্গল/লালখান)",
-   "ঢাকা",
-   "খুলনা"
-  ],
-  "correct_index": 1,
-  "correct_answer": "সিলেট (শ্রীমঙ্গল/লালখান)",
-  "explanation": "সিলেট অঞ্চলে সবচেয়ে বেশি বৃষ্টিপাত হয়।",
-  "source_status": "generic-textbook-mention-only",
-  "source_detail": "NCTB textbooks (Bangladesh and World Civilisation / Bangladesh Studies / General Science / ICT) and standard Bangladesh-studies references",
-  "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-  "tags": [
-   "bcs",
-   "geography-environment",
-   "jobq-h"
-  ],
-  "source_stream": "bcs",
-  "source_file": "bcs-h-geography-01.json",
-  "applies_to": [
-   "bcs"
-  ],
-  "review_verdict": "NEEDS-REVIEW",
-  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
-  "review_batch": null,
-  "shuffle_required": false,
-  "is_previous_year": false,
-  "exam_year": null
- },
- {
   "id": "JOBQ-H824",
   "exam_canonical": "bcs",
   "subject_canonical": "Geography, Environment and Disaster Management",
@@ -814,80 +777,6 @@
   "exam_year": null
  },
  {
-  "id": "JOBQ-H842",
-  "exam_canonical": "bcs",
-  "subject_canonical": "Geography, Environment and Disaster Management",
-  "subject_slug": "geography-environment",
-  "topic": "বিশ্ব ভূগোল — বন",
-  "difficulty": "easy",
-  "question": "বিশ্বের বৃহত্তম বনভূমি কোন মহাদেশে?",
-  "options": [
-   "এশিয়া",
-   "উত্তর আমেরিকা",
-   "দক্ষিণ আমেরিকা (আমাজন)",
-   "আফ্রিকা"
-  ],
-  "correct_index": 2,
-  "correct_answer": "দক্ষিণ আমেরিকা (আমাজন)",
-  "explanation": "আমাজন বন দক্ষিণ আমেরিকায় অবস্থিত।",
-  "source_status": "generic-textbook-mention-only",
-  "source_detail": "NCTB textbooks (Bangladesh and World Civilisation / Bangladesh Studies / General Science / ICT) and standard Bangladesh-studies references",
-  "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-  "tags": [
-   "bcs",
-   "geography-environment",
-   "jobq-h"
-  ],
-  "source_stream": "bcs",
-  "source_file": "bcs-h-geography-01.json",
-  "applies_to": [
-   "bcs"
-  ],
-  "review_verdict": "NEEDS-REVIEW",
-  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
-  "review_batch": null,
-  "shuffle_required": false,
-  "is_previous_year": false,
-  "exam_year": null
- },
- {
-  "id": "JOBQ-H843",
-  "exam_canonical": "bcs",
-  "subject_canonical": "Geography, Environment and Disaster Management",
-  "subject_slug": "geography-environment",
-  "topic": "বাংলাদেশ — বন",
-  "difficulty": "medium",
-  "question": "বাংলাদেশের বনভূমির পরিমাণ মোট আয়তনের প্রায় কত শতাংশ?",
-  "options": [
-   "প্রায় ৩০%",
-   "প্রায় ১৭%",
-   "প্রায় ২৫%",
-   "প্রায় ১০%"
-  ],
-  "correct_index": 1,
-  "correct_answer": "প্রায় ১৭%",
-  "explanation": "বাংলাদেশের বনভূমি মোট আয়তনের প্রায় ১৭%।",
-  "source_status": "generic-textbook-mention-only",
-  "source_detail": "NCTB textbooks (Bangladesh and World Civilisation / Bangladesh Studies / General Science / ICT) and standard Bangladesh-studies references",
-  "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-  "tags": [
-   "bcs",
-   "geography-environment",
-   "jobq-h"
-  ],
-  "source_stream": "bcs",
-  "source_file": "bcs-h-geography-01.json",
-  "applies_to": [
-   "bcs"
-  ],
-  "review_verdict": "NEEDS-REVIEW",
-  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
-  "review_batch": null,
-  "shuffle_required": false,
-  "is_previous_year": false,
-  "exam_year": null
- },
- {
   "id": "JOBQ-H844",
   "exam_canonical": "bcs",
   "subject_canonical": "Geography, Environment and Disaster Management",
@@ -978,43 +867,6 @@
   "correct_index": 2,
   "correct_answer": "গাজীপুর",
   "explanation": "ভাওয়াল বন গাজীপুর জেলায় অবস্থিত।",
-  "source_status": "generic-textbook-mention-only",
-  "source_detail": "NCTB textbooks (Bangladesh and World Civilisation / Bangladesh Studies / General Science / ICT) and standard Bangladesh-studies references",
-  "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-  "tags": [
-   "bcs",
-   "geography-environment",
-   "jobq-h"
-  ],
-  "source_stream": "bcs",
-  "source_file": "bcs-h-geography-01.json",
-  "applies_to": [
-   "bcs"
-  ],
-  "review_verdict": "NEEDS-REVIEW",
-  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
-  "review_batch": null,
-  "shuffle_required": false,
-  "is_previous_year": false,
-  "exam_year": null
- },
- {
-  "id": "JOBQ-H847",
-  "exam_canonical": "bcs",
-  "subject_canonical": "Geography, Environment and Disaster Management",
-  "subject_slug": "geography-environment",
-  "topic": "বাংলাদেশ — জলপ্রপাত",
-  "difficulty": "medium",
-  "question": "বাংলাদেশের একমাত্র জলপ্রপাত কোনটি?",
-  "options": [
-   "হামহাম",
-   "মাধবকুণ্ড জলপ্রপাত",
-   "নাফাখুম",
-   "সাজেক"
-  ],
-  "correct_index": 1,
-  "correct_answer": "মাধবকুণ্ড জলপ্রপাত",
-  "explanation": "মাধবকুণ্ড বাংলাদেশের বৃহত্তম জলপ্রপাত হিসেবে পরিচিত।",
   "source_status": "generic-textbook-mention-only",
   "source_detail": "NCTB textbooks (Bangladesh and World Civilisation / Bangladesh Studies / General Science / ICT) and standard Bangladesh-studies references",
   "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
@@ -1665,43 +1517,6 @@
   "exam_year": null
  },
  {
-  "id": "JOBQ-H865",
-  "exam_canonical": "bcs",
-  "subject_canonical": "Geography, Environment and Disaster Management",
-  "subject_slug": "geography-environment",
-  "topic": "পরিবেশ — দূষণ",
-  "difficulty": "medium",
-  "question": "আর্সেনিক দূষণ বাংলাদেশের কোন অঞ্চলে বেশি?",
-  "options": [
-   "উত্তরাঞ্চল",
-   "পার্বত্য অঞ্চল",
-   "পূর্বাঞ্চল",
-   "দক্ষিণ-পশ্চিমাঞ্চল"
-  ],
-  "correct_index": 3,
-  "correct_answer": "দক্ষিণ-পশ্চিমাঞ্চল",
-  "explanation": "দক্ষিণ-পশ্চিমাঞ্চলের ভূগর্ভস্থ পানিতে আর্সেনিক বেশি।",
-  "source_status": "generic-textbook-mention-only",
-  "source_detail": "NCTB textbooks (Bangladesh and World Civilisation / Bangladesh Studies / General Science / ICT) and standard Bangladesh-studies references",
-  "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-  "tags": [
-   "bcs",
-   "geography-environment",
-   "jobq-h"
-  ],
-  "source_stream": "bcs",
-  "source_file": "bcs-h-geography-01.json",
-  "applies_to": [
-   "bcs"
-  ],
-  "review_verdict": "NEEDS-REVIEW",
-  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
-  "review_batch": null,
-  "shuffle_required": false,
-  "is_previous_year": false,
-  "exam_year": null
- },
- {
   "id": "JOBQ-H866",
   "exam_canonical": "bcs",
   "subject_canonical": "Geography, Environment and Disaster Management",
@@ -2035,43 +1850,6 @@
   "exam_year": null
  },
  {
-  "id": "JOBQ-H875",
-  "exam_canonical": "bcs",
-  "subject_canonical": "Geography, Environment and Disaster Management",
-  "subject_slug": "geography-environment",
-  "topic": "বাংলাদেশ — হ্রদ",
-  "difficulty": "hard",
-  "question": "বাংলাদেশের বৃহত্তম প্রাকৃতিক হ্রদ কোনটি?",
-  "options": [
-   "হাকালুকি হাওর",
-   "বগা লেক",
-   "কাপ্তাই হ্রদ",
-   "টাঙ্গুয়ার হাওর"
-  ],
-  "correct_index": 1,
-  "correct_answer": "বগা লেক",
-  "explanation": "বগা লেক বাংলাদেশের বৃহত্তম প্রাকৃতিক হ্রদগুলোর একটি।",
-  "source_status": "generic-textbook-mention-only",
-  "source_detail": "NCTB textbooks (Bangladesh and World Civilisation / Bangladesh Studies / General Science / ICT) and standard Bangladesh-studies references",
-  "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-  "tags": [
-   "bcs",
-   "geography-environment",
-   "jobq-h"
-  ],
-  "source_stream": "bcs",
-  "source_file": "bcs-h-geography-01.json",
-  "applies_to": [
-   "bcs"
-  ],
-  "review_verdict": "NEEDS-REVIEW",
-  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
-  "review_batch": null,
-  "shuffle_required": false,
-  "is_previous_year": false,
-  "exam_year": null
- },
- {
   "id": "JOBQ-H876",
   "exam_canonical": "bcs",
   "subject_canonical": "Geography, Environment and Disaster Management",
@@ -2273,80 +2051,6 @@
   "correct_index": 3,
   "correct_answer": "সমুদ্রসম্পদভিত্তিক অর্থনীতি",
   "explanation": "নীল অর্থনীতি সমুদ্রসম্পদের টেকসই ব্যবহারভিত্তিক অর্থনীতি।",
-  "source_status": "generic-textbook-mention-only",
-  "source_detail": "NCTB textbooks (Bangladesh and World Civilisation / Bangladesh Studies / General Science / ICT) and standard Bangladesh-studies references",
-  "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-  "tags": [
-   "bcs",
-   "geography-environment",
-   "jobq-h"
-  ],
-  "source_stream": "bcs",
-  "source_file": "bcs-h-geography-01.json",
-  "applies_to": [
-   "bcs"
-  ],
-  "review_verdict": "NEEDS-REVIEW",
-  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
-  "review_batch": null,
-  "shuffle_required": false,
-  "is_previous_year": false,
-  "exam_year": null
- },
- {
-  "id": "JOBQ-H882",
-  "exam_canonical": "bcs",
-  "subject_canonical": "Geography, Environment and Disaster Management",
-  "subject_slug": "geography-environment",
-  "topic": "বাংলাদেশ — পর্বত",
-  "difficulty": "medium",
-  "question": "বাংলাদেশের সবচেয়ে উঁচু স্থান কোনটি?",
-  "options": [
-   "সাকা হাফং",
-   "চিম্বুক",
-   "তাজিংডং",
-   "কেওক্রাডং"
-  ],
-  "correct_index": 2,
-  "correct_answer": "তাজিংডং",
-  "explanation": "তাজিংডং (প্রায় ১,২৮০ মিটার) বাংলাদেশের সবচেয়ে উঁচু স্থান।",
-  "source_status": "generic-textbook-mention-only",
-  "source_detail": "NCTB textbooks (Bangladesh and World Civilisation / Bangladesh Studies / General Science / ICT) and standard Bangladesh-studies references",
-  "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-  "tags": [
-   "bcs",
-   "geography-environment",
-   "jobq-h"
-  ],
-  "source_stream": "bcs",
-  "source_file": "bcs-h-geography-01.json",
-  "applies_to": [
-   "bcs"
-  ],
-  "review_verdict": "NEEDS-REVIEW",
-  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
-  "review_batch": null,
-  "shuffle_required": false,
-  "is_previous_year": false,
-  "exam_year": null
- },
- {
-  "id": "JOBQ-H883",
-  "exam_canonical": "bcs",
-  "subject_canonical": "Geography, Environment and Disaster Management",
-  "subject_slug": "geography-environment",
-  "topic": "বাংলাদেশ — ভূমি",
-  "difficulty": "easy",
-  "question": "বাংলাদেশের সবচেয়ে নিচু স্থান কোনটি?",
-  "options": [
-   "ঢাকা",
-   "সমুদ্রপৃষ্ঠের কাছাকাছি উপকূলীয় অঞ্চল",
-   "সিলেট",
-   "রংপুর"
-  ],
-  "correct_index": 1,
-  "correct_answer": "সমুদ্রপৃষ্ঠের কাছাকাছি উপকূলীয় অঞ্চল",
-  "explanation": "বাংলাদেশের উপকূলীয় অঞ্চল সমুদ্রপৃষ্ঠের কাছাকাছি নিচু ভূমি।",
   "source_status": "generic-textbook-mention-only",
   "source_detail": "NCTB textbooks (Bangladesh and World Civilisation / Bangladesh Studies / General Science / ICT) and standard Bangladesh-studies references",
   "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
@@ -2738,43 +2442,6 @@
   "exam_year": null
  },
  {
-  "id": "JOBQ-H894",
-  "exam_canonical": "bcs",
-  "subject_canonical": "Geography, Environment and Disaster Management",
-  "subject_slug": "geography-environment",
-  "topic": "বিশ্ব ভূগোল — ব-দ্বীপ",
-  "difficulty": "easy",
-  "question": "বিশ্বের বৃহত্তম ব-দ্বীপ কোন দেশে অবস্থিত?",
-  "options": [
-   "মিসর",
-   "ভিয়েতনাম",
-   "বাংলাদেশ",
-   "ভারত"
-  ],
-  "correct_index": 2,
-  "correct_answer": "বাংলাদেশ",
-  "explanation": "গঙ্গা-ব্রহ্মপুত্র ব-দ্বীপ বাংলাদেশে অবস্থিত।",
-  "source_status": "generic-textbook-mention-only",
-  "source_detail": "NCTB textbooks (Bangladesh and World Civilisation / Bangladesh Studies / General Science / ICT) and standard Bangladesh-studies references",
-  "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-  "tags": [
-   "bcs",
-   "geography-environment",
-   "jobq-h"
-  ],
-  "source_stream": "bcs",
-  "source_file": "bcs-h-geography-01.json",
-  "applies_to": [
-   "bcs"
-  ],
-  "review_verdict": "NEEDS-REVIEW",
-  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
-  "review_batch": null,
-  "shuffle_required": false,
-  "is_previous_year": false,
-  "exam_year": null
- },
- {
   "id": "JOBQ-H895",
   "exam_canonical": "bcs",
   "subject_canonical": "Geography, Environment and Disaster Management",
@@ -2791,43 +2458,6 @@
   "correct_index": 1,
   "correct_answer": "অসংখ্য নদ-নদী থাকায়",
   "explanation": "বাংলাদেশে অসংখ্য নদ-নদী থাকায় একে নদীমাতৃক দেশ বলা হয়।",
-  "source_status": "generic-textbook-mention-only",
-  "source_detail": "NCTB textbooks (Bangladesh and World Civilisation / Bangladesh Studies / General Science / ICT) and standard Bangladesh-studies references",
-  "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-  "tags": [
-   "bcs",
-   "geography-environment",
-   "jobq-h"
-  ],
-  "source_stream": "bcs",
-  "source_file": "bcs-h-geography-01.json",
-  "applies_to": [
-   "bcs"
-  ],
-  "review_verdict": "NEEDS-REVIEW",
-  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
-  "review_batch": null,
-  "shuffle_required": false,
-  "is_previous_year": false,
-  "exam_year": null
- },
- {
-  "id": "JOBQ-H896",
-  "exam_canonical": "bcs",
-  "subject_canonical": "Geography, Environment and Disaster Management",
-  "subject_slug": "geography-environment",
-  "topic": "বাংলাদেশ — নদী",
-  "difficulty": "medium",
-  "question": "বাংলাদেশে মোট কয়টি নদী আছে (প্রায়)?",
-  "options": [
-   "প্রায় ৭০০টি",
-   "প্রায় ১০০টি",
-   "প্রায় ৩০০টি",
-   "প্রায় ১০০০টি"
-  ],
-  "correct_index": 0,
-  "correct_answer": "প্রায় ৭০০টি",
-  "explanation": "বাংলাদেশে প্রায় ৭০০টি নদ-নদী আছে।",
   "source_status": "generic-textbook-mention-only",
   "source_detail": "NCTB textbooks (Bangladesh and World Civilisation / Bangladesh Studies / General Science / ICT) and standard Bangladesh-studies references",
   "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
@@ -2902,43 +2532,6 @@
   "correct_index": 2,
   "correct_answer": "বান্দরবান",
   "explanation": "বান্দরবান অঞ্চলে পাহাড়ি ঝরনা বেশি।",
-  "source_status": "generic-textbook-mention-only",
-  "source_detail": "NCTB textbooks (Bangladesh and World Civilisation / Bangladesh Studies / General Science / ICT) and standard Bangladesh-studies references",
-  "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-  "tags": [
-   "bcs",
-   "geography-environment",
-   "jobq-h"
-  ],
-  "source_stream": "bcs",
-  "source_file": "bcs-h-geography-01.json",
-  "applies_to": [
-   "bcs"
-  ],
-  "review_verdict": "NEEDS-REVIEW",
-  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
-  "review_batch": null,
-  "shuffle_required": false,
-  "is_previous_year": false,
-  "exam_year": null
- },
- {
-  "id": "JOBQ-H899",
-  "exam_canonical": "bcs",
-  "subject_canonical": "Geography, Environment and Disaster Management",
-  "subject_slug": "geography-environment",
-  "topic": "বাংলাদেশ — জলপ্রপাত",
-  "difficulty": "medium",
-  "question": "বাংলাদেশের সবচেয়ে বড় ঝরনা কোনটি?",
-  "options": [
-   "জাদিপাই",
-   "মাধবকুণ্ড",
-   "নাফাখুম",
-   "হামহাম"
-  ],
-  "correct_index": 1,
-  "correct_answer": "মাধবকুণ্ড",
-  "explanation": "মাধবকুণ্ড বাংলাদেশের বৃহত্তম জলপ্রপাত।",
   "source_status": "generic-textbook-mention-only",
   "source_detail": "NCTB textbooks (Bangladesh and World Civilisation / Bangladesh Studies / General Science / ICT) and standard Bangladesh-studies references",
   "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
@@ -3494,43 +3087,6 @@
   "correct_index": 2,
   "correct_answer": "সারা দেশে",
   "explanation": "দোয়েল সারা দেশেই দেখা যায়।",
-  "source_status": "generic-textbook-mention-only",
-  "source_detail": "NCTB textbooks (Bangladesh and World Civilisation / Bangladesh Studies / General Science / ICT) and standard Bangladesh-studies references",
-  "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-  "tags": [
-   "bcs",
-   "geography-environment",
-   "jobq-h"
-  ],
-  "source_stream": "bcs",
-  "source_file": "bcs-h-geography-01.json",
-  "applies_to": [
-   "bcs"
-  ],
-  "review_verdict": "NEEDS-REVIEW",
-  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
-  "review_batch": null,
-  "shuffle_required": false,
-  "is_previous_year": false,
-  "exam_year": null
- },
- {
-  "id": "JOBQ-H915",
-  "exam_canonical": "bcs",
-  "subject_canonical": "Geography, Environment and Disaster Management",
-  "subject_slug": "geography-environment",
-  "topic": "বাংলাদেশ — মৎস্য",
-  "difficulty": "medium",
-  "question": "বাংলাদেশের ইলিশ মাছের প্রধান প্রজনন ক্ষেত্র কোনটি?",
-  "options": [
-   "সুরমা",
-   "পদ্মা-মেঘনা মোহনা",
-   "কর্ণফুলী",
-   "তিস্তা"
-  ],
-  "correct_index": 1,
-  "correct_answer": "পদ্মা-মেঘনা মোহনা",
-  "explanation": "পদ্মা-মেঘনা মোহনা ইলিশের প্রধান প্রজনন ক্ষেত্র।",
   "source_status": "generic-textbook-mention-only",
   "source_detail": "NCTB textbooks (Bangladesh and World Civilisation / Bangladesh Studies / General Science / ICT) and standard Bangladesh-studies references",
   "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",

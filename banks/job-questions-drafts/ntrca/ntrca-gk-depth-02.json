@@ -266,44 +266,6 @@
   "exam_year": null
  },
  {
-  "id": "JOBQ-N694",
-  "exam_canonical": "ntrca",
-  "subject_canonical": "General Knowledge",
-  "subject_slug": "general-knowledge",
-  "topic": "বাংলাদেশের ইতিহাস",
-  "difficulty": "medium",
-  "question": "বাংলাদেশের প্রথম পররাষ্ট্রমন্ত্রী কে ছিলেন?",
-  "options": [
-   "আবদুস সামাদ আজাদ",
-   "তাজউদ্দীন আহমদ",
-   "কামাল হোসেন",
-   "সৈয়দ নজরুল ইসলাম"
-  ],
-  "correct_index": 0,
-  "correct_answer": "আবদুস সামাদ আজাদ",
-  "explanation": "বাংলাদেশের প্রথম পররাষ্ট্রমন্ত্রী ছিলেন আবদুস সামাদ আজাদ।",
-  "source_status": "generic-textbook-mention-only",
-  "source_detail": "বাংলাদেশের সংবিধান, মুক্তিযুদ্ধের প্রমিত ইতিহাস ও সাধারণ জ্ঞানের প্রমিত তথ্য",
-  "syllabus_source": "NTRCA Preliminary Test syllabus (ntrca.gov.bd) — Bangla 25, English 25, General Mathematics 25, General Knowledge 25; total 100 MCQ, 1 hr, pass 40%; written 100 + viva 20",
-  "tags": [
-   "general-knowledge",
-   "ntrca",
-   "ইতিহাস",
-   "বাংলাদেশ"
-  ],
-  "source_stream": "ntrca",
-  "source_file": "ntrca/ntrca-gk-depth-02.json",
-  "applies_to": [
-   "ntrca"
-  ],
-  "review_verdict": "NEEDS-REVIEW",
-  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
-  "review_batch": null,
-  "shuffle_required": false,
-  "is_previous_year": false,
-  "exam_year": null
- },
- {
   "id": "JOBQ-N695",
   "exam_canonical": "ntrca",
   "subject_canonical": "General Knowledge",

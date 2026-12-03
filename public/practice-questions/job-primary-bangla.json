@@ -6,7 +6,7 @@
   "examBn": "প্রাথমিক শিক্ষক",
   "subject": "Bangla",
   "subjectBn": "বাংলা",
-  "count": 248,
+  "count": 241,
   "questions": [
     {
       "id": "JOBQ-I501",
@@ -1629,33 +1629,6 @@
       "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
     },
     {
-      "id": "JOBQ-I564",
-      "questionText": "'ঝাল' শব্দের বিপরীত শব্দ কোনটি?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "মিষ্টি"
-        },
-        {
-          "letter": "B",
-          "text": "ধনী"
-        },
-        {
-          "letter": "C",
-          "text": "কিছুই না"
-        },
-        {
-          "letter": "D",
-          "text": "ঘুমানো"
-        }
-      ],
-      "correctLetter": "A",
-      "explanation": "'ঝাল' শব্দের বিপরীত শব্দ হলো 'মিষ্টি'।",
-      "topic": "বিপরীত শব্দ",
-      "difficulty": "easy",
-      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
-    },
-    {
       "id": "JOBQ-I565",
       "questionText": "'তাজা' শব্দের বিপরীত শব্দ কোনটি?",
       "options": [
@@ -2218,33 +2191,6 @@
       ],
       "correctLetter": "A",
       "explanation": "'কুম্ভকর্ণের ঘুম' বলতে গভীর ঘুম বোঝায়।",
-      "topic": "বাগধারা",
-      "difficulty": "easy",
-      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
-    },
-    {
-      "id": "JOBQ-I586",
-      "questionText": "'গোঁফে তেল দেওয়া' বাগধারাটির অর্থ কী?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "শক্ত আঁকড়ে ধরা"
-        },
-        {
-          "letter": "B",
-          "text": "অহংকার করা"
-        },
-        {
-          "letter": "C",
-          "text": "অনধিকার চর্চা করা"
-        },
-        {
-          "letter": "D",
-          "text": "সর্বোচ্চ সম্মান"
-        }
-      ],
-      "correctLetter": "B",
-      "explanation": "'গোঁফে তেল দেওয়া' বাগধারার অর্থ: অহংকার করা।",
       "topic": "বাগধারা",
       "difficulty": "easy",
       "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
@@ -3541,33 +3487,6 @@
       ],
       "correctLetter": "C",
       "explanation": "যন্ত্র বা উপায় বোঝালে করণ কারক হয়।",
-      "topic": "কারক",
-      "difficulty": "easy",
-      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
-    },
-    {
-      "id": "JOBQ-I635",
-      "questionText": "'বিপদে মোরে রক্ষা করো।' — 'বিপদে' কোন কারক?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "করণ কারক"
-        },
-        {
-          "letter": "B",
-          "text": "অধিকরণ কারক"
-        },
-        {
-          "letter": "C",
-          "text": "কর্ম কারক"
-        },
-        {
-          "letter": "D",
-          "text": "অপাদান কারক"
-        }
-      ],
-      "correctLetter": "D",
-      "explanation": "বিপদ থেকে রক্ষা — বিচ্যুতি অর্থে অপাদান কারক।",
       "topic": "কারক",
       "difficulty": "easy",
       "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
@@ -5463,60 +5382,6 @@
       "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
     },
     {
-      "id": "JOBQ-P450",
-      "questionText": "'মা শিশুকে দুধ খাওয়ান' — 'শিশুকে' কোন কারক?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "কর্তৃ"
-        },
-        {
-          "letter": "B",
-          "text": "কর্ম"
-        },
-        {
-          "letter": "C",
-          "text": "করণ"
-        },
-        {
-          "letter": "D",
-          "text": "সম্প্রদান"
-        }
-      ],
-      "correctLetter": "B",
-      "explanation": "খাওয়ানোর কাজের বিষয় শিশু — কর্মকারক।",
-      "topic": "কারক",
-      "difficulty": "easy",
-      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
-    },
-    {
-      "id": "JOBQ-P451",
-      "questionText": "'আমি ঢাকা যাব' — 'ঢাকা' কোন কারক?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "অধিকরণ"
-        },
-        {
-          "letter": "B",
-          "text": "কর্ম"
-        },
-        {
-          "letter": "C",
-          "text": "করণ"
-        },
-        {
-          "letter": "D",
-          "text": "অপাদান"
-        }
-      ],
-      "correctLetter": "B",
-      "explanation": "গন্তব্য স্থান কর্মকারক হয়।",
-      "topic": "কারক",
-      "difficulty": "medium",
-      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
-    },
-    {
       "id": "JOBQ-P452",
       "questionText": "'গাছে ফুল ফুটেছে' — 'গাছে' কোন কারক?",
       "options": [
@@ -6256,38 +6121,6 @@
       }
     },
     {
-      "id": "JOBQ-0386",
-      "questionText": "বাংলা ভাষার জন্ম কোন শতকে বলে ধরা হয়?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "সপ্তম শতক"
-        },
-        {
-          "letter": "B",
-          "text": "দশম শতক"
-        },
-        {
-          "letter": "C",
-          "text": "পঞ্চদশ শতক"
-        },
-        {
-          "letter": "D",
-          "text": "অষ্টাদশ শতক"
-        }
-      ],
-      "correctLetter": "A",
-      "explanation": "বাংলা ভাষার জন্ম সপ্তম শতকের দিকে বলে ভাষাবিদরা মনে করেন।",
-      "topic": "বাংলা সাহিত্যের ইতিহাস",
-      "difficulty": "medium",
-      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
-      "aiCheck": {
-        "status": "ai-checked",
-        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
-        "checkedAt": "2026-11-30T01:22:10.615Z"
-      }
-    },
-    {
       "id": "JOBQ-0387",
       "questionText": "সূর্যোদয় শব্দের সন্ধি বিচ্ছেদ কোনটি?",
       "options": [
@@ -6664,38 +6497,6 @@
         "status": "ai-checked",
         "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
         "checkedAt": "2026-11-30T01:22:16.101Z"
-      }
-    },
-    {
-      "id": "JOBQ-0399",
-      "questionText": "'গরু' শব্দের বহুবচন কোনটি?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "গরুগুলো"
-        },
-        {
-          "letter": "B",
-          "text": "গরুটি"
-        },
-        {
-          "letter": "C",
-          "text": "গরুরা"
-        },
-        {
-          "letter": "D",
-          "text": "গরুগণ"
-        }
-      ],
-      "correctLetter": "A",
-      "explanation": "প্রাণীবাচক শব্দে বহুবচনে 'গুলো' ব্যবহৃত হয়: গরুগুলো।",
-      "topic": "বাংলা ব্যাকরণ — বচন",
-      "difficulty": "easy",
-      "source": "Government Primary School Teacher Recruitment Rules 2025, DPE (Schedule 2) — written 90: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
-      "aiCheck": {
-        "status": "ai-checked",
-        "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
-        "checkedAt": "2026-11-30T01:22:21.174Z"
       }
     },
     {

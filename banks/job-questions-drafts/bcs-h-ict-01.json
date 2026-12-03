@@ -1368,82 +1368,6 @@
   "exam_year": null
  },
  {
-  "id": "JOBQ-H706",
-  "exam_canonical": "bcs",
-  "subject_canonical": "ICT and Computer",
-  "subject_slug": "ict-computer",
-  "topic": "কম্পিউটার — ইতিহাস",
-  "difficulty": "easy",
-  "question": "প্রথম ইলেকট্রনিক কম্পিউটার ENIAC তৈরি হয় কত সালে?",
-  "options": [
-   "১৯৪৫ সালে",
-   "১৯৪৬ সালে",
-   "১৯৫০ সালে",
-   "১৯৩৯ সালে"
-  ],
-  "correct_index": 1,
-  "correct_answer": "১৯৪৬ সালে",
-  "explanation": "ENIAC ১৯৪৬ সালে তৈরি হয় এবং এটিকে প্রথম সাধারণ উদ্দেশ্যের ইলেকট্রনিক কম্পিউটার ধরা হয়।",
-  "source_status": "generic-textbook-mention-only",
-  "source_detail": "NCTB textbooks (Bangladesh and World Civilisation / Bangladesh Studies / General Science / ICT) and standard Bangladesh-studies references",
-  "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-  "tags": [
-   "bcs",
-   "ict",
-   "ict-computer",
-   "jobq-h"
-  ],
-  "source_stream": "bcs",
-  "source_file": "bcs-h-ict-01.json",
-  "applies_to": [
-   "bcs"
-  ],
-  "review_verdict": "NEEDS-REVIEW",
-  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
-  "review_batch": null,
-  "shuffle_required": false,
-  "is_previous_year": false,
-  "exam_year": null
- },
- {
-  "id": "JOBQ-H707",
-  "exam_canonical": "bcs",
-  "subject_canonical": "ICT and Computer",
-  "subject_slug": "ict-computer",
-  "topic": "কম্পিউটার — ইতিহাস",
-  "difficulty": "medium",
-  "question": "প্রথম ইলেকট্রনিক কম্পিউটারের নাম কী?",
-  "options": [
-   "IBM 360",
-   "ENIAC",
-   "UNIVAC",
-   "EDVAC"
-  ],
-  "correct_index": 1,
-  "correct_answer": "ENIAC",
-  "explanation": "ENIAC (১৯৪৫) প্রথম সাধারণ উদ্দেশ্যের ইলেকট্রনিক কম্পিউটার।",
-  "source_status": "generic-textbook-mention-only",
-  "source_detail": "NCTB textbooks (Bangladesh and World Civilisation / Bangladesh Studies / General Science / ICT) and standard Bangladesh-studies references",
-  "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-  "tags": [
-   "bcs",
-   "ict",
-   "ict-computer",
-   "jobq-h"
-  ],
-  "source_stream": "bcs",
-  "source_file": "bcs-h-ict-01.json",
-  "applies_to": [
-   "bcs"
-  ],
-  "review_verdict": "NEEDS-REVIEW",
-  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
-  "review_batch": null,
-  "shuffle_required": false,
-  "is_previous_year": false,
-  "exam_year": null
- },
- {
   "id": "JOBQ-H708",
   "exam_canonical": "bcs",
   "subject_canonical": "ICT and Computer",
@@ -2774,44 +2698,6 @@
   "exam_year": null
  },
  {
-  "id": "JOBQ-H743",
-  "exam_canonical": "bcs",
-  "subject_canonical": "ICT and Computer",
-  "subject_slug": "ict-computer",
-  "topic": "নেটওয়ার্ক — বেতার",
-  "difficulty": "medium",
-  "question": "Wi-Fi-এর পূর্ণরূপ কী?",
-  "options": [
-   "Wireless File",
-   "Wireless Fidelity",
-   "Wireless Function",
-   "Wide Fidelity"
-  ],
-  "correct_index": 1,
-  "correct_answer": "Wireless Fidelity",
-  "explanation": "Wi-Fi = Wireless Fidelity।",
-  "source_status": "generic-textbook-mention-only",
-  "source_detail": "NCTB textbooks (Bangladesh and World Civilisation / Bangladesh Studies / General Science / ICT) and standard Bangladesh-studies references",
-  "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-  "tags": [
-   "bcs",
-   "ict",
-   "ict-computer",
-   "jobq-h"
-  ],
-  "source_stream": "bcs",
-  "source_file": "bcs-h-ict-01.json",
-  "applies_to": [
-   "bcs"
-  ],
-  "review_verdict": "NEEDS-REVIEW",
-  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
-  "review_batch": null,
-  "shuffle_required": false,
-  "is_previous_year": false,
-  "exam_year": null
- },
- {
   "id": "JOBQ-H744",
   "exam_canonical": "bcs",
   "subject_canonical": "ICT and Computer",
@@ -3968,44 +3854,6 @@
   "correct_index": 1,
   "correct_answer": "হার্ড ডিস্ক",
   "explanation": "হার্ড ডিস্কে তথ্য স্থায়ীভাবে সংরক্ষিত থাকে; বিদ্যুৎ বন্ধ হলেও তা মুছে যায় না।",
-  "source_status": "generic-textbook-mention-only",
-  "source_detail": "NCTB textbooks (Bangladesh and World Civilisation / Bangladesh Studies / General Science / ICT) and standard Bangladesh-studies references",
-  "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",
-  "tags": [
-   "bcs",
-   "ict",
-   "ict-computer",
-   "jobq-h"
-  ],
-  "source_stream": "bcs",
-  "source_file": "bcs-h-ict-01.json",
-  "applies_to": [
-   "bcs"
-  ],
-  "review_verdict": "NEEDS-REVIEW",
-  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
-  "review_batch": null,
-  "shuffle_required": false,
-  "is_previous_year": false,
-  "exam_year": null
- },
- {
-  "id": "JOBQ-H775",
-  "exam_canonical": "bcs",
-  "subject_canonical": "ICT and Computer",
-  "subject_slug": "ict-computer",
-  "topic": "কম্পিউটার — CPU",
-  "difficulty": "medium",
-  "question": "কম্পিউটারের গতি মাপার একক কী?",
-  "options": [
-   "ওয়াট",
-   "হার্টজ",
-   "বাইট",
-   "বিট"
-  ],
-  "correct_index": 1,
-  "correct_answer": "হার্টজ",
-  "explanation": "CPU-এর গতি হার্টজ (GHz) এককে মাপা হয়।",
   "source_status": "generic-textbook-mention-only",
   "source_detail": "NCTB textbooks (Bangladesh and World Civilisation / Bangladesh Studies / General Science / ICT) and standard Bangladesh-studies references",
   "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer",

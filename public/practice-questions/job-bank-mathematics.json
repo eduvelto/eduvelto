@@ -6,7 +6,7 @@
   "examBn": "ব্যাংক",
   "subject": "Mathematics",
   "subjectBn": "গণিত",
-  "count": 292,
+  "count": 290,
   "questions": [
     {
       "id": "JOBQ-I241",
@@ -6032,33 +6032,6 @@
       "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
     },
     {
-      "id": "PYQ-BANK-2025-052",
-      "questionText": "If measures of the angles in a triangle are in the ratio of 1:26, then the degree in the largest angle:",
-      "options": [
-        {
-          "letter": "A",
-          "text": "20 ডিগ্রি"
-        },
-        {
-          "letter": "B",
-          "text": "40 ডিগ্রি"
-        },
-        {
-          "letter": "C",
-          "text": "90 ডিগ্রি"
-        },
-        {
-          "letter": "D",
-          "text": "120 ডিগ্রি"
-        }
-      ],
-      "correctLetter": "D",
-      "explanation": "কোণগুলোর অনুপাত ১:২:৬ ধরলে মোট ৯ ভাগ; এক ভাগ ১৮০/৯=২০°, বৃহত্তম কোণ ৬×২০°=১২০°।",
-      "topic": "mathematics",
-      "difficulty": "medium",
-      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
-    },
-    {
       "id": "PYQ-BANK-2025-053",
       "questionText": "A can do a work in 20 days, and B in 30 days. They work together for 6 days. How much of the work is left?",
       "options": [
@@ -6135,33 +6108,6 @@
       ],
       "correctLetter": "A",
       "explanation": "(x+y)²=x²+2xy+y²=২৫, তাই x+y=±৫।",
-      "topic": "mathematics",
-      "difficulty": "medium",
-      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
-    },
-    {
-      "id": "PYQ-BANK-2025-056",
-      "questionText": "If a right-angled isosceles triangle has base 4cm, then height is:",
-      "options": [
-        {
-          "letter": "A",
-          "text": "2cm"
-        },
-        {
-          "letter": "B",
-          "text": "4cm"
-        },
-        {
-          "letter": "C",
-          "text": "6cm"
-        },
-        {
-          "letter": "D",
-          "text": "8cm"
-        }
-      ],
-      "correctLetter": "B",
-      "explanation": "সমকোণী সমদ্বিবাহু ত্রিভুজের দুই বাহু সমান; ভূমি ৪ সেমি হলে উচ্চতাও ৪ সেমি।",
       "topic": "mathematics",
       "difficulty": "medium",
       "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"

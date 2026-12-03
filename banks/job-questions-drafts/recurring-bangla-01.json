@@ -1947,49 +1947,6 @@
   "exam_year": null
  },
  {
-  "id": "JOBQ-R053",
-  "exam_canonical": "shared-pool",
-  "subject_canonical": "Bangla",
-  "subject_slug": "bangla",
-  "topic": "সাহিত্য — ভাষা আন্দোলন",
-  "difficulty": "medium",
-  "question": "'একুশে ফেব্রুয়ারি' কবিতার রচয়িতা কে?",
-  "options": [
-   "আল মাহমুদ",
-   "শামসুর রাহমান",
-   "আলাউদ্দিন আল আজাদ",
-   "হাসান হাফিজুর রহমান"
-  ],
-  "correct_index": 0,
-  "correct_answer": "আল মাহমুদ",
-  "explanation": "'একুশে ফেব্রুয়ারি' (১৯৫২) কবিতার রচয়িতা আল মাহমুদ।",
-  "source_status": "generic-textbook-mention-only",
-  "source_detail": "NCTB Class 9-10 Bangla Bhashar Byakaran O Nirmiti and Class 11-12 Bangla textbooks (NCTB); standard Bangla literary histories",
-  "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer",
-  "tags": [
-   "bangla",
-   "language-movement",
-   "literature",
-   "shared-pool"
-  ],
-  "source_stream": "recurring",
-  "source_file": "recurring-bangla-01.json",
-  "applies_to": [
-   "bcs",
-   "bank",
-   "primary",
-   "ntrca",
-   "grade11-20",
-   "ministries"
-  ],
-  "review_verdict": "NEEDS-REVIEW",
-  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
-  "review_batch": null,
-  "shuffle_required": false,
-  "is_previous_year": false,
-  "exam_year": null
- },
- {
   "id": "JOBQ-R054",
   "exam_canonical": "shared-pool",
   "subject_canonical": "Bangla",
@@ -2223,48 +2180,6 @@
   "tags": [
    "bangla",
    "gender",
-   "shared-pool"
-  ],
-  "source_stream": "recurring",
-  "source_file": "recurring-bangla-01.json",
-  "applies_to": [
-   "bcs",
-   "bank",
-   "primary",
-   "ntrca",
-   "grade11-20",
-   "ministries"
-  ],
-  "review_verdict": "NEEDS-REVIEW",
-  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
-  "review_batch": null,
-  "shuffle_required": false,
-  "is_previous_year": false,
-  "exam_year": null
- },
- {
-  "id": "JOBQ-R060",
-  "exam_canonical": "shared-pool",
-  "subject_canonical": "Bangla",
-  "subject_slug": "bangla",
-  "topic": "ব্যাকরণ — লিঙ্গ ও বচন",
-  "difficulty": "easy",
-  "question": "'বালক' শব্দের বহুবচন কোনটি?",
-  "options": [
-   "বালকগণ",
-   "বালকেরা",
-   "বালকসমূহ",
-   "বালকবৃন্দ"
-  ],
-  "correct_index": 1,
-  "correct_answer": "বালকেরা",
-  "explanation": "প্রাণিবাচক শব্দের বহুবচনে 'রা/এরা' যুক্ত হয় — 'বালকেরা'।",
-  "source_status": "generic-textbook-mention-only",
-  "source_detail": "NCTB Class 9-10 Bangla Bhashar Byakaran O Nirmiti and Class 11-12 Bangla textbooks (NCTB); standard Bangla literary histories",
-  "syllabus_source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer",
-  "tags": [
-   "bangla",
-   "number",
    "shared-pool"
   ],
   "source_stream": "recurring",

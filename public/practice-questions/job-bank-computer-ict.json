@@ -6,7 +6,7 @@
   "examBn": "ব্যাংক",
   "subject": "computer-ict",
   "subjectBn": "computer-ict",
-  "count": 37,
+  "count": 36,
   "questions": [
     {
       "id": "PYQ-BANK-2024-087",
@@ -58,33 +58,6 @@
       ],
       "correctLetter": "A",
       "explanation": "OMR-এর পূর্ণরূপ Optical Mark Reader।",
-      "topic": "computer-ict",
-      "difficulty": "medium",
-      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
-    },
-    {
-      "id": "PYQ-BANK-2024-089",
-      "questionText": "———-is the common language for Al.",
-      "options": [
-        {
-          "letter": "A",
-          "text": "Lisp"
-        },
-        {
-          "letter": "B",
-          "text": "Java"
-        },
-        {
-          "letter": "C",
-          "text": "PHP"
-        },
-        {
-          "letter": "D",
-          "text": "Python"
-        }
-      ],
-      "correctLetter": "D",
-      "explanation": "বর্তমানে AI-এর কাজে সবচেয়ে প্রচলিত ভাষা Python।",
       "topic": "computer-ict",
       "difficulty": "medium",
       "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
