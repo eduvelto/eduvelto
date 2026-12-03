@@ -137,6 +137,32 @@ import { sentenceCounterSpec } from './sentenceCounter';
 import { screenSizeCalculatorSpec } from './screenSizeCalculator';
 import { zodiacSignCalculatorSpec } from './zodiacSignCalculator';
 import { numerologyCalculatorSpec } from './numerologyCalculator';
+// Tools Batch 06 (3 Dec 2026): finance / BD govt / utility / dev specs.
+import { loanAffordabilityCalculatorSpec } from './loanAffordabilityCalculator';
+import { creditCardEmiCalculatorSpec } from './creditCardEmiCalculator';
+import { futureValueCalculatorSpec } from './futureValueCalculator';
+import { presentValueCalculatorSpec } from './presentValueCalculator';
+import { effectiveAnnualRateCalculatorSpec } from './effectiveAnnualRateCalculator';
+import { vehicleTaxCalculatorSpec } from './vehicleTaxCalculator';
+import { landTaxCalculatorSpec } from './landTaxCalculator';
+import { drivingLicenceFeeCalculatorSpec } from './drivingLicenceFeeCalculator';
+import { electricityUnitCalculatorSpec } from './electricityUnitCalculator';
+import { acTonnageCalculatorSpec } from './acTonnageCalculator';
+import { steelWeightCalculatorSpec } from './steelWeightCalculator';
+import { emailValidatorSpec } from './emailValidator';
+// Tools Batch 06 (3 Dec 2026): health / education / fun / sports / dev specs.
+import { pregnancyWeekCalculatorSpec } from './pregnancyWeekCalculator';
+import { diabetesRiskCalculatorSpec } from './diabetesRiskCalculator';
+import { marksPercentageCalculatorSpec } from './marksPercentageCalculator';
+import { gradePointCalculatorSpec } from './gradePointCalculator';
+import { percentageToGpaCalculatorSpec } from './percentageToGpaCalculator';
+import { cgpaCalculatorSpec } from './cgpaCalculator';
+import { chineseZodiacCalculatorSpec } from './chineseZodiacCalculator';
+import { friendshipCalculatorSpec } from './friendshipCalculator';
+import { fitraCalculatorSpec } from './fitraCalculator';
+import { cricketRunRateCalculatorSpec } from './cricketRunRateCalculator';
+import { cricketStrikeRateCalculatorSpec } from './cricketStrikeRateCalculator';
+import { phoneNumberValidatorSpec } from './phoneNumberValidator';
 
 export const GENERATED_TOOL_SPECS: GeneratedToolSpec[] = [
   percentageCalculatorSpec,
@@ -259,6 +285,31 @@ export const GENERATED_TOOL_SPECS: GeneratedToolSpec[] = [
   screenSizeCalculatorSpec,
   zodiacSignCalculatorSpec,
   numerologyCalculatorSpec,
+  // Tools Batch 06 (3 Dec 2026).
+  loanAffordabilityCalculatorSpec,
+  creditCardEmiCalculatorSpec,
+  futureValueCalculatorSpec,
+  presentValueCalculatorSpec,
+  effectiveAnnualRateCalculatorSpec,
+  vehicleTaxCalculatorSpec,
+  landTaxCalculatorSpec,
+  drivingLicenceFeeCalculatorSpec,
+  electricityUnitCalculatorSpec,
+  acTonnageCalculatorSpec,
+  steelWeightCalculatorSpec,
+  emailValidatorSpec,
+  pregnancyWeekCalculatorSpec,
+  diabetesRiskCalculatorSpec,
+  marksPercentageCalculatorSpec,
+  gradePointCalculatorSpec,
+  percentageToGpaCalculatorSpec,
+  cgpaCalculatorSpec,
+  chineseZodiacCalculatorSpec,
+  friendshipCalculatorSpec,
+  fitraCalculatorSpec,
+  cricketRunRateCalculatorSpec,
+  cricketStrikeRateCalculatorSpec,
+  phoneNumberValidatorSpec,
 ];
 
 export function generatedToolBySlug(slug: string): GeneratedToolSpec | undefined {
