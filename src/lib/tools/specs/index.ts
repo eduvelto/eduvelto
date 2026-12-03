@@ -112,6 +112,31 @@ import { medicineDosageCalculatorSpec } from './medicineDosageCalculator';
 import { restingHeartRateCheckerSpec } from './restingHeartRateChecker';
 import { revisionSchedulerSpec } from './revisionScheduler';
 import { assignmentWorkloadPlannerSpec } from './assignmentWorkloadPlanner';
+// Tools Batch 05 (3 Dec 2026): finance / dev / health / text specs.
+import { fixedDepositCalculatorSpec } from './fixedDepositCalculator';
+import { recurringDepositCalculatorSpec } from './recurringDepositCalculator';
+import { sanchayapatraCalculatorSpec } from './sanchayapatraCalculator';
+import { homeLoanEmiCalculatorSpec } from './homeLoanEmiCalculator';
+import { carLoanEmiCalculatorSpec } from './carLoanEmiCalculator';
+import { personalLoanEmiCalculatorSpec } from './personalLoanEmiCalculator';
+import { bikeLoanEmiCalculatorSpec } from './bikeLoanEmiCalculator';
+import { receiptMakerSpec } from './receiptMaker';
+import { rentReceiptGeneratorSpec } from './rentReceiptGenerator';
+import { isbnValidatorSpec } from './isbnValidator';
+import { ibanValidatorSpec } from './ibanValidator';
+import { imeiCheckerSpec } from './imeiChecker';
+import { periodTrackerSpec } from './periodTracker';
+import { conceptionDateCalculatorSpec } from './conceptionDateCalculator';
+import { babyAgeCalculatorSpec } from './babyAgeCalculator';
+import { babyNameGeneratorSpec } from './babyNameGenerator';
+import { finalGradeCalculatorSpec } from './finalGradeCalculator';
+import { readingSpeedCalculatorSpec } from './readingSpeedCalculator';
+import { readabilityScoreCalculatorSpec } from './readabilityScoreCalculator';
+import { syllableCounterSpec } from './syllableCounter';
+import { sentenceCounterSpec } from './sentenceCounter';
+import { screenSizeCalculatorSpec } from './screenSizeCalculator';
+import { zodiacSignCalculatorSpec } from './zodiacSignCalculator';
+import { numerologyCalculatorSpec } from './numerologyCalculator';
 
 export const GENERATED_TOOL_SPECS: GeneratedToolSpec[] = [
   percentageCalculatorSpec,
@@ -210,6 +235,30 @@ export const GENERATED_TOOL_SPECS: GeneratedToolSpec[] = [
   restingHeartRateCheckerSpec,
   revisionSchedulerSpec,
   assignmentWorkloadPlannerSpec,
+  fixedDepositCalculatorSpec,
+  recurringDepositCalculatorSpec,
+  sanchayapatraCalculatorSpec,
+  homeLoanEmiCalculatorSpec,
+  carLoanEmiCalculatorSpec,
+  personalLoanEmiCalculatorSpec,
+  bikeLoanEmiCalculatorSpec,
+  receiptMakerSpec,
+  rentReceiptGeneratorSpec,
+  isbnValidatorSpec,
+  ibanValidatorSpec,
+  imeiCheckerSpec,
+  periodTrackerSpec,
+  conceptionDateCalculatorSpec,
+  babyAgeCalculatorSpec,
+  babyNameGeneratorSpec,
+  finalGradeCalculatorSpec,
+  readingSpeedCalculatorSpec,
+  readabilityScoreCalculatorSpec,
+  syllableCounterSpec,
+  sentenceCounterSpec,
+  screenSizeCalculatorSpec,
+  zodiacSignCalculatorSpec,
+  numerologyCalculatorSpec,
 ];
 
 export function generatedToolBySlug(slug: string): GeneratedToolSpec | undefined {

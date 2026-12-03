@@ -1,0 +1,123 @@
+// Eduvelto — Bike Loan EMI Calculator (generated tool, tools-generator batch 05, 3 Dec 2026).
+//
+// Reducing-balance EMI: EMI = P × r × (1+r)^n ÷ ((1+r)^n − 1),
+// r = annual rate ÷ 12 ÷ 100, n = tenure in months. Standard EMI
+// formula used by banks for two-wheeler loans (tenure usually 1–5 years,
+// smaller principals than car loans).
+import type { GeneratedToolSpec } from './types';
+
+function fmt(n: number): string {
+  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+}
+
+export const bikeLoanEmiCalculatorSpec: GeneratedToolSpec = {
+  slug: 'bike-loan-emi-calculator',
+  category: 'finance',
+  titleBn: 'বাইক ঋণ ইএমআই ক্যালকুলেটর',
+  titleEn: 'Bike Loan EMI Calculator',
+  descriptionBn: 'মোটরবাইক ঋণের পরিমাণ, সুদের হার ও মেয়াদ থেকে মাসিক ইএমআই ও মোট সুদ হিসাব করুন।',
+  descriptionEn: 'Work out the monthly EMI and total interest on a bike loan from the amount, rate and tenure.',
+  crumbBn: 'বাইক ঋণ ইএমআই',
+  crumbEn: 'Bike Loan EMI',
+  relatedSlugs: ['auto-loan-calculator', 'loan-emi-calculator', 'loan-eligibility-calculator'],
+  icon: 'bolt',
+  keywords: [
+    'bike loan emi calculator', 'motorcycle loan monthly payment', 'two wheeler loan emi',
+    'বাইক ঋণ ইএমআই ক্যালকুলেটর', 'মোটরবাইক লোন কিস্তি', 'বাইক লোন হিসাব',
+  ],
+  sourceNote: {
+    bn: 'সূত্র: EMI = P·r·(1+r)^n ÷ ((1+r)^n − 1) — হ্রাসমান জের পদ্ধতি; পরিমাণ, হার ও মেয়াদ আপনার দেওয়া (ডিসেম্বর ২০২৬)।',
+    en: 'Formula: EMI = P·r·(1+r)^n ÷ ((1+r)^n − 1) — reducing-balance method; the amount, rate and tenure are yours (December 2026).',
+  },
+  fields: [
+    {
+      key: 'loanAmount',
+      kind: 'number',
+      label: { bn: 'ঋণের পরিমাণ (টাকা)', en: 'Loan amount (BDT)' },
+      min: 10000,
+      max: 1000000,
+      step: 5000,
+      defaultValue: 180000,
+    },
+    {
+      key: 'annualRate',
+      kind: 'number',
+      label: { bn: 'বার্ষিক সুদের হার (%)', en: 'Annual interest rate (%)' },
+      min: 0,
+      max: 30,
+      step: 0.1,
+      defaultValue: 13,
+    },
+    {
+      key: 'tenureYears',
+      kind: 'number',
+      label: { bn: 'মেয়াদ (বছর)', en: 'Tenure (years)' },
+      min: 1,
+      max: 5,
+      step: 1,
+      defaultValue: 3,
+    },
+  ],
+  example: { inputs: { loanAmount: 180000, annualRate: 13, tenureYears: 3 }, headline: '৳6,064.91' },
+  compute: (inputs) => {
+    const loan = Number(inputs.loanAmount);
+    const rate = Number(inputs.annualRate);
+    const years = Number(inputs.tenureYears);
+    if (!Number.isFinite(loan) || !Number.isFinite(rate) || !Number.isFinite(years)) {
+      return {
+        ok: false,
+        error: {
+          bn: 'ঋণের পরিমাণ, সুদের হার ও মেয়াদ ঠিকভাবে বসান।',
+          en: 'Enter the loan amount, interest rate and tenure correctly.',
+        },
+      };
+    }
+    if (loan <= 0) {
+      return {
+        ok: false,
+        error: {
+          bn: 'ঋণের পরিমাণ ০ টাকার বেশি হতে হবে।',
+          en: 'The loan amount must be more than ৳0.',
+        },
+      };
+    }
+    if (rate < 0 || rate > 30) {
+      return {
+        ok: false,
+        error: {
+          bn: 'সুদের হার ০% থেকে ৩০%-এর মধ্যে হতে হবে।',
+          en: 'The interest rate must be between 0% and 30%.',
+        },
+      };
+    }
+    if (years < 1 || years > 5) {
+      return {
+        ok: false,
+        error: {
+          bn: 'বাইক ঋণের মেয়াদ ১ থেকে ৫ বছরের মধ্যে হতে হবে।',
+          en: 'A bike loan tenure must be between 1 and 5 years.',
+        },
+      };
+    }
+    const months = years * 12;
+    const r = rate / 12 / 100;
+    const emi = r === 0 ? loan / months : (loan * r * Math.pow(1 + r, months)) / (Math.pow(1 + r, months) - 1);
+    const totalPaid = emi * months;
+    const totalInterest = totalPaid - loan;
+    return {
+      ok: true,
+      headline: `৳${fmt(emi)}`,
+      headlineLabel: { bn: 'মাসিক ইএমআই', en: 'Monthly EMI' },
+      tiles: [
+        { label: { bn: 'মোট সুদ', en: 'Total interest' }, value: `৳${fmt(totalInterest)}` },
+        { label: { bn: 'মোট পরিশোধ', en: 'Total repayment' }, value: `৳${fmt(totalPaid)}` },
+        { label: { bn: 'কিস্তির সংখ্যা', en: 'Instalments' }, value: `${fmt(months)}` },
+      ],
+      note: {
+        bn: 'ডাউন পেমেন্ট বেশি দিলে ঋণ ও ইএমআই কমে যায়। বাইকের দামের সঙ্গে রেজিস্ট্রেশন ও বীমার খরচও হিসাবে রাখুন — সেগুলো সাধারণত ঋণে ধরা হয় না।',
+        en: 'A bigger down payment means a smaller loan and EMI. Remember registration and insurance costs on top of the bike’s price — they are usually not part of the loan.',
+      },
+      copyText: `Bike loan EMI: ৳${fmt(emi)}/month — ৳${fmt(loan)} at ${fmt(rate)}% for ${fmt(years)} years (total interest ৳${fmt(totalInterest)}, total repayment ৳${fmt(totalPaid)}).`,
+    };
+  },
+};

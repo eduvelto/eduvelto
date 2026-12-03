@@ -1,0 +1,122 @@
+// Eduvelto — Car Loan EMI Calculator (generated tool, tools-generator batch 05, 3 Dec 2026).
+//
+// Reducing-balance EMI: EMI = P × r × (1+r)^n ÷ ((1+r)^n − 1),
+// r = annual rate ÷ 12 ÷ 100, n = tenure in months. Standard EMI
+// formula used by banks for car loans (tenure usually 1–7 years).
+import type { GeneratedToolSpec } from './types';
+
+function fmt(n: number): string {
+  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+}
+
+export const carLoanEmiCalculatorSpec: GeneratedToolSpec = {
+  slug: 'car-loan-emi-calculator',
+  category: 'finance',
+  titleBn: 'গাড়ির ঋণ ইএমআই ক্যালকুলেটর',
+  titleEn: 'Car Loan EMI Calculator',
+  descriptionBn: 'গাড়ির ঋণের পরিমাণ, সুদের হার ও মেয়াদ থেকে মাসিক ইএমআই ও মোট সুদ হিসাব করুন।',
+  descriptionEn: 'Work out the monthly EMI and total interest on a car loan from the amount, rate and tenure.',
+  crumbBn: 'গাড়ির ঋণ ইএমআই',
+  crumbEn: 'Car Loan EMI',
+  relatedSlugs: ['auto-loan-calculator', 'loan-emi-calculator', 'loan-emi-comparison-calculator'],
+  icon: 'calculator',
+  keywords: [
+    'car loan emi calculator', 'auto loan monthly payment', 'vehicle loan emi',
+    'গাড়ির ঋণ ইএমআই ক্যালকুলেটর', 'গাড়ির লোন কিস্তি', 'অটো লোন হিসাব',
+  ],
+  sourceNote: {
+    bn: 'সূত্র: EMI = P·r·(1+r)^n ÷ ((1+r)^n − 1) — হ্রাসমান জের পদ্ধতি; পরিমাণ, হার ও মেয়াদ আপনার দেওয়া (ডিসেম্বর ২০২৬)।',
+    en: 'Formula: EMI = P·r·(1+r)^n ÷ ((1+r)^n − 1) — reducing-balance method; the amount, rate and tenure are yours (December 2026).',
+  },
+  fields: [
+    {
+      key: 'loanAmount',
+      kind: 'number',
+      label: { bn: 'ঋণের পরিমাণ (টাকা)', en: 'Loan amount (BDT)' },
+      min: 50000,
+      max: 10000000,
+      step: 10000,
+      defaultValue: 1200000,
+    },
+    {
+      key: 'annualRate',
+      kind: 'number',
+      label: { bn: 'বার্ষিক সুদের হার (%)', en: 'Annual interest rate (%)' },
+      min: 0,
+      max: 25,
+      step: 0.1,
+      defaultValue: 11,
+    },
+    {
+      key: 'tenureYears',
+      kind: 'number',
+      label: { bn: 'মেয়াদ (বছর)', en: 'Tenure (years)' },
+      min: 1,
+      max: 7,
+      step: 1,
+      defaultValue: 5,
+    },
+  ],
+  example: { inputs: { loanAmount: 1200000, annualRate: 11, tenureYears: 5 }, headline: '৳26,090.91' },
+  compute: (inputs) => {
+    const loan = Number(inputs.loanAmount);
+    const rate = Number(inputs.annualRate);
+    const years = Number(inputs.tenureYears);
+    if (!Number.isFinite(loan) || !Number.isFinite(rate) || !Number.isFinite(years)) {
+      return {
+        ok: false,
+        error: {
+          bn: 'ঋণের পরিমাণ, সুদের হার ও মেয়াদ ঠিকভাবে বসান।',
+          en: 'Enter the loan amount, interest rate and tenure correctly.',
+        },
+      };
+    }
+    if (loan <= 0) {
+      return {
+        ok: false,
+        error: {
+          bn: 'ঋণের পরিমাণ ০ টাকার বেশি হতে হবে।',
+          en: 'The loan amount must be more than ৳0.',
+        },
+      };
+    }
+    if (rate < 0 || rate > 25) {
+      return {
+        ok: false,
+        error: {
+          bn: 'সুদের হার ০% থেকে ২৫%-এর মধ্যে হতে হবে।',
+          en: 'The interest rate must be between 0% and 25%.',
+        },
+      };
+    }
+    if (years < 1 || years > 7) {
+      return {
+        ok: false,
+        error: {
+          bn: 'গাড়ির ঋণের মেয়াদ ১ থেকে ৭ বছরের মধ্যে হতে হবে।',
+          en: 'A car loan tenure must be between 1 and 7 years.',
+        },
+      };
+    }
+    const months = years * 12;
+    const r = rate / 12 / 100;
+    const emi = r === 0 ? loan / months : (loan * r * Math.pow(1 + r, months)) / (Math.pow(1 + r, months) - 1);
+    const totalPaid = emi * months;
+    const totalInterest = totalPaid - loan;
+    return {
+      ok: true,
+      headline: `৳${fmt(emi)}`,
+      headlineLabel: { bn: 'মাসিক ইএমআই', en: 'Monthly EMI' },
+      tiles: [
+        { label: { bn: 'মোট সুদ', en: 'Total interest' }, value: `৳${fmt(totalInterest)}` },
+        { label: { bn: 'মোট পরিশোধ', en: 'Total repayment' }, value: `৳${fmt(totalPaid)}` },
+        { label: { bn: 'কিস্তির সংখ্যা', en: 'Instalments' }, value: `${fmt(months)}` },
+      ],
+      note: {
+        bn: 'ডাউন পেমেন্ট যত বেশি দেবেন, ঋণ ও ইএমআই তত কম হবে। গাড়ির ঋণে ব্যাংক সাধারণত গাড়ির দামের ৭০–৮০% পর্যন্ত ঋণ দেয়।',
+        en: 'A bigger down payment means a smaller loan and a smaller EMI. Banks usually lend up to 70–80% of a car’s price.',
+      },
+      copyText: `Car loan EMI: ৳${fmt(emi)}/month — ৳${fmt(loan)} at ${fmt(rate)}% for ${fmt(years)} years (total interest ৳${fmt(totalInterest)}, total repayment ৳${fmt(totalPaid)}).`,
+    };
+  },
+};
