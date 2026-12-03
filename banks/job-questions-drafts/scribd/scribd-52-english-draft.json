@@ -1,0 +1,77 @@
+[
+  {
+    "id": "PYQ-SCRIBD-ENG-328",
+    "exam_canonical": "ministries",
+    "subject_canonical": "english",
+    "topic": "English",
+    "difficulty": "medium",
+    "question": "Three fourths of the work ___ finished.",
+    "options": [
+      "have been",
+      "had",
+      "has been",
+      "were"
+    ],
+    "correct_index": 2,
+    "explanation": "'Three fourths of the work has been finished' — 'three fourths' takes a singular verb.",
+    "syllabus_source": "বাংলাদেশ সুপ্রীম কোর্ট অফিস সহকারী, 22.11.2025",
+    "source_detail": "বাংলাদেশ সুপ্রীম কোর্ট, অফিস সহকারী, 22.11.2025 — question 1 (book p. 456)",
+    "source": "বাংলাদেশ সুপ্রীম কোর্ট, অফিস সহকারী, 22.11.2025 — Recent Job Solution 2026 (Recent Publication, 17th ed, Jan 2026), via Scribd document 1040706601 (https://www.scribd.com/document/1040706601/Recent-job-solution-2026)",
+    "source_status": "mirror-not-official",
+    "source_note": "Mirror of a published exam question (PYQ) from the Scribd book 'Recent Job Solution 2026'. The question text and key are taken from the book; the explanation is AI-drafted and unverified, never copied from the book's Solution. Practice only, never Verified.",
+    "review_verdict": "NEEDS-REVIEW",
+    "is_previous_year": true,
+    "exam_year": 2025,
+    "explanation_source": "ai-drafted-2026-12-03-unverified"
+  },
+  {
+    "id": "PYQ-SCRIBD-ENG-329",
+    "exam_canonical": "ministries",
+    "subject_canonical": "english",
+    "topic": "English",
+    "difficulty": "medium",
+    "question": "Synonym of the word ‘Obsolete’",
+    "options": [
+      "Useful",
+      "Outdated",
+      "Modern",
+      "Logical"
+    ],
+    "correct_index": 1,
+    "explanation": "'Obsolete' means outdated.",
+    "syllabus_source": "বাংলাদেশ সুপ্রীম কোর্ট অফিস সহকারী, 22.11.2025",
+    "source_detail": "বাংলাদেশ সুপ্রীম কোর্ট, অফিস সহকারী, 22.11.2025 — question 2 (book p. 456)",
+    "source": "বাংলাদেশ সুপ্রীম কোর্ট, অফিস সহকারী, 22.11.2025 — Recent Job Solution 2026 (Recent Publication, 17th ed, Jan 2026), via Scribd document 1040706601 (https://www.scribd.com/document/1040706601/Recent-job-solution-2026)",
+    "source_status": "mirror-not-official",
+    "source_note": "Mirror of a published exam question (PYQ) from the Scribd book 'Recent Job Solution 2026'. The question text and key are taken from the book; the explanation is AI-drafted and unverified, never copied from the book's Solution. Practice only, never Verified.",
+    "review_verdict": "NEEDS-REVIEW",
+    "is_previous_year": true,
+    "exam_year": 2025,
+    "explanation_source": "ai-drafted-2026-12-03-unverified"
+  },
+  {
+    "id": "PYQ-SCRIBD-ENG-330",
+    "exam_canonical": "ministries",
+    "subject_canonical": "english",
+    "topic": "English",
+    "difficulty": "medium",
+    "question": "‘Adonais’ is an elegy on the death of-",
+    "options": [
+      "John Milton",
+      "S. T. Coleridge",
+      "John Keats",
+      "Lord Byron"
+    ],
+    "correct_index": 2,
+    "explanation": "Shelley's 'Adonais' is an elegy on the death of John Keats.",
+    "syllabus_source": "বাংলাদেশ সুপ্রীম কোর্ট অফিস সহকারী, 22.11.2025",
+    "source_detail": "বাংলাদেশ সুপ্রীম কোর্ট, অফিস সহকারী, 22.11.2025 — question 7 (book p. 456)",
+    "source": "বাংলাদেশ সুপ্রীম কোর্ট, অফিস সহকারী, 22.11.2025 — Recent Job Solution 2026 (Recent Publication, 17th ed, Jan 2026), via Scribd document 1040706601 (https://www.scribd.com/document/1040706601/Recent-job-solution-2026)",
+    "source_status": "mirror-not-official",
+    "source_note": "Mirror of a published exam question (PYQ) from the Scribd book 'Recent Job Solution 2026'. The question text and key are taken from the book; the explanation is AI-drafted and unverified, never copied from the book's Solution. Practice only, never Verified.",
+    "review_verdict": "NEEDS-REVIEW",
+    "is_previous_year": true,
+    "exam_year": 2025,
+    "explanation_source": "ai-drafted-2026-12-03-unverified"
+  }
+]

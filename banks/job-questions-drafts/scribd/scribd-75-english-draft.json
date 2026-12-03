@@ -1,0 +1,77 @@
+[
+  {
+    "id": "PYQ-SCRIBD-ENG-456",
+    "exam_canonical": "ntrca",
+    "subject_canonical": "english",
+    "topic": "English",
+    "difficulty": "medium",
+    "question": "He advised me ___ (give) smoking.",
+    "options": [
+      "giving up",
+      "to give up",
+      "in giving up.",
+      "from giving up"
+    ],
+    "correct_index": 1,
+    "explanation": "'Advise to give up' — 'advise' takes the infinitive.",
+    "syllabus_source": "১৮ তম শিক্ষক নিবন্ধন স্কুল বা সমপর্যায় সহকারী শিক্ষক, 15.03.2024",
+    "source_detail": "১৮ তম শিক্ষক নিবন্ধন স্কুল বা সমপর্যায়, সহকারী শিক্ষক, 15.03.2024 — question 4 (book p. 696)",
+    "source": "১৮ তম শিক্ষক নিবন্ধন স্কুল বা সমপর্যায়, সহকারী শিক্ষক, 15.03.2024 — Recent Job Solution 2026 (Recent Publication, 17th ed, Jan 2026), via Scribd document 1040706601 (https://www.scribd.com/document/1040706601/Recent-job-solution-2026)",
+    "source_status": "mirror-not-official",
+    "source_note": "Mirror of a published exam question (PYQ) from the Scribd book 'Recent Job Solution 2026'. The question text and key are taken from the book; the explanation is AI-drafted and unverified, never copied from the book's Solution. Practice only, never Verified.",
+    "review_verdict": "NEEDS-REVIEW",
+    "is_previous_year": true,
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-12-03-unverified"
+  },
+  {
+    "id": "PYQ-SCRIBD-ENG-457",
+    "exam_canonical": "ntrca",
+    "subject_canonical": "english",
+    "topic": "English",
+    "difficulty": "medium",
+    "question": "There is ____ tea in the cup.",
+    "options": [
+      "very little",
+      "any",
+      "very",
+      "many"
+    ],
+    "correct_index": 0,
+    "explanation": "'Very little' is used with uncountable 'tea'.",
+    "syllabus_source": "১৮ তম শিক্ষক নিবন্ধন স্কুল বা সমপর্যায় সহকারী শিক্ষক, 15.03.2024",
+    "source_detail": "১৮ তম শিক্ষক নিবন্ধন স্কুল বা সমপর্যায়, সহকারী শিক্ষক, 15.03.2024 — question 5 (book p. 696)",
+    "source": "১৮ তম শিক্ষক নিবন্ধন স্কুল বা সমপর্যায়, সহকারী শিক্ষক, 15.03.2024 — Recent Job Solution 2026 (Recent Publication, 17th ed, Jan 2026), via Scribd document 1040706601 (https://www.scribd.com/document/1040706601/Recent-job-solution-2026)",
+    "source_status": "mirror-not-official",
+    "source_note": "Mirror of a published exam question (PYQ) from the Scribd book 'Recent Job Solution 2026'. The question text and key are taken from the book; the explanation is AI-drafted and unverified, never copied from the book's Solution. Practice only, never Verified.",
+    "review_verdict": "NEEDS-REVIEW",
+    "is_previous_year": true,
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-12-03-unverified"
+  },
+  {
+    "id": "PYQ-SCRIBD-ENG-458",
+    "exam_canonical": "ntrca",
+    "subject_canonical": "english",
+    "topic": "English",
+    "difficulty": "medium",
+    "question": "The noun form of approve is-",
+    "options": [
+      "Approof",
+      "Approveness",
+      "Approvalty",
+      "Approval"
+    ],
+    "correct_index": 3,
+    "explanation": "'Approval' is the noun form of 'approve'.",
+    "syllabus_source": "১৮ তম শিক্ষক নিবন্ধন স্কুল বা সমপর্যায় সহকারী শিক্ষক, 15.03.2024",
+    "source_detail": "১৮ তম শিক্ষক নিবন্ধন স্কুল বা সমপর্যায়, সহকারী শিক্ষক, 15.03.2024 — question 45 (book p. 698)",
+    "source": "১৮ তম শিক্ষক নিবন্ধন স্কুল বা সমপর্যায়, সহকারী শিক্ষক, 15.03.2024 — Recent Job Solution 2026 (Recent Publication, 17th ed, Jan 2026), via Scribd document 1040706601 (https://www.scribd.com/document/1040706601/Recent-job-solution-2026)",
+    "source_status": "mirror-not-official",
+    "source_note": "Mirror of a published exam question (PYQ) from the Scribd book 'Recent Job Solution 2026'. The question text and key are taken from the book; the explanation is AI-drafted and unverified, never copied from the book's Solution. Practice only, never Verified.",
+    "review_verdict": "NEEDS-REVIEW",
+    "is_previous_year": true,
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-12-03-unverified"
+  }
+]

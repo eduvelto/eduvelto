@@ -54,6 +54,7 @@ mirror gives one (45th BCS: 1–200 minus the 3 image questions).
 | `PYQ-NTRCA18-SCH2-###` | Phase 4 — NTRCA | `job-questions-drafts/ntrca/ntrca-18th-school-2-draft.json` | 001–099 (99) | draft |
 | `PYQ-NTRCA18-COL-###` | Phase 4 — NTRCA | `job-questions-drafts/ntrca/ntrca-18th-college-draft.json` | 001–099 (99) | draft |
 | `PYQ-PRIMARY-2023-###` | Phase 4 — Primary | `job-questions-drafts/primary/primary-1st-phase-2023-draft.json` | 001–075 (75) | draft |
+| `PYQ-SCRIBD-ENG-###` | Scribd — Recent Job Solution 2026, English only | `job-questions-drafts/scribd/scribd-*-english-draft.json` | 001–458 (landed 3 Dec 2026; 458 live, 0 draft) | draft — English questions only; Bangla pending Surya 2.5 OCR test (see render-check-2026-12-03-scribd-recent-job-solution) |
 
 ## Admission bank — `ADMQ-`
 

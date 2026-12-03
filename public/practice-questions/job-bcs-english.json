@@ -6,7 +6,7 @@
   "examBn": "বিসিএস",
   "subject": "English",
   "subjectBn": "ইংরেজি",
-  "count": 515,
+  "count": 539,
   "questions": [
     {
       "id": "JOBQ-D031",
@@ -15777,6 +15777,654 @@
         "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
         "checkedAt": "2026-11-30T01:18:48.424Z"
       }
+    },
+    {
+      "id": "PYQ-SCRIBD-ENG-420",
+      "questionText": "The play “Englishmen for My Money” was written by",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Christopher Marlowe"
+        },
+        {
+          "letter": "B",
+          "text": "Thomas Kyd"
+        },
+        {
+          "letter": "C",
+          "text": "William Haughton"
+        },
+        {
+          "letter": "D",
+          "text": "Ben Johnson"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'Englishmen for My Money' was written by William Haughton.",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "৪৯তম বিসিএস শিক্ষা ক্যাডার, 10.10.2025"
+    },
+    {
+      "id": "PYQ-SCRIBD-ENG-421",
+      "questionText": "“We know that the earth is a planet.” The underlined part is a/an",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Principal clause."
+        },
+        {
+          "letter": "B",
+          "text": "Adverbial clause"
+        },
+        {
+          "letter": "C",
+          "text": "Adjective clause"
+        },
+        {
+          "letter": "D",
+          "text": "Noun clause"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'That the earth is a planet' is a noun clause (object of 'know').",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "৪৯তম বিসিএস শিক্ষা ক্যাডার, 10.10.2025"
+    },
+    {
+      "id": "PYQ-SCRIBD-ENG-422",
+      "questionText": "‘We work every day except Friday’. In this sentence ‘except’ is a/an-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "adjective"
+        },
+        {
+          "letter": "B",
+          "text": "noun"
+        },
+        {
+          "letter": "C",
+          "text": "preposition"
+        },
+        {
+          "letter": "D",
+          "text": "pronoun"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'Except' is a preposition here.",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "৪৯তম বিসিএস শিক্ষা ক্যাডার, 10.10.2025"
+    },
+    {
+      "id": "PYQ-SCRIBD-ENG-423",
+      "questionText": "What is the full form of ICCPR?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "International Conference on Civil and Political Rights"
+        },
+        {
+          "letter": "B",
+          "text": "International Conference of Civil and Political Rights"
+        },
+        {
+          "letter": "C",
+          "text": "International Covenant on Civil and Political Rights"
+        },
+        {
+          "letter": "D",
+          "text": "International Covenant of Civil and Political Rights"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ICCPR is the International Covenant on Civil and Political Rights.",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "৪৯তম বিসিএস শিক্ষা ক্যাডার, 10.10.2025"
+    },
+    {
+      "id": "PYQ-SCRIBD-ENG-424",
+      "questionText": "The idiom ‘icing on the cake’ means -",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A slice of the cake"
+        },
+        {
+          "letter": "B",
+          "text": "An attractive but unnecessary addition"
+        },
+        {
+          "letter": "C",
+          "text": "An attractive and essential enhancement"
+        },
+        {
+          "letter": "D",
+          "text": "An attractive service"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Icing on the cake' means an attractive but unnecessary addition.",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "৪৯তম বিসিএস শিক্ষা ক্যাডার, 10.10.2025"
+    },
+    {
+      "id": "PYQ-SCRIBD-ENG-425",
+      "questionText": "Fill in the blanks with appropriate words. ‘Selina knocked it ___ the park with her performance in culinary art’",
+      "options": [
+        {
+          "letter": "A",
+          "text": "art"
+        },
+        {
+          "letter": "B",
+          "text": "out of"
+        },
+        {
+          "letter": "C",
+          "text": "inside"
+        },
+        {
+          "letter": "D",
+          "text": "off"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Knocked it out of the park' means a great success.",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "৪৯তম বিসিএস শিক্ষা ক্যাডার, 10.10.2025"
+    },
+    {
+      "id": "PYQ-SCRIBD-ENG-426",
+      "questionText": "Which gender is the noun ‘neighbor’?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Masculine"
+        },
+        {
+          "letter": "B",
+          "text": "Feminine"
+        },
+        {
+          "letter": "C",
+          "text": "Neuter."
+        },
+        {
+          "letter": "D",
+          "text": "Common"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'Neighbour' is common gender (male or female).",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "৪৯তম বিসিএস শিক্ষা ক্যাডার, 10.10.2025"
+    },
+    {
+      "id": "PYQ-SCRIBD-ENG-427",
+      "questionText": "Select the sentence in which ‘better’ is an adverb",
+      "options": [
+        {
+          "letter": "A",
+          "text": "He joined the gym to better his health"
+        },
+        {
+          "letter": "B",
+          "text": "Sound travels better in water than in air"
+        },
+        {
+          "letter": "C",
+          "text": "It's hard to decide which one is better"
+        },
+        {
+          "letter": "D",
+          "text": "We're hoping for better weather tomorrow"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Better' is an adverb in 'Sound travels better in water than in air'.",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "৪৯তম বিসিএস শিক্ষা ক্যাডার, 10.10.2025"
+    },
+    {
+      "id": "PYQ-SCRIBD-ENG-428",
+      "questionText": "‘Someone sneezed loudly at the back of the hall’. In this sentence the verb ‘sneezed’ Is",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Causative"
+        },
+        {
+          "letter": "B",
+          "text": "Intransitive"
+        },
+        {
+          "letter": "C",
+          "text": "Transitive"
+        },
+        {
+          "letter": "D",
+          "text": "Factitive"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Sneezed' takes no object — it is intransitive.",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "৪৯তম বিসিএস শিক্ষা ক্যাডার, 10.10.2025"
+    },
+    {
+      "id": "PYQ-SCRIBD-ENG-429",
+      "questionText": "“__ I cannot but conclude the Bulk of your Natives, to be the most pernicious race of little odious vermin that Nature ever suffered to crawl upon the surface of the Earth”- the statement occurs in",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Robinson Crusoe"
+        },
+        {
+          "letter": "B",
+          "text": "Gulliver's Travels"
+        },
+        {
+          "letter": "C",
+          "text": "A Doll’s House"
+        },
+        {
+          "letter": "D",
+          "text": "Vanity Fair"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The 'odious vermin' passage is from Gulliver's Travels (Book IV).",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "৪৯তম বিসিএস শিক্ষা ক্যাডার, 10.10.2025"
+    },
+    {
+      "id": "PYQ-SCRIBD-ENG-430",
+      "questionText": "___ others is a great deed.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "To have helped"
+        },
+        {
+          "letter": "B",
+          "text": "Help"
+        },
+        {
+          "letter": "C",
+          "text": "To helping"
+        },
+        {
+          "letter": "D",
+          "text": "To help"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'To help others is a great deed' — the infinitive 'to help' is the subject.",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "৪৮তম বিসিএস স্বাস্থ্য ক্যাডার, 18.07.2025"
+    },
+    {
+      "id": "PYQ-SCRIBD-ENG-431",
+      "questionText": "The synonym of the word ‘spectacular’ is-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ugly"
+        },
+        {
+          "letter": "B",
+          "text": "Spacious"
+        },
+        {
+          "letter": "C",
+          "text": "Spatial"
+        },
+        {
+          "letter": "D",
+          "text": "Breathtaking"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'Spectacular' means breathtaking (impressive).",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "৪৮তম বিসিএস স্বাস্থ্য ক্যাডার, 18.07.2025"
+    },
+    {
+      "id": "PYQ-SCRIBD-ENG-432",
+      "questionText": "Charles Dickens was an English ___.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Poet"
+        },
+        {
+          "letter": "B",
+          "text": "Playwright"
+        },
+        {
+          "letter": "C",
+          "text": "Politician"
+        },
+        {
+          "letter": "D",
+          "text": "Novelist"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Charles Dickens was an English novelist.",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "৪৮তম বিসিএস স্বাস্থ্য ক্যাডার, 18.07.2025"
+    },
+    {
+      "id": "PYQ-SCRIBD-ENG-433",
+      "questionText": "Doctor Faustus is __",
+      "options": [
+        {
+          "letter": "A",
+          "text": "an absurd play"
+        },
+        {
+          "letter": "B",
+          "text": "tragedy"
+        },
+        {
+          "letter": "C",
+          "text": "a historical novel"
+        },
+        {
+          "letter": "D",
+          "text": "comedy"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Doctor Faustus' is a tragedy by Christopher Marlowe.",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "৪৮তম বিসিএস স্বাস্থ্য ক্যাডার, 18.07.2025"
+    },
+    {
+      "id": "PYQ-SCRIBD-ENG-434",
+      "questionText": "Choose the correct spelling.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Repeatition"
+        },
+        {
+          "letter": "B",
+          "text": "Repeatation"
+        },
+        {
+          "letter": "C",
+          "text": "Repetition"
+        },
+        {
+          "letter": "D",
+          "text": "Ripitetion"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'Repetition' is the correct spelling.",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "৪৮তম বিসিএস স্বাস্থ্য ক্যাডার, 18.07.2025"
+    },
+    {
+      "id": "PYQ-SCRIBD-ENG-435",
+      "questionText": "I love reading books and ___ football.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "to play"
+        },
+        {
+          "letter": "B",
+          "text": "to have played"
+        },
+        {
+          "letter": "C",
+          "text": "playing"
+        },
+        {
+          "letter": "D",
+          "text": "play"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'I love reading books and playing football' — parallel gerunds.",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "৪৮তম বিসিএস স্বাস্থ্য ক্যাডার, 18.07.2025"
+    },
+    {
+      "id": "PYQ-SCRIBD-ENG-436",
+      "questionText": "The passive form of the sentence, “Who did the work?” is-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "By whom the work has done?"
+        },
+        {
+          "letter": "B",
+          "text": "Whom had the work done by?"
+        },
+        {
+          "letter": "C",
+          "text": "By whom was the work done?"
+        },
+        {
+          "letter": "D",
+          "text": "Who was the work done by?"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'By whom was the work done?' is the passive of 'Who did the work?'",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "৪৮তম বিসিএস স্বাস্থ্য ক্যাডার, 18.07.2025"
+    },
+    {
+      "id": "PYQ-SCRIBD-ENG-437",
+      "questionText": "She works hard. What part of speech is the underlined word?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Adjective"
+        },
+        {
+          "letter": "B",
+          "text": "Adverb"
+        },
+        {
+          "letter": "C",
+          "text": "Verb"
+        },
+        {
+          "letter": "D",
+          "text": "Noun"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Hard' is an adverb modifying 'works'.",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "৪৮তম বিসিএস স্বাস্থ্য ক্যাডার, 18.07.2025"
+    },
+    {
+      "id": "PYQ-SCRIBD-ENG-438",
+      "questionText": "‘Knowledge comes, but wisdom lingers.’ This quote is extracted from Tennyson's poem titled ___.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Morte d’ Arthur"
+        },
+        {
+          "letter": "B",
+          "text": "The Lotos-Eaters"
+        },
+        {
+          "letter": "C",
+          "text": "Tithonus"
+        },
+        {
+          "letter": "D",
+          "text": "Locksley Hall"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'Knowledge comes, but wisdom lingers' is from Tennyson's 'Locksley Hall'.",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "৪৭তম বিসিএস প্রিলিমিনারি, 19.09.2025"
+    },
+    {
+      "id": "PYQ-SCRIBD-ENG-439",
+      "questionText": "Select the sentence in which ‘fast’ is an adverb:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Don't drive so fast!"
+        },
+        {
+          "letter": "B",
+          "text": "Technology is expanding at fast pace."
+        },
+        {
+          "letter": "C",
+          "text": "Usha went on a 24-hour fast to detox"
+        },
+        {
+          "letter": "D",
+          "text": "Muslims fast during Ramadan."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Fast' is an adverb in 'Don't drive so fast!'.",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "৪৭তম বিসিএস প্রিলিমিনারি, 19.09.2025"
+    },
+    {
+      "id": "PYQ-SCRIBD-ENG-440",
+      "questionText": "Choose the antonym of ‘controversy’:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Contention"
+        },
+        {
+          "letter": "B",
+          "text": "Bickering"
+        },
+        {
+          "letter": "C",
+          "text": "Unanimity"
+        },
+        {
+          "letter": "D",
+          "text": "Dispute"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'Unanimity' (agreement) is the antonym of 'controversy'.",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "৪৭তম বিসিএস প্রিলিমিনারি, 19.09.2025"
+    },
+    {
+      "id": "PYQ-SCRIBD-ENG-441",
+      "questionText": "Our sweetest songs are these that tell of saddest thought",
+      "options": [
+        {
+          "letter": "A",
+          "text": "To a Skylark"
+        },
+        {
+          "letter": "B",
+          "text": "Ode to the West Wind"
+        },
+        {
+          "letter": "C",
+          "text": "Adonais"
+        },
+        {
+          "letter": "D",
+          "text": "The Cloud"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Our sweetest songs are those that tell of saddest thought' is from Shelley's 'To a Skylark'.",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "৪৭তম বিসিএস প্রিলিমিনারি, 19.09.2025"
+    },
+    {
+      "id": "PYQ-SCRIBD-ENG-442",
+      "questionText": "Seed : Sapling :: Egg : ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Omelette"
+        },
+        {
+          "letter": "B",
+          "text": "Chicken"
+        },
+        {
+          "letter": "C",
+          "text": "Yolk"
+        },
+        {
+          "letter": "D",
+          "text": "Chick"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "A seed grows into a sapling, as an egg hatches into a chick.",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "৪৭তম বিসিএস প্রিলিমিনারি, 19.09.2025"
+    },
+    {
+      "id": "PYQ-SCRIBD-ENG-443",
+      "questionText": "If MFNPO stands for ‘Lemon’, what does NBOHP stand for?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Mango"
+        },
+        {
+          "letter": "B",
+          "text": "Table"
+        },
+        {
+          "letter": "C",
+          "text": "Light"
+        },
+        {
+          "letter": "D",
+          "text": "Shirt"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Each letter is shifted back by one: MFNPO = LEMON, so NBOHP = MANGO.",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "৪৭তম বিসিএস প্রিলিমিনারি, 19.09.2025"
     }
   ]
 }

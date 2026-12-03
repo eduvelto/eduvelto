@@ -1,0 +1,27 @@
+[
+  {
+    "id": "PYQ-SCRIBD-ENG-114",
+    "exam_canonical": "ministries",
+    "subject_canonical": "english",
+    "topic": "English",
+    "difficulty": "medium",
+    "question": "Which ancient archaeological site in Bangladesh is associated with the earliest urban settlement of Bengal?",
+    "options": [
+      "Mahasthangarh",
+      "Somapura Mahavihara",
+      "Mainamati",
+      "Wari-Bateshwar"
+    ],
+    "correct_index": 0,
+    "explanation": "Mahasthangarh (Pundranagara) is the earliest urban settlement of Bengal.",
+    "syllabus_source": "বাংলাদেশ কেমিক্যাল ইন্ডাস্ট্রিজ কর্পোরেশন সহকারী ব্যবস্থাপক, 27.06.2025",
+    "source_detail": "বাংলাদেশ কেমিক্যাল ইন্ডাস্ট্রিজ কর্পোরেশন, সহকারী ব্যবস্থাপক, 27.06.2025 — question 71 (book p. 141)",
+    "source": "বাংলাদেশ কেমিক্যাল ইন্ডাস্ট্রিজ কর্পোরেশন, সহকারী ব্যবস্থাপক, 27.06.2025 — Recent Job Solution 2026 (Recent Publication, 17th ed, Jan 2026), via Scribd document 1040706601 (https://www.scribd.com/document/1040706601/Recent-job-solution-2026)",
+    "source_status": "mirror-not-official",
+    "source_note": "Mirror of a published exam question (PYQ) from the Scribd book 'Recent Job Solution 2026'. The question text and key are taken from the book; the explanation is AI-drafted and unverified, never copied from the book's Solution. Practice only, never Verified.",
+    "review_verdict": "NEEDS-REVIEW",
+    "is_previous_year": true,
+    "exam_year": 2025,
+    "explanation_source": "ai-drafted-2026-12-03-unverified"
+  }
+]

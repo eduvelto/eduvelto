@@ -1,0 +1,77 @@
+[
+  {
+    "id": "PYQ-SCRIBD-ENG-141",
+    "exam_canonical": "ministries",
+    "subject_canonical": "english",
+    "topic": "English",
+    "difficulty": "medium",
+    "question": "Death is preferable ____ dishonor?",
+    "options": [
+      "from",
+      "of",
+      "in",
+      "to"
+    ],
+    "correct_index": 3,
+    "explanation": "'Preferable to' — 'preferable' takes the preposition 'to'.",
+    "syllabus_source": "বাংলাদেশ নির্বাচন কমিশন কম্পিউটার মুদ্রাক্ষরিক, 08.08.2025",
+    "source_detail": "বাংলাদেশ নির্বাচন কমিশন, কম্পিউটার মুদ্রাক্ষরিক, 08.08.2025 — question 1 (book p. 203)",
+    "source": "বাংলাদেশ নির্বাচন কমিশন, কম্পিউটার মুদ্রাক্ষরিক, 08.08.2025 — Recent Job Solution 2026 (Recent Publication, 17th ed, Jan 2026), via Scribd document 1040706601 (https://www.scribd.com/document/1040706601/Recent-job-solution-2026)",
+    "source_status": "mirror-not-official",
+    "source_note": "Mirror of a published exam question (PYQ) from the Scribd book 'Recent Job Solution 2026'. The question text and key are taken from the book; the explanation is AI-drafted and unverified, never copied from the book's Solution. Practice only, never Verified.",
+    "review_verdict": "NEEDS-REVIEW",
+    "is_previous_year": true,
+    "exam_year": 2025,
+    "explanation_source": "ai-drafted-2026-12-03-unverified"
+  },
+  {
+    "id": "PYQ-SCRIBD-ENG-142",
+    "exam_canonical": "ministries",
+    "subject_canonical": "english",
+    "topic": "English",
+    "difficulty": "medium",
+    "question": "The bag is heavy. It is ___ as light as feather.",
+    "options": [
+      "very",
+      "not",
+      "slightly",
+      "none"
+    ],
+    "correct_index": 1,
+    "explanation": "'Not as light as a feather' — the bag is heavy, so it is not light.",
+    "syllabus_source": "বাংলাদেশ নির্বাচন কমিশন কম্পিউটার মুদ্রাক্ষরিক, 08.08.2025",
+    "source_detail": "বাংলাদেশ নির্বাচন কমিশন, কম্পিউটার মুদ্রাক্ষরিক, 08.08.2025 — question 4 (book p. 203)",
+    "source": "বাংলাদেশ নির্বাচন কমিশন, কম্পিউটার মুদ্রাক্ষরিক, 08.08.2025 — Recent Job Solution 2026 (Recent Publication, 17th ed, Jan 2026), via Scribd document 1040706601 (https://www.scribd.com/document/1040706601/Recent-job-solution-2026)",
+    "source_status": "mirror-not-official",
+    "source_note": "Mirror of a published exam question (PYQ) from the Scribd book 'Recent Job Solution 2026'. The question text and key are taken from the book; the explanation is AI-drafted and unverified, never copied from the book's Solution. Practice only, never Verified.",
+    "review_verdict": "NEEDS-REVIEW",
+    "is_previous_year": true,
+    "exam_year": 2025,
+    "explanation_source": "ai-drafted-2026-12-03-unverified"
+  },
+  {
+    "id": "PYQ-SCRIBD-ENG-143",
+    "exam_canonical": "ministries",
+    "subject_canonical": "english",
+    "topic": "English",
+    "difficulty": "medium",
+    "question": "Romel likes orange, ____ he does not like apple.",
+    "options": [
+      "as",
+      "to",
+      "but",
+      "yet"
+    ],
+    "correct_index": 2,
+    "explanation": "'But' joins two contrasting clauses — Romel likes orange but not apple.",
+    "syllabus_source": "বাংলাদেশ নির্বাচন কমিশন কম্পিউটার মুদ্রাক্ষরিক, 08.08.2025",
+    "source_detail": "বাংলাদেশ নির্বাচন কমিশন, কম্পিউটার মুদ্রাক্ষরিক, 08.08.2025 — question 5 (book p. 203)",
+    "source": "বাংলাদেশ নির্বাচন কমিশন, কম্পিউটার মুদ্রাক্ষরিক, 08.08.2025 — Recent Job Solution 2026 (Recent Publication, 17th ed, Jan 2026), via Scribd document 1040706601 (https://www.scribd.com/document/1040706601/Recent-job-solution-2026)",
+    "source_status": "mirror-not-official",
+    "source_note": "Mirror of a published exam question (PYQ) from the Scribd book 'Recent Job Solution 2026'. The question text and key are taken from the book; the explanation is AI-drafted and unverified, never copied from the book's Solution. Practice only, never Verified.",
+    "review_verdict": "NEEDS-REVIEW",
+    "is_previous_year": true,
+    "exam_year": 2025,
+    "explanation_source": "ai-drafted-2026-12-03-unverified"
+  }
+]

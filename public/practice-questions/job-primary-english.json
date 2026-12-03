@@ -6,7 +6,7 @@
   "examBn": "প্রাথমিক শিক্ষক",
   "subject": "English",
   "subjectBn": "ইংরেজি",
-  "count": 250,
+  "count": 259,
   "questions": [
     {
       "id": "JOBQ-I651",
@@ -6847,6 +6847,249 @@
         "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
         "checkedAt": "2026-11-30T01:22:34.199Z"
       }
+    },
+    {
+      "id": "PYQ-SCRIBD-ENG-444",
+      "questionText": "What is an epic?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A short poem"
+        },
+        {
+          "letter": "B",
+          "text": "A long poem"
+        },
+        {
+          "letter": "C",
+          "text": "All of the above"
+        },
+        {
+          "letter": "D",
+          "text": "A satire"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "An epic is a long narrative poem.",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "প্রাথমিক শিক্ষা অধিদপ্তর ২য় পর্যায় সহকারী শিক্ষক, 02.02.2024"
+    },
+    {
+      "id": "PYQ-SCRIBD-ENG-445",
+      "questionText": "One who deals in cattle is-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Drover"
+        },
+        {
+          "letter": "B",
+          "text": "Auctioneer"
+        },
+        {
+          "letter": "C",
+          "text": "Jockey"
+        },
+        {
+          "letter": "D",
+          "text": "Seller"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "A drover is one who deals in cattle.",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "প্রাথমিক শিক্ষা অধিদপ্তর ২য় পর্যায় সহকারী শিক্ষক, 02.02.2024"
+    },
+    {
+      "id": "PYQ-SCRIBD-ENG-446",
+      "questionText": "Which one is the incorrect sentence?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Fetch some water for me."
+        },
+        {
+          "letter": "B",
+          "text": "We are united."
+        },
+        {
+          "letter": "C",
+          "text": "We reached at home yesterday."
+        },
+        {
+          "letter": "D",
+          "text": "He answered my questions."
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'We reached at home yesterday' is wrong — 'reached' takes no 'at'.",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "প্রাথমিক শিক্ষা অধিদপ্তর ২য় পর্যায় সহকারী শিক্ষক, 02.02.2024"
+    },
+    {
+      "id": "PYQ-SCRIBD-ENG-447",
+      "questionText": "‘Worse’ is an adjective of ___ degree?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Positive"
+        },
+        {
+          "letter": "B",
+          "text": "Comparative"
+        },
+        {
+          "letter": "C",
+          "text": "Superlative"
+        },
+        {
+          "letter": "D",
+          "text": "Assertive"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Worse' is the comparative degree of 'bad'.",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "প্রাথমিক শিক্ষা অধিদপ্তর ২য় পর্যায় সহকারী শিক্ষক, 02.02.2024"
+    },
+    {
+      "id": "PYQ-SCRIBD-ENG-448",
+      "questionText": "Which sentence is correct?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "He needs not go"
+        },
+        {
+          "letter": "B",
+          "text": "He need not go"
+        },
+        {
+          "letter": "C",
+          "text": "He do not need to go"
+        },
+        {
+          "letter": "D",
+          "text": "He does not need go"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'He need not go' — 'need' as a modal takes the bare infinitive.",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "প্রাথমিক শিক্ষা অধিদপ্তর ৩য় পর্যায় সহকারী শিক্ষক, 29.03.2024"
+    },
+    {
+      "id": "PYQ-SCRIBD-ENG-449",
+      "questionText": "Open the door. (Make it passive)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Let the door be opened."
+        },
+        {
+          "letter": "B",
+          "text": "Let the door opened."
+        },
+        {
+          "letter": "C",
+          "text": "Let the door open."
+        },
+        {
+          "letter": "D",
+          "text": "The door is opened."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Let the door be opened' is the passive of the imperative 'Open the door'.",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "প্রাথমিক শিক্ষা অধিদপ্তর ৩য় পর্যায় সহকারী শিক্ষক, 29.03.2024"
+    },
+    {
+      "id": "PYQ-SCRIBD-ENG-450",
+      "questionText": "Which is an Abstract Noun?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Humane"
+        },
+        {
+          "letter": "B",
+          "text": "Inhuman"
+        },
+        {
+          "letter": "C",
+          "text": "Humanity"
+        },
+        {
+          "letter": "D",
+          "text": "Human"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'Humanity' is an abstract noun.",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "প্রাথমিক শিক্ষা অধিদপ্তর ৩য় পর্যায় সহকারী শিক্ষক, 29.03.2024"
+    },
+    {
+      "id": "PYQ-SCRIBD-ENG-451",
+      "questionText": "What is the full form of IPCC?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "International Panel on Climate Change."
+        },
+        {
+          "letter": "B",
+          "text": "Intergovernmental Panel on Climate Change."
+        },
+        {
+          "letter": "C",
+          "text": "Intergovernmental Panel on Climate Change."
+        },
+        {
+          "letter": "D",
+          "text": "International Public Committee for Climate Change."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "IPCC is the Intergovernmental Panel on Climate Change.",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "প্রাথমিক শিক্ষা অধিদপ্তর ৩য় পর্যায় সহকারী শিক্ষক, 29.03.2024"
+    },
+    {
+      "id": "PYQ-SCRIBD-ENG-452",
+      "questionText": "Which Sentence is correct?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "One of my friend been sick"
+        },
+        {
+          "letter": "B",
+          "text": "One of my friends is sick"
+        },
+        {
+          "letter": "C",
+          "text": "One of my friend is sick"
+        },
+        {
+          "letter": "D",
+          "text": "One of my friends are sick"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'One of my friends is sick' — 'one of' takes a plural noun and singular verb.",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "প্রাথমিক শিক্ষা অধিদপ্তর ৩য় পর্যায় সহকারী শিক্ষক, 29.03.2024"
     }
   ]
 }

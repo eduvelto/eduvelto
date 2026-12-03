@@ -1,0 +1,52 @@
+[
+  {
+    "id": "PYQ-SCRIBD-ENG-214",
+    "exam_canonical": "ministries",
+    "subject_canonical": "english",
+    "topic": "English",
+    "difficulty": "medium",
+    "question": "He has been ill __ Friday last.",
+    "options": [
+      "in",
+      "on",
+      "from",
+      "since"
+    ],
+    "correct_index": 3,
+    "explanation": "'Since' is used with a point in the past — 'since Friday last'.",
+    "syllabus_source": "ঢাকা ইলেকট্রিক সাপ্লাই কোম্পানি (ডেসকো) লিমিটেড সাব স্টেশন অ্যাসিস্ট্যান্ট, 04.10.2025",
+    "source_detail": "ঢাকা ইলেকট্রিক সাপ্লাই কোম্পানি (ডেসকো) লিমিটেড, সাব স্টেশন অ্যাসিস্ট্যান্ট, 04.10.2025 — question 6 (book p. 321)",
+    "source": "ঢাকা ইলেকট্রিক সাপ্লাই কোম্পানি (ডেসকো) লিমিটেড, সাব স্টেশন অ্যাসিস্ট্যান্ট, 04.10.2025 — Recent Job Solution 2026 (Recent Publication, 17th ed, Jan 2026), via Scribd document 1040706601 (https://www.scribd.com/document/1040706601/Recent-job-solution-2026)",
+    "source_status": "mirror-not-official",
+    "source_note": "Mirror of a published exam question (PYQ) from the Scribd book 'Recent Job Solution 2026'. The question text and key are taken from the book; the explanation is AI-drafted and unverified, never copied from the book's Solution. Practice only, never Verified.",
+    "review_verdict": "NEEDS-REVIEW",
+    "is_previous_year": true,
+    "exam_year": 2025,
+    "explanation_source": "ai-drafted-2026-12-03-unverified"
+  },
+  {
+    "id": "PYQ-SCRIBD-ENG-215",
+    "exam_canonical": "ministries",
+    "subject_canonical": "english",
+    "topic": "English",
+    "difficulty": "medium",
+    "question": "The synonym of ‘genesis’is",
+    "options": [
+      "Foreword",
+      "Beginning",
+      "Preface",
+      "Introduction"
+    ],
+    "correct_index": 1,
+    "explanation": "'Genesis' means beginning (origin).",
+    "syllabus_source": "ঢাকা ইলেকট্রিক সাপ্লাই কোম্পানি (ডেসকো) লিমিটেড সাব স্টেশন অ্যাসিস্ট্যান্ট, 04.10.2025",
+    "source_detail": "ঢাকা ইলেকট্রিক সাপ্লাই কোম্পানি (ডেসকো) লিমিটেড, সাব স্টেশন অ্যাসিস্ট্যান্ট, 04.10.2025 — question 8 (book p. 321)",
+    "source": "ঢাকা ইলেকট্রিক সাপ্লাই কোম্পানি (ডেসকো) লিমিটেড, সাব স্টেশন অ্যাসিস্ট্যান্ট, 04.10.2025 — Recent Job Solution 2026 (Recent Publication, 17th ed, Jan 2026), via Scribd document 1040706601 (https://www.scribd.com/document/1040706601/Recent-job-solution-2026)",
+    "source_status": "mirror-not-official",
+    "source_note": "Mirror of a published exam question (PYQ) from the Scribd book 'Recent Job Solution 2026'. The question text and key are taken from the book; the explanation is AI-drafted and unverified, never copied from the book's Solution. Practice only, never Verified.",
+    "review_verdict": "NEEDS-REVIEW",
+    "is_previous_year": true,
+    "exam_year": 2025,
+    "explanation_source": "ai-drafted-2026-12-03-unverified"
+  }
+]

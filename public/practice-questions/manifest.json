@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-03T02:50:51.085Z",
+  "generatedAt": "2026-12-03T06:10:53.706Z",
   "generator": "scripts/generate-practice-question-chunks.mjs",
-  "jobTotal": 7607,
+  "jobTotal": 8065,
   "admissionTotal": 1094,
-  "total": 8701,
+  "total": 9159,
   "jobGroups": 49,
   "admissionGroups": 56,
   "aiCheckedTotal": 3118,
@@ -685,7 +685,7 @@
       "examBn": "বিসিএস",
       "subject": "English",
       "subjectBn": "ইংরেজি",
-      "count": 515,
+      "count": 539,
       "file": "job-bcs-english.json"
     },
     {
@@ -875,7 +875,7 @@
       "examBn": "মন্ত্রণালয়",
       "subject": "English",
       "subjectBn": "ইংরেজি",
-      "count": 123,
+      "count": 542,
       "file": "job-ministries-english.json"
     },
     {
@@ -915,7 +915,7 @@
       "examBn": "এনটিআরসিএ",
       "subject": "english",
       "subjectBn": "english",
-      "count": 256,
+      "count": 262,
       "file": "job-ntrca-english.json"
     },
     {
@@ -965,7 +965,7 @@
       "examBn": "প্রাথমিক শিক্ষক",
       "subject": "English",
       "subjectBn": "ইংরেজি",
-      "count": 250,
+      "count": 259,
       "file": "job-primary-english.json"
     },
     {

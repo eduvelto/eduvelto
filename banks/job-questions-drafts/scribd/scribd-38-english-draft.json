@@ -1,0 +1,77 @@
+[
+  {
+    "id": "PYQ-SCRIBD-ENG-232",
+    "exam_canonical": "ministries",
+    "subject_canonical": "english",
+    "topic": "English",
+    "difficulty": "medium",
+    "question": "It is I who ___ your teacher.",
+    "options": [
+      "am",
+      "is",
+      "were",
+      "be"
+    ],
+    "correct_index": 0,
+    "explanation": "'It is I who am your teacher' — 'who' refers to 'I', so 'am' is used.",
+    "syllabus_source": "ভূমি রেকর্ড ও জরিপ অধিদপ্তর চেইনম্যান, 17.10.2025",
+    "source_detail": "ভূমি রেকর্ড ও জরিপ অধিদপ্তর, চেইনম্যান, 17.10.2025 — question 9 (book p. 342)",
+    "source": "ভূমি রেকর্ড ও জরিপ অধিদপ্তর, চেইনম্যান, 17.10.2025 — Recent Job Solution 2026 (Recent Publication, 17th ed, Jan 2026), via Scribd document 1040706601 (https://www.scribd.com/document/1040706601/Recent-job-solution-2026)",
+    "source_status": "mirror-not-official",
+    "source_note": "Mirror of a published exam question (PYQ) from the Scribd book 'Recent Job Solution 2026'. The question text and key are taken from the book; the explanation is AI-drafted and unverified, never copied from the book's Solution. Practice only, never Verified.",
+    "review_verdict": "NEEDS-REVIEW",
+    "is_previous_year": true,
+    "exam_year": 2025,
+    "explanation_source": "ai-drafted-2026-12-03-unverified"
+  },
+  {
+    "id": "PYQ-SCRIBD-ENG-233",
+    "exam_canonical": "ministries",
+    "subject_canonical": "english",
+    "topic": "English",
+    "difficulty": "medium",
+    "question": "The passive form of ‘He pleases us’.",
+    "options": [
+      "We were pleased with him",
+      "We will be pleased by him",
+      "We are pleased with him",
+      "We are pleased as him"
+    ],
+    "correct_index": 2,
+    "explanation": "'We are pleased with him' is the passive of 'He pleases us'.",
+    "syllabus_source": "ভূমি রেকর্ড ও জরিপ অধিদপ্তর চেইনম্যান, 17.10.2025",
+    "source_detail": "ভূমি রেকর্ড ও জরিপ অধিদপ্তর, চেইনম্যান, 17.10.2025 — question 11 (book p. 340)",
+    "source": "ভূমি রেকর্ড ও জরিপ অধিদপ্তর, চেইনম্যান, 17.10.2025 — Recent Job Solution 2026 (Recent Publication, 17th ed, Jan 2026), via Scribd document 1040706601 (https://www.scribd.com/document/1040706601/Recent-job-solution-2026)",
+    "source_status": "mirror-not-official",
+    "source_note": "Mirror of a published exam question (PYQ) from the Scribd book 'Recent Job Solution 2026'. The question text and key are taken from the book; the explanation is AI-drafted and unverified, never copied from the book's Solution. Practice only, never Verified.",
+    "review_verdict": "NEEDS-REVIEW",
+    "is_previous_year": true,
+    "exam_year": 2025,
+    "explanation_source": "ai-drafted-2026-12-03-unverified"
+  },
+  {
+    "id": "PYQ-SCRIBD-ENG-234",
+    "exam_canonical": "ministries",
+    "subject_canonical": "english",
+    "topic": "English",
+    "difficulty": "medium",
+    "question": "What is the synonym of ‘Energetic’?",
+    "options": [
+      "Hasty",
+      "Sprightly",
+      "Humble",
+      "Extreme"
+    ],
+    "correct_index": 1,
+    "explanation": "'Sprightly' (lively, energetic) is a synonym of 'energetic'.",
+    "syllabus_source": "ভূমি রেকর্ড ও জরিপ অধিদপ্তর চেইনম্যান, 17.10.2025",
+    "source_detail": "ভূমি রেকর্ড ও জরিপ অধিদপ্তর, চেইনম্যান, 17.10.2025 — question 76 (book p. 346)",
+    "source": "ভূমি রেকর্ড ও জরিপ অধিদপ্তর, চেইনম্যান, 17.10.2025 — Recent Job Solution 2026 (Recent Publication, 17th ed, Jan 2026), via Scribd document 1040706601 (https://www.scribd.com/document/1040706601/Recent-job-solution-2026)",
+    "source_status": "mirror-not-official",
+    "source_note": "Mirror of a published exam question (PYQ) from the Scribd book 'Recent Job Solution 2026'. The question text and key are taken from the book; the explanation is AI-drafted and unverified, never copied from the book's Solution. Practice only, never Verified.",
+    "review_verdict": "NEEDS-REVIEW",
+    "is_previous_year": true,
+    "exam_year": 2025,
+    "explanation_source": "ai-drafted-2026-12-03-unverified"
+  }
+]

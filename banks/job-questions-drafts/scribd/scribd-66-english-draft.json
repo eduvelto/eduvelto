@@ -1,0 +1,52 @@
+[
+  {
+    "id": "PYQ-SCRIBD-ENG-418",
+    "exam_canonical": "ministries",
+    "subject_canonical": "english",
+    "topic": "English",
+    "difficulty": "medium",
+    "question": "‘The Girl on the Train’ is written by-",
+    "options": [
+      "Yann Martel",
+      "Paula Hawkins",
+      "Gillian Flynn",
+      "Albert Camus"
+    ],
+    "correct_index": 1,
+    "explanation": "'The Girl on the Train' is written by Paula Hawkins.",
+    "syllabus_source": "গাজীপুর উন্নয়ন কর্তৃপক্ষ ইমারত পরিদর্শক, 26.12.2025",
+    "source_detail": "গাজীপুর উন্নয়ন কর্তৃপক্ষ, ইমারত পরিদর্শক, 26.12.2025 — question 1 (book p. 579)",
+    "source": "গাজীপুর উন্নয়ন কর্তৃপক্ষ, ইমারত পরিদর্শক, 26.12.2025 — Recent Job Solution 2026 (Recent Publication, 17th ed, Jan 2026), via Scribd document 1040706601 (https://www.scribd.com/document/1040706601/Recent-job-solution-2026)",
+    "source_status": "mirror-not-official",
+    "source_note": "Mirror of a published exam question (PYQ) from the Scribd book 'Recent Job Solution 2026'. The question text and key are taken from the book; the explanation is AI-drafted and unverified, never copied from the book's Solution. Practice only, never Verified.",
+    "review_verdict": "NEEDS-REVIEW",
+    "is_previous_year": true,
+    "exam_year": 2025,
+    "explanation_source": "ai-drafted-2026-12-03-unverified"
+  },
+  {
+    "id": "PYQ-SCRIBD-ENG-419",
+    "exam_canonical": "ministries",
+    "subject_canonical": "english",
+    "topic": "English",
+    "difficulty": "medium",
+    "question": "Which of the following is an adjective:",
+    "options": [
+      "Confident",
+      "Confidant",
+      "Confidence",
+      "Confidants"
+    ],
+    "correct_index": 0,
+    "explanation": "'Confident' is an adjective; 'confidence' and 'confidant' are nouns.",
+    "syllabus_source": "গাজীপুর উন্নয়ন কর্তৃপক্ষ ইমারত পরিদর্শক, 26.12.2025",
+    "source_detail": "গাজীপুর উন্নয়ন কর্তৃপক্ষ, ইমারত পরিদর্শক, 26.12.2025 — question 9 (book p. 581)",
+    "source": "গাজীপুর উন্নয়ন কর্তৃপক্ষ, ইমারত পরিদর্শক, 26.12.2025 — Recent Job Solution 2026 (Recent Publication, 17th ed, Jan 2026), via Scribd document 1040706601 (https://www.scribd.com/document/1040706601/Recent-job-solution-2026)",
+    "source_status": "mirror-not-official",
+    "source_note": "Mirror of a published exam question (PYQ) from the Scribd book 'Recent Job Solution 2026'. The question text and key are taken from the book; the explanation is AI-drafted and unverified, never copied from the book's Solution. Practice only, never Verified.",
+    "review_verdict": "NEEDS-REVIEW",
+    "is_previous_year": true,
+    "exam_year": 2025,
+    "explanation_source": "ai-drafted-2026-12-03-unverified"
+  }
+]

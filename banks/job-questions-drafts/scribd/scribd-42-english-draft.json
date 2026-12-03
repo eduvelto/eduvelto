@@ -1,0 +1,27 @@
+[
+  {
+    "id": "PYQ-SCRIBD-ENG-256",
+    "exam_canonical": "ministries",
+    "subject_canonical": "english",
+    "topic": "English",
+    "difficulty": "medium",
+    "question": "A lot of news in those papers ___ unreliable.",
+    "options": [
+      "are",
+      "is",
+      "being",
+      "were"
+    ],
+    "correct_index": 1,
+    "explanation": "'News' is an uncountable noun, so it takes the singular verb 'is'.",
+    "syllabus_source": "দুর্নীতি দমন কমিশন কনস্টেবল, 31.10.2025",
+    "source_detail": "দুর্নীতি দমন কমিশন, কনস্টেবল, 31.10.2025 — question 3 (book p. 370)",
+    "source": "দুর্নীতি দমন কমিশন, কনস্টেবল, 31.10.2025 — Recent Job Solution 2026 (Recent Publication, 17th ed, Jan 2026), via Scribd document 1040706601 (https://www.scribd.com/document/1040706601/Recent-job-solution-2026)",
+    "source_status": "mirror-not-official",
+    "source_note": "Mirror of a published exam question (PYQ) from the Scribd book 'Recent Job Solution 2026'. The question text and key are taken from the book; the explanation is AI-drafted and unverified, never copied from the book's Solution. Practice only, never Verified.",
+    "review_verdict": "NEEDS-REVIEW",
+    "is_previous_year": true,
+    "exam_year": 2025,
+    "explanation_source": "ai-drafted-2026-12-03-unverified"
+  }
+]

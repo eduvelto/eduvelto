@@ -1,0 +1,77 @@
+[
+  {
+    "id": "PYQ-SCRIBD-ENG-355",
+    "exam_canonical": "ministries",
+    "subject_canonical": "english",
+    "topic": "English",
+    "difficulty": "medium",
+    "question": "Which one of the following words is not a part of a formal letter?",
+    "options": [
+      "Date",
+      "Email Address",
+      "Body",
+      "Signature"
+    ],
+    "correct_index": 1,
+    "explanation": "An email address is not a part of a formal letter (a formal letter has a date, body and signature).",
+    "syllabus_source": "গণপূর্ত অধিদপ্তর হিসাব সহকারী, 12.12.2025",
+    "source_detail": "গণপূর্ত অধিদপ্তর, হিসাব সহকারী, 12.12.2025 — question 3 (book p. 501)",
+    "source": "গণপূর্ত অধিদপ্তর, হিসাব সহকারী, 12.12.2025 — Recent Job Solution 2026 (Recent Publication, 17th ed, Jan 2026), via Scribd document 1040706601 (https://www.scribd.com/document/1040706601/Recent-job-solution-2026)",
+    "source_status": "mirror-not-official",
+    "source_note": "Mirror of a published exam question (PYQ) from the Scribd book 'Recent Job Solution 2026'. The question text and key are taken from the book; the explanation is AI-drafted and unverified, never copied from the book's Solution. Practice only, never Verified.",
+    "review_verdict": "NEEDS-REVIEW",
+    "is_previous_year": true,
+    "exam_year": 2025,
+    "explanation_source": "ai-drafted-2026-12-03-unverified"
+  },
+  {
+    "id": "PYQ-SCRIBD-ENG-356",
+    "exam_canonical": "ministries",
+    "subject_canonical": "english",
+    "topic": "English",
+    "difficulty": "medium",
+    "question": "Write the opposite word of ‘WIN’.",
+    "options": [
+      "Achieve",
+      "Loser",
+      "Fail",
+      "Lose"
+    ],
+    "correct_index": 3,
+    "explanation": "'Lose' is the opposite of 'win'.",
+    "syllabus_source": "গণপূর্ত অধিদপ্তর হিসাব সহকারী, 12.12.2025",
+    "source_detail": "গণপূর্ত অধিদপ্তর, হিসাব সহকারী, 12.12.2025 — question 68 (book p. 503)",
+    "source": "গণপূর্ত অধিদপ্তর, হিসাব সহকারী, 12.12.2025 — Recent Job Solution 2026 (Recent Publication, 17th ed, Jan 2026), via Scribd document 1040706601 (https://www.scribd.com/document/1040706601/Recent-job-solution-2026)",
+    "source_status": "mirror-not-official",
+    "source_note": "Mirror of a published exam question (PYQ) from the Scribd book 'Recent Job Solution 2026'. The question text and key are taken from the book; the explanation is AI-drafted and unverified, never copied from the book's Solution. Practice only, never Verified.",
+    "review_verdict": "NEEDS-REVIEW",
+    "is_previous_year": true,
+    "exam_year": 2025,
+    "explanation_source": "ai-drafted-2026-12-03-unverified"
+  },
+  {
+    "id": "PYQ-SCRIBD-ENG-357",
+    "exam_canonical": "ministries",
+    "subject_canonical": "english",
+    "topic": "English",
+    "difficulty": "medium",
+    "question": "Fill in the blanks: I put my mobile ____ the drawer.",
+    "options": [
+      "on",
+      "in",
+      "at",
+      "with"
+    ],
+    "correct_index": 1,
+    "explanation": "'In the drawer' — inside.",
+    "syllabus_source": "গণপূর্ত অধিদপ্তর হিসাব সহকারী, 12.12.2025",
+    "source_detail": "গণপূর্ত অধিদপ্তর, হিসাব সহকারী, 12.12.2025 — question 69 (book p. 503)",
+    "source": "গণপূর্ত অধিদপ্তর, হিসাব সহকারী, 12.12.2025 — Recent Job Solution 2026 (Recent Publication, 17th ed, Jan 2026), via Scribd document 1040706601 (https://www.scribd.com/document/1040706601/Recent-job-solution-2026)",
+    "source_status": "mirror-not-official",
+    "source_note": "Mirror of a published exam question (PYQ) from the Scribd book 'Recent Job Solution 2026'. The question text and key are taken from the book; the explanation is AI-drafted and unverified, never copied from the book's Solution. Practice only, never Verified.",
+    "review_verdict": "NEEDS-REVIEW",
+    "is_previous_year": true,
+    "exam_year": 2025,
+    "explanation_source": "ai-drafted-2026-12-03-unverified"
+  }
+]

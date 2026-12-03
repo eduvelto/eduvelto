@@ -1,0 +1,27 @@
+[
+  {
+    "id": "PYQ-SCRIBD-ENG-453",
+    "exam_canonical": "ntrca",
+    "subject_canonical": "english",
+    "topic": "English",
+    "difficulty": "medium",
+    "question": "Who will help you? The passive form is-",
+    "options": [
+      "By whom will you be helped?",
+      "By whom you will be helped?",
+      "By whom will you helped?",
+      "By whom would you be helped?"
+    ],
+    "correct_index": 0,
+    "explanation": "'By whom will you be helped?' is the passive of 'Who will help you?'",
+    "syllabus_source": "১৮ তম শিক্ষক নিবন্ধন স্কুল পর্যায় সহকারী শিক্ষক, 15.03.2024",
+    "source_detail": "১৮ তম শিক্ষক নিবন্ধন স্কুল পর্যায়, সহকারী শিক্ষক, 15.03.2024 — question 1 (book p. 673)",
+    "source": "১৮ তম শিক্ষক নিবন্ধন স্কুল পর্যায়, সহকারী শিক্ষক, 15.03.2024 — Recent Job Solution 2026 (Recent Publication, 17th ed, Jan 2026), via Scribd document 1040706601 (https://www.scribd.com/document/1040706601/Recent-job-solution-2026)",
+    "source_status": "mirror-not-official",
+    "source_note": "Mirror of a published exam question (PYQ) from the Scribd book 'Recent Job Solution 2026'. The question text and key are taken from the book; the explanation is AI-drafted and unverified, never copied from the book's Solution. Practice only, never Verified.",
+    "review_verdict": "NEEDS-REVIEW",
+    "is_previous_year": true,
+    "exam_year": 2024,
+    "explanation_source": "ai-drafted-2026-12-03-unverified"
+  }
+]

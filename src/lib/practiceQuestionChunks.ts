@@ -83,11 +83,13 @@ export interface PracticeManifest {
 
 /** Pinned live counts — must match the generated manifest exactly.
  * 3 Dec 2026: 199 disputed questions removed by owner order
- * ("সেগুলো বাদ দিয়ে দাও") — Job 7,768 → 7,607, Admission 1,097 → 1,094. */
+ * ("সেগুলো বাদ দিয়ে দাও") — Job 7,768 → 7,607, Admission 1,097 → 1,094.
+ * 3 Dec 2026: 458 Scribd "Recent Job Solution 2026" English questions added
+ * (PYQ-SCRIBD-ENG-001..458) — Job 7,607 → 8,065. */
 export const PRACTICE_LIVE = {
-  job: 7607,
+  job: 8065,
   admission: 1094,
-  total: 8701,
+  total: 9159,
   jobGroups: 49,
   admissionGroups: 56,
 } as const;

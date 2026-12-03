@@ -1,0 +1,77 @@
+[
+  {
+    "id": "PYQ-SCRIBD-ENG-211",
+    "exam_canonical": "ministries",
+    "subject_canonical": "english",
+    "topic": "English",
+    "difficulty": "medium",
+    "question": "Which kind of noun is cattle?",
+    "options": [
+      "Proper",
+      "Common",
+      "Collective",
+      "Material"
+    ],
+    "correct_index": 2,
+    "explanation": "'Cattle' is a collective noun.",
+    "syllabus_source": "বাংলাদেশ পরমাণু শক্তি কমিশন কম্পিউটার টাইপিস্ট, 27.09.2025",
+    "source_detail": "বাংলাদেশ পরমাণু শক্তি কমিশন, কম্পিউটার টাইপিস্ট, 27.09.2025 — question 24 (book p. 313)",
+    "source": "বাংলাদেশ পরমাণু শক্তি কমিশন, কম্পিউটার টাইপিস্ট, 27.09.2025 — Recent Job Solution 2026 (Recent Publication, 17th ed, Jan 2026), via Scribd document 1040706601 (https://www.scribd.com/document/1040706601/Recent-job-solution-2026)",
+    "source_status": "mirror-not-official",
+    "source_note": "Mirror of a published exam question (PYQ) from the Scribd book 'Recent Job Solution 2026'. The question text and key are taken from the book; the explanation is AI-drafted and unverified, never copied from the book's Solution. Practice only, never Verified.",
+    "review_verdict": "NEEDS-REVIEW",
+    "is_previous_year": true,
+    "exam_year": 2025,
+    "explanation_source": "ai-drafted-2026-12-03-unverified"
+  },
+  {
+    "id": "PYQ-SCRIBD-ENG-212",
+    "exam_canonical": "ministries",
+    "subject_canonical": "english",
+    "topic": "English",
+    "difficulty": "medium",
+    "question": "Singular form of ‘data’ is:",
+    "options": [
+      "dat",
+      "datas",
+      "datum",
+      "none"
+    ],
+    "correct_index": 2,
+    "explanation": "The singular of 'data' is 'datum'.",
+    "syllabus_source": "বাংলাদেশ পরমাণু শক্তি কমিশন কম্পিউটার টাইপিস্ট, 27.09.2025",
+    "source_detail": "বাংলাদেশ পরমাণু শক্তি কমিশন, কম্পিউটার টাইপিস্ট, 27.09.2025 — question 79 (book p. 319)",
+    "source": "বাংলাদেশ পরমাণু শক্তি কমিশন, কম্পিউটার টাইপিস্ট, 27.09.2025 — Recent Job Solution 2026 (Recent Publication, 17th ed, Jan 2026), via Scribd document 1040706601 (https://www.scribd.com/document/1040706601/Recent-job-solution-2026)",
+    "source_status": "mirror-not-official",
+    "source_note": "Mirror of a published exam question (PYQ) from the Scribd book 'Recent Job Solution 2026'. The question text and key are taken from the book; the explanation is AI-drafted and unverified, never copied from the book's Solution. Practice only, never Verified.",
+    "review_verdict": "NEEDS-REVIEW",
+    "is_previous_year": true,
+    "exam_year": 2025,
+    "explanation_source": "ai-drafted-2026-12-03-unverified"
+  },
+  {
+    "id": "PYQ-SCRIBD-ENG-213",
+    "exam_canonical": "ministries",
+    "subject_canonical": "english",
+    "topic": "English",
+    "difficulty": "medium",
+    "question": "Antonym of ‘Gentle’ is:",
+    "options": [
+      "Modest",
+      "Brash",
+      "Claret",
+      "Rude"
+    ],
+    "correct_index": 3,
+    "explanation": "'Rude' is the antonym of 'gentle'.",
+    "syllabus_source": "বাংলাদেশ পরমাণু শক্তি কমিশন কম্পিউটার টাইপিস্ট, 27.09.2025",
+    "source_detail": "বাংলাদেশ পরমাণু শক্তি কমিশন, কম্পিউটার টাইপিস্ট, 27.09.2025 — question 80 (book p. 319)",
+    "source": "বাংলাদেশ পরমাণু শক্তি কমিশন, কম্পিউটার টাইপিস্ট, 27.09.2025 — Recent Job Solution 2026 (Recent Publication, 17th ed, Jan 2026), via Scribd document 1040706601 (https://www.scribd.com/document/1040706601/Recent-job-solution-2026)",
+    "source_status": "mirror-not-official",
+    "source_note": "Mirror of a published exam question (PYQ) from the Scribd book 'Recent Job Solution 2026'. The question text and key are taken from the book; the explanation is AI-drafted and unverified, never copied from the book's Solution. Practice only, never Verified.",
+    "review_verdict": "NEEDS-REVIEW",
+    "is_previous_year": true,
+    "exam_year": 2025,
+    "explanation_source": "ai-drafted-2026-12-03-unverified"
+  }
+]
