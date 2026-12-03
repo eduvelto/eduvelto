@@ -795,6 +795,28 @@ export const PRERENDER_STATIC_PATHS = [
   // are dynamic (TheSportsDB event ids) — not prerendered, the SPA
   // renders them client-side; the Pages Function matcher knows them.
   '/sports',
+  // Bangladesh Services hub ("সেবা", 3 Dec 2026): hub + 18 guides.
+  // Each guide carries its official links + verification date
+  // (src/lib/services.ts) — the list here must match that file.
+  '/services',
+  '/services/khatian-namjari',
+  '/services/nid-correction',
+  '/services/e-passport-guide',
+  '/services/birth-registration',
+  '/services/train-ticket',
+  '/services/driving-licence-guide',
+  '/services/land-tax-guide',
+  '/services/police-clearance',
+  '/services/trade-licence',
+  '/services/mygov-guide',
+  '/services/germany-student-visa',
+  '/services/flight-ticket',
+  '/services/online-shopping',
+  '/services/utility-bills',
+  '/services/doctor-hospital',
+  '/services/bhata-allowance',
+  '/services/visa-check',
+  '/services/mouza-map-deed',
   // Eduvelto Games (2 Dec 2026): hub + Wordle + Circle + Life Sim
   // (visual idle tycoon) + 2048 + Sudoku + Reaction + Math Duel +
   // Perfect Circle (AI variance scoring) + Infinite Alchemy +

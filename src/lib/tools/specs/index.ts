@@ -163,6 +163,9 @@ import { fitraCalculatorSpec } from './fitraCalculator';
 import { cricketRunRateCalculatorSpec } from './cricketRunRateCalculator';
 import { cricketStrikeRateCalculatorSpec } from './cricketStrikeRateCalculator';
 import { phoneNumberValidatorSpec } from './phoneNumberValidator';
+// Services hub (3 Dec 2026): mobile budget guide + bazar budget calculator.
+import { mobileBudgetPickerSpec } from './mobileBudgetPicker';
+import { bazarBudgetCalculatorSpec } from './bazarBudgetCalculator';
 
 export const GENERATED_TOOL_SPECS: GeneratedToolSpec[] = [
   percentageCalculatorSpec,
@@ -310,6 +313,9 @@ export const GENERATED_TOOL_SPECS: GeneratedToolSpec[] = [
   cricketRunRateCalculatorSpec,
   cricketStrikeRateCalculatorSpec,
   phoneNumberValidatorSpec,
+  // Services hub (3 Dec 2026).
+  mobileBudgetPickerSpec,
+  bazarBudgetCalculatorSpec,
 ];
 
 export function generatedToolBySlug(slug: string): GeneratedToolSpec | undefined {

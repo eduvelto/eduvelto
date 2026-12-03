@@ -5192,6 +5192,28 @@ export const TOOLS_META: ToolMeta[] = [
     crumbEn: 'Phone Number',
     relatedSlugs: ['imei-checker', 'country-calling-codes', 'ip-checker'],
   },
+  {
+    slug: 'mobile-budget-picker',
+    category: 'utility',
+    titleBn: 'মোবাইল বাজেট গাইড',
+    titleEn: 'Mobile Budget Guide',
+    descriptionBn: 'বাজেট বসান — সেই বাজেটে কেমন র‍্যাম, স্টোরেজ, ক্যামেরা ও ব্যাটারি দেখা উচিত তা জানুন।',
+    descriptionEn: 'Enter your budget and see what RAM, storage, camera and battery to look for at that price.',
+    crumbBn: 'মোবাইল গাইড',
+    crumbEn: 'Mobile Guide',
+    relatedSlugs: ['screen-size-calculator', 'phone-number-validator', 'internet-data-usage-calculator'],
+  },
+  {
+    slug: 'bazar-budget-calculator',
+    category: 'utility',
+    titleBn: 'বাজার হিসাব ক্যালকুলেটর',
+    titleEn: 'Bazar Budget Calculator',
+    descriptionBn: 'চাল, ডিম, পেঁয়াজ, তেলসহ দরকারি জিনিসের পরিমাণ ও আজকের দাম বসান — মোট বাজার খরচ বের করুন।',
+    descriptionEn: 'Enter quantities and today’s prices for rice, eggs, onion, oil and more — work out the total bazar cost.',
+    crumbBn: 'বাজার হিসাব',
+    crumbEn: 'Bazar Budget',
+    relatedSlugs: ['budget-planner', 'expense-splitter', 'recipe-scaler'],
+  },
   // GENERATED TOOLS — END
 ];
 

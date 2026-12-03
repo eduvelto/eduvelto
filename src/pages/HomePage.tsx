@@ -483,6 +483,7 @@ const LIFE_TOOLS = [
   { to: '/life/government', icon: '🏛', bn: 'সরকারি সেবা', en: 'Government Services' },
   { to: '/life/travel', icon: '✈', bn: 'ভ্রমণ', en: 'Travel' },
   { to: '/life/services', icon: '🗂', bn: 'সেবা নির্দেশিকা', en: 'Services Directory' },
+  { to: '/services', icon: '🧾', bn: 'সেবা', en: 'Services' },
 ];
 
 // Opportunity tiles — every tile filters the live hub (?type= is

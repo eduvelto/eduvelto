@@ -99,6 +99,10 @@ describe('bare-route 301s (Day-2 M-AUDIT-2)', () => {
     ['/news', '/bn/news'],
     ['/news/hsc-supplementary-exams-begin-2026', '/bn/news/hsc-supplementary-exams-begin-2026'],
     ['/news/medical-admission-test-18-december-2026', '/bn/news/medical-admission-test-18-december-2026'],
+    // Bangladesh Services hub (3 Dec 2026): hub + known guide slugs.
+    ['/services', '/bn/services'],
+    ['/services/nid-correction', '/bn/services/nid-correction'],
+    ['/services/e-passport-guide', '/bn/services/e-passport-guide'],
     // Eduvelto Sports (2 Dec 2026): hub + match pages.
     ['/sports', '/bn/sports'],
     ['/sports/match/cricket/2627153', '/bn/sports/match/cricket/2627153'],
@@ -149,6 +153,8 @@ describe('bare-route 301s (Day-2 M-AUDIT-2)', () => {
     '/verified-answers/a/b',
     '/news/no-such-story',
     '/news/a/b',
+    '/services/no-such-service',
+    '/services/a/b',
     '/sports/match/tennis/1',
     '/sports/match/soccer',
     '/sports/a/b',
@@ -218,6 +224,16 @@ describe('bare-route 301s (Day-2 M-AUDIT-2)', () => {
     expect(isKnownRoute('/bn/news/no-such-story')).toBe(false);
     expect(isKnownRoute('/bn/news/a/b')).toBe(false);
     expect(isKnownRoute('/news')).toBe(false);
+  });
+
+  it('isKnownRoute covers the Bangladesh Services hub routes (3 Dec 2026)', () => {
+    expect(isKnownRoute('/bn/services')).toBe(true);
+    expect(isKnownRoute('/en/services')).toBe(true);
+    expect(isKnownRoute('/bn/services/nid-correction')).toBe(true);
+    expect(isKnownRoute('/bn/services/e-passport-guide')).toBe(true);
+    expect(isKnownRoute('/bn/services/no-such-service')).toBe(false);
+    expect(isKnownRoute('/bn/services/a/b')).toBe(false);
+    expect(isKnownRoute('/services')).toBe(false);
   });
 
   it('isKnownRoute covers the Eduvelto Sports routes (2 Dec 2026)', () => {

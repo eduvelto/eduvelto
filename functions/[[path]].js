@@ -276,6 +276,17 @@ const NEWS_SLUGS = new Set([
   'junior-scholarship-exams-8-december-2026', 'non-government-school-admissions-december-2026',
   'commonwealth-shared-scholarships-deadline-8-december', 'ssc-2027-routine-14-march',
 ]);
+// services/<slug> guide pages (App.tsx ServicesDetailPage routes,
+// 3 Dec 2026). MUST match src/lib/services.ts slugs — the parity
+// test in services.test.ts asserts this.
+const SERVICES_SLUGS = new Set([
+  'khatian-namjari', 'nid-correction', 'e-passport-guide',
+  'birth-registration', 'train-ticket', 'driving-licence-guide',
+  'land-tax-guide', 'police-clearance', 'trade-licence',
+  'mygov-guide', 'germany-student-visa', 'flight-ticket',
+  'online-shopping', 'utility-bills', 'doctor-hospital',
+  'bhata-allowance', 'visa-check', 'mouza-map-deed',
+]);
 // speak/games/<slug> pages (App.tsx game routes, Phase B, 1 Dec
 // 2026). MUST match the game slugs in SpeakGamesPage + App.tsx —
 // the parity test in speakGames.test.ts asserts this.
@@ -389,6 +400,11 @@ function isKnownLangPrefixed(rest) {
       // slug (2). Unknown slugs render the not-found card, so they
       // must 404.
       return rest.length === 1 || (rest.length === 2 && NEWS_SLUGS.has(b));
+    case 'services':
+      // Bangladesh Services hub (3 Dec 2026): hub (1) + one page
+      // per known guide slug (2). Unknown slugs render the
+      // not-found card, so they must 404.
+      return rest.length === 1 || (rest.length === 2 && SERVICES_SLUGS.has(b));
     case 'sports':
       // Eduvelto Sports (2 Dec 2026): hub (1) + match scorecard (4):
       // sports/match/:sport/:id — sport is cricket|soccer, id is the
@@ -622,7 +638,7 @@ export async function onRequest(context) {
     'question-paper-generator', 'question-maker', 'pricing', 'omr-evaluator',
     'custom-paper', 'sheet-builder', 'contribute', 'my-orders', 'whatsapp', 'store',
   ]);
-  const BARE_PREFIX_REDIRECTS = new Set(['dictionary', 'english-course', 'smartboard', 'verified-answers', 'news', 'sports', 'games']);
+  const BARE_PREFIX_REDIRECTS = new Set(['dictionary', 'english-course', 'smartboard', 'verified-answers', 'news', 'sports', 'games', 'services']);
   const bareSegs = cleanPath.split('/').filter(Boolean);
   if (bareSegs.length > 0 && !SUPPORTED_LANGS.has(bareSegs[0])) {
     const [bareFirst, bareSecond] = bareSegs;
@@ -652,6 +668,11 @@ export async function onRequest(context) {
       } else if (bareFirst === 'news') {
         // Eduvelto News (2 Dec 2026): hub + known story slugs only.
         if (bareSegs.length === 1 || (bareSegs.length === 2 && NEWS_SLUGS.has(bareSecond))) {
+          bareTarget = `/bn${cleanPath}`;
+        }
+      } else if (bareFirst === 'services') {
+        // Bangladesh Services hub (3 Dec 2026): hub + known guide slugs only.
+        if (bareSegs.length === 1 || (bareSegs.length === 2 && SERVICES_SLUGS.has(bareSecond))) {
           bareTarget = `/bn${cleanPath}`;
         }
       } else if (bareFirst === 'sports') {

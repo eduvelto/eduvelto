@@ -1276,6 +1276,8 @@ export const TOOL_ICON_BY_SLUG: Record<string, ToolIconName> = {
   'cricket-run-rate-calculator': 'trophy',
   'cricket-strike-rate-calculator': 'medal',
   'phone-number-validator': 'phonePlus',
+  'mobile-budget-picker': 'phoneCoin',
+  'bazar-budget-calculator': 'receipt',
   // GENERATED TOOLS — END
 };
 

@@ -1,0 +1,112 @@
+// Eduvelto — Bazar Budget Calculator (generated tool, tools-generator, Services hub, 3 Dec 2026).
+//
+// Weekly bazar list: the user enters quantities and TODAY's prices
+// for six everyday items. NO price is listed here as a fact —
+// bazar prices change daily, so every price field starts empty and
+// the user fills in the rate from their own bazar.
+import type { GeneratedToolSpec } from './types';
+
+function fmt(n: number): string {
+  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+}
+
+interface BazarItem {
+  qtyKey: string;
+  priceKey: string;
+  bn: string;
+  en: string;
+  unitBn: string;
+  unitEn: string;
+}
+
+const ITEMS: BazarItem[] = [
+  { qtyKey: 'riceKg', priceKey: 'ricePrice', bn: 'চাল', en: 'Rice', unitBn: 'কেজি', unitEn: 'kg' },
+  { qtyKey: 'eggDozen', priceKey: 'eggPrice', bn: 'ডিম', en: 'Egg', unitBn: 'ডজন', unitEn: 'dozen' },
+  { qtyKey: 'onionKg', priceKey: 'onionPrice', bn: 'পেঁয়াজ', en: 'Onion', unitBn: 'কেজি', unitEn: 'kg' },
+  { qtyKey: 'oilLitre', priceKey: 'oilPrice', bn: 'তেল', en: 'Oil', unitBn: 'লিটার', unitEn: 'litre' },
+  { qtyKey: 'potatoKg', priceKey: 'potatoPrice', bn: 'আলু', en: 'Potato', unitBn: 'কেজি', unitEn: 'kg' },
+  { qtyKey: 'lentilKg', priceKey: 'lentilPrice', bn: 'ডাল', en: 'Lentil', unitBn: 'কেজি', unitEn: 'kg' },
+];
+
+export const bazarBudgetCalculatorSpec: GeneratedToolSpec = {
+  slug: 'bazar-budget-calculator',
+  category: 'utility',
+  titleBn: 'বাজার হিসাব ক্যালকুলেটর',
+  titleEn: 'Bazar Budget Calculator',
+  descriptionBn: 'চাল, ডিম, পেঁয়াজ, তেলসহ দরকারি জিনিসের পরিমাণ ও আজকের দাম বসান — মোট বাজার খরচ বের করুন।',
+  descriptionEn: 'Enter quantities and today’s prices for rice, eggs, onion, oil and more — work out the total bazar cost.',
+  crumbBn: 'বাজার হিসাব',
+  crumbEn: 'Bazar Budget',
+  relatedSlugs: ['budget-planner', 'expense-splitter', 'recipe-scaler'],
+  icon: 'receipt',
+  keywords: [
+    'bazar budget calculator bangladesh', 'weekly bazar cost calculator', 'bazar list total calculator',
+    'বাজার হিসাব ক্যালকুলেটর', 'বাজারের হিসাব', 'সাপ্তাহিক বাজার খরচ',
+  ],
+  sourceNote: {
+    bn: 'পরিমাণ ও দাম আপনি বসাবেন — এখানে কোনো দাম দেওয়া হয়নি, বাজারদর প্রতিদিন বদলায়।',
+    en: 'You enter the quantities and prices — no price is listed here, bazar rates change daily.',
+  },
+  fields: [
+    { key: 'riceKg', kind: 'number', label: { bn: 'চাল (কেজি)', en: 'Rice (kg)' }, min: 0, max: 100, step: 0.5, defaultValue: 5 },
+    { key: 'ricePrice', kind: 'number', label: { bn: 'চালের দাম (টাকা/কেজি)', en: 'Rice price (taka/kg)' }, hint: { bn: 'আজকের বাজারদর বসান।', en: 'Enter today’s bazar rate.' }, min: 0, max: 1000, step: 1, defaultValue: 0 },
+    { key: 'eggDozen', kind: 'number', label: { bn: 'ডিম (ডজন)', en: 'Egg (dozen)' }, min: 0, max: 20, step: 0.5, defaultValue: 1 },
+    { key: 'eggPrice', kind: 'number', label: { bn: 'ডিমের দাম (টাকা/ডজন)', en: 'Egg price (taka/dozen)' }, hint: { bn: 'আজকের বাজারদর বসান।', en: 'Enter today’s bazar rate.' }, min: 0, max: 1000, step: 1, defaultValue: 0 },
+    { key: 'onionKg', kind: 'number', label: { bn: 'পেঁয়াজ (কেজি)', en: 'Onion (kg)' }, min: 0, max: 100, step: 0.5, defaultValue: 2 },
+    { key: 'onionPrice', kind: 'number', label: { bn: 'পেঁয়াজের দাম (টাকা/কেজি)', en: 'Onion price (taka/kg)' }, hint: { bn: 'আজকের বাজারদর বসান।', en: 'Enter today’s bazar rate.' }, min: 0, max: 1000, step: 1, defaultValue: 0 },
+    { key: 'oilLitre', kind: 'number', label: { bn: 'তেল (লিটার)', en: 'Oil (litre)' }, min: 0, max: 50, step: 0.5, defaultValue: 1 },
+    { key: 'oilPrice', kind: 'number', label: { bn: 'তেলের দাম (টাকা/লিটার)', en: 'Oil price (taka/litre)' }, hint: { bn: 'আজকের বাজারদর বসান।', en: 'Enter today’s bazar rate.' }, min: 0, max: 1000, step: 1, defaultValue: 0 },
+    { key: 'potatoKg', kind: 'number', label: { bn: 'আলু (কেজি)', en: 'Potato (kg)' }, min: 0, max: 100, step: 0.5, defaultValue: 3 },
+    { key: 'potatoPrice', kind: 'number', label: { bn: 'আলুর দাম (টাকা/কেজি)', en: 'Potato price (taka/kg)' }, hint: { bn: 'আজকের বাজারদর বসান।', en: 'Enter today’s bazar rate.' }, min: 0, max: 1000, step: 1, defaultValue: 0 },
+    { key: 'lentilKg', kind: 'number', label: { bn: 'ডাল (কেজি)', en: 'Lentil (kg)' }, min: 0, max: 50, step: 0.5, defaultValue: 1 },
+    { key: 'lentilPrice', kind: 'number', label: { bn: 'ডালের দাম (টাকা/কেজি)', en: 'Lentil price (taka/kg)' }, hint: { bn: 'আজকের বাজারদর বসান।', en: 'Enter today’s bazar rate.' }, min: 0, max: 1000, step: 1, defaultValue: 0 },
+  ],
+  example: {
+    inputs: {
+      riceKg: 5, ricePrice: 70, eggDozen: 1, eggPrice: 150, onionKg: 2, onionPrice: 80,
+      oilLitre: 1, oilPrice: 190, potatoKg: 3, potatoPrice: 40, lentilKg: 1, lentilPrice: 130,
+    },
+    headline: '৳1,100',
+  },
+  compute: (inputs) => {
+    const subtotals: { item: BazarItem; qty: number; price: number; sub: number }[] = [];
+    for (const item of ITEMS) {
+      const qty = Number(inputs[item.qtyKey]);
+      const price = Number(inputs[item.priceKey]);
+      if (!Number.isFinite(qty) || !Number.isFinite(price)) {
+        return {
+          ok: false,
+          error: {
+            bn: 'পরিমাণ ও দাম ঠিকভাবে বসান।',
+            en: 'Enter the quantities and prices correctly.',
+          },
+        };
+      }
+      if (qty < 0 || price < 0) {
+        return {
+          ok: false,
+          error: {
+            bn: 'পরিমাণ ও দাম শূন্য বা তার বেশি হতে হবে।',
+            en: 'Quantities and prices must be zero or more.',
+          },
+        };
+      }
+      subtotals.push({ item, qty, price, sub: qty * price });
+    }
+    const total = subtotals.reduce((sum, s) => sum + s.sub, 0);
+    return {
+      ok: true,
+      headline: `৳${fmt(total)}`,
+      headlineLabel: { bn: 'মোট বাজার খরচ', en: 'Total bazar cost' },
+      tiles: subtotals.map((s) => ({
+        label: { bn: `${s.item.bn} (${fmt(s.qty)} ${s.item.unitBn})`, en: `${s.item.en} (${fmt(s.qty)} ${s.item.unitEn})` },
+        value: `৳${fmt(s.sub)}`,
+      })),
+      note: {
+        bn: 'দাম প্রতিদিন বদলায় — এখানে কোনো দাম দেওয়া হয়নি; আজকের বাজারদর বসিয়ে হিসাব করুন। তালিকায় নেই এমন জিনিসের দাম আলাদা করে যোগ করুন।',
+        en: 'Prices change daily — no price is listed here; enter today’s bazar rates. Add anything not on this list separately.',
+      },
+      copyText: `Bazar list: ${subtotals.map((s) => `${s.item.en} ${fmt(s.qty)} ${s.item.unitEn} = ৳${fmt(s.sub)}`).join('; ')}. Total ৳${fmt(total)}.`,
+    };
+  },
+};

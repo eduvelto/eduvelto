@@ -174,6 +174,8 @@ const VerifiedAnswerPage = lazy(() => import('./pages/VerifiedAnswerPage'));
    data file, same slug/prop pattern as Verified Answers. */
 const NewsHubPage = lazy(() => import('./pages/NewsHubPage'));
 const NewsArticlePage = lazy(() => import('./pages/NewsArticlePage'));
+const ServicesHubPage = lazy(() => import('./pages/ServicesHubPage'));
+const ServicesDetailPage = lazy(() => import('./pages/ServicesDetailPage'));
 const SportsHubPage = lazy(() => import('./pages/SportsHubPage'));
 const SportsMatchPage = lazy(() => import('./pages/SportsMatchPage'));
 const GamesHubPage = lazy(() => import('./pages/GamesHubPage'));
@@ -1378,6 +1380,27 @@ export default function App() {
         <Route path="news/non-government-school-admissions-december-2026" element={<NewsArticlePage slug="non-government-school-admissions-december-2026" />} />
         <Route path="news/commonwealth-shared-scholarships-deadline-8-december" element={<NewsArticlePage slug="commonwealth-shared-scholarships-deadline-8-december" />} />
         <Route path="news/ssc-2027-routine-14-march" element={<NewsArticlePage slug="ssc-2027-routine-14-march" />} />
+        {/* Bangladesh Services hub ("সেবা", 3 Dec 2026): /services hub +
+            one explicit route per guide (see src/lib/services.ts). */}
+        <Route path="services" element={<ServicesHubPage />} />
+        <Route path="services/khatian-namjari" element={<ServicesDetailPage slug="khatian-namjari" />} />
+        <Route path="services/nid-correction" element={<ServicesDetailPage slug="nid-correction" />} />
+        <Route path="services/e-passport-guide" element={<ServicesDetailPage slug="e-passport-guide" />} />
+        <Route path="services/birth-registration" element={<ServicesDetailPage slug="birth-registration" />} />
+        <Route path="services/train-ticket" element={<ServicesDetailPage slug="train-ticket" />} />
+        <Route path="services/driving-licence-guide" element={<ServicesDetailPage slug="driving-licence-guide" />} />
+        <Route path="services/land-tax-guide" element={<ServicesDetailPage slug="land-tax-guide" />} />
+        <Route path="services/police-clearance" element={<ServicesDetailPage slug="police-clearance" />} />
+        <Route path="services/trade-licence" element={<ServicesDetailPage slug="trade-licence" />} />
+        <Route path="services/mygov-guide" element={<ServicesDetailPage slug="mygov-guide" />} />
+        <Route path="services/germany-student-visa" element={<ServicesDetailPage slug="germany-student-visa" />} />
+        <Route path="services/flight-ticket" element={<ServicesDetailPage slug="flight-ticket" />} />
+        <Route path="services/online-shopping" element={<ServicesDetailPage slug="online-shopping" />} />
+        <Route path="services/utility-bills" element={<ServicesDetailPage slug="utility-bills" />} />
+        <Route path="services/doctor-hospital" element={<ServicesDetailPage slug="doctor-hospital" />} />
+        <Route path="services/bhata-allowance" element={<ServicesDetailPage slug="bhata-allowance" />} />
+        <Route path="services/visa-check" element={<ServicesDetailPage slug="visa-check" />} />
+        <Route path="services/mouza-map-deed" element={<ServicesDetailPage slug="mouza-map-deed" />} />
         {/* Phase 2 (25 Nov 2026): Study Guides blog — /guides hub +
             15 long-form bilingual guides, one explicit route per
             slug (see PublicGuidePage). Same data file, same detail

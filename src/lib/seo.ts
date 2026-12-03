@@ -56,6 +56,7 @@ import { QPG_GENERAL_CLASSES, qpgSubjectsFor } from './questionPaper';
 import { toolBySlug } from './toolsMeta';
 import { verifiedAnswerBySlug } from './verifiedAnswers';
 import { newsBySlug } from './news';
+import { serviceBySlug } from './services';
 import { routeSeoForLang, toolMetaForLang, TOOL_DESC_SUFFIX, TOOLS_CRUMB } from './toolsMetaI18n';
 import { isPhasedLang } from '../i18n/phasedStrings';
 import { bnEn } from '../i18n/strings';
@@ -4613,6 +4614,45 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
           };
           crumbs =
             lang === 'bn' ? ['Eduvelto News', item.categoryBn] : ['Eduvelto News', item.categoryEn];
+        }
+      }
+    }
+  }
+
+  if (!entry) {
+    // /services + /services/:slug (Bangladesh Services hub, 3 Dec
+    // 2026). Dynamic from the static services list — a new guide
+    // gets SEO automatically, no entry per guide. An unknown slug
+    // resolves to null (not a page — it must never look indexable).
+    if (path === '/services') {
+      entry = {
+        title: 'সেবা — বাংলাদেশের মানুষ যা খোঁজে | Eduvelto',
+        description:
+          'সরকারি সেবা, বেসরকারি সেবা ও জরুরি সেবা এক জায়গায় — ধাপ, কাগজপত্র, ফি ও অফিসিয়াল লিংকসহ। Eduvelto।',
+        crumb: 'সেবা',
+        titleEn: 'Services — What Bangladesh Searches For | Eduvelto',
+        descriptionEn:
+          'Government, private and emergency services in one place — steps, documents, fees and official links. Eduvelto.',
+        crumbEn: 'Services',
+      };
+      crumbs = ['সেবা'];
+    } else {
+      const serviceMatch = path.match(/^\/services\/([^/]+)$/);
+      if (serviceMatch) {
+        const guide = serviceBySlug(serviceMatch[1]);
+        if (guide) {
+          entry = {
+            title: `${guide.titleBn} | Eduvelto`,
+            description: `${guide.summaryBn} অফিসিয়াল লিংকসহ।`,
+            crumb: guide.titleBn,
+            titleEn: `${guide.titleEn} | Eduvelto`,
+            descriptionEn: `${guide.summaryEn} With official links.`,
+            crumbEn: guide.titleEn,
+          };
+          crumbs =
+            lang === 'bn'
+              ? ['সেবা', guide.category === 'government' ? 'সরকারি' : guide.category === 'emergency' ? 'জরুরি' : 'বেসরকারি']
+              : ['Services', guide.category === 'government' ? 'Government' : guide.category === 'emergency' ? 'Emergency' : 'Private'];
         }
       }
     }
