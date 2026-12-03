@@ -46,6 +46,7 @@ import {
   saveStoreReceipt,
   STORE_BDT,
   STORE_PRODUCTS,
+  storeProductById,
   submitStoreComplaint,
   submitStoreOrder,
   uploadComplaintImage,
@@ -53,6 +54,7 @@ import {
   type ComplaintType,
   type PaymentMethod,
   type StoreProduct,
+  type StoreProductId,
   type StoreReceipt,
 } from '../lib/store';
 
@@ -817,6 +819,13 @@ function ProductCard({
   );
 }
 
+/** Display order (owner 4 Dec 2026, highlight the store): the three
+ *  newest products (Batch 1, live 4 Dec 2026) first, then the older
+ *  four. The canonical STORE_PRODUCTS array in lib/store.ts is
+ *  untouched — only the page's display order changes. */
+const STORE_DISPLAY_ORDER: StoreProductId[] = ['p9', 'p10', 'p11', 'p3', 'p5', 'p7', 'p8'];
+const DISPLAY_PRODUCTS: StoreProduct[] = STORE_DISPLAY_ORDER.map((id) => storeProductById(id));
+
 export default function StorePage() {
   const { t, lang } = useLanguage();
   const [receipts, setReceipts] = useState<StoreReceipt[]>([]);
@@ -904,7 +913,7 @@ export default function StorePage() {
           gap: 16,
         }}
       >
-        {STORE_PRODUCTS.map((p) => (
+        {DISPLAY_PRODUCTS.map((p) => (
           <ProductCard
             key={p.id}
             product={p}

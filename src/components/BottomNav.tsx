@@ -69,6 +69,8 @@ const MORE_LINKS = [
   { to: '/news', bn: 'খবর', en: 'News' },
   { to: '/sports', bn: 'লাইভ স্কোর', en: 'Live Score' },
   { to: '/games', bn: 'গেমস', en: 'Games' },
+  // Digital Store (4 Dec 2026, owner order: highlight the store).
+  { to: '/store', bn: 'স্টোর', en: 'Store' },
   { to: '/directory', bn: 'শিক্ষা নির্দেশিকা', en: 'Education Directory' },
   { to: '/exam', bn: 'পরীক্ষা', en: 'Exams' },
   { to: '/health', bn: 'স্বাস্থ্য', en: 'Health' },

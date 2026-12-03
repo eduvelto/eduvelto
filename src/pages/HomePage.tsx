@@ -102,6 +102,7 @@ import { QPG_PRO_PER_PAPER_BDT } from '../lib/questionPaper';
 import { PUBLIC_GUIDE_META, type PublicGuideCategory } from '../lib/publicGuideMeta';
 import { newsPath, newsSorted } from '../lib/news';
 import { GAMES } from '../lib/games';
+import { STORE_BDT, type StoreProductId } from '../lib/store';
 import '../components/home-redesign.css';
 
 function SearchIcon() {
@@ -537,6 +538,16 @@ const TRIO_TOOLS: { slug: string; icon: string; bn: string; en: string }[] = [
   { slug: 'unit-converter', icon: '🔄', bn: 'ইউনিট কনভার্টার', en: 'Unit Converter' },
   { slug: 'time-duration-calculator', icon: '⏱️', bn: 'সময় ক্যালকুলেটর', en: 'Time Calculator' },
   { slug: 'bangla-date-converter', icon: '📅', bn: 'তারিখ ক্যালেন্ডার', en: 'Date Calendar' },
+];
+
+// Digital Store highlight (owner 4 Dec 2026, "store ta highlight
+// korp"): the three newest products (Batch 1, live 4 Dec 2026) —
+// short factual names for the homepage cards; prices come from
+// STORE_BDT at render time, never hard-coded here.
+const STORE_NEW: { id: StoreProductId; bn: string; en: string }[] = [
+  { id: 'p9', bn: 'বাংলা Excel হিসাব টেমপ্লেট প্যাক', en: 'Bangla Excel Hisab Template Pack' },
+  { id: 'p10', bn: 'প্রাইমারি শিক্ষক নিয়োগ প্রশ্নব্যাংক', en: 'Primary Teacher Recruitment Question Bank' },
+  { id: 'p11', bn: 'সিভি টেমপ্লেট প্যাক', en: 'CV Template Pack' },
 ];
 
 // Admission tiles for the homepage ভর্তি প্রস্তুতি tab — the same real
@@ -1225,6 +1236,37 @@ export default function HomePage() {
                 <span className="ev-home-game-title">{t({ bn: g.nameBn, en: g.nameEn })}</span>
                 <span className="ev-home-game-desc">{t({ bn: g.descBn, en: g.descEn })}</span>
                 <span className="ev-home-game-cta">{t({ bn: 'খেলুন →', en: 'Play →' })}</span>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        {/* Digital Store (owner 4 Dec 2026, "store ta highlight
+            korp"): a store section everyone can see, like the News
+            and Games sections — the three newest products (Batch 1,
+            live 4 Dec 2026) with their real prices, linking to the
+            store. Prices come from STORE_BDT (single source). Placed
+            after Games, before the trio. */}
+        <section className="ev-rd-section" aria-label={t({ bn: 'ডিজিটাল স্টোর', en: 'Digital Store' })}>
+          <div className="ev-rd-head">
+            <h2>🛍️ {t({ bn: 'ডিজিটাল স্টোর', en: 'Digital Store' })}</h2>
+            <Link to="/store">{t({ bn: 'সব প্রোডাক্ট →', en: 'All products →' })}</Link>
+          </div>
+          <p className="ev-rd-sub">
+            {t({
+              bn: 'সাতটি ডিজিটাল প্রোডাক্ট — নতুন তিনটি সহ। বিকাশ/নগদে কিনুন, কিনলেই ডাউনলোড।',
+              en: 'Seven digital products — including three new ones. Pay with bKash/Nagad and download right away.',
+            })}
+          </p>
+          <div className="ev-home-store">
+            {STORE_NEW.map((p) => (
+              <Link key={p.id} to="/store" className="ev-home-store-item">
+                <span className="ev-home-store-new">{t({ bn: 'নতুন', en: 'New' })}</span>
+                <span className="ev-home-store-title">{t({ bn: p.bn, en: p.en })}</span>
+                <span className="ev-home-store-price">
+                  {lang === 'bn' ? `৳${bnNum(STORE_BDT[p.id])}` : `৳${STORE_BDT[p.id]}`}
+                </span>
+                <span className="ev-home-store-cta">{t({ bn: 'স্টোরে দেখুন →', en: 'See in store →' })}</span>
               </Link>
             ))}
           </div>

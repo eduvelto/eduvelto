@@ -669,6 +669,12 @@ export default function HeaderNav() {
           <NavLink to={langUrl('/games', tabLang)} className={({ isActive }) => `ev-hnav-home${isActive ? ' ev-hnav-home-active' : ''}`}>
             {tTab({ bn: 'গেমস', en: 'Games' })}
           </NavLink>
+          {/* Digital Store (4 Dec 2026, owner order: highlight the
+              store) — a bare tab like News/Sports/Games: the store
+              is a top-level section, not a dropdown. */}
+          <NavLink to={langUrl('/store', tabLang)} className={({ isActive }) => `ev-hnav-home${isActive ? ' ev-hnav-home-active' : ''}`}>
+            {tTab({ bn: 'স্টোর', en: 'Store' })}
+          </NavLink>
           {MENUS.map((menu) => {
             const open = openMenu === menu.id;
             const active = menuIsActive(menu, location.pathname);
