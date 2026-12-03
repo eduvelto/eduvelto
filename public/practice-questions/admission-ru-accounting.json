@@ -6,7 +6,7 @@
   "examBn": "রাজশাহী বিশ্ববিদ্যালয়",
   "subject": "Accounting",
   "subjectBn": "হিসাববিজ্ঞান",
-  "count": 10,
+  "count": 25,
   "questions": [
     {
       "id": "ADMQ-RU141",
@@ -276,6 +276,411 @@
       "explanation": "The income statement shows the profit or loss of a period.",
       "topic": "Accounting 1st — Final Accounts",
       "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU151",
+      "questionText": "A business paid rent ৳2,000 in cash. The journal entry is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Debit Rent, Credit Cash ৳2,000"
+        },
+        {
+          "letter": "B",
+          "text": "Debit Cash, Credit Rent ৳2,000"
+        },
+        {
+          "letter": "C",
+          "text": "Debit Rent, Credit Capital ৳2,000"
+        },
+        {
+          "letter": "D",
+          "text": "Debit Cash, Credit Capital ৳2,000"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Rent is an expense, so it is debited; cash paid out is credited.",
+      "topic": "Accounting 1st — Journal Entry",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU152",
+      "questionText": "The concept that a business will continue to operate for the foreseeable future is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Matching"
+        },
+        {
+          "letter": "B",
+          "text": "Going concern"
+        },
+        {
+          "letter": "C",
+          "text": "Accrual"
+        },
+        {
+          "letter": "D",
+          "text": "Consistency"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Going concern assumes the business will keep operating for the foreseeable future.",
+      "topic": "Accounting 1st — Concepts",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU153",
+      "questionText": "Which of these appears on the credit side of a trial balance?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Purchases"
+        },
+        {
+          "letter": "B",
+          "text": "Rent expense"
+        },
+        {
+          "letter": "C",
+          "text": "Drawings"
+        },
+        {
+          "letter": "D",
+          "text": "Sales"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Sales is income, and income appears on the credit side of a trial balance.",
+      "topic": "Accounting 1st — Trial Balance",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU154",
+      "questionText": "A machine costing ৳50,000 with 10% reducing balance depreciation — first year depreciation is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৳4,500"
+        },
+        {
+          "letter": "B",
+          "text": "৳5,000"
+        },
+        {
+          "letter": "C",
+          "text": "৳10,000"
+        },
+        {
+          "letter": "D",
+          "text": "৳2,500"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "10% of ৳50,000 = ৳5,000 in the first year under the reducing balance method.",
+      "topic": "Accounting 1st — Depreciation",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU155",
+      "questionText": "Which of these is a current asset?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Building"
+        },
+        {
+          "letter": "B",
+          "text": "Long-term loan"
+        },
+        {
+          "letter": "C",
+          "text": "Stock"
+        },
+        {
+          "letter": "D",
+          "text": "Share capital"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Stock is held for sale within a year, so it is a current asset.",
+      "topic": "Accounting 1st — Final Accounts",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU156",
+      "questionText": "The cost that changes with the level of production is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Variable cost"
+        },
+        {
+          "letter": "B",
+          "text": "Fixed cost"
+        },
+        {
+          "letter": "C",
+          "text": "Sunk cost"
+        },
+        {
+          "letter": "D",
+          "text": "Opportunity cost"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Variable cost rises or falls with the level of production.",
+      "topic": "Accounting 2nd — Cost Accounting",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU157",
+      "questionText": "Goods sold on credit ৳8,000. The journal entry is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Debit Sales, Credit Debtors ৳8,000"
+        },
+        {
+          "letter": "B",
+          "text": "Debit Debtors, Credit Sales ৳8,000"
+        },
+        {
+          "letter": "C",
+          "text": "Debit Cash, Credit Sales ৳8,000"
+        },
+        {
+          "letter": "D",
+          "text": "Debit Sales, Credit Cash ৳8,000"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "On credit sale, Debtors (asset) is debited and Sales (income) is credited.",
+      "topic": "Accounting 1st — Journal Entry",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU158",
+      "questionText": "The process of transferring journal entries to the ledger is called —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Journalising"
+        },
+        {
+          "letter": "B",
+          "text": "Balancing"
+        },
+        {
+          "letter": "C",
+          "text": "Posting"
+        },
+        {
+          "letter": "D",
+          "text": "Summarising"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Posting means transferring journal entries into the ledger accounts.",
+      "topic": "Accounting 1st — Ledger",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU159",
+      "questionText": "If the debit total of a trial balance is ৳60,000 and the credit total is ৳58,000, the difference is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৳2,000 credit"
+        },
+        {
+          "letter": "B",
+          "text": "৳118,000"
+        },
+        {
+          "letter": "C",
+          "text": "৳0"
+        },
+        {
+          "letter": "D",
+          "text": "৳2,000 debit"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "60,000 − 58,000 = 2,000, and the debit side is larger, so the difference is ৳2,000 debit.",
+      "topic": "Accounting 1st — Trial Balance",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU160",
+      "questionText": "Gross profit is calculated as —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Sales + Opening stock"
+        },
+        {
+          "letter": "B",
+          "text": "Net profit + Expenses"
+        },
+        {
+          "letter": "C",
+          "text": "Sales − Cost of goods sold"
+        },
+        {
+          "letter": "D",
+          "text": "Assets − Liabilities"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Gross profit = Sales − Cost of goods sold.",
+      "topic": "Accounting 1st — Final Accounts",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU161",
+      "questionText": "Prime cost consists of —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Direct material + Factory overhead"
+        },
+        {
+          "letter": "B",
+          "text": "Direct material + Direct labour + Direct expenses"
+        },
+        {
+          "letter": "C",
+          "text": "Factory overhead + Office overhead"
+        },
+        {
+          "letter": "D",
+          "text": "Direct labour + Selling expenses"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Prime cost = Direct material + Direct labour + Direct expenses.",
+      "topic": "Accounting 2nd — Cost Accounting",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU162",
+      "questionText": "Revenue is recognised when it is earned, not when cash is received — this is the —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Cash concept"
+        },
+        {
+          "letter": "B",
+          "text": "Realisation concept"
+        },
+        {
+          "letter": "C",
+          "text": "Accrual concept"
+        },
+        {
+          "letter": "D",
+          "text": "Dual aspect concept"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Under the accrual concept, revenue is recorded when earned, not when cash is received.",
+      "topic": "Accounting 1st — Concepts",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU163",
+      "questionText": "A machine costs ৳200,000, scrap value ৳20,000, useful life 9 years. Annual straight-line depreciation is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৳20,000"
+        },
+        {
+          "letter": "B",
+          "text": "৳22,222"
+        },
+        {
+          "letter": "C",
+          "text": "৳18,000"
+        },
+        {
+          "letter": "D",
+          "text": "৳25,000"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "(200,000 − 20,000) ÷ 9 = 180,000 ÷ 9 = ৳20,000 per year.",
+      "topic": "Accounting 1st — Depreciation",
+      "difficulty": "hard",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU164",
+      "questionText": "Closing stock is shown in —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Profit and loss account only"
+        },
+        {
+          "letter": "B",
+          "text": "Trial balance debit side"
+        },
+        {
+          "letter": "C",
+          "text": "Cash book only"
+        },
+        {
+          "letter": "D",
+          "text": "Trading account and balance sheet"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Closing stock is credited in the trading account and shown as a current asset in the balance sheet.",
+      "topic": "Accounting 1st — Final Accounts",
+      "difficulty": "hard",
+      "source": ""
+    },
+    {
+      "id": "ADMQ-RU165",
+      "questionText": "Owner withdrew ৳3,000 cash for personal use. The journal entry is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Debit Cash, Credit Drawings ৳3,000"
+        },
+        {
+          "letter": "B",
+          "text": "Debit Drawings, Credit Cash ৳3,000"
+        },
+        {
+          "letter": "C",
+          "text": "Debit Capital, Credit Cash ৳3,000"
+        },
+        {
+          "letter": "D",
+          "text": "Debit Drawings, Credit Capital ৳3,000"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Drawings is debited (owner's withdrawal) and cash paid out is credited.",
+      "topic": "Accounting 1st — Journal Entry",
+      "difficulty": "medium",
       "source": ""
     }
   ]

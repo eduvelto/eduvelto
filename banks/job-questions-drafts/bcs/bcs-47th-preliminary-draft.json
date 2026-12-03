@@ -88,7 +88,7 @@
       "১৪-১৫ বছর"
     ],
     "correct_index": 2,
-    "explanation": "",
+    "explanation": "মনোএল ১৭৩৪–৪২ সালের মধ্যে প্রায় ৯–১০ বছর ধরে শব্দ সংগ্রহ করে ১৭৪৩ সালে প্রথম বাংলা-পর্তুগিজ অভিধান প্রকাশ করেন।",
     "syllabus_source": "47th BCS Preliminary, 2025",
     "source_detail": "47th BCS Preliminary, 2025, Set-01 (রক্তকমল), question 4",
     "source": "47th BCS Preliminary, 2025, Set-01 (রক্তকমল) — https://jobstestbd.com/47-bcs-mcq-question-solved-2025/",
@@ -287,7 +287,7 @@
       "বানানে বিকল্প বর্জন করা"
     ],
     "correct_index": 2,
-    "explanation": "",
+    "explanation": "১৯৩৬ সালে কলকাতা বিশ্ববিদ্যালয় বানানের বিশৃঙ্খলা দূর করতে প্রথম বাংলা বানানের নিয়ম তৈরি করে।",
     "syllabus_source": "47th BCS Preliminary, 2025",
     "source_detail": "47th BCS Preliminary, 2025, Set-01 (রক্তকমল), question 12",
     "source": "47th BCS Preliminary, 2025, Set-01 (রক্তকমল) — https://jobstestbd.com/47-bcs-mcq-question-solved-2025/",
@@ -335,16 +335,17 @@
       "ম-ফলার উচ্চারণ ম হয়ে যায়",
       "শুরুতে নাসিক্য উচ্চারণ হয় না"
     ],
-    "correct_index": 3,
-    "explanation": "",
+    "correct_index": 0,
+    "explanation": "পূর্ববঙ্গীয় উচ্চারণে ‘স্মরণ’ হয় ‘শঁরোন’ — অর্থাৎ স-এর উচ্চারণ শ হয়ে যায়।",
     "syllabus_source": "47th BCS Preliminary, 2025",
     "source_detail": "47th BCS Preliminary, 2025, Set-01 (রক্তকমল), question 14",
     "source": "47th BCS Preliminary, 2025, Set-01 (রক্তকমল) — https://jobstestbd.com/47-bcs-mcq-question-solved-2025/",
     "source_status": "mirror-not-official",
     "source_note": "mirror-not-official",
-    "review_verdict": "NEEDS-REVIEW",
+    "review_verdict": "VERIFIED-AFTER-FIX",
     "is_previous_year": true,
-    "exam_year": 2025
+    "exam_year": 2025,
+    "review_batch": "SPRINT-2026-12-03"
   },
   {
     "id": "PYQ-BCS47-015",
@@ -409,16 +410,17 @@
       "ইংরেজি বইয়ের অনুবাদ",
       "পণ্ডিতদের রচিত মৌলিক গ্রন্থ"
     ],
-    "correct_index": 3,
-    "explanation": "",
+    "correct_index": 0,
+    "explanation": "ফোর্ট উইলিয়াম কলেজ পর্বের বাংলা বইগুলোর অধিকাংশই সংস্কৃত গ্রন্থের অনুবাদ (যেমন মৃত্যুঞ্জয় বিদ্যালঙ্কারের বত্রিশ সিংহাসন)।",
     "syllabus_source": "47th BCS Preliminary, 2025",
     "source_detail": "47th BCS Preliminary, 2025, Set-01 (রক্তকমল), question 17",
     "source": "47th BCS Preliminary, 2025, Set-01 (রক্তকমল) — https://jobstestbd.com/47-bcs-mcq-question-solved-2025/",
     "source_status": "mirror-not-official",
     "source_note": "mirror-not-official",
-    "review_verdict": "NEEDS-REVIEW",
+    "review_verdict": "VERIFIED-AFTER-FIX",
     "is_previous_year": true,
-    "exam_year": 2025
+    "exam_year": 2025,
+    "review_batch": "SPRINT-2026-12-03"
   },
   {
     "id": "PYQ-BCS47-018",
@@ -434,7 +436,7 @@
       "নদী ও নারী"
     ],
     "correct_index": 0,
-    "explanation": "",
+    "explanation": "‘বাংলা কাব্য’ হুমায়ুন কবিরের প্রবন্ধগ্রন্থ; বাকি তিনটি—দিবারাত্রির কাব্য, শেষের কবিতা, নদী ও নারী—উপন্যাস।",
     "syllabus_source": "47th BCS Preliminary, 2025",
     "source_detail": "47th BCS Preliminary, 2025, Set-01 (রক্তকমল), question 18",
     "source": "47th BCS Preliminary, 2025, Set-01 (রক্তকমল) — https://jobstestbd.com/47-bcs-mcq-question-solved-2025/",
@@ -582,16 +584,17 @@
       "বর্গ বা গুচ্ছ আকারে",
       "স্বাধীন পদের পরিচয় নিয়ে"
     ],
-    "correct_index": 0,
-    "explanation": "",
+    "correct_index": 2,
+    "explanation": "বাক্যে শব্দ একা একা নয়, বর্গ বা গুচ্ছ আকারে বসে (NCTB বাংলা ভাষার ব্যাকরণ ও নির্মিতি, নবম-দশম, পৃ. ৮৬–৮৭)।",
     "syllabus_source": "47th BCS Preliminary, 2025",
     "source_detail": "47th BCS Preliminary, 2025, Set-01 (রক্তকমল), question 24",
     "source": "47th BCS Preliminary, 2025, Set-01 (রক্তকমল) — https://jobstestbd.com/47-bcs-mcq-question-solved-2025/",
     "source_status": "mirror-not-official",
     "source_note": "mirror-not-official",
-    "review_verdict": "NEEDS-REVIEW",
+    "review_verdict": "VERIFIED-AFTER-FIX",
     "is_previous_year": true,
-    "exam_year": 2025
+    "exam_year": 2025,
+    "review_batch": "GEMINI-30NOV"
   },
   {
     "id": "PYQ-BCS47-025",
@@ -732,7 +735,7 @@
       "আবদুল গাফফার চৌধুরী"
     ],
     "correct_index": 1,
-    "explanation": "",
+    "explanation": "এই চরণগুলো কবি আল মাহমুদের বিখ্যাত ‘একুশের কবিতা’ থেকে নেওয়া হয়েছে।",
     "syllabus_source": "47th BCS Preliminary, 2025",
     "source_detail": "47th BCS Preliminary, 2025, Set-01 (রক্তকমল), question 30",
     "source": "47th BCS Preliminary, 2025, Set-01 (রক্তকমল) — https://jobstestbd.com/47-bcs-mcq-question-solved-2025/",
@@ -2131,7 +2134,7 @@
       "টাকার অবমূল্যায়ন"
     ],
     "correct_index": 0,
-    "explanation": "",
+    "explanation": "জ্বালানির দাম বাড়া, টাকার অবমূল্যায়ন ও দুর্বল মুদ্রানীতি মুদ্রাস্ফীতি বাড়ায়; বৈদেশিক মুদ্রা বৃদ্ধি পাওয়া এর কারণ নয়।",
     "syllabus_source": "47th BCS Preliminary, 2025",
     "source_detail": "47th BCS Preliminary, 2025, Set-01 (রক্তকমল), question 87",
     "source": "47th BCS Preliminary, 2025, Set-01 (রক্তকমল) — https://jobstestbd.com/47-bcs-mcq-question-solved-2025/",
@@ -2329,16 +2332,17 @@
       "ভাস্কর নিতুন কুণ্ডু",
       "ভাস্কর নভেরা আহমেদ"
     ],
-    "correct_index": 3,
-    "explanation": "",
+    "correct_index": 1,
+    "explanation": "ভাস্কর হামিদুর রহমান একুশে পদক (১৯৯৯, মরণোত্তর) ও স্বাধীনতা পুরস্কার (২০২১, মরণোত্তর) দুটোই পেয়েছেন; নভেরা আহমেদ স্বাধীনতা পুরস্কার পাননি।",
     "syllabus_source": "47th BCS Preliminary, 2025",
     "source_detail": "47th BCS Preliminary, 2025, Set-01 (রক্তকমল), question 96",
     "source": "47th BCS Preliminary, 2025, Set-01 (রক্তকমল) — https://jobstestbd.com/47-bcs-mcq-question-solved-2025/",
     "source_status": "mirror-not-official",
     "source_note": "mirror-not-official",
-    "review_verdict": "NEEDS-REVIEW",
+    "review_verdict": "VERIFIED-AFTER-FIX",
     "is_previous_year": true,
-    "exam_year": 2025
+    "exam_year": 2025,
+    "review_batch": "CHATGPT-30NOV-SLICE38"
   },
   {
     "id": "PYQ-BCS47-097",
@@ -2678,16 +2682,17 @@
       "১%",
       "২%"
     ],
-    "correct_index": 0,
-    "explanation": "",
+    "correct_index": 2,
+    "explanation": "চূড়ান্ত আইনে remittance কর ১%; ৫% ছিল প্রথম প্রস্তাব, পরে ৩.৫% হয়ে শেষে ১% হয়।",
     "syllabus_source": "47th BCS Preliminary, 2025",
     "source_detail": "47th BCS Preliminary, 2025, Set-01 (রক্তকমল), question 112",
     "source": "47th BCS Preliminary, 2025, Set-01 (রক্তকমল) — https://jobstestbd.com/47-bcs-mcq-question-solved-2025/",
     "source_status": "mirror-not-official",
     "source_note": "mirror-not-official",
-    "review_verdict": "NEEDS-REVIEW",
+    "review_verdict": "VERIFIED-AFTER-FIX",
     "is_previous_year": true,
-    "exam_year": 2025
+    "exam_year": 2025,
+    "review_batch": "CHATGPT-30NOV-SLICE38"
   },
   {
     "id": "PYQ-BCS47-113",
@@ -3873,16 +3878,19 @@
       "{3, 4, 5, 6, 7}",
       "{3, 4, 5, 6}"
     ],
-    "correct_index": 2,
-    "explanation": "",
+    "correct_index": 1,
+    "explanation": "|x−5|<2 মানে 3<x<7; পূর্ণসংখ্যা x=4, 5, 6।",
     "syllabus_source": "47th BCS Preliminary, 2025",
     "source_detail": "47th BCS Preliminary, 2025, Set-01 (রক্তকমল), question 165",
     "source": "47th BCS Preliminary, 2025, Set-01 (রক্তকমল) — https://jobstestbd.com/47-bcs-mcq-question-solved-2025/",
     "source_status": "mirror-not-official",
     "source_note": "mirror-not-official; key-text mismatch in mirror: key letter (গ) but answer text matches option (ঘ) {3,4,5,6}; key kept from letter, owner to verify",
-    "review_verdict": "NEEDS-REVIEW",
+    "review_verdict": "VERIFIED-AFTER-FIX",
     "is_previous_year": true,
-    "exam_year": 2025
+    "exam_year": 2025,
+    "correct_answer": "{4, 5, 6}",
+    "review_reason": "Key corrected per ChatGPT web verification 30 Nov 2026 (slice 39) — agreed with the bank's own key-suspect note; explanation added. Fix landed in bank 3 Dec 2026.",
+    "review_batch": "CHATGPT-30NOV-SLICE39"
   },
   {
     "id": "PYQ-BCS47-166",
@@ -3998,7 +4006,7 @@
       "2√2π"
     ],
     "correct_index": 1,
-    "explanation": "",
+    "explanation": "বর্গের কর্ণ = ২√২ সেমি, এটাই বৃত্তের ব্যাস; তাই ব্যাসার্ধ √২ সেমি। বৃত্তের ক্ষেত্রফল π×(√২)²=২π বর্গসেমি।",
     "syllabus_source": "47th BCS Preliminary, 2025",
     "source_detail": "47th BCS Preliminary, 2025, Set-01 (রক্তকমল), question 170",
     "source": "47th BCS Preliminary, 2025, Set-01 (রক্তকমল) — https://jobstestbd.com/47-bcs-mcq-question-solved-2025/",
@@ -4221,7 +4229,7 @@
       "রাজিব মুকুল"
     ],
     "correct_index": 2,
-    "explanation": "",
+    "explanation": "বৃত্তে বসার ক্রম দাঁড়ায় অনিক–বিজয়–নুরুল–মুকুল–রাজিব। তাই নুরুলের ডানদিকে রয়েছে মুকুল।",
     "syllabus_source": "47th BCS Preliminary, 2025",
     "source_detail": "47th BCS Preliminary, 2025, Set-01 (রক্তকমল), question 182",
     "source": "47th BCS Preliminary, 2025, Set-01 (রক্তকমল) — https://jobstestbd.com/47-bcs-mcq-question-solved-2025/",
@@ -4245,7 +4253,7 @@
       "রঙ যেমন ছায়াযুক্ত হয়, গতি তেমনি দ্রুত হয়"
     ],
     "correct_index": 2,
-    "explanation": "",
+    "explanation": "খাদ্যের কাজ খাওয়া, আর পানির কাজ পান করা—দুটোতেই জিনিস ও তার উদ্দেশ্যের একই সম্পর্ক আছে। তাই এই জোড়াটিই খাপ খায়।",
     "syllabus_source": "47th BCS Preliminary, 2025",
     "source_detail": "47th BCS Preliminary, 2025, Set-01 (রক্তকমল), question 183",
     "source": "47th BCS Preliminary, 2025, Set-01 (রক্তকমল) — https://jobstestbd.com/47-bcs-mcq-question-solved-2025/",
@@ -4565,15 +4573,16 @@
       "১৯০টি",
       "১৯১টি Note:"
     ],
-    "correct_index": 3,
-    "explanation": "",
+    "correct_index": 0,
+    "explanation": "৭ আগস্ট ২০২৪ পর্যন্ত দুর্নীতির বিরুদ্ধে জাতিসংঘ কনভেনশনের (UNCAC) পক্ষভুক্ত দেশ ১৯২টি।",
     "syllabus_source": "47th BCS Preliminary, 2025",
     "source_detail": "47th BCS Preliminary, 2025, Set-01 (রক্তকমল), question 200",
     "source": "47th BCS Preliminary, 2025, Set-01 (রক্তকমল) — https://jobstestbd.com/47-bcs-mcq-question-solved-2025/",
     "source_status": "mirror-not-official",
     "source_note": "mirror-not-official",
-    "review_verdict": "NEEDS-REVIEW",
+    "review_verdict": "VERIFIED-AFTER-FIX",
     "is_previous_year": true,
-    "exam_year": 2025
+    "exam_year": 2025,
+    "review_batch": "SPRINT-2026-12-03"
   }
 ]

@@ -6,7 +6,7 @@
   "examBn": "সাধারণ ভাণ্ডার",
   "subject": "General Science",
   "subjectBn": "সাধারণ বিজ্ঞান",
-  "count": 32,
+  "count": 47,
   "questions": [
     {
       "id": "JOBQ-R366",
@@ -869,6 +869,411 @@
       "correctLetter": "B",
       "explanation": "Malaria is caused by the bite of an infected female Anopheles mosquito.",
       "topic": "Everyday Science",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R416",
+      "questionText": "What is the SI unit of temperature?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Celsius"
+        },
+        {
+          "letter": "B",
+          "text": "Kelvin"
+        },
+        {
+          "letter": "C",
+          "text": "Fahrenheit"
+        },
+        {
+          "letter": "D",
+          "text": "Joule"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The SI unit of temperature is the Kelvin (K).",
+      "topic": "Physics",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R417",
+      "questionText": "What is the SI unit of length?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Metre"
+        },
+        {
+          "letter": "B",
+          "text": "Litre"
+        },
+        {
+          "letter": "C",
+          "text": "Gram"
+        },
+        {
+          "letter": "D",
+          "text": "Second"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The SI unit of length is the metre (m).",
+      "topic": "Physics",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R418",
+      "questionText": "Which gas makes up about 78% of the air?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Nitrogen"
+        },
+        {
+          "letter": "B",
+          "text": "Oxygen"
+        },
+        {
+          "letter": "C",
+          "text": "Carbon dioxide"
+        },
+        {
+          "letter": "D",
+          "text": "Argon"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "About 78% of the air is nitrogen.",
+      "topic": "Chemistry",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R419",
+      "questionText": "Which gas makes up about 21% of the air?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Oxygen"
+        },
+        {
+          "letter": "B",
+          "text": "Nitrogen"
+        },
+        {
+          "letter": "C",
+          "text": "Carbon dioxide"
+        },
+        {
+          "letter": "D",
+          "text": "Hydrogen"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "About 21% of the air is oxygen.",
+      "topic": "Chemistry",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R420",
+      "questionText": "Which blood cells carry oxygen around the body?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Red blood cells"
+        },
+        {
+          "letter": "B",
+          "text": "White blood cells"
+        },
+        {
+          "letter": "C",
+          "text": "Platelets"
+        },
+        {
+          "letter": "D",
+          "text": "Plasma cells"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Red blood cells carry oxygen around the body.",
+      "topic": "Biology",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R421",
+      "questionText": "Which vitamin helps the body absorb calcium?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Vitamin A"
+        },
+        {
+          "letter": "B",
+          "text": "Vitamin B"
+        },
+        {
+          "letter": "C",
+          "text": "Vitamin C"
+        },
+        {
+          "letter": "D",
+          "text": "Vitamin D"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Vitamin D helps the body absorb calcium from food.",
+      "topic": "Biology",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R422",
+      "questionText": "What is the chemical symbol of sodium?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Na"
+        },
+        {
+          "letter": "B",
+          "text": "So"
+        },
+        {
+          "letter": "C",
+          "text": "Sd"
+        },
+        {
+          "letter": "D",
+          "text": "N"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The chemical symbol of sodium is Na.",
+      "topic": "Chemistry",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R423",
+      "questionText": "What is the chemical formula of carbon dioxide?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "CO"
+        },
+        {
+          "letter": "B",
+          "text": "CO2"
+        },
+        {
+          "letter": "C",
+          "text": "C2O"
+        },
+        {
+          "letter": "D",
+          "text": "O2"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The chemical formula of carbon dioxide is CO2.",
+      "topic": "Chemistry",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R424",
+      "questionText": "Which planet has the largest volcano in the solar system?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Mars"
+        },
+        {
+          "letter": "B",
+          "text": "Venus"
+        },
+        {
+          "letter": "C",
+          "text": "Mercury"
+        },
+        {
+          "letter": "D",
+          "text": "Neptune"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Olympus Mons, the largest volcano in the solar system, is on Mars.",
+      "topic": "Everyday Science",
+      "difficulty": "hard",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R425",
+      "questionText": "Which planet is the second largest in the solar system?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Saturn"
+        },
+        {
+          "letter": "B",
+          "text": "Jupiter"
+        },
+        {
+          "letter": "C",
+          "text": "Neptune"
+        },
+        {
+          "letter": "D",
+          "text": "Uranus"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Saturn is the second largest planet in the solar system, after Jupiter.",
+      "topic": "Everyday Science",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R426",
+      "questionText": "What is the value of acceleration due to gravity on Earth?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "9.8 m/s²"
+        },
+        {
+          "letter": "B",
+          "text": "8.9 m/s²"
+        },
+        {
+          "letter": "C",
+          "text": "10.8 m/s²"
+        },
+        {
+          "letter": "D",
+          "text": "6.7 m/s²"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Acceleration due to gravity on Earth is about 9.8 m/s².",
+      "topic": "Physics",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R427",
+      "questionText": "Which gas do humans breathe out?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Carbon dioxide"
+        },
+        {
+          "letter": "B",
+          "text": "Oxygen"
+        },
+        {
+          "letter": "C",
+          "text": "Nitrogen"
+        },
+        {
+          "letter": "D",
+          "text": "Hydrogen"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Humans breathe out carbon dioxide.",
+      "topic": "Biology",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R428",
+      "questionText": "Which is the hardest substance in the human body?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Tooth enamel"
+        },
+        {
+          "letter": "B",
+          "text": "Bone"
+        },
+        {
+          "letter": "C",
+          "text": "Nail"
+        },
+        {
+          "letter": "D",
+          "text": "Cartilage"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Tooth enamel is the hardest substance in the human body.",
+      "topic": "Biology",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R429",
+      "questionText": "Which instrument is used to measure wind speed?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Anemometer"
+        },
+        {
+          "letter": "B",
+          "text": "Barometer"
+        },
+        {
+          "letter": "C",
+          "text": "Thermometer"
+        },
+        {
+          "letter": "D",
+          "text": "Hygrometer"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "An anemometer is used to measure wind speed.",
+      "topic": "Physics",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R430",
+      "questionText": "Which acid is present in the human stomach to digest food?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Hydrochloric acid"
+        },
+        {
+          "letter": "B",
+          "text": "Sulphuric acid"
+        },
+        {
+          "letter": "C",
+          "text": "Nitric acid"
+        },
+        {
+          "letter": "D",
+          "text": "Acetic acid"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Hydrochloric acid in the stomach helps digest food.",
+      "topic": "Biology",
       "difficulty": "medium",
       "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
     }

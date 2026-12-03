@@ -8,7 +8,7 @@
 //   - Admission / Academic list VERIFIED bundles only
 //     (status published + reviewStatus Published, see mockExam.ts).
 //     A category with no verified bundle says so honestly
-//     ("এই বিভাগে এখনো যাচাইকৃত প্রশ্ন নেই") — drafts are never
+//     ("এই বিভাগে এখনো প্রশ্ন নেই") — drafts are never
 //     shown and no question is ever invented.
 //
 // RUNNER (?bundle=<docId>&v=<version>): self-paced TIMED mock
@@ -153,7 +153,7 @@ export default function MockExamPage() {
       .then((loaded) => {
         if (cancelled) return;
         if (!loaded) {
-          setError('এই মকের যাচাইকৃত প্রশ্ন পাওয়া যায়নি — হয়তো প্রশ্নসেটটি আর প্রকাশিত নেই।');
+          setError('এই মকের প্রশ্ন পাওয়া যায়নি — হয়তো প্রশ্নসেটটি আর প্রকাশিত নেই।');
           setPhase('error');
           return;
         }
@@ -352,8 +352,8 @@ export default function MockExamPage() {
             {grouped.job.length > 0 ? (
               <p style={{ margin: '12px 0 0', color: '#5A6478' }}>
                 {t({
-                  bn: `যাচাইকৃত চাকরির বান্ডেল: ${grouped.job.length}টি — এগুলো চাকরি প্রস্তুতির মক ইঞ্জিনেই চলে।`,
-                  en: `Verified job bundles: ${grouped.job.length} — these run on the Job mock engine.`,
+                  bn: `চাকরির বান্ডেল: ${grouped.job.length}টি — এগুলো চাকরি প্রস্তুতির মক ইঞ্জিনেই চলে।`,
+                  en: `Job bundles: ${grouped.job.length} — these run on the Job mock engine.`,
                 })}
               </p>
             ) : null}
@@ -374,11 +374,11 @@ export default function MockExamPage() {
                     <p style={{ margin: 0, color: '#5A6478', fontSize: 14 }}>
                       {t({
                         bn: cat.category === 'admission'
-                          ? '৯৭৭টি ভর্তির খসড়া প্রশ্ন যাচাইয়ের অপেক্ষায় আছে — এখানে শুধু যাচাইকৃত প্রশ্ন দেখানো হয়।'
-                          : 'খসড়া প্রশ্ন যাচাইয়ের অপেক্ষায় আছে — এখানে শুধু যাচাইকৃত প্রশ্ন দেখানো হয়।',
+                          ? '৯৭৭টি ভর্তির খসড়া প্রশ্ন আছে — এখানে শুধু প্রকাশিত প্রশ্ন দেখানো হয়।'
+                          : 'খসড়া প্রশ্ন আছে — এখানে শুধু প্রকাশিত প্রশ্ন দেখানো হয়।',
                         en: cat.category === 'admission'
-                          ? '977 admission draft questions are awaiting review — only verified questions are shown here.'
-                          : 'Draft questions are awaiting review — only verified questions are shown here.',
+                          ? '977 admission draft questions exist — only published questions are shown here.'
+                          : 'Draft questions exist — only published questions are shown here.',
                       })}
                     </p>
                   </>

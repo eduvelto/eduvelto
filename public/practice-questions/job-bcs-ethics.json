@@ -6,7 +6,7 @@
   "examBn": "বিসিএস",
   "subject": "ethics",
   "subjectBn": "ethics",
-  "count": 31,
+  "count": 33,
   "questions": [
     {
       "id": "PYQ-BCS43-191",
@@ -630,6 +630,33 @@
       "source": "45th BCS Preliminary, 2023"
     },
     {
+      "id": "PYQ-BCS45-195",
+      "questionText": "সহস্রাব্দ উন্নয়ন লক্ষ্য অর্জনে সুশাসনের কোন দিকটির উপর গুরুত্ব দেওয়া হয়েছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সামাজিক দিক"
+        },
+        {
+          "letter": "B",
+          "text": "অর্থনৈতিক দিক"
+        },
+        {
+          "letter": "C",
+          "text": "মূল্যবোধের দিক"
+        },
+        {
+          "letter": "D",
+          "text": "গণতান্ত্রিক দিক"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সহস্রাব্দ লক্ষ্যের মূল কথা দারিদ্র্য দূর করা; তাই সুশাসনের অর্থনৈতিক দিক—সম্পদের সঠিক ব্যবস্থাপনা ও বিনিয়োগ—সবচেয়ে বেশি গুরুত্ব পেয়েছে।",
+      "topic": "Ethics",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
       "id": "PYQ-BCS45-194",
       "questionText": "সুশাসন প্রত্যয়টির উদ্ভাবক কে?",
       "options": [
@@ -841,6 +868,33 @@
       ],
       "correctLetter": "C",
       "explanation": "জাতিসংঘের দুর্নীতিবিরোধী কনভেনশন (UNCAC) সাধারণ পরিষদে গৃহীত হয় ২০০৩ সালের ৩১ অক্টোবর।",
+      "topic": "Ethics",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-200",
+      "questionText": "৭ আগস্ট ২০২৪ পর্যন্ত দুর্নীতির বিরুদ্ধে জাতিসংঘের আন্তর্জাতিক কনভেনশনে স্বাক্ষরকারী দেশের সংখ্যা-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯২টি"
+        },
+        {
+          "letter": "B",
+          "text": "১০৯টি"
+        },
+        {
+          "letter": "C",
+          "text": "১৯০টি"
+        },
+        {
+          "letter": "D",
+          "text": "১৯১টি Note:"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "৭ আগস্ট ২০২৪ পর্যন্ত দুর্নীতির বিরুদ্ধে জাতিসংঘ কনভেনশনের (UNCAC) পক্ষভুক্ত দেশ ১৯২টি।",
       "topic": "Ethics",
       "difficulty": "medium",
       "source": "47th BCS Preliminary, 2025"

@@ -78,10 +78,10 @@ const TAB_EMPTY: Record<Exclude<JobTabSlug, 'home'>, { bn: string; en: string; n
     noteEn: 'Once mocks run, they will follow the real pattern (marks, time, negative marking).',
   },
   previous: {
-    bn: 'যাচাইকৃত বিগত প্রশ্ন এখনো সংগ্রহ হয়নি',
-    en: 'No verified previous questions collected yet',
-    noteBn: 'বিগত প্রশ্ন সংগ্রহ ও যাচাই চলছে। অযাচাইকৃত প্রশ্ন কখনো "বিগত প্রশ্ন" হিসেবে দেখানো হবে না।',
-    noteEn: 'Previous questions are being collected and verified. Unverified questions are never shown as "previous questions".',
+    bn: 'বিগত প্রশ্ন এখনো সংগ্রহ হয়নি',
+    en: 'No previous questions collected yet',
+    noteBn: 'বিগত প্রশ্ন সংগ্রহ চলছে।',
+    noteEn: 'Previous questions are being collected.',
   },
   results: {
     bn: 'এখনো কোনো ফলাফল নেই',

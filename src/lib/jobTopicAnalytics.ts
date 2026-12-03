@@ -134,8 +134,8 @@ export function topicCardLine(
   lang: 'bn' | 'en',
 ): string {
   return lang === 'bn'
-    ? `যাচাইকৃত উপস্থিতি: ${bnNum(args.totalOccurrences)} বার, ${bnNum(args.verifiedPaperCount)} বছরের ${bnNum(args.yearsCovered)} বছরে`
-    : `Verified occurrences: ${args.totalOccurrences} times, in ${args.yearsCovered} of ${args.verifiedPaperCount} years`;
+    ? `উপস্থিতি: ${bnNum(args.totalOccurrences)} বার, ${bnNum(args.verifiedPaperCount)} বছরের ${bnNum(args.yearsCovered)} বছরে`
+    : `Occurrences: ${args.totalOccurrences} times, in ${args.yearsCovered} of ${args.verifiedPaperCount} years`;
 }
 
 /* ------------------------------------------------------------------ */
@@ -154,8 +154,8 @@ export const MODEL_TEST_KIND_LABEL: Record<ModelTestKind, { bn: string; en: stri
   'previous-practice': {
     bn: 'বিগত প্রশ্নের অনুশীলন',
     en: 'Previous-question practice',
-    descBn: 'যা আসলে এসেছে — প্রতিটি প্রশ্নে পরীক্ষা ও বছর লেখা থাকে। শুধু যাচাইকৃত বিগত প্রশ্ন দিয়ে তৈরি।',
-    descEn: 'Questions that actually appeared — each shows its exam and year. Built only from verified previous questions.',
+    descBn: 'যা আসলে এসেছে — প্রতিটি প্রশ্নে পরীক্ষা ও বছর লেখা থাকে। বিগত প্রশ্ন দিয়ে তৈরি।',
+    descEn: 'Questions that actually appeared — each shows its exam and year. Built from previous questions.',
   },
   'priority-practice': {
     bn: 'গুরুত্বপূর্ণ টপিকের অনুশীলন',

@@ -123,7 +123,7 @@ export default function QuizResultPage() {
               </p>
               <ProgressBar value={attempt.percentage} label={t({ bn: `নম্বর ${attempt.percentage}%`, en: `Score ${attempt.percentage}%` })} />
               <p style={{ fontSize: 13, color: '#5B6B8C', margin: '10px 0 0' }}>
-                {t({ bn: 'অনুশীলন ফলাফল — এটি যাচাইকৃত বা সরকারি ফল নয়।', en: 'Practice result — this is not a verified or official result.' })}
+                {t({ bn: 'অনুশীলন ফলাফল — এটি সরকারি ফল নয়।', en: 'Practice result — this is not an official result.' })}
               </p>
             </>
           )
@@ -138,7 +138,7 @@ export default function QuizResultPage() {
             </p>
             <ProgressBar value={attempt.percentage} label={t({ bn: `নম্বর ${attempt.percentage}%`, en: `Score ${attempt.percentage}%` })} />
             <p style={{ fontSize: 13, color: '#5B6B8C', margin: '10px 0 0' }}>
-              {t({ bn: 'অনুশীলন ফলাফল — এটি যাচাইকৃত বা সরকারি ফল নয়।', en: 'Practice result — this is not a verified or official result.' })}
+              {t({ bn: 'অনুশীলন ফলাফল — এটি সরকারি ফল নয়।', en: 'Practice result — this is not an official result.' })}
             </p>
           </>
         )}

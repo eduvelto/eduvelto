@@ -986,5 +986,1145 @@
   "shuffle_required": false,
   "is_previous_year": false,
   "exam_year": null
+ },
+ {
+  "id": "JOBQ-L441",
+  "exam_canonical": "grade11-20",
+  "subject_canonical": "Mental Ability",
+  "subject_slug": "mental-ability",
+  "topic": "সংখ্যা ধারা",
+  "difficulty": "easy",
+  "question": "নিচের ধারার পরবর্তী সংখ্যাটি কত? 2, 6, 12, 20, 30, …",
+  "options": [
+   "40",
+   "42",
+   "44",
+   "46"
+  ],
+  "correct_index": 1,
+  "correct_answer": "42",
+  "explanation": "পার্থক্য 4, 6, 8, 10; পরের পার্থক্য 12, তাই 30 + 12 = 42।",
+  "source_status": "generic-textbook-mention-only",
+  "source_detail": "মানসিক দক্ষতা — সংখ্যা ধারা, বর্ণ ধারা, সাদৃশ্য, কোডিং-ডিকোডিং, রক্তের সম্পর্ক, দিক নির্ণয়, ক্রম নির্ণয় (সাধারণ নিয়োগ পরীক্ষার পাঠ্যসূচি)",
+  "syllabus_source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)",
+  "tags": [
+   "সংখ্যা ধারা",
+   "grade11-20",
+   "mental-ability",
+   "মানসিক দক্ষতা"
+  ],
+  "source_stream": "grade11-20",
+  "source_file": "grade11-20/grade11-20-ict-depth-01.json",
+  "applies_to": [
+   "grade11-20"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-L442",
+  "exam_canonical": "grade11-20",
+  "subject_canonical": "Mental Ability",
+  "subject_slug": "mental-ability",
+  "topic": "সংখ্যা ধারা",
+  "difficulty": "easy",
+  "question": "ধারাটির পরের সংখ্যাটি কোনটি? 3, 9, 27, 81, …",
+  "options": [
+   "108",
+   "162",
+   "243",
+   "324"
+  ],
+  "correct_index": 2,
+  "correct_answer": "243",
+  "explanation": "প্রতিটি সংখ্যা আগেরটির ৩ গুণ; 81 × 3 = 243।",
+  "source_status": "generic-textbook-mention-only",
+  "source_detail": "মানসিক দক্ষতা — সংখ্যা ধারা, বর্ণ ধারা, সাদৃশ্য, কোডিং-ডিকোডিং, রক্তের সম্পর্ক, দিক নির্ণয়, ক্রম নির্ণয় (সাধারণ নিয়োগ পরীক্ষার পাঠ্যসূচি)",
+  "syllabus_source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)",
+  "tags": [
+   "সংখ্যা ধারা",
+   "grade11-20",
+   "mental-ability",
+   "মানসিক দক্ষতা"
+  ],
+  "source_stream": "grade11-20",
+  "source_file": "grade11-20/grade11-20-ict-depth-01.json",
+  "applies_to": [
+   "grade11-20"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-L443",
+  "exam_canonical": "grade11-20",
+  "subject_canonical": "Mental Ability",
+  "subject_slug": "mental-ability",
+  "topic": "সংখ্যা ধারা",
+  "difficulty": "medium",
+  "question": "ধারাটির পরের সংখ্যাটি কোনটি? 5, 11, 23, 47, 95, …",
+  "options": [
+   "189",
+   "191",
+   "193",
+   "195"
+  ],
+  "correct_index": 1,
+  "correct_answer": "191",
+  "explanation": "প্রতিটি সংখ্যা আগেরটির দ্বিগুণ যোগ ১; 95 × 2 + 1 = 191।",
+  "source_status": "generic-textbook-mention-only",
+  "source_detail": "মানসিক দক্ষতা — সংখ্যা ধারা, বর্ণ ধারা, সাদৃশ্য, কোডিং-ডিকোডিং, রক্তের সম্পর্ক, দিক নির্ণয়, ক্রম নির্ণয় (সাধারণ নিয়োগ পরীক্ষার পাঠ্যসূচি)",
+  "syllabus_source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)",
+  "tags": [
+   "সংখ্যা ধারা",
+   "grade11-20",
+   "mental-ability",
+   "মানসিক দক্ষতা"
+  ],
+  "source_stream": "grade11-20",
+  "source_file": "grade11-20/grade11-20-ict-depth-01.json",
+  "applies_to": [
+   "grade11-20"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-L444",
+  "exam_canonical": "grade11-20",
+  "subject_canonical": "Mental Ability",
+  "subject_slug": "mental-ability",
+  "topic": "সংখ্যা ধারা",
+  "difficulty": "easy",
+  "question": "ধারাটির পরের সংখ্যাটি কোনটি? 100, 92, 84, 76, …",
+  "options": [
+   "66",
+   "68",
+   "70",
+   "72"
+  ],
+  "correct_index": 1,
+  "correct_answer": "68",
+  "explanation": "প্রতিবার ৮ করে কমছে; 76 − 8 = 68।",
+  "source_status": "generic-textbook-mention-only",
+  "source_detail": "মানসিক দক্ষতা — সংখ্যা ধারা, বর্ণ ধারা, সাদৃশ্য, কোডিং-ডিকোডিং, রক্তের সম্পর্ক, দিক নির্ণয়, ক্রম নির্ণয় (সাধারণ নিয়োগ পরীক্ষার পাঠ্যসূচি)",
+  "syllabus_source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)",
+  "tags": [
+   "সংখ্যা ধারা",
+   "grade11-20",
+   "mental-ability",
+   "মানসিক দক্ষতা"
+  ],
+  "source_stream": "grade11-20",
+  "source_file": "grade11-20/grade11-20-ict-depth-01.json",
+  "applies_to": [
+   "grade11-20"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-L445",
+  "exam_canonical": "grade11-20",
+  "subject_canonical": "Mental Ability",
+  "subject_slug": "mental-ability",
+  "topic": "সংখ্যা ধারা",
+  "difficulty": "medium",
+  "question": "ধারাটির পরের সংখ্যাটি কোনটি? 2, 3, 5, 9, 17, …",
+  "options": [
+   "31",
+   "33",
+   "35",
+   "37"
+  ],
+  "correct_index": 1,
+  "correct_answer": "33",
+  "explanation": "প্রতিটি সংখ্যা আগেরটির দ্বিগুণ বিয়োগ ১; 17 × 2 − 1 = 33।",
+  "source_status": "generic-textbook-mention-only",
+  "source_detail": "মানসিক দক্ষতা — সংখ্যা ধারা, বর্ণ ধারা, সাদৃশ্য, কোডিং-ডিকোডিং, রক্তের সম্পর্ক, দিক নির্ণয়, ক্রম নির্ণয় (সাধারণ নিয়োগ পরীক্ষার পাঠ্যসূচি)",
+  "syllabus_source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)",
+  "tags": [
+   "সংখ্যা ধারা",
+   "grade11-20",
+   "mental-ability",
+   "মানসিক দক্ষতা"
+  ],
+  "source_stream": "grade11-20",
+  "source_file": "grade11-20/grade11-20-ict-depth-01.json",
+  "applies_to": [
+   "grade11-20"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-L446",
+  "exam_canonical": "grade11-20",
+  "subject_canonical": "Mental Ability",
+  "subject_slug": "mental-ability",
+  "topic": "সংখ্যা ধারা",
+  "difficulty": "hard",
+  "question": "ধারাটির পরের সংখ্যাটি কোনটি? 1, 2, 6, 24, 120, …",
+  "options": [
+   "600",
+   "720",
+   "840",
+   "360"
+  ],
+  "correct_index": 1,
+  "correct_answer": "720",
+  "explanation": "গুণক 2, 3, 4, 5 ক্রমে বাড়ছে; পরের গুণক 6, তাই 120 × 6 = 720।",
+  "source_status": "generic-textbook-mention-only",
+  "source_detail": "মানসিক দক্ষতা — সংখ্যা ধারা, বর্ণ ধারা, সাদৃশ্য, কোডিং-ডিকোডিং, রক্তের সম্পর্ক, দিক নির্ণয়, ক্রম নির্ণয় (সাধারণ নিয়োগ পরীক্ষার পাঠ্যসূচি)",
+  "syllabus_source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)",
+  "tags": [
+   "সংখ্যা ধারা",
+   "grade11-20",
+   "mental-ability",
+   "মানসিক দক্ষতা"
+  ],
+  "source_stream": "grade11-20",
+  "source_file": "grade11-20/grade11-20-ict-depth-01.json",
+  "applies_to": [
+   "grade11-20"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-L447",
+  "exam_canonical": "grade11-20",
+  "subject_canonical": "Mental Ability",
+  "subject_slug": "mental-ability",
+  "topic": "বর্ণ ধারা",
+  "difficulty": "easy",
+  "question": "ধারাটির পরের বর্ণটি কোনটি? A, C, F, J, O, …",
+  "options": [
+   "P",
+   "Q",
+   "T",
+   "U"
+  ],
+  "correct_index": 3,
+  "correct_answer": "U",
+  "explanation": "ব্যবধান 2, 3, 4, 5 ক্রমে বাড়ছে; পরের ব্যবধান 6, তাই O-এর ৬ ঘর পর U।",
+  "source_status": "generic-textbook-mention-only",
+  "source_detail": "মানসিক দক্ষতা — সংখ্যা ধারা, বর্ণ ধারা, সাদৃশ্য, কোডিং-ডিকোডিং, রক্তের সম্পর্ক, দিক নির্ণয়, ক্রম নির্ণয় (সাধারণ নিয়োগ পরীক্ষার পাঠ্যসূচি)",
+  "syllabus_source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)",
+  "tags": [
+   "বর্ণ ধারা",
+   "grade11-20",
+   "mental-ability",
+   "মানসিক দক্ষতা"
+  ],
+  "source_stream": "grade11-20",
+  "source_file": "grade11-20/grade11-20-ict-depth-01.json",
+  "applies_to": [
+   "grade11-20"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-L448",
+  "exam_canonical": "grade11-20",
+  "subject_canonical": "Mental Ability",
+  "subject_slug": "mental-ability",
+  "topic": "বর্ণ ধারা",
+  "difficulty": "easy",
+  "question": "ধারাটির পরের বর্ণটি কোনটি? Z, X, V, T, …",
+  "options": [
+   "P",
+   "Q",
+   "R",
+   "S"
+  ],
+  "correct_index": 2,
+  "correct_answer": "R",
+  "explanation": "প্রতিবার ২ ঘর করে পেছনে যাচ্ছে; T-এর ২ ঘর আগে R।",
+  "source_status": "generic-textbook-mention-only",
+  "source_detail": "মানসিক দক্ষতা — সংখ্যা ধারা, বর্ণ ধারা, সাদৃশ্য, কোডিং-ডিকোডিং, রক্তের সম্পর্ক, দিক নির্ণয়, ক্রম নির্ণয় (সাধারণ নিয়োগ পরীক্ষার পাঠ্যসূচি)",
+  "syllabus_source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)",
+  "tags": [
+   "বর্ণ ধারা",
+   "grade11-20",
+   "mental-ability",
+   "মানসিক দক্ষতা"
+  ],
+  "source_stream": "grade11-20",
+  "source_file": "grade11-20/grade11-20-ict-depth-01.json",
+  "applies_to": [
+   "grade11-20"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-L449",
+  "exam_canonical": "grade11-20",
+  "subject_canonical": "Mental Ability",
+  "subject_slug": "mental-ability",
+  "topic": "বর্ণ ধারা",
+  "difficulty": "medium",
+  "question": "ধারাটির পরের বর্ণটি কোনটি? B, D, H, N, …",
+  "options": [
+   "T",
+   "U",
+   "V",
+   "W"
+  ],
+  "correct_index": 2,
+  "correct_answer": "V",
+  "explanation": "ব্যবধান 2, 4, 6 ক্রমে বাড়ছে; পরের ব্যবধান 8, তাই N-এর ৮ ঘর পর V।",
+  "source_status": "generic-textbook-mention-only",
+  "source_detail": "মানসিক দক্ষতা — সংখ্যা ধারা, বর্ণ ধারা, সাদৃশ্য, কোডিং-ডিকোডিং, রক্তের সম্পর্ক, দিক নির্ণয়, ক্রম নির্ণয় (সাধারণ নিয়োগ পরীক্ষার পাঠ্যসূচি)",
+  "syllabus_source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)",
+  "tags": [
+   "বর্ণ ধারা",
+   "grade11-20",
+   "mental-ability",
+   "মানসিক দক্ষতা"
+  ],
+  "source_stream": "grade11-20",
+  "source_file": "grade11-20/grade11-20-ict-depth-01.json",
+  "applies_to": [
+   "grade11-20"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-L450",
+  "exam_canonical": "grade11-20",
+  "subject_canonical": "Mental Ability",
+  "subject_slug": "mental-ability",
+  "topic": "বর্ণ ধারা",
+  "difficulty": "medium",
+  "question": "ধারাটির পরের বর্ণটি কোনটি? A, E, I, M, …",
+  "options": [
+   "P",
+   "Q",
+   "R",
+   "S"
+  ],
+  "correct_index": 1,
+  "correct_answer": "Q",
+  "explanation": "প্রতিবার ৪ ঘর করে এগোচ্ছে; M-এর ৪ ঘর পর Q।",
+  "source_status": "generic-textbook-mention-only",
+  "source_detail": "মানসিক দক্ষতা — সংখ্যা ধারা, বর্ণ ধারা, সাদৃশ্য, কোডিং-ডিকোডিং, রক্তের সম্পর্ক, দিক নির্ণয়, ক্রম নির্ণয় (সাধারণ নিয়োগ পরীক্ষার পাঠ্যসূচি)",
+  "syllabus_source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)",
+  "tags": [
+   "বর্ণ ধারা",
+   "grade11-20",
+   "mental-ability",
+   "মানসিক দক্ষতা"
+  ],
+  "source_stream": "grade11-20",
+  "source_file": "grade11-20/grade11-20-ict-depth-01.json",
+  "applies_to": [
+   "grade11-20"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-L451",
+  "exam_canonical": "grade11-20",
+  "subject_canonical": "Mental Ability",
+  "subject_slug": "mental-ability",
+  "topic": "অসামঞ্জস্য নির্ণয়",
+  "difficulty": "easy",
+  "question": "নিচের কোন সংখ্যাটি অন্যগুলো থেকে ভিন্ন?",
+  "options": [
+   "121",
+   "144",
+   "190",
+   "196"
+  ],
+  "correct_index": 2,
+  "correct_answer": "190",
+  "explanation": "121 = 11², 144 = 12², 196 = 14²; 190 পূর্ণবর্গ সংখ্যা নয়।",
+  "source_status": "generic-textbook-mention-only",
+  "source_detail": "মানসিক দক্ষতা — সংখ্যা ধারা, বর্ণ ধারা, সাদৃশ্য, কোডিং-ডিকোডিং, রক্তের সম্পর্ক, দিক নির্ণয়, ক্রম নির্ণয় (সাধারণ নিয়োগ পরীক্ষার পাঠ্যসূচি)",
+  "syllabus_source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)",
+  "tags": [
+   "অসামঞ্জস্য নির্ণয়",
+   "grade11-20",
+   "mental-ability",
+   "মানসিক দক্ষতা"
+  ],
+  "source_stream": "grade11-20",
+  "source_file": "grade11-20/grade11-20-ict-depth-01.json",
+  "applies_to": [
+   "grade11-20"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-L452",
+  "exam_canonical": "grade11-20",
+  "subject_canonical": "Mental Ability",
+  "subject_slug": "mental-ability",
+  "topic": "অসামঞ্জস্য নির্ণয়",
+  "difficulty": "easy",
+  "question": "নিচের কোনটি অন্যগুলো থেকে ভিন্ন? বই, খাতা, কলম, টেবিল",
+  "options": [
+   "বই",
+   "খাতা",
+   "কলম",
+   "টেবিল"
+  ],
+  "correct_index": 3,
+  "correct_answer": "টেবিল",
+  "explanation": "বই, খাতা, কলম লেখাপড়ার উপকরণ; টেবিল আসবাব।",
+  "source_status": "generic-textbook-mention-only",
+  "source_detail": "মানসিক দক্ষতা — সংখ্যা ধারা, বর্ণ ধারা, সাদৃশ্য, কোডিং-ডিকোডিং, রক্তের সম্পর্ক, দিক নির্ণয়, ক্রম নির্ণয় (সাধারণ নিয়োগ পরীক্ষার পাঠ্যসূচি)",
+  "syllabus_source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)",
+  "tags": [
+   "অসামঞ্জস্য নির্ণয়",
+   "grade11-20",
+   "mental-ability",
+   "মানসিক দক্ষতা"
+  ],
+  "source_stream": "grade11-20",
+  "source_file": "grade11-20/grade11-20-ict-depth-01.json",
+  "applies_to": [
+   "grade11-20"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-L453",
+  "exam_canonical": "grade11-20",
+  "subject_canonical": "Mental Ability",
+  "subject_slug": "mental-ability",
+  "topic": "অসামঞ্জস্য নির্ণয়",
+  "difficulty": "medium",
+  "question": "নিচের কোন সংখ্যাটি অন্যগুলো থেকে ভিন্ন? 27, 64, 100, 125",
+  "options": [
+   "27",
+   "64",
+   "100",
+   "125"
+  ],
+  "correct_index": 2,
+  "correct_answer": "100",
+  "explanation": "27 = 3³, 64 = 4³, 125 = 5³; 100 পূর্ণঘন সংখ্যা নয়।",
+  "source_status": "generic-textbook-mention-only",
+  "source_detail": "মানসিক দক্ষতা — সংখ্যা ধারা, বর্ণ ধারা, সাদৃশ্য, কোডিং-ডিকোডিং, রক্তের সম্পর্ক, দিক নির্ণয়, ক্রম নির্ণয় (সাধারণ নিয়োগ পরীক্ষার পাঠ্যসূচি)",
+  "syllabus_source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)",
+  "tags": [
+   "অসামঞ্জস্য নির্ণয়",
+   "grade11-20",
+   "mental-ability",
+   "মানসিক দক্ষতা"
+  ],
+  "source_stream": "grade11-20",
+  "source_file": "grade11-20/grade11-20-ict-depth-01.json",
+  "applies_to": [
+   "grade11-20"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-L454",
+  "exam_canonical": "grade11-20",
+  "subject_canonical": "Mental Ability",
+  "subject_slug": "mental-ability",
+  "topic": "অসামঞ্জস্য নির্ণয়",
+  "difficulty": "easy",
+  "question": "নিচের কোনটি অন্যগুলো থেকে ভিন্ন? গোলাপ, জবা, গাঁদা, আম",
+  "options": [
+   "গোলাপ",
+   "জবা",
+   "গাঁদা",
+   "আম"
+  ],
+  "correct_index": 3,
+  "correct_answer": "আম",
+  "explanation": "গোলাপ, জবা, গাঁদা ফুল; আম ফল।",
+  "source_status": "generic-textbook-mention-only",
+  "source_detail": "মানসিক দক্ষতা — সংখ্যা ধারা, বর্ণ ধারা, সাদৃশ্য, কোডিং-ডিকোডিং, রক্তের সম্পর্ক, দিক নির্ণয়, ক্রম নির্ণয় (সাধারণ নিয়োগ পরীক্ষার পাঠ্যসূচি)",
+  "syllabus_source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)",
+  "tags": [
+   "অসামঞ্জস্য নির্ণয়",
+   "grade11-20",
+   "mental-ability",
+   "মানসিক দক্ষতা"
+  ],
+  "source_stream": "grade11-20",
+  "source_file": "grade11-20/grade11-20-ict-depth-01.json",
+  "applies_to": [
+   "grade11-20"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-L455",
+  "exam_canonical": "grade11-20",
+  "subject_canonical": "Mental Ability",
+  "subject_slug": "mental-ability",
+  "topic": "সাদৃশ্য",
+  "difficulty": "easy",
+  "question": "আলো : অন্ধকার :: জ্ঞান : ?",
+  "options": [
+   "অজ্ঞতা",
+   "শিক্ষা",
+   "বই",
+   "আলো"
+  ],
+  "correct_index": 0,
+  "correct_answer": "অজ্ঞতা",
+  "explanation": "আলো অন্ধকার দূর করে, জ্ঞান অজ্ঞতা দূর করে।",
+  "source_status": "generic-textbook-mention-only",
+  "source_detail": "মানসিক দক্ষতা — সংখ্যা ধারা, বর্ণ ধারা, সাদৃশ্য, কোডিং-ডিকোডিং, রক্তের সম্পর্ক, দিক নির্ণয়, ক্রম নির্ণয় (সাধারণ নিয়োগ পরীক্ষার পাঠ্যসূচি)",
+  "syllabus_source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)",
+  "tags": [
+   "সাদৃশ্য",
+   "grade11-20",
+   "mental-ability",
+   "মানসিক দক্ষতা"
+  ],
+  "source_stream": "grade11-20",
+  "source_file": "grade11-20/grade11-20-ict-depth-01.json",
+  "applies_to": [
+   "grade11-20"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-L456",
+  "exam_canonical": "grade11-20",
+  "subject_canonical": "Mental Ability",
+  "subject_slug": "mental-ability",
+  "topic": "সাদৃশ্য",
+  "difficulty": "easy",
+  "question": "শিক্ষক : ছাত্র :: ডাক্তার : ?",
+  "options": [
+   "রোগী",
+   "নার্স",
+   "ওষুধ",
+   "হাসপাতাল"
+  ],
+  "correct_index": 0,
+  "correct_answer": "রোগী",
+  "explanation": "শিক্ষক ছাত্রকে পড়ান, ডাক্তার রোগীর চিকিৎসা করেন।",
+  "source_status": "generic-textbook-mention-only",
+  "source_detail": "মানসিক দক্ষতা — সংখ্যা ধারা, বর্ণ ধারা, সাদৃশ্য, কোডিং-ডিকোডিং, রক্তের সম্পর্ক, দিক নির্ণয়, ক্রম নির্ণয় (সাধারণ নিয়োগ পরীক্ষার পাঠ্যসূচি)",
+  "syllabus_source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)",
+  "tags": [
+   "সাদৃশ্য",
+   "grade11-20",
+   "mental-ability",
+   "মানসিক দক্ষতা"
+  ],
+  "source_stream": "grade11-20",
+  "source_file": "grade11-20/grade11-20-ict-depth-01.json",
+  "applies_to": [
+   "grade11-20"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-L457",
+  "exam_canonical": "grade11-20",
+  "subject_canonical": "Mental Ability",
+  "subject_slug": "mental-ability",
+  "topic": "সাদৃশ্য",
+  "difficulty": "easy",
+  "question": "পাখি : আকাশ :: মাছ : ?",
+  "options": [
+   "পানি",
+   "গাছ",
+   "মাটি",
+   "বাসা"
+  ],
+  "correct_index": 0,
+  "correct_answer": "পানি",
+  "explanation": "পাখি আকাশে ওড়ে, মাছ পানিতে সাঁতার কাটে।",
+  "source_status": "generic-textbook-mention-only",
+  "source_detail": "মানসিক দক্ষতা — সংখ্যা ধারা, বর্ণ ধারা, সাদৃশ্য, কোডিং-ডিকোডিং, রক্তের সম্পর্ক, দিক নির্ণয়, ক্রম নির্ণয় (সাধারণ নিয়োগ পরীক্ষার পাঠ্যসূচি)",
+  "syllabus_source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)",
+  "tags": [
+   "সাদৃশ্য",
+   "grade11-20",
+   "mental-ability",
+   "মানসিক দক্ষতা"
+  ],
+  "source_stream": "grade11-20",
+  "source_file": "grade11-20/grade11-20-ict-depth-01.json",
+  "applies_to": [
+   "grade11-20"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-L458",
+  "exam_canonical": "grade11-20",
+  "subject_canonical": "Mental Ability",
+  "subject_slug": "mental-ability",
+  "topic": "সাদৃশ্য",
+  "difficulty": "medium",
+  "question": "4 : 16 :: 7 : ?",
+  "options": [
+   "42",
+   "49",
+   "56",
+   "63"
+  ],
+  "correct_index": 1,
+  "correct_answer": "49",
+  "explanation": "4² = 16, তাই 7² = 49।",
+  "source_status": "generic-textbook-mention-only",
+  "source_detail": "মানসিক দক্ষতা — সংখ্যা ধারা, বর্ণ ধারা, সাদৃশ্য, কোডিং-ডিকোডিং, রক্তের সম্পর্ক, দিক নির্ণয়, ক্রম নির্ণয় (সাধারণ নিয়োগ পরীক্ষার পাঠ্যসূচি)",
+  "syllabus_source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)",
+  "tags": [
+   "সাদৃশ্য",
+   "grade11-20",
+   "mental-ability",
+   "মানসিক দক্ষতা"
+  ],
+  "source_stream": "grade11-20",
+  "source_file": "grade11-20/grade11-20-ict-depth-01.json",
+  "applies_to": [
+   "grade11-20"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-L459",
+  "exam_canonical": "grade11-20",
+  "subject_canonical": "Mental Ability",
+  "subject_slug": "mental-ability",
+  "topic": "কোডিং-ডিকোডিং",
+  "difficulty": "medium",
+  "question": "কোনো কোডে 'FISH' লেখা হয় 'GJTI'। একই কোডে 'BIRD' কীভাবে লেখা হবে?",
+  "options": [
+   "CJSF",
+   "CJSE",
+   "BJSF",
+   "CKTF"
+  ],
+  "correct_index": 0,
+  "correct_answer": "CJSF",
+  "explanation": "প্রতিটি বর্ণ এক ঘর এগিয়ে যায় (F→G, I→J, S→T, H→I); B→C, I→J, R→S, D→F, তাই BIRD = CJSF।",
+  "source_status": "generic-textbook-mention-only",
+  "source_detail": "মানসিক দক্ষতা — সংখ্যা ধারা, বর্ণ ধারা, সাদৃশ্য, কোডিং-ডিকোডিং, রক্তের সম্পর্ক, দিক নির্ণয়, ক্রম নির্ণয় (সাধারণ নিয়োগ পরীক্ষার পাঠ্যসূচি)",
+  "syllabus_source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)",
+  "tags": [
+   "কোডিং-ডিকোডিং",
+   "grade11-20",
+   "mental-ability",
+   "মানসিক দক্ষতা"
+  ],
+  "source_stream": "grade11-20",
+  "source_file": "grade11-20/grade11-20-ict-depth-01.json",
+  "applies_to": [
+   "grade11-20"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-L460",
+  "exam_canonical": "grade11-20",
+  "subject_canonical": "Mental Ability",
+  "subject_slug": "mental-ability",
+  "topic": "কোডিং-ডিকোডিং",
+  "difficulty": "medium",
+  "question": "কোনো কোডে 'BALL' লেখা হয় 'CBMM'। একই কোডে 'BOOK' কীভাবে লেখা হবে?",
+  "options": [
+   "CPPL",
+   "CPPM",
+   "BPPL",
+   "COOL"
+  ],
+  "correct_index": 0,
+  "correct_answer": "CPPL",
+  "explanation": "প্রতিটি বর্ণ এক ঘর এগিয়ে যায়; B→C, O→P, O→P, K→L, তাই BOOK = CPPL।",
+  "source_status": "generic-textbook-mention-only",
+  "source_detail": "মানসিক দক্ষতা — সংখ্যা ধারা, বর্ণ ধারা, সাদৃশ্য, কোডিং-ডিকোডিং, রক্তের সম্পর্ক, দিক নির্ণয়, ক্রম নির্ণয় (সাধারণ নিয়োগ পরীক্ষার পাঠ্যসূচি)",
+  "syllabus_source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)",
+  "tags": [
+   "কোডিং-ডিকোডিং",
+   "grade11-20",
+   "mental-ability",
+   "মানসিক দক্ষতা"
+  ],
+  "source_stream": "grade11-20",
+  "source_file": "grade11-20/grade11-20-ict-depth-01.json",
+  "applies_to": [
+   "grade11-20"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-L461",
+  "exam_canonical": "grade11-20",
+  "subject_canonical": "Mental Ability",
+  "subject_slug": "mental-ability",
+  "topic": "কোডিং-ডিকোডিং",
+  "difficulty": "medium",
+  "question": "ইংরেজি বর্ণমালায় A = 1, B = 2, C = 3, … হলে 'DOG'-এর মান কত?",
+  "options": [
+   "24",
+   "25",
+   "26",
+   "28"
+  ],
+  "correct_index": 2,
+  "correct_answer": "26",
+  "explanation": "D = 4, O = 15, G = 7; 4 + 15 + 7 = 26।",
+  "source_status": "generic-textbook-mention-only",
+  "source_detail": "মানসিক দক্ষতা — সংখ্যা ধারা, বর্ণ ধারা, সাদৃশ্য, কোডিং-ডিকোডিং, রক্তের সম্পর্ক, দিক নির্ণয়, ক্রম নির্ণয় (সাধারণ নিয়োগ পরীক্ষার পাঠ্যসূচি)",
+  "syllabus_source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)",
+  "tags": [
+   "কোডিং-ডিকোডিং",
+   "grade11-20",
+   "mental-ability",
+   "মানসিক দক্ষতা"
+  ],
+  "source_stream": "grade11-20",
+  "source_file": "grade11-20/grade11-20-ict-depth-01.json",
+  "applies_to": [
+   "grade11-20"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-L462",
+  "exam_canonical": "grade11-20",
+  "subject_canonical": "Mental Ability",
+  "subject_slug": "mental-ability",
+  "topic": "কোডিং-ডিকোডিং",
+  "difficulty": "easy",
+  "question": "কোনো কোডে 'MANGO' লেখা হয় 'OGNAM'। একই কোডে 'APPLE' কীভাবে লেখা হবে?",
+  "options": [
+   "ELPPA",
+   "EPLPA",
+   "APPLE",
+   "ELPAP"
+  ],
+  "correct_index": 0,
+  "correct_answer": "ELPPA",
+  "explanation": "শব্দটি উল্টো করে লেখা হয়েছে; APPLE উল্টো করলে ELPPA।",
+  "source_status": "generic-textbook-mention-only",
+  "source_detail": "মানসিক দক্ষতা — সংখ্যা ধারা, বর্ণ ধারা, সাদৃশ্য, কোডিং-ডিকোডিং, রক্তের সম্পর্ক, দিক নির্ণয়, ক্রম নির্ণয় (সাধারণ নিয়োগ পরীক্ষার পাঠ্যসূচি)",
+  "syllabus_source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)",
+  "tags": [
+   "কোডিং-ডিকোডিং",
+   "grade11-20",
+   "mental-ability",
+   "মানসিক দক্ষতা"
+  ],
+  "source_stream": "grade11-20",
+  "source_file": "grade11-20/grade11-20-ict-depth-01.json",
+  "applies_to": [
+   "grade11-20"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-L463",
+  "exam_canonical": "grade11-20",
+  "subject_canonical": "Mental Ability",
+  "subject_slug": "mental-ability",
+  "topic": "রক্তের সম্পর্ক",
+  "difficulty": "medium",
+  "question": "রহিমের বাবার একমাত্র ছেলের মেয়ে রহিমের কে?",
+  "options": [
+   "মেয়ে",
+   "বোন",
+   "ভাগ্নি",
+   "মা"
+  ],
+  "correct_index": 0,
+  "correct_answer": "মেয়ে",
+  "explanation": "রহিমের বাবার একমাত্র ছেলে রহিম নিজে; তার মেয়ে রহিমের মেয়ে।",
+  "source_status": "generic-textbook-mention-only",
+  "source_detail": "মানসিক দক্ষতা — সংখ্যা ধারা, বর্ণ ধারা, সাদৃশ্য, কোডিং-ডিকোডিং, রক্তের সম্পর্ক, দিক নির্ণয়, ক্রম নির্ণয় (সাধারণ নিয়োগ পরীক্ষার পাঠ্যসূচি)",
+  "syllabus_source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)",
+  "tags": [
+   "রক্তের সম্পর্ক",
+   "grade11-20",
+   "mental-ability",
+   "মানসিক দক্ষতা"
+  ],
+  "source_stream": "grade11-20",
+  "source_file": "grade11-20/grade11-20-ict-depth-01.json",
+  "applies_to": [
+   "grade11-20"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-L464",
+  "exam_canonical": "grade11-20",
+  "subject_canonical": "Mental Ability",
+  "subject_slug": "mental-ability",
+  "topic": "রক্তের সম্পর্ক",
+  "difficulty": "medium",
+  "question": "একজন মহিলা একটি ছবির দিকে তাকিয়ে বললেন, 'ছবির লোকটি আমার মায়ের একমাত্র মেয়ের ছেলে।' ছবির লোকটি মহিলার কে?",
+  "options": [
+   "ছেলে",
+   "ভাই",
+   "ভাগ্নে",
+   "স্বামী"
+  ],
+  "correct_index": 0,
+  "correct_answer": "ছেলে",
+  "explanation": "মায়ের একমাত্র মেয়ে মহিলা নিজে; তার ছেলে মহিলার ছেলে।",
+  "source_status": "generic-textbook-mention-only",
+  "source_detail": "মানসিক দক্ষতা — সংখ্যা ধারা, বর্ণ ধারা, সাদৃশ্য, কোডিং-ডিকোডিং, রক্তের সম্পর্ক, দিক নির্ণয়, ক্রম নির্ণয় (সাধারণ নিয়োগ পরীক্ষার পাঠ্যসূচি)",
+  "syllabus_source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)",
+  "tags": [
+   "রক্তের সম্পর্ক",
+   "grade11-20",
+   "mental-ability",
+   "মানসিক দক্ষতা"
+  ],
+  "source_stream": "grade11-20",
+  "source_file": "grade11-20/grade11-20-ict-depth-01.json",
+  "applies_to": [
+   "grade11-20"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-L465",
+  "exam_canonical": "grade11-20",
+  "subject_canonical": "Mental Ability",
+  "subject_slug": "mental-ability",
+  "topic": "রক্তের সম্পর্ক",
+  "difficulty": "hard",
+  "question": "করিমের মা রহিমের মায়ের একমাত্র মেয়ে। রহিম করিমের কে?",
+  "options": [
+   "মামা",
+   "চাচা",
+   "ভাই",
+   "বাবা"
+  ],
+  "correct_index": 0,
+  "correct_answer": "মামা",
+  "explanation": "রহিমের মায়ের একমাত্র মেয়ে করিমের মা, অর্থাৎ রহিম করিমের মায়ের ভাই — মামা।",
+  "source_status": "generic-textbook-mention-only",
+  "source_detail": "মানসিক দক্ষতা — সংখ্যা ধারা, বর্ণ ধারা, সাদৃশ্য, কোডিং-ডিকোডিং, রক্তের সম্পর্ক, দিক নির্ণয়, ক্রম নির্ণয় (সাধারণ নিয়োগ পরীক্ষার পাঠ্যসূচি)",
+  "syllabus_source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)",
+  "tags": [
+   "রক্তের সম্পর্ক",
+   "grade11-20",
+   "mental-ability",
+   "মানসিক দক্ষতা"
+  ],
+  "source_stream": "grade11-20",
+  "source_file": "grade11-20/grade11-20-ict-depth-01.json",
+  "applies_to": [
+   "grade11-20"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-L466",
+  "exam_canonical": "grade11-20",
+  "subject_canonical": "Mental Ability",
+  "subject_slug": "mental-ability",
+  "topic": "দিক নির্ণয়",
+  "difficulty": "medium",
+  "question": "সোহেল উত্তর দিকে ৬ কিমি হাঁটল, তারপর বামদিকে ঘুরে ৪ কিমি হাঁটল। এখন সে যাত্রা শুরুর স্থান থেকে কোন দিকে অবস্থান করছে?",
+  "options": [
+   "উত্তর-পূর্ব",
+   "উত্তর-পশ্চিম",
+   "দক্ষিণ-পূর্ব",
+   "দক্ষিণ-পশ্চিম"
+  ],
+  "correct_index": 1,
+  "correct_answer": "উত্তর-পশ্চিম",
+  "explanation": "উত্তর দিকে গিয়ে বামে ঘুরলে পশ্চিম দিকে যায়; ফলে সে শুরুর স্থানের উত্তর-পশ্চিমে থাকে।",
+  "source_status": "generic-textbook-mention-only",
+  "source_detail": "মানসিক দক্ষতা — সংখ্যা ধারা, বর্ণ ধারা, সাদৃশ্য, কোডিং-ডিকোডিং, রক্তের সম্পর্ক, দিক নির্ণয়, ক্রম নির্ণয় (সাধারণ নিয়োগ পরীক্ষার পাঠ্যসূচি)",
+  "syllabus_source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)",
+  "tags": [
+   "দিক নির্ণয়",
+   "grade11-20",
+   "mental-ability",
+   "মানসিক দক্ষতা"
+  ],
+  "source_stream": "grade11-20",
+  "source_file": "grade11-20/grade11-20-ict-depth-01.json",
+  "applies_to": [
+   "grade11-20"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-L467",
+  "exam_canonical": "grade11-20",
+  "subject_canonical": "Mental Ability",
+  "subject_slug": "mental-ability",
+  "topic": "দিক নির্ণয়",
+  "difficulty": "medium",
+  "question": "সুমি পূর্ব দিকে ৪ কিমি গেল, তারপর উত্তর দিকে ৩ কিমি গেল। শুরুর স্থান থেকে সরলরেখায় তার দূরত্ব কত?",
+  "options": [
+   "৫ কিমি",
+   "৬ কিমি",
+   "৭ কিমি",
+   "৮ কিমি"
+  ],
+  "correct_index": 0,
+  "correct_answer": "৫ কিমি",
+  "explanation": "৩-৪-৫ সমকোণী ত্রিভুজ; √(৪² + ৩²) = √২৫ = ৫ কিমি।",
+  "source_status": "generic-textbook-mention-only",
+  "source_detail": "মানসিক দক্ষতা — সংখ্যা ধারা, বর্ণ ধারা, সাদৃশ্য, কোডিং-ডিকোডিং, রক্তের সম্পর্ক, দিক নির্ণয়, ক্রম নির্ণয় (সাধারণ নিয়োগ পরীক্ষার পাঠ্যসূচি)",
+  "syllabus_source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)",
+  "tags": [
+   "দিক নির্ণয়",
+   "grade11-20",
+   "mental-ability",
+   "মানসিক দক্ষতা"
+  ],
+  "source_stream": "grade11-20",
+  "source_file": "grade11-20/grade11-20-ict-depth-01.json",
+  "applies_to": [
+   "grade11-20"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-L468",
+  "exam_canonical": "grade11-20",
+  "subject_canonical": "Mental Ability",
+  "subject_slug": "mental-ability",
+  "topic": "ক্রম নির্ণয়",
+  "difficulty": "easy",
+  "question": "এক সারিতে রনি সামনে থেকে ৭ম এবং পেছন থেকে ১২তম। সারিতে মোট কতজন আছে?",
+  "options": [
+   "১৭",
+   "১৮",
+   "১৯",
+   "২০"
+  ],
+  "correct_index": 1,
+  "correct_answer": "১৮",
+  "explanation": "৭ + ১২ − ১ = ১৮ জন।",
+  "source_status": "generic-textbook-mention-only",
+  "source_detail": "মানসিক দক্ষতা — সংখ্যা ধারা, বর্ণ ধারা, সাদৃশ্য, কোডিং-ডিকোডিং, রক্তের সম্পর্ক, দিক নির্ণয়, ক্রম নির্ণয় (সাধারণ নিয়োগ পরীক্ষার পাঠ্যসূচি)",
+  "syllabus_source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)",
+  "tags": [
+   "ক্রম নির্ণয়",
+   "grade11-20",
+   "mental-ability",
+   "মানসিক দক্ষতা"
+  ],
+  "source_stream": "grade11-20",
+  "source_file": "grade11-20/grade11-20-ict-depth-01.json",
+  "applies_to": [
+   "grade11-20"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-L469",
+  "exam_canonical": "grade11-20",
+  "subject_canonical": "Mental Ability",
+  "subject_slug": "mental-ability",
+  "topic": "ক্রম নির্ণয়",
+  "difficulty": "easy",
+  "question": "একটি শ্রেণিতে মিনার অবস্থান ওপর থেকে ১০ম এবং নিচ থেকে ১৫তম। শ্রেণিতে মোট কতজন শিক্ষার্থী আছে?",
+  "options": [
+   "২৩",
+   "২৪",
+   "২৫",
+   "২৬"
+  ],
+  "correct_index": 1,
+  "correct_answer": "২৪",
+  "explanation": "১০ + ১৫ − ১ = ২৪ জন।",
+  "source_status": "generic-textbook-mention-only",
+  "source_detail": "মানসিক দক্ষতা — সংখ্যা ধারা, বর্ণ ধারা, সাদৃশ্য, কোডিং-ডিকোডিং, রক্তের সম্পর্ক, দিক নির্ণয়, ক্রম নির্ণয় (সাধারণ নিয়োগ পরীক্ষার পাঠ্যসূচি)",
+  "syllabus_source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)",
+  "tags": [
+   "ক্রম নির্ণয়",
+   "grade11-20",
+   "mental-ability",
+   "মানসিক দক্ষতা"
+  ],
+  "source_stream": "grade11-20",
+  "source_file": "grade11-20/grade11-20-ict-depth-01.json",
+  "applies_to": [
+   "grade11-20"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-L470",
+  "exam_canonical": "grade11-20",
+  "subject_canonical": "Mental Ability",
+  "subject_slug": "mental-ability",
+  "topic": "সাধারণ ধাঁধা",
+  "difficulty": "medium",
+  "question": "একটি ঝুড়িতে ৫টি আপেল আছে। ৫ জন শিশুকে ১টি করে আপেল দেওয়ার পরও ঝুড়িতে ১টি আপেল রইল। কীভাবে সম্ভব?",
+  "options": [
+   "একজন শিশুকে ঝুড়িসহ আপেল দেওয়া হয়েছিল",
+   "একটি আপেল কাটা হয়েছিল",
+   "একজন শিশু আপেল নেয়নি",
+   "ঝুড়িতে আরও আপেল ছিল"
+  ],
+  "correct_index": 0,
+  "correct_answer": "একজন শিশুকে ঝুড়িসহ আপেল দেওয়া হয়েছিল",
+  "explanation": "শেষ শিশুটিকে ঝুড়িসহ আপেল দেওয়া হয়েছিল, তাই ঝুড়িতে ১টি আপেল রয়ে গেল।",
+  "source_status": "generic-textbook-mention-only",
+  "source_detail": "মানসিক দক্ষতা — সংখ্যা ধারা, বর্ণ ধারা, সাদৃশ্য, কোডিং-ডিকোডিং, রক্তের সম্পর্ক, দিক নির্ণয়, ক্রম নির্ণয় (সাধারণ নিয়োগ পরীক্ষার পাঠ্যসূচি)",
+  "syllabus_source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)",
+  "tags": [
+   "সাধারণ ধাঁধা",
+   "grade11-20",
+   "mental-ability",
+   "মানসিক দক্ষতা"
+  ],
+  "source_stream": "grade11-20",
+  "source_file": "grade11-20/grade11-20-ict-depth-01.json",
+  "applies_to": [
+   "grade11-20"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
  }
 ]

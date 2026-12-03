@@ -6,7 +6,7 @@
   "examBn": "এনটিআরসিএ",
   "subject": "english",
   "subjectBn": "english",
-  "count": 262,
+  "count": 265,
   "questions": [
     {
       "id": "PYQ-NTRCA18-COL-026",
@@ -166,6 +166,33 @@
       ],
       "correctLetter": "A",
       "explanation": "Who-যুক্ত প্রশ্নের passive-এ By whom দিয়ে শুরু হয় এবং will be helped বসে।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-032",
+      "questionText": "I am used ——–in crowded places.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "to study"
+        },
+        {
+          "letter": "B",
+          "text": "to studying"
+        },
+        {
+          "letter": "C",
+          "text": "to studied"
+        },
+        {
+          "letter": "D",
+          "text": "studing"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘be used to’-এর পর verb+ing বসে — ‘to studying’।",
       "topic": "english",
       "difficulty": "medium",
       "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
@@ -409,6 +436,33 @@
       ],
       "correctLetter": "D",
       "explanation": "Intimidate মানে ভয় দেখানো, তাই synonym frighten।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-043",
+      "questionText": "Choose the correct answer:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A few number of students were present."
+        },
+        {
+          "letter": "B",
+          "text": "A few number of students was present."
+        },
+        {
+          "letter": "C",
+          "text": "A few number of student were present."
+        },
+        {
+          "letter": "D",
+          "text": "A small number of students were present."
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘A small number of students were present’ শুদ্ধ — ‘a few number’ ভুল প্রয়োগ।",
       "topic": "english",
       "difficulty": "medium",
       "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
@@ -1489,6 +1543,33 @@
       ],
       "correctLetter": "A",
       "explanation": "দেশের জন্য প্রাণ দেওয়া বোঝাতে die for বসে।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-038",
+      "questionText": "What is lotted cannot be blotted (Active)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Must be blot we lot."
+        },
+        {
+          "letter": "B",
+          "text": "We cannot blot what we must lot."
+        },
+        {
+          "letter": "C",
+          "text": "We must blot what we cannot lot."
+        },
+        {
+          "letter": "D",
+          "text": "We must be blotted what we cannot lot."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘What is lotted cannot be blotted’-এর Active রূপে কর্তা ‘we’ বসে: ‘We cannot blot what we must lot’ (ভাগ্যে যা লেখা, তা মোছা যায় না)।",
       "topic": "english",
       "difficulty": "medium",
       "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"

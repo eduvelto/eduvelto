@@ -2,7 +2,7 @@
 // certificate batch).
 //
 // PUBLIC, no login, no Firestore reads or writes. Each attempt draws
-// 10 UNIQUE questions by shuffling a verified static pool (see
+// 10 UNIQUE questions by shuffling a static pool (see
 // src/lib/freeQuiz.ts): General Knowledge, BCS, English, Islamic
 // knowledge. 5-minute countdown (auto-submits at zero), live
 // scoreboard, and per-question explanations — shown ONLY where the
@@ -297,8 +297,8 @@ export default function FreeQuizPage() {
   const referralLink = linkCode ? buildReferralLink(linkCode) : '';
   const referralShareText = linkCode
     ? t({
-        bn: `Eduvelto-র ফ্রি কুইজ খেলুন — ১০টি প্রশ্ন, ৫ মিনিট, যাচাইকৃত প্রশ্নভাণ্ডার থেকে। আমার লিংক দিয়ে খেলুন: ${referralLink}`,
-        en: `Play Eduvelto's free quiz — 10 questions, 5 minutes, from the verified question bank. Play through my link: ${referralLink}`,
+        bn: `Eduvelto-র ফ্রি কুইজ খেলুন — ১০টি প্রশ্ন, ৫ মিনিট, প্রশ্নভাণ্ডার থেকে। আমার লিংক দিয়ে খেলুন: ${referralLink}`,
+        en: `Play Eduvelto's free quiz — 10 questions, 5 minutes, from the question bank. Play through my link: ${referralLink}`,
       })
     : '';
 
@@ -306,8 +306,8 @@ export default function FreeQuizPage() {
     <PageShell titleBn="ফ্রি কুইজ" titleEn="Free Quiz">
       <p style={{ color: 'var(--muted)', margin: '0 0 16px', lineHeight: 1.7 }}>
         {t({
-          bn: `১০টি প্রশ্ন, ৫ মিনিট — প্রতিবার নতুন ১০টি প্রশ্ন আসে, যাচাইকৃত প্রশ্নভাণ্ডার থেকে। লগইন লাগে না, কিছু সংরক্ষণ করা হয় না। এটি অনুশীলনের কুইজ — আসল পরীক্ষা বা মক টেস্ট নয়।`,
-          en: `10 questions, 5 minutes — a fresh set of 10 every time, drawn from the verified question bank. No sign-in, nothing is saved. This is a practice quiz — not a real exam or a mock test.`,
+          bn: `১০টি প্রশ্ন, ৫ মিনিট — প্রতিবার নতুন ১০টি প্রশ্ন আসে, প্রশ্নভাণ্ডার থেকে। লগইন লাগে না, কিছু সংরক্ষণ করা হয় না। এটি অনুশীলনের কুইজ — আসল পরীক্ষা বা মক টেস্ট নয়।`,
+          en: `10 questions, 5 minutes — a fresh set of 10 every time, drawn from the question bank. No sign-in, nothing is saved. This is a practice quiz — not a real exam or a mock test.`,
         })}
       </p>
 
@@ -338,8 +338,8 @@ export default function FreeQuizPage() {
               {category === 'all' ? (
                 <p style={{ margin: 0 }}>
                   {t({
-                    bn: '৪টি বিভাগের মোট ৩০৯টি যাচাইকৃত প্রশ্ন থেকে ১০টি আসবে।',
-                    en: '10 questions drawn from 309 verified questions across all 4 categories.',
+                    bn: '৪টি বিভাগের মোট ৩০৯টি প্রশ্ন থেকে ১০টি আসবে।',
+                    en: '10 questions drawn from 309 questions across all 4 categories.',
                   })}
                 </p>
               ) : (
@@ -357,8 +357,8 @@ export default function FreeQuizPage() {
           {certError === 'pool' ? (
             <AlertBox tone="error">
               {t({
-                bn: 'এই বিভাগে এখনো ১০টি যাচাইকৃত প্রশ্ন নেই — অন্য বিভাগ বেছে নিন।',
-                en: 'This category does not have 10 verified questions yet — please pick another category.',
+                bn: 'এই বিভাগে এখনো ১০টি প্রশ্ন নেই — অন্য বিভাগ বেছে নিন।',
+                en: 'This category does not have 10 questions yet — please pick another category.',
               })}
             </AlertBox>
           ) : null}
@@ -505,8 +505,8 @@ export default function FreeQuizPage() {
             <ProgressBar value={(score / FREE_QUIZ_COUNT) * 100} label={t({ bn: `নম্বর ${Math.round((score / FREE_QUIZ_COUNT) * 100)}%`, en: `Score ${Math.round((score / FREE_QUIZ_COUNT) * 100)}%` })} />
             <p style={{ fontSize: 13, color: '#5B6B8C', margin: '10px 0 0' }}>
               {t({
-                bn: 'অনুশীলন ফলাফল — এটি যাচাইকৃত বা সরকারি ফল নয়।',
-                en: 'Practice result — this is not a verified or official result.',
+                bn: 'অনুশীলন ফলাফল — এটি সরকারি ফল নয়।',
+                en: 'Practice result — this is not an official result.',
               })}
             </p>
             <div style={{ marginTop: 14, display: 'flex', flexWrap: 'wrap', gap: 6 }}>
@@ -660,8 +660,8 @@ export default function FreeQuizPage() {
           </div>
           <p style={{ marginTop: 16, fontSize: 13, color: 'var(--muted)' }}>
             {t({
-              bn: `প্রশ্নভাণ্ডার: এই বিভাগে ${poolTotal}টি যাচাইকৃত প্রশ্ন।`,
-              en: `Question bank: ${poolTotal} verified questions in this selection.`,
+              bn: `প্রশ্নভাণ্ডার: এই বিভাগে ${poolTotal}টি প্রশ্ন।`,
+              en: `Question bank: ${poolTotal} questions in this selection.`,
             })}
           </p>
         </>

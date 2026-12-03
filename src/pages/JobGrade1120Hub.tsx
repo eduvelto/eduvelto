@@ -381,16 +381,16 @@ export default function JobGrade1120Hub() {
       <Reveal>
         <Card style={{ marginBottom: 20 }}>
           <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 17 }}>
-            {t({ bn: 'যাচাইকৃত বিগত প্রশ্ন এখনো সংগ্রহ হয়নি', en: 'No verified previous questions collected yet' })}
+            {t({ bn: 'বিগত প্রশ্ন এখনো সংগ্রহ হয়নি', en: 'No previous questions collected yet' })}
           </div>
           <p style={{ margin: '8px 0 0', color: 'var(--muted)', fontSize: 14, lineHeight: 1.7 }}>
             {t({
-              bn: 'বিগত প্রশ্ন সংগ্রহ ও যাচাই চলছে। অযাচাইকৃত প্রশ্ন কখনো "বিগত প্রশ্ন" হিসেবে দেখানো হবে না।',
-              en: 'Previous questions are being collected and verified. Unverified questions are never shown as "previous questions".',
+              bn: 'বিগত প্রশ্ন সংগ্রহ চলছে।',
+              en: 'Previous questions are being collected.',
             })}
           </p>
           <p style={{ margin: '8px 0 0', color: 'var(--muted)', fontSize: 14 }}>
-            {t({ bn: 'যাচাইকৃত বিগত প্রশ্ন: ০টি', en: 'Verified previous questions: 0' })}
+            {t({ bn: 'বিগত প্রশ্ন: ০টি', en: 'Previous questions: 0' })}
           </p>
         </Card>
       </Reveal>

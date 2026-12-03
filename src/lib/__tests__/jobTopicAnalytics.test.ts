@@ -110,10 +110,10 @@ describe('evidence levels (§4.5)', () => {
 
   it('topic-card line is exact (§4.6)', () => {
     expect(topicCardLine({ totalOccurrences: 12, verifiedPaperCount: 5, yearsCovered: 4 }, 'bn')).toBe(
-      'যাচাইকৃত উপস্থিতি: ১২ বার, ৫ বছরের ৪ বছরে',
+      'উপস্থিতি: ১২ বার, ৫ বছরের ৪ বছরে',
     );
     expect(topicCardLine({ totalOccurrences: 12, verifiedPaperCount: 5, yearsCovered: 4 }, 'en')).toBe(
-      'Verified occurrences: 12 times, in 4 of 5 years',
+      'Occurrences: 12 times, in 4 of 5 years',
     );
   });
 
@@ -132,7 +132,7 @@ describe('model tests (§4.4 — three types, never mixed)', () => {
       expect(MODEL_TEST_KIND_LABEL[kind].bn.length).toBeGreaterThan(0);
       expect(MODEL_TEST_KIND_LABEL[kind].en.length).toBeGreaterThan(0);
     }
-    expect(MODEL_TEST_KIND_LABEL['previous-practice'].descBn).toContain('যাচাইকৃত');
+    expect(MODEL_TEST_KIND_LABEL['previous-practice'].descBn).toContain('বিগত প্রশ্ন');
   });
 
   it('all three provenance tags exist', () => {

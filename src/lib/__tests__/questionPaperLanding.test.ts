@@ -39,8 +39,8 @@ describe('SEO landing page (/question-maker)', () => {
   it('the landing page links to the generator and states the honest limits', () => {
     expect(LANDING_SRC).toContain('/question-paper-generator');
     // Day-2 no-numbers (1 Dec 2026): the honest limit is stated without
-    // the verified-pool count — "verified questions are still few".
-    expect(LANDING_SRC).toContain('যাচাইকৃত প্রশ্ন এখনো কম');
+    // a pool count — "questions for a paper are still few".
+    expect(LANDING_SRC).toContain('পেপার বানানোর মতো প্রশ্ন এখনো কম');
     expect(LANDING_SRC).not.toContain('৩৫টি');
     expect(LANDING_SRC).toContain('পুরো প্রশ্ন ব্যাংক ডাউনলোড করা যায় না');
     expect(LANDING_SRC).toContain('পুরোপুরি না');

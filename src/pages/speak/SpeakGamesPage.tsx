@@ -47,8 +47,8 @@ const GAMES: { slug: string; titleBn: string; titleEn: string; descBn: string; d
     slug: 'knowledge-quest',
     titleBn: 'জ্ঞান অভিযান',
     titleEn: 'Knowledge Quest',
-    descBn: 'যাচাইকৃত প্রশ্নের উত্তর দিয়ে ধাপ খুলতে থাকো।',
-    descEn: 'Answer verified questions to unlock each step.',
+    descBn: 'প্রশ্নের উত্তর দিয়ে ধাপ খুলতে থাকো।',
+    descEn: 'Answer questions to unlock each step.',
   },
   {
     slug: 'word-catch',
@@ -90,8 +90,8 @@ export default function SpeakGamesPage() {
         <MithuMascot mood="happy" size={96} accessory={state.activeAccessory} />
         <p style={{ flex: 1, minWidth: 220, fontSize: 15, lineHeight: 1.7, color: 'var(--muted)', margin: 0 }}>
           {lang === 'bn'
-            ? 'খেলতে খেলতে শেখা — প্রতিটি সঠিক উত্তরে ২ XP। সব খেলার বিষয়বস্তু যাচাইকৃত পাঠ ও প্রশ্ন থেকে নেওয়া।'
-            : 'Learn by playing — 2 XP per correct answer. Every game uses verified lesson and question content only.'}
+            ? 'খেলতে খেলতে শেখা — প্রতিটি সঠিক উত্তরে ২ XP। সব খেলার বিষয়বস্তু পাঠ ও প্রশ্ন থেকে নেওয়া।'
+            : 'Learn by playing — 2 XP per correct answer. Every game uses lesson and question content only.'}
         </p>
       </div>
       <div style={{ display: 'grid', gap: 12 }}>

@@ -2886,5 +2886,955 @@
   "shuffle_required": false,
   "is_previous_year": false,
   "exam_year": null
+ },
+ {
+  "id": "JOBQ-I1046",
+  "exam_canonical": "bank",
+  "subject_canonical": "General Knowledge",
+  "subject_slug": "general-knowledge",
+  "topic": "Bangladesh affairs",
+  "difficulty": "easy",
+  "question": "Which is the capital of Bangladesh?",
+  "options": [
+   "Chattogram",
+   "Dhaka",
+   "Khulna",
+   "Rajshahi"
+  ],
+  "correct_index": 1,
+  "correct_answer": "Dhaka",
+  "explanation": "বাংলাদেশের রাজধানী ঢাকা।",
+  "source_status": "circular-citation-only",
+  "source_detail": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "syllabus_source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "tags": [
+   "bangladesh-affairs",
+   "bank",
+   "general-knowledge",
+   "gk"
+  ],
+  "source_stream": "bank",
+  "source_file": "bank-i-gk-banking-01.json",
+  "applies_to": [
+   "bank"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-I1047",
+  "exam_canonical": "bank",
+  "subject_canonical": "General Knowledge",
+  "subject_slug": "general-knowledge",
+  "topic": "Bangladesh affairs",
+  "difficulty": "easy",
+  "question": "What is the official language of Bangladesh?",
+  "options": [
+   "English",
+   "Urdu",
+   "Bangla",
+   "Hindi"
+  ],
+  "correct_index": 2,
+  "correct_answer": "Bangla",
+  "explanation": "বাংলাদেশের রাষ্ট্রভাষা বাংলা।",
+  "source_status": "circular-citation-only",
+  "source_detail": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "syllabus_source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "tags": [
+   "bangladesh-affairs",
+   "bank",
+   "general-knowledge",
+   "gk"
+  ],
+  "source_stream": "bank",
+  "source_file": "bank-i-gk-banking-01.json",
+  "applies_to": [
+   "bank"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-I1048",
+  "exam_canonical": "bank",
+  "subject_canonical": "General Knowledge",
+  "subject_slug": "general-knowledge",
+  "topic": "Bangladesh affairs",
+  "difficulty": "medium",
+  "question": "Who is the architect of the National Parliament House of Bangladesh?",
+  "options": [
+   "Louis I. Kahn",
+   "Fazlur Rahman Khan",
+   "Muzharul Islam",
+   "Satyajit Ray"
+  ],
+  "correct_index": 0,
+  "correct_answer": "Louis I. Kahn",
+  "explanation": "জাতীয় সংসদ ভবনের স্থপতি লুই আই কান।",
+  "source_status": "circular-citation-only",
+  "source_detail": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "syllabus_source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "tags": [
+   "bangladesh-affairs",
+   "bank",
+   "general-knowledge",
+   "gk"
+  ],
+  "source_stream": "bank",
+  "source_file": "bank-i-gk-banking-01.json",
+  "applies_to": [
+   "bank"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-I1049",
+  "exam_canonical": "bank",
+  "subject_canonical": "General Knowledge",
+  "subject_slug": "general-knowledge",
+  "topic": "Geography",
+  "difficulty": "medium",
+  "question": "Which is the smallest division of Bangladesh by area?",
+  "options": [
+   "Sylhet",
+   "Mymensingh",
+   "Barishal",
+   "Rangpur"
+  ],
+  "correct_index": 1,
+  "correct_answer": "Mymensingh",
+  "explanation": "আয়তনে সবচেয়ে ছোট বিভাগ ময়মনসিংহ (প্রায় ১০,৫৮৪ বর্গকিমি)।",
+  "source_status": "circular-citation-only",
+  "source_detail": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "syllabus_source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "tags": [
+   "bank",
+   "general-knowledge",
+   "geography",
+   "gk"
+  ],
+  "source_stream": "bank",
+  "source_file": "bank-i-gk-banking-01.json",
+  "applies_to": [
+   "bank"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-I1050",
+  "exam_canonical": "bank",
+  "subject_canonical": "General Knowledge",
+  "subject_slug": "general-knowledge",
+  "topic": "Bangladesh affairs",
+  "difficulty": "hard",
+  "question": "When did Bangladesh become a member of the United Nations?",
+  "options": [
+   "17 September 1974",
+   "26 March 1972",
+   "16 December 1971",
+   "21 February 1973"
+  ],
+  "correct_index": 0,
+  "correct_answer": "17 September 1974",
+  "explanation": "বাংলাদেশ ১৯৭৪ সালের ১৭ সেপ্টেম্বর জাতিসংঘের সদস্য হয়।",
+  "source_status": "circular-citation-only",
+  "source_detail": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "syllabus_source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "tags": [
+   "bangladesh-affairs",
+   "bank",
+   "general-knowledge",
+   "gk"
+  ],
+  "source_stream": "bank",
+  "source_file": "bank-i-gk-banking-01.json",
+  "applies_to": [
+   "bank"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-I1051",
+  "exam_canonical": "bank",
+  "subject_canonical": "General Knowledge",
+  "subject_slug": "general-knowledge",
+  "topic": "International affairs",
+  "difficulty": "easy",
+  "question": "Where is the headquarters of the United Nations located?",
+  "options": [
+   "London",
+   "Geneva",
+   "New York",
+   "Paris"
+  ],
+  "correct_index": 2,
+  "correct_answer": "New York",
+  "explanation": "জাতিসংঘের সদর দপ্তর যুক্তরাষ্ট্রের নিউইয়র্কে।",
+  "source_status": "circular-citation-only",
+  "source_detail": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "syllabus_source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "tags": [
+   "bank",
+   "general-knowledge",
+   "gk",
+   "international-affairs"
+  ],
+  "source_stream": "bank",
+  "source_file": "bank-i-gk-banking-01.json",
+  "applies_to": [
+   "bank"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-I1052",
+  "exam_canonical": "bank",
+  "subject_canonical": "General Knowledge",
+  "subject_slug": "general-knowledge",
+  "topic": "Geography",
+  "difficulty": "easy",
+  "question": "Which is the largest continent in the world?",
+  "options": [
+   "Africa",
+   "Europe",
+   "Asia",
+   "North America"
+  ],
+  "correct_index": 2,
+  "correct_answer": "Asia",
+  "explanation": "এশিয়া বিশ্বের বৃহত্তম মহাদেশ।",
+  "source_status": "circular-citation-only",
+  "source_detail": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "syllabus_source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "tags": [
+   "bank",
+   "general-knowledge",
+   "geography",
+   "gk"
+  ],
+  "source_stream": "bank",
+  "source_file": "bank-i-gk-banking-01.json",
+  "applies_to": [
+   "bank"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-I1053",
+  "exam_canonical": "bank",
+  "subject_canonical": "General Knowledge",
+  "subject_slug": "general-knowledge",
+  "topic": "Geography",
+  "difficulty": "easy",
+  "question": "Which is the longest river in the world?",
+  "options": [
+   "Amazon",
+   "Nile",
+   "Yangtze",
+   "Ganges"
+  ],
+  "correct_index": 1,
+  "correct_answer": "Nile",
+  "explanation": "নীল নদ বিশ্বের দীর্ঘতম নদী (প্রায় ৬,৬৫০ কিমি)।",
+  "source_status": "circular-citation-only",
+  "source_detail": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "syllabus_source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "tags": [
+   "bank",
+   "general-knowledge",
+   "geography",
+   "gk"
+  ],
+  "source_stream": "bank",
+  "source_file": "bank-i-gk-banking-01.json",
+  "applies_to": [
+   "bank"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-I1054",
+  "exam_canonical": "bank",
+  "subject_canonical": "General Knowledge",
+  "subject_slug": "general-knowledge",
+  "topic": "International affairs",
+  "difficulty": "easy",
+  "question": "What is the capital of India?",
+  "options": [
+   "Mumbai",
+   "Kolkata",
+   "New Delhi",
+   "Chennai"
+  ],
+  "correct_index": 2,
+  "correct_answer": "New Delhi",
+  "explanation": "ভারতের রাজধানী নয়াদিল্লি।",
+  "source_status": "circular-citation-only",
+  "source_detail": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "syllabus_source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "tags": [
+   "bank",
+   "general-knowledge",
+   "gk",
+   "international-affairs"
+  ],
+  "source_stream": "bank",
+  "source_file": "bank-i-gk-banking-01.json",
+  "applies_to": [
+   "bank"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-I1055",
+  "exam_canonical": "bank",
+  "subject_canonical": "General Knowledge",
+  "subject_slug": "general-knowledge",
+  "topic": "International affairs",
+  "difficulty": "easy",
+  "question": "What is the currency of India?",
+  "options": [
+   "Taka",
+   "Rupee",
+   "Dollar",
+   "Dinar"
+  ],
+  "correct_index": 1,
+  "correct_answer": "Rupee",
+  "explanation": "ভারতের মুদ্রা রুপি।",
+  "source_status": "circular-citation-only",
+  "source_detail": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "syllabus_source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "tags": [
+   "bank",
+   "general-knowledge",
+   "gk",
+   "international-affairs"
+  ],
+  "source_stream": "bank",
+  "source_file": "bank-i-gk-banking-01.json",
+  "applies_to": [
+   "bank"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-I1056",
+  "exam_canonical": "bank",
+  "subject_canonical": "General Knowledge",
+  "subject_slug": "general-knowledge",
+  "topic": "International affairs",
+  "difficulty": "easy",
+  "question": "What is the currency of the United States of America?",
+  "options": [
+   "Pound",
+   "Euro",
+   "Dollar",
+   "Yen"
+  ],
+  "correct_index": 2,
+  "correct_answer": "Dollar",
+  "explanation": "যুক্তরাষ্ট্রের মুদ্রা ডলার।",
+  "source_status": "circular-citation-only",
+  "source_detail": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "syllabus_source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "tags": [
+   "bank",
+   "general-knowledge",
+   "gk",
+   "international-affairs"
+  ],
+  "source_stream": "bank",
+  "source_file": "bank-i-gk-banking-01.json",
+  "applies_to": [
+   "bank"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-I1057",
+  "exam_canonical": "bank",
+  "subject_canonical": "General Knowledge",
+  "subject_slug": "general-knowledge",
+  "topic": "International affairs",
+  "difficulty": "medium",
+  "question": "What does IMF stand for?",
+  "options": [
+   "International Monetary Fund",
+   "International Money Forum",
+   "Indian Monetary Fund",
+   "International Management Fund"
+  ],
+  "correct_index": 0,
+  "correct_answer": "International Monetary Fund",
+  "explanation": "IMF-এর পূর্ণরূপ International Monetary Fund।",
+  "source_status": "circular-citation-only",
+  "source_detail": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "syllabus_source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "tags": [
+   "bank",
+   "general-knowledge",
+   "gk",
+   "international-affairs"
+  ],
+  "source_stream": "bank",
+  "source_file": "bank-i-gk-banking-01.json",
+  "applies_to": [
+   "bank"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-I1058",
+  "exam_canonical": "bank",
+  "subject_canonical": "General Knowledge",
+  "subject_slug": "general-knowledge",
+  "topic": "International affairs",
+  "difficulty": "medium",
+  "question": "What does WTO stand for?",
+  "options": [
+   "World Trade Organization",
+   "World Tourism Organization",
+   "World Tax Organization",
+   "Western Trade Organization"
+  ],
+  "correct_index": 0,
+  "correct_answer": "World Trade Organization",
+  "explanation": "WTO-এর পূর্ণরূপ World Trade Organization।",
+  "source_status": "circular-citation-only",
+  "source_detail": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "syllabus_source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "tags": [
+   "bank",
+   "general-knowledge",
+   "gk",
+   "international-affairs"
+  ],
+  "source_stream": "bank",
+  "source_file": "bank-i-gk-banking-01.json",
+  "applies_to": [
+   "bank"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-I1059",
+  "exam_canonical": "bank",
+  "subject_canonical": "General Knowledge",
+  "subject_slug": "general-knowledge",
+  "topic": "International affairs",
+  "difficulty": "medium",
+  "question": "Where is the headquarters of the World Bank located?",
+  "options": [
+   "New York",
+   "London",
+   "Washington D.C.",
+   "Geneva"
+  ],
+  "correct_index": 2,
+  "correct_answer": "Washington D.C.",
+  "explanation": "বিশ্বব্যাংকের সদর দপ্তর ওয়াশিংটন ডি.সি.-তে।",
+  "source_status": "circular-citation-only",
+  "source_detail": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "syllabus_source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "tags": [
+   "bank",
+   "general-knowledge",
+   "gk",
+   "international-affairs"
+  ],
+  "source_stream": "bank",
+  "source_file": "bank-i-gk-banking-01.json",
+  "applies_to": [
+   "bank"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-I1060",
+  "exam_canonical": "bank",
+  "subject_canonical": "General Knowledge",
+  "subject_slug": "general-knowledge",
+  "topic": "International affairs",
+  "difficulty": "medium",
+  "question": "What is the full form of SAARC?",
+  "options": [
+   "South Asian Association for Regional Cooperation",
+   "South Asia Alliance for Regional Commerce",
+   "Southeast Asian Association for Regional Cooperation",
+   "South Asian Association for Rural Cooperation"
+  ],
+  "correct_index": 0,
+  "correct_answer": "South Asian Association for Regional Cooperation",
+  "explanation": "SAARC-এর পূর্ণরূপ South Asian Association for Regional Cooperation।",
+  "source_status": "circular-citation-only",
+  "source_detail": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "syllabus_source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "tags": [
+   "bank",
+   "general-knowledge",
+   "gk",
+   "international-affairs"
+  ],
+  "source_stream": "bank",
+  "source_file": "bank-i-gk-banking-01.json",
+  "applies_to": [
+   "bank"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-I1061",
+  "exam_canonical": "bank",
+  "subject_canonical": "General Knowledge",
+  "subject_slug": "general-knowledge",
+  "topic": "Geography",
+  "difficulty": "easy",
+  "question": "Which is the largest country in the world by area?",
+  "options": [
+   "China",
+   "Canada",
+   "Russia",
+   "USA"
+  ],
+  "correct_index": 2,
+  "correct_answer": "Russia",
+  "explanation": "আয়তনে বিশ্বের বৃহত্তম দেশ রাশিয়া।",
+  "source_status": "circular-citation-only",
+  "source_detail": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "syllabus_source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "tags": [
+   "bank",
+   "general-knowledge",
+   "geography",
+   "gk"
+  ],
+  "source_stream": "bank",
+  "source_file": "bank-i-gk-banking-01.json",
+  "applies_to": [
+   "bank"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-I1062",
+  "exam_canonical": "bank",
+  "subject_canonical": "General Knowledge",
+  "subject_slug": "general-knowledge",
+  "topic": "Geography",
+  "difficulty": "easy",
+  "question": "Which is the smallest continent in the world?",
+  "options": [
+   "Europe",
+   "Australia",
+   "Antarctica",
+   "Africa"
+  ],
+  "correct_index": 1,
+  "correct_answer": "Australia",
+  "explanation": "অস্ট্রেলিয়া বিশ্বের ক্ষুদ্রতম মহাদেশ।",
+  "source_status": "circular-citation-only",
+  "source_detail": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "syllabus_source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "tags": [
+   "bank",
+   "general-knowledge",
+   "geography",
+   "gk"
+  ],
+  "source_stream": "bank",
+  "source_file": "bank-i-gk-banking-01.json",
+  "applies_to": [
+   "bank"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-I1063",
+  "exam_canonical": "bank",
+  "subject_canonical": "General Knowledge",
+  "subject_slug": "general-knowledge",
+  "topic": "Geography",
+  "difficulty": "easy",
+  "question": "Which is the largest ocean in the world?",
+  "options": [
+   "Atlantic Ocean",
+   "Indian Ocean",
+   "Pacific Ocean",
+   "Arctic Ocean"
+  ],
+  "correct_index": 2,
+  "correct_answer": "Pacific Ocean",
+  "explanation": "প্রশান্ত মহাসাগর বিশ্বের বৃহত্তম মহাসাগর।",
+  "source_status": "circular-citation-only",
+  "source_detail": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "syllabus_source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "tags": [
+   "bank",
+   "general-knowledge",
+   "geography",
+   "gk"
+  ],
+  "source_stream": "bank",
+  "source_file": "bank-i-gk-banking-01.json",
+  "applies_to": [
+   "bank"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-I1064",
+  "exam_canonical": "bank",
+  "subject_canonical": "General Knowledge",
+  "subject_slug": "general-knowledge",
+  "topic": "International affairs",
+  "difficulty": "hard",
+  "question": "What does BRICS stand for?",
+  "options": [
+   "Brazil, Russia, India, China, South Africa",
+   "Britain, Russia, India, Canada, South Africa",
+   "Brazil, Romania, India, China, Sudan",
+   "Belgium, Russia, Indonesia, China, South Africa"
+  ],
+  "correct_index": 0,
+  "correct_answer": "Brazil, Russia, India, China, South Africa",
+  "explanation": "BRICS মানে Brazil, Russia, India, China, South Africa।",
+  "source_status": "circular-citation-only",
+  "source_detail": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "syllabus_source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "tags": [
+   "bank",
+   "general-knowledge",
+   "gk",
+   "international-affairs"
+  ],
+  "source_stream": "bank",
+  "source_file": "bank-i-gk-banking-01.json",
+  "applies_to": [
+   "bank"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-I1065",
+  "exam_canonical": "bank",
+  "subject_canonical": "General Knowledge",
+  "subject_slug": "general-knowledge",
+  "topic": "Bangladesh affairs",
+  "difficulty": "medium",
+  "question": "When was the Bangla Academy established?",
+  "options": [
+   "1947",
+   "1952",
+   "1955",
+   "1971"
+  ],
+  "correct_index": 2,
+  "correct_answer": "1955",
+  "explanation": "বাংলা একাডেমি ১৯৫৫ সালে প্রতিষ্ঠিত হয়।",
+  "source_status": "circular-citation-only",
+  "source_detail": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "syllabus_source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "tags": [
+   "bangladesh-affairs",
+   "bank",
+   "general-knowledge",
+   "gk"
+  ],
+  "source_stream": "bank",
+  "source_file": "bank-i-gk-banking-01.json",
+  "applies_to": [
+   "bank"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-I1066",
+  "exam_canonical": "bank",
+  "subject_canonical": "General Knowledge",
+  "subject_slug": "general-knowledge",
+  "topic": "Bangladesh affairs",
+  "difficulty": "easy",
+  "question": "Who is known as the Father of the Nation of Bangladesh?",
+  "options": [
+   "Sheikh Mujibur Rahman",
+   "Ziaur Rahman",
+   "Huseyn Shaheed Suhrawardy",
+   "A. K. Fazlul Huq"
+  ],
+  "correct_index": 0,
+  "correct_answer": "Sheikh Mujibur Rahman",
+  "explanation": "বঙ্গবন্ধু শেখ মুজিবুর রহমান বাংলাদেশের জাতির পিতা।",
+  "source_status": "circular-citation-only",
+  "source_detail": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "syllabus_source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "tags": [
+   "bangladesh-affairs",
+   "bank",
+   "general-knowledge",
+   "gk"
+  ],
+  "source_stream": "bank",
+  "source_file": "bank-i-gk-banking-01.json",
+  "applies_to": [
+   "bank"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-I1067",
+  "exam_canonical": "bank",
+  "subject_canonical": "General Knowledge",
+  "subject_slug": "general-knowledge",
+  "topic": "Bangladesh affairs",
+  "difficulty": "medium",
+  "question": "What is the full form of BBS?",
+  "options": [
+   "Bangladesh Bureau of Statistics",
+   "Bangladesh Bank Society",
+   "Bangladesh Broadcasting Service",
+   "Bangladesh Board of Studies"
+  ],
+  "correct_index": 0,
+  "correct_answer": "Bangladesh Bureau of Statistics",
+  "explanation": "BBS-এর পূর্ণরূপ Bangladesh Bureau of Statistics।",
+  "source_status": "circular-citation-only",
+  "source_detail": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "syllabus_source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "tags": [
+   "bangladesh-affairs",
+   "bank",
+   "general-knowledge",
+   "gk"
+  ],
+  "source_stream": "bank",
+  "source_file": "bank-i-gk-banking-01.json",
+  "applies_to": [
+   "bank"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-I1068",
+  "exam_canonical": "bank",
+  "subject_canonical": "General Knowledge",
+  "subject_slug": "general-knowledge",
+  "topic": "Bangladesh affairs",
+  "difficulty": "medium",
+  "question": "Which is the first university established in Bangladesh?",
+  "options": [
+   "University of Dhaka",
+   "Rajshahi University",
+   "Chittagong University",
+   "Jahangirnagar University"
+  ],
+  "correct_index": 0,
+  "correct_answer": "University of Dhaka",
+  "explanation": "ঢাকা বিশ্ববিদ্যালয় (১৯২১) বাংলাদেশের প্রথম বিশ্ববিদ্যালয়।",
+  "source_status": "circular-citation-only",
+  "source_detail": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "syllabus_source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "tags": [
+   "bangladesh-affairs",
+   "bank",
+   "general-knowledge",
+   "gk"
+  ],
+  "source_stream": "bank",
+  "source_file": "bank-i-gk-banking-01.json",
+  "applies_to": [
+   "bank"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-I1069",
+  "exam_canonical": "bank",
+  "subject_canonical": "General Knowledge",
+  "subject_slug": "general-knowledge",
+  "topic": "Banking knowledge",
+  "difficulty": "medium",
+  "question": "Which is the first private commercial bank of Bangladesh?",
+  "options": [
+   "AB Bank",
+   "Dutch-Bangla Bank",
+   "BRAC Bank",
+   "Eastern Bank"
+  ],
+  "correct_index": 0,
+  "correct_answer": "AB Bank",
+  "explanation": "এবি ব্যাংক (১৯৮২) বাংলাদেশের প্রথম বেসরকারি বাণিজ্যিক ব্যাংক।",
+  "source_status": "circular-citation-only",
+  "source_detail": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "syllabus_source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "tags": [
+   "bank",
+   "banking-financial",
+   "banking-knowledge",
+   "gk"
+  ],
+  "source_stream": "bank",
+  "source_file": "bank-i-gk-banking-01.json",
+  "applies_to": [
+   "bank"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-I1070",
+  "exam_canonical": "bank",
+  "subject_canonical": "General Knowledge",
+  "subject_slug": "general-knowledge",
+  "topic": "Economy",
+  "difficulty": "easy",
+  "question": "What does GDP stand for?",
+  "options": [
+   "Gross Domestic Product",
+   "General Domestic Product",
+   "Gross Development Product",
+   "Global Domestic Product"
+  ],
+  "correct_index": 0,
+  "correct_answer": "Gross Domestic Product",
+  "explanation": "GDP-এর পূর্ণরূপ Gross Domestic Product।",
+  "source_status": "circular-citation-only",
+  "source_detail": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "syllabus_source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "tags": [
+   "bank",
+   "economy",
+   "general-knowledge",
+   "gk"
+  ],
+  "source_stream": "bank",
+  "source_file": "bank-i-gk-banking-01.json",
+  "applies_to": [
+   "bank"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
  }
 ]

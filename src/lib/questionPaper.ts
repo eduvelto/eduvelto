@@ -725,7 +725,7 @@ function toQpgQuestion(q: PublicBcsQuestion): QpgQuestion {
   return {
     id: q.id,
     chapterId: QPG_VERIFIED_CHAPTER_ID,
-    chapterNameBn: 'BCS ইংরেজি — যাচাইকৃত ব্যাচ ১',
+    chapterNameBn: 'BCS ইংরেজি — ব্যাচ ১',
     topicId: q.topic,
     topicNameBn: label.nameBn,
     topicNameEn: label.nameEn,
@@ -835,12 +835,12 @@ export function qpgVerifiedChapter(): QpgChapter {
     stream: 'general',
     classId: 'bcs-english',
     subjectId: 'english',
-    nameBn: 'BCS ইংরেজি — যাচাইকৃত ব্যাচ ১',
-    nameEn: 'BCS English — Verified Batch 1',
+    nameBn: 'BCS ইংরেজি — ব্যাচ ১',
+    nameEn: 'BCS English — Batch 1',
     sourceNoteBn:
-      'মালিক-যাচাইকৃত BCS ইংরেজি ব্যাচ ১ (৩৫টি প্রশ্ন, ২২ নভেম্বর ২০২৬)। NCTB অধ্যায়ভিত্তিক প্রশ্ন যাচাই শেষে এলে এখানে যোগ হবে।',
+      'BCS ইংরেজি ব্যাচ ১ (৩৫টি প্রশ্ন, ২২ নভেম্বর ২০২৬)। NCTB অধ্যায়ভিত্তিক প্রশ্ন এলে এখানে যোগ হবে।',
     sourceNoteEn:
-      'Owner-verified BCS English Batch 1 (35 questions, 22 Nov 2026). NCTB chapter packs join here once verified.',
+      'BCS English Batch 1 (35 questions, 22 Nov 2026). NCTB chapter packs join here once ready.',
     topics,
     verifiedCount: QPG_VERIFIED_POOL.filter(
       (q) => q.chapterId === QPG_VERIFIED_CHAPTER_ID,
@@ -932,8 +932,8 @@ export function qpgAcademicChaptersFor(classId: string, subjectId: string): QpgC
       subjectId: cq.subjectId,
       nameBn: cq.name,
       nameEn: cq.name,
-      sourceNoteBn: `NCTB ${subjBn} — সৃজনশীল (CQ) অনুশীলন প্রশ্ন (মূল পাঠভিত্তিক, বোর্ড প্রশ্ন নয়; যাচাই হয়নি)।`,
-      sourceNoteEn: `NCTB ${subjEn} — Creative (CQ) practice questions (lesson-based, not board questions; not verified).`,
+      sourceNoteBn: `NCTB ${subjBn} — সৃজনশীল (CQ) অনুশীলন প্রশ্ন (মূল পাঠভিত্তিক, বোর্ড প্রশ্ন নয়)।`,
+      sourceNoteEn: `NCTB ${subjEn} — Creative (CQ) practice questions (lesson-based, not board questions).`,
       topics: [
         {
           id: 'cq',
@@ -1008,8 +1008,8 @@ export const QPG_SOURCE_OPTIONS: Array<{
   { id: 'any', nameBn: 'সব উৎস', nameEn: 'All sources', disabled: false, disabledReasonBn: '' },
   {
     id: 'verified-batch',
-    nameBn: 'যাচাইকৃত ব্যাচ (BCS ইংরেজি)',
-    nameEn: 'Verified batch (BCS English)',
+    nameBn: 'BCS ইংরেজি ব্যাচ',
+    nameEn: 'BCS English batch',
     disabled: false,
     disabledReasonBn: '',
   },
@@ -1025,42 +1025,42 @@ export const QPG_SOURCE_OPTIONS: Array<{
     nameBn: 'বোর্ড প্রশ্ন',
     nameEn: 'Board Question',
     disabled: true,
-    disabledReasonBn: 'যাচাইকৃত বোর্ড প্রশ্ন এখনো নেই (০টি)',
+    disabledReasonBn: 'বোর্ড প্রশ্ন এখনো নেই (০টি)',
   },
   {
     id: 'test-exam',
     nameBn: 'টেস্ট পরীক্ষা',
     nameEn: 'Test Exam',
     disabled: true,
-    disabledReasonBn: 'যাচাইকৃত টেস্ট পরীক্ষার প্রশ্ন এখনো নেই (০টি)',
+    disabledReasonBn: 'টেস্ট পরীক্ষার প্রশ্ন এখনো নেই (০টি)',
   },
   {
     id: 'repeated-board',
     nameBn: 'পুনরাবৃত্ত বোর্ড প্রশ্ন',
     nameEn: 'Repeated Board Question',
     disabled: true,
-    disabledReasonBn: 'যাচাইকৃত পুনরাবৃত্ত বোর্ড প্রশ্ন এখনো নেই (০টি)',
+    disabledReasonBn: 'পুনরাবৃত্ত বোর্ড প্রশ্ন এখনো নেই (০টি)',
   },
   {
     id: 'multiple-schools',
     nameBn: 'একাধিক স্কুলের প্রশ্ন',
     nameEn: 'Questions from multiple schools',
     disabled: true,
-    disabledReasonBn: 'যাচাইকৃত একাধিক-স্কুল প্রশ্ন এখনো নেই (০টি)',
+    disabledReasonBn: 'একাধিক-স্কুল প্রশ্ন এখনো নেই (০টি)',
   },
   {
     id: 'textbook',
     nameBn: 'পাঠ্যবই (Textbook-only)',
     nameEn: 'Textbook only',
     disabled: true,
-    disabledReasonBn: 'যাচাইকৃত পাঠ্যবই প্রশ্ন এখনো নেই (০টি)',
+    disabledReasonBn: 'পাঠ্যবই প্রশ্ন এখনো নেই (০টি)',
   },
   {
     id: 'guide',
     nameBn: 'গাইড (Guide-only)',
     nameEn: 'Guide only',
     disabled: true,
-    disabledReasonBn: 'যাচাইকৃত গাইড প্রশ্ন এখনো নেই (০টি)',
+    disabledReasonBn: 'গাইড প্রশ্ন এখনো নেই (০টি)',
   },
 ];
 
@@ -1153,7 +1153,7 @@ export function selectQpgQuestions(
   if (sel.source && sel.source !== 'any') {
     if (sel.source === 'board' || sel.source === 'repeated-board' || sel.source === 'test-exam') {
       // Honesty rule: these sources hold 0 verified questions today.
-      reasonsBn.push('যাচাইকৃত বোর্ড/টেস্ট প্রশ্ন এখনো নেই — এই ফিল্টারটি বন্ধ আছে।');
+      reasonsBn.push('বোর্ড/টেস্ট প্রশ্ন এখনো নেই — এই ফিল্টারটি বন্ধ আছে।');
       reasonsEn.push('No verified board/test questions exist yet — this filter is disabled.');
       filtered = [];
     } else {
@@ -1203,7 +1203,7 @@ export function selectQpgQuestions(
     sel.chapterIds.every((id) => id === QPG_VERIFIED_CHAPTER_ID);
   if (shortfall > 0 && available > 0) {
     reasonsBn.push(
-      `এই অধ্যায়ে ${bcsOnlySelection ? 'যাচাইকৃত' : 'অনুশীলন'} প্রশ্ন আছে ${available}টি — চাওয়া ${requested}টির মধ্যে ${shortfall}টির ঘাটতি।`,
+      `এই অধ্যায়ে ${bcsOnlySelection ? 'BCS ইংরেজি' : 'অনুশীলন'} প্রশ্ন আছে ${available}টি — চাওয়া ${requested}টির মধ্যে ${shortfall}টির ঘাটতি।`,
     );
     reasonsEn.push(
       `This chapter has ${available} ${bcsOnlySelection ? 'verified' : 'practice'} questions — ${shortfall} short of the ${requested} requested.`,
@@ -1665,8 +1665,8 @@ export function checkQpgPaperStandard(args: {
         requested === 0
           ? `${s.headingBn}: কোনো প্রশ্ন নেই — অন্তত ১টি প্রশ্ন নিন।`
           : shortfall > 0
-            ? `${s.headingBn}: ${available}টি ${verified ? 'যাচাইকৃত' : 'অনুশীলন'} প্রশ্ন আছে, ${requested}টি চাওয়া — ${shortfall}টির ঘাটতি।`
-            : `${s.headingBn}: ${requested}টি প্রশ্ন — যথেষ্ট ${verified ? 'যাচাইকৃত' : 'অনুশীলন'} প্রশ্ন আছে।`,
+            ? `${s.headingBn}: ${available}টি ${verified ? 'BCS ইংরেজি' : 'অনুশীলন'} প্রশ্ন আছে, ${requested}টি চাওয়া — ${shortfall}টির ঘাটতি।`
+            : `${s.headingBn}: ${requested}টি প্রশ্ন — যথেষ্ট ${verified ? 'BCS ইংরেজি' : 'অনুশীলন'} প্রশ্ন আছে।`,
     };
   });
   const totalRequested = sections.reduce((a, s) => a + s.requested, 0);
@@ -1675,7 +1675,7 @@ export function checkQpgPaperStandard(args: {
   const marksMatch = computedMarks === args.declaredMarks;
   const passes = sections.length > 0 && sections.every((s) => s.sufficient) && marksMatch;
   const summaryBn = passes
-    ? `মান যাচাই পাস — প্রতিটি বিভাগে যথেষ্ট ${verified ? 'যাচাইকৃত' : 'অনুশীলন'} প্রশ্ন আছে এবং পূর্ণমান মিলেছে।`
+    ? `মান যাচাই পাস — প্রতিটি বিভাগে যথেষ্ট ${verified ? 'BCS ইংরেজি' : 'অনুশীলন'} প্রশ্ন আছে এবং পূর্ণমান মিলেছে।`
     : `মান যাচাই পাস হয়নি — ${sections
         .filter((s) => !s.sufficient)
         .map((s) => s.messageBn)

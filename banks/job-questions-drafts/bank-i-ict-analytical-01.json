@@ -2202,5 +2202,1715 @@
   "shuffle_required": false,
   "is_previous_year": false,
   "exam_year": null
+ },
+ {
+  "id": "JOBQ-I1001",
+  "exam_canonical": "bank",
+  "subject_canonical": "ICT and Computer",
+  "subject_slug": "ict-computer",
+  "topic": "ICT",
+  "difficulty": "easy",
+  "question": "What does USB stand for?",
+  "options": [
+   "Universal Serial Bus",
+   "Universal System Bus",
+   "Unified Serial Bus",
+   "Universal Storage Bus"
+  ],
+  "correct_index": 0,
+  "correct_answer": "Universal Serial Bus",
+  "explanation": "USB-এর পূর্ণরূপ Universal Serial Bus।",
+  "source_status": "circular-citation-only",
+  "source_detail": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "syllabus_source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "tags": [
+   "bank",
+   "gk",
+   "ict",
+   "ict-computer"
+  ],
+  "source_stream": "bank",
+  "source_file": "bank-i-ict-analytical-01.json",
+  "applies_to": [
+   "bank"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-I1002",
+  "exam_canonical": "bank",
+  "subject_canonical": "ICT and Computer",
+  "subject_slug": "ict-computer",
+  "topic": "ICT",
+  "difficulty": "easy",
+  "question": "What does PDF stand for?",
+  "options": [
+   "Portable Document Format",
+   "Printed Document File",
+   "Personal Data Format",
+   "Public Document Format"
+  ],
+  "correct_index": 0,
+  "correct_answer": "Portable Document Format",
+  "explanation": "PDF-এর পূর্ণরূপ Portable Document Format।",
+  "source_status": "circular-citation-only",
+  "source_detail": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "syllabus_source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "tags": [
+   "bank",
+   "gk",
+   "ict",
+   "ict-computer"
+  ],
+  "source_stream": "bank",
+  "source_file": "bank-i-ict-analytical-01.json",
+  "applies_to": [
+   "bank"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-I1003",
+  "exam_canonical": "bank",
+  "subject_canonical": "ICT and Computer",
+  "subject_slug": "ict-computer",
+  "topic": "ICT",
+  "difficulty": "easy",
+  "question": "Which shortcut key is used to copy selected text in Windows?",
+  "options": [
+   "Ctrl + X",
+   "Ctrl + C",
+   "Ctrl + V",
+   "Ctrl + Z"
+  ],
+  "correct_index": 1,
+  "correct_answer": "Ctrl + C",
+  "explanation": "Windows-এ Ctrl + C চাপলে নির্বাচিত লেখা বা ফাইল কপি হয়।",
+  "source_status": "circular-citation-only",
+  "source_detail": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "syllabus_source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "tags": [
+   "bank",
+   "gk",
+   "ict",
+   "ict-computer"
+  ],
+  "source_stream": "bank",
+  "source_file": "bank-i-ict-analytical-01.json",
+  "applies_to": [
+   "bank"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-I1004",
+  "exam_canonical": "bank",
+  "subject_canonical": "ICT and Computer",
+  "subject_slug": "ict-computer",
+  "topic": "ICT",
+  "difficulty": "easy",
+  "question": "Which shortcut key is used to undo the last action in Windows?",
+  "options": [
+   "Ctrl + Y",
+   "Ctrl + S",
+   "Ctrl + Z",
+   "Ctrl + A"
+  ],
+  "correct_index": 2,
+  "correct_answer": "Ctrl + Z",
+  "explanation": "Ctrl + Z চাপলে সর্বশেষ কাজটি বাতিল (undo) হয়।",
+  "source_status": "circular-citation-only",
+  "source_detail": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "syllabus_source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "tags": [
+   "bank",
+   "gk",
+   "ict",
+   "ict-computer"
+  ],
+  "source_stream": "bank",
+  "source_file": "bank-i-ict-analytical-01.json",
+  "applies_to": [
+   "bank"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-I1005",
+  "exam_canonical": "bank",
+  "subject_canonical": "ICT and Computer",
+  "subject_slug": "ict-computer",
+  "topic": "ICT",
+  "difficulty": "easy",
+  "question": "What does ISP stand for?",
+  "options": [
+   "Internet Service Provider",
+   "Internal System Program",
+   "Internet Server Protocol",
+   "Integrated Service Portal"
+  ],
+  "correct_index": 0,
+  "correct_answer": "Internet Service Provider",
+  "explanation": "ISP-এর পূর্ণরূপ Internet Service Provider।",
+  "source_status": "circular-citation-only",
+  "source_detail": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "syllabus_source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "tags": [
+   "bank",
+   "gk",
+   "ict",
+   "ict-computer"
+  ],
+  "source_stream": "bank",
+  "source_file": "bank-i-ict-analytical-01.json",
+  "applies_to": [
+   "bank"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-I1006",
+  "exam_canonical": "bank",
+  "subject_canonical": "ICT and Computer",
+  "subject_slug": "ict-computer",
+  "topic": "ICT",
+  "difficulty": "easy",
+  "question": "How many bytes are there in one kilobyte (KB)?",
+  "options": [
+   "1000 bytes",
+   "1024 bytes",
+   "512 bytes",
+   "2048 bytes"
+  ],
+  "correct_index": 1,
+  "correct_answer": "1024 bytes",
+  "explanation": "১ কিলোবাইট (KB) = ১০২৪ বাইট।",
+  "source_status": "circular-citation-only",
+  "source_detail": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "syllabus_source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "tags": [
+   "bank",
+   "gk",
+   "ict",
+   "ict-computer"
+  ],
+  "source_stream": "bank",
+  "source_file": "bank-i-ict-analytical-01.json",
+  "applies_to": [
+   "bank"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-I1007",
+  "exam_canonical": "bank",
+  "subject_canonical": "ICT and Computer",
+  "subject_slug": "ict-computer",
+  "topic": "ICT",
+  "difficulty": "medium",
+  "question": "What is the binary equivalent of decimal 10?",
+  "options": [
+   "1001",
+   "1010",
+   "1100",
+   "1110"
+  ],
+  "correct_index": 1,
+  "correct_answer": "1010",
+  "explanation": "দশমিক ১০-এর বাইনারি ১০১০, কারণ ১০ = ৮ + ২।",
+  "source_status": "circular-citation-only",
+  "source_detail": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "syllabus_source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "tags": [
+   "bank",
+   "gk",
+   "ict",
+   "ict-computer"
+  ],
+  "source_stream": "bank",
+  "source_file": "bank-i-ict-analytical-01.json",
+  "applies_to": [
+   "bank"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-I1008",
+  "exam_canonical": "bank",
+  "subject_canonical": "ICT and Computer",
+  "subject_slug": "ict-computer",
+  "topic": "ICT",
+  "difficulty": "medium",
+  "question": "What is the decimal value of the binary number 1011?",
+  "options": [
+   "9",
+   "10",
+   "11",
+   "13"
+  ],
+  "correct_index": 2,
+  "correct_answer": "11",
+  "explanation": "১০১১ = ৮ + ২ + ১ = ১১।",
+  "source_status": "circular-citation-only",
+  "source_detail": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "syllabus_source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "tags": [
+   "bank",
+   "gk",
+   "ict",
+   "ict-computer"
+  ],
+  "source_stream": "bank",
+  "source_file": "bank-i-ict-analytical-01.json",
+  "applies_to": [
+   "bank"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-I1009",
+  "exam_canonical": "bank",
+  "subject_canonical": "ICT and Computer",
+  "subject_slug": "ict-computer",
+  "topic": "ICT",
+  "difficulty": "easy",
+  "question": "Which of the following is a web browser?",
+  "options": [
+   "MS Word",
+   "Google Chrome",
+   "MS Excel",
+   "Photoshop"
+  ],
+  "correct_index": 1,
+  "correct_answer": "Google Chrome",
+  "explanation": "Chrome একটি ওয়েব ব্রাউজার; MS Word, Excel ও Photoshop তা নয়।",
+  "source_status": "circular-citation-only",
+  "source_detail": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "syllabus_source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "tags": [
+   "bank",
+   "gk",
+   "ict",
+   "ict-computer"
+  ],
+  "source_stream": "bank",
+  "source_file": "bank-i-ict-analytical-01.json",
+  "applies_to": [
+   "bank"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-I1010",
+  "exam_canonical": "bank",
+  "subject_canonical": "ICT and Computer",
+  "subject_slug": "ict-computer",
+  "topic": "ICT",
+  "difficulty": "easy",
+  "question": "Which of the following is a search engine?",
+  "options": [
+   "Google Chrome",
+   "MS Word",
+   "Google",
+   "Facebook"
+  ],
+  "correct_index": 2,
+  "correct_answer": "Google",
+  "explanation": "Google একটি সার্চ ইঞ্জিন, আর Chrome হলো ব্রাউজার।",
+  "source_status": "circular-citation-only",
+  "source_detail": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "syllabus_source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "tags": [
+   "bank",
+   "gk",
+   "ict",
+   "ict-computer"
+  ],
+  "source_stream": "bank",
+  "source_file": "bank-i-ict-analytical-01.json",
+  "applies_to": [
+   "bank"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-I1011",
+  "exam_canonical": "bank",
+  "subject_canonical": "ICT and Computer",
+  "subject_slug": "ict-computer",
+  "topic": "ICT",
+  "difficulty": "easy",
+  "question": "What does SMS stand for?",
+  "options": [
+   "Short Message Service",
+   "System Message Service",
+   "Short Mail Service",
+   "Simple Message System"
+  ],
+  "correct_index": 0,
+  "correct_answer": "Short Message Service",
+  "explanation": "SMS-এর পূর্ণরূপ Short Message Service।",
+  "source_status": "circular-citation-only",
+  "source_detail": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "syllabus_source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "tags": [
+   "bank",
+   "gk",
+   "ict",
+   "ict-computer"
+  ],
+  "source_stream": "bank",
+  "source_file": "bank-i-ict-analytical-01.json",
+  "applies_to": [
+   "bank"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-I1012",
+  "exam_canonical": "bank",
+  "subject_canonical": "ICT and Computer",
+  "subject_slug": "ict-computer",
+  "topic": "ICT",
+  "difficulty": "easy",
+  "question": "What does GPS stand for?",
+  "options": [
+   "Global Positioning System",
+   "General Positioning Service",
+   "Global Place System",
+   "Geographic Positioning Service"
+  ],
+  "correct_index": 0,
+  "correct_answer": "Global Positioning System",
+  "explanation": "GPS-এর পূর্ণরূপ Global Positioning System।",
+  "source_status": "circular-citation-only",
+  "source_detail": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "syllabus_source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "tags": [
+   "bank",
+   "gk",
+   "ict",
+   "ict-computer"
+  ],
+  "source_stream": "bank",
+  "source_file": "bank-i-ict-analytical-01.json",
+  "applies_to": [
+   "bank"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-I1013",
+  "exam_canonical": "bank",
+  "subject_canonical": "ICT and Computer",
+  "subject_slug": "ict-computer",
+  "topic": "ICT",
+  "difficulty": "easy",
+  "question": "What is the file extension of an MS Word document?",
+  "options": [
+   ".xlsx",
+   ".pptx",
+   ".docx",
+   ".txt"
+  ],
+  "correct_index": 2,
+  "correct_answer": ".docx",
+  "explanation": "MS Word ডকুমেন্টের এক্সটেনশন .docx।",
+  "source_status": "circular-citation-only",
+  "source_detail": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "syllabus_source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "tags": [
+   "bank",
+   "gk",
+   "ict",
+   "ict-computer"
+  ],
+  "source_stream": "bank",
+  "source_file": "bank-i-ict-analytical-01.json",
+  "applies_to": [
+   "bank"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-I1014",
+  "exam_canonical": "bank",
+  "subject_canonical": "ICT and Computer",
+  "subject_slug": "ict-computer",
+  "topic": "ICT",
+  "difficulty": "easy",
+  "question": "What is the file extension of an MS Excel file?",
+  "options": [
+   ".docx",
+   ".xlsx",
+   ".pptx",
+   ".pdf"
+  ],
+  "correct_index": 1,
+  "correct_answer": ".xlsx",
+  "explanation": "MS Excel ফাইলের এক্সটেনশন .xlsx।",
+  "source_status": "circular-citation-only",
+  "source_detail": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "syllabus_source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "tags": [
+   "bank",
+   "gk",
+   "ict",
+   "ict-computer"
+  ],
+  "source_stream": "bank",
+  "source_file": "bank-i-ict-analytical-01.json",
+  "applies_to": [
+   "bank"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-I1015",
+  "exam_canonical": "bank",
+  "subject_canonical": "ICT and Computer",
+  "subject_slug": "ict-computer",
+  "topic": "ICT",
+  "difficulty": "easy",
+  "question": "In MS Word, what does Ctrl + B do?",
+  "options": [
+   "Italic",
+   "Underline",
+   "Bold",
+   "Save"
+  ],
+  "correct_index": 2,
+  "correct_answer": "Bold",
+  "explanation": "MS Word-এ Ctrl + B চাপলে লেখা বোল্ড হয়।",
+  "source_status": "circular-citation-only",
+  "source_detail": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "syllabus_source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "tags": [
+   "bank",
+   "gk",
+   "ict",
+   "ict-computer"
+  ],
+  "source_stream": "bank",
+  "source_file": "bank-i-ict-analytical-01.json",
+  "applies_to": [
+   "bank"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-I1016",
+  "exam_canonical": "bank",
+  "subject_canonical": "ICT and Computer",
+  "subject_slug": "ict-computer",
+  "topic": "ICT",
+  "difficulty": "easy",
+  "question": "In MS Excel, what is a cell?",
+  "options": [
+   "A formula",
+   "The intersection of a row and a column",
+   "A chart",
+   "A worksheet tab"
+  ],
+  "correct_index": 1,
+  "correct_answer": "The intersection of a row and a column",
+  "explanation": "Excel-এ সারি (row) ও কলামের (column) ছেদবিন্দুকে সেল বলে।",
+  "source_status": "circular-citation-only",
+  "source_detail": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "syllabus_source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "tags": [
+   "bank",
+   "gk",
+   "ict",
+   "ict-computer"
+  ],
+  "source_stream": "bank",
+  "source_file": "bank-i-ict-analytical-01.json",
+  "applies_to": [
+   "bank"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-I1017",
+  "exam_canonical": "bank",
+  "subject_canonical": "ICT and Computer",
+  "subject_slug": "ict-computer",
+  "topic": "ICT",
+  "difficulty": "easy",
+  "question": "What is a computer virus?",
+  "options": [
+   "A hardware device",
+   "A malicious program that harms a computer",
+   "A type of printer",
+   "An internet browser"
+  ],
+  "correct_index": 1,
+  "correct_answer": "A malicious program that harms a computer",
+  "explanation": "ভাইরাস হলো ক্ষতিকর সফটওয়্যার, যা কম্পিউটারের তথ্য নষ্ট বা চুরি করতে পারে।",
+  "source_status": "circular-citation-only",
+  "source_detail": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "syllabus_source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "tags": [
+   "bank",
+   "gk",
+   "ict",
+   "ict-computer"
+  ],
+  "source_stream": "bank",
+  "source_file": "bank-i-ict-analytical-01.json",
+  "applies_to": [
+   "bank"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-I1018",
+  "exam_canonical": "bank",
+  "subject_canonical": "ICT and Computer",
+  "subject_slug": "ict-computer",
+  "topic": "ICT",
+  "difficulty": "easy",
+  "question": "What does Wi-Fi stand for?",
+  "options": [
+   "Wireless Fidelity",
+   "Wired Fidelity",
+   "Wide Fidelity",
+   "Wireless File"
+  ],
+  "correct_index": 0,
+  "correct_answer": "Wireless Fidelity",
+  "explanation": "Wi-Fi-এর পূর্ণরূপ Wireless Fidelity।",
+  "source_status": "circular-citation-only",
+  "source_detail": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "syllabus_source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "tags": [
+   "bank",
+   "gk",
+   "ict",
+   "ict-computer"
+  ],
+  "source_stream": "bank",
+  "source_file": "bank-i-ict-analytical-01.json",
+  "applies_to": [
+   "bank"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-I1019",
+  "exam_canonical": "bank",
+  "subject_canonical": "ICT and Computer",
+  "subject_slug": "ict-computer",
+  "topic": "ICT",
+  "difficulty": "medium",
+  "question": "What is the main function of an operating system?",
+  "options": [
+   "Typing documents",
+   "Managing hardware and software resources",
+   "Browsing the internet",
+   "Printing papers"
+  ],
+  "correct_index": 1,
+  "correct_answer": "Managing hardware and software resources",
+  "explanation": "অপারেটিং সিস্টেম কম্পিউটারের হার্ডওয়্যার ও সফটওয়্যার পরিচালনা করে।",
+  "source_status": "circular-citation-only",
+  "source_detail": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "syllabus_source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "tags": [
+   "bank",
+   "gk",
+   "ict",
+   "ict-computer"
+  ],
+  "source_stream": "bank",
+  "source_file": "bank-i-ict-analytical-01.json",
+  "applies_to": [
+   "bank"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-I1020",
+  "exam_canonical": "bank",
+  "subject_canonical": "ICT and Computer",
+  "subject_slug": "ict-computer",
+  "topic": "ICT",
+  "difficulty": "easy",
+  "question": "Which of the following stores data permanently even when the computer is switched off?",
+  "options": [
+   "RAM",
+   "Hard disk",
+   "Cache memory",
+   "Register"
+  ],
+  "correct_index": 1,
+  "correct_answer": "Hard disk",
+  "explanation": "হার্ড ডিস্ক স্থায়ীভাবে তথ্য সংরক্ষণ করে; RAM সাময়িক স্মৃতি।",
+  "source_status": "circular-citation-only",
+  "source_detail": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "syllabus_source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "tags": [
+   "bank",
+   "gk",
+   "ict",
+   "ict-computer"
+  ],
+  "source_stream": "bank",
+  "source_file": "bank-i-ict-analytical-01.json",
+  "applies_to": [
+   "bank"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-I1021",
+  "exam_canonical": "bank",
+  "subject_canonical": "ICT and Computer",
+  "subject_slug": "ict-computer",
+  "topic": "ICT",
+  "difficulty": "medium",
+  "question": "What is cloud computing?",
+  "options": [
+   "Storing and accessing data over the internet",
+   "A weather forecasting system",
+   "A type of printer",
+   "A computer virus"
+  ],
+  "correct_index": 0,
+  "correct_answer": "Storing and accessing data over the internet",
+  "explanation": "ক্লাউড কম্পিউটিংয়ে ইন্টারনেটের মাধ্যমে তথ্য সংরক্ষণ ও ব্যবহার করা যায়।",
+  "source_status": "circular-citation-only",
+  "source_detail": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "syllabus_source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "tags": [
+   "bank",
+   "gk",
+   "ict",
+   "ict-computer"
+  ],
+  "source_stream": "bank",
+  "source_file": "bank-i-ict-analytical-01.json",
+  "applies_to": [
+   "bank"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-I1022",
+  "exam_canonical": "bank",
+  "subject_canonical": "ICT and Computer",
+  "subject_slug": "ict-computer",
+  "topic": "ICT",
+  "difficulty": "easy",
+  "question": "What does IP stand for in networking?",
+  "options": [
+   "Internet Protocol",
+   "Internal Program",
+   "Internet Page",
+   "Information Process"
+  ],
+  "correct_index": 0,
+  "correct_answer": "Internet Protocol",
+  "explanation": "IP-এর পূর্ণরূপ Internet Protocol।",
+  "source_status": "circular-citation-only",
+  "source_detail": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "syllabus_source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "tags": [
+   "bank",
+   "gk",
+   "ict",
+   "ict-computer"
+  ],
+  "source_stream": "bank",
+  "source_file": "bank-i-ict-analytical-01.json",
+  "applies_to": [
+   "bank"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-I1023",
+  "exam_canonical": "bank",
+  "subject_canonical": "ICT and Computer",
+  "subject_slug": "ict-computer",
+  "topic": "ICT",
+  "difficulty": "easy",
+  "question": "What does SIM stand for?",
+  "options": [
+   "Subscriber Identity Module",
+   "System Identity Module",
+   "Subscriber Information Memory",
+   "Service Identity Module"
+  ],
+  "correct_index": 0,
+  "correct_answer": "Subscriber Identity Module",
+  "explanation": "SIM-এর পূর্ণরূপ Subscriber Identity Module।",
+  "source_status": "circular-citation-only",
+  "source_detail": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "syllabus_source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "tags": [
+   "bank",
+   "gk",
+   "ict",
+   "ict-computer"
+  ],
+  "source_stream": "bank",
+  "source_file": "bank-i-ict-analytical-01.json",
+  "applies_to": [
+   "bank"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-I1024",
+  "exam_canonical": "bank",
+  "subject_canonical": "ICT and Computer",
+  "subject_slug": "ict-computer",
+  "topic": "ICT",
+  "difficulty": "easy",
+  "question": "What does OTP stand for in online banking?",
+  "options": [
+   "One-Time Password",
+   "Online Transaction Process",
+   "One-Time Payment",
+   "Official Transfer Protocol"
+  ],
+  "correct_index": 0,
+  "correct_answer": "One-Time Password",
+  "explanation": "OTP-এর পূর্ণরূপ One-Time Password; প্রতিবার লগইনে নতুন কোড আসে।",
+  "source_status": "circular-citation-only",
+  "source_detail": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "syllabus_source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "tags": [
+   "bank",
+   "gk",
+   "ict",
+   "ict-computer"
+  ],
+  "source_stream": "bank",
+  "source_file": "bank-i-ict-analytical-01.json",
+  "applies_to": [
+   "bank"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-I1025",
+  "exam_canonical": "bank",
+  "subject_canonical": "ICT and Computer",
+  "subject_slug": "ict-computer",
+  "topic": "ICT",
+  "difficulty": "medium",
+  "question": "Which protocol is used to send emails?",
+  "options": [
+   "SMTP",
+   "POP3",
+   "HTTP",
+   "FTP"
+  ],
+  "correct_index": 0,
+  "correct_answer": "SMTP",
+  "explanation": "SMTP (Simple Mail Transfer Protocol) দিয়ে ইমেইল পাঠানো হয়।",
+  "source_status": "circular-citation-only",
+  "source_detail": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "syllabus_source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "tags": [
+   "bank",
+   "gk",
+   "ict",
+   "ict-computer"
+  ],
+  "source_stream": "bank",
+  "source_file": "bank-i-ict-analytical-01.json",
+  "applies_to": [
+   "bank"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-I1026",
+  "exam_canonical": "bank",
+  "subject_canonical": "Analytical Skills",
+  "subject_slug": "analytical-skills",
+  "topic": "Number series",
+  "difficulty": "medium",
+  "question": "What is the next number in the series: 2, 6, 12, 20, 30, ?",
+  "options": [
+   "40",
+   "42",
+   "44",
+   "36"
+  ],
+  "correct_index": 1,
+  "correct_answer": "42",
+  "explanation": "পার্থক্য ৪, ৬, ৮, ১০; পরের পার্থক্য ১২, তাই ৩০ + ১২ = ৪২।",
+  "source_status": "circular-citation-only",
+  "source_detail": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "syllabus_source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "tags": [
+   "analytical",
+   "analytical-skills",
+   "bank",
+   "series"
+  ],
+  "source_stream": "bank",
+  "source_file": "bank-i-ict-analytical-01.json",
+  "applies_to": [
+   "bank"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-I1027",
+  "exam_canonical": "bank",
+  "subject_canonical": "Analytical Skills",
+  "subject_slug": "analytical-skills",
+  "topic": "Number series",
+  "difficulty": "easy",
+  "question": "What is the next number in the series: 1, 4, 9, 16, 25, ?",
+  "options": [
+   "30",
+   "32",
+   "36",
+   "49"
+  ],
+  "correct_index": 2,
+  "correct_answer": "36",
+  "explanation": "এগুলো ১², ২², ৩², ৪², ৫²; পরেরটি ৬² = ৩৬।",
+  "source_status": "circular-citation-only",
+  "source_detail": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "syllabus_source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "tags": [
+   "analytical",
+   "analytical-skills",
+   "bank",
+   "series"
+  ],
+  "source_stream": "bank",
+  "source_file": "bank-i-ict-analytical-01.json",
+  "applies_to": [
+   "bank"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-I1028",
+  "exam_canonical": "bank",
+  "subject_canonical": "Analytical Skills",
+  "subject_slug": "analytical-skills",
+  "topic": "Number series",
+  "difficulty": "medium",
+  "question": "What is the next number in the series: 3, 9, 27, 81, ?",
+  "options": [
+   "162",
+   "243",
+   "189",
+   "324"
+  ],
+  "correct_index": 1,
+  "correct_answer": "243",
+  "explanation": "প্রতিটি পদ আগেরটির ৩ গুণ; ৮১ × ৩ = ২৪৩।",
+  "source_status": "circular-citation-only",
+  "source_detail": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "syllabus_source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "tags": [
+   "analytical",
+   "analytical-skills",
+   "bank",
+   "series"
+  ],
+  "source_stream": "bank",
+  "source_file": "bank-i-ict-analytical-01.json",
+  "applies_to": [
+   "bank"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-I1029",
+  "exam_canonical": "bank",
+  "subject_canonical": "Analytical Skills",
+  "subject_slug": "analytical-skills",
+  "topic": "Number series",
+  "difficulty": "easy",
+  "question": "What is the next number in the series: 100, 90, 80, 70, ?",
+  "options": [
+   "50",
+   "60",
+   "65",
+   "55"
+  ],
+  "correct_index": 1,
+  "correct_answer": "60",
+  "explanation": "প্রতিবার ১০ করে কমছে; ৭০ − ১০ = ৬০।",
+  "source_status": "circular-citation-only",
+  "source_detail": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "syllabus_source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "tags": [
+   "analytical",
+   "analytical-skills",
+   "bank",
+   "series"
+  ],
+  "source_stream": "bank",
+  "source_file": "bank-i-ict-analytical-01.json",
+  "applies_to": [
+   "bank"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-I1030",
+  "exam_canonical": "bank",
+  "subject_canonical": "Analytical Skills",
+  "subject_slug": "analytical-skills",
+  "topic": "Number series",
+  "difficulty": "hard",
+  "question": "What is the next number in the series: 5, 11, 23, 47, ?",
+  "options": [
+   "93",
+   "95",
+   "97",
+   "99"
+  ],
+  "correct_index": 1,
+  "correct_answer": "95",
+  "explanation": "প্রতিটি পদ = আগেরটি × ২ + ১; ৪৭ × ২ + ১ = ৯৫।",
+  "source_status": "circular-citation-only",
+  "source_detail": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "syllabus_source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "tags": [
+   "analytical",
+   "analytical-skills",
+   "bank",
+   "series"
+  ],
+  "source_stream": "bank",
+  "source_file": "bank-i-ict-analytical-01.json",
+  "applies_to": [
+   "bank"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-I1031",
+  "exam_canonical": "bank",
+  "subject_canonical": "Analytical Skills",
+  "subject_slug": "analytical-skills",
+  "topic": "Number series",
+  "difficulty": "hard",
+  "question": "What is the next number in the series: 2, 3, 5, 9, 17, ?",
+  "options": [
+   "31",
+   "33",
+   "35",
+   "29"
+  ],
+  "correct_index": 1,
+  "correct_answer": "33",
+  "explanation": "প্রতিটি পদ = আগেরটি × ২ − ১; ১৭ × ২ − ১ = ৩৩।",
+  "source_status": "circular-citation-only",
+  "source_detail": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "syllabus_source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "tags": [
+   "analytical",
+   "analytical-skills",
+   "bank",
+   "series"
+  ],
+  "source_stream": "bank",
+  "source_file": "bank-i-ict-analytical-01.json",
+  "applies_to": [
+   "bank"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-I1032",
+  "exam_canonical": "bank",
+  "subject_canonical": "Analytical Skills",
+  "subject_slug": "analytical-skills",
+  "topic": "Analogy",
+  "difficulty": "easy",
+  "question": "Book : Read :: Pen : ?",
+  "options": [
+   "Write",
+   "Draw",
+   "Ink",
+   "Paper"
+  ],
+  "correct_index": 0,
+  "correct_answer": "Write",
+  "explanation": "বই পড়া হয়, কলম দিয়ে লেখা হয়।",
+  "source_status": "circular-citation-only",
+  "source_detail": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "syllabus_source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "tags": [
+   "analytical",
+   "analytical-skills",
+   "bank",
+   "analogy"
+  ],
+  "source_stream": "bank",
+  "source_file": "bank-i-ict-analytical-01.json",
+  "applies_to": [
+   "bank"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-I1033",
+  "exam_canonical": "bank",
+  "subject_canonical": "Analytical Skills",
+  "subject_slug": "analytical-skills",
+  "topic": "Analogy",
+  "difficulty": "easy",
+  "question": "Doctor : Hospital :: Teacher : ?",
+  "options": [
+   "School",
+   "Office",
+   "Court",
+   "Bank"
+  ],
+  "correct_index": 0,
+  "correct_answer": "School",
+  "explanation": "ডাক্তার হাসপাতালে কাজ করেন, শিক্ষক স্কুলে পড়ান।",
+  "source_status": "circular-citation-only",
+  "source_detail": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "syllabus_source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "tags": [
+   "analytical",
+   "analytical-skills",
+   "bank",
+   "analogy"
+  ],
+  "source_stream": "bank",
+  "source_file": "bank-i-ict-analytical-01.json",
+  "applies_to": [
+   "bank"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-I1034",
+  "exam_canonical": "bank",
+  "subject_canonical": "Analytical Skills",
+  "subject_slug": "analytical-skills",
+  "topic": "Analogy",
+  "difficulty": "easy",
+  "question": "Bird : Fly :: Fish : ?",
+  "options": [
+   "Swim",
+   "Run",
+   "Jump",
+   "Climb"
+  ],
+  "correct_index": 0,
+  "correct_answer": "Swim",
+  "explanation": "পাখি উড়ে, মাছ সাঁতার কাটে।",
+  "source_status": "circular-citation-only",
+  "source_detail": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "syllabus_source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "tags": [
+   "analytical",
+   "analytical-skills",
+   "bank",
+   "analogy"
+  ],
+  "source_stream": "bank",
+  "source_file": "bank-i-ict-analytical-01.json",
+  "applies_to": [
+   "bank"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-I1035",
+  "exam_canonical": "bank",
+  "subject_canonical": "Analytical Skills",
+  "subject_slug": "analytical-skills",
+  "topic": "Coding",
+  "difficulty": "medium",
+  "question": "If A = 1, B = 2, C = 3 and so on, and CAT = 24, what is the value of DOG?",
+  "options": [
+   "24",
+   "25",
+   "26",
+   "27"
+  ],
+  "correct_index": 2,
+  "correct_answer": "26",
+  "explanation": "C + A + T = ৩ + ১ + ২০ = ২৪; D + O + G = ৪ + ১৫ + ৭ = ২৬।",
+  "source_status": "circular-citation-only",
+  "source_detail": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "syllabus_source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "tags": [
+   "analytical",
+   "analytical-skills",
+   "bank",
+   "coding"
+  ],
+  "source_stream": "bank",
+  "source_file": "bank-i-ict-analytical-01.json",
+  "applies_to": [
+   "bank"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-I1036",
+  "exam_canonical": "bank",
+  "subject_canonical": "Analytical Skills",
+  "subject_slug": "analytical-skills",
+  "topic": "Coding",
+  "difficulty": "easy",
+  "question": "If A = 1, B = 2, C = 3 and so on, what is the value of BAD?",
+  "options": [
+   "5",
+   "6",
+   "7",
+   "8"
+  ],
+  "correct_index": 2,
+  "correct_answer": "7",
+  "explanation": "B + A + D = ২ + ১ + ৪ = ৭।",
+  "source_status": "circular-citation-only",
+  "source_detail": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "syllabus_source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "tags": [
+   "analytical",
+   "analytical-skills",
+   "bank",
+   "coding"
+  ],
+  "source_stream": "bank",
+  "source_file": "bank-i-ict-analytical-01.json",
+  "applies_to": [
+   "bank"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-I1037",
+  "exam_canonical": "bank",
+  "subject_canonical": "Analytical Skills",
+  "subject_slug": "analytical-skills",
+  "topic": "Blood relation",
+  "difficulty": "medium",
+  "question": "A man points to a woman and says, 'She is the daughter of my grandfather's only son.' Who is the woman to the man?",
+  "options": [
+   "Mother",
+   "Sister",
+   "Aunt",
+   "Daughter"
+  ],
+  "correct_index": 1,
+  "correct_answer": "Sister",
+  "explanation": "দাদার একমাত্র ছেলে মানে বাবা; বাবার মেয়ে মানে বোন।",
+  "source_status": "circular-citation-only",
+  "source_detail": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "syllabus_source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "tags": [
+   "analytical",
+   "analytical-skills",
+   "bank",
+   "blood-relation"
+  ],
+  "source_stream": "bank",
+  "source_file": "bank-i-ict-analytical-01.json",
+  "applies_to": [
+   "bank"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-I1038",
+  "exam_canonical": "bank",
+  "subject_canonical": "Analytical Skills",
+  "subject_slug": "analytical-skills",
+  "topic": "Blood relation",
+  "difficulty": "easy",
+  "question": "Rahim is the brother of Karim. Karim is the son of Jamal. What is Rahim to Jamal?",
+  "options": [
+   "Son",
+   "Nephew",
+   "Brother",
+   "Uncle"
+  ],
+  "correct_index": 0,
+  "correct_answer": "Son",
+  "explanation": "করিম জামালের ছেলে, আর রহিম করিমের ভাই; তাই রহিমও জামালের ছেলে।",
+  "source_status": "circular-citation-only",
+  "source_detail": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "syllabus_source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "tags": [
+   "analytical",
+   "analytical-skills",
+   "bank",
+   "blood-relation"
+  ],
+  "source_stream": "bank",
+  "source_file": "bank-i-ict-analytical-01.json",
+  "applies_to": [
+   "bank"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-I1039",
+  "exam_canonical": "bank",
+  "subject_canonical": "Analytical Skills",
+  "subject_slug": "analytical-skills",
+  "topic": "Direction",
+  "difficulty": "medium",
+  "question": "A man walks 5 km to the north, then turns right and walks 3 km, then turns right again and walks 5 km. How far is he from his starting point?",
+  "options": [
+   "3 km",
+   "5 km",
+   "8 km",
+   "13 km"
+  ],
+  "correct_index": 0,
+  "correct_answer": "3 km",
+  "explanation": "উত্তরে ৫ কিমি গিয়ে ডানে ৩ কিমি, আবার ডানে ৫ কিমি গেলে উত্তর-দক্ষিণ মিলে যায়; বাকি থাকে পূর্বে ৩ কিমি।",
+  "source_status": "circular-citation-only",
+  "source_detail": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "syllabus_source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "tags": [
+   "analytical",
+   "analytical-skills",
+   "bank",
+   "direction"
+  ],
+  "source_stream": "bank",
+  "source_file": "bank-i-ict-analytical-01.json",
+  "applies_to": [
+   "bank"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-I1040",
+  "exam_canonical": "bank",
+  "subject_canonical": "Analytical Skills",
+  "subject_slug": "analytical-skills",
+  "topic": "Direction",
+  "difficulty": "medium",
+  "question": "Rina is facing south. She turns left, then turns left again. In which direction is she facing now?",
+  "options": [
+   "North",
+   "South",
+   "East",
+   "West"
+  ],
+  "correct_index": 0,
+  "correct_answer": "North",
+  "explanation": "দক্ষিণমুখী হয়ে বামে ঘুরলে পূর্ব, আবার বামে ঘুরলে উত্তর হয়।",
+  "source_status": "circular-citation-only",
+  "source_detail": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "syllabus_source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "tags": [
+   "analytical",
+   "analytical-skills",
+   "bank",
+   "direction"
+  ],
+  "source_stream": "bank",
+  "source_file": "bank-i-ict-analytical-01.json",
+  "applies_to": [
+   "bank"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-I1041",
+  "exam_canonical": "bank",
+  "subject_canonical": "Analytical Skills",
+  "subject_slug": "analytical-skills",
+  "topic": "Odd one out",
+  "difficulty": "easy",
+  "question": "Find the odd one out: Apple, Mango, Banana, Potato.",
+  "options": [
+   "Apple",
+   "Mango",
+   "Banana",
+   "Potato"
+  ],
+  "correct_index": 3,
+  "correct_answer": "Potato",
+  "explanation": "আপেল, আম ও কলা ফল; আলু সবজি।",
+  "source_status": "circular-citation-only",
+  "source_detail": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "syllabus_source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "tags": [
+   "analytical",
+   "analytical-skills",
+   "bank",
+   "odd-one-out"
+  ],
+  "source_stream": "bank",
+  "source_file": "bank-i-ict-analytical-01.json",
+  "applies_to": [
+   "bank"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-I1042",
+  "exam_canonical": "bank",
+  "subject_canonical": "Analytical Skills",
+  "subject_slug": "analytical-skills",
+  "topic": "Odd one out",
+  "difficulty": "medium",
+  "question": "Find the odd one out: 9, 16, 25, 30.",
+  "options": [
+   "9",
+   "16",
+   "25",
+   "30"
+  ],
+  "correct_index": 3,
+  "correct_answer": "30",
+  "explanation": "৯, ১৬ ও ২৫ পূর্ণবর্গ সংখ্যা; ৩০ নয়।",
+  "source_status": "circular-citation-only",
+  "source_detail": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "syllabus_source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "tags": [
+   "analytical",
+   "analytical-skills",
+   "bank",
+   "odd-one-out"
+  ],
+  "source_stream": "bank",
+  "source_file": "bank-i-ict-analytical-01.json",
+  "applies_to": [
+   "bank"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-I1043",
+  "exam_canonical": "bank",
+  "subject_canonical": "Analytical Skills",
+  "subject_slug": "analytical-skills",
+  "topic": "Syllogism",
+  "difficulty": "medium",
+  "question": "All pens are books. All books are pencils. Which conclusion definitely follows?",
+  "options": [
+   "All pens are pencils",
+   "No pen is a pencil",
+   "Some books are not pencils",
+   "All pencils are pens"
+  ],
+  "correct_index": 0,
+  "correct_answer": "All pens are pencils",
+  "explanation": "সব কলম বই, সব বই পেনসিল হলে সব কলমই পেনসিল।",
+  "source_status": "circular-citation-only",
+  "source_detail": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "syllabus_source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "tags": [
+   "analytical",
+   "analytical-skills",
+   "bank",
+   "syllogism"
+  ],
+  "source_stream": "bank",
+  "source_file": "bank-i-ict-analytical-01.json",
+  "applies_to": [
+   "bank"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-I1044",
+  "exam_canonical": "bank",
+  "subject_canonical": "Analytical Skills",
+  "subject_slug": "analytical-skills",
+  "topic": "Seating arrangement",
+  "difficulty": "medium",
+  "question": "A, B, C and D sit in a row. A is at the left end. B sits next to A. C sits at the right end. Who sits between B and C?",
+  "options": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "correct_index": 3,
+  "correct_answer": "D",
+  "explanation": "বাম থেকে ডানে সাজালে: A, B, D, C; B ও C-এর মাঝে D।",
+  "source_status": "circular-citation-only",
+  "source_detail": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "syllabus_source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "tags": [
+   "analytical",
+   "analytical-skills",
+   "bank",
+   "seating-arrangement"
+  ],
+  "source_stream": "bank",
+  "source_file": "bank-i-ict-analytical-01.json",
+  "applies_to": [
+   "bank"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-I1045",
+  "exam_canonical": "bank",
+  "subject_canonical": "Analytical Skills",
+  "subject_slug": "analytical-skills",
+  "topic": "Letter series",
+  "difficulty": "easy",
+  "question": "What is the next letter in the series: A, C, E, G, ?",
+  "options": [
+   "H",
+   "I",
+   "J",
+   "K"
+  ],
+  "correct_index": 1,
+  "correct_answer": "I",
+  "explanation": "A, C, E, G — প্রতিবার এক অক্ষর বাদ যাচ্ছে; G-এর পর I।",
+  "source_status": "circular-citation-only",
+  "source_detail": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "syllabus_source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd",
+  "tags": [
+   "analytical",
+   "analytical-skills",
+   "bank",
+   "series"
+  ],
+  "source_stream": "bank",
+  "source_file": "bank-i-ict-analytical-01.json",
+  "applies_to": [
+   "bank"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Not yet substantively reviewed; generic textbook mention only, no per-question source, not a previous-year question.",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
  }
 ]

@@ -67,8 +67,8 @@ export default function JobWrittenIndexPage() {
             </div>
             <p style={{ margin: '8px 0 0', color: 'var(--muted)', fontSize: 14, lineHeight: 1.7 }}>
               {t({
-                bn: 'এই পরীক্ষার লিখিত প্রশ্ন তৈরি হচ্ছে — ইংরেজি প্রশ্ন আগে আসবে (মালিক যাচাই করেন), অন্য বিষয়ের প্রশ্ন যাচাইকৃত শিক্ষক এলে তবে প্রকাশিত হবে।',
-                en: 'Written questions for this exam are being prepared — English questions come first (the owner verifies them); other subjects publish only when a verified teacher reviews them.',
+                bn: 'এই পরীক্ষার লিখিত প্রশ্ন তৈরি হচ্ছে — ইংরেজি প্রশ্ন আগে আসবে, অন্য বিষয়ের প্রশ্ন পরে প্রকাশিত হবে।',
+                en: 'Written questions for this exam are being prepared — English questions come first; other subjects publish later.',
               })}
             </p>
           </Card>

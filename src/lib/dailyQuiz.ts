@@ -36,9 +36,9 @@ export const DAILY_QUIZ_POOL: PublicBcsQuestion[] = PUBLIC_BCS_ENGLISH_QUESTIONS
 export const DAILY_QUIZ_POOL_SIZE = PUBLIC_BCS_ENGLISH_QUESTIONS.length; // 35
 export const DAILY_QUIZ_COUNT = 5;
 export const DAILY_QUIZ_SOURCE_BN =
-  'যাচাইকৃত বিসিএস ইংরেজি প্রশ্ন থেকে প্রতিদিন ৫টি';
+  'বিসিএস ইংরেজি প্রশ্ন থেকে প্রতিদিন ৫টি';
 export const DAILY_QUIZ_SOURCE_EN =
-  '5 questions a day from verified BCS English questions';
+  '5 questions a day from BCS English questions';
 export const DAILY_QUIZ_HOME_URL = 'https://eduvelto.com/';
 
 export { PUBLIC_BCS_READING_PASSAGE };
@@ -128,7 +128,7 @@ export function dailyQuizDateBn(dateStr: string): string {
 export function buildDailyQuizShareText(score: number, dateStr: string): string {
   return (
     `আমি Eduvelto-র প্রতিদিনের ফ্রি কুইজে ৫-এর মধ্যে ${score} পেয়েছি ` +
-    `(${dailyQuizDateBn(dateStr)})। যাচাইকৃত বিসিএস ইংরেজি প্রশ্ন থেকে ` +
+    `(${dailyQuizDateBn(dateStr)})। বিসিএস ইংরেজি প্রশ্ন থেকে ` +
     `প্রতিদিন ৫টি — লগইন ছাড়াই খেলুন: eduvelto.com`
   );
 }

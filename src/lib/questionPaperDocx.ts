@@ -155,7 +155,7 @@ export async function buildPaperDocxDocument(
     }
     if (section.questionIds.length === 0) {
       children.push(
-        new Paragraph({ text: paperVerified ? 'এই বিভাগের যাচাইকৃত প্রশ্ন এখনো তৈরি হয়নি।' : 'এই বিভাগের অনুশীলন প্রশ্ন এখনো তৈরি হয়নি।' }),
+        new Paragraph({ text: paperVerified ? 'এই বিভাগের প্রশ্ন এখনো তৈরি হয়নি।' : 'এই বিভাগের অনুশীলন প্রশ্ন এখনো তৈরি হয়নি।' }),
       );
     }
   }

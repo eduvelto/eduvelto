@@ -56,7 +56,7 @@ export default function QuestionMakerLandingPage() {
           <div className="ev-qm-hero-cta">
             <LinkButton to="/question-paper-generator">প্রশ্নপত্র তৈরি শুরু করুন — ফ্রি</LinkButton>
             <LinkButton to="/jobs/bcs/practice/english" variant="outline">
-              যাচাইকৃত প্রশ্ন দেখুন
+              প্রশ্ন দেখুন
             </LinkButton>
           </div>
           <p style={{ fontSize: 14, margin: 0 }}>
@@ -133,16 +133,16 @@ export default function QuestionMakerLandingPage() {
           প্রাথমিকের ডিফল্ট ৯০ নম্বর; অন্য সংখ্যা চাইলে পেপারে “কাস্টম ভ্যারিয়েন্ট” লেখা থাকবে।
         </p>
         <AlertBox tone="info">
-          সত্য কথা: যাচাইকৃত প্রশ্ন এখনো কম (BCS ইংরেজি)। তাই পূর্ণাঙ্গ মডেল টেস্ট এখনো বানানো
-          যায় না — ঘাটতি পূরণে প্রশ্ন বানানো হবে না। যাচাই শেষে প্রশ্ন বাড়বে, তখন পূর্ণাঙ্গ মক খুলবে।
+          সত্য কথা: পেপার বানানোর মতো প্রশ্ন এখনো কম (BCS ইংরেজি)। তাই পূর্ণাঙ্গ মডেল টেস্ট এখনো বানানো
+          যায় না — ঘাটতি পূরণে প্রশ্ন বানানো হবে না। প্রশ্ন বাড়লে তখন পূর্ণাঙ্গ মক খুলবে।
         </AlertBox>
       </Card>
 
       <Card style={{ marginBottom: 16 }}>
         <h2 style={{ margin: '0 0 8px', fontSize: 17 }}>সচরাচর প্রশ্ন</h2>
         <p style={{ fontSize: 14, lineHeight: 1.7, margin: '0 0 8px' }}>
-          <strong>প্রশ্ন কি যাচাইকৃত?</strong> না — এগুলো NCTB পাঠভিত্তিক অনুশীলন প্রশ্ন (বোর্ড প্রশ্ন নয়)।
-          Class 9-এর সংশোধিত প্যাক এখনো মালিকের যাচাইয়ের অপেক্ষায় — যাচাই শেষ না হলে তা পুলে ঢুকবে না।
+          <strong>এগুলো কি বোর্ড প্রশ্ন?</strong> না — এগুলো NCTB পাঠভিত্তিক অনুশীলন প্রশ্ন (বোর্ড প্রশ্ন নয়)।
+          Class 9-এর সংশোধিত প্যাক এখনো পুলে ঢোকেনি।
         </p>
         <p style={{ fontSize: 14, lineHeight: 1.7, margin: '0 0 8px' }}>
           <strong>স্ক্রিনশট কি আটকানো যায়?</strong> পুরোপুরি না — কোনো ওয়েবসাইটই OS স্ক্রিনশট বা মোবাইল

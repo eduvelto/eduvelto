@@ -1552,9 +1552,9 @@ describe('resolveRouteSeo — AdSense Part 1 noindex + BCS English practice (23 
     }
   });
 
-  it('practice hub says practice is live (verified questions, no count); mocks still in preparation', () => {
+  it('practice hub says practice is live (no count); mocks still in preparation', () => {
     const hub = resolveRouteSeo('/jobs/bcs/practice/english')!;
-    expect(hub.description).toContain('যাচাইকৃত প্রশ্ন');
+    expect(hub.description).toContain('ব্যাকরণ, শব্দভান্ডার ও রিডিং');
     expect(hub.description).not.toContain('৩৫টি');
     expect(hub.description).toContain('প্রস্তুত হচ্ছে');
   });
@@ -1917,16 +1917,16 @@ describe('resolveRouteSeo — tools hub meta carries no count (Day-2 no-numbers,
 
   it('/learn hub no longer makes a blanket draft claim about its guides', () => {
     // A blanket "খসড়া পাঠ" claim was false for the guides.
-    // The BCS English verified-questions mention stays, count-free
+    // The BCS English questions mention stays, count-free
     // (owner no-numbers rule, 1 Dec 2026).
     const bn = resolveRouteSeo('/learn')!;
     expect(bn.description).not.toContain('খসড়া পাঠ');
-    expect(bn.description).toContain('যাচাইকৃত প্রশ্ন');
+    expect(bn.description).toContain('বিসিএস ইংরেজি প্রশ্ন');
     expect(bn.description).not.toContain('৩৫টি');
     const en = resolveRouteSeo('/learn', 'en')!;
     expect(en.description).not.toContain('awaiting teacher review');
-    expect(en.description).toContain('verified questions');
-    expect(en.description).not.toContain('35 verified questions');
+    expect(en.description).toContain('BCS English questions');
+    expect(en.description).not.toContain('35');
   });
 });
 

@@ -62,7 +62,7 @@ export const PUBLIC_GUIDE_META: PublicGuideMeta[] = [
     titleEn: 'BCS Preliminary Preparation Guide',
     crumbBn: 'বিসিএস প্রস্তুতি',
     links: [
-      { to: '/jobs/bcs/practice/english', bn: 'বিসিএস ইংরেজি অনুশীলন (যাচাইকৃত প্রশ্ন)', en: 'BCS English practice (verified questions)' },
+      { to: '/jobs/bcs/practice/english', bn: 'বিসিএস ইংরেজি অনুশীলন', en: 'BCS English practice' },
       { to: '/learn/mcq-answering-techniques', bn: 'MCQ উত্তর দেওয়ার কৌশল', en: 'MCQ answering techniques' },
       { to: '/learn/exam-day-strategy', bn: 'পরীক্ষার দিনের কৌশল', en: 'Exam day strategy' },
       { to: '/jobs', bn: 'চাকরির প্রস্তুতি', en: 'Job preparation' },
@@ -717,7 +717,7 @@ export const PUBLIC_GUIDE_META: PublicGuideMeta[] = [
       { to: '/learn/bcs-preparation-guide', bn: 'বিসিএস প্রিলিমিনারি প্রস্তুতি গাইড', en: 'BCS Preliminary Preparation Guide' },
       { to: '/guides/bcs-bangla-preparation', bn: 'বিসিএস বাংলা প্রস্তুতি', en: 'BCS Bangla Preparation' },
       { to: '/guides/bcs-math-mental-ability', bn: 'বিসিএস গণিত ও মানসিক দক্ষতা', en: 'BCS Maths & Mental Ability' },
-      { to: '/jobs/bcs/practice/english', bn: 'বিসিএস ইংরেজি অনুশীলন (যাচাইকৃত প্রশ্ন)', en: 'BCS English practice (verified questions)' },
+      { to: '/jobs/bcs/practice/english', bn: 'বিসিএস ইংরেজি অনুশীলন', en: 'BCS English practice' },
       { to: '/learn/bcs-english-tense', bn: 'Tense — পাঠ', en: 'Tense — Lesson' },
       { to: '/learn/english-grammar-basics', bn: 'ইংরেজি ব্যাকরণের মৌলিক বিষয়', en: 'English Grammar Basics' },
       { to: '/learn/english-vocabulary-building', bn: 'ইংরেজি শব্দভান্ডার গড়া', en: 'English Vocabulary Building' },

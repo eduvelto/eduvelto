@@ -6,7 +6,7 @@
   "examBn": "বিসিএস",
   "subject": "Mathematics",
   "subjectBn": "গণিত",
-  "count": 311,
+  "count": 315,
   "questions": [
     {
       "id": "JOBQ-G001",
@@ -8129,6 +8129,33 @@
       }
     },
     {
+      "id": "PYQ-BCS43-163",
+      "questionText": "A = {x € IN|2 < x ≤ ৪} B = {x € IN| বিজোড় এবং x ≤ 9} হলে, A ∩ B = কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "{3,5,8}"
+        },
+        {
+          "letter": "B",
+          "text": "{4,5,7}"
+        },
+        {
+          "letter": "C",
+          "text": "{3,4,5}"
+        },
+        {
+          "letter": "D",
+          "text": "{3}"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "A={3,4}, B={1,3,5,7,9} হলে A∩B={3}।",
+      "topic": "Mathematics",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
       "id": "PYQ-BCS43-164",
       "questionText": "একটি অনুষ্ঠানে কিছু লোক উপস্থিত ছিল। তারা কেবল একজন মাত্র একজনের সাথে একবার করমর্দন করতে পারবে। যদি করমর্দনের সংখ্যা ৩০০ হয়, তাহলে ঐ অনুষ্ঠানে কতজন লোক ছিল?",
       "options": [
@@ -8313,6 +8340,33 @@
       ],
       "correctLetter": "C",
       "explanation": "P(A°∩B°) = 1 − P(A∪B) = 1 − 3/4 = 1/4।",
+      "topic": "Mathematics",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS43-171",
+      "questionText": "বাস্তব সংখ্যায় {1/(3x-5)} < 1/3 অসমতাটির সমাধান–",
+      "options": [
+        {
+          "letter": "A",
+          "text": "-∞ < এক্স < 5/3"
+        },
+        {
+          "letter": "B",
+          "text": "8/3 < x < ∞"
+        },
+        {
+          "letter": "C",
+          "text": "-∞ < x < 5/2 এবং 8/3 < x < ∞"
+        },
+        {
+          "letter": "D",
+          "text": "-∞ < x < 5/3 অথবা 8/3 < x < ∞"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "1/(3x−5) < 1/3 সমাধানে x < 5/3 অথবা x > 8/3 হয়।",
       "topic": "Mathematics",
       "difficulty": "medium",
       "source": "43rd BCS Preliminary, 2021"
@@ -9074,6 +9128,33 @@
       "source": "47th BCS Preliminary, 2025"
     },
     {
+      "id": "PYQ-BCS47-165",
+      "questionText": "|x – 5| < 2, x ∈ IN অসমতাটির সমাধান সেট কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "{3, 7}"
+        },
+        {
+          "letter": "B",
+          "text": "{4, 5, 6}"
+        },
+        {
+          "letter": "C",
+          "text": "{3, 4, 5, 6, 7}"
+        },
+        {
+          "letter": "D",
+          "text": "{3, 4, 5, 6}"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "|x−5|<2 মানে 3<x<7; পূর্ণসংখ্যা x=4, 5, 6।",
+      "topic": "Mathematics",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
       "id": "PYQ-BCS47-166",
       "questionText": "যদি 5x³ – 2x² + x + k = 0 এর একটি উৎপাদক (x – 3) হয়, তাহলে k এর মান কত?",
       "options": [
@@ -9177,6 +9258,33 @@
       ],
       "correctLetter": "C",
       "explanation": "সাধারণ অনুপাত ৯/২৭ = ১/৩; দশম পদ ২৭×(১/৩)⁹ = ১/৭২৯।",
+      "topic": "Mathematics",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-170",
+      "questionText": "একটি বৃত্তের বর্গের প্রত্যেক বাহুর দৈর্ঘ্য 2 সেমি. হলে, ঐ বৃত্তের ক্ষেত্রফল কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "π"
+        },
+        {
+          "letter": "B",
+          "text": "2π"
+        },
+        {
+          "letter": "C",
+          "text": "√2π"
+        },
+        {
+          "letter": "D",
+          "text": "2√2π"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বর্গের কর্ণ = ২√২ সেমি, এটাই বৃত্তের ব্যাস; তাই ব্যাসার্ধ √২ সেমি। বৃত্তের ক্ষেত্রফল π×(√২)²=২π বর্গসেমি।",
       "topic": "Mathematics",
       "difficulty": "medium",
       "source": "47th BCS Preliminary, 2025"

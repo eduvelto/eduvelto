@@ -6,7 +6,7 @@
   "examBn": "বিসিএস",
   "subject": "ict",
   "subjectBn": "ict",
-  "count": 50,
+  "count": 53,
   "questions": [
     {
       "id": "PYQ-BCS43-146",
@@ -468,6 +468,33 @@
       "source": "44th BCS Preliminary, 2022"
     },
     {
+      "id": "PYQ-BCS44-133",
+      "questionText": "নিচের কোন মডেলটি Cloud Computing সেবা প্রদানকারীগণ ব্যবহার করে না?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "CaaS"
+        },
+        {
+          "letter": "B",
+          "text": "laaS"
+        },
+        {
+          "letter": "C",
+          "text": "PaaS"
+        },
+        {
+          "letter": "D",
+          "text": "SaaS"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ক্লাউড কম্পিউটিংয়ের মূল তিনটি সেবা মডেল হলো IaaS, PaaS ও SaaS; CaaS এই মূল তালিকায় পড়ে না।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
       "id": "PYQ-BCS44-134",
       "questionText": "আমাজন-এর ক্লাউড প্লাটফর্ম কোনটি?",
       "options": [
@@ -709,6 +736,33 @@
       "topic": "ICT",
       "difficulty": "medium",
       "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS45-150",
+      "questionText": "(2FA)16 এই হেক্সাডেসিমেল সংখ্যাটিকে অক্টালে রূপান্তর করুন :",
+      "options": [
+        {
+          "letter": "A",
+          "text": "7628"
+        },
+        {
+          "letter": "B",
+          "text": "13728"
+        },
+        {
+          "letter": "C",
+          "text": "2288"
+        },
+        {
+          "letter": "D",
+          "text": "14828"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "হেক্সাডেসিমেল ২FA = ২×২৫৬ + ১৫×১৬ + ১০ = ৭৬২; ৭৬২-এর অক্টাল রূপ ১৩৭২।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
     },
     {
       "id": "PYQ-BCS45-153",
@@ -1003,6 +1057,33 @@
       ],
       "correctLetter": "D",
       "explanation": "ক্লাউড কম্পিউটিংয়ে সার্ভারের মালিকানা ব্যবহারকারীর থাকে না, সেবাদাতার থাকে; তাই physical ownership এর বৈশিষ্ট্য নয়।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-155",
+      "questionText": "ইন্টারনেটের মাধ্যমে তথ্য আদান-প্রদানের জন্য সর্বাধিক ব্যবহৃত প্রোটোকল কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "HTTP"
+        },
+        {
+          "letter": "B",
+          "text": "FTP"
+        },
+        {
+          "letter": "C",
+          "text": "DNS"
+        },
+        {
+          "letter": "D",
+          "text": "TCP/IP"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "ইন্টারনেটে তথ্য আদান-প্রদানের মূল প্রোটোকল TCP/IP; DNS শুধু নাম থেকে ঠিকানা বের করে।",
       "topic": "ICT",
       "difficulty": "medium",
       "source": "45th BCS Preliminary, 2023"

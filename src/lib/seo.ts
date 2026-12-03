@@ -552,71 +552,71 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
   '/jobs/recent-repeated': {
     title: 'সাম্প্রতিক ও বহুল পুনরাবৃত্ত প্রশ্ন | Eduvelto',
     description:
-      'যাচাইকৃত প্রশ্ন — বিসিএস ইংরেজি ব্যাচ ১ ও ৪৬তম বিসিএস প্রিলিমিনারি PYQ, উত্তর ও ব্যাখ্যাসহ, বিষয় অনুযায়ী। সম্পূর্ণ ফ্রি।',
+      'বিসিএস ইংরেজি ব্যাচ ১ ও ৪৬তম বিসিএস প্রিলিমিনারি PYQ, উত্তর ও ব্যাখ্যাসহ, বিষয় অনুযায়ী। সম্পূর্ণ ফ্রি।',
     crumb: 'সাম্প্রতিক ও বহুল পুনরাবৃত্ত',
     titleEn: 'Recent & Most Repeated Questions | Eduvelto',
     descriptionEn:
-      'Verified questions — BCS English Batch 1 and 46th BCS Preliminary PYQs, with answers and explanations, by topic. Completely free.',
+      'BCS English Batch 1 and 46th BCS Preliminary PYQs, with answers and explanations, by topic. Completely free.',
     crumbEn: 'Recent & Most Repeated',
   },
   '/jobs/practice-drafts': {
     title: 'চাকরি পরীক্ষার অনুশীলন প্রশ্ন — খসড়া প্রশ্ন | Eduvelto',
     description:
-      'বিসিএস, ব্যাংক, প্রাথমিক শিক্ষক, এনটিআরসিএসহ অনুশীলন প্রশ্ন — উত্তর ও ব্যাখ্যাসহ, বিষয় অনুযায়ী। এগুলো খসড়া প্রশ্ন, মানুষের যাচাই চলছে; উত্তর ভুল হতে পারে। সম্পূর্ণ ফ্রি, লগইন ছাড়া।',
+      'বিসিএস, ব্যাংক, প্রাথমিক শিক্ষক, এনটিআরসিএসহ অনুশীলন প্রশ্ন — উত্তর ও ব্যাখ্যাসহ, বিষয় অনুযায়ী। এগুলো খসড়া প্রশ্ন; উত্তর ভুল হতে পারে। সম্পূর্ণ ফ্রি, লগইন ছাড়া।',
     crumb: 'অনুশীলন প্রশ্ন (খসড়া)',
     titleEn: 'Job Exam Practice Questions (Drafts) | Eduvelto',
     descriptionEn:
-      'Practice questions for BCS, Bank, Primary Teacher, NTRCA and more — with answers and explanations, by subject. These are draft questions, human verification in progress; answers may be wrong. Completely free, no login.',
+      'Practice questions for BCS, Bank, Primary Teacher, NTRCA and more — with answers and explanations, by subject. These are draft questions; answers may be wrong. Completely free, no login.',
     crumbEn: 'Practice Questions (Drafts)',
   },
   '/jobs/syllabus-mock': {
     title: 'সিলেবাসভিত্তিক মক পরীক্ষা — চাকরি প্রস্তুতি | Eduvelto',
     description:
-      'সিলেবাসভিত্তিক মক পরীক্ষা — BCS, ব্যাংক, প্রাথমিক শিক্ষক ও NTRCA। যাচাইকৃত প্রশ্নে অনুশীলন; যে পরীক্ষায় যাচাইকৃত প্রশ্ন নেই, সেখানে কভারেজ সত্যভাবে দেখানো হয়।',
+      'সিলেবাসভিত্তিক মক পরীক্ষা — BCS, ব্যাংক, প্রাথমিক শিক্ষক ও NTRCA। যে পরীক্ষায় প্রশ্ন নেই, সেখানে কভারেজ সত্যভাবে দেখানো হয়।',
     crumb: 'সিলেবাসভিত্তিক মক',
     titleEn: 'Syllabus-Based Mock Exams — Job Preparation | Eduvelto',
     descriptionEn:
-      'Syllabus-based mock exams — BCS, Bank, Primary Teacher and NTRCA. Practice on verified questions only; exams with no verified questions yet show their coverage honestly.',
+      'Syllabus-based mock exams — BCS, Bank, Primary Teacher and NTRCA. Exams with no questions yet show their coverage honestly.',
     crumbEn: 'Syllabus-Based Mocks',
   },
   '/jobs/syllabus-mock/bcs': {
     title: 'BCS প্রিলিমিনারি মক পরীক্ষা — বিষয়ভিত্তিক মক | Eduvelto',
     description:
-      'BCS প্রিলিমিনারি বিষয়ভিত্তিক মক — ২০০ নম্বর, ১২০ মিনিট, নেগেটিভ −০.৫০। যাচাইকৃত প্রশ্নে অনুশীলন; পূর্ণাঙ্গ মকের ঘাটতি পাতায় সত্যভাবে দেখানো হয়।',
+      'BCS প্রিলিমিনারি বিষয়ভিত্তিক মক — ২০০ নম্বর, ১২০ মিনিট, নেগেটিভ −০.৫০। পূর্ণাঙ্গ মকের ঘাটতি পাতায় সত্যভাবে দেখানো হয়।',
     crumb: 'BCS মক',
     titleEn: 'BCS Preliminary Mock Exams — Section Mocks | Eduvelto',
     descriptionEn:
-      'BCS Preliminary section mocks — 200 marks, 120 minutes, negative marking −0.50. Practice on verified questions; the full-mock shortfall is shown honestly on the page.',
+      'BCS Preliminary section mocks — 200 marks, 120 minutes, negative marking −0.50. The full-mock shortfall is shown honestly on the page.',
     crumbEn: 'BCS Mocks',
   },
   '/jobs/syllabus-mock/bank': {
     title: 'ব্যাংক নিয়োগ মক পরীক্ষা — সম্মিলিত ব্যাংক | Eduvelto',
     description:
-      'সম্মিলিত ব্যাংক নিয়োগ মক — ১০০ নম্বর, ৬০ মিনিট, নেগেটিভ −০.২৫। যাচাইকৃত ব্যাংক প্রশ্ন এখনো তৈরি হচ্ছে; কভারেজ পাতায় সত্যভাবে দেখানো হয়।',
+      'সম্মিলিত ব্যাংক নিয়োগ মক — ১০০ নম্বর, ৬০ মিনিট, নেগেটিভ −০.২৫। ব্যাংক প্রশ্ন এখনো তৈরি হচ্ছে; কভারেজ পাতায় সত্যভাবে দেখানো হয়।',
     crumb: 'ব্যাংক মক',
     titleEn: 'Bank Recruitment Mock Exams — Combined Bank | Eduvelto',
     descriptionEn:
-      'Combined bank recruitment mocks — 100 marks, 60 minutes, negative marking −0.25. Verified bank questions are still being prepared; coverage is shown honestly on the page.',
+      'Combined bank recruitment mocks — 100 marks, 60 minutes, negative marking −0.25. Bank questions are still being prepared; coverage is shown honestly on the page.',
     crumbEn: 'Bank Mocks',
   },
   '/jobs/syllabus-mock/primary-teacher': {
     title: 'প্রাথমিক শিক্ষক নিয়োগ মক পরীক্ষা — DPE | Eduvelto',
     description:
-      'প্রাথমিক সহকারী শিক্ষক নিয়োগ মক — ৯০ নম্বর, ৯০ মিনিট, নেগেটিভ −০.২৫ (DPE নিয়োগবিধি ২০২৫)। যাচাইকৃত প্রশ্ন এখনো তৈরি হচ্ছে; কভারেজ পাতায় সত্যভাবে দেখানো হয়।',
+      'প্রাথমিক সহকারী শিক্ষক নিয়োগ মক — ৯০ নম্বর, ৯০ মিনিট, নেগেটিভ −০.২৫ (DPE নিয়োগবিধি ২০২৫)। প্রশ্ন এখনো তৈরি হচ্ছে; কভারেজ পাতায় সত্যভাবে দেখানো হয়।',
     crumb: 'প্রাথমিক শিক্ষক মক',
     titleEn: 'Primary Teacher Recruitment Mock Exams — DPE | Eduvelto',
     descriptionEn:
-      'Primary Assistant Teacher recruitment mocks — 90 marks, 90 minutes, negative marking −0.25 (DPE Recruitment Rules 2025). Verified questions are still being prepared; coverage is shown honestly on the page.',
+      'Primary Assistant Teacher recruitment mocks — 90 marks, 90 minutes, negative marking −0.25 (DPE Recruitment Rules 2025). Questions are still being prepared; coverage is shown honestly on the page.',
     crumbEn: 'Primary Teacher Mocks',
   },
   '/jobs/syllabus-mock/ntrca': {
     title: 'NTRCA মক পরীক্ষা — ১৮তম শিক্ষক নিবন্ধন | Eduvelto',
     description:
-      'NTRCA ১৮তম শিক্ষক নিবন্ধন মক — ১০০ নম্বর, ৬০ মিনিট, নেগেটিভ −০.২৫। যাচাইকৃত প্রশ্ন এখনো তৈরি হচ্ছে; কভারেজ পাতায় সত্যভাবে দেখানো হয়।',
+      'NTRCA ১৮তম শিক্ষক নিবন্ধন মক — ১০০ নম্বর, ৬০ মিনিট, নেগেটিভ −০.২৫। প্রশ্ন এখনো তৈরি হচ্ছে; কভারেজ পাতায় সত্যভাবে দেখানো হয়।',
     crumb: 'NTRCA মক',
     titleEn: 'NTRCA Mock Exams — 18th Teacher Registration | Eduvelto',
     descriptionEn:
-      'NTRCA 18th teacher registration mocks — 100 marks, 60 minutes, negative marking −0.25. Verified questions are still being prepared; coverage is shown honestly on the page.',
+      'NTRCA 18th teacher registration mocks — 100 marks, 60 minutes, negative marking −0.25. Questions are still being prepared; coverage is shown honestly on the page.',
     crumbEn: 'NTRCA Mocks',
   },
   '/install': {
@@ -697,7 +697,7 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
   '/admissions/du/ka': {
     title: 'ঢাকা বিশ্ববিদ্যালয় ক ইউনিট — বিজ্ঞান ভর্তি | Eduvelto',
     description:
-      'ঢাকা বিশ্ববিদ্যালয় ক ইউনিট (বিজ্ঞান) ভর্তি প্রস্তুতির কাঠামো — সিলেবাস, প্রশ্নের ধরন ও যাচাইকৃত প্রশ্নের অবস্থা সত্যভাবে দেখানো হয়।',
+      'ঢাকা বিশ্ববিদ্যালয় ক ইউনিট (বিজ্ঞান) ভর্তি প্রস্তুতির কাঠামো — সিলেবাস, প্রশ্নের ধরন ও প্রশ্নের অবস্থা সত্যভাবে দেখানো হয়।',
     crumb: 'ঢাবি ক ইউনিট',
     titleEn: 'Dhaka University Ka Unit — Science Admission | Eduvelto',
     descriptionEn:
@@ -707,7 +707,7 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
   '/admissions/du/kha': {
     title: 'ঢাকা বিশ্ববিদ্যালয় খ ইউনিট — মানবিক ভর্তি | Eduvelto',
     description:
-      'ঢাকা বিশ্ববিদ্যালয় খ ইউনিট (মানবিক) ভর্তি প্রস্তুতির কাঠামো — সিলেবাস, প্রশ্নের ধরন ও যাচাইকৃত প্রশ্নের অবস্থা সত্যভাবে দেখানো হয়।',
+      'ঢাকা বিশ্ববিদ্যালয় খ ইউনিট (মানবিক) ভর্তি প্রস্তুতির কাঠামো — সিলেবাস, প্রশ্নের ধরন ও প্রশ্নের অবস্থা সত্যভাবে দেখানো হয়।',
     crumb: 'ঢাবি খ ইউনিট',
     titleEn: 'Dhaka University Kha Unit — Arts Admission | Eduvelto',
     descriptionEn:
@@ -717,7 +717,7 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
   '/admissions/du/ga': {
     title: 'ঢাকা বিশ্ববিদ্যালয় গ ইউনিট — ব্যবসায় ভর্তি | Eduvelto',
     description:
-      'ঢাকা বিশ্ববিদ্যালয় গ ইউনিট (ব্যবসায় শিক্ষা) ভর্তি প্রস্তুতির কাঠামো — সিলেবাস, প্রশ্নের ধরন ও যাচাইকৃত প্রশ্নের অবস্থা সত্যভাবে দেখানো হয়।',
+      'ঢাকা বিশ্ববিদ্যালয় গ ইউনিট (ব্যবসায় শিক্ষা) ভর্তি প্রস্তুতির কাঠামো — সিলেবাস, প্রশ্নের ধরন ও প্রশ্নের অবস্থা সত্যভাবে দেখানো হয়।',
     crumb: 'ঢাবি গ ইউনিট',
     titleEn: 'Dhaka University Ga Unit — Business Admission | Eduvelto',
     descriptionEn:
@@ -727,7 +727,7 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
   '/admissions/medical/mbbs': {
     title: 'মেডিকেল ভর্তি MBBS — মেডিকেল ও ডেন্টাল | Eduvelto',
     description:
-      'মেডিকেল ভর্তি MBBS প্রস্তুতির কাঠামো — সিলেবাস, প্রশ্নের ধরন ও যাচাইকৃত প্রশ্নের অবস্থা সত্যভাবে দেখানো হয়।',
+      'মেডিকেল ভর্তি MBBS প্রস্তুতির কাঠামো — সিলেবাস, প্রশ্নের ধরন ও প্রশ্নের অবস্থা সত্যভাবে দেখানো হয়।',
     crumb: 'MBBS ভর্তি',
     titleEn: 'Medical Admission MBBS — Medical & Dental | Eduvelto',
     descriptionEn:
@@ -737,7 +737,7 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
   '/admissions/medical/bds': {
     title: 'ডেন্টাল ভর্তি BDS — মেডিকেল ও ডেন্টাল | Eduvelto',
     description:
-      'ডেন্টাল ভর্তি BDS প্রস্তুতির কাঠামো — সিলেবাস, প্রশ্নের ধরন ও যাচাইকৃত প্রশ্নের অবস্থা সত্যভাবে দেখানো হয়।',
+      'ডেন্টাল ভর্তি BDS প্রস্তুতির কাঠামো — সিলেবাস, প্রশ্নের ধরন ও প্রশ্নের অবস্থা সত্যভাবে দেখানো হয়।',
     crumb: 'BDS ভর্তি',
     titleEn: 'Dental Admission BDS — Medical & Dental | Eduvelto',
     descriptionEn:
@@ -777,7 +777,7 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
   '/admissions/engineering/buet': {
     title: 'বুয়েট ভর্তি — প্রকৌশল ভর্তি | Eduvelto',
     description:
-      'বুয়েট ভর্তি প্রস্তুতির কাঠামো — সিলেবাস, প্রশ্নের ধরন ও যাচাইকৃত প্রশ্নের অবস্থা সত্যভাবে দেখানো হয়।',
+      'বুয়েট ভর্তি প্রস্তুতির কাঠামো — সিলেবাস, প্রশ্নের ধরন ও প্রশ্নের অবস্থা সত্যভাবে দেখানো হয়।',
     crumb: 'বুয়েট ভর্তি',
     titleEn: 'BUET Admission — Engineering Admission | Eduvelto',
     descriptionEn:
@@ -787,7 +787,7 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
   '/admissions/engineering/ckruet': {
     title: 'CKRUET ভর্তি — প্রকৌশল গুচ্ছ | Eduvelto',
     description:
-      'CKRUET প্রকৌশল গুচ্ছ ভর্তি প্রস্তুতির কাঠামো — সিলেবাস, প্রশ্নের ধরন ও যাচাইকৃত প্রশ্নের অবস্থা সত্যভাবে দেখানো হয়।',
+      'CKRUET প্রকৌশল গুচ্ছ ভর্তি প্রস্তুতির কাঠামো — সিলেবাস, প্রশ্নের ধরন ও প্রশ্নের অবস্থা সত্যভাবে দেখানো হয়।',
     crumb: 'CKRUET ভর্তি',
     titleEn: 'CKRUET Admission — Engineering Cluster | Eduvelto',
     descriptionEn:
@@ -797,7 +797,7 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
   '/admissions/gst/a': {
     title: 'GST গুচ্ছ A ইউনিট — বিজ্ঞান ভর্তি | Eduvelto',
     description:
-      'GST গুচ্ছ A ইউনিট (বিজ্ঞান) ভর্তি প্রস্তুতির কাঠামো — সিলেবাস, প্রশ্নের ধরন ও যাচাইকৃত প্রশ্নের অবস্থা সত্যভাবে দেখানো হয়।',
+      'GST গুচ্ছ A ইউনিট (বিজ্ঞান) ভর্তি প্রস্তুতির কাঠামো — সিলেবাস, প্রশ্নের ধরন ও প্রশ্নের অবস্থা সত্যভাবে দেখানো হয়।',
     crumb: 'GST A ইউনিট',
     titleEn: 'GST Cluster A Unit — Science Admission | Eduvelto',
     descriptionEn:
@@ -807,7 +807,7 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
   '/admissions/gst/b': {
     title: 'GST গুচ্ছ B ইউনিট — মানবিক ভর্তি | Eduvelto',
     description:
-      'GST গুচ্ছ B ইউনিট (মানবিক) ভর্তি প্রস্তুতির কাঠামো — সিলেবাস, প্রশ্নের ধরন ও যাচাইকৃত প্রশ্নের অবস্থা সত্যভাবে দেখানো হয়।',
+      'GST গুচ্ছ B ইউনিট (মানবিক) ভর্তি প্রস্তুতির কাঠামো — সিলেবাস, প্রশ্নের ধরন ও প্রশ্নের অবস্থা সত্যভাবে দেখানো হয়।',
     crumb: 'GST B ইউনিট',
     titleEn: 'GST Cluster B Unit — Arts Admission | Eduvelto',
     descriptionEn:
@@ -817,7 +817,7 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
   '/admissions/gst/c': {
     title: 'GST গুচ্ছ C ইউনিট — ব্যবসায় ভর্তি | Eduvelto',
     description:
-      'GST গুচ্ছ C ইউনিট (ব্যবসায় শিক্ষা) ভর্তি প্রস্তুতির কাঠামো — সিলেবাস, প্রশ্নের ধরন ও যাচাইকৃত প্রশ্নের অবস্থা সত্যভাবে দেখানো হয়।',
+      'GST গুচ্ছ C ইউনিট (ব্যবসায় শিক্ষা) ভর্তি প্রস্তুতির কাঠামো — সিলেবাস, প্রশ্নের ধরন ও প্রশ্নের অবস্থা সত্যভাবে দেখানো হয়।',
     crumb: 'GST C ইউনিট',
     titleEn: 'GST Cluster C Unit — Business Admission | Eduvelto',
     descriptionEn:
@@ -827,7 +827,7 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
   '/admissions/agriculture/agriculture': {
     title: 'কৃষি গুচ্ছ ভর্তি — কৃষি বিশ্ববিদ্যালয় | Eduvelto',
     description:
-      'কৃষি গুচ্ছ ভর্তি প্রস্তুতির কাঠামো — সিলেবাস, প্রশ্নের ধরন ও যাচাইকৃত প্রশ্নের অবস্থা সত্যভাবে দেখানো হয়।',
+      'কৃষি গুচ্ছ ভর্তি প্রস্তুতির কাঠামো — সিলেবাস, প্রশ্নের ধরন ও প্রশ্নের অবস্থা সত্যভাবে দেখানো হয়।',
     crumb: 'কৃষি গুচ্ছ ভর্তি',
     titleEn: 'Agriculture Cluster Admission — Agricultural Universities | Eduvelto',
     descriptionEn:
@@ -1357,13 +1357,13 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
     crumbEn: 'Tools',
   },
   '/free-quiz': {
-    title: 'ফ্রি কুইজ — ১০টি প্রশ্ন, যাচাইকৃত প্রশ্নভাণ্ডার | Eduvelto',
+    title: 'ফ্রি কুইজ — ১০টি প্রশ্ন, প্রশ্নভাণ্ডার | Eduvelto',
     description:
-      'Eduvelto-র ফ্রি কুইজ — ১০টি প্রশ্ন, ৫ মিনিট, যাচাইকৃত প্রশ্নভাণ্ডার থেকে। সম্পূর্ণ বিনামূল্যে।',
+      'Eduvelto-র ফ্রি কুইজ — ১০টি প্রশ্ন, ৫ মিনিট, প্রশ্নভাণ্ডার থেকে। সম্পূর্ণ বিনামূল্যে।',
     crumb: 'ফ্রি কুইজ',
-    titleEn: 'Free Quiz — 10 Questions from Verified Questions | Eduvelto',
+    titleEn: 'Free Quiz — 10 Questions | Eduvelto',
     descriptionEn:
-      'Eduvelto free quiz — 10 questions, 5 minutes, from the verified question bank. Completely free.',
+      'Eduvelto free quiz — 10 questions, 5 minutes, from the question bank. Completely free.',
     crumbEn: 'Free Quiz',
   },
   '/life/budget': {
@@ -1589,39 +1589,39 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
     bareCanonical: true,
   },
   '/jobs/bcs/practice/english': {
-    title: 'বিসিএস ইংরেজি অনুশীলন — যাচাইকৃত প্রশ্ন | Eduvelto',    description:
-      'বিসিএস ইংরেজি অনুশীলন — যাচাইকৃত প্রশ্ন: ব্যাকরণ, শব্দভান্ডার ও রিডিং — সম্পূর্ণ বিনামূল্যে। পূর্ণাঙ্গ মক পরীক্ষা এখনো প্রস্তুত হচ্ছে। Eduvelto।',
+    title: 'বিসিএস ইংরেজি অনুশীলন | Eduvelto',    description:
+      'বিসিএস ইংরেজি অনুশীলন — ব্যাকরণ, শব্দভান্ডার ও রিডিং — সম্পূর্ণ বিনামূল্যে। পূর্ণাঙ্গ মক পরীক্ষা এখনো প্রস্তুত হচ্ছে। Eduvelto।',
     crumb: 'ইংরেজি',
-    titleEn: 'BCS English Practice — Verified Questions | Eduvelto',
+    titleEn: 'BCS English Practice | Eduvelto',
     descriptionEn:
-      'BCS English practice — verified questions: grammar, vocabulary and reading — completely free. Full mock exams are still being prepared. Eduvelto.',
+      'BCS English practice — grammar, vocabulary and reading — completely free. Full mock exams are still being prepared. Eduvelto.',
     crumbEn: 'English',
   },
   '/jobs/bcs/practice/english/grammar': {
     title: 'বিসিএস ইংরেজি ব্যাকরণ অনুশীলন | Eduvelto',
     description:
-      'বিসিএস ইংরেজি অনুশীলনের ব্যাকরণ অংশ — যাচাইকৃত প্রশ্ন দিয়ে বিনামূল্যে অনুশীলন করুন। Eduvelto।',
+      'বিসিএস ইংরেজি অনুশীলনের ব্যাকরণ অংশ — বিনামূল্যে অনুশীলন করুন। Eduvelto।',
     crumb: 'ব্যাকরণ',
     titleEn: 'BCS English Grammar Practice | Eduvelto',
-    descriptionEn: 'The grammar part of BCS English practice — practise free with verified questions. Eduvelto.',
+    descriptionEn: 'The grammar part of BCS English practice — practise free. Eduvelto.',
     crumbEn: 'Grammar',
   },
   '/jobs/bcs/practice/english/vocabulary': {
     title: 'বিসিএস ইংরেজি শব্দভান্ডার অনুশীলন | Eduvelto',
     description:
-      'বিসিএস ইংরেজি অনুশীলনের শব্দভান্ডার অংশ — যাচাইকৃত প্রশ্ন দিয়ে বিনামূল্যে অনুশীলন করুন। Eduvelto।',
+      'বিসিএস ইংরেজি অনুশীলনের শব্দভান্ডার অংশ — বিনামূল্যে অনুশীলন করুন। Eduvelto।',
     crumb: 'শব্দভান্ডার',
     titleEn: 'BCS English Vocabulary Practice | Eduvelto',
-    descriptionEn: 'The vocabulary part of BCS English practice — practise free with verified questions. Eduvelto.',
+    descriptionEn: 'The vocabulary part of BCS English practice — practise free. Eduvelto.',
     crumbEn: 'Vocabulary',
   },
   '/jobs/bcs/practice/english/reading': {
     title: 'বিসিএস ইংরেজি রিডিং অনুশীলন | Eduvelto',
     description:
-      'বিসিএস ইংরেজি অনুশীলনের রিডিং অংশ — যাচাইকৃত প্রশ্ন দিয়ে বিনামূল্যে অনুশীলন করুন। Eduvelto।',
+      'বিসিএস ইংরেজি অনুশীলনের রিডিং অংশ — বিনামূল্যে অনুশীলন করুন। Eduvelto।',
     crumb: 'রিডিং',
     titleEn: 'BCS English Reading Practice | Eduvelto',
-    descriptionEn: 'The reading part of BCS English practice — practise free with verified questions. Eduvelto.',
+    descriptionEn: 'The reading part of BCS English practice — practise free. Eduvelto.',
     crumbEn: 'Reading',
   },
   '/learn/bcs-english-tense': {
@@ -1652,11 +1652,11 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
   '/learn': {
     title: 'পাঠ ও গাইড — ফ্রি প্রস্তুতি | Eduvelto',
     description:
-      'ফ্রি পাঠ ও গাইড — চাকরি ও ভর্তি প্রস্তুতি, ইংরেজি, CV, পড়ার কৌশল ও জীবনদক্ষতা। বিসিএস ইংরেজি — যাচাইকৃত প্রশ্ন।',
+      'ফ্রি পাঠ ও গাইড — চাকরি ও ভর্তি প্রস্তুতি, ইংরেজি, CV, পড়ার কৌশল ও জীবনদক্ষতা। বিসিএস ইংরেজি প্রশ্ন।',
     crumb: 'পাঠ',
     titleEn: 'Lessons & Guides — Free Preparation | Eduvelto',
     descriptionEn:
-      'Free lessons and guides — job preparation, English, CV and study techniques. BCS English — verified questions.',
+      'Free lessons and guides — job preparation, English, CV and study techniques. BCS English questions.',
     crumbEn: 'Lessons',
   },
   // World Dictionary (30 Nov 2026): 12-tab dictionary hub + word
@@ -3267,11 +3267,11 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
   '/english-course/speak/games/knowledge-quest': {
     title: 'জ্ঞান অভিযান — Eduvelto Speak | Eduvelto',
     description:
-      'যাচাইকৃত প্রশ্নের উত্তর দিয়ে ১০টি ধাপ খুলুন। খেলে শিখুন। Eduvelto।',
+      'প্রশ্নের উত্তর দিয়ে ১০টি ধাপ খুলুন। খেলে শিখুন। Eduvelto।',
     crumb: 'জ্ঞান অভিযান',
     titleEn: 'Knowledge Quest — Eduvelto Speak | Eduvelto',
     descriptionEn:
-      'Answer verified questions to unlock 10 steps. Learn by playing. Eduvelto.',
+      'Answer questions to unlock 10 steps. Learn by playing. Eduvelto.',
     crumbEn: 'Knowledge Quest',
   },
   '/english-course/speak/games/word-catch': {
@@ -3297,11 +3297,11 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
   '/english-course/speak/games/adventure-path': {
     title: 'অভিযান পথ — Eduvelto Speak | Eduvelto',
     description:
-      '১২টি থাম পেরিয়ে গুপ্তধনের কাছে পৌঁছান — যাচাইকৃত প্রশ্ন, তারকা থামে বোনাস। Eduvelto।',
+      '১২টি থাম পেরিয়ে গুপ্তধনের কাছে পৌঁছান — প্রশ্ন, তারকা থামে বোনাস। Eduvelto।',
     crumb: 'অভিযান পথ',
     titleEn: 'Adventure Path — Eduvelto Speak | Eduvelto',
     descriptionEn:
-      'Cross 12 stops to reach the treasure — verified questions, bonus XP at star stops. Eduvelto.',
+      'Cross 12 stops to reach the treasure — questions, bonus XP at star stops. Eduvelto.',
     crumbEn: 'Adventure Path',
   },
   // Public guides (24 Nov 2026, brand-SEO wave 1; EXTENDED wave 2

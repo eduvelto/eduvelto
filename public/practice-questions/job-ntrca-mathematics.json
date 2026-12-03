@@ -6,7 +6,7 @@
   "examBn": "এনটিআরসিএ",
   "subject": "mathematics",
   "subjectBn": "mathematics",
-  "count": 217,
+  "count": 221,
   "questions": [
     {
       "id": "PYQ-NTRCA18-COL-051",
@@ -1224,6 +1224,60 @@
       "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
     },
     {
+      "id": "PYQ-NTRCA18-SCH-001",
+      "questionText": "লাবিব, রামিম ও জিদানের বয়সের গড় অপেক্ষা লাবিব, রামিম ও শাফিনের বয়সের গড় ৫ বছর কম। শাফিনের বয়স ২০ বছর হলে জিদানের বয়স কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২০ বছর"
+        },
+        {
+          "letter": "B",
+          "text": "২৫ বছর"
+        },
+        {
+          "letter": "C",
+          "text": "৩০ বছর"
+        },
+        {
+          "letter": "D",
+          "text": "৩৫ বছর"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "দুই গড়ের পার্থক্য ৫ বছর হলে (জিদান−শাফিন)/৩=৫, তাই জিদান=২০+১৫=৩৫ বছর।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-002",
+      "questionText": "দুইটি দলের সদস্য সংখ্যার ল.সা.গু ৯০ গ.সা.গু ১৫ হলে উভয় দলের সদস্য মোট কত জন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৬৫"
+        },
+        {
+          "letter": "B",
+          "text": "৭৫"
+        },
+        {
+          "letter": "C",
+          "text": "৮৫"
+        },
+        {
+          "letter": "D",
+          "text": "৯৫"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ল.সা.গু ৯০ ও গ.সা.গু ১৫ হলে সংখ্যা দুটি ৩০ ও ৪৫ (১৫×২ ও ১৫×৩)। তাই মোট সদস্য ৩০+৪৫=৭৫ জন।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
       "id": "PYQ-NTRCA18-SCH-003",
       "questionText": "কাফি ও খলিল একটি কাজ যথাক্রমে ১০ দিনে ও ১৫ দিনে করতে পারে। তারা একত্রে কাজটি কত দিনে করতে পারবে?",
       "options": [
@@ -1732,6 +1786,60 @@
       ],
       "correctLetter": "C",
       "explanation": "ক:খ = ৪:৫ ও খ:গ = ৭:৮ হলে ক:গ = (৪ × ৭):(৫ × ৮) = ২৮:৪০ = ৭:১০।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-024",
+      "questionText": "– 2x ^ 2 + 4x – 5 রাশিটির সর্বোচ্চ মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "-1"
+        },
+        {
+          "letter": "B",
+          "text": "-2"
+        },
+        {
+          "letter": "C",
+          "text": "-3"
+        },
+        {
+          "letter": "D",
+          "text": "-4"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "−2x²+4x−5 রাশিটির শীর্ষবিন্দু x=1-এ; সর্বোচ্চ মান −২+৪−৫=−৩।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH-025",
+      "questionText": "PQ রেখাংশকে R বিন্দুতে এমনভাবে অন্তবিভক্ত করা হলো যেন PQ : PR = PR / Q * R হয় যখন PR > QR: সমানুপাতটি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1:1.618"
+        },
+        {
+          "letter": "B",
+          "text": "1:0.618"
+        },
+        {
+          "letter": "C",
+          "text": "1.618:1"
+        },
+        {
+          "letter": "D",
+          "text": "0.618:1"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "PQ:PR=PR:QR হলে PR:QR সোনালি অনুপাত ১.৬১৮:১ হয়, যা ১:০.৬১৮ হিসেবেও লেখা যায়।",
       "topic": "mathematics",
       "difficulty": "medium",
       "source": "18th NTRCA Preliminary Exam, School Level, 15 March 2024"

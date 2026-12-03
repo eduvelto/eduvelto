@@ -8,21 +8,17 @@
 // hand-written. Pages fetch the small manifest first, then only the
 // group chunk the user opens; nothing ships the whole bank up front.
 //
-// PRACTICE, NEVER VERIFIED: every question here is a draft
-// (NEEDS-REVIEW / mirror-excluded / owner-unverified). The chunks
-// carry kind:'practice' only — no verdict field, no "যাচাইকৃত" /
-// "Verified" label anywhere — and the UI must always render the
-// Practice badge + "মানুষের যাচাই চলছে" caveat. The Verified badge stays
-// ONLY on the 208-question verified pool
-// (src/lib/verifiedQuestionChunks.ts) and the 309-question quiz pool.
-// ONE exception (30 Nov 2026, owner order 07:08): a question that
-// PASSED the strict AI check carries an optional `aiCheck`
-// {status:'ai-checked', aiName, checkedAt} — the UI renders the
-// DISTINCT teal "AI-যাচাইকৃত" badge from it, never the Verified badge.
-// Live counts (pinned by test against the manifest): Job 7,768
-// (7,878 bank − 110 mirror drafts still with no explanation),
-// Admission 1,097 (977 + 120 Nursing drafts, BNMC 29 Nov 2026) —
-// 8,865 practice questions in 105 groups.
+// PRACTICE: every question here is a draft. No card, chip, title,
+// or count ever labels a question verified or unverified (owner
+// rule 3 Dec 2026, 22:01: no verification-status label on ANY
+// question — neither "যাচাইকৃত/Verified" nor "যাচাই ছাড়া/
+// NEEDS-REVIEW"). The chunks carry kind:'practice' only. The AI-
+// check data (`aiCheck`, 30 Nov 2026) stays in the chunk/manifest
+// for internal use only and is never displayed — no badge, no label,
+// no count.
+// Live counts (pinned by test against the manifest): Job 8,244,
+// Admission 1,174 — 9,418 practice questions in 105 groups
+// (aiChecked 3,118, internal only, never displayed).
 export interface PracticeChunkQuestion {
   id: string;
   questionText: string;
@@ -35,12 +31,11 @@ export interface PracticeChunkQuestion {
   /** Syllabus/source note as recorded in the bank (may be ''). */
   source: string;
   /**
-   * AI-checked status (30 Nov 2026, owner order 07:08). Present ONLY
-   * on questions that PASSED the strict AI check (see
-   * src/lib/aiCheckedStatus.ts passesAiCheck). NEVER 'verified' and
-   * never the "যাচাইকৃত" label — the UI renders the DISTINCT teal
-   * "AI-যাচাইকৃত" badge from this field. A failing/unparsed check
-   * leaves the question without this field (plain Practice).
+   * AI-checked status (30 Nov 2026). Present ONLY on questions that
+   * PASSED the strict AI check (see src/lib/aiCheckedStatus.ts
+   * passesAiCheck). INTERNAL ONLY — never rendered: no badge, no
+   * label, no count (owner rule 3 Dec 2026, 22:01). A failing/
+   * unparsed check leaves the question without this field.
    */
   aiCheck?: { status: 'ai-checked'; aiName: string; checkedAt: string };
 }
@@ -87,9 +82,9 @@ export interface PracticeManifest {
  * 3 Dec 2026: 458 Scribd "Recent Job Solution 2026" English questions added
  * (PYQ-SCRIBD-ENG-001..458) — Job 7,607 → 8,065. */
 export const PRACTICE_LIVE = {
-  job: 8065,
-  admission: 1094,
-  total: 9159,
+  job: 8244,
+  admission: 1174,
+  total: 9418,
   jobGroups: 49,
   admissionGroups: 56,
 } as const;

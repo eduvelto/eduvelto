@@ -6,7 +6,7 @@
   "examBn": "সাধারণ ভাণ্ডার",
   "subject": "ICT and Computer",
   "subjectBn": "আইসিটি ও কম্পিউটার",
-  "count": 28,
+  "count": 43,
   "questions": [
     {
       "id": "JOBQ-R332",
@@ -762,6 +762,411 @@
       "explanation": "The ICT Division works under the Ministry of Posts, Telecommunications and Information Technology.",
       "topic": "ICT in Bangladesh",
       "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R401",
+      "questionText": "Which device displays the output of a computer on a screen?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Monitor"
+        },
+        {
+          "letter": "B",
+          "text": "Keyboard"
+        },
+        {
+          "letter": "C",
+          "text": "Mouse"
+        },
+        {
+          "letter": "D",
+          "text": "Scanner"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "A monitor displays the output of a computer on a screen.",
+      "topic": "ICT Basics",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R402",
+      "questionText": "Which part of a computer is called its 'brain'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "CPU"
+        },
+        {
+          "letter": "B",
+          "text": "RAM"
+        },
+        {
+          "letter": "C",
+          "text": "Hard disk"
+        },
+        {
+          "letter": "D",
+          "text": "Monitor"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The CPU is called the brain of the computer because it carries out all processing.",
+      "topic": "ICT Basics",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R403",
+      "questionText": "Which device is used to move the cursor on a computer screen?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Mouse"
+        },
+        {
+          "letter": "B",
+          "text": "Printer"
+        },
+        {
+          "letter": "C",
+          "text": "Speaker"
+        },
+        {
+          "letter": "D",
+          "text": "Monitor"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "A mouse is used to move the cursor on a computer screen.",
+      "topic": "ICT Basics",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R404",
+      "questionText": "Which device prints documents on paper?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Printer"
+        },
+        {
+          "letter": "B",
+          "text": "Keyboard"
+        },
+        {
+          "letter": "C",
+          "text": "Scanner"
+        },
+        {
+          "letter": "D",
+          "text": "Mouse"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "A printer prints documents on paper.",
+      "topic": "ICT Basics",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R405",
+      "questionText": "1 gigabyte (GB) equals how many megabytes (MB)?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "100"
+        },
+        {
+          "letter": "B",
+          "text": "512"
+        },
+        {
+          "letter": "C",
+          "text": "1024"
+        },
+        {
+          "letter": "D",
+          "text": "2048"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "1 gigabyte equals 1024 megabytes.",
+      "topic": "ICT Basics",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R406",
+      "questionText": "What is the decimal equivalent of the binary number 1101?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "11"
+        },
+        {
+          "letter": "B",
+          "text": "12"
+        },
+        {
+          "letter": "C",
+          "text": "13"
+        },
+        {
+          "letter": "D",
+          "text": "14"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "1101 in binary = 8 + 4 + 0 + 1 = 13 in decimal.",
+      "topic": "Number Systems",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R407",
+      "questionText": "What is the binary equivalent of the decimal number 8?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "100"
+        },
+        {
+          "letter": "B",
+          "text": "1000"
+        },
+        {
+          "letter": "C",
+          "text": "1010"
+        },
+        {
+          "letter": "D",
+          "text": "1100"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "8 in decimal = 1000 in binary (8 = 1 x 8 + 0 x 4 + 0 x 2 + 0 x 1).",
+      "topic": "Number Systems",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R408",
+      "questionText": "Which shortcut key is used to save a file?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ctrl+S"
+        },
+        {
+          "letter": "B",
+          "text": "Ctrl+P"
+        },
+        {
+          "letter": "C",
+          "text": "Ctrl+C"
+        },
+        {
+          "letter": "D",
+          "text": "Ctrl+V"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Ctrl+S is the shortcut key used to save a file.",
+      "topic": "MS Office",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R409",
+      "questionText": "Which shortcut key is used to undo the last action?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ctrl+Z"
+        },
+        {
+          "letter": "B",
+          "text": "Ctrl+Y"
+        },
+        {
+          "letter": "C",
+          "text": "Ctrl+X"
+        },
+        {
+          "letter": "D",
+          "text": "Ctrl+U"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Ctrl+Z is the shortcut key used to undo the last action.",
+      "topic": "MS Office",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R410",
+      "questionText": "Which of the following is an e-mail service?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Gmail"
+        },
+        {
+          "letter": "B",
+          "text": "Google Chrome"
+        },
+        {
+          "letter": "C",
+          "text": "MS Excel"
+        },
+        {
+          "letter": "D",
+          "text": "Photoshop"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Gmail is an e-mail service; the others are a browser, a spreadsheet program and an image editor.",
+      "topic": "Internet & Network",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R411",
+      "questionText": "Which protocol is used to transfer web pages on the internet?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "HTTP"
+        },
+        {
+          "letter": "B",
+          "text": "FTP"
+        },
+        {
+          "letter": "C",
+          "text": "SMTP"
+        },
+        {
+          "letter": "D",
+          "text": "TCP"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "HTTP (HyperText Transfer Protocol) is used to transfer web pages between a browser and a web server.",
+      "topic": "Internet & Network",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R412",
+      "questionText": "What is the address of a website called?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "URL"
+        },
+        {
+          "letter": "B",
+          "text": "Username"
+        },
+        {
+          "letter": "C",
+          "text": "Password"
+        },
+        {
+          "letter": "D",
+          "text": "File name"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The address of a website is called its URL (Uniform Resource Locator).",
+      "topic": "Internet & Network",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R413",
+      "questionText": "What is the main function of an ATM?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Withdraw cash"
+        },
+        {
+          "letter": "B",
+          "text": "Print books"
+        },
+        {
+          "letter": "C",
+          "text": "Send letters"
+        },
+        {
+          "letter": "D",
+          "text": "Cook food"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "An ATM (Automated Teller Machine) is mainly used to withdraw cash from a bank account.",
+      "topic": "Banking Technology",
+      "difficulty": "easy",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R414",
+      "questionText": "Which technology is used for contactless card payments?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "NFC"
+        },
+        {
+          "letter": "B",
+          "text": "GPS"
+        },
+        {
+          "letter": "C",
+          "text": "Wi-Fi"
+        },
+        {
+          "letter": "D",
+          "text": "Infrared"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "NFC (Near Field Communication) lets a card pay by tapping it on a terminal.",
+      "topic": "Banking Technology",
+      "difficulty": "medium",
+      "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "JOBQ-R415",
+      "questionText": "Which file format is commonly used to share documents that cannot be easily edited?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "PDF"
+        },
+        {
+          "letter": "B",
+          "text": "DOCX"
+        },
+        {
+          "letter": "C",
+          "text": "XLSX"
+        },
+        {
+          "letter": "D",
+          "text": "MP3"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "A PDF keeps the same layout on every computer and cannot be easily edited.",
+      "topic": "Software",
+      "difficulty": "easy",
       "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), bpsc.gov.bd — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200 MCQ, 2 hrs, -0.5 per wrong answer"
     }
   ]

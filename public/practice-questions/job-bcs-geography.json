@@ -6,7 +6,7 @@
   "examBn": "বিসিএস",
   "subject": "geography",
   "subjectBn": "geography",
-  "count": 36,
+  "count": 38,
   "questions": [
     {
       "id": "PYQ-BCS43-121",
@@ -225,6 +225,33 @@
       "source": "43rd BCS Preliminary, 2021"
     },
     {
+      "id": "PYQ-BCS43-130",
+      "questionText": "নিম্নের কোন উপজেলাটি সবচেয়ে নদীভাঙ্গন–প্রবণ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বোয়ালমারী"
+        },
+        {
+          "letter": "B",
+          "text": "নড়িয়া"
+        },
+        {
+          "letter": "C",
+          "text": "আলমডাঙ্গা"
+        },
+        {
+          "letter": "D",
+          "text": "নিকলি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "শরীয়তপুরের নড়িয়া পদ্মার ভাঙনে সবচেয়ে ক্ষতিগ্রস্ত উপজেলা।",
+      "topic": "Geography",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
       "id": "PYQ-BCS44-106",
       "questionText": "বাংলাদেশের প্রথম কয়লানির্ভর বিদ্যুৎ কেন্দ্র কোথায় অবস্থিত?",
       "options": [
@@ -301,6 +328,33 @@
       ],
       "correctLetter": "B",
       "explanation": "বন্যা, ঘূর্ণিঝড় ও খরার পূর্বাভাস দেওয়া গেলেও ভূমিকম্পের কার্যকর পূর্বাভাস দেওয়া এখনো সম্ভব নয়।",
+      "topic": "Geography",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-109",
+      "questionText": "দুর্যোগ ব্যবস্থাপনা চক্রের কোন স্তরটি বেশি ব্যয়বহুল?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পূর্বপ্রস্তুতি"
+        },
+        {
+          "letter": "B",
+          "text": "সাড়াদান"
+        },
+        {
+          "letter": "C",
+          "text": "প্রশমন"
+        },
+        {
+          "letter": "D",
+          "text": "পুনরুদ্ধার"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "দীর্ঘমেয়াদি প্রশমন কাজে বাঁধ, ঘূর্ণিঝড় আশ্রয়কেন্দ্র ও মজবুত অবকাঠামো বানাতে হয় বলে এটাই দুর্যোগ ব্যবস্থাপনা চক্রের সবচেয়ে ব্যয়বহুল স্তর।",
       "topic": "Geography",
       "difficulty": "medium",
       "source": "44th BCS Preliminary, 2022"

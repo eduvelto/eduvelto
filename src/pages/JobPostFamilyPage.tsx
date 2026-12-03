@@ -184,8 +184,8 @@ export default function JobPostFamilyPage() {
               </div>
               <p style={{ margin: '6px 0 10px', color: 'var(--muted)', fontSize: 14, lineHeight: 1.7 }}>
                 {t({
-                  bn: 'এই পদের যাচাইকৃত বিগত প্রশ্ন এখনো সংগ্রহ হয়নি। যাচাইকৃত বিগত প্রশ্ন: ০টি।',
-                  en: 'No verified previous questions for this post have been collected yet. Verified previous questions: 0.',
+                  bn: 'এই পদের বিগত প্রশ্ন এখনো সংগ্রহ হয়নি। বিগত প্রশ্ন: ০টি।',
+                  en: 'No previous questions for this post have been collected yet. Previous questions: 0.',
                 })}
               </p>
             </Card>

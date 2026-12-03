@@ -279,7 +279,7 @@ export default function SheetBuilderPage() {
                   {/* Per-chapter wording (29 Nov 2026): only the BCS
                       English batch chapter is owner-verified; every
                       Academic chapter is practice. */}
-                  <span style={{ fontSize: 12, color: '#666' }}>{chapter.id === QPG_VERIFIED_CHAPTER_ID ? 'যাচাইকৃত' : 'অনুশীলন'} প্রশ্ন: {chapter.verifiedCount}টি</span>
+                  <span style={{ fontSize: 12, color: '#666' }}>{chapter.id === QPG_VERIFIED_CHAPTER_ID ? 'BCS ইংরেজি' : 'অনুশীলন'} প্রশ্ন: {chapter.verifiedCount}টি</span>
                   {entry ? (
                     <Button
                       variant="outline"

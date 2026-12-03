@@ -6,7 +6,7 @@
   "examBn": "ব্যাংক",
   "subject": "Bangla",
   "subjectBn": "বাংলা",
-  "count": 283,
+  "count": 285,
   "questions": [
     {
       "id": "JOBQ-D235",
@@ -6185,6 +6185,33 @@
       "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
     },
     {
+      "id": "PYQ-BANK-2024-012",
+      "questionText": "‘তরোয়াল’ শব্দটিতে কোন ধরনের পরিবর্তন দেখা যায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ধ্বনি বিপর্যয়"
+        },
+        {
+          "letter": "B",
+          "text": "বর্ণলোপ"
+        },
+        {
+          "letter": "C",
+          "text": "বর্ণ বিপর্যয়"
+        },
+        {
+          "letter": "D",
+          "text": "সবকটি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘তলোয়ার’ থেকে ‘তরোয়াল’-এ ‘ল’ ও ‘র’ স্থান বদল করেছে — এটি ধ্বনি/বর্ণ বিপর্যয়; কোনো বর্ণ লোপ পায়নি।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
       "id": "PYQ-BANK-2024-013",
       "questionText": "নিচের কোন সন্ধি বিচ্ছেদটি সঠিক?",
       "options": [
@@ -6288,6 +6315,33 @@
       ],
       "correctLetter": "D",
       "explanation": "‘সংশয়’ অর্থ সন্দেহ বা দ্বিধা; এর বিপরীত নিশ্চিত বিশ্বাস, অর্থাৎ ‘প্রত্যয়’।",
+      "topic": "bangla",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2024-017",
+      "questionText": "‘বদমেজাজী’ শব্দে ‘বদ’ কোন ধরনের উপসর্গ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বাংলা"
+        },
+        {
+          "letter": "B",
+          "text": "ফারসি"
+        },
+        {
+          "letter": "C",
+          "text": "আরবী"
+        },
+        {
+          "letter": "D",
+          "text": "হিন্দি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘বদ’ ফারসি উপসর্গ।",
       "topic": "bangla",
       "difficulty": "medium",
       "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"

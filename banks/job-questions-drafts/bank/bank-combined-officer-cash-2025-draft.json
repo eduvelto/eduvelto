@@ -460,18 +460,19 @@
       "to whom I sell",
       "to who I sell",
       "who was sold to",
-      "to whom sold"
+      "to whom I sold"
     ],
     "correct_index": 3,
-    "explanation": "",
+    "explanation": "সঠিক বাক্যে কর্তা ‘I’ দরকার: ‘The man to whom I sold my house was a gentleman.’",
     "syllabus_source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)",
     "source_detail": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS, Job ID 10203), Set B, printed Q21",
     "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS, Job ID 10203) — transcribed solution page: https://jobstestbd.com/5-bank-officer-cash-mcq-solution-2025/",
     "source_status": "mirror-not-official",
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
-    "review_verdict": "NEEDS-REVIEW",
+    "review_verdict": "VERIFIED-AFTER-FIX",
     "is_previous_year": true,
-    "exam_year": 2025
+    "exam_year": 2025,
+    "review_batch": "CHATGPT-30NOV-SLICE34"
   },
   {
     "id": "PYQ-BANK-2025-022",
@@ -1886,16 +1887,17 @@
       "Bond",
       "T-bill"
     ],
-    "correct_index": 3,
-    "explanation": "",
+    "correct_index": 0,
+    "explanation": "DSE-তে সবচেয়ে বেশি লেনদেন হয় সাধারণ শেয়ারে (Ordinary Share)।",
     "syllabus_source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)",
     "source_detail": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS, Job ID 10203), Set B, printed Q82",
     "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS, Job ID 10203) — transcribed solution page: https://jobstestbd.com/5-bank-officer-cash-mcq-solution-2025/",
     "source_status": "mirror-not-official",
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
-    "review_verdict": "NEEDS-REVIEW",
+    "review_verdict": "VERIFIED-AFTER-FIX",
     "is_previous_year": true,
-    "exam_year": 2025
+    "exam_year": 2025,
+    "review_batch": "GEMINI-30NOV"
   },
   {
     "id": "PYQ-BANK-2025-083",

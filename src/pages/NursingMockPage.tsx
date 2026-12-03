@@ -116,7 +116,6 @@ export default function NursingMockPage() {
   return (
     <PageShell titleBn="নার্সিং অনুশীলন মক" titleEn="Nursing Practice Mock" wide>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 12 }}>
-        <Chip tone="gold">{t({ bn: 'অনুশীলন • যাচাই হয়নি', en: 'Practice • not verified' })}</Chip>
         <Chip>{t({ bn: 'BNMC ধরন অনুযায়ী', en: 'Per the BNMC pattern' })}</Chip>
       </div>
 
@@ -163,12 +162,6 @@ export default function NursingMockPage() {
                 {t({
                   bn: `পাশ নম্বর ${plan.passMark} (৪০%)। ${NURSING_EXAM.negativeMarkingNoteBn} — তাই ভুল উত্তরে নম্বর কাটা হয় না।`,
                   en: `Pass mark ${plan.passMark} (40%). ${NURSING_EXAM.negativeMarkingNoteEn} — so wrong answers lose no marks.`,
-                })}
-              </li>
-              <li>
-                {t({
-                  bn: 'সব প্রশ্ন অনুশীলন-খসড়া (NEEDS-REVIEW) — উত্তর যাচাই হয়নি, ভুল থাকতে পারে।',
-                  en: 'All questions are practice drafts (NEEDS-REVIEW) — answers are not verified and may be wrong.',
                 })}
               </li>
             </ul>
@@ -303,7 +296,7 @@ export default function NursingMockPage() {
                 </p>
                 <p style={{ margin: 0, lineHeight: 1.8, color: 'var(--ink-soft)', fontSize: 14 }}>{q.explanation}</p>
                 <p style={{ margin: '6px 0 0', fontSize: 12, color: 'var(--muted-ivory)' }}>
-                  {t({ bn: 'অনুশীলন-খসড়া — উত্তর যাচাই হয়নি।', en: 'Practice draft — answer not verified.' })}
+                  {t({ bn: 'অনুশীলন-খসড়া — উত্তর ভুল হতে পারে।', en: 'Practice draft — the answer may be wrong.' })}
                 </p>
               </Card>
             );

@@ -287,16 +287,17 @@
       "বর্ণ বিপর্যয়",
       "সবকটি"
     ],
-    "correct_index": 3,
-    "explanation": "",
+    "correct_index": 0,
+    "explanation": "‘তলোয়ার’ থেকে ‘তরোয়াল’-এ ‘ল’ ও ‘র’ স্থান বদল করেছে — এটি ধ্বনি/বর্ণ বিপর্যয়; কোনো বর্ণ লোপ পায়নি।",
     "syllabus_source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)",
     "source_detail": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS, Job ID 10183), Set B, printed Q12",
     "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS, Job ID 10183) — transcribed solution page: https://jobstestbd.com/7-bank-officer-cash-question-solved-2024/",
     "source_status": "mirror-not-official",
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
-    "review_verdict": "NEEDS-REVIEW",
+    "review_verdict": "VERIFIED-AFTER-FIX",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "review_batch": "CHATGPT-30NOV-SLICE33"
   },
   {
     "id": "PYQ-BANK-2024-013",
@@ -407,20 +408,21 @@
     "question": "‘বদমেজাজী’ শব্দে ‘বদ’ কোন ধরনের উপসর্গ?",
     "options": [
       "বাংলা",
-      "ফরাসি",
+      "ফারসি",
       "আরবী",
       "হিন্দি"
     ],
     "correct_index": 1,
-    "explanation": "",
+    "explanation": "‘বদ’ ফারসি উপসর্গ।",
     "syllabus_source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)",
     "source_detail": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS, Job ID 10183), Set B, printed Q17",
     "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS, Job ID 10183) — transcribed solution page: https://jobstestbd.com/7-bank-officer-cash-question-solved-2024/",
     "source_status": "mirror-not-official",
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
-    "review_verdict": "NEEDS-REVIEW",
+    "review_verdict": "VERIFIED-AFTER-FIX",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "review_batch": "CHATGPT-30NOV-SLICE33"
   },
   {
     "id": "PYQ-BANK-2024-018",
@@ -1085,16 +1087,17 @@
       "Rain: Umbrella",
       "Cloud: Sky"
     ],
-    "correct_index": 2,
-    "explanation": "",
+    "correct_index": 1,
+    "explanation": "আগুন পোড়ার কারণ, পোড়া তার ফল — CAUSE:EFFECT জোড়া Fire:Burn; বৃষ্টি ছাতার কারণ নয়।",
     "syllabus_source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)",
     "source_detail": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS, Job ID 10183), Set B, printed Q47 (45th question in sequence)",
     "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS, Job ID 10183) — transcribed solution page: https://jobstestbd.com/7-bank-officer-cash-question-solved-2024/",
     "source_status": "mirror-not-official",
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
-    "review_verdict": "NEEDS-REVIEW",
+    "review_verdict": "VERIFIED-AFTER-FIX",
     "is_previous_year": true,
-    "exam_year": 2024
+    "exam_year": 2024,
+    "review_batch": "CHATGPT-30NOV-SLICE33"
   },
   {
     "id": "PYQ-BANK-2024-046",

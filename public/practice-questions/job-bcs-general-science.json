@@ -6,7 +6,7 @@
   "examBn": "বিসিএস",
   "subject": "General Science",
   "subjectBn": "সাধারণ বিজ্ঞান",
-  "count": 286,
+  "count": 287,
   "questions": [
     {
       "id": "JOBQ-D182",
@@ -7143,6 +7143,33 @@
         "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
         "checkedAt": "2026-11-30T02:57:46.298Z"
       }
+    },
+    {
+      "id": "PYQ-BCS43-131",
+      "questionText": "একটি আদর্শ তড়িৎ উৎসের অভ্যন্তরীণ রোধ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শূন্য"
+        },
+        {
+          "letter": "B",
+          "text": "অসীম"
+        },
+        {
+          "letter": "C",
+          "text": "অতিক্ষুদ্র"
+        },
+        {
+          "letter": "D",
+          "text": "যে কোনো মান"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "আদর্শ তড়িৎ (ভোল্টেজ) উৎসের অভ্যন্তরীণ রোধ শূন্য; অসীম রোধ আদর্শ কারেন্ট উৎসের বৈশিষ্ট্য।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
     },
     {
       "id": "PYQ-BCS43-132",

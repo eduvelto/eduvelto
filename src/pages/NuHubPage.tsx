@@ -274,8 +274,8 @@ export default function NuHubPage() {
       {activeTab === 'practice' ? (
         <div style={{ marginTop: 16 }}>
           <EmptyState
-            bn="এখনো কোনো অনুশীলন প্রশ্ন নেই। প্রশ্ন তৈরি হচ্ছে — যাচাইকৃত শিক্ষকের যাচাই ছাড়া কোনো প্রশ্ন প্রকাশ করা হবে না।"
-            en="No practice questions yet. Questions are being prepared — no question is published without a verified teacher's review."
+            bn="এখনো কোনো অনুশীলন প্রশ্ন নেই। প্রশ্ন তৈরি হচ্ছে।"
+            en="No practice questions yet. Questions are being prepared."
           />
           {!user ? <LoginPrompt /> : null}
           <p style={{ color: 'var(--muted-ivory)', fontSize: 14, lineHeight: 1.8 }}>
@@ -322,8 +322,8 @@ export default function NuHubPage() {
           />
           <p style={{ color: 'var(--muted-ivory)', fontSize: 14, lineHeight: 1.8 }}>
             {t({
-              bn: 'দুটি বিগত পরীক্ষা আছে — ৩১ মে ২০২৫ (২০২৪-২৫ সেশন) ও ২৫ এপ্রিল ২০২৬ (২০২৫-২৬ সেশন)। যাচাইকৃত প্রশ্নপত্র পাওয়া গেলে এখানে আসবে — শাখা + সাল + উৎসসহ। HSC প্যাকের অনুশীলনী প্রশ্ন কখনো "বিগত প্রশ্ন" নয়।',
-              en: 'There are two previous exams — 31 May 2025 (2024-25 session) and 25 April 2026 (2025-26 session). Their verified question papers will appear here — with group + year + source — once verified copies are found. HSC-pack practice questions are never "previous questions".',
+              bn: 'দুটি বিগত পরীক্ষা আছে — ৩১ মে ২০২৫ (২০২৪-২৫ সেশন) ও ২৫ এপ্রিল ২০২৬ (২০২৫-২৬ সেশন)। প্রশ্নপত্র পাওয়া গেলে এখানে আসবে — শাখা + সাল + উৎসসহ। HSC প্যাকের অনুশীলনী প্রশ্ন কখনো "বিগত প্রশ্ন" নয়।',
+              en: 'There are two previous exams — 31 May 2025 (2024-25 session) and 25 April 2026 (2025-26 session). Their question papers will appear here — with group + year + source — once copies are found. HSC-pack practice questions are never "previous questions".',
             })}
           </p>
         </div>

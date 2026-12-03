@@ -6,7 +6,7 @@
   "examBn": "জাহাঙ্গীরনগর বিশ্ববিদ্যালয়",
   "subject": "Analytical Ability",
   "subjectBn": "বিশ্লেষণী দক্ষতা",
-  "count": 5,
+  "count": 25,
   "questions": [
     {
       "id": "ADMQ-JU121",
@@ -140,6 +140,546 @@
       "correctLetter": "B",
       "explanation": "১০০/৫ = ২০টি সংখ্যা ৫ দ্বারা বিভাজ্য।",
       "topic": "সংখ্যা",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU126",
+      "questionText": "২, ৬, ১২, ২০, ৩০, … ধারার পরের সংখ্যাটি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪০"
+        },
+        {
+          "letter": "B",
+          "text": "৪২"
+        },
+        {
+          "letter": "C",
+          "text": "৩৬"
+        },
+        {
+          "letter": "D",
+          "text": "৪৪"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ধারাটি n(n+১) অনুসরণ করে: ১×২=২, ২×৩=৬, ৩×৪=১২, ৪×৫=২০, ৫×৬=৩০, তাই পরেরটি ৬×৭=৪২।",
+      "topic": "ধারা",
+      "difficulty": "easy",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU127",
+      "questionText": "৫, ১১, ২৩, ৪৭, ৯৫, … ধারার পরের সংখ্যাটি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯১"
+        },
+        {
+          "letter": "B",
+          "text": "১৮৯"
+        },
+        {
+          "letter": "C",
+          "text": "১৯৩"
+        },
+        {
+          "letter": "D",
+          "text": "১৮৫"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "প্রতিটি পদ আগের পদের দ্বিগুণ যোগ ১: ৫×২+১=১১, ১১×২+১=২৩, ২৩×২+১=৪৭, ৪৭×২+১=৯৫, তাই পরেরটি ৯৫×২+১=১৯১।",
+      "topic": "ধারা",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU128",
+      "questionText": "বই : পড়া :: কলম : ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কাটা"
+        },
+        {
+          "letter": "B",
+          "text": "পড়া"
+        },
+        {
+          "letter": "C",
+          "text": "লেখা"
+        },
+        {
+          "letter": "D",
+          "text": "আঁকা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "বই পড়ার জন্য ব্যবহৃত হয়, যেমন কলম লেখার জন্য ব্যবহৃত হয়।",
+      "topic": "সাদৃশ্য",
+      "difficulty": "easy",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU129",
+      "questionText": "ডাক্তার : হাসপাতাল :: শিক্ষক : ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আদালত"
+        },
+        {
+          "letter": "B",
+          "text": "বিদ্যালয়"
+        },
+        {
+          "letter": "C",
+          "text": "ব্যাংক"
+        },
+        {
+          "letter": "D",
+          "text": "বাজার"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ডাক্তার হাসপাতালে কাজ করেন, যেমন শিক্ষক বিদ্যালয়ে কাজ করেন।",
+      "topic": "সাদৃশ্য",
+      "difficulty": "easy",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU130",
+      "questionText": "A=১, B=২, C=৩ হলে CAB = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩-২-১"
+        },
+        {
+          "letter": "B",
+          "text": "৩-১-২"
+        },
+        {
+          "letter": "C",
+          "text": "১-৩-২"
+        },
+        {
+          "letter": "D",
+          "text": "২-১-৩"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বর্ণমালার ক্রম অনুযায়ী A=১, B=২, C=৩; তাই CAB = ৩-১-২।",
+      "topic": "কোডিং",
+      "difficulty": "easy",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU131",
+      "questionText": "MANGO = ১৩-১-১৪-৭-১৫ হলে (বর্ণের অবস্থান সংখ্যা), APPLE = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১-১৬-১৬-১২-৫"
+        },
+        {
+          "letter": "B",
+          "text": "১-১৫-১৬-১২-৫"
+        },
+        {
+          "letter": "C",
+          "text": "১-১৬-১২-১৬-৫"
+        },
+        {
+          "letter": "D",
+          "text": "১-১৫-১৫-১২-৫"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বর্ণমালায় A=১, P=১৬, L=১২, E=৫; তাই APPLE = ১-১৬-১৬-১২-৫।",
+      "topic": "কোডিং",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU132",
+      "questionText": "CAT-কে ৩১২০ লেখা হলে (C=৩, A=১, T=২০), DOG-কে কী লেখা হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪১৫৮"
+        },
+        {
+          "letter": "B",
+          "text": "৪১৪৭"
+        },
+        {
+          "letter": "C",
+          "text": "৪১৫৭"
+        },
+        {
+          "letter": "D",
+          "text": "৫১৫৭"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "বর্ণগুলোর অবস্থান সংখ্যা পাশাপাশি বসে: C=৩, A=১, T=২০ → ৩১২০; তাই D=৪, O=১৫, G=৭ → ৪১৫৭।",
+      "topic": "কোডিং",
+      "difficulty": "hard",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU133",
+      "questionText": "রহিমের বাবার একমাত্র ছেলের ছেলে রহিমের কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভাই"
+        },
+        {
+          "letter": "B",
+          "text": "ভাতিজা"
+        },
+        {
+          "letter": "C",
+          "text": "ছেলে"
+        },
+        {
+          "letter": "D",
+          "text": "নাতি"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "বাবার একমাত্র ছেলে রহিম নিজেই; তার ছেলে রহিমের ছেলে।",
+      "topic": "রক্তের সম্পর্ক",
+      "difficulty": "easy",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU134",
+      "questionText": "একজন মহিলা একটি ছবি দেখিয়ে বললেন, 'ছবির লোকটি আমার মায়ের একমাত্র কন্যার ছেলে।' ছবির লোকটি মহিলার কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভাই"
+        },
+        {
+          "letter": "B",
+          "text": "ভাতিজা"
+        },
+        {
+          "letter": "C",
+          "text": "স্বামী"
+        },
+        {
+          "letter": "D",
+          "text": "ছেলে"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "মায়ের একমাত্র কন্যা মহিলা নিজেই; তার ছেলে মহিলার ছেলে।",
+      "topic": "রক্তের সম্পর্ক",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU135",
+      "questionText": "পূর্ব দিকে মুখ করে বাম দিকে ঘুরলে কোন দিকে মুখ হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দক্ষিণ"
+        },
+        {
+          "letter": "B",
+          "text": "পশ্চিম"
+        },
+        {
+          "letter": "C",
+          "text": "উত্তর"
+        },
+        {
+          "letter": "D",
+          "text": "পূর্ব"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "পূর্ব দিকে মুখ করে বাম দিকে ঘুরলে উত্তর দিকে মুখ হয়।",
+      "topic": "দিক নির্ণয়",
+      "difficulty": "easy",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU136",
+      "questionText": "রানা উত্তরে ৪ কিমি হেঁটে ডানে ঘুরে ৩ কিমি হাঁটল। শুরুর স্থান থেকে সরাসরি দূরত্ব কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৭ কিমি"
+        },
+        {
+          "letter": "B",
+          "text": "৫ কিমি"
+        },
+        {
+          "letter": "C",
+          "text": "৪ কিমি"
+        },
+        {
+          "letter": "D",
+          "text": "৬ কিমি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "উত্তরে ৪ কিমি ও পূর্বে ৩ কিমি একটি সমকোণী ত্রিভুজের দুই বাহু; অতিভুজ = √(৪²+৩²) = ৫ কিমি।",
+      "topic": "দিক নির্ণয়",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU137",
+      "questionText": "একটি শ্রেণিতে ৪০ জন শিক্ষার্থীর মধ্যে ২৪ জন গণিত পছন্দ করে। শতকরা কতজন গণিত পছন্দ করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫০%"
+        },
+        {
+          "letter": "B",
+          "text": "৪০%"
+        },
+        {
+          "letter": "C",
+          "text": "৬০%"
+        },
+        {
+          "letter": "D",
+          "text": "৭০%"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "২৪/৪০ × ১০০ = ৬০%।",
+      "topic": "তথ্য বিশ্লেষণ",
+      "difficulty": "easy",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU138",
+      "questionText": "একটি দোকানে সোমবার ১২০টি, মঙ্গলবার ১৫০টি ও বুধবার ৯০টি কলম বিক্রি হলো। দৈনিক গড় বিক্রি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১০০টি"
+        },
+        {
+          "letter": "B",
+          "text": "১১০টি"
+        },
+        {
+          "letter": "C",
+          "text": "১৩০টি"
+        },
+        {
+          "letter": "D",
+          "text": "১২০টি"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "(১২০+১৫০+৯০)/৩ = ৩৬০/৩ = ১২০টি।",
+      "topic": "তথ্য বিশ্লেষণ",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU139",
+      "questionText": "কোনটি অন্যগুলো থেকে আলাদা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গোলাপ"
+        },
+        {
+          "letter": "B",
+          "text": "জবা"
+        },
+        {
+          "letter": "C",
+          "text": "গাঁদা"
+        },
+        {
+          "letter": "D",
+          "text": "আম"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "গোলাপ, জবা ও গাঁদা ফুল; আম ফল।",
+      "topic": "সাদৃশ্য",
+      "difficulty": "easy",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU140",
+      "questionText": "১, ৪, ৯, ১৬, ২৫, ৩৬, … ধারার পরের সংখ্যাটি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪৯"
+        },
+        {
+          "letter": "B",
+          "text": "৪৮"
+        },
+        {
+          "letter": "C",
+          "text": "৫০"
+        },
+        {
+          "letter": "D",
+          "text": "৪৭"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ধারাটি বর্গসংখ্যা: ১², ২², ৩², ৪², ৫², ৬²; পরেরটি ৭² = ৪৯।",
+      "topic": "ধারা",
+      "difficulty": "easy",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU141",
+      "questionText": "১ থেকে ৫০ পর্যন্ত কতটি সংখ্যা ৩ ও ৫ উভয় দ্বারা বিভাজ্য?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪"
+        },
+        {
+          "letter": "B",
+          "text": "২"
+        },
+        {
+          "letter": "C",
+          "text": "৩"
+        },
+        {
+          "letter": "D",
+          "text": "৫"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "৩ ও ৫-এর লসাগু ১৫; ১ থেকে ৫০-এর মধ্যে ১৫-এর গুণিতক ১৫, ৩০, ৪৫ — মোট ৩টি।",
+      "topic": "সংখ্যা",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU142",
+      "questionText": "ROSE = ১৮-১৫-১৯-৫ হলে LOTUS = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১২-১৫-২০-২১-১৯"
+        },
+        {
+          "letter": "B",
+          "text": "১২-১৫-১৯-২১-২০"
+        },
+        {
+          "letter": "C",
+          "text": "১১-১৫-২০-২১-১৯"
+        },
+        {
+          "letter": "D",
+          "text": "১২-১৪-২০-২১-১৯"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বর্ণমালায় L=১২, O=১৫, T=২০, U=২১, S=১৯; তাই LOTUS = ১২-১৫-২০-২১-১৯।",
+      "topic": "কোডিং",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU143",
+      "questionText": "পানি : পিপাসা :: খাদ্য : ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তৃপ্তি"
+        },
+        {
+          "letter": "B",
+          "text": "স্বাদ"
+        },
+        {
+          "letter": "C",
+          "text": "ক্ষুধা"
+        },
+        {
+          "letter": "D",
+          "text": "ঘুম"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "পানি পিপাসা মেটায়, যেমন খাদ্য ক্ষুধা মেটায়।",
+      "topic": "সাদৃশ্য",
+      "difficulty": "medium",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU144",
+      "questionText": "একজন ব্যক্তি দক্ষিণ দিকে ৫ কিমি হেঁটে বাম দিকে ঘুরে ৫ কিমি, আবার বাম দিকে ঘুরে ৫ কিমি হাঁটল। সে এখন শুরুর স্থান থেকে কোন দিকে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পশ্চিমে"
+        },
+        {
+          "letter": "B",
+          "text": "পূর্বে"
+        },
+        {
+          "letter": "C",
+          "text": "উত্তরে"
+        },
+        {
+          "letter": "D",
+          "text": "দক্ষিণে"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "দক্ষিণে ৫ কিমি গিয়ে বামে ঘুরলে পূর্ব দিকে ৫ কিমি, আবার বামে ঘুরলে উত্তরে ৫ কিমি — শেষ অবস্থান শুরুর স্থান থেকে ৫ কিমি পূর্বে।",
+      "topic": "দিক নির্ণয়",
+      "difficulty": "hard",
+      "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
+    },
+    {
+      "id": "ADMQ-JU145",
+      "questionText": "একটি পরীক্ষায় ৫ জন শিক্ষার্থীর নম্বর ৭০, ৮০, ৯০, ৬০ ও ৫০। গড় নম্বর কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৬৫"
+        },
+        {
+          "letter": "B",
+          "text": "৭৫"
+        },
+        {
+          "letter": "C",
+          "text": "৮০"
+        },
+        {
+          "letter": "D",
+          "text": "৭০"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "(৭০+৮০+৯০+৬০+৫০)/৫ = ৩৫০/৫ = ৭০।",
+      "topic": "তথ্য বিশ্লেষণ",
       "difficulty": "medium",
       "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90; B unit: Bangla 20, English 20, General Math 20, GK 15, Analytical 5"
     }

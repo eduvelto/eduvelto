@@ -348,8 +348,8 @@ export default function JobAnalysisPage() {
         </p>
         <p style={{ margin: '0 0 8px', color: MUTED, fontSize: 14, lineHeight: 1.7 }}>
           {t({
-            bn: 'তিনটি জিনিস আলাদা: (১) বিগত পরীক্ষায় যা এসেছে — যাচাইকৃত গণনা মাত্র; (২) বেশি গুরুত্ব দিয়ে পড়ুন — একটি অগ্রাধিকার, সম্ভাবনা নয়; (৩) সম্ভাব্য প্রশ্নের মডেল টেস্ট — অনুশীলন পরীক্ষা, আসল প্রশ্নপত্রের পূর্বাভাস নয়।',
-            en: 'Three things, kept apart: (1) what actually appeared in past exams — verified counts only; (2) high-priority topics — a priority, not a probability; (3) probable-question model tests — practice tests, not predictions of the actual paper.',
+            bn: 'তিনটি জিনিস আলাদা: (১) বিগত পরীক্ষায় যা এসেছে — গণনা মাত্র; (২) বেশি গুরুত্ব দিয়ে পড়ুন — একটি অগ্রাধিকার, সম্ভাবনা নয়; (৩) সম্ভাব্য প্রশ্নের মডেল টেস্ট — অনুশীলন পরীক্ষা, আসল প্রশ্নপত্রের পূর্বাভাস নয়।',
+            en: 'Three things, kept apart: (1) what actually appeared in past exams — counts only; (2) high-priority topics — a priority, not a probability; (3) probable-question model tests — practice tests, not predictions of the actual paper.',
           })}
         </p>
         <p style={{ margin: '0 0 8px', color: MUTED, fontSize: 14, lineHeight: 1.7 }}>

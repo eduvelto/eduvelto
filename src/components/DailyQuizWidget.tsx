@@ -72,8 +72,8 @@ export default function DailyQuizWidget() {
         </div>
         <p style={{ margin: '8px 0 0', lineHeight: 1.7, color: 'var(--muted-ivory)', fontSize: 14 }}>
           {t({
-            bn: `যাচাইকৃত বিসিএস ইংরেজি প্রশ্ন থেকে প্রতিদিন ৫টি — লগইন ছাড়াই খেলুন। এটি অনুশীলনের কুইজ, আসল পরীক্ষা বা মক টেস্ট নয়। আজকের তারিখ: ${dateBn}।`,
-            en: `5 questions a day from verified BCS English questions — play without signing in. This is a practice quiz, not a real exam or a mock test. Today's date: ${dateBn}.`,
+            bn: `বিসিএস ইংরেজি প্রশ্ন থেকে প্রতিদিন ৫টি — লগইন ছাড়াই খেলুন। এটি অনুশীলনের কুইজ, আসল পরীক্ষা বা মক টেস্ট নয়। আজকের তারিখ: ${dateBn}।`,
+            en: `5 questions a day from BCS English questions — play without signing in. This is a practice quiz, not a real exam or a mock test. Today's date: ${dateBn}.`,
           })}
         </p>
 

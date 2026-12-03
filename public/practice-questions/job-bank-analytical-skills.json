@@ -6,7 +6,7 @@
   "examBn": "ব্যাংক",
   "subject": "Analytical Skills",
   "subjectBn": "বিশ্লেষণী দক্ষতা",
-  "count": 66,
+  "count": 86,
   "questions": [
     {
       "id": "JOBQ-I466",
@@ -951,6 +951,546 @@
       "explanation": "Each term increases by 3, so the next term is 14 + 3 = 17.",
       "topic": "Number series",
       "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I1026",
+      "questionText": "What is the next number in the series: 2, 6, 12, 20, 30, ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "40"
+        },
+        {
+          "letter": "B",
+          "text": "42"
+        },
+        {
+          "letter": "C",
+          "text": "44"
+        },
+        {
+          "letter": "D",
+          "text": "36"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "পার্থক্য ৪, ৬, ৮, ১০; পরের পার্থক্য ১২, তাই ৩০ + ১২ = ৪২।",
+      "topic": "Number series",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I1027",
+      "questionText": "What is the next number in the series: 1, 4, 9, 16, 25, ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "30"
+        },
+        {
+          "letter": "B",
+          "text": "32"
+        },
+        {
+          "letter": "C",
+          "text": "36"
+        },
+        {
+          "letter": "D",
+          "text": "49"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এগুলো ১², ২², ৩², ৪², ৫²; পরেরটি ৬² = ৩৬।",
+      "topic": "Number series",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I1028",
+      "questionText": "What is the next number in the series: 3, 9, 27, 81, ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "162"
+        },
+        {
+          "letter": "B",
+          "text": "243"
+        },
+        {
+          "letter": "C",
+          "text": "189"
+        },
+        {
+          "letter": "D",
+          "text": "324"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "প্রতিটি পদ আগেরটির ৩ গুণ; ৮১ × ৩ = ২৪৩।",
+      "topic": "Number series",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I1029",
+      "questionText": "What is the next number in the series: 100, 90, 80, 70, ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "50"
+        },
+        {
+          "letter": "B",
+          "text": "60"
+        },
+        {
+          "letter": "C",
+          "text": "65"
+        },
+        {
+          "letter": "D",
+          "text": "55"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "প্রতিবার ১০ করে কমছে; ৭০ − ১০ = ৬০।",
+      "topic": "Number series",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I1030",
+      "questionText": "What is the next number in the series: 5, 11, 23, 47, ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "93"
+        },
+        {
+          "letter": "B",
+          "text": "95"
+        },
+        {
+          "letter": "C",
+          "text": "97"
+        },
+        {
+          "letter": "D",
+          "text": "99"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "প্রতিটি পদ = আগেরটি × ২ + ১; ৪৭ × ২ + ১ = ৯৫।",
+      "topic": "Number series",
+      "difficulty": "hard",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I1031",
+      "questionText": "What is the next number in the series: 2, 3, 5, 9, 17, ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "31"
+        },
+        {
+          "letter": "B",
+          "text": "33"
+        },
+        {
+          "letter": "C",
+          "text": "35"
+        },
+        {
+          "letter": "D",
+          "text": "29"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "প্রতিটি পদ = আগেরটি × ২ − ১; ১৭ × ২ − ১ = ৩৩।",
+      "topic": "Number series",
+      "difficulty": "hard",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I1032",
+      "questionText": "Book : Read :: Pen : ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Write"
+        },
+        {
+          "letter": "B",
+          "text": "Draw"
+        },
+        {
+          "letter": "C",
+          "text": "Ink"
+        },
+        {
+          "letter": "D",
+          "text": "Paper"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বই পড়া হয়, কলম দিয়ে লেখা হয়।",
+      "topic": "Analogy",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I1033",
+      "questionText": "Doctor : Hospital :: Teacher : ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "School"
+        },
+        {
+          "letter": "B",
+          "text": "Office"
+        },
+        {
+          "letter": "C",
+          "text": "Court"
+        },
+        {
+          "letter": "D",
+          "text": "Bank"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ডাক্তার হাসপাতালে কাজ করেন, শিক্ষক স্কুলে পড়ান।",
+      "topic": "Analogy",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I1034",
+      "questionText": "Bird : Fly :: Fish : ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Swim"
+        },
+        {
+          "letter": "B",
+          "text": "Run"
+        },
+        {
+          "letter": "C",
+          "text": "Jump"
+        },
+        {
+          "letter": "D",
+          "text": "Climb"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "পাখি উড়ে, মাছ সাঁতার কাটে।",
+      "topic": "Analogy",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I1035",
+      "questionText": "If A = 1, B = 2, C = 3 and so on, and CAT = 24, what is the value of DOG?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "24"
+        },
+        {
+          "letter": "B",
+          "text": "25"
+        },
+        {
+          "letter": "C",
+          "text": "26"
+        },
+        {
+          "letter": "D",
+          "text": "27"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "C + A + T = ৩ + ১ + ২০ = ২৪; D + O + G = ৪ + ১৫ + ৭ = ২৬।",
+      "topic": "Coding",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I1036",
+      "questionText": "If A = 1, B = 2, C = 3 and so on, what is the value of BAD?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "5"
+        },
+        {
+          "letter": "B",
+          "text": "6"
+        },
+        {
+          "letter": "C",
+          "text": "7"
+        },
+        {
+          "letter": "D",
+          "text": "8"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "B + A + D = ২ + ১ + ৪ = ৭।",
+      "topic": "Coding",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I1037",
+      "questionText": "A man points to a woman and says, 'She is the daughter of my grandfather's only son.' Who is the woman to the man?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Mother"
+        },
+        {
+          "letter": "B",
+          "text": "Sister"
+        },
+        {
+          "letter": "C",
+          "text": "Aunt"
+        },
+        {
+          "letter": "D",
+          "text": "Daughter"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "দাদার একমাত্র ছেলে মানে বাবা; বাবার মেয়ে মানে বোন।",
+      "topic": "Blood relation",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I1038",
+      "questionText": "Rahim is the brother of Karim. Karim is the son of Jamal. What is Rahim to Jamal?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Son"
+        },
+        {
+          "letter": "B",
+          "text": "Nephew"
+        },
+        {
+          "letter": "C",
+          "text": "Brother"
+        },
+        {
+          "letter": "D",
+          "text": "Uncle"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "করিম জামালের ছেলে, আর রহিম করিমের ভাই; তাই রহিমও জামালের ছেলে।",
+      "topic": "Blood relation",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I1039",
+      "questionText": "A man walks 5 km to the north, then turns right and walks 3 km, then turns right again and walks 5 km. How far is he from his starting point?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "3 km"
+        },
+        {
+          "letter": "B",
+          "text": "5 km"
+        },
+        {
+          "letter": "C",
+          "text": "8 km"
+        },
+        {
+          "letter": "D",
+          "text": "13 km"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "উত্তরে ৫ কিমি গিয়ে ডানে ৩ কিমি, আবার ডানে ৫ কিমি গেলে উত্তর-দক্ষিণ মিলে যায়; বাকি থাকে পূর্বে ৩ কিমি।",
+      "topic": "Direction",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I1040",
+      "questionText": "Rina is facing south. She turns left, then turns left again. In which direction is she facing now?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "North"
+        },
+        {
+          "letter": "B",
+          "text": "South"
+        },
+        {
+          "letter": "C",
+          "text": "East"
+        },
+        {
+          "letter": "D",
+          "text": "West"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "দক্ষিণমুখী হয়ে বামে ঘুরলে পূর্ব, আবার বামে ঘুরলে উত্তর হয়।",
+      "topic": "Direction",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I1041",
+      "questionText": "Find the odd one out: Apple, Mango, Banana, Potato.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Apple"
+        },
+        {
+          "letter": "B",
+          "text": "Mango"
+        },
+        {
+          "letter": "C",
+          "text": "Banana"
+        },
+        {
+          "letter": "D",
+          "text": "Potato"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "আপেল, আম ও কলা ফল; আলু সবজি।",
+      "topic": "Odd one out",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I1042",
+      "questionText": "Find the odd one out: 9, 16, 25, 30.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "9"
+        },
+        {
+          "letter": "B",
+          "text": "16"
+        },
+        {
+          "letter": "C",
+          "text": "25"
+        },
+        {
+          "letter": "D",
+          "text": "30"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "৯, ১৬ ও ২৫ পূর্ণবর্গ সংখ্যা; ৩০ নয়।",
+      "topic": "Odd one out",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I1043",
+      "questionText": "All pens are books. All books are pencils. Which conclusion definitely follows?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "All pens are pencils"
+        },
+        {
+          "letter": "B",
+          "text": "No pen is a pencil"
+        },
+        {
+          "letter": "C",
+          "text": "Some books are not pencils"
+        },
+        {
+          "letter": "D",
+          "text": "All pencils are pens"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সব কলম বই, সব বই পেনসিল হলে সব কলমই পেনসিল।",
+      "topic": "Syllogism",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I1044",
+      "questionText": "A, B, C and D sit in a row. A is at the left end. B sits next to A. C sits at the right end. Who sits between B and C?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A"
+        },
+        {
+          "letter": "B",
+          "text": "B"
+        },
+        {
+          "letter": "C",
+          "text": "C"
+        },
+        {
+          "letter": "D",
+          "text": "D"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "বাম থেকে ডানে সাজালে: A, B, D, C; B ও C-এর মাঝে D।",
+      "topic": "Seating arrangement",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I1045",
+      "questionText": "What is the next letter in the series: A, C, E, G, ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "H"
+        },
+        {
+          "letter": "B",
+          "text": "I"
+        },
+        {
+          "letter": "C",
+          "text": "J"
+        },
+        {
+          "letter": "D",
+          "text": "K"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "A, C, E, G — প্রতিবার এক অক্ষর বাদ যাচ্ছে; G-এর পর I।",
+      "topic": "Letter series",
+      "difficulty": "easy",
       "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
     },
     {

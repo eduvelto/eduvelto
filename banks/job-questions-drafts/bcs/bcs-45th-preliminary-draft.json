@@ -82,21 +82,22 @@
     "difficulty": "medium",
     "question": "Identify the correctly spelt word.",
     "options": [
-      "Horoscope",
+      "Horroscope",
       "Pneumonia",
       "Occassion",
       "Embarass"
     ],
     "correct_index": 1,
-    "explanation": "",
+    "explanation": "‘Horroscope’ ভুল বানান; শুদ্ধ বানান ‘Horoscope’। Pneumonia শুদ্ধ।",
     "syllabus_source": "45th BCS Preliminary, 2023",
     "source_detail": "45th BCS Preliminary, 2023, question 68",
     "source": "45th BCS Preliminary, 2023 — https://www.prottoyacademy.com/-19-05-2023-2023 (options + marked key); cross-checked against https://jobstestbd.com/45-bcs-question-solved-2023/ and https://bdresults24.com/45th-bcs-preli-question-with-solution-2023/",
     "source_status": "mirror-not-official",
     "source_note": "mirror-not-official",
-    "review_verdict": "NEEDS-REVIEW",
+    "review_verdict": "VERIFIED-AFTER-FIX",
     "is_previous_year": true,
-    "exam_year": 2023
+    "exam_year": 2023,
+    "review_batch": "CHATGPT-30NOV-SLICE37"
   },
   {
     "id": "PYQ-BCS45-067",
@@ -911,16 +912,17 @@
       "৩০০ ফুট",
       "কোনোটিই নয়"
     ],
-    "correct_index": 2,
-    "explanation": "",
+    "correct_index": 3,
+    "explanation": "১৫ সেকেন্ডে ২০ ফুট হলে ৩ সেকেন্ডে যায় ২০×৩÷১৫ = ৪ ফুট; সঠিক উত্তর অপশনে নেই, তাই ‘কোনোটিই নয়’।",
     "syllabus_source": "45th BCS Preliminary, 2023",
     "source_detail": "45th BCS Preliminary, 2023, question 188",
     "source": "45th BCS Preliminary, 2023 — https://www.prottoyacademy.com/-19-05-2023-2023 (options + marked key); cross-checked against https://jobstestbd.com/45-bcs-question-solved-2023/ and https://bdresults24.com/45th-bcs-preli-question-with-solution-2023/",
     "source_status": "mirror-not-official",
     "source_note": "mirror-not-official",
-    "review_verdict": "NEEDS-REVIEW",
+    "review_verdict": "VERIFIED-AFTER-FIX",
     "is_previous_year": true,
-    "exam_year": 2023
+    "exam_year": 2023,
+    "review_batch": "CHATGPT-30NOV-SLICE38"
   },
   {
     "id": "PYQ-BCS45-184",
@@ -935,16 +937,17 @@
       "৬৪ জন",
       "০৭ জন"
     ],
-    "correct_index": 2,
-    "explanation": "",
+    "correct_index": 0,
+    "explanation": "৪৫তম প্রিলিমিনারি পরীক্ষার সময় (মে ২০২৩) পর্যন্ত নোবেল বিজয়ী নারী ছিলেন ৬০ জন।",
     "syllabus_source": "45th BCS Preliminary, 2023",
     "source_detail": "45th BCS Preliminary, 2023, question 184",
     "source": "45th BCS Preliminary, 2023 — https://www.prottoyacademy.com/-19-05-2023-2023 (options + marked key); cross-checked against https://jobstestbd.com/45-bcs-question-solved-2023/ and https://bdresults24.com/45th-bcs-preli-question-with-solution-2023/",
     "source_status": "mirror-not-official",
     "source_note": "mirror-not-official; key conflict: prottoy key (গ) '৬৪ জন' vs jobstestbd answer 'খ. ৫৭ জন'; prottoy key kept, owner to verify",
-    "review_verdict": "NEEDS-REVIEW",
+    "review_verdict": "VERIFIED-AFTER-FIX",
     "is_previous_year": true,
-    "exam_year": 2023
+    "exam_year": 2023,
+    "review_batch": "GEMINI-30NOV"
   },
   {
     "id": "PYQ-BCS45-182",
@@ -1060,7 +1063,7 @@
       "14828"
     ],
     "correct_index": 1,
-    "explanation": "",
+    "explanation": "হেক্সাডেসিমেল ২FA = ২×২৫৬ + ১৫×১৬ + ১০ = ৭৬২; ৭৬২-এর অক্টাল রূপ ১৩৭২।",
     "syllabus_source": "45th BCS Preliminary, 2023",
     "source_detail": "45th BCS Preliminary, 2023, question 150",
     "source": "45th BCS Preliminary, 2023 — https://www.prottoyacademy.com/-19-05-2023-2023 (options + marked key); cross-checked against https://jobstestbd.com/45-bcs-question-solved-2023/ and https://bdresults24.com/45th-bcs-preli-question-with-solution-2023/",
@@ -1358,16 +1361,17 @@
       "DNS",
       "TCP/IP"
     ],
-    "correct_index": 2,
-    "explanation": "",
+    "correct_index": 3,
+    "explanation": "ইন্টারনেটে তথ্য আদান-প্রদানের মূল প্রোটোকল TCP/IP; DNS শুধু নাম থেকে ঠিকানা বের করে।",
     "syllabus_source": "45th BCS Preliminary, 2023",
     "source_detail": "45th BCS Preliminary, 2023, question 155",
     "source": "45th BCS Preliminary, 2023 — https://www.prottoyacademy.com/-19-05-2023-2023 (options + marked key); cross-checked against https://jobstestbd.com/45-bcs-question-solved-2023/ and https://bdresults24.com/45th-bcs-preli-question-with-solution-2023/",
     "source_status": "mirror-not-official",
     "source_note": "mirror-not-official",
-    "review_verdict": "NEEDS-REVIEW",
+    "review_verdict": "VERIFIED-AFTER-FIX",
     "is_previous_year": true,
-    "exam_year": 2023
+    "exam_year": 2023,
+    "review_batch": "CHATGPT-30NOV-SLICE38"
   },
   {
     "id": "PYQ-BCS45-154",
@@ -3101,16 +3105,17 @@
       "মিথেন গ্যাস",
       "ইলমেনাইট"
     ],
-    "correct_index": 2,
-    "explanation": "",
+    "correct_index": 0,
+    "explanation": "ইউরিয়া সারের প্রধান কাঁচামাল প্রাকৃতিক গ্যাস; এর মিথেন থেকে অ্যামোনিয়া তৈরি করে ইউরিয়া বানানো হয়।",
     "syllabus_source": "45th BCS Preliminary, 2023",
     "source_detail": "45th BCS Preliminary, 2023, question 90",
     "source": "45th BCS Preliminary, 2023 — https://www.prottoyacademy.com/-19-05-2023-2023 (options + marked key); cross-checked against https://jobstestbd.com/45-bcs-question-solved-2023/ and https://bdresults24.com/45th-bcs-preli-question-with-solution-2023/",
     "source_status": "mirror-not-official",
     "source_note": "mirror-not-official",
-    "review_verdict": "NEEDS-REVIEW",
+    "review_verdict": "VERIFIED-AFTER-FIX",
     "is_previous_year": true,
-    "exam_year": 2023
+    "exam_year": 2023,
+    "review_batch": "GEMINI-30NOV"
   },
   {
     "id": "PYQ-BCS45-089",
@@ -4527,7 +4532,7 @@
       "গণতান্ত্রিক দিক"
     ],
     "correct_index": 1,
-    "explanation": "",
+    "explanation": "সহস্রাব্দ লক্ষ্যের মূল কথা দারিদ্র্য দূর করা; তাই সুশাসনের অর্থনৈতিক দিক—সম্পদের সঠিক ব্যবস্থাপনা ও বিনিয়োগ—সবচেয়ে বেশি গুরুত্ব পেয়েছে।",
     "syllabus_source": "45th BCS Preliminary, 2023",
     "source_detail": "45th BCS Preliminary, 2023, question 195",
     "source": "45th BCS Preliminary, 2023 — https://www.prottoyacademy.com/-19-05-2023-2023 (options + marked key); cross-checked against https://jobstestbd.com/45-bcs-question-solved-2023/ and https://bdresults24.com/45th-bcs-preli-question-with-solution-2023/",

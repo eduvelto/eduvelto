@@ -6,7 +6,7 @@
   "examBn": "বিসিএস",
   "subject": "English",
   "subjectBn": "ইংরেজি",
-  "count": 539,
+  "count": 540,
   "questions": [
     {
       "id": "JOBQ-D031",
@@ -13443,6 +13443,33 @@
       ],
       "correctLetter": "B",
       "explanation": "Desdemona শেকসপিয়রের ‘Othello’ নাটকের চরিত্র (প্রশ্নে নামটি ভেঙে ছাপা হয়েছে)।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-068",
+      "questionText": "Identify the correctly spelt word.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Horroscope"
+        },
+        {
+          "letter": "B",
+          "text": "Pneumonia"
+        },
+        {
+          "letter": "C",
+          "text": "Occassion"
+        },
+        {
+          "letter": "D",
+          "text": "Embarass"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘Horroscope’ ভুল বানান; শুদ্ধ বানান ‘Horoscope’। Pneumonia শুদ্ধ।",
       "topic": "English",
       "difficulty": "medium",
       "source": "45th BCS Preliminary, 2023"

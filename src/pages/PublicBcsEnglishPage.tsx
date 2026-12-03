@@ -33,9 +33,6 @@ import {
   type PublicBcsTopic,
 } from '../lib/publicBcsEnglish';
 
-/** The verified-batch label, shown on every practice view. */
-const VERIFIED_BADGE_BN = 'যাচাইকৃত প্রশ্ন — BCS ইংরেজি ব্যাচ ১';
-const VERIFIED_BADGE_EN = 'Verified questions — BCS English Batch 1';
 
 /** The first published practice-bundle doc ID per category (login-gated). */
 const PRACTICE_BUNDLE_BY_CATEGORY: Record<PublicBcsCategory, string> = {
@@ -222,11 +219,6 @@ function Hub() {
           ? 'বিসিএস প্রিলিমিনারি পরীক্ষায় ইংরেজি ভাষা ও সাহিত্য বিষয়ে ৩৫ নম্বর থাকে। এই পাতায় সেই প্রস্তুতির জন্য অনুশীলন প্রশ্ন আছে। প্রশ্নগুলো নতুন করে লেখা অনুশীলন প্রশ্ন — কোনোটাই বিগত বছরের প্রশ্ন নয়। প্রতিটি প্রশ্নের সঙ্গে সঠিক উত্তর ও ব্যাখ্যা দেওয়া আছে, তাই লগইন না করেই এখান থেকে পড়া যায়।'
           : 'In the BCS Preliminary exam, English Language & Literature carries 35 marks. This page has practice questions for that preparation. These are newly written practice questions — none of them is a previous-year question. Every question shows its correct answer and explanation, so you can study here without logging in.'}
       </p>
-      <p style={{ margin: '0 0 16px' }}>
-        <Chip tone="gold">
-          {lang === 'bn' ? VERIFIED_BADGE_BN : VERIFIED_BADGE_EN}
-        </Chip>
-      </p>
 
       {/* Day 4 (1 Dec 2026): Eduvelto's own YouTube Short on this
           exact topic — lazy-load embed, no autoplay. */}
@@ -348,11 +340,6 @@ function CategoryPage({ category }: { category: PublicBcsCategory }) {
           { label: lang === 'bn' ? crumbBn[category] : crumbEn[category] },
         ]}
       />
-      <p style={{ margin: '0 0 16px' }}>
-        <Chip tone="gold">
-          {lang === 'bn' ? VERIFIED_BADGE_BN : VERIFIED_BADGE_EN}
-        </Chip>
-      </p>
       <p style={{ fontSize: 16, lineHeight: 1.75 }}>
         {lang === 'bn' ? meta.introBn : meta.introEn}
       </p>

@@ -1629,23 +1629,24 @@
     "subject_canonical": "mathematics",
     "topic": "mathematics",
     "difficulty": "medium",
-    "question": "The range of f(x) = 1/x+1 is:",
+    "question": "The range of f(x) = 1/(x+1) is:",
     "options": [
       "R /{0}",
       "x >-1",
       "x < -1",
       "R /{ -1}"
     ],
-    "correct_index": 1,
-    "explanation": "",
+    "correct_index": 0,
+    "explanation": "f(x)=1/(x+1) হলে x+1≠0 বলে y কখনো 0 হয় না; রেঞ্জ R∖{0}।",
     "syllabus_source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)",
     "source_detail": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS, Job ID 10202), Set B, printed Q69",
     "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS, Job ID 10202) — transcribed solution page: https://jobstestbd.com/9-bank-officer-mcq-question-solved-2025/",
     "source_status": "mirror-not-official",
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
-    "review_verdict": "NEEDS-REVIEW",
+    "review_verdict": "VERIFIED-AFTER-FIX",
     "is_previous_year": true,
-    "exam_year": 2025
+    "exam_year": 2025,
+    "review_batch": "CHATGPT-30NOV-SLICE34"
   },
   {
     "id": "PYQ-BANK-2025G-070",
@@ -1835,16 +1836,17 @@
       "Controlled free trade",
       "Unilateral trade"
     ],
-    "correct_index": 0,
-    "explanation": "",
+    "correct_index": 2,
+    "explanation": "বাংলাদেশ বদ্ধ বাণিজ্যনীতি অনুসরণ করে না; তার বাণিজ্যনীতি নিয়ন্ত্রিত মুক্ত বাণিজ্য।",
     "syllabus_source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)",
     "source_detail": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS, Job ID 10202), Set B, printed Q77",
     "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS, Job ID 10202) — transcribed solution page: https://jobstestbd.com/9-bank-officer-mcq-question-solved-2025/",
     "source_status": "mirror-not-official",
     "source_note": "mirror-not-official: no official question paper or official answer key is published by Bangladesh Bank/BSCS, NTRCA or DPE; questions and keys transcribed from a third-party solution site (jobstestbd.com); answers are that site's own solutions, NOT an official key. NEEDS-REVIEW.",
-    "review_verdict": "NEEDS-REVIEW",
+    "review_verdict": "VERIFIED-AFTER-FIX",
     "is_previous_year": true,
-    "exam_year": 2025
+    "exam_year": 2025,
+    "review_batch": "CHATGPT-30NOV-SLICE34"
   },
   {
     "id": "PYQ-BANK-2025G-078",

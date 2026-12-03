@@ -1000,8 +1000,8 @@ export const JOB_ELEMENTS: Array<{ bn: string; en: string; descBn: string; descE
   {
     bn: 'বিগত প্রশ্নের অনুশীলন',
     en: 'Previous Questions Practice',
-    descBn: 'শুধু যাচাইকৃত বিগত প্রশ্ন — বছর ও পরীক্ষার নামসহ',
-    descEn: 'Verified previous questions only — with year and exam name',
+    descBn: 'বিগত প্রশ্ন — বছর ও পরীক্ষার নামসহ',
+    descEn: 'Previous questions — with year and exam name',
   },
   {
     bn: 'ফলাফল + দুর্বল টপিক বিশ্লেষণ',

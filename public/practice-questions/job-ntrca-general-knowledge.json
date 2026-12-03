@@ -6,7 +6,7 @@
   "examBn": "এনটিআরসিএ",
   "subject": "general-knowledge",
   "subjectBn": "general-knowledge",
-  "count": 207,
+  "count": 209,
   "questions": [
     {
       "id": "PYQ-NTRCA18-COL-076",
@@ -355,6 +355,33 @@
       ],
       "correctLetter": "C",
       "explanation": "অতিবেগুনি রশ্মি সূর্য থেকে আসে।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-COL-090",
+      "questionText": "কম্পিউটার শব্দের অর্থ কি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "হিসাবকারী যন্ত্র"
+        },
+        {
+          "letter": "B",
+          "text": "গণনাকারী যন্ত্র"
+        },
+        {
+          "letter": "C",
+          "text": "পরীক্ষার যন্ত্র"
+        },
+        {
+          "letter": "D",
+          "text": "বিমান চালানোর যন্ত্র"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "computer শব্দের অর্থ গণনাকারী যন্ত্র; হিসাবকারী যন্ত্র মানে calculator।",
       "topic": "general-knowledge",
       "difficulty": "medium",
       "source": "18th NTRCA Preliminary Exam, College Level, 15 March 2024"
@@ -1138,6 +1165,33 @@
       ],
       "correctLetter": "D",
       "explanation": "পালাউ প্রশান্ত মহাসাগরীয় দ্বীপরাষ্ট্র, ওশেনিয়া মহাদেশের অন্তর্ভুক্ত।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"
+    },
+    {
+      "id": "PYQ-NTRCA18-SCH2-097",
+      "questionText": "বিশ্বস্বাস্থ্য সংস্থা (WHO) বাংলাদেশকে কোন রোগ মুক্ত ঘোষণা করেছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পোলিও"
+        },
+        {
+          "letter": "B",
+          "text": "ফাইলেরিয়া"
+        },
+        {
+          "letter": "C",
+          "text": "কালাজ্বর"
+        },
+        {
+          "letter": "D",
+          "text": "সবগুলো"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "পোলিওমুক্ত ২০১৪, ফাইলেরিয়া নির্মূল মে ২০২৩, কালাজ্বর নির্মূল অক্টোবর ২০২৩ — তিনটিই WHO-স্বীকৃত; তাই ‘সবগুলো’।",
       "topic": "general-knowledge",
       "difficulty": "medium",
       "source": "18th NTRCA Preliminary Exam, School Level-2, 15 March 2024"

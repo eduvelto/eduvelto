@@ -99,7 +99,7 @@ export default function JobSubjectPage() {
               {t({ bn: 'ব্যাকরণ, শব্দভান্ডার ও রিডিং — সম্পূর্ণ বিনামূল্যে।', en: 'Grammar, vocabulary and reading — completely free.' })}
             </p>
             <Link to="/jobs/bcs/practice/english" style={{ fontWeight: 600 }}>
-              {t({ bn: 'যাচাইকৃত প্রশ্নের অনুশীলন →', en: 'Practise the verified questions →' })}
+              {t({ bn: 'অনুশীলন করুন →', en: 'Practise →' })}
             </Link>
           </Card>
         </Reveal>

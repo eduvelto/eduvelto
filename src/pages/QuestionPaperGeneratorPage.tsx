@@ -1046,10 +1046,10 @@ export default function QuestionPaperGeneratorPage() {
   return (
     <PageShell titleBn="প্রশ্নপত্র জেনারেটর" titleEn="Question Paper Generator" wide className="ev-qpg-theme">
       <AlertBox tone="info">
-        অনুশীলন প্রশ্ন: MCQ (যাচাইকৃত BCS ইংরেজি + একাডেমিক, Class 6–12) ও সৃজনশীল (CQ) প্রশ্ন
-        (Class 9–12)। Class 6–8 + মাদ্রাসার বই সংগ্রহ ও যাচাই চলছে; যাচাই শেষে অধ্যায়ভিত্তিক প্রশ্ন এখানে
+        অনুশীলন প্রশ্ন: MCQ (BCS ইংরেজি + একাডেমিক, Class 6–12) ও সৃজনশীল (CQ) প্রশ্ন
+        (Class 9–12)। Class 6–8 + মাদ্রাসার বই সংগ্রহ চলছে; অধ্যায়ভিত্তিক প্রশ্ন এখানে
         যোগ হবে। একাডেমিক প্রশ্নগুলো NCTB পাঠভিত্তিক অনুশীলন প্রশ্ন (বোর্ড প্রশ্ন নয়)।{' '}
-        <Link to="/jobs/bcs/practice/english">যাচাইকৃত BCS প্রশ্ন দেখুন</Link>
+        <Link to="/jobs/bcs/practice/english">BCS প্রশ্ন দেখুন</Link>
       </AlertBox>
       <p style={{ fontSize: 13, color: '#555', margin: '12px 0 4px' }}>
         ফ্রি: প্রতি মাসে {QPG_FREE_MONTHLY_LIMIT}টি পেপার (এই মাসে ব্যবহার {usage.used}/{usage.limit}
@@ -1214,13 +1214,13 @@ export default function QuestionPaperGeneratorPage() {
                 </p>
                 <p style={{ fontSize: 12, color: '#666', margin: '0 0 8px' }}>উৎস: {t.patternSourceBn}</p>
                 <p style={{ fontSize: 13, margin: '0 0 8px' }}>
-                  যাচাইকৃত প্রশ্ন আছে: <strong>{t.totalVerifiedAvailable}টি</strong> / দরকার {t.questionCount}টি
+                  প্রশ্ন আছে: <strong>{t.totalVerifiedAvailable}টি</strong> / দরকার {t.questionCount}টি
                   {shortfall > 0 ? ` — আরও ${shortfall}টি বাকি। পূর্ণাঙ্গ মডেল টেস্ট বানাতে প্রশ্ন বানানো হবে না।` : ''}
                 </p>
                 <div style={{ fontSize: 13, marginBottom: 8 }}>
                   {t.subjects.map((s) => (
                     <div key={s.nameEn}>
-                      {s.nameBn}: প্যাটার্ন {s.marks} • যাচাইকৃত {s.verifiedAvailable}টি
+                      {s.nameBn}: প্যাটার্ন {s.marks} • {s.verifiedAvailable}টি
                     </div>
                   ))}
                 </div>
@@ -1256,7 +1256,7 @@ export default function QuestionPaperGeneratorPage() {
             </div>
           ))}
 
-          <h3 style={{ margin: '12px 0 8px', fontSize: 15 }}>বিষয়ভিত্তিক সেকশন পেপার (যাচাইকৃত প্রশ্ন দিয়ে)</h3>
+          <h3 style={{ margin: '12px 0 8px', fontSize: 15 }}>বিষয়ভিত্তিক সেকশন পেপার</h3>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 10 }}>
             {jobExam.subjects.map((s) => (
               <Button
@@ -1270,19 +1270,19 @@ export default function QuestionPaperGeneratorPage() {
                   setOverrides({});
                 }}
               >
-                {s.nameBn} ({s.verifiedAvailable}টি যাচাইকৃত)
+                {s.nameBn} ({s.verifiedAvailable}টি প্রশ্ন)
               </Button>
             ))}
           </div>
           {jobAvailable.length === 0 ? (
             <AlertBox tone="info">
-              এই বিষয়ের যাচাইকৃত প্রশ্ন এখনো তৈরি হয়নি — পূর্ণাঙ্গ বা সেকশন পেপার কোনোটাই বানানো যাবে না।
+              এই বিষয়ের প্রশ্ন এখনো তৈরি হয়নি — পূর্ণাঙ্গ বা সেকশন পেপার কোনোটাই বানানো যাবে না।
               প্রশ্ন বানিয়ে ঘাটতি পূরণ করা হবে না।
             </AlertBox>
           ) : (
             <div>
               <label style={{ fontSize: 13 }}>
-                প্রশ্ন সংখ্যা (সর্বোচ্চ {jobAvailable.length}টি যাচাইকৃত; {jobExam.nameBn} প্যাটার্নে এই বিষয়ে{' '}
+                প্রশ্ন সংখ্যা (সর্বোচ্চ {jobAvailable.length}টি; {jobExam.nameBn} প্যাটার্নে এই বিষয়ে{' '}
                 {jobSubject.marks}টি):
                 <ClearableNumberInput
                   value={jobCount}
@@ -1303,7 +1303,7 @@ export default function QuestionPaperGeneratorPage() {
                   সেকশন পেপার তৈরি করুন ({Math.min(jobCount, jobAvailable.length)}টি প্রশ্ন)
                 </Button>{' '}
                 <Button variant="outline" disabled>
-                  পূর্ণাঙ্গ মডেল টেস্ট ({jobExam.questionCount} প্রশ্ন) — যাচাইকৃত প্রশ্ন অপর্যাপ্ত
+                  পূর্ণাঙ্গ মডেল টেস্ট ({jobExam.questionCount} প্রশ্ন) — প্রশ্ন অপর্যাপ্ত
                 </Button>
               </div>
             </div>
@@ -1369,7 +1369,7 @@ export default function QuestionPaperGeneratorPage() {
                           const sel = chapters.filter((c) => chapterIds.includes(c.id));
                           const mcq = sel.reduce((sum, c) => sum + c.verifiedCount, 0);
                           const cq = sel.reduce((sum, c) => sum + (c.cqVerifiedCount ?? 0), 0);
-                          return ` — ${bcsOnlySelection ? 'যাচাইকৃত' : 'অনুশীলন'} ${mcq}টি প্রশ্ন${cq > 0 ? ` • ${cq}টি সৃজনশীল (CQ)` : ''}`;
+                          return ` — ${bcsOnlySelection ? 'BCS ইংরেজি' : 'অনুশীলন'} ${mcq}টি প্রশ্ন${cq > 0 ? ` • ${cq}টি সৃজনশীল (CQ)` : ''}`;
                         })()
                       : ''}
                     {' · '}
@@ -1414,7 +1414,7 @@ export default function QuestionPaperGeneratorPage() {
                           checked={chapterIds.includes(ch.id)}
                           onChange={() => toggleChapter(ch.id)}
                         />{' '}
-                        <strong>{ch.nameBn}</strong> — {ch.id === QPG_VERIFIED_CHAPTER_ID ? 'যাচাইকৃত' : 'অনুশীলন'} {ch.verifiedCount}টি প্রশ্ন
+                        <strong>{ch.nameBn}</strong> — {ch.id === QPG_VERIFIED_CHAPTER_ID ? 'BCS ইংরেজি' : 'অনুশীলন'} {ch.verifiedCount}টি প্রশ্ন
                         {(ch.cqVerifiedCount ?? 0) > 0
                           ? ` • ${(ch.cqVerifiedCount ?? 0)}টি সৃজনশীল (CQ)`
                           : ''}
@@ -1608,13 +1608,13 @@ export default function QuestionPaperGeneratorPage() {
               happens here by ticking, and in the paper setup below). */}
           {chapterIds.length > 0 ? (
             <Card style={{ marginBottom: 16 }}>
-              <h2 style={{ margin: '0 0 8px', fontSize: 16 }}>৬. প্রশ্ন বাছুন ({bcsOnlySelection ? 'যাচাইকৃত' : 'অনুশীলন'} প্রশ্ন)</h2>
+              <h2 style={{ margin: '0 0 8px', fontSize: 16 }}>৬. প্রশ্ন বাছুন ({bcsOnlySelection ? 'BCS ইংরেজি' : 'অনুশীলন'} প্রশ্ন)</h2>
               <p style={{ fontSize: 13, color: '#555', margin: '0 0 10px' }}>
-                এই অধ্যায়ের সব {bcsOnlySelection ? 'যাচাইকৃত' : 'অনুশীলন'} প্রশ্ন আগেই নির্বাচিত — যেটা লাগবে না, তার টিক উঠিয়ে দিন।
+                এই অধ্যায়ের সব {bcsOnlySelection ? 'BCS ইংরেজি' : 'অনুশীলন'} প্রশ্ন আগেই নির্বাচিত — যেটা লাগবে না, তার টিক উঠিয়ে দিন।
                 নম্বর / কাঠিন্য আগেভাগে ঠিক করতে হয় না; পেপারের সেটআপ নিচে বদলানো যায়।
               </p>
               <label style={{ fontSize: 13, display: 'block', marginBottom: 10 }}>
-                টপিক / প্রশ্ন খুঁজুন (শুধু {bcsOnlySelection ? 'যাচাইকৃত' : 'অনুশীলন'} প্রশ্নের ভেতরে)
+                টপিক / প্রশ্ন খুঁজুন (শুধু {bcsOnlySelection ? 'BCS ইংরেজি' : 'অনুশীলন'} প্রশ্নের ভেতরে)
                 <input
                   type="text"
                   value={searchText}
@@ -1675,8 +1675,8 @@ export default function QuestionPaperGeneratorPage() {
               </div>
               <p style={{ fontSize: 12, color: '#666', margin: '0 0 10px' }}>
                 স্মার্ট ফিল্টার: বোর্ড/টেস্ট/পুনরাবৃত্ত বোর্ড/একাধিক স্কুলের প্রশ্নের ফিল্টার বন্ধ আছে —
-                যাচাইকৃত বোর্ড প্রশ্ন এখনো ০টি, তাই কোনো প্রশ্নকে বোর্ড প্রশ্ন বলে দেখানো হয় না। পাঠ্যবই
-                (Textbook-only) ও গাইড (Guide-only) ফিল্টারও বন্ধ — যাচাইকৃত পাঠ্যবই/গাইড প্রশ্ন এখনো ০টি।
+                বোর্ড প্রশ্ন এখনো ০টি, তাই কোনো প্রশ্নকে বোর্ড প্রশ্ন বলে দেখানো হয় না। পাঠ্যবই
+                (Textbook-only) ও গাইড (Guide-only) ফিল্টারও বন্ধ — পাঠ্যবই/গাইড প্রশ্ন এখনো ০টি।
                 জ্ঞানের স্তর ও ধরন এখনো ট্যাগ করা হয়নি — ট্যাগ এলে এই ফিল্টারগুলো চালু হবে।
               </p>
               {selection.reasonsBn.map((r) => (
@@ -1687,7 +1687,7 @@ export default function QuestionPaperGeneratorPage() {
               {availableQuestions.length > 0 ? (
                 <div>
                   <p style={{ fontSize: 13 }}>
-                    {bcsOnlySelection ? 'যাচাইকৃত' : 'অনুশীলন'} প্রশ্ন পাওয়া গেছে {selection.available}টি — নির্বাচিত {selectedQuestions.length}টি।
+                    {bcsOnlySelection ? 'BCS ইংরেজি' : 'অনুশীলন'} প্রশ্ন পাওয়া গেছে {selection.available}টি — নির্বাচিত {selectedQuestions.length}টি।
                     প্রতিটি প্রশ্নে “ভুল জানান” বোতাম আছে।
                   </p>
                   <div style={{ display: 'flex', gap: 8, marginBottom: 10 }}>
@@ -1845,7 +1845,7 @@ export default function QuestionPaperGeneratorPage() {
                       {replacingId === q.id ? (
                         <div style={{ marginTop: 8, paddingLeft: 24 }}>
                           <p style={{ fontSize: 12, color: '#666', margin: '0 0 6px' }}>
-                            এই প্রশ্নের বদলে নিচের {bcsOnlySelection ? 'যাচাইকৃত' : 'অনুশীলন'} প্রশ্নগুলোর একটি নিন — বাছলেই একই জায়গায় বদলে
+                            এই প্রশ্নের বদলে নিচের {bcsOnlySelection ? 'BCS ইংরেজি' : 'অনুশীলন'} প্রশ্নগুলোর একটি নিন — বাছলেই একই জায়গায় বদলে
                             যাবে (সংরক্ষিত হবে)। বদলানোর মতো{' '}
                             {
                               availableQuestions.filter(
@@ -1897,7 +1897,7 @@ export default function QuestionPaperGeneratorPage() {
                           {availableQuestions.filter(
                             (c) => c.id !== q.id && !selectedIds.includes(c.id),
                           ).length === 0 ? (
-                            <p style={{ fontSize: 13 }}>বদলানোর মতো আর কোনো {bcsOnlySelection ? 'যাচাইকৃত' : 'অনুশীলন'} প্রশ্ন নেই।</p>
+                            <p style={{ fontSize: 13 }}>বদলানোর মতো আর কোনো {bcsOnlySelection ? 'BCS ইংরেজি' : 'অনুশীলন'} প্রশ্ন নেই।</p>
                           ) : null}
                         </div>
                       ) : null}
@@ -2271,7 +2271,7 @@ export default function QuestionPaperGeneratorPage() {
           <h2 style={{ margin: '0 0 8px', fontSize: 16 }}>Smart Engine — প্রশ্নপত্র তৈরি হচ্ছে</h2>
           <ol style={{ fontSize: 14, margin: 0, paddingLeft: 20 }}>
             <li>
-              {genProgress.phase === 'selecting' ? '⏳' : '✓'} {stream === 'job_admission' ? 'যাচাইকৃত' : 'অনুশীলন'} প্রশ্ন বাছাই
+              {genProgress.phase === 'selecting' ? '⏳' : '✓'} {stream === 'job_admission' ? 'চাকরি ও ভর্তি' : 'অনুশীলন'} প্রশ্ন বাছাই
               {genProgress.phase === 'selecting' ? ' — চলছে…' : ''}
             </li>
             <li>
@@ -2319,7 +2319,7 @@ export default function QuestionPaperGeneratorPage() {
             <p style={{ fontSize: 12, color: '#666', margin: '0 0 10px' }}>
               পেপারটি {editorSections.length}টি বিভাগে ভাগ করা — প্রতিটি বিভাগের শিরোনাম / ধরন / প্রতি
               প্রশ্নের নম্বর / উত্তর দিতে হবে আলাদা করে বদলানো যায়; পূর্ণমান স্বয়ংক্রিয়ভাবে হিসাব হয়
-              (বিভাগের প্রশ্ন × প্রতি প্রশ্নের নম্বর)। প্রশ্ন যোগ করা যায় শুধু {stream === 'job_admission' ? 'যাচাইকৃত' : 'অনুশীলন'} অতিরিক্ত প্রশ্ন থেকে।
+              (বিভাগের প্রশ্ন × প্রতি প্রশ্নের নম্বর)। প্রশ্ন যোগ করা যায় শুধু {stream === 'job_admission' ? 'চাকরি ও ভর্তি' : 'অনুশীলন'} অতিরিক্ত প্রশ্ন থেকে।
               নিচের সব পরিবর্তন “প্রয়োগ করুন” চাপলে পেপারে আসবে।
             </p>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
@@ -2449,8 +2449,8 @@ export default function QuestionPaperGeneratorPage() {
                     <p style={{ fontSize: 13 }}>
                       এই বিভাগে এখনো কোনো প্রশ্ন নেই —{' '}
                       {secExtras.length > 0
-                        ? `নিচের ${stream === 'job_admission' ? 'যাচাইকৃত' : 'অনুশীলন'} অতিরিক্ত প্রশ্ন থেকে যোগ করুন।`
-                        : `এই ধরনের ${stream === 'job_admission' ? 'যাচাইকৃত' : 'অনুশীলন'} প্রশ্ন এখনো তৈরি হয়নি।`}
+                        ? `নিচের ${stream === 'job_admission' ? 'চাকরি ও ভর্তি' : 'অনুশীলন'} অতিরিক্ত প্রশ্ন থেকে যোগ করুন।`
+                        : `এই ধরনের ${stream === 'job_admission' ? 'চাকরি ও ভর্তি' : 'অনুশীলন'} প্রশ্ন এখনো তৈরি হয়নি।`}
                     </p>
                   ) : null}
                   {secQuestions.map((q) => {
@@ -2494,7 +2494,7 @@ export default function QuestionPaperGeneratorPage() {
                         {paperReplacingId === q.id ? (
                           <div style={{ marginTop: 6 }}>
                             <p style={{ fontSize: 12, color: '#666', margin: '0 0 6px' }}>
-                              এই প্রশ্নের বদলে নিচের {stream === 'job_admission' ? 'যাচাইকৃত' : 'অনুশীলন'} প্রশ্নগুলোর একটি নিন — বাছলেই একই জায়গায়
+                              এই প্রশ্নের বদলে নিচের {stream === 'job_admission' ? 'চাকরি ও ভর্তি' : 'অনুশীলন'} প্রশ্নগুলোর একটি নিন — বাছলেই একই জায়গায়
                               বদলে যাবে। এই বিভাগের ধরন (
                               {QPG_SECTION_TYPES.find((t) => t.id === sec.type)?.nameBn}) অনুযায়ী বদলানোর
                               মতো {secExtras.length}টি প্রশ্ন আছে।
@@ -2526,7 +2526,7 @@ export default function QuestionPaperGeneratorPage() {
                             ) : null}
                             {secExtras.length === 0 ? (
                               <p style={{ fontSize: 13 }}>
-                                বদলানোর মতো আর কোনো {stream === 'job_admission' ? 'যাচাইকৃত' : 'অনুশীলন'} প্রশ্ন নেই।{' '}
+                                বদলানোর মতো আর কোনো {stream === 'job_admission' ? 'চাকরি ও ভর্তি' : 'অনুশীলন'} প্রশ্ন নেই।{' '}
                                 <Link to="/contribute">যাচাইয়ের জন্য নিজের প্রশ্ন জমা দিন</Link>।
                               </p>
                             ) : null}
@@ -2536,11 +2536,11 @@ export default function QuestionPaperGeneratorPage() {
                     );
                   })}
                   <h4 style={{ margin: '10px 0 6px', fontSize: 14 }}>
-                    অতিরিক্ত বিকল্প ({stream === 'job_admission' ? 'যাচাইকৃত' : 'অনুশীলন'} — পেপারে নেই): {secExtras.length}টি
+                    অতিরিক্ত বিকল্প ({stream === 'job_admission' ? 'চাকরি ও ভর্তি' : 'অনুশীলন'} — পেপারে নেই): {secExtras.length}টি
                   </h4>
                   {secExtras.length === 0 ? (
                     <p style={{ fontSize: 13 }}>
-                      আর কোনো {stream === 'job_admission' ? 'যাচাইকৃত' : 'অনুশীলন'} অতিরিক্ত প্রশ্ন নেই — এই ধরনের সব {stream === 'job_admission' ? 'যাচাইকৃত' : 'অনুশীলন'} প্রশ্নই পেপারে আছে।{' '}
+                      আর কোনো {stream === 'job_admission' ? 'চাকরি ও ভর্তি' : 'অনুশীলন'} অতিরিক্ত প্রশ্ন নেই — এই ধরনের সব {stream === 'job_admission' ? 'চাকরি ও ভর্তি' : 'অনুশীলন'} প্রশ্নই পেপারে আছে।{' '}
                       <Link to="/contribute">যাচাইয়ের জন্য নিজের প্রশ্ন জমা দিন</Link>।
                     </p>
                   ) : (

@@ -114,8 +114,8 @@ function NursingPatternSection({ courseSlug }: { courseSlug: string }) {
         </h2>
         <p style={{ margin: '0 0 10px', lineHeight: 1.8 }}>
           {t({
-            bn: `অনুশীলন মক (${mock.questionCount} প্রশ্ন, ${mock.timeMinutes} মিনিট, অফিসিয়াল অনুপাতে) — সব প্রশ্ন অনুশীলন-খসড়া, যাচাই হয়নি। পূর্ণ ১০০ প্রশ্নের অফিসিয়াল মক ব্যাংক পূর্ণ হলে আসবে।`,
-            en: `Practice mock (${mock.questionCount} questions, ${mock.timeMinutes} minutes, in the official proportions) — all questions are practice drafts, not verified. The full 100-question official mock will come once the bank is complete.`,
+            bn: `অনুশীলন মক (${mock.questionCount} প্রশ্ন, ${mock.timeMinutes} মিনিট, অফিসিয়াল অনুপাতে) — পূর্ণ ১০০ প্রশ্নের অফিসিয়াল মক ব্যাংক পূর্ণ হলে আসবে।`,
+            en: `Practice mock (${mock.questionCount} questions, ${mock.timeMinutes} minutes, in the official proportions) — the full 100-question official mock will come once the bank is complete.`,
           })}
         </p>
         <p style={{ margin: 0, display: 'flex', flexWrap: 'wrap', gap: 8 }}>
@@ -197,8 +197,8 @@ export default function AdmissionUnitPage() {
           </h2>
           <p style={{ margin: '0 0 10px', lineHeight: 1.8 }}>
             {t({
-              bn: 'যাচাইকৃত প্রশ্ন দিয়ে ফ্রি কুইজ খেলুন, আর সিলেবাস-ভিত্তিক মক ও সাম্প্রতিক প্রশ্ন দেখুন — সবই চাকরির প্রস্তুতির পাতায়।',
-              en: 'Play the free quiz with verified questions, and see the syllabus-based mock and recent questions — all on the job preparation pages.',
+              bn: 'ফ্রি কুইজ খেলুন, আর সিলেবাস-ভিত্তিক মক ও সাম্প্রতিক প্রশ্ন দেখুন — সবই চাকরির প্রস্তুতির পাতায়।',
+              en: 'Play the free quiz, and see the syllabus-based mock and recent questions — all on the job preparation pages.',
             })}
           </p>
           <p style={{ margin: 0, display: 'flex', flexWrap: 'wrap', gap: 8 }}>

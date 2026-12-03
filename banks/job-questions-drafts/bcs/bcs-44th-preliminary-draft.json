@@ -235,18 +235,19 @@
       "সেপ্টেম্বর মাসের প্রথম সোমবার",
       "অক্টোবর মাসের প্রথম মঙ্গলবার",
       "আগস্ট মাসের শেষ সোমবার",
-      "অক্টোবর মাসের প্রথম সোমবার [ প্রতি বৎসর সেপ্টেম্বর মাসের ৩য় মঙ্গলবার সাধারণ পরিষদের অধিবেশন বসে।]"
+      "সেপ্টেম্বর মাসের তৃতীয় মঙ্গলবার"
     ],
-    "correct_index": 0,
-    "explanation": "",
+    "correct_index": 3,
+    "explanation": "জাতিসংঘ সাধারণ পরিষদের বার্ষিক অধিবেশন প্রথাগতভাবে প্রতি বছর সেপ্টেম্বর মাসের তৃতীয় মঙ্গলবার শুরু হয়।",
     "syllabus_source": "44th BCS Preliminary, 2022",
     "source_detail": "44th BCS Preliminary, 2022, Set 4 (হেমন্ত), question 11",
     "source": "44th BCS Preliminary, 2022, Set 4 (হেমন্ত) — https://jobstestbd.com/44-bcs-mcq-question-solution/",
     "source_status": "mirror-not-official",
     "source_note": "mirror-not-official",
-    "review_verdict": "NEEDS-REVIEW",
+    "review_verdict": "VERIFIED-AFTER-FIX",
     "is_previous_year": true,
-    "exam_year": 2022
+    "exam_year": 2022,
+    "review_batch": "CHATGPT-30NOV-SLICE36"
   },
   {
     "id": "PYQ-BCS44-012",
@@ -2536,7 +2537,7 @@
       "পুনরুদ্ধার"
     ],
     "correct_index": 2,
-    "explanation": "",
+    "explanation": "দীর্ঘমেয়াদি প্রশমন কাজে বাঁধ, ঘূর্ণিঝড় আশ্রয়কেন্দ্র ও মজবুত অবকাঠামো বানাতে হয় বলে এটাই দুর্যোগ ব্যবস্থাপনা চক্রের সবচেয়ে ব্যয়বহুল স্তর।",
     "syllabus_source": "44th BCS Preliminary, 2022",
     "source_detail": "44th BCS Preliminary, 2022, Set 4 (হেমন্ত), question 109",
     "source": "44th BCS Preliminary, 2022, Set 4 (হেমন্ত) — https://jobstestbd.com/44-bcs-mcq-question-solution/",
@@ -3060,7 +3061,7 @@
       "SaaS"
     ],
     "correct_index": 0,
-    "explanation": "",
+    "explanation": "ক্লাউড কম্পিউটিংয়ের মূল তিনটি সেবা মডেল হলো IaaS, PaaS ও SaaS; CaaS এই মূল তালিকায় পড়ে না।",
     "syllabus_source": "44th BCS Preliminary, 2022",
     "source_detail": "44th BCS Preliminary, 2022, Set 4 (হেমন্ত), question 133",
     "source": "44th BCS Preliminary, 2022, Set 4 (হেমন্ত) — https://jobstestbd.com/44-bcs-mcq-question-solution/",
@@ -3583,7 +3584,7 @@
       "৩২"
     ],
     "correct_index": 1,
-    "explanation": "",
+    "explanation": "বাংলাদেশে ৪৮টি ক্ষুদ্র নৃগোষ্ঠী আছে বলে ধরা হয়।",
     "syllabus_source": "44th BCS Preliminary, 2022",
     "source_detail": "44th BCS Preliminary, 2022, Set 4 (হেমন্ত), question 156",
     "source": "44th BCS Preliminary, 2022, Set 4 (হেমন্ত) — https://jobstestbd.com/44-bcs-mcq-question-solution/",

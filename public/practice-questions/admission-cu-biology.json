@@ -6,7 +6,7 @@
   "examBn": "চট্টগ্রাম বিশ্ববিদ্যালয়",
   "subject": "Biology",
   "subjectBn": "জীববিজ্ঞান",
-  "count": 10,
+  "count": 25,
   "questions": [
     {
       "id": "ADMQ-CU106",
@@ -274,6 +274,411 @@
       ],
       "correctLetter": "D",
       "explanation": "অগ্ন্যাশয়ের বিটা কোষ থেকে ইনসুলিন নিঃসৃত হয়; এটি রক্তের গ্লুকোজ নিয়ন্ত্রণ করে।",
+      "topic": "মানবদেহ",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    },
+    {
+      "id": "ADMQ-CU126",
+      "questionText": "কোষের কোন অংশে বংশগত তথ্য সংরক্ষিত থাকে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সাইটোপ্লাজম"
+        },
+        {
+          "letter": "B",
+          "text": "নিউক্লিয়াস"
+        },
+        {
+          "letter": "C",
+          "text": "রাইবোজোম"
+        },
+        {
+          "letter": "D",
+          "text": "লাইসোজোম"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "নিউক্লিয়াসে ক্রোমোজোমে ডিএনএ থাকে, যা বংশগত তথ্য বহন করে।",
+      "topic": "কোষ",
+      "difficulty": "easy",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    },
+    {
+      "id": "ADMQ-CU127",
+      "questionText": "মেন্ডেলের একসংকর সংকরায়ণে F2 প্রজন্মে ফিনোটাইপ অনুপাত কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১ : ২ : ১"
+        },
+        {
+          "letter": "B",
+          "text": "৯ : ৩ : ৩ : ১"
+        },
+        {
+          "letter": "C",
+          "text": "৩ : ১"
+        },
+        {
+          "letter": "D",
+          "text": "১ : ১"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "মেন্ডেলের একসংকর সংকরায়ণে F2 প্রজন্মে প্রকট : প্রচ্ছন্ন ফিনোটাইপ অনুপাত ৩ : ১।",
+      "topic": "জিনতত্ত্ব",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    },
+    {
+      "id": "ADMQ-CU128",
+      "questionText": "মানবদেহে রক্ত জমাট বাঁধতে সাহায্য করে কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "লোহিত কণিকা"
+        },
+        {
+          "letter": "B",
+          "text": "শ্বেত কণিকা"
+        },
+        {
+          "letter": "C",
+          "text": "প্লাজমা"
+        },
+        {
+          "letter": "D",
+          "text": "অণুচক্রিকা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "অণুচক্রিকা (প্লেটলেট) ক্ষতস্থানে জমাট বাঁধিয়ে রক্তপাত বন্ধ করে।",
+      "topic": "মানবদেহ",
+      "difficulty": "easy",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    },
+    {
+      "id": "ADMQ-CU129",
+      "questionText": "মানুষের ফুসফুসে গ্যাস বিনিময় হয় কোথায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অ্যালভিওলাস"
+        },
+        {
+          "letter": "B",
+          "text": "ব্রঙ্কাস"
+        },
+        {
+          "letter": "C",
+          "text": "ট্রাকিয়া"
+        },
+        {
+          "letter": "D",
+          "text": "ডায়াফ্রাম"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ফুসফুসের বায়ুথলি অ্যালভিওলাসে রক্ত ও বায়ুর মধ্যে অক্সিজেন-কার্বন ডাইঅক্সাইড বিনিময় হয়।",
+      "topic": "মানবদেহ",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    },
+    {
+      "id": "ADMQ-CU130",
+      "questionText": "উদ্ভিদে পানি পরিবহন করে কোন কলা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ফ্লোয়েম"
+        },
+        {
+          "letter": "B",
+          "text": "প্যারেনকাইমা"
+        },
+        {
+          "letter": "C",
+          "text": "ক্যাম্বিয়াম"
+        },
+        {
+          "letter": "D",
+          "text": "জাইলেম"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "জাইলেম কলা মূল থেকে পাতায় পানি ও খনিজ লবণ পরিবহন করে।",
+      "topic": "উদ্ভিদ শারীরবিদ্যা",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    },
+    {
+      "id": "ADMQ-CU131",
+      "questionText": "উদ্ভিদে তৈরি খাদ্য পরিবহন করে কোন কলা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জাইলেম"
+        },
+        {
+          "letter": "B",
+          "text": "কর্টেক্স"
+        },
+        {
+          "letter": "C",
+          "text": "ফ্লোয়েম"
+        },
+        {
+          "letter": "D",
+          "text": "এপিডার্মিস"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ফ্লোয়েম কলা পাতায় তৈরি খাদ্য উদ্ভিদের সব অংশে পরিবহন করে।",
+      "topic": "উদ্ভিদ শারীরবিদ্যা",
+      "difficulty": "easy",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    },
+    {
+      "id": "ADMQ-CU132",
+      "questionText": "খাদ্য শৃঙ্খলে দ্বিতীয় স্তরের খাদক কারা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রাথমিক মাংসাশী"
+        },
+        {
+          "letter": "B",
+          "text": "তৃণভোজী"
+        },
+        {
+          "letter": "C",
+          "text": "উৎপাদক"
+        },
+        {
+          "letter": "D",
+          "text": "বিয়োজক"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "দ্বিতীয় স্তরের খাদক হলো প্রাথমিক মাংসাশী, যারা তৃণভোজী প্রাণী খায়।",
+      "topic": "বাস্তুতন্ত্র",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    },
+    {
+      "id": "ADMQ-CU133",
+      "questionText": "মিয়োসিস বিভাজনে ক্রোমোজোম সংখ্যা কী হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দ্বিগুণ হয়"
+        },
+        {
+          "letter": "B",
+          "text": "একই থাকে"
+        },
+        {
+          "letter": "C",
+          "text": "অর্ধেক হয়"
+        },
+        {
+          "letter": "D",
+          "text": "চারগুণ হয়"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "মিয়োসিস বিভাজনে ক্রোমোজোম একবার বিভাজিত হয়ে চারটি কোষে ছড়ায়, ফলে সংখ্যা অর্ধেক হয়।",
+      "topic": "কোষ বিভাজন",
+      "difficulty": "hard",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    },
+    {
+      "id": "ADMQ-CU134",
+      "questionText": "ছেলে সন্তানের জন্মের জন্য দায়ী ক্রোমোজোম কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "X ক্রোমোজোম"
+        },
+        {
+          "letter": "B",
+          "text": "Y ক্রোমোজোম"
+        },
+        {
+          "letter": "C",
+          "text": "২১ নম্বর ক্রোমোজোম"
+        },
+        {
+          "letter": "D",
+          "text": "১৩ নম্বর ক্রোমোজোম"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Y ক্রোমোজোমযুক্ত শুক্রাণু ডিম্বাণুকে নিষিক্ত করলে ছেলে সন্তান জন্মে।",
+      "topic": "জিনতত্ত্ব",
+      "difficulty": "hard",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    },
+    {
+      "id": "ADMQ-CU135",
+      "questionText": "মানুষের বৃক্কের কার্যকরী একক কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নিউরন"
+        },
+        {
+          "letter": "B",
+          "text": "অ্যালভিওলাস"
+        },
+        {
+          "letter": "C",
+          "text": "নেফ্রন"
+        },
+        {
+          "letter": "D",
+          "text": "ভিলাস"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "নেফ্রন বৃক্কের গাঠনিক ও কার্যকরী একক; এতে রক্ত ছেঁকে মূত্র তৈরি হয়।",
+      "topic": "মানবদেহ",
+      "difficulty": "hard",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    },
+    {
+      "id": "ADMQ-CU136",
+      "questionText": "সালোকসংশ্লেষণে নির্গত অক্সিজেন আসে কোনটি থেকে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কার্বন ডাইঅক্সাইড থেকে"
+        },
+        {
+          "letter": "B",
+          "text": "গ্লুকোজ থেকে"
+        },
+        {
+          "letter": "C",
+          "text": "মাটি থেকে"
+        },
+        {
+          "letter": "D",
+          "text": "পানি থেকে"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সালোকসংশ্লেষণে পানির অণু ভেঙে (ফটোলাইসিস) অক্সিজেন নির্গত হয়।",
+      "topic": "সালোকসংশ্লেষণ",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    },
+    {
+      "id": "ADMQ-CU137",
+      "questionText": "মানবদেহের সবচেয়ে বড় অস্থি কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "হিউমেরাস"
+        },
+        {
+          "letter": "B",
+          "text": "টিবিয়া"
+        },
+        {
+          "letter": "C",
+          "text": "ফিমার"
+        },
+        {
+          "letter": "D",
+          "text": "রেডিয়াস"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ফিমার ঊরুর হাড় এবং মানবদেহের সবচেয়ে লম্বা ও শক্ত অস্থি।",
+      "topic": "মানবদেহ",
+      "difficulty": "easy",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    },
+    {
+      "id": "ADMQ-CU138",
+      "questionText": "বাস্তুতন্ত্রের জীব উপাদান নয় কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "উদ্ভিদ"
+        },
+        {
+          "letter": "B",
+          "text": "প্রাণী"
+        },
+        {
+          "letter": "C",
+          "text": "ব্যাকটেরিয়া"
+        },
+        {
+          "letter": "D",
+          "text": "পানি"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "পানি বাস্তুতন্ত্রের অজীব উপাদান; উদ্ভিদ, প্রাণী ও ব্যাকটেরিয়া জীব উপাদান।",
+      "topic": "বাস্তুতন্ত্র",
+      "difficulty": "easy",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    },
+    {
+      "id": "ADMQ-CU139",
+      "questionText": "উদ্ভিদকোষে থাকে কিন্তু প্রাণীকোষে থাকে না কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নিউক্লিয়াস"
+        },
+        {
+          "letter": "B",
+          "text": "ক্লোরোপ্লাস্ট"
+        },
+        {
+          "letter": "C",
+          "text": "মাইটোকন্ড্রিয়া"
+        },
+        {
+          "letter": "D",
+          "text": "রাইবোজোম"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ক্লোরোপ্লাস্টে সালোকসংশ্লেষণ হয়; এটি উদ্ভিদকোষে থাকে, প্রাণীকোষে থাকে না।",
+      "topic": "কোষ",
+      "difficulty": "easy",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    },
+    {
+      "id": "ADMQ-CU140",
+      "questionText": "মানুষের হৃৎপিণ্ডে কয়টি প্রকোষ্ঠ থাকে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২টি"
+        },
+        {
+          "letter": "B",
+          "text": "৪টি"
+        },
+        {
+          "letter": "C",
+          "text": "৩টি"
+        },
+        {
+          "letter": "D",
+          "text": "৫টি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "মানব হৃৎপিণ্ডে চারটি প্রকোষ্ঠ: দুটি অলিন্দ ও দুটি নিলয়।",
       "topic": "মানবদেহ",
       "difficulty": "medium",
       "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"

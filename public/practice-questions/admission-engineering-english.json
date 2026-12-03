@@ -6,7 +6,7 @@
   "examBn": "প্রকৌশল ভর্তি",
   "subject": "English",
   "subjectBn": "ইংরেজি",
-  "count": 10,
+  "count": 25,
   "questions": [
     {
       "id": "ADMQ-ENG116",
@@ -274,6 +274,411 @@
       ],
       "correctLetter": "C",
       "explanation": "'M.A.' begins with a vowel sound (em), so 'an' is used.",
+      "topic": "Article",
+      "difficulty": "easy",
+      "source": "BUET pre-admission (buet.ac.bd): 100 MCQ, Math 34, Physics 33, Chemistry 33, -0.25 per wrong answer; CKRUET MCQ: Math/Physics/Chemistry + English"
+    },
+    {
+      "id": "ADMQ-ENG126",
+      "questionText": "Fill in the blank: 'She is ___ honest woman.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "a"
+        },
+        {
+          "letter": "B",
+          "text": "an"
+        },
+        {
+          "letter": "C",
+          "text": "the"
+        },
+        {
+          "letter": "D",
+          "text": "no article"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Honest' begins with a vowel sound (h is silent), so 'an' is used.",
+      "topic": "Article",
+      "difficulty": "easy",
+      "source": "BUET pre-admission (buet.ac.bd): 100 MCQ, Math 34, Physics 33, Chemistry 33, -0.25 per wrong answer; CKRUET MCQ: Math/Physics/Chemistry + English"
+    },
+    {
+      "id": "ADMQ-ENG127",
+      "questionText": "Fill in the blank: 'He is good ___ English.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "in"
+        },
+        {
+          "letter": "B",
+          "text": "on"
+        },
+        {
+          "letter": "C",
+          "text": "at"
+        },
+        {
+          "letter": "D",
+          "text": "for"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'Good at' is the correct prepositional phrase.",
+      "topic": "Preposition",
+      "difficulty": "easy",
+      "source": "BUET pre-admission (buet.ac.bd): 100 MCQ, Math 34, Physics 33, Chemistry 33, -0.25 per wrong answer; CKRUET MCQ: Math/Physics/Chemistry + English"
+    },
+    {
+      "id": "ADMQ-ENG128",
+      "questionText": "Choose the correct passive form: 'They play football.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Football is played by them."
+        },
+        {
+          "letter": "B",
+          "text": "Football was played by them."
+        },
+        {
+          "letter": "C",
+          "text": "Football has been played by them."
+        },
+        {
+          "letter": "D",
+          "text": "Football is being played by them."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Present indefinite passive: is/are + past participle — 'Football is played by them.'",
+      "topic": "Voice",
+      "difficulty": "easy",
+      "source": "BUET pre-admission (buet.ac.bd): 100 MCQ, Math 34, Physics 33, Chemistry 33, -0.25 per wrong answer; CKRUET MCQ: Math/Physics/Chemistry + English"
+    },
+    {
+      "id": "ADMQ-ENG129",
+      "questionText": "Choose the correct indirect speech: He said, 'I am busy today.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "He said that he is busy today."
+        },
+        {
+          "letter": "B",
+          "text": "He said that he was busy that day."
+        },
+        {
+          "letter": "C",
+          "text": "He said that he had been busy that day."
+        },
+        {
+          "letter": "D",
+          "text": "He said that he is busy that day."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Present becomes past in indirect speech, and 'today' becomes 'that day'.",
+      "topic": "Narration",
+      "difficulty": "medium",
+      "source": "BUET pre-admission (buet.ac.bd): 100 MCQ, Math 34, Physics 33, Chemistry 33, -0.25 per wrong answer; CKRUET MCQ: Math/Physics/Chemistry + English"
+    },
+    {
+      "id": "ADMQ-ENG130",
+      "questionText": "Choose the synonym of 'Brave'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Cowardly"
+        },
+        {
+          "letter": "B",
+          "text": "Timid"
+        },
+        {
+          "letter": "C",
+          "text": "Weak"
+        },
+        {
+          "letter": "D",
+          "text": "Bold"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'Bold' means brave; the others mean the opposite or something else.",
+      "topic": "Synonym",
+      "difficulty": "easy",
+      "source": "BUET pre-admission (buet.ac.bd): 100 MCQ, Math 34, Physics 33, Chemistry 33, -0.25 per wrong answer; CKRUET MCQ: Math/Physics/Chemistry + English"
+    },
+    {
+      "id": "ADMQ-ENG131",
+      "questionText": "The opposite of 'ancient' is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Old"
+        },
+        {
+          "letter": "B",
+          "text": "Antique"
+        },
+        {
+          "letter": "C",
+          "text": "Modern"
+        },
+        {
+          "letter": "D",
+          "text": "Historic"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'Modern' is the opposite of 'ancient'.",
+      "topic": "Antonym",
+      "difficulty": "easy",
+      "source": "BUET pre-admission (buet.ac.bd): 100 MCQ, Math 34, Physics 33, Chemistry 33, -0.25 per wrong answer; CKRUET MCQ: Math/Physics/Chemistry + English"
+    },
+    {
+      "id": "ADMQ-ENG132",
+      "questionText": "Choose the correct sentence.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "He go to school every day."
+        },
+        {
+          "letter": "B",
+          "text": "He goes to school every day."
+        },
+        {
+          "letter": "C",
+          "text": "He going to school every day."
+        },
+        {
+          "letter": "D",
+          "text": "He gone to school every day."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Third person singular present takes 'goes', not 'go'.",
+      "topic": "Sentence Correction",
+      "difficulty": "medium",
+      "source": "BUET pre-admission (buet.ac.bd): 100 MCQ, Math 34, Physics 33, Chemistry 33, -0.25 per wrong answer; CKRUET MCQ: Math/Physics/Chemistry + English"
+    },
+    {
+      "id": "ADMQ-ENG133",
+      "questionText": "Fill in the blank: 'The sun ___ in the east.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "rises"
+        },
+        {
+          "letter": "B",
+          "text": "rise"
+        },
+        {
+          "letter": "C",
+          "text": "rose"
+        },
+        {
+          "letter": "D",
+          "text": "rising"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Universal truth takes present indefinite: 'The sun rises in the east.'",
+      "topic": "Right form of verb",
+      "difficulty": "easy",
+      "source": "BUET pre-admission (buet.ac.bd): 100 MCQ, Math 34, Physics 33, Chemistry 33, -0.25 per wrong answer; CKRUET MCQ: Math/Physics/Chemistry + English"
+    },
+    {
+      "id": "ADMQ-ENG134",
+      "questionText": "Fill in the blank: 'If it rains, we ___ stay at home.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "would"
+        },
+        {
+          "letter": "B",
+          "text": "would have"
+        },
+        {
+          "letter": "C",
+          "text": "had"
+        },
+        {
+          "letter": "D",
+          "text": "will"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "First conditional: If + present, will + verb.",
+      "topic": "Conditional",
+      "difficulty": "medium",
+      "source": "BUET pre-admission (buet.ac.bd): 100 MCQ, Math 34, Physics 33, Chemistry 33, -0.25 per wrong answer; CKRUET MCQ: Math/Physics/Chemistry + English"
+    },
+    {
+      "id": "ADMQ-ENG135",
+      "questionText": "What does 'to burn the midnight oil' mean?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "To waste oil"
+        },
+        {
+          "letter": "B",
+          "text": "To light a lamp"
+        },
+        {
+          "letter": "C",
+          "text": "To work late at night"
+        },
+        {
+          "letter": "D",
+          "text": "To sleep early"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'To burn the midnight oil' means to work or study late at night.",
+      "topic": "Idiom",
+      "difficulty": "medium",
+      "source": "BUET pre-admission (buet.ac.bd): 100 MCQ, Math 34, Physics 33, Chemistry 33, -0.25 per wrong answer; CKRUET MCQ: Math/Physics/Chemistry + English"
+    },
+    {
+      "id": "ADMQ-ENG136",
+      "questionText": "Choose the correct spelling.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Occurence"
+        },
+        {
+          "letter": "B",
+          "text": "Occurrence"
+        },
+        {
+          "letter": "C",
+          "text": "Ocurrence"
+        },
+        {
+          "letter": "D",
+          "text": "Occurrance"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Occurrence' is the correct spelling — double 'c' and double 'r'.",
+      "topic": "Spelling",
+      "difficulty": "easy",
+      "source": "BUET pre-admission (buet.ac.bd): 100 MCQ, Math 34, Physics 33, Chemistry 33, -0.25 per wrong answer; CKRUET MCQ: Math/Physics/Chemistry + English"
+    },
+    {
+      "id": "ADMQ-ENG137",
+      "questionText": "Fill in the blank: 'She is fond ___ music.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "of"
+        },
+        {
+          "letter": "B",
+          "text": "for"
+        },
+        {
+          "letter": "C",
+          "text": "with"
+        },
+        {
+          "letter": "D",
+          "text": "to"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Fond of' is the correct prepositional phrase.",
+      "topic": "Preposition",
+      "difficulty": "easy",
+      "source": "BUET pre-admission (buet.ac.bd): 100 MCQ, Math 34, Physics 33, Chemistry 33, -0.25 per wrong answer; CKRUET MCQ: Math/Physics/Chemistry + English"
+    },
+    {
+      "id": "ADMQ-ENG138",
+      "questionText": "Choose the correct active form: 'The letter was written by Rina.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Rina writes the letter."
+        },
+        {
+          "letter": "B",
+          "text": "Rina wrote the letter."
+        },
+        {
+          "letter": "C",
+          "text": "Rina has written the letter."
+        },
+        {
+          "letter": "D",
+          "text": "Rina is writing the letter."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Active voice of 'was written by Rina' is 'Rina wrote the letter.'",
+      "topic": "Voice",
+      "difficulty": "medium",
+      "source": "BUET pre-admission (buet.ac.bd): 100 MCQ, Math 34, Physics 33, Chemistry 33, -0.25 per wrong answer; CKRUET MCQ: Math/Physics/Chemistry + English"
+    },
+    {
+      "id": "ADMQ-ENG139",
+      "questionText": "Choose the synonym of 'Rapid'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Slow"
+        },
+        {
+          "letter": "B",
+          "text": "Lazy"
+        },
+        {
+          "letter": "C",
+          "text": "Quick"
+        },
+        {
+          "letter": "D",
+          "text": "Late"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'Quick' means rapid; the others are opposites.",
+      "topic": "Synonym",
+      "difficulty": "easy",
+      "source": "BUET pre-admission (buet.ac.bd): 100 MCQ, Math 34, Physics 33, Chemistry 33, -0.25 per wrong answer; CKRUET MCQ: Math/Physics/Chemistry + English"
+    },
+    {
+      "id": "ADMQ-ENG140",
+      "questionText": "Fill in the blank: '___ sun rises in the east.'",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A"
+        },
+        {
+          "letter": "B",
+          "text": "An"
+        },
+        {
+          "letter": "C",
+          "text": "No article"
+        },
+        {
+          "letter": "D",
+          "text": "The"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'The sun' is a unique object, so the definite article 'the' is used.",
       "topic": "Article",
       "difficulty": "easy",
       "source": "BUET pre-admission (buet.ac.bd): 100 MCQ, Math 34, Physics 33, Chemistry 33, -0.25 per wrong answer; CKRUET MCQ: Math/Physics/Chemistry + English"

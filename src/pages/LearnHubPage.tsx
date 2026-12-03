@@ -74,15 +74,15 @@ export default function LearnHubPage() {
           <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 17 }}>
             <Link to="/jobs/bcs/practice/english" style={{ fontWeight: 700 }}>
               {t({
-                bn: 'বিসিএস ইংরেজি অনুশীলন — যাচাইকৃত প্রশ্ন',
-                en: 'BCS English practice — verified questions',
+                bn: 'বিসিএস ইংরেজি অনুশীলন',
+                en: 'BCS English practice',
               })}
             </Link>
           </div>
           <p style={{ margin: '8px 0 0', color: 'var(--muted)', fontSize: 14, lineHeight: 1.7 }}>
             {t({
-              bn: 'ব্যাকরণ, শব্দভান্ডার ও রিডিং — যাচাইকৃত প্রশ্ন দিয়ে বিনামূল্যে অনুশীলন করুন।',
-              en: 'Grammar, vocabulary and reading — practise free with verified questions.',
+              bn: 'ব্যাকরণ, শব্দভান্ডার ও রিডিং — বিনামূল্যে অনুশীলন করুন।',
+              en: 'Grammar, vocabulary and reading — practise free.',
             })}
           </p>
         </Card>

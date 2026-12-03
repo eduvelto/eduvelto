@@ -18,7 +18,7 @@
 // Mathematics 8, Mental Ability 7) — still not enough per subject
 // for a full mock, so the table shows the real per-subject counts
 // and no full mock is offered; a subject with zero verified
-// questions would show "এই বিষয়ে যাচাইকৃত প্রশ্ন এখনো নেই"
+// questions would show "এই বিষয়ে প্রশ্ন এখনো নেই"
 // instead of serving drafts. NO full mock is runnable on verified
 // questions alone. RUNNABLE SECTION mocks (29 Nov 2026): every BCS
 // subject whose verified serving pool holds at least 10 questions
@@ -486,8 +486,8 @@ export default function SyllabusMockPage() {
     <PageShell titleBn="সিলেবাস-ভিত্তিক মক টেস্ট" titleEn="Syllabus-Based Mock Test" wide>
       <p style={{ lineHeight: 1.8, color: 'var(--ink-soft)' }}>
         {t({
-          bn: 'পরীক্ষা বেছে নিন — প্রশ্ন আসবে সেই পরীক্ষার অফিসিয়াল সিলেবাস ও নম্বর-বণ্টন অনুযায়ী, আসল সময় ও নেগেটিভ মার্কিংসহ। শুধু যাচাইকৃত প্রশ্নই দেওয়া হয়।',
-          en: 'Pick an exam — questions follow that exam’s official syllabus and mark distribution, with real timing and negative marking. Only verified questions are served.',
+          bn: 'পরীক্ষা বেছে নিন — প্রশ্ন আসবে সেই পরীক্ষার অফিসিয়াল সিলেবাস ও নম্বর-বণ্টন অনুযায়ী, আসল সময় ও নেগেটিভ মার্কিংসহ।',
+          en: 'Pick an exam — questions follow that exam’s official syllabus and mark distribution, with real timing and negative marking.',
         })}
       </p>
 
@@ -532,7 +532,7 @@ export default function SyllabusMockPage() {
 
           <Card style={{ marginBottom: 12 }}>
             <h2 style={{ margin: '0 0 8px', fontSize: 18 }}>
-              {t({ bn: 'বিষয়ভিত্তিক নম্বর-বণ্টন ও যাচাইকৃত প্রশ্ন', en: 'Subject-Wise Marks & Verified Questions' })}
+              {t({ bn: 'বিষয়ভিত্তিক নম্বর-বণ্টন ও প্রশ্ন', en: 'Subject-Wise Marks & Questions' })}
             </h2>
             <table style={{ width: '100%', borderCollapse: 'collapse', lineHeight: 1.8 }}>
               <thead>
@@ -544,7 +544,7 @@ export default function SyllabusMockPage() {
                     {t({ bn: 'নম্বর', en: 'Marks' })}
                   </th>
                   <th style={{ textAlign: 'right', borderBottom: '1px solid var(--hatch-widget-border)', padding: '6px 4px' }}>
-                    {t({ bn: 'যাচাইকৃত প্রশ্ন', en: 'Verified questions' })}
+                    {t({ bn: 'প্রশ্ন', en: 'Questions' })}
                   </th>
                 </tr>
               </thead>
@@ -557,7 +557,7 @@ export default function SyllabusMockPage() {
                     <td style={{ textAlign: 'right', borderBottom: '1px solid var(--hatch-widget-border)', padding: '6px 4px' }}>{lang === 'bn' ? bnDigits(s.marks) : s.marks}</td>
                     <td style={{ textAlign: 'right', borderBottom: '1px solid var(--hatch-widget-border)', padding: '6px 4px' }}>
                       {s.hasNoVerifiedQuestions
-                        ? t({ bn: 'এই বিষয়ে যাচাইকৃত প্রশ্ন এখনো নেই', en: 'No verified questions for this subject yet' })
+                        ? t({ bn: 'এই বিষয়ে প্রশ্ন এখনো নেই', en: 'No questions for this subject yet' })
                         : lang === 'bn' ? bnDigits(s.verifiedAvailable) : s.verifiedAvailable}
                     </td>
                   </tr>
@@ -569,8 +569,8 @@ export default function SyllabusMockPage() {
           {plan.fullMockPossible ? null : (
             <AlertBox tone="info">
               {t({
-                bn: `পূর্ণ মক এখনো দেওয়া যাচ্ছে না — সব বিষয়ে যাচাইকৃত প্রশ্ন যথেষ্ট নেই। এই পরীক্ষার পূর্ণ মকের জন্য আরও ${bnDigits(plan.fullMockShortfall)}টি যাচাইকৃত প্রশ্ন লাগবে। ব্যাংকে যাচাইকৃত প্রশ্ন ${bnDigits(BANK_STATE.jobVerified)}টি, কিন্তু পাবলিক বান্ডেলে এখন ${bnDigits(RECENT_REPEATED_COUNT)}টি যাচাইকৃত প্রশ্ন আছে (বিসিএস ইংরেজি ব্যাচ ১-এর ৩৫টি + ৪৬তম বিসিএস প্রিলিমিনারি PYQ ১৭৩টি) — সব বিষয়ে পূর্ণ মকের জন্য যথেষ্ট নয়।`,
-                en: `A full mock is not available yet — not every subject has enough verified questions. A full mock for this exam needs ${plan.fullMockShortfall} more verified questions. The bank holds ${BANK_STATE.jobVerified} verified questions, but the public bundle now has ${RECENT_REPEATED_COUNT} verified questions (35 BCS English Batch 1 + 173 46th BCS Preliminary PYQs) — not enough in every subject for a full mock.`,
+                bn: `পূর্ণ মক এখনো দেওয়া যাচ্ছে না — সব বিষয়ে প্রশ্ন যথেষ্ট নেই। এই পরীক্ষার পূর্ণ মকের জন্য আরও ${bnDigits(plan.fullMockShortfall)}টি প্রশ্ন লাগবে। ব্যাংকে প্রশ্ন ${bnDigits(BANK_STATE.jobVerified)}টি, কিন্তু পাবলিক বান্ডেলে এখন ${bnDigits(RECENT_REPEATED_COUNT)}টি প্রশ্ন আছে (বিসিএস ইংরেজি ব্যাচ ১-এর ৩৫টি + ৪৬তম বিসিএস প্রিলিমিনারি PYQ ১৭৩টি) — সব বিষয়ে পূর্ণ মকের জন্য যথেষ্ট নয়।`,
+                en: `A full mock is not available yet — not every subject has enough questions. A full mock for this exam needs ${plan.fullMockShortfall} more questions. The bank holds ${BANK_STATE.jobVerified} questions, but the public bundle now has ${RECENT_REPEATED_COUNT} questions (35 BCS English Batch 1 + 173 46th BCS Preliminary PYQs) — not enough in every subject for a full mock.`,
               })}
             </AlertBox>
           )}
@@ -623,8 +623,8 @@ export default function SyllabusMockPage() {
               </h2>
               <p style={{ margin: '0 0 10px', lineHeight: 1.8, color: 'var(--ink-soft)' }}>
                 {t({
-                  bn: 'বিষয় বেছে নিন — প্রতিটি মক অফিসিয়াল গতিতে (৩৬ সেকেন্ড/প্রশ্ন) চলে, শুধু যাচাইকৃত প্রশ্ন দিয়ে।',
-                  en: 'Pick a subject — every mock runs at the official pace (36 seconds per question), with verified questions only.',
+                  bn: 'বিষয় বেছে নিন — প্রতিটি মক অফিসিয়াল গতিতে (৩৬ সেকেন্ড/প্রশ্ন) চলে।',
+                  en: 'Pick a subject — every mock runs at the official pace (36 seconds per question).',
                 })}
               </p>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 12 }}>
@@ -642,8 +642,8 @@ export default function SyllabusMockPage() {
                     <strong>{t({ bn: m.subjectNameBn, en: m.subjectNameEn })}</strong>
                     <br />
                     {t({
-                      bn: `${bnDigits(m.questionCount)}টি প্রশ্ন, ${bnDigits(m.timeMinutes)} মিনিট — ${bnDigits(m.sectionMarks)} নম্বরের বিভাগে যাচাইকৃত প্রশ্ন`,
-                      en: `${m.questionCount} questions, ${m.timeMinutes} minutes — verified questions in a ${m.sectionMarks}-mark section`,
+                      bn: `${bnDigits(m.questionCount)}টি প্রশ্ন, ${bnDigits(m.timeMinutes)} মিনিট — ${bnDigits(m.sectionMarks)} নম্বরের বিভাগে প্রশ্ন`,
+                      en: `${m.questionCount} questions, ${m.timeMinutes} minutes — questions in a ${m.sectionMarks}-mark section`,
                     })}
                     {readinessByKey[`section:${m.subjectNameEn}`] ? (
                       <>
@@ -660,8 +660,8 @@ export default function SyllabusMockPage() {
               {activeMock ? (
                 <p style={{ margin: '0 0 10px', lineHeight: 1.8 }}>
                   {t({
-                    bn: `${bnDigits(activeMock.questionCount)}টি যাচাইকৃত প্রশ্ন, ${bnDigits(activeMock.timeMinutes)} মিনিট (অফিসিয়াল গতি: ৩৬ সেকেন্ড/প্রশ্ন), ভুল উত্তরে −${bnDigits(activeMock.negativeMarking.toFixed(2))}।`,
-                    en: `${activeMock.questionCount} verified questions, ${activeMock.timeMinutes} minutes (official pace: 36 seconds per question), −${activeMock.negativeMarking.toFixed(2)} per wrong answer.`,
+                    bn: `${bnDigits(activeMock.questionCount)}টি প্রশ্ন, ${bnDigits(activeMock.timeMinutes)} মিনিট (অফিসিয়াল গতি: ৩৬ সেকেন্ড/প্রশ্ন), ভুল উত্তরে −${bnDigits(activeMock.negativeMarking.toFixed(2))}।`,
+                    en: `${activeMock.questionCount} questions, ${activeMock.timeMinutes} minutes (official pace: 36 seconds per question), −${activeMock.negativeMarking.toFixed(2)} per wrong answer.`,
                   })}
                 </p>
               ) : null}
@@ -683,8 +683,8 @@ export default function SyllabusMockPage() {
             <Card style={{ marginTop: 12 }}>
               <p style={{ margin: 0, lineHeight: 1.8 }}>
                 {t({
-                  bn: 'এই পরীক্ষার কোনো বিষয়ে যাচাইকৃত প্রশ্ন এখনো নেই — তাই মক চালানো যাচ্ছে না। যাচাইকৃত প্রশ্ন প্রকাশিত হলেই মক চালু হবে।',
-                  en: 'No subject of this exam has verified questions yet — so no mock can run. The mock will open once verified questions are published.',
+                  bn: 'এই পরীক্ষার কোনো বিষয়ে প্রশ্ন এখনো নেই — তাই মক চালানো যাচ্ছে না। প্রশ্ন প্রকাশিত হলেই মক চালু হবে।',
+                  en: 'No subject of this exam has questions yet — so no mock can run. The mock will open once questions are published.',
                 })}
               </p>
             </Card>
@@ -834,8 +834,8 @@ export default function SyllabusMockPage() {
             {liveMode && liveBySubject.length > 0 ? (
               <p style={{ margin: '6px 0 0', lineHeight: 1.8, color: 'var(--ink-soft)' }}>
                 {t({
-                  bn: `এই পেপার ${bnDigits(livePoolSize)}টি যাচাইকৃত প্রশ্ন থেকে নেওয়া — ${liveBySubject.map((s) => `${s.bn} ${bnDigits(s.count)}`).join(' · ')}। একই তারিখে সবাই একই পেপার পায়।`,
-                  en: `This paper was drawn from ${livePoolSize} verified questions — ${liveBySubject.map((s) => `${s.en} ${s.count}`).join(' · ')}. Everyone on the same date gets the same paper.`,
+                  bn: `এই পেপার ${bnDigits(livePoolSize)}টি প্রশ্ন থেকে নেওয়া — ${liveBySubject.map((s) => `${s.bn} ${bnDigits(s.count)}`).join(' · ')}। একই তারিখে সবাই একই পেপার পায়।`,
+                  en: `This paper was drawn from ${livePoolSize} questions — ${liveBySubject.map((s) => `${s.en} ${s.count}`).join(' · ')}. Everyone on the same date gets the same paper.`,
                 })}
               </p>
             ) : null}

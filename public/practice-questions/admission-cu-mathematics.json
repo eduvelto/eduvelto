@@ -6,7 +6,7 @@
   "examBn": "চট্টগ্রাম বিশ্ববিদ্যালয়",
   "subject": "Mathematics",
   "subjectBn": "গণিত",
-  "count": 10,
+  "count": 25,
   "questions": [
     {
       "id": "ADMQ-CU116",
@@ -275,6 +275,411 @@
       "correctLetter": "B",
       "explanation": "প্রমাণিত সীমা: lim(x→0) sin x/x = 1।",
       "topic": "সীমা",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    },
+    {
+      "id": "ADMQ-CU141",
+      "questionText": "(x+৩)(x−৩) = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "x²+৯"
+        },
+        {
+          "letter": "B",
+          "text": "x²−৬x+৯"
+        },
+        {
+          "letter": "C",
+          "text": "x²−৯"
+        },
+        {
+          "letter": "D",
+          "text": "x²+৬x−৯"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "(x+৩)(x−৩) = x² − ৩² = x² − ৯।",
+      "topic": "বীজগণিত",
+      "difficulty": "easy",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    },
+    {
+      "id": "ADMQ-CU142",
+      "questionText": "cos ০°-এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "০"
+        },
+        {
+          "letter": "B",
+          "text": "১"
+        },
+        {
+          "letter": "C",
+          "text": "−১"
+        },
+        {
+          "letter": "D",
+          "text": "১/২"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "cos ০° = ১।",
+      "topic": "ত্রিকোণমিতি",
+      "difficulty": "easy",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    },
+    {
+      "id": "ADMQ-CU143",
+      "questionText": "d/dx (x³) = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩x²"
+        },
+        {
+          "letter": "B",
+          "text": "৩x"
+        },
+        {
+          "letter": "C",
+          "text": "x²"
+        },
+        {
+          "letter": "D",
+          "text": "৬x"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "d/dx (x³) = ৩x²।",
+      "topic": "অন্তরীকরণ",
+      "difficulty": "easy",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    },
+    {
+      "id": "ADMQ-CU144",
+      "questionText": "∫৩x² dx = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩x³ + C"
+        },
+        {
+          "letter": "B",
+          "text": "৬x + C"
+        },
+        {
+          "letter": "C",
+          "text": "x² + C"
+        },
+        {
+          "letter": "D",
+          "text": "x³ + C"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "∫৩x² dx = ৩·x³/৩ + C = x³ + C।",
+      "topic": "সমাকলন",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    },
+    {
+      "id": "ADMQ-CU145",
+      "questionText": "(১, ২) ও (৪, ৬) বিন্দুগামী সরলরেখার ঢাল কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩/৪"
+        },
+        {
+          "letter": "B",
+          "text": "৪/৩"
+        },
+        {
+          "letter": "C",
+          "text": "১"
+        },
+        {
+          "letter": "D",
+          "text": "২"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ঢাল = (৬−২)/(৪−১) = ৪/৩।",
+      "topic": "সরলরেখা",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    },
+    {
+      "id": "ADMQ-CU146",
+      "questionText": "x² + y² = ৩৬ বৃত্তের ব্যাসার্ধ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৬"
+        },
+        {
+          "letter": "B",
+          "text": "৩৬"
+        },
+        {
+          "letter": "C",
+          "text": "১২"
+        },
+        {
+          "letter": "D",
+          "text": "৩"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "x² + y² = r² আকারে r² = ৩৬, তাই r = ৬।",
+      "topic": "বৃত্ত",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    },
+    {
+      "id": "ADMQ-CU147",
+      "questionText": "একটি মুদ্রা নিক্ষেপে Head পাওয়ার সম্ভাবনা কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১/৪"
+        },
+        {
+          "letter": "B",
+          "text": "১/৩"
+        },
+        {
+          "letter": "C",
+          "text": "১/২"
+        },
+        {
+          "letter": "D",
+          "text": "১"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "মুদ্রার দুটি ফলাফলের মধ্যে Head একটি, তাই সম্ভাবনা ১/২।",
+      "topic": "সম্ভাবনা",
+      "difficulty": "easy",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    },
+    {
+      "id": "ADMQ-CU148",
+      "questionText": "[১ ২; ৩ ৪] ম্যাট্রিক্সের নির্ণায়কের মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২"
+        },
+        {
+          "letter": "B",
+          "text": "−২"
+        },
+        {
+          "letter": "C",
+          "text": "১০"
+        },
+        {
+          "letter": "D",
+          "text": "−১০"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "নির্ণায়ক = ১×৪ − ২×৩ = ৪ − ৬ = −২।",
+      "topic": "ম্যাট্রিক্স",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    },
+    {
+      "id": "ADMQ-CU149",
+      "questionText": "(১+i)(১−i) = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "০"
+        },
+        {
+          "letter": "B",
+          "text": "১"
+        },
+        {
+          "letter": "C",
+          "text": "২"
+        },
+        {
+          "letter": "D",
+          "text": "১+i"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "(১+i)(১−i) = ১ − i² = ১ − (−১) = ২।",
+      "topic": "জটিল সংখ্যা",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    },
+    {
+      "id": "ADMQ-CU150",
+      "questionText": "lim(x→০) (১−cos x)/x² = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১/২"
+        },
+        {
+          "letter": "B",
+          "text": "০"
+        },
+        {
+          "letter": "C",
+          "text": "১"
+        },
+        {
+          "letter": "D",
+          "text": "২"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "প্রমাণিত সীমা: lim(x→০) (১−cos x)/x² = ১/২।",
+      "topic": "সীমা",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    },
+    {
+      "id": "ADMQ-CU151",
+      "questionText": "a = ৩i + ৪j ভেক্টরের মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৭"
+        },
+        {
+          "letter": "B",
+          "text": "১২"
+        },
+        {
+          "letter": "C",
+          "text": "২৫"
+        },
+        {
+          "letter": "D",
+          "text": "৫"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "|a| = √(৩²+৪²) = √২৫ = ৫।",
+      "topic": "ভেক্টর",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    },
+    {
+      "id": "ADMQ-CU152",
+      "questionText": "x² − ৫x + ৬ = ০ সমীকরণের মূলদ্বয় কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১ ও ৬"
+        },
+        {
+          "letter": "B",
+          "text": "২ ও ৩"
+        },
+        {
+          "letter": "C",
+          "text": "−২ ও −৩"
+        },
+        {
+          "letter": "D",
+          "text": "৫ ও ৬"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "x² − ৫x + ৬ = (x−২)(x−৩) = ০, তাই মূল ২ ও ৩।",
+      "topic": "বীজগণিত",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    },
+    {
+      "id": "ADMQ-CU153",
+      "questionText": "sin ৩০° + cos ৬০° = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "০"
+        },
+        {
+          "letter": "B",
+          "text": "১/২"
+        },
+        {
+          "letter": "C",
+          "text": "√৩/২"
+        },
+        {
+          "letter": "D",
+          "text": "১"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "sin ৩০° = ১/২, cos ৬০° = ১/২; যোগফল ১।",
+      "topic": "ত্রিকোণমিতি",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    },
+    {
+      "id": "ADMQ-CU154",
+      "questionText": "y = x² বক্ররেখার x = ৩ বিন্দুতে ঢাল কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩"
+        },
+        {
+          "letter": "B",
+          "text": "৯"
+        },
+        {
+          "letter": "C",
+          "text": "৬"
+        },
+        {
+          "letter": "D",
+          "text": "২"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "dy/dx = ২x; x = ৩ হলে ঢাল = ৬।",
+      "topic": "অন্তরীকরণ",
+      "difficulty": "medium",
+      "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    },
+    {
+      "id": "ADMQ-CU155",
+      "questionText": "৫২টি তাস থেকে ১টি তাস তুললে টেক্কা (Ace) পাওয়ার সম্ভাবনা কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১/১৩"
+        },
+        {
+          "letter": "B",
+          "text": "১/৪"
+        },
+        {
+          "letter": "C",
+          "text": "৪/১৩"
+        },
+        {
+          "letter": "D",
+          "text": "১/৫২"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "৫২টি তাসে টেক্কা ৪টি, তাই সম্ভাবনা ৪/৫২ = ১/১৩।",
+      "topic": "সম্ভাবনা",
       "difficulty": "medium",
       "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
     }

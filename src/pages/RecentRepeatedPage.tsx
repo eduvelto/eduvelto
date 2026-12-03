@@ -103,15 +103,15 @@ export default function RecentRepeatedPage() {
     <PageShell titleBn="সাম্প্রতিক ও বারবার আসা প্রশ্ন" titleEn="Recent & Most Repeated Questions" wide>
       <p style={{ lineHeight: 1.8, color: 'var(--ink-soft)' }}>
         {t({
-          bn: `এই সংগ্রহে যাচাইকৃত প্রশ্ন আছে — বিসিএস ইংরেজি ব্যাচ ১ (প্রকাশিত ২২ নভেম্বর ২০২৬) + ৪৬তম বিসিএস প্রিলিমিনারির যাচাইকৃত PYQ (পরীক্ষা ২৬ এপ্রিল ২০২৪, সেট-০২)। প্রতিটি প্রশ্নের সঠিক উত্তর ও ব্যাখ্যা দেওয়া আছে।`,
-          en: `This collection holds verified questions — BCS English Batch 1 (published 22 Nov 2026) + the verified 46th BCS Preliminary PYQs (exam 26 Apr 2024, Set-02). Every question shows its correct answer and explanation.`,
+          bn: `এই সংগ্রহে প্রশ্ন আছে — বিসিএস ইংরেজি ব্যাচ ১ (প্রকাশিত ২২ নভেম্বর ২০২৬) + ৪৬তম বিসিএস প্রিলিমিনারির PYQ (পরীক্ষা ২৬ এপ্রিল ২০২৪, সেট-০২)। প্রতিটি প্রশ্নের সঠিক উত্তর ও ব্যাখ্যা দেওয়া আছে।`,
+          en: `This collection holds questions — BCS English Batch 1 (published 22 Nov 2026) + the 46th BCS Preliminary PYQs (exam 26 Apr 2024, Set-02). Every question shows its correct answer and explanation.`,
         })}
       </p>
 
       <AlertBox tone="info">
         {t({
-          bn: `৪৬তম বিসিএস প্রিলিমিনারির ২০০টি প্রশ্নের মধ্যে যাচাইকৃত প্রশ্ন এখানে আছে; যাচাইকৃত সেটে নেই এমন প্রশ্নের বদলে কোনো প্রশ্ন লেখা হয়নি। ব্যাংকে আরও যাচাইকৃত প্রশ্ন আছে যা এখনো পাবলিক বান্ডেলে প্রকাশিত হয়নি — প্রকাশিত হলেই এখানে যোগ হবে। ব্যাচ ১-এর প্রশ্নে পরীক্ষার বছর লেখা নেই, তাই সেগুলোতে বছর দেখানো হয়নি; PYQ-গুলোতে ২০২৪ সাল দেখানো হয়েছে।`,
-          en: `Of the 46th BCS Preliminary's 200 questions, the verified ones are here; no substitute question was written for questions not in the verified set. The bank holds more verified questions that are not yet published to the public bundle — they will be added here once published. No exam year is recorded for the Batch 1 questions, so no year is shown on those; the PYQs show 2024.`,
+          bn: `৪৬তম বিসিএস প্রিলিমিনারির ২০০টি প্রশ্নের মধ্যে এই সংগ্রহের প্রশ্নগুলো এখানে আছে; সংগ্রহে নেই এমন প্রশ্নের বদলে কোনো প্রশ্ন লেখা হয়নি। ব্যাংকে আরও প্রশ্ন আছে যা এখনো পাবলিক বান্ডেলে প্রকাশিত হয়নি — প্রকাশিত হলেই এখানে যোগ হবে। ব্যাচ ১-এর প্রশ্নে পরীক্ষার বছর লেখা নেই, তাই সেগুলোতে বছর দেখানো হয়নি; PYQ-গুলোতে ২০২৪ সাল দেখানো হয়েছে।`,
+          en: `Of the 46th BCS Preliminary's 200 questions, the ones in this collection are here; no substitute question was written for questions not in the collection. The bank holds more questions that are not yet published to the public bundle — they will be added here once published. No exam year is recorded for the Batch 1 questions, so no year is shown on those; the PYQs show 2024.`,
         })}
       </AlertBox>
 
@@ -203,7 +203,6 @@ export default function RecentRepeatedPage() {
             <Chip>{t({ bn: `বিষয়: ${r.topicBn}`, en: `Topic: ${r.topicEn}` })}</Chip>
             {r.subtopic ? <Chip>{r.subtopic}</Chip> : null}
             {r.year !== null ? <Chip>{t({ bn: `${bnDigits(r.year)}`, en: `${r.year}` })}</Chip> : null}
-            <Chip>{t({ bn: 'যাচাইকৃত প্রশ্ন', en: 'Verified question' })}</Chip>
           </div>
         </Card>
       ))}

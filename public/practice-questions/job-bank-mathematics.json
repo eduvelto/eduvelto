@@ -6,7 +6,7 @@
   "examBn": "ব্যাংক",
   "subject": "Mathematics",
   "subjectBn": "গণিত",
-  "count": 290,
+  "count": 292,
   "questions": [
     {
       "id": "JOBQ-I241",
@@ -6896,6 +6896,33 @@
       "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
     },
     {
+      "id": "PYQ-BANK-2025G-069",
+      "questionText": "The range of f(x) = 1/(x+1) is:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "R /{0}"
+        },
+        {
+          "letter": "B",
+          "text": "x >-1"
+        },
+        {
+          "letter": "C",
+          "text": "x < -1"
+        },
+        {
+          "letter": "D",
+          "text": "R /{ -1}"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "f(x)=1/(x+1) হলে x+1≠0 বলে y কখনো 0 হয় না; রেঞ্জ R∖{0}।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
       "id": "PYQ-BANK-2025G-070",
       "questionText": "Which of the following is a perfect square?",
       "options": [
@@ -6945,6 +6972,33 @@
       ],
       "correctLetter": "B",
       "explanation": "প্রথম কোণ x হলে x + 3x + (x + 20°) = 180°, অর্থাৎ 5x = 160°, তাই x = 32°।",
+      "topic": "mathematics",
+      "difficulty": "medium",
+      "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2026-042",
+      "questionText": "A rectangular tank 20 m × 10 m × 6 m is filled with water. The water is poured into cylindrical cans of radius 1 m and height 2 m. How many cans are needed?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "150"
+        },
+        {
+          "letter": "B",
+          "text": "200"
+        },
+        {
+          "letter": "C",
+          "text": "300"
+        },
+        {
+          "letter": "D",
+          "text": "400"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ট্যাংকের আয়তন ২০×১০×৬=১২০০ ঘনমিটার। একটি ক্যানের আয়তন π×১²×২≈৬ ঘনমিটার (π≈৩ ধরলে), তাই ক্যান লাগবে ১২০০÷৬=২০০টি।",
       "topic": "mathematics",
       "difficulty": "medium",
       "source": "Combined 11 Bank Senior Officer (General) MCQ Exam, 13 November 2026 (BSCS)"

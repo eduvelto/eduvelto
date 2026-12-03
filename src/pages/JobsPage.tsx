@@ -114,7 +114,7 @@ export default function JobsPage() {
             {t({ bn: 'ফ্রি কুইজ প্রতিযোগিতা', en: 'Free Quiz Competition' })}
           </div>
           <p style={{ margin: '6px 0 10px', color: 'var(--muted)', fontSize: 14, lineHeight: 1.7 }}>
-            {t({ bn: '১০টি যাচাইকৃত প্রশ্ন, ৫ মিনিটের টাইমার, তাৎক্ষণিক ফল ও সার্টিফিকেট — লগইন ছাড়াই।', en: '10 verified questions, a 5-minute timer, instant results and a certificate — no login needed.' })}
+            {t({ bn: '১০টি প্রশ্ন, ৫ মিনিটের টাইমার, তাৎক্ষণিক ফল ও সার্টিফিকেট — লগইন ছাড়াই।', en: '10 questions, a 5-minute timer, instant results and a certificate — no login needed.' })}
           </p>
           <p style={{ margin: 0 }}>
             <LinkButton to="/free-quiz" variant="primary">
@@ -127,7 +127,7 @@ export default function JobsPage() {
             {t({ bn: 'সাম্প্রতিক ও বারবার আসা প্রশ্ন', en: 'Recent & Most Repeated Questions' })}
           </div>
           <p style={{ margin: '6px 0 10px', color: 'var(--muted)', fontSize: 14, lineHeight: 1.7 }}>
-            {t({ bn: `যাচাইকৃত প্রশ্ন — বিসিএস ইংরেজি ব্যাচ ১ + ৪৬তম বিসিএস প্রিলিমিনারি PYQ, উত্তর ও ব্যাখ্যাসহ, বিষয় অনুযায়ী।`, en: `Verified questions — BCS English Batch 1 + 46th BCS Preliminary PYQs, with answers and explanations, by topic.` })}
+            {t({ bn: `বিসিএস ইংরেজি ব্যাচ ১ + ৪৬তম বিসিএস প্রিলিমিনারি PYQ, উত্তর ও ব্যাখ্যাসহ, বিষয় অনুযায়ী।`, en: `BCS English Batch 1 + 46th BCS Preliminary PYQs, with answers and explanations, by topic.` })}
           </p>
           <p style={{ margin: 0 }}>
             <LinkButton to="/jobs/recent-repeated" variant="accent">
@@ -140,7 +140,7 @@ export default function JobsPage() {
             {t({ bn: 'সিলেবাস-ভিত্তিক মক টেস্ট', en: 'Syllabus-Based Mock Test' })}
           </div>
           <p style={{ margin: '6px 0 10px', color: 'var(--muted)', fontSize: 14, lineHeight: 1.7 }}>
-            {t({ bn: 'অফিসিয়াল ধরন, আসল সময় ও নেগেটিভ মার্কিং — শুধু যাচাইকৃত প্রশ্ন দিয়ে।', en: 'Official pattern, real timing and negative marking — verified questions only.' })}
+            {t({ bn: 'অফিসিয়াল ধরন, আসল সময় ও নেগেটিভ মার্কিং।', en: 'Official pattern, real timing and negative marking.' })}
           </p>
           <p style={{ margin: 0 }}>
             <LinkButton to="/jobs/syllabus-mock" variant="accent">

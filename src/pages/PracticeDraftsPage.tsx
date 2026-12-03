@@ -6,20 +6,16 @@
 // per-group JSON chunks (public/practice-questions/), loaded on
 // demand — the page never bundles the banks up front.
 //
-// PRACTICE, NEVER VERIFIED: every question here is a draft — the
-// owner has NOT verified it, and the mirror PYQ drafts still with
-// no explanation (110) are NOT served at all. Each card carries a Practice
-// chip ("অনুশীলন • যাচাই হয়নি"), the page header states the caveat
-// plainly, and every revealed answer repeats it: the key may be
-// wrong. No card, chip, title, or count ever says "যাচাইকৃত" or
-// "Verified". ONE exception (30 Nov 2026, owner order 07:08): a
-// question that passed the strict AI check carries the DISTINCT
-// teal "AI-যাচাইকৃত" badge (AiCheckedBadge) — an AI screen, never
-// the Verified badge, and the Practice chip + "যাচাই হয়নি" caveat
-// stay on the card alongside it. The Verified badge stays ONLY on
-// the 208-question verified pool (/jobs/recent-repeated) and the
-// 309-question quiz pool — this page links to the verified pool so
-// the difference is one click away.
+// PRACTICE: every question here is a draft, and the mirror PYQ
+// drafts still with no explanation are NOT served at all. NO card,
+// chip, title, or count ever labels a question verified or
+// unverified (owner rule 3 Dec 2026, 22:01: no verification-status
+// label on ANY question — neither "যাচাইকৃত/Verified" nor
+// "যাচাই ছাড়া/NEEDS-REVIEW"). The AI-check data stays in the
+// chunk/manifest for internal use only and is never displayed.
+// Every revealed answer may be wrong: the key may be wrong. This
+// page links to the recent & most repeated collection
+// (/jobs/recent-repeated).
 //
 // Answering is local-only (useState): tap an option to reveal the
 // key + explanation. Nothing is submitted, scored, or stored, and
@@ -29,7 +25,6 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { PageShell } from '../components/PageShell';
 import { AlertBox, Button, Card, Chip, LinkButton } from '../components/ui';
-import { AiCheckedBadge } from '../components/AiCheckedBadge';
 import { useLanguage } from '../i18n/LanguageContext';
 import {
   loadPracticeChunk,
@@ -42,7 +37,7 @@ import {
 const PAGE_SIZE = 50;
 
 export default function PracticeDraftsPage({ bank }: { bank: 'job' | 'admission' }) {
-  const { t, lang } = useLanguage();
+  const { t } = useLanguage();
   const location = useLocation();
   const [manifest, setManifest] = useState<PracticeManifest | null>(null);
   const [loadError, setLoadError] = useState(false);
@@ -135,14 +130,14 @@ export default function PracticeDraftsPage({ bank }: { bank: 'job' | 'admission'
 
       <AlertBox tone="info">
         {t({
-          bn: 'সতর্কতা: এই প্রশ্নগুলো এখনো যাচাই হয়নি — এগুলো খসড়া (অনুশীলন) প্রশ্ন। উত্তর ও ব্যাখ্যা ভুল হতে পারে; পরীক্ষার প্রস্তুতিতে এগুলোকে চূড়ান্ত ধরে নেবেন না। ভুল পেলে জানাবেন — যাচাইয়ের সময় ঠিক করা হবে। যাচাইকৃত প্রশ্ন দেখতে চাইলে নিচের যাচাইকৃত সংগ্রহ দেখুন।',
-          en: 'Caution: these questions are not verified yet — they are draft (practice) questions. The answers and explanations may be wrong; do not treat them as final for exam preparation. If you spot a mistake, let us know — it will be fixed during verification. For verified questions, see the verified collection below.',
+          bn: 'সতর্কতা: এগুলো খসড়া (অনুশীলন) প্রশ্ন। উত্তর ও ব্যাখ্যা ভুল হতে পারে; পরীক্ষার প্রস্তুতিতে এগুলোকে চূড়ান্ত ধরে নেবেন না। ভুল পেলে জানাবেন। সাম্প্রতিক ও বারবার আসা প্রশ্ন দেখতে চাইলে নিচের সংগ্রহ দেখুন।',
+          en: 'Caution: these are draft (practice) questions. The answers and explanations may be wrong; do not treat them as final for exam preparation. If you spot a mistake, let us know. To see recent and most repeated questions, see the collection below.',
         })}
       </AlertBox>
 
       <p style={{ marginTop: 12 }}>
         <LinkButton to="/jobs/recent-repeated" variant="primary">
-          {t({ bn: 'যাচাইকৃত প্রশ্ন দেখুন →', en: 'See the verified questions →' })}
+          {t({ bn: 'সাম্প্রতিক ও বারবার আসা প্রশ্ন দেখুন →', en: 'See recent & most repeated questions →' })}
         </LinkButton>
       </p>
 
@@ -274,8 +269,8 @@ export default function PracticeDraftsPage({ bank }: { bank: 'job' | 'admission'
                         <p style={{ margin: '0 0 4px', fontSize: 14, lineHeight: 1.8, color: 'var(--ink-soft)' }}>{q.explanation}</p>
                         <p style={{ margin: '0 0 8px', fontSize: 13, lineHeight: 1.7, color: 'var(--muted-ivory)' }}>
                           {t({
-                            bn: 'এই উত্তর যাচাই হয়নি — ভুল হতে পারে।',
-                            en: 'This answer is not verified — it may be wrong.',
+                            bn: 'এই উত্তর ভুল হতে পারে।',
+                            en: 'This answer may be wrong.',
                           })}
                         </p>
                         <p style={{ margin: 0 }}>
@@ -294,8 +289,6 @@ export default function PracticeDraftsPage({ bank }: { bank: 'job' | 'admission'
                       </>
                     ) : null}
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 8 }}>
-                      <Chip tone="gold">{t({ bn: 'অনুশীলন • যাচাই হয়নি', en: 'Practice • Not verified' })}</Chip>
-                      {q.aiCheck?.status === 'ai-checked' ? <AiCheckedBadge lang={lang === 'bn' ? 'bn' : 'en'} /> : null}
                       {q.topic ? <Chip>{q.topic}</Chip> : null}
                       {q.difficulty ? <Chip>{t({ bn: `কাঠিন্য: ${q.difficulty}`, en: `Difficulty: ${q.difficulty}` })}</Chip> : null}
                       {q.source ? <Chip className="ev-chip-wrap">{t({ bn: `উৎস: ${q.source}`, en: `Source: ${q.source}` })}</Chip> : null}

@@ -6,7 +6,7 @@
   "examBn": "ব্যাংক",
   "subject": "General Knowledge",
   "subjectBn": "সাধারণ জ্ঞান",
-  "count": 124,
+  "count": 151,
   "questions": [
     {
       "id": "JOBQ-D323",
@@ -1475,6 +1475,681 @@
       "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
     },
     {
+      "id": "JOBQ-I1046",
+      "questionText": "Which is the capital of Bangladesh?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Chattogram"
+        },
+        {
+          "letter": "B",
+          "text": "Dhaka"
+        },
+        {
+          "letter": "C",
+          "text": "Khulna"
+        },
+        {
+          "letter": "D",
+          "text": "Rajshahi"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বাংলাদেশের রাজধানী ঢাকা।",
+      "topic": "Bangladesh affairs",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I1047",
+      "questionText": "What is the official language of Bangladesh?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "English"
+        },
+        {
+          "letter": "B",
+          "text": "Urdu"
+        },
+        {
+          "letter": "C",
+          "text": "Bangla"
+        },
+        {
+          "letter": "D",
+          "text": "Hindi"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "বাংলাদেশের রাষ্ট্রভাষা বাংলা।",
+      "topic": "Bangladesh affairs",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I1048",
+      "questionText": "Who is the architect of the National Parliament House of Bangladesh?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Louis I. Kahn"
+        },
+        {
+          "letter": "B",
+          "text": "Fazlur Rahman Khan"
+        },
+        {
+          "letter": "C",
+          "text": "Muzharul Islam"
+        },
+        {
+          "letter": "D",
+          "text": "Satyajit Ray"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "জাতীয় সংসদ ভবনের স্থপতি লুই আই কান।",
+      "topic": "Bangladesh affairs",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I1049",
+      "questionText": "Which is the smallest division of Bangladesh by area?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Sylhet"
+        },
+        {
+          "letter": "B",
+          "text": "Mymensingh"
+        },
+        {
+          "letter": "C",
+          "text": "Barishal"
+        },
+        {
+          "letter": "D",
+          "text": "Rangpur"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "আয়তনে সবচেয়ে ছোট বিভাগ ময়মনসিংহ (প্রায় ১০,৫৮৪ বর্গকিমি)।",
+      "topic": "Geography",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I1050",
+      "questionText": "When did Bangladesh become a member of the United Nations?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "17 September 1974"
+        },
+        {
+          "letter": "B",
+          "text": "26 March 1972"
+        },
+        {
+          "letter": "C",
+          "text": "16 December 1971"
+        },
+        {
+          "letter": "D",
+          "text": "21 February 1973"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বাংলাদেশ ১৯৭৪ সালের ১৭ সেপ্টেম্বর জাতিসংঘের সদস্য হয়।",
+      "topic": "Bangladesh affairs",
+      "difficulty": "hard",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I1051",
+      "questionText": "Where is the headquarters of the United Nations located?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "London"
+        },
+        {
+          "letter": "B",
+          "text": "Geneva"
+        },
+        {
+          "letter": "C",
+          "text": "New York"
+        },
+        {
+          "letter": "D",
+          "text": "Paris"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "জাতিসংঘের সদর দপ্তর যুক্তরাষ্ট্রের নিউইয়র্কে।",
+      "topic": "International affairs",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I1052",
+      "questionText": "Which is the largest continent in the world?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Africa"
+        },
+        {
+          "letter": "B",
+          "text": "Europe"
+        },
+        {
+          "letter": "C",
+          "text": "Asia"
+        },
+        {
+          "letter": "D",
+          "text": "North America"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এশিয়া বিশ্বের বৃহত্তম মহাদেশ।",
+      "topic": "Geography",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I1053",
+      "questionText": "Which is the longest river in the world?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Amazon"
+        },
+        {
+          "letter": "B",
+          "text": "Nile"
+        },
+        {
+          "letter": "C",
+          "text": "Yangtze"
+        },
+        {
+          "letter": "D",
+          "text": "Ganges"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "নীল নদ বিশ্বের দীর্ঘতম নদী (প্রায় ৬,৬৫০ কিমি)।",
+      "topic": "Geography",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I1054",
+      "questionText": "What is the capital of India?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Mumbai"
+        },
+        {
+          "letter": "B",
+          "text": "Kolkata"
+        },
+        {
+          "letter": "C",
+          "text": "New Delhi"
+        },
+        {
+          "letter": "D",
+          "text": "Chennai"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ভারতের রাজধানী নয়াদিল্লি।",
+      "topic": "International affairs",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I1055",
+      "questionText": "What is the currency of India?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Taka"
+        },
+        {
+          "letter": "B",
+          "text": "Rupee"
+        },
+        {
+          "letter": "C",
+          "text": "Dollar"
+        },
+        {
+          "letter": "D",
+          "text": "Dinar"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ভারতের মুদ্রা রুপি।",
+      "topic": "International affairs",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I1056",
+      "questionText": "What is the currency of the United States of America?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Pound"
+        },
+        {
+          "letter": "B",
+          "text": "Euro"
+        },
+        {
+          "letter": "C",
+          "text": "Dollar"
+        },
+        {
+          "letter": "D",
+          "text": "Yen"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "যুক্তরাষ্ট্রের মুদ্রা ডলার।",
+      "topic": "International affairs",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I1057",
+      "questionText": "What does IMF stand for?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "International Monetary Fund"
+        },
+        {
+          "letter": "B",
+          "text": "International Money Forum"
+        },
+        {
+          "letter": "C",
+          "text": "Indian Monetary Fund"
+        },
+        {
+          "letter": "D",
+          "text": "International Management Fund"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "IMF-এর পূর্ণরূপ International Monetary Fund।",
+      "topic": "International affairs",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I1058",
+      "questionText": "What does WTO stand for?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "World Trade Organization"
+        },
+        {
+          "letter": "B",
+          "text": "World Tourism Organization"
+        },
+        {
+          "letter": "C",
+          "text": "World Tax Organization"
+        },
+        {
+          "letter": "D",
+          "text": "Western Trade Organization"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "WTO-এর পূর্ণরূপ World Trade Organization।",
+      "topic": "International affairs",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I1059",
+      "questionText": "Where is the headquarters of the World Bank located?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "New York"
+        },
+        {
+          "letter": "B",
+          "text": "London"
+        },
+        {
+          "letter": "C",
+          "text": "Washington D.C."
+        },
+        {
+          "letter": "D",
+          "text": "Geneva"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "বিশ্বব্যাংকের সদর দপ্তর ওয়াশিংটন ডি.সি.-তে।",
+      "topic": "International affairs",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I1060",
+      "questionText": "What is the full form of SAARC?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "South Asian Association for Regional Cooperation"
+        },
+        {
+          "letter": "B",
+          "text": "South Asia Alliance for Regional Commerce"
+        },
+        {
+          "letter": "C",
+          "text": "Southeast Asian Association for Regional Cooperation"
+        },
+        {
+          "letter": "D",
+          "text": "South Asian Association for Rural Cooperation"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "SAARC-এর পূর্ণরূপ South Asian Association for Regional Cooperation।",
+      "topic": "International affairs",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I1061",
+      "questionText": "Which is the largest country in the world by area?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "China"
+        },
+        {
+          "letter": "B",
+          "text": "Canada"
+        },
+        {
+          "letter": "C",
+          "text": "Russia"
+        },
+        {
+          "letter": "D",
+          "text": "USA"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "আয়তনে বিশ্বের বৃহত্তম দেশ রাশিয়া।",
+      "topic": "Geography",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I1062",
+      "questionText": "Which is the smallest continent in the world?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Europe"
+        },
+        {
+          "letter": "B",
+          "text": "Australia"
+        },
+        {
+          "letter": "C",
+          "text": "Antarctica"
+        },
+        {
+          "letter": "D",
+          "text": "Africa"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "অস্ট্রেলিয়া বিশ্বের ক্ষুদ্রতম মহাদেশ।",
+      "topic": "Geography",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I1063",
+      "questionText": "Which is the largest ocean in the world?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Atlantic Ocean"
+        },
+        {
+          "letter": "B",
+          "text": "Indian Ocean"
+        },
+        {
+          "letter": "C",
+          "text": "Pacific Ocean"
+        },
+        {
+          "letter": "D",
+          "text": "Arctic Ocean"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "প্রশান্ত মহাসাগর বিশ্বের বৃহত্তম মহাসাগর।",
+      "topic": "Geography",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I1064",
+      "questionText": "What does BRICS stand for?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Brazil, Russia, India, China, South Africa"
+        },
+        {
+          "letter": "B",
+          "text": "Britain, Russia, India, Canada, South Africa"
+        },
+        {
+          "letter": "C",
+          "text": "Brazil, Romania, India, China, Sudan"
+        },
+        {
+          "letter": "D",
+          "text": "Belgium, Russia, Indonesia, China, South Africa"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "BRICS মানে Brazil, Russia, India, China, South Africa।",
+      "topic": "International affairs",
+      "difficulty": "hard",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I1065",
+      "questionText": "When was the Bangla Academy established?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1947"
+        },
+        {
+          "letter": "B",
+          "text": "1952"
+        },
+        {
+          "letter": "C",
+          "text": "1955"
+        },
+        {
+          "letter": "D",
+          "text": "1971"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "বাংলা একাডেমি ১৯৫৫ সালে প্রতিষ্ঠিত হয়।",
+      "topic": "Bangladesh affairs",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I1066",
+      "questionText": "Who is known as the Father of the Nation of Bangladesh?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Sheikh Mujibur Rahman"
+        },
+        {
+          "letter": "B",
+          "text": "Ziaur Rahman"
+        },
+        {
+          "letter": "C",
+          "text": "Huseyn Shaheed Suhrawardy"
+        },
+        {
+          "letter": "D",
+          "text": "A. K. Fazlul Huq"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বঙ্গবন্ধু শেখ মুজিবুর রহমান বাংলাদেশের জাতির পিতা।",
+      "topic": "Bangladesh affairs",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I1067",
+      "questionText": "What is the full form of BBS?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Bangladesh Bureau of Statistics"
+        },
+        {
+          "letter": "B",
+          "text": "Bangladesh Bank Society"
+        },
+        {
+          "letter": "C",
+          "text": "Bangladesh Broadcasting Service"
+        },
+        {
+          "letter": "D",
+          "text": "Bangladesh Board of Studies"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "BBS-এর পূর্ণরূপ Bangladesh Bureau of Statistics।",
+      "topic": "Bangladesh affairs",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I1068",
+      "questionText": "Which is the first university established in Bangladesh?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "University of Dhaka"
+        },
+        {
+          "letter": "B",
+          "text": "Rajshahi University"
+        },
+        {
+          "letter": "C",
+          "text": "Chittagong University"
+        },
+        {
+          "letter": "D",
+          "text": "Jahangirnagar University"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ঢাকা বিশ্ববিদ্যালয় (১৯২১) বাংলাদেশের প্রথম বিশ্ববিদ্যালয়।",
+      "topic": "Bangladesh affairs",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I1069",
+      "questionText": "Which is the first private commercial bank of Bangladesh?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "AB Bank"
+        },
+        {
+          "letter": "B",
+          "text": "Dutch-Bangla Bank"
+        },
+        {
+          "letter": "C",
+          "text": "BRAC Bank"
+        },
+        {
+          "letter": "D",
+          "text": "Eastern Bank"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এবি ব্যাংক (১৯৮২) বাংলাদেশের প্রথম বেসরকারি বাণিজ্যিক ব্যাংক।",
+      "topic": "Banking knowledge",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I1070",
+      "questionText": "What does GDP stand for?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Gross Domestic Product"
+        },
+        {
+          "letter": "B",
+          "text": "General Domestic Product"
+        },
+        {
+          "letter": "C",
+          "text": "Gross Development Product"
+        },
+        {
+          "letter": "D",
+          "text": "Global Domestic Product"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "GDP-এর পূর্ণরূপ Gross Domestic Product।",
+      "topic": "Economy",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
       "id": "PYQ-BANK-2024-067",
       "questionText": "When did Pakistan officially recognize Bangladesh?",
       "options": [
@@ -2231,6 +2906,33 @@
       "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
     },
     {
+      "id": "PYQ-BANK-2025-082",
+      "questionText": "Which of the following is the most traded security in DSE?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ordinary Share"
+        },
+        {
+          "letter": "B",
+          "text": "Sukuk"
+        },
+        {
+          "letter": "C",
+          "text": "Bond"
+        },
+        {
+          "letter": "D",
+          "text": "T-bill"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "DSE-তে সবচেয়ে বেশি লেনদেন হয় সাধারণ শেয়ারে (Ordinary Share)।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
       "id": "PYQ-BANK-2025-083",
       "questionText": "A bridge bank is a:",
       "options": [
@@ -2604,6 +3306,33 @@
       ],
       "correctLetter": "C",
       "explanation": "হাকালুকি, সুন্দরবন ও সোনাদিয়া দ্বীপ পরিবেশগত সংকটাপন্ন এলাকা; চলনবিল এই তালিকায় নেই।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025G-077",
+      "questionText": "What type of foreign trade policy does Bangladesh follow?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Closed trade"
+        },
+        {
+          "letter": "B",
+          "text": "Completely free trade"
+        },
+        {
+          "letter": "C",
+          "text": "Controlled free trade"
+        },
+        {
+          "letter": "D",
+          "text": "Unilateral trade"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "বাংলাদেশ বদ্ধ বাণিজ্যনীতি অনুসরণ করে না; তার বাণিজ্যনীতি নিয়ন্ত্রিত মুক্ত বাণিজ্য।",
       "topic": "general-knowledge",
       "difficulty": "medium",
       "source": "Combined 9 Bank Officer (General) MCQ Exam, 4 July 2025 (BSCS)"

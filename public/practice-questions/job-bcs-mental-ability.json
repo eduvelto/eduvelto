@@ -6,7 +6,7 @@
   "examBn": "বিসিএস",
   "subject": "Mental Ability",
   "subjectBn": "মানসিক দক্ষতা",
-  "count": 256,
+  "count": 260,
   "questions": [
     {
       "id": "JOBQ-G201",
@@ -7438,6 +7438,60 @@
       "source": "45th BCS Preliminary, 2023"
     },
     {
+      "id": "PYQ-BCS45-188",
+      "questionText": "একটি ট্রেন ১৫ সেকেন্ডে চলে ২০ ফুট। একই দ্রুততায় ট্রেনটি ৩ সেকেন্ডে কত ফুট চলবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১০০ ফুট"
+        },
+        {
+          "letter": "B",
+          "text": "১১০ ফুট"
+        },
+        {
+          "letter": "C",
+          "text": "৩০০ ফুট"
+        },
+        {
+          "letter": "D",
+          "text": "কোনোটিই নয়"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "১৫ সেকেন্ডে ২০ ফুট হলে ৩ সেকেন্ডে যায় ২০×৩÷১৫ = ৪ ফুট; সঠিক উত্তর অপশনে নেই, তাই ‘কোনোটিই নয়’।",
+      "topic": "Mental Ability",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-184",
+      "questionText": "নোবেল বিজয়ী নারী কয়জন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৬০ জন"
+        },
+        {
+          "letter": "B",
+          "text": "৫৭ জন"
+        },
+        {
+          "letter": "C",
+          "text": "৬৪ জন"
+        },
+        {
+          "letter": "D",
+          "text": "০৭ জন"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "৪৫তম প্রিলিমিনারি পরীক্ষার সময় (মে ২০২৩) পর্যন্ত নোবেল বিজয়ী নারী ছিলেন ৬০ জন।",
+      "topic": "Mental Ability",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
       "id": "PYQ-BCS45-182",
       "questionText": "নিম্নলিখিত সংখ্যা শ্রেণির সর্বশেষ সংখ্যার পরের সংখ্যাটি কত হবে?১ ২ ৪ ৭ ১১ …….?",
       "options": [
@@ -7595,6 +7649,60 @@
       ],
       "correctLetter": "A",
       "explanation": "MFNPO-তে প্রতিটি অক্ষর এক ধাপ পিছিয়ে LEMON হয়; একই নিয়মে NBOHP থেকে MANGO হয়।",
+      "topic": "Mental Ability",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-182",
+      "questionText": "পাঁচজন ব্যক্তি গোল হয়ে বসে আছে এবং মাঝখানে তাকিয়ে তাস খেলছে। রাজিবের বামদিকে রয়েছে মুকুল, বিজয় রয়েছে অনিক ও নুরুলের মাঝখানে এবং অনিকের ডান দিকে। তাহলে নুরুলের ডান দিকে কে রয়েছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অনিক"
+        },
+        {
+          "letter": "B",
+          "text": "বিজয়"
+        },
+        {
+          "letter": "C",
+          "text": "মুকুল"
+        },
+        {
+          "letter": "D",
+          "text": "রাজিব মুকুল"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "বৃত্তে বসার ক্রম দাঁড়ায় অনিক–বিজয়–নুরুল–মুকুল–রাজিব। তাই নুরুলের ডানদিকে রয়েছে মুকুল।",
+      "topic": "Mental Ability",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-183",
+      "questionText": "A যদি B এর সাথে খাপখায় যেমনভাবে C, D এর সাথে, তাহলে নিচের জোড়াগুলোর মধ্যে কোন জোড়া যুক্তিযুক্তভাবে খাপ খায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পাখিকে যেমন দৌড়াতে হয়, মাছকে তেমন সাঁতার কাটতে হয়"
+        },
+        {
+          "letter": "B",
+          "text": "আঁধারের বিপরীত যেমন উজ্জল, তেমনি নীরবতার বিপরীত হলো উচ্চশব্দ"
+        },
+        {
+          "letter": "C",
+          "text": "খাদ্য যেমন খাবারের জন্য, পানি তেমনি পান করার জন্য"
+        },
+        {
+          "letter": "D",
+          "text": "রঙ যেমন ছায়াযুক্ত হয়, গতি তেমনি দ্রুত হয়"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "খাদ্যের কাজ খাওয়া, আর পানির কাজ পান করা—দুটোতেই জিনিস ও তার উদ্দেশ্যের একই সম্পর্ক আছে। তাই এই জোড়াটিই খাপ খায়।",
       "topic": "Mental Ability",
       "difficulty": "medium",
       "source": "47th BCS Preliminary, 2025"

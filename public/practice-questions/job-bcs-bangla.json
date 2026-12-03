@@ -6,7 +6,7 @@
   "examBn": "বিসিএস",
   "subject": "Bangla",
   "subjectBn": "বাংলা",
-  "count": 465,
+  "count": 473,
   "questions": [
     {
       "id": "JOBQ-D001",
@@ -10741,6 +10741,33 @@
       "source": "43rd BCS Preliminary, 2021"
     },
     {
+      "id": "PYQ-BCS43-024",
+      "questionText": "‘ডেকে ডেকে হয়রান হচ্ছি।’–এ বাক্যে ‘ডেকে ডেকে’ কোন অর্থ প্রকাশ করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অসহায়ত্ব"
+        },
+        {
+          "letter": "B",
+          "text": "বিরক্তি"
+        },
+        {
+          "letter": "C",
+          "text": "কালের বিস্তার"
+        },
+        {
+          "letter": "D",
+          "text": "পৌনঃপুনিকতা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘ডেকে ডেকে’ বারবার ডাকা বোঝায় — দ্বিরুক্তির পৌনঃপুনিকতা অর্থ।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
       "id": "PYQ-BCS43-026",
       "questionText": "‘আসমান’ কোন ভাষা থেকে আগত শব্দ?",
       "options": [
@@ -12928,6 +12955,33 @@
       "source": "47th BCS Preliminary, 2025"
     },
     {
+      "id": "PYQ-BCS47-004",
+      "questionText": "মনোয়েল দ্যা আসসুম্পসাঁও অভিধান প্রকাশের আগে কত বছর ধরে শব্দ সংগ্রহ করেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২-৩ বছর"
+        },
+        {
+          "letter": "B",
+          "text": "৫-৭ বছর"
+        },
+        {
+          "letter": "C",
+          "text": "৯-১০ বছর"
+        },
+        {
+          "letter": "D",
+          "text": "১৪-১৫ বছর"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "মনোএল ১৭৩৪–৪২ সালের মধ্যে প্রায় ৯–১০ বছর ধরে শব্দ সংগ্রহ করে ১৭৪৩ সালে প্রথম বাংলা-পর্তুগিজ অভিধান প্রকাশ করেন।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
       "id": "PYQ-BCS47-005",
       "questionText": "‘আলালের ঘরের দুলাল’ প্রথমে কোন পত্রিকায় ধারাবাহিকভাবে প্রকাশিত হয়?",
       "options": [
@@ -13117,6 +13171,33 @@
       "source": "47th BCS Preliminary, 2025"
     },
     {
+      "id": "PYQ-BCS47-012",
+      "questionText": "১৯৩৬ সালে কলিকাতা বিশ্ববিদ্যালয়ের বানান সংস্কারের মূল উদ্দেশ্য ছিল—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বানানকে উচ্চারণের কাছাকাছি নেওয়া"
+        },
+        {
+          "letter": "B",
+          "text": "বানানের ঐতিহ্যকে বজায় রাখা"
+        },
+        {
+          "letter": "C",
+          "text": "বানানের নিয়ম প্রণয়ন করা"
+        },
+        {
+          "letter": "D",
+          "text": "বানানে বিকল্প বর্জন করা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "১৯৩৬ সালে কলকাতা বিশ্ববিদ্যালয় বানানের বিশৃঙ্খলা দূর করতে প্রথম বাংলা বানানের নিয়ম তৈরি করে।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
       "id": "PYQ-BCS47-013",
       "questionText": "অভিধানে ৎ, ঃ, ঁ – এই বর্ণগুলোর অবস্থান কোথায়?",
       "options": [
@@ -13139,6 +13220,33 @@
       ],
       "correctLetter": "B",
       "explanation": "অভিধানে অযোগবাহ বর্ণ ৎ, ঃ, ঁ স্বরবর্ণের শেষে বসে, ব্যঞ্জনবর্ণের আগে।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-014",
+      "questionText": "পূর্ববঙ্গীয় উচ্চারণে ‘স্মরণ’ শব্দের ক্ষেত্রে কোনটি ঘটে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "স-এর উচ্চারণ শ হয়ে যায়"
+        },
+        {
+          "letter": "B",
+          "text": "ণ-এর উচ্চারণ ন হয়ে যায়"
+        },
+        {
+          "letter": "C",
+          "text": "ম-ফলার উচ্চারণ ম হয়ে যায়"
+        },
+        {
+          "letter": "D",
+          "text": "শুরুতে নাসিক্য উচ্চারণ হয় না"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "পূর্ববঙ্গীয় উচ্চারণে ‘স্মরণ’ হয় ‘শঁরোন’ — অর্থাৎ স-এর উচ্চারণ শ হয়ে যায়।",
       "topic": "Bangla",
       "difficulty": "medium",
       "source": "47th BCS Preliminary, 2025"
@@ -13193,6 +13301,60 @@
       ],
       "correctLetter": "B",
       "explanation": "‘এমন পিরিতি কভু নাহি দেখি শুনি’—এটি চণ্ডীদাসের বিখ্যাত পদ।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-017",
+      "questionText": "ফোর্ট উইলিয়াম কলেজ পর্বে রচিত বাংলা বইগুলো—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সংস্কৃত বইয়ের অনুবাদ"
+        },
+        {
+          "letter": "B",
+          "text": "ফারসি বইয়ের অনুবাদ"
+        },
+        {
+          "letter": "C",
+          "text": "ইংরেজি বইয়ের অনুবাদ"
+        },
+        {
+          "letter": "D",
+          "text": "পণ্ডিতদের রচিত মৌলিক গ্রন্থ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ফোর্ট উইলিয়াম কলেজ পর্বের বাংলা বইগুলোর অধিকাংশই সংস্কৃত গ্রন্থের অনুবাদ (যেমন মৃত্যুঞ্জয় বিদ্যালঙ্কারের বত্রিশ সিংহাসন)।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-018",
+      "questionText": "সাহিত্যের রূপ ও রীতির বিচারে কোন গ্রন্থটি ব্যতিক্রম?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বাংলা কাব্য"
+        },
+        {
+          "letter": "B",
+          "text": "দিবারাত্রির কাব্য"
+        },
+        {
+          "letter": "C",
+          "text": "শেষের কবিতা"
+        },
+        {
+          "letter": "D",
+          "text": "নদী ও নারী"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘বাংলা কাব্য’ হুমায়ুন কবিরের প্রবন্ধগ্রন্থ; বাকি তিনটি—দিবারাত্রির কাব্য, শেষের কবিতা, নদী ও নারী—উপন্যাস।",
       "topic": "Bangla",
       "difficulty": "medium",
       "source": "47th BCS Preliminary, 2025"
@@ -13333,6 +13495,33 @@
       "source": "47th BCS Preliminary, 2025"
     },
     {
+      "id": "PYQ-BCS47-024",
+      "questionText": "বাক্যের মধ্যে শব্দ অবস্থান করে কীভাবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কর্তা ও ক্রিয়ার পদবিন্যাস অনুযায়ী"
+        },
+        {
+          "letter": "B",
+          "text": "অর্থ ও ভাব অনুযায়ী"
+        },
+        {
+          "letter": "C",
+          "text": "বর্গ বা গুচ্ছ আকারে"
+        },
+        {
+          "letter": "D",
+          "text": "স্বাধীন পদের পরিচয় নিয়ে"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "বাক্যে শব্দ একা একা নয়, বর্গ বা গুচ্ছ আকারে বসে (NCTB বাংলা ভাষার ব্যাকরণ ও নির্মিতি, নবম-দশম, পৃ. ৮৬–৮৭)।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
       "id": "PYQ-BCS47-025",
       "questionText": "বাংলা একাডেমির ‘আধুনিক বাংলা অভিধানে’র সম্পাদক কে?",
       "options": [
@@ -13463,6 +13652,33 @@
       ],
       "correctLetter": "C",
       "explanation": "সৈয়দ ওয়ালীউল্লাহর ‘চাঁদের অমাবস্যা’ উপন্যাসে অস্তিত্ববাদী জীবনদর্শনের রূপায়ণ ঘটেছে।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-030",
+      "questionText": "‘প্রভাতফেরির মিছিল যাবে/ছড়াও ফুলের বন্যা,/বিষাদগীতি গাইছে পথে/তিতুমীরের কন্যা।’—কার লেখা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শামসুর রাহমান"
+        },
+        {
+          "letter": "B",
+          "text": "আল মাহমুদ"
+        },
+        {
+          "letter": "C",
+          "text": "আহসান হাবীব"
+        },
+        {
+          "letter": "D",
+          "text": "আবদুল গাফফার চৌধুরী"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই চরণগুলো কবি আল মাহমুদের বিখ্যাত ‘একুশের কবিতা’ থেকে নেওয়া হয়েছে।",
       "topic": "Bangla",
       "difficulty": "medium",
       "source": "47th BCS Preliminary, 2025"

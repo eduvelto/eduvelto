@@ -6,7 +6,7 @@
   "examBn": "ব্যাংক",
   "subject": "English",
   "subjectBn": "ইংরেজি",
-  "count": 283,
+  "count": 285,
   "questions": [
     {
       "id": "JOBQ-D260",
@@ -5875,6 +5875,33 @@
       "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
     },
     {
+      "id": "PYQ-BANK-2024-045",
+      "questionText": "Which of the following is the analogy of CAUSE: EFFECT?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Sun: Moon"
+        },
+        {
+          "letter": "B",
+          "text": "Fire: Burn"
+        },
+        {
+          "letter": "C",
+          "text": "Rain: Umbrella"
+        },
+        {
+          "letter": "D",
+          "text": "Cloud: Sky"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "আগুন পোড়ার কারণ, পোড়া তার ফল — CAUSE:EFFECT জোড়া Fire:Burn; বৃষ্টি ছাতার কারণ নয়।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 7 Bank Officer (Cash) MCQ Exam, 24 May 2024 (BSCS)"
+    },
+    {
       "id": "PYQ-BANK-2024-046",
       "questionText": "Which underlined part of the sentence is incorrect: He is not the kind of a person who accepts such treatment passively.",
       "options": [
@@ -6410,6 +6437,33 @@
       ],
       "correctLetter": "A",
       "explanation": "উদ্দেশ্য বোঝাতে ‘so that’ বসে—so that they might get a good seat।",
+      "topic": "correct-sentence",
+      "difficulty": "medium",
+      "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"
+    },
+    {
+      "id": "PYQ-BANK-2025-021",
+      "questionText": "The man to who I sold my house was a gentleman.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "to whom I sell"
+        },
+        {
+          "letter": "B",
+          "text": "to who I sell"
+        },
+        {
+          "letter": "C",
+          "text": "who was sold to"
+        },
+        {
+          "letter": "D",
+          "text": "to whom I sold"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক বাক্যে কর্তা ‘I’ দরকার: ‘The man to whom I sold my house was a gentleman.’",
       "topic": "correct-sentence",
       "difficulty": "medium",
       "source": "Combined 5 Bank Officer (Cash) MCQ Exam, 11 July 2025 (BSCS)"

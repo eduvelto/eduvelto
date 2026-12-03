@@ -6,7 +6,7 @@
   "examBn": "১১–২০ গ্রেড",
   "subject": "Mental Ability",
   "subjectBn": "মানসিক দক্ষতা",
-  "count": 26,
+  "count": 56,
   "questions": [
     {
       "id": "JOBQ-L291",
@@ -707,6 +707,816 @@
       "correctLetter": "B",
       "explanation": "Excel-এ সেলের ঠিকানা কলাম + সারি: C5।",
       "topic": "MS Excel",
+      "difficulty": "medium",
+      "source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-L441",
+      "questionText": "নিচের ধারার পরবর্তী সংখ্যাটি কত? 2, 6, 12, 20, 30, …",
+      "options": [
+        {
+          "letter": "A",
+          "text": "40"
+        },
+        {
+          "letter": "B",
+          "text": "42"
+        },
+        {
+          "letter": "C",
+          "text": "44"
+        },
+        {
+          "letter": "D",
+          "text": "46"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "পার্থক্য 4, 6, 8, 10; পরের পার্থক্য 12, তাই 30 + 12 = 42।",
+      "topic": "সংখ্যা ধারা",
+      "difficulty": "easy",
+      "source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-L442",
+      "questionText": "ধারাটির পরের সংখ্যাটি কোনটি? 3, 9, 27, 81, …",
+      "options": [
+        {
+          "letter": "A",
+          "text": "108"
+        },
+        {
+          "letter": "B",
+          "text": "162"
+        },
+        {
+          "letter": "C",
+          "text": "243"
+        },
+        {
+          "letter": "D",
+          "text": "324"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "প্রতিটি সংখ্যা আগেরটির ৩ গুণ; 81 × 3 = 243।",
+      "topic": "সংখ্যা ধারা",
+      "difficulty": "easy",
+      "source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-L443",
+      "questionText": "ধারাটির পরের সংখ্যাটি কোনটি? 5, 11, 23, 47, 95, …",
+      "options": [
+        {
+          "letter": "A",
+          "text": "189"
+        },
+        {
+          "letter": "B",
+          "text": "191"
+        },
+        {
+          "letter": "C",
+          "text": "193"
+        },
+        {
+          "letter": "D",
+          "text": "195"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "প্রতিটি সংখ্যা আগেরটির দ্বিগুণ যোগ ১; 95 × 2 + 1 = 191।",
+      "topic": "সংখ্যা ধারা",
+      "difficulty": "medium",
+      "source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-L444",
+      "questionText": "ধারাটির পরের সংখ্যাটি কোনটি? 100, 92, 84, 76, …",
+      "options": [
+        {
+          "letter": "A",
+          "text": "66"
+        },
+        {
+          "letter": "B",
+          "text": "68"
+        },
+        {
+          "letter": "C",
+          "text": "70"
+        },
+        {
+          "letter": "D",
+          "text": "72"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "প্রতিবার ৮ করে কমছে; 76 − 8 = 68।",
+      "topic": "সংখ্যা ধারা",
+      "difficulty": "easy",
+      "source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-L445",
+      "questionText": "ধারাটির পরের সংখ্যাটি কোনটি? 2, 3, 5, 9, 17, …",
+      "options": [
+        {
+          "letter": "A",
+          "text": "31"
+        },
+        {
+          "letter": "B",
+          "text": "33"
+        },
+        {
+          "letter": "C",
+          "text": "35"
+        },
+        {
+          "letter": "D",
+          "text": "37"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "প্রতিটি সংখ্যা আগেরটির দ্বিগুণ বিয়োগ ১; 17 × 2 − 1 = 33।",
+      "topic": "সংখ্যা ধারা",
+      "difficulty": "medium",
+      "source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-L446",
+      "questionText": "ধারাটির পরের সংখ্যাটি কোনটি? 1, 2, 6, 24, 120, …",
+      "options": [
+        {
+          "letter": "A",
+          "text": "600"
+        },
+        {
+          "letter": "B",
+          "text": "720"
+        },
+        {
+          "letter": "C",
+          "text": "840"
+        },
+        {
+          "letter": "D",
+          "text": "360"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "গুণক 2, 3, 4, 5 ক্রমে বাড়ছে; পরের গুণক 6, তাই 120 × 6 = 720।",
+      "topic": "সংখ্যা ধারা",
+      "difficulty": "hard",
+      "source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-L447",
+      "questionText": "ধারাটির পরের বর্ণটি কোনটি? A, C, F, J, O, …",
+      "options": [
+        {
+          "letter": "A",
+          "text": "P"
+        },
+        {
+          "letter": "B",
+          "text": "Q"
+        },
+        {
+          "letter": "C",
+          "text": "T"
+        },
+        {
+          "letter": "D",
+          "text": "U"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "ব্যবধান 2, 3, 4, 5 ক্রমে বাড়ছে; পরের ব্যবধান 6, তাই O-এর ৬ ঘর পর U।",
+      "topic": "বর্ণ ধারা",
+      "difficulty": "easy",
+      "source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-L448",
+      "questionText": "ধারাটির পরের বর্ণটি কোনটি? Z, X, V, T, …",
+      "options": [
+        {
+          "letter": "A",
+          "text": "P"
+        },
+        {
+          "letter": "B",
+          "text": "Q"
+        },
+        {
+          "letter": "C",
+          "text": "R"
+        },
+        {
+          "letter": "D",
+          "text": "S"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "প্রতিবার ২ ঘর করে পেছনে যাচ্ছে; T-এর ২ ঘর আগে R।",
+      "topic": "বর্ণ ধারা",
+      "difficulty": "easy",
+      "source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-L449",
+      "questionText": "ধারাটির পরের বর্ণটি কোনটি? B, D, H, N, …",
+      "options": [
+        {
+          "letter": "A",
+          "text": "T"
+        },
+        {
+          "letter": "B",
+          "text": "U"
+        },
+        {
+          "letter": "C",
+          "text": "V"
+        },
+        {
+          "letter": "D",
+          "text": "W"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ব্যবধান 2, 4, 6 ক্রমে বাড়ছে; পরের ব্যবধান 8, তাই N-এর ৮ ঘর পর V।",
+      "topic": "বর্ণ ধারা",
+      "difficulty": "medium",
+      "source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-L450",
+      "questionText": "ধারাটির পরের বর্ণটি কোনটি? A, E, I, M, …",
+      "options": [
+        {
+          "letter": "A",
+          "text": "P"
+        },
+        {
+          "letter": "B",
+          "text": "Q"
+        },
+        {
+          "letter": "C",
+          "text": "R"
+        },
+        {
+          "letter": "D",
+          "text": "S"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "প্রতিবার ৪ ঘর করে এগোচ্ছে; M-এর ৪ ঘর পর Q।",
+      "topic": "বর্ণ ধারা",
+      "difficulty": "medium",
+      "source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-L451",
+      "questionText": "নিচের কোন সংখ্যাটি অন্যগুলো থেকে ভিন্ন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "121"
+        },
+        {
+          "letter": "B",
+          "text": "144"
+        },
+        {
+          "letter": "C",
+          "text": "190"
+        },
+        {
+          "letter": "D",
+          "text": "196"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "121 = 11², 144 = 12², 196 = 14²; 190 পূর্ণবর্গ সংখ্যা নয়।",
+      "topic": "অসামঞ্জস্য নির্ণয়",
+      "difficulty": "easy",
+      "source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-L452",
+      "questionText": "নিচের কোনটি অন্যগুলো থেকে ভিন্ন? বই, খাতা, কলম, টেবিল",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বই"
+        },
+        {
+          "letter": "B",
+          "text": "খাতা"
+        },
+        {
+          "letter": "C",
+          "text": "কলম"
+        },
+        {
+          "letter": "D",
+          "text": "টেবিল"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "বই, খাতা, কলম লেখাপড়ার উপকরণ; টেবিল আসবাব।",
+      "topic": "অসামঞ্জস্য নির্ণয়",
+      "difficulty": "easy",
+      "source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-L453",
+      "questionText": "নিচের কোন সংখ্যাটি অন্যগুলো থেকে ভিন্ন? 27, 64, 100, 125",
+      "options": [
+        {
+          "letter": "A",
+          "text": "27"
+        },
+        {
+          "letter": "B",
+          "text": "64"
+        },
+        {
+          "letter": "C",
+          "text": "100"
+        },
+        {
+          "letter": "D",
+          "text": "125"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "27 = 3³, 64 = 4³, 125 = 5³; 100 পূর্ণঘন সংখ্যা নয়।",
+      "topic": "অসামঞ্জস্য নির্ণয়",
+      "difficulty": "medium",
+      "source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-L454",
+      "questionText": "নিচের কোনটি অন্যগুলো থেকে ভিন্ন? গোলাপ, জবা, গাঁদা, আম",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গোলাপ"
+        },
+        {
+          "letter": "B",
+          "text": "জবা"
+        },
+        {
+          "letter": "C",
+          "text": "গাঁদা"
+        },
+        {
+          "letter": "D",
+          "text": "আম"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "গোলাপ, জবা, গাঁদা ফুল; আম ফল।",
+      "topic": "অসামঞ্জস্য নির্ণয়",
+      "difficulty": "easy",
+      "source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-L455",
+      "questionText": "আলো : অন্ধকার :: জ্ঞান : ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অজ্ঞতা"
+        },
+        {
+          "letter": "B",
+          "text": "শিক্ষা"
+        },
+        {
+          "letter": "C",
+          "text": "বই"
+        },
+        {
+          "letter": "D",
+          "text": "আলো"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "আলো অন্ধকার দূর করে, জ্ঞান অজ্ঞতা দূর করে।",
+      "topic": "সাদৃশ্য",
+      "difficulty": "easy",
+      "source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-L456",
+      "questionText": "শিক্ষক : ছাত্র :: ডাক্তার : ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রোগী"
+        },
+        {
+          "letter": "B",
+          "text": "নার্স"
+        },
+        {
+          "letter": "C",
+          "text": "ওষুধ"
+        },
+        {
+          "letter": "D",
+          "text": "হাসপাতাল"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "শিক্ষক ছাত্রকে পড়ান, ডাক্তার রোগীর চিকিৎসা করেন।",
+      "topic": "সাদৃশ্য",
+      "difficulty": "easy",
+      "source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-L457",
+      "questionText": "পাখি : আকাশ :: মাছ : ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পানি"
+        },
+        {
+          "letter": "B",
+          "text": "গাছ"
+        },
+        {
+          "letter": "C",
+          "text": "মাটি"
+        },
+        {
+          "letter": "D",
+          "text": "বাসা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "পাখি আকাশে ওড়ে, মাছ পানিতে সাঁতার কাটে।",
+      "topic": "সাদৃশ্য",
+      "difficulty": "easy",
+      "source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-L458",
+      "questionText": "4 : 16 :: 7 : ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "42"
+        },
+        {
+          "letter": "B",
+          "text": "49"
+        },
+        {
+          "letter": "C",
+          "text": "56"
+        },
+        {
+          "letter": "D",
+          "text": "63"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "4² = 16, তাই 7² = 49।",
+      "topic": "সাদৃশ্য",
+      "difficulty": "medium",
+      "source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-L459",
+      "questionText": "কোনো কোডে 'FISH' লেখা হয় 'GJTI'। একই কোডে 'BIRD' কীভাবে লেখা হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "CJSF"
+        },
+        {
+          "letter": "B",
+          "text": "CJSE"
+        },
+        {
+          "letter": "C",
+          "text": "BJSF"
+        },
+        {
+          "letter": "D",
+          "text": "CKTF"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "প্রতিটি বর্ণ এক ঘর এগিয়ে যায় (F→G, I→J, S→T, H→I); B→C, I→J, R→S, D→F, তাই BIRD = CJSF।",
+      "topic": "কোডিং-ডিকোডিং",
+      "difficulty": "medium",
+      "source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-L460",
+      "questionText": "কোনো কোডে 'BALL' লেখা হয় 'CBMM'। একই কোডে 'BOOK' কীভাবে লেখা হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "CPPL"
+        },
+        {
+          "letter": "B",
+          "text": "CPPM"
+        },
+        {
+          "letter": "C",
+          "text": "BPPL"
+        },
+        {
+          "letter": "D",
+          "text": "COOL"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "প্রতিটি বর্ণ এক ঘর এগিয়ে যায়; B→C, O→P, O→P, K→L, তাই BOOK = CPPL।",
+      "topic": "কোডিং-ডিকোডিং",
+      "difficulty": "medium",
+      "source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-L461",
+      "questionText": "ইংরেজি বর্ণমালায় A = 1, B = 2, C = 3, … হলে 'DOG'-এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "24"
+        },
+        {
+          "letter": "B",
+          "text": "25"
+        },
+        {
+          "letter": "C",
+          "text": "26"
+        },
+        {
+          "letter": "D",
+          "text": "28"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "D = 4, O = 15, G = 7; 4 + 15 + 7 = 26।",
+      "topic": "কোডিং-ডিকোডিং",
+      "difficulty": "medium",
+      "source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-L462",
+      "questionText": "কোনো কোডে 'MANGO' লেখা হয় 'OGNAM'। একই কোডে 'APPLE' কীভাবে লেখা হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ELPPA"
+        },
+        {
+          "letter": "B",
+          "text": "EPLPA"
+        },
+        {
+          "letter": "C",
+          "text": "APPLE"
+        },
+        {
+          "letter": "D",
+          "text": "ELPAP"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "শব্দটি উল্টো করে লেখা হয়েছে; APPLE উল্টো করলে ELPPA।",
+      "topic": "কোডিং-ডিকোডিং",
+      "difficulty": "easy",
+      "source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-L463",
+      "questionText": "রহিমের বাবার একমাত্র ছেলের মেয়ে রহিমের কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মেয়ে"
+        },
+        {
+          "letter": "B",
+          "text": "বোন"
+        },
+        {
+          "letter": "C",
+          "text": "ভাগ্নি"
+        },
+        {
+          "letter": "D",
+          "text": "মা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "রহিমের বাবার একমাত্র ছেলে রহিম নিজে; তার মেয়ে রহিমের মেয়ে।",
+      "topic": "রক্তের সম্পর্ক",
+      "difficulty": "medium",
+      "source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-L464",
+      "questionText": "একজন মহিলা একটি ছবির দিকে তাকিয়ে বললেন, 'ছবির লোকটি আমার মায়ের একমাত্র মেয়ের ছেলে।' ছবির লোকটি মহিলার কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ছেলে"
+        },
+        {
+          "letter": "B",
+          "text": "ভাই"
+        },
+        {
+          "letter": "C",
+          "text": "ভাগ্নে"
+        },
+        {
+          "letter": "D",
+          "text": "স্বামী"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "মায়ের একমাত্র মেয়ে মহিলা নিজে; তার ছেলে মহিলার ছেলে।",
+      "topic": "রক্তের সম্পর্ক",
+      "difficulty": "medium",
+      "source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-L465",
+      "questionText": "করিমের মা রহিমের মায়ের একমাত্র মেয়ে। রহিম করিমের কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মামা"
+        },
+        {
+          "letter": "B",
+          "text": "চাচা"
+        },
+        {
+          "letter": "C",
+          "text": "ভাই"
+        },
+        {
+          "letter": "D",
+          "text": "বাবা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "রহিমের মায়ের একমাত্র মেয়ে করিমের মা, অর্থাৎ রহিম করিমের মায়ের ভাই — মামা।",
+      "topic": "রক্তের সম্পর্ক",
+      "difficulty": "hard",
+      "source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-L466",
+      "questionText": "সোহেল উত্তর দিকে ৬ কিমি হাঁটল, তারপর বামদিকে ঘুরে ৪ কিমি হাঁটল। এখন সে যাত্রা শুরুর স্থান থেকে কোন দিকে অবস্থান করছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "উত্তর-পূর্ব"
+        },
+        {
+          "letter": "B",
+          "text": "উত্তর-পশ্চিম"
+        },
+        {
+          "letter": "C",
+          "text": "দক্ষিণ-পূর্ব"
+        },
+        {
+          "letter": "D",
+          "text": "দক্ষিণ-পশ্চিম"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "উত্তর দিকে গিয়ে বামে ঘুরলে পশ্চিম দিকে যায়; ফলে সে শুরুর স্থানের উত্তর-পশ্চিমে থাকে।",
+      "topic": "দিক নির্ণয়",
+      "difficulty": "medium",
+      "source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-L467",
+      "questionText": "সুমি পূর্ব দিকে ৪ কিমি গেল, তারপর উত্তর দিকে ৩ কিমি গেল। শুরুর স্থান থেকে সরলরেখায় তার দূরত্ব কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫ কিমি"
+        },
+        {
+          "letter": "B",
+          "text": "৬ কিমি"
+        },
+        {
+          "letter": "C",
+          "text": "৭ কিমি"
+        },
+        {
+          "letter": "D",
+          "text": "৮ কিমি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "৩-৪-৫ সমকোণী ত্রিভুজ; √(৪² + ৩²) = √২৫ = ৫ কিমি।",
+      "topic": "দিক নির্ণয়",
+      "difficulty": "medium",
+      "source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-L468",
+      "questionText": "এক সারিতে রনি সামনে থেকে ৭ম এবং পেছন থেকে ১২তম। সারিতে মোট কতজন আছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৭"
+        },
+        {
+          "letter": "B",
+          "text": "১৮"
+        },
+        {
+          "letter": "C",
+          "text": "১৯"
+        },
+        {
+          "letter": "D",
+          "text": "২০"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "৭ + ১২ − ১ = ১৮ জন।",
+      "topic": "ক্রম নির্ণয়",
+      "difficulty": "easy",
+      "source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-L469",
+      "questionText": "একটি শ্রেণিতে মিনার অবস্থান ওপর থেকে ১০ম এবং নিচ থেকে ১৫তম। শ্রেণিতে মোট কতজন শিক্ষার্থী আছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৩"
+        },
+        {
+          "letter": "B",
+          "text": "২৪"
+        },
+        {
+          "letter": "C",
+          "text": "২৫"
+        },
+        {
+          "letter": "D",
+          "text": "২৬"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "১০ + ১৫ − ১ = ২৪ জন।",
+      "topic": "ক্রম নির্ণয়",
+      "difficulty": "easy",
+      "source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
+    },
+    {
+      "id": "JOBQ-L470",
+      "questionText": "একটি ঝুড়িতে ৫টি আপেল আছে। ৫ জন শিশুকে ১টি করে আপেল দেওয়ার পরও ঝুড়িতে ১টি আপেল রইল। কীভাবে সম্ভব?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "একজন শিশুকে ঝুড়িসহ আপেল দেওয়া হয়েছিল"
+        },
+        {
+          "letter": "B",
+          "text": "একটি আপেল কাটা হয়েছিল"
+        },
+        {
+          "letter": "C",
+          "text": "একজন শিশু আপেল নেয়নি"
+        },
+        {
+          "letter": "D",
+          "text": "ঝুড়িতে আরও আপেল ছিল"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "শেষ শিশুটিকে ঝুড়িসহ আপেল দেওয়া হয়েছিল, তাই ঝুড়িতে ১টি আপেল রয়ে গেল।",
+      "topic": "সাধারণ ধাঁধা",
       "difficulty": "medium",
       "source": "11-20 grade recruitment circulars — written/MCQ 70-80: Bangla 20, English 20, Mathematics 20, GK & ICT 10-20; practical (typing/MS Office) + viva 20 (ICT Division circular Mar 2026; Ministry of Defence circular 8 Nov 2026; BPATC circular 2026)"
     }

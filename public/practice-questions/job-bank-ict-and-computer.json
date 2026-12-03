@@ -6,7 +6,7 @@
   "examBn": "ব্যাংক",
   "subject": "ICT and Computer",
   "subjectBn": "আইসিটি ও কম্পিউটার",
-  "count": 51,
+  "count": 76,
   "questions": [
     {
       "id": "JOBQ-I441",
@@ -627,6 +627,681 @@
       "explanation": "Every email address contains the @ symbol.",
       "topic": "ICT",
       "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I1001",
+      "questionText": "What does USB stand for?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Universal Serial Bus"
+        },
+        {
+          "letter": "B",
+          "text": "Universal System Bus"
+        },
+        {
+          "letter": "C",
+          "text": "Unified Serial Bus"
+        },
+        {
+          "letter": "D",
+          "text": "Universal Storage Bus"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "USB-এর পূর্ণরূপ Universal Serial Bus।",
+      "topic": "ICT",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I1002",
+      "questionText": "What does PDF stand for?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Portable Document Format"
+        },
+        {
+          "letter": "B",
+          "text": "Printed Document File"
+        },
+        {
+          "letter": "C",
+          "text": "Personal Data Format"
+        },
+        {
+          "letter": "D",
+          "text": "Public Document Format"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "PDF-এর পূর্ণরূপ Portable Document Format।",
+      "topic": "ICT",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I1003",
+      "questionText": "Which shortcut key is used to copy selected text in Windows?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ctrl + X"
+        },
+        {
+          "letter": "B",
+          "text": "Ctrl + C"
+        },
+        {
+          "letter": "C",
+          "text": "Ctrl + V"
+        },
+        {
+          "letter": "D",
+          "text": "Ctrl + Z"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Windows-এ Ctrl + C চাপলে নির্বাচিত লেখা বা ফাইল কপি হয়।",
+      "topic": "ICT",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I1004",
+      "questionText": "Which shortcut key is used to undo the last action in Windows?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ctrl + Y"
+        },
+        {
+          "letter": "B",
+          "text": "Ctrl + S"
+        },
+        {
+          "letter": "C",
+          "text": "Ctrl + Z"
+        },
+        {
+          "letter": "D",
+          "text": "Ctrl + A"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Ctrl + Z চাপলে সর্বশেষ কাজটি বাতিল (undo) হয়।",
+      "topic": "ICT",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I1005",
+      "questionText": "What does ISP stand for?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Internet Service Provider"
+        },
+        {
+          "letter": "B",
+          "text": "Internal System Program"
+        },
+        {
+          "letter": "C",
+          "text": "Internet Server Protocol"
+        },
+        {
+          "letter": "D",
+          "text": "Integrated Service Portal"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ISP-এর পূর্ণরূপ Internet Service Provider।",
+      "topic": "ICT",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I1006",
+      "questionText": "How many bytes are there in one kilobyte (KB)?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1000 bytes"
+        },
+        {
+          "letter": "B",
+          "text": "1024 bytes"
+        },
+        {
+          "letter": "C",
+          "text": "512 bytes"
+        },
+        {
+          "letter": "D",
+          "text": "2048 bytes"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "১ কিলোবাইট (KB) = ১০২৪ বাইট।",
+      "topic": "ICT",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I1007",
+      "questionText": "What is the binary equivalent of decimal 10?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1001"
+        },
+        {
+          "letter": "B",
+          "text": "1010"
+        },
+        {
+          "letter": "C",
+          "text": "1100"
+        },
+        {
+          "letter": "D",
+          "text": "1110"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "দশমিক ১০-এর বাইনারি ১০১০, কারণ ১০ = ৮ + ২।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I1008",
+      "questionText": "What is the decimal value of the binary number 1011?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "9"
+        },
+        {
+          "letter": "B",
+          "text": "10"
+        },
+        {
+          "letter": "C",
+          "text": "11"
+        },
+        {
+          "letter": "D",
+          "text": "13"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "১০১১ = ৮ + ২ + ১ = ১১।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I1009",
+      "questionText": "Which of the following is a web browser?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "MS Word"
+        },
+        {
+          "letter": "B",
+          "text": "Google Chrome"
+        },
+        {
+          "letter": "C",
+          "text": "MS Excel"
+        },
+        {
+          "letter": "D",
+          "text": "Photoshop"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Chrome একটি ওয়েব ব্রাউজার; MS Word, Excel ও Photoshop তা নয়।",
+      "topic": "ICT",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I1010",
+      "questionText": "Which of the following is a search engine?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Google Chrome"
+        },
+        {
+          "letter": "B",
+          "text": "MS Word"
+        },
+        {
+          "letter": "C",
+          "text": "Google"
+        },
+        {
+          "letter": "D",
+          "text": "Facebook"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Google একটি সার্চ ইঞ্জিন, আর Chrome হলো ব্রাউজার।",
+      "topic": "ICT",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I1011",
+      "questionText": "What does SMS stand for?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Short Message Service"
+        },
+        {
+          "letter": "B",
+          "text": "System Message Service"
+        },
+        {
+          "letter": "C",
+          "text": "Short Mail Service"
+        },
+        {
+          "letter": "D",
+          "text": "Simple Message System"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "SMS-এর পূর্ণরূপ Short Message Service।",
+      "topic": "ICT",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I1012",
+      "questionText": "What does GPS stand for?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Global Positioning System"
+        },
+        {
+          "letter": "B",
+          "text": "General Positioning Service"
+        },
+        {
+          "letter": "C",
+          "text": "Global Place System"
+        },
+        {
+          "letter": "D",
+          "text": "Geographic Positioning Service"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "GPS-এর পূর্ণরূপ Global Positioning System।",
+      "topic": "ICT",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I1013",
+      "questionText": "What is the file extension of an MS Word document?",
+      "options": [
+        {
+          "letter": "A",
+          "text": ".xlsx"
+        },
+        {
+          "letter": "B",
+          "text": ".pptx"
+        },
+        {
+          "letter": "C",
+          "text": ".docx"
+        },
+        {
+          "letter": "D",
+          "text": ".txt"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "MS Word ডকুমেন্টের এক্সটেনশন .docx।",
+      "topic": "ICT",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I1014",
+      "questionText": "What is the file extension of an MS Excel file?",
+      "options": [
+        {
+          "letter": "A",
+          "text": ".docx"
+        },
+        {
+          "letter": "B",
+          "text": ".xlsx"
+        },
+        {
+          "letter": "C",
+          "text": ".pptx"
+        },
+        {
+          "letter": "D",
+          "text": ".pdf"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "MS Excel ফাইলের এক্সটেনশন .xlsx।",
+      "topic": "ICT",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I1015",
+      "questionText": "In MS Word, what does Ctrl + B do?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Italic"
+        },
+        {
+          "letter": "B",
+          "text": "Underline"
+        },
+        {
+          "letter": "C",
+          "text": "Bold"
+        },
+        {
+          "letter": "D",
+          "text": "Save"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "MS Word-এ Ctrl + B চাপলে লেখা বোল্ড হয়।",
+      "topic": "ICT",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I1016",
+      "questionText": "In MS Excel, what is a cell?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A formula"
+        },
+        {
+          "letter": "B",
+          "text": "The intersection of a row and a column"
+        },
+        {
+          "letter": "C",
+          "text": "A chart"
+        },
+        {
+          "letter": "D",
+          "text": "A worksheet tab"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Excel-এ সারি (row) ও কলামের (column) ছেদবিন্দুকে সেল বলে।",
+      "topic": "ICT",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I1017",
+      "questionText": "What is a computer virus?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A hardware device"
+        },
+        {
+          "letter": "B",
+          "text": "A malicious program that harms a computer"
+        },
+        {
+          "letter": "C",
+          "text": "A type of printer"
+        },
+        {
+          "letter": "D",
+          "text": "An internet browser"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ভাইরাস হলো ক্ষতিকর সফটওয়্যার, যা কম্পিউটারের তথ্য নষ্ট বা চুরি করতে পারে।",
+      "topic": "ICT",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I1018",
+      "questionText": "What does Wi-Fi stand for?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Wireless Fidelity"
+        },
+        {
+          "letter": "B",
+          "text": "Wired Fidelity"
+        },
+        {
+          "letter": "C",
+          "text": "Wide Fidelity"
+        },
+        {
+          "letter": "D",
+          "text": "Wireless File"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Wi-Fi-এর পূর্ণরূপ Wireless Fidelity।",
+      "topic": "ICT",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I1019",
+      "questionText": "What is the main function of an operating system?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Typing documents"
+        },
+        {
+          "letter": "B",
+          "text": "Managing hardware and software resources"
+        },
+        {
+          "letter": "C",
+          "text": "Browsing the internet"
+        },
+        {
+          "letter": "D",
+          "text": "Printing papers"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "অপারেটিং সিস্টেম কম্পিউটারের হার্ডওয়্যার ও সফটওয়্যার পরিচালনা করে।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I1020",
+      "questionText": "Which of the following stores data permanently even when the computer is switched off?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "RAM"
+        },
+        {
+          "letter": "B",
+          "text": "Hard disk"
+        },
+        {
+          "letter": "C",
+          "text": "Cache memory"
+        },
+        {
+          "letter": "D",
+          "text": "Register"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "হার্ড ডিস্ক স্থায়ীভাবে তথ্য সংরক্ষণ করে; RAM সাময়িক স্মৃতি।",
+      "topic": "ICT",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I1021",
+      "questionText": "What is cloud computing?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Storing and accessing data over the internet"
+        },
+        {
+          "letter": "B",
+          "text": "A weather forecasting system"
+        },
+        {
+          "letter": "C",
+          "text": "A type of printer"
+        },
+        {
+          "letter": "D",
+          "text": "A computer virus"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ক্লাউড কম্পিউটিংয়ে ইন্টারনেটের মাধ্যমে তথ্য সংরক্ষণ ও ব্যবহার করা যায়।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I1022",
+      "questionText": "What does IP stand for in networking?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Internet Protocol"
+        },
+        {
+          "letter": "B",
+          "text": "Internal Program"
+        },
+        {
+          "letter": "C",
+          "text": "Internet Page"
+        },
+        {
+          "letter": "D",
+          "text": "Information Process"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "IP-এর পূর্ণরূপ Internet Protocol।",
+      "topic": "ICT",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I1023",
+      "questionText": "What does SIM stand for?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Subscriber Identity Module"
+        },
+        {
+          "letter": "B",
+          "text": "System Identity Module"
+        },
+        {
+          "letter": "C",
+          "text": "Subscriber Information Memory"
+        },
+        {
+          "letter": "D",
+          "text": "Service Identity Module"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "SIM-এর পূর্ণরূপ Subscriber Identity Module।",
+      "topic": "ICT",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I1024",
+      "questionText": "What does OTP stand for in online banking?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "One-Time Password"
+        },
+        {
+          "letter": "B",
+          "text": "Online Transaction Process"
+        },
+        {
+          "letter": "C",
+          "text": "One-Time Payment"
+        },
+        {
+          "letter": "D",
+          "text": "Official Transfer Protocol"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "OTP-এর পূর্ণরূপ One-Time Password; প্রতিবার লগইনে নতুন কোড আসে।",
+      "topic": "ICT",
+      "difficulty": "easy",
+      "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
+    },
+    {
+      "id": "JOBQ-I1025",
+      "questionText": "Which protocol is used to send emails?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "SMTP"
+        },
+        {
+          "letter": "B",
+          "text": "POP3"
+        },
+        {
+          "letter": "C",
+          "text": "HTTP"
+        },
+        {
+          "letter": "D",
+          "text": "FTP"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "SMTP (Simple Mail Transfer Protocol) দিয়ে ইমেইল পাঠানো হয়।",
+      "topic": "ICT",
+      "difficulty": "medium",
       "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
     },
     {

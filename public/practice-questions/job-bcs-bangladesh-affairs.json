@@ -6,7 +6,7 @@
   "examBn": "বিসিএস",
   "subject": "Bangladesh Affairs",
   "subjectBn": "বাংলাদেশ বিষয়াবলি",
-  "count": 424,
+  "count": 429,
   "questions": [
     {
       "id": "JOBQ-D061",
@@ -9935,6 +9935,33 @@
       "source": "43rd BCS Preliminary, 2021"
     },
     {
+      "id": "PYQ-BCS43-090",
+      "questionText": "বাংলাদেশে কোনটি ব্যাংক নোট নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২ টাকা"
+        },
+        {
+          "letter": "B",
+          "text": "১০ টাকা"
+        },
+        {
+          "letter": "C",
+          "text": "৫০ টাকা"
+        },
+        {
+          "letter": "D",
+          "text": "১০০ টাকা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "২ টাকার নোট সরকারি নোট, ব্যাংক নোট নয়; ১০ টাকা ব্যাংক নোট।",
+      "topic": "Bangladesh Affairs",
+      "difficulty": "medium",
+      "source": "43rd BCS Preliminary, 2021"
+    },
+    {
       "id": "PYQ-BCS43-091",
       "questionText": "বাংলাদেশে কোন সালে বয়স্ক ভাতা চালু হয়?",
       "options": [
@@ -10470,6 +10497,33 @@
       ],
       "correctLetter": "D",
       "explanation": "সিয়েরা লিওন বাংলা ভাষাকে অন্যতম রাষ্ট্রভাষা হিসেবে স্বীকৃতি দিয়েছে।",
+      "topic": "Bangladesh Affairs",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
+      "id": "PYQ-BCS44-156",
+      "questionText": "বাংলাদেশের ক্ষুদ্র নৃগােষ্ঠীর সংখ্যা –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২০"
+        },
+        {
+          "letter": "B",
+          "text": "৪৮"
+        },
+        {
+          "letter": "C",
+          "text": "২৫"
+        },
+        {
+          "letter": "D",
+          "text": "৩২"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বাংলাদেশে ৪৮টি ক্ষুদ্র নৃগোষ্ঠী আছে বলে ধরা হয়।",
       "topic": "Bangladesh Affairs",
       "difficulty": "medium",
       "source": "44th BCS Preliminary, 2022"
@@ -11226,6 +11280,33 @@
       ],
       "correctLetter": "C",
       "explanation": "সংবিধান প্রণয়ন আইনসভার কাজ; বিচার বিভাগ আইনের ব্যাখ্যা ও প্রয়োগ করে।",
+      "topic": "Bangladesh Affairs",
+      "difficulty": "medium",
+      "source": "45th BCS Preliminary, 2023"
+    },
+    {
+      "id": "PYQ-BCS45-090",
+      "questionText": "ইউরিয়া সারের কাঁচামাল কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রাকৃতিক গ্যাস"
+        },
+        {
+          "letter": "B",
+          "text": "চুনাপাথর"
+        },
+        {
+          "letter": "C",
+          "text": "মিথেন গ্যাস"
+        },
+        {
+          "letter": "D",
+          "text": "ইলমেনাইট"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ইউরিয়া সারের প্রধান কাঁচামাল প্রাকৃতিক গ্যাস; এর মিথেন থেকে অ্যামোনিয়া তৈরি করে ইউরিয়া বানানো হয়।",
       "topic": "Bangladesh Affairs",
       "difficulty": "medium",
       "source": "45th BCS Preliminary, 2023"
@@ -12095,6 +12176,33 @@
       "source": "47th BCS Preliminary, 2025"
     },
     {
+      "id": "PYQ-BCS47-087",
+      "questionText": "বিশ্বব্যাংকের মতে বাংলাদেশের মূল্যস্ফীতি বাড়ার কারণ নয় কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বৈদেশিক মুদ্রা বৃদ্ধি পাওয়া"
+        },
+        {
+          "letter": "B",
+          "text": "অভ্যন্তরীণ জ্বালানীর মূল্যবৃদ্ধি"
+        },
+        {
+          "letter": "C",
+          "text": "দূর্নীতি মুদ্রানীতি"
+        },
+        {
+          "letter": "D",
+          "text": "টাকার অবমূল্যায়ন"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "জ্বালানির দাম বাড়া, টাকার অবমূল্যায়ন ও দুর্বল মুদ্রানীতি মুদ্রাস্ফীতি বাড়ায়; বৈদেশিক মুদ্রা বৃদ্ধি পাওয়া এর কারণ নয়।",
+      "topic": "Bangladesh Affairs",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
       "id": "PYQ-BCS47-088",
       "questionText": "বাংলাদেশের বৃহত্তম সার কারখানার নাম—",
       "options": [
@@ -12279,6 +12387,33 @@
       ],
       "correctLetter": "A",
       "explanation": "বাংলাদেশে এ পর্যন্ত ৫ বার জরুরি অবস্থা জারি করা হয়েছে।",
+      "topic": "Bangladesh Affairs",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-096",
+      "questionText": "একুশে পদক ও স্বাধীনতা পদক দুটোই পেয়েছেন—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভাস্কর শামীম শিকদার"
+        },
+        {
+          "letter": "B",
+          "text": "ভাস্কর হামিদুর রহমান"
+        },
+        {
+          "letter": "C",
+          "text": "ভাস্কর নিতুন কুণ্ডু"
+        },
+        {
+          "letter": "D",
+          "text": "ভাস্কর নভেরা আহমেদ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ভাস্কর হামিদুর রহমান একুশে পদক (১৯৯৯, মরণোত্তর) ও স্বাধীনতা পুরস্কার (২০২১, মরণোত্তর) দুটোই পেয়েছেন; নভেরা আহমেদ স্বাধীনতা পুরস্কার পাননি।",
       "topic": "Bangladesh Affairs",
       "difficulty": "medium",
       "source": "47th BCS Preliminary, 2025"

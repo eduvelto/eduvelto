@@ -6,7 +6,7 @@
   "examBn": "বিসিএস",
   "subject": "International Affairs",
   "subjectBn": "আন্তর্জাতিক বিষয়াবলি",
-  "count": 341,
+  "count": 343,
   "questions": [
     {
       "id": "JOBQ-H251",
@@ -8892,6 +8892,33 @@
       "source": "44th BCS Preliminary, 2022"
     },
     {
+      "id": "PYQ-BCS44-011",
+      "questionText": "প্রথাগতভাবে বছরের কোন দিন জাতিসংঘ সাধারণ পরিষদের বার্ষিক অধিবেশন শুরু হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সেপ্টেম্বর মাসের প্রথম সোমবার"
+        },
+        {
+          "letter": "B",
+          "text": "অক্টোবর মাসের প্রথম মঙ্গলবার"
+        },
+        {
+          "letter": "C",
+          "text": "আগস্ট মাসের শেষ সোমবার"
+        },
+        {
+          "letter": "D",
+          "text": "সেপ্টেম্বর মাসের তৃতীয় মঙ্গলবার"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "জাতিসংঘ সাধারণ পরিষদের বার্ষিক অধিবেশন প্রথাগতভাবে প্রতি বছর সেপ্টেম্বর মাসের তৃতীয় মঙ্গলবার শুরু হয়।",
+      "topic": "International Affairs",
+      "difficulty": "medium",
+      "source": "44th BCS Preliminary, 2022"
+    },
+    {
       "id": "PYQ-BCS44-013",
       "questionText": "কখন এবং কোথায় International Union for Conservation of Nature (IUCN) প্রতিষ্ঠিত হয়?",
       "options": [
@@ -9859,6 +9886,33 @@
       ],
       "correctLetter": "C",
       "explanation": "২০২৫ সালে রাশিয়া প্রথম রাষ্ট্র হিসেবে তালেবান সরকারকে বৈধ কর্তৃপক্ষ হিসেবে স্বীকৃতি দেয়।",
+      "topic": "International Affairs",
+      "difficulty": "medium",
+      "source": "47th BCS Preliminary, 2025"
+    },
+    {
+      "id": "PYQ-BCS47-112",
+      "questionText": "‘The One Big Beautiful Bill Act’ এ USA হতে remittance প্রেরণ করতে কী পরিমাণ কর ধার্য করা হয়েছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫%"
+        },
+        {
+          "letter": "B",
+          "text": "৩%"
+        },
+        {
+          "letter": "C",
+          "text": "১%"
+        },
+        {
+          "letter": "D",
+          "text": "২%"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "চূড়ান্ত আইনে remittance কর ১%; ৫% ছিল প্রথম প্রস্তাব, পরে ৩.৫% হয়ে শেষে ১% হয়।",
       "topic": "International Affairs",
       "difficulty": "medium",
       "source": "47th BCS Preliminary, 2025"
