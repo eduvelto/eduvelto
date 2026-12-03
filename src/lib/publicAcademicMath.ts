@@ -1557,7 +1557,7 @@ export const PUBLIC_ACADEMIC_MATH_QUESTIONS: PublicAcademicQuestion[] = [
       { letter: "C", text: "৩০৭.৭২" },
       { letter: "D", text: "২১.৯৮" }
     ],
-    correctLetter: "D",
+    correctLetter: "B",
     explanation: "বৃত্তের ক্ষেত্রফল = πr² = ৩.১৪ × ৭² = ৩.১৪ × ৪৯ ≈ ১৫৩.৮৬ বর্গসেন্টিমিটার।",
     difficulty: "medium",
     sourceNote: "গণিত, অষ্টম শ্রেণি (NCTB), অধ্যায় ১০: বৃত্ত",
