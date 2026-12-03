@@ -1092,6 +1092,7 @@ export default function App() {
         <Route path="english-course/level-1/challenges" element={<Navigate to="/english-course" replace />} />
         <Route path="english-course/level-1/exam" element={<Navigate to="/english-course" replace />} />
         <Route path="english-course/level-2/exam" element={<Navigate to="/english-course" replace />} />
+        <Route path="english-course/level-1/lesson" element={<Navigate to="/english-course" replace />} />
         <Route path="english-course/level-1/lesson/alphabet-sounds" element={<Navigate to="/english-course/speak/unit/alphabet-sounds" replace />} />
         <Route path="english-course/level-1/lesson/greetings" element={<Navigate to="/english-course/speak/unit/greetings" replace />} />
         <Route path="english-course/level-1/lesson/introducing-yourself" element={<Navigate to="/english-course/speak/unit/introducing-yourself" replace />} />

@@ -42,6 +42,7 @@ const HUB_REDIRECTS = [
   '/english-course/level-1/challenges',
   '/english-course/level-1/exam',
   '/english-course/level-2/exam',
+  '/english-course/level-1/lesson',
 ] as const;
 
 const LESSON_REDIRECTS: ReadonlyArray<readonly [string, string]> = [
@@ -78,7 +79,7 @@ const ALL_REDIRECTS: ReadonlyArray<readonly [string, string]> = [
 
 describe('Academy routes 301 to Speak (Batch 6)', () => {
   it('covers all 33 old Academy routes', () => {
-    expect(ALL_REDIRECTS).toHaveLength(33);
+    expect(ALL_REDIRECTS).toHaveLength(34);
   });
 
   it.each(

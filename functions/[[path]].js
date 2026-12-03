@@ -536,6 +536,12 @@ export async function onRequest(context) {
     '/english-course/level-2/exam': '/english-course',
     '/bn/english-course/level-2/exam': '/bn/english-course',
     '/en/english-course/level-2/exam': '/en/english-course',
+    // 3 Dec 2026 (Batch 07 finisher): the bare Academy lesson index
+    // /english-course/level-1/lesson 404'd in GSC — it 301s to the
+    // Speak hub like the other bare Academy routes (bare + both langs).
+    '/english-course/level-1/lesson': '/english-course',
+    '/bn/english-course/level-1/lesson': '/bn/english-course',
+    '/en/english-course/level-1/lesson': '/en/english-course',
     '/english-course/level-1/lesson/alphabet-sounds': '/english-course/speak/unit/alphabet-sounds',
     '/bn/english-course/level-1/lesson/alphabet-sounds': '/bn/english-course/speak/unit/alphabet-sounds',
     '/en/english-course/level-1/lesson/alphabet-sounds': '/en/english-course/speak/unit/alphabet-sounds',

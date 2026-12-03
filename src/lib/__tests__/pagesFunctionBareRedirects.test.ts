@@ -140,7 +140,6 @@ describe('bare-route 301s (Day-2 M-AUDIT-2)', () => {
   it.each([
     '/dictionary/a/b/c',
     '/english-course/level-6',
-    '/english-course/level-1/lesson',
     '/english-course/level-1/lesson/foo',
     '/english-course/level-2/lesson/foo',
     '/english-course/level-2/picture-description',

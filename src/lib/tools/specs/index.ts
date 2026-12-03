@@ -166,6 +166,32 @@ import { phoneNumberValidatorSpec } from './phoneNumberValidator';
 // Services hub (3 Dec 2026): mobile budget guide + bazar budget calculator.
 import { mobileBudgetPickerSpec } from './mobileBudgetPicker';
 import { bazarBudgetCalculatorSpec } from './bazarBudgetCalculator';
+// Tools Batch 07 (3 Dec 2026): finance / BD govt / utility specs.
+import { rentIncreaseCalculatorSpec } from './rentIncreaseCalculator';
+import { goldLoanCalculatorSpec } from './goldLoanCalculator';
+import { salaryBreakdownCalculatorSpec } from './salaryBreakdownCalculator';
+import { leaveEncashmentCalculatorSpec } from './leaveEncashmentCalculator';
+import { pensionCalculatorSpec } from './pensionCalculator';
+import { incomeTaxRebateCalculatorSpec } from './incomeTaxRebateCalculator';
+import { busFareCalculatorSpec } from './busFareCalculator';
+import { gasCylinderCostCalculatorSpec } from './gasCylinderCostCalculator';
+import { mobileRechargeCalculatorSpec } from './mobileRechargeCalculator';
+import { houseRentAllowanceCalculatorSpec } from './houseRentAllowanceCalculator';
+import { staircaseCalculatorSpec } from './staircaseCalculator';
+import { plasterCalculatorSpec } from './plasterCalculator';
+// Tools Batch 07 (3 Dec 2026): health / fun / sports / dev / text specs.
+import { bodyFrameSizeCalculatorSpec } from './bodyFrameSizeCalculator';
+import { pregnancyWeightGainCalculatorSpec } from './pregnancyWeightGainCalculator';
+import { bloodAlcoholCalculatorSpec } from './bloodAlcoholCalculator';
+import { destinyNumberCalculatorSpec } from './destinyNumberCalculator';
+import { luckyNumberCalculatorSpec } from './luckyNumberCalculator';
+import { cricketEconomyRateCalculatorSpec } from './cricketEconomyRateCalculator';
+import { cricketRequiredRunRateCalculatorSpec } from './cricketRequiredRunRateCalculator';
+import { caesarCipherEncoderSpec } from './caesarCipherEncoder';
+import { characterFrequencyCounterSpec } from './characterFrequencyCounter';
+import { acronymGeneratorSpec } from './acronymGenerator';
+import { visionAcuityConverterSpec } from './visionAcuityConverter';
+import { scholarshipEligibilityCheckerSpec } from './scholarshipEligibilityChecker';
 
 export const GENERATED_TOOL_SPECS: GeneratedToolSpec[] = [
   percentageCalculatorSpec,
@@ -316,6 +342,31 @@ export const GENERATED_TOOL_SPECS: GeneratedToolSpec[] = [
   // Services hub (3 Dec 2026).
   mobileBudgetPickerSpec,
   bazarBudgetCalculatorSpec,
+  // Tools Batch 07 (3 Dec 2026).
+  rentIncreaseCalculatorSpec,
+  goldLoanCalculatorSpec,
+  salaryBreakdownCalculatorSpec,
+  leaveEncashmentCalculatorSpec,
+  pensionCalculatorSpec,
+  incomeTaxRebateCalculatorSpec,
+  busFareCalculatorSpec,
+  gasCylinderCostCalculatorSpec,
+  mobileRechargeCalculatorSpec,
+  houseRentAllowanceCalculatorSpec,
+  staircaseCalculatorSpec,
+  plasterCalculatorSpec,
+  bodyFrameSizeCalculatorSpec,
+  pregnancyWeightGainCalculatorSpec,
+  bloodAlcoholCalculatorSpec,
+  destinyNumberCalculatorSpec,
+  luckyNumberCalculatorSpec,
+  cricketEconomyRateCalculatorSpec,
+  cricketRequiredRunRateCalculatorSpec,
+  caesarCipherEncoderSpec,
+  characterFrequencyCounterSpec,
+  acronymGeneratorSpec,
+  visionAcuityConverterSpec,
+  scholarshipEligibilityCheckerSpec,
 ];
 
 export function generatedToolBySlug(slug: string): GeneratedToolSpec | undefined {
