@@ -1,0 +1,104 @@
+// Eduvelto — Savings Rate Calculator (generated tool, tools-generator batch 04, 3 Dec 2026).
+//
+// Savings rate = (income − expenses) ÷ income × 100. Example:
+// (৳60,000 − ৳45,000) ÷ ৳60,000 × 100 = 25%. A common target is
+// saving at least 20% of income — the 50/30/20 rule (50% needs,
+// 30% wants, 20% savings), popularised by Warren & Tyagi in
+// "All Your Worth" (2005).
+import type { GeneratedToolSpec } from './types';
+
+function fmt(n: number): string {
+  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+}
+
+export const savingsRateCalculatorSpec: GeneratedToolSpec = {
+  slug: 'savings-rate-calculator',
+  category: 'finance',
+  titleBn: 'সঞ্চয় হার ক্যালকুলেটর',
+  titleEn: 'Savings Rate Calculator',
+  descriptionBn: 'মাসিক আয় ও খরচ থেকে আপনার সঞ্চয়ের হার কত শতাংশ, তা হিসাব করুন।',
+  descriptionEn: 'Work out what percentage of your monthly income you actually save, from your income and spending.',
+  crumbBn: 'সঞ্চয় হার',
+  crumbEn: 'Savings Rate',
+  relatedSlugs: ['emergency-fund-calculator', 'sip-calculator', 'compound-interest-calculator'],
+  icon: 'pie',
+  keywords: [
+    'savings rate calculator', 'how much should i save', '50 30 20 rule',
+    'সঞ্চয় হার ক্যালকুলেটর', 'কত শতাংশ সঞ্চয় করব', '৫০ ৩০ ২০ নিয়ম',
+  ],
+  sourceNote: {
+    bn: 'সাধারণ লক্ষ্য: আয়ের অন্তত ২০% সঞ্চয় — ৫০/৩০/২০ নিয়ম (Warren ও Tyagi, "All Your Worth", ২০০৫)।',
+    en: 'Common target: save at least 20% of income — the 50/30/20 rule (Warren & Tyagi, "All Your Worth", 2005).',
+  },
+  fields: [
+    {
+      key: 'monthlyIncome',
+      kind: 'number',
+      label: { bn: 'মাসিক আয় (টাকা)', en: 'Monthly income (BDT)' },
+      min: 1,
+      max: 100000000,
+      step: 1000,
+      defaultValue: 60000,
+    },
+    {
+      key: 'monthlyExpenses',
+      kind: 'number',
+      label: { bn: 'মাসিক খরচ (টাকা)', en: 'Monthly expenses (BDT)' },
+      min: 0,
+      max: 100000000,
+      step: 1000,
+      defaultValue: 45000,
+    },
+  ],
+  example: { inputs: { monthlyIncome: 60000, monthlyExpenses: 45000 }, headline: '25%' },
+  compute: (inputs) => {
+    const income = Number(inputs.monthlyIncome);
+    const expenses = Number(inputs.monthlyExpenses);
+    if (!Number.isFinite(income) || !Number.isFinite(expenses)) {
+      return {
+        ok: false,
+        error: {
+          bn: 'মাসিক আয় ও খরচ ঠিকভাবে বসান।',
+          en: 'Enter the monthly income and expenses correctly.',
+        },
+      };
+    }
+    if (income <= 0) {
+      return {
+        ok: false,
+        error: {
+          bn: 'মাসিক আয় ০ টাকার বেশি হতে হবে।',
+          en: 'Monthly income must be more than ৳0.',
+        },
+      };
+    }
+    if (expenses < 0) {
+      return {
+        ok: false,
+        error: {
+          bn: 'মাসিক খরচ ০ টাকার কম হতে পারবে না।',
+          en: 'Monthly expenses cannot be less than ৳0.',
+        },
+      };
+    }
+    const saved = income - expenses;
+    const rate = (saved / income) * 100;
+    const assessment =
+      rate >= 20 ? 'লক্ষ্য পূরণ / On target' : rate >= 0 ? 'লক্ষ্যের নিচে / Below target' : 'অতিরিক্ত খরচ / Overspending';
+    return {
+      ok: true,
+      headline: `${fmt(rate)}%`,
+      headlineLabel: { bn: 'সঞ্চয়ের হার', en: 'Savings rate' },
+      tiles: [
+        { label: { bn: 'মাসিক সঞ্চয়', en: 'Monthly savings' }, value: `৳${fmt(saved)}` },
+        { label: { bn: '২০% লক্ষ্য হলে সঞ্চয়', en: 'Savings at the 20% target' }, value: `৳${fmt(income * 0.2)}` },
+        { label: { bn: 'মূল্যায়ন', en: 'Assessment' }, value: assessment },
+      ],
+      note: {
+        bn: 'সাধারণ লক্ষ্য আয়ের অন্তত ২০% সঞ্চয় করা (৫০/৩০/২০ নিয়ম)। হার ঋণাত্মক হলে খরচ আয়ের চেয়ে বেশি — আগে খরচের হিসাব দেখুন।',
+        en: 'A common target is saving at least 20% of income (the 50/30/20 rule). A negative rate means spending is more than income — review expenses first.',
+      },
+      copyText: `Savings rate: ${fmt(rate)}% — saving ৳${fmt(saved)} of ৳${fmt(income)} income a month.`,
+    };
+  },
+};

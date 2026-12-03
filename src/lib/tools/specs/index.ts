@@ -87,6 +87,31 @@ import { stepsToDistanceCalculatorSpec } from './stepsToDistanceCalculator';
 import { smokingCostCalculatorSpec } from './smokingCostCalculator';
 import { caffeineIntakeCalculatorSpec } from './caffeineIntakeCalculator';
 import { syllabusCompletionCalculatorSpec } from './syllabusCompletionCalculator';
+// Batch 07 (3 Dec 2026): converters / electrical / home / digital / finance / health / education specs.
+import { viscosityConverterSpec } from './viscosityConverter';
+import { ohmsLawCalculatorSpec } from './ohmsLawCalculator';
+import { bulbWattageConverterSpec } from './bulbWattageConverter';
+import { recipeScalerSpec } from './recipeScaler';
+import { curtainSizeCalculatorSpec } from './curtainSizeCalculator';
+import { wallpaperRollsCalculatorSpec } from './wallpaperRollsCalculator';
+import { gardenSoilCalculatorSpec } from './gardenSoilCalculator';
+import { waterTankCalculatorSpec } from './waterTankCalculator';
+import { generatorFuelCalculatorSpec } from './generatorFuelCalculator';
+import { fenceCalculatorSpec } from './fenceCalculator';
+import { carpetCalculatorSpec } from './carpetCalculator';
+import { internetDataUsageCalculatorSpec } from './internetDataUsageCalculator';
+import { retirementCorpusCalculatorSpec } from './retirementCorpusCalculator';
+import { educationLoanEmiCalculatorSpec } from './educationLoanEmiCalculator';
+import { salaryGrowthProjectorSpec } from './salaryGrowthProjector';
+import { netWorthCalculatorSpec } from './netWorthCalculator';
+import { debtToIncomeRatioCalculatorSpec } from './debtToIncomeRatioCalculator';
+import { savingsRateCalculatorSpec } from './savingsRateCalculator';
+import { bodyWaterCalculatorSpec } from './bodyWaterCalculator';
+import { leanBodyMassCalculatorSpec } from './leanBodyMassCalculator';
+import { medicineDosageCalculatorSpec } from './medicineDosageCalculator';
+import { restingHeartRateCheckerSpec } from './restingHeartRateChecker';
+import { revisionSchedulerSpec } from './revisionScheduler';
+import { assignmentWorkloadPlannerSpec } from './assignmentWorkloadPlanner';
 
 export const GENERATED_TOOL_SPECS: GeneratedToolSpec[] = [
   percentageCalculatorSpec,
@@ -161,6 +186,30 @@ export const GENERATED_TOOL_SPECS: GeneratedToolSpec[] = [
   smokingCostCalculatorSpec,
   caffeineIntakeCalculatorSpec,
   syllabusCompletionCalculatorSpec,
+  viscosityConverterSpec,
+  ohmsLawCalculatorSpec,
+  bulbWattageConverterSpec,
+  recipeScalerSpec,
+  curtainSizeCalculatorSpec,
+  wallpaperRollsCalculatorSpec,
+  gardenSoilCalculatorSpec,
+  waterTankCalculatorSpec,
+  generatorFuelCalculatorSpec,
+  fenceCalculatorSpec,
+  carpetCalculatorSpec,
+  internetDataUsageCalculatorSpec,
+  retirementCorpusCalculatorSpec,
+  educationLoanEmiCalculatorSpec,
+  salaryGrowthProjectorSpec,
+  netWorthCalculatorSpec,
+  debtToIncomeRatioCalculatorSpec,
+  savingsRateCalculatorSpec,
+  bodyWaterCalculatorSpec,
+  leanBodyMassCalculatorSpec,
+  medicineDosageCalculatorSpec,
+  restingHeartRateCheckerSpec,
+  revisionSchedulerSpec,
+  assignmentWorkloadPlannerSpec,
 ];
 
 export function generatedToolBySlug(slug: string): GeneratedToolSpec | undefined {

@@ -1,0 +1,116 @@
+// Eduvelto — Revision Scheduler (generated tool, tools-generator batch 04, 3 Dec 2026).
+//
+// Spaced-repetition review dates at day offsets 1, 3, 7, 14 and 30
+// from the start date — the common expanding ladder built on
+// Ebbinghaus's forgetting curve (1885). Example: start 2026-12-03
+// → reviews 2026-12-04, 2026-12-06, 2026-12-10, 2026-12-17,
+// 2027-01-02. Date arithmetic is pure (Date.UTC from the entered
+// date only, same pattern as moonPhaseCalculator) — no Date.now.
+// The ladder itself is a convenient convention: no study proves
+// 1-3-7-14-30 optimal; what the evidence supports is that spacing
+// beats cramming (Cepeda et al., 2006).
+import type { GeneratedToolSpec } from './types';
+
+const OFFSETS = [1, 3, 7, 14, 30];
+
+function addDays(dateStr: string, days: number): string {
+  const [y, m, d] = dateStr.split('-').map(Number);
+  const ms = Date.UTC(y, m - 1, d, 12, 0, 0) + days * 86400000;
+  return new Date(ms).toISOString().slice(0, 10);
+}
+
+export const revisionSchedulerSpec: GeneratedToolSpec = {
+  slug: 'revision-scheduler',
+  category: 'education',
+  titleBn: 'রিভিশন সময়সূচি ক্যালকুলেটর',
+  titleEn: 'Revision Scheduler',
+  descriptionBn: 'শুরুর তারিখ ও বিষয়ের সংখ্যা দিলে ১-৩-৭-১৪-৩০ দিনের ব্যবধানে রিভিশনের তারিখ পান।',
+  descriptionEn: 'Enter a start date and your topics to get review dates spaced 1, 3, 7, 14 and 30 days apart.',
+  crumbBn: 'রিভিশন সময়সূচি',
+  crumbEn: 'Revision Schedule',
+  relatedSlugs: ['syllabus-completion-calculator', 'study-hours-planner', 'exam-countdown-timer'],
+  icon: 'calendarCheck',
+  keywords: [
+    'revision scheduler', 'spaced repetition schedule', 'review dates calculator',
+    'রিভিশন সময়সূচি ক্যালকুলেটর', 'স্পেসড রিপিটিশন', 'পড়া রিভিশনের তারিখ',
+  ],
+  sourceNote: {
+    bn: 'ব্যবধান ১-৩-৭-১৪-৩০ দিন — প্রচলিত সম্প্রসারণশীল ধারা (Ebbinghaus-এর ভুলে যাওয়ার বক্ররেখা, ১৮৮৫); কোনো গবেষণা এই ধারাকে সর্বোত্তম প্রমাণ করেনি।',
+    en: 'Gaps of 1-3-7-14-30 days — the common expanding ladder (Ebbinghaus’s forgetting curve, 1885); no study proves this ladder optimal.',
+  },
+  fields: [
+    {
+      key: 'startDate',
+      kind: 'date',
+      label: { bn: 'শেখা শুরুর তারিখ', en: 'First learning date' },
+      defaultText: '2026-12-03',
+    },
+    {
+      key: 'topics',
+      kind: 'number',
+      label: { bn: 'বিষয়ের সংখ্যা', en: 'Number of topics' },
+      min: 1,
+      max: 100,
+      step: 1,
+      defaultValue: 5,
+    },
+  ],
+  example: { inputs: { startDate: '2026-12-03', topics: 5 }, headline: '2026-12-04' },
+  compute: (inputs) => {
+    const raw = String(inputs.startDate ?? '');
+    const topics = Number(inputs.topics);
+    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(raw);
+    if (!match) {
+      return {
+        ok: false,
+        error: {
+          bn: 'সঠিক তারিখ বসান (বছর-মাস-দিন)।',
+          en: 'Enter a valid date (year-month-day).',
+        },
+      };
+    }
+    const year = Number(match[1]);
+    const month = Number(match[2]);
+    const day = Number(match[3]);
+    const noonMs = Date.UTC(year, month - 1, day, 12, 0, 0);
+    const check = new Date(noonMs);
+    if (check.getUTCFullYear() !== year || check.getUTCMonth() !== month - 1 || check.getUTCDate() !== day) {
+      return {
+        ok: false,
+        error: {
+          bn: 'এই তারিখটি বাস্তবে নেই — দিন ও মাস মিলিয়ে দেখুন।',
+          en: 'That date does not exist — check the day and month.',
+        },
+      };
+    }
+    if (!Number.isFinite(topics) || topics < 1 || topics > 100) {
+      return {
+        ok: false,
+        error: {
+          bn: 'বিষয়ের সংখ্যা ১ থেকে ১০০-এর মধ্যে হতে হবে।',
+          en: 'The number of topics must be between 1 and 100.',
+        },
+      };
+    }
+    const dates = OFFSETS.map((off) => addDays(raw, off));
+    const ordinalsBn = ['১ম', '২য়', '৩য়', '৪র্থ', '৫ম'];
+    const ordinalsEn = ['1st', '2nd', '3rd', '4th', '5th'];
+    return {
+      ok: true,
+      headline: dates[0],
+      headlineLabel: { bn: 'প্রথম রিভিশন', en: 'First review' },
+      tiles: dates.map((date, i) => ({
+        label: {
+          bn: `${ordinalsBn[i]} রিভিশন (${OFFSETS[i]} দিন পর)`,
+          en: `Review ${ordinalsEn[i]} (after ${OFFSETS[i]} day${OFFSETS[i] === 1 ? '' : 's'})`,
+        },
+        value: date,
+      })),
+      note: {
+        bn: 'প্রতিটি রিভিশনে নিজে মনে করার চেষ্টা করুন, তারপর নোট মিলিয়ে দেখুন। ১-৩-৭-১৪-৩০ ধারা একটি প্রচলিত নিয়ম — উপযুক্ত ব্যবধান বিষয় ও পরীক্ষার দূরত্বের ওপর নির্ভর করে।',
+        en: 'At each review, try to recall the material yourself before checking your notes. The 1-3-7-14-30 ladder is a common convention — the ideal gap depends on the subject and how far away the exam is.',
+      },
+      copyText: `Revision plan for ${topics} topics from ${raw}: reviews on ${dates.join(', ')}.`,
+    };
+  },
+};
