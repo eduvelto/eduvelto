@@ -2865,14 +2865,26 @@ a.ev-home-strip-link:hover {
 
 /* ---- CEO Panel (owner-only, 21 Nov 2026) — mobile-first, phone-width
    column centred on desktop, dark-navy header, bottom nav ≤768px.
-   Colours are design-system v2 tokens only. ---- */
+   Colours are design-system v2 tokens only. ----
+   REDESIGN (4 Dec 2026, owner order): the 560px cap made the panel a
+   narrow centred column with big empty cream margins on the owner's
+   phone (his browser renders a wide viewport, so 560px was ~57% of
+   the screen). The shell is now fluid — full-width on mobile and up
+   to 1120px on desktop, with 3-col tiles / 4-col stats there. ---- */
 .ev-ceo-shell {
-  max-width: 560px;
+  width: 100%;
+  max-width: 1120px;
   margin: 0 auto;
   background: var(--card);
   min-height: 100vh;
   border-left: 1px solid var(--line);
   border-right: 1px solid var(--line);
+}
+@media (max-width: 768px) {
+  .ev-ceo-shell {
+    border-left: none;
+    border-right: none;
+  }
 }
 .ev-ceo-header {
   position: sticky;
@@ -2924,11 +2936,12 @@ a.ev-home-strip-link:hover {
   }
 }
 .ev-ceo-hero {
-  background: linear-gradient(160deg, #1b4a6b 0%, #12766e 55%, #2e7d32 100%);
+  background: linear-gradient(160deg, #0a3d2c 0%, #12766e 55%, #1e7a4c 100%);
   color: #fff;
-  border-radius: 16px;
-  padding: 24px 16px;
+  border-radius: 20px;
+  padding: 28px 16px;
   text-align: center;
+  box-shadow: 0 10px 28px rgba(10, 61, 44, 0.22);
 }
 .ev-ceo-hero-badge {
   display: inline-block;
@@ -2945,7 +2958,8 @@ a.ev-home-strip-link:hover {
   height: 96px;
   border-radius: 50%;
   object-fit: cover;
-  border: 3px solid #fff;
+  border: 3px solid #d9a441;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.35);
   display: block;
   margin: 0 auto 10px;
 }
@@ -2978,12 +2992,17 @@ a.ev-home-strip-link:hover {
   gap: 6px;
   padding: 18px 10px;
   border-radius: 12px;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
   text-align: center;
   color: var(--heading);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 .ev-ceo-tile:hover {
   text-decoration: none;
   filter: brightness(0.97);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(20, 43, 59, 0.12);
 }
 .ev-ceo-tile-icon {
   font-size: 26px;
@@ -3010,6 +3029,29 @@ a.ev-home-strip-link:hover {
   grid-template-columns: 1fr 1fr;
   gap: 12px;
   margin-top: 12px;
+}
+/* CEO desktop (4 Dec 2026 redesign): wider content, 3-col tiles,
+   4-col stats — the panel stops looking like a phone column. */
+@media (min-width: 769px) {
+  .ev-ceo-main {
+    padding: 24px 32px 48px;
+  }
+  .ev-ceo-tiles {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 20px;
+  }
+  .ev-ceo-stats {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .ev-ceo-hero-photo {
+    width: 112px;
+    height: 112px;
+  }
+  .ev-ceo-hero {
+    padding: 32px 24px;
+  }
 }
 .ev-ceo-stat {
   background: var(--card);
@@ -3132,10 +3174,11 @@ a.ev-ceo-list-row:hover {
   white-space: nowrap;
 }
 .ev-ceo-vision {
-  background: linear-gradient(135deg, #1b4a6b, #12766e);
+  background: linear-gradient(135deg, #0a3d2c, #12766e);
   color: #fff;
   border-radius: 16px;
   padding: 20px 16px;
+  box-shadow: 0 8px 22px rgba(10, 61, 44, 0.18);
 }
 .ev-ceo-vision h2 {
   margin: 0 0 6px;
@@ -3210,8 +3253,6 @@ a.ev-ceo-list-row:hover {
     z-index: 40;
     background: var(--forest);
     border-top: 2px solid var(--amber);
-    max-width: 560px;
-    margin: 0 auto;
   }
   .ev-ceo-bottom-nav-item {
     flex: 1;

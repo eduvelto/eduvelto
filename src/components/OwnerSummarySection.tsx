@@ -216,10 +216,15 @@ export default function OwnerSummarySection() {
         </p>
         <p style={{ margin: '4px 0 0', color: '#37474F', fontSize: 14 }}>
           {summary
-            ? t({
-                bn: `এর পর ব্যর্থতা: ${formatBnNumber(summary.backup.failuresSince.length)}টি · সর্বশেষ: ${latestFailure?.atDhaka} — ${latestFailure?.error}`,
-                en: `Failures since: ${summary.backup.failuresSince.length} · latest: ${latestFailure?.atDhaka} — ${latestFailure?.error}`,
-              })
+            ? latestFailure
+              ? t({
+                  bn: `এর পর ব্যর্থতা: ${formatBnNumber(summary.backup.failuresSince.length)}টি · সর্বশেষ: ${latestFailure.atDhaka} — ${latestFailure.error}`,
+                  en: `Failures since: ${summary.backup.failuresSince.length} · latest: ${latestFailure.atDhaka} — ${latestFailure.error}`,
+                })
+              : t({
+                  bn: 'এর পর কোনো ব্যর্থতা নেই।',
+                  en: 'No failures since.',
+                })
             : null}
         </p>
         <p style={{ margin: '4px 0 0', color: '#37474F', fontSize: 14 }}>

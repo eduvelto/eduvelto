@@ -197,10 +197,14 @@ export default function Footer() {
         © 2026 Eduvelto — {t({ bn: 'বিনামূল্যে শিক্ষা, সবার জন্য।', en: 'Free education for everyone.' })}
         <br />
         {t({ bn: 'যোগাযোগ', en: 'Contact' })}: ahmmizan23@gmail.com · {t({ bn: 'কক্সবাজার, বাংলাদেশ', en: "Cox's Bazar, Bangladesh" })}
+        {/* CEO Panel (4 Dec 2026, owner order — he could not find /ceo
+            from inside the website): clearly labelled gold link on its
+            own line, not a faded footnote. Owner-only — AdminGuard
+            admits the owner alone, so nobody else ever sees it. */}
         {isOwner ? (
           <>
             <br />
-            <Link to="/ceo" style={{ color: 'inherit', opacity: 0.75, fontSize: 13 }}>
+            <Link to="/ceo" style={{ color: '#d9a441', fontWeight: 700, fontSize: 14, textDecoration: 'underline', textUnderlineOffset: 3 }}>
               {t({ bn: 'সিইও প্যানেল', en: 'CEO Panel' })}
             </Link>
           </>

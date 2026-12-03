@@ -511,7 +511,7 @@ const SECONDARY: MenuItem[] = [
  */
 function HeaderActions({ suffix }: { suffix: 'desktop' | 'mobile' }) {
   const { t, tTab } = useLanguage();
-  const { user, loading, signOut } = useAuth();
+  const { user, profile, loading, signOut } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
   // Sections audit (24 Nov 2026): return here after sign-in.
@@ -563,6 +563,16 @@ function HeaderActions({ suffix }: { suffix: 'desktop' | 'mobile' }) {
               <NavLink to="/profile" className={({ isActive }) => `ev-navlink${isActive ? ' ev-navlink-active' : ''}`}>
                 {tTab({ bn: 'প্রোফাইল', en: 'Profile' })}
               </NavLink>
+              {/* CEO Panel (4 Dec 2026, owner order — he could not find
+                  /ceo from inside the website): a clear gold link in
+                  the signed-in owner's profile menu, next to Profile.
+                  Owner-only — AdminGuard admits the owner alone, so
+                  nobody else ever sees it. */}
+              {profile?.role === 'owner' ? (
+                <NavLink to="/ceo" className={({ isActive }) => `ev-navlink${isActive ? ' ev-navlink-active' : ''}`} style={{ color: 'var(--amber-deep)', fontWeight: 700 }}>
+                  {tTab({ bn: 'সিইও প্যানেল', en: 'CEO Panel' })}
+                </NavLink>
+              ) : null}
               <button type="button" onClick={() => void signOut()} className="ev-btn ev-btn-sm ev-header-btn-outline">
                 {t({ bn: 'লগআউট', en: 'Log out' })}
               </button>

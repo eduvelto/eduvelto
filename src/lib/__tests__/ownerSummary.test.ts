@@ -50,21 +50,17 @@ describe('backupStaleness', () => {
 });
 
 describe('LAST_VERIFIED_BACKUP', () => {
-  it('holds the 26 Nov 2026 14:27 Dhaka success snapshot', () => {
-    expect(LAST_VERIFIED_BACKUP.lastSuccessAtDhaka).toBe('2026-11-26 14:27');
-    expect(LAST_VERIFIED_BACKUP.lastSuccessDocs).toBe(7120);
-    expect(LAST_VERIFIED_BACKUP.lastSuccessBytes).toBe(57_006_419);
+  it('holds the 3 Dec 2026 14:27 Dhaka success snapshot', () => {
+    expect(LAST_VERIFIED_BACKUP.lastSuccessAtDhaka).toBe('2026-12-03 14:27');
+    expect(LAST_VERIFIED_BACKUP.lastSuccessDocs).toBe(2713);
+    expect(LAST_VERIFIED_BACKUP.lastSuccessBytes).toBe(22_216_999);
     expect(LAST_VERIFIED_BACKUP.lastSuccessVerify).toBe('metadata-ok, download-sha-ok, decrypt-check-ok');
     expect(LAST_VERIFIED_BACKUP.restoreTested).toBe(false);
   });
 
-  it('records the 24–26 Nov HTTP 429 failures, newest first', () => {
-    expect(LAST_VERIFIED_BACKUP.failuresSince).toHaveLength(6);
-    expect(LAST_VERIFIED_BACKUP.failuresSince[0]?.atDhaka).toBe('2026-11-26 00:05:53');
-    for (const f of LAST_VERIFIED_BACKUP.failuresSince) {
-      expect(f.error).toContain('HTTP 429');
-    }
-    expect(LAST_VERIFIED_BACKUP.previousSuccessAtDhaka).toBe('2026-11-24 08:11');
-    expect(LAST_VERIFIED_BACKUP.previousSuccessDocs).toBe(7105);
+  it('records no failures since the 2 Dec success, newest first', () => {
+    expect(LAST_VERIFIED_BACKUP.failuresSince).toHaveLength(0);
+    expect(LAST_VERIFIED_BACKUP.previousSuccessAtDhaka).toBe('2026-12-02 14:27');
+    expect(LAST_VERIFIED_BACKUP.previousSuccessDocs).toBe(2712);
   });
 });
