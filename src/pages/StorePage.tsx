@@ -1,6 +1,7 @@
 // Eduvelto — Digital Store (owner order 29 Nov 2026, 06:32).
 //
-// The 4 Gumroad products, sold in BDT for Bangladeshi buyers.
+// The 4 Gumroad products + 3 Eduvelto-made products (Batch 1, live
+// 4 Dec 2026), sold in BDT for Bangladeshi buyers.
 // Two honest paths, labelled distinctly:
 //   (1) bKash/Nagad (BDT): pay by Send Money, enter the TrxID —
 //       the system checks the mobile format, the TrxID format
@@ -302,7 +303,9 @@ function PaymentModal({
       <div data-payment-modal={product.id}>
         <p style={{ margin: '12px 0 4px', fontWeight: 700 }}>{product.nameEn}</p>
         <p style={{ margin: '0 0 14px', color: 'var(--muted)' }}>
-          {t({ bn: `মূল্য: ${priceShown} — PDF ডাউনলোড`, en: `Price: ${priceShown} — PDF download` })}
+          {product.fileKind === 'zip'
+            ? t({ bn: `মূল্য: ${priceShown} — ZIP ডাউনলোড`, en: `Price: ${priceShown} — ZIP download` })
+            : t({ bn: `মূল্য: ${priceShown} — PDF ডাউনলোড`, en: `Price: ${priceShown} — PDF download` })}
         </p>
         <p style={{ margin: '0 0 8px', fontWeight: 700 }}>
           {t({ bn: '১. এই নম্বরে Send Money করুন', en: '1. Send Money to this number' })}
@@ -766,8 +769,19 @@ function ProductCard({
       </p>
       <p style={{ margin: '4px 0 0', fontSize: 22, fontWeight: 800 }}>
         {priceShown}
+        {product.marketPriceBdt ? (
+          <span style={{ fontSize: 14, fontWeight: 400, color: 'var(--muted)' }}>
+            {' '}
+            {t({ bn: 'বাজার মূল্য', en: 'Market price' })}{' '}
+            <span style={{ textDecoration: 'line-through' }}>
+              {lang === 'bn' ? `৳${bnNum(product.marketPriceBdt)}` : `৳${product.marketPriceBdt}`}
+            </span>
+          </span>
+        ) : null}
         <span style={{ fontSize: 14, fontWeight: 400, color: 'var(--muted)' }}>
-          {t({ bn: ' — PDF ডাউনলোড', en: ' — PDF download' })}
+          {product.fileKind === 'zip'
+            ? t({ bn: ' — ZIP ডাউনলোড', en: ' — ZIP download' })
+            : t({ bn: ' — PDF ডাউনলোড', en: ' — PDF download' })}
         </span>
       </p>
       <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 6 }}>
@@ -789,14 +803,16 @@ function ProductCard({
           {t({ bn: 'অভিযোগ করুন', en: 'File a Complaint' })}
         </button>
       </div>
-      <p style={{ margin: '6px 0 0', fontSize: 14 }}>
-        <a href={product.gumroadUrl} target="_blank" rel="noopener noreferrer">
-          {t({
-            bn: `আন্তর্জাতিক ক্রেতাদের জন্য: তৎক্ষণাৎ ডাউনলোড (USD) — $${product.priceUsd}`,
-            en: `For international buyers: Instant download (USD) — $${product.priceUsd}`,
-          })}
-        </a>
-      </p>
+      {product.gumroadUrl && product.priceUsd ? (
+        <p style={{ margin: '6px 0 0', fontSize: 14 }}>
+          <a href={product.gumroadUrl} target="_blank" rel="noopener noreferrer">
+            {t({
+              bn: `আন্তর্জাতিক ক্রেতাদের জন্য: তৎক্ষণাৎ ডাউনলোড (USD) — $${product.priceUsd}`,
+              en: `For international buyers: Instant download (USD) — $${product.priceUsd}`,
+            })}
+          </a>
+        </p>
+      ) : null}
     </article>
   );
 }
@@ -827,8 +843,8 @@ export default function StorePage() {
       </p>
       <p style={{ lineHeight: 1.8 }}>
         {t({
-          bn: 'দুটি উপায়ে কিনুন: (১) বিকাশ/নগদে পেমেন্ট করে TrxID দিন — যাচাই শেষে PDF ডাউনলোড করুন; (২) আন্তর্জাতিক ক্রেতারা Gumroad-এ USD-তে কিনে তৎক্ষণাৎ ডাউনলোড করতে পারেন।',
-          en: 'Two ways to buy: (1) pay with bKash/Nagad and enter the TrxID — the PDF downloads after the check; (2) international buyers can pay in USD on Gumroad for instant download.',
+          bn: 'দুটি উপায়ে কিনুন: (১) বিকাশ/নগদে পেমেন্ট করে TrxID দিন — যাচাই শেষে PDF বা ZIP ডাউনলোড করুন; (২) আন্তর্জাতিক ক্রেতারা Gumroad-এর প্রোডাক্টগুলো USD-তে কিনে তৎক্ষণাৎ ডাউনলোড করতে পারেন।',
+          en: 'Two ways to buy: (1) pay with bKash/Nagad and enter the TrxID — the PDF or ZIP downloads after the check; (2) international buyers can pay in USD on Gumroad for instant download of the Gumroad products.',
         })}
       </p>
       <p
@@ -849,8 +865,8 @@ export default function StorePage() {
 
       <p style={{ lineHeight: 1.8 }}>
         {t({
-          bn: 'এই স্টোরে চারটি ডিজিটাল প্রোডাক্ট আছে — বিসিএস ইংরেজি প্রিমিয়াম প্রশ্নব্যাংক, ১০০০ অপরিহার্য ইংরেজি শব্দ, ৯০ দিনের পড়ার পরিকল্পনা ও ১০০টি চ্যাটজিপিটি প্রম্পট। প্রতিটি প্রোডাক্ট PDF — কিনলেই ডাউনলোড করা যায়। দাম ৳৪৯ থেকে ৳১৪৯।',
-          en: 'This store has four digital products — the BCS English Premium Question Bank, 1,000 Essential English Words, a 90-Day Study Planner and 100 ChatGPT Prompts. Each product is a PDF — download it right after buying. Prices range from ৳49 to ৳149.',
+          bn: 'এই স্টোরে সাতটি ডিজিটাল প্রোডাক্ট আছে — বিসিএস ইংরেজি প্রিমিয়াম প্রশ্নব্যাংক, ১০০০ অপরিহার্য ইংরেজি শব্দ, ৯০ দিনের পড়ার পরিকল্পনা, ১০০টি চ্যাটজিপিটি প্রম্পট, বাংলা Excel হিসাব টেমপ্লেট প্যাক, প্রাইমারি শিক্ষক নিয়োগ প্রশ্নব্যাংক ও সিভি টেমপ্লেট প্যাক। প্রতিটি প্রোডাক্ট PDF বা ZIP ফাইল — কিনলেই ডাউনলোড করা যায়। দাম ৳৪৯ থেকে ৳১৪৯।',
+          en: 'This store has seven digital products — the BCS English Premium Question Bank, 1,000 Essential English Words, a 90-Day Study Planner, 100 ChatGPT Prompts, the Bangla Excel Hisab Template Pack, the Primary Teacher Recruitment Question Bank and the CV Template Pack. Each product is a PDF or ZIP file — download it right after buying. Prices range from ৳49 to ৳149.',
         })}
       </p>
 

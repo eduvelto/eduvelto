@@ -36,16 +36,29 @@ import {
 
 describe('store prices + products', () => {
   it('BDT prices are the owner-decided figures, USD stays secondary', () => {
-    expect(STORE_BDT).toEqual({ p3: 149, p5: 79, p7: 49, p8: 49 });
-    expect(STORE_PRODUCTS).toHaveLength(4);
+    expect(STORE_BDT).toEqual({ p3: 149, p5: 79, p7: 49, p8: 49, p9: 90, p10: 100, p11: 90 });
+    expect(STORE_PRODUCTS).toHaveLength(7);
     for (const p of STORE_PRODUCTS) {
-      expect(p.priceUsd).toBeGreaterThan(0);
+      // Gumroad products have a USD price + link; Eduvelto-made
+      // products (Batch 1) have neither — never invented.
+      if (p.gumroadUrl) {
+        expect(p.priceUsd).toBeGreaterThan(0);
+      } else {
+        expect(p.priceUsd).toBeUndefined();
+      }
       expect(p.pdfPath.startsWith('/products/')).toBe(true);
       // Non-guessable filename: a random hex suffix, not the bare id.
       expect(p.pdfPath).not.toBe(`/products/${p.id}.pdf`);
-      expect(p.pdfFilename.endsWith('.pdf')).toBe(true);
+      expect(p.pdfPath).not.toBe(`/products/${p.id}.zip`);
+      // Single PDF, or a ZIP pack for multi-file products.
+      expect(p.pdfFilename.endsWith('.pdf') || p.pdfFilename.endsWith('.zip')).toBe(true);
       expect(p.lineBn.length).toBeGreaterThan(20);
       expect(p.lineEn.length).toBeGreaterThan(20);
+      // 70% rule: our price is ~30% of the বাজার মূল্য (nearest ৳10).
+      if (p.marketPriceBdt) {
+        expect(p.marketPriceBdt).toBeGreaterThan(STORE_BDT[p.id]);
+        expect(Math.abs(STORE_BDT[p.id] - p.marketPriceBdt * 0.3)).toBeLessThanOrEqual(5);
+      }
     }
   });
 });

@@ -1,8 +1,10 @@
 // Eduvelto — Digital Store (/store, owner order 29 Nov 2026, 06:32).
 //
-// The store sells the same 4 Gumroad products in BDT, for Bangladeshi
-// buyers. Gumroad stays ONLY as the international/USD option (instant
-// download there). The BDT path is a TrxID verify + download flow:
+// The store sells the 4 Gumroad products in BDT, for Bangladeshi
+// buyers, plus Eduvelto-made products (Batch 1, live 4 Dec 2026 —
+// BDT only, no Gumroad). Gumroad stays ONLY as the international/USD
+// option (instant download there) for the 4 Gumroad products. The BDT
+// path is a TrxID verify + download flow:
 //
 //   1. The buyer pays by bKash/Nagad Send Money to the SAME number
 //      the support modal shows (QPG_PAYMENT_NUMBER — never invent a
@@ -65,7 +67,7 @@ export interface StringStorage {
   setItem(key: string, value: string): void;
 }
 
-export type StoreProductId = 'p3' | 'p5' | 'p7' | 'p8';
+export type StoreProductId = 'p3' | 'p5' | 'p7' | 'p8' | 'p9' | 'p10' | 'p11';
 export type PaymentMethod = 'bkash' | 'nagad';
 
 export const STORE_ORDERS_COLLECTION = 'storeOrders';
@@ -80,26 +82,45 @@ export const STORE_BDT: Record<StoreProductId, number> = {
   p5: 79,
   p7: 49,
   p8: 49,
+  p9: 90,
+  p10: 100,
+  p11: 90,
 };
 
 export interface StoreProduct {
   id: StoreProductId;
-  /** Product name — English on both languages (the Gumroad title). */
+  /** Product name — English on both languages (the Gumroad title for
+   *  Gumroad products; the Eduvelto title for Batch 1 products). */
   nameEn: string;
-  /** USD price exactly as listed on Gumroad (international only). */
-  priceUsd: number;
-  gumroadUrl: string;
-  /** The file the BDT flow downloads — PDF only (the CSVs stay on
-   *  Gumroad; they are NOT part of this flow). */
+  /** USD price exactly as listed on Gumroad (international only).
+   *  ABSENT for Eduvelto-made products — they have no Gumroad
+   *  listing, so the page hides the Gumroad line for them. */
+  priceUsd?: number;
+  /** Gumroad URL (international only). ABSENT for Eduvelto-made
+   *  products — never invent one. */
+  gumroadUrl?: string;
+  /** The file the BDT flow downloads — a PDF, or a ZIP pack for
+   *  multi-file products (Excel pack, CV pack). */
   pdfPath: string;
   pdfFilename: string;
+  /** 'pdf' for a single PDF, 'zip' for a multi-file pack. The page
+   *  and the buy modal show "PDF ডাউনলোড" or "ZIP ডাউনলোড" from
+   *  this. Absent = 'pdf'. */
+  fileKind?: 'pdf' | 'zip';
+  /** Reference price, labelled "বাজার মূল্য" on the card (owner's
+   *  70% rule: our price ≈ 30% of this, nearest ৳10). ABSENT for
+   *  the Gumroad products — no market equivalent is known for
+   *  them, and none is invented. */
+  marketPriceBdt?: number;
   lineBn: string;
   lineEn: string;
 }
 
-/** The 4 product PDFs live in public/products/ under non-guessable
- *  names (copied 29 Nov 2026 from the Gumroad files; md5-verified
- *  identical to the sources). */
+/** The product files live in public/products/ under non-guessable
+ *  names — p3/p5/p7/p8 copied 29 Nov 2026 from the Gumroad files
+ *  (md5-verified identical to the sources); p9/p10/p11 copied
+ *  4 Dec 2026 from the Batch 1 dir (copied, never moved — the
+ *  batch dir stays the source of truth). */
 export const STORE_PRODUCTS: StoreProduct[] = [
   {
     id: 'p3',
@@ -148,6 +169,41 @@ export const STORE_PRODUCTS: StoreProduct[] = [
       '১০০টি কপি-পেস্ট ChatGPT প্রম্পট — MCQ অনুশীলন সেট বানানো, কঠিন বিষয় বোঝা, ভোকাবুলারি তালিকা ও ধাপে ধাপে গণিত।',
     lineEn:
       '100 copy-paste prompts that turn ChatGPT into a study partner: generate MCQ practice sets, explain hard concepts, build vocab lists, solve math step by step.',
+  },
+  {
+    id: 'p9',
+    nameEn: 'Bangla Excel Hisab Template Pack — Family Budget, Shop Khata & Study Cost Planner',
+    fileKind: 'zip',
+    marketPriceBdt: 290,
+    pdfPath: '/products/p9-9b9bb278af5d6b75cad7.zip',
+    pdfFilename: 'Excel-Hisab-Template-Pack.zip',
+    lineBn:
+      'বাংলা Excel হিসাব টেমপ্লেট প্যাক — পারিবারিক বাজেট ট্র্যাকার, দোকান হিসাব খাতা ও ছাত্র পড়ার খরচ প্ল্যানার; ৩টি ফাইল, সব ফর্মুলাসহ হিসাব করে যাচাই করা।',
+    lineEn:
+      'Bangla Excel accounting template pack — family budget tracker, shop hisab khata and student study-cost planner; 3 files, all formulas verified by recalculation.',
+  },
+  {
+    id: 'p10',
+    nameEn: 'Primary Teacher Recruitment Question Bank — 90 MCQ + 10 Viva',
+    marketPriceBdt: 320,
+    pdfPath: '/products/p10-96e8827bf8ffb4af168a.pdf',
+    pdfFilename: 'Primary-Teacher-Question-Bank.pdf',
+    lineBn:
+      'প্রাইমারি শিক্ষক নিয়োগ পরীক্ষার শেষ মুহূর্তের প্রস্তুতি — ৯০টি MCQ + ১০টি ভাইভা প্রশ্ন, প্রতিটি প্রশ্নের সহজ বাংলা ব্যাখ্যাসহ। বাংলা ২০, English ২০, গণিত ২০, সাধারণ জ্ঞান ১৫, বিজ্ঞান ১৫; অফিসিয়াল ধরন: ৯০ মিনিট, নেগেটিভ মার্কিং −০.২৫, পাস ৫০%।',
+    lineEn:
+      'Last-moment preparation for the Primary teacher recruitment exam — 90 MCQs + 10 viva questions, each with a simple Bangla explanation. Bangla 20, English 20, Math 20, General Knowledge 15, Science 15; official pattern: 90 minutes, negative marking −0.25, pass 50%.',
+  },
+  {
+    id: 'p11',
+    nameEn: 'CV Template Pack — Fresh Graduate, Experienced Teacher & General Job',
+    fileKind: 'zip',
+    marketPriceBdt: 300,
+    pdfPath: '/products/p11-296bcacdda2d0de55c09.zip',
+    pdfFilename: 'CV-Template-Pack.zip',
+    lineBn:
+      '৩টি সম্পাদনাযোগ্য সিভি টেমপ্লেট — সদ্য স্নাতক, অভিজ্ঞ শিক্ষক ও সাধারণ চাকরি; প্রতিটি টেমপ্লেটের PDF প্রিভিউসহ।',
+    lineEn:
+      '3 editable CV templates — fresh graduate, experienced teacher and general job; each with a PDF preview.',
   },
 ];
 
