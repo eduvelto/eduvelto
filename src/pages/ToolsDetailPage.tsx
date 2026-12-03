@@ -366,6 +366,10 @@ import { GraphingCalculatorTool } from './tools/GraphingCalculatorTool';
 import { CryptoConverterTool } from './tools/CryptoConverterTool';
 import { IpCheckerTool } from './tools/IpCheckerTool';
 import { VoiceRecorderTool } from './tools/VoiceRecorderTool';
+// Missing world-top tools batch 2 (3 Dec 2026, worker 2): 3 tools.
+import { ZipMakerTool } from './tools/ZipMakerTool';
+import { AudioConverterTool } from './tools/AudioConverterTool';
+import { DailyHoroscopeTool } from './tools/DailyHoroscopeTool';
 // Generated tools (tools-generator, 2 Dec 2026): spec-driven tools render
 // through ONE shared component — no per-tool import or registry entry.
 // The dispatch below falls back to it for any spec slug.
@@ -715,6 +719,10 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   'crypto-converter': CryptoConverterTool,
   'ip-checker': IpCheckerTool,
   'voice-recorder': VoiceRecorderTool,
+  // Missing world-top tools batch 2 (3, 3 Dec 2026, worker 2).
+  'zip-maker': ZipMakerTool,
+  'audio-converter': AudioConverterTool,
+  'daily-horoscope': DailyHoroscopeTool,
 };
 
 const gridStyle: CSSProperties = {
@@ -894,8 +902,11 @@ export default function ToolsDetailPage() {
       ) : null}
       {/* Editorial verification badge (owner order 28 Nov 2026):
           tool pages only — never on question banks, books or exam
-          pages. One component covers all 275 tools. */}
-      <EditorialBadge />
+          pages. One component covers all 275 tools. EXCEPTION:
+          daily-horoscope NEVER shows it — the horoscope is
+          entertainment only and must never carry the word
+          "Verified"/"যাচাইকৃত" (owner order 3 Dec 2026). */}
+      {slug !== 'daily-horoscope' ? <EditorialBadge /> : null}
     </PageShell>
   );
 }

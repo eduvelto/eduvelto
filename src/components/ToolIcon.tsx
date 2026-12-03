@@ -1127,6 +1127,10 @@ export const TOOL_ICON_BY_SLUG: Record<string, ToolIconName> = {
   'crypto-converter': 'growth',
   'ip-checker': 'globe',
   'voice-recorder': 'mic',
+  // Missing world-top tools batch 2 (3 Dec 2026, worker 2).
+  'zip-maker': 'docCompress',
+  'audio-converter': 'convert',
+  'daily-horoscope': 'moon',
   // GENERATED TOOLS (tools-generator) — BEGIN
   'percentage-calculator': 'tagPercent',
   'vat-calculator': 'receipt',
