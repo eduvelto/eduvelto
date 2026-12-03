@@ -27,7 +27,7 @@ export default function SpeakShopPage() {
       <Breadcrumb
         items={[
           { label: lang === 'bn' ? 'ইংরেজি কোর্স' : 'English Course', to: '/english-course' },
-          { label: 'Eduvelto Speak', to: '/english-course/speak' },
+          { label: 'Eduvelto Speak', to: '/english-course' },
           { label: lang === 'bn' ? 'মিঠুর সাজ' : 'Mithu’s Shop' },
         ]}
       />

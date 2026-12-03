@@ -98,7 +98,6 @@ import { CLASS_LEVELS } from '../lib/classLevels';
 // imported from their sources, never hard-coded in copy. FORBIDDEN
 // figures (ChatGPT's inventions): 550 lessons, 1,100 words, 9,850+
 // questions — they must never appear on this page.
-import { COURSE_LEVELS } from '../lib/englishCourse';
 import { QPG_PRO_PER_PAPER_BDT } from '../lib/questionPaper';
 import { PUBLIC_GUIDE_META, type PublicGuideCategory } from '../lib/publicGuideMeta';
 import { newsPath, newsSorted } from '../lib/news';
@@ -1305,9 +1304,9 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* বিশেষ কোর্সসমূহ (owner mockup 3, 30 Nov 2026): ONLY real,
-            complete courses — Levels 1–2 (with exams). Unbuilt
-            levels are not displayed (AdSense fix, 1 Dec 2026).
+        {/* বিশেষ কোর্সসমূহ (owner mockup 3, 30 Nov 2026; Batch 6,
+            3 Dec 2026): ONLY real, complete courses — Eduvelto Speak
+            is THE English course (25 units, 75 lessons, exams).
             Never invent a course card. */}
         <section className="ev-rd-section" aria-label={t({ bn: 'বিশেষ কোর্সসমূহ', en: 'Featured Courses' })}>
           <div className="ev-rd-head">
@@ -1315,22 +1314,16 @@ export default function HomePage() {
             <Link to="/english-course">{t({ bn: 'সব কোর্স দেখুন →', en: 'See all courses →' })}</Link>
           </div>
           <div className="ev-home-courses">
-            {COURSE_LEVELS.filter((level) => level.status === 'complete').map((level, i) => (
-              <Link
-                key={level.slug}
-                to={level.path}
-                className={`ev-home-course ${['ev-home-course-green', 'ev-home-course-blue', 'ev-home-course-amber'][i % 3]}`}
-              >
-                <h3>{t({ bn: level.titleBn, en: level.titleEn })}</h3>
-                <p>
-                  {t({
-                    bn: `বাস্তব লেসন · পরীক্ষা সহ`,
-                    en: `real lessons · with exam`,
-                  })}
-                </p>
-                <span className="ev-home-course-meta">{t({ bn: 'শিখতে শুরু করুন →', en: 'Start learning →' })}</span>
-              </Link>
-            ))}
+            <Link to="/english-course" className="ev-home-course ev-home-course-green">
+              <h3>{t({ bn: 'ইংরেজি কোর্স — Eduvelto Speak', en: 'English Course — Eduvelto Speak' })}</h3>
+              <p>
+                {t({
+                  bn: `২৫টি ইউনিট · ৭৫টি ছোট পাঠ · পরীক্ষা সহ`,
+                  en: `25 units · 75 tiny lessons · with exams`,
+                })}
+              </p>
+              <span className="ev-home-course-meta">{t({ bn: 'শিখতে শুরু করুন →', en: 'Start learning →' })}</span>
+            </Link>
           </div>
         </section>
 

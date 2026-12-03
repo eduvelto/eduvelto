@@ -145,14 +145,6 @@ const AdminDictionaryPage = lazy(() => import('./pages/AdminDictionaryPage'));
 /* English Course (30 Nov 2026): 5-level course, Level 1 complete.
    Explicit routes (slug/prop pattern, never a raw URL slug). */
 const EnglishCourseHubPage = lazy(() => import('./pages/EnglishCourseHubPage'));
-const EnglishCourseLevelPage = lazy(() => import('./pages/EnglishCourseLevelPage'));
-const EnglishCourseLessonPage = lazy(() => import('./pages/EnglishCourseLessonPage'));
-const EnglishCoursePicturePage = lazy(() => import('./pages/EnglishCoursePicturePage'));
-const EnglishCourseChallengesPage = lazy(() => import('./pages/EnglishCourseChallengesPage'));
-const EnglishCourseExamPage = lazy(() => import('./pages/EnglishCourseExamPage'));
-const EnglishCourseGrammarPage = lazy(() => import('./pages/EnglishCourseGrammarPage'));
-const EnglishCourseCertificatePage = lazy(() => import('./pages/EnglishCourseCertificatePage'));
-const SpeakHubPage = lazy(() => import('./pages/speak/SpeakHubPage'));
 const SpeakUnitPage = lazy(() => import('./pages/speak/SpeakUnitPage'));
 const SpeakLessonPage = lazy(() => import('./pages/speak/SpeakLessonPage'));
 const SpeakGuidebookPage = lazy(() => import('./pages/speak/SpeakGuidebookPage'));
@@ -903,18 +895,19 @@ export default function App() {
         <Route path="dictionary/specialized-dictionaries" element={<DictionarySpecializedPage />} />
         <Route path="dictionary/submit-word" element={<DictionarySubmitPage />} />
         <Route path="dictionary/:word" element={<DictionaryWordPage />} />
-        {/* English Course (30 Nov 2026; Day 3, 1 Dec 2026): Levels 1–2
-            complete. Levels 3–5 are NOT displayed (AdSense fix,
-            1 Dec 2026): their routes redirect to the hub, and the
-            server 301s them too (functions/[[path]].js). Grammar hub
-            + Learning Completion Certificate (Day 3). Explicit routes,
-            slug/prop pattern. */}
+        {/* English Course (Batch 6, 3 Dec 2026): Speak IS the English
+            course — the Academy (Levels 1–2, grammar hub, Academy
+            certificate) is deleted. /english-course renders the Speak
+            hub; /english-course/speak redirects to it (server 301s it
+            too, functions/[[path]].js). Old Academy routes redirect
+            below — lesson routes to their matching Speak unit page.
+            Explicit routes, slug/prop pattern. */}
         <Route path="english-course" element={<EnglishCourseHubPage />} />
-        <Route path="english-course/grammar" element={<EnglishCourseGrammarPage />} />
-        <Route path="english-course/certificate" element={<EnglishCourseCertificatePage />} />
-        {/* Eduvelto Speak — Duolingo-style game course (1 Dec 2026):
-            pilot unit Greetings. Explicit routes, slug/prop pattern. */}
-        <Route path="english-course/speak" element={<SpeakHubPage />} />
+        <Route path="english-course/grammar" element={<Navigate to="/english-course" replace />} />
+        <Route path="english-course/certificate" element={<Navigate to="/english-course" replace />} />
+        {/* Eduvelto Speak — Duolingo-style game course (1 Dec 2026).
+            Explicit routes, slug/prop pattern. */}
+        <Route path="english-course/speak" element={<Navigate to="/english-course" replace />} />
         <Route path="english-course/speak/unit/greetings" element={<SpeakUnitPage unit="greetings" />} />
         <Route path="english-course/speak/lesson/greetings-1" element={<SpeakLessonPage lesson="greetings-1" />} />
         <Route path="english-course/speak/lesson/greetings-2" element={<SpeakLessonPage lesson="greetings-2" />} />
@@ -989,6 +982,65 @@ export default function App() {
         <Route path="english-course/speak/lesson/small-talk-conversations-2" element={<SpeakLessonPage lesson="small-talk-conversations-2" />} />
         <Route path="english-course/speak/lesson/small-talk-conversations-3" element={<SpeakLessonPage lesson="small-talk-conversations-3" />} />
         <Route path="english-course/speak/guidebook/small-talk-conversations" element={<SpeakGuidebookPage unit="small-talk-conversations" />} />
+        {/* Speak Batch 6 (3 Dec 2026): 11 new units — the Academy
+            L1+L2 topics rebuilt Duolingo-style. Alphabet &
+            Sounds first (order 1); the other ten append at
+            the end of the path (orders 16–25). */}
+        <Route path="english-course/speak/unit/alphabet-sounds" element={<SpeakUnitPage unit="alphabet-sounds" />} />
+        <Route path="english-course/speak/lesson/alphabet-sounds-1" element={<SpeakLessonPage lesson="alphabet-sounds-1" />} />
+        <Route path="english-course/speak/lesson/alphabet-sounds-2" element={<SpeakLessonPage lesson="alphabet-sounds-2" />} />
+        <Route path="english-course/speak/lesson/alphabet-sounds-3" element={<SpeakLessonPage lesson="alphabet-sounds-3" />} />
+        <Route path="english-course/speak/guidebook/alphabet-sounds" element={<SpeakGuidebookPage unit="alphabet-sounds" />} />
+        <Route path="english-course/speak/unit/present-continuous" element={<SpeakUnitPage unit="present-continuous" />} />
+        <Route path="english-course/speak/lesson/present-continuous-1" element={<SpeakLessonPage lesson="present-continuous-1" />} />
+        <Route path="english-course/speak/lesson/present-continuous-2" element={<SpeakLessonPage lesson="present-continuous-2" />} />
+        <Route path="english-course/speak/lesson/present-continuous-3" element={<SpeakLessonPage lesson="present-continuous-3" />} />
+        <Route path="english-course/speak/guidebook/present-continuous" element={<SpeakGuidebookPage unit="present-continuous" />} />
+        <Route path="english-course/speak/unit/making-comparisons" element={<SpeakUnitPage unit="making-comparisons" />} />
+        <Route path="english-course/speak/lesson/making-comparisons-1" element={<SpeakLessonPage lesson="making-comparisons-1" />} />
+        <Route path="english-course/speak/lesson/making-comparisons-2" element={<SpeakLessonPage lesson="making-comparisons-2" />} />
+        <Route path="english-course/speak/lesson/making-comparisons-3" element={<SpeakLessonPage lesson="making-comparisons-3" />} />
+        <Route path="english-course/speak/guidebook/making-comparisons" element={<SpeakGuidebookPage unit="making-comparisons" />} />
+        <Route path="english-course/speak/unit/ordering-food" element={<SpeakUnitPage unit="ordering-food" />} />
+        <Route path="english-course/speak/lesson/ordering-food-1" element={<SpeakLessonPage lesson="ordering-food-1" />} />
+        <Route path="english-course/speak/lesson/ordering-food-2" element={<SpeakLessonPage lesson="ordering-food-2" />} />
+        <Route path="english-course/speak/lesson/ordering-food-3" element={<SpeakLessonPage lesson="ordering-food-3" />} />
+        <Route path="english-course/speak/guidebook/ordering-food" element={<SpeakGuidebookPage unit="ordering-food" />} />
+        <Route path="english-course/speak/unit/talking-about-travel" element={<SpeakUnitPage unit="talking-about-travel" />} />
+        <Route path="english-course/speak/lesson/talking-about-travel-1" element={<SpeakLessonPage lesson="talking-about-travel-1" />} />
+        <Route path="english-course/speak/lesson/talking-about-travel-2" element={<SpeakLessonPage lesson="talking-about-travel-2" />} />
+        <Route path="english-course/speak/lesson/talking-about-travel-3" element={<SpeakLessonPage lesson="talking-about-travel-3" />} />
+        <Route path="english-course/speak/guidebook/talking-about-travel" element={<SpeakGuidebookPage unit="talking-about-travel" />} />
+        <Route path="english-course/speak/unit/talking-about-weather" element={<SpeakUnitPage unit="talking-about-weather" />} />
+        <Route path="english-course/speak/lesson/talking-about-weather-1" element={<SpeakLessonPage lesson="talking-about-weather-1" />} />
+        <Route path="english-course/speak/lesson/talking-about-weather-2" element={<SpeakLessonPage lesson="talking-about-weather-2" />} />
+        <Route path="english-course/speak/lesson/talking-about-weather-3" element={<SpeakLessonPage lesson="talking-about-weather-3" />} />
+        <Route path="english-course/speak/guidebook/talking-about-weather" element={<SpeakGuidebookPage unit="talking-about-weather" />} />
+        <Route path="english-course/speak/unit/everyday-problems" element={<SpeakUnitPage unit="everyday-problems" />} />
+        <Route path="english-course/speak/lesson/everyday-problems-1" element={<SpeakLessonPage lesson="everyday-problems-1" />} />
+        <Route path="english-course/speak/lesson/everyday-problems-2" element={<SpeakLessonPage lesson="everyday-problems-2" />} />
+        <Route path="english-course/speak/lesson/everyday-problems-3" element={<SpeakLessonPage lesson="everyday-problems-3" />} />
+        <Route path="english-course/speak/guidebook/everyday-problems" element={<SpeakGuidebookPage unit="everyday-problems" />} />
+        <Route path="english-course/speak/unit/articles" element={<SpeakUnitPage unit="articles" />} />
+        <Route path="english-course/speak/lesson/articles-1" element={<SpeakLessonPage lesson="articles-1" />} />
+        <Route path="english-course/speak/lesson/articles-2" element={<SpeakLessonPage lesson="articles-2" />} />
+        <Route path="english-course/speak/lesson/articles-3" element={<SpeakLessonPage lesson="articles-3" />} />
+        <Route path="english-course/speak/guidebook/articles" element={<SpeakGuidebookPage unit="articles" />} />
+        <Route path="english-course/speak/unit/prepositions" element={<SpeakUnitPage unit="prepositions" />} />
+        <Route path="english-course/speak/lesson/prepositions-1" element={<SpeakLessonPage lesson="prepositions-1" />} />
+        <Route path="english-course/speak/lesson/prepositions-2" element={<SpeakLessonPage lesson="prepositions-2" />} />
+        <Route path="english-course/speak/lesson/prepositions-3" element={<SpeakLessonPage lesson="prepositions-3" />} />
+        <Route path="english-course/speak/guidebook/prepositions" element={<SpeakGuidebookPage unit="prepositions" />} />
+        <Route path="english-course/speak/unit/past-experiences" element={<SpeakUnitPage unit="past-experiences" />} />
+        <Route path="english-course/speak/lesson/past-experiences-1" element={<SpeakLessonPage lesson="past-experiences-1" />} />
+        <Route path="english-course/speak/lesson/past-experiences-2" element={<SpeakLessonPage lesson="past-experiences-2" />} />
+        <Route path="english-course/speak/lesson/past-experiences-3" element={<SpeakLessonPage lesson="past-experiences-3" />} />
+        <Route path="english-course/speak/guidebook/past-experiences" element={<SpeakGuidebookPage unit="past-experiences" />} />
+        <Route path="english-course/speak/unit/short-story" element={<SpeakUnitPage unit="short-story" />} />
+        <Route path="english-course/speak/lesson/short-story-1" element={<SpeakLessonPage lesson="short-story-1" />} />
+        <Route path="english-course/speak/lesson/short-story-2" element={<SpeakLessonPage lesson="short-story-2" />} />
+        <Route path="english-course/speak/lesson/short-story-3" element={<SpeakLessonPage lesson="short-story-3" />} />
+        <Route path="english-course/speak/guidebook/short-story" element={<SpeakGuidebookPage unit="short-story" />} />
         <Route path="english-course/speak/review" element={<SpeakReviewPage />} />
         <Route path="english-course/speak/placement" element={<SpeakPlacementPage />} />
         <Route path="english-course/speak/exam/greetings" element={<SpeakExamPage unit="greetings" />} />
@@ -1005,6 +1057,17 @@ export default function App() {
         <Route path="english-course/speak/exam/plans-and-future" element={<SpeakExamPage unit="plans-and-future" />} />
         <Route path="english-course/speak/exam/polite-requests-opinions" element={<SpeakExamPage unit="polite-requests-opinions" />} />
         <Route path="english-course/speak/exam/small-talk-conversations" element={<SpeakExamPage unit="small-talk-conversations" />} />
+        <Route path="english-course/speak/exam/alphabet-sounds" element={<SpeakExamPage unit="alphabet-sounds" />} />
+        <Route path="english-course/speak/exam/present-continuous" element={<SpeakExamPage unit="present-continuous" />} />
+        <Route path="english-course/speak/exam/making-comparisons" element={<SpeakExamPage unit="making-comparisons" />} />
+        <Route path="english-course/speak/exam/ordering-food" element={<SpeakExamPage unit="ordering-food" />} />
+        <Route path="english-course/speak/exam/talking-about-travel" element={<SpeakExamPage unit="talking-about-travel" />} />
+        <Route path="english-course/speak/exam/talking-about-weather" element={<SpeakExamPage unit="talking-about-weather" />} />
+        <Route path="english-course/speak/exam/everyday-problems" element={<SpeakExamPage unit="everyday-problems" />} />
+        <Route path="english-course/speak/exam/articles" element={<SpeakExamPage unit="articles" />} />
+        <Route path="english-course/speak/exam/prepositions" element={<SpeakExamPage unit="prepositions" />} />
+        <Route path="english-course/speak/exam/past-experiences" element={<SpeakExamPage unit="past-experiences" />} />
+        <Route path="english-course/speak/exam/short-story" element={<SpeakExamPage unit="short-story" />} />
         <Route path="english-course/speak/certificate" element={<SpeakCertificatePage />} />
         <Route path="english-course/speak/daily" element={<SpeakDailyPage />} />
         <Route path="english-course/speak/roleplay" element={<SpeakRoleplayPage />} />
@@ -1018,39 +1081,39 @@ export default function App() {
         <Route path="english-course/speak/games/word-catch" element={<WordCatchGame />} />
         <Route path="english-course/speak/games/speed-quiz" element={<SpeedQuizGame />} />
         <Route path="english-course/speak/games/adventure-path" element={<AdventurePathGame />} />
-        <Route path="english-course/level-1" element={<EnglishCourseLevelPage level="level-1" />} />
-        <Route path="english-course/level-2" element={<EnglishCourseLevelPage level="level-2" />} />
+        <Route path="english-course/level-1" element={<Navigate to="/english-course" replace />} />
+        <Route path="english-course/level-2" element={<Navigate to="/english-course" replace />} />
         <Route path="english-course/level-3" element={<Navigate to="/english-course" replace />} />
         <Route path="english-course/level-4" element={<Navigate to="/english-course" replace />} />
         <Route path="english-course/level-5" element={<Navigate to="/english-course" replace />} />
-        <Route path="english-course/level-1/picture-description" element={<EnglishCoursePicturePage />} />
-        <Route path="english-course/level-1/challenges" element={<EnglishCourseChallengesPage />} />
-        <Route path="english-course/level-1/exam" element={<EnglishCourseExamPage level="level-1" />} />
-        <Route path="english-course/level-2/exam" element={<EnglishCourseExamPage level="level-2" />} />
-        <Route path="english-course/level-1/lesson/alphabet-sounds" element={<EnglishCourseLessonPage level="level-1" lesson="alphabet-sounds" />} />
-        <Route path="english-course/level-1/lesson/greetings" element={<EnglishCourseLessonPage level="level-1" lesson="greetings" />} />
-        <Route path="english-course/level-1/lesson/introducing-yourself" element={<EnglishCourseLessonPage level="level-1" lesson="introducing-yourself" />} />
-        <Route path="english-course/level-1/lesson/numbers-time-days" element={<EnglishCourseLessonPage level="level-1" lesson="numbers-time-days" />} />
-        <Route path="english-course/level-1/lesson/my-family-my-home" element={<EnglishCourseLessonPage level="level-1" lesson="my-family-my-home" />} />
-        <Route path="english-course/level-1/lesson/daily-routine" element={<EnglishCourseLessonPage level="level-1" lesson="daily-routine" />} />
-        <Route path="english-course/level-1/lesson/simple-present" element={<EnglishCourseLessonPage level="level-1" lesson="simple-present" />} />
-        <Route path="english-course/level-1/lesson/simple-past" element={<EnglishCourseLessonPage level="level-1" lesson="simple-past" />} />
-        <Route path="english-course/level-1/lesson/asking-questions" element={<EnglishCourseLessonPage level="level-1" lesson="asking-questions" />} />
-        <Route path="english-course/level-1/lesson/shopping-market" element={<EnglishCourseLessonPage level="level-1" lesson="shopping-market" />} />
-        <Route path="english-course/level-1/lesson/directions-places" element={<EnglishCourseLessonPage level="level-1" lesson="directions-places" />} />
-        <Route path="english-course/level-1/lesson/picture-description-basics" element={<EnglishCourseLessonPage level="level-1" lesson="picture-description-basics" />} />
-        <Route path="english-course/level-2/lesson/present-continuous" element={<EnglishCourseLessonPage level="level-2" lesson="present-continuous" />} />
-        <Route path="english-course/level-2/lesson/future-plans" element={<EnglishCourseLessonPage level="level-2" lesson="future-plans" />} />
-        <Route path="english-course/level-2/lesson/making-comparisons" element={<EnglishCourseLessonPage level="level-2" lesson="making-comparisons" />} />
-        <Route path="english-course/level-2/lesson/giving-opinions" element={<EnglishCourseLessonPage level="level-2" lesson="giving-opinions" />} />
-        <Route path="english-course/level-2/lesson/talking-on-the-phone" element={<EnglishCourseLessonPage level="level-2" lesson="talking-on-the-phone" />} />
-        <Route path="english-course/level-2/lesson/invitations-suggestions" element={<EnglishCourseLessonPage level="level-2" lesson="invitations-suggestions" />} />
-        <Route path="english-course/level-2/lesson/past-experiences" element={<EnglishCourseLessonPage level="level-2" lesson="past-experiences" />} />
-        <Route path="english-course/level-2/lesson/everyday-problems" element={<EnglishCourseLessonPage level="level-2" lesson="everyday-problems" />} />
-        <Route path="english-course/level-2/lesson/ordering-food" element={<EnglishCourseLessonPage level="level-2" lesson="ordering-food" />} />
-        <Route path="english-course/level-2/lesson/talking-about-travel" element={<EnglishCourseLessonPage level="level-2" lesson="talking-about-travel" />} />
-        <Route path="english-course/level-2/lesson/talking-about-weather" element={<EnglishCourseLessonPage level="level-2" lesson="talking-about-weather" />} />
-        <Route path="english-course/level-2/lesson/short-story" element={<EnglishCourseLessonPage level="level-2" lesson="short-story" />} />
+        <Route path="english-course/level-1/picture-description" element={<Navigate to="/english-course" replace />} />
+        <Route path="english-course/level-1/challenges" element={<Navigate to="/english-course" replace />} />
+        <Route path="english-course/level-1/exam" element={<Navigate to="/english-course" replace />} />
+        <Route path="english-course/level-2/exam" element={<Navigate to="/english-course" replace />} />
+        <Route path="english-course/level-1/lesson/alphabet-sounds" element={<Navigate to="/english-course/speak/unit/alphabet-sounds" replace />} />
+        <Route path="english-course/level-1/lesson/greetings" element={<Navigate to="/english-course/speak/unit/greetings" replace />} />
+        <Route path="english-course/level-1/lesson/introducing-yourself" element={<Navigate to="/english-course/speak/unit/introducing-yourself" replace />} />
+        <Route path="english-course/level-1/lesson/numbers-time-days" element={<Navigate to="/english-course/speak/unit/numbers-time-days" replace />} />
+        <Route path="english-course/level-1/lesson/my-family-my-home" element={<Navigate to="/english-course/speak/unit/my-family-my-home" replace />} />
+        <Route path="english-course/level-1/lesson/daily-routine" element={<Navigate to="/english-course/speak/unit/daily-routine" replace />} />
+        <Route path="english-course/level-1/lesson/simple-present" element={<Navigate to="/english-course/speak/unit/simple-present" replace />} />
+        <Route path="english-course/level-1/lesson/simple-past" element={<Navigate to="/english-course/speak/unit/simple-past" replace />} />
+        <Route path="english-course/level-1/lesson/asking-questions" element={<Navigate to="/english-course/speak/unit/asking-questions" replace />} />
+        <Route path="english-course/level-1/lesson/shopping-market" element={<Navigate to="/english-course/speak/unit/shopping-market" replace />} />
+        <Route path="english-course/level-1/lesson/directions-places" element={<Navigate to="/english-course/speak/unit/directions-places" replace />} />
+        <Route path="english-course/level-1/lesson/picture-description-basics" element={<Navigate to="/english-course/speak/unit/picture-description-basics" replace />} />
+        <Route path="english-course/level-2/lesson/present-continuous" element={<Navigate to="/english-course/speak/unit/present-continuous" replace />} />
+        <Route path="english-course/level-2/lesson/future-plans" element={<Navigate to="/english-course/speak/unit/plans-and-future" replace />} />
+        <Route path="english-course/level-2/lesson/making-comparisons" element={<Navigate to="/english-course/speak/unit/making-comparisons" replace />} />
+        <Route path="english-course/level-2/lesson/giving-opinions" element={<Navigate to="/english-course/speak/unit/polite-requests-opinions" replace />} />
+        <Route path="english-course/level-2/lesson/talking-on-the-phone" element={<Navigate to="/english-course/speak/unit/small-talk-conversations" replace />} />
+        <Route path="english-course/level-2/lesson/invitations-suggestions" element={<Navigate to="/english-course/speak/unit/small-talk-conversations" replace />} />
+        <Route path="english-course/level-2/lesson/past-experiences" element={<Navigate to="/english-course/speak/unit/past-experiences" replace />} />
+        <Route path="english-course/level-2/lesson/everyday-problems" element={<Navigate to="/english-course/speak/unit/everyday-problems" replace />} />
+        <Route path="english-course/level-2/lesson/ordering-food" element={<Navigate to="/english-course/speak/unit/ordering-food" replace />} />
+        <Route path="english-course/level-2/lesson/talking-about-travel" element={<Navigate to="/english-course/speak/unit/talking-about-travel" replace />} />
+        <Route path="english-course/level-2/lesson/talking-about-weather" element={<Navigate to="/english-course/speak/unit/talking-about-weather" replace />} />
+        <Route path="english-course/level-2/lesson/short-story" element={<Navigate to="/english-course/speak/unit/short-story" replace />} />
         {/* Verified Answers Hub (Day 4 + Batch 01, 1 Dec 2026): hub +
             one explicit route per answer (see src/lib/verifiedAnswers.ts). */}
         <Route path="verified-answers" element={<VerifiedAnswersHubPage />} />

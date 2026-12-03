@@ -374,7 +374,7 @@ const MENUS: Menu[] = [
     en: 'English',
     items: [
       { to: '/english-course', bn: 'ইংলিশ কোর্স', en: 'English Course' },
-      { to: '/english-course/level-1', bn: 'লেভেল ১ — শিখতে শুরু করুন', en: 'Level 1 — Start Learning' },
+      { to: '/english-course/speak/lesson/alphabet-sounds-1', bn: 'প্রথম পাঠ — বর্ণমালা', en: 'First Lesson — Alphabet' },
     ],
   },
   {

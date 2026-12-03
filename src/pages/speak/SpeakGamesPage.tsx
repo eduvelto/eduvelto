@@ -81,7 +81,7 @@ export default function SpeakGamesPage() {
       <Breadcrumb
         items={[
           { label: lang === 'bn' ? 'ইংরেজি কোর্স' : 'English Course', to: '/english-course' },
-          { label: 'Eduvelto Speak', to: '/english-course/speak' },
+          { label: 'Eduvelto Speak', to: '/english-course' },
           { label: lang === 'bn' ? 'খেলার ঘর' : 'Games' },
         ]}
       />

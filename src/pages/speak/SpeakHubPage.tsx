@@ -118,7 +118,7 @@ function FirstWinCard({
               ) : null}
             </>
           ) : (
-            <LinkButton to="/english-course/speak/lesson/greetings-1" variant="primary">
+            <LinkButton to="/english-course/speak/lesson/alphabet-sounds-1" variant="primary">
               {lang === 'bn' ? 'প্রথম পাঠ শুরু করো' : 'Start the first lesson'}
             </LinkButton>
           )}

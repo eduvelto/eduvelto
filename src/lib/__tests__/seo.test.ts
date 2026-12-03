@@ -250,27 +250,18 @@ const SITEMAP_URLS = [
   '/dictionary/specialized-dictionaries',
   '/dictionary/submit-word',
   '/english-course',
-  '/english-course/level-1',
-  '/english-course/level-2',
-  '/english-course/level-1/picture-description',
-  '/english-course/level-1/challenges',
-  '/english-course/level-1/exam',
-  '/english-course/level-1/lesson/alphabet-sounds',
-  '/english-course/level-1/lesson/greetings',
-  '/english-course/level-1/lesson/introducing-yourself',
-  '/english-course/level-1/lesson/numbers-time-days',
-  '/english-course/level-1/lesson/my-family-my-home',
-  '/english-course/level-1/lesson/daily-routine',
-  '/english-course/level-1/lesson/simple-present',
-  '/english-course/level-1/lesson/simple-past',
-  '/english-course/level-1/lesson/asking-questions',
-  '/english-course/level-1/lesson/shopping-market',
-  '/english-course/level-1/lesson/directions-places',
-  '/english-course/level-1/lesson/picture-description-basics',
   // Eduvelto Speak — Duolingo-style game course (1 Dec 2026):
   // pilot unit Greetings (hub + unit + 3 lessons + guidebook +
   // review + placement). Sitemap grows by 8 URLs.
-  '/english-course/speak',
+  // Speak Batch 6 (3 Dec 2026): Unit 1 — Alphabet & Sounds
+  // (unit + 3 lessons + guidebook + final exam). Sitemap grows
+  // by 12 URLs (6 routes × bn/en).
+  '/english-course/speak/unit/alphabet-sounds',
+  '/english-course/speak/lesson/alphabet-sounds-1',
+  '/english-course/speak/lesson/alphabet-sounds-2',
+  '/english-course/speak/lesson/alphabet-sounds-3',
+  '/english-course/speak/guidebook/alphabet-sounds',
+  '/english-course/speak/exam/alphabet-sounds',
   '/english-course/speak/unit/greetings',
   '/english-course/speak/lesson/greetings-1',
   '/english-course/speak/lesson/greetings-2',
@@ -369,6 +360,72 @@ const SITEMAP_URLS = [
   '/english-course/speak/lesson/small-talk-conversations-3',
   '/english-course/speak/guidebook/small-talk-conversations',
   '/english-course/speak/exam/small-talk-conversations',
+  // Speak Batch 6 (3 Dec 2026): Units 16–25 — Present Continuous;
+  // Making Comparisons; Ordering Food; Talking About Travel;
+  // Talking About Weather; Everyday Problems; Articles;
+  // Prepositions; Past Experiences; Short Story (unit + 3 lessons
+  // + guidebook + final exam each). Sitemap grows by 120 URLs
+  // (60 routes × bn/en).
+  '/english-course/speak/unit/present-continuous',
+  '/english-course/speak/lesson/present-continuous-1',
+  '/english-course/speak/lesson/present-continuous-2',
+  '/english-course/speak/lesson/present-continuous-3',
+  '/english-course/speak/guidebook/present-continuous',
+  '/english-course/speak/exam/present-continuous',
+  '/english-course/speak/unit/making-comparisons',
+  '/english-course/speak/lesson/making-comparisons-1',
+  '/english-course/speak/lesson/making-comparisons-2',
+  '/english-course/speak/lesson/making-comparisons-3',
+  '/english-course/speak/guidebook/making-comparisons',
+  '/english-course/speak/exam/making-comparisons',
+  '/english-course/speak/unit/ordering-food',
+  '/english-course/speak/lesson/ordering-food-1',
+  '/english-course/speak/lesson/ordering-food-2',
+  '/english-course/speak/lesson/ordering-food-3',
+  '/english-course/speak/guidebook/ordering-food',
+  '/english-course/speak/exam/ordering-food',
+  '/english-course/speak/unit/talking-about-travel',
+  '/english-course/speak/lesson/talking-about-travel-1',
+  '/english-course/speak/lesson/talking-about-travel-2',
+  '/english-course/speak/lesson/talking-about-travel-3',
+  '/english-course/speak/guidebook/talking-about-travel',
+  '/english-course/speak/exam/talking-about-travel',
+  '/english-course/speak/unit/talking-about-weather',
+  '/english-course/speak/lesson/talking-about-weather-1',
+  '/english-course/speak/lesson/talking-about-weather-2',
+  '/english-course/speak/lesson/talking-about-weather-3',
+  '/english-course/speak/guidebook/talking-about-weather',
+  '/english-course/speak/exam/talking-about-weather',
+  '/english-course/speak/unit/everyday-problems',
+  '/english-course/speak/lesson/everyday-problems-1',
+  '/english-course/speak/lesson/everyday-problems-2',
+  '/english-course/speak/lesson/everyday-problems-3',
+  '/english-course/speak/guidebook/everyday-problems',
+  '/english-course/speak/exam/everyday-problems',
+  '/english-course/speak/unit/articles',
+  '/english-course/speak/lesson/articles-1',
+  '/english-course/speak/lesson/articles-2',
+  '/english-course/speak/lesson/articles-3',
+  '/english-course/speak/guidebook/articles',
+  '/english-course/speak/exam/articles',
+  '/english-course/speak/unit/prepositions',
+  '/english-course/speak/lesson/prepositions-1',
+  '/english-course/speak/lesson/prepositions-2',
+  '/english-course/speak/lesson/prepositions-3',
+  '/english-course/speak/guidebook/prepositions',
+  '/english-course/speak/exam/prepositions',
+  '/english-course/speak/unit/past-experiences',
+  '/english-course/speak/lesson/past-experiences-1',
+  '/english-course/speak/lesson/past-experiences-2',
+  '/english-course/speak/lesson/past-experiences-3',
+  '/english-course/speak/guidebook/past-experiences',
+  '/english-course/speak/exam/past-experiences',
+  '/english-course/speak/unit/short-story',
+  '/english-course/speak/lesson/short-story-1',
+  '/english-course/speak/lesson/short-story-2',
+  '/english-course/speak/lesson/short-story-3',
+  '/english-course/speak/guidebook/short-story',
+  '/english-course/speak/exam/short-story',
   '/english-course/speak/review',
   '/english-course/speak/placement',
   // Eduvelto Speak Phase B (1 Dec 2026): Daily Challenge,
@@ -2127,8 +2184,8 @@ describe('resolveRouteSeo — English SEO (24 Nov 2026, language system)', () =>
 });
 
 describe('resolveRouteSeo — brand-SEO wave 2 (24 Nov 2026)', () => {
-  it('sitemap has 422 URLs (120 wave-9/10 + audit-M12 + 16 Phase 2 guides + /support, Phase 3 + 6 Day 1 audit fix, 26 Nov 2026 + 1 Day 6 /suggestions store + 106 100-tools, Phase 1, 26 Nov 2026 + 35 100-tools, Phase 2 batch 2, 27 Nov 2026 − 2 owner-approved duplicate tools removed 28 Nov 2026 + 1 /free-quiz, phased 8-language rollout, 28 Nov 2026 − 1 /class/honours-masters removed 30 Nov 2026, Honours deletion + 13 World Dictionary hub/tabs + 21 English Course routes, 30 Nov 2026 − 3 English Course levels 3–5 removed 1 Dec 2026, AdSense fix + 8 Eduvelto Speak routes, 1 Dec 2026 + 12 Eduvelto Speak Phase B routes, 1 Dec 2026 + 4 Eduvelto Games batch 2 routes, 2 Dec 2026 + 6 Eduvelto Games no-code batch routes, 2 Dec 2026 + 6 Eduvelto Speak Unit 2 routes, 2 Dec 2026 + 18 Eduvelto Speak Batch 2 routes, 2 Dec 2026 + 18 Eduvelto Speak Batch 3 routes, 3 Dec 2026 + 18 Eduvelto Speak Batch 4 routes, 3 Dec 2026 + 18 Eduvelto Speak Batch 5 routes, 3 Dec 2026)', () => {
-    expect(SITEMAP_URLS.length).toBe(422);
+  it('sitemap has 470 URLs (120 wave-9/10 + audit-M12 + 16 Phase 2 guides + /support, Phase 3 + 6 Day 1 audit fix, 26 Nov 2026 + 1 Day 6 /suggestions store + 106 100-tools, Phase 1, 26 Nov 2026 + 35 100-tools, Phase 2 batch 2, 27 Nov 2026 − 2 owner-approved duplicate tools removed 28 Nov 2026 + 1 /free-quiz, phased 8-language rollout, 28 Nov 2026 − 1 /class/honours-masters removed 30 Nov 2026, Honours deletion + 13 World Dictionary hub/tabs + 21 English Course routes, 30 Nov 2026 − 3 English Course levels 3–5 removed 1 Dec 2026, AdSense fix + 8 Eduvelto Speak routes, 1 Dec 2026 + 12 Eduvelto Speak Phase B routes, 1 Dec 2026 + 4 Eduvelto Games batch 2 routes, 2 Dec 2026 + 6 Eduvelto Games no-code batch routes, 2 Dec 2026 + 6 Eduvelto Speak Unit 2 routes, 2 Dec 2026 + 18 Eduvelto Speak Batch 2 routes, 2 Dec 2026 + 18 Eduvelto Speak Batch 3 routes, 3 Dec 2026 + 18 Eduvelto Speak Batch 4 routes, 3 Dec 2026 + 18 Eduvelto Speak Batch 5 routes, 3 Dec 2026 + 66 Eduvelto Speak Batch 6 routes, 3 Dec 2026 − 18 Academy routes removed, 3 Dec 2026)', () => {
+    expect(SITEMAP_URLS.length).toBe(470);
   });
 
   it('English home title drops "Best"; Bangla title is unchanged', () => {

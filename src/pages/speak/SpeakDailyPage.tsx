@@ -77,7 +77,7 @@ export default function SpeakDailyPage() {
       <Breadcrumb
         items={[
           { label: lang === 'bn' ? 'ইংরেজি কোর্স' : 'English Course', to: '/english-course' },
-          { label: 'Eduvelto Speak', to: '/english-course/speak' },
+          { label: 'Eduvelto Speak', to: '/english-course' },
           { label: lang === 'bn' ? 'আজকের চ্যালেঞ্জ' : 'Daily Challenge' },
         ]}
       />
@@ -95,7 +95,7 @@ export default function SpeakDailyPage() {
               ? 'আগামীকাল আবার নতুন চ্যালেঞ্জ আসবে। আজ একটি পাঠ বা খেলা খেলে ধারাটি ধরে রাখো।'
               : 'A new challenge arrives tomorrow. Keep the streak alive with a lesson or a game today.'}
           </p>
-          <LinkButton to="/english-course/speak" variant="primary">
+          <LinkButton to="/english-course" variant="primary">
             {lang === 'bn' ? 'পথে ফিরুন' : 'Back to the path'}
           </LinkButton>
         </div>
@@ -126,7 +126,7 @@ export default function SpeakDailyPage() {
           <p style={{ fontSize: 15, lineHeight: 1.7, color: 'var(--muted)', margin: '0 0 20px' }}>
             {lang === 'bn' ? 'আগামীকাল আবার নতুন চ্যালেঞ্জ আসবে।' : 'A new challenge arrives tomorrow.'}
           </p>
-          <LinkButton to="/english-course/speak" variant="primary">
+          <LinkButton to="/english-course" variant="primary">
             {lang === 'bn' ? 'পথে ফিরুন' : 'Back to the path'}
           </LinkButton>
         </div>

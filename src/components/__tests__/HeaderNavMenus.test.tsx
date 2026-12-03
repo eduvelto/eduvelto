@@ -47,7 +47,7 @@ describe('header nav menus', () => {
     const entry = menus.match(/id: 'english',([\s\S]*?)\n  \},\n  \{/);
     expect(entry, 'english menu not found').not.toBeNull();
     expect(entry![1]).toContain("to: '/english-course'");
-    expect(entry![1]).toContain("to: '/english-course/level-1'");
+    expect(entry![1]).toContain("to: '/english-course/speak/lesson/alphabet-sounds-1'");
     expect(entry![1]).toContain("bn: 'ইংরেজি'");
     expect(entry![1]).toContain("en: 'English'");
     expect(entry![1]).not.toContain('level-2');

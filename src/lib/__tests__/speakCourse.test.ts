@@ -25,9 +25,10 @@ import {
 } from '../speakCourse';
 
 describe('speak course data', () => {
-  it('has fourteen units with three lessons each (Batch 5: Units 12–14, 3 Dec 2026)', () => {
-    expect(SPEAK_UNITS).toHaveLength(14);
+  it('has twenty-five units with three lessons each (Batch 6: 11 new units, 3 Dec 2026)', () => {
+    expect(SPEAK_UNITS).toHaveLength(25);
     expect(SPEAK_UNITS.map((u) => u.slug)).toEqual([
+      'alphabet-sounds',
       'greetings',
       'introducing-yourself',
       'numbers-time-days',
@@ -42,8 +43,19 @@ describe('speak course data', () => {
       'plans-and-future',
       'polite-requests-opinions',
       'small-talk-conversations',
+      'present-continuous',
+      'making-comparisons',
+      'ordering-food',
+      'talking-about-travel',
+      'talking-about-weather',
+      'everyday-problems',
+      'articles',
+      'prepositions',
+      'past-experiences',
+      'short-story',
     ]);
     const levels = new Map(SPEAK_UNITS.map((u) => [u.slug, u.level]));
+    expect(levels.get('alphabet-sounds')).toBe('beginner');
     expect(levels.get('greetings')).toBe('beginner');
     expect(levels.get('introducing-yourself')).toBe('beginner');
     expect(levels.get('numbers-time-days')).toBe('elementary');
@@ -52,27 +64,41 @@ describe('speak course data', () => {
     expect(levels.get('simple-present')).toBe('elementary');
     expect(levels.get('simple-past')).toBe('elementary');
     expect(levels.get('asking-questions')).toBe('elementary');
+    expect(levels.get('present-continuous')).toBe('elementary');
+    expect(levels.get('making-comparisons')).toBe('elementary');
     expect(levels.get('shopping-market')).toBe('intermediate');
     expect(levels.get('directions-places')).toBe('intermediate');
+    expect(levels.get('ordering-food')).toBe('intermediate');
+    expect(levels.get('talking-about-travel')).toBe('intermediate');
+    expect(levels.get('talking-about-weather')).toBe('intermediate');
+    expect(levels.get('everyday-problems')).toBe('intermediate');
+    expect(levels.get('articles')).toBe('intermediate');
+    expect(levels.get('prepositions')).toBe('intermediate');
     expect(levels.get('picture-description-basics')).toBe('advanced');
     expect(levels.get('plans-and-future')).toBe('advanced');
     expect(levels.get('polite-requests-opinions')).toBe('advanced');
     expect(levels.get('small-talk-conversations')).toBe('advanced');
+    expect(levels.get('past-experiences')).toBe('advanced');
+    expect(levels.get('short-story')).toBe('advanced');
+    // Unit orders are 1–25, sequential and unique — alphabet first.
+    expect(SPEAK_UNITS.map((u) => u.order)).toEqual(
+      Array.from({ length: 25 }, (_, i) => i + 1),
+    );
     for (const unit of SPEAK_UNITS) {
       expect(unit.lessons).toHaveLength(3);
     }
   });
 
   it('levels exist and only levels with units are shown', () => {
-    // Level 1 has two units, Level 2 has six, Level 3 has
-    // two and Level 4 has four; no level is empty now, so the hub
-    // renders all four headings (Batch 5: Units 12–14, 3 Dec 2026).
+    // Level 1 has three units, Level 2 has eight, Level 3 has
+    // eight and Level 4 has six; no level is empty now, so the hub
+    // renders all four headings (Batch 6: 11 new units, 3 Dec 2026).
     expect(SPEAK_LEVELS.map((l) => l.id)).toEqual(['beginner', 'elementary', 'intermediate', 'advanced']);
     const unitsByLevel = new Map(SPEAK_LEVELS.map((l) => [l.id, SPEAK_UNITS.filter((u) => u.level === l.id).length]));
-    expect(unitsByLevel.get('beginner')).toBe(2);
-    expect(unitsByLevel.get('elementary')).toBe(6);
-    expect(unitsByLevel.get('intermediate')).toBe(2);
-    expect(unitsByLevel.get('advanced')).toBe(4);
+    expect(unitsByLevel.get('beginner')).toBe(3);
+    expect(unitsByLevel.get('elementary')).toBe(8);
+    expect(unitsByLevel.get('intermediate')).toBe(8);
+    expect(unitsByLevel.get('advanced')).toBe(6);
   });
 
   it('lesson lock chains across units (linear path)', () => {
@@ -81,8 +107,12 @@ describe('speak course data', () => {
     expect(speakLessonLocked([], 'greetings-2')).toBe(true);
     expect(speakLessonLocked([], 'introducing-yourself-1')).toBe(true);
     expect(speakLessonLocked([], 'numbers-time-days-1')).toBe(true);
-    // Unit 1 done: Unit 2 lesson 1 opens, lesson 2 stays locked.
-    const done1 = ['greetings-1', 'greetings-2', 'greetings-3'];
+    // Units 1–2 done (alphabet is never a prerequisite, but a
+    // learner who did it has it done): Unit 3 lesson 1 opens.
+    const done1 = [
+      'alphabet-sounds-1', 'alphabet-sounds-2', 'alphabet-sounds-3',
+      'greetings-1', 'greetings-2', 'greetings-3',
+    ];
     expect(speakLessonLocked(done1, 'introducing-yourself-1')).toBe(false);
     expect(speakLessonLocked(done1, 'introducing-yourself-2')).toBe(true);
     expect(speakLessonLocked(done1, 'numbers-time-days-1')).toBe(true);
@@ -139,7 +169,7 @@ describe('speak course data', () => {
     expect(speakLessonLocked(done13, 'small-talk-conversations-1')).toBe(false);
     expect(speakLessonLocked(done13, 'small-talk-conversations-2')).toBe(true);
     // First unfinished lesson is the current one.
-    expect(speakCurrentLessonId([])).toBe('greetings-1');
+    expect(speakCurrentLessonId([])).toBe('alphabet-sounds-1');
     expect(speakCurrentLessonId(done1)).toBe('introducing-yourself-1');
     expect(speakCurrentLessonId(done2)).toBe('numbers-time-days-1');
     expect(speakCurrentLessonId(done5)).toBe('simple-present-1');
@@ -151,22 +181,31 @@ describe('speak course data', () => {
     expect(speakCurrentLessonId(done11)).toBe('plans-and-future-1');
     expect(speakCurrentLessonId(done12)).toBe('polite-requests-opinions-1');
     expect(speakCurrentLessonId(done13)).toBe('small-talk-conversations-1');
-    expect(speakCurrentLessonId([
-      'greetings-1', 'greetings-2', 'greetings-3',
-      'introducing-yourself-1', 'introducing-yourself-2', 'introducing-yourself-3',
-      'numbers-time-days-1', 'numbers-time-days-2', 'numbers-time-days-3',
-      'my-family-my-home-1', 'my-family-my-home-2', 'my-family-my-home-3',
-      'daily-routine-1', 'daily-routine-2', 'daily-routine-3',
-      'simple-present-1', 'simple-present-2', 'simple-present-3',
-      'simple-past-1', 'simple-past-2', 'simple-past-3',
-      'asking-questions-1', 'asking-questions-2', 'asking-questions-3',
-      'shopping-market-1', 'shopping-market-2', 'shopping-market-3',
-      'directions-places-1', 'directions-places-2', 'directions-places-3',
-      'picture-description-basics-1', 'picture-description-basics-2', 'picture-description-basics-3',
-      'plans-and-future-1', 'plans-and-future-2', 'plans-and-future-3',
-      'polite-requests-opinions-1', 'polite-requests-opinions-2', 'polite-requests-opinions-3',
-      'small-talk-conversations-1', 'small-talk-conversations-2', 'small-talk-conversations-3',
-    ])).toBeNull();
+    // Whole path done (all 75 lessons): no current lesson.
+    expect(
+      speakCurrentLessonId(allSpeakLessons().map(({ lesson }) => lesson.id)),
+    ).toBeNull();
+  });
+
+  it('alphabet lessons never lock and never block later lessons (Batch 6)', () => {
+    // A brand-new learner starts at alphabet-sounds-1, but nothing
+    // is locked for them — and an existing learner who finished
+    // Greetings must NOT find Greetings locked by the new unit.
+    expect(speakLessonLocked([], 'alphabet-sounds-1')).toBe(false);
+    expect(speakLessonLocked([], 'alphabet-sounds-2')).toBe(false);
+    expect(speakLessonLocked([], 'alphabet-sounds-3')).toBe(false);
+    expect(speakLessonLocked([], 'greetings-1')).toBe(false);
+    const greetingsDone = ['greetings-1', 'greetings-2', 'greetings-3'];
+    expect(speakLessonLocked(greetingsDone, 'greetings-1')).toBe(false);
+    expect(speakLessonLocked(greetingsDone, 'greetings-2')).toBe(false);
+    expect(speakLessonLocked(greetingsDone, 'greetings-3')).toBe(false);
+    expect(speakLessonLocked(greetingsDone, 'introducing-yourself-1')).toBe(false);
+    // Alphabet lessons do not count as prerequisites either: the
+    // first unfinished lesson ignores them entirely.
+    expect(speakCurrentLessonId(greetingsDone)).toBe('alphabet-sounds-1');
+    expect(
+      speakCurrentLessonId([...greetingsDone, 'alphabet-sounds-1', 'alphabet-sounds-2', 'alphabet-sounds-3']),
+    ).toBe('introducing-yourself-1');
   });
 
   it('every lesson has 10 exercises with unique ids', () => {
@@ -303,7 +342,7 @@ describe('exerciseToMockQuestion (mistake review)', () => {
   });
 
   it('listen review uses the Bangla meaning as the prompt (audio is not replayed in review)', () => {
-    const { lesson } = allSpeakLessons()[0];
+    const { lesson } = speakLessonById('greetings-1')!;
     const listen = lesson.exercises.find((e) => e.kind === 'listen');
     expect(listen).toBeDefined();
     const q = exerciseToMockQuestion(listen!);
@@ -312,7 +351,7 @@ describe('exerciseToMockQuestion (mistake review)', () => {
   });
 
   it('match review targets the missed pair when given', () => {
-    const { lesson } = allSpeakLessons()[0];
+    const { lesson } = speakLessonById('greetings-1')!;
     const match = lesson.exercises.find((e) => e.kind === 'match');
     const q = exerciseToMockQuestion(match!, { en: 'good night', bn: 'শুভ রাত্রি' });
     expect(q?.questionText).toContain('good night');

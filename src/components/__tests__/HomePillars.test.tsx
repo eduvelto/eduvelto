@@ -132,9 +132,10 @@ describe('homepage pillar cards', () => {
   it('3-card row + featured courses follow the pillar row, QPG after courses', () => {
     // Owner mockup 3 (30 Nov 2026): Hero → pillars → trio →
     // courses → Question Maker Featured. The trio's tools are the
-    // mockup's five real tools; the courses are only the complete
-    // Levels 1–2 (AdSense fix, 1 Dec 2026 — unbuilt levels are
-    // not displayed, no coming-soon chip anywhere on the homepage).
+    // mockup's five real tools; the course card is a single card
+    // for Eduvelto Speak — THE English course (Batch 6, 3 Dec 2026:
+    // 25 units, 75 lessons — the Academy level cards are gone, no
+    // coming-soon chip anywhere on the homepage).
     const trio = PAGE_SRC.match(/const TRIO_TOOLS[^=]*= \[([\s\S]*?)\n\];/);
     expect(trio, 'TRIO_TOOLS not found').not.toBeNull();
     for (const slug of [
@@ -148,7 +149,10 @@ describe('homepage pillar cards', () => {
     }
     expect(PAGE_SRC).toContain('className="ev-home-trio"');
     expect(PAGE_SRC).toContain('className="ev-home-courses"');
-    expect(PAGE_SRC).toContain("COURSE_LEVELS.filter((level) => level.status === 'complete')");
+    expect(PAGE_SRC).not.toContain('COURSE_LEVELS');
+    expect(PAGE_SRC).toContain("to=\"/english-course\" className=\"ev-home-course ev-home-course-green\"");
+    expect(PAGE_SRC).toContain("bn: 'ইংরেজি কোর্স — Eduvelto Speak'");
+    expect(PAGE_SRC).toContain("bn: `২৫টি ইউনিট · ৭৫টি ছোট পাঠ · পরীক্ষা সহ`");
     expect(PAGE_SRC).not.toContain('শীঘ্রই আসছে');
     const order = [
       PAGE_SRC.indexOf('className="ev-rd-hubs"'),

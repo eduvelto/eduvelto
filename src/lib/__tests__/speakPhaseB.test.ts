@@ -305,6 +305,45 @@ describe('matcher parity — Phase B routes', () => {
   });
 });
 
+describe('matcher parity — Speak Batch 6 routes (3 Dec 2026)', () => {
+  it('all 66 new speak routes are known to the Pages Function matcher', () => {
+    const units = [
+      'alphabet-sounds',
+      'present-continuous',
+      'making-comparisons',
+      'ordering-food',
+      'talking-about-travel',
+      'talking-about-weather',
+      'everyday-problems',
+      'articles',
+      'prepositions',
+      'past-experiences',
+      'short-story',
+    ];
+    const routes: string[] = [];
+    for (const u of units) {
+      routes.push(
+        `/english-course/speak/unit/${u}`,
+        `/english-course/speak/lesson/${u}-1`,
+        `/english-course/speak/lesson/${u}-2`,
+        `/english-course/speak/lesson/${u}-3`,
+        `/english-course/speak/guidebook/${u}`,
+        `/english-course/speak/exam/${u}`,
+      );
+    }
+    expect(routes).toHaveLength(66);
+    for (const r of routes) {
+      expect(isKnownRoute(`/bn${r}`), r).toBe(true);
+      expect(isKnownRoute(`/en${r}`), r).toBe(true);
+    }
+    // The deleted Academy routes must NOT be known — they 301.
+    expect(isKnownRoute('/bn/english-course/level-1')).toBe(false);
+    expect(isKnownRoute('/bn/english-course/grammar')).toBe(false);
+    expect(isKnownRoute('/bn/english-course/speak')).toBe(false);
+    expect(isKnownRoute('/bn/english-course/level-1/lesson/greetings')).toBe(false);
+  });
+});
+
 describe('matcher parity — Spoken certificate routes (2 Dec 2026)', () => {
   it('the exam + certificate routes are known to the Pages Function matcher', () => {
     const routes = [

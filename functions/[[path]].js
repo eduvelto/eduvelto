@@ -351,31 +351,24 @@ function isKnownLangPrefixed(rest) {
       // submit, and :word — all max 2 segments after the language.
       return rest.length === 1 || rest.length === 2;
     case 'english-course': {
-      // 30 Nov 2026 (English course integration) + Day 3 (1 Dec 2026,
-      // grammar/certificate/L2 exam + L2 lessons) + Day 4 matcher fix:
-      // the Day-3 routes were missing here, so they served HTTP 404
-      // (the SPA still rendered them client-side). Hub (1), level-1..5
-      // + grammar + certificate (2), level-1..5 exam (3, plus level-1
-      // picture-description/challenges only), level-1..5 lesson/:slug
-      // (4). Level numbers are pinned to 1–5 — level-6+ does not exist
+      // 30 Nov 2026 (English course integration) + Batch 6 (3 Dec 2026):
+      // the Academy is deleted — Speak IS the English course. Hub (1);
+      // levels 3–5 stay known on purpose (2) — the server 301s them to
+      // the hub (TOOL_REDIRECTS above) and the client Navigate-redirects;
+      // they must NOT 404. The deleted Academy routes (level-1/2,
+      // grammar, certificate, speak bare hub, level exams, level lessons,
+      // picture-description, challenges) are NOT known here — TOOL_REDIRECTS
+      // 301s them before the matcher runs, so they must never serve the
+      // shell. Level numbers are pinned to 3–5 — level-6+ does not exist
       // and must 404, not serve the shell.
-      // 1 Dec 2026 (AdSense fix): levels 3–5 stay known on purpose —
-      // the server 301s them to the hub (TOOL_REDIRECTS above) and
-      // the client Navigate-redirects; they must NOT 404.
-      // 1 Dec 2026 (Eduvelto Speak): speak hub (2), review +
-      // placement + daily + roleplay + shop + games (3), unit/lesson/
-      // guidebook + slug (4), games/<slug> (4, Phase B).
-      // 2 Dec 2026 (Spoken certificate): speak/certificate (3) and
-      // speak/exam/<unit> (4). The exam page needs the matcher too —
-      // without it the route served HTTP 404 after the a001cdd deploy
-      // even though the page was prerendered.
+      // Speak (1 Dec 2026 + Batch 6): review + placement + daily +
+      // roleplay + shop + games + certificate (3), unit/lesson/
+      // guidebook + slug (4), exam/<unit> (4), games/<slug> (4, Phase B).
       if (rest.length === 1) return true;
-      if (rest.length === 2) return /^level-[1-5]$/.test(b) || b === 'grammar' || b === 'certificate' || b === 'speak';
+      if (rest.length === 2) return /^level-[3-5]$/.test(b);
       if (rest.length === 3) {
         if (b === 'speak') return c === 'review' || c === 'placement' || c === 'daily' || c === 'roleplay' || c === 'shop' || c === 'games' || c === 'certificate';
-        if (!/^level-[1-5]$/.test(b)) return false;
-        if (c === 'exam') return true;
-        return b === 'level-1' && (c === 'picture-description' || c === 'challenges');
+        return false;
       }
       if (rest.length === 4) {
         if (b === 'speak') {
@@ -383,7 +376,7 @@ function isKnownLangPrefixed(rest) {
           const d = rest[3];
           return c === 'games' && SPEAK_GAME_SLUGS.has(d);
         }
-        return /^level-[1-5]$/.test(b) && c === 'lesson';
+        return false;
       }
       return false;
     }
@@ -494,6 +487,111 @@ export async function onRequest(context) {
     '/english-course/level-5': '/english-course',
     '/bn/english-course/level-5': '/bn/english-course',
     '/en/english-course/level-5': '/en/english-course',
+    // 3 Dec 2026 (Speak Batch 6): the Academy is deleted — Speak IS
+    // the English course. The bare Speak hub, the Academy level
+    // pages, grammar hub, Academy certificate, picture-description,
+    // challenges and Academy exams 301 to the course hub (bare +
+    // both languages). Academy lesson routes 301 to their matching
+    // Speak unit page. The client router Navigate-redirects them too.
+    '/english-course/speak': '/english-course',
+    '/bn/english-course/speak': '/bn/english-course',
+    '/en/english-course/speak': '/en/english-course',
+    '/english-course/level-1': '/english-course',
+    '/bn/english-course/level-1': '/bn/english-course',
+    '/en/english-course/level-1': '/en/english-course',
+    '/english-course/level-2': '/english-course',
+    '/bn/english-course/level-2': '/bn/english-course',
+    '/en/english-course/level-2': '/en/english-course',
+    '/english-course/grammar': '/english-course',
+    '/bn/english-course/grammar': '/bn/english-course',
+    '/en/english-course/grammar': '/en/english-course',
+    '/english-course/certificate': '/english-course',
+    '/bn/english-course/certificate': '/bn/english-course',
+    '/en/english-course/certificate': '/en/english-course',
+    '/english-course/level-1/picture-description': '/english-course',
+    '/bn/english-course/level-1/picture-description': '/bn/english-course',
+    '/en/english-course/level-1/picture-description': '/en/english-course',
+    '/english-course/level-1/challenges': '/english-course',
+    '/bn/english-course/level-1/challenges': '/bn/english-course',
+    '/en/english-course/level-1/challenges': '/en/english-course',
+    '/english-course/level-1/exam': '/english-course',
+    '/bn/english-course/level-1/exam': '/bn/english-course',
+    '/en/english-course/level-1/exam': '/en/english-course',
+    '/english-course/level-2/exam': '/english-course',
+    '/bn/english-course/level-2/exam': '/bn/english-course',
+    '/en/english-course/level-2/exam': '/en/english-course',
+    '/english-course/level-1/lesson/alphabet-sounds': '/english-course/speak/unit/alphabet-sounds',
+    '/bn/english-course/level-1/lesson/alphabet-sounds': '/bn/english-course/speak/unit/alphabet-sounds',
+    '/en/english-course/level-1/lesson/alphabet-sounds': '/en/english-course/speak/unit/alphabet-sounds',
+    '/english-course/level-1/lesson/greetings': '/english-course/speak/unit/greetings',
+    '/bn/english-course/level-1/lesson/greetings': '/bn/english-course/speak/unit/greetings',
+    '/en/english-course/level-1/lesson/greetings': '/en/english-course/speak/unit/greetings',
+    '/english-course/level-1/lesson/introducing-yourself': '/english-course/speak/unit/introducing-yourself',
+    '/bn/english-course/level-1/lesson/introducing-yourself': '/bn/english-course/speak/unit/introducing-yourself',
+    '/en/english-course/level-1/lesson/introducing-yourself': '/en/english-course/speak/unit/introducing-yourself',
+    '/english-course/level-1/lesson/numbers-time-days': '/english-course/speak/unit/numbers-time-days',
+    '/bn/english-course/level-1/lesson/numbers-time-days': '/bn/english-course/speak/unit/numbers-time-days',
+    '/en/english-course/level-1/lesson/numbers-time-days': '/en/english-course/speak/unit/numbers-time-days',
+    '/english-course/level-1/lesson/my-family-my-home': '/english-course/speak/unit/my-family-my-home',
+    '/bn/english-course/level-1/lesson/my-family-my-home': '/bn/english-course/speak/unit/my-family-my-home',
+    '/en/english-course/level-1/lesson/my-family-my-home': '/en/english-course/speak/unit/my-family-my-home',
+    '/english-course/level-1/lesson/daily-routine': '/english-course/speak/unit/daily-routine',
+    '/bn/english-course/level-1/lesson/daily-routine': '/bn/english-course/speak/unit/daily-routine',
+    '/en/english-course/level-1/lesson/daily-routine': '/en/english-course/speak/unit/daily-routine',
+    '/english-course/level-1/lesson/simple-present': '/english-course/speak/unit/simple-present',
+    '/bn/english-course/level-1/lesson/simple-present': '/bn/english-course/speak/unit/simple-present',
+    '/en/english-course/level-1/lesson/simple-present': '/en/english-course/speak/unit/simple-present',
+    '/english-course/level-1/lesson/simple-past': '/english-course/speak/unit/simple-past',
+    '/bn/english-course/level-1/lesson/simple-past': '/bn/english-course/speak/unit/simple-past',
+    '/en/english-course/level-1/lesson/simple-past': '/en/english-course/speak/unit/simple-past',
+    '/english-course/level-1/lesson/asking-questions': '/english-course/speak/unit/asking-questions',
+    '/bn/english-course/level-1/lesson/asking-questions': '/bn/english-course/speak/unit/asking-questions',
+    '/en/english-course/level-1/lesson/asking-questions': '/en/english-course/speak/unit/asking-questions',
+    '/english-course/level-1/lesson/shopping-market': '/english-course/speak/unit/shopping-market',
+    '/bn/english-course/level-1/lesson/shopping-market': '/bn/english-course/speak/unit/shopping-market',
+    '/en/english-course/level-1/lesson/shopping-market': '/en/english-course/speak/unit/shopping-market',
+    '/english-course/level-1/lesson/directions-places': '/english-course/speak/unit/directions-places',
+    '/bn/english-course/level-1/lesson/directions-places': '/bn/english-course/speak/unit/directions-places',
+    '/en/english-course/level-1/lesson/directions-places': '/en/english-course/speak/unit/directions-places',
+    '/english-course/level-1/lesson/picture-description-basics': '/english-course/speak/unit/picture-description-basics',
+    '/bn/english-course/level-1/lesson/picture-description-basics': '/bn/english-course/speak/unit/picture-description-basics',
+    '/en/english-course/level-1/lesson/picture-description-basics': '/en/english-course/speak/unit/picture-description-basics',
+    '/english-course/level-2/lesson/present-continuous': '/english-course/speak/unit/present-continuous',
+    '/bn/english-course/level-2/lesson/present-continuous': '/bn/english-course/speak/unit/present-continuous',
+    '/en/english-course/level-2/lesson/present-continuous': '/en/english-course/speak/unit/present-continuous',
+    '/english-course/level-2/lesson/future-plans': '/english-course/speak/unit/plans-and-future',
+    '/bn/english-course/level-2/lesson/future-plans': '/bn/english-course/speak/unit/plans-and-future',
+    '/en/english-course/level-2/lesson/future-plans': '/en/english-course/speak/unit/plans-and-future',
+    '/english-course/level-2/lesson/making-comparisons': '/english-course/speak/unit/making-comparisons',
+    '/bn/english-course/level-2/lesson/making-comparisons': '/bn/english-course/speak/unit/making-comparisons',
+    '/en/english-course/level-2/lesson/making-comparisons': '/en/english-course/speak/unit/making-comparisons',
+    '/english-course/level-2/lesson/giving-opinions': '/english-course/speak/unit/polite-requests-opinions',
+    '/bn/english-course/level-2/lesson/giving-opinions': '/bn/english-course/speak/unit/polite-requests-opinions',
+    '/en/english-course/level-2/lesson/giving-opinions': '/en/english-course/speak/unit/polite-requests-opinions',
+    '/english-course/level-2/lesson/talking-on-the-phone': '/english-course/speak/unit/small-talk-conversations',
+    '/bn/english-course/level-2/lesson/talking-on-the-phone': '/bn/english-course/speak/unit/small-talk-conversations',
+    '/en/english-course/level-2/lesson/talking-on-the-phone': '/en/english-course/speak/unit/small-talk-conversations',
+    '/english-course/level-2/lesson/invitations-suggestions': '/english-course/speak/unit/small-talk-conversations',
+    '/bn/english-course/level-2/lesson/invitations-suggestions': '/bn/english-course/speak/unit/small-talk-conversations',
+    '/en/english-course/level-2/lesson/invitations-suggestions': '/en/english-course/speak/unit/small-talk-conversations',
+    '/english-course/level-2/lesson/past-experiences': '/english-course/speak/unit/past-experiences',
+    '/bn/english-course/level-2/lesson/past-experiences': '/bn/english-course/speak/unit/past-experiences',
+    '/en/english-course/level-2/lesson/past-experiences': '/en/english-course/speak/unit/past-experiences',
+    '/english-course/level-2/lesson/everyday-problems': '/english-course/speak/unit/everyday-problems',
+    '/bn/english-course/level-2/lesson/everyday-problems': '/bn/english-course/speak/unit/everyday-problems',
+    '/en/english-course/level-2/lesson/everyday-problems': '/en/english-course/speak/unit/everyday-problems',
+    '/english-course/level-2/lesson/ordering-food': '/english-course/speak/unit/ordering-food',
+    '/bn/english-course/level-2/lesson/ordering-food': '/bn/english-course/speak/unit/ordering-food',
+    '/en/english-course/level-2/lesson/ordering-food': '/en/english-course/speak/unit/ordering-food',
+    '/english-course/level-2/lesson/talking-about-travel': '/english-course/speak/unit/talking-about-travel',
+    '/bn/english-course/level-2/lesson/talking-about-travel': '/bn/english-course/speak/unit/talking-about-travel',
+    '/en/english-course/level-2/lesson/talking-about-travel': '/en/english-course/speak/unit/talking-about-travel',
+    '/english-course/level-2/lesson/talking-about-weather': '/english-course/speak/unit/talking-about-weather',
+    '/bn/english-course/level-2/lesson/talking-about-weather': '/bn/english-course/speak/unit/talking-about-weather',
+    '/en/english-course/level-2/lesson/talking-about-weather': '/en/english-course/speak/unit/talking-about-weather',
+    '/english-course/level-2/lesson/short-story': '/english-course/speak/unit/short-story',
+    '/bn/english-course/level-2/lesson/short-story': '/bn/english-course/speak/unit/short-story',
+    '/en/english-course/level-2/lesson/short-story': '/en/english-course/speak/unit/short-story',
     // 2 Dec 2026 (life-sim rebuild): the old text-story /games/life
     // is replaced by the visual idle-tycoon /games/amar-jibon —
     // the old URL 301s to the new one (bare + both languages).
@@ -514,10 +612,12 @@ export async function onRequest(context) {
   // isKnownRoute/isKnownBare are untouched. /whatsapp → /bn/whatsapp
   // (the branded redirect page; the firebase.json wa.me 302 does not
   // fire on Pages). Shapes mirror the matcher: dictionary max 2
-  // segments, english-course levels pinned to 1–5 (Day 4 fix: grammar,
-  // certificate, level-1..5 exam + lessons — Day 3 had left those
-  // unredirected), smartboard max 2, verified-answers hub + known
-  // slugs only, guides/<slug> only for slugs in GUIDE_SLUGS.
+  // segments, english-course levels pinned to 3–5 (Batch 6: the deleted
+  // Academy routes — level-1/2, grammar, certificate, speak hub, level
+  // exams/lessons — are TOOL_REDIRECTS, which run before this block;
+  // only the live Speak shapes redirect bare here), smartboard max 2,
+  // verified-answers hub + known slugs only, guides/<slug> only for
+  // slugs in GUIDE_SLUGS.
   const BARE_LANG_REDIRECTS = new Set([
     'question-paper-generator', 'question-maker', 'pricing', 'omr-evaluator',
     'custom-paper', 'sheet-builder', 'contribute', 'my-orders', 'whatsapp', 'store',
@@ -537,14 +637,9 @@ export async function onRequest(context) {
       } else if (bareFirst === 'english-course') {
         const englishOk =
           bareSegs.length === 1 ||
-          (bareSegs.length === 2 &&
-            (/^level-[1-5]$/.test(bareSecond) || bareSecond === 'grammar' || bareSecond === 'certificate' || bareSecond === 'speak')) ||
-          (bareSegs.length === 3 && /^level-[1-5]$/.test(bareSecond) &&
-            (bareSegs[2] === 'exam' ||
-              (bareSecond === 'level-1' && ['picture-description', 'challenges'].includes(bareSegs[2])))) ||
+          (bareSegs.length === 2 && /^level-[3-5]$/.test(bareSecond)) ||
           (bareSegs.length === 3 && bareSecond === 'speak' &&
             (['review', 'placement', 'daily', 'roleplay', 'shop', 'games', 'certificate'].includes(bareSegs[2]))) ||
-          (bareSegs.length === 4 && /^level-[1-5]$/.test(bareSecond) && bareSegs[2] === 'lesson') ||
           (bareSegs.length === 4 && bareSecond === 'speak' &&
             (['unit', 'lesson', 'guidebook', 'exam'].includes(bareSegs[2]) ||
               (bareSegs[2] === 'games' && SPEAK_GAME_SLUGS.has(bareSegs[3]))));

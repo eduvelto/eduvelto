@@ -1,18 +1,20 @@
 // Eduvelto Speak — game content pools (Phase B, 1 Dec 2026).
 //
 // Every game draws ONLY from already-verified sources, never invented:
-// - Word pairs: the Level 1 + Level 2 lesson vocabulary
-//   (LEVEL1/LEVEL2_LESSON_BODIES — the course's own verified word lists).
-// - Sentences: the Level 1 + Level 2 spoken dialogues
-//   (LEVEL1/LEVEL2_LESSON_SPOKEN — verified lesson dialogues).
+// - Word pairs + sentences: the Speak game pools (speakGamePools.ts —
+//   the Level 1 + Level 2 lesson vocabulary and spoken dialogues,
+//   extracted verbatim before the Academy files were deleted).
 // - Quiz questions: PUBLIC_BCS_ENGLISH_QUESTIONS (verified BCS bank).
 // Seeded shuffle (mulberry32) keeps a round stable and fair.
 
-import { LEVEL1_LESSON_BODIES } from './englishCourseLevel1Bodies';
-import { LEVEL1_LESSON_SPOKEN } from './englishCourseLevel1Spoken';
-import { LEVEL2_LESSON_BODIES, LEVEL2_LESSON_SPOKEN } from './englishCourseLevel2Bodies';
 import { PUBLIC_BCS_ENGLISH_QUESTIONS, type PublicBcsQuestion } from './publicBcsEnglish';
-import type { CourseVocab } from './englishCourse';
+import {
+  SPEAK_GAME_SENTENCES,
+  SPEAK_GAME_WORDS,
+  type CourseVocab,
+} from './speakGamePools';
+
+export { SPEAK_GAME_SENTENCES, SPEAK_GAME_WORDS };
 
 /** Small deterministic PRNG (mulberry32). */
 export function mulberry32(seed: number): () => number {
@@ -47,28 +49,6 @@ export function seededShuffle<T>(arr: readonly T[], seed: number): T[] {
   return out;
 }
 
-function dedupeVocab(list: CourseVocab[]): CourseVocab[] {
-  const seen = new Set<string>();
-  const out: CourseVocab[] = [];
-  for (const v of list) {
-    const key = v.en.trim().toLowerCase();
-    if (!key || seen.has(key)) continue;
-    seen.add(key);
-    out.push({ en: v.en.trim(), bn: v.bn.trim() });
-  }
-  return out;
-}
-
-/**
- * All verified word↔meaning pairs from the L1+L2 lesson vocabulary
- * (deduped by English word). Multi-word entries included — they are
- * real course vocabulary (e.g. "capital letter").
- */
-export const SPEAK_GAME_WORDS: CourseVocab[] = dedupeVocab([
-  ...Object.values(LEVEL1_LESSON_BODIES).flatMap((b) => b.vocabulary),
-  ...Object.values(LEVEL2_LESSON_BODIES).flatMap((b) => b.vocabulary),
-]);
-
 /**
  * Single words only (letters a–z, 3–9 letters) — for spelling and
  * Word Catch, where a word must be one tile-able token.
@@ -81,24 +61,6 @@ export interface GameSentence {
   en: string;
   bn: string;
 }
-
-function dedupeSentences(list: GameSentence[]): GameSentence[] {
-  const seen = new Set<string>();
-  const out: GameSentence[] = [];
-  for (const s of list) {
-    const key = s.en.trim().toLowerCase();
-    if (!key || seen.has(key)) continue;
-    seen.add(key);
-    out.push({ en: s.en.trim(), bn: s.bn.trim() });
-  }
-  return out;
-}
-
-/** All verified dialogue lines from the L1+L2 spoken lessons. */
-export const SPEAK_GAME_SENTENCES: GameSentence[] = dedupeSentences([
-  ...Object.values(LEVEL1_LESSON_SPOKEN).flatMap((l) => l.dialogue.lines),
-  ...Object.values(LEVEL2_LESSON_SPOKEN).flatMap((l) => l.dialogue.lines),
-]);
 
 /** Sentences short enough to build from tiles (3–8 words). */
 export const SPEAK_GAME_BUILDER_SENTENCES: GameSentence[] = SPEAK_GAME_SENTENCES.filter((s) => {

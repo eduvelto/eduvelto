@@ -110,6 +110,34 @@ describe('buildSpeakFinalQuestions', () => {
     },
   );
 
+  // Speak Batch 6 (3 Dec 2026): the 11 new units each build a
+  // 20-question fresh final on their own lessons' patterns (7 + 7 + 6).
+  it.each([
+    'alphabet-sounds',
+    'present-continuous',
+    'making-comparisons',
+    'ordering-food',
+    'talking-about-travel',
+    'talking-about-weather',
+    'everyday-problems',
+    'articles',
+    'prepositions',
+    'past-experiences',
+    'short-story',
+  ] as const)(
+    'builds exactly 20 questions for %s (7 + 7 + 6)',
+    (unitId) => {
+      const qs = buildSpeakFinalQuestions(unitId);
+      expect(qs).toHaveLength(SPEAK_FINAL_TOTAL);
+      const perLesson = new Map<string, number>();
+      for (const q of qs) perLesson.set(q.lessonId, (perLesson.get(q.lessonId) ?? 0) + 1);
+      expect(perLesson.get(`${unitId}-1`)).toBe(7);
+      expect(perLesson.get(`${unitId}-2`)).toBe(7);
+      expect(perLesson.get(`${unitId}-3`)).toBe(6);
+      expect(new Set(qs.map((q) => q.id)).size).toBe(qs.length);
+    },
+  );
+
   it('covers all three lessons (7 + 7 + 6)', () => {
     const qs = buildSpeakFinalQuestions('greetings');
     const perLesson = new Map<string, number>();

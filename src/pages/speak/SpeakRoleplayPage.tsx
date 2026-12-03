@@ -70,7 +70,7 @@ export default function SpeakRoleplayPage() {
       <Breadcrumb
         items={[
           { label: lang === 'bn' ? 'ইংরেজি কোর্স' : 'English Course', to: '/english-course' },
-          { label: 'Eduvelto Speak', to: '/english-course/speak' },
+          { label: 'Eduvelto Speak', to: '/english-course' },
           { label: lang === 'bn' ? 'রোলপ্লে' : 'Roleplay' },
         ]}
       />
@@ -117,7 +117,7 @@ export default function SpeakRoleplayPage() {
             <Button onClick={() => setScenarioId(null)}>
               {lang === 'bn' ? 'আরেকটি রোলপ্লে' : 'Another roleplay'}
             </Button>
-            <LinkButton to="/english-course/speak" variant="outline">
+            <LinkButton to="/english-course" variant="outline">
               {lang === 'bn' ? 'পথে ফিরুন' : 'Back to the path'}
             </LinkButton>
           </div>

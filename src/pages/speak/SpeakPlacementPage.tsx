@@ -1,10 +1,11 @@
-// Eduvelto Speak — placement test (1 Dec 2026).
+// Eduvelto Speak — placement test (1 Dec 2026; Batch 6, 3 Dec 2026).
 //
-// Five questions across the Greetings unit. Score 4/5 or more
-// and the whole unit is marked complete (all three lessons +
-// XP + streak day). Score less and the learner is sent to Unit 1
-// to learn it — nothing is faked, the test only skips what the
-// learner already knows.
+// Five questions across the Greetings unit (Unit 2 — Alphabet &
+// Sounds is Unit 1 and is never locked). Score 4/5 or more and the
+// whole Greetings unit is marked complete (all three lessons +
+// XP + streak day) — and ONLY that unit. Score less and the learner
+// is sent to the Greetings unit to learn it — nothing is faked, the
+// test only skips what the learner already knows.
 
 import { useState } from 'react';
 import { PageShell } from '../../components/PageShell';
@@ -17,7 +18,7 @@ import {
   SPEAK_PLACEMENT_PASS_MARK,
   SPEAK_PLACEMENT_QUESTIONS,
   SPEAK_SUBJECT,
-  SPEAK_UNITS,
+  speakUnitBySlug,
 } from '../../lib/speakCourse';
 import { loadSpeakState, passPlacement } from '../../lib/speakProgress';
 import MithuMascot from '../../components/speak/MithuMascot';
@@ -42,7 +43,10 @@ export default function SpeakPlacementPage() {
     setPassed(ok);
     setDone(true);
     if (!ok) return;
-    const lessonIds = SPEAK_UNITS.flatMap((u) => u.lessons.map((l) => l.id));
+    // Batch 6: only the Greetings unit's 3 lessons are marked complete —
+    // never the whole path (with 25 units that would complete 75 lessons).
+    const greetings = speakUnitBySlug('greetings');
+    const lessonIds = greetings ? greetings.lessons.map((l) => l.id) : [];
     passPlacement(loadSpeakState(), lessonIds);
     if (user) {
       try {
@@ -82,7 +86,7 @@ export default function SpeakPlacementPage() {
       <Breadcrumb
         items={[
           { label: lang === 'bn' ? 'ইংরেজি কোর্স' : 'English Course', to: '/english-course' },
-          { label: 'Eduvelto Speak', to: '/english-course/speak' },
+          { label: 'Eduvelto Speak', to: '/english-course' },
           { label: lang === 'bn' ? 'প্লেসমেন্ট পরীক্ষা' : 'Placement test' },
         ]}
       />
@@ -91,8 +95,8 @@ export default function SpeakPlacementPage() {
         <div>
           <p style={{ fontSize: 15, lineHeight: 1.7, color: 'var(--muted)', margin: '0 0 16px' }}>
             {lang === 'bn'
-              ? `শুভেচ্ছা ইউনিটের ${total}টি প্রশ্ন — ${SPEAK_PLACEMENT_PASS_MARK}টি ঠিক হলে ইউনিট ১ সম্পূর্ণ হবে।`
-              : `${total} questions on the Greetings unit — get ${SPEAK_PLACEMENT_PASS_MARK} right and Unit 1 is complete.`}
+              ? `শুভেচ্ছা ইউনিটের ${total}টি প্রশ্ন — ${SPEAK_PLACEMENT_PASS_MARK}টি ঠিক হলে শুভেচ্ছা ইউনিট সম্পূর্ণ হবে।`
+              : `${total} questions on the Greetings unit — get ${SPEAK_PLACEMENT_PASS_MARK} right and the Greetings unit is complete.`}
           </p>
           <p style={{ fontSize: 14, color: 'var(--muted)', margin: '0 0 12px' }}>
             {lang === 'bn' ? `প্রশ্ন ${index + 1} / ${total}` : `Question ${index + 1} of ${total}`}
@@ -133,8 +137,8 @@ export default function SpeakPlacementPage() {
           <h2 style={{ fontSize: 20, color: 'var(--heading)', margin: '16px 0 8px' }}>
             {passed
               ? lang === 'bn'
-                ? 'পাস করেছেন — ইউনিট ১ সম্পূর্ণ!'
-                : 'You passed — Unit 1 is complete!'
+                ? 'পাস করেছেন — শুভেচ্ছা ইউনিট সম্পূর্ণ!'
+                : 'You passed — the Greetings unit is complete!'
               : lang === 'bn'
                 ? 'এবার হয়নি — চিন্তা নেই!'
                 : 'Not this time — no worries!'}
@@ -147,21 +151,21 @@ export default function SpeakPlacementPage() {
           <p style={{ fontSize: 15, lineHeight: 1.7, color: 'var(--muted)', margin: '0 0 20px' }}>
             {passed
               ? lang === 'bn'
-                ? 'শুভেচ্ছা জানাতে আপনি ইতিমধ্যেই পারেন — পরের ইউনিট এলে এখান থেকে শুরু হবে।'
-                : 'You already know how to greet — the next unit will start from here when it arrives.'
+                ? 'শুভেচ্ছা জানাতে আপনি ইতিমধ্যেই পারেন — পরের ইউনিট (নিজের পরিচয়) থেকে শুরু করুন।'
+                : 'You already know how to greet — start from the next unit (Introducing Yourself).'
               : lang === 'bn'
-                ? 'ইউনিট ১-এর তিনটি পাঠ শেষ করুন — ছোট ছোট পাঠ, মাত্র কয়েক মিনিটের।'
-                : 'Finish the three lessons of Unit 1 — tiny lessons, just a few minutes each.'}
+                ? 'শুভেচ্ছা ইউনিটের তিনটি পাঠ শেষ করুন — ছোট ছোট পাঠ, মাত্র কয়েক মিনিটের।'
+                : 'Finish the three lessons of the Greetings unit — tiny lessons, just a few minutes each.'}
           </p>
           {saveError !== '' && <AlertBox tone="info">{saveError}</AlertBox>}
           <div style={{ display: 'flex', gap: 8, justifyContent: 'center', flexWrap: 'wrap' }}>
             {passed ? (
-              <LinkButton to="/english-course/speak" variant="primary">
+              <LinkButton to="/english-course" variant="primary">
                 {lang === 'bn' ? 'পথে ফিরুন' : 'Back to the path'}
               </LinkButton>
             ) : (
               <LinkButton to="/english-course/speak/unit/greetings" variant="primary">
-                {lang === 'bn' ? 'ইউনিট ১ শুরু করুন' : 'Start Unit 1'}
+                {lang === 'bn' ? 'শুভেচ্ছা ইউনিট শুরু করুন' : 'Start the Greetings unit'}
               </LinkButton>
             )}
           </div>

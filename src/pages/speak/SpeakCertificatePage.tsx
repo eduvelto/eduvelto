@@ -348,7 +348,7 @@ export default function SpeakCertificatePage() {
       <Breadcrumb
         items={[
           { label: lang === 'bn' ? 'ইংরেজি কোর্স' : 'English Course', to: '/english-course' },
-          { label: 'Eduvelto Speak', to: '/english-course/speak' },
+          { label: 'Eduvelto Speak', to: '/english-course' },
           { label: lang === 'bn' ? 'সার্টিফিকেট' : 'Certificate' },
         ]}
       />
@@ -373,7 +373,7 @@ export default function SpeakCertificatePage() {
         {SPEAK_UNITS.map((unit) => renderUnit(unit))}
       </div>
       <p style={{ fontSize: 14, lineHeight: 1.7, marginTop: 16 }}>
-        <LinkButton to="/english-course/speak" variant="outline">
+        <LinkButton to="/english-course" variant="outline">
           {lang === 'bn' ? 'Eduvelto Speak-এ ফিরে যান' : 'Back to Eduvelto Speak'}
         </LinkButton>
       </p>

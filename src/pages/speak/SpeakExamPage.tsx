@@ -93,7 +93,7 @@ export default function SpeakExamPage({ unit: unitSlug }: { unit: string }) {
             ? 'এই ঠিকানায় কোনো চূড়ান্ত পরীক্ষা নেই।'
             : 'There is no final test at this address.'}
         </p>
-        <LinkButton to="/english-course/speak" variant="primary">
+        <LinkButton to="/english-course" variant="primary">
           {lang === 'bn' ? 'Eduvelto Speak' : 'Eduvelto Speak'}
         </LinkButton>
       </PageShell>
@@ -105,7 +105,7 @@ export default function SpeakExamPage({ unit: unitSlug }: { unit: string }) {
       <Breadcrumb
         items={[
           { label: lang === 'bn' ? 'ইংরেজি কোর্স' : 'English Course', to: '/english-course' },
-          { label: 'Eduvelto Speak', to: '/english-course/speak' },
+          { label: 'Eduvelto Speak', to: '/english-course' },
           { label: unitLabel, to: unit.path },
           { label: lang === 'bn' ? 'চূড়ান্ত পরীক্ষা' : 'Final Test' },
         ]}

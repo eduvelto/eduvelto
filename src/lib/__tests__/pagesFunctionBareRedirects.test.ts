@@ -44,21 +44,32 @@ describe('bare-route 301s (Day-2 M-AUDIT-2)', () => {
     ['/dictionary/time', '/bn/dictionary/time'],
     ['/dictionary/academic-dictionary', '/bn/dictionary/academic-dictionary'],
     ['/english-course', '/bn/english-course'],
-    ['/english-course/level-2', '/bn/english-course/level-2'],
-    ['/english-course/level-1/exam', '/bn/english-course/level-1/exam'],
+    // Batch 6 (3 Dec 2026): the Academy is deleted — its bare URLs
+    // 301 to the course hub (TOOL_REDIRECTS), not to /bn/... .
+    ['/english-course/level-2', '/english-course'],
+    ['/english-course/level-1/exam', '/english-course'],
     // Day 3 routes (1 Dec 2026): grammar, certificate, level-2 exam +
     // level-2 lessons were live but missing from the matcher/redirects
     // — they served HTTP 404. Day 4 fixes the matcher; these cases pin it.
-    ['/english-course/level-2/exam', '/bn/english-course/level-2/exam'],
-    ['/english-course/grammar', '/bn/english-course/grammar'],
-    ['/english-course/certificate', '/bn/english-course/certificate'],
-    ['/english-course/level-1/lesson/foo', '/bn/english-course/level-1/lesson/foo'],
-    ['/english-course/level-2/lesson/foo', '/bn/english-course/level-2/lesson/foo'],
+    ['/english-course/level-2/exam', '/english-course'],
+    ['/english-course/grammar', '/english-course'],
+    ['/english-course/certificate', '/english-course'],
+    // Batch 6: Academy lesson routes 301 to their matching Speak unit.
+    ['/english-course/level-1/lesson/greetings', '/english-course/speak/unit/greetings'],
+    ['/english-course/level-2/lesson/present-continuous', '/english-course/speak/unit/present-continuous'],
+    ['/english-course/level-2/lesson/future-plans', '/english-course/speak/unit/plans-and-future'],
+    ['/english-course/level-1/lesson/alphabet-sounds', '/english-course/speak/unit/alphabet-sounds'],
+    // Batch 6: unknown Academy lesson slugs 404 (see the 404 list below).
     // Eduvelto Speak (1 Dec 2026): hub, unit/lesson/guidebook,
     // review + placement — bare URLs 301 to /bn/... like the rest
     // of the English course.
-    ['/english-course/speak', '/bn/english-course/speak'],
+    ['/english-course/speak', '/english-course'],
     ['/english-course/speak/unit/greetings', '/bn/english-course/speak/unit/greetings'],
+    // Batch 6 (3 Dec 2026): new-unit bare URLs 301 to /bn/... .
+    ['/english-course/speak/unit/alphabet-sounds', '/bn/english-course/speak/unit/alphabet-sounds'],
+    ['/english-course/speak/lesson/alphabet-sounds-1', '/bn/english-course/speak/lesson/alphabet-sounds-1'],
+    ['/english-course/speak/guidebook/articles', '/bn/english-course/speak/guidebook/articles'],
+    ['/english-course/speak/exam/short-story', '/bn/english-course/speak/exam/short-story'],
     ['/english-course/speak/lesson/greetings-1', '/bn/english-course/speak/lesson/greetings-1'],
     ['/english-course/speak/guidebook/greetings', '/bn/english-course/speak/guidebook/greetings'],
     ['/english-course/speak/review', '/bn/english-course/speak/review'],
@@ -126,6 +137,8 @@ describe('bare-route 301s (Day-2 M-AUDIT-2)', () => {
     '/dictionary/a/b/c',
     '/english-course/level-6',
     '/english-course/level-1/lesson',
+    '/english-course/level-1/lesson/foo',
+    '/english-course/level-2/lesson/foo',
     '/english-course/level-2/picture-description',
     '/english-course/speak/nope',
     '/english-course/speak/games/no-such-game',
@@ -163,12 +176,27 @@ describe('bare-route 301s (Day-2 M-AUDIT-2)', () => {
     expect(isKnownRoute('/bn/pricing')).toBe(true);
   });
 
-  it('isKnownRoute covers the Day-3 English-course routes (no more HTTP 404)', () => {
-    expect(isKnownRoute('/bn/english-course/grammar')).toBe(true);
-    expect(isKnownRoute('/bn/english-course/certificate')).toBe(true);
-    expect(isKnownRoute('/bn/english-course/level-2/exam')).toBe(true);
-    expect(isKnownRoute('/bn/english-course/level-2/lesson/ordering-food')).toBe(true);
-    expect(isKnownRoute('/bn/english-course/level-5/lesson/foo')).toBe(true);
+  it('isKnownRoute covers the Batch 6 English-course routes (Academy gone, Speak only)', () => {
+    // Deleted Academy routes are NOT known to the matcher — they 301
+    // via TOOL_REDIRECTS before the matcher runs, so they must never
+    // serve the shell.
+    expect(isKnownRoute('/bn/english-course/grammar')).toBe(false);
+    expect(isKnownRoute('/bn/english-course/certificate')).toBe(false);
+    expect(isKnownRoute('/bn/english-course/level-1')).toBe(false);
+    expect(isKnownRoute('/bn/english-course/level-2')).toBe(false);
+    expect(isKnownRoute('/bn/english-course/level-2/exam')).toBe(false);
+    expect(isKnownRoute('/bn/english-course/level-2/lesson/ordering-food')).toBe(false);
+    expect(isKnownRoute('/bn/english-course/level-5/lesson/foo')).toBe(false);
+    expect(isKnownRoute('/bn/english-course/speak')).toBe(false);
+    // Levels 3–5 stay known on purpose (they 301 to the hub).
+    expect(isKnownRoute('/bn/english-course/level-3')).toBe(true);
+    expect(isKnownRoute('/bn/english-course/level-4')).toBe(true);
+    expect(isKnownRoute('/bn/english-course/level-5')).toBe(true);
+    // New Speak routes are known.
+    expect(isKnownRoute('/bn/english-course/speak/unit/alphabet-sounds')).toBe(true);
+    expect(isKnownRoute('/bn/english-course/speak/lesson/alphabet-sounds-1')).toBe(true);
+    expect(isKnownRoute('/bn/english-course/speak/guidebook/articles')).toBe(true);
+    expect(isKnownRoute('/bn/english-course/speak/exam/short-story')).toBe(true);
     expect(isKnownRoute('/bn/english-course/level-6')).toBe(false);
     expect(isKnownRoute('/bn/english-course/level-6/exam')).toBe(false);
     expect(isKnownRoute('/bn/english-course/level-2/picture-description')).toBe(false);

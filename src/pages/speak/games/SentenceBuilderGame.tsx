@@ -82,7 +82,7 @@ export default function SentenceBuilderGame() {
       <Breadcrumb
         items={[
           { label: lang === 'bn' ? 'ইংরেজি কোর্স' : 'English Course', to: '/english-course' },
-          { label: 'Eduvelto Speak', to: '/english-course/speak' },
+          { label: 'Eduvelto Speak', to: '/english-course' },
           { label: lang === 'bn' ? 'খেলার ঘর' : 'Games', to: '/english-course/speak/games' },
           { label: lang === 'bn' ? 'বাক্য গঠন' : 'Sentence Builder' },
         ]}

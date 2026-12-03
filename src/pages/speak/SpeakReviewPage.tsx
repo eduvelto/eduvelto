@@ -69,7 +69,7 @@ export default function SpeakReviewPage() {
       <Breadcrumb
         items={[
           { label: lang === 'bn' ? 'ইংরেজি কোর্স' : 'English Course', to: '/english-course' },
-          { label: 'Eduvelto Speak', to: '/english-course/speak' },
+          { label: 'Eduvelto Speak', to: '/english-course' },
           { label: lang === 'bn' ? 'ভুলগুলো আবার' : 'Mistake review' },
         ]}
       />
@@ -87,7 +87,7 @@ export default function SpeakReviewPage() {
               ? 'পাঠে ভুল করলে সেগুলো এখানে জমা হবে — ঠিক করলে তালিকা থেকে চলে যাবে।'
               : 'Mistakes from lessons will collect here — answer them right and they leave the list.'}
           </p>
-          <LinkButton to="/english-course/speak" variant="primary">
+          <LinkButton to="/english-course" variant="primary">
             {lang === 'bn' ? 'পাঠ শুরু করুন' : 'Start a lesson'}
           </LinkButton>
         </div>
@@ -110,7 +110,7 @@ export default function SpeakReviewPage() {
               : 'The questions you fixed left the list; the wrong ones will come back later.'}
           </p>
           <div style={{ display: 'flex', gap: 8, justifyContent: 'center', flexWrap: 'wrap' }}>
-            <LinkButton to="/english-course/speak" variant="primary">
+            <LinkButton to="/english-course" variant="primary">
               {lang === 'bn' ? 'পথে ফিরুন' : 'Back to the path'}
             </LinkButton>
           </div>

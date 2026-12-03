@@ -59,7 +59,7 @@ export default function GameSummary({
         <Link className="ev-speak-ghost" to="/english-course/speak/games" style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center' }}>
           {lang === 'bn' ? 'খেলার ঘরে ফিরুন' : 'Back to games'}
         </Link>
-        <Link className="ev-speak-ghost" to="/english-course/speak" style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center' }}>
+        <Link className="ev-speak-ghost" to="/english-course" style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center' }}>
           {lang === 'bn' ? 'পথে ফিরুন' : 'Back to the path'}
         </Link>
       </div>

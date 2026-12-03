@@ -22,7 +22,7 @@ export default function SpeakUnitPage({ unit: unitSlug }: { unit: string }) {
     return (
       <PageShell titleBn="পাতা পাওয়া যায়নি" titleEn="Page not found">
         <EmptyState bn="এই ঠিকানায় কোনো ইউনিট নেই।" en="There is no unit at this address." />
-        <LinkButton to="/english-course/speak" variant="primary">
+        <LinkButton to="/english-course" variant="primary">
           {lang === 'bn' ? 'Eduvelto Speak' : 'Eduvelto Speak'}
         </LinkButton>
       </PageShell>
@@ -41,7 +41,7 @@ export default function SpeakUnitPage({ unit: unitSlug }: { unit: string }) {
       <Breadcrumb
         items={[
           { label: lang === 'bn' ? 'ইংরেজি কোর্স' : 'English Course', to: '/english-course' },
-          { label: 'Eduvelto Speak', to: '/english-course/speak' },
+          { label: 'Eduvelto Speak', to: '/english-course' },
           { label: lang === 'bn' ? unit.titleBn : unit.titleEn },
         ]}
       />
@@ -125,7 +125,7 @@ export default function SpeakUnitPage({ unit: unitSlug }: { unit: string }) {
         <LinkButton to={`/english-course/speak/guidebook/${unit.slug}`} variant="outline">
           {lang === 'bn' ? 'গাইডবুক — মূল বাক্য ও নিয়ম' : 'Guidebook — key phrases and rules'}
         </LinkButton>
-        <LinkButton to="/english-course/speak" variant="outline">
+        <LinkButton to="/english-course" variant="outline">
           {lang === 'bn' ? '← পথে ফিরুন' : '← Back to the path'}
         </LinkButton>
       </div>

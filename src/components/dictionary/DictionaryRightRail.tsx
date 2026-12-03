@@ -260,8 +260,8 @@ export function DictionaryRightRail() {
       <RailCard title={t({ bn: 'আরও শেখার উপায়', en: 'Related Learning Resources' })}>
         <ul className="ev-dict-rail-list">
           <li>
-            <Link to={langUrl('/english-course/level-1', lang)}>
-              {t({ bn: 'ইংরেজি কোর্স — লেভেল ১', en: 'English Course — Level 1' })}
+            <Link to={langUrl('/english-course', lang)}>
+              {t({ bn: 'ইংরেজি কোর্স — Eduvelto Speak', en: 'English Course — Eduvelto Speak' })}
             </Link>
           </li>
           <li>

@@ -85,7 +85,7 @@ export default function SpeakLessonPage({ lesson: lessonSlug }: { lesson: string
     return (
       <PageShell titleBn="পাতা পাওয়া যায়নি" titleEn="Page not found">
         <EmptyState bn="এই ঠিকানায় কোনো পাঠ নেই।" en="There is no lesson at this address." />
-        <LinkButton to="/english-course/speak" variant="primary">
+        <LinkButton to="/english-course" variant="primary">
           {lang === 'bn' ? 'Eduvelto Speak' : 'Eduvelto Speak'}
         </LinkButton>
       </PageShell>
@@ -168,7 +168,7 @@ export default function SpeakLessonPage({ lesson: lessonSlug }: { lesson: string
       <Breadcrumb
         items={[
           { label: lang === 'bn' ? 'ইংরেজি কোর্স' : 'English Course', to: '/english-course' },
-          { label: 'Eduvelto Speak', to: '/english-course/speak' },
+          { label: 'Eduvelto Speak', to: '/english-course' },
           { label: lang === 'bn' ? unit.titleBn : unit.titleEn, to: unit.path },
           { label: lang === 'bn' ? lesson.titleBn : lesson.titleEn },
         ]}
@@ -268,7 +268,7 @@ export default function SpeakLessonPage({ lesson: lessonSlug }: { lesson: string
                 {lang === 'bn' ? 'ইউনিটে ফিরুন' : 'Back to the unit'}
               </LinkButton>
             )}
-            <LinkButton to="/english-course/speak" variant="outline">
+            <LinkButton to="/english-course" variant="outline">
               {lang === 'bn' ? 'পথে ফিরুন' : 'Back to the path'}
             </LinkButton>
             {mistakes > 0 ? (
