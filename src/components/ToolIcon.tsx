@@ -1122,6 +1122,11 @@ export const TOOL_ICON_BY_SLUG: Record<string, ToolIconName> = {
   'wedding-budget-planner': 'cake',
   'slogan-generator': 'speaker',
   'business-name-generator': 'tag',
+  // Missing world-top tools batch 1 (3 Dec 2026, worker 1).
+  'graphing-calculator': 'chartCheck',
+  'crypto-converter': 'growth',
+  'ip-checker': 'globe',
+  'voice-recorder': 'mic',
   // GENERATED TOOLS (tools-generator) — BEGIN
   'percentage-calculator': 'tagPercent',
   'vat-calculator': 'receipt',

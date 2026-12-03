@@ -361,6 +361,11 @@ import { StudyAbroadCostEstimatorTool } from './tools/StudyAbroadCostEstimatorTo
 import { WeddingBudgetPlannerTool } from './tools/WeddingBudgetPlannerTool';
 import { SloganGeneratorTool } from './tools/SloganGeneratorTool';
 import { BusinessNameGeneratorTool } from './tools/BusinessNameGeneratorTool';
+// Missing world-top tools batch 1 (3 Dec 2026, worker 1): 4 tools.
+import { GraphingCalculatorTool } from './tools/GraphingCalculatorTool';
+import { CryptoConverterTool } from './tools/CryptoConverterTool';
+import { IpCheckerTool } from './tools/IpCheckerTool';
+import { VoiceRecorderTool } from './tools/VoiceRecorderTool';
 // Generated tools (tools-generator, 2 Dec 2026): spec-driven tools render
 // through ONE shared component — no per-tool import or registry entry.
 // The dispatch below falls back to it for any spec slug.
@@ -705,6 +710,11 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   'wedding-budget-planner': WeddingBudgetPlannerTool,
   'slogan-generator': SloganGeneratorTool,
   'business-name-generator': BusinessNameGeneratorTool,
+  // Missing world-top tools batch 1 (4, 3 Dec 2026, worker 1).
+  'graphing-calculator': GraphingCalculatorTool,
+  'crypto-converter': CryptoConverterTool,
+  'ip-checker': IpCheckerTool,
+  'voice-recorder': VoiceRecorderTool,
 };
 
 const gridStyle: CSSProperties = {
