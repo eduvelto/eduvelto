@@ -36,8 +36,8 @@ import {
 
 describe('store prices + products', () => {
   it('BDT prices are the owner-decided figures, USD stays secondary', () => {
-    expect(STORE_BDT).toEqual({ p3: 149, p5: 79, p7: 49, p8: 49, p9: 90, p10: 150, p11: 90, p12: 150, p13: 150, p14: 150, p15: 150, p16: 150, p17: 150, p18: 150, p19: 150, p20: 150, p21: 150, p22: 150, p23: 150, p24: 150, p25: 150 });
-    expect(STORE_PRODUCTS).toHaveLength(21);
+    expect(STORE_BDT).toEqual({ p3: 149, p5: 79, p7: 49, p8: 49, p9: 90, p10: 150, p11: 90, p12: 150, p13: 150, p14: 150, p15: 150, p16: 150, p17: 150, p18: 150, p19: 150, p20: 150, p21: 150, p22: 150, p23: 150, p24: 150, p25: 150, p26: 150, p27: 150, p28: 150, p29: 150, p30: 150 });
+    expect(STORE_PRODUCTS).toHaveLength(26);
     for (const p of STORE_PRODUCTS) {
       // Gumroad products have a USD price + link; Eduvelto-made
       // products (Batch 1) have neither — never invented.
@@ -54,6 +54,13 @@ describe('store prices + products', () => {
       expect(p.pdfFilename.endsWith('.pdf') || p.pdfFilename.endsWith('.zip')).toBe(true);
       expect(p.lineBn.length).toBeGreaterThan(20);
       expect(p.lineEn.length).toBeGreaterThan(20);
+      // No question counts anywhere (owner rule 4 Dec 2026): how many
+      // questions a bank holds is never written — counts stay
+      // internal. Prices + exam-pattern marks stay. A digit may sit
+      // next to নম্বর/marks/minutes, never next to প্রশ্ন/MCQ/ব্যাংক.
+      const copy = p.nameEn + p.lineBn + p.lineEn;
+      expect(copy).not.toMatch(/[০-৯]+\s*(টি\s*)?(প্রশ্ন|MCQ|ব্যাংক|প্রোডাক্ট)/);
+      expect(copy).not.toMatch(/[0-9]+\s*(MCQs?|questions?|banks?|products?|papers?|sets?)/i);
       // 70% rule: our price is ~30% of the বাজার মূল্য (nearest ৳10).
       if (p.marketPriceBdt) {
         expect(p.marketPriceBdt).toBeGreaterThan(STORE_BDT[p.id]);
