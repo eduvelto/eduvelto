@@ -56,6 +56,60 @@ mirror gives one (45th BCS: 1–200 minus the 3 image questions).
 | `PYQ-PRIMARY-2023-###` | Phase 4 — Primary | `job-questions-drafts/primary/primary-1st-phase-2023-draft.json` | 001–075 (75) | draft |
 | `PYQ-SCRIBD-ENG-###` | Scribd — Recent Job Solution 2026, English only | `job-questions-drafts/scribd/scribd-*-english-draft.json` | 001–458 (landed 3 Dec 2026; 458 live, 0 draft) | draft — English questions only; Bangla pending Surya 2.5 OCR test (see render-check-2026-12-03-scribd-recent-job-solution) |
 
+## PYQ mirror drafts — round 2/3 (4 Dec 2026, PYQ-collection parse)
+
+Claimed 4 Dec 2026 for the parse of `~/workspace/eduorbit/render-check-2026-12-04-pyq-collection/`
+(832 files / 379 MB / 103 PDFs). Same rules as Phase 4: every question carries
+`source_status: mirror-not-official` + a `source_note`, `review_verdict: NEEDS-REVIEW`,
+keys ONLY from the source's own answer key, 1–2 line simple Bangla AI-drafted explanation
+(`explanation_source: ai-drafted-2026-12-04-unverified`). Sources with no key in the
+saved text (SattAcademy — keys are JS-revealed) go to a separate key-unverified file and
+are NEVER deployed. LiveMCQ legacy-font PDFs and scanned-image PDFs are NOT machine-parsed.
+
+| Prefix | Worker | Files | Status |
+|---|---|---|---|
+| `PYQ-BCS38-###` | PYQ-parse — BCS | 38th preli 2017 (200 Q) | claimed |
+| `PYQ-BCS39-###` | PYQ-parse — BCS | 39th Special general-100 only (medical 100 Q missing) | claimed |
+| `PYQ-BCS40-###` | PYQ-parse — BCS | 40th preli 2019 (200 Q) | claimed |
+| `PYQ-BCS41-###` | PYQ-parse — BCS | 41st preli 2021 (200 Q) | claimed |
+| `PYQ-BCS42-###` | PYQ-parse — BCS | 42nd Special general-100 only (medical 100 Q missing) | claimed |
+| `PYQ-BANK22-###` | PYQ-parse — Bank | Combined 9 Bank Officer (Gen) 7 Jan 2022 | claimed |
+| `PYQ-BANK22BB-###` | PYQ-parse — Bank | Bangladesh Bank Officer (Gen) 2 Dec 2022 | claimed |
+| `PYQ-BANK23SO-###` | PYQ-parse — Bank | Combined 9 Bank Senior Officer 20 Jan 2023 | claimed |
+| `PYQ-BANK23SO10-###` | PYQ-parse — Bank | Combined 10 Bank Senior Officer 10 Nov 2023 | claimed |
+| `PYQ-BANK24OG-###` | PYQ-parse — Bank | Combined 10 Bank Officer (Gen) 8 Mar 2024 | claimed |
+| `PYQ-BANK24RC-###` | PYQ-parse — Bank | Janata Bank Officer (RC) 28 Jun 2024 | claimed |
+| `PYQ-NTRCA15-SCH-###` | PYQ-parse — NTRCA | 15th school 2019 (100 Q) | claimed |
+| `PYQ-NTRCA15-COL-###` | PYQ-parse — NTRCA | 15th college 2019 (100 Q) | claimed |
+| `PYQ-NTRCA17-SCH-###` | PYQ-parse — NTRCA | 17th school 2022 (100 Q) | claimed |
+| `PYQ-NTRCA17-COL-###` | PYQ-parse — NTRCA | 17th college 2022 (100 Q) | claimed |
+| `PYQ-NTRCA16-L2-###` | PYQ-parse — NTRCA | 16th school level-2 (jobstestbd full text) | claimed |
+| `PYQ-NTRCA16-SCH-###` | PYQ-parse — NTRCA | 16th school English partial (batch 2, Surya OCR) | claimed |
+| `PYQ-PRIMARY-2018-###` | PYQ-parse — Primary | 2018 papers (3 × 80 Q) | claimed |
+| `PYQ-PRIMARY-2019-###` | PYQ-parse — Primary | 2019 papers (4 × 80 Q) | claimed |
+| `PYQ-PRIMARY-2022-###` | PYQ-parse — Primary | 2022 papers (3 × 80 Q) | claimed |
+| `PYQ-PRIMARY-2023P2-###` | PYQ-parse — Primary | 2023 Phase 2, 2 Feb 2024 (75 Q) | claimed |
+| `PYQ-PRIMARY-2023P3-###` | PYQ-parse — Primary | 2023 Phase 3, 29 Mar 2024 (75 Q) | claimed |
+| `PYQ-BPSC25-###` | PYQ-parse — Ministries | BPSC Secretariat AD 2025, lyannabooks 98 Q | claimed |
+| `PYQ-PGCL21-###` | PYQ-parse — Grade 11–20 | PGCL AM (Admin) 2021, lyannabooks 80 Q | claimed |
+| `PYQ-PGCL23CO-###` | PYQ-parse — Grade 11–20 | PGCL Computer Operator 2023, jobexam ~80 Q | claimed |
+| `PYQ-PGCL23TECH-###` | PYQ-parse — Grade 11–20 | PGCL Technician 2023 (SattAcademy 65 blocks — NO keys in text; myexaminer first 30) | claimed |
+| `PYQ-RAIL-###` | PYQ-parse — Grade 11–20 | Railway 4 papers (Wayman 2023, ASM 2022, Khalasi 2022, Train Examiner 2026), 70 Q each | claimed |
+| `PYQ-BEZA-###` | PYQ-parse — Grade 11–20 | BEZA blog text | claimed |
+| `PYQ-PWD-###` | PYQ-parse — Grade 11–20 | Public Works Dept blog text | claimed |
+| `PYQ-TITAS-###` | PYQ-parse — Grade 11–20 | Titas Gas blog text | claimed |
+| `PYQ-DGNM20-###` | PYQ-parse — Grade 11–20 | DGNM Midwife recruitment 2020, 58 Q (itmona + lyannabooks, same paper) | claimed |
+| `PYQ-NU-###` | PYQ-parse — NU | NU Honours admission (all groups, 2024-25 + 2025-26) | claimed |
+| `PYQ-GSTB-###` | PYQ-parse — GST | GST B unit (Smartpora banks + Drive PPTX B bank) | claimed |
+| `PYQ-GSTA-###` | PYQ-parse — GST | GST A unit (Smartpora + Drive PPTX A bank) | claimed |
+| `PYQ-GSTC-###` | PYQ-parse — GST | GST C unit (Smartpora + Drive PPTX C bank) | claimed |
+| `PYQ-DU-###` | PYQ-parse — DU | DU A/B/C (Smartpora + jobstestbd + SattAcademy) | claimed |
+| `PYQ-RU-###` | PYQ-parse — RU | RU A/B/C (Smartpora + SattAcademy + TeachJourney) | claimed |
+| `PYQ-CU-###` | PYQ-parse — CU | CU A/B/C/D (Smartpora + SattAcademy + justifybd + minibd PDFs) | claimed |
+| `PYQ-JU-###` | PYQ-parse — JU | JU B/C (Smartpora + SattAcademy + drabsiddiq) | claimed |
+| `PYQ-MED-###` | PYQ-parse — Medical | MBBS/BDS 2022-23–2024-25 (admissiontestbd + admissionwar) | claimed |
+| `PYQ-NUR-###` | PYQ-parse — Nursing | Nursing BSc/Diploma/BMU (Smartpora 2,037-Q bank + round-1/2 papers) | claimed |
+
 ## Admission bank — `ADMQ-`
 
 | Prefix | Worker | Files | IDs | Status |

@@ -45,7 +45,7 @@ const outDir = join(root, 'public', 'practice-questions');
 // দিয়ে দাও" removed 199 disputed questions): Job = 7,682 bank items
 // − 75 mirror drafts still with no explanation = 7,607. Admission =
 // 1,094 (1,097 − 3 removed), all with keys + explanations.
-const EXPECTED = { job: 8244, admission: 1174, mirrorDropped: 26 };
+const EXPECTED = { job: 11522, admission: 11948, mirrorDropped: 26 };
 
 // AI-checked map (30 Nov 2026, owner order 07:08 + Worker E):
 // questions that PASSED the strict AI check carry an optional
@@ -104,6 +104,7 @@ const EXAM_BN = {
   ru: 'রাজশাহী বিশ্ববিদ্যালয়',
   ju: 'জাহাঙ্গীরনগর বিশ্ববিদ্যালয়',
   gst: 'গুচ্ছ ভর্তি পরীক্ষা',
+  nu: 'জাতীয় বিশ্ববিদ্যালয়',
   medical: 'মেডিকেল ভর্তি',
   nursing: 'নার্সিং ভর্তি',
   engineering: 'প্রকৌশল ভর্তি',
@@ -130,6 +131,8 @@ const SUBJECT_BN = {
   'Mathematics and Daily Science': 'গণিত ও দৈনন্দিন বিজ্ঞান',
   'Office, Typing and Accounts': 'অফিস, টাইপিং ও হিসাব',
   Accounting: 'হিসাববিজ্ঞান',
+  Management: 'ব্যবস্থাপনা',
+  Finance: 'অর্থায়ন',
   'Analytical Ability': 'বিশ্লেষণী দক্ষতা',
 };
 

@@ -16,8 +16,8 @@
 // check data (`aiCheck`, 30 Nov 2026) stays in the chunk/manifest
 // for internal use only and is never displayed — no badge, no label,
 // no count.
-// Live counts (pinned by test against the manifest): Job 8,244,
-// Admission 1,174 — 9,418 practice questions in 105 groups
+// Live counts (pinned by test against the manifest): Job 11,522,
+// Admission 11,948 — 23,470 practice questions in 132 groups
 // (aiChecked 3,118, internal only, never displayed).
 export interface PracticeChunkQuestion {
   id: string;
@@ -80,13 +80,15 @@ export interface PracticeManifest {
  * 3 Dec 2026: 199 disputed questions removed by owner order
  * ("সেগুলো বাদ দিয়ে দাও") — Job 7,768 → 7,607, Admission 1,097 → 1,094.
  * 3 Dec 2026: 458 Scribd "Recent Job Solution 2026" English questions added
- * (PYQ-SCRIBD-ENG-001..458) — Job 7,607 → 8,065. */
+ * (PYQ-SCRIBD-ENG-001..458) — Job 7,607 → 8,065.
+ * 4 Dec 2026: 14,052 PYQ-parse questions merged (Job 3,278 +
+ * Admission 10,774) — Job 8,244 → 11,522, Admission 1,174 → 11,948. */
 export const PRACTICE_LIVE = {
-  job: 8244,
-  admission: 1174,
-  total: 9418,
-  jobGroups: 49,
-  admissionGroups: 56,
+  job: 11522,
+  admission: 11948,
+  total: 23470,
+  jobGroups: 65,
+  admissionGroups: 67,
 } as const;
 
 let manifestPromise: Promise<PracticeManifest> | null = null;

@@ -1,6 +1,6 @@
 // Eduvelto — lazy PRACTICE-question chunks tests (29 Nov 2026,
 // owner order "sob live koro").
-// Guards the delivery contract: the 105 generated JSON chunks in
+// Guards the delivery contract: the 132 generated JSON chunks in
 // public/practice-questions/ must match the Job + Admission draft
 // banks EXACTLY (same ids, text, options in STORED order, keys,
 // explanations) — a generator drift would serve students wrong
@@ -46,18 +46,18 @@ function readChunk(slug: string): PracticeChunk {
 }
 
 describe('practice question chunks (29 Nov 2026)', () => {
-  it('manifest pins the live totals: Job 8,065 + Admission 1,094 = 9,159 in 105 groups', () => {
+  it('manifest pins the live totals: Job 11,522 + Admission 11,948 = 23,470 in 132 groups', () => {
     const manifest = readManifest();
-    expect(manifest.jobTotal).toBe(8244);
-    expect(manifest.admissionTotal).toBe(1174);
-    expect(manifest.total).toBe(9418);
-    expect(manifest.jobGroups).toBe(49);
-    expect(manifest.admissionGroups).toBe(56);
-    expect(manifest.groups).toHaveLength(105);
-    expect(manifest.groups.filter((g) => g.bank === 'job')).toHaveLength(49);
-    expect(manifest.groups.filter((g) => g.bank === 'admission')).toHaveLength(56);
+    expect(manifest.jobTotal).toBe(11522);
+    expect(manifest.admissionTotal).toBe(11948);
+    expect(manifest.total).toBe(23470);
+    expect(manifest.jobGroups).toBe(65);
+    expect(manifest.admissionGroups).toBe(67);
+    expect(manifest.groups).toHaveLength(132);
+    expect(manifest.groups.filter((g) => g.bank === 'job')).toHaveLength(65);
+    expect(manifest.groups.filter((g) => g.bank === 'admission')).toHaveLength(67);
     const slugs = manifest.groups.map((g) => g.slug);
-    expect(new Set(slugs).size).toBe(105);
+    expect(new Set(slugs).size).toBe(132);
     for (const g of manifest.groups) {
       expect(g.file).toBe(`${g.slug}.json`);
       expect(g.count).toBeGreaterThan(0);
@@ -71,11 +71,11 @@ describe('practice question chunks (29 Nov 2026)', () => {
     expect(PRACTICE_LIVE.admissionGroups).toBe(manifest.admissionGroups);
   });
 
-  it('105 chunk files exist, parse, and sum to the manifest totals', () => {
+  it('132 chunk files exist, parse, and sum to the manifest totals', () => {
     const manifest = readManifest();
     const files = readdirSync(CHUNKS_DIR.pathname).filter((f) => f.endsWith('.json')).sort();
-    // 105 chunks + manifest.json
-    expect(files).toHaveLength(106);
+    // 132 chunks + manifest.json
+    expect(files).toHaveLength(133);
     let jobTotal = 0;
     let admissionTotal = 0;
     for (const g of manifest.groups) {
@@ -91,8 +91,8 @@ describe('practice question chunks (29 Nov 2026)', () => {
       if (g.bank === 'job') jobTotal += g.count;
       else admissionTotal += g.count;
     }
-    expect(jobTotal).toBe(8244);
-    expect(admissionTotal).toBe(1174);
+    expect(jobTotal).toBe(11522);
+    expect(admissionTotal).toBe(11948);
   });
 
   it('every question has the practice schema, a unique id, and a real key + explanation', () => {
@@ -133,8 +133,8 @@ describe('practice question chunks (29 Nov 2026)', () => {
         seenContent.add(contentKey);
       }
     }
-    expect(seenIds.size).toBe(9418);
-    expect(seenContent.size).toBe(9418);
+    expect(seenIds.size).toBe(23470);
+    expect(seenContent.size).toBe(23470);
   });
 
   it('no chunk labels a draft verified: no "যাচাইকৃত", no verdict field, no Verified label', () => {
@@ -157,8 +157,8 @@ describe('practice question chunks (29 Nov 2026)', () => {
 
   it('practiceGroupsFor filters by bank', () => {
     const manifest = readManifest();
-    expect(practiceGroupsFor(manifest, 'job')).toHaveLength(49);
-    expect(practiceGroupsFor(manifest, 'admission')).toHaveLength(56);
+    expect(practiceGroupsFor(manifest, 'job')).toHaveLength(65);
+    expect(practiceGroupsFor(manifest, 'admission')).toHaveLength(67);
     expect(practiceGroupsFor(manifest, 'job').every((g) => g.bank === 'job')).toBe(true);
     expect(practiceGroupsFor(manifest, 'admission').every((g) => g.bank === 'admission')).toBe(true);
   });
