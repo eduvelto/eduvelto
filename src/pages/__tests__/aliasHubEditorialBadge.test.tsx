@@ -98,14 +98,14 @@ describe('alias tool hubs carry the EditorialBadge (28 Nov 2026)', () => {
   }
 });
 
-describe('LibraryPage states Class 6–8 books have not arrived (28 Nov 2026)', () => {
-  it('shows the sentence in Bangla', async () => {
+describe('LibraryPage no longer states Class 6–8 books have not arrived (5 Dec 2026)', () => {
+  it('does not show the old sentence in Bangla', async () => {
     const html = await renderPage('library', 'bn');
-    expect(html).toContain('শ্রেণি ৬–৮-এর বই এখনো লাইব্রেরিতে আসেনি।');
+    expect(html).not.toContain('শ্রেণি ৬–৮-এর বই এখনো লাইব্রেরিতে আসেনি।');
   });
 
-  it('shows the sentence in English', async () => {
+  it('does not show the old sentence in English', async () => {
     const html = await renderPage('library', 'en');
-    expect(html).toContain('Class 6–8 books have not arrived in the library yet.');
+    expect(html).not.toContain('Class 6–8 books have not arrived in the library yet.');
   });
 });

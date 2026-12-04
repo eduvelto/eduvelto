@@ -24,8 +24,9 @@
 //
 // Class filter (owner brief 21 Nov 13:20): the dropdown lists EVERY class
 // level first (level:<slug> options from lib/classLevels, including
-// Class 1–5 and Class 6–8 with zero books) plus raw extras found in live
-// data. A level with no books shows an honest coming-soon card, never
+// Class 1–5 with zero books) plus raw extras found in live
+// data. (Class 6–8 had zero books until 12 Class 8 books landed
+// 5 Dec 2026.) A level with no books shows an honest coming-soon card, never
 // fake books. Deep links (?q=, ?type=, ?class=, ?dept=) from the homepage
 // and class dashboards initialise the filters.
 // (ui/premium-polish: filter card, book cards, skeletons, retry on error.)
@@ -107,8 +108,9 @@ export default function LibraryPage() {
   // The level behind the selected class option, if any — used for the
   // honest coming-soon empty state (never fake books).
   const selectedLevel = levelOfClassFilter(classFilter);
-  // Levels with no books yet (Class 1–5, Class 6–8): no server query —
-  // the coming-soon card is the whole result.
+  // Levels with no books yet (Class 1–5): no server query —
+  // the coming-soon card is the whole result. (Class 6–8 had no
+  // books until 5 Dec 2026, when 12 Class 8 books landed.)
   const levelEmpty = !!selectedLevel && !selectedLevel.educationType;
 
   // Translate the class filter into server-side BookFilters. A level with
@@ -220,7 +222,7 @@ export default function LibraryPage() {
   }, [searching]);
 
   // Class options list levels that have live books. A level with no
-  // educationType and no classLevels (Class 6–8 today) has zero books
+  // educationType and no classLevels (Class 1–5) has zero books
   // and is hidden from the filter (28 Nov 2026 AdSense cleanup) —
   // levels are offered as `level:<slug>` options; any extra classLevel
   // found in live data that no level covers stays as a raw option.
@@ -303,16 +305,9 @@ export default function LibraryPage() {
           en: 'Syllabus review of the library books is in progress — no book is syllabus-verified yet. Use the questions for practice and check them against your exam syllabus.',
         })}
       </AlertBox>
-      {/* 28 Nov 2026 (SEO/meta batch): say plainly, on the page
-          itself, that Class 6–8 books have not arrived in the
-          library yet — the syllabus banner above does not say it,
-          and the class filter alone does not either. */}
-      <p style={{ margin: '0 0 16px', fontSize: 15, lineHeight: 1.7 }}>
-        {t({
-          bn: 'শ্রেণি ৬–৮-এর বই এখনো লাইব্রেরিতে আসেনি।',
-          en: 'Class 6–8 books have not arrived in the library yet.',
-        })}
-      </p>
+      {/* 5 Dec 2026 (library rollout): the 28 Nov sentence saying
+          Class 6–8 books had not arrived was removed — 12 Class 8
+          books are live in the library now. */}
       {/* Audit m04 (24 Nov 2026): skeletons alone read as "not
           built yet" — say plainly that the library is loading. */}
       {loading && pages.length === 0 && !error && !levelEmpty ? (
