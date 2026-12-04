@@ -1069,6 +1069,32 @@ export function getToolPaths(source) {
   return paths;
 }
 
+/** Practice-group page paths (Question SEO Phase B, 4 Dec 2026):
+ *  one `/jobs/practice-drafts/<slug>` per job group and one
+ *  `/admissions/practice-drafts/<slug>` per admission group, parsed
+ *  from the COMMITTED src/lib/practiceGroupSeo.ts source (the
+ *  `slug: "...", bank: "..."` pair at the head of each generated
+ *  table entry). Parse the TS source — do NOT read the uncommitted
+ *  manifest; the sitemap-drift test derives the same set from the
+ *  same committed file. A future group adds its pages automatically
+ *  — no prerender-list edit per group. Never invents a path: only
+ *  slugs actually present in the source. The hubs themselves live in
+ *  PRERENDER_STATIC_PATHS; this returns the group pages only. */
+export function getPracticeGroupPaths(source) {
+  const paths = [];
+  const seen = new Set();
+  const re = /\{\s*slug:\s*"([^"]+)",\s*bank:\s*"(job|admission)"/g;
+  let m;
+  while ((m = re.exec(source)) !== null) {
+    const groupPath = m[2] === 'job' ? `/jobs/practice-drafts/${m[1]}` : `/admissions/practice-drafts/${m[1]}`;
+    if (!seen.has(groupPath)) {
+      seen.add(groupPath);
+      paths.push(groupPath);
+    }
+  }
+  return paths;
+}
+
 /** Prerender cap for dictionary word pages (owner decision, 1 Dec 2026
  *  — file-limit approach (a)): only the FIRST 5,000 word pages in
  *  data-file order (the most frequent words) get prerendered HTML +
@@ -2026,6 +2052,23 @@ async function main() {
   } catch (err) {
     console.warn(`WARN: could not derive tool paths: ${err.message}`);
   }
+  // --- Practice-group paths (Question SEO Phase B, 4 Dec 2026) ---
+  // Derived from the committed practice-group table
+  // (src/lib/practiceGroupSeo.ts) — one page per group. They join
+  // the static-pages loop below, so they are prerendered + sitemapped
+  // like every other public page. A future group adds its pages
+  // automatically — no prerender-list edit per group. No question
+  // content goes into __INITIAL_DATA__ (standing rule in the header
+  // above: never lesson/question content) — the questions still load
+  // client-side via chunk fetch, as today.
+  let practiceGroupPaths = [];
+  try {
+    const practiceGroupSource = readFileSync(join(root, 'src/lib/practiceGroupSeo.ts'), 'utf8');
+    practiceGroupPaths = getPracticeGroupPaths(practiceGroupSource);
+    console.log(`Practice groups: ${practiceGroupPaths.length} paths`);
+  } catch (err) {
+    console.warn(`WARN: could not derive practice-group paths: ${err.message}`);
+  }
   // --- Converter pair sitemap paths (28 Nov 2026, owner safety
   //  rule 4) --- Derived from the lifeConverters source of truth
   //  (src/lib/lifeConverters.ts) — ONLY the genuinely useful pairs
@@ -2071,7 +2114,7 @@ async function main() {
     console.warn(`WARN: could not derive dictionary word paths: ${err.message}`);
   }
 
-  const staticPaths = [...PRERENDER_STATIC_PATHS, ...academicPracticePaths, ...toolPaths, ...dictionaryWordPaths];
+  const staticPaths = [...PRERENDER_STATIC_PATHS, ...academicPracticePaths, ...toolPaths, ...dictionaryWordPaths, ...practiceGroupPaths];
   const slice = parseSlice(process.env.PRERENDER_SLICE);
   const inSlice = (i) => !slice || i % slice.of === slice.at;
   if (slice) console.log(`Prerender slice ${slice.at}/${slice.of} (memory workaround — sitemap still written in full)`);
@@ -2160,8 +2203,10 @@ async function main() {
   // staticPaths = PRERENDER_STATIC_PATHS + the derived Academic
   // practice paths (hub + subjects + chapters) + the derived tool
   // paths (hub + tools) + the derived dictionary word paths
-  // (1,000 word pages, 30 Nov 2026). Converter pair paths are NOT
-  // in staticPaths — they are sitemap-only and never prerendered.
+  // (1,000 word pages, 30 Nov 2026) + the derived practice-group
+  // paths (Question SEO Phase B, 4 Dec 2026). Converter pair paths
+  // are NOT in staticPaths — they are sitemap-only and never
+  // prerendered.
   // Phased 8-language rollout (28 Nov 2026): PHASED_BARE_PATHS
   // (homepage, tools hub, /free-quiz, /about, /support, /contact +
   // the top-20 tool pages) render in all 8 PHASED_LANGS; everything

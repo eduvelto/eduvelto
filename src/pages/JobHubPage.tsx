@@ -56,6 +56,7 @@ import {
   type JobTabSlug,
 } from '../lib/jobExams';
 import { jobSubjectsForExam } from '../lib/jobContent';
+import { PRACTICE_GROUPS, practiceGroupPath } from '../lib/practiceGroupSeo';
 
 /** Honest empty copy per content tab — no fake readiness anywhere. */
 const TAB_EMPTY: Record<Exclude<JobTabSlug, 'home'>, { bn: string; en: string; noteBn: string; noteEn: string }> = {
@@ -289,6 +290,24 @@ export default function JobHubPage() {
   useNotFoundMeta(lang === 'bn' ? 'পরীক্ষা পাওয়া যায়নি — Eduvelto' : 'Exam not found — Eduvelto', !def);
   const activeTab: JobTabSlug = isJobTabSlug(tab) ? tab : 'home';
   const pattern = def ? EXAM_PATTERNS[def.slug] : undefined;
+  // Question SEO Phase B (4 Dec 2026): this exam's practice groups
+  // (from the committed table) — the practice-drafts card below links
+  // each one. Hub slug → table exam: primary-teacher → primary,
+  // grade-11-20 → grade11-20; the rest match. Exams with no groups
+  // (dgfood, bpsc-non-cadre, …) and the shared pool (no hub page)
+  // simply render no group links.
+  const practiceExam =
+    def?.slug === 'primary-teacher'
+      ? 'primary'
+      : def?.slug === 'grade-11-20'
+        ? 'grade11-20'
+        : def?.slug;
+  const practiceGroups = practiceExam
+    ? PRACTICE_GROUPS.filter((g) => g.bank === 'job' && g.exam === practiceExam)
+    : [];
+  // Group pages exist in bn/en only (the only hreflang alternates) —
+  // any other selected language links to the Bangla page.
+  const practiceLang: 'bn' | 'en' = lang === 'en' ? 'en' : 'bn';
   // Step 6 — canonical subject list. Takes the raw param (not
   // def.slug): the lib returns [] — never throws — for unknown slugs,
   // and this line runs before the !def early return below.
@@ -605,6 +624,18 @@ export default function JobHubPage() {
                     <Link to="/jobs/practice-drafts" style={{ fontWeight: 600 }}>
                       {t({ bn: 'অনুশীলন শুরু করুন →', en: 'Start practice →' })}
                     </Link>
+                    {practiceGroups.length > 0 ? (
+                      <p style={{ margin: '10px 0 0', color: 'var(--muted)', fontSize: 14, lineHeight: 1.9 }}>
+                        {practiceGroups.map((g, i) => (
+                          <span key={g.slug}>
+                            {i > 0 ? ' · ' : null}
+                            <Link to={practiceGroupPath(g.slug, 'job', practiceLang)} style={{ fontWeight: 600 }}>
+                              {t({ bn: g.subjectBn, en: g.subjectEn })}
+                            </Link>
+                          </span>
+                        ))}
+                      </p>
+                    ) : null}
                   </Card>
                 </Reveal>
               </div>

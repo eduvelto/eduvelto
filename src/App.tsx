@@ -693,6 +693,12 @@ export default function App() {
             the full Admission draft bank (1,097 incl. 120 Nursing) as
             PRACTICE — login-free, static chunks, never Verified. */}
         <Route path="admissions/practice-drafts" element={<PracticeDraftsPage bank="admission" />} />
+        {/* Question SEO Phase B (4 Dec 2026): per-group pages —
+            /admissions/practice-drafts/:group renders the same page
+            with the group preselected from the URL, so each group has
+            its own prerendered page + sitemap URL. Static route ranks
+            above the :institution/:unit param route below. */}
+        <Route path="admissions/practice-drafts/:group" element={<PracticeDraftsPage bank="admission" />} />
         {/* Nursing practice mock (BNMC pattern, owner order 29 Nov
             2026, 22:50): /admissions/nursing/mock?course=bsc|diploma.
             Static route ranks above the :institution/:unit param
@@ -736,6 +742,12 @@ export default function App() {
             static chunks, never Verified. Static route, before
             /jobs/:exam/:tab below. */}
         <Route path="jobs/practice-drafts" element={<PracticeDraftsPage bank="job" />} />
+        {/* Question SEO Phase B (4 Dec 2026): per-group pages —
+            /jobs/practice-drafts/:group renders the same page with the
+            group preselected from the URL, so each group has its own
+            prerendered page + sitemap URL. Static route, before
+            /jobs/:exam/:tab below. */}
+        <Route path="jobs/practice-drafts/:group" element={<PracticeDraftsPage bank="job" />} />
         <Route path="jobs/syllabus-mock" element={<SyllabusMockPage />} />
         <Route path="jobs/syllabus-mock/:exam" element={<SyllabusMockPage />} />
         <Route path="jobs/common" element={<JobsCommonPage />} />

@@ -5,6 +5,7 @@
 // matcher — the redirect fires first).
 import { describe, expect, it } from 'vitest';
 import { isKnownRoute, onRequest } from '../../../functions/[[path]].js';
+import { PRACTICE_GROUPS } from '../practiceGroupSeo';
 
 function mockContext(url: string) {
   return {
@@ -286,5 +287,61 @@ describe('removed /games/life 301s to /games/amar-jibon (life-sim rebuild, 2 Dec
     const res = await onRequest(mockContext('https://eduvelto.com/bn/games/life?x=1'));
     expect(res.status).toBe(301);
     expect(res.headers.get('Location')).toBe('https://eduvelto.com/bn/games/amar-jibon?x=1');
+  });
+});
+
+describe('practice-group pages — matcher parity (Question SEO Phase B, 4 Dec 2026)', () => {
+  it('every table group is a known route (bn + en)', () => {
+    for (const g of PRACTICE_GROUPS) {
+      const hub = g.bank === 'job' ? 'jobs' : 'admissions';
+      expect(isKnownRoute(`/bn/${hub}/practice-drafts/${g.slug}`)).toBe(true);
+      expect(isKnownRoute(`/en/${hub}/practice-drafts/${g.slug}`)).toBe(true);
+    }
+  });
+
+  it('unknown group slugs — and a slug from the other bank — are unknown', () => {
+    expect(isKnownRoute('/bn/jobs/practice-drafts/no-such-group')).toBe(false);
+    expect(isKnownRoute('/bn/admissions/practice-drafts/no-such-group')).toBe(false);
+    expect(isKnownRoute('/bn/admissions/practice-drafts/job-bcs-bangla')).toBe(false);
+    expect(isKnownRoute('/bn/jobs/practice-drafts/admission-du-bangla')).toBe(false);
+    // The hubs themselves stay known.
+    expect(isKnownRoute('/bn/jobs/practice-drafts')).toBe(true);
+    expect(isKnownRoute('/bn/admissions/practice-drafts')).toBe(true);
+  });
+
+  it('an unknown group URL serves 404 + noindex, not the shell', async () => {
+    const res = await onRequest(mockContext('https://eduvelto.com/bn/jobs/practice-drafts/no-such-group'));
+    expect(res.status).toBe(404);
+    expect(res.headers.get('X-Robots-Tag')).toBe('noindex');
+  });
+
+  it('a known group URL serves its prerender file, not the shell', async () => {
+    const prerenderBody = '<html>prerendered group page</html>';
+    const ctx = {
+      request: { url: 'https://eduvelto.com/bn/jobs/practice-drafts/job-bcs-bangla', headers: { get: () => '' }, cf: {} },
+      env: {
+        ASSETS: {
+          fetch: async (u: URL) => {
+            if (String(u).endsWith('/jobs/practice-drafts/job-bcs-bangla/index.html')) {
+              return new Response(prerenderBody, { status: 200 });
+            }
+            if (String(u).endsWith('/index.html')) {
+              return new Response('<html>shell</html>', { status: 200 });
+            }
+            return new Response('not found', { status: 404 });
+          },
+        },
+      },
+    } as any;
+    const res = await onRequest(ctx);
+    expect(res.status).toBe(200);
+    expect(await res.text()).toBe(prerenderBody);
+  });
+
+  it('the generic jobs/admissions fall-throughs still work', () => {
+    expect(isKnownRoute('/bn/jobs/bcs/mocks')).toBe(true);
+    expect(isKnownRoute('/bn/jobs/bcs')).toBe(true);
+    expect(isKnownRoute('/bn/admissions/du/ka')).toBe(true);
+    expect(isKnownRoute('/bn/admissions/national-university/science')).toBe(true);
   });
 });

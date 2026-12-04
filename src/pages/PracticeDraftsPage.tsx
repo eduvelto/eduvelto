@@ -17,107 +17,122 @@
 // page links to the recent & most repeated collection
 // (/jobs/recent-repeated).
 //
-// Answering is local-only (useState): tap an option to reveal the
-// key + explanation. Nothing is submitted, scored, or stored, and
-// no result is ever called verified. Options are served in their
-// stored bank order — never shuffled.
+// Question SEO Phase B (4 Dec 2026): each group has its own pretty
+// URL (/jobs/practice-drafts/:group, /admissions/practice-drafts/:group)
+// with per-group SEO from the committed practice-group table. The
+// exam/subject chips are real <Link>s to those URLs and are derived
+// from the table synchronously (no fetch), so the prerendered HTML
+// contains the real navigation. The questions still load client-side
+// via loadPracticeChunk, as before — question text stays out of the
+// prerendered HTML (prerender.mjs standing rule: never
+// lesson/question content in __INITIAL_DATA__).
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, Navigate, useLocation, useParams } from 'react-router-dom';
 import { PageShell } from '../components/PageShell';
 import { AlertBox, Button, Card, Chip, LinkButton } from '../components/ui';
 import { useLanguage } from '../i18n/LanguageContext';
+import { loadPracticeChunk, type PracticeChunk } from '../lib/practiceQuestionChunks';
 import {
-  loadPracticeChunk,
-  loadPracticeManifest,
-  practiceGroupsFor,
-  type PracticeChunk,
-  type PracticeManifest,
-} from '../lib/practiceQuestionChunks';
+  PRACTICE_GROUPS,
+  practiceGroupPath,
+  type PracticeGroupSeo,
+} from '../lib/practiceGroupSeo';
 
 const PAGE_SIZE = 50;
 
 export default function PracticeDraftsPage({ bank }: { bank: 'job' | 'admission' }) {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const location = useLocation();
-  const [manifest, setManifest] = useState<PracticeManifest | null>(null);
-  const [loadError, setLoadError] = useState(false);
-  const [exam, setExam] = useState<string | null>(null);
-  const [groupSlug, setGroupSlug] = useState<string | null>(null);
+  const { group: groupParam } = useParams<{ group?: string }>();
+  // Group pages exist in bn/en only (the only hreflang alternates) —
+  // any other selected language links to the Bangla page.
+  const pageLang: 'bn' | 'en' = lang === 'en' ? 'en' : 'bn';
+
+  // SSR-safe navigation: the exam/subject lists come from the
+  // COMMITTED practice-group table (synchronous, no fetch), so the
+  // prerendered HTML contains the real navigation. The questions
+  // still load via loadPracticeChunk (client-side, as before).
+  const tableGroups = useMemo(() => PRACTICE_GROUPS.filter((g) => g.bank === bank), [bank]);
+  const exams = useMemo(() => {
+    const seen: Array<{ exam: string; examBn: string; examEn: string }> = [];
+    for (const g of tableGroups) {
+      if (!seen.some((e) => e.exam === g.exam))
+        seen.push({ exam: g.exam, examBn: g.examBn, examEn: g.examEn });
+    }
+    return seen;
+  }, [tableGroups]);
+
+  // The :group param wins over ?group= — and over the hub default.
+  // A slug from the OTHER bank is unknown here (slugs are globally
+  // unique), so it renders the hub with a not-found note, never a
+  // fake group page; resolveRouteSeo returns null for it (noindex).
+  const routeGroup: PracticeGroupSeo | undefined =
+    groupParam === undefined ? undefined : tableGroups.find((g) => g.slug === groupParam);
+  const unknownGroup = groupParam !== undefined && routeGroup === undefined;
+
+  // Legacy ?group= / ?exam= deep-links (hub route only): redirect to
+  // the pretty group URL, so the canonical always points there.
+  const legacyTarget = useMemo(() => {
+    if (groupParam !== undefined) return null;
+    const params = new URLSearchParams(location.search);
+    const wantGroup = params.get('group');
+    if (wantGroup) {
+      const g = tableGroups.find((g) => g.slug === wantGroup);
+      if (g) return practiceGroupPath(g.slug, bank, pageLang);
+    }
+    const wantExam = params.get('exam');
+    if (wantExam) {
+      const g = tableGroups.find((g) => g.exam === wantExam);
+      if (g) return practiceGroupPath(g.slug, bank, pageLang);
+    }
+    return null;
+  }, [groupParam, location.search, tableGroups, bank, pageLang]);
+
+  // Active group: the :group page, else the hub default (first group
+  // of the first exam). The exam chips link to the exam's first group,
+  // so the exam selection always follows the URL — no local state.
+  const activeGroup = routeGroup ?? tableGroups[0] ?? null;
+  const activeSlug = legacyTarget !== null ? null : (activeGroup?.slug ?? null);
+  const examGroups = useMemo(
+    () => (activeGroup === null ? [] : tableGroups.filter((g) => g.exam === activeGroup.exam)),
+    [tableGroups, activeGroup],
+  );
+
   const [chunk, setChunk] = useState<PracticeChunk | null>(null);
   const [chunkError, setChunkError] = useState(false);
   const [answered, setAnswered] = useState<Record<string, string>>({});
   const [shown, setShown] = useState(PAGE_SIZE);
 
-  const isJob = bank === 'job';
-  useEffect(() => {
-    setLoadError(false);
-    loadPracticeManifest()
-      .then((m) => setManifest(m))
-      .catch(() => setLoadError(true));
-  }, []);
-
-  const groups = useMemo(
-    () => (manifest === null ? [] : practiceGroupsFor(manifest, bank)),
-    [manifest, bank],
-  );
-  const exams = useMemo(() => {
-    const seen: Array<{ exam: string; examBn: string }> = [];
-    for (const g of groups) {
-      if (!seen.some((e) => e.exam === g.exam)) seen.push({ exam: g.exam, examBn: g.examBn });
-    }
-    return seen;
-  }, [groups]);
-
-  // Deep-link: ?exam=<exam-slug> or ?group=<group-slug> preselects.
-  useEffect(() => {
-    if (groups.length === 0) return;
-    const params = new URLSearchParams(location.search);
-    const wantGroup = params.get('group');
-    const wantExam = params.get('exam');
-    if (wantGroup && groups.some((g) => g.slug === wantGroup)) {
-      const g = groups.find((g) => g.slug === wantGroup)!;
-      setExam(g.exam);
-      setGroupSlug(g.slug);
-      return;
-    }
-    if (wantExam && groups.some((g) => g.exam === wantExam)) {
-      setExam(wantExam);
-      setGroupSlug(groups.find((g) => g.exam === wantExam)!.slug);
-      return;
-    }
-    if (exam === null) {
-      setExam(groups[0].exam);
-      setGroupSlug(groups[0].slug);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [groups]);
-
   // Load the selected group chunk.
   useEffect(() => {
-    if (!groupSlug) return;
+    if (!activeSlug) return;
     setChunk(null);
     setChunkError(false);
     setAnswered({});
     setShown(PAGE_SIZE);
-    loadPracticeChunk(groupSlug)
+    loadPracticeChunk(activeSlug)
       .then((c) => setChunk(c))
       .catch(() => setChunkError(true));
-  }, [groupSlug]);
+  }, [activeSlug]);
 
-  const examGroups = useMemo(
-    () => (exam === null ? [] : groups.filter((g) => g.exam === exam)),
-    [groups, exam],
-  );
   const visible = useMemo(() => (chunk === null ? [] : chunk.questions.slice(0, shown)), [chunk, shown]);
 
-  function pickExam(next: string) {
-    setExam(next);
-    const first = groups.find((g) => g.exam === next);
-    setGroupSlug(first ? first.slug : null);
-  }
-
+  const isJob = bank === 'job';
   const titleBn = isJob ? 'চাকরি পরীক্ষার অনুশীলন প্রশ্ন' : 'ভর্তি পরীক্ষার অনুশীলন প্রশ্ন';
   const titleEn = isJob ? 'Job Exam Practice Questions (Drafts)' : 'Admission Practice Questions (Drafts)';
+
+  if (legacyTarget !== null) return <Navigate to={legacyTarget} replace />;
+
+  const chipStyle = (selected: boolean): React.CSSProperties => ({
+    padding: '6px 12px',
+    borderRadius: 999,
+    cursor: 'pointer',
+    textDecoration: 'none',
+    color: 'inherit',
+    border: selected ? '2px solid var(--teal-text)' : '1px solid var(--hatch-widget-border)',
+    background: selected ? 'var(--teal-soft, #E3F2F0)' : 'transparent',
+    fontWeight: selected ? 700 : 400,
+  });
 
   return (
     <PageShell titleBn={titleBn} titleEn={titleEn} wide>
@@ -141,177 +156,161 @@ export default function PracticeDraftsPage({ bank }: { bank: 'job' | 'admission'
         </LinkButton>
       </p>
 
-      {loadError ? (
+      {unknownGroup ? (
         <AlertBox tone="info">
           {t({
-            bn: 'প্রশ্ন লোড করা যায়নি — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।',
-            en: 'The questions could not be loaded — check your connection and try again.',
+            bn: 'এই বিষয়টি পাওয়া যায়নি — নিচের বিষয়গুলো থেকে বেছে নিন।',
+            en: 'This subject was not found — please choose from the subjects below.',
           })}
-          <p style={{ margin: '8px 0 0' }}>
-            <Button
-              variant="primary"
-              onClick={() => {
-                setLoadError(false);
-                loadPracticeManifest()
-                  .then((m) => setManifest(m))
-                  .catch(() => setLoadError(true));
-              }}
-            >
-              {t({ bn: 'আবার চেষ্টা করুন', en: 'Try again' })}
-            </Button>
-          </p>
         </AlertBox>
-      ) : manifest === null ? (
+      ) : null}
+
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, margin: '16px 0 8px' }}>
+        {exams.map((e) => {
+          const first = tableGroups.find((g) => g.exam === e.exam);
+          return (
+            <Link
+              key={e.exam}
+              to={first ? practiceGroupPath(first.slug, bank, pageLang) : isJob ? '/jobs/practice-drafts' : '/admissions/practice-drafts'}
+              style={chipStyle(activeGroup !== null && activeGroup.exam === e.exam)}
+            >
+              {t({ bn: e.examBn, en: e.examEn })}
+            </Link>
+          );
+        })}
+      </div>
+
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, margin: '0 0 16px' }}>
+        {examGroups.map((g) => (
+          <Link
+            key={g.slug}
+            to={practiceGroupPath(g.slug, bank, pageLang)}
+            style={chipStyle(g.slug === activeSlug)}
+          >
+            {t({ bn: `${g.subjectBn}`, en: `${g.subjectEn}` })}
+          </Link>
+        ))}
+      </div>
+
+      {activeGroup ? (
+        <h2 className="ev-section-h2">
+          {t({ bn: `${activeGroup.examBn} — ${activeGroup.subjectBn}`, en: `${activeGroup.examEn} — ${activeGroup.subjectEn}` })}
+        </h2>
+      ) : null}
+
+      {chunkError ? (
+        <AlertBox tone="info">
+          {t({
+            bn: 'এই বিষয়ের প্রশ্ন লোড করা যায়নি — আবার চেষ্টা করুন।',
+            en: 'This subject could not be loaded — please try again.',
+          })}
+        </AlertBox>
+      ) : chunk === null ? (
         <p style={{ lineHeight: 1.8, color: 'var(--ink-soft)' }}>
           {t({ bn: 'প্রশ্ন লোড হচ্ছে…', en: 'Loading questions…' })}
         </p>
       ) : (
         <>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, margin: '16px 0 8px' }}>
-            {exams.map((e) => (
-              <button
-                key={e.exam}
-                type="button"
-                onClick={() => pickExam(e.exam)}
-                style={{
-                  padding: '6px 12px',
-                  borderRadius: 999,
-                  cursor: 'pointer',
-                  border: exam === e.exam ? '2px solid var(--teal-text)' : '1px solid var(--hatch-widget-border)',
-                  background: exam === e.exam ? 'var(--teal-soft, #E3F2F0)' : 'transparent',
-                  fontWeight: exam === e.exam ? 700 : 400,
-                }}
-              >
-                {t({ bn: e.examBn, en: e.exam })}
-              </button>
-            ))}
-          </div>
-
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, margin: '0 0 16px' }}>
-            {examGroups.map((g) => (
-              <button
-                key={g.slug}
-                type="button"
-                onClick={() => setGroupSlug(g.slug)}
-                style={{
-                  padding: '6px 12px',
-                  borderRadius: 999,
-                  cursor: 'pointer',
-                  border: groupSlug === g.slug ? '2px solid var(--teal-text)' : '1px solid var(--hatch-widget-border)',
-                  background: groupSlug === g.slug ? 'var(--teal-soft, #E3F2F0)' : 'transparent',
-                  fontWeight: groupSlug === g.slug ? 700 : 400,
-                }}
-              >
-                {t({ bn: `${g.subjectBn}`, en: `${g.subject}` })}
-              </button>
-            ))}
-          </div>
-
-          {chunkError ? (
-            <AlertBox tone="info">
-              {t({
-                bn: 'এই বিষয়ের প্রশ্ন লোড করা যায়নি — আবার চেষ্টা করুন।',
-                en: 'This subject could not be loaded — please try again.',
-              })}
-            </AlertBox>
-          ) : chunk === null ? (
-            <p style={{ lineHeight: 1.8, color: 'var(--ink-soft)' }}>
-              {t({ bn: 'প্রশ্ন লোড হচ্ছে…', en: 'Loading questions…' })}
-            </p>
-          ) : (
-            <>
-              <p style={{ color: 'var(--ink-soft)', lineHeight: 1.8 }}>
-                {t({
-                  bn: `${chunk.examBn} — ${chunk.subjectBn}। প্রতিটি প্রশ্নে একটি বিকল্প চাপলে উত্তর দেখাবে।`,
-                  en: `${chunk.examBn} — ${chunk.subject}. Tap an option on any question to reveal its answer.`,
-                })}
-              </p>
-              {visible.map((q, i) => {
-                const picked = answered[q.id];
-                const revealed = picked !== undefined;
-                return (
-                  <Card key={q.id} style={{ marginBottom: 12 }}>
-                    <p style={{ margin: '0 0 6px', lineHeight: 1.8 }}>
-                      <strong>{i + 1}. </strong>
-                      {q.questionText}
-                    </p>
-                    <ol type="A" style={{ margin: '0 0 8px', paddingLeft: 0, lineHeight: 1.9, listStyle: 'none' }}>
-                      {q.options.map((o) => {
-                        const isPicked = picked === o.letter;
-                        const isCorrect = o.letter === q.correctLetter;
-                        const style: React.CSSProperties = {
-                          margin: '4px 0',
-                          padding: '6px 10px',
-                          borderRadius: 8,
-                          border: '1px solid var(--hatch-widget-border)',
-                          cursor: revealed ? 'default' : 'pointer',
-                          background: revealed
-                            ? isCorrect
-                              ? 'var(--teal-soft, #E3F2F0)'
-                              : isPicked
-                                ? '#FBEAEA'
-                                : 'transparent'
-                            : 'transparent',
-                          fontWeight: revealed && (isCorrect || isPicked) ? 700 : 400,
-                        };
-                        return (
-                          <li key={o.letter} style={style} onClick={() => !revealed && setAnswered((prev) => ({ ...prev, [q.id]: o.letter }))}>
-                            <strong>{o.letter}. </strong>
-                            {o.text}
-                            {revealed && isCorrect ? ` — ${t({ bn: 'সঠিক উত্তর', en: 'Correct answer' })}` : ''}
-                            {revealed && isPicked && !isCorrect ? ` — ${t({ bn: 'ভুল উত্তর', en: 'Wrong answer' })}` : ''}
-                          </li>
-                        );
-                      })}
-                    </ol>
-                    {revealed ? (
-                      <>
-                        <p style={{ margin: '0 0 4px', fontSize: 14, lineHeight: 1.8, color: 'var(--ink-soft)' }}>{q.explanation}</p>
-                        <p style={{ margin: '0 0 8px', fontSize: 13, lineHeight: 1.7, color: 'var(--muted-ivory)' }}>
-                          {t({
-                            bn: 'এই উত্তর ভুল হতে পারে।',
-                            en: 'This answer may be wrong.',
-                          })}
-                        </p>
-                        <p style={{ margin: 0 }}>
-                          <button
-                            type="button"
-                            onClick={() => setAnswered((prev) => {
-                              const next = { ...prev };
-                              delete next[q.id];
-                              return next;
-                            })}
-                            style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', color: 'var(--teal-text)', fontWeight: 600 }}
-                          >
-                            {t({ bn: 'আবার চেষ্টা করুন', en: 'Try again' })}
-                          </button>
-                        </p>
-                      </>
-                    ) : null}
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 8 }}>
-                      {q.topic ? <Chip>{q.topic}</Chip> : null}
-                      {q.difficulty ? <Chip>{t({ bn: `কাঠিন্য: ${q.difficulty}`, en: `Difficulty: ${q.difficulty}` })}</Chip> : null}
-                      {q.source ? <Chip className="ev-chip-wrap">{t({ bn: `উৎস: ${q.source}`, en: `Source: ${q.source}` })}</Chip> : null}
-                    </div>
-                  </Card>
-                );
-              })}
-              {chunk.questions.length > shown ? (
-                <p style={{ textAlign: 'center' }}>
-                  <Button variant="primary" onClick={() => setShown((n) => n + PAGE_SIZE)}>
-                    {t({
-                      bn: `আরও দেখুন`,
-                      en: `Show more`,
-                    })}
-                  </Button>
+          <p style={{ color: 'var(--ink-soft)', lineHeight: 1.8 }}>
+            {t({
+              bn: `${chunk.examBn} — ${chunk.subjectBn}। প্রতিটি প্রশ্নে একটি বিকল্প চাপলে উত্তর দেখাবে।`,
+              en: `${chunk.examBn} — ${chunk.subject}. Tap an option on any question to reveal its answer.`,
+            })}
+          </p>
+          {visible.map((q, i) => {
+            const picked = answered[q.id];
+            const revealed = picked !== undefined;
+            return (
+              <Card key={q.id} style={{ marginBottom: 12 }}>
+                <p style={{ margin: '0 0 6px', lineHeight: 1.8 }}>
+                  <strong>{i + 1}. </strong>
+                  {q.questionText}
                 </p>
-              ) : null}
-            </>
-          )}
+                <ol type="A" style={{ margin: '0 0 8px', paddingLeft: 0, lineHeight: 1.9, listStyle: 'none' }}>
+                  {q.options.map((o) => {
+                    const isPicked = picked === o.letter;
+                    const isCorrect = o.letter === q.correctLetter;
+                    const style: React.CSSProperties = {
+                      margin: '4px 0',
+                      padding: '6px 10px',
+                      borderRadius: 8,
+                      border: '1px solid var(--hatch-widget-border)',
+                      cursor: revealed ? 'default' : 'pointer',
+                      background: revealed
+                        ? isCorrect
+                          ? 'var(--teal-soft, #E3F2F0)'
+                          : isPicked
+                            ? '#FBEAEA'
+                            : 'transparent'
+                        : 'transparent',
+                      fontWeight: revealed && (isCorrect || isPicked) ? 700 : 400,
+                    };
+                    return (
+                      <li key={o.letter} style={style} onClick={() => !revealed && setAnswered((prev) => ({ ...prev, [q.id]: o.letter }))}>
+                        <strong>{o.letter}. </strong>
+                        {o.text}
+                        {revealed && isCorrect ? ` — ${t({ bn: 'সঠিক উত্তর', en: 'Correct answer' })}` : ''}
+                        {revealed && isPicked && !isCorrect ? ` — ${t({ bn: 'ভুল উত্তর', en: 'Wrong answer' })}` : ''}
+                      </li>
+                    );
+                  })}
+                </ol>
+                {revealed ? (
+                  <>
+                    <p style={{ margin: '0 0 4px', fontSize: 14, lineHeight: 1.8, color: 'var(--ink-soft)' }}>{q.explanation}</p>
+                    <p style={{ margin: '0 0 8px', fontSize: 13, lineHeight: 1.7, color: 'var(--muted-ivory)' }}>
+                      {t({
+                        bn: 'এই উত্তর ভুল হতে পারে।',
+                        en: 'This answer may be wrong.',
+                      })}
+                    </p>
+                    <p style={{ margin: 0 }}>
+                      <button
+                        type="button"
+                        onClick={() => setAnswered((prev) => {
+                          const next = { ...prev };
+                          delete next[q.id];
+                          return next;
+                        })}
+                        style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', color: 'var(--teal-text)', fontWeight: 600 }}
+                      >
+                        {t({ bn: 'আবার চেষ্টা করুন', en: 'Try again' })}
+                      </button>
+                    </p>
+                  </>
+                ) : null}
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 8 }}>
+                  {q.topic ? <Chip>{q.topic}</Chip> : null}
+                  {q.difficulty ? <Chip>{t({ bn: `কাঠিন্য: ${q.difficulty}`, en: `Difficulty: ${q.difficulty}` })}</Chip> : null}
+                  {q.source ? <Chip className="ev-chip-wrap">{t({ bn: `উৎস: ${q.source}`, en: `Source: ${q.source}` })}</Chip> : null}
+                </div>
+              </Card>
+            );
+          })}
+          {chunk.questions.length > shown ? (
+            <p style={{ textAlign: 'center' }}>
+              <Button variant="primary" onClick={() => setShown((n) => n + PAGE_SIZE)}>
+                {t({
+                  bn: `আরও দেখুন`,
+                  en: `Show more`,
+                })}
+              </Button>
+            </p>
+          ) : null}
         </>
       )}
 
       <p style={{ marginTop: 20 }}>
+        {routeGroup ? (
+          <>
+            <Link to={isJob ? '/jobs/practice-drafts' : '/admissions/practice-drafts'} style={{ fontWeight: 600 }}>
+              {isJob
+                ? t({ bn: '← অনুশীলন প্রশ্নে ফিরুন', en: '← Back to practice questions' })
+                : t({ bn: '← অনুশীলন প্রশ্নে ফিরুন', en: '← Back to practice questions' })}
+            </Link>
+            <br />
+          </>
+        ) : null}
         <Link to={isJob ? '/jobs' : '/admissions'} style={{ fontWeight: 600 }}>
           {isJob
             ? t({ bn: '← চাকরির প্রস্তুতিতে ফিরুন', en: '← Back to job preparation' })

@@ -31,6 +31,7 @@ import {
   getDictionaryWordPaths,
   getGuidePaths,
   getGuideSlugs,
+  getPracticeGroupPaths,
   getToolPaths,
   insertInitialDataScript,
   isPhasedPath,
@@ -43,6 +44,7 @@ import {
   safeJsonForInlineScript,
 } from '../../../scripts/prerender.mjs';
 import { CLASS_LEVELS, booksForClass, subjectsForClass } from '../classLevels';
+import { PRACTICE_GROUPS } from '../practiceGroupSeo';
 import { TOOLS_META } from '../toolsMeta';
 import { DICTIONARY_PRERENDER_LIMIT as TS_DICTIONARY_PRERENDER_LIMIT } from '../dictionary';
 import type { Book } from '../content';
@@ -75,6 +77,7 @@ describe('PRERENDER_STATIC_PATHS', () => {
     // practice paths) — they are prerendered + sitemapped via
     // getToolPaths(), not hand-listed in PRERENDER_STATIC_PATHS.
     const toolsSource = readFileSync(join(process.cwd(), 'src', 'lib', 'toolsMeta.ts'), 'utf8');
+    const practiceGroupSource = readFileSync(join(process.cwd(), 'src', 'lib', 'practiceGroupSeo.ts'), 'utf8');
     const academicFiles = readdirSync(join(process.cwd(), 'src', 'lib')).filter(
       (f) =>
         f.startsWith('publicAcademic') &&
@@ -89,6 +92,10 @@ describe('PRERENDER_STATIC_PATHS', () => {
       ...PRERENDER_STATIC_PATHS,
       ...getAcademicPracticePaths(academicSource),
       ...getToolPaths(toolsSource),
+      // Question SEO Phase B (4 Dec 2026): one prerendered + sitemapped
+      // page per practice group, derived from the committed table the
+      // same way prerender.mjs derives them.
+      ...getPracticeGroupPaths(practiceGroupSource),
       // World Dictionary (30 Nov 2026; Batch 02 + Batch 03 + Batch 04, 1 Dec 2026):
       // the FIRST 5,000 word pages (prerender cap, owner decision
       // 1 Dec 2026) are derived from the word batch JSONs the same way
@@ -807,6 +814,27 @@ describe('getToolPaths — 100-tools project (26 Nov 2026)', () => {
     ]) {
       expect(paths).toContain(`/tools/${slug}`);
     }
+  });
+});
+
+describe('getPracticeGroupPaths — Question SEO Phase B (4 Dec 2026)', () => {
+  it('derives one /jobs|admissions/practice-drafts/<slug> per table group', () => {
+    // Same source the prerender script reads (the committed table, NOT
+    // the uncommitted manifest). A future group adds its pages here
+    // automatically — no prerender-list edit per group.
+    const source = readFileSync(join(process.cwd(), 'src', 'lib', 'practiceGroupSeo.ts'), 'utf8');
+    const paths = getPracticeGroupPaths(source);
+    expect(paths).toHaveLength(PRACTICE_GROUPS.length);
+    expect(new Set(paths).size).toBe(paths.length);
+    for (const g of PRACTICE_GROUPS) {
+      const hub = g.bank === 'job' ? 'jobs' : 'admissions';
+      expect(paths).toContain(`/${hub}/practice-drafts/${g.slug}`);
+    }
+    expect(paths).toContain('/jobs/practice-drafts/job-bcs-bangla');
+    expect(paths).toContain('/admissions/practice-drafts/admission-du-bangla');
+    // Hubs are NOT in this list — they live in PRERENDER_STATIC_PATHS.
+    expect(paths).not.toContain('/jobs/practice-drafts');
+    expect(paths).not.toContain('/admissions/practice-drafts');
   });
 });
 

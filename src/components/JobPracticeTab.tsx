@@ -93,7 +93,7 @@ export default function JobPracticeTab({ def }: { def: JobExamDef }) {
             <Card>
               <div style={{ fontWeight: 700, color: '#142B3B', fontSize: 16 }}>{lang === 'bn' ? b.titleBn : b.titleEn}</div>
               <p style={{ margin: '6px 0 10px', color: '#57616A', fontSize: 14, lineHeight: 1.7 }}>
-                {t({ bn: `${b.questionCount}টি MCQ · ${b.kind === 'previous' ? 'বিগত প্রশ্নের সেট' : 'টপিকভিত্তিক অনুশীলন'} · টাইমার নেই`, en: `${b.questionCount} MCQs · ${b.kind === 'previous' ? 'Previous-question set' : 'Topic-wise practice'} · No timer` })}
+                {t({ bn: `${b.kind === 'previous' ? 'বিগত প্রশ্নের সেট' : 'টপিকভিত্তিক অনুশীলন'} · টাইমার নেই`, en: `${b.kind === 'previous' ? 'Previous-question set' : 'Topic-wise practice'} · No timer` })}
               </p>
               <LinkButton to={`/jobs/practice/${b.docId}`} variant="accent">
                 {t({ bn: 'অনুশীলন শুরু করুন →', en: 'Start practice →' })}

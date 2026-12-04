@@ -148,6 +148,22 @@ export default function JobsPage() {
             </LinkButton>
           </p>
         </Card>
+        {/* Question SEO Phase B (4 Dec 2026): the jobs hub links to the
+            practice-drafts hub — each exam's own groups are linked from
+            its exam hub page (JobHubPage). */}
+        <Card>
+          <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 16 }}>
+            {t({ bn: 'খসড়া প্রশ্নে অনুশীলন', en: 'Practice with Draft Questions' })}
+          </div>
+          <p style={{ margin: '6px 0 10px', color: 'var(--muted)', fontSize: 14, lineHeight: 1.7 }}>
+            {t({ bn: 'বিসিএস, ব্যাংক, প্রাথমিক শিক্ষক, এনটিআরসিএসহ খসড়া প্রশ্ন — উত্তর ও ব্যাখ্যাসহ, বিষয় অনুযায়ী।', en: 'Draft questions for BCS, Bank, Primary Teacher, NTRCA and more — with answers and explanations, by subject.' })}
+          </p>
+          <p style={{ margin: 0 }}>
+            <LinkButton to="/jobs/practice-drafts" variant="accent">
+              {t({ bn: 'অনুশীলন শুরু করুন →', en: 'Start practice →' })}
+            </LinkButton>
+          </p>
+        </Card>
       </div>
 
       {/* Phase 3 (25 Nov 2026): ৳149 suggestion-PDF card — UI-only

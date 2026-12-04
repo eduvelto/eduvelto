@@ -87,6 +87,7 @@ import {
   canonicalUrl,
   getAcademicPracticePaths,
   getDictionaryWordPaths,
+  getPracticeGroupPaths,
   getToolPaths,
   normalizeBooksFixture,
 } from '../../../scripts/prerender.mjs';
@@ -104,6 +105,8 @@ import {
   OG_IMAGE_HEIGHT,
 } from '../seo';
 import { JOB_EXAMS, JOB_TABS, jobExamBySlug, jobPatternStatus } from '../jobExams';
+import { PRACTICE_GROUPS, practiceGroupBySlug } from '../practiceGroupSeo';
+import { hreflangUrlsForPage } from '../langRouting';
 import { JOB_SUBJECTS, jobSubjectsForExam } from '../jobContent';
 import { NU_SYLLABUS_COMMON_SLUGS, nuSyllabusSubjectBySlug } from '../nuSyllabus';
 import { NU_GROUPS } from '../nuProfile';
@@ -966,12 +969,17 @@ describe('resolveRouteSeo — public routes', () => {
         ),
       ),
     ];
+    const practiceGroupSource = readFileSync(`${libDir}/practiceGroupSeo.ts`, 'utf8');
     const expected = [
       ...new Set([
         ...PRERENDER_STATIC_PATHS,
         ...getAcademicPracticePaths(academicSource),
         ...getToolPaths(toolsSource),
         ...getDictionaryWordPaths(wordsJson).slice(0, DICTIONARY_PRERENDER_LIMIT),
+        // Question SEO Phase B (4 Dec 2026): one sitemap loc per
+        // practice group, derived from the committed table the same
+        // way prerender.mjs derives them.
+        ...getPracticeGroupPaths(practiceGroupSource),
         ...books.map((b) => `/books/${b.id}`),
       ]),
     ].map((p) => canonicalUrl(p, 'bn'));
@@ -2539,5 +2547,85 @@ describe('bookSeoData (Phase 1, 25 Nov 2026)', () => {
     expect(bare.description).not.toContain('Chapters');
     expect(bare.description).not.toContain('Questions');
     expect(bare.canonical).toBe('https://eduvelto.com/bn/books/x-1');
+  });
+});
+
+describe('resolveRouteSeo — practice group pages (Question SEO Phase B, 4 Dec 2026)', () => {
+  function breadcrumbNames(seo: NonNullable<ReturnType<typeof resolveRouteSeo>>): string[] {
+    const list = (seo.jsonLd as Array<Record<string, unknown>>).find((o) => o['@type'] === 'BreadcrumbList');
+    expect(list).toBeDefined();
+    return ((list!['itemListElement'] as Array<Record<string, unknown>>).map((i) => i['name']) as string[]);
+  }
+
+  function jsonLdTypes(seo: NonNullable<ReturnType<typeof resolveRouteSeo>>): unknown[] {
+    return (seo.jsonLd as Array<Record<string, unknown>>).map((o) => o['@type']);
+  }
+
+  it.each([
+    ['job-bcs-bangla', 'job'],
+    ['admission-du-bangla', 'admission'],
+    ['job-primary-mathematics', 'job'],
+  ] as const)('resolves /%s in bn + en from the table', (slug, bank) => {
+    const group = practiceGroupBySlug(slug)!;
+    const hub = bank === 'job' ? 'jobs' : 'admissions';
+    for (const lang of ['bn', 'en'] as const) {
+      const seo = resolveRouteSeo(`/${hub}/practice-drafts/${slug}`, lang)!;
+      expect(seo, `${slug} ${lang}`).not.toBeNull();
+      expect(seo.title).toBe(lang === 'bn' ? group.titleBn : group.titleEn);
+      expect(seo.description).toBe(lang === 'bn' ? group.descriptionBn : group.descriptionEn);
+      expect(seo.description.length).toBeLessThanOrEqual(160);
+      expect(seo.canonical).toBe(`${SITE_URL}/${lang}/${hub}/practice-drafts/${slug}`);
+      // hreflang bn/en via the existing helpers, x-default → bn.
+      const hreflang = hreflangUrlsForPage(seo.canonical, lang);
+      expect(hreflang.bn).toBe(`${SITE_URL}/bn/${hub}/practice-drafts/${slug}`);
+      expect(hreflang.en).toBe(`${SITE_URL}/en/${hub}/practice-drafts/${slug}`);
+      expect(hreflang.xDefault).toBe(`${SITE_URL}/bn/${hub}/practice-drafts/${slug}`);
+      // Breadcrumb: Home > practice hub > exam > subject.
+      expect(breadcrumbNames(seo)).toEqual(
+        lang === 'bn'
+          ? ['হোম', 'অনুশীলন প্রশ্ন (খসড়া)', group.examBn, group.subjectBn]
+          : ['Home', 'Practice Questions (Drafts)', group.examEn, group.subjectEn],
+      );
+      // WebPage + BreadcrumbList ONLY — never QAPage/FAQPage: the
+      // answers are drafts that "may be wrong".
+      const types = jsonLdTypes(seo);
+      expect(types).toContain('WebPage');
+      expect(types).toContain('BreadcrumbList');
+      expect(types).not.toContain('QAPage');
+      expect(types).not.toContain('FAQPage');
+    }
+  });
+
+  it('every table group resolves (bn + en) with a unique title', () => {
+    const titles = new Set<string>();
+    for (const g of PRACTICE_GROUPS) {
+      const hub = g.bank === 'job' ? 'jobs' : 'admissions';
+      for (const lang of ['bn', 'en'] as const) {
+        const seo = resolveRouteSeo(`/${hub}/practice-drafts/${g.slug}`, lang);
+        expect(seo, `${g.slug} ${lang}`).not.toBeNull();
+        expect(titles.has(seo!.title), `duplicate title: ${seo!.title}`).toBe(false);
+        titles.add(seo!.title);
+      }
+    }
+  });
+
+  it('unknown slugs — and a slug from the other bank — resolve to null (noindex)', () => {
+    expect(resolveRouteSeo('/jobs/practice-drafts/no-such-group')).toBeNull();
+    expect(resolveRouteSeo('/admissions/practice-drafts/no-such-group')).toBeNull();
+    expect(resolveRouteSeo('/admissions/practice-drafts/job-bcs-bangla')).toBeNull();
+    expect(resolveRouteSeo('/jobs/practice-drafts/admission-du-bangla')).toBeNull();
+    expect(resolveRouteSeo('/jobs/practice-drafts/no-such-group', 'en')).toBeNull();
+  });
+
+  it('the hub entries are unchanged', () => {
+    expect(resolveRouteSeo('/jobs/practice-drafts')!.title).toBe(
+      'চাকরি পরীক্ষার অনুশীলন প্রশ্ন — খসড়া প্রশ্ন | Eduvelto',
+    );
+    expect(resolveRouteSeo('/admissions/practice-drafts')!.title).toBe(
+      'ভর্তি পরীক্ষার অনুশীলন প্রশ্ন — খসড়া প্রশ্ন | Eduvelto',
+    );
+    expect(resolveRouteSeo('/jobs/practice-drafts', 'en')!.title).toBe(
+      'Job Exam Practice Questions (Drafts) | Eduvelto',
+    );
   });
 });

@@ -43,6 +43,10 @@
 //    tools/:slug, convert/:pair, opportunities/:oppId,
 //    learn/practice/:classId/:subjectId[/:chapterId],
 //    smartboard/:boardId, verify/:id, admin/ceo + children).
+//    jobs/practice-drafts/:group and admissions/practice-drafts/:group
+//    are CLOSED sets (JOB/ADMISSION_PRACTICE_GROUP_SLUGS, Question SEO
+//    Phase B, 4 Dec 2026) — unknown group slugs 404 instead of serving
+//    the shell.
 //    Params stay OPEN (any slug) — the page itself shows its honest
 //    "not built yet" / "not found" state — EXCEPT class/:slug, whose
 //    slugs are a closed enum (CLASS_LEVELS in src/lib/classLevels.ts):
@@ -287,6 +291,82 @@ const SERVICES_SLUGS = new Set([
   'online-shopping', 'utility-bills', 'doctor-hospital',
   'bhata-allowance', 'visa-check', 'mouza-map-deed',
 ]);
+// practice-group/<slug> pages (Question SEO Phase B, 4 Dec 2026).
+// MUST match src/lib/practiceGroupSeo.ts slugs per bank — the parity
+// test in pagesFunctionBareRedirects.test.ts asserts this. Unknown
+// slugs (and a slug from the other bank) 404 — the page renders the
+// hub with a not-found note and resolveRouteSeo returns null for them.
+const JOB_PRACTICE_GROUP_SLUGS = new Set([
+  'job-bank-analytical-skills', 'job-bank-bangla',
+  'job-bank-banking-and-financial-knowledge', 'job-bank-computer-ict',
+  'job-bank-english', 'job-bank-general-knowledge',
+  'job-bank-ict', 'job-bank-ict-and-computer',
+  'job-bank-math', 'job-bank-mathematics',
+  'job-bcs-bangla', 'job-bcs-bangladesh-affairs',
+  'job-bcs-constitution-and-administration', 'job-bcs-english',
+  'job-bcs-ethics', 'job-bcs-ethics-values-and-good-governance',
+  'job-bcs-general-knowledge', 'job-bcs-general-science',
+  'job-bcs-geography', 'job-bcs-geography-environment-and-disaster-management',
+  'job-bcs-ict', 'job-bcs-ict-and-computer',
+  'job-bcs-international-affairs', 'job-bcs-math',
+  'job-bcs-mathematics', 'job-bcs-mental-ability',
+  'job-grade11-20-bangla', 'job-grade11-20-bangladesh-affairs',
+  'job-grade11-20-english', 'job-grade11-20-general-knowledge',
+  'job-grade11-20-general-science', 'job-grade11-20-ict',
+  'job-grade11-20-ict-and-computer', 'job-grade11-20-international-affairs',
+  'job-grade11-20-math', 'job-grade11-20-mathematics',
+  'job-grade11-20-mental-ability', 'job-grade11-20-office-typing-and-accounts',
+  'job-ministries-bangla', 'job-ministries-bangladesh-affairs',
+  'job-ministries-english', 'job-ministries-general-knowledge',
+  'job-ministries-general-science', 'job-ministries-international-affairs',
+  'job-ministries-math', 'job-ministries-mathematics',
+  'job-ntrca-bangla', 'job-ntrca-english',
+  'job-ntrca-general-knowledge', 'job-ntrca-math',
+  'job-ntrca-mathematics', 'job-primary-bangla',
+  'job-primary-computer-ict', 'job-primary-english',
+  'job-primary-general-knowledge', 'job-primary-general-science',
+  'job-primary-math', 'job-primary-mathematics',
+  'job-primary-mathematics-and-daily-science', 'job-shared-pool-bangla',
+  'job-shared-pool-english', 'job-shared-pool-general-knowledge',
+  'job-shared-pool-general-science', 'job-shared-pool-ict-and-computer',
+  'job-shared-pool-mathematics'
+]);
+const ADMISSION_PRACTICE_GROUP_SLUGS = new Set([
+  'admission-cu-bangla', 'admission-cu-biology',
+  'admission-cu-chemistry', 'admission-cu-english',
+  'admission-cu-general-knowledge', 'admission-cu-general-science',
+  'admission-cu-mathematics', 'admission-cu-physics',
+  'admission-du-accounting', 'admission-du-bangla',
+  'admission-du-biology', 'admission-du-chemistry',
+  'admission-du-english', 'admission-du-finance',
+  'admission-du-general-knowledge', 'admission-du-management',
+  'admission-du-mathematics', 'admission-du-physics',
+  'admission-engineering-chemistry', 'admission-engineering-english',
+  'admission-engineering-mathematics', 'admission-engineering-physics',
+  'admission-gst-accounting', 'admission-gst-bangla',
+  'admission-gst-biology', 'admission-gst-chemistry',
+  'admission-gst-english', 'admission-gst-general-knowledge',
+  'admission-gst-management', 'admission-gst-mathematics',
+  'admission-gst-physics', 'admission-ju-analytical-ability',
+  'admission-ju-bangla', 'admission-ju-biology',
+  'admission-ju-chemistry', 'admission-ju-english',
+  'admission-ju-general-knowledge', 'admission-ju-mathematics',
+  'admission-ju-physics', 'admission-medical-biology',
+  'admission-medical-chemistry', 'admission-medical-english',
+  'admission-medical-general-knowledge', 'admission-medical-physics',
+  'admission-nu-accounting', 'admission-nu-bangla',
+  'admission-nu-english', 'admission-nu-general-knowledge',
+  'admission-nursing-bangla', 'admission-nursing-biology',
+  'admission-nursing-chemistry', 'admission-nursing-english',
+  'admission-nursing-general-knowledge', 'admission-nursing-general-science',
+  'admission-nursing-mathematics', 'admission-nursing-physics',
+  'admission-ru-accounting', 'admission-ru-bangla',
+  'admission-ru-biology', 'admission-ru-chemistry',
+  'admission-ru-english', 'admission-ru-finance',
+  'admission-ru-general-knowledge', 'admission-ru-general-science',
+  'admission-ru-management', 'admission-ru-mathematics',
+  'admission-ru-physics'
+]);
 // speak/games/<slug> pages (App.tsx game routes, Phase B, 1 Dec
 // 2026). MUST match the game slugs in SpeakGamesPage + App.tsx —
 // the parity test in speakGames.test.ts asserts this.
@@ -326,6 +406,10 @@ function isKnownLangPrefixed(rest) {
       return rest.length === 4 && c === 'subjects'; // class/:slug/subjects/:dept
     }
     case 'admissions': {
+      // Question SEO Phase B (4 Dec 2026): the practice-group pages
+      // are a CLOSED slug set — a known group serves its prerendered
+      // file, an unknown slug 404s instead of serving the shell.
+      if (b === 'practice-drafts') return rest.length === 3 && ADMISSION_PRACTICE_GROUP_SLUGS.has(c);
       if (rest.length === 3) return true; // :institution/:unit, incl. national-university/:tab
       if (b === 'national-university' && d === 'subjects') {
         return rest.length === 5 || rest.length === 6; // .../subjects/:subject[/:topic]
@@ -333,6 +417,12 @@ function isKnownLangPrefixed(rest) {
       return false;
     }
     case 'jobs': {
+      // Question SEO Phase B (4 Dec 2026): the practice-group pages
+      // are a CLOSED slug set — a known group serves its prerendered
+      // file, an unknown slug 404s instead of serving the shell. This
+      // MUST come before the generic rest.length === 3 fall-through
+      // (jobs/:exam/:tab) below, which would match any slug.
+      if (b === 'practice-drafts') return rest.length === 3 && JOB_PRACTICE_GROUP_SLUGS.has(c);
       if (rest.length === 2) return true; // jobs/:exam
       if (rest.length === 3) return true; // jobs/:exam/:tab
       if (rest.length === 4) {

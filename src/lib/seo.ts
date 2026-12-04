@@ -55,6 +55,7 @@ import {
 import { QPG_GENERAL_CLASSES, qpgSubjectsFor } from './questionPaper';
 import { toolBySlug } from './toolsMeta';
 import { verifiedAnswerBySlug } from './verifiedAnswers';
+import { practiceGroupBySlug } from './practiceGroupSeo';
 import { newsBySlug } from './news';
 import { serviceBySlug } from './services';
 import { routeSeoForLang, toolMetaForLang, TOOL_DESC_SUFFIX, TOOLS_CRUMB } from './toolsMetaI18n';
@@ -4710,6 +4711,40 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
           lang === 'bn'
             ? ['ভর্তি প্রস্তুতি', 'জাতীয় বিশ্ববিদ্যালয়', group.bn, entry.crumb]
             : ['Admission Preparation', 'National University', group.en, entry.crumbEn];
+      }
+    }
+  }
+
+  if (!entry) {
+    // /jobs/practice-drafts/:group + /admissions/practice-drafts/:group
+    // (Question SEO Phase B, 4 Dec 2026). Dynamic from the committed
+    // practice-group table — a new group gets SEO automatically, no
+    // entry per group. An unknown slug (or a slug from the other bank)
+    // resolves to null (not a page — the page renders the hub with a
+    // not-found note, never a fake group page, and must never look
+    // indexable). JSON-LD is WebPage + BreadcrumbList only — NO
+    // QAPage/FAQPage: the answers are drafts that "may be wrong", so
+    // an acceptedAnswer would misrepresent them. This branch MUST come
+    // before the /jobs/:exam branch below, whose regex would also
+    // match (exam='practice-drafts') and return null.
+    const pgMatch = path.match(/^\/(jobs|admissions)\/practice-drafts\/([^/]+)$/);
+    if (pgMatch) {
+      const group = practiceGroupBySlug(pgMatch[2]);
+      if (group && group.bank === (pgMatch[1] === 'jobs' ? 'job' : 'admission')) {
+        const hubEntry =
+          STATIC_ROUTES[pgMatch[1] === 'jobs' ? '/jobs/practice-drafts' : '/admissions/practice-drafts'];
+        entry = {
+          title: group.titleBn,
+          description: group.descriptionBn,
+          crumb: group.subjectBn,
+          titleEn: group.titleEn,
+          descriptionEn: group.descriptionEn,
+          crumbEn: group.subjectEn,
+        };
+        crumbs =
+          lang === 'bn'
+            ? [hubEntry.crumb, group.examBn, group.subjectBn]
+            : [hubEntry.crumbEn, group.examEn, group.subjectEn];
       }
     }
   }
