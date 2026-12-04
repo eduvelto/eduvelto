@@ -82,11 +82,13 @@ export interface PracticeManifest {
  * 3 Dec 2026: 458 Scribd "Recent Job Solution 2026" English questions added
  * (PYQ-SCRIBD-ENG-001..458) — Job 7,607 → 8,065.
  * 4 Dec 2026: 14,052 PYQ-parse questions merged (Job 3,278 +
- * Admission 10,774) — Job 8,244 → 11,522, Admission 1,174 → 11,948. */
+ * Admission 10,774) — Job 8,244 → 11,522, Admission 1,174 → 11,948.
+ * 4 Dec 2026: PYQ-parse batch 2 — 17th NTRCA School (97) + College (98)
+ * — Job 11,522 → 11,717. */
 export const PRACTICE_LIVE = {
-  job: 11522,
+  job: 11717,
   admission: 11948,
-  total: 23470,
+  total: 23665,
   jobGroups: 65,
   admissionGroups: 67,
 } as const;

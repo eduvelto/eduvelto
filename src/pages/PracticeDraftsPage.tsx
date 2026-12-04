@@ -124,7 +124,7 @@ export default function PracticeDraftsPage({ bank }: { bank: 'job' | 'admission'
       <p style={{ lineHeight: 1.8, color: 'var(--ink-soft)' }}>
         {t({
           bn: `এখানে অনুশীলন প্রশ্ন আছে — ${isJob ? 'চাকরি পরীক্ষার (বিসিএস, ব্যাংক, প্রাথমিক শিক্ষক, এনটিআরসিএসহ)' : 'ভর্তি পরীক্ষার (ঢাকা, চট্টগ্রাম, রাজশাহী, জাহাঙ্গীরনগর, গুচ্ছ, মেডিকেল, প্রকৌশল)'} খসড়া প্রশ্নব্যাংক থেকে। প্রতিটি প্রশ্নে উত্তর ও ব্যাখ্যা দেওয়া আছে।`,
-          en: `Here are practice questions — from the ${isJob ? 'job exam (BCS, Bank, Primary Teacher, NTRCA and more)' : 'admission (DU, CU, RU, JU, GST, Medical, Engineering)'} draft question bank. Every question shows its answer and explanation.`,
+          en: `Here are practice questions — from the ${isJob ? 'job exam (BCS, Bank, Primary Teacher, NTRCA and more)' : 'admission (DU, CU, RU, JU, GST, NU, Medical, Engineering)'} draft question bank. Every question shows its answer and explanation.`,
         })}
       </p>
 
