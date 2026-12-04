@@ -22,7 +22,7 @@ import {
   QPG_PRICE_TIERS,
   QPG_WHATSAPP_URL,
   type QpgPriceTier,
-} from './questionPaper';
+} from './qpgPricing';
 
 export interface QpgInitialData {
   freeMonthlyLimit: number;

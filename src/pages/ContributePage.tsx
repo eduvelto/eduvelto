@@ -19,16 +19,14 @@ import { AlertBox, Button, Card } from '../components/ui';
 import { useAuth } from '../lib/auth';
 import { db } from '../firebase';
 import {
-  QPG_STREAMS,
   QPG_VERIFIED_POOL,
   qpgChaptersFor,
-  qpgClassesFor,
-  qpgSubjectsFor,
   type QpgCognitiveLevel,
   type QpgDifficulty,
   type QpgQuestionNature,
   type QpgQuestionType,
 } from '../lib/questionPaper';
+import { QPG_STREAMS, qpgClassesFor, qpgSubjectsFor } from '../lib/qpgTaxonomy';
 import {
   QPG_CONTRIBUTION_MAX_PER_DAY,
   findPossibleDuplicates,

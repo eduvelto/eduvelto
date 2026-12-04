@@ -32,7 +32,7 @@ export default function CeoSettingsPage() {
             {profile?.displayName || 'Ali Hasan Mohammed Mizan'}
           </div>
           <div style={{ fontSize: 14, color: '#68747B' }}>
-            {t({ bn: 'সুপার অ্যাডমিন', en: 'Super Admin' })}
+            {profile?.role === 'owner' ? t({ bn: 'সুপার অ্যাডমিন', en: 'Super Admin' }) : t({ bn: 'অ্যাডমিন', en: 'Admin' })}
           </div>
         </div>
         <Link to="/profile" className="ev-ceo-mini-btn" style={{ marginLeft: 'auto' }}>

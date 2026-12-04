@@ -11,7 +11,7 @@ import { PageShell } from '../components/PageShell';
 import { AlertBox, Card } from '../components/ui';
 import { useAuth } from '../lib/auth';
 import { db } from '../firebase';
-import { qpgPriceTierById, type QpgProPlan } from '../lib/questionPaper';
+import { qpgPriceTierById, type QpgProPlan } from '../lib/qpgPricing';
 import {
   loadCachedProStatus,
   loadMyQpgCustomOrders,

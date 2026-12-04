@@ -19,7 +19,7 @@ export function DashboardBookCard({ book }: { book: Book }) {
           {book.title}
         </span>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 10 }}>
-          {book.paperCode ? <Chip>{book.paperCode}</Chip> : null}
+          {book.paperCode ? <Chip className="ev-chip-wrap">{book.paperCode}</Chip> : null}
           {book.department ? <Chip tone="outline">{book.department}</Chip> : null}
           {book.classLevel ? <Chip tone="gold">{book.classLevel}</Chip> : null}
         </div>

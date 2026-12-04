@@ -29,7 +29,7 @@ import {
   type QpgProOrderRow,
 } from '../lib/qpgFirestore';
 import { findDuplicateTrxIdOrders } from '../lib/qpgProOrders';
-import { qpgPriceTierById } from '../lib/questionPaper';
+import { qpgPriceTierById } from '../lib/qpgPricing';
 import { type QpgProPlan } from '../lib/questionPaperUsage';
 import { QPG_CUSTOM_ORDER_STATUSES, type QpgCustomOrderStatus } from '../lib/qpgCustomOrders';
 import { friendlyAdminError } from '../lib/admin';

@@ -31,7 +31,7 @@ import { PageShell } from '../components/PageShell';
 import { CopyNumberButton } from '../components/DonationMethods';
 import { useLanguage } from '../i18n/LanguageContext';
 import { db, storage } from '../firebase';
-import { QPG_PAYMENT_NUMBER } from '../lib/questionPaper';
+import { QPG_PAYMENT_NUMBER } from '../lib/qpgPricing';
 import { normalizeBkashNumber } from '../lib/referrals';
 import { requestStoreReceiptViaApi } from '../lib/whatsappReceipt';
 import {

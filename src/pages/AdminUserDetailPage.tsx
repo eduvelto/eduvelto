@@ -56,6 +56,16 @@ export default function AdminUserDetailPage() {
   const [threadMessages, setThreadMessages] = useState<SupportMessageRow[]>([]);
   const [threadLoading, setThreadLoading] = useState(false);
 
+  // Audit fix (5 Dec 2026): the dropdown defaulted to "Student" even
+  // when the viewed user is an Admin, so an accidental confirm would
+  // demote them. Default it to the user's CURRENT role. Fires only
+  // when the loaded role changes (initial load, or after a confirmed
+  // change + reload), so it never clobbers a fresh selection.
+  useEffect(() => {
+    if (detail) setNewRole(detail.user.role);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [detail?.user.role]);
+
   async function reload(): Promise<void> {
     if (!uid) return;
     setLoading(true);

@@ -99,7 +99,7 @@ export default function SubjectPage() {
             </Link>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 10 }}>
               <Chip tone="outline">{r.classLevel}</Chip>
-              <Chip tone="outline">{t({ bn: `কোড ${r.paperCode}`, en: `Code ${r.paperCode}` })}</Chip>
+              <Chip tone="outline" className="ev-chip-wrap">{t({ bn: `কোড ${r.paperCode}`, en: `Code ${r.paperCode}` })}</Chip>
             </div>
           </Card>
         ))}

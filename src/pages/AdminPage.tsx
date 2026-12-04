@@ -48,7 +48,7 @@ import {
   type AuditRow,
   type VerificationRow,
 } from '../lib/admin';
-import { getCeoCounts, LAST_VERIFIED_INVENTORY, type CeoCounts } from '../lib/ceo';
+import { getCeoCounts, LAST_VERIFIED_BACKUP, LAST_VERIFIED_INVENTORY, type CeoCounts } from '../lib/ceo';
 import { ADSENSE_CLIENT_ID } from '../lib/ads';
 import { getTodayUsage, usagePercentages, QUOTAS } from '../lib/usage';
 import { CeoEmpty, CeoStatTile, CEO_ICON } from '../components/CeoShared';
@@ -89,12 +89,19 @@ export default function AdminPage() {
   const [soonAction, setSoonAction] = useState<string | null>(null);
 
   useEffect(() => {
+    // Audit fix (5 Dec 2026): the first run fired with profile still
+    // null, so listTeacherVerifications threw unauthenticated and the
+    // whole Promise.all rejected — the counts never loaded and the page
+    // showed the quota error on every first render. Wait for the
+    // profile, and catch the verifications read on its own so one
+    // failing read can no longer take the counts down with it.
+    if (!profile) return;
     let cancelled = false;
     void (async () => {
       try {
         const [c, p, a] = await Promise.all([
           getCeoCounts(requireDb()),
-          listTeacherVerifications(requireDb(), 'pending'),
+          listTeacherVerifications(requireDb(), 'pending').catch(() => [] as VerificationRow[]),
           // The audit log is owner-only (rules) — admins never make the
           // call, so they never see a denied read in the console.
           profile?.role === 'owner'
@@ -106,7 +113,14 @@ export default function AdminPage() {
         setPending(p);
         setActivities(a.slice(0, 5));
         try {
-          setLastBackup(localStorage.getItem(LAST_BACKUP_KEY));
+          // The manual-export timestamp lives only in this browser, so
+          // a fresh browser always read "No backup yet" while /ceo
+          // showed the verified daily run. Fall back to the verified
+          // daily backup snapshot (src/lib/ceo.ts) so both agree.
+          setLastBackup(
+            localStorage.getItem(LAST_BACKUP_KEY) ??
+              `${LAST_VERIFIED_BACKUP.lastSuccessAtDhaka.replace(' ', 'T')}:00+06:00`,
+          );
         } catch {
           setLastBackup(null);
         }
@@ -283,15 +297,17 @@ export default function AdminPage() {
 
         <section className="ev-ceo-card">
           <h2 style={{ margin: '0 0 10px', fontSize: 17 }}>{t({ bn: 'সিস্টেম অবস্থা', en: 'System Status' })}</h2>
-          <p className={dbAnswered ? 'ev-admin-status-ok' : 'ev-admin-status-warn'}>
-            {dbAnswered
-              ? t({ bn: '✓ সব সিস্টেম ভালোভাবে চলছে', en: '✓ All Systems Running Smoothly' })
-              : t({ bn: 'সংখ্যা লোড করা যায়নি (কোটা) — পরে আবার চেষ্টা করুন', en: 'Counts could not be loaded (quota) — please try again later' })}
+          <p className={loading ? 'ev-muted' : dbAnswered ? 'ev-admin-status-ok' : 'ev-admin-status-warn'}>
+            {loading
+              ? t({ bn: 'লোড হচ্ছে…', en: 'Loading…' })
+              : dbAnswered
+                ? t({ bn: '✓ সব সিস্টেম ভালোভাবে চলছে', en: '✓ All Systems Running Smoothly' })
+                : t({ bn: 'সংখ্যা লোড করা যায়নি (কোটা) — পরে আবার চেষ্টা করুন', en: 'Counts could not be loaded (quota) — please try again later' })}
           </p>
           <dl className="ev-admin-status-list">
             <div>
               <dt>{t({ bn: 'ডেটাবেস', en: 'Database' })}</dt>
-              <dd>{dbAnswered ? t({ bn: '✓ সুস্থ', en: '✓ Healthy' }) : t({ bn: 'যাচাই করা যায়নি', en: 'Could not verify' })}</dd>
+              <dd>{loading ? t({ bn: 'যাচাই হচ্ছে…', en: 'Checking…' }) : dbAnswered ? t({ bn: '✓ সুস্থ', en: '✓ Healthy' }) : t({ bn: 'যাচাই করা যায়নি', en: 'Could not verify' })}</dd>
             </div>
             <div>
               <dt>{t({ bn: 'হোস্টিং', en: 'Hosting' })}</dt>

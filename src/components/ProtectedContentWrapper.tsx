@@ -36,7 +36,7 @@
 // their own paper — the PDF download is for printing/sharing.
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
-import { QPG_WATERMARK_TEXT } from '../lib/questionPaper';
+import { QPG_WATERMARK_TEXT } from '../lib/qpgPricing';
 
 export function ProtectedContentWrapper(props: {
   /** Logged-in user email/uid, or 'guest' when signed out. Baked into

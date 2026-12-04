@@ -76,12 +76,16 @@
 //    2026). It renders nothing until AdSense is configured; the global
 //    bottom banner in App.tsx still applies. No ads above the fold.
 
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { loginState } from '../lib/loginReturn';
 import { PageShell } from '../components/PageShell';
 import AdSlot from '../components/AdSlot';
-import AnnouncementTicker from '../components/AnnouncementTicker';
+// Audit fix (5 Dec 2026, slow pages): the ticker pulls TOOLS_META
+// (~489 tool entries) into the main bundle, but it renders only here
+// and below the hero — lazy-load it so the first paint does not wait
+// for the tools metadata.
+const AnnouncementTicker = lazy(() => import('../components/AnnouncementTicker'));
 import { useAuth } from '../lib/auth';
 import { JobsSection } from '../components/JobCards';
 import DailyQuizWidget from '../components/DailyQuizWidget';
@@ -98,7 +102,7 @@ import { CLASS_LEVELS } from '../lib/classLevels';
 // imported from their sources, never hard-coded in copy. FORBIDDEN
 // figures (ChatGPT's inventions): 550 lessons, 1,100 words, 9,850+
 // questions — they must never appear on this page.
-import { QPG_PRO_PER_PAPER_BDT } from '../lib/questionPaper';
+import { QPG_PRO_PER_PAPER_BDT } from '../lib/qpgPricing';
 import { PUBLIC_GUIDE_META, type PublicGuideCategory } from '../lib/publicGuideMeta';
 import { newsPath, newsSorted } from '../lib/news';
 import { GAMES } from '../lib/games';
@@ -649,7 +653,7 @@ function ProgressRing({ percent, label }: { percent: number; label: string }) {
 
 export default function HomePage() {
   const { t, lang } = useLanguage();
-  const { user } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   const location = useLocation();
   // Sections audit (24 Nov 2026): return here after sign-in.
   const back = loginState(location.pathname + location.search);
@@ -1159,8 +1163,11 @@ export default function HomePage() {
           the hero (owner 30 Nov 2026 21:43; it used to sit directly
           below the nav). Mockup 4 design (21:46): dark-green
           Spotlight strip. Full viewport width, home-only: only
-          HomePage mounts it. */}
-      <AnnouncementTicker />
+          HomePage mounts it. Lazy (5 Dec 2026, audit fix #3) — the
+          strip pops in once its chunk loads; nothing shows before. */}
+      <Suspense fallback={null}>
+        <AnnouncementTicker />
+      </Suspense>
       <PageShell titleBn="হোম" titleEn="Home" wide hideHomeLink hideTitle maxWidth={1240}>
 
         {/* Explore Eduvelto — the eight REAL pillar cards (owner
@@ -1581,7 +1588,13 @@ export default function HomePage() {
               <h2>{t({ bn: 'আপনার পড়াশোনার অগ্রগতি', en: 'Your Study Progress' })}</h2>
               {user && hasProgress ? <Link to="/progress">{t({ bn: 'বিস্তারিত →', en: 'Details →' })}</Link> : null}
             </div>
-            {!user ? (
+            {/* Audit fix (5 Dec 2026): while auth is still resolving,
+                `user` is null, so this showed the login prompt to a
+                signed-in user. Show the loading line until auth settles;
+                the login prompt appears only when nobody is signed in. */}
+            {authLoading ? (
+              <p style={{ color: 'var(--muted-ivory)', margin: '6px 0 0', fontSize: 14 }}>{t({ bn: 'অগ্রগতি লোড হচ্ছে…', en: 'Loading progress…' })}</p>
+            ) : !user ? (
               <div>
                 <p style={{ color: 'var(--muted-ivory)', margin: '6px 0 12px', fontSize: 14, lineHeight: 1.7 }}>
                   {t({ bn: 'লগইন করলে আপনার পড়াশোনার অগ্রগতি এখানে দেখা যাবে।', en: 'Log in to see your study progress here.' })}

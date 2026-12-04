@@ -18,7 +18,7 @@
 //
 // Collection: qpgCustomOrders (four-places rule).
 
-import { QPG_CUSTOM_PAPER_BDT } from './questionPaper';
+import { QPG_CUSTOM_PAPER_BDT } from './qpgPricing';
 
 export type QpgCustomOrderStatus = 'pending_payment' | 'paid' | 'building' | 'delivered';
 

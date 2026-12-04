@@ -50,17 +50,17 @@ describe('backupStaleness', () => {
 });
 
 describe('LAST_VERIFIED_BACKUP', () => {
-  it('holds the 3 Dec 2026 14:27 Dhaka success snapshot', () => {
-    expect(LAST_VERIFIED_BACKUP.lastSuccessAtDhaka).toBe('2026-12-03 14:27');
-    expect(LAST_VERIFIED_BACKUP.lastSuccessDocs).toBe(2713);
-    expect(LAST_VERIFIED_BACKUP.lastSuccessBytes).toBe(22_216_999);
+  it('holds the 4 Dec 2026 14:27 Dhaka success snapshot', () => {
+    expect(LAST_VERIFIED_BACKUP.lastSuccessAtDhaka).toBe('2026-12-04 14:27');
+    expect(LAST_VERIFIED_BACKUP.lastSuccessDocs).toBe(2716);
+    expect(LAST_VERIFIED_BACKUP.lastSuccessBytes).toBe(22_217_565);
     expect(LAST_VERIFIED_BACKUP.lastSuccessVerify).toBe('metadata-ok, download-sha-ok, decrypt-check-ok');
     expect(LAST_VERIFIED_BACKUP.restoreTested).toBe(false);
   });
 
-  it('records no failures since the 2 Dec success, newest first', () => {
+  it('records no failures since the 3 Dec success, newest first', () => {
     expect(LAST_VERIFIED_BACKUP.failuresSince).toHaveLength(0);
-    expect(LAST_VERIFIED_BACKUP.previousSuccessAtDhaka).toBe('2026-12-02 14:27');
-    expect(LAST_VERIFIED_BACKUP.previousSuccessDocs).toBe(2712);
+    expect(LAST_VERIFIED_BACKUP.previousSuccessAtDhaka).toBe('2026-12-03 14:27');
+    expect(LAST_VERIFIED_BACKUP.previousSuccessDocs).toBe(2713);
   });
 });

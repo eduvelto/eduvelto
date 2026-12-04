@@ -41,7 +41,7 @@ export default function AdminSettingsPage() {
         <span className="ev-admin-avatar ev-admin-avatar-lg" aria-hidden="true">{initial}</span>
         <span style={{ flex: 1, minWidth: 0 }}>
           <strong style={{ display: 'block', fontSize: 17 }}>{name}</strong>
-          <span style={{ color: '#68747B', fontSize: 14 }}>{t({ bn: 'সুপার অ্যাডমিন', en: 'Super Admin' })}</span>
+          <span style={{ color: '#68747B', fontSize: 14 }}>{profile?.role === 'owner' ? t({ bn: 'সুপার অ্যাডমিন', en: 'Super Admin' }) : t({ bn: 'অ্যাডমিন', en: 'Admin' })}</span>
         </span>
         <Link to="/profile" className="ev-admin-profile-btn">
           {t({ bn: 'প্রোফাইল', en: 'Profile' })}

@@ -40,7 +40,7 @@ import {
   QPG_GENERAL_CLASSES,
   qpgSubjectsFor,
   type QpgClassLevel,
-} from '../lib/questionPaper';
+} from '../lib/qpgTaxonomy';
 
 function toBnDigits(n: number): string {
   return String(n).replace(/[0-9]/g, (d) => '০১২৩৪৫৬৭৮৯'[Number(d)]);

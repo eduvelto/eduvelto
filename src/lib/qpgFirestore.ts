@@ -36,7 +36,7 @@ import {
   type Firestore,
   type QueryDocumentSnapshot,
 } from 'firebase/firestore';
-import { QPG_FREE_MONTHLY_LIMIT } from './questionPaper';
+import { QPG_FREE_MONTHLY_LIMIT } from './qpgPricing';
 import {
   qpgCurrentMonth,
   type QpgUsageDoc,

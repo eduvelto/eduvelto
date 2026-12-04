@@ -13,7 +13,7 @@
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../i18n/LanguageContext';
 import { getInitialData } from '../lib/questionMakerInitialData';
-import { QPG_CUSTOM_PAPER_BDT, QPG_PRICE_CLAIM_EN } from '../lib/questionPaper';
+import { QPG_CUSTOM_PAPER_BDT, QPG_PRICE_CLAIM_EN } from '../lib/qpgPricing';
 
 export default function HomeQuestionMakerPanel() {
   const { t, lang } = useLanguage();

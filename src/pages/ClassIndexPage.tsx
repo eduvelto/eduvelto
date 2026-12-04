@@ -18,7 +18,7 @@ import { getAllClassStats, type ClassStats } from '../lib/classStats';
 import { takeClassIndexInitialData, type PayloadClassLevel } from '../lib/initialData';
 import { CLASS_LEVELS, booksForClass, subjectsForClass } from '../lib/classLevels';
 import { publicAcademicClassSubjects } from '../lib/publicAcademic';
-import { QPG_GENERAL_CLASSES, qpgSubjectsFor } from '../lib/questionPaper';
+import { QPG_GENERAL_CLASSES, qpgSubjectsFor } from '../lib/qpgTaxonomy';
 import { useLanguage } from '../i18n/LanguageContext';
 
 /** Practice coverage, one line per class: subjects with verified

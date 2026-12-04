@@ -123,34 +123,34 @@ export const NOT_WIRED: SourceBadge = { kind: 'not-wired' };
 // — so until Decision D3 (a `backupRuns` collection) ships, the section
 // shows these dated facts. Update the date + values when a newer run is
 // verified; if they age past 7 days the UI adds "snapshot stale".
-// Grounded in runs/2026-12-03-20261203-142756/summary.txt (verified 4 Dec
-// 2026: 2,713 docs, 22,216,999 bytes, verify metadata-ok, download-sha-ok,
-// decrypt-check-ok; previous success 2026-12-02 14:27, 2,712 docs). The
+// Grounded in runs/2026-12-04-20261204-142758/summary.txt (verified 5 Dec
+// 2026: 2,716 docs, 22,217,565 bytes, verify metadata-ok, download-sha-ok,
+// decrypt-check-ok; previous success 2026-12-03 14:27, 2,713 docs). The
 // doc count fell from ~7,100 to ~2,700 on 30 Nov 2026 because the owner
 // deleted the Honours library that day (4,430 docs removed) — the drop
-// is real, not a backup failure. No failures occurred between the 2 Dec
-// and 3 Dec successes, so failuresSince is empty; the UI renders the
+// is real, not a backup failure. No failures occurred between the 3 Dec
+// and 4 Dec successes, so failuresSince is empty; the UI renders the
 // empty case as "no failures since". Restore has NEVER been tested.
 // HOW TO UPDATE: after the next verified daily run, copy lastSuccess*
 // from its runs/<date>/summary.txt, move the old lastSuccess* to
 // previousSuccess*, and set checkedBn/checkedEn to the verify date.
 // ---------------------------------------------------------------------------
 export const LAST_VERIFIED_BACKUP = {
-  lastSuccessAtDhaka: '2026-12-03 14:27',
-  lastSuccessDocs: 2713,
-  lastSuccessBytes: 22_216_999,
+  lastSuccessAtDhaka: '2026-12-04 14:27',
+  lastSuccessDocs: 2716,
+  lastSuccessBytes: 22_217_565,
   lastSuccessVerify: 'metadata-ok, download-sha-ok, decrypt-check-ok',
-  lastSuccessDriveFolderId: '1ZOTAmOmyL5OWcfa42XX_nOjuIjAcYSnf',
+  lastSuccessDriveFolderId: '1Nay6ZecDycEP730IDanQn88OGw22a65q',
   /** Failures since the previous success, newest first. (Typed, not
    *  `as const`-narrowed: an empty list must still index as a failure
    *  row or undefined — a bare `[]` becomes `readonly []` and breaks
    *  the UI's `failuresSince[0]` read.) */
   failuresSince: [] as { atDhaka: string; error: string }[],
-  previousSuccessAtDhaka: '2026-12-02 14:27',
-  previousSuccessDocs: 2712,
+  previousSuccessAtDhaka: '2026-12-03 14:27',
+  previousSuccessDocs: 2713,
   restoreTested: false,
-  checkedBn: '৩ ডিসেম্বর ২০২৬ যাচাই করা',
-  checkedEn: 'verified 3 Dec 2026',
+  checkedBn: '৪ ডিসেম্বর ২০২৬ যাচাই করা',
+  checkedEn: 'verified 4 Dec 2026',
 } as const;
 
 /** Stale rule (SPEC §1.5): daily 14:30 Dhaka schedule + retry window. */

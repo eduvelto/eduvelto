@@ -48,8 +48,6 @@ import {
   QPG_PAPER_TEMPLATES,
   QPG_PRICE_CLAIM_BN,
   QPG_PRIMARY_TERMS,
-  QPG_PRO_MONTHLY_BDT,
-  QPG_PRO_PER_PAPER_BDT,
   QPG_SECONDARY_EXAM_KINDS,
   QPG_SECTION_TYPES,
   QPG_SET_CODES,
@@ -61,15 +59,12 @@ import {
   checkQpgPaperStandard,
   defaultPaperSetup,
   isCqQuestion,
-  normalizeQpgClassId,
   qpgChaptersFor,
-  qpgClassesFor,
   qpgCombinedPaperGeneratable,
   qpgCombinedPaperQuestions,
   qpgCombinedPaperReady,
   qpgCombinedSectionAvailable,
   qpgDefaultSectionHeading,
-  qpgLevelFor,
   qpgModelSectionQuestions,
   qpgModelTests,
   qpgMultiSectionTotalMarks,
@@ -78,13 +73,11 @@ import {
   qpgQuestionsTotalMarks,
   qpgSecondaryQKindsFor,
   qpgSectionsForQuestions,
-  qpgSubjectsFor,
   qpgTypeForQKind,
   replaceQpgQuestion,
   saveQpgFlowPrefill,
   selectQpgQuestions,
   QPG_PENDING_TRACK3_EXAMS,
-  QPG_STREAMS,
   type QpgChapter,
   type QpgCognitiveLevel,
   type QpgModelTest,
@@ -101,8 +94,16 @@ import {
   type QpgSecondaryQKind,
   type QpgSectionType,
   type QpgSetCode,
-  type QpgStream,
 } from '../lib/questionPaper';
+import { QPG_PRO_MONTHLY_BDT, QPG_PRO_PER_PAPER_BDT } from '../lib/qpgPricing';
+import {
+  normalizeQpgClassId,
+  qpgClassesFor,
+  qpgLevelFor,
+  qpgSubjectsFor,
+  QPG_STREAMS,
+  type QpgStream,
+} from '../lib/qpgTaxonomy';
 import { qpgExercisesFor } from '../lib/qpgExercises';
 import { clearQpgDraft, loadQpgDraft, saveQpgDraft } from '../lib/questionPaperDraft';
 import { questionsForSet } from '../lib/questionPaperSets';

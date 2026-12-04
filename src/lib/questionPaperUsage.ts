@@ -30,12 +30,12 @@ import {
   QPG_FREE_MONTHLY_LIMIT,
   QPG_PRO_PLAN_AMOUNTS,
   type QpgProPlan,
-} from './questionPaper';
+} from './qpgPricing';
 
 /** Pro plan ids + exact amounts — single source of truth lives in
- *  ./questionPaper (PRICING FINAL, owner 25 Nov 09:34: 30% of
+ *  ./qpgPricing (PRICING FINAL, owner 25 Nov 09:34: 30% of
  *  Eproshnobank, i.e. 70% off, rounded to the nearest ৳10). */
-export type { QpgProPlan } from './questionPaper';
+export type { QpgProPlan } from './qpgPricing';
 export { QPG_PRO_PLAN_AMOUNTS };
 
 export interface QpgUsageDoc {

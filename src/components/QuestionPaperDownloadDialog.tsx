@@ -50,9 +50,9 @@ import {
   QPG_WHATSAPP_URL,
   QPG_WHATSAPP_USERNAME,
   qpgPriceTierById,
-  type QpgPaper,
   type QpgPriceTier,
-} from '../lib/questionPaper';
+} from '../lib/qpgPricing';
+import { type QpgPaper } from '../lib/questionPaper';
 import {
   getDemoUsage,
   recordDemoFreeDownload,

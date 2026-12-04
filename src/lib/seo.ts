@@ -52,7 +52,7 @@ import { SITE_URL, SUPPORTED_LANGS, canonicalUrl, hreflangUrlsForPage, stripLang
 import {
   publicAcademicChaptersFor,
 } from './publicAcademic';
-import { QPG_GENERAL_CLASSES, qpgSubjectsFor } from './questionPaper';
+import { QPG_GENERAL_CLASSES, qpgSubjectsFor } from './qpgTaxonomy';
 import { toolBySlug } from './toolsMeta';
 import { verifiedAnswerBySlug } from './verifiedAnswers';
 import { practiceGroupBySlug } from './practiceGroupSeo';

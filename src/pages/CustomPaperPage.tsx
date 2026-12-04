@@ -31,7 +31,7 @@ import {
   QPG_PAYMENT_NUMBER,
   QPG_PRICE_CLAIM_BN,
   QPG_WHATSAPP_URL,
-} from '../lib/questionPaper';
+} from '../lib/qpgPricing';
 import {
   buildCustomPaperOrderText,
   emptyCustomPaperOrder,

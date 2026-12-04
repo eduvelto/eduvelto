@@ -9,9 +9,15 @@
 // right now (resource-exhausted), so the page shows "showing X–Y" +
 // Previous/Next only. Filter dropdowns come from the static taxonomy.
 // Substring search cannot run server-side, so searching loads the full
-// Published list ONCE per session (module-level cache in lib/content.ts)
-// and searches it client-side — exactly the old behaviour, but only when
-// the user actually searches. Each server page is sorted client-side in
+// Published DIRECTORY once per session (module-level cache in
+// lib/content.ts) and searches it client-side. The directory rows are
+// slim (title / subject / paperCode only — no PDF bytes), so a search
+// stays cheap even now that every book carries a read-only PDF: the
+// old path loaded the full book documents (getAllPublishedBooksCached)
+// and would have downloaded ~80 MB once all 170 PDFs are uploaded
+// (audit fix #3, 5 Dec 2026). Search cards therefore show no
+// "বাংলা উত্তরসহ" line — the directory does not carry that flag;
+// browse cards (paginated book reads) still show it.
 // the Library's usual order (class, department, title); the GLOBAL order
 // across pages is document-ID order — restoring the old global order
 // needs a composite index (owner follow-up, not built here).
@@ -31,13 +37,14 @@ import { PageShell, EmptyState } from '../components/PageShell';
 import { AlertBox, Button, Card, Chip, SkeletonCards } from '../components/ui';
 import AdSlot from '../components/AdSlot';
 import {
-  getAllPublishedBooksCached,
+  getAllPublishedDirectoryCached,
   listPublishedBooksPage,
   listPublishedBooksPageById,
   sortBooks,
   PAGE_SIZE,
   type Book,
   type BookFilters,
+  type DirectoryRow,
   type PageResult,
 } from '../lib/content';
 import { takeLibraryInitialData } from '../lib/initialData';
@@ -94,7 +101,7 @@ export default function LibraryPage() {
   const [deptFilter, setDeptFilter] = useState(() => params.get('dept') ?? '');
 
   // Search mode: substring search needs the whole list, loaded once per session.
-  const [searchBooks, setSearchBooks] = useState<Book[] | null>(null);
+  const [searchBooks, setSearchBooks] = useState<DirectoryRow[] | null>(null);
   const [searchPage, setSearchPage] = useState(1);
 
   // The level behind the selected class option, if any — used for the
@@ -191,16 +198,18 @@ export default function LibraryPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [filters.educationType, filters.classLevel, filters.department, levelEmpty]);
 
-  // Load the full list once, only when the user starts searching.
+  // Load the slim directory once, only when the user starts searching
+  // (audit fix #3, 5 Dec 2026 — see the file header: the old full-book
+  // load would download every book's PDF bytes once all 170 are up).
   useEffect(() => {
     if (!searching) {
       setSearchBooks(null);
       return;
     }
     let live = true;
-    getAllPublishedBooksCached()
-      .then((b) => {
-        if (live) setSearchBooks(b);
+    getAllPublishedDirectoryCached()
+      .then((rows) => {
+        if (live) setSearchBooks(rows);
       })
       .catch(() => {
         if (live) setSearchBooks([]);
@@ -425,8 +434,8 @@ export default function LibraryPage() {
               ) : null}
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 12 }}>
                 {searchPageBooks.map((b) => (
-                  <Card key={b.id} hover>
-                    <Link to={`/library/${b.id}`} style={{ fontWeight: 700, fontSize: 16, color: 'var(--heading)', lineHeight: 1.5 }}>
+                  <Card key={b.bookId || b.id} hover>
+                    <Link to={`/library/${b.bookId}`} style={{ fontWeight: 700, fontSize: 16, color: 'var(--heading)', lineHeight: 1.5 }}>
                       {b.title}
                     </Link>
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 10 }}>
@@ -434,11 +443,6 @@ export default function LibraryPage() {
                       <Chip tone="outline">{b.classLevel}</Chip>
                       {b.paperCode ? <Chip tone="outline" className="ev-chip-wrap">{t({ bn: `কোড ${b.paperCode}`, en: `Code ${b.paperCode}` })}</Chip> : null}
                     </div>
-                    {b.bilingual ? (
-                      <p style={{ margin: '10px 0 0', color: 'var(--muted)', fontSize: 14 }}>
-                        {t({ bn: 'বাংলা উত্তরসহ', en: 'with Bangla answers' })}
-                      </p>
-                    ) : null}
                   </Card>
                 ))}
               </div>

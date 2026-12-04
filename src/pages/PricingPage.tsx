@@ -39,7 +39,7 @@ import {
   QPG_PRICE_CLAIM_BN,
   QPG_WHATSAPP_USERNAME,
   type QpgPriceTier,
-} from '../lib/questionPaper';
+} from '../lib/qpgPricing';
 
 function TierTable(props: { titleBn: string; tiers: QpgPriceTier[] }) {
   return (

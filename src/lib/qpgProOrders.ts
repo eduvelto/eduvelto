@@ -31,7 +31,7 @@ import {
   QPG_PRO_MONTHLY_BDT,
   QPG_PRO_PER_PAPER_BDT,
   type QpgProPlan,
-} from './questionPaper';
+} from './qpgPricing';
 import type { QpgProOrderDoc } from './questionPaperUsage';
 
 /** Order status — kebab-case, matching the existing qpgProOrders

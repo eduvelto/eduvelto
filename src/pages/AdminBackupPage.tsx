@@ -18,6 +18,7 @@ import {
   type BackupPreflight,
 } from '../lib/backup';
 import { formatBnNumber, formatTime, friendlyAdminError, logAdminAction } from '../lib/admin';
+import { LAST_VERIFIED_BACKUP } from '../lib/ceo';
 import { getTodayUsage, QUOTAS } from '../lib/usage';
 
 const LAST_BACKUP_KEY = 'eduvelto-last-backup-v1';
@@ -44,7 +45,14 @@ export default function AdminBackupPage() {
 
   useEffect(() => {
     try {
-      setLastBackup(localStorage.getItem(LAST_BACKUP_KEY));
+      // Audit fix (5 Dec 2026): a fresh browser has no manual-export
+      // timestamp, so this read "No backup yet" while the verified
+      // daily backup exists. Fall back to the verified daily snapshot
+      // (src/lib/ceo.ts) so this agrees with /admin and /ceo.
+      setLastBackup(
+        localStorage.getItem(LAST_BACKUP_KEY) ??
+          `${LAST_VERIFIED_BACKUP.lastSuccessAtDhaka.replace(' ', 'T')}:00+06:00`,
+      );
     } catch {
       setLastBackup(null);
     }

@@ -220,6 +220,20 @@ export default function PracticeDraftsPage({ bank }: { bank: 'job' | 'admission'
           {visible.map((q, i) => {
             const picked = answered[q.id];
             const revealed = picked !== undefined;
+            // Audit fix (5 Dec 2026): 11,275 of 23,665 chunk questions
+            // carry no `source` (10,774 PYQ + 501 drafted without one),
+            // so their cards showed no source line at all. Fall back to
+            // the exam the question belongs to — previous-year questions
+            // say so explicitly. Nothing is invented: every question in
+            // a group belongs to that exam, and PYQ-* ids are the
+            // previous-year batches.
+            const source = q.source
+              ? q.source
+              : q.id.startsWith('PYQ')
+                ? isJob
+                  ? `${chunk.examBn} পরীক্ষার বিগত বছরের প্রশ্ন`
+                  : `${chunk.examBn} ভর্তি পরীক্ষার বিগত বছরের প্রশ্ন`
+                : chunk.examBn;
             return (
               <Card key={q.id} style={{ marginBottom: 12 }}>
                 <p style={{ margin: '0 0 6px', lineHeight: 1.8 }}>
@@ -282,7 +296,7 @@ export default function PracticeDraftsPage({ bank }: { bank: 'job' | 'admission'
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 8 }}>
                   {q.topic ? <Chip>{q.topic}</Chip> : null}
                   {q.difficulty ? <Chip>{t({ bn: `কাঠিন্য: ${q.difficulty}`, en: `Difficulty: ${q.difficulty}` })}</Chip> : null}
-                  {q.source ? <Chip className="ev-chip-wrap">{t({ bn: `উৎস: ${q.source}`, en: `Source: ${q.source}` })}</Chip> : null}
+                  {source ? <Chip className="ev-chip-wrap">{t({ bn: `উৎস: ${source}`, en: `Source: ${source}` })}</Chip> : null}
                 </div>
               </Card>
             );

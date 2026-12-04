@@ -15,7 +15,7 @@ import {
   QPG_WHATSAPP_SHORT_LINK,
   QPG_WHATSAPP_TARGET_URL,
   QPG_WHATSAPP_USERNAME,
-} from '../lib/questionPaper';
+} from '../lib/qpgPricing';
 
 export function qpgWhatsappRedirectTarget(): string {
   return QPG_WHATSAPP_SHORT_LINK ?? QPG_WHATSAPP_TARGET_URL;

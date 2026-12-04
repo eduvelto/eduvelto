@@ -77,9 +77,6 @@ import {
 import { JOB_RULES_CONFIGS } from './jobExams';
 import { nuFullMockConfigSeed } from './nuExamConfig';
 
-/** Streams: General (NCTB Class 3–12 & BCS English), Madrasah, Job & Admission Coaching. */
-export type QpgStream = 'general' | 'madrasah' | 'job_admission';
-
 /** Question types a teacher picks per chapter. */
 export type QpgQuestionType =
   | 'mcq'
@@ -168,165 +165,26 @@ export type QpgQuestionNature = 'unspecified' | 'mathematical' | 'theoretical';
  *  honestly returns zero (see selectQuestions). */
 export type QpgDifficulty = 'all' | 'easy' | 'medium' | 'hard';
 
-/** Freemium — PRICING FINAL (owner 25 Nov 09:34 — SUPERSEDES the
- *  09:19 50% table ENTIRELY, and all earlier tiers incl. the
- *  ৳999/year + ৳799-proposed + ৳1,499 coaching tiers, which were
- *  Gemini proposals).
- *
- *  RULE: every Eduvelto generator price = 30% of the equivalent
- *  service's listed price — i.e. 70% OFF — rounded to the nearest
- *  ৳10. (Price basis, recorded internally only: the reference figures
- *  come from the competitor's published list; the competitor's name
- *  is NEVER shown — see DISPLAY RULE.) Free tier stays for now: ৳0,
- *  3 papers/month, watermarked — the free trial IS the marketing
- *  (owner 25 Nov 09:38; SUPERSEDES the Turn 32 figure of 5/month).
- *  There is NO single all-in-one yearly tier — the per-class /
- *  bundle / coaching table below IS the pricing. Single Paper ৳49
- *  and Teacher Monthly ৳199 have no reference price, so they show
- *  plain with no reference price.
- *
- *  DISPLAY RULE (owner 25 Nov 17:28 — "onno kono jaigar nam likba
- *  na", SUPERSEDES the 09:34 naming rule): NEVER name another
- *  website/competitor anywhere on the site — not in the ticker, the
- *  landing page, the pricing table, the SEO descriptions, or the
- *  WhatsApp order text. Each tier shows the reference price as the
- *  main/original price (struck through), LABELED generically as
- *  "বাজার মূল্য" (market price of an equivalent service), then
- *  "৭০% ছাড়ে", then OUR price — e.g. "৳৯৯৯ → ৭০% ছাড়ে → ৳৩০০".
- *  The reference price MUST be labeled as market price — NEVER
- *  presented as our own former price. NEVER use "৬ গুণ কম দামে". */
-export const QPG_FREE_MONTHLY_LIMIT = 3;
-export const QPG_PRO_PER_PAPER_BDT = 49;
-export const QPG_PRO_MONTHLY_BDT = 199;
-/** Done-for-you custom paper service (owner 25 Nov 10:50, "koro"):
- *  the buyer orders on WhatsApp (mark distribution + requirements), a
- *  HUMAN (owner/team) builds the paper — never automated — and the PDF
- *  is delivered via WhatsApp at ৳49/paper. Price basis (70%-rule):
- *  theirs ৳150–200/paper → 30% = ৳45–60, set at ৳49 to match the
- *  single-paper price. PRICE HISTORY: the owner briefly overrode the
- *  PDF price to ৳29 at 10:52, then REVERSED at 10:53 ("tahole 49
- *  rhako") — ৳49 stands and the ৳29 override is cancelled; ৳29 must
- *  NOT appear anywhere. Display follows the standard rule: market
- *  price struck through, labelled "বাজার মূল্য", → "৭০% ছাড়ে" → ৳49. */
-export const QPG_CUSTOM_PAPER_BDT = 49;
-export const QPG_CUSTOM_PAPER_THEIR_MIN_BDT = 150;
-export const QPG_CUSTOM_PAPER_THEIR_MAX_BDT = 200;
-/** The only honest price claim: "৭০% ছাড়ে" (70% off the market
- *  price of an equivalent service). Never names another website. */
-export const QPG_PRICE_CLAIM_BN = 'সব প্রশ্নপত্রে ৭০% ছাড়ে';
-export const QPG_PRICE_CLAIM_EN = '70% off all question papers';
+// Pricing lives in ./qpgPricing (split 5 Dec 2026 — see that file):
+// the homepage imports the price constants from there so the ~986 KB
+// catalogue below stays out of the main bundle. Re-exported here so
+// existing imports (tests, lazy pages, lib helpers) keep working.
+export * from './qpgPricing';
 
-/** One annual tier. `eduveltoBdt` is 30% of `marketBdt` —
- *  the owner table is authoritative (brief 25 Nov 09:34). NOTE: the
- *  brief says "nearest ৳10", but 249×0.3 = 74.7 → ৳75 in the table,
- *  so the table effectively follows nearest ৳5; the table value ৳75
- *  stands and the wording gap is flagged in the MVP report.
- *  Enforced pair-by-pair by test (see questionPaper.test.ts). */
-export interface QpgPriceTier {
-  id: string;
-  group: 'per-class' | 'per-subject' | 'bundle' | 'coaching';
-  nameBn: string;
-  nameEn: string;
-  eduveltoBdt: number;
-  marketBdt: number;
-}
-
-export const QPG_PRICE_TIERS: QpgPriceTier[] = [
-  // Per-class annual, all subjects (1 yr).
-  { id: 'class-6-8', group: 'per-class', nameBn: '৬ষ্ঠ / ৭ম / ৮ম শ্রেণি — বার্ষিক, সব বিষয়', nameEn: 'Class 6 / 7 / 8 — annual, all subjects', eduveltoBdt: 300, marketBdt: 999 },
-  { id: 'class-9-10', group: 'per-class', nameBn: '৯ম / ১০ম শ্রেণি — বার্ষিক, সব বিষয়', nameEn: 'Class 9 / 10 — annual, all subjects', eduveltoBdt: 450, marketBdt: 1499 },
-  { id: 'class-11-12', group: 'per-class', nameBn: '১১শ / ১২শ শ্রেণি — বার্ষিক, সব বিষয়', nameEn: 'Class 11 / 12 — annual, all subjects', eduveltoBdt: 390, marketBdt: 1299 },
-  // Per subject (Class 6+) + subject-wise teacher (Class 6–10).
-  { id: 'per-subject', group: 'per-subject', nameBn: 'প্রতি বিষয় (৬ষ্ঠ শ্রেণি+)', nameEn: 'Per subject (Class 6+)', eduveltoBdt: 75, marketBdt: 249 },
-  { id: 'subject-teacher', group: 'per-subject', nameBn: 'বিষয়ভিত্তিক শিক্ষক (৬ষ্ঠ–১০ম শ্রেণি, প্রতি বিষয়)', nameEn: 'Subject-wise teacher (Class 6–10, per subject)', eduveltoBdt: 210, marketBdt: 699 },
-  // Bundles, all subjects (1 yr).
-  { id: 'bundle-6-8', group: 'bundle', nameBn: '৬ষ্ঠ–৮ম শ্রেণি — বার্ষিক, সব বিষয়', nameEn: 'Class 6–8 bundle — annual, all subjects', eduveltoBdt: 750, marketBdt: 2499 },
-  { id: 'bundle-6-10', group: 'bundle', nameBn: '৬ষ্ঠ–১০ম শ্রেণি — বার্ষিক, সব বিষয়', nameEn: 'Class 6–10 bundle — annual, all subjects', eduveltoBdt: 1050, marketBdt: 3499 },
-  // Coaching / institution, all subjects (1 yr).
-  { id: 'coaching-6-12', group: 'coaching', nameBn: 'কোচিং / প্রতিষ্ঠান ৬ষ্ঠ–১২শ শ্রেণি — বার্ষিক, সব বিষয়', nameEn: 'Coaching / institution Class 6–12 — annual, all subjects', eduveltoBdt: 1350, marketBdt: 4499 },
-];
-
-/** Pro plan ids: per-paper + monthly + every annual tier id. */
-export type QpgProPlan = 'per-paper' | 'monthly' | QpgPriceTier['id'];
-
-/** Exact amount per plan — the validator + rules enforce these. */
-export const QPG_PRO_PLAN_AMOUNTS: Record<QpgProPlan, number> = {
-  'per-paper': QPG_PRO_PER_PAPER_BDT,
-  monthly: QPG_PRO_MONTHLY_BDT,
-  ...Object.fromEntries(QPG_PRICE_TIERS.map((t) => [t.id, t.eduveltoBdt])),
-} as Record<QpgProPlan, number>;
-
-export function qpgPriceTierById(id: string): QpgPriceTier | undefined {
-  return QPG_PRICE_TIERS.find((t) => t.id === id);
-}
-
-/** Cheapest annual tier — used by the download dialog's Pro summary.
- *  (Per-subject ৳75 is not annual, so it is excluded.) */
-export const QPG_CHEAPEST_ANNUAL_BDT = Math.min(
-  ...QPG_PRICE_TIERS.filter((t) => t.group !== 'per-subject').map((t) => t.eduveltoBdt),
-);
-/** Shown ONLY in the payment step of the download dialog. */
-export const QPG_PAYMENT_NUMBER = '+8801754267001';
-/** Payment-confirmation WhatsApp — BRANDED REDIRECT (owner 25 Nov
- *  10:19, FINAL — SUPERSEDES the 10:17 wa.me/eduvelto instruction:
- *  the owner reports messages do NOT come through with the username
- *  link, so the username link is NOT used).
- *
- *  Visitors see and click ONLY https://eduvelto.com/whatsapp — the
- *  raw number never appears in any link text or button. The redirect
- *  (firebase.json hosting redirect + the /whatsapp SPA route as a
- *  dev/preview fallback) points at the number link below. The hosting
- *  redirect is a 302, not a 301: the target will change to the
- *  wa.me/message/... short link when the owner sends it, and a 301
- *  would be cached permanently by browsers.
- *
- *  Buyers message after paying with the TrxID + the last 3 digits of
- *  the sender's bKash/Nagad number; also the support contact for any
- *  problem. The on-site TrxID form stays the record of the order;
- *  WhatsApp is the confirmation/support channel. */
-export const QPG_WHATSAPP_URL = 'https://eduvelto.com/whatsapp';
-/** Redirect destination for eduvelto.com/whatsapp (the number link). */
-export const QPG_WHATSAPP_TARGET_URL = 'https://wa.me/8801975225751';
-/** PREFERRED short link (owner 25 Nov 10:19): the WhatsApp Business
- *  short link (wa.me/message/...) from his app — it hides the number
- *  completely. PENDING — the owner will send it when he has it; THEN
- *  this becomes the redirect target instead of the number link.
- *  null until then. Do NOT invent one. */
-export const QPG_WHATSAPP_SHORT_LINK: string | null = null;
-export const QPG_WHATSAPP_USERNAME = '@eduvelto';
-/** Eduvelto WhatsApp account's NUMBER (owner 25 Nov 10:17):
- *  +8801975225751 — https://wa.me/8801975225751 resolves to the
- *  Eduvelto account (book logo, display name "Eduvelto"). Recorded
- *  here as a fact and as the redirect target: MOST LIKELY the same
- *  account as @eduvelto, NOT strictly proven from the page alone.
- *  Never displayed to visitors — the branded redirect hides it. */
-export const QPG_WHATSAPP_NUMBER = '+8801975225751';
-/** Single centered watermark on every free page + preview overlay
- *  (owner 25 Nov 19:03 — one big mark in the middle, no diagonal grid). */
-export const QPG_WATERMARK_TEXT = 'eduvelto.com';
-/** FINAL border wording (owner 25 Nov 08:38 — SUPERSEDES the earlier
- *  free-PDF border phrase; that old phrase must appear NOWHERE in
- *  code, UI or PDF). */
-export const QPG_BORDER_CREDIT = 'Powered by Eduvelto.com';
-/** Book Reader Security: NO specs exist yet (owner 25 Nov 08:38) —
- *  checklist item only. Do NOT invent specs for it here. */
-export const QPG_BOOK_READER_SECURITY_SPEC: null = null;
+// Taxonomy (stream/class/subject) lives in the tiny qpgTaxonomy module
+// so eager importers (seo.ts via RouteSeo) do not pull the ~986 KB
+// catalogue in this file into the main bundle. Re-exported here so
+// existing imports from './questionPaper' keep working.
+import {
+  normalizeQpgClassId,
+  qpgSubjectsFor,
+  type QpgStream,
+} from './qpgTaxonomy';
+export * from './qpgTaxonomy';
 
 // ---------------------------------------------------------------------
 // Catalogue: stream → class/level → subject → chapter
 // ---------------------------------------------------------------------
-
-export interface QpgClassLevel {
-  id: string;
-  nameBn: string;
-  nameEn: string;
-}
-
-export interface QpgSubject {
-  id: string;
-  nameBn: string;
-  nameEn: string;
-}
 
 export interface QpgChapterTopic {
   id: string;
@@ -355,177 +213,6 @@ export interface QpgChapter {
    *  counts separately — a chapter with 5 MCQ + 1 CQ is NOT "6
    *  questions" for either kind. */
   cqVerifiedCount?: number;
-}
-
-export const QPG_STREAMS: Array<{ id: QpgStream; nameBn: string; nameEn: string }> = [
-  { id: 'general', nameBn: 'সাধারণ (NCTB)', nameEn: 'General (NCTB)' },
-  { id: 'madrasah', nameBn: 'মাদ্রাসা', nameEn: 'Madrasah' },
-  { id: 'job_admission', nameBn: 'চাকরি ও ভর্তি কোচিং', nameEn: 'Job & Admission Coaching' },
-];
-
-export const QPG_GENERAL_CLASSES: QpgClassLevel[] = [
-  { id: 'class-6', nameBn: '৬ষ্ঠ শ্রেণি', nameEn: 'Class 6' },
-  { id: 'class-7', nameBn: '৭ম শ্রেণি', nameEn: 'Class 7' },
-  { id: 'class-8', nameBn: '৮ম শ্রেণি', nameEn: 'Class 8' },
-  { id: 'class-9', nameBn: '৯ম শ্রেণি', nameEn: 'Class 9' },
-  { id: 'class-10', nameBn: '১০ম শ্রেণি', nameEn: 'Class 10' },
-  { id: 'class-11', nameBn: 'একাদশ শ্রেণি', nameEn: 'Class 11' },
-  { id: 'class-12', nameBn: 'দ্বাদশ শ্রেণি', nameEn: 'Class 12' },
-  // BCS English (renamed from 'honours' 30 Nov 2026 — the Honours
-  // library content was deleted by owner order; the only questions
-  // under this class are the 35 owner-verified BCS English Batch 1
-  // questions, so the class is now named for what it actually holds).
-  // Old saved drafts/prefills carrying classId 'honours' are mapped
-  // to 'bcs-english' by normalizeQpgClassId() below.
-  { id: 'bcs-english', nameBn: 'বিসিএস ইংরেজি', nameEn: 'BCS English' },
-];
-
-export const QPG_MADRASAH_LEVELS: QpgClassLevel[] = [
-  { id: 'ebtedayi', nameBn: 'ইবতেদায়ী', nameEn: 'Ebtedayi' },
-  { id: 'dakhil', nameBn: 'দাখিল', nameEn: 'Dakhil' },
-  { id: 'alim', nameBn: 'আলিম', nameEn: 'Alim' },
-];
-
-/** Standard NCTB subject names per class band. These are subject
- *  NAMES only — listing a subject never implies verified questions
- *  exist for it; chaptersFor() is the source of truth for coverage. */
-const GENERAL_SUBJECTS_BY_BAND: Record<string, QpgSubject[]> = {
-  '6-8': [
-    { id: 'bangla', nameBn: 'বাংলা', nameEn: 'Bangla' },
-    { id: 'english', nameBn: 'English', nameEn: 'English' },
-    { id: 'math', nameBn: 'গণিত', nameEn: 'Mathematics' },
-    { id: 'science', nameBn: 'বিজ্ঞান', nameEn: 'Science' },
-    { id: 'bgs', nameBn: 'বাংলাদেশ ও বিশ্বপরিচয়', nameEn: 'Bangladesh & Global Studies' },
-    { id: 'ict', nameBn: 'তথ্য ও যোগাযোগ প্রযুক্তি', nameEn: 'ICT' },
-    { id: 'religion', nameBn: 'ধর্ম ও নৈতিক শিক্ষা', nameEn: 'Religion & Moral Education' },
-    // Classes 6–8 verified subjects (26 Nov 2026) — the pool holds
-    // verified questions for these in Classes 6–8; the shared ones
-    // (math, math-depth, bgs, ict, islam) also hold Class 9 questions
-    // (see the '9-10' band). Listing a subject never implies coverage
-    // for a class — chaptersFor() is the source of truth.
-    { id: 'islam', nameBn: 'ইসলাম শিক্ষা', nameEn: 'Islam' },
-    { id: 'bangla-grammar', nameBn: 'বাংলা ব্যাকরণ', nameEn: 'Bangla Grammar' },
-    { id: 'math-depth', nameBn: 'গণিত (গভীর অনুশীলন)', nameEn: 'Mathematics (Depth)' },
-    { id: 'science-depth', nameBn: 'বিজ্ঞান (গভীর অনুশীলন)', nameEn: 'Science (Depth)' },
-    { id: 'agriculture', nameBn: 'কৃষিশিক্ষা', nameEn: 'Agriculture' },
-    { id: 'home-science', nameBn: 'গার্হস্থ্য বিজ্ঞান', nameEn: 'Home Science' },
-  ],
-  '9-10': [
-    // Class 9 verified subjects (26 Nov 2026) — 557 questions, 323
-    // chapters. Bangla and English are two papers each at SSC level,
-    // so the band lists the papers, not the single subjects. 'science'
-    // and 'religion' stay listed but hold no Class 9 questions (the
-    // real subjects are physics/chemistry/biology and islam) — listing
-    // a subject never implies coverage; chaptersFor() is the source
-    // of truth. Class 10 shares the Class 9 pool (same combined
-    // draft set — no separate Class 10 set).
-    { id: 'bangla-1st', nameBn: 'বাংলা ১ম পত্র', nameEn: 'Bangla 1st Paper' },
-    { id: 'bangla-2nd', nameBn: 'বাংলা ২য় পত্র', nameEn: 'Bangla 2nd Paper' },
-    { id: 'english-1st', nameBn: 'English ১ম পত্র', nameEn: 'English 1st Paper' },
-    { id: 'english-2nd', nameBn: 'English ২য় পত্র', nameEn: 'English 2nd Paper' },
-    { id: 'math', nameBn: 'গণিত', nameEn: 'Mathematics' },
-    { id: 'math-depth', nameBn: 'গণিত (গভীর অনুশীলন)', nameEn: 'Mathematics (Depth)' },
-    { id: 'higher-math', nameBn: 'উচ্চতর গণিত', nameEn: 'Higher Mathematics' },
-    { id: 'higher-math-depth', nameBn: 'উচ্চতর গণিত (গভীর অনুশীলন)', nameEn: 'Higher Mathematics (Depth)' },
-    { id: 'physics', nameBn: 'পদার্থবিজ্ঞান', nameEn: 'Physics' },
-    { id: 'physics-depth', nameBn: 'পদার্থবিজ্ঞান (গভীর অনুশীলন)', nameEn: 'Physics (Depth)' },
-    { id: 'chemistry', nameBn: 'রসায়ন', nameEn: 'Chemistry' },
-    { id: 'chemistry-depth', nameBn: 'রসায়ন (গভীর অনুশীলন)', nameEn: 'Chemistry (Depth)' },
-    { id: 'biology', nameBn: 'জীববিজ্ঞান', nameEn: 'Biology' },
-    { id: 'biology-depth', nameBn: 'জীববিজ্ঞান (গভীর অনুশীলন)', nameEn: 'Biology (Depth)' },
-    { id: 'science', nameBn: 'বিজ্ঞান', nameEn: 'Science' },
-    { id: 'bgs', nameBn: 'বাংলাদেশ ও বিশ্বপরিচয়', nameEn: 'Bangladesh & Global Studies' },
-    { id: 'ict', nameBn: 'তথ্য ও যোগাযোগ প্রযুক্তি', nameEn: 'ICT' },
-    { id: 'islam', nameBn: 'ইসলাম শিক্ষা', nameEn: 'Islam' },
-    { id: 'religion', nameBn: 'ধর্ম ও নৈতিক শিক্ষা', nameEn: 'Religion & Moral Education' },
-    { id: 'accounting', nameBn: 'হিসাববিজ্ঞান', nameEn: 'Accounting' },
-    { id: 'business', nameBn: 'ব্যবসায় উদ্যোগ', nameEn: 'Business Entrepreneurship' },
-    { id: 'finance', nameBn: 'ফিন্যান্স ও ব্যাংকিং', nameEn: 'Finance and Banking' },
-    { id: 'civics', nameBn: 'পৌরনীতি ও নাগরিকতা', nameEn: 'Civics and Citizenship' },
-    { id: 'history', nameBn: 'ইতিহাস', nameEn: 'History' },
-    { id: 'economics', nameBn: 'অর্থনীতি', nameEn: 'Economics' },
-    { id: 'geography', nameBn: 'ভূগোল ও পরিবেশ', nameEn: 'Geography and Environment' },
-  ],
-  '11-12': [
-    // Class 11 verified subjects (26 Nov 2026) — 374 questions, 210
-    // chapters. Bangla and English are single subjects covering both
-    // papers at HSC level (unlike the SSC 1st/2nd-paper split). 'math'
-    // stays listed but holds no Class 11 questions (the real subject
-    // is higher-math) — listing a subject never implies coverage;
-    // chaptersFor() is the source of truth. Class 12 shares the
-    // Class 11 pool (same combined draft set — no separate Class 12 set).
-    { id: 'bangla', nameBn: 'বাংলা', nameEn: 'Bangla' },
-    { id: 'english', nameBn: 'English', nameEn: 'English' },
-    { id: 'ict', nameBn: 'তথ্য ও যোগাযোগ প্রযুক্তি', nameEn: 'ICT' },
-    { id: 'math', nameBn: 'গণিত', nameEn: 'Mathematics' },
-    { id: 'higher-math', nameBn: 'উচ্চতর গণিত', nameEn: 'Higher Mathematics' },
-    { id: 'physics', nameBn: 'পদার্থবিজ্ঞান', nameEn: 'Physics' },
-    { id: 'chemistry', nameBn: 'রসায়ন', nameEn: 'Chemistry' },
-    { id: 'biology', nameBn: 'জীববিজ্ঞান', nameEn: 'Biology' },
-    { id: 'accounting', nameBn: 'হিসাববিজ্ঞান', nameEn: 'Accounting' },
-    { id: 'economics', nameBn: 'অর্থনীতি', nameEn: 'Economics' },
-    { id: 'geography', nameBn: 'ভূগোল ও পরিবেশ', nameEn: 'Geography and Environment' },
-    { id: 'history', nameBn: 'ইতিহাস', nameEn: 'History' },
-    { id: 'civics', nameBn: 'পৌরনীতি ও সুশাসন', nameEn: 'Civics and Good Governance' },
-    { id: 'finance', nameBn: 'ফিন্যান্স, ব্যাংকিং ও বীমা', nameEn: 'Finance, Banking and Insurance' },
-    { id: 'islamic-history', nameBn: 'ইসলামের ইতিহাস ও সংস্কৃতি', nameEn: 'Islamic History and Culture' },
-    { id: 'logic', nameBn: 'যুক্তিবিদ্যা', nameEn: 'Logic' },
-    { id: 'psychology', nameBn: 'মনোবিজ্ঞান', nameEn: 'Psychology' },
-    { id: 'statistics', nameBn: 'পরিসংখ্যান', nameEn: 'Statistics' },
-  ],
-  'bcs-english': [
-    { id: 'english', nameBn: 'English', nameEn: 'English' },
-    { id: 'bangla', nameBn: 'বাংলা', nameEn: 'Bangla' },
-    { id: 'math', nameBn: 'গণিত', nameEn: 'Mathematics' },
-  ],
-};
-
-const MADRASAH_SUBJECTS: QpgSubject[] = [
-  { id: 'quran', nameBn: 'কুরআন মাজিদ', nameEn: 'Quran Majid' },
-  { id: 'arabic', nameBn: 'আরবি', nameEn: 'Arabic' },
-  { id: 'bangla', nameBn: 'বাংলা', nameEn: 'Bangla' },
-  { id: 'english', nameBn: 'English', nameEn: 'English' },
-  { id: 'math', nameBn: 'গণিত', nameEn: 'Mathematics' },
-  { id: 'fiqh', nameBn: 'ফিকহ', nameEn: 'Fiqh' },
-];
-
-/** Map a stored QPG classId to its current id. Only the pre-rename
- *  'honours' id maps anywhere (to 'bcs-english', 30 Nov 2026); every
- *  other id passes through unchanged. Applied by generalBand(),
- *  qpgLevelFor() and qpgChaptersFor() so old saved drafts, prefill
- *  links and Firestore-cached chapter keys keep working. */
-export function normalizeQpgClassId(classId: string): string {
-  return classId === 'honours' ? 'bcs-english' : classId;
-}
-
-function generalBand(classId: string): string {
-  if (normalizeQpgClassId(classId) === 'bcs-english') return 'bcs-english';
-  const n = Number(classId.replace('class-', ''));
-  if (n >= 6 && n <= 8) return '6-8';
-  if (n >= 9 && n <= 10) return '9-10';
-  return '11-12';
-}
-
-/** Level-aware step 2 (pattern 3, sprint 26 Nov 2026 — the
- *  competitor's /create step 2 differs by level):
- *  - primary (Ebtedayi only, since Class 3–5 were removed
- *    27 Nov 2026): term choice only — প্রথম / দ্বিতীয় / তৃতীয়
- *    প্রান্তিক; no question-type choice.
- *  - secondary (Class 6–12, Dakhil, Alim): exam kind (অর্ধবার্ষিক /
- *    বার্ষিক) + question kind (MCQ / সৃজনশীল / সমন্বিত).
- *  - tertiary (BCS English): question kind only — BCS English
- *    questions are neither প্রান্তিক nor অর্ধবার্ষিক/বার্ষিক, so no
- *    exam-kind or term choice is invented for them.
- *  - job: the Job & Admission track has its own exam-preset flow. */
-export type QpgLevel = 'primary' | 'secondary' | 'tertiary' | 'job';
-
-export function qpgLevelFor(stream: QpgStream, classId: string): QpgLevel {
-  if (stream === 'job_admission') return 'job';
-  if (stream === 'madrasah') {
-    return classId === 'ebtedayi' ? 'primary' : 'secondary';
-  }
-  if (normalizeQpgClassId(classId) === 'bcs-english') return 'tertiary';
-  return 'secondary'; // general stream is Class 6+ only now
 }
 
 export type QpgPrimaryTerm = 'first' | 'second' | 'third';
@@ -581,18 +268,6 @@ export function qpgTypeForQKind(kind: QpgSecondaryQKind): QpgQuestionType | 'all
   if (kind === 'combined') return 'all';
   if (kind === 'written') return 'written';
   return 'mcq';
-}
-
-export function qpgClassesFor(stream: QpgStream): QpgClassLevel[] {
-  if (stream === 'general') return QPG_GENERAL_CLASSES;
-  if (stream === 'madrasah') return QPG_MADRASAH_LEVELS;
-  return []; // job_admission uses exam presets, not classes.
-}
-
-export function qpgSubjectsFor(stream: QpgStream, classId: string): QpgSubject[] {
-  if (stream === 'general') return GENERAL_SUBJECTS_BY_BAND[generalBand(classId)] ?? [];
-  if (stream === 'madrasah') return MADRASAH_SUBJECTS;
-  return [];
 }
 
 // ---------------------------------------------------------------------

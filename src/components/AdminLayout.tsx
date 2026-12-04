@@ -34,8 +34,12 @@ const NAV_SECTIONS: NavSection[] = [
     en: 'Content Management',
     icon: 'book',
     items: [
-      { to: '/library', bn: 'পাঠ ও কোর্স', en: 'Lessons & Courses' },
-      { to: '/exam', bn: 'প্রশ্নব্যাংক', en: 'Question Bank' },
+      // Audit fix (5 Dec 2026): these linked out to public pages
+      // (/library, /exam). Lessons & Courses now opens the real admin
+      // Content screen; Question Bank has no admin screen yet, so it
+      // is honestly marked Soon instead of linking out.
+      { to: '/admin/content', bn: 'পাঠ ও কোর্স', en: 'Lessons & Courses' },
+      { bn: 'প্রশ্নব্যাংক', en: 'Question Bank', soon: true },
       { bn: 'আগের বছরের প্রশ্ন', en: 'Previous Questions', soon: true },
       { bn: 'মডেল টেস্ট', en: 'Model Tests', soon: true },
     ],
@@ -45,7 +49,7 @@ const NAV_SECTIONS: NavSection[] = [
     en: 'Exam Management',
     icon: 'quiz',
     items: [
-      { to: '/exam', bn: 'সব পরীক্ষা', en: 'All Exams' },
+      { to: '/admin/exams', bn: 'সব পরীক্ষা', en: 'All Exams' },
       { to: '/admin/question-reports', bn: 'প্রশ্নের ভুল রিপোর্ট', en: 'Question Error Reports' },
       { bn: 'পরীক্ষার সেটিংস', en: 'Exam Settings', soon: true },
       { to: '/admin/analytics', bn: 'ফলাফল ও বিশ্লেষণ', en: 'Results & Analytics' },

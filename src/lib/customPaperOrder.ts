@@ -12,7 +12,7 @@ import {
   QPG_CUSTOM_PAPER_THEIR_MAX_BDT,
   QPG_CUSTOM_PAPER_THEIR_MIN_BDT,
   QPG_PAYMENT_NUMBER,
-} from './questionPaper';
+} from './qpgPricing';
 
 /** A custom-paper order request, as the buyer fills it in. */
 export interface CustomPaperOrder {
