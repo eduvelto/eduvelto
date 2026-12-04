@@ -98,4 +98,67 @@ describe('groupQuestionsByTopic', () => {
   it('returns no blocks when nothing is showable', () => {
     expect(groupQuestionsByTopic([lesson('পাঠ ১', [q({ label: '1' })])])).toEqual([]);
   });
+
+  it('dedupes an identical question repeated across duplicate lesson sets (5 Dec 2026 audit)', () => {
+    // The pilot book's 3 sets are byte-identical: the same 4 questions
+    // used to show 3 times each under one topic (items 1/5/9, 2/6/10...).
+    const mcq = () =>
+      q({
+        label: '1',
+        topic: 'বাংলা বানানের নিয়ম',
+        question: '‘বাংলা বানানের নিয়ম’ সম্পর্কে নিচের কোন বক্তব্যটি সঠিক?',
+        correctText: 'সঠিক বক্তব্য',
+        options: [
+          { letter: 'A', text: 'সঠিক বক্তব্য' },
+          { letter: 'B', text: 'ভুল বক্তব্য ১' },
+          { letter: 'C', text: 'ভুল বক্তব্য ২' },
+          { letter: 'D', text: 'ভুল বক্তব্য ৩' },
+        ],
+        correctLetter: 'A',
+      });
+    const short = () =>
+      q({ label: '1', kind: 'short', topic: 'বাংলা বানানের নিয়ম', question: 'বানান বলতে কী বোঝায়?', answer: 'উত্তর' });
+    const lessons = [
+      // Part A (MCQ) lessons, 3 identical sets — the MCQ must appear once.
+      lesson('বহুনির্বাচনি প্রশ্ন (MCQ)', [mcq()]),
+      lesson('বহুনির্বাচনি প্রশ্ন (MCQ) — সেট 2', [mcq()]),
+      lesson('বহুনির্বাচনি প্রশ্ন (MCQ) — সেট 3', [mcq()]),
+      // Part B (Short) lessons, 3 identical sets — the Short must appear once.
+      // (A Short inside an MCQ-titled lesson would be hidden by the
+      // options requirement, exactly as in the real data where Short
+      // questions live in part-B lessons.)
+      lesson('সংক্ষিপ্ত প্রশ্ন (Short)', [short()]),
+      lesson('সংক্ষিপ্ত প্রশ্ন (Short) — সেট 2', [short()]),
+      lesson('সংক্ষিপ্ত প্রশ্ন (Short) — সেট 3', [short()]),
+    ];
+    const blocks = groupQuestionsByTopic(lessons);
+    expect(blocks).toHaveLength(1);
+    expect(blocks[0]?.topic).toBe('বাংলা বানানের নিয়ম');
+    expect(blocks[0]?.questions).toHaveLength(2); // 1 MCQ + 1 Short, not 6
+  });
+
+  it('keeps two genuinely different questions about one topic (different stems)', () => {
+    const lessons = [
+      lesson('বহুনির্বাচনি প্রশ্ন (MCQ)', [
+        q({
+          label: '1',
+          topic: 'সমাস',
+          question: '‘সমাস’ প্রসঙ্গে নিচের কোন ধারণাটি সঠিক?',
+          correctText: 'সঠিক',
+          options: [{ letter: 'A', text: 'সঠিক' }],
+          correctLetter: 'A',
+        }),
+        q({
+          label: '2',
+          topic: 'সমাস',
+          question: '‘সমাস’ বুঝতে নিচের কোন ধারণাটি জানা জরুরি?',
+          correctText: 'সঠিক',
+          options: [{ letter: 'A', text: 'সঠিক' }],
+          correctLetter: 'A',
+        }),
+      ]),
+    ];
+    const blocks = groupQuestionsByTopic(lessons);
+    expect(blocks[0]?.questions).toHaveLength(2);
+  });
 });
