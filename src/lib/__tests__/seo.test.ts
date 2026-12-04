@@ -1350,8 +1350,8 @@ describe('resolveRouteSeo — SEO 50–100 pages (23 Nov 2026)', () => {
       // batch-02 expansion, 2026-12-02 for URLs added by the 2 Dec 2026 News batch-02
       // expansion + homepage News section, 2026-12-03 for URLs added by the 3 Dec 2026
       // tools batch-03 expansion (24 tools, 360 → 384). 2026-12-04
-      // for URLs added by the 4 Dec 2026 Primary 720 landing page
-      // (/store/primary-question-bank). (Was a single pinned date before this revision added
+      // for URLs rebuilt by the 4 Dec 2026 store updates (14 banks
+      // listed + Primary landing page removed). (Was a single pinned date before this revision added
       // new URLs.) NOTE: the prerender stamps EVERY sitemap URL with the build date, so after
       // any rebuild all lastmods read the latest date — the list tracks the latest build date.
       expect(['2026-11-23', '2026-11-24', '2026-11-25', '2026-11-26', '2026-11-27', '2026-11-28', '2026-11-29', '2026-11-30', '2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04']).toContain(

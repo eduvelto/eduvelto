@@ -113,7 +113,6 @@ const LANG_EXACT = new Set([
   'life/pdf-tools', 'life/health', 'life/government', 'life/travel', 'life/services',
   'tools', 'about', 'why-eduvelto', 'founder', 'contact', 'support', 'suggestions',
   'store', 'privacy-policy', 'terms', 'editorial-policy', 'content-accuracy',
-  'store/primary-question-bank',
   'certificate-policy', 'disclaimer',
   'exam', 'mock-exam', 'live-exam', 'free-quiz', 'progress', 'routine', 'social',
   'login', 'register', 'register/role', 'teacher/register', 'admission',
@@ -492,6 +491,13 @@ export async function onRequest(context) {
     '/digital-products': '/store',
     '/bn/digital-products': '/bn/store',
     '/en/digital-products': '/en/store',
+    // 4 Dec 2026 (owner order "landing page ar dorkar nai"): the
+    // Primary 720 landing page is removed — no landing pages anymore,
+    // everything lives together in the store. The old URL 301s to the
+    // p10 product card on the store (bare + both languages).
+    '/store/primary-question-bank': '/bn/store#p10',
+    '/bn/store/primary-question-bank': '/bn/store#p10',
+    '/en/store/primary-question-bank': '/en/store#p10',
     // 1 Dec 2026 (AdSense fix): English Course levels 3–5 are not
     // published — their URLs 301 to the course hub (bare + both
     // languages). The client router Navigate-redirects them too.
@@ -624,7 +630,13 @@ export async function onRequest(context) {
   };
   const cleanPath = path.length > 1 && path.endsWith('/') ? path.slice(0, -1) : path;
   if (TOOL_REDIRECTS[cleanPath]) {
-    return Response.redirect(new URL(`${TOOL_REDIRECTS[cleanPath]}${url.search}`, url), 301);
+    // Fragment targets (e.g. /bn/store#p10): a query string must go
+    // BEFORE the fragment, or it becomes part of the fragment and is
+    // lost — plain targets have no '#', so this is identical for them.
+    const target = TOOL_REDIRECTS[cleanPath];
+    const hashIdx = target.indexOf('#');
+    const targetUrl = hashIdx === -1 ? `${target}${url.search}` : `${target.slice(0, hashIdx)}${url.search}${target.slice(hashIdx)}`;
+    return Response.redirect(new URL(targetUrl, url), 301);
   }
   // 1 Dec 2026 (Day-2 core fixes, M-AUDIT-2): bare (locale-less) URLs
   // of live sections 301 to /bn/... — these sections exist only under
