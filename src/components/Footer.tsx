@@ -109,11 +109,11 @@ function NewsletterForm() {
 export default function Footer() {
   const { t } = useLanguage();
   // Owner dashboard link (1 Dec 2026, owner order): the /ceo panel is
-  // reachable from the website, but ONLY the owner ever sees the link —
-  // AdminGuard is owner-only, so showing it to anyone else would send
-  // them to an access-denied page (a non-working button).
+  // reachable from the website, but ONLY the owner and admins ever see
+  // the link — AdminGuard admits both, so showing it to anyone else
+  // would send them to an access-denied page (a non-working button).
   const { profile } = useAuth();
-  const isOwner = profile?.role === 'owner';
+  const isOwner = profile?.role === 'owner' || profile?.role === 'admin';
   return (
     <footer className="ev-footer">
       <div className="ev-footer-inner">
@@ -199,8 +199,8 @@ export default function Footer() {
         {t({ bn: 'যোগাযোগ', en: 'Contact' })}: ahmmizan23@gmail.com · {t({ bn: 'কক্সবাজার, বাংলাদেশ', en: "Cox's Bazar, Bangladesh" })}
         {/* CEO Panel (4 Dec 2026, owner order — he could not find /ceo
             from inside the website): clearly labelled gold link on its
-            own line, not a faded footnote. Owner-only — AdminGuard
-            admits the owner alone, so nobody else ever sees it. */}
+            own line, not a faded footnote. Owner + admin — AdminGuard
+            admits both, so nobody else ever sees it. */}
         {isOwner ? (
           <>
             <br />

@@ -1,4 +1,5 @@
-// Eduvelto — Admin Panel layout (owner-only, 21 Nov 2026).
+// Eduvelto — Admin Panel layout (owner + admin, 21 Nov 2026; admin
+// admitted 4 Dec 2026, owner order "pura website control").
 //
 // The desktop + mobile admin mockups: a dark-navy left sidebar on
 // desktop, a top bar (hamburger, search, Live Site, bell, admin chip),
@@ -18,7 +19,7 @@ import { useAuth } from '../lib/auth';
 import { useLanguage } from '../i18n/LanguageContext';
 import { getEnrolledFactors, hasTotpFactor } from '../lib/ownerMfa';
 
-type NavLeaf = { to?: string; bn: string; en: string; soon?: boolean };
+type NavLeaf = { to?: string; bn: string; en: string; soon?: boolean; ownerOnly?: boolean };
 type NavSection = { bn: string; en: string; icon: string; items: NavLeaf[] };
 
 const NAV_SECTIONS: NavSection[] = [
@@ -100,7 +101,7 @@ const NAV_SECTIONS: NavSection[] = [
       { to: '/admin/settings', bn: 'সাধারণ সেটিংস', en: 'General Settings' },
       { to: '/admin/settings', bn: 'SEO সেটিংস', en: 'SEO Settings' },
       { to: '/admin/settings', bn: 'নোটিফিকেশন', en: 'Notifications' },
-      { to: '/admin/security', bn: 'নিরাপত্তা (2FA)', en: 'Security (2FA)' },
+      { to: '/admin/security', bn: 'নিরাপত্তা (2FA)', en: 'Security (2FA)', ownerOnly: true },
     ],
   },
   {
@@ -258,13 +259,16 @@ export function AdminLayout() {
     NAV_SECTIONS.forEach((section) => {
       section.items.forEach((item) => {
         if (!item.to || item.soon) return;
+        // Owner-only items are not searchable for admins (the page
+        // itself is OwnerOnlyGuard-gated; hiding it here is wayfinding).
+        if (item.ownerOnly && profile?.role !== 'owner') return;
         if (item.bn.toLowerCase().includes(q) || item.en.toLowerCase().includes(q)) {
           out.push({ to: item.to, bn: item.bn, en: item.en, sectionBn: section.bn, sectionEn: section.en });
         }
       });
     });
     return out.slice(0, 8);
-  }, [query]);
+  }, [query, profile?.role]);
 
   const isEmailQuery = query.includes('@') && query.trim().length > 3;
 
@@ -290,14 +294,19 @@ export function AdminLayout() {
       </div>
       <nav aria-label={t({ bn: 'অ্যাডমিন মেনু', en: 'Admin menu' })} className="ev-admin-nav">
         {NAV_SECTIONS.map((section, i) => {
-          const open = isSectionOpen(i, section);
-          const single = section.items.length === 1 && section.items[0].to;
+          // Owner-only items (Security) are hidden from admins — the
+          // page itself is also OwnerOnlyGuard-gated, so hiding the
+          // link is wayfinding, not security.
+          const items = section.items.filter((it) => !it.ownerOnly || profile?.role === 'owner');
+          if (items.length === 0) return null;
+          const open = isSectionOpen(i, { ...section, items });
+          const single = items.length === 1 && items[0].to;
           return (
             <div key={section.en} className="ev-admin-nav-section">
               {single ? (
                 <NavLink
-                  to={section.items[0].to as string}
-                  end={section.items[0].to === '/admin'}
+                  to={items[0].to as string}
+                  end={items[0].to === '/admin'}
                   onClick={() => setDrawerOpen(false)}
                   className={({ isActive }) => `ev-admin-nav-head${isActive ? ' ev-admin-nav-head-active' : ''}`}
                 >
@@ -318,7 +327,7 @@ export function AdminLayout() {
                   </button>
                   {open ? (
                     <div className="ev-admin-nav-sub">
-                      {section.items.map((item) =>
+                      {items.map((item) =>
                         item.to && !item.soon ? (
                           <NavLink
                             key={item.en}
@@ -478,12 +487,14 @@ export function AdminLayout() {
             <span className="ev-admin-avatar" aria-hidden="true">{initial}</span>
             <span className="ev-admin-chip-text">
               <strong>{name}</strong>
-              <span>{t({ bn: 'সুপার অ্যাডমিন', en: 'Super Admin' })}</span>
+              <span>{profile?.role === 'owner' ? t({ bn: 'সুপার অ্যাডমিন', en: 'Super Admin' }) : t({ bn: 'অ্যাডমিন', en: 'Admin' })}</span>
             </span>
           </Link>
         </header>
         <main className="ev-admin-main">
-          {!mfaEnrolled ? (
+          {/* The 2FA banner is owner-only: admins have no TOTP flow, and
+              the Security page it links to is owner-only too. */}
+          {!mfaEnrolled && profile?.role === 'owner' ? (
             <div
               role="alert"
               style={{

@@ -236,7 +236,7 @@ export default function BottomNav(props: { bottomOffsetPx: number }) {
                     {t({ bn: item.bn, en: item.en })}
                   </Link>
                 ))}
-                {profile?.role === 'owner' ? (
+                {profile?.role === 'owner' || profile?.role === 'admin' ? (
                   <Link to="/admin" className="ev-sheet-link" style={{ color: 'var(--amber-deep)', fontWeight: 700 }}>
                     {t({ bn: 'অ্যাডমিন', en: 'Admin' })}
                   </Link>

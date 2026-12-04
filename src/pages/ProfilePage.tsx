@@ -523,9 +523,10 @@ export default function ProfilePage() {
       </dl>
 
       {/* Owner dashboard (1 Dec 2026, owner order): /ceo reachable from
-          the website. Owner-only — AdminGuard admits the owner alone, so
-          the button is shown to the owner only, never to other roles. */}
-      {profile.role === 'owner' ? (
+          the website. Owner + admin (4 Dec 2026) — AdminGuard admits
+          both, so the button is shown to them only, never to other
+          roles. */}
+      {profile.role === 'owner' || profile.role === 'admin' ? (
         <p style={{ margin: '0 0 20px' }}>
           <Link to="/ceo" className="ev-btn">
             {t({ bn: 'সিইও প্যানেল', en: 'CEO Panel' })}

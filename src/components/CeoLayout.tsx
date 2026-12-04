@@ -1,4 +1,5 @@
-// Eduvelto — CEO Panel layout (owner-only section, 21 Nov 2026).
+// Eduvelto — CEO Panel layout (owner + admin section, 21 Nov 2026;
+// admin admitted 4 Dec 2026, owner order "pura website control").
 //
 // Mobile-first, exactly like the owner's 8-screen CEO mockup: a narrow
 // phone-width column (max 560px, centred on desktop), a dark-navy header

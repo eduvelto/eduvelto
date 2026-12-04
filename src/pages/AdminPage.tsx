@@ -33,6 +33,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../i18n/LanguageContext';
+import { useAuth } from '../lib/auth';
 import { Card, LinkButton, ProgressBar, SkeletonCards } from '../components/ui';
 import { EmptyAdminBox, ErrorBox, requireDb } from '../components/AdminShared';
 import {
@@ -78,6 +79,7 @@ const POPULAR_EXAMS = ['BCS', 'Bank', 'DU', 'Medical', 'Engineering', 'NTRCA'];
 
 export default function AdminPage() {
   const { lang, t } = useLanguage();
+  const { profile } = useAuth();
   const [counts, setCounts] = useState<CeoCounts | null>(null);
   const [pending, setPending] = useState<VerificationRow[]>([]);
   const [activities, setActivities] = useState<AuditRow[]>([]);
@@ -93,7 +95,11 @@ export default function AdminPage() {
         const [c, p, a] = await Promise.all([
           getCeoCounts(requireDb()),
           listTeacherVerifications(requireDb(), 'pending'),
-          listAdminActions(requireDb()).catch(() => [] as AuditRow[]),
+          // The audit log is owner-only (rules) — admins never make the
+          // call, so they never see a denied read in the console.
+          profile?.role === 'owner'
+            ? listAdminActions(requireDb()).catch(() => [] as AuditRow[])
+            : Promise.resolve([] as AuditRow[]),
         ]);
         if (cancelled) return;
         setCounts(c);
@@ -113,7 +119,7 @@ export default function AdminPage() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [profile?.role]);
 
   const external = getExternalItems(ADSENSE_CLIENT_ID !== '');
   const usage = getTodayUsage();
@@ -243,13 +249,17 @@ export default function AdminPage() {
         <section className="ev-ceo-card">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
             <h2 style={{ margin: 0, fontSize: 17 }}>{t({ bn: 'সাম্প্রতিক কার্যক্রম', en: 'Recent Activities' })}</h2>
-            <Link to="/admin/audit">{t({ bn: 'সব দেখুন →', en: 'View All →' })}</Link>
+            {/* The audit page is owner-only — admins never see a link
+                to a page they cannot open. */}
+            {profile?.role === 'owner' ? (
+              <Link to="/admin/audit">{t({ bn: 'সব দেখুন →', en: 'View All →' })}</Link>
+            ) : null}
           </div>
           {loading ? null : activities.length === 0 ? (
             <p className="ev-muted" style={{ margin: '12px 0 0', fontSize: 14 }}>
               {t({
-                bn: 'এখনো কোনো অ্যাডমিন কার্যক্রম লগে নেই।',
-                en: 'No admin activity is in the log yet.',
+                bn: profile?.role === 'owner' ? 'এখনো কোনো অ্যাডমিন কার্যক্রম লগে নেই।' : 'অডিট লগ শুধু মালিক দেখতে পারেন।',
+                en: profile?.role === 'owner' ? 'No admin activity is in the log yet.' : 'Only the owner can view the audit log.',
               })}
             </p>
           ) : (
@@ -304,7 +314,9 @@ export default function AdminPage() {
         <section className="ev-ceo-card">
           <h2 style={{ margin: '0 0 10px', fontSize: 17 }}>{t({ bn: 'দ্রুত কাজ', en: 'Quick Actions' })}</h2>
           <div className="ev-admin-quick">
-            {QUICK_ACTIONS.map((a) =>
+            {/* 'view-reports' links to /admin/audit, which is owner-only —
+                admins never see it. */}
+            {QUICK_ACTIONS.filter((a) => a.id !== 'view-reports' || profile?.role === 'owner').map((a) =>
               a.to ? (
                 <Link key={a.id} to={a.to} className="ev-admin-quick-item" style={{ background: a.bg }}>
                   <span aria-hidden="true" style={{ color: a.fg, fontSize: 22, lineHeight: 1 }}>{a.glyph}</span>

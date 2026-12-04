@@ -23,6 +23,7 @@ import {
   useAppVersionGate,
 } from './components/AppVersionGate';
 import { AdminGuard } from './components/AdminGuard';
+import { OwnerOnlyGuard } from './components/OwnerOnlyGuard';
 import { AppLoadingScreen } from './components/AppLoadingScreen';
 import { RouteSeo } from './components/RouteSeo';
 import { VisitCounter } from './components/VisitCounter';
@@ -1647,7 +1648,7 @@ export default function App() {
           <Route path="guardians" element={<AdminGuardiansPage />} />
           <Route path="features" element={<AdminFeaturesPage />} />
           <Route path="backup" element={<AdminBackupPage />} />
-          <Route path="audit" element={<AdminAuditPage />} />
+          <Route path="audit" element={<OwnerOnlyGuard><AdminAuditPage /></OwnerOnlyGuard>} />
           <Route path="app-version" element={<AdminAppVersionPage />} />
           <Route path="jobs" element={<AdminJobsPage />} />
           <Route path="jobs/circulars" element={<AdminJobCircularsPage />} />
@@ -1678,7 +1679,7 @@ export default function App() {
           <Route path="admissions/questions" element={<NuQuestionWorkbenchGuard><AdminNuQuestionsPage /></NuQuestionWorkbenchGuard>} />
           <Route path="analytics" element={<AdminAnalyticsPage />} />
           {/* World Dictionary admin (30 Nov 2026): missing-word review,
-              custom entries, verification tracking. Owner-only via the
+              custom entries, verification tracking. Owner + admin via the
               same AdminGuard as /admin. */}
           <Route path="dictionary" element={<AdminDictionaryPage />} />
           <Route path="referrals" element={<AdminReferralsPage />} />
@@ -1689,13 +1690,14 @@ export default function App() {
               broadcast (template-only outside the 24h window). */}
           <Route path="whatsapp" element={<AdminWhatsappPage />} />
           <Route path="settings" element={<AdminSettingsPage />} />
-          <Route path="security" element={<OwnerSecurityPage />} />
+          <Route path="security" element={<OwnerOnlyGuard><OwnerSecurityPage /></OwnerOnlyGuard>} />
           <Route path="content" element={<AdminContentPage />} />
           <Route path="exams" element={<AdminExamsPage />} />
         </Route>
-        {/* CEO Panel (owner-only, 21 Nov 2026): the 8-screen mobile
-            design from the owner's mockup. Same AdminGuard as /admin —
-            owner role only; the layout renders the CEO bottom nav. */}
+        {/* CEO Panel (owner + admin, 21 Nov 2026; admin admitted 4 Dec
+            2026): the 8-screen mobile design from the owner's mockup.
+            Same AdminGuard as /admin — owner and admin roles; the layout
+            renders the CEO bottom nav. */}
         <Route path="/ceo" element={<AdminGuard><CeoLayout titleBn="সিইও প্যানেল" titleEn="CEO Panel" /></AdminGuard>}>
           <Route index element={<CeoHomePage />} />
           <Route path="dashboard" element={<CeoDashboardPage />} />
@@ -1705,10 +1707,12 @@ export default function App() {
           <Route path="content" element={<CeoContentPage />} />
           <Route path="growth" element={<CeoGrowthPage />} />
           <Route path="settings" element={<CeoSettingsPage />} />
-          <Route path="approvals" element={<CeoApprovalsPage />} />
+          <Route path="approvals" element={<OwnerOnlyGuard><CeoApprovalsPage /></OwnerOnlyGuard>} />
           {/* Users & Roles (1 Dec 2026, owner order): the existing
               admin users pages, mounted inside the CEO panel too —
-              same role grant/revoke + audit, owner-only via AdminGuard. */}
+              same role grant/revoke + audit, owner + admin via
+              AdminGuard (the owner document itself stays owner-only
+              in the rules and in setUserRole). */}
           <Route path="users" element={<AdminUsersPage />} />
           <Route path="users/:uid" element={<AdminUserDetailPage />} />
         </Route>

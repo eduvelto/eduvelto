@@ -9,6 +9,7 @@
 
 import { useEffect, useState } from 'react';
 import { requireDb } from '../components/AdminShared';
+import { useAuth } from '../lib/auth';
 import { getCeoCounts, LAST_VERIFIED_INVENTORY, type CeoCounts } from '../lib/ceo';
 import { auditActionLabel, formatBnNumber, formatTime, listAdminActions, type AuditRow } from '../lib/admin';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -16,6 +17,7 @@ import { CeoEmpty, CeoSectionHead, CeoStatTile, CEO_ICON } from '../components/C
 
 export default function CeoContentPage() {
   const { lang, t } = useLanguage();
+  const { profile } = useAuth();
   const [counts, setCounts] = useState<CeoCounts | null>(null);
   const [activities, setActivities] = useState<AuditRow[]>([]);
 
@@ -25,7 +27,11 @@ export default function CeoContentPage() {
       try {
         const [c, a] = await Promise.all([
           getCeoCounts(requireDb()),
-          listAdminActions(requireDb()),
+          // The audit log is owner-only (rules) — admins never make the
+          // call, so they never see a denied read in the console.
+          profile?.role === 'owner'
+            ? listAdminActions(requireDb()).catch(() => [] as AuditRow[])
+            : Promise.resolve([] as AuditRow[]),
         ]);
         if (cancelled) return;
         setCounts(c);
@@ -37,7 +43,7 @@ export default function CeoContentPage() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [profile?.role]);
 
   return (
     <div>
@@ -80,10 +86,10 @@ export default function CeoContentPage() {
       <CeoSectionHead bn="সাম্প্রতিক কাজ" en="Recent Activities" />
       {activities.length === 0 ? (
         <CeoEmpty
-          bn="এখনো কোনো অ্যাডমিন কাজের লগ নেই।"
-          en="No admin activity logged yet."
-          nextBn="অ্যাডমিন কাজ করলে এখানে আসল লগ দেখা যাবে।"
-          nextEn="Real log entries will appear here once admin work happens."
+          bn={profile?.role === 'owner' ? 'এখনো কোনো অ্যাডমিন কাজের লগ নেই।' : 'অডিট লগ শুধু মালিক দেখতে পারেন।'}
+          en={profile?.role === 'owner' ? 'No admin activity logged yet.' : 'Only the owner can view the audit log.'}
+          nextBn={profile?.role === 'owner' ? 'অ্যাডমিন কাজ করলে এখানে আসল লগ দেখা যাবে।' : 'আপনার নিজের কাজের লগ এখানে দেখা যায় না।'}
+          nextEn={profile?.role === 'owner' ? 'Real log entries will appear here once admin work happens.' : 'Your own work log is not shown here.'}
         />
       ) : (
         <div className="ev-ceo-list">

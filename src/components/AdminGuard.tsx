@@ -10,16 +10,19 @@ import {
   wasMfaEnrolledThisSession,
 } from '../lib/ownerMfa';
 
-// Route guard for /admin/* — OWNER ONLY (review 20 Nov 2026,
-// security B2 + child safety F21 + UX B2 + a11y B1).
+// Route guard for /admin/* and /ceo/* — OWNER + ADMIN (review 20 Nov 2026,
+// security B2 + child safety F21 + UX B2 + a11y B1; admin admitted 4 Dec 2026,
+// owner order "pura website control" — the owner's account can do
+// everything and can revoke an admin at any time from Users & Roles).
 //
 // Before this guard, /admin and /admin/ads had NO role check at all:
 // any signed-in student could open them. The guard is UX only — the
 // Firestore rules are the real enforcement — but without it the
 // dashboard pages were reachable by everyone.
 //
-// Admins with explicit permission come later (owner decision); until
-// then the only role that may open the dashboard is 'owner'.
+// Owner-only pages INSIDE the panel (/admin/security, /admin/audit,
+// /ceo/approvals) have their own OwnerOnlyGuard — this guard admits
+// admins to the panel, not to the owner's own pages.
 //
 // OWNER 2FA (23 Nov 2026, staging): once the owner has enrolled TOTP,
 // a session that did NOT complete the second factor cannot open the
@@ -30,7 +33,8 @@ import {
 // before enrollment would make enrollment itself impossible, since
 // enrollment lives at /admin/security. Enrollment in this tab session
 // counts as just-proven possession (see ownerMfa.ts), so the owner is
-// not locked out the second he finishes enrolling.
+// not locked out the second he finishes enrolling. The MFA gate is
+// owner-only: admin accounts have no TOTP flow (future hardening).
 type MfaGate = 'checking' | 'ok' | 'needs-reauth' | 'not-enrolled';
 
 export function AdminGuard(props: { children: ReactNode }) {
@@ -81,10 +85,10 @@ export function AdminGuard(props: { children: ReactNode }) {
     // returns them to the page they came from (state.from).
     return <Navigate to="/login" state={{ from: location.pathname }} replace />;
   }
-  if (profile?.role !== 'owner') {
+  if (profile?.role !== 'owner' && profile?.role !== 'admin') {
     return (
       <PageShell titleBn="অনুমতি নেই" titleEn="Access denied">
-        <p>{t({ bn: 'আপনার এই পাতায় যাওয়ার অনুমতি নেই। এই ড্যাশবোর্ড শুধু মালিকের জন্য।', en: 'You do not have permission to view this page. This dashboard is for the owner only.' })}</p>
+        <p>{t({ bn: 'আপনার এই পাতায় যাওয়ার অনুমতি নেই। এই ড্যাশবোর্ড শুধু মালিক ও অ্যাডমিনের জন্য।', en: 'You do not have permission to view this page. This dashboard is for the owner and admins only.' })}</p>
       </PageShell>
     );
   }

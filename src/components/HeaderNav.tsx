@@ -565,10 +565,10 @@ function HeaderActions({ suffix }: { suffix: 'desktop' | 'mobile' }) {
               </NavLink>
               {/* CEO Panel (4 Dec 2026, owner order — he could not find
                   /ceo from inside the website): a clear gold link in
-                  the signed-in owner's profile menu, next to Profile.
-                  Owner-only — AdminGuard admits the owner alone, so
+                  the signed-in owner/admin profile menu, next to
+                  Profile. Owner + admin — AdminGuard admits both, so
                   nobody else ever sees it. */}
-              {profile?.role === 'owner' ? (
+              {profile?.role === 'owner' || profile?.role === 'admin' ? (
                 <NavLink to="/ceo" className={({ isActive }) => `ev-navlink${isActive ? ' ev-navlink-active' : ''}`} style={{ color: 'var(--amber-deep)', fontWeight: 700 }}>
                   {tTab({ bn: 'সিইও প্যানেল', en: 'CEO Panel' })}
                 </NavLink>
@@ -725,7 +725,7 @@ export default function HeaderNav() {
                 {tTab({ bn: item.bn, en: item.en })}
               </NavLink>
             ))}
-            {profile?.role === 'owner' ? (
+            {profile?.role === 'owner' || profile?.role === 'admin' ? (
               <NavLink to="/admin" className={({ isActive }) => `ev-navlink${isActive ? ' ev-navlink-active' : ''}`} style={{ color: 'var(--amber-deep)', fontWeight: 700 }}>
                 {tTab({ bn: 'অ্যাডমিন', en: 'Admin' })}
               </NavLink>

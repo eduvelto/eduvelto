@@ -47,7 +47,10 @@ export default function CeoHomePage() {
         ))}
       </div>
 
-      <Link to="/ceo/approvals" className="ev-ceo-wide-link">
+      {/* Approvals is owner-only (OwnerOnlyGuard on the route) — admins
+          never see the link, so they never hit a denied page. */}
+      {profile?.role === 'owner' ? (
+        <Link to="/ceo/approvals" className="ev-ceo-wide-link">
         <span aria-hidden="true">✓</span>
         <span>
           <strong>{t({ bn: 'অনুমোদন কেন্দ্র', en: 'Approval Center' })}</strong>
@@ -57,11 +60,12 @@ export default function CeoHomePage() {
         </span>
         <span aria-hidden="true">›</span>
       </Link>
+      ) : null}
 
       <p className="ev-ceo-note">
         {t({
-          bn: 'এই প্যানেল শুধু মালিকের জন্য — এখানকার সব সংখ্যা আসল তথ্য থেকে আসে, নমুনা সংখ্যা দেখানো হয় না।',
-          en: 'This panel is for the owner only — every number here comes from real data; no sample numbers are shown.',
+          bn: 'এই প্যানেল শুধু মালিক ও অ্যাডমিনের জন্য — এখানকার সব সংখ্যা আসল তথ্য থেকে আসে, নমুনা সংখ্যা দেখানো হয় না।',
+          en: 'This panel is for the owner and admins only — every number here comes from real data; no sample numbers are shown.',
         })}
       </p>
     </div>
