@@ -541,13 +541,14 @@ const TRIO_TOOLS: { slug: string; icon: string; bn: string; en: string }[] = [
 ];
 
 // Digital Store highlight (owner 4 Dec 2026, "store ta highlight
-// korp"): the three newest products (Batch 1, live 4 Dec 2026) —
-// short factual names for the homepage cards; prices come from
-// STORE_BDT at render time, never hard-coded here.
+// korp"): the three newest products — since 4 Dec 2026 the first
+// three of the 14 banks (p12–p14, store listing order); short factual
+// names for the homepage cards; prices come from STORE_BDT at render
+// time, never hard-coded here.
 const STORE_NEW: { id: StoreProductId; bn: string; en: string }[] = [
-  { id: 'p9', bn: 'বাংলা Excel হিসাব টেমপ্লেট প্যাক', en: 'Bangla Excel Hisab Template Pack' },
-  { id: 'p10', bn: 'প্রাইমারি শিক্ষক নিয়োগ প্রশ্নব্যাংক', en: 'Primary Teacher Recruitment Question Bank' },
-  { id: 'p11', bn: 'সিভি টেমপ্লেট প্যাক', en: 'CV Template Pack' },
+  { id: 'p12', bn: '১১–২০ গ্রেড নিয়োগ প্রশ্নব্যাংক', en: 'Grade 11–20 Recruitment Question Bank' },
+  { id: 'p13', bn: 'বিসিএস প্রিলিমিনারি প্রশ্নব্যাংক', en: 'BCS Preliminary Question Bank' },
+  { id: 'p14', bn: 'ব্যাংক নিয়োগ প্রশ্নব্যাংক', en: 'Bank Recruitment Question Bank' },
 ];
 
 // Admission tiles for the homepage ভর্তি প্রস্তুতি tab — the same real
@@ -1254,8 +1255,8 @@ export default function HomePage() {
           </div>
           <p className="ev-rd-sub">
             {t({
-              bn: 'সাতটি ডিজিটাল প্রোডাক্ট — নতুন তিনটি সহ। বিকাশ/নগদে কিনুন, কিনলেই ডাউনলোড।',
-              en: 'Seven digital products — including three new ones. Pay with bKash/Nagad and download right away.',
+              bn: 'একুশটি ডিজিটাল প্রোডাক্ট — নতুন চৌদ্দটি সহ। বিকাশ/নগদে কিনুন, কিনলেই ডাউনলোড।',
+              en: 'Twenty-one digital products — including fourteen new ones. Pay with bKash/Nagad and download right away.',
             })}
           </p>
           <div className="ev-home-store">

@@ -67,7 +67,7 @@ export interface StringStorage {
   setItem(key: string, value: string): void;
 }
 
-export type StoreProductId = 'p3' | 'p5' | 'p7' | 'p8' | 'p9' | 'p10' | 'p11';
+export type StoreProductId = 'p3' | 'p5' | 'p7' | 'p8' | 'p9' | 'p10' | 'p11' | 'p12' | 'p13' | 'p14' | 'p15' | 'p16' | 'p17' | 'p18' | 'p19' | 'p20' | 'p21' | 'p22' | 'p23' | 'p24' | 'p25';
 export type PaymentMethod = 'bkash' | 'nagad';
 
 export const STORE_ORDERS_COLLECTION = 'storeOrders';
@@ -85,6 +85,20 @@ export const STORE_BDT: Record<StoreProductId, number> = {
   p9: 90,
   p10: 150,
   p11: 90,
+  p12: 150,
+  p13: 150,
+  p14: 150,
+  p15: 150,
+  p16: 150,
+  p17: 150,
+  p18: 150,
+  p19: 150,
+  p20: 150,
+  p21: 150,
+  p22: 150,
+  p23: 150,
+  p24: 150,
+  p25: 150,
 };
 
 export interface StoreProduct {
@@ -122,7 +136,10 @@ export interface StoreProduct {
  *  4 Dec 2026 from the Batch 1 dir (copied, never moved — the
  *  batch dir stays the source of truth). p10 was SWAPPED 4 Dec 2026
  *  (owner order "bosai daw"): the 90-MCQ file is gone from the store
- *  and the 720-MCQ file (161 pp, md5-verified) is sold at ৳150. */
+ *  and the 720-MCQ file (161 pp, md5-verified) is sold at ৳150.
+ *  p12–p25 copied 4 Dec 2026 from the Batch 1 dir the same way
+ *  (owner order "14 ta store a tule"): all 14 watermarked on every
+ *  page, md5-verified, ৳150 each (বাজার মূল্য ৳500). */
 export const STORE_PRODUCTS: StoreProduct[] = [
   {
     id: 'p3',
@@ -206,6 +223,167 @@ export const STORE_PRODUCTS: StoreProduct[] = [
       '৩টি সম্পাদনাযোগ্য সিভি টেমপ্লেট — সদ্য স্নাতক, অভিজ্ঞ শিক্ষক ও সাধারণ চাকরি; প্রতিটি টেমপ্লেটের PDF প্রিভিউসহ।',
     lineEn:
       '3 editable CV templates — fresh graduate, experienced teacher and general job; each with a PDF preview.',
+  },
+  // The 14 question banks (owner order 4 Dec 2026, "14 ta store a
+  // tule"): every one ৳150 (বাজার মূল্য ৳500, the 70% rule, exact),
+  // every question with a 1–2 line simple Bangla explanation, every
+  // page watermarked eduvelto.com. lineBn opens with the exact Bangla
+  // bank title from the bank's SHOW-DOC.md. Practice questions only —
+  // never "বোর্ড প্রশ্ন" / "বিগত বছরের প্রশ্ন", never a verification
+  // label, never a pass guarantee.
+  {
+    id: 'p12',
+    nameEn: 'Grade 11–20 Recruitment Question Bank — 720 MCQ + 10 Viva',
+    marketPriceBdt: 500,
+    pdfPath: '/products/p12-f33fce637082113781d7bd9b.pdf',
+    pdfFilename: 'Grade-11-20-Question-Bank.pdf',
+    lineBn:
+      '১১–২০ গ্রেড নিয়োগ প্রশ্নব্যাংক — ৮টি মডেল সেট × ৯০টি MCQ = ৭২০টি MCQ + ১০টি ভাইভা প্রশ্ন, প্রতিটি প্রশ্নের সহজ বাংলা ব্যাখ্যাসহ। প্রতি সেট: বাংলা ১৮, English ১৮, গণিত ১৯, সাধারণ জ্ঞান ১৩, মানসিক দক্ষতা ৯, আইসিটি ৬, অফিস ৭।',
+    lineEn:
+      'Grade 11–20 recruitment question bank — 8 model sets × 90 MCQs = 720 MCQs + 10 viva questions, each with a simple Bangla explanation. Per set: Bangla 18, English 18, Math 19, General Knowledge 13, Mental Ability 9, ICT 6, Office 7.',
+  },
+  {
+    id: 'p13',
+    nameEn: 'BCS Preliminary Question Bank — 800 MCQ',
+    marketPriceBdt: 500,
+    pdfPath: '/products/p13-680fc38cbb40d64a96a3edd8.pdf',
+    pdfFilename: 'BCS-Preliminary-Question-Bank.pdf',
+    lineBn:
+      'বিসিএস প্রিলিমিনারি প্রশ্নব্যাংক — ৪টি মডেল পেপার × ২০০টি MCQ = ৮০০টি MCQ, প্রতিটি প্রশ্নের সহজ বাংলা ব্যাখ্যাসহ। প্রতি পেপারে: বাংলা ৩০, English ৩০, বাংলাদেশ বিষয়াবলি ২৫, আন্তর্জাতিক বিষয়াবলি ২৫, ভূগোল ১০, সাধারণ বিজ্ঞান ১৫, আইসিটি ১৫, গণিত ২০, মানসিক দক্ষতা ১৫, নৈতিকতা ১৫; অফিসিয়াল ধরন: ২০০ MCQ, ১২০ মিনিট, নেগেটিভ মার্কিং −০.৫০।',
+    lineEn:
+      'BCS Preliminary question bank — 4 model papers × 200 MCQs = 800 MCQs, each with a simple Bangla explanation. Per paper: Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Math 20, Mental Ability 15, Ethics 15; official pattern: 200 MCQs, 120 minutes, negative marking −0.50.',
+  },
+  {
+    id: 'p14',
+    nameEn: 'Bank Recruitment Question Bank — 800 MCQ',
+    marketPriceBdt: 500,
+    pdfPath: '/products/p14-f91fa997113aec0ff992d5ed.pdf',
+    pdfFilename: 'Bank-Recruitment-Question-Bank.pdf',
+    lineBn:
+      'ব্যাংক নিয়োগ প্রশ্নব্যাংক — ৮টি মডেল পেপার × ১০০টি MCQ = ৮০০টি MCQ, প্রতিটি প্রশ্নের সহজ বাংলা ব্যাখ্যাসহ। প্রতি পেপারে: বাংলা ২০, English ২০, গণিত ২০, ব্যাংকিং ১০, বিশ্লেষণী দক্ষতা ২০, আইসিটি ১০; অফিসিয়াল ধরন: ১০০ MCQ, ৬০ মিনিট, নেগেটিভ মার্কিং −০.২৫।',
+    lineEn:
+      'Bank recruitment question bank — 8 model papers × 100 MCQs = 800 MCQs, each with a simple Bangla explanation. Per paper: Bangla 20, English 20, Math 20, Banking 10, Analytical Ability 20, ICT 10; official pattern: 100 MCQs, 60 minutes, negative marking −0.25.',
+  },
+  {
+    id: 'p15',
+    nameEn: 'NTRCA Teacher Registration Question Bank — 800 MCQ',
+    marketPriceBdt: 500,
+    pdfPath: '/products/p15-2bd61c2a138f30ea0dd65ec3.pdf',
+    pdfFilename: 'NTRCA-Teacher-Registration-Question-Bank.pdf',
+    lineBn:
+      'এনটিআরসিএ শিক্ষক নিবন্ধন প্রশ্নব্যাংক — ৮টি মডেল পেপার × ১০০টি MCQ = ৮০০টি MCQ, প্রতিটি প্রশ্নের সহজ বাংলা ব্যাখ্যাসহ। প্রতি পেপারে: বাংলা ২৫, English ২৫, গণিত ২৫, সাধারণ জ্ঞান ২৫; অফিসিয়াল ধরন: ১০০ MCQ, ৬০ মিনিট, নেগেটিভ মার্কিং −০.২৫, পাস ৪০%।',
+    lineEn:
+      'NTRCA teacher registration question bank — 8 model papers × 100 MCQs = 800 MCQs, each with a simple Bangla explanation. Per paper: Bangla 25, English 25, Math 25, General Knowledge 25; official pattern: 100 MCQs, 60 minutes, negative marking −0.25, pass 40%.',
+  },
+  {
+    id: 'p16',
+    nameEn: 'Ministries Recruitment Question Bank — 800 MCQ + 10 Viva',
+    marketPriceBdt: 500,
+    pdfPath: '/products/p16-809905105ede6d64c7cd80f7.pdf',
+    pdfFilename: 'Ministries-Question-Bank.pdf',
+    lineBn:
+      'মন্ত্রণালয় নিয়োগ প্রশ্নব্যাংক — ৮টি মডেল পেপার × ১০০টি MCQ = ৮০০টি MCQ + ১০টি ভাইভা প্রশ্ন, প্রতিটি প্রশ্নের সহজ বাংলা ব্যাখ্যাসহ। প্রতি পেপারে: বাংলা ৩০, English ৩০, গণিত ২০, সাধারণ জ্ঞান ২০; অফিসিয়াল ধরন: ১০০ MCQ, ৯০ মিনিট, ভাইভা ১০, পাস ৫০%।',
+    lineEn:
+      'Ministries recruitment question bank — 8 model papers × 100 MCQs = 800 MCQs + 10 viva questions, each with a simple Bangla explanation. Per paper: Bangla 30, English 30, Math 20, General Knowledge 20; official pattern: 100 MCQs, 90 minutes, viva 10, pass 50%.',
+  },
+  {
+    id: 'p17',
+    nameEn: 'Dhaka University Admission Question Bank (Science) — 720 MCQ',
+    marketPriceBdt: 500,
+    pdfPath: '/products/p17-4b15d3944b20f33783551f39.pdf',
+    pdfFilename: 'DU-Admission-Question-Bank.pdf',
+    lineBn:
+      'ঢাকা বিশ্ববিদ্যালয় ভর্তি প্রশ্নব্যাংক (বিজ্ঞান ইউনিট) — ১২টি মডেল পেপার × ৬০টি MCQ = ৭২০টি MCQ, প্রতিটি প্রশ্নের সহজ বাংলা ব্যাখ্যাসহ। প্রতি পেপারে: পদার্থবিজ্ঞান ১৫, রসায়ন ১৫, গণিত ১৫, জীববিজ্ঞান ১৫; অফিসিয়াল ধরন: MCQ ৬০ (৪৫ মিনিট) + লিখিত ৪০ (৪৫ মিনিট) = ১০০ নম্বর, নেগেটিভ মার্কিং −০.২৫, পাস ৪০।',
+    lineEn:
+      'Dhaka University admission question bank (Science Unit) — 12 model papers × 60 MCQs = 720 MCQs, each with a simple Bangla explanation. Per paper: Physics 15, Chemistry 15, Math 15, Biology 15; official pattern: MCQ 60 (45 min) + Written 40 (45 min) = 100 marks, negative marking −0.25, pass 40.',
+  },
+  {
+    id: 'p18',
+    nameEn: 'Rajshahi University Admission Question Bank (Unit A) — 720 MCQ',
+    marketPriceBdt: 500,
+    pdfPath: '/products/p18-a888e9e296336152b09006a4.pdf',
+    pdfFilename: 'RU-Admission-Question-Bank.pdf',
+    lineBn:
+      'রাজশাহী বিশ্ববিদ্যালয় ভর্তি প্রশ্নব্যাংক (A ইউনিট — মানবিক) — ৯টি মডেল পেপার × ৮০টি MCQ = ৭২০টি MCQ, প্রতিটি প্রশ্নের সহজ বাংলা ব্যাখ্যাসহ। প্রতি পেপারে: বাংলা ২৮, English ২৮, সাধারণ জ্ঞান ২৪; অফিসিয়াল ধরন: ৮০ MCQ, ১০০ নম্বর, ১ ঘণ্টা, নেগেটিভ মার্কিং −০.২৫, পাস ৪০।',
+    lineEn:
+      'Rajshahi University admission question bank (Unit A — Humanities) — 9 model papers × 80 MCQs = 720 MCQs, each with a simple Bangla explanation. Per paper: Bangla 28, English 28, General Knowledge 24; official pattern: 80 MCQs, 100 marks, 1 hour, negative marking −0.25, pass 40.',
+  },
+  {
+    id: 'p19',
+    nameEn: 'Chittagong University Admission Question Bank (Unit B) — 800 MCQ',
+    marketPriceBdt: 500,
+    pdfPath: '/products/p19-b56c7987e0e89b23b3c17729.pdf',
+    pdfFilename: 'CU-Admission-Question-Bank.pdf',
+    lineBn:
+      'চট্টগ্রাম বিশ্ববিদ্যালয় ভর্তি প্রশ্নব্যাংক (B ইউনিট — কলা ও মানববিদ্যা) — ৮টি মডেল পেপার × ১০০টি MCQ = ৮০০টি MCQ, প্রতিটি প্রশ্নের সহজ বাংলা ব্যাখ্যাসহ। প্রতি পেপারে: বাংলা ৩০, English ৩০, সাধারণ জ্ঞান ৪০; অফিসিয়াল ধরন: ১০০ MCQ, ১০০ নম্বর, ৬০ মিনিট, নেগেটিভ মার্কিং −০.২৫, পাস ৪০।',
+    lineEn:
+      'Chittagong University admission question bank (Unit B — Arts & Humanities) — 8 model papers × 100 MCQs = 800 MCQs, each with a simple Bangla explanation. Per paper: Bangla 30, English 30, General Knowledge 40; official pattern: 100 MCQs, 100 marks, 60 minutes, negative marking −0.25, pass 40.',
+  },
+  {
+    id: 'p20',
+    nameEn: 'Jahangirnagar University Admission Question Bank (Unit B) — 720 MCQ',
+    marketPriceBdt: 500,
+    pdfPath: '/products/p20-93f3f3332fdc3a09cb3e2089.pdf',
+    pdfFilename: 'JU-Admission-Question-Bank.pdf',
+    lineBn:
+      'জাহাঙ্গীরনগর বিশ্ববিদ্যালয় ভর্তি প্রশ্নব্যাংক (B ইউনিট — সমাজবিজ্ঞান ও আইন) — ৯টি মডেল পেপার × ৮০টি MCQ = ৭২০টি MCQ, প্রতিটি প্রশ্নের সহজ বাংলা ব্যাখ্যাসহ। প্রতি পেপারে: বাংলা ২০, English ২০, সাধারণ গণিত ২০, সাধারণ জ্ঞান ১৫, বিশ্লেষণী দক্ষতা ৫; অফিসিয়াল ধরন: ৮০ MCQ, ৯০ নম্বর, ৫৫ মিনিট, নেগেটিভ মার্কিং −০.২০, পাস ৪০।',
+    lineEn:
+      'Jahangirnagar University admission question bank (Unit B — Social Sciences & Law) — 9 model papers × 80 MCQs = 720 MCQs, each with a simple Bangla explanation. Per paper: Bangla 20, English 20, General Math 20, General Knowledge 15, Analytical Ability 5; official pattern: 80 MCQs, 90 marks, 55 minutes, negative marking −0.20, pass 40.',
+  },
+  {
+    id: 'p21',
+    nameEn: 'GST Admission Question Bank (Unit B) — 700 MCQ',
+    marketPriceBdt: 500,
+    pdfPath: '/products/p21-4b5225001a599abd270fa402.pdf',
+    pdfFilename: 'GST-Admission-Question-Bank.pdf',
+    lineBn:
+      'গুচ্ছ (GST) ভর্তি প্রশ্নব্যাংক (B ইউনিট — মানবিক) — ৭টি মডেল পেপার × ১০০টি MCQ = ৭০০টি MCQ, প্রতিটি প্রশ্নের সহজ বাংলা ব্যাখ্যাসহ। প্রতি পেপারে: বাংলা ৩৫, English ৩৫, সাধারণ জ্ঞান ৩০; অফিসিয়াল ধরন: ১০০ MCQ, ১০০ নম্বর, ৬০ মিনিট, নেগেটিভ মার্কিং −০.২৫, পাস ৩০।',
+    lineEn:
+      'GST cluster admission question bank (Unit B — Humanities) — 7 model papers × 100 MCQs = 700 MCQs, each with a simple Bangla explanation. Per paper: Bangla 35, English 35, General Knowledge 30; official pattern: 100 MCQs, 100 marks, 60 minutes, negative marking −0.25, pass 30.',
+  },
+  {
+    id: 'p22',
+    nameEn: 'KUET Admission Question Bank — 700 MCQ',
+    marketPriceBdt: 500,
+    pdfPath: '/products/p22-ed58ce41a45c4141ed27d5a0.pdf',
+    pdfFilename: 'KUET-Admission-Question-Bank.pdf',
+    lineBn:
+      'কুয়েট (KUET) ভর্তি প্রশ্নব্যাংক — ৭টি মডেল পেপার × ১০০টি MCQ = ৭০০টি MCQ, প্রতিটি প্রশ্নের সহজ বাংলা ব্যাখ্যাসহ। প্রতি পেপারে: গণিত ২৫, পদার্থবিজ্ঞান ২৫, রসায়ন ২৫, English ২৫; অফিসিয়াল ধরন: ১০০ MCQ, ৫০০ নম্বর, ৩ ঘণ্টা, ভুল উত্তরে প্রশ্নের নম্বরের ২৫% কাটা যায়।',
+    lineEn:
+      'KUET admission question bank — 7 model papers × 100 MCQs = 700 MCQs, each with a simple Bangla explanation. Per paper: Math 25, Physics 25, Chemistry 25, English 25; official pattern: 100 MCQs, 500 marks, 3 hours, a wrong answer deducts 25% of that question’s marks.',
+  },
+  {
+    id: 'p23',
+    nameEn: 'Medical Admission Question Bank (MBBS/BDS) — 700 MCQ',
+    marketPriceBdt: 500,
+    pdfPath: '/products/p23-f62ccfb364e9d5463199a44f.pdf',
+    pdfFilename: 'Medical-Admission-Question-Bank.pdf',
+    lineBn:
+      'মেডিকেল (MBBS/BDS) ভর্তি প্রশ্নব্যাংক — ৭টি মডেল পেপার × ১০০টি MCQ = ৭০০টি MCQ, প্রতিটি প্রশ্নের সহজ বাংলা ব্যাখ্যাসহ। প্রতি পেপারে: জীববিজ্ঞান ৩০, রসায়ন ২৫, পদার্থবিজ্ঞান ১৫, English ১৫, সাধারণ জ্ঞান ১৫; অফিসিয়াল ধরন: ১০০ MCQ, ১০০ নম্বর, ৭৫ মিনিট, নেগেটিভ মার্কিং −০.২৫, পাস ৪০।',
+    lineEn:
+      'Medical admission question bank (MBBS/BDS) — 7 model papers × 100 MCQs = 700 MCQs, each with a simple Bangla explanation. Per paper: Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15; official pattern: 100 MCQs, 100 marks, 75 minutes, negative marking −0.25, pass 40.',
+  },
+  {
+    id: 'p24',
+    nameEn: 'Nursing Admission Question Bank (BSc) — 700 MCQ',
+    marketPriceBdt: 500,
+    pdfPath: '/products/p24-01f323c73b8b152597021735.pdf',
+    pdfFilename: 'Nursing-Admission-Question-Bank.pdf',
+    lineBn:
+      'নার্সিং (বিএসসি) ভর্তি প্রশ্নব্যাংক — ৭টি মডেল পেপার × ১০০টি MCQ = ৭০০টি MCQ, প্রতিটি প্রশ্নের সহজ বাংলা ব্যাখ্যাসহ। প্রতি পেপারে: বাংলা ১৫, English ২০, গণিত ১০, বিজ্ঞান ৪০, সাধারণ জ্ঞান ১৫; অফিসিয়াল ধরন: ১০০ MCQ, ১০০ নম্বর, ৭৫ মিনিট, নেগেটিভ মার্কিং নেই, পাস ৪০।',
+    lineEn:
+      'Nursing admission question bank (BSc) — 7 model papers × 100 MCQs = 700 MCQs, each with a simple Bangla explanation. Per paper: Bangla 15, English 20, Math 10, Science 40, General Knowledge 15; official pattern: 100 MCQs, 100 marks, 75 minutes, no negative marking, pass 40.',
+  },
+  {
+    id: 'p25',
+    nameEn: 'National University Admission Question Bank (Honours Science) — 700 MCQ',
+    marketPriceBdt: 500,
+    pdfPath: '/products/p25-71da82d1e31c7a814f3ccc39.pdf',
+    pdfFilename: 'NU-Admission-Question-Bank.pdf',
+    lineBn:
+      'জাতীয় বিশ্ববিদ্যালয় (NU) অনার্স (বিজ্ঞান) ভর্তি প্রশ্নব্যাংক — ৭টি মডেল পেপার × ১০০টি MCQ = ৭০০টি MCQ, প্রতিটি প্রশ্নের সহজ বাংলা ব্যাখ্যাসহ। প্রতি পেপারে: বাংলা ২০, English ২০, সাধারণ জ্ঞান ২০, বিজ্ঞান ৪০; অফিসিয়াল ধরন: ১০০ MCQ, ১০০ নম্বর, ১ ঘণ্টা, নেগেটিভ মার্কিং নেই, পাস ৩৫।',
+    lineEn:
+      'National University admission question bank (Honours Science) — 7 model papers × 100 MCQs = 700 MCQs, each with a simple Bangla explanation. Per paper: Bangla 20, English 20, General Knowledge 20, Science 40; official pattern: 100 MCQs, 100 marks, 1 hour, no negative marking, pass 35.',
   },
 ];
 
