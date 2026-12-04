@@ -13,6 +13,8 @@ import { useAuth } from '../lib/auth';
 import { useLanguage } from '../i18n/LanguageContext';
 import { SeoHead } from '../components/SeoHead';
 import SuggestionPdfCard from '../components/SuggestionPdfCard';
+import LastMomentSection from '../components/LastMomentSection';
+import BookPdfViewer from '../components/BookPdfViewer';
 import { bookSeoData, buildBookSummary } from '../lib/seo';
 import { langUrl } from '../lib/langRouting';
 
@@ -123,9 +125,6 @@ export default function BookPage() {
               {book.marks ? <Chip tone="gold">{t({ bn: `নম্বর ${book.marks}`, en: `Marks ${book.marks}` })}</Chip> : null}
               {book.bilingual ? <Chip tone="gold">{t({ bn: 'বাংলা উত্তরসহ', en: 'With Bangla answers' })}</Chip> : null}
             </div>
-            <p style={{ margin: '12px 0 0', color: 'var(--muted)' }}>
-              {t({ bn: `${book.chapterCount}টি পাঠ · ${book.questionCount}টি প্রশ্ন`, en: `${book.chapterCount} lessons · ${book.questionCount} questions` })}
-            </p>
             {/* Phase 2 (25 Nov 2026): the same auto-generated rich
                 summary paragraph the prerender script emits into
                 static HTML (buildBookSummary in lib/seo.ts, mirrored
@@ -135,6 +134,12 @@ export default function BookPage() {
               {buildBookSummary(book, lang)}
             </p>
           </Card>
+          {/* Library pilot (4 Dec 2026): free last-moment section
+              (topic-wise) then the read-only book PDF viewer — both
+              above the ৳149 suggestion card, which stays below and
+              sales-gated as today. */}
+          <LastMomentSection chapters={chapters} />
+          {book.hasPdf ? <BookPdfViewer bookId={book.id} /> : null}
           {/* Phase 3 (25 Nov 2026): ৳149 suggestion-PDF card — UI-only
               until verified content exists (sales gate in lib/orders.ts). */}
           <SuggestionPdfCard examName={book.title} />
@@ -142,7 +147,7 @@ export default function BookPage() {
               Hardcopy" affiliate slot is hidden — it only ever showed
               a "coming soon" placeholder (no affiliate URL set). */}
           <h2 style={{ fontFamily: "'Poppins','Hind Siliguri',system-ui,sans-serif", fontSize: 20, color: 'var(--heading)', margin: '0 0 12px' }}>
-            {t({ bn: 'পাঠসমূহ', en: 'Lessons' })} ({chapters?.length ?? 0})
+            {t({ bn: 'পাঠসমূহ', en: 'Lessons' })}
           </h2>
           {chapters === null ? (
             <>
@@ -176,7 +181,6 @@ export default function BookPage() {
                       <span style={{ color: 'var(--link)', marginRight: 6 }}>{i + 1}.</span>
                       {c.title}
                     </span>
-                    <p style={{ margin: '8px 0 0', color: 'var(--muted)', fontSize: 14 }}>{t({ bn: `${c.questionCount}টি প্রশ্ন`, en: `${c.questionCount} questions` })}</p>
                   </Card>
                 </Link>
                 {/* In-list in-feed ad (Hybrid Ad Strategy, 23 Nov 2026):
@@ -194,7 +198,7 @@ export default function BookPage() {
           {chapters !== null && !user && chapters.length > 0 && book.chapterCount > chapters.length ? (
             <Card style={{ marginTop: 16, borderTop: '4px solid #D9A441' }}>
               <p style={{ margin: '0 0 8px' }}>
-                {t({ bn: `এই বইয়ের ${book.chapterCount - chapters.length}টি পাঠ পড়তে লগইন করুন। প্রথম পাঠটি অতিথি হিসেবে পড়া যায়।`, en: `Sign in to read the other ${book.chapterCount - chapters.length} lessons of this book. The first lesson can be read as a guest.` })}
+                {t({ bn: 'এই বইয়ের বাকি পাঠ পড়তে লগইন করুন। প্রথম পাঠটি অতিথি হিসেবে পড়া যায়।', en: 'Sign in to read the rest of this book. The first lesson can be read as a guest.' })}
               </p>
               <p style={{ margin: 0 }}>
                 <Link to="/login" state={back} style={{ fontWeight: 600 }}>{t({ bn: 'লগইন করুন', en: 'Sign in' })}</Link>

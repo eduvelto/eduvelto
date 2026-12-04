@@ -45,6 +45,9 @@ export interface Book {
   reviewStatus: string;
   credit?: number | null;
   marks?: number | null;
+  /** Read-only PDF available on the book page (see toBook: the base64
+   *  bytes themselves are never picked up — only this flag). */
+  hasPdf?: boolean;
   /**
    * Cascading-filter fields (loader-stored; see scripts/load-library-content.mjs
    * deriveCascadeFields). OPTIONAL: live rows do not carry them yet (live
@@ -150,6 +153,11 @@ function toBook(id: string, d: Record<string, unknown>): Book {
     reviewStatus: (d.reviewStatus as string) ?? '',
     credit: (d.credit as number) ?? null,
     marks: (d.marks as number) ?? null,
+    // Read-only PDF on the book page (pdfBase64/pdfPreviewBase64 live
+    // on the doc; the viewer reads them via /api/book-pdf only — the
+    // base64 fields themselves are NOT picked here, so they never
+    // leak into __INITIAL_DATA__ or any list render).
+    hasPdf: (d.hasPdf as boolean) ?? false,
     stream: typeof d.stream === 'string' ? (d.stream as Book['stream']) : undefined,
     level: typeof d.level === 'string' ? d.level : undefined,
     group: typeof d.group === 'string' ? d.group : undefined,

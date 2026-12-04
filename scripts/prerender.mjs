@@ -1508,8 +1508,6 @@ export function buildBookHead(book, lang) {
   if (book.board) parts.push(book.board);
   if (book.program) parts.push(book.program);
   if (book.paperCode) parts.push(`Code ${book.paperCode}`);
-  if (typeof book.chapterCount === 'number') parts.push(`Chapters ${book.chapterCount}`);
-  if (typeof book.questionCount === 'number') parts.push(`Questions ${book.questionCount}`);
   const description =
     lang === 'bn'
       ? `${book.title} — ${parts.length > 0 ? `${parts.join(' · ')}। ` : ''}Eduvelto ডিজিটাল লাইব্রেরির বই — সম্পূর্ণ ফ্রি।`
