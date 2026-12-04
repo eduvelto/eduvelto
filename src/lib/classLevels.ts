@@ -10,11 +10,12 @@
 // belonged to that level.)
 //
 // HONESTY: the level definitions carry the LIVE mapping (educationType +
-// classLevel values) used to filter books/quizzes. Class 6–8 has NO books
-// in the library (0), so its `educationType` is null and its dashboard
-// must show an honest "not ready yet" state — never fake books, subjects,
-// chapters or progress. Counts are always computed from the live fetched
-// books, never hard-coded.
+// classLevel values) used to filter books/quizzes. Class 6–8 now has 12
+// Class 8 books in the library (imported Dec 2026), so its `educationType`
+// is 'Class 8' and its dashboard shows those books. Classes 6–7 still have
+// no books — the level filter matches only classLevel 'Class 8', never
+// fake books, subjects, chapters or progress. Counts are always computed
+// from the live fetched books, never hard-coded.
 // (Classes 1–5 were removed from the platform 27 Nov 2026, owner order —
 // see git history. The green #15803D accent belonged to that level.)
 // Class accent colours (owner's dream-design reference, 21 Nov 12:21):
@@ -60,8 +61,8 @@ export const CLASS_LEVELS: ClassLevelDef[] = [
     accent: '#1D4ED8',
     accentSoft: '#E7EDFC',
     accentDeep: '#1E3A8A',
-    educationType: null,
-    classLevels: [],
+    educationType: 'Class 8',
+    classLevels: ['Class 8'],
   },
   {
     slug: 'class-9-10',

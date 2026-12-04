@@ -219,9 +219,10 @@ const SITEMAP_URLS = [
   '/admissions/national-university/business',
   '/library',
   '/class',
-  // Brand-SEO wave 1, F-06 (24 Nov 2026): /class/class-6-8 is OUT
-  // of the sitemap (thin, no books yet — noindexed until Classes 6–8
-  // have real books). (Class 1–5 was removed 27 Nov 2026.)
+  // 5 Dec 2026 (library rollout): 12 Class 8 books landed, so
+  // /class/class-6-8 is back in the sitemap (F-06 noindex removed in
+  // the same commit). (Class 1–5 was removed 27 Nov 2026.)
+  '/class/class-6-8',
   '/class/class-9-10',
   '/class/hsc',
   // Audit M12 (24 Nov 2026): Technical + Madrasa have live books.
@@ -1271,16 +1272,17 @@ describe('resolveRouteSeo — SEO 50–100 pages (23 Nov 2026)', () => {
     ).toBeNull();
   });
 
-  it('all 5 class pages resolve; only the 4 with books are in the sitemap', () => {
+  it('all 5 class pages resolve; all 5 with books are in the sitemap', () => {
     expect(CLASS_LEVELS.length).toBe(5);
-    // Brand-SEO wave 1, F-06: class-6-8 has no books
-    // yet, so it is out of the sitemap (and noindexed) until
-    // Class 6–8 has real books — but it still resolves, live
-    // for visitors with honest coming-soon content.
+    // Brand-SEO wave 1, F-06: class-6-8 had no books yet, so it was
+    // out of the sitemap (and noindexed) until Class 6–8 had real
+    // books. 12 Class 8 books landed 5 Dec 2026, so it is back in
+    // the sitemap in the same commit that removed the noindex.
     const sitemapClassSlugs = SITEMAP_URLS.filter((p) => p.startsWith('/class/')).map((p) =>
       p.replace('/class/', ''),
     );
     expect(sitemapClassSlugs.sort()).toEqual([
+      'class-6-8',
       'class-9-10',
       'hsc',
       'madrasa',
@@ -1293,13 +1295,15 @@ describe('resolveRouteSeo — SEO 50–100 pages (23 Nov 2026)', () => {
     }
   });
 
-  it('class 6–8 says content has not arrived; 9–10 / HSC do not', () => {
+  it('class 6–8 now has Class 8 books; 9–10 / HSC do not say content is missing', () => {
+    // 5 Dec 2026 (library rollout): 12 Class 8 books landed, so the
+    // level has real content — its description no longer says the
+    // books have not arrived, and the lib agrees.
     for (const slug of ['class-6-8']) {
       const seo = resolveRouteSeo(`/class/${slug}`)!;
-      expect(seo.description, slug).toContain('আসেনি');
-      expect(seo.description, slug).toContain('আসছে');
-      // The lib agrees: these levels have no books yet.
-      expect(CLASS_LEVELS.find((c) => c.slug === slug)!.educationType, slug).toBeNull();
+      expect(seo.description, slug).not.toContain('আসেনি');
+      expect(seo.description, slug).not.toContain('আসছে');
+      expect(CLASS_LEVELS.find((c) => c.slug === slug)!.educationType, slug).toBe('Class 8');
     }
     for (const slug of ['class-9-10', 'hsc']) {
       const seo = resolveRouteSeo(`/class/${slug}`)!;
@@ -1385,20 +1389,20 @@ describe('resolveRouteSeo — SEO 50–100 pages (23 Nov 2026)', () => {
       '/ai-teacher',
       '/jobs/circulars',
       '/jobs/calendar',
-      // Brand-SEO wave 1, F-06 (24 Nov 2026): the thin class page
-      // is out of the sitemap now but STILL swept — its copy must
-      // pass the same claim gates as sitemap pages.
       // (Class 1–5 was removed from the platform 27 Nov 2026.)
-      '/class/class-6-8',
+      // 5 Dec 2026: /class/class-6-8 is back IN the sitemap (12 Class 8
+      // books landed), so it is swept as a sitemap page — no longer
+      // listed here as an extra thin-class page.
     ]);
     // AdSense Part 1 (23 Nov 2026): subject pages are mostly OUT of
     // the sitemap now (noindexed thin pages) but are STILL swept —
     // the sweep is the sitemap, plus the 22 job
     // subject pages and 9 NU subject pages not in the sitemap
     // (BCS English is in both, counted once), plus the 8 noindexed
-    // public pages above (none is in the sitemap or a subject path),
-    // plus the thin class page.
-    expect(swept.size).toBe(SITEMAP_URLS.length + 40);
+    // public pages above (none is in the sitemap or a subject path).
+    // 5 Dec 2026: the thin class page moved into the sitemap, so the
+    // extra count is 39, not 40.
+    expect(swept.size).toBe(SITEMAP_URLS.length + 39);
     for (const path of swept) {
       const seo = resolveRouteSeo(path);
       expect(seo, `no SEO for swept path ${path}`).not.toBeNull();
@@ -1838,12 +1842,15 @@ describe('resolveRouteSeo — brand-SEO wave 1 (24 Nov 2026)', () => {
     ]);
   });
 
-  it('class 6–8 is noindexed but still resolves, with honest copy', () => {
+  it('class 6–8 is indexed now that Class 8 books landed, with honest copy', () => {
+    // 5 Dec 2026 (library rollout): 12 Class 8 books landed — the
+    // page left the noindex set and re-entered the sitemap.
     for (const slug of ['class-6-8']) {
       const seo = resolveRouteSeo(`/class/${slug}`)!;
-      expect(seo.robots, slug).toBe('noindex, nofollow');
-      expect(seo.description, slug).toContain('আসেনি');
-      expect(seo.description, slug).toContain('আসছে');
+      expect(seo.robots, slug).toBeUndefined();
+      expect(seo.description, slug).toContain('৮ম শ্রেণির');
+      expect(seo.description, slug).not.toContain('আসেনি');
+      expect(seo.description, slug).not.toContain('আসছে');
     }
     for (const slug of ['class-9-10', 'hsc']) {
       expect(resolveRouteSeo(`/class/${slug}`)!.robots, slug).toBeUndefined();
@@ -2096,8 +2103,14 @@ describe('resolveRouteSeo — English SEO (24 Nov 2026, language system)', () =>
     }
   });
 
-  it('English copy keeps the honest caveats (no content for 6–8, drafts, scripted demo)', () => {
+  it('English copy keeps the honest caveats (drafts, scripted demo)', () => {
+    // 5 Dec 2026 (library rollout): Class 8 books landed, so the
+    // class-6-8 English copy no longer says the content has not
+    // reached the library — it names the Class 8 books instead.
     expect(resolveRouteSeo('/class/class-6-8', 'en')!.description).toContain(
+      'Class 8 books, lessons and exam preparation',
+    );
+    expect(resolveRouteSeo('/class/class-6-8', 'en')!.description).not.toContain(
       'have not reached the library yet',
     );
     expect(resolveRouteSeo('/learn/bcs-english-tense', 'en')!.description).toContain(
@@ -2194,8 +2207,8 @@ describe('resolveRouteSeo — English SEO (24 Nov 2026, language system)', () =>
 });
 
 describe('resolveRouteSeo — brand-SEO wave 2 (24 Nov 2026)', () => {
-  it('sitemap has 470 URLs (120 wave-9/10 + audit-M12 + 16 Phase 2 guides + /support, Phase 3 + 6 Day 1 audit fix, 26 Nov 2026 + 1 Day 6 /suggestions store + 106 100-tools, Phase 1, 26 Nov 2026 + 35 100-tools, Phase 2 batch 2, 27 Nov 2026 − 2 owner-approved duplicate tools removed 28 Nov 2026 + 1 /free-quiz, phased 8-language rollout, 28 Nov 2026 − 1 /class/honours-masters removed 30 Nov 2026, Honours deletion + 13 World Dictionary hub/tabs + 21 English Course routes, 30 Nov 2026 − 3 English Course levels 3–5 removed 1 Dec 2026, AdSense fix + 8 Eduvelto Speak routes, 1 Dec 2026 + 12 Eduvelto Speak Phase B routes, 1 Dec 2026 + 4 Eduvelto Games batch 2 routes, 2 Dec 2026 + 6 Eduvelto Games no-code batch routes, 2 Dec 2026 + 6 Eduvelto Speak Unit 2 routes, 2 Dec 2026 + 18 Eduvelto Speak Batch 2 routes, 2 Dec 2026 + 18 Eduvelto Speak Batch 3 routes, 3 Dec 2026 + 18 Eduvelto Speak Batch 4 routes, 3 Dec 2026 + 18 Eduvelto Speak Batch 5 routes, 3 Dec 2026 + 66 Eduvelto Speak Batch 6 routes, 3 Dec 2026 − 18 Academy routes removed, 3 Dec 2026)', () => {
-    expect(SITEMAP_URLS.length).toBe(470);
+  it('sitemap has 471 URLs (120 wave-9/10 + audit-M12 + 16 Phase 2 guides + /support, Phase 3 + 6 Day 1 audit fix, 26 Nov 2026 + 1 Day 6 /suggestions store + 106 100-tools, Phase 1, 26 Nov 2026 + 35 100-tools, Phase 2 batch 2, 27 Nov 2026 − 2 owner-approved duplicate tools removed 28 Nov 2026 + 1 /free-quiz, phased 8-language rollout, 28 Nov 2026 − 1 /class/honours-masters removed 30 Nov 2026, Honours deletion + 13 World Dictionary hub/tabs + 21 English Course routes, 30 Nov 2026 − 3 English Course levels 3–5 removed 1 Dec 2026, AdSense fix + 8 Eduvelto Speak routes, 1 Dec 2026 + 12 Eduvelto Speak Phase B routes, 1 Dec 2026 + 4 Eduvelto Games batch 2 routes, 2 Dec 2026 + 6 Eduvelto Games no-code batch routes, 2 Dec 2026 + 6 Eduvelto Speak Unit 2 routes, 2 Dec 2026 + 18 Eduvelto Speak Batch 2 routes, 2 Dec 2026 + 18 Eduvelto Speak Batch 3 routes, 3 Dec 2026 + 18 Eduvelto Speak Batch 4 routes, 3 Dec 2026 + 18 Eduvelto Speak Batch 5 routes, 3 Dec 2026 + 66 Eduvelto Speak Batch 6 routes, 3 Dec 2026 − 18 Academy routes removed, 3 Dec 2026 + 1 /class/class-6-8 back in sitemap, 5 Dec 2026, library rollout)', () => {
+    expect(SITEMAP_URLS.length).toBe(471);
   });
 
   it('English home title drops "Best"; Bangla title is unchanged', () => {

@@ -28,6 +28,7 @@ export type PrerenderBook = {
   educationType?: string;
   credit?: number;
   marks?: number;
+  hasPdf?: boolean;
 };
 
 export type PrerenderChapter = {

@@ -288,6 +288,7 @@ export const PRERENDER_STATIC_PATHS = [
   '/library',
   '/books',
   '/class',
+  '/class/class-6-8',
   '/class/class-9-10',
   '/class/hsc',
   '/class/technical',
@@ -1242,6 +1243,11 @@ export function normalizeBooksFixture(data) {
       educationType: typeof doc.educationType === 'string' ? doc.educationType : undefined,
       credit: typeof doc.credit === 'number' ? doc.credit : undefined,
       marks: typeof doc.marks === 'number' ? doc.marks : undefined,
+      // 5 Dec 2026 (library rollout): the book PDF viewer mounts only
+      // when the book carries hasPdf — the payload must carry it, or
+      // direct loads never show the viewer (client-side nav worked
+      // because the live fetch path picks it up in content.ts toBook).
+      hasPdf: typeof doc.hasPdf === 'boolean' ? doc.hasPdf : undefined,
     });
   }
   books.sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
@@ -1287,6 +1293,10 @@ export function parseFirestoreRestDoc(doc) {
     educationType: restString(fields, 'educationType'),
     credit: restInt(fields, 'credit'),
     marks: restInt(fields, 'marks'),
+    // 5 Dec 2026 (library rollout): see normalizeBooksFixture — the
+    // REST loader must also carry hasPdf or toPayloadBook can never
+    // see it on the production (Firestore) path.
+    hasPdf: restBool(fields, 'hasPdf'),
   };
 }
 
@@ -1357,7 +1367,9 @@ export function parseChapterRestDoc(doc) {
  *  always self-consistent — and they are exactly what the page's
  *  fallback (booksForClass over the live list) would compute. */
 export const CLASS_LEVEL_BOOK_FILTERS = [
-  { slug: 'class-6-8', educationType: null, classLevels: [] },
+  // 5 Dec 2026 (library rollout): Class 8 books landed (12 books,
+  // imported Dec 2026) — mirror of the classLevels.ts patch.
+  { slug: 'class-6-8', educationType: 'Class 8', classLevels: ['Class 8'] },
   { slug: 'class-9-10', educationType: 'SSC', classLevels: ['SSC'] },
   { slug: 'hsc', educationType: 'HSC', classLevels: ['HSC'] },
   { slug: 'technical', educationType: 'Technical', classLevels: ['Ssc Vocational', 'Hsc Vocational', 'Bmt'] },
@@ -1718,6 +1730,11 @@ export function toPayloadBook(book) {
     educationType: book.educationType,
     credit: book.credit,
     marks: book.marks,
+    // 5 Dec 2026 (library rollout): the book PDF viewer mounts only
+    // when book.hasPdf — without this, direct loads never show the
+    // viewer on any of the 170 books (client-side nav worked because
+    // the live fetch path carries it via content.ts toBook).
+    hasPdf: book.hasPdf ?? false,
   };
 }
 

@@ -870,17 +870,17 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
   },
   // Class level pages (23 Nov 2026, feature/seo-50-100-pages). Slugs
   // and names mirror CLASS_LEVELS in lib/classLevels.ts (cross-checked
-  // by unit test). HONESTY: Class 6–8 has NO books in
-  // the library yet — its description says so plainly instead of
-  // implying content exists.
+  // by unit test). HONESTY: Class 6–8 now HAS books in the library
+  // (12 Class 8 books, imported Dec 2026) — its description says so;
+  // Classes 6–7 still have no books.
   '/class/class-6-8': {
     title: 'শ্রেণি ৬–৮ — নিম্ন মাধ্যমিক | Eduvelto',
     description:
-      'শ্রেণি ৬–৮ (নিম্ন মাধ্যমিক) — বই, পাঠ ও পরীক্ষা এখনো লাইব্রেরিতে আসেনি, আসছে। Eduvelto — বাংলাদেশের ফ্রি শিক্ষা প্ল্যাটফর্ম।',
+      'শ্রেণি ৬–৮ (নিম্ন মাধ্যমিক) — ৮ম শ্রেণির বই, পাঠ ও পরীক্ষার প্রস্তুতি। Eduvelto — বাংলাদেশের ফ্রি শিক্ষা প্ল্যাটফর্ম।',
     crumb: 'শ্রেণি ৬–৮',
     titleEn: 'Classes 6–8 — Lower Secondary | Eduvelto',
     descriptionEn:
-      'Classes 6–8 (Lower Secondary) — books, lessons and exams have not reached the library yet. Eduvelto — the free education platform of Bangladesh.',
+      'Classes 6–8 (Lower Secondary) — Class 8 books, lessons and exam preparation. Eduvelto — the free education platform of Bangladesh.',
     crumbEn: 'Classes 6–8',
   },
   '/class/class-9-10': {
@@ -4155,14 +4155,14 @@ const NOINDEX_STATIC = new Set([
   '/jobs/circulars',
   '/jobs/calendar',
   '/ai-teacher',
-  // Brand-SEO wave 1, F-06 (24 Nov 2026): /class/class-6-8 is thin
-  // (~118 words, no books yet) — it stays live for visitors with
-  // honest coming-soon content, but leaves the sitemap and carries
-  // noindex until Classes 6–8 have real books.
-  // When books land, remove it from this set AND put it back in
-  // the sitemap in the same commit.
+  // Brand-SEO wave 1, F-06 (24 Nov 2026): /class/class-6-8 was thin
+  // (~118 words, no books yet) — it stayed live for visitors with
+  // honest coming-soon content, but left the sitemap and carried
+  // noindex until Classes 6–8 had real books.
+  // Books landed 5 Dec 2026 (12 Class 8 books): removed from this
+  // set and back in the sitemap in the same commit, per the note.
   // (Class 1–5 was removed from the platform 27 Nov 2026, owner order.)
-  '/class/class-6-8',
+  // (no entry here for class-6-8 anymore)
 ]);
 
 /** True for a subject page that must not be indexed: any job

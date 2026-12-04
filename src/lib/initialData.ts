@@ -52,6 +52,7 @@ export interface PayloadBook {
   educationType?: string;
   credit?: number | null;
   marks?: number | null;
+  hasPdf?: boolean;
 }
 
 /** A chapter as carried in the payload: the full Chapter shape
@@ -293,6 +294,10 @@ export function hydrateBook(p: PayloadBook): Book {
     reviewStatus: 'Published',
     credit: p.credit ?? null,
     marks: p.marks ?? null,
+    // 5 Dec 2026 (library rollout): the book PDF viewer mounts only
+    // when book.hasPdf — hydrate it from the payload or direct loads
+    // never show the viewer.
+    hasPdf: p.hasPdf ?? false,
   };
 }
 
