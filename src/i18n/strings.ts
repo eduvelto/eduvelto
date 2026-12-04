@@ -249,8 +249,8 @@ export const strings = {
   },
   admin: {
     accessDenied: {
-      bn: 'আপনার এই পাতায় যাওয়ার অনুমতি নেই। এই ড্যাশবোর্ড শুধু মালিকের জন্য।',
-      en: 'You do not have permission to view this page. This dashboard is for the owner only.',
+      bn: 'আপনার এই পাতায় যাওয়ার অনুমতি নেই। এই ড্যাশবোর্ড শুধু মালিক ও অ্যাডমিনের জন্য।',
+      en: 'You do not have permission to view this page. This dashboard is for the owner and admins only.',
     },
     homeTitle: { bn: 'অ্যাডমিন ড্যাশবোর্ড', en: 'Admin dashboard' },
   },

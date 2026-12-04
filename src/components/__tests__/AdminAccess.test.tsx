@@ -56,6 +56,12 @@ describe('AdminGuard admits owner + admin', () => {
     expect(GUARD).toContain("profile?.role === 'owner' && mfaGate === 'checking'");
     expect(GUARD).toContain('if (!user || profile?.role !== \'owner\') return;');
   });
+
+  it('shared admin denial copy (strings.ts, used by AdminGuardiansPage) also says owner and admins', () => {
+    const strings = src('../i18n/strings.ts');
+    expect(strings).toContain('এই ড্যাশবোর্ড শুধু মালিক ও অ্যাডমিনের জন্য।');
+    expect(strings).toContain('This dashboard is for the owner and admins only.');
+  });
 });
 
 describe('OwnerOnlyGuard gates the owner-only pages', () => {
