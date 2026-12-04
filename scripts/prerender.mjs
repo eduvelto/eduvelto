@@ -173,6 +173,8 @@ export const PRERENDER_STATIC_PATHS = [
   // Digital Store (owner order 29 Nov 2026, 06:32): the 4
   // Gumroad products sold in BDT — public, bn + en.
   '/store',
+  // Primary 720 landing page (owner order 4 Dec 2026, "bosai daw").
+  '/store/primary-question-bank',
   '/learn/bcs-english-tense',
   '/learn/bcs-english-preposition',
   '/learn/bcs-preparation-guide',

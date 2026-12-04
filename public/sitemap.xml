@@ -280,6 +280,13 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/store" />
   </url>
   <url>
+    <loc>https://eduvelto.com/bn/store/primary-question-bank</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/store/primary-question-bank" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/store/primary-question-bank" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/store/primary-question-bank" />
+  </url>
+  <url>
     <loc>https://eduvelto.com/bn/learn/bcs-english-tense</loc>
     <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/learn/bcs-english-tense" />

@@ -26,6 +26,7 @@
 // products are separate paid digital products.
 
 import { useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { PageShell } from '../components/PageShell';
 import { CopyNumberButton } from '../components/DonationMethods';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -754,6 +755,7 @@ function ProductCard({
   const priceShown = lang === 'bn' ? `৳${bnNum(priceBdt)}` : `৳${priceBdt}`;
   return (
     <article
+      id={product.id}
       data-product={product.id}
       style={{
         border: '1px solid var(--line)',
@@ -828,6 +830,7 @@ const DISPLAY_PRODUCTS: StoreProduct[] = STORE_DISPLAY_ORDER.map((id) => storePr
 
 export default function StorePage() {
   const { t, lang } = useLanguage();
+  const location = useLocation();
   const [receipts, setReceipts] = useState<StoreReceipt[]>([]);
   const [buyProduct, setBuyProduct] = useState<StoreProduct | null>(null);
   const [complaintProduct, setComplaintProduct] = useState<StoreProduct | null>(null);
@@ -835,6 +838,16 @@ export default function StorePage() {
   useEffect(() => {
     setReceipts(loadStoreReceipts());
   }, []);
+
+  // Anchor scroll: the Primary 720 landing page links here as
+  // /bn/store#p10 — React Router does not scroll to the hash on a
+  // client-side navigation, so scroll to the product card ourselves
+  // (each card carries id={product.id}).
+  useEffect(() => {
+    if (!location.hash) return;
+    const el = document.getElementById(location.hash.slice(1));
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, [location.hash]);
 
   function onOrderSuccess(receipt: StoreReceipt) {
     setBuyProduct(null);
@@ -874,8 +887,8 @@ export default function StorePage() {
 
       <p style={{ lineHeight: 1.8 }}>
         {t({
-          bn: 'এই স্টোরে সাতটি ডিজিটাল প্রোডাক্ট আছে — বিসিএস ইংরেজি প্রিমিয়াম প্রশ্নব্যাংক, ১০০০ অপরিহার্য ইংরেজি শব্দ, ৯০ দিনের পড়ার পরিকল্পনা, ১০০টি চ্যাটজিপিটি প্রম্পট, বাংলা Excel হিসাব টেমপ্লেট প্যাক, প্রাইমারি শিক্ষক নিয়োগ প্রশ্নব্যাংক ও সিভি টেমপ্লেট প্যাক। প্রতিটি প্রোডাক্ট PDF বা ZIP ফাইল — কিনলেই ডাউনলোড করা যায়। দাম ৳৪৯ থেকে ৳১৪৯।',
-          en: 'This store has seven digital products — the BCS English Premium Question Bank, 1,000 Essential English Words, a 90-Day Study Planner, 100 ChatGPT Prompts, the Bangla Excel Hisab Template Pack, the Primary Teacher Recruitment Question Bank and the CV Template Pack. Each product is a PDF or ZIP file — download it right after buying. Prices range from ৳49 to ৳149.',
+          bn: 'এই স্টোরে সাতটি ডিজিটাল প্রোডাক্ট আছে — বিসিএস ইংরেজি প্রিমিয়াম প্রশ্নব্যাংক, ১০০০ অপরিহার্য ইংরেজি শব্দ, ৯০ দিনের পড়ার পরিকল্পনা, ১০০টি চ্যাটজিপিটি প্রম্পট, বাংলা Excel হিসাব টেমপ্লেট প্যাক, প্রাইমারি শিক্ষক নিয়োগ প্রশ্নব্যাংক ও সিভি টেমপ্লেট প্যাক। প্রতিটি প্রোডাক্ট PDF বা ZIP ফাইল — কিনলেই ডাউনলোড করা যায়। দাম ৳৪৯ থেকে ৳১৫০।',
+          en: 'This store has seven digital products — the BCS English Premium Question Bank, 1,000 Essential English Words, a 90-Day Study Planner, 100 ChatGPT Prompts, the Bangla Excel Hisab Template Pack, the Primary Teacher Recruitment Question Bank and the CV Template Pack. Each product is a PDF or ZIP file — download it right after buying. Prices range from ৳49 to ৳150.',
         })}
       </p>
 

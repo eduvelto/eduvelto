@@ -113,6 +113,7 @@ const LANG_EXACT = new Set([
   'life/pdf-tools', 'life/health', 'life/government', 'life/travel', 'life/services',
   'tools', 'about', 'why-eduvelto', 'founder', 'contact', 'support', 'suggestions',
   'store', 'privacy-policy', 'terms', 'editorial-policy', 'content-accuracy',
+  'store/primary-question-bank',
   'certificate-policy', 'disclaimer',
   'exam', 'mock-exam', 'live-exam', 'free-quiz', 'progress', 'routine', 'social',
   'login', 'register', 'register/role', 'teacher/register', 'admission',

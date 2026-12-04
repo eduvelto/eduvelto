@@ -36,7 +36,7 @@ import {
 
 describe('store prices + products', () => {
   it('BDT prices are the owner-decided figures, USD stays secondary', () => {
-    expect(STORE_BDT).toEqual({ p3: 149, p5: 79, p7: 49, p8: 49, p9: 90, p10: 100, p11: 90 });
+    expect(STORE_BDT).toEqual({ p3: 149, p5: 79, p7: 49, p8: 49, p9: 90, p10: 150, p11: 90 });
     expect(STORE_PRODUCTS).toHaveLength(7);
     for (const p of STORE_PRODUCTS) {
       // Gumroad products have a USD price + link; Eduvelto-made

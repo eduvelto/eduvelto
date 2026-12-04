@@ -83,7 +83,7 @@ export const STORE_BDT: Record<StoreProductId, number> = {
   p7: 49,
   p8: 49,
   p9: 90,
-  p10: 100,
+  p10: 150,
   p11: 90,
 };
 
@@ -120,7 +120,9 @@ export interface StoreProduct {
  *  names — p3/p5/p7/p8 copied 29 Nov 2026 from the Gumroad files
  *  (md5-verified identical to the sources); p9/p10/p11 copied
  *  4 Dec 2026 from the Batch 1 dir (copied, never moved — the
- *  batch dir stays the source of truth). */
+ *  batch dir stays the source of truth). p10 was SWAPPED 4 Dec 2026
+ *  (owner order "bosai daw"): the 90-MCQ file is gone from the store
+ *  and the 720-MCQ file (161 pp, md5-verified) is sold at ৳150. */
 export const STORE_PRODUCTS: StoreProduct[] = [
   {
     id: 'p3',
@@ -184,14 +186,14 @@ export const STORE_PRODUCTS: StoreProduct[] = [
   },
   {
     id: 'p10',
-    nameEn: 'Primary Teacher Recruitment Question Bank — 90 MCQ + 10 Viva',
-    marketPriceBdt: 320,
-    pdfPath: '/products/p10-96e8827bf8ffb4af168a.pdf',
+    nameEn: 'Primary Teacher Recruitment Question Bank — 720 MCQ + 10 Viva',
+    marketPriceBdt: 500,
+    pdfPath: '/products/p10-ae9bc382fb6dbec733edec6e.pdf',
     pdfFilename: 'Primary-Teacher-Question-Bank.pdf',
     lineBn:
-      'প্রাইমারি শিক্ষক নিয়োগ পরীক্ষার শেষ মুহূর্তের প্রস্তুতি — ৯০টি MCQ + ১০টি ভাইভা প্রশ্ন, প্রতিটি প্রশ্নের সহজ বাংলা ব্যাখ্যাসহ। বাংলা ২০, English ২০, গণিত ২০, সাধারণ জ্ঞান ১৫, বিজ্ঞান ১৫; অফিসিয়াল ধরন: ৯০ মিনিট, নেগেটিভ মার্কিং −০.২৫, পাস ৫০%।',
+      'প্রাইমারি শিক্ষক নিয়োগ পরীক্ষার শেষ মুহূর্তের প্রস্তুতি — ৮টি মডেল সেট × ৯০টি MCQ = ৭২০টি MCQ + ১০টি ভাইভা প্রশ্ন, প্রতিটি প্রশ্নের সহজ বাংলা ব্যাখ্যাসহ। প্রতি সেট: বাংলা ২০, English ২০, গণিত ২০, সাধারণ জ্ঞান ১৫, বিজ্ঞান ১৫; অফিসিয়াল ধরন: ৯০ মিনিট, নেগেটিভ মার্কিং −০.২৫, পাস ৫০%।',
     lineEn:
-      'Last-moment preparation for the Primary teacher recruitment exam — 90 MCQs + 10 viva questions, each with a simple Bangla explanation. Bangla 20, English 20, Math 20, General Knowledge 15, Science 15; official pattern: 90 minutes, negative marking −0.25, pass 50%.',
+      'Last-moment preparation for the Primary teacher recruitment exam — 8 model sets × 90 MCQs = 720 MCQs + 10 viva questions, each with a simple Bangla explanation. Per set: Bangla 20, English 20, Math 20, General Knowledge 15, Science 15; official pattern: 90 minutes, negative marking −0.25, pass 50%.',
   },
   {
     id: 'p11',

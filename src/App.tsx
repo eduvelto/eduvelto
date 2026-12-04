@@ -323,6 +323,9 @@ const SuggestionsPage = lazy(() => import('./pages/SuggestionsPage'));
 // products sold in BDT via bKash/Nagad TrxID verify + download;
 // /digital-products 301-redirects here (see functions/[[path]].js).
 const StorePage = lazy(() => import('./pages/StorePage'));
+// Primary 720 landing page (owner order 4 Dec 2026, "bosai daw"):
+// one page, one offer, one buy button -> the store's p10 product.
+const StorePrimaryLandingPage = lazy(() => import('./pages/StorePrimaryLandingPage'));
 // STAGING MERGE (scale #4): FounderPage added as lazy — the scale branch
 // was based on f112b5c (pre-founder) and had no /founder route at all;
 // main 054c230 + the live site do, so the route is restored here.
@@ -1519,6 +1522,10 @@ export default function App() {
             Gumroad products sold in BDT — bKash/Nagad TrxID verify +
             download. /digital-products 301-redirects here. */}
         <Route path="store" element={<StorePage />} />
+        {/* Primary 720 landing page (owner order 4 Dec 2026, "bosai
+            daw"): 720 MCQ + 10 viva, ৳150 — buy button goes to the
+            store's p10 product (/bn/store#p10). */}
+        <Route path="store/primary-question-bank" element={<StorePrimaryLandingPage />} />
         <Route path="privacy-policy" element={<PrivacyPage />} />
         <Route path="terms" element={<TermsPage />} />
         {/* Brand-SEO wave 1 (24 Nov 2026, F-08): trust/policy pages

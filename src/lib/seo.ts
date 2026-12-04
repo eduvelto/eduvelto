@@ -1005,6 +1005,20 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
       'Paid digital products — BCS English question bank ৳149, 1,000 English words ৳79, 90-day study planner ৳49, 100 ChatGPT prompts ৳49. Pay in taka with bKash/Nagad — pay, enter the TrxID, download the PDF; international buyers pay in USD on Gumroad. Eduvelto’s tools and questions are completely free.',
     crumbEn: 'Digital Store',
   },
+  // Primary 720 landing page (owner order 4 Dec 2026, "bosai daw"):
+  // 720 MCQ + 10 viva practice questions, ৳150 (বাজার মূল্য ৳500).
+  // Practice questions only — never "বোর্ড প্রশ্ন" / "বিগত বছরের
+  // প্রশ্ন", never a verification label, never a pass guarantee.
+  '/store/primary-question-bank': {
+    title: 'প্রাইমারি শিক্ষক নিয়োগ প্রশ্নব্যাংক — ৭২০ MCQ + ভাইভা | Eduvelto',
+    description:
+      'প্রাইমারি শিক্ষক নিয়োগের শেষ মুহূর্তের প্রস্তুতি — ৮টি মডেল সেট × ৯০টি MCQ = ৭২০টি MCQ + ১০টি ভাইভা, প্রতিটি প্রশ্নের সহজ বাংলা ব্যাখ্যাসহ। ১৬১ পৃষ্ঠার PDF, মাত্র ৳১৫০। অনুশীলন প্রশ্নের সংকলন।',
+    crumb: 'প্রাইমারি প্রশ্নব্যাংক',
+    titleEn: 'Primary Teacher Question Bank — 720 MCQs + Viva | Eduvelto',
+    descriptionEn:
+      'Last-moment Primary teacher recruitment prep — 8 model sets × 90 MCQs = 720 MCQs + 10 viva questions, each with a simple Bangla explanation. 161-page PDF, only ৳150. A practice-question collection.',
+    crumbEn: 'Primary Question Bank',
+  },
   // Phase 2 (25 Nov 2026): canonical URL is /privacy-policy; the old
   // /privacy URL 301-redirects to it (see langRouting.ts).
   '/privacy-policy': {
