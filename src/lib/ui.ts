@@ -33,9 +33,9 @@ export const shadow = {
 } as const;
 
 export const fontHead =
-  "'Poppins', 'Hind Siliguri', system-ui, -apple-system, 'Segoe UI', sans-serif";
+  "'EduDigits', 'Poppins', 'Hind Siliguri', system-ui, -apple-system, 'Segoe UI', sans-serif";
 export const fontBody =
-  "'Hind Siliguri', 'Noto Sans Bengali', system-ui, -apple-system, 'Segoe UI', sans-serif";
+  "'EduDigits', 'Hind Siliguri', 'Noto Sans Bengali', system-ui, -apple-system, 'Segoe UI', sans-serif";
 
 /** Muted secondary text, e.g. meta lines under a title. */
 export const metaText: React.CSSProperties = {

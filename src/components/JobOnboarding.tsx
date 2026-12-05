@@ -111,7 +111,7 @@ export default function JobOnboarding({
               border: '1px solid var(--teal-text)',
               background: 'var(--card)',
               cursor: busy ? 'wait' : 'pointer',
-              fontFamily: "'Poppins','Hind Siliguri',system-ui,sans-serif",
+              fontFamily: "'EduDigits','Poppins','Hind Siliguri',system-ui,sans-serif",
             }}
           >
             <span style={{ display: 'block', fontWeight: 700, fontSize: 17, color: 'var(--heading)' }}>

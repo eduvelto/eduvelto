@@ -39,7 +39,7 @@ export function ErrorFallback({ onRetry }: { onRetry: () => void }) {
         margin: '0 auto',
         padding: '48px 16px 40px',
         textAlign: 'center',
-        fontFamily: "'Hind Siliguri', 'Noto Sans Bengali', system-ui, sans-serif",
+        fontFamily: "'EduDigits', 'Hind Siliguri', 'Noto Sans Bengali', system-ui, sans-serif",
       }}
     >
       <h1 style={{ fontSize: 28, margin: '16px 0 4px', lineHeight: 1.3 }}>

@@ -125,7 +125,7 @@ export default function JobsCommonPage() {
       >
         <h1
           style={{
-            fontFamily: "'Poppins','Hind Siliguri',system-ui,sans-serif",
+            fontFamily: "'EduDigits','Poppins','Hind Siliguri',system-ui,sans-serif",
             fontSize: 26,
             lineHeight: 1.3,
             margin: '0 0 4px',

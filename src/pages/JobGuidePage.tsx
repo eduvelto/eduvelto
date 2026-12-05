@@ -242,7 +242,7 @@ function VivaPrepTools() {
             style={{
               width: '100%',
               boxSizing: 'border-box',
-              fontFamily: "'Hind Siliguri','Noto Sans Bengali',system-ui,sans-serif",
+              fontFamily: "'EduDigits','Hind Siliguri','Noto Sans Bengali',system-ui,sans-serif",
               fontSize: 15,
               lineHeight: 1.7,
               padding: '10px 12px',
@@ -377,7 +377,7 @@ export default function JobGuidePage({ kind }: { kind: GuideKind }) {
               </div>
               <h2
                 style={{
-                  fontFamily: "'Poppins','Hind Siliguri',system-ui,sans-serif",
+                  fontFamily: "'EduDigits','Poppins','Hind Siliguri',system-ui,sans-serif",
                   fontSize: 20,
                   fontWeight: 700,
                   color: 'var(--heading)',
@@ -394,7 +394,7 @@ export default function JobGuidePage({ kind }: { kind: GuideKind }) {
                 <div key={section.headingBn} style={{ marginBottom: 14 }}>
                   <h3
                     style={{
-                      fontFamily: "'Poppins','Hind Siliguri',system-ui,sans-serif",
+                      fontFamily: "'EduDigits','Poppins','Hind Siliguri',system-ui,sans-serif",
                       fontSize: 17,
                       fontWeight: 700,
                       color: 'var(--heading)',

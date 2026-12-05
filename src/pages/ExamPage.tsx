@@ -234,7 +234,7 @@ export default function ExamPage() {
         <>
           {groups.map((g) => (
             <Card key={g.bookId} style={{ marginBottom: 16 }}>
-              <h2 style={{ fontFamily: "'Poppins','Hind Siliguri',system-ui,sans-serif", margin: '0 0 6px', fontSize: 18, color: 'var(--heading)' }}>{g.title}</h2>
+              <h2 style={{ fontFamily: "'EduDigits','Poppins','Hind Siliguri',system-ui,sans-serif", margin: '0 0 6px', fontSize: 18, color: 'var(--heading)' }}>{g.title}</h2>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 12 }}>
                 {[g.subject, g.department, g.classLevel].filter(Boolean).map((t) => (
                   <Chip key={t} tone="outline">{t}</Chip>
@@ -294,7 +294,7 @@ export default function ExamPage() {
         </>
       )}
 
-      <h2 style={{ fontFamily: "'Poppins','Hind Siliguri',system-ui,sans-serif", fontSize: 20, color: 'var(--heading)', margin: '28px 0 12px' }}>{t({ bn: 'আমার ফলাফল', en: 'My results' })}</h2>
+      <h2 style={{ fontFamily: "'EduDigits','Poppins','Hind Siliguri',system-ui,sans-serif", fontSize: 20, color: 'var(--heading)', margin: '28px 0 12px' }}>{t({ bn: 'আমার ফলাফল', en: 'My results' })}</h2>
       {!user ? (
         <p>
           {lang === 'bn' ? (

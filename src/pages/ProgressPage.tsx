@@ -119,7 +119,7 @@ export default function ProgressPage() {
 
           {/* Continue learning — quick actions to the real Library / Exam / Routine. */}
           <Reveal>
-            <h2 style={{ fontFamily: "'Poppins','Hind Siliguri',system-ui,sans-serif", fontSize: 20, color: 'var(--heading)', margin: '24px 0 12px' }}>{t({ bn: 'শেখা চালিয়ে যান', en: 'Continue learning' })}</h2>
+            <h2 style={{ fontFamily: "'EduDigits','Poppins','Hind Siliguri',system-ui,sans-serif", fontSize: 20, color: 'var(--heading)', margin: '24px 0 12px' }}>{t({ bn: 'শেখা চালিয়ে যান', en: 'Continue learning' })}</h2>
           </Reveal>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: 12, marginBottom: 8 }}>
             <Reveal delayMs={0}>
@@ -146,7 +146,7 @@ export default function ProgressPage() {
           </div>
 
           <Reveal>
-            <h2 style={{ fontFamily: "'Poppins','Hind Siliguri',system-ui,sans-serif", fontSize: 20, color: 'var(--heading)', margin: '24px 0 12px' }}>{t({ bn: 'বিষয় অনুযায়ী', en: 'By subject' })}</h2>
+            <h2 style={{ fontFamily: "'EduDigits','Poppins','Hind Siliguri',system-ui,sans-serif", fontSize: 20, color: 'var(--heading)', margin: '24px 0 12px' }}>{t({ bn: 'বিষয় অনুযায়ী', en: 'By subject' })}</h2>
           </Reveal>
           {progress.length === 0 ? (
             <p>{t({ bn: 'এখনো কোনো পাঠ শেষ করেননি — লাইব্রেরি থেকে একটি পাঠ পড়ে “পড়া শেষ করেছি” চাপুন।', en: 'You have not finished a lesson yet — read one from the library and press “Mark lesson complete”.' })}</p>
@@ -176,7 +176,7 @@ export default function ProgressPage() {
 
           {summaries !== null && summaries.length > 0 ? (
             <>
-              <h2 style={{ fontFamily: "'Poppins','Hind Siliguri',system-ui,sans-serif", fontSize: 20, color: 'var(--heading)', margin: '24px 0 12px' }}>{t({ bn: 'কুইজের ফলাফল', en: 'Quiz results' })}</h2>
+              <h2 style={{ fontFamily: "'EduDigits','Poppins','Hind Siliguri',system-ui,sans-serif", fontSize: 20, color: 'var(--heading)', margin: '24px 0 12px' }}>{t({ bn: 'কুইজের ফলাফল', en: 'Quiz results' })}</h2>
               <p style={{ color: 'var(--muted)', fontSize: 14, margin: '0 0 12px' }}>
                 {t({ bn: 'দুর্বল/শক্ত জায়গা আপনার নিজের কুইজ চেষ্টার ভিত্তিতে (৬০%-এর নিচে দুর্বল)।', en: 'Weak/strong areas are based on your own quiz attempts (below 60% is weak).' })}
               </p>
@@ -205,7 +205,7 @@ export default function ProgressPage() {
             </>
           ) : null}
 
-          <h2 style={{ fontFamily: "'Poppins','Hind Siliguri',system-ui,sans-serif", fontSize: 20, color: 'var(--heading)', margin: '24px 0 12px' }}>{t({ bn: `বুকমার্ক (${bookmarks?.length ?? 0})`, en: `Bookmarks (${bookmarks?.length ?? 0})` })}</h2>
+          <h2 style={{ fontFamily: "'EduDigits','Poppins','Hind Siliguri',system-ui,sans-serif", fontSize: 20, color: 'var(--heading)', margin: '24px 0 12px' }}>{t({ bn: `বুকমার্ক (${bookmarks?.length ?? 0})`, en: `Bookmarks (${bookmarks?.length ?? 0})` })}</h2>
           {bookmarks === null ? <SkeletonCards count={2} /> : null}
           {bookmarks !== null && bookmarks.length === 0 ? (
             <p>{t({ bn: 'এখনো কোনো বুকমার্ক নেই — পাঠের পাতায় ☆ বোতাম চাপুন।', en: 'No bookmarks yet — press the ☆ button on a lesson page.' })}</p>

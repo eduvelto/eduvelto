@@ -66,7 +66,7 @@ export default function AdmissionModeSwitch() {
                 fontWeight: active ? 700 : 500,
                 fontSize: 15,
                 cursor: 'pointer',
-                fontFamily: "'Poppins','Hind Siliguri',system-ui,sans-serif",
+                fontFamily: "'EduDigits','Poppins','Hind Siliguri',system-ui,sans-serif",
               }}
             >
               {t({ bn: NU_MODE_COPY[m].bn, en: NU_MODE_COPY[m].en })}

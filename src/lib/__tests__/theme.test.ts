@@ -5,7 +5,8 @@
  * Run: npx vitest run src/lib/__tests__/theme.test.ts
  */
 import { describe, it, expect } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { resolveInitialTheme, applyThemeToDocument } from '../theme';
 
@@ -93,6 +94,35 @@ describe('dark-mode CSS contract', () => {
     for (const tool of ['../../pages/tools/PdfCompressorTool.tsx', '../../pages/tools/ImageCompressorTool.tsx']) {
       expect(read(tool)).toContain("background: active ? 'var(--teal-deep)'");
     }
+  });
+
+  it('prepends EduDigits to every hardcoded font stack (5 Dec 2026 fix #2: PageShell set its own Hind-first stack, so --font-body never reached page text and ১ stayed a stick)', () => {
+    const root = join(dirname(fileURLToPath(import.meta.url)), '../..');
+    const bad: string[] = [];
+    const walk = (dir: string) => {
+      for (const name of readdirSync(dir)) {
+        const p = join(dir, name);
+        if (statSync(p).isDirectory()) {
+          if (name !== '__tests__' && name !== 'node_modules') walk(p);
+        } else if (p.endsWith('.tsx') || p.endsWith('.ts')) {
+          const src = readFileSync(p, 'utf8');
+          for (const m of src.matchAll(/fontFamily:\s*["']'(Poppins|Hind Siliguri)/g)) {
+            bad.push(`${p}: ${m[0]}`);
+          }
+        }
+      }
+    };
+    walk(root);
+    expect(bad, 'hardcoded stacks without EduDigits first').toEqual([]);
+    expect(readFileSync(fileURLToPath(new URL('../../lib/ui.ts', import.meta.url)), 'utf8')).toContain(
+      "'EduDigits', 'Hind Siliguri'",
+    );
+  });
+
+  it('keeps the header nav tight enough for one row at 1280px (5 Dec 2026 fix #3: search row merged into the nav row)', () => {
+    expect(css).toContain('padding: 6px 8px;');
+    expect(css).toContain('padding: 7px 4px;');
+    expect(css).toContain('gap: 2px 2px;');
   });
 
   it('renders Bengali digits in Noto Serif Bengali via a digit-only @font-face (5 Dec 2026: Hind Siliguri ১ is a plain stick)', () => {

@@ -154,7 +154,7 @@ export default function QuizPage() {
 
       {quiz.questions.map((q, i) => (
         <Card key={q.n} style={{ marginBottom: 16 }}>
-          <h2 style={{ fontFamily: "'Poppins','Hind Siliguri',system-ui,sans-serif", fontSize: 17, color: 'var(--heading)', margin: '0 0 4px' }}>
+          <h2 style={{ fontFamily: "'EduDigits','Poppins','Hind Siliguri',system-ui,sans-serif", fontSize: 17, color: 'var(--heading)', margin: '0 0 4px' }}>
             {i + 1}. {q.question}
           </h2>
           <p style={{ margin: '0 0 12px', color: 'var(--muted)', fontSize: 14 }}>

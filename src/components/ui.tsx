@@ -225,7 +225,7 @@ export function StatCard(props: { value: string; labelBn: string; labelEn: strin
     <div className="ev-card" style={{ textAlign: 'center', padding: '18px 12px' }}>
       <div
         style={{
-          fontFamily: "'Poppins','Hind Siliguri',system-ui,sans-serif",
+          fontFamily: "'EduDigits','Poppins','Hind Siliguri',system-ui,sans-serif",
           fontSize: 30,
           fontWeight: 800,
           lineHeight: 1.2,

@@ -35,14 +35,14 @@ export function PageShell(props: {
         maxWidth: props.maxWidth ?? (props.wide ? 960 : 720),
         margin: '0 auto',
         padding: '28px 16px 40px',
-        fontFamily: "'Hind Siliguri','Noto Sans Bengali',system-ui,-apple-system,'Segoe UI',sans-serif",
+        fontFamily: "'EduDigits','Hind Siliguri','Noto Sans Bengali',system-ui,-apple-system,'Segoe UI',sans-serif",
       }}
     >
       {props.hideTitle ? null : (
         <>
           <h1
             style={{
-              fontFamily: "'Poppins','Hind Siliguri',system-ui,sans-serif",
+              fontFamily: "'EduDigits','Poppins','Hind Siliguri',system-ui,sans-serif",
               fontSize: 28,
               fontWeight: 700,
               color: 'var(--heading)',

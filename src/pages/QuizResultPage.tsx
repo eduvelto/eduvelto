@@ -111,7 +111,7 @@ export default function QuizResultPage() {
   return (
     <PageShell titleBn="কুইজের ফলাফল" titleEn="Quiz result">
       <Card style={{ marginBottom: 20, borderTop: '4px solid #D9A441' }}>
-        <h2 style={{ fontFamily: "'Poppins','Hind Siliguri',system-ui,sans-serif", fontSize: 20, color: 'var(--heading)', margin: '0 0 10px' }}>{quiz.title}</h2>
+        <h2 style={{ fontFamily: "'EduDigits','Poppins','Hind Siliguri',system-ui,sans-serif", fontSize: 20, color: 'var(--heading)', margin: '0 0 10px' }}>{quiz.title}</h2>
         {attempt.kind === 'mcq' ? (
           attempt.scored === false ? (
             <p style={{ fontSize: 16, margin: 0 }}>
@@ -148,7 +148,7 @@ export default function QuizResultPage() {
         const q = questionByN.get(a.n);
         return (
           <Card key={a.n} style={{ marginBottom: 16 }}>
-            <h3 style={{ fontFamily: "'Poppins','Hind Siliguri',system-ui,sans-serif", fontSize: 16, color: 'var(--heading)', margin: '0 0 8px' }}>
+            <h3 style={{ fontFamily: "'EduDigits','Poppins','Hind Siliguri',system-ui,sans-serif", fontSize: 16, color: 'var(--heading)', margin: '0 0 8px' }}>
               {i + 1}. {q?.question ?? ''}
             </h3>
             {attempt.kind === 'mcq' ? (

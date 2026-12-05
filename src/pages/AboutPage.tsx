@@ -53,7 +53,7 @@ export default function AboutPage() {
           en: 'Eduvelto is a digital education platform for students of Bangladesh. It brings together lessons, exams and a digital library in one place — completely free — in Bangla and in English — so that a student anywhere in the country can learn, grow and achieve, without cost standing in the way.',
         })}
       </p>
-      <h2 style={{ fontFamily: "'Poppins','Hind Siliguri',system-ui,sans-serif", fontSize: 20, color: 'var(--heading)', margin: '28px 0 12px' }}>{t({ bn: 'যা যা আছে', en: 'What Eduvelto offers' })}</h2>
+      <h2 style={{ fontFamily: "'EduDigits','Poppins','Hind Siliguri',system-ui,sans-serif", fontSize: 20, color: 'var(--heading)', margin: '28px 0 12px' }}>{t({ bn: 'যা যা আছে', en: 'What Eduvelto offers' })}</h2>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: 12 }}>
         <div className="ev-card ev-card-hover">
           <Link to="/jobs" style={{ fontWeight: 700, color: 'var(--heading)' }}>{t({ bn: 'চাকরি প্রস্তুতি', en: 'Job Preparation' })}</Link>
@@ -91,7 +91,7 @@ export default function AboutPage() {
         })}
       </p>
 
-      <h2 style={{ fontFamily: "'Poppins','Hind Siliguri',system-ui,sans-serif", fontSize: 20, color: 'var(--heading)', margin: '28px 0 12px' }}>{t({ bn: 'Eduvelto কী নয়', en: 'What Eduvelto is not' })}</h2>
+      <h2 style={{ fontFamily: "'EduDigits','Poppins','Hind Siliguri',system-ui,sans-serif", fontSize: 20, color: 'var(--heading)', margin: '28px 0 12px' }}>{t({ bn: 'Eduvelto কী নয়', en: 'What Eduvelto is not' })}</h2>
       <ul style={{ lineHeight: 1.9, paddingLeft: 20, margin: 0 }}>
         <li>{t({ bn: 'Eduvelto কোনো বিশ্ববিদ্যালয়, কলেজ বা শিক্ষা প্রতিষ্ঠান নয়।', en: 'Eduvelto is not a university, college or educational institution.' })}</li>
         <li>{t({ bn: 'Eduvelto কোনো পরীক্ষা কর্তৃপক্ষের (BCS/BPSC, NTRCA, ব্যাংক বা জাতীয় বিশ্ববিদ্যালয়) সঙ্গে সম্পৃক্ত নয় — এটি শুধু পরীক্ষার প্রস্তুতিতে সাহায্য করে।', en: 'Eduvelto is not affiliated with any exam authority (BCS/BPSC, NTRCA, banks or National University) — it only helps with exam preparation.' })}</li>
@@ -112,7 +112,7 @@ export default function AboutPage() {
         <Link to="/terms">{t({ bn: 'শর্তাবলি', en: 'Terms' })}</Link>
       </p>
 
-      <h2 style={{ fontFamily: "'Poppins','Hind Siliguri',system-ui,sans-serif", fontSize: 20, color: 'var(--heading)', margin: '28px 0 12px' }}>{t({ bn: 'প্রতিষ্ঠাতা', en: 'Founder' })}</h2>
+      <h2 style={{ fontFamily: "'EduDigits','Poppins','Hind Siliguri',system-ui,sans-serif", fontSize: 20, color: 'var(--heading)', margin: '28px 0 12px' }}>{t({ bn: 'প্রতিষ্ঠাতা', en: 'Founder' })}</h2>
       <section
         className="ev-card"
         style={{

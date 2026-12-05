@@ -140,7 +140,7 @@ export function AppVersionBlockedScreen(props: { config: AppVersionConfig | null
         justifyContent: 'center',
         background: '#142B3B',
         padding: 16,
-        fontFamily: "'Hind Siliguri','Noto Sans Bengali',system-ui,sans-serif",
+        fontFamily: "'EduDigits','Hind Siliguri','Noto Sans Bengali',system-ui,sans-serif",
       }}
     >
       <div

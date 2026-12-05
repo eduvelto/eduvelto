@@ -29,7 +29,7 @@ export default function LoginWall({
     <Card style={{ borderTop: '4px solid #D9A441', textAlign: 'center', padding: '28px 20px' }}>
       <h2
         style={{
-          fontFamily: "'Poppins','Hind Siliguri',system-ui,sans-serif",
+          fontFamily: "'EduDigits','Poppins','Hind Siliguri',system-ui,sans-serif",
           fontSize: 22,
           color: '#0A1F44',
           margin: '0 0 8px',

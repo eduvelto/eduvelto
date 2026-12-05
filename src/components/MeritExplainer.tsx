@@ -94,7 +94,7 @@ export default function MeritExplainer() {
     borderRadius: 6,
     border: '1px solid #9AA5AD',
     fontSize: 15,
-    fontFamily: "'Poppins','Hind Siliguri',system-ui,sans-serif",
+    fontFamily: "'EduDigits','Poppins','Hind Siliguri',system-ui,sans-serif",
   };
 
   return (

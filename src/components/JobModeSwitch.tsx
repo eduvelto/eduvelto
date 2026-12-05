@@ -60,7 +60,7 @@ export default function JobModeSwitch() {
                 fontWeight: active ? 700 : 500,
                 fontSize: 15,
                 cursor: 'pointer',
-                fontFamily: "'Poppins','Hind Siliguri',system-ui,sans-serif",
+                fontFamily: "'EduDigits','Poppins','Hind Siliguri',system-ui,sans-serif",
               }}
             >
               {t({ bn: MODE_COPY[m].bn, en: MODE_COPY[m].en })}

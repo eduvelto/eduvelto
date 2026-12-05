@@ -12,7 +12,7 @@ export default function RoutinePage() {
   return (
     <PageShell titleBn="পড়ার রুটিন" titleEn="Study Routine">
       <Card style={{ textAlign: 'center', padding: '28px 20px' }}>
-        <h2 style={{ fontFamily: "'Poppins','Hind Siliguri',system-ui,sans-serif", fontSize: 20, color: 'var(--heading)', margin: '0 0 8px' }}>
+        <h2 style={{ fontFamily: "'EduDigits','Poppins','Hind Siliguri',system-ui,sans-serif", fontSize: 20, color: 'var(--heading)', margin: '0 0 8px' }}>
           {t({ bn: 'পড়ার রুটিন এখনো তৈরি হয়নি', en: 'The study routine is not built yet' })}
         </h2>
         <p style={{ color: 'var(--muted)', margin: '0 0 20px', lineHeight: 1.7 }}>

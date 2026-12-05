@@ -146,7 +146,7 @@ export default function BookPage() {
           {/* 28 Nov 2026 (completeness audit): the "Buy Printed
               Hardcopy" affiliate slot is hidden — it only ever showed
               a "coming soon" placeholder (no affiliate URL set). */}
-          <h2 style={{ fontFamily: "'Poppins','Hind Siliguri',system-ui,sans-serif", fontSize: 20, color: 'var(--heading)', margin: '0 0 12px' }}>
+          <h2 style={{ fontFamily: "'EduDigits','Poppins','Hind Siliguri',system-ui,sans-serif", fontSize: 20, color: 'var(--heading)', margin: '0 0 12px' }}>
             {t({ bn: 'পাঠসমূহ', en: 'Lessons' })}
           </h2>
           {chapters === null ? (

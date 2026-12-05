@@ -371,7 +371,7 @@ export function ResultsTab({ data }: { data: ClassTabData }) {
               <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 16, lineHeight: 1.5 }}>
                 {title ?? a.subject ?? t({ bn: 'পরীক্ষা', en: 'Test' })}            </div>
               <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, marginTop: 8 }}>
-                <span style={{ fontFamily: "'Poppins','Hind Siliguri',system-ui,sans-serif", fontSize: 26, fontWeight: 800, color: 'var(--teal-text)' }}>
+                <span style={{ fontFamily: "'EduDigits','Poppins','Hind Siliguri',system-ui,sans-serif", fontSize: 26, fontWeight: 800, color: 'var(--teal-text)' }}>
                   {a.percentage}%
                 </span>
                 <span style={{ color: 'var(--muted)', fontSize: 14 }}>
@@ -421,24 +421,24 @@ export function ProgressTab({ data }: { data: ClassTabData }) {
     <>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: 12, marginBottom: 20 }}>
         <Card>
-          <div style={{ fontFamily: "'Poppins','Hind Siliguri',system-ui,sans-serif", fontSize: 26, fontWeight: 800, color: 'var(--heading)' }}>{attempts.length}</div>
+          <div style={{ fontFamily: "'EduDigits','Poppins','Hind Siliguri',system-ui,sans-serif", fontSize: 26, fontWeight: 800, color: 'var(--heading)' }}>{attempts.length}</div>
           <div style={{ color: 'var(--muted)', fontSize: 14 }}>{t({ bn: 'পরীক্ষা দিয়েছেন', en: 'Tests taken' })}</div>
         </Card>
         <Card>
-          <div style={{ fontFamily: "'Poppins','Hind Siliguri',system-ui,sans-serif", fontSize: 26, fontWeight: 800, color: 'var(--heading)' }}>{avg !== null ? `${avg}%` : '—'}</div>
+          <div style={{ fontFamily: "'EduDigits','Poppins','Hind Siliguri',system-ui,sans-serif", fontSize: 26, fontWeight: 800, color: 'var(--heading)' }}>{avg !== null ? `${avg}%` : '—'}</div>
           <div style={{ color: 'var(--muted)', fontSize: 14 }}>{t({ bn: 'গড় নম্বর', en: 'Average score' })}</div>
           {avg !== null ? <ProgressBar value={avg} /> : null}
         </Card>
         <Card>
-          <div style={{ fontFamily: "'Poppins','Hind Siliguri',system-ui,sans-serif", fontSize: 26, fontWeight: 800, color: 'var(--heading)' }}>{best !== null ? `${best}%` : '—'}</div>
+          <div style={{ fontFamily: "'EduDigits','Poppins','Hind Siliguri',system-ui,sans-serif", fontSize: 26, fontWeight: 800, color: 'var(--heading)' }}>{best !== null ? `${best}%` : '—'}</div>
           <div style={{ color: 'var(--muted)', fontSize: 14 }}>{t({ bn: 'সেরা ফলাফল', en: 'Best result' })}</div>
         </Card>
         <Card>
-          <div style={{ fontFamily: "'Poppins','Hind Siliguri',system-ui,sans-serif", fontSize: 26, fontWeight: 800, color: 'var(--heading)' }}>{lessonsRead}</div>
+          <div style={{ fontFamily: "'EduDigits','Poppins','Hind Siliguri',system-ui,sans-serif", fontSize: 26, fontWeight: 800, color: 'var(--heading)' }}>{lessonsRead}</div>
           <div style={{ color: 'var(--muted)', fontSize: 14 }}>{t({ bn: 'পাঠ পড়েছেন', en: 'Lessons read' })}</div>
         </Card>
         <Card>
-          <div style={{ fontFamily: "'Poppins','Hind Siliguri',system-ui,sans-serif", fontSize: 26, fontWeight: 800, color: 'var(--heading)' }}>
+          <div style={{ fontFamily: "'EduDigits','Poppins','Hind Siliguri',system-ui,sans-serif", fontSize: 26, fontWeight: 800, color: 'var(--heading)' }}>
             {qAttempted > 0 ? `${qCorrect}/${qAttempted}` : '—'}
           </div>
           <div style={{ color: 'var(--muted)', fontSize: 14 }}>{t({ bn: 'সঠিক প্রশ্নোত্তর', en: 'Correct answers' })}</div>

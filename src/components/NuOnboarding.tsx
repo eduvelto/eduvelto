@@ -30,7 +30,7 @@ const cardStyle: React.CSSProperties = {
   textAlign: 'left',
   background: 'var(--card)',
   cursor: 'pointer',
-  fontFamily: "'Poppins','Hind Siliguri',system-ui,sans-serif",
+  fontFamily: "'EduDigits','Poppins','Hind Siliguri',system-ui,sans-serif",
 };
 
 export default function NuOnboarding(props: { forceOpen?: boolean }) {
@@ -116,7 +116,7 @@ export default function NuOnboarding(props: { forceOpen?: boolean }) {
             background: 'var(--card)',
             cursor: 'pointer',
             fontSize: 15,
-            fontFamily: "'Poppins','Hind Siliguri',system-ui,sans-serif",
+            fontFamily: "'EduDigits','Poppins','Hind Siliguri',system-ui,sans-serif",
           }}
         >
           {t({ bn: 'পরে ঠিক করব', en: 'Decide later' })}
