@@ -83,6 +83,12 @@ export function getDictionaryWordPaths(wordsJson: unknown): string[];
 export function getConvertPairPaths(source: string): string[];
 export function isPhasedPath(barePath: string): boolean;
 export function langsForPath(barePath: string): string[];
+// 5 Dec 2026 (locale-noindex build): the locales a path is
+// indexable in — bn always; en except the five Bangla-only QPG
+// pages; es only for /privacy-policy; hi/ar/pt/fr/id none yet.
+// Mirrors isIndexableLocale() in src/lib/seo.ts; the two are
+// asserted to agree in seo.test.ts.
+export function indexableLangsForPath(barePath: string): string[];
 export function withLangPrefix(path: string, lang: string): string;
 export function canonicalUrl(path: string, lang: string): string;
 export function normalizeBooksFixture(data: unknown): { books: PrerenderBook[]; skipped: number };
@@ -128,8 +134,10 @@ export function buildBookHead(book: PrerenderBook, lang: string): string;
 export function buildBookSummary(book: PrerenderBook, lang: string): string;
 export function buildBookSummaryHtml(book: PrerenderBook, lang: string): string;
 export function rewriteInternalHrefs(html: string, lang: string): string;
-// Sitemap entries carry bn/en always; phased URLs also carry the six
-// phased languages (hi/ar/es/pt/fr/id) as alternate keys.
+// Sitemap entries carry the bn canonical as <loc>; hreflang
+// alternates are emitted only for the locales the page is
+// indexable in (see indexableLangsForPath — 5 Dec 2026,
+// locale-noindex build). Noindexed locales get no alternate.
 export function buildSitemapXml(urls: Array<{ loc: string; bn: string; en: string; [lang: string]: string }>): string;
 export function buildRobotsTxt(): string;
 export function stripShellSeo(headInner: string): string;

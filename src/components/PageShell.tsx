@@ -14,6 +14,10 @@ import { useLanguage } from '../i18n/LanguageContext';
 export function PageShell(props: {
   titleBn: string;
   titleEn: string;
+  /** 5 Dec 2026 (locale-noindex build): optional Spanish title — used
+   *  only when lang is 'es' and this is set (PrivacyPage). Every other
+   *  page falls back to titleEn for non-Bangla languages. */
+  titleEs?: string;
   children?: ReactNode;
   /** Wide layout (960px) for list/browse pages; default is 720px reading width. */
   wide?: boolean;
@@ -50,7 +54,7 @@ export function PageShell(props: {
               lineHeight: 1.3,
             }}
           >
-            {lang === 'bn' ? props.titleBn : props.titleEn}
+            {lang === 'bn' ? props.titleBn : lang === 'es' && props.titleEs ? props.titleEs : props.titleEn}
           </h1>
           <div
             aria-hidden="true"

@@ -2,8 +2,10 @@
 //
 // A real page (route /privacy-policy, linked from the footer; the old
 // /privacy URL 301-redirects to it — Phase 2, 25 Nov 2026). Required
-// BEFORE any AdSense submission. Bangla + English, written for a free education
-// platform for Bangladesh. It states what is collected (account +
+// BEFORE any AdSense submission. Bangla + English + Spanish (the
+// Spanish policy was added 5 Dec 2026, locale-noindex build — the
+// page renders a full Spanish translation when lang=es), written for
+// a free education platform for Bangladesh. It states what is collected (account +
 // learning progress), that student data is NEVER sold, the child-safety
 // and guardian rules, and that ads are non-personalised only.
 // Contact: ahmmizan23@gmail.com. Last updated 5 December 2026
@@ -22,11 +24,11 @@ import { PageShell } from '../components/PageShell';
 import { Card } from '../components/ui';
 import { useLanguage } from '../i18n/LanguageContext';
 
-function Section({ bn, en, children }: { bn: string; en: string; children: React.ReactNode }) {
+function Section({ bn, en, es, children }: { bn: string; en: string; es?: string; children: React.ReactNode }) {
   const { lang } = useLanguage();
   return (
     <Card style={{ marginBottom: 14 }}>
-      <h2 style={{ fontSize: 18, color: 'var(--heading)', margin: '0 0 10px' }}>{lang === 'bn' ? bn : en}</h2>
+      <h2 style={{ fontSize: 18, color: 'var(--heading)', margin: '0 0 10px' }}>{lang === 'bn' ? bn : lang === 'es' && es ? es : en}</h2>
       <div style={{ fontSize: 15, lineHeight: 1.75, color: 'var(--ink)' }}>{children}</div>
     </Card>
   );
@@ -35,15 +37,19 @@ function Section({ bn, en, children }: { bn: string; en: string; children: React
 export default function PrivacyPage() {
   const { lang, t } = useLanguage();
   return (
-    <PageShell titleBn="গোপনীয়তা নীতি" titleEn="Privacy Policy — Eduvelto" wide>
+    <PageShell titleBn="গোপনীয়তা নীতি" titleEn="Privacy Policy — Eduvelto" titleEs="Política de privacidad — Eduvelto" wide>
       <p style={{ color: 'var(--muted-ivory)', margin: '0 0 20px', lineHeight: 1.7 }}>
-        {t({
-          bn: 'সর্বশেষ হালনাগাদ: ৫ ডিসেম্বর ২০২৬। Eduvelto বাংলাদেশের শিক্ষার্থীদের জন্য একটি শিক্ষা প্ল্যাটফর্ম — পাঠ, পরীক্ষা ও লাইব্রেরি সম্পূর্ণ বিনামূল্যে; ডিজিটাল স্টোরের প্রশ্নব্যাংক PDF আলাদা করে কেনা যায় (৳৪৯–৳১৫০)। এই নীতিতে বলা আছে আমরা কী তথ্য সংগ্রহ করি, কেন করি, আর আপনার তথ্য কীভাবে সুরক্ষিত থাকে।',
-          en: 'Last updated: 5 December 2026. Eduvelto is an education platform for students of Bangladesh — lessons, exams and the library are completely free; digital question-bank PDFs in the store can be bought separately (৳49–৳150). This policy explains what data we collect, why we collect it, and how your data stays protected.',
-        })}
+        {lang === 'es' ? (
+          'Última actualización: 5 de diciembre de 2026. Eduvelto es una plataforma educativa para estudiantes de Bangladesh — las lecciones, los exámenes y la biblioteca son completamente gratuitos; los PDF de bancos de preguntas de la tienda se pueden comprar por separado (৳49–৳150). Esta política explica qué datos recopilamos, por qué los recopilamos y cómo se protege su información.'
+        ) : (
+          t({
+            bn: 'সর্বশেষ হালনাগাদ: ৫ ডিসেম্বর ২০২৬। Eduvelto বাংলাদেশের শিক্ষার্থীদের জন্য একটি শিক্ষা প্ল্যাটফর্ম — পাঠ, পরীক্ষা ও লাইব্রেরি সম্পূর্ণ বিনামূল্যে; ডিজিটাল স্টোরের প্রশ্নব্যাংক PDF আলাদা করে কেনা যায় (৳৪৯–৳১৫০)। এই নীতিতে বলা আছে আমরা কী তথ্য সংগ্রহ করি, কেন করি, আর আপনার তথ্য কীভাবে সুরক্ষিত থাকে।',
+            en: 'Last updated: 5 December 2026. Eduvelto is an education platform for students of Bangladesh — lessons, exams and the library are completely free; digital question-bank PDFs in the store can be bought separately (৳49–৳150). This policy explains what data we collect, why we collect it, and how your data stays protected.',
+          })
+        )}
       </p>
 
-      <Section bn="১. আমরা কী তথ্য সংগ্রহ করি" en="1. What data we collect">
+      <Section bn="১. আমরা কী তথ্য সংগ্রহ করি" en="1. What data we collect" es="1. Qué datos recopilamos">
         {lang === 'bn' ? (
           <>
             <ul style={{ margin: 0, paddingLeft: 20 }}>
@@ -64,6 +70,31 @@ export default function PrivacyPage() {
               <strong>আমরা যা সংগ্রহ করি না:</strong> জাতীয় পরিচয়পত্র (NID), মুখের ছবি বা বায়োমেট্রিক,
               কোনো নথি আপলোড, আর কোনো কার্ডের তথ্য — স্টোরের পেমেন্ট বিকাশ/নগদ Send Money-তে হয়;
               পেমেন্টের প্রমাণ হিসেবে আপনি শুধু TrxID জমা দেন।
+            </p>
+          </>
+        ) : lang === 'es' ? (
+          <>
+            <ul style={{ margin: 0, paddingLeft: 20 }}>
+              <li>
+                <strong>Datos de la cuenta:</strong> su nombre, dirección de correo electrónico
+                y lo que proporciona al registrarse — rama educativa, clase/año, departamento,
+                junta/universidad, institución.
+              </li>
+              <li>
+                <strong>Datos de aprendizaje:</strong> qué lecciones ha leído, qué exámenes ha
+                realizado, resultados, marcadores y progreso. Solo se usan para mostrar sus estudios.
+              </li>
+              <li>
+                <strong>Datos técnicos:</strong> información general del dispositivo y del
+                navegador, para mantener la seguridad y la velocidad del sitio. No recopilamos
+                su ubicación exacta.
+              </li>
+            </ul>
+            <p style={{ margin: '10px 0 0' }}>
+              <strong>Lo que NO recopilamos:</strong> la Tarjeta Nacional de Identidad (NID),
+              foto del rostro ni datos biométricos, ninguna carga de documentos ni información
+              de tarjetas — los pagos de la tienda se hacen con bKash/Nagad Send Money; como
+              comprobante de pago, solo envía el TrxID.
             </p>
           </>
         ) : (
@@ -91,7 +122,7 @@ export default function PrivacyPage() {
         )}
       </Section>
 
-      <Section bn="২. তথ্য কীভাবে ব্যবহার করি" en="2. How we use your data">
+      <Section bn="২. তথ্য কীভাবে ব্যবহার করি" en="2. How we use your data" es="2. Cómo usamos sus datos">
         {lang === 'bn' ? (
           <>
             <ul style={{ margin: 0, paddingLeft: 20 }}>
@@ -102,6 +133,18 @@ export default function PrivacyPage() {
             </ul>
             <p style={{ margin: '10px 0 0' }}>
               আপনার তথ্য কখনো বিজ্ঞাপনের টার্গেটিংয়ের জন্য ব্যবহার করা হয় না।
+            </p>
+          </>
+        ) : lang === 'es' ? (
+          <>
+            <ul style={{ margin: 0, paddingLeft: 20 }}>
+              <li>Mostrar los libros, asignaturas, lecciones y exámenes adecuados para su clase.</li>
+              <li>Guardar y mostrar su progreso y sus resultados.</li>
+              <li>Proteger la seguridad de su cuenta y prevenir el uso indebido.</li>
+              <li>Mejorar la plataforma.</li>
+            </ul>
+            <p style={{ margin: '10px 0 0' }}>
+              Sus datos nunca se usan para la segmentación publicitaria.
             </p>
           </>
         ) : (
@@ -119,7 +162,7 @@ export default function PrivacyPage() {
         )}
       </Section>
 
-      <Section bn="৩. শিক্ষার্থীর তথ্য কখনো বিক্রি করা হয় না" en="3. Student data is never sold">
+      <Section bn="৩. শিক্ষার্থীর তথ্য কখনো বিক্রি করা হয় না" en="3. Student data is never sold" es="3. Los datos de los estudiantes nunca se venden">
         {lang === 'bn' ? (
           <p style={{ margin: 0 }}>
             <strong>
@@ -128,6 +171,15 @@ export default function PrivacyPage() {
             </strong>{' '}
             আপনার তথ্য শুধু Eduvelto চালানোর জন্য ব্যবহার হয়। আইনগত বাধ্যবাধকতা ছাড়া আপনার তথ্য
             কারো কাছে দেওয়া হয় না।
+          </p>
+        ) : lang === 'es' ? (
+          <p style={{ margin: 0 }}>
+            <strong>
+              Nunca vendemos, alquilamos ni compartimos los datos personales de un estudiante
+              con terceros con fines de marketing, nunca.
+            </strong>{' '}
+            Sus datos solo se usan para el funcionamiento de Eduvelto. Sin una obligación legal,
+            sus datos no se entregan a nadie.
           </p>
         ) : (
           <p style={{ margin: 0 }}>
@@ -141,7 +193,7 @@ export default function PrivacyPage() {
         )}
       </Section>
 
-      <Section bn="৪. শিশুদের সুরক্ষা ও অভিভাবক" en="4. Child safety and guardians">
+      <Section bn="৪. শিশুদের সুরক্ষা ও অভিভাবক" en="4. Child safety and guardians" es="4. Seguridad infantil y tutores">
         {lang === 'bn' ? (
           <ul style={{ margin: 0, paddingLeft: 20 }}>
             <li>
@@ -160,6 +212,28 @@ export default function PrivacyPage() {
             <li>
               শিক্ষক বা অন্য কেউ শিক্ষার্থীর ব্যক্তিগত বার্তা পড়তে পারে না — ব্যতিক্রমী ক্ষেত্রে
               শুধু লিখিত প্রক্রিয়ায়, মালিকের অনুমোদনে, সীমিত সময়ের জন্য।
+            </li>
+          </ul>
+        ) : lang === 'es' ? (
+          <ul style={{ margin: 0, paddingLeft: 20 }}>
+            <li>
+              Para estudiantes menores de 18 años, el consentimiento y la vinculación del
+              tutor se aplican cuando es necesario.
+            </li>
+            <li>
+              Un tutor solo ve el progreso, los resultados y la rutina de su propio hijo,
+              nunca los datos del hijo de otra familia.
+            </li>
+            <li>
+              La información de contacto personal de un niño (teléfono, correo electrónico)
+              nunca se muestra a nadie; para los menores de 18 años, la información de
+              contacto es siempre &ldquo;solo yo&rdquo;.
+            </li>
+            <li>Nunca recopilamos la foto del rostro ni datos biométricos de un niño.</li>
+            <li>
+              Ningún profesor ni ninguna otra persona puede leer los mensajes personales de
+              un estudiante, excepto en casos excepcionales, solo mediante un proceso escrito,
+              con la aprobación del propietario y por un tiempo limitado.
             </li>
           </ul>
         ) : (
@@ -185,7 +259,7 @@ export default function PrivacyPage() {
         )}
       </Section>
 
-      <Section bn="৫. বিজ্ঞাপন" en="5. Advertising">
+      <Section bn="৫. বিজ্ঞাপন" en="5. Advertising" es="5. Publicidad">
         {lang === 'bn' ? (
           <>
             <ul style={{ margin: 0, paddingLeft: 20 }}>
@@ -217,6 +291,43 @@ export default function PrivacyPage() {
                 দ্রষ্টব্য: সাইটে এখনো বিজ্ঞাপন চালু হয়নি — Google AdSense-এর যাচাইকরণ কোড
                 আছে, কিন্তু কোনো বিজ্ঞাপন দেখানো হয় না। বিজ্ঞাপন চালু হলেও এই নীতিই
                 প্রযোজ্য থাকবে।
+              </em>
+            </p>
+          </>
+        ) : lang === 'es' ? (
+          <>
+            <ul style={{ margin: 0, paddingLeft: 20 }}>
+              <li>
+                <strong>Solo anuncios no personalizados:</strong> solo se mostrarán anuncios
+                seguros y aptos para toda la familia. Sin anuncios dirigidos ni personales.
+              </li>
+              <li>Los estudiantes no se rastrean por separado para la publicidad.</li>
+              <li>
+                <strong>Sin anuncios durante los exámenes:</strong> no se muestra ningún anuncio
+                mientras se realiza un examen o cuestionario, nunca en medio de las preguntas.
+                Una vez terminado el examen, puede aparecer un anuncio de banner inferior en la
+                página de resultados.
+              </li>
+              <li>
+                <strong>Dónde aparecen los anuncios:</strong> el banner superior de la página
+                principal (debajo del héroe) y el banner inferior; dentro y al final de las
+                listas de la biblioteca y de libros; en el medio y al final de las lecciones;
+                en la parte superior, en el medio y al final de los artículos. No hay anuncios
+                dentro de las respuestas del Profesor de IA, ni en las páginas de inicio de
+                sesión/registro, perfil o administración.
+              </li>
+              <li>
+                <strong>Cada anuncio es claramente reconocible:</strong> sobre el anuncio se
+                escribe &ldquo;বিজ্ঞাপন&rdquo;, y ningún anuncio se parece a un botón de descarga
+                o de siguiente paso. Si no hay ningún anuncio disponible, el espacio se colapsa
+                en lugar de quedar vacío.
+              </li>
+            </ul>
+            <p style={{ margin: '10px 0 0' }}>
+              <em>
+                Nota: los anuncios aún no han comenzado en el sitio: el código de verificación
+                de Google AdSense está presente, pero no se muestra ningún anuncio. Cuando
+                comiencen los anuncios, se aplicará esta misma política.
               </em>
             </p>
           </>
@@ -256,13 +367,21 @@ export default function PrivacyPage() {
         )}
       </Section>
 
-      <Section bn="৬. তথ্যের নিরাপত্তা" en="6. Data security">
+      <Section bn="৬. তথ্যের নিরাপত্তা" en="6. Data security" es="6. Seguridad de los datos">
         {lang === 'bn' ? (
           <p style={{ margin: 0 }}>
             আপনার তথ্য Firebase-এর নিরাপত্তা নিয়ম (Security Rules) ও ভূমিকা-ভিত্তিক অ্যাক্সেস
             (role-based access) দিয়ে সুরক্ষিত থাকে — শিক্ষার্থী শুধু নিজের তথ্য দেখে, শিক্ষক শুধু
             নিজের যাচাইকৃত বিষয় দেখে, আর গুরুত্বপূর্ণ কাজগুলো অডিট লগে থাকে। কোনো সিস্টেমই ১০০%
             নিরাপদ নয় — কোনো সমস্যা দেখলে আমাদের জানান: ahmmizan23@gmail.com।
+          </p>
+        ) : lang === 'es' ? (
+          <p style={{ margin: 0 }}>
+            Sus datos están protegidos por las Reglas de Seguridad de Firebase y el acceso
+            basado en roles — un estudiante solo ve sus propios datos, un profesor solo ve sus
+            propias asignaturas verificadas, y las acciones importantes quedan en el registro
+            de auditoría. Ningún sistema es 100 % seguro — si ve un problema, avísenos:
+            ahmmizan23@gmail.com.
           </p>
         ) : (
           <p style={{ margin: 0 }}>
@@ -274,7 +393,7 @@ export default function PrivacyPage() {
         )}
       </Section>
 
-      <Section bn="৭. কুকি" en="7. Cookies">
+      <Section bn="৭. কুকি" en="7. Cookies" es="7. Cookies">
         {lang === 'bn' ? (
           <>
             <p style={{ margin: 0 }}>
@@ -306,6 +425,40 @@ export default function PrivacyPage() {
                 www.aboutads.info
               </a>{' '}
               থেকে পার্সোনালাইজড বিজ্ঞাপন বন্ধ (opt out) করতে পারেন।
+            </p>
+          </>
+        ) : lang === 'es' ? (
+          <>
+            <p style={{ margin: 0 }}>
+              El sitio usa cookies y almacenamiento local solo para guardar su sesión de inicio
+              de sesión y sus preferencias (como el idioma y el tema). El código de verificación
+              de Google AdSense se carga en el sitio, pero aún no se muestra ningún anuncio, por
+              lo que no se le rastrea con cookies publicitarias. Cuando comiencen los anuncios,
+              Google AdSense podrá usar cookies, pero los anuncios serán no personalizados, no
+              dirigidos con sus datos.
+            </p>
+            <p style={{ margin: '10px 0 0' }}>
+              <strong>Cookie DoubleClick DART:</strong> la red publicitaria de Google usa la
+              cookie DoubleClick DART — a través de esta cookie, Google y sus socios pueden
+              mostrar anuncios basados en sus visitas anteriores a este sitio o a otros sitios.
+              Puede desactivar la publicidad personalizada mediante la cookie DART en{' '}
+              <a href="https://adssettings.google.com" target="_blank" rel="noreferrer">
+                Google Ads Settings
+              </a>
+              . Cuando comiencen los anuncios, se aplicarán estos tres puntos sobre las cookies
+              publicitarias: (1) los proveedores externos, incluido Google, usan cookies para
+              mostrar anuncios basados en las visitas anteriores del usuario a este sitio o a
+              otros sitios; (2) el uso de las cookies publicitarias por parte de Google permite
+              que Google y sus socios muestren anuncios basados en las visitas a este sitio y/u
+              otros sitios; (3) puede desactivar la publicidad personalizada en{' '}
+              <a href="https://adssettings.google.com" target="_blank" rel="noreferrer">
+                Google Ads Settings
+              </a>{' '}
+              y{' '}
+              <a href="https://www.aboutads.info" target="_blank" rel="noreferrer">
+                www.aboutads.info
+              </a>
+              .
             </p>
           </>
         ) : (
@@ -345,24 +498,45 @@ export default function PrivacyPage() {
         )}
         <p style={{ margin: '10px 0 0' }}>
           <em>
-            In English — when ads run: (1) third-party vendors, including Google, use
-            cookies to serve ads based on a user&apos;s prior visits to this site or
-            other sites; (2) Google&apos;s use of advertising cookies enables it and
-            its partners to serve ads based on visits to this site and/or other sites;
-            (3) users may opt out of personalised advertising via{' '}
-            <a href="https://adssettings.google.com" target="_blank" rel="noreferrer">
-              Google Ads Settings
-            </a>{' '}
-            and{' '}
-            <a href="https://www.aboutads.info" target="_blank" rel="noreferrer">
-              www.aboutads.info
-            </a>
-            .
+            {lang === 'es' ? (
+              <>
+                En español, cuando se muestren anuncios: (1) los proveedores externos,
+                incluido Google, usan cookies para mostrar anuncios basados en las visitas
+                anteriores del usuario a este sitio o a otros sitios; (2) el uso de las
+                cookies publicitarias por parte de Google permite que Google y sus socios
+                muestren anuncios basados en las visitas a este sitio y/u otros sitios;
+                (3) los usuarios pueden desactivar la publicidad personalizada en{' '}
+                <a href="https://adssettings.google.com" target="_blank" rel="noreferrer">
+                  Google Ads Settings
+                </a>{' '}
+                y{' '}
+                <a href="https://www.aboutads.info" target="_blank" rel="noreferrer">
+                  www.aboutads.info
+                </a>
+                .
+              </>
+            ) : (
+              <>
+                In English — when ads run: (1) third-party vendors, including Google, use
+                cookies to serve ads based on a user&apos;s prior visits to this site or
+                other sites; (2) Google&apos;s use of advertising cookies enables it and
+                its partners to serve ads based on visits to this site and/or other sites;
+                (3) users may opt out of personalised advertising via{' '}
+                <a href="https://adssettings.google.com" target="_blank" rel="noreferrer">
+                  Google Ads Settings
+                </a>{' '}
+                and{' '}
+                <a href="https://www.aboutads.info" target="_blank" rel="noreferrer">
+                  www.aboutads.info
+                </a>
+                .
+              </>
+            )}
           </em>
         </p>
       </Section>
 
-      <Section bn="৮. আপনার অধিকার" en="8. Your rights">
+      <Section bn="৮. আপনার অধিকার" en="8. Your rights" es="8. Sus derechos">
         {lang === 'bn' ? (
           <ul style={{ margin: 0, paddingLeft: 20 }}>
             <li>আপনার তথ্য দেখতে, ঠিক করতে বা মুছতে চাইলে আমাদের লিখুন।</li>
@@ -371,6 +545,15 @@ export default function PrivacyPage() {
               হবে।
             </li>
             <li>কোনো তথ্য ভুল থাকলে আমাদের জানালে তা ঠিক করে দেওয়া হবে।</li>
+          </ul>
+        ) : lang === 'es' ? (
+          <ul style={{ margin: 0, paddingLeft: 20 }}>
+            <li>Escríbanos si desea ver, corregir o eliminar sus datos.</li>
+            <li>
+              Para eliminar su cuenta, solicítelo por correo electrónico — su cuenta se
+              eliminará junto con sus datos de aprendizaje.
+            </li>
+            <li>Si algún dato es incorrecto, avísenos y se corregirá.</li>
           </ul>
         ) : (
           <ul style={{ margin: 0, paddingLeft: 20 }}>
@@ -384,11 +567,16 @@ export default function PrivacyPage() {
         )}
       </Section>
 
-      <Section bn="৯. নীতির পরিবর্তন" en="9. Changes to this policy">
+      <Section bn="৯. নীতির পরিবর্তন" en="9. Changes to this policy" es="9. Cambios en esta política">
         {lang === 'bn' ? (
           <p style={{ margin: 0 }}>
             এই নীতি বদলালে নতুন সংস্করণ এখানেই প্রকাশ করা হবে, তারিখসহ। বড় কোনো পরিবর্তন হলে
             অ্যাকাউন্টধারীদের জানানো হবে।
+          </p>
+        ) : lang === 'es' ? (
+          <p style={{ margin: 0 }}>
+            Si esta política cambia, la nueva versión se publicará aquí, con la fecha. Se
+            informará a los titulares de cuentas sobre cualquier cambio importante.
           </p>
         ) : (
           <p style={{ margin: 0 }}>
@@ -398,12 +586,18 @@ export default function PrivacyPage() {
         )}
       </Section>
 
-      <Section bn="১০. যোগাযোগ" en="10. Contact">
+      <Section bn="১০. যোগাযোগ" en="10. Contact" es="10. Contacto">
         {lang === 'bn' ? (
           <p style={{ margin: 0 }}>
             গোপনীয়তা নিয়ে কোনো প্রশ্ন থাকলে লিখুন: <strong>ahmmizan23@gmail.com</strong>
             <br />
             Eduvelto — Founder &amp; CEO: Ali Hasan Mohammed Mizan
+          </p>
+        ) : lang === 'es' ? (
+          <p style={{ margin: 0 }}>
+            ¿Preguntas sobre privacidad? Escríbanos: <strong>ahmmizan23@gmail.com</strong>
+            <br />
+            Eduvelto — Fundador y CEO: Ali Hasan Mohammed Mizan
           </p>
         ) : (
           <p style={{ margin: 0 }}>

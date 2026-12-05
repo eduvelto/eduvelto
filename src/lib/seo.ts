@@ -380,6 +380,13 @@ type RouteSeoEntry = {
   titleEn: string;
   descriptionEn: string;
   crumbEn: string;
+  /** 5 Dec 2026 (locale-noindex build): Spanish title/description/
+   *  crumb for the one page with a real Spanish translation
+   *  (/privacy-policy). Any other locale falls back to the English
+   *  branch — and the locale-completeness rule below noindexes it. */
+  titleEs?: string;
+  descriptionEs?: string;
+  crumbEs?: string;
   /** Phase 2 (25 Nov 2026): only /founder sets these — ogType
    *  'profile' + founder-photo.jpg. Everything else keeps the
    *  defaults (ogType 'website', og-image.jpg). */
@@ -1051,6 +1058,12 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
     titleEn: 'Privacy Policy — Eduvelto',
     descriptionEn: 'Eduvelto\'s privacy policy — learn how your information is used.',
     crumbEn: 'Privacy Policy',
+    // 5 Dec 2026 (locale-noindex build): real Spanish policy page
+    // (PrivacyPage renders a full Spanish translation for lang=es).
+    titleEs: 'Política de privacidad — Eduvelto',
+    descriptionEs:
+      'La política de privacidad de Eduvelto: cómo se usa su información.',
+    crumbEs: 'Política de privacidad',
   },
   // APPROVED by the owner 23 Nov 2026 06:57 ("onomoti dilam"), after a
   // full parent check of the text for mistakes (none found). /terms
@@ -4182,6 +4195,61 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
 // coming-soon entry for the in-app page.
 // ---------------------------------------------------------------------------
 
+/** Locale completeness (5 Dec 2026, locale-noindex build, owner
+ *  order 16:11): a URL whose language the page body is NOT written
+ *  in serves mixed-language content and must not be indexed until
+ *  it is translated in that language. Verified live 5 Dec 2026:
+ *  - bn is complete everywhere (canonical language).
+ *  - en is complete everywhere EXCEPT the Bangla-only QPG pages
+ *    below — live probes show an English h1/title with a fully
+ *    Bangla body on /en/custom-paper, /en/pricing,
+ *    /en/question-paper-generator, /en/question-maker and
+ *    /en/omr-evaluator. (Real English body verified on /en/store,
+ *    /en/support, /en/about, /en/contact, /en/free-quiz, /en/tools,
+ *    /en/tools/printable-paper-generator and /en/privacy-policy.)
+ *  - es is complete ONLY for /privacy-policy (real Spanish policy
+ *    written in this build). Every other /es/ page mixes Spanish
+ *    chrome with an English body (e.g. /es/tools/
+ *    printable-paper-generator) — noindex until translated.
+ *  - hi, ar, pt, fr, id have NO complete page yet: their chrome is
+ *    translated (phasedStrings) but every body is English/Bangla,
+ *    so every URL in those languages is noindexed for now.
+ *  Job/admission/library/learn pages stay indexable in en: their
+ *  content is Bangla exam/book content by design (book original
+ *  names are never translated), with English UI — that is the
+ *  product, not a language mix-up.
+ *  Mirror: scripts/prerender.mjs indexableLangsForPath() must match
+ *  this rule (it drives the sitemap hreflang alternates); a vitest
+ *  test asserts the two agree (see __tests__/seo.test.ts). */
+const BANGLA_ONLY_PATHS = new Set([
+  '/custom-paper',
+  '/pricing',
+  '/question-paper-generator',
+  '/question-maker',
+  '/omr-evaluator',
+]);
+const SPANISH_COMPLETE_PATHS = new Set(['/privacy-policy']);
+
+/** True when the page at this bare path is genuinely written in the
+ *  URL's language and may be indexed in it. */
+export function isIndexableLocale(path: string, lang: SupportedLang): boolean {
+  if (lang === 'bn') return true;
+  if (lang === 'en') return !BANGLA_ONLY_PATHS.has(path);
+  if (lang === 'es') return SPANISH_COMPLETE_PATHS.has(path);
+  return false;
+}
+
+/** Thin practice chapters (5 Dec 2026, locale-noindex build): a
+ *  chapter practice page with fewer than 3 questions is too thin
+ *  to index — it stays live for students but carries noindex until
+ *  more questions land or it is consolidated into its subject hub.
+ *  (Measured: 751 of 936 academic chapters hold <3 questions; 291
+ *  hold exactly 1. The pages stay in the sitemap — removing them
+ *  would drop the sitemap <loc> count by ~751 — and Google reports
+ *  a sitemap-listed noindex URL as a warning, not an error. The
+ *  follow-up is consolidation, which removes them properly.) */
+export const THIN_PRACTICE_MIN_QUESTIONS = 3;
+
 const NOINDEX_STATIC = new Set([
   '/health',
   '/health/medicines',
@@ -4527,7 +4595,7 @@ function crumbsForStatic(path: string, lang: SupportedLang = 'bn'): string[] {
   for (const seg of segs) {
     acc += `/${seg}`;
     const entry = STATIC_ROUTES[acc];
-    out.push(entry ? (lang === 'bn' ? entry.crumb : entry.crumbEn) : seg);
+    out.push(entry ? (lang === 'bn' ? entry.crumb : lang === 'es' && entry.crumbEs ? entry.crumbEs : entry.crumbEn) : seg);
   }
   return out;
 }
@@ -4579,6 +4647,10 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
 
   let entry: RouteSeoEntry | null = STATIC_ROUTES[path] ?? null;
   let crumbs: string[] = [];
+  // Thin practice chapter (see the locale-completeness rule above):
+  // set in the /learn/practice branch when the chapter holds fewer
+  // than THIN_PRACTICE_MIN_QUESTIONS questions.
+  let thinPractice = false;
 
   if (!entry) {
     // /verified-answers + /verified-answers/:slug (Day 4, 1 Dec 2026).
@@ -4847,6 +4919,10 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
         } else {
           const ch = chapters.find((c) => c.id === chapterId);
           if (!ch) return null;
+          // Thin chapter: fewer than THIN_PRACTICE_MIN_QUESTIONS
+          // questions — live for students, noindex until it grows
+          // or is consolidated (see the rule above).
+          if (ch.questionCount < THIN_PRACTICE_MIN_QUESTIONS) thinPractice = true;
           entry = {
             title: `${ch.name} — অনুশীলন | Eduvelto`,
             description: `${classBn} ${subjBn} — ${ch.name}। উত্তর দিলেই সঠিক উত্তর ও ব্যাখ্যা। সম্পূর্ণ বিনামূল্যে। Eduvelto।`,
@@ -5020,13 +5096,25 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
   const canonical = entry.bareCanonical
     ? `${SITE_URL}${path}`
     : `${SITE_URL}/${lang}${path === '/' ? '' : path}`;
+  // Spanish pick (5 Dec 2026, locale-noindex build): when the entry
+  // carries Es strings and the URL language is es, the title and
+  // description are Spanish; every other non-Bangla language falls
+  // back to English (and the locale rule below noindexes it).
+  const title =
+    lang === 'bn' ? entry.title : lang === 'es' && entry.titleEs ? entry.titleEs : entry.titleEn;
+  const description =
+    lang === 'bn'
+      ? entry.description
+      : lang === 'es' && entry.descriptionEs
+        ? entry.descriptionEs
+        : entry.descriptionEn;
   const webPage = {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
     '@id': `${canonical}#webpage`,
     url: canonical,
-    name: lang === 'bn' ? entry.title : entry.titleEn,
-    description: lang === 'bn' ? entry.description : entry.descriptionEn,
+    name: title,
+    description,
     inLanguage: [lang],
     isPartOf: { '@id': 'https://eduvelto.com#website' },
   };
@@ -5744,14 +5832,20 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
     });
   }
   return {
-    title: lang === 'bn' ? entry.title : entry.titleEn,
-    description: lang === 'bn' ? entry.description : entry.descriptionEn,
+    title,
+    description,
     canonical,
     ogType: entry.ogType ?? 'website',
     ogImage: entry.ogImage ?? OG_IMAGE_URL,
     // Noindex (23 Nov 2026, AdSense Part 1): thin/empty pages stay
     // live but must not be indexed. Absent = indexable.
-    ...(NOINDEX_STATIC.has(path) || isNoindexedSubjectPage(path)
+    // + 5 Dec 2026 (locale-noindex build): a URL whose language the
+    // page is not written in, and a practice chapter with fewer than
+    // THIN_PRACTICE_MIN_QUESTIONS questions, are noindexed too.
+    ...(NOINDEX_STATIC.has(path) ||
+    isNoindexedSubjectPage(path) ||
+    thinPractice ||
+    !isIndexableLocale(path, lang)
       ? { robots: 'noindex, nofollow' as const }
       : {}),
     jsonLd,

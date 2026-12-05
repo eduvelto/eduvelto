@@ -892,9 +892,43 @@ export function isPhasedPath(barePath) {
   return PHASED_BARE_PATHS.includes(barePath);
 }
 
-/** Languages a bare path renders in: all 8 when phased, else bn/en. */
+/** Extra prerender languages for individual paths (5 Dec 2026,
+ *  locale-noindex build): /privacy-policy renders in Spanish too —
+ *  it has a real Spanish translation (PrivacyPage). Nothing else
+ *  gains a language here: a path renders in a language only when
+ *  its body is genuinely written in it. */
+export const EXTRA_LANGS_FOR_PATH = {
+  '/privacy-policy': ['es'],
+};
+
+/** Languages a bare path renders in: all 8 when phased, else bn/en,
+ *  plus any per-path extras above. */
 export function langsForPath(barePath) {
-  return isPhasedPath(barePath) ? PHASED_LANGS : LANGS;
+  const base = isPhasedPath(barePath) ? PHASED_LANGS : LANGS;
+  const extra = EXTRA_LANGS_FOR_PATH[barePath] ?? [];
+  return [...new Set([...base, ...extra])];
+}
+
+/** Languages a bare path is INDEXABLE in (5 Dec 2026,
+ *  locale-noindex build) — MUST match isIndexableLocale() in
+ *  src/lib/seo.ts, which puts the matching robots noindex meta on
+ *  the page itself; the sitemap must not advertise a noindexed
+ *  alternate. A vitest test asserts the two agree
+ *  (src/lib/__tests__/seo.test.ts). bn: every path. en: every path
+ *  except the Bangla-only QPG pages. es: only /privacy-policy.
+ *  hi/ar/pt/fr/id: no path yet. */
+const SITEMAP_BANGLA_ONLY_PATHS = new Set([
+  '/custom-paper',
+  '/pricing',
+  '/question-paper-generator',
+  '/question-maker',
+  '/omr-evaluator',
+]);
+export function indexableLangsForPath(barePath) {
+  const langs = ['bn'];
+  if (!SITEMAP_BANGLA_ONLY_PATHS.has(barePath)) langs.push('en');
+  if (barePath === '/privacy-policy') langs.push('es');
+  return langs;
 }
 
 /** Top-level segments whose bare hrefs get rewritten to /{lang}/...
@@ -2257,10 +2291,13 @@ async function main() {
         rendered += 1;
       }
     }
-    // Phased URLs carry all 8 alternates in the sitemap; the rest
-    // keep bn/en. The <loc> stays the Bangla canonical either way.
+    // 5 Dec 2026 (locale-noindex build): the sitemap lists ONLY
+    // indexable locales as alternates (see indexableLangsForPath) —
+    // a noindexed locale (mixed language, or a Bangla-only body on
+    // an English URL) must not be advertised. The <loc> stays the
+    // Bangla canonical either way, so the <loc> count does not change.
     const sitemapEntry = { loc: canonicalUrl(barePath, 'bn') };
-    for (const l of langsForPath(barePath)) sitemapEntry[l] = canonicalUrl(barePath, l);
+    for (const l of indexableLangsForPath(barePath)) sitemapEntry[l] = canonicalUrl(barePath, l);
     pushSitemapUrl(sitemapEntry);
   }
 
@@ -2331,7 +2368,7 @@ async function main() {
   console.log(`Book search index: ${searchIndex.count} entries -> dist/book-search-index.json`);
 
   console.log(`Rendered pages: ${rendered} (${staticPaths.length} static paths (${phasedStatic} phased x 8 langs, rest x 2 langs) + ${books.length} books x 2 langs)`);
-  console.log(`Sitemap URLs: ${sitemapUrls.length} locs (${phasedStatic} phased with 8 hreflang alternates, rest bn + en)`);
+  console.log(`Sitemap URLs: ${sitemapUrls.length} locs (${phasedStatic} phased rendered x 8 langs; sitemap alternates limited to indexable locales, 5 Dec 2026)`);
   console.log(`SSR render fallbacks (shell + head only): ${renderFallbacks}`);
   if (noindexWarnings.length > 0) {
     console.log(`WARN: ${noindexWarnings.length} prerendered URL(s) carry a noindex head (fallback SEO — check whether they should be indexable):`);

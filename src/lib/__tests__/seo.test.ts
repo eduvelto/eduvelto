@@ -89,6 +89,8 @@ import {
   getDictionaryWordPaths,
   getPracticeGroupPaths,
   getToolPaths,
+  indexableLangsForPath,
+  langsForPath,
   normalizeBooksFixture,
 } from '../../../scripts/prerender.mjs';
 import {
@@ -96,6 +98,8 @@ import {
   resolveFallbackSeo,
   bookSeoData,
   buildBookSummary,
+  isIndexableLocale,
+  THIN_PRACTICE_MIN_QUESTIONS,
   ORGANIZATION_JSON_LD,
   WEBSITE_JSON_LD,
   ogLocaleForLang,
@@ -2746,6 +2750,95 @@ describe('resolveRouteSeo — store SEO (5 Dec 2026)', () => {
       expect((byId['p7']['offers'] as Record<string, unknown>)['price']).toBe(49);
       expect((byId['p9']['offers'] as Record<string, unknown>)['price']).toBe(90);
       expect((byId['p11']['offers'] as Record<string, unknown>)['price']).toBe(90);
+    }
+  });
+});
+
+describe('resolveRouteSeo — locale noindex + Spanish privacy policy (5 Dec 2026, owner order 16:11)', () => {
+  it('Bangla-only QPG pages are noindexed in English but indexable in Bangla', () => {
+    for (const path of [
+      '/custom-paper',
+      '/pricing',
+      '/question-paper-generator',
+      '/question-maker',
+      '/omr-evaluator',
+    ]) {
+      expect(resolveRouteSeo(`/en${path}`)!.robots, path).toBe('noindex, nofollow');
+      expect(resolveRouteSeo(`/bn${path}`)!.robots, path).toBeUndefined();
+    }
+  });
+
+  it('real English pages stay indexable in English', () => {
+    for (const path of [
+      '/store',
+      '/support',
+      '/about',
+      '/contact',
+      '/free-quiz',
+      '/tools',
+      '/tools/printable-paper-generator',
+      '/privacy-policy',
+    ]) {
+      expect(resolveRouteSeo(`/en${path}`)!.robots, path).toBeUndefined();
+    }
+  });
+
+  it('/es/privacy-policy is indexable with a Spanish title; every other /es/ page is noindexed', () => {
+    const es = resolveRouteSeo('/es/privacy-policy')!;
+    expect(es.robots).toBeUndefined();
+    expect(es.title).toBe('Política de privacidad — Eduvelto');
+    expect(es.canonical).toBe(`${SITE_URL}/es/privacy-policy`);
+    for (const path of ['/tools/printable-paper-generator', '/', '/about', '/support', '/terms']) {
+      expect(resolveRouteSeo(`/es${path}`)!.robots, path).toBe('noindex, nofollow');
+    }
+  });
+
+  it('the other phased languages have no complete page yet — all noindexed', () => {
+    for (const lang of ['hi', 'ar', 'pt', 'fr', 'id']) {
+      expect(resolveRouteSeo(`/${lang}/privacy-policy`)!.robots, lang).toBe('noindex, nofollow');
+      expect(resolveRouteSeo(`/${lang}/tools/printable-paper-generator`)!.robots, lang).toBe(
+        'noindex, nofollow',
+      );
+    }
+  });
+
+  it('thin practice chapters (<3 questions) are noindexed; a full chapter stays indexable', () => {
+    expect(THIN_PRACTICE_MIN_QUESTIONS).toBe(3);
+    // acad-class-9-eng-1st-topic-18 holds exactly 2 questions.
+    const thin = resolveRouteSeo(
+      '/bn/learn/practice/class-9/english-1st/acad-class-9-eng-1st-topic-18',
+    )!;
+    expect(thin.robots).toBe('noindex, nofollow');
+    expect(thin.title).toContain('Reading — Sports');
+    // Same class/subject, 6 questions — indexable.
+    const full = resolveRouteSeo(
+      '/bn/learn/practice/class-9/english-1st/acad-class-9-eng-1st-topic-2',
+    )!;
+    expect(full.robots).toBeUndefined();
+    // The subject hub (lists all chapters) stays indexable.
+    expect(resolveRouteSeo('/bn/learn/practice/class-9/english-1st')!.robots).toBeUndefined();
+  });
+
+  it('isIndexableLocale agrees with the prerender sitemap alternates on every sampled path', () => {
+    const paths = [
+      '/',
+ '/privacy-policy', '/terms', '/custom-paper', '/pricing',
+      '/question-paper-generator', '/question-maker', '/omr-evaluator',
+      '/store', '/tools', '/tools/printable-paper-generator', '/free-quiz',
+      '/about', '/support', '/contact', '/jobs/bcs', '/books',
+    ];
+    const langs = ['bn', 'en', 'hi', 'ar', 'es', 'pt', 'fr', 'id'] as const;
+    for (const path of paths) {
+      const sitemapLangs = indexableLangsForPath(path);
+      for (const lang of langs) {
+        expect(
+          isIndexableLocale(path, lang),
+          `${path} in ${lang}`,
+        ).toBe(sitemapLangs.includes(lang));
+      }
+      // The prerender still renders the page in every locale it
+      // serves users in — noindex only removes the sitemap alternate.
+      expect(langsForPath('/privacy-policy')).toContain('es');
     }
   });
 });

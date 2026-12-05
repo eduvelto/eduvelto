@@ -33,6 +33,7 @@ import {
   getGuideSlugs,
   getPracticeGroupPaths,
   getToolPaths,
+  indexableLangsForPath,
   insertInitialDataScript,
   isPhasedPath,
   langsForPath,
@@ -377,6 +378,28 @@ describe('phased 8-language prerender (28 Nov 2026)', () => {
     expect(isPhasedPath('/tools/sql-formatter')).toBe(false);
     expect(langsForPath('/jobs/bcs')).toEqual(['bn', 'en']);
     expect(langsForPath('/tools/sql-formatter')).toEqual(['bn', 'en']);
+    // 5 Dec 2026 (locale-noindex build): /privacy-policy renders in
+    // Spanish too — it has a real Spanish translation.
+    expect(langsForPath('/privacy-policy')).toEqual(['bn', 'en', 'es']);
+  });
+
+  it('indexableLangsForPath matches the seo.ts locale rule (5 Dec 2026, locale-noindex build)', () => {
+    // bn everywhere; en everywhere except the Bangla-only QPG pages;
+    // es only for the real Spanish policy; the other phased
+    // languages have no complete page yet.
+    expect(indexableLangsForPath('/')).toEqual(['bn', 'en']);
+    expect(indexableLangsForPath('/tools/printable-paper-generator')).toEqual(['bn', 'en']);
+    expect(indexableLangsForPath('/privacy-policy')).toEqual(['bn', 'en', 'es']);
+    for (const p of [
+      '/custom-paper',
+      '/pricing',
+      '/question-paper-generator',
+      '/question-maker',
+      '/omr-evaluator',
+    ]) {
+      expect(indexableLangsForPath(p)).toEqual(['bn']);
+    }
+    expect(indexableLangsForPath('/store')).toEqual(['bn', 'en']);
   });
 
   it('buildSitemapXml emits all 8 alternates for a phased URL, bn/en for the rest', () => {
