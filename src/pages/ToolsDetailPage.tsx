@@ -254,6 +254,14 @@ import { PdfEditorTool } from './tools/PdfEditorTool';
 import { PdfAnnotatorTool } from './tools/PdfAnnotatorTool';
 import { PdfSignerTool } from './tools/PdfSignerTool';
 import { PdfRedactorTool } from './tools/PdfRedactorTool';
+import { HtmlToPdfTool } from './tools/HtmlToPdfTool';
+import { ScanToPdfTool } from './tools/ScanToPdfTool';
+import { MarkdownToPdfTool } from './tools/MarkdownToPdfTool';
+import { PdfCropperTool } from './tools/PdfCropperTool';
+import { PdfFormFillerTool } from './tools/PdfFormFillerTool';
+import { PdfHeaderFooterTool } from './tools/PdfHeaderFooterTool';
+import { PdfBatesNumberingTool } from './tools/PdfBatesNumberingTool';
+import { PdfImageStamperTool } from './tools/PdfImageStamperTool';
 import { PdfRotateTool } from './tools/PdfRotateTool';
 import { PdfPageNumberTool } from './tools/PdfPageNumberTool';
 import { FlashcardMakerTool } from './tools/FlashcardMakerTool';
@@ -654,6 +662,14 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   'pdf-annotator': PdfAnnotatorTool,
   'pdf-signer': PdfSignerTool,
   'pdf-redactor': PdfRedactorTool,
+  'html-to-pdf': HtmlToPdfTool,
+  'scan-to-pdf': ScanToPdfTool,
+  'markdown-to-pdf': MarkdownToPdfTool,
+  'pdf-cropper': PdfCropperTool,
+  'pdf-form-filler': PdfFormFillerTool,
+  'pdf-header-footer': PdfHeaderFooterTool,
+  'pdf-bates-numbering': PdfBatesNumberingTool,
+  'pdf-image-stamper': PdfImageStamperTool,
   'age-calculator': AgeCalculatorTool,
   'percentage-converter': PercentageConverterTool,
   'loan-emi-calculator': LoanEmiCalculatorTool,

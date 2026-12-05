@@ -38,6 +38,7 @@
     "jszip": "^3.10.2",
     "katex": "^0.19.1",
     "leaflet": "^1.9.4",
+    "marked": "^18.4.0",
     "matter-js": "^0.20.0",
     "onnxruntime-web": "^1.31.1",
     "pdf-lib": "^1.17.1",
