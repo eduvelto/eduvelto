@@ -1,0 +1,87 @@
+// Eduvelto — server-rendered HTML evidence for HeicToWebpTool
+// (Images batch, 6 Dec 2026).
+//
+// renderToString runs in plain node (no jsdom): it proves the form
+// renders (drop zone + options panel + run button) in bn AND en, and
+// that the empty state shows no download link and no bogus result.
+// The heic2any conversion runs in the browser only; validation and
+// naming are covered by the heicConvert logic tests; this file
+// covers the UI wiring only.
+
+import { describe, expect, it, vi } from 'vitest';
+import { renderToString } from 'react-dom/server';
+import React from 'react';
+
+vi.mock('../../../lib/auth', () => ({
+  useAuth: () => ({ user: null, profile: null, saveProfile: vi.fn(() => Promise.resolve()) }),
+}));
+
+async function renderTool(storedLang?: string): Promise<string> {
+  const store: Record<string, string> = {};
+  if (storedLang) store['eduvelto-language'] = storedLang;
+  (globalThis as unknown as { window: unknown }).window = {
+    location: { hostname: 'eduvelto.web.app', search: '', href: 'https://eduvelto.web.app/' },
+    localStorage: {
+      getItem: (k: string) => store[k] ?? null,
+      setItem: (k: string, v: string) => {
+        store[k] = v;
+      },
+    },
+    history: { replaceState: () => {} },
+  };
+  (globalThis as unknown as { document: unknown }).document = {
+    documentElement: { lang: '' },
+  };
+  vi.resetModules();
+  const [toolMod, ctxMod] = await Promise.all([
+    import('../HeicToWebpTool'),
+    import('../../../i18n/LanguageContext'),
+  ]);
+  const { HeicToWebpTool } = toolMod;
+  const { LanguageProvider } = ctxMod;
+  try {
+    return renderToString(
+      React.createElement(LanguageProvider, null, React.createElement(HeicToWebpTool)),
+    );
+  } finally {
+    delete (globalThis as unknown as { window?: unknown }).window;
+    delete (globalThis as unknown as { document?: unknown }).document;
+  }
+}
+
+describe('HeicToWebpTool rendered HTML', () => {
+  it('renders the drop zone and options panel side by side in Bangla', async () => {
+    const html = await renderTool();
+    expect(html).toContain('HEIC to WebP');
+    expect(html).toContain('আইফোনের HEIC ছবিকে ছোট WebP');
+    expect(html).toContain('id="heic-webp-file"');
+    expect(html).toContain('সেটিংস ঠিক করুন');
+    expect(html).toContain('WebP কোয়ালিটি');
+    expect(html).toContain('WebP-তে রূপান্তর করুন');
+    expect(html).toContain('কীভাবে করবেন');
+    expect(html).toContain('এই টুল সম্পর্কে');
+    expect(html).toContain('সচরাচর জিজ্ঞাসা');
+    expect(html).toContain('আমার HEIC ফাইল কি আপলোড হয়?');
+  });
+
+  it('empty state shows no download link and no result', async () => {
+    const html = await renderTool();
+    expect(html).not.toContain('WebP তৈরি হয়েছে');
+    expect(html).not.toContain('role="status"');
+    expect(html).not.toContain('role="alert"');
+    expect(html).not.toContain('ফাইল সরান');
+  });
+
+  it('follows the selected language (English)', async () => {
+    const html = await renderTool('en');
+    expect(html).toContain('HEIC to WebP');
+    expect(html).toContain('Convert iPhone HEIC photos');
+    expect(html).toContain('Set your options');
+    expect(html).toContain('WebP quality');
+    expect(html).toContain('Convert to WebP');
+    expect(html).toContain('How to do it');
+    expect(html).toContain('About this tool');
+    expect(html).toContain('Frequently asked questions');
+    expect(html).not.toContain('WebP-তে রূপান্তর করুন');
+  });
+});

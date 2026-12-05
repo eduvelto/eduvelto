@@ -88,6 +88,14 @@ import { HeicToJpgTool } from './tools/HeicToJpgTool';
 import { ImageWatermarkMakerTool } from './tools/ImageWatermarkMakerTool';
 import { ImageColorPickerTool } from './tools/ImageColorPickerTool';
 import { FaviconGeneratorTool } from './tools/FaviconGeneratorTool';
+import { RemoveAiMetadataTool } from './tools/RemoveAiMetadataTool';
+import { RoundCornersTool } from './tools/RoundCornersTool';
+import { Base64ToImageTool } from './tools/Base64ToImageTool';
+import { ImageToAsciiTool } from './tools/ImageToAsciiTool';
+import { PhotoToSketchTool } from './tools/PhotoToSketchTool';
+import { HeicToPngTool } from './tools/HeicToPngTool';
+import { HeicToWebpTool } from './tools/HeicToWebpTool';
+import { SvgToJpgTool } from './tools/SvgToJpgTool';
 import { ImageRotateFlipTool } from './tools/ImageRotateFlipTool';
 import { ImageToBase64Tool } from './tools/ImageToBase64Tool';
 import { ImageFilterTool } from './tools/ImageFilterTool';
@@ -489,6 +497,14 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   'image-watermark-maker': ImageWatermarkMakerTool,
   'image-color-picker': ImageColorPickerTool,
   'favicon-generator': FaviconGeneratorTool,
+  'remove-ai-metadata': RemoveAiMetadataTool,
+  'round-corners': RoundCornersTool,
+  'base64-to-image': Base64ToImageTool,
+  'image-to-ascii': ImageToAsciiTool,
+  'photo-to-sketch': PhotoToSketchTool,
+  'heic-to-png': HeicToPngTool,
+  'heic-to-webp': HeicToWebpTool,
+  'svg-to-jpg': SvgToJpgTool,
   'image-rotate-flip': ImageRotateFlipTool,
   'image-to-base64': ImageToBase64Tool,
   'image-filter': ImageFilterTool,
