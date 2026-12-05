@@ -1192,6 +1192,15 @@ export const TOOL_ICON_BY_SLUG: Record<string, ToolIconName> = {
   'voice-recorder': 'mic',
   // Missing world-top tools batch 2 (3 Dec 2026, worker 2).
   'zip-maker': 'docCompress',
+  'extract-zip': 'docCompress',
+  'file-type-detector': 'imageSearch',
+  'hex-viewer': 'code',
+  'batch-rename': 'doc',
+  'file-to-base64': 'code',
+  'base64-to-file': 'code',
+  'duplicate-file-finder': 'imageSearch',
+  'split-file': 'docSplit',
+  'join-files': 'docMerge',
   'audio-converter': 'convert',
   'daily-horoscope': 'moon',
   // GENERATED TOOLS (tools-generator) — BEGIN

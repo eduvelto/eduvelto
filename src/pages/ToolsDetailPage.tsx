@@ -431,6 +431,15 @@ import { IpCheckerTool } from './tools/IpCheckerTool';
 import { VoiceRecorderTool } from './tools/VoiceRecorderTool';
 // Missing world-top tools batch 2 (3 Dec 2026, worker 2): 3 tools.
 import { ZipMakerTool } from './tools/ZipMakerTool';
+import { ExtractZipTool } from './tools/ExtractZipTool';
+import { FileTypeDetectorTool } from './tools/FileTypeDetectorTool';
+import { HexViewerTool } from './tools/HexViewerTool';
+import { BatchRenameTool } from './tools/BatchRenameTool';
+import { FileToBase64Tool } from './tools/FileToBase64Tool';
+import { Base64ToFileTool } from './tools/Base64ToFileTool';
+import { DuplicateFileFinderTool } from './tools/DuplicateFileFinderTool';
+import { SplitFileTool } from './tools/SplitFileTool';
+import { JoinFilesTool } from './tools/JoinFilesTool';
 import { AudioConverterTool } from './tools/AudioConverterTool';
 import { DailyHoroscopeTool } from './tools/DailyHoroscopeTool';
 // Generated tools (tools-generator, 2 Dec 2026): spec-driven tools render
@@ -848,6 +857,15 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   'voice-recorder': VoiceRecorderTool,
   // Missing world-top tools batch 2 (3, 3 Dec 2026, worker 2).
   'zip-maker': ZipMakerTool,
+  'extract-zip': ExtractZipTool,
+  'file-type-detector': FileTypeDetectorTool,
+  'hex-viewer': HexViewerTool,
+  'batch-rename': BatchRenameTool,
+  'file-to-base64': FileToBase64Tool,
+  'base64-to-file': Base64ToFileTool,
+  'duplicate-file-finder': DuplicateFileFinderTool,
+  'split-file': SplitFileTool,
+  'join-files': JoinFilesTool,
   'audio-converter': AudioConverterTool,
   'daily-horoscope': DailyHoroscopeTool,
 };

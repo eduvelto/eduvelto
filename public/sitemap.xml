@@ -18225,6 +18225,69 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/zip-maker" />
   </url>
   <url>
+    <loc>https://eduvelto.com/bn/tools/extract-zip</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/extract-zip" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/extract-zip" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/extract-zip" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/tools/file-type-detector</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/file-type-detector" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/file-type-detector" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/file-type-detector" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/tools/hex-viewer</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/hex-viewer" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/hex-viewer" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/hex-viewer" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/tools/batch-rename</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/batch-rename" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/batch-rename" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/batch-rename" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/tools/file-to-base64</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/file-to-base64" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/file-to-base64" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/file-to-base64" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/tools/base64-to-file</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/base64-to-file" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/base64-to-file" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/base64-to-file" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/tools/duplicate-file-finder</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/duplicate-file-finder" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/duplicate-file-finder" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/duplicate-file-finder" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/tools/split-file</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/split-file" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/split-file" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/split-file" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/tools/join-files</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/join-files" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/join-files" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/join-files" />
+  </url>
+  <url>
     <loc>https://eduvelto.com/bn/tools/audio-converter</loc>
     <lastmod>2026-12-05</lastmod>
     <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/audio-converter" />
