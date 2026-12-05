@@ -252,8 +252,8 @@ const SECTIONS = [
     titleEn: 'Job Preparation',
     descBn: 'BCS, ব্যাংক, শিক্ষক নিয়োগ, সরকারি ও বেসরকারি চাকরি',
     descEn: 'BCS, Bank, Teacher Recruitment, Government & Private Jobs',
-    statBn: `Practice প্রশ্ন`,
-    statEn: `Practice questions`,
+    statBn: ``,
+    statEn: ``,
     ctaBn: 'প্রস্তুতি নিন',
     ctaEn: 'Start Preparing',
   },
@@ -271,8 +271,8 @@ const SECTIONS = [
     titleEn: 'Admission Preparation',
     descBn: 'বিশ্ববিদ্যালয়, মেডিকেল, ইঞ্জিনিয়ারিং, কৃষি ও অন্যান্য',
     descEn: 'University, Medical, Engineering, Agriculture & More',
-    statBn: `বাস্তব প্রশ্ন`,
-    statEn: `real questions`,
+    statBn: ``,
+    statEn: ``,
     ctaBn: 'ভর্তি প্রস্তুতি নিন',
     ctaEn: 'Prepare for Admission',
   },
@@ -340,8 +340,8 @@ const PILLARS = [
     titleEn: 'Job Preparation',
     descBn: 'বিশেষজ্ঞ রিসোর্স দিয়ে স্বপ্নের চাকরির প্রস্তুতি নিন।',
     descEn: 'Prepare for your dream job with expert resources.',
-    statBn: `Practice প্রশ্ন`,
-    statEn: `Practice questions`,
+    statBn: ``,
+    statEn: ``,
   },
   {
     id: 'admission-preparation',
@@ -358,8 +358,8 @@ const PILLARS = [
     titleEn: 'Admission Preparation',
     descBn: 'বিশ্ববিদ্যালয় আর উচ্চশিক্ষার জন্য প্রস্তুত হোন।',
     descEn: 'Get ready for university and higher studies.',
-    statBn: `বাস্তব প্রশ্ন`,
-    statEn: `real questions`,
+    statBn: ``,
+    statEn: ``,
   },
   {
     id: 'useful-tools',
@@ -1444,7 +1444,7 @@ export default function HomePage() {
                 </span>
                 <h3>{t({ bn: s.titleBn, en: s.titleEn })}</h3>
                 <p>{t({ bn: s.descBn, en: s.descEn })}</p>
-                <span className="ev-home-card-stat">{t({ bn: s.statBn, en: s.statEn })}</span>
+                {s.statBn ? <span className="ev-home-card-stat">{t({ bn: s.statBn, en: s.statEn })}</span> : null}
                 <span className="ev-btn ev-home-card-cta">
                   {t({ bn: s.ctaBn, en: s.ctaEn })}
                 </span>

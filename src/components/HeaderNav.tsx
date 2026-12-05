@@ -623,8 +623,12 @@ export default function HeaderNav() {
     };
   }, [openMenu]);
 
+  // EN header hamburger below 1400px (5 Dec 2026, owner: "jerokom
+  // sundor laghe"): English nav labels are ~20% wider, so the nav
+  // wraps to a second row at 1280px — the `ev-header-en` class lets
+  // CSS collapse the EN nav into the hamburger; BN keeps the full row.
   return (
-    <div className="ev-header-wrap">
+    <div className={`ev-header-wrap${tabLang === 'en' ? ' ev-header-en' : ''}`}>
       <TopBar />
       <header className="ev-header" ref={navRef}>
         <Link to={langUrl('/', tabLang)} className="ev-header-brand" aria-label={t({ bn: 'Eduvelto — হোম', en: 'Eduvelto — Home' })}>

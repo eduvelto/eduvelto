@@ -993,6 +993,85 @@ button.ev-chip:not(.ev-chip-outline):not(.ev-chip-teal-outline) { border: 0; }
   }
 }
 
+/* EN header hamburger below 1400px (5 Dec 2026, owner: "jerokom
+   sundor laghe"): English nav labels are ~20% wider and need
+   ~1,490px at a 1280px viewport, so the EN nav wraps to a second
+   row (140px header). Below 1400px the EN nav collapses into the
+   hamburger — same menu mechanics as mobile ≤860px (all links stay
+   reachable inside the menu); BN keeps the full nav row. */
+@media (max-width: 1400px) {
+  .ev-header-wrap.ev-header-en .ev-menu-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .ev-header-wrap.ev-header-en .ev-header-nav {
+    display: none;
+    flex-basis: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    margin-left: 0;
+    gap: 2px;
+    padding-top: 4px;
+    border-top: 1px solid var(--line);
+  }
+  .ev-header-wrap.ev-header-en .ev-header-nav-open {
+    display: flex;
+  }
+  .ev-header-wrap.ev-header-en .ev-header > .ev-header-actions {
+    margin-left: 8px;
+  }
+  /* Mobile-menu accordion layout for the collapsed EN nav. */
+  .ev-header-wrap.ev-header-en .ev-header-nav .ev-hnav-home {
+    margin: 4px 0;
+    justify-content: center;
+  }
+  .ev-header-wrap.ev-header-en .ev-hnav-drop {
+    display: block;
+  }
+  .ev-header-wrap.ev-header-en .ev-hnav-drop-btn {
+    width: 100%;
+    justify-content: flex-start;
+    padding: 12px 10px;
+    font-size: 16px;
+  }
+  .ev-header-wrap.ev-header-en .ev-hnav-panel {
+    position: static;
+    min-width: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 0 0 6px 26px;
+    background: transparent;
+  }
+  .ev-header-wrap.ev-header-en .ev-hnav-panel-link {
+    white-space: normal;
+    color: var(--heading);
+  }
+  .ev-header-wrap.ev-header-en .ev-hnav-panel-link:hover {
+    background: var(--hover);
+  }
+  .ev-header-wrap.ev-header-en .ev-header-nav .ev-navlink {
+    color: var(--heading);
+  }
+  .ev-header-wrap.ev-header-en .ev-header-nav .ev-navlink:hover {
+    background: var(--hover);
+  }
+  .ev-header-wrap.ev-header-en .ev-hnav-secondary {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--line);
+    margin-top: 6px;
+    padding-top: 6px;
+  }
+  .ev-header-wrap.ev-header-en .ev-header-nav .ev-header-actions {
+    flex-wrap: wrap;
+    margin: 8px 0 0;
+    gap: 8px;
+  }
+}
+
 /* ---- Footer (deep forest navy, below the router outlet) ---- */
 .ev-footer {
   background: #142b3b;
