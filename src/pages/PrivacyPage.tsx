@@ -6,7 +6,8 @@
 // platform for Bangladesh. It states what is collected (account +
 // learning progress), that student data is NEVER sold, the child-safety
 // and guardian rules, and that ads are non-personalised only.
-// Contact: ahmmizan23@gmail.com. Last updated 25 November 2026.
+// Contact: ahmmizan23@gmail.com. Last updated 5 December 2026
+// (payment passages: core platform free, store PDFs paid ৳49–৳150).
 // NOTE: ads are NOT active on the site yet — the AdSense verification
 // script loads (index.html), but no ad unit renders until activation is
 // separately approved (Launch step 6). This policy already covers how ads
@@ -37,8 +38,8 @@ export default function PrivacyPage() {
     <PageShell titleBn="গোপনীয়তা নীতি" titleEn="Privacy Policy — Eduvelto" wide>
       <p style={{ color: 'var(--muted-ivory)', margin: '0 0 20px', lineHeight: 1.7 }}>
         {t({
-          bn: 'সর্বশেষ হালনাগাদ: ২৫ নভেম্বর ২০২৬। Eduvelto বাংলাদেশের শিক্ষার্থীদের জন্য একটি সম্পূর্ণ বিনামূল্যের শিক্ষা প্ল্যাটফর্ম। এই নীতিতে বলা আছে আমরা কী তথ্য সংগ্রহ করি, কেন করি, আর আপনার তথ্য কীভাবে সুরক্ষিত থাকে।',
-          en: 'Last updated: 25 November 2026. Eduvelto is a completely free education platform for students of Bangladesh. This policy explains what data we collect, why we collect it, and how your data stays protected.',
+          bn: 'সর্বশেষ হালনাগাদ: ৫ ডিসেম্বর ২০২৬। Eduvelto বাংলাদেশের শিক্ষার্থীদের জন্য একটি শিক্ষা প্ল্যাটফর্ম — পাঠ, পরীক্ষা ও লাইব্রেরি সম্পূর্ণ বিনামূল্যে; ডিজিটাল স্টোরের প্রশ্নব্যাংক PDF আলাদা করে কেনা যায় (৳৪৯–৳১৫০)। এই নীতিতে বলা আছে আমরা কী তথ্য সংগ্রহ করি, কেন করি, আর আপনার তথ্য কীভাবে সুরক্ষিত থাকে।',
+          en: 'Last updated: 5 December 2026. Eduvelto is an education platform for students of Bangladesh — lessons, exams and the library are completely free; digital question-bank PDFs in the store can be bought separately (৳49–৳150). This policy explains what data we collect, why we collect it, and how your data stays protected.',
         })}
       </p>
 
@@ -61,8 +62,8 @@ export default function PrivacyPage() {
             </ul>
             <p style={{ margin: '10px 0 0' }}>
               <strong>আমরা যা সংগ্রহ করি না:</strong> জাতীয় পরিচয়পত্র (NID), মুখের ছবি বা বায়োমেট্রিক,
-              কোনো নথি আপলোড, আর কোনো পেমেন্ট/কার্ডের তথ্য — Eduvelto সম্পূর্ণ বিনামূল্যে, তাই পেমেন্ট
-              নেওয়াই হয় না।
+              কোনো নথি আপলোড, আর কোনো কার্ডের তথ্য — স্টোরের পেমেন্ট বিকাশ/নগদ Send Money-তে হয়;
+              পেমেন্টের প্রমাণ হিসেবে আপনি শুধু TrxID জমা দেন।
             </p>
           </>
         ) : (
@@ -83,8 +84,8 @@ export default function PrivacyPage() {
             </ul>
             <p style={{ margin: '10px 0 0' }}>
               <strong>What we do NOT collect:</strong> National Identity Card (NID), face photo or
-              biometrics, any document upload, or any payment/card information — Eduvelto is
-              completely free, so payment is never taken.
+              biometrics, any document upload, or any card information — store payments are made
+              by bKash/Nagad Send Money; as proof of payment you only submit the TrxID.
             </p>
           </>
         )}

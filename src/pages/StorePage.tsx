@@ -26,7 +26,7 @@
 // products are separate paid digital products.
 
 import { useEffect, useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { PageShell } from '../components/PageShell';
 import { CopyNumberButton } from '../components/DonationMethods';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -884,6 +884,65 @@ export default function StorePage() {
           en: 'The TrxID check only verifies the format and that it has not been used before — it is not proof of payment. Payments are verified by the owner against the bKash/Nagad statement. If anything goes wrong, use the “File a Complaint” button beside each product.',
         })}
       </p>
+
+      {/* After-purchase steps (5 Dec 2026, policy build): what happens
+          after the buyer taps Buy — number, Send Money, TrxID, instant
+          download — plus the WhatsApp route for problems and for
+          international buyers (no $ prices: the non-Gumroad products
+          have no international payment route yet). The WhatsApp number
+          itself never appears as a literal here — the branded
+          /whatsapp redirect is used (see lib/qpgPricing.ts). */}
+      <div
+        style={{
+          lineHeight: 1.8,
+          border: '1px solid var(--line)',
+          borderLeft: '4px solid #D9A441',
+          borderRadius: 10,
+          padding: '10px 12px',
+          background: 'var(--surface, #fff)',
+          marginBottom: 20,
+        }}
+      >
+        <p style={{ margin: '0 0 8px', fontWeight: 700 }}>
+          {t({ bn: 'কেনার ধাপ', en: 'How to buy' })}
+        </p>
+        <ol style={{ margin: 0, paddingLeft: 20 }}>
+          <li>
+            {t({
+              bn: 'প্রোডাক্টের “বিকাশ/নগদে কিনুন” বোতাম চাপুন — পেমেন্টের নম্বর দেখাবে।',
+              en: 'Tap the product’s “Buy with bKash/Nagad” button — it shows the payment number.',
+            })}
+          </li>
+          <li>
+            {t({
+              bn: 'বিকাশ/নগদ অ্যাপ থেকে Send Money করুন।',
+              en: 'Send the money from the bKash/Nagad app (Send Money).',
+            })}
+          </li>
+          <li>
+            {t({
+              bn: 'TrxID লিখে অর্ডার করুন — যাচাই শেষে PDF/ZIP তৎক্ষণাৎ ডাউনলোড করুন।',
+              en: 'Enter the TrxID and place the order — download the PDF/ZIP right after the check.',
+            })}
+          </li>
+          <li>
+            {t({ bn: 'সমস্যা হলে ', en: 'If anything goes wrong, ' })}
+            <Link to="/whatsapp" style={{ fontWeight: 700 }}>
+              {t({ bn: 'WhatsApp-এ মেসেজ করুন', en: 'message us on WhatsApp' })}
+            </Link>
+            {t({
+              bn: ' অথবা প্রোডাক্টের পাশের “অভিযোগ করুন” বোতামে জানান।',
+              en: ' or use the “File a Complaint” button beside the product.',
+            })}
+          </li>
+        </ol>
+        <p style={{ margin: '8px 0 0', color: 'var(--muted)', fontSize: 14 }}>
+          {t({
+            bn: 'দেশের বাইরে থেকে কিনতে চাইলে: Gumroad-এর প্রোডাক্টগুলো USD-তে কেনা যায় (প্রোডাক্টের নিচের লিংক দেখুন); বাকি প্রোডাক্টের জন্য WhatsApp-এ মেসেজ করুন — আন্তর্জাতিক পেমেন্ট চালু হলে এখানে জানানো হবে।',
+            en: 'Ordering from outside Bangladesh: the Gumroad products can be bought in USD (see the link under each product); for the rest, message us on WhatsApp — we will announce here when international payment opens.',
+          })}
+        </p>
+      </div>
 
       <p style={{ lineHeight: 1.8 }}>
         {t({

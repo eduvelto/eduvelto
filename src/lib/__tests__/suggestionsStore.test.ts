@@ -37,15 +37,17 @@ const FOOTER_SRC = readFileSync(resolve(__dirname, '../../components/Footer.tsx'
 // tests; they must never reach the rendered DOM.
 const HIDDEN = ['8801754267001', '8801975225751', 'wa.me/880', 'wa.me/eduvelto'];
 
-describe('Suggestion PDF Store — honest verification-in-progress state only', () => {
-  it('the sales gate stays OFF (no price change, no flip)', () => {
-    expect(SUGGESTION_PDF_SALES_ENABLED).toBe(false);
+describe('Suggestion PDF Store — Ministries PDF for sale, other categories still in verification', () => {
+  it('the sales gate is ON for the Ministries PDF (owner approved 5 Dec 2026)', () => {
+    expect(SUGGESTION_PDF_SALES_ENABLED).toBe(true);
   });
 
-  it('the store says plainly that no PDF is for sale yet', () => {
-    expect(STORE_SRC).toContain('এখনো কোনো সাজেশন PDF বিক্রির জন্য তৈরি নয়');
-    expect(STORE_SRC).toContain('এখন কোনো পেমেন্ট নেওয়া হচ্ছে না');
-    expect(STORE_SRC).toContain('যাচাই চলছে');
+  it('the store lists the Ministries PDF for sale (৳149) and says plainly that other PDFs need verification first', () => {
+    expect(STORE_SRC).toContain('মন্ত্রণালয় নিয়োগ সাজেশন');
+    expect(STORE_SRC).toContain('৳১৪৯');
+    expect(STORE_SRC).toContain('available');
+    expect(STORE_SRC).not.toContain('এখনো কোনো সাজেশন PDF বিক্রির জন্য তৈরি নয়');
+    expect(STORE_SRC).toContain('কোনো PDF-এর জন্য যাচাই শেষ হওয়ার আগে পেমেন্ট নেওয়া হয় না');
   });
 
   it('the store lists planned categories only — no PDF, no download, no invented content', () => {
@@ -60,7 +62,8 @@ describe('Suggestion PDF Store — honest verification-in-progress state only', 
 
   it('the store renders the gated SuggestionPdfCard (single source of the sales gate)', () => {
     expect(STORE_SRC).toContain("import SuggestionPdfCard from '../components/SuggestionPdfCard'");
-    expect(STORE_SRC).toContain('<SuggestionPdfCard />');
+    expect(STORE_SRC).toContain('<SuggestionPdfCard');
+    expect(STORE_SRC).toContain('available');
     expect(STORE_SRC).toContain('<div data-suggestions-store>');
   });
 

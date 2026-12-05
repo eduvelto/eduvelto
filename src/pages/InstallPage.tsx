@@ -1,12 +1,13 @@
 // /install — the app download + update tab (owner brief 22 Nov 2026).
 //
-// FACT (updated 24 Nov 2026, app audit): the Eduvelto Android app
-// EXISTS as an APK (Capacitor wrapper, com.eduvelto.app) but has NO
-// store listing yet (APKPure listing pending). The "app" in a browser
-// IS the PWA — Add to Home Screen. This page says that plainly instead
-// of pretending a store app exists, and it is the single persistent
-// place where the download/update link lives (linked from the footer,
-// the Profile "অ্যাপ আপডেট" section, the update notice bar, and the
+// FACT (updated 5 Dec 2026): the Eduvelto Android app is PLANNED —
+// the founder page says 0% built, and the owner postponed the apps.
+// There is NO download anywhere: no Play Store listing, no APKPure
+// listing, no APK link. The "app" in a browser IS the PWA — Add to
+// Home Screen. This page says that plainly instead of pretending a
+// store app exists, and it is the single persistent place where the
+// download/update link lives (linked from the footer, the Profile
+// "অ্যাপ আপডেট" section, the update notice bar, and the
 // forced-update block screen).
 //
 // IN-APP (23 Nov 2026): inside the Capacitor Android app this page must
@@ -117,8 +118,8 @@ export default function InstallPage() {
     <PageShell titleBn="অ্যাপ ইনস্টল করুন" titleEn="Install the app">
       <p style={{ lineHeight: 1.8 }}>
         {t({
-          bn: 'Eduvelto Android অ্যাপ তৈরি হয়েছে — শীঘ্রই APKPure থেকে ডাউনলোড করা যাবে। আপাতত এই PWA-ই অফিসিয়াল অ্যাপ — ফোনের হোম স্ক্রিনে যোগ করলেই অ্যাপের মতো চলবে, নতুন ভার্সন এলে এখান থেকেই আপডেট পাবেন।',
-          en: 'The Eduvelto Android app is ready — it will soon be downloadable from APKPure. For now, this PWA is the official app — add it to your home screen and it works like an app; new versions arrive here.',
+          bn: 'Eduvelto Android অ্যাপ এখনো আসেনি — এটি পরিকল্পনায় আছে, ডাউনলোডের জন্য কোথাও নেই। আপাতত এই PWA-ই অফিসিয়াল অ্যাপ — ফোনের হোম স্ক্রিনে যোগ করলেই অ্যাপের মতো চলবে, নতুন ভার্সন এলে এখান থেকেই আপডেট পাবেন।',
+          en: 'The Eduvelto Android app has not arrived yet — it is planned, and there is nowhere to download it. For now, this PWA is the official app — add it to your home screen and it works like an app; new versions arrive here.',
         })}
       </p>
 

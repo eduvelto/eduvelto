@@ -453,9 +453,12 @@ export default function JobHubPage() {
         <JobModeSwitch />
       </div>
 
-      {/* Phase 3 (25 Nov 2026): ৳149 suggestion-PDF card — UI-only
-          until verified content exists (sales gate in lib/orders.ts). */}
-      <SuggestionPdfCard examName={def.bn} />
+      {/* Phase 3 (25 Nov 2026): ৳149 suggestion-PDF card — purchasable
+          ONLY on the Ministries hub (the one verified PDF, owner
+          approved 5 Dec 2026); every other hub's card stays
+          "যাচাই চলছে" (sales gate in lib/orders.ts + the card's
+          `available` prop). */}
+      <SuggestionPdfCard examName={def.bn} available={def.slug === 'ministries'} />
       {/* NEW job template (5 Dec 2026) — circular status + age
           calculator + 3-step prep + salary & grade + trend + digest +
           document checklist. Home tab only; all current content below

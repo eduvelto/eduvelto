@@ -1,12 +1,12 @@
 // Eduvelto — ৳149 suggestion-PDF order validation tests (Phase 3,
 // 25 Nov 2026, feature/ssg-bilingual-support).
 //
-// Guards the sales gate and the order shape: the card is UI-ONLY
-// until verified PDF content exists — SUGGESTION_PDF_SALES_ENABLED
-// must stay false until the owner approves the sale in writing
-// with verified content. The card must keep its "যাচাই চলছে"
-// notice while sales are off (28 Nov 2026 completeness audit —
-// was "শীঘ্রই আসছে" before).
+// Guards the sales gate and the order shape: the gate is ON for the
+// Ministries PDF only (verified 400-question PDF, owner approved the
+// sale in writing 5 Dec 2026 10:22) — SUGGESTION_PDF_SALES_ENABLED
+// must stay true, and the card must keep its "যাচাই চলছে" branch
+// for every exam whose PDF does not exist yet (28 Nov 2026
+// completeness audit — was "শীঘ্রই আসছে" before).
 
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
@@ -28,18 +28,26 @@ const VALID = {
 };
 
 describe('suggestion-PDF sales gate', () => {
-  it('sales are OFF — no PDF is for sale until verified content exists', () => {
-    expect(SUGGESTION_PDF_SALES_ENABLED).toBe(false);
+  it('sales are ON for the Ministries PDF — verified content + owner approval 5 Dec 2026', () => {
+    expect(SUGGESTION_PDF_SALES_ENABLED).toBe(true);
     expect(SUGGESTION_PDF_PRODUCT_ID).toBe('suggestion-pdf');
     expect(SUGGESTION_PDF_PRICE).toBe(149);
   });
 
-  it('the card says verification is in progress while sales are off', () => {
+  it('the card keeps the "যাচাই চলছে" branch for exams without a PDF yet', () => {
     const src = readFileSync(resolve(__dirname, '../../components/SuggestionPdfCard.tsx'), 'utf8');
     expect(src).toContain('যাচাই চলছে');
     expect(src).toContain('SUGGESTION_PDF_SALES_ENABLED');
     // The card never claims a PDF is ready to download.
     expect(src).not.toContain('ডাউনলোড করুন');
+  });
+
+  it('the card only enables the order button for an available product', () => {
+    const src = readFileSync(resolve(__dirname, '../../components/SuggestionPdfCard.tsx'), 'utf8');
+    expect(src).toContain('available');
+    expect(src).toContain('SUGGESTION_PDF_SALES_ENABLED && available === true');
+    // The topics preview shows subject names only — never a count.
+    expect(src).toContain('SUGGESTION_PDF_TOPICS');
   });
 
   it('the probe marker is on a plain DOM div, not on <Card>', () => {

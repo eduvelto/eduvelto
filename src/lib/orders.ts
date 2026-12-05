@@ -6,15 +6,15 @@
 // Nagad and submits the TrxID; the order lands in the `orders`
 // collection for the owner to fulfil.
 //
-// ⚠️ SALES GATE — NO PDF IS FOR SALE YET. SUGGESTION_PDF_SALES_ENABLED
-// is false on purpose: no verified suggestion-PDF content exists
-// (the library audit found 506 wrong books; selling wrong paid
-// content would damage the owner's reputation). The card shows
-// "যাচাই চলছে" and the order button stays disabled until this
-// flag is flipped — flip it ONLY when verified PDF content exists
-// AND the owner approves the sale in writing. The orders.test.ts
-// flag test is the forcing function: flipping the flag without
-// updating that test fails the suite.
+// SALES GATE — ON for the Ministries PDF (5 Dec 2026). The Ministries
+// suggestion + model-test PDF was built from the verified Ministries
+// pool and checked 28/28 (md5 ddce84e6437874f379ac184ea5445cdd); the
+// owner approved the sale in writing on 5 Dec 2026 10:22 ("onomodon
+// dilam"). The card shows the order button ONLY for the Ministries
+// product (SuggestionPdfCard `available` prop) — every other exam's
+// card still shows "যাচাই চলছে" until its own PDF is verified and
+// approved the same way. The orders.test.ts flag test is the forcing
+// function: flipping the flag without updating that test fails the suite.
 //
 // Order shape (mirrors the firestore.rules `orders` block):
 // exactly {userId, productId, amount, trxId, status, createdAt}.
@@ -33,10 +33,17 @@ export const ORDERS_COLLECTION = 'orders';
 export const SUGGESTION_PDF_PRODUCT_ID = 'suggestion-pdf';
 export const SUGGESTION_PDF_PRICE = 149;
 
+/** Topics inside the Ministries suggestion PDF (display only —
+//  subject names, never a question count). */
+export const SUGGESTION_PDF_TOPICS = {
+  bn: 'বাংলা, English, গণিত, সাধারণ জ্ঞান — সঙ্গে স্পেশাল মডেল টেস্ট',
+  en: 'Bangla, English, Mathematics, General Knowledge — plus a special model test',
+};
+
 export const ORDER_TRXID_MAX = 50;
 
-/** SALES GATE — see the header. False = card is UI-only. */
-export const SUGGESTION_PDF_SALES_ENABLED = false;
+/** SALES GATE — see the header. True = the Ministries card is purchasable. */
+export const SUGGESTION_PDF_SALES_ENABLED = true;
 
 export type OrderValidationError =
   | 'signin-required'

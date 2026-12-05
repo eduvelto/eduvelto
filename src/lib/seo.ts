@@ -979,17 +979,17 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
   },
   // 7-day sprint, Day 6 (26 Nov 2026): /suggestions is a real page
   // now — the Suggestion PDF Store (see langRouting.ts +
-  // firebase.json). Honest entry (28 Nov 2026 completeness audit):
-  // no verified suggestion PDF exists yet, so it promises no PDF
-  // for sale — only that verified PDFs will appear here once ready.
+  // firebase.json). Honest entry: the Ministries Recruitment
+  // Suggestion PDF (৳149) is for sale since 5 Dec 2026 (owner
+  // approved); other PDFs appear here only after verification.
   '/suggestions': {
     title: 'সাজেশন PDF — Eduvelto',
     description:
-      'পরীক্ষার সাজেশন ও মডেল টেস্ট PDF — বিষয়বস্তু যাচাই চলছে; এখনো কোনো PDF বিক্রির জন্য তৈরি নয়। যাচাই শেষ হলে এখান থেকেই অর্ডার করা যাবে।',
+      'মন্ত্রণালয় নিয়োগ সাজেশন ও মডেল টেস্ট PDF — ৳১৪৯। বিকাশ/নগদে পেমেন্ট করে TrxID দিয়ে অর্ডার করুন।',
     crumb: 'সাজেশন PDF',
     titleEn: 'Suggestion PDFs — Eduvelto',
     descriptionEn:
-      'Exam suggestion and model test PDFs — content verification is in progress. No PDF is for sale yet; once verified, you will be able to order from here.',
+      'Ministries recruitment suggestion & model test PDF — ৳149. Order with bKash/Nagad payment and TrxID.',
     crumbEn: 'Suggestion PDFs',
   },
   // Digital Store (owner order 29 Nov 2026, 06:32): paid digital

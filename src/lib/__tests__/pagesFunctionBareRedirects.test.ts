@@ -290,6 +290,26 @@ describe('removed /games/life 301s to /games/amar-jibon (life-sim rebuild, 2 Dec
   });
 });
 
+describe('old /privacy 301s to the canonical /privacy-policy (policy build, 5 Dec 2026)', () => {
+  // Before this, /privacy returned HTTP 200 with the SPA shell and
+  // only redirected client-side, so both URLs looked live to crawlers.
+  it.each([
+    ['/privacy', '/bn/privacy-policy'],
+    ['/bn/privacy', '/bn/privacy-policy'],
+    ['/en/privacy', '/en/privacy-policy'],
+  ])('%s 301s to %s', async (from, target) => {
+    const res = await onRequest(mockContext(`https://eduvelto.com${from}`));
+    expect(res.status).toBe(301);
+    expect(res.headers.get('Location')).toBe(`https://eduvelto.com${target}`);
+  });
+
+  it('preserves the query string on the privacy redirect', async () => {
+    const res = await onRequest(mockContext('https://eduvelto.com/privacy?x=1'));
+    expect(res.status).toBe(301);
+    expect(res.headers.get('Location')).toBe('https://eduvelto.com/bn/privacy-policy?x=1');
+  });
+});
+
 describe('practice-group pages — matcher parity (Question SEO Phase B, 4 Dec 2026)', () => {
   it('every table group is a known route (bn + en)', () => {
     for (const g of PRACTICE_GROUPS) {

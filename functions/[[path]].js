@@ -581,6 +581,14 @@ export async function onRequest(context) {
     '/digital-products': '/store',
     '/bn/digital-products': '/bn/store',
     '/en/digital-products': '/en/store',
+    // 5 Dec 2026 (policy build): the Privacy Policy's canonical URL
+    // is /:lang/privacy-policy (footer + seo.ts) — the old /privacy
+    // URL 301s to it (bare + both languages). Before this, /privacy
+    // returned HTTP 200 with the SPA shell and only redirected
+    // client-side, so both URLs looked live to crawlers.
+    '/privacy': '/bn/privacy-policy',
+    '/bn/privacy': '/bn/privacy-policy',
+    '/en/privacy': '/en/privacy-policy',
     // 4 Dec 2026 (owner order "landing page ar dorkar nai"): the
     // Primary 720 landing page is removed — no landing pages anymore,
     // everything lives together in the store. The old URL 301s to the

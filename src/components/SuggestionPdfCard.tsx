@@ -6,13 +6,15 @@
 // collection (signed-in buyers only; the owner fulfils the PDF
 // by hand until a delivery flow exists).
 //
-// ⚠️ UI-ONLY UNTIL VERIFIED CONTENT EXISTS. SUGGESTION_PDF_SALES_ENABLED
-// is false: the card shows "যাচাই চলছে" and the order button is
-// disabled, because no verified suggestion-PDF content exists
-// (library audit: 506 wrong books). No money may move for a PDF
-// that does not exist yet. The modal code is complete and tested,
-// but unreachable from the UI until the flag flips with verified
-// content + the owner's written approval.
+// SALES GATE (5 Dec 2026): the Ministries suggestion PDF is for sale —
+// the flag in lib/orders.ts is true AND the caller passes `available`
+// (only the Ministries listing + the Ministries job hub do). Every
+// other exam's card still shows "যাচাই চলছে" with a disabled button,
+// because no other suggestion PDF exists yet — selling one would take
+// money for a PDF that does not exist. The modal code is complete and
+// tested; it opens only from an available card. The order records the
+// single product 'suggestion-pdf' (৳149) — today that is always the
+// Ministries PDF, so the owner fulfils every order with it.
 
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
@@ -20,6 +22,7 @@ import { loginState } from '../lib/loginReturn';
 import {
   ORDER_TRXID_MAX,
   SUGGESTION_PDF_SALES_ENABLED,
+  SUGGESTION_PDF_TOPICS,
   submitOrder,
   type OrderValidationError,
 } from '../lib/orders';
@@ -173,10 +176,12 @@ function OrderModal({ onClose }: { onClose: () => void }) {
   );
 }
 
-export default function SuggestionPdfCard({ examName }: { examName?: string }) {
+export default function SuggestionPdfCard({ examName, available }: { examName?: string; available?: boolean }) {
   const { t } = useLanguage();
   const [modalOpen, setModalOpen] = useState(false);
-  const salesOn = SUGGESTION_PDF_SALES_ENABLED;
+  // Only an available product is purchasable: the flag alone never
+  // enables a card whose PDF does not exist yet.
+  const salesOn = SUGGESTION_PDF_SALES_ENABLED && available === true;
   // NOTE (25 Nov 2026): the data-suggestion-pdf-card marker sits on
   // this plain div, NOT on <Card> — Card (ui.tsx) does not forward
   // unknown props to the DOM, so a marker on <Card> never reaches
@@ -197,6 +202,12 @@ export default function SuggestionPdfCard({ examName }: { examName?: string }) {
       {examName ? (
         <p style={{ margin: '0 0 8px', color: 'var(--muted)', fontSize: 14 }}>
           {t({ bn: `${examName}-এর জন্য`, en: `For ${examName}` })}
+        </p>
+      ) : null}
+      {salesOn ? (
+        <p style={{ margin: '0 0 12px', lineHeight: 1.7, color: 'var(--muted)', fontSize: 14 }}>
+          {t({ bn: 'ভেতরে যা আছে: ', en: 'Inside: ' })}
+          {t(SUGGESTION_PDF_TOPICS)}
         </p>
       ) : null}
       <p style={{ margin: '0 0 12px', lineHeight: 1.7, color: 'var(--muted)' }}>

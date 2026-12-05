@@ -49,8 +49,8 @@ export default function AboutPage() {
       </p>
       <p style={{ lineHeight: 1.7 }}>
         {t({
-          bn: 'Eduvelto বাংলাদেশের শিক্ষার্থীদের জন্য একটি বিনামূল্যের ডিজিটাল শিক্ষা প্ল্যাটফর্ম। এখানে পাঠ, পরীক্ষা ও ডিজিটাল লাইব্রেরি এক জায়গায় — বাংলায় ও ইংরেজিতে — যাতে দেশের যেকোনো প্রান্তের শিক্ষার্থী শিখতে, এগিয়ে যেতে ও স্বপ্ন গড়তে পারে.',
-          en: 'Eduvelto is a free digital education platform for Bangladesh. It brings together lessons, exams and a digital library in one place — in Bangla and in English — so that a student anywhere in the country can learn, grow and achieve, without cost standing in the way.',
+          bn: 'Eduvelto বাংলাদেশের শিক্ষার্থীদের জন্য একটি ডিজিটাল শিক্ষা প্ল্যাটফর্ম। এখানে পাঠ, পরীক্ষা ও ডিজিটাল লাইব্রেরি এক জায়গায় — সম্পূর্ণ বিনামূল্যে — বাংলায় ও ইংরেজিতে — যাতে দেশের যেকোনো প্রান্তের শিক্ষার্থী শিখতে, এগিয়ে যেতে ও স্বপ্ন গড়তে পারে.',
+          en: 'Eduvelto is a digital education platform for students of Bangladesh. It brings together lessons, exams and a digital library in one place — completely free — in Bangla and in English — so that a student anywhere in the country can learn, grow and achieve, without cost standing in the way.',
         })}
       </p>
       <h2 style={{ fontFamily: "'Poppins','Hind Siliguri',system-ui,sans-serif", fontSize: 20, color: 'var(--heading)', margin: '28px 0 12px' }}>{t({ bn: 'যা যা আছে', en: 'What Eduvelto offers' })}</h2>
@@ -96,7 +96,7 @@ export default function AboutPage() {
         <li>{t({ bn: 'Eduvelto কোনো বিশ্ববিদ্যালয়, কলেজ বা শিক্ষা প্রতিষ্ঠান নয়।', en: 'Eduvelto is not a university, college or educational institution.' })}</li>
         <li>{t({ bn: 'Eduvelto কোনো পরীক্ষা কর্তৃপক্ষের (BCS/BPSC, NTRCA, ব্যাংক বা জাতীয় বিশ্ববিদ্যালয়) সঙ্গে সম্পৃক্ত নয় — এটি শুধু পরীক্ষার প্রস্তুতিতে সাহায্য করে।', en: 'Eduvelto is not affiliated with any exam authority (BCS/BPSC, NTRCA, banks or National University) — it only helps with exam preparation.' })}</li>
         <li>{t({ bn: 'Eduvelto কোনো সার্টিফিকেট, ডিপ্লোমা বা স্বীকৃত যোগ্যতা দেয় না। অনুশীলন পরীক্ষার নম্বর শুধু নিজের মূল্যায়নের জন্য।', en: 'Eduvelto issues no certificate, diploma or recognised qualification. Practice test scores are only for self-assessment.' })} <Link to="/certificate-policy">{t({ bn: 'সার্টিফিকেট নীতি', en: 'Certificate policy' })}</Link></li>
-        <li>{t({ bn: 'Eduvelto-র কোনো পেইড স্তর নেই — বর্তমান নীতি অনুযায়ী সবকিছু ১০০% বিনামূল্যে। কোনো ফি, কোনো সাবস্ক্রিপশন নেই।', en: 'Eduvelto has no paid tier — under the current policy, everything is 100% free. No fees, no subscription.' })}</li>
+        <li>{t({ bn: 'পাঠ, পরীক্ষা ও লাইব্রেরি সম্পূর্ণ বিনামূল্যে — কোনো ফি বা সাবস্ক্রিপশন নেই। ডিজিটাল স্টোরের প্রশ্নব্যাংক PDF আলাদা করে কেনা যায় (৳৪৯–৳১৫০)।', en: 'Lessons, exams and the library are completely free — no fees, no subscription. Digital question-bank PDFs in the store can be bought separately (৳49–৳150).' })}</li>
       </ul>
 
       <p style={{ marginTop: 20, lineHeight: 1.7 }}>

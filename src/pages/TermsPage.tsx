@@ -1,10 +1,12 @@
 // Eduvelto — Terms & Conditions (Master Plan quick-wins, 23 Nov 2026).
 //
-// A real page (route /terms, linked from the footer). Honest terms for a
-// 100% free education platform for Bangladesh. Mirrors PrivacyPage's
-// tone + structure (PageShell + Card + Section, bilingual Bangla +
-// English throughout — 24 Nov 2026 language system).
-// Contact: ahmmizan23@gmail.com. Dated 23 November 2026.
+// A real page (route /terms, linked from the footer). Honest terms for
+// Eduvelto — the core platform (lessons, exams, library) is free;
+// digital store products are paid (৳49–৳150, bKash/Nagad Send Money).
+// Mirrors PrivacyPage's tone + structure (PageShell + Card + Section,
+// bilingual Bangla + English throughout — 24 Nov 2026 language system).
+// Contact: ahmmizan23@gmail.com. Dated 23 November 2026; payment
+// passages updated 5 December 2026.
 //
 // APPROVED by the owner 23 Nov 2026 06:57 ("onomoti dilam"), after a
 // full parent check of the text for mistakes (none found). The visible
@@ -55,12 +57,12 @@ export default function TermsPage() {
     <PageShell titleBn="শর্তাবলী" titleEn="Terms & Conditions — Eduvelto" wide>
       <p style={{ color: 'var(--muted-ivory)', margin: '0 0 20px', lineHeight: 1.7 }}>
         {t({
-          bn: 'তারিখ: ২৩ নভেম্বর ২০২৬। Eduvelto বাংলাদেশের শিক্ষার্থীদের জন্য একটি সম্পূর্ণ বিনামূল্যের শিক্ষা প্ল্যাটফর্ম। এই শর্তাবলীতে বলা আছে Eduvelto ব্যবহারের নিয়ম, আপনার দায়িত্ব, আর আমরা কী দিতে পারি আর কী পারি না।',
-          en: 'Date: 23 November 2026. Eduvelto is a completely free education platform for students of Bangladesh. These terms explain the rules of using Eduvelto, your responsibilities, and what we can and cannot provide.',
+          bn: 'সর্বশেষ হালনাগাদ: ৫ ডিসেম্বর ২০২৬। Eduvelto বাংলাদেশের শিক্ষার্থীদের জন্য একটি শিক্ষা প্ল্যাটফর্ম — পাঠ, পরীক্ষা ও লাইব্রেরি সম্পূর্ণ বিনামূল্যে; ডিজিটাল স্টোরের প্রশ্নব্যাংক PDF আলাদা করে কেনা যায় (৳৪৯–৳১৫০)। এই শর্তাবলীতে বলা আছে Eduvelto ব্যবহারের নিয়ম, আপনার দায়িত্ব, আর আমরা কী দিতে পারি আর কী পারি না।',
+          en: 'Last updated: 5 December 2026. Eduvelto is an education platform for students of Bangladesh — lessons, exams and the library are completely free; digital question-bank PDFs in the store can be bought separately (৳49–৳150). These terms explain the rules of using Eduvelto, your responsibilities, and what we can and cannot provide.',
         })}
       </p>
 
-      <Section bn="১. সেবা — সম্পূর্ণ বিনামূল্যে" en="1. Service — completely free">
+      <Section bn="১. সেবা — পাঠ ও পরীক্ষা বিনামূল্যে" en="1. Service — lessons and exams are free">
         {lang === 'bn' ? (
           <>
             <p style={{ margin: 0 }}>
@@ -68,9 +70,10 @@ export default function TermsPage() {
               ahmmizan23@gmail.com। এই শর্তাবলী ২৩ নভেম্বর ২০২৬ থেকে কার্যকর।
             </p>
             <p style={{ margin: '10px 0 0' }}>
-              Eduvelto সম্পূর্ণ বিনামূল্যে — পাঠ পড়া, পরীক্ষা দেওয়া, লাইব্রেরি ব্যবহার — কোনো
-              কিছুর জন্য কোনো ফি নেই, কখনোই নয়। আমরা কোনো পেমেন্ট নিই না, তাই কোনো কার্ড বা
-              পেমেন্টের তথ্য সংগ্রহ করা হয় না।
+              পাঠ পড়া, পরীক্ষা দেওয়া ও লাইব্রেরি ব্যবহার সম্পূর্ণ বিনামূল্যে — এর জন্য কোনো
+              ফি নেই। ডিজিটাল স্টোরের প্রশ্নব্যাংক PDF আলাদা করে কেনা যায় (৳৪৯–৳১৫০);
+              পেমেন্ট বিকাশ/নগদ Send Money-তে হয়, আর প্রমাণ হিসেবে TrxID জমা দিতে হয়।
+              আমরা কার্ডের তথ্য সংগ্রহ করি না।
             </p>
           </>
         ) : (
@@ -80,9 +83,10 @@ export default function TermsPage() {
               ahmmizan23@gmail.com. These terms are effective from 23 November 2026.
             </p>
             <p style={{ margin: '10px 0 0' }}>
-              Eduvelto is completely free — reading lessons, taking exams, using the library —
-              there is no fee for anything, ever. We take no payment, so no card or payment
-              information is collected.
+              Reading lessons, taking exams and using the library are completely free —
+              there is no fee for them. Digital question-bank PDFs in the store can be
+              bought separately (৳49–৳150); payment is by bKash/Nagad Send Money, with
+              the TrxID submitted as proof. We do not collect card information.
             </p>
           </>
         )}
@@ -265,7 +269,7 @@ export default function TermsPage() {
         {lang === 'bn' ? (
           <>
             <p style={{ margin: 0 }}>
-              Eduvelto বিনামূল্যে দেওয়া হয়, আর আমরা যথাসাধ্য চেষ্টা করি সাইটটি সচল ও নির্ভুল
+              Eduvelto-র মূল সেবা (পাঠ ও পরীক্ষা) বিনামূল্যে দেওয়া হয়, আর আমরা যথাসাধ্য চেষ্টা করি সাইটটি সচল ও নির্ভুল
               রাখতে — তবু কোনো বাধা, ভুল বা পুরোনো তথ্যের কারণে ক্ষতি হলে আমাদের দায় প্রযোজ্য
               আইনে যতটুকু অনুমোদিত, ততটুকুর মধ্যেই সীমিত থাকবে; এই শর্তাবলী আপনার আইনগত
               বাধ্যতামূলক অধিকার কেড়ে নেয় না।
@@ -279,7 +283,7 @@ export default function TermsPage() {
         ) : (
           <>
             <p style={{ margin: 0 }}>
-              Eduvelto is given free, and we try our best to keep the site running and
+              Eduvelto's core service (lessons and exams) is given free, and we try our best to keep the site running and
               accurate — yet if any interruption, mistake, or outdated information causes
               harm, our liability will stay limited to what applicable law allows; these
               terms do not take away your mandatory legal rights.

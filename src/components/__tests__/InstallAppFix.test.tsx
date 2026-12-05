@@ -51,10 +51,13 @@ describe('InstallPage', () => {
     mockWindow(false);
     const html = renderWithRouter(<InstallPage />);
     expect(html).toContain('অ্যাপ ইনস্টল করুন');
-    // Audit 24 Nov 2026: the intro no longer says "no Play Store app" —
-    // the Android APK exists (APKPure listing pending).
-    expect(html).toContain('Android অ্যাপ তৈরি হয়েছে');
-    expect(html).toContain('APKPure');
+    // Honest wording (5 Dec 2026, policy build): the Android app is
+    // PLANNED — the founder page says 0% built, apps postponed. No
+    // download exists anywhere, so the page must never claim the app
+    // "তৈরি হয়েছে" or name a store (APKPure) it will come from.
+    expect(html).toContain('Android অ্যাপ এখনো আসেনি');
+    expect(html).not.toContain('APKPure');
+    expect(html).not.toContain('তৈরি হয়েছে');
     expect(html).toContain('Android / কম্পিউটারে ইনস্টল');
     expect(html).not.toContain('ইতিমধ্যেই Eduvelto অ্যাপ ব্যবহার করছেন');
   });

@@ -113,6 +113,27 @@ describe('legal pages — rendered copy (both languages)', () => {
       'Accuracy — no guarantee of results',
     );
   });
+
+  it('Privacy, Terms + About state the paid store honestly — no "payment is never taken" / "100% free" claim (5 Dec 2026, policy build)', async () => {
+    for (const page of ['PrivacyPage', 'TermsPage', 'AboutPage'] as const) {
+      for (const lang of ['bn', 'en'] as const) {
+        const html = await renderComponent(lang, `../../pages/${page}`);
+        expect(html, `${page} (${lang})`).not.toContain('payment is never taken');
+        expect(html, `${page} (${lang})`).not.toContain('পেমেন্ট নেওয়াই হয় না');
+        expect(html, `${page} (${lang})`).not.toContain('100% free');
+        expect(html, `${page} (${lang})`).not.toContain('১০০% বিনামূল্যে');
+        expect(html, `${page} (${lang})`).not.toContain('no paid tier');
+        expect(html, `${page} (${lang})`).not.toContain('কোনো পেইড স্তর নেই');
+      }
+    }
+    // The payment passages name the real flow: bKash/Nagad Send Money + TrxID.
+    for (const page of ['PrivacyPage', 'TermsPage'] as const) {
+      for (const lang of ['bn', 'en'] as const) {
+        const html = await renderComponent(lang, `../../pages/${page}`);
+        expect(html, `${page} (${lang})`).toContain('TrxID');
+      }
+    }
+  });
 });
 
 describe('Footer links all four legal pages (both languages)', () => {
