@@ -8,9 +8,9 @@
 // once practice ships).
 
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
 import { PageShell } from '../components/PageShell';
 import { Card, LinkButton, Reveal } from '../components/ui';
+import { JobNavButtons } from '../components/JobNavButtons';
 import { CommonPrepCard, JobCategoryGroups, JobNonAffiliationNote } from '../components/JobCards';
 import JobModeSwitch from '../components/JobModeSwitch';
 import JobOnboarding from '../components/JobOnboarding';
@@ -99,7 +99,7 @@ export default function JobsPage() {
 
       <p style={{ margin: '0 0 20px' }}>
         <LinkButton to="/jobs/dashboard" variant="accent">
-          {t({ bn: 'আমার চাকরির ড্যাশবোর্ড →', en: 'My Job Dashboard →' })}
+          {t({ bn: 'আমার চাকরির ড্যাশবোর্ড', en: 'My Job Dashboard' })}
         </LinkButton>
       </p>
 
@@ -118,7 +118,7 @@ export default function JobsPage() {
           </p>
           <p style={{ margin: 0 }}>
             <LinkButton to="/free-quiz" variant="primary">
-              {t({ bn: 'কুইজ খেলুন →', en: 'Play the quiz →' })}
+              {t({ bn: 'কুইজ খেলুন', en: 'Play the quiz' })}
             </LinkButton>
           </p>
         </Card>
@@ -131,7 +131,7 @@ export default function JobsPage() {
           </p>
           <p style={{ margin: 0 }}>
             <LinkButton to="/jobs/recent-repeated" variant="accent">
-              {t({ bn: 'প্রশ্ন দেখুন →', en: 'See the questions →' })}
+              {t({ bn: 'প্রশ্ন দেখুন', en: 'See the questions' })}
             </LinkButton>
           </p>
         </Card>
@@ -144,7 +144,7 @@ export default function JobsPage() {
           </p>
           <p style={{ margin: 0 }}>
             <LinkButton to="/jobs/syllabus-mock" variant="accent">
-              {t({ bn: 'মক দিন →', en: 'Take the mock →' })}
+              {t({ bn: 'মক দিন', en: 'Take the mock' })}
             </LinkButton>
           </p>
         </Card>
@@ -160,7 +160,7 @@ export default function JobsPage() {
           </p>
           <p style={{ margin: 0 }}>
             <LinkButton to="/jobs/practice-drafts" variant="accent">
-              {t({ bn: 'অনুশীলন শুরু করুন →', en: 'Start practice →' })}
+              {t({ bn: 'অনুশীলন শুরু করুন', en: 'Start practice' })}
             </LinkButton>
           </p>
         </Card>
@@ -195,7 +195,7 @@ export default function JobsPage() {
             </p>
             <p style={{ margin: 0 }}>
               <LinkButton to="/jobs/viva" variant="accent">
-                {t({ bn: 'পড়ুন →', en: 'Read →' })}
+                {t({ bn: 'পড়ুন', en: 'Read' })}
               </LinkButton>
             </p>
           </Card>
@@ -210,7 +210,7 @@ export default function JobsPage() {
             </p>
             <p style={{ margin: 0 }}>
               <LinkButton to="/jobs/career" variant="accent">
-                {t({ bn: 'পড়ুন →', en: 'Read →' })}
+                {t({ bn: 'পড়ুন', en: 'Read' })}
               </LinkButton>
             </p>
           </Card>
@@ -225,7 +225,7 @@ export default function JobsPage() {
             </p>
             <p style={{ margin: 0 }}>
               <LinkButton to="/jobs/cv" variant="accent">
-                {t({ bn: 'পড়ুন →', en: 'Read →' })}
+                {t({ bn: 'পড়ুন', en: 'Read' })}
               </LinkButton>
             </p>
           </Card>
@@ -286,11 +286,11 @@ export default function JobsPage() {
               en: 'No "you will pass / you will get the job" guarantee is given here. Preparation material is provided; the result depends on your study and the exam.',
             })}
           </p>
-          <p style={{ margin: '12px 0 0' }}>
-            <Link to="/jobs/common" style={{ fontWeight: 600 }}>
-              {t({ bn: 'কমন প্রস্তুতি দেখুন →', en: 'See common preparation →' })}
-            </Link>
-          </p>
+          <div style={{ margin: '12px 0 0' }}>
+            <JobNavButtons
+              items={[{ to: '/jobs/common', bn: 'কমন প্রস্তুতি দেখুন', en: 'See common preparation' }]}
+            />
+          </div>
         </Card>
       </Reveal>
     </PageShell>

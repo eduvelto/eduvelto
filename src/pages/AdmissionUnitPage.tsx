@@ -116,10 +116,10 @@ function NursingPatternSection({ courseSlug }: { courseSlug: string }) {
         </p>
         <p style={{ margin: 0, display: 'flex', flexWrap: 'wrap', gap: 8 }}>
           <LinkButton to={`/admissions/nursing/mock?course=${course.slug}`} variant="primary">
-            {t({ bn: 'অনুশীলন মক দিন →', en: 'Take the practice mock →' })}
+            {t({ bn: 'অনুশীলন মক দিন', en: 'Take the practice mock' })}
           </LinkButton>
           <LinkButton to="/admissions/practice-drafts?exam=Nursing" variant="accent">
-            {t({ bn: 'অনুশীলন প্রশ্ন (খসড়া) →', en: 'Practice questions (drafts) →' })}
+            {t({ bn: 'অনুশীলন প্রশ্ন (খসড়া)', en: 'Practice questions (drafts)' })}
           </LinkButton>
         </p>
       </Card>

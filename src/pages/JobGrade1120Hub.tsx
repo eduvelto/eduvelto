@@ -14,6 +14,7 @@
 import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Card, LinkButton, Reveal } from '../components/ui';
+import { JobNavButtons } from '../components/JobNavButtons';
 import { useLanguage } from '../i18n/LanguageContext';
 import { jobExamBySlug } from '../lib/jobExams';
 import {
@@ -176,19 +177,15 @@ function PostDirectory() {
                     ? t({ bn: ` · ব্যবহারিক: ${f.practicalBn}`, en: ` · Practical: ${f.practicalEn}` })
                     : ''}
                 </p>
-                <p style={{ margin: '8px 0 0', fontSize: 13, display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-                  {links.map((l) =>
-                    l.href ? (
-                      <Link key={l.key} to={l.href} style={{ fontWeight: 600 }}>
-                        {lang === 'bn' ? l.bn : l.en}
-                      </Link>
-                    ) : (
-                      <span key={l.key} style={{ color: 'var(--muted)' }}>
-                        {lang === 'bn' ? l.bn : l.en} — {t({ bn: 'নেই', en: 'none' })}
-                      </span>
-                    ),
+                {/* Highlighted buttons (5 Dec 2026, owner order):
+                    the preparation links are a button list, not
+                    plain text links. Links with no target are not
+                    shown as buttons. */}
+                <JobNavButtons
+                  items={links.flatMap((l) =>
+                    l.href ? [{ to: l.href, bn: l.bn, en: l.en }] : [],
                   )}
-                </p>
+                />
               </div>
             );
           })}
@@ -264,7 +261,7 @@ export default function JobGrade1120Hub() {
                 {t({ bn: 'সাধারণ ব্যাংক থেকে অনুশীলন', en: 'Practice from the shared bank' })}
               </p>
               <Link to="/jobs/common" style={{ fontWeight: 600 }}>
-                {t({ bn: 'কমন প্রস্তুতি দেখুন →', en: 'See common preparation →' })}
+                {t({ bn: 'কমন প্রস্তুতি দেখুন', en: 'See common preparation' })}
               </Link>
             </Card>
           </Reveal>
@@ -288,7 +285,7 @@ export default function JobGrade1120Hub() {
               })}
             </p>
             <LinkButton to="/jobs/grade-11-20/typing" variant="accent">
-              {t({ bn: 'টাইপিং অনুশীলন করুন →', en: 'Practise typing →' })}
+              {t({ bn: 'টাইপিং অনুশীলন করুন', en: 'Practise typing' })}
             </LinkButton>
           </Card>
         </Reveal>
@@ -329,28 +326,27 @@ export default function JobGrade1120Hub() {
           const label = grade1120VerificationLabel(f.verificationStatus);
           return (
             <Reveal key={f.slug} delayMs={Math.min(i, 5) * 60}>
-              <Card>
-                <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, alignItems: 'flex-start' }}>
-                  <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 16 }}>
-                    {lang === 'bn' ? f.nameBn : f.nameEn}
+              {/* Whole-card link (5 Dec 2026, owner order): the post
+                  card IS the button — no plain "পদটি দেখুন →" link. */}
+              <Link to={`/jobs/grade-11-20/posts/${f.slug}`} className="ev-job-nav-card-link">
+                <Card>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, alignItems: 'flex-start' }}>
+                    <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 16 }}>
+                      {lang === 'bn' ? f.nameBn : f.nameEn}
+                    </div>
+                    <VerificationChip status={f.verificationStatus} />
                   </div>
-                  <VerificationChip status={f.verificationStatus} />
-                </div>
-                <p style={{ margin: '6px 0 10px', color: 'var(--muted)', fontSize: 13, lineHeight: 1.7 }}>
-                  {t({ bn: label.meaningBn, en: label.meaningEn })}
-                </p>
-                <p style={{ margin: '0 0 10px', color: 'var(--muted)', fontSize: 13 }}>
-                  {t({ bn: `গ্রেড: উল্লেখ নেই`, en: `Grade: not stated` })}
-                  {f.practicalSkill !== 'none'
-                    ? t({ bn: ` · ${f.practicalBn}`, en: ` · ${f.practicalEn}` })
-                    : ''}
-                </p>
-                <p style={{ margin: 0 }}>
-                  <Link to={`/jobs/grade-11-20/posts/${f.slug}`} style={{ fontWeight: 600 }}>
-                    {t({ bn: 'পদটি দেখুন →', en: 'See this post →' })}
-                  </Link>
-                </p>
-              </Card>
+                  <p style={{ margin: '6px 0 10px', color: 'var(--muted)', fontSize: 13, lineHeight: 1.7 }}>
+                    {t({ bn: label.meaningBn, en: label.meaningEn })}
+                  </p>
+                  <p style={{ margin: 0, color: 'var(--muted)', fontSize: 13 }}>
+                    {t({ bn: `গ্রেড: উল্লেখ নেই`, en: `Grade: not stated` })}
+                    {f.practicalSkill !== 'none'
+                      ? t({ bn: ` · ${f.practicalBn}`, en: ` · ${f.practicalEn}` })
+                      : ''}
+                  </p>
+                </Card>
+              </Link>
             </Reveal>
           );
         })}
@@ -371,7 +367,7 @@ export default function JobGrade1120Hub() {
           </p>
           <p style={{ margin: '12px 0 0' }}>
             <LinkButton to="/jobs/common" variant="accent">
-              {t({ bn: 'কমন প্রস্তুতি দেখুন →', en: 'See common preparation →' })}
+              {t({ bn: 'কমন প্রস্তুতি দেখুন', en: 'See common preparation' })}
             </LinkButton>
           </p>
         </Card>
@@ -409,7 +405,7 @@ export default function JobGrade1120Hub() {
           </p>
           <p style={{ margin: 0 }}>
             <LinkButton to="/jobs/circulars" variant="accent">
-              {t({ bn: 'বিজ্ঞপ্তি দেখুন →', en: 'See circulars →' })}
+              {t({ bn: 'বিজ্ঞপ্তি দেখুন', en: 'See circulars' })}
             </LinkButton>
           </p>
         </Card>
@@ -424,11 +420,11 @@ export default function JobGrade1120Hub() {
                 en: 'Grades 11–20 recruitment is not BCS/BPSC recruitment — BPSC is a distinct authority. BCS preparation is in its own section.',
               })}
             </p>
-            <p style={{ margin: '12px 0 0' }}>
-              <Link to={`/jobs/${bcs.slug}`} style={{ fontWeight: 600 }}>
-                {t({ bn: 'BCS প্রস্তুতি দেখুন →', en: 'See BCS preparation →' })}
-              </Link>
-            </p>
+            <div style={{ margin: '12px 0 0' }}>
+              <JobNavButtons
+                items={[{ to: `/jobs/${bcs.slug}`, bn: 'BCS প্রস্তুতি দেখুন', en: 'See BCS preparation' }]}
+              />
+            </div>
           </Card>
         </Reveal>
       ) : null}

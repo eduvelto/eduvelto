@@ -1,0 +1,928 @@
+// Eduvelto — job exam profile data (5 Dec 2026).
+//
+// Mirrors admissionUnitData.ts for the NEW job template
+// (JobTemplate.tsx). Every figure carries a source string; anything
+// unverifiable is simply absent and the template renders the honest
+// "যাচাই হয়নি" state instead of inventing a number.
+//
+// Sources: official circulars (BPSC 50th BCS, BSCS 194/2026, DPE
+// 2025), the verified bank SHOW-DOCs (render-check-2026-12-03-
+// digital-products-batch1), the National Pay Scale 2015 gazette, the
+// 9th Pay Scale 2026 cabinet approval, and EXAM-ANALYSIS.md (4 Dec
+// 2026). Research pack + reconciliation:
+// ~/workspace/eduorbit/render-check-2026-12-05-job-template/
+//
+// Corrections baked in:
+// - BSCS "Circular 348/2026" is Notice 348/2026 (MCQ schedule +
+//   marks split); the recruitment circular is 194/2026.
+// - 50th BCS: 1,755 cadre + 395 non-cadre = 2,150 (one source says
+//   1,760 cadre — conflict noted on the card).
+// - NTRCA 19th: publication unconfirmed (conflicting sources) — the
+//   18th pattern is the last verified pattern.
+
+export interface JobAgeRule {
+  minAge: number;
+  maxAge: number;
+  /** e.g. the circular's cut-off date the age was reckoned from. */
+  asOfBn?: string;
+  asOfEn?: string;
+  noteBn?: string;
+  noteEn?: string;
+  sourceBn: string;
+  sourceEn: string;
+}
+
+export interface JobSalaryRow {
+  postBn: string;
+  postEn: string;
+  grade: number;
+  basic2015: number;
+  maxBasic2015?: number;
+  basic2026?: number;
+  maxBasic2026?: number;
+}
+
+export interface JobSalary {
+  rows: JobSalaryRow[];
+  allowancesBn: string;
+  allowancesEn: string;
+  promotionBn: string[];
+  promotionEn: string[];
+  noteBn?: string;
+  noteEn?: string;
+  sourceBn: string;
+  sourceEn: string;
+}
+
+export interface JobTrendRow {
+  subjectBn: string;
+  subjectEn: string;
+  /** One value per year (kind 'yearly') or a single pattern value. */
+  values: number[];
+}
+
+export interface JobTrend {
+  kind: 'yearly' | 'pattern';
+  years?: string[];
+  rows: JobTrendRow[];
+  /** Max bar value the ProgressBar scales against. */
+  scale: number;
+  titleBn?: string;
+  titleEn?: string;
+  sourceBn: string;
+  sourceEn: string;
+  caveatBn?: string;
+  caveatEn?: string;
+}
+
+export interface JobPrep {
+  preliBn: string[];
+  preliEn: string[];
+  writtenBn: string[];
+  writtenEn: string[];
+  vivaBn: string[];
+  vivaEn: string[];
+  vivaNoteBn?: string;
+  vivaNoteEn?: string;
+}
+
+export interface JobProfile {
+  slug: string;
+  circularBn: string;
+  circularEn: string;
+  statusBn: string;
+  statusEn: string;
+  postsBn?: string;
+  postsEn?: string;
+  postsNoteBn?: string;
+  postsNoteEn?: string;
+  feeBn?: string;
+  feeEn?: string;
+  deadlineBn?: string;
+  deadlineEn?: string;
+  examDateBn?: string;
+  examDateEn?: string;
+  circularSourceBn: string;
+  circularSourceEn: string;
+  age?: JobAgeRule;
+  salary?: JobSalary;
+  trend?: JobTrend;
+  prep?: JobPrep;
+}
+
+const GOVT_ALLOWANCES_BN =
+  'বাড়ি ভাড়া মূল বেতনের ৪০–৫৫% (এলাকাভেদে) + চিকিৎসা ভাতা ৳১,৫০০/মাস + বছরে ২টি উৎসব ভাতা। আনুমানিক — এলাকা ও পদভেদে ভিন্ন হয়।';
+const GOVT_ALLOWANCES_EN =
+  'House rent 40–55% of basic (by area) + medical allowance ৳1,500/month + 2 festival bonuses per year. Approximate — varies by area and post.';
+
+const SCALE_SOURCE_BN =
+  'জাতীয় বেতন স্কেল ২০১৫ (গেজেট, ১৫ ডিসেম্বর ২০১৫) এবং ৯ম পে-স্কেল ২০২৬ (মন্ত্রিসভার অনুমোদন ৩১ আগস্ট ২০২৬, কার্যকর ১ জুলাই ২০২৬ — পর্যায়ক্রমে)।';
+const SCALE_SOURCE_EN =
+  'National Pay Scale 2015 (gazette, 15 Dec 2015) and the 9th Pay Scale 2026 (cabinet approval 31 Aug 2026, effective 1 Jul 2026 — phased).';
+
+export const JOB_UNIT_PROFILES: Record<string, JobProfile> = {
+  bcs: {
+    slug: 'bcs',
+    circularBn: '৫০তম বিসিএস বিজ্ঞপ্তি',
+    circularEn: '50th BCS Circular',
+    statusBn: 'আবেদন শেষ — ভাইভা শেষ, চূড়ান্ত ফলের অপেক্ষায়',
+    statusEn: 'Applications closed — viva done, final result awaited',
+    postsBn: '২,১৫০টি পদ (১,৭৫৫ ক্যাডার + ৩৯৫ নন-ক্যাডার)',
+    postsEn: '2,150 posts (1,755 cadre + 395 non-cadre)',
+    postsNoteBn: 'একটি উৎসে ক্যাডার ১,৭৬০ বলা হয়েছে — দুই উৎসের মিলের ভিত্তিতে ১,৭৫৫ ধরা হয়েছে।',
+    postsNoteEn: 'One source says 1,760 cadre — 1,755 is used on the agreement of two sources.',
+    feeBn: '৳২০০ (কোটা ৳৫০)',
+    feeEn: '৳200 (quota ৳50)',
+    deadlineBn: '৩১ ডিসেম্বর ২০২৫ (ফি জমা ৩ জানুয়ারি ২০২৬ পর্যন্ত)',
+    deadlineEn: '31 Dec 2025 (fee payment until 3 Jan 2026)',
+    examDateBn: 'প্রিলি ৩০ জানুয়ারি ২০২৬ — ১২,৩৮৫ জন পাস; লিখিত ৯ এপ্রিল–৭ মে ২০২৬; ভাইভা ১১ আগস্ট–২৯ সেপ্টেম্বর ২০২৬; চূড়ান্ত ফল ২৫ নভেম্বর ২০২৬-এর লক্ষ্যে — ১ ডিসেম্বর ২০২৬ পর্যন্ত প্রকাশিত হয়নি',
+    examDateEn:
+      'Preliminary 30 Jan 2026 — 12,385 passed; written 9 Apr–7 May 2026; viva 11 Aug–29 Sep 2026; final result targeted 25 Nov 2026 — not published as of 1 Dec 2026',
+    circularSourceBn: 'বিপিএসসি ৫০তম বিসিএস বিজ্ঞপ্তি (২৬ নভেম্বর ২০২৫) ও ফলাফলের খবর',
+    circularSourceEn: 'BPSC 50th BCS circular (26 Nov 2025) and result reports',
+    age: {
+      minAge: 21,
+      maxAge: 32,
+      asOfBn: '৫০তম বিজ্ঞপ্তিতে বয়স ধরা হয়েছিল ১ নভেম্বর ২০২৫ হিসাবে',
+      asOfEn: 'The 50th circular reckoned age as of 1 Nov 2025',
+      sourceBn: '৫০তম বিসিএস বিজ্ঞপ্তি ও সরকারি চাকরিতে প্রবেশের বয়স ৩২ সংক্রান্ত অধ্যাদেশ (১৮ নভেম্বর ২০২৪)',
+      sourceEn: '50th BCS circular and the Ordinance raising the govt entry age to 32 (18 Nov 2024)',
+    },
+    salary: {
+      rows: [
+        {
+          postBn: 'বিসিএস ক্যাডার (সহকারী সচিব / সহকারী কমিশনার ও সমমান)',
+          postEn: 'BCS cadre (Assistant Secretary / Assistant Commissioner and equivalents)',
+          grade: 9,
+          basic2015: 22000,
+          maxBasic2015: 53060,
+          basic2026: 44000,
+          maxBasic2026: 105900,
+        },
+      ],
+      allowancesBn: GOVT_ALLOWANCES_BN,
+      allowancesEn: GOVT_ALLOWANCES_EN,
+      promotionBn: ['৯ম গ্রেড (প্রবেশ) — ৬ষ্ঠ গ্রেড', '৫ম গ্রেড — ৪র্থ গ্রেড', '৩য় গ্রেড — ১ম গ্রেড (সচিব)'],
+      promotionEn: ['Grade 9 (entry) — Grade 6', 'Grade 5 — Grade 4', 'Grade 3 — Grade 1 (Secretary)'],
+      noteBn: 'সাধারণ ধাপ — পদ ও ক্যাডারভেদে ভিন্ন হয়।',
+      noteEn: 'Typical steps — vary by post and cadre.',
+      sourceBn: SCALE_SOURCE_BN,
+      sourceEn: SCALE_SOURCE_EN,
+    },
+    trend: {
+      kind: 'yearly',
+      years: ['৪৩তম', '৪৪তম', '৪৫তম', '৪৬তম', '৪৭তম'],
+      rows: [
+        { subjectBn: 'ইংরেজি', subjectEn: 'English', values: [35, 32, 34, 31, 35] },
+        { subjectBn: 'বাংলা', subjectEn: 'Bangla', values: [34, 33, 35, 31, 35] },
+        { subjectBn: 'বাংলাদেশ বিষয়াবলি', subjectEn: 'Bangladesh Affairs', values: [30, 30, 28, 29, 28] },
+        { subjectBn: 'আন্তর্জাতিক বিষয়াবলি', subjectEn: 'International Affairs', values: [19, 19, 20, 19, 16] },
+        { subjectBn: 'সাধারণ বিজ্ঞান', subjectEn: 'General Science', values: [15, 13, 15, 14, 13] },
+        { subjectBn: 'তথ্য ও যোগাযোগ প্রযুক্তি', subjectEn: 'ICT', values: [15, 13, 14, 15, 14] },
+        { subjectBn: 'গাণিতিক যুক্তি', subjectEn: 'Mathematical Reasoning', values: [13, 14, 13, 8, 15] },
+        { subjectBn: 'মানসিক দক্ষতা', subjectEn: 'Mental Ability', values: [10, 10, 8, 7, 9] },
+        { subjectBn: 'ভূগোল ও পরিবেশ', subjectEn: 'Geography & Environment', values: [9, 9, 10, 9, 10] },
+        { subjectBn: 'নৈতিকতা ও মূল্যবোধ', subjectEn: 'Ethics & Values', values: [9, 10, 8, 10, 9] },
+      ],
+      scale: 35,
+      titleBn: 'প্রিলিমিনারিতে বিষয়ভিত্তিক প্রশ্নসংখ্যা (প্রশ্নের সংখ্যা = নম্বর)',
+      titleEn: 'Questions per subject in the Preliminary (1 question = 1 mark)',
+      sourceBn: 'Eduvelto পরীক্ষা বিশ্লেষণ (৪ ডিসেম্বর ২০২৬) — ব্যাংকের বাস্তব বিগত প্রশ্নের ফাইল থেকে গণনা',
+      sourceEn: 'Eduvelto exam analysis (4 Dec 2026) — counted from the bank’s real previous-question files',
+      caveatBn: 'প্রতি পরীক্ষায় ২০০ প্রশ্নের মধ্যে ১৭৩–১৮৯টির ফাইল ছিল — সম্পূর্ণ প্রশ্নপত্র নয়, উপলব্ধ সেটের গণনা।',
+      caveatEn: 'Each paper had 173–189 of 200 questions on file — a count of the available set, not the full paper.',
+    },
+    prep: {
+      preliBn: [
+        'সাধারণ বিজ্ঞান সবচেয়ে বেশি আসে (১৪ পরীক্ষায় ১৯.৯%) — আধুনিক বিজ্ঞান + জীববিজ্ঞান আগে পড়ুন',
+        'বাংলা: সাহিত্য ২২০ + ভাষা ২০৮ — বাগধারা প্রতি পরীক্ষায় ৩–৪টি আসে',
+        'ইংরেজি: শব্দভাণ্ডার ৪০ পরীক্ষার সবকটিতে (১৮৩টি প্রশ্ন), Parts of Speech ১৭৩টি',
+        'প্রিলি ২০০ MCQ, ১২০ মিনিট, ভুল উত্তরে −০.৫০ — পাস নম্বর বিজ্ঞপ্তি অনুযায়ী',
+      ],
+      preliEn: [
+        'General Science comes up most (19.9% across 14 exams) — modern science + biology first',
+        'Bangla: literature 220 + language 208 — idioms 3–4 per exam',
+        'English: vocabulary in all 40 exams (183 questions), Parts of Speech 173',
+        'Preliminary: 200 MCQ, 120 minutes, −0.50 per wrong answer',
+      ],
+      writtenBn: [
+        'লিখিত: সাধারণ ক্যাডার ৯০০ নম্বর, টেকনিক্যাল/পেশাগত ১,১০০ নম্বর',
+        'বাংলা ২০০, English ২০০, বাংলাদেশ বিষয়াবলি ২০০, আন্তর্জাতিক ১০০, গণিত+মানসিক দক্ষতা ১০০, বিজ্ঞান ১০০',
+        'প্রিলির নম্বর চূড়ান্ত নম্বরে যোগ হয় না',
+      ],
+      writtenEn: [
+        'Written: general cadre 900 marks, technical/professional 1,100 marks',
+        'Bangla 200, English 200, Bangladesh Affairs 200, International 100, Math + Mental Ability 100, Science 100',
+        'Preliminary marks do not count towards the final score',
+      ],
+      vivaBn: [
+        'ভাইভা সম্পর্কে নিজের পরিচয়, জেলা, শিক্ষা ও সাম্প্রতিক ঘটনাবলি আগে প্রস্তুত রাখুন',
+        'নিচের ভাইভা নির্দেশনাগুলো পড়ুন — ভাইভা বোর্ডের বাস্তব চিত্র, সাধারণ প্রশ্ন ও বডি ল্যাঙ্গুয়েজ',
+      ],
+      vivaEn: [
+        'Prepare your self-introduction, district, education and recent events first',
+        'Read the viva guidance below — the real viva board, common questions and body language',
+      ],
+      vivaNoteBn: 'ভাইভার নম্বর নিয়ে সূত্রে দ্বন্দ্ব আছে (২০০ বনাম ১০০) — তাই এখানে ভাইভার নম্বর লেখা হয়নি।',
+      vivaNoteEn: 'Sources disagree on the viva marks (200 vs 100), so no viva mark is shown here.',
+    },
+  },
+
+  bank: {
+    slug: 'bank',
+    circularBn: 'সমন্বিত সিনিয়র অফিসার (জেনারেল) — বিজ্ঞপ্তি ১৯৪/২০২৬',
+    circularEn: 'Combined Senior Officer (General) — Circular 194/2026',
+    statusBn: 'লিখিত পরীক্ষা শেষ — ভাইভা পরবর্তী ধাপ',
+    statusEn: 'Written test done — viva is the next stage',
+    postsBn: '৯০৩টি পদ (৯টি ব্যাংক + ২টি আর্থিক প্রতিষ্ঠান)',
+    postsEn: '903 posts (9 banks + 2 financial institutions)',
+    postsNoteBn: 'রূপালী ৪৭১, অগ্রণী ২৪০, কৃষি ৮০, কর্মসংস্থান ৩৯, রাজশাহী কৃষি ৩২, বাকিগুলো অন্যান্য',
+    postsNoteEn: 'Rupali 471, Agrani 240, BKB 80, Karmasangsthan 39, RAKUB 32, others remaining',
+    feeBn: '৳২০০',
+    feeEn: '৳200',
+    deadlineBn: '২১ জুন ২০২৬',
+    deadlineEn: '21 Jun 2026',
+    examDateBn: 'MCQ ১৩ নভেম্বর ২০২৬ (১,২০,৫২৯ জন পরীক্ষার্থী) — ৮,৯৫৭ জন পাস; লিখিত ২৭ নভেম্বর ২০২৬ (২০০ নম্বর)',
+    examDateEn: 'MCQ 13 Nov 2026 (120,529 candidates) — 8,957 passed; written 27 Nov 2026 (200 marks)',
+    circularSourceBn: 'ব্যাংকার্স সিলেকশন কমিটি (BSCS) বিজ্ঞপ্তি ১৯৪/২০২৬ (২১ মে ২০২৬) ও নোটিশ ৩৪৮/২০২৬ (২৭ অক্টোবর ২০২৬)',
+    circularSourceEn: 'Bankers Selection Committee (BSCS) Circular 194/2026 (21 May 2026) and Notice 348/2026 (27 Oct 2026)',
+    age: {
+      minAge: 21,
+      maxAge: 32,
+      sourceBn: 'বাংলাদেশ ব্যাংক BRPD সার্কুলার লেটার নং ৫৪ (১২ ডিসেম্বর ২০২৪) — ব্যাংকে প্রবেশের সর্বোচ্চ বয়স ৩২',
+      sourceEn: 'Bangladesh Bank BRPD Circular Letter No. 54 (12 Dec 2024) — bank entry age max 32',
+    },
+    salary: {
+      rows: [
+        {
+          postBn: 'সিনিয়র অফিসার (জেনারেল)',
+          postEn: 'Senior Officer (General)',
+          grade: 9,
+          basic2015: 22000,
+          maxBasic2015: 53060,
+          basic2026: 44000,
+          maxBasic2026: 105900,
+        },
+        {
+          postBn: 'অফিসার (জেনারেল)',
+          postEn: 'Officer (General)',
+          grade: 10,
+          basic2015: 16000,
+          maxBasic2015: 38640,
+          basic2026: 32000,
+          maxBasic2026: 77300,
+        },
+      ],
+      allowancesBn: GOVT_ALLOWANCES_BN + ' ব্যাংকভেদে অতিরিক্ত ভাতা থাকতে পারে।',
+      allowancesEn: GOVT_ALLOWANCES_EN + ' Extra allowances may apply by bank.',
+      promotionBn: ['৯ম গ্রেড (সিনিয়র অফিসার) — ৬ষ্ঠ গ্রেড (প্রিন্সিপাল অফিসার)', '৫ম গ্রেড — ৪র্থ গ্রেড', '৩য় গ্রেড — ২য় গ্রেড'],
+      promotionEn: ['Grade 9 (Senior Officer) — Grade 6 (Principal Officer)', 'Grade 5 — Grade 4', 'Grade 3 — Grade 2'],
+      noteBn: 'সাধারণ ধাপ — ব্যাংক ও পদভেদে ভিন্ন হয়।',
+      noteEn: 'Typical steps — vary by bank and post.',
+      sourceBn: SCALE_SOURCE_BN,
+      sourceEn: SCALE_SOURCE_EN,
+    },
+    trend: {
+      kind: 'pattern',
+      rows: [
+        { subjectBn: 'বাংলা', subjectEn: 'Bangla', values: [20] },
+        { subjectBn: 'ইংরেজি', subjectEn: 'English', values: [20] },
+        { subjectBn: 'গণিত', subjectEn: 'Mathematics', values: [20] },
+        { subjectBn: 'অ্যানালিটিক্যাল অ্যাবিলিটি', subjectEn: 'Analytical Ability', values: [20] },
+        { subjectBn: 'ব্যাংকিং জ্ঞান', subjectEn: 'Banking Knowledge', values: [10] },
+        { subjectBn: 'তথ্য প্রযুক্তি', subjectEn: 'ICT', values: [10] },
+      ],
+      scale: 20,
+      titleBn: 'সিনিয়র অফিসার (জেনারেল) প্রিলি — বর্তমান ধরন (১০০ MCQ, ৬০ মিনিট, ভুলে −০.২৫)',
+      titleEn: 'Senior Officer (General) preliminary — current pattern (100 MCQ, 60 minutes, −0.25 per wrong answer)',
+      sourceBn: 'BSCS নোটিশ ৩৪৮/২০২৬ (২৭ অক্টোবর ২০২৬) — MCQ নম্বর বিভাজন',
+      sourceEn: 'BSCS Notice 348/2026 (27 Oct 2026) — MCQ marks split',
+      caveatBn: 'এটি বছরভিত্তিক প্রবণতা নয় — বর্তমান ধরনের নম্বর বিভাজন। বছরভিত্তিক গণনা যাচাই হয়নি।',
+      caveatEn: 'This is the current pattern split, not a year trend — year-wise counts are not verified.',
+    },
+    prep: {
+      preliBn: [
+        'গণিতই নির্ণায়ক — পাটিগণিত (শতকরা, অনুপাত, লাভ-ক্ষতি, সুদকষা, গড়, সময়-কাজ) আগে শেষ করুন',
+        'ইংরেজি: শব্দভাণ্ডার (সমার্থক-বিপরীতার্থক, idiom) + ব্যাকরণ',
+        'ব্যাংকিং জ্ঞান + সাধারণ জ্ঞান + কম্পিউটার — প্রতিদিনের খবর থেকে',
+      ],
+      preliEn: [
+        'Mathematics is the decider — finish arithmetic first (%, ratio, profit-loss, interest, averages, time-work)',
+        'English: vocabulary (synonyms-antonyms, idioms) + grammar',
+        'Banking knowledge + general knowledge + computer — from daily news',
+      ],
+      writtenBn: [
+        'লিখিত ২০০ নম্বর, ২ ঘণ্টা — ফোকাস রাইটিং English ৩০ + বাংলা ৩০, অ্যানালিটিক্যাল ৪০, অনুবাদ ২০, কম্প্রিহেনশন ২০, গণিত ৩০, সাধারণ জ্ঞান ১০, বাংলা ব্যাকরণ ১০, ব্যাংকিং জ্ঞান ১০',
+        'ফোকাস রাইটিংয়ে সাম্প্রতিক অর্থনীতি ও ব্যাংকিং বিষয়গুলো আগে প্রস্তুত রাখুন',
+      ],
+      writtenEn: [
+        'Written: 200 marks, 2 hours — Focus Writing English 30 + Bangla 30, Analytical 40, translation 20, comprehension 20, mathematics 30, GK 10, Bangla grammar 10, banking knowledge 10',
+        'Prepare recent economy and banking topics for Focus Writing first',
+      ],
+      vivaBn: [
+        'ব্যাংকিং ও অর্থনীতি সম্পর্কে মৌলিক ধারণা, নিজের শিক্ষা ও ব্যাংক পছন্দের কারণ প্রস্তুত রাখুন',
+        'নিচের ভাইভা নির্দেশনাগুলো পড়ুন',
+      ],
+      vivaEn: [
+        'Prepare basic banking and economics, your education and why you chose banking',
+        'Read the viva guidance below',
+      ],
+      vivaNoteBn: 'ভাইভা সাধারণত ২৫ নম্বর — নিজের পদের বিজ্ঞপ্তি দিয়ে যাচাই করুন।',
+      vivaNoteEn: 'Viva is usually 25 marks — verify against your post’s circular.',
+    },
+  },
+
+  'primary-teacher': {
+    slug: 'primary-teacher',
+    circularBn: 'সরকারি প্রাথমিক বিদ্যালয় সহকারী শিক্ষক নিয়োগ ২০২৫',
+    circularEn: 'Govt Primary School Assistant Teacher Recruitment 2025',
+    statusBn: 'আবেদন শেষ — পরীক্ষার তারিখ প্রাথমিক শিক্ষা অধিদপ্তরের নোটিশে',
+    statusEn: 'Applications closed — exam date per DPE notice',
+    postsBn: '১৪,৩৮৫টি পদ (বিজ্ঞপ্তি ১: ১০,২১৯ + বিজ্ঞপ্তি ২: ৪,১৬৬)',
+    postsEn: '14,385 posts (Circular 1: 10,219 + Circular 2: 4,166)',
+    postsNoteBn: 'বিজ্ঞপ্তি ১ (৫ নভেম্বর ২০২৫): রাজশাহী, রংপুর, সিলেট, খুলনা, বরিশাল, ময়মনসিংহ। বিজ্ঞপ্তি ২ (১২ নভেম্বর ২০২৫): ঢাকা + চট্টগ্রাম (৩ পার্বত্য জেলা ছাড়া)।',
+    postsNoteEn: 'Circular 1 (5 Nov 2025): Rajshahi, Rangpur, Sylhet, Khulna, Barisal, Mymensingh. Circular 2 (12 Nov 2025): Dhaka + Chattogram (except 3 hill districts).',
+    feeBn: '৳১১২ (ফি ৳১০০ + টেলিটক চার্জ ৳১২)',
+    feeEn: '৳112 (fee ৳100 + Teletalk charge ৳12)',
+    deadlineBn: 'বিজ্ঞপ্তি ১: ২১ নভেম্বর ২০২৫ · বিজ্ঞপ্তি ২: ২৭ নভেম্বর ২০২৫',
+    deadlineEn: 'Circular 1: 21 Nov 2025 · Circular 2: 27 Nov 2025',
+    examDateBn: 'পরীক্ষার তারিখ বিজ্ঞপ্তি অনুযায়ী — অধিদপ্তরের নোটিশ দেখুন',
+    examDateEn: 'Exam date per notice — see the DPE notice',
+    circularSourceBn: 'প্রাথমিক শিক্ষা অধিদপ্তর — বিজ্ঞপ্তি ১ (৫ নভেম্বর ২০২৫) ও বিজ্ঞপ্তি ২ (১২ নভেম্বর ২০২৫, স্মারক ৩৮.০১.০০০০.১৪৩.১১.০২৪.২৫-২১৫)',
+    circularSourceEn: 'Directorate of Primary Education — Circular 1 (5 Nov 2025) and Circular 2 (12 Nov 2025, memo 38.01.0000.143.11.024.25-215)',
+    age: {
+      minAge: 21,
+      maxAge: 32,
+      sourceBn: 'সরকারি চাকরিতে প্রবেশের বয়স ৩২ সংক্রান্ত অধ্যাদেশ (১৮ নভেম্বর ২০২৪); ন্যূনতম ২১ (স্নাতক আবশ্যক)',
+      sourceEn: 'Ordinance raising the govt entry age to 32 (18 Nov 2024); minimum 21 (degree required)',
+    },
+    salary: {
+      rows: [
+        {
+          postBn: 'সহকারী শিক্ষক (প্রাথমিক বিদ্যালয়)',
+          postEn: 'Assistant Teacher (Primary School)',
+          grade: 13,
+          basic2015: 11000,
+          maxBasic2015: 26590,
+          basic2026: 24000,
+          maxBasic2026: 58000,
+        },
+      ],
+      allowancesBn: GOVT_ALLOWANCES_BN,
+      allowancesEn: GOVT_ALLOWANCES_EN,
+      promotionBn: ['সহকারী শিক্ষক (১৩তম গ্রেড)', 'প্রধান শিক্ষক (গ্রেড বিজ্ঞপ্তি অনুযায়ী)'],
+      promotionEn: ['Assistant Teacher (Grade 13)', 'Head Teacher (grade per circular)'],
+      noteBn: 'প্রধান শিক্ষকের গ্রেড যাচাই হয়নি — এখানে লেখা হয়নি।',
+      noteEn: 'The head teacher’s grade is not verified — not shown here.',
+      sourceBn: SCALE_SOURCE_BN,
+      sourceEn: SCALE_SOURCE_EN,
+    },
+    trend: {
+      kind: 'pattern',
+      rows: [
+        { subjectBn: 'বাংলা', subjectEn: 'Bangla', values: [25] },
+        { subjectBn: 'ইংরেজি', subjectEn: 'English', values: [25] },
+        { subjectBn: 'গণিত + দৈনন্দিন বিজ্ঞান', subjectEn: 'Mathematics + Daily Science', values: [20] },
+        { subjectBn: 'সাধারণ জ্ঞান', subjectEn: 'General Knowledge', values: [20] },
+      ],
+      scale: 25,
+      titleBn: 'প্রাথমিক শিক্ষক লিখিত (MCQ) — বর্তমান ধরন (৯০ নম্বর, ৯০ মিনিট, পাস ৫০%)',
+      titleEn: 'Primary Teacher written (MCQ) — current pattern (90 marks, 90 minutes, pass 50%)',
+      sourceBn: 'প্রাথমিক শিক্ষা অধিদপ্তর — ২০২৫ সালের নিয়োগ বিধি ও ব্যাংক SHOW-DOC',
+      sourceEn: 'Directorate of Primary Education — 2025 recruitment rules and bank SHOW-DOC',
+      caveatBn: 'এটি বছরভিত্তিক প্রবণতা নয় — বর্তমান ধরনের নম্বর বিভাজন। বছরভিত্তিক গণনা যাচাই হয়নি।',
+      caveatEn: 'This is the current pattern split, not a year trend — year-wise counts are not verified.',
+    },
+    prep: {
+      preliBn: [
+        'ইংরেজি: Preposition ৩ + Right Form of Verb ৩ প্রতি পরীক্ষায় আসে',
+        'বাংলা ব্যাকরণ: সন্ধি, সমাস, কারক, বানান (প্রতিটি ২)',
+        'গণিত: শতকরা ৩, বীজগণিত ৩, জ্যামিতি ৩; সাধারণ জ্ঞান: বঙ্গবন্ধু/মুক্তিযুদ্ধ ৪',
+      ],
+      preliEn: [
+        'English: Preposition 3 + Right Form of Verb 3 in every exam',
+        'Bangla grammar: Sandhi, Samas, Karak, spelling (2 each)',
+        'Mathematics: percentage 3, algebra 3, geometry 3; GK: Bangabandhu/Liberation War 4',
+      ],
+      writtenBn: [
+        'প্রাথমিক শিক্ষকে আলাদা লিখিত পরীক্ষা নেই — MCQ-ই লিখিত (৯০ নম্বর, ৯০ মিনিট), তারপর ভাইভা',
+        'MCQ-তে পাস ৫০% (৪৫ নম্বর) — ভুল উত্তরে −০.২৫',
+      ],
+      writtenEn: [
+        'There is no separate written test for Primary Teacher — the MCQ is the written test (90 marks, 90 minutes), then viva',
+        'MCQ pass mark 50% (45 marks) — −0.25 per wrong answer',
+      ],
+      vivaBn: ['ভাইভা ১০ নম্বর, পাস ৫০% (৫ নম্বর) — নিজের জেলা ও শিক্ষা সম্পর্কে প্রস্তুত থাকুন', 'নিচের ভাইভা নির্দেশনাগুলো পড়ুন'],
+      vivaEn: ['Viva: 10 marks, pass 50% (5 marks) — be ready about your district and education', 'Read the viva guidance below'],
+    },
+  },
+
+  ntrca: {
+    slug: 'ntrca',
+    circularBn: '১৮তম শিক্ষক নিবন্ধন (সর্বশেষ যাচাইকৃত ধরন)',
+    circularEn: '18th Teacher Registration (last verified pattern)',
+    statusBn: '১৯তম নিবন্ধন নিয়ে পরস্পরবিরোধী তথ্য — ntrca.gov.bd দেখুন',
+    statusEn: 'Conflicting reports about the 19th registration — see ntrca.gov.bd',
+    postsBn: 'যাচাই হয়নি — ১৯তমের পদসংখ্যা প্রকাশিত হয়নি',
+    postsEn: 'Not verified — 19th post count not published',
+    feeBn: 'যাচাই হয়নি (১৮তমে ৳৩৫০ ছিল — ১৯তমের ফি নিশ্চিত নয়)',
+    feeEn: 'Not verified (18th was ৳350 — 19th fee unconfirmed)',
+    deadlineBn: 'যাচাই হয়নি',
+    deadlineEn: 'Not verified',
+    examDateBn: '১৯তমের পরীক্ষার তারিখ নিশ্চিত নয়',
+    examDateEn: '19th exam date unconfirmed',
+    circularSourceBn: 'NTRCA SHOW-DOC (১৮তম ধরন) ও ১৯তম সংক্রান্ত প্রতিবেদন',
+    circularSourceEn: 'NTRCA SHOW-DOC (18th pattern) and 19th reports',
+    age: {
+      minAge: 18,
+      maxAge: 35,
+      noteBn: 'স্কুল-২ পর্যায়ে ন্যূনতম ১৮, স্কুল/কলেজ পর্যায়ে ন্যূনতম ২১',
+      noteEn: 'School-2 level minimum 18, school/college minimum 21',
+      sourceBn: 'NTRCA নিয়োগ বিধি — বয়স ১৮–৩৫',
+      sourceEn: 'NTRCA recruitment rules — age 18–35',
+    },
+    salary: {
+      rows: [
+        {
+          postBn: 'সহকারী শিক্ষক (বিএড ছাড়া)',
+          postEn: 'Assistant Teacher (without BEd)',
+          grade: 11,
+          basic2015: 12500,
+          maxBasic2015: 32240,
+          basic2026: 25000,
+          maxBasic2026: 60500,
+        },
+        {
+          postBn: 'সহকারী শিক্ষক (বিএড-সহ)',
+          postEn: 'Assistant Teacher (with BEd)',
+          grade: 10,
+          basic2015: 16000,
+          maxBasic2015: 38640,
+          basic2026: 32000,
+          maxBasic2026: 77300,
+        },
+        {
+          postBn: 'প্রভাষক (কলেজ)',
+          postEn: 'Lecturer (College)',
+          grade: 9,
+          basic2015: 22000,
+          maxBasic2015: 53060,
+          basic2026: 44000,
+          maxBasic2026: 105900,
+        },
+      ],
+      allowancesBn: 'বাড়ি ভাড়া ৳২,০০০ (ন্যূনতম) + চিকিৎসা ভাতা ৳৫০০; বেতন থেকে ১০% কর্তন (৬% অবসর + ৪% কল্যাণ); উৎসব ভাতা মূল বেতনের ২৫% × ২ বার; বৈশাখী ভাতা ২০%। কর্তনের পর হাতে পাওয়া যায় প্রায়: বিএড ছাড়া ৳১৩,৭৫০, বিএড-সহ ৳১৬,৯০০, প্রভাষক ৳২২,৩০০।',
+      allowancesEn: 'House rent ৳2,000 (minimum) + medical ৳500; 10% deduction (6% retirement + 4% welfare); festival bonus 25% of basic × 2; Boishakhi 20%. Net after deduction approx: without BEd ৳13,750, with BEd ৳16,900, Lecturer ৳22,300.',
+      promotionBn: ['সহকারী শিক্ষক (১১/১০ গ্রেড) — সিনিয়র শিক্ষক (৯ম গ্রেড)', 'সহকারী অধ্যাপক (৬ষ্ঠ গ্রেড)', 'অধ্যক্ষ (৪র্থ গ্রেড)'],
+      promotionEn: ['Assistant Teacher (Grades 11/10) — Senior Teacher (Grade 9)', 'Assistant Professor (Grade 6)', 'Principal (Grade 4)'],
+      noteBn: '২০২৬ সালের ৯ম পে-স্কেলে এমপিও অন্তর্ভুক্তির ঘোষণা হয়েছে (২৮ নভেম্বর ২০২৬), তবে অর্থ বিভাগের আদেশ এখনো হয়নি — ২০২৬ সালের অঙ্ক ঘোষিত, এখনো প্রযোজ্য নয়।',
+      noteEn: 'MPO inclusion in the 9th pay scale was announced (28 Nov 2026), but the Finance Division order has not been issued — the 2026 figures are announced, not yet payable.',
+      sourceBn: SCALE_SOURCE_BN + ' এমপিও বেতন কাঠামো (নভেম্বর ২০২৬)',
+      sourceEn: SCALE_SOURCE_EN + ' MPO pay structure (Nov 2026)',
+    },
+    trend: {
+      kind: 'pattern',
+      rows: [
+        { subjectBn: 'বাংলা', subjectEn: 'Bangla', values: [25] },
+        { subjectBn: 'ইংরেজি', subjectEn: 'English', values: [25] },
+        { subjectBn: 'গণিত', subjectEn: 'Mathematics', values: [25] },
+        { subjectBn: 'সাধারণ জ্ঞান', subjectEn: 'General Knowledge', values: [25] },
+      ],
+      scale: 25,
+      titleBn: '১৮তম নিবন্ধন প্রিলি — বর্তমান ধরন (১০০ MCQ, ৬০ মিনিট, ভুলে −০.২৫, পাস ৪০%)',
+      titleEn: '18th registration preliminary — current pattern (100 MCQ, 60 minutes, −0.25 per wrong answer, pass 40%)',
+      sourceBn: 'NTRCA SHOW-DOC (১৮তম ধরন)',
+      sourceEn: 'NTRCA SHOW-DOC (18th pattern)',
+      caveatBn: 'এটি বছরভিত্তিক প্রবণতা নয় — বর্তমান ধরনের নম্বর বিভাজন। বছরভিত্তিক গণনা যাচাই হয়নি। ১৯তমের ধরন পরিবর্তিত হতে পারে।',
+      caveatEn: 'This is the current pattern split, not a year trend — year-wise counts are not verified. The 19th pattern may change.',
+    },
+    prep: {
+      preliBn: [
+        'বাংলা ব্যাকরণ: সন্ধি, সমাস, কারক, বাগধারা — প্রতি পরীক্ষায় আসে',
+        'ইংরেজি: Right forms of verb, Preposition, Synonyms–Antonyms',
+        'গণিত: শতকরা, লাভ-ক্ষতি, সুদকষা, অনুপাত',
+        'প্রিলি ১০০ MCQ, ৬০ মিনিট, ভুলে −০.২৫, পাস ৪০%',
+      ],
+      preliEn: [
+        'Bangla grammar: Sandhi, Samas, Karak, idioms — in every exam',
+        'English: Right forms of verb, Preposition, Synonyms–Antonyms',
+        'Mathematics: percentage, profit-loss, interest, ratio',
+        'Preliminary: 100 MCQ, 60 minutes, −0.25 per wrong answer, pass 40%',
+      ],
+      writtenBn: [
+        'লিখিত (বিষয়ভিত্তিক): ১০০ নম্বর, ৩ ঘণ্টা, পাস ৪০ নম্বর',
+        'নিজের বিষয়ের সিলেবাস অনুযায়ী লিখিত প্রস্তুতি নিন — বিষয়ভিত্তিক প্রশ্ন আসে',
+      ],
+      writtenEn: [
+        'Written (subject-based): 100 marks, 3 hours, pass 40 marks',
+        'Prepare the written test from your own subject syllabus — questions are subject-based',
+      ],
+      vivaBn: ['ভাইভা ২০ নম্বর (শিক্ষাগত ফল ১২ + মৌখিক ৮), পাস ৮ নম্বর', 'নিজের বিষয় ও শিক্ষকতা সম্পর্কে প্রস্তুত থাকুন'],
+      vivaEn: ['Viva: 20 marks (academic results 12 + oral 8), pass 8 marks', 'Be ready about your subject and teaching'],
+    },
+  },
+
+  ministries: {
+    slug: 'ministries',
+    circularBn: 'মন্ত্রণালয় / অধিদপ্তর নিয়োগ (পদভেদে বিজ্ঞপ্তি আলাদা)',
+    circularEn: 'Ministry / Department recruitment (circulars vary by post)',
+    statusBn: 'একক বিজ্ঞপ্তি নেই — নিজের পদের বিজ্ঞপ্তি দেখুন',
+    statusEn: 'No single circular — see your post’s circular',
+    postsBn: 'পদভেদে আলাদা — যাচাই হয়নি',
+    postsEn: 'Varies by post — not verified',
+    feeBn: 'পদভেদে আলাদা — যাচাই হয়নি',
+    feeEn: 'Varies by post — not verified',
+    deadlineBn: 'পদভেদে আলাদা — যাচাই হয়নি',
+    deadlineEn: 'Varies by post — not verified',
+    examDateBn: 'পদভেদে আলাদা — যাচাই হয়নি',
+    examDateEn: 'Varies by post — not verified',
+    circularSourceBn: 'বাংলাদেশ সচিবালয় নিয়োগ বিধিমালা ২০১৪ ও খাদ্য অধিদপ্তরের নোটিশ (২০ সেপ্টেম্বর ২০২৫)',
+    circularSourceEn: 'Bangladesh Secretariat Recruitment Rules 2014 and the Food Directorate notice (20 Sep 2025)',
+    age: {
+      minAge: 18,
+      maxAge: 32,
+      noteBn: 'পদভেদে ন্যূনতম বয়স আলাদা — শিক্ষাগত যোগ্যতা (এইচএসসি/স্নাতক) অনুযায়ী',
+      noteEn: 'Minimum age varies by post — by qualification (HSC/degree)',
+      sourceBn: 'সরকারি চাকরিতে প্রবেশের সাধারণ বয়সসীমা ১৮–৩২ (অধ্যাদেশ, ১৮ নভেম্বর ২০২৪)',
+      sourceEn: 'General govt entry age window 18–32 (Ordinance, 18 Nov 2024)',
+    },
+    salary: {
+      rows: [
+        {
+          postBn: 'কম্পিউটার অপারেটর (উদাহরণ)',
+          postEn: 'Computer Operator (example)',
+          grade: 13,
+          basic2015: 11000,
+          maxBasic2015: 26590,
+          basic2026: 24000,
+          maxBasic2026: 58000,
+        },
+        {
+          postBn: 'অফিস সহকারী-কাম-কম্পিউটার মুদ্রাক্ষরিক (উদাহরণ)',
+          postEn: 'Office Assistant-cum-Computer Typist (example)',
+          grade: 16,
+          basic2015: 9300,
+        },
+      ],
+      allowancesBn: GOVT_ALLOWANCES_BN,
+      allowancesEn: GOVT_ALLOWANCES_EN,
+      promotionBn: ['পদভেদে ভিন্ন — নিজের পদের সার্ভিস রুল দেখুন'],
+      promotionEn: ['Varies by post — see your post’s service rules'],
+      noteBn: 'উদাহরণ মাত্র — মন্ত্রণালয়ের পদভেদে গ্রেড আলাদা হয়। ১৬তম গ্রেডের ২০২৬ সালের অঙ্ক প্রকাশিত হয়নি।',
+      noteEn: 'Examples only — grades vary by ministry post. The 2026 figure for Grade 16 has not been published.',
+      sourceBn: SCALE_SOURCE_BN,
+      sourceEn: SCALE_SOURCE_EN,
+    },
+    trend: {
+      kind: 'pattern',
+      rows: [
+        { subjectBn: 'বাংলা', subjectEn: 'Bangla', values: [30] },
+        { subjectBn: 'ইংরেজি', subjectEn: 'English', values: [30] },
+        { subjectBn: 'গণিত', subjectEn: 'Mathematics', values: [20] },
+        { subjectBn: 'সাধারণ জ্ঞান', subjectEn: 'General Knowledge', values: [20] },
+      ],
+      scale: 30,
+      titleBn: 'লিখিত — বর্তমান ধরন (১০০ নম্বর, ভাইভা ১০, মোট ১১০; পাস ৫০%)',
+      titleEn: 'Written — current pattern (100 marks, viva 10, total 110; pass 50%)',
+      sourceBn: 'বাংলাদেশ সচিবালয় নিয়োগ বিধিমালা ২০১৪',
+      sourceEn: 'Bangladesh Secretariat Recruitment Rules 2014',
+      caveatBn: 'এটি বছরভিত্তিক প্রবণতা নয় — বর্তমান ধরনের নম্বর বিভাজন। বছরভিত্তিক গণনা যাচাই হয়নি। অধিদপ্তরের সাধারণ পদের ২০১৯ সালের বিধিতে লিখিত ৭০ + ভাইভা ৩০ = ১০০ (ভিন্ন)।',
+      caveatEn: 'This is the current pattern split, not a year trend — year-wise counts are not verified. The 2019 rules for directorate common posts differ (written 70 + viva 30 = 100).',
+    },
+    prep: {
+      preliBn: [
+        'লিখিত ১০০ নম্বর: বাংলা ৩০, English ৩০, গণিত ২০, সাধারণ জ্ঞান ২০ — ভাইভা ১০, মোট ১১০; পাস ৫০%',
+        'সাম্প্রতিক পরীক্ষায় লিখিত MCQ আকারে হয় (খাদ্য অধিদপ্তর নোটিশ, ২০ সেপ্টেম্বর ২০২৫: MCQ ১০০, ৯০ মিনিট)',
+        'নেগেটিভ মার্কিংয়ের নির্দিষ্ট সংখ্যা নেই — নিজের পদের বিজ্ঞপ্তি দেখুন',
+      ],
+      preliEn: [
+        'Written 100 marks: Bangla 30, English 30, Mathematics 20, GK 20 — viva 10, total 110; pass 50%',
+        'Recent exams take the written as MCQ (Food Directorate notice, 20 Sep 2025: MCQ 100, 90 minutes)',
+        'No fixed negative-marking number — see your post’s circular',
+      ],
+      writtenBn: [
+        'লিখিতই মূল পরীক্ষা — বাংলা ও ইংরেজি (৬০ নম্বর) আগে শেষ করুন',
+        'অধিদপ্তরের সাধারণ পদের ২০১৯ সালের বিধিতে লিখিত ৭০ + ভাইভা ৩০ = ১০০ — নিজের পদ কোন বিধিতে, তা বিজ্ঞপ্তি থেকে যাচাই করুন',
+      ],
+      writtenEn: [
+        'The written test is the main exam — finish Bangla and English (60 marks) first',
+        'The 2019 rules for directorate common posts are written 70 + viva 30 = 100 — check which rules your post follows',
+      ],
+      vivaBn: ['ভাইভা ১০ নম্বর (সচিবালয় বিধি) — নিজের পদ ও মন্ত্রণালয় সম্পর্কে প্রস্তুত থাকুন', 'নিচের ভাইভা নির্দেশনাগুলো পড়ুন'],
+      vivaEn: ['Viva: 10 marks (Secretariat rules) — be ready about your post and ministry', 'Read the viva guidance below'],
+      vivaNoteBn: '২০২৬ সালের সেপ্টেম্বরের খসড়া মানকরণ (গ্রেড ১১–২০) এখনো চূড়ান্ত নয় — কোনো গেজেট হয়নি, তাই এখানে ধরন হিসেবে দেখানো হয়নি।',
+      vivaNoteEn: 'The Sep 2026 draft standardisation (grades 11–20) is not final — no gazette, so it is not shown as the pattern.',
+    },
+  },
+
+  dgfood: {
+    slug: 'dgfood',
+    circularBn: 'খাদ্য অধিদপ্তর নিয়োগ (পদভেদে বিজ্ঞপ্তি আলাদা)',
+    circularEn: 'Food Directorate recruitment (circulars vary by post)',
+    statusBn: 'পদভেদে বিজ্ঞপ্তি আলাদা — সর্বশেষ নোটিশ ২০ সেপ্টেম্বর ২০২৫',
+    statusEn: 'Circulars vary by post — latest notice 20 Sep 2025',
+    postsBn: 'পদভেদে আলাদা — যাচাই হয়নি',
+    postsEn: 'Varies by post — not verified',
+    feeBn: 'পদভেদে আলাদা — যাচাই হয়নি',
+    feeEn: 'Varies by post — not verified',
+    deadlineBn: 'পদভেদে আলাদা — যাচাই হয়নি',
+    deadlineEn: 'Varies by post — not verified',
+    examDateBn: 'অফিস সহকারী-কাম-কম্পিউটার মুদ্রাক্ষরিক পরীক্ষার নোটিশ ২০ সেপ্টেম্বর ২০২৫',
+    examDateEn: 'Office Assistant-cum-Computer Typist exam notice 20 Sep 2025',
+    circularSourceBn: 'খাদ্য অধিদপ্তরের পরীক্ষার নোটিশ (২০ সেপ্টেম্বর ২০২৫) ও সচিবালয় নিয়োগ বিধিমালা ২০১৪',
+    circularSourceEn: 'Food Directorate exam notice (20 Sep 2025) and Secretariat Recruitment Rules 2014',
+    age: {
+      minAge: 18,
+      maxAge: 32,
+      noteBn: 'পদভেদে ন্যূনতম বয়স আলাদা — শিক্ষাগত যোগ্যতা অনুযায়ী',
+      noteEn: 'Minimum age varies by post — by qualification',
+      sourceBn: 'সরকারি চাকরিতে প্রবেশের সাধারণ বয়সসীমা ১৮–৩২ (অধ্যাদেশ, ১৮ নভেম্বর ২০২৪)',
+      sourceEn: 'General govt entry age window 18–32 (Ordinance, 18 Nov 2024)',
+    },
+    salary: {
+      rows: [
+        {
+          postBn: 'অফিস সহকারী-কাম-কম্পিউটার মুদ্রাক্ষরিক (উদাহরণ)',
+          postEn: 'Office Assistant-cum-Computer Typist (example)',
+          grade: 16,
+          basic2015: 9300,
+        },
+      ],
+      allowancesBn: GOVT_ALLOWANCES_BN,
+      allowancesEn: GOVT_ALLOWANCES_EN,
+      promotionBn: ['পদভেদে ভিন্ন — নিজের পদের সার্ভিস রুল দেখুন'],
+      promotionEn: ['Varies by post — see your post’s service rules'],
+      noteBn: 'উদাহরণ মাত্র — খাদ্য অধিদপ্তরের পদভেদে গ্রেড আলাদা হয়। ১৬তম গ্রেডের ২০২৬ সালের অঙ্ক প্রকাশিত হয়নি।',
+      noteEn: 'Example only — grades vary by Food Directorate post. The 2026 figure for Grade 16 has not been published.',
+      sourceBn: SCALE_SOURCE_BN,
+      sourceEn: SCALE_SOURCE_EN,
+    },
+    trend: {
+      kind: 'pattern',
+      rows: [
+        { subjectBn: 'বাংলা', subjectEn: 'Bangla', values: [30] },
+        { subjectBn: 'ইংরেজি', subjectEn: 'English', values: [30] },
+        { subjectBn: 'গণিত', subjectEn: 'Mathematics', values: [20] },
+        { subjectBn: 'সাধারণ জ্ঞান', subjectEn: 'General Knowledge', values: [20] },
+      ],
+      scale: 30,
+      titleBn: 'লিখিত (MCQ) — বর্তমান ধরন (১০০ নম্বর, ৯০ মিনিট, ভাইভা ১০, পাস ৫০%)',
+      titleEn: 'Written (MCQ) — current pattern (100 marks, 90 minutes, viva 10, pass 50%)',
+      sourceBn: 'খাদ্য অধিদপ্তরের পরীক্ষার নোটিশ (২০ সেপ্টেম্বর ২০২৫)',
+      sourceEn: 'Food Directorate exam notice (20 Sep 2025)',
+      caveatBn: 'এটি বছরভিত্তিক প্রবণতা নয় — বর্তমান ধরনের নম্বর বিভাজন। বছরভিত্তিক গণনা যাচাই হয়নি।',
+      caveatEn: 'This is the current pattern split, not a year trend — year-wise counts are not verified.',
+    },
+    prep: {
+      preliBn: [
+        'লিখিত MCQ ১০০ নম্বর, ৯০ মিনিট: বাংলা ৩০, English ৩০, গণিত ২০, সাধারণ জ্ঞান ২০ — ভাইভা ১০, পাস ৫০%',
+        'নেগেটিভ মার্কিংয়ের নির্দিষ্ট সংখ্যা নেই — নিজের পদের বিজ্ঞপ্তি দেখুন',
+      ],
+      preliEn: [
+        'Written MCQ 100 marks, 90 minutes: Bangla 30, English 30, Mathematics 20, GK 20 — viva 10, pass 50%',
+        'No fixed negative-marking number — see your post’s circular',
+      ],
+      writtenBn: ['লিখিতই মূল পরীক্ষা — বাংলা ও ইংরেজি (৬০ নম্বর) আগে শেষ করুন'],
+      writtenEn: ['The written test is the main exam — finish Bangla and English (60 marks) first'],
+      vivaBn: ['ভাইভা ১০ নম্বর — নিজের পদ ও অধিদপ্তর সম্পর্কে প্রস্তুত থাকুন', 'নিচের ভাইভা নির্দেশনাগুলো পড়ুন'],
+      vivaEn: ['Viva: 10 marks — be ready about your post and directorate', 'Read the viva guidance below'],
+    },
+  },
+
+  'grade-11-20': {
+    slug: 'grade-11-20',
+    circularBn: '১১–২০ গ্রেড নিয়োগ (পদভেদে বিজ্ঞপ্তি আলাদা)',
+    circularEn: 'Grade 11–20 recruitment (circulars vary by post)',
+    statusBn: 'একক বিজ্ঞপ্তি নেই — নিজের পদের বিজ্ঞপ্তি দেখুন',
+    statusEn: 'No single circular — see your post’s circular',
+    postsBn: 'পদভেদে আলাদা — যাচাই হয়নি',
+    postsEn: 'Varies by post — not verified',
+    feeBn: 'পদভেদে আলাদা — যাচাই হয়নি',
+    feeEn: 'Varies by post — not verified',
+    deadlineBn: 'পদভেদে আলাদা — যাচাই হয়নি',
+    deadlineEn: 'Varies by post — not verified',
+    examDateBn: 'পদভেদে আলাদা — যাচাই হয়নি',
+    examDateEn: 'Varies by post — not verified',
+    circularSourceBn: 'সরকারি চাকরিতে নিয়োগের সাধারণ বিধি — একক বিজ্ঞপ্তি নেই',
+    circularSourceEn: 'General govt recruitment rules — no single circular',
+    age: {
+      minAge: 18,
+      maxAge: 32,
+      noteBn: 'পদভেদে ন্যূনতম বয়স আলাদা — শিক্ষাগত যোগ্যতা (এসএসসি/এইচএসসি/স্নাতক) অনুযায়ী',
+      noteEn: 'Minimum age varies by post — by qualification (SSC/HSC/degree)',
+      sourceBn: 'সরকারি চাকরিতে প্রবেশের সাধারণ বয়সসীমা ১৮–৩২ (অধ্যাদেশ, ১৮ নভেম্বর ২০২৪)',
+      sourceEn: 'General govt entry age window 18–32 (Ordinance, 18 Nov 2024)',
+    },
+    salary: {
+      rows: [
+        { postBn: 'গ্রেড ১১', postEn: 'Grade 11', grade: 11, basic2015: 12500, maxBasic2015: 32240, basic2026: 25000, maxBasic2026: 60500 },
+        { postBn: 'গ্রেড ১৩', postEn: 'Grade 13', grade: 13, basic2015: 11000, maxBasic2015: 26590, basic2026: 24000, maxBasic2026: 58000 },
+        { postBn: 'গ্রেড ১৬', postEn: 'Grade 16', grade: 16, basic2015: 9300 },
+        { postBn: 'গ্রেড ২০', postEn: 'Grade 20', grade: 20, basic2015: 8250, maxBasic2015: 20010, basic2026: 20000 },
+      ],
+      allowancesBn: GOVT_ALLOWANCES_BN,
+      allowancesEn: GOVT_ALLOWANCES_EN,
+      promotionBn: ['পদভেদে ভিন্ন — নিজের পদের সার্ভিস রুল দেখুন'],
+      promotionEn: ['Varies by post — see your post’s service rules'],
+      noteBn: 'পরিসর মাত্র — পদভেদে গ্রেড আলাদা হয়। ১৬তম গ্রেডের ২০২৬ সালের অঙ্ক প্রকাশিত হয়নি।',
+      noteEn: 'Range only — grades vary by post. The 2026 figure for Grade 16 has not been published.',
+      sourceBn: SCALE_SOURCE_BN,
+      sourceEn: SCALE_SOURCE_EN,
+    },
+    prep: {
+      preliBn: [
+        '১১–২০ গ্রেডে একক ধরন নেই — নিজের পদের বিজ্ঞপ্তির ধরনই প্রস্তুতির ভিত্তি',
+        'সাধারণ ধরন (সচিবালয় বিধি ২০১৪): লিখিত ১০০ (বাংলা ৩০, English ৩০, গণিত ২০, সাধারণ জ্ঞান ২০) + ভাইভা ১০',
+        'অধিদপ্তরের সাধারণ পদের ২০১৯ সালের বিধিতে লিখিত ৭০ + ভাইভা ৩০ = ১০০',
+      ],
+      preliEn: [
+        'There is no single pattern for grades 11–20 — your post’s circular is the basis',
+        'Common pattern (Secretariat Rules 2014): written 100 (Bangla 30, English 30, Mathematics 20, GK 20) + viva 10',
+        'The 2019 rules for directorate common posts are written 70 + viva 30 = 100',
+      ],
+      writtenBn: ['নিজের পদের বিজ্ঞপ্তির ধরন অনুযায়ী প্রস্তুতি নিন — পদভেদে লিখিত MCQ বা লিখিত উভয়ই হতে পারে'],
+      writtenEn: ['Prepare by your post’s circular pattern — the written test may be MCQ or descriptive by post'],
+      vivaBn: ['ভাইভার নম্বর পদভেদে আলাদা — নিজের পদের বিজ্ঞপ্তি দেখুন', 'নিচের ভাইভা নির্দেশনাগুলো পড়ুন'],
+      vivaEn: ['Viva marks vary by post — see your post’s circular', 'Read the viva guidance below'],
+      vivaNoteBn: '২০২৬ সালের সেপ্টেম্বরের খসড়া মানকরণ (১১–১২: লিখিত ১০০ + ভাইভা ৫০; ১৩–১৬: ৬০+৪০; ১৭–২০: ২৫+২৫) এখনো চূড়ান্ত নয় — কোনো গেজেট হয়নি, তাই এখানে ধরন হিসেবে দেখানো হয়নি।',
+      vivaNoteEn: 'The Sep 2026 draft standardisation (11–12: written 100 + viva 50; 13–16: 60+40; 17–20: 25+25) is not final — no gazette, so it is not shown as the pattern.',
+    },
+  },
+
+  'bpsc-non-cadre': {
+    slug: 'bpsc-non-cadre',
+    circularBn: 'বিপিএসসি নন-ক্যাডার নিয়োগ',
+    circularEn: 'BPSC Non-Cadre recruitment',
+    statusBn: 'যাচাই হয়নি — পদভেদে বিজ্ঞপ্তি আলাদা',
+    statusEn: 'Not verified — circulars vary by post',
+    circularSourceBn: 'এই পরীক্ষার যাচাইকৃত বিজ্ঞপ্তি এখনো সংগ্রহ হয়নি',
+    circularSourceEn: 'No verified circular collected for this exam yet',
+    age: {
+      minAge: 18,
+      maxAge: 32,
+      noteBn: 'পদভেদে ন্যূনতম বয়স আলাদা — নিজের পদের বিজ্ঞপ্তি দেখুন',
+      noteEn: 'Minimum age varies by post — see your post’s circular',
+      sourceBn: 'সরকারি চাকরিতে প্রবেশের সাধারণ বয়সসীমা ১৮–৩২ (অধ্যাদেশ, ১৮ নভেম্বর ২০২৪)',
+      sourceEn: 'General govt entry age window 18–32 (Ordinance, 18 Nov 2024)',
+    },
+  },
+
+  cag: {
+    slug: 'cag',
+    circularBn: 'সিএজি (মহা হিসাব নিরীক্ষক) নিয়োগ',
+    circularEn: 'CAG (Comptroller and Auditor General) recruitment',
+    statusBn: 'যাচাই হয়নি — পদভেদে বিজ্ঞপ্তি আলাদা',
+    statusEn: 'Not verified — circulars vary by post',
+    circularSourceBn: 'এই পরীক্ষার যাচাইকৃত বিজ্ঞপ্তি এখনো সংগ্রহ হয়নি',
+    circularSourceEn: 'No verified circular collected for this exam yet',
+    age: {
+      minAge: 18,
+      maxAge: 32,
+      noteBn: 'পদভেদে ন্যূনতম বয়স আলাদা — নিজের পদের বিজ্ঞপ্তি দেখুন',
+      noteEn: 'Minimum age varies by post — see your post’s circular',
+      sourceBn: 'সরকারি চাকরিতে প্রবেশের সাধারণ বয়সসীমা ১৮–৩২ (অধ্যাদেশ, ১৮ নভেম্বর ২০২৪)',
+      sourceEn: 'General govt entry age window 18–32 (Ordinance, 18 Nov 2024)',
+    },
+  },
+
+  bfsa: {
+    slug: 'bfsa',
+    circularBn: 'বিএফএসএ (খাদ্য নিরাপত্তা কর্তৃপক্ষ) নিয়োগ',
+    circularEn: 'BFSA (Food Safety Authority) recruitment',
+    statusBn: 'যাচাই হয়নি — পদভেদে বিজ্ঞপ্তি আলাদা',
+    statusEn: 'Not verified — circulars vary by post',
+    circularSourceBn: 'এই পরীক্ষার যাচাইকৃত বিজ্ঞপ্তি এখনো সংগ্রহ হয়নি',
+    circularSourceEn: 'No verified circular collected for this exam yet',
+    age: {
+      minAge: 18,
+      maxAge: 32,
+      noteBn: 'পদভেদে ন্যূনতম বয়স আলাদা — নিজের পদের বিজ্ঞপ্তি দেখুন',
+      noteEn: 'Minimum age varies by post — see your post’s circular',
+      sourceBn: 'সরকারি চাকরিতে প্রবেশের সাধারণ বয়সসীমা ১৮–৩২ (অধ্যাদেশ, ১৮ নভেম্বর ২০২৪)',
+      sourceEn: 'General govt entry age window 18–32 (Ordinance, 18 Nov 2024)',
+    },
+  },
+
+  others: {
+    slug: 'others',
+    circularBn: 'অন্যান্য সরকারি নিয়োগ',
+    circularEn: 'Other government recruitment',
+    statusBn: 'যাচাই হয়নি — পদভেদে বিজ্ঞপ্তি আলাদা',
+    statusEn: 'Not verified — circulars vary by post',
+    circularSourceBn: 'এই পরীক্ষার যাচাইকৃত বিজ্ঞপ্তি এখনো সংগ্রহ হয়নি',
+    circularSourceEn: 'No verified circular collected for this exam yet',
+    age: {
+      minAge: 18,
+      maxAge: 32,
+      noteBn: 'পদভেদে ন্যূনতম বয়স আলাদা — নিজের পদের বিজ্ঞপ্তি দেখুন',
+      noteEn: 'Minimum age varies by post — see your post’s circular',
+      sourceBn: 'সরকারি চাকরিতে প্রবেশের সাধারণ বয়সসীমা ১৮–৩২ (অধ্যাদেশ, ১৮ নভেম্বর ২০২৪)',
+      sourceEn: 'General govt entry age window 18–32 (Ordinance, 18 Nov 2024)',
+    },
+  },
+
+  defence: {
+    slug: 'defence',
+    circularBn: 'প্রতিরক্ষা / আইনশৃঙ্খলা নিয়োগ',
+    circularEn: 'Defence / law-enforcement recruitment',
+    statusBn: 'যাচাই হয়নি — প্রতিরক্ষা ও আইনশৃঙ্খলার নিজস্ব বিধি',
+    statusEn: 'Not verified — defence and law enforcement have their own rules',
+    circularSourceBn: 'এই পরীক্ষার যাচাইকৃত বিজ্ঞপ্তি এখনো সংগ্রহ হয়নি',
+    circularSourceEn: 'No verified circular collected for this exam yet',
+    age: {
+      minAge: 18,
+      maxAge: 32,
+      noteBn: 'প্রতিরক্ষা ও আইনশৃঙ্খলা বাহিনীর বয়সসীমা নিজস্ব বিধি অনুযায়ী — সাধারণ ৩২-বছরের নিয়ম এখানে প্রযোজ্য নয়',
+      noteEn: 'Defence and law-enforcement age limits follow their own rules — the general 32-year rule does not apply here',
+      sourceBn: 'সরকারি চাকরিতে প্রবেশের বয়স ৩২ সংক্রান্ত অধ্যাদেশ (১৮ নভেম্বর ২০২৪) — প্রতিরক্ষা ও আইনশৃঙ্খলা বাদ',
+      sourceEn: 'Ordinance raising the govt entry age to 32 (18 Nov 2024) — defence and law enforcement excluded',
+    },
+  },
+
+  autonomous: {
+    slug: 'autonomous',
+    circularBn: 'স্বায়ত্তশাসিত প্রতিষ্ঠান নিয়োগ',
+    circularEn: 'Autonomous body recruitment',
+    statusBn: 'যাচাই হয়নি — প্রতিষ্ঠানভেদে বিজ্ঞপ্তি আলাদা',
+    statusEn: 'Not verified — circulars vary by institution',
+    circularSourceBn: 'এই পরীক্ষার যাচাইকৃত বিজ্ঞপ্তি এখনো সংগ্রহ হয়নি',
+    circularSourceEn: 'No verified circular collected for this exam yet',
+    age: {
+      minAge: 18,
+      maxAge: 32,
+      noteBn: 'প্রতিষ্ঠানভেদে ন্যূনতম বয়স আলাদা — নিজের পদের বিজ্ঞপ্তি দেখুন',
+      noteEn: 'Minimum age varies by institution — see your post’s circular',
+      sourceBn: 'সরকারি চাকরিতে প্রবেশের বয়স ৩২ সংক্রান্ত অধ্যাদেশ (১৮ নভেম্বর ২০২৪)',
+      sourceEn: 'Ordinance raising the govt entry age to 32 (18 Nov 2024)',
+    },
+  },
+
+  'private-ngo': {
+    slug: 'private-ngo',
+    circularBn: 'বেসরকারি / এনজিও নিয়োগ',
+    circularEn: 'Private / NGO recruitment',
+    statusBn: 'যাচাই হয়নি — প্রতিষ্ঠানভেদে বিজ্ঞপ্তি আলাদা',
+    statusEn: 'Not verified — circulars vary by institution',
+    circularSourceBn: 'এই পরীক্ষার যাচাইকৃত বিজ্ঞপ্তি এখনো সংগ্রহ হয়নি',
+    circularSourceEn: 'No verified circular collected for this exam yet',
+    age: {
+      minAge: 18,
+      maxAge: 32,
+      noteBn: 'বেসরকারি নিয়োগে বয়সসীমা প্রতিষ্ঠানভেদে আলাদা — নিজের পদের বিজ্ঞপ্তি দেখুন',
+      noteEn: 'Private-sector age limits vary by institution — see your post’s circular',
+      sourceBn: 'সাধারণ বয়সসীমা ১৮–৩২ — বেসরকারি প্রতিষ্ঠানের নিজস্ব নীতিমালা প্রযোজ্য',
+      sourceEn: 'General age window 18–32 — private institutions follow their own policies',
+    },
+  },
+
+  'it-professional': {
+    slug: 'it-professional',
+    circularBn: 'আইটি পেশাদার নিয়োগ',
+    circularEn: 'IT professional recruitment',
+    statusBn: 'যাচাই হয়নি — প্রস্তুতির পর্যায়ে',
+    statusEn: 'Not verified — in preparation',
+    circularSourceBn: 'এই পরীক্ষার যাচাইকৃত বিজ্ঞপ্তি এখনো সংগ্রহ হয়নি',
+    circularSourceEn: 'No verified circular collected for this exam yet',
+  },
+};
+
+export function jobUnitProfile(slug: string): JobProfile | null {
+  return JOB_UNIT_PROFILES[slug] ?? null;
+}
+
+export type JobAgeVerdict = 'too-young' | 'eligible' | 'too-old';
+
+export interface JobAgeResult {
+  years: number;
+  months: number;
+  verdict: JobAgeVerdict;
+}
+
+/** Age in whole years + remaining months between two dates. */
+export function jobAgeAt(birthDate: Date, asOf: Date): { years: number; months: number } | null {
+  if (Number.isNaN(birthDate.getTime()) || Number.isNaN(asOf.getTime())) return null;
+  if (birthDate.getTime() > asOf.getTime()) return null;
+  let years = asOf.getFullYear() - birthDate.getFullYear();
+  let months = asOf.getMonth() - birthDate.getMonth();
+  if (asOf.getDate() < birthDate.getDate()) months -= 1;
+  if (months < 0) {
+    years -= 1;
+    months += 12;
+  }
+  return { years, months };
+}
+
+/**
+ * Checks a birth date against an exam's age window, as of a reference
+ * date (defaults to today). The verdict is about the WINDOW only —
+ * the user still needs the circular's own cut-off date for a real
+ * application.
+ */
+export function checkJobAge(rule: JobAgeRule, birthDate: Date, asOf: Date = new Date()): JobAgeResult | null {
+  const age = jobAgeAt(birthDate, asOf);
+  if (!age) return null;
+  // Completed years decide: 32 years 11 months is still 32.
+  if (age.years < rule.minAge) return { ...age, verdict: 'too-young' };
+  if (age.years > rule.maxAge) return { ...age, verdict: 'too-old' };
+  return { ...age, verdict: 'eligible' };
+}

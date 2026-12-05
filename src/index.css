@@ -4690,6 +4690,303 @@ html[data-theme="dark"] .ev-admission-theme a {
 }
 
 /* ------------------------------------------------------------------ */
+/* Job template theme (5 Dec 2026, owner order 5 Dec 07:28): dark     */
+/* navy blue / slate grey corporate identity for ALL /bn/job/...      */
+/* pages, via className="ev-job-theme" on PageShell (JobHubPage       */
+/* only) so the rest of the site is untouched. A dark navy PAGE       */
+/* background would break the hub's hardcoded dark text (#142B3B),    */
+/* so — like the admission theme — the navy is carried by headings,   */
+/* links, badges and cards on a light slate surface. Header/footer    */
+/* brand chrome stays as-is. Theme + template layout only — no        */
+/* behavior or copy change.                                           */
+/* ------------------------------------------------------------------ */
+.ev-job-theme {
+  --heading: #1e3a5f;
+  --forest: #1e3a5f;
+  --forest-deep: #142a45;
+  background: #eef2f7;
+}
+.ev-job-theme h2 {
+  color: #1e3a5f;
+}
+.ev-job-theme .ev-card {
+  border-color: #cbd5e1;
+}
+.ev-job-theme a {
+  color: #1e3a5f;
+}
+html[data-theme="dark"] .ev-job-theme {
+  --heading: #9db8d6;
+  --forest: #5b8bc0;
+  --forest-deep: #9db8d6;
+  background: #101c2b;
+}
+html[data-theme="dark"] .ev-job-theme h2 {
+  color: #9db8d6;
+}
+html[data-theme="dark"] .ev-job-theme .ev-card {
+  border-color: #24384e;
+}
+html[data-theme="dark"] .ev-job-theme a {
+  color: #9db8d6;
+}
+
+/* Job template layout (5 Dec 2026). */
+.ev-job-template {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 16px;
+}
+.ev-source-line {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+.ev-job-note {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.ev-job-card-title {
+  margin: 0 0 4px;
+  font-size: 17px;
+  color: var(--heading);
+}
+.ev-job-card-subtitle {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.ev-job-note a {
+  font-weight: 700;
+}
+.ev-job-circular-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ev-job-circular-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.ev-job-circular-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+.ev-job-circular-label {
+  flex: 0 0 110px;
+  font-weight: 700;
+  color: var(--heading);
+}
+.ev-job-circular-value {
+  flex: 1 1 200px;
+}
+.ev-job-age-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.ev-job-age-label {
+  font-weight: 700;
+  color: var(--heading);
+}
+.ev-job-age-input {
+  padding: 8px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--text);
+  font-size: 15px;
+}
+.ev-job-age-button {
+  padding: 8px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #1e3a5f;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ev-job-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.ev-job-tab {
+  flex: 1;
+  padding: 10px 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--heading);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ev-job-tab-active {
+  background: #1e3a5f;
+  border-color: #1e3a5f;
+  color: #fff;
+}
+.ev-job-prep-list {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ev-job-salary-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.ev-job-salary-row {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.ev-job-salary-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+.ev-job-salary-post {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.ev-job-salary-pay {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.ev-job-trend-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.ev-job-trend-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.ev-job-trend-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  font-weight: 700;
+  color: var(--heading);
+}
+.ev-job-trend-value {
+  font-weight: 400;
+  color: var(--muted);
+}
+.ev-job-trend-years {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.ev-job-checklist {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ev-job-checklist-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  cursor: pointer;
+}
+.ev-job-checklist-label input {
+  margin-top: 3px;
+  accent-color: #1e3a5f;
+}
+
+/* Highlighted button system for link lists (5 Dec 2026, owner order
+   08:57): every link LIST on job + admission pages renders as navy
+   buttons, not plain text links with arrows. The whole button is the
+   link. No "→" in the labels. */
+.ev-job-nav-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+}
+.ev-job-nav-btn {
+  display: block;
+  padding: 12px 14px;
+  border: 1.5px solid #1e3a5f;
+  border-radius: 10px;
+  background: var(--card);
+  color: #1e3a5f;
+  text-decoration: none;
+  transition: background 120ms ease, color 120ms ease;
+}
+.ev-job-nav-btn:hover,
+.ev-job-nav-btn:focus-visible {
+  background: #1e3a5f;
+  color: #fff;
+  text-decoration: none;
+  outline: none;
+}
+.ev-job-nav-btn-title {
+  display: block;
+  font-weight: 700;
+  font-size: 15px;
+}
+.ev-job-nav-btn-desc {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 1.6;
+  opacity: 0.85;
+}
+.ev-job-nav-btn-meta {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  opacity: 0.75;
+}
+/* Whole-card link (5 Dec 2026): a Card whose only action is one link
+   becomes the link itself — the entire card is clickable. */
+a.ev-job-nav-card-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  border-radius: var(--radius);
+}
+a.ev-job-nav-card-link:hover,
+a.ev-job-nav-card-link:focus-visible {
+  outline: 2px solid #1e3a5f;
+  outline-offset: 2px;
+  text-decoration: none;
+}
+a.ev-job-nav-card-link .ev-card {
+  height: 100%;
+}
+html[data-theme="dark"] .ev-job-nav-btn {
+  border-color: #5b8bc0;
+  color: #9db8d6;
+}
+html[data-theme="dark"] .ev-job-nav-btn:hover,
+html[data-theme="dark"] .ev-job-nav-btn:focus-visible {
+  background: #1e3a5f;
+  border-color: #1e3a5f;
+  color: #fff;
+}
+
+/* ------------------------------------------------------------------ */
 /* English Course Day 3 (1 Dec 2026): conversation-first lesson UI.  */
 /* Listen button, Speak-and-See, Sentence Builder, dialogue bubbles. */
 /* ------------------------------------------------------------------ */

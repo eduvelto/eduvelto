@@ -415,13 +415,13 @@ export function AdmissionActions({ profile }: { profile: AdmissionUnitProfile | 
       </h2>
       <p style={{ margin: 0, display: 'flex', flexWrap: 'wrap', gap: 8 }}>
         <LinkButton to={bankHref} variant="primary">
-          {t({ bn: 'বিগত প্রশ্নব্যাংক →', en: 'Past question bank →' })}
+          {t({ bn: 'বিগত প্রশ্নব্যাংক', en: 'Past question bank' })}
         </LinkButton>
         <LinkButton to={mockHref} variant="accent">
-          {t({ bn: 'লাইভ মডেল টেস্ট →', en: 'Live model test →' })}
+          {t({ bn: 'লাইভ মডেল টেস্ট', en: 'Live model test' })}
         </LinkButton>
         <LinkButton to="/guides" variant="outline">
-          {t({ bn: 'সাবজেক্ট চয়েস গাইড →', en: 'Subject choice guide →' })}
+          {t({ bn: 'সাবজেক্ট চয়েস গাইড', en: 'Subject choice guide' })}
         </LinkButton>
       </p>
     </Card>

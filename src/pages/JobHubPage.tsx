@@ -36,6 +36,8 @@ import JobMockTab from '../components/JobMockTab';
 import JobModeSwitch from '../components/JobModeSwitch';
 import JobGrade1120Hub from './JobGrade1120Hub';
 import SuggestionPdfCard from '../components/SuggestionPdfCard';
+import { JobTemplate } from '../components/JobTemplate';
+import { JobNavButtons } from '../components/JobNavButtons';
 import JobPreviousAnalysis from '../components/JobPreviousAnalysis';
 import LoginWall from '../components/LoginWall';
 import { useLanguage, T } from '../i18n/LanguageContext';
@@ -162,17 +164,16 @@ function JobSubjectsTab({ def }: { def: JobExamDef }) {
       >
         {subjects.map((s, i) => (
           <Reveal key={s.slug} delayMs={Math.min(i, 5) * 60}>
-            <Card>
-              <div style={{ fontWeight: 700, color: '#142B3B', fontSize: 17 }}>{lang === 'bn' ? s.nameBn : s.nameEn}</div>
-              <p style={{ margin: '6px 0 10px', color: '#68747B', fontSize: 14 }}>
-                {s.marks !== null ? t({ bn: `${bnNum(s.marks)} নম্বর`, en: `${s.marks} marks` }) : t({ bn: 'নম্বর যাচাই হয়নি', en: 'Marks not verified' })}
-              </p>
-              <p style={{ margin: 0 }}>
-                <Link to={`/jobs/${def.slug}/subjects/${s.slug}`} style={{ fontWeight: 600 }}>
-                  {t({ bn: 'বিষয়টি দেখুন →', en: 'See this subject →' })}
-                </Link>
-              </p>
-            </Card>
+            {/* Whole-card link (5 Dec 2026, owner order): the subject
+                card IS the button — no plain "দেখুন →" text link. */}
+            <Link to={`/jobs/${def.slug}/subjects/${s.slug}`} className="ev-job-nav-card-link">
+              <Card>
+                <div style={{ fontWeight: 700, color: '#142B3B', fontSize: 17 }}>{lang === 'bn' ? s.nameBn : s.nameEn}</div>
+                <p style={{ margin: '6px 0 0', color: '#68747B', fontSize: 14 }}>
+                  {s.marks !== null ? t({ bn: `${bnNum(s.marks)} নম্বর`, en: `${s.marks} marks` }) : t({ bn: 'নম্বর যাচাই হয়নি', en: 'Marks not verified' })}
+                </p>
+              </Card>
+            </Link>
           </Reveal>
         ))}
       </div>
@@ -219,7 +220,7 @@ function JobHubResultsTab({ def }: { def: JobExamDef }) {
           </p>
           <p style={{ margin: 0 }}>
             <Link to="/login" state={back} style={{ fontWeight: 600 }}>
-              {t({ bn: 'লগইন করুন →', en: 'Log in →' })}
+              {t({ bn: 'লগইন করুন', en: 'Log in' })}
             </Link>
           </p>
         </Card>
@@ -247,7 +248,7 @@ function JobHubResultsTab({ def }: { def: JobExamDef }) {
           </p>
           <p style={{ margin: 0 }}>
             <Link to="/jobs/common" style={{ fontWeight: 600 }}>
-              {t({ bn: 'কমন প্রস্তুতি দেখুন →', en: 'See common preparation →' })}
+              {t({ bn: 'কমন প্রস্তুতি দেখুন', en: 'See common preparation' })}
             </Link>
           </p>
         </Card>
@@ -265,7 +266,7 @@ function JobHubResultsTab({ def }: { def: JobExamDef }) {
                 {t({ bn: `${typeof a.score === 'number' ? a.score : 0} / ${typeof a.totalMarks === 'number' ? a.totalMarks : 0} নম্বর · ${typeof a.correctCount === 'number' ? a.correctCount : 0}টি সঠিক · ${typeof a.wrongCount === 'number' ? a.wrongCount : 0}টি ভুল`, en: `${typeof a.score === 'number' ? a.score : 0} / ${typeof a.totalMarks === 'number' ? a.totalMarks : 0} marks · ${typeof a.correctCount === 'number' ? a.correctCount : 0} correct · ${typeof a.wrongCount === 'number' ? a.wrongCount : 0} wrong` })}
               </span>
               <Link to={`/jobs/result/${a.docId}`} style={{ fontWeight: 600 }}>
-                {t({ bn: 'ফলাফল দেখুন →', en: 'See result →' })}
+                {t({ bn: 'ফলাফল দেখুন', en: 'See result' })}
               </Link>
             </div>
           </Card>
@@ -385,7 +386,7 @@ export default function JobHubPage() {
   const tabHref = (s: JobTabSlug) => (s === 'home' ? `/jobs/${def.slug}` : `/jobs/${def.slug}/${s}`);
 
   return (
-    <PageShell titleBn={def.bn} titleEn={def.en} wide hideTitle maxWidth={1240}>
+    <PageShell titleBn={def.bn} titleEn={def.en} wide hideTitle maxWidth={1240} className="ev-job-theme">
       <p style={{ margin: '0 0 12px' }}>
         <Link to="/jobs" style={{ fontWeight: 600 }}>
           {t({ bn: '← চাকরির প্রস্তুতি', en: '← Job Preparation' })}
@@ -455,6 +456,13 @@ export default function JobHubPage() {
       {/* Phase 3 (25 Nov 2026): ৳149 suggestion-PDF card — UI-only
           until verified content exists (sales gate in lib/orders.ts). */}
       <SuggestionPdfCard examName={def.bn} />
+      {/* NEW job template (5 Dec 2026) — circular status + age
+          calculator + 3-step prep + salary & grade + trend + digest +
+          document checklist. Home tab only; all current content below
+          stays untouched. */}
+      {activeTab === 'home' ? (
+        <JobTemplate slug={def.slug} examBn={def.bn} examEn={def.en} />
+      ) : null}
 
       {activeTab === 'home' ? (
         def.slug === 'grade-11-20' ? (
@@ -483,7 +491,7 @@ export default function JobHubPage() {
               {def.officialUrl ? (
                 <p style={{ margin: '12px 0 0' }}>
                   <a href={def.officialUrl} target="_blank" rel="noreferrer" style={{ fontWeight: 600 }}>
-                    {t({ bn: def.officialLinkBn ?? 'সর্বশেষ বিজ্ঞপ্তি দেখুন →', en: def.officialLinkEn ?? 'See the latest circular →' })}
+                    {t({ bn: def.officialLinkBn ?? 'সর্বশেষ বিজ্ঞপ্তি দেখুন', en: def.officialLinkEn ?? 'See the latest circular' })}
                   </a>
                 </p>
               ) : (
@@ -559,7 +567,7 @@ export default function JobHubPage() {
                       {t({ bn: 'এই পরীক্ষায় কোন কোন বিষয় আছে, তা আগে দেখে নিন।', en: 'First see which subjects this exam covers.' })}
                     </p>
                     <Link to={tabHref('subjects')} style={{ fontWeight: 600 }}>
-                      {t({ bn: 'বিষয় দেখুন →', en: 'See subjects →' })}
+                      {t({ bn: 'বিষয় দেখুন', en: 'See subjects' })}
                     </Link>
                   </Card>
                 </Reveal>
@@ -573,7 +581,7 @@ export default function JobHubPage() {
                       {t({ bn: 'একটি টপিক শেষ করে পরেরটিতে যান — সহজ প্রশ্ন দিয়ে শুরু হবে।', en: 'Finish one topic, then move to the next — starting with easy questions.' })}
                     </p>
                     <Link to={tabHref('practice')} style={{ fontWeight: 600 }}>
-                      {t({ bn: 'অনুশীলন দেখুন →', en: 'See practice →' })}
+                      {t({ bn: 'অনুশীলন দেখুন', en: 'See practice' })}
                     </Link>
                   </Card>
                 </Reveal>
@@ -591,14 +599,14 @@ export default function JobHubPage() {
                     {def.slug === 'bcs' ? (
                       <>
                         <Link to="/jobs/bcs/practice/english" style={{ fontWeight: 600 }}>
-                          {t({ bn: 'BCS English অনুশীলন দেখুন →', en: 'See BCS English practice →' })}
+                          {t({ bn: 'BCS English অনুশীলন দেখুন', en: 'See BCS English practice' })}
                         </Link>
                         <br />
                         {/* Phase 4: Daily 5-Question Free Quiz lives on
                             the homepage (#daily-quiz) — no login, same
                             35 verified questions, practice only. */}
                         <Link to="/#daily-quiz" style={{ fontWeight: 600 }}>
-                          {t({ bn: 'প্রতিদিনের ফ্রি কুইজ খেলুন →', en: 'Play the daily free quiz →' })}
+                          {t({ bn: 'প্রতিদিনের ফ্রি কুইজ খেলুন', en: 'Play the daily free quiz' })}
                         </Link>
                       </>
                     ) : null}
@@ -621,21 +629,19 @@ export default function JobHubPage() {
                         en: `Draft questions — with answers and explanations, no login. Human verification is in progress; answers may be wrong.`,
                       })}
                     </p>
-                    <Link to="/jobs/practice-drafts" style={{ fontWeight: 600 }}>
-                      {t({ bn: 'অনুশীলন শুরু করুন →', en: 'Start practice →' })}
-                    </Link>
-                    {practiceGroups.length > 0 ? (
-                      <p style={{ margin: '10px 0 0', color: 'var(--muted)', fontSize: 14, lineHeight: 1.9 }}>
-                        {practiceGroups.map((g, i) => (
-                          <span key={g.slug}>
-                            {i > 0 ? ' · ' : null}
-                            <Link to={practiceGroupPath(g.slug, 'job', practiceLang)} style={{ fontWeight: 600 }}>
-                              {t({ bn: g.subjectBn, en: g.subjectEn })}
-                            </Link>
-                          </span>
-                        ))}
-                      </p>
-                    ) : null}
+                    {/* Highlighted buttons (5 Dec 2026, owner order):
+                        the practice links are a button list, not a
+                        "·"-separated plain-text list. */}
+                    <JobNavButtons
+                      items={[
+                        { to: '/jobs/practice-drafts', bn: 'অনুশীলন শুরু করুন', en: 'Start practice' },
+                        ...practiceGroups.map((g) => ({
+                          to: practiceGroupPath(g.slug, 'job', practiceLang),
+                          bn: g.subjectBn,
+                          en: g.subjectEn,
+                        })),
+                      ]}
+                    />
                   </Card>
                 </Reveal>
               </div>
@@ -670,7 +676,7 @@ export default function JobHubPage() {
                           ? t({ bn: `মক প্রকাশিত হয়েছে — আসল ধরনে মক দেওয়া যাবে।`, en: `Mock(s) published — take them in the real pattern.` })
                           : t({ bn: 'এখনো কোনো মক প্রকাশিত হয়নি — মক চালু হলে আসল ধরনে মক দেওয়া যাবে।', en: 'No mock is published yet — once mocks run, they will follow the real pattern.' })}                    </p>
                     <Link to={tabHref('mocks')} style={{ fontWeight: 600 }}>
-                      {t({ bn: 'মক টেস্ট দেখুন →', en: 'See mock tests →' })}
+                      {t({ bn: 'মক টেস্ট দেখুন', en: 'See mock tests' })}
                     </Link>
                   </Card>
                 </Reveal>
@@ -694,7 +700,7 @@ export default function JobHubPage() {
                           : t({ bn: 'এখনো কোনো মডেল টেস্ট প্রকাশিত হয়নি।', en: 'No model test is published yet.' })}                    </p>
                     {publishedMocks !== null && publishedMocks.length > 0 ? (
                       <Link to={tabHref('mocks')} style={{ fontWeight: 600 }}>
-                        {t({ bn: 'মক টেস্ট দেখুন →', en: 'See mock tests →' })}
+                        {t({ bn: 'মক টেস্ট দেখুন', en: 'See mock tests' })}
                       </Link>
                     ) : null}
                   </Card>
@@ -706,26 +712,21 @@ export default function JobHubPage() {
                     </div>
                     <p style={{ margin: '6px 0 10px', color: 'var(--muted)', fontSize: 14, lineHeight: 1.7 }}>
                       {t({ bn: 'পরিকল্পনা: প্রতি সপ্তাহে ১টি পূর্ণ মক — চক্রাকারে:', en: 'Plan: one full mock every week — rotating:' })}                    </p>
-                    <p style={{ margin: '0 0 10px', color: 'var(--muted-ivory)', fontSize: 14, lineHeight: 1.9 }}>
-                      {WEEKLY_MOCK_CYCLE.map((s, i) => {
+                    {/* Highlighted buttons (5 Dec 2026, owner order):
+                        the weekly cycle is a button list, not a
+                        "→"-separated plain-text list. */}
+                    <JobNavButtons
+                      items={WEEKLY_MOCK_CYCLE.flatMap((s) => {
                         const cyc = jobExamBySlug(s);
-                        if (!cyc) return null;
-                        return (
-                          <span key={cyc.slug}>
-                            {i > 0 ? ' → ' : ''}
-                            <Link to={`/jobs/${cyc.slug}`} style={{ fontWeight: 600 }}>
-                              {t({ bn: cyc.bn, en: cyc.en })}
-                            </Link>
-                          </span>
-                        );
+                        return cyc ? [{ to: `/jobs/${cyc.slug}`, bn: cyc.bn, en: cyc.en }] : [];
                       })}
-                    </p>
+                    />
                     <p style={{ margin: '0 0 10px', color: 'var(--muted)', fontSize: 14, lineHeight: 1.7 }}>
                       {t({ bn: 'মক চালু হলে ফলাফল ও দুর্বল টপিকের বিশ্লেষণ দেখাবে। কোনো র‍্যাংক বা লিডারবোর্ড নেই — সার্ভার-যাচাই ছাড়া প্রতিযোগিতার নম্বর দেখানো হয় না।', en: 'Once mocks run, results and weak-topic analysis will show. There is no rank or leaderboard — competitive scores are never shown without server-side verification.' })}
                     </p>
-                    <Link to="/jobs/common" style={{ fontWeight: 600 }}>
-                      {t({ bn: 'কমন প্রস্তুতি দেখুন →', en: 'See common preparation →' })}
-                    </Link>
+                    <JobNavButtons
+                      items={[{ to: '/jobs/common', bn: 'কমন প্রস্তুতি দেখুন', en: 'See common preparation' }]}
+                    />
                   </Card>
                 </Reveal>
               </div>
@@ -740,7 +741,7 @@ export default function JobHubPage() {
                     en: 'You need to sign in to take timed mocks and model tests — ',
                   })}
                   <Link to="/login" state={back} style={{ fontWeight: 600 }}>
-                    {t({ bn: 'লগইন করুন →', en: 'Sign in →' })}
+                    {t({ bn: 'লগইন করুন', en: 'Sign in' })}
                   </Link>
                 </p>
               ) : null}
@@ -838,20 +839,20 @@ export default function JobHubPage() {
                   {el.bn === 'ভাইভা প্রস্তুতি' ? (
                     <p style={{ margin: 0 }}>
                       <LinkButton to="/jobs/viva" variant="accent">
-                        {t({ bn: 'ভাইভা প্রস্তুতি পড়ুন →', en: 'Read viva preparation →' })}
+                        {t({ bn: 'ভাইভা প্রস্তুতি পড়ুন', en: 'Read viva preparation' })}
                       </LinkButton>
                     </p>
                   ) : el.bn === 'সিলেবাস কভারেজ' && subjects.length > 0 ? (
                     <p style={{ margin: 0 }}>
                       <Link to={tabHref('subjects')} style={{ fontWeight: 600 }}>
-                        {t({ bn: 'বিষয় তালিকা দেখুন →', en: 'See the subject list →' })}
+                        {t({ bn: 'বিষয় তালিকা দেখুন', en: 'See the subject list' })}
                       </Link>
                     </p>
                   ) : el.bn === 'টপিকভিত্তিক MCQ ব্যাংক' && def.slug === 'bcs' ? (
                     <>
                       <p style={{ margin: 0 }}>
                         <LinkButton to="/jobs/bcs/practice/english" variant="accent">
-                          {t({ bn: 'BCS English অনুশীলন দেখুন →', en: 'See BCS English practice →' })}
+                          {t({ bn: 'BCS English অনুশীলন দেখুন', en: 'See BCS English practice' })}
                         </LinkButton>
                       </p>
                       <p style={{ margin: '10px 0 0', color: 'var(--muted)', fontSize: 13 }}>
@@ -861,7 +862,7 @@ export default function JobHubPage() {
                   ) : el.bn === 'পূর্ণাঙ্গ মক টেস্ট' && publishedMocks !== null && publishedMocks.length > 0 ? (
                     <p style={{ margin: 0 }}>
                       <Link to={tabHref('mocks')} style={{ fontWeight: 600 }}>
-                        {t({ bn: 'মক টেস্ট দেখুন →', en: 'See mock tests →' })}
+                        {t({ bn: 'মক টেস্ট দেখুন', en: 'See mock tests' })}
                       </Link>
                     </p>
                   ) : (
@@ -889,7 +890,7 @@ export default function JobHubPage() {
               </p>
               <p style={{ margin: '12px 0 0' }}>
                 <LinkButton to="/jobs/common" variant="accent">
-                  {t({ bn: 'কমন প্রস্তুতি দেখুন →', en: 'See common preparation →' })}
+                  {t({ bn: 'কমন প্রস্তুতি দেখুন', en: 'See common preparation' })}
                 </LinkButton>
               </p>
             </Card>
@@ -925,7 +926,7 @@ export default function JobHubPage() {
               </p>
               <p style={{ margin: 0 }}>
                 <Link to="/jobs/common" style={{ fontWeight: 600 }}>
-                  {t({ bn: 'কমন প্রস্তুতি দেখুন →', en: 'See common preparation →' })}
+                  {t({ bn: 'কমন প্রস্তুতি দেখুন', en: 'See common preparation' })}
                 </Link>
               </p>
             </Card>
@@ -943,7 +944,7 @@ export default function JobHubPage() {
             </p>
             <p style={{ margin: 0 }}>
               <Link to="/jobs/common" style={{ fontWeight: 600 }}>
-                {t({ bn: 'কমন প্রস্তুতি দেখুন →', en: 'See common preparation →' })}
+                {t({ bn: 'কমন প্রস্তুতি দেখুন', en: 'See common preparation' })}
               </Link>
             </p>
           </Card>

@@ -276,7 +276,7 @@ export function JobCard({ def, delayMs = 0 }: { def: JobExamDef; delayMs?: numbe
               minHeight: 40,
             }}
           >
-            {t({ bn: 'কাঠামো দেখুন →', en: 'View structure →' })}
+            {t({ bn: 'কাঠামো দেখুন', en: 'View structure' })}
           </span>
         </div>
       </Link>
@@ -344,7 +344,7 @@ export function CommonPrepCard({ delayMs = 0 }: { delayMs?: number }) {
               minHeight: 40,
             }}
           >
-            {t({ bn: 'কাঠামো দেখুন →', en: 'View structure →' })}
+            {t({ bn: 'কাঠামো দেখুন', en: 'View structure' })}
           </span>
         </div>
       </Link>

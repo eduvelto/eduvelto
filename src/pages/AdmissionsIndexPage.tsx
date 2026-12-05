@@ -13,6 +13,7 @@
 import { Link } from 'react-router-dom';
 import { PageShell } from '../components/PageShell';
 import { Card, Chip, LinkButton } from '../components/ui';
+import { JobNavButtons } from '../components/JobNavButtons';
 import { useLanguage } from '../i18n/LanguageContext';
 import AdmissionModeSwitch from '../components/AdmissionModeSwitch';
 import SuggestionPdfCard from '../components/SuggestionPdfCard';
@@ -73,19 +74,19 @@ export default function AdmissionsIndexPage() {
 
       <p style={{ marginTop: 20 }}>
         <LinkButton to={NU_DASHBOARD_ROUTE} variant="primary">
-          {t({ bn: 'আমার ভর্তি ড্যাশবোর্ড', en: 'My admission dashboard' })} →
+          {t({ bn: 'আমার ভর্তি ড্যাশবোর্ড', en: 'My admission dashboard' })}
         </LinkButton>{' '}
         {/* Job & Admission Prep (owner order 28 Nov 2026, 10:23): the
             free quiz is the competition engine — linked from the
             admission hub too, not just from /jobs. */}
         <LinkButton to="/free-quiz" variant="accent">
-          {t({ bn: 'ফ্রি কুইজ প্রতিযোগিতা →', en: 'Free quiz competition →' })}
+          {t({ bn: 'ফ্রি কুইজ প্রতিযোগিতা', en: 'Free quiz competition' })}
         </LinkButton>{' '}
         {/* Practice drafts (owner order 29 Nov 2026, "sob live koro"):
             the full Admission draft bank (977) as PRACTICE — login-free,
             never Verified. */}
         <LinkButton to="/admissions/practice-drafts" variant="primary">
-          {t({ bn: 'অনুশীলন প্রশ্ন (খসড়া) →', en: 'Practice questions (drafts) →' })}
+          {t({ bn: 'অনুশীলন প্রশ্ন (খসড়া)', en: 'Practice questions (drafts)' })}
         </LinkButton>
       </p>
 
@@ -107,7 +108,7 @@ export default function AdmissionsIndexPage() {
             })}
           </p>
           <LinkButton to={NU_HUB_ROUTE} variant="accent">
-            {t({ bn: 'প্রস্তুতি শুরু করুন', en: 'Start preparing' })} →
+            {t({ bn: 'প্রস্তুতি শুরু করুন', en: 'Start preparing' })}
           </LinkButton>
         </Card>
         {ADMISSION_STRUCTURE.map((inst) => (
@@ -115,25 +116,27 @@ export default function AdmissionsIndexPage() {
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
               <strong style={{ fontSize: 16, color: 'var(--heading)' }}>{t({ bn: inst.bn, en: inst.en })}</strong>
             </div>
-            <div style={{ marginTop: 10, display: 'grid', gap: 8 }}>
-              {inst.units.map((unit) => (
-                <div key={unit.slug} style={{ borderTop: '1px solid var(--hatch-widget-border)', paddingTop: 8 }}>
-                  <Link to={`/admissions/${inst.slug}/${unit.slug}`} style={{ fontWeight: 600 }}>
-                    {t({ bn: unit.bn, en: unit.en })} →
-                  </Link>
-                  <p style={{ margin: '4px 0 0', fontSize: 13, lineHeight: 1.7, color: 'var(--ink-soft)' }}>
-                    {t({
-                      bn: `বিষয়: ${unit.subjectsBn.join(' • ')}`,
-                      en: `Subjects: ${unit.subjectsEn.join(' • ')}`,
-                    })}
-                  </p>
-                  <p style={{ margin: '2px 0 0', fontSize: 13, color: 'var(--muted-ivory)' }}>
-                    {unit.patternStatus === 'verified'
-                      ? t({ bn: 'ধরন যাচাইকৃত ✓ — অফিসিয়াল সার্কুলার অনুযায়ী', en: 'Pattern verified ✓ — per the official circular' })
-                      : t({ bn: 'ধরন এখনো যাচাই হয়নি', en: 'Pattern not verified yet' })}
-                  </p>
-                </div>
-              ))}
+            <div style={{ marginTop: 10 }}>
+              {/* Highlighted buttons (5 Dec 2026, owner order): the unit
+                  list is a button list, not plain text links with
+                  arrows — the whole button is clickable. */}
+              <JobNavButtons
+                items={inst.units.map((unit) => ({
+                  to: `/admissions/${inst.slug}/${unit.slug}`,
+                  bn: unit.bn,
+                  en: unit.en,
+                  descBn: `বিষয়: ${unit.subjectsBn.join(' • ')}`,
+                  descEn: `Subjects: ${unit.subjectsEn.join(' • ')}`,
+                  metaBn:
+                    unit.patternStatus === 'verified'
+                      ? 'ধরন যাচাইকৃত ✓ — অফিসিয়াল সার্কুলার অনুযায়ী'
+                      : 'ধরন এখনো যাচাই হয়নি',
+                  metaEn:
+                    unit.patternStatus === 'verified'
+                      ? 'Pattern verified ✓ — per the official circular'
+                      : 'Pattern not verified yet',
+                }))}
+              />
             </div>
           </Card>
         ))}

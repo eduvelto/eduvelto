@@ -11,8 +11,8 @@
 // state (TAB_EMPTY.previous copy, reused verbatim). It never
 // manufactures a historical trend and never shows a "% chance".
 
-import { Link } from 'react-router-dom';
 import { Card, LinkButton, Reveal } from './ui';
+import { JobNavButtons } from './JobNavButtons';
 import { useLanguage } from '../i18n/LanguageContext';
 import { LEVEL_C_LABEL, ANALYSIS_NOTICE } from '../lib/jobTopicAnalytics';
 
@@ -36,14 +36,14 @@ export default function JobPreviousAnalysis({ examSlug }: { examSlug: string }) 
             en: 'What is here: syllabus-based subject-wise MCQ practice, difficulty-balanced model tests, written practice. What is not here: previous-question trends, any "frequently asked" claim, any probability number.',
           })}
         </p>
-        <p style={{ margin: '12px 0 0', display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+        <div style={{ margin: '12px 0 0', display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center' }}>
           <LinkButton to="/jobs/common" variant="accent">
-            {t({ bn: 'কমন প্রস্তুতি দেখুন →', en: 'See common preparation →' })}
+            {t({ bn: 'কমন প্রস্তুতি দেখুন', en: 'See common preparation' })}
           </LinkButton>
-          <Link to={`/jobs/${examSlug}/written`} style={{ fontWeight: 600, alignSelf: 'center' }}>
-            {t({ bn: 'লিখিত প্রস্তুতি →', en: 'Written preparation →' })}
-          </Link>
-        </p>
+          <JobNavButtons
+            items={[{ to: `/jobs/${examSlug}/written`, bn: 'লিখিত প্রস্তুতি', en: 'Written preparation' }]}
+          />
+        </div>
       </Card>
     </Reveal>
   );

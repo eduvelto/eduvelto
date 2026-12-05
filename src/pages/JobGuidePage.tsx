@@ -22,6 +22,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { PageShell } from '../components/PageShell';
 import { AlertBox, Card, Chip, LinkButton, Reveal } from '../components/ui';
+import { JobNavButtons } from '../components/JobNavButtons';
 import { useLanguage, type LangEntry } from '../i18n/LanguageContext';
 import {
   JOB_CAREER_ITEMS,
@@ -344,23 +345,18 @@ export default function JobGuidePage({ kind }: { kind: GuideKind }) {
         </h2>
       </Reveal>
       <Reveal>
-        <Card>
-          <ol style={{ margin: 0, paddingLeft: 22 }}>
-            {items.map((item, i) => (
-              <li key={item.slug} style={{ marginBottom: i === items.length - 1 ? 0 : 10, lineHeight: 1.6 }}>
-                <a href={`#${item.slug}`} style={{ fontWeight: 700, fontSize: 15 }}>
-                  {t({ bn: item.titleBn, en: item.titleEn })}
-                </a>{' '}
-                <span style={{ color: 'var(--muted)', fontSize: 13 }}>
-                  {t({ bn: `${item.readMinutes} মিনিট`, en: `${item.readMinutes} min` })}
-                </span>{' '}
-                <a href={`#${item.slug}`} style={{ fontSize: 13, fontWeight: 600 }}>
-                  {t({ bn: 'পড়া শুরু করুন →', en: 'Start reading →' })}
-                </a>
-              </li>
-            ))}
-          </ol>
-        </Card>
+        {/* Contents as highlighted buttons (5 Dec 2026, owner order):
+            the guide list is a button list, not plain text links
+            with arrows — the whole button is clickable. */}
+        <JobNavButtons
+          items={items.map((item) => ({
+            to: `#${item.slug}`,
+            bn: item.titleBn,
+            en: item.titleEn,
+            metaBn: `${item.readMinutes} মিনিট`,
+            metaEn: `${item.readMinutes} min`,
+          }))}
+        />
       </Reveal>
 
       {/* The reading items. */}
