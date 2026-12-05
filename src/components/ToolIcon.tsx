@@ -1210,6 +1210,14 @@ export const TOOL_ICON_BY_SLUG: Record<string, ToolIconName> = {
   'extract-numbers': 'hash',
   'strip-html-tags': 'code',
   'text-repeater': 'dupLines',
+  // PrintxPDF developer batch (6 Dec 2026, overnight build).
+  'http-status-codes': 'globe',
+  'chmod-calculator': 'key',
+  'user-agent-parser': 'scanText',
+  'url-parser': 'link',
+  'curl-to-fetch': 'braces',
+  'gitignore-generator': 'doc',
+  'unicode-inspector': 'translate',
   // GENERATED TOOLS (tools-generator) — BEGIN
   'percentage-calculator': 'tagPercent',
   'vat-calculator': 'receipt',

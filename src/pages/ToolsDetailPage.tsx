@@ -449,6 +449,14 @@ import { ExtractUrlsTool } from './tools/ExtractUrlsTool';
 import { ExtractNumbersTool } from './tools/ExtractNumbersTool';
 import { StripHtmlTagsTool } from './tools/StripHtmlTagsTool';
 import { TextRepeaterTool } from './tools/TextRepeaterTool';
+// PrintxPDF developer batch (6 Dec 2026, overnight build): 7 tools.
+import { HttpStatusCodesTool } from './tools/HttpStatusCodesTool';
+import { ChmodCalculatorTool } from './tools/ChmodCalculatorTool';
+import { UserAgentParserTool } from './tools/UserAgentParserTool';
+import { UrlParserTool } from './tools/UrlParserTool';
+import { CurlToFetchTool } from './tools/CurlToFetchTool';
+import { GitignoreGeneratorTool } from './tools/GitignoreGeneratorTool';
+import { UnicodeInspectorTool } from './tools/UnicodeInspectorTool';
 // Generated tools (tools-generator, 2 Dec 2026): spec-driven tools render
 // through ONE shared component — no per-tool import or registry entry.
 // The dispatch below falls back to it for any spec slug.
@@ -882,6 +890,14 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   'extract-numbers': ExtractNumbersTool,
   'strip-html-tags': StripHtmlTagsTool,
   'text-repeater': TextRepeaterTool,
+  // PrintxPDF developer batch (6 Dec 2026, overnight build).
+  'http-status-codes': HttpStatusCodesTool,
+  'chmod-calculator': ChmodCalculatorTool,
+  'user-agent-parser': UserAgentParserTool,
+  'url-parser': UrlParserTool,
+  'curl-to-fetch': CurlToFetchTool,
+  'gitignore-generator': GitignoreGeneratorTool,
+  'unicode-inspector': UnicodeInspectorTool,
 };
 
 const gridStyle: CSSProperties = {

@@ -1,0 +1,107 @@
+// Eduvelto — URL parser (Developer batch, 6 Dec 2026,
+// PrintxPDF replication).
+//
+// Breaks a URL into its protocol, host, port, path, query parameters and
+// fragment, with every parameter decoded in a table. Uses the browser's
+// own URL rules (the URL API), so the result is what a browser would
+// actually request. Pure logic, unit-testable in Node.
+
+export interface UrlQueryParam {
+  name: string;
+  value: string;
+}
+
+export interface ParsedUrl {
+  input: string;
+  /** True when no scheme was typed and https:// was assumed. */
+  assumedScheme: boolean;
+  protocol: string;
+  username: string;
+  password: string;
+  hostname: string;
+  host: string;
+  port: string;
+  /** The protocol default (443 for https, 80 for http) when no port is given. */
+  defaultPort: string;
+  pathname: string;
+  search: string;
+  params: UrlQueryParam[];
+  fragment: string;
+}
+
+const DEFAULT_PORTS: Record<string, string> = {
+  'https:': '443',
+  'http:': '80',
+  'ftp:': '21',
+  'ws:': '80',
+  'wss:': '443',
+};
+
+function tryParse(text: string): URL | null {
+  try {
+    return new URL(text);
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Parse a URL. A bare address with no scheme is read as https://
+ * (and that is reported via assumedScheme). Returns null when the text
+ * is not a URL even with https:// added.
+ */
+export function parseUrl(raw: string): ParsedUrl | null {
+  const input = raw.trim();
+  if (input.length === 0) return null;
+  let url = tryParse(input);
+  let assumedScheme = false;
+  if (!url) {
+    url = tryParse(`https://${input}`);
+    assumedScheme = true;
+  }
+  if (!url) return null;
+  const params: UrlQueryParam[] = [];
+  url.searchParams.forEach((value, name) => {
+    params.push({ name, value });
+  });
+  return {
+    input,
+    assumedScheme,
+    protocol: url.protocol,
+    username: url.username,
+    password: url.password,
+    hostname: url.hostname,
+    host: url.host,
+    port: url.port,
+    defaultPort: url.port === '' ? DEFAULT_PORTS[url.protocol] ?? '' : '',
+    pathname: url.pathname,
+    search: url.search,
+    params,
+    fragment: url.hash.startsWith('#') ? url.hash.slice(1) : url.hash,
+  };
+}
+
+function csvCell(value: string): string {
+  return /[",\n]/.test(value) ? `"${value.replace(/"/g, '""')}"` : value;
+}
+
+/** CSV export of the parts table plus one row per query parameter. */
+export function urlPartsToCsv(parts: ParsedUrl): string {
+  const lines = ['part,value'];
+  const rows: Array<[string, string]> = [
+    ['protocol', parts.protocol],
+    ['username', parts.username],
+    ['host', parts.host],
+    ['port', parts.port === '' ? parts.defaultPort : parts.port],
+    ['path', parts.pathname],
+    ['query', parts.search],
+    ['fragment', parts.fragment],
+  ];
+  for (const [part, value] of rows) {
+    lines.push(`${part},${csvCell(value)}`);
+  }
+  for (const p of parts.params) {
+    lines.push(`param:${p.name},${csvCell(p.value)}`);
+  }
+  return lines.join('\n');
+}
