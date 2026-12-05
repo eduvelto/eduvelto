@@ -58,6 +58,7 @@ import { verifiedAnswerBySlug } from './verifiedAnswers';
 import { practiceGroupBySlug } from './practiceGroupSeo';
 import { newsBySlug } from './news';
 import { serviceBySlug } from './services';
+import { STORE_BDT, STORE_PRODUCTS } from './store';
 import { routeSeoForLang, toolMetaForLang, TOOL_DESC_SUFFIX, TOOLS_CRUMB } from './toolsMetaI18n';
 import { isPhasedLang } from '../i18n/phasedStrings';
 import { bnEn } from '../i18n/strings';
@@ -991,19 +992,24 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
       'Exam suggestion and model test PDFs — content verification is in progress. No PDF is for sale yet; once verified, you will be able to order from here.',
     crumbEn: 'Suggestion PDFs',
   },
-  // Digital Store (owner order 29 Nov 2026, 06:32): the 4 Gumroad
-  // products sold in BDT — bKash/Nagad TrxID verify + download
-  // (PDF only; the CSVs stay on Gumroad). /digital-products
-  // 301-redirects here (see functions/[[path]].js). Eduvelto's
-  // own tools and questions stay free.
+  // Digital Store (owner order 29 Nov 2026, 06:32): paid digital
+  // products sold in BDT — bKash/Nagad TrxID verify + download.
+  // /digital-products 301-redirects here (see
+  // functions/[[path]].js). Eduvelto's own tools and questions
+  // stay free. Store SEO (5 Dec 2026, owner order 5 Dec 07:35 —
+  // the sellable Job + Admission PDFs first): the meta leads with
+  // the 20 sellable question banks (p10 Primary 720 + the 14 MCQ
+  // banks + the 5 written banks, every one ৳150); the other 6
+  // products run from ৳49. Prices as listed in lib/store.ts —
+  // nothing invented, no verification label, no competitor name.
   '/store': {
-    title: 'ডিজিটাল স্টোর — BCS, ব্যাংক ও ভর্তি প্রস্তুতি | Eduvelto',
+    title: 'ডিজিটাল স্টোর — চাকরি ও ভর্তি প্রশ্নব্যাংক ৳১৫০ | Eduvelto',
     description:
-      'পেইড ডিজিটাল প্রোডাক্ট — বিসিএস ইংরেজি প্রশ্নব্যাংক ৳১৪৯, ১,০০০ ইংরেজি শব্দ ৳৭৯, ৯০ দিনের স্টাডি প্ল্যানার ৳৪৯, ১০০ ChatGPT প্রম্পট ৳৪৯। বিকাশ/নগদে টাকায় কিনুন — পেমেন্ট করে TrxID দিন, PDF ডাউনলোড করুন; আন্তর্জাতিক ক্রেতাদের জন্য Gumroad (USD)। Eduvelto-র টুল ও প্রশ্ন সম্পূর্ণ ফ্রি।',
+      'চাকরি ও ভর্তি ২০টি প্রশ্নব্যাংক — প্রাইমারি, বিসিএস, ব্যাংক, NTRCA, DU, মেডিকেলসহ — প্রতিটি ৳১৫০। বিকাশ/নগদে কিনে PDF ডাউনলোড করুন। আরও প্রোডাক্ট ৳৪৯ থেকে।',
     crumb: 'ডিজিটাল স্টোর',
-    titleEn: 'Digital Store — BCS, Bank & Admission Prep | Eduvelto',
+    titleEn: 'Digital Store — Job & Admission Question Banks | Eduvelto',
     descriptionEn:
-      'Paid digital products — BCS English question bank ৳149, 1,000 English words ৳79, 90-day study planner ৳49, 100 ChatGPT prompts ৳49. Pay in taka with bKash/Nagad — pay, enter the TrxID, download the PDF; international buyers pay in USD on Gumroad. Eduvelto’s tools and questions are completely free.',
+      '20 job & admission question banks at ৳150 each — Primary, BCS, Bank, NTRCA, DU, Medical. Pay with bKash/Nagad and download the PDF. More products from ৳49.',
     crumbEn: 'Digital Store',
   },
   // Phase 2 (25 Nov 2026): canonical URL is /privacy-policy; the old
@@ -5621,6 +5627,33 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
         url: `${SITE_URL}/opportunities/${o.docId}`,
       })),
     });
+  }
+  if (path === '/store') {
+    // Product JSON-LD (5 Dec 2026, store SEO — owner order 5 Dec
+    // 07:35, the 20 sellable Job + Admission PDFs first): one
+    // Product per store product, built from the same STORE_PRODUCTS
+    // + STORE_BDT the page renders, so the markup can never drift
+    // from the page — name, price in BDT, availability and the
+    // store URL with the product anchor (each card carries
+    // id={product.id}, and the Primary landing links /bn/store#p10).
+    // Description is the product's own line in the page language;
+    // the name stays English on both languages, like the page.
+    for (const product of STORE_PRODUCTS) {
+      jsonLd.push({
+        '@context': 'https://schema.org',
+        '@type': 'Product',
+        name: product.nameEn,
+        description: lang === 'bn' ? product.lineBn : product.lineEn,
+        url: `${canonical}#${product.id}`,
+        offers: {
+          '@type': 'Offer',
+          url: `${canonical}#${product.id}`,
+          priceCurrency: 'BDT',
+          price: STORE_BDT[product.id],
+          availability: 'https://schema.org/InStock',
+        },
+      });
+    }
   }
   if (path === '/learn/bcs-english-tense' || path === '/learn/bcs-english-preposition') {
     // Article (24 Nov 2026, SEO pass): the two lesson pages are real

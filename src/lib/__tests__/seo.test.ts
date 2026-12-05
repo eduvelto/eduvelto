@@ -114,6 +114,7 @@ import { CLASS_LEVELS } from '../classLevels';
 import { OPPORTUNITY_SEED } from '../opportunitySeed';
 import { isPublished } from '../opportunities';
 import { PUBLIC_GUIDES } from '../publicGuides';
+import { STORE_BDT, STORE_PRODUCTS, type StoreProductId } from '../store';
 
 const FORBIDDEN_RANK_CLAIM = /(^|[^ক])১ নম্বর|#1|number 1|নম্বর ১|নাম্বার ১|নাম্বার ওয়ান/i;
 
@@ -2641,5 +2642,103 @@ describe('resolveRouteSeo — practice group pages (Question SEO Phase B, 4 Dec 
     expect(resolveRouteSeo('/jobs/practice-drafts', 'en')!.title).toBe(
       'Job Exam Practice Questions (Drafts) | Eduvelto',
     );
+  });
+});
+
+describe('resolveRouteSeo — store SEO (5 Dec 2026)', () => {
+  it('store meta leads with the 20 sellable Job + Admission PDFs at ৳150, both languages, within 160 chars', () => {
+    const bn = resolveRouteSeo('/store')!;
+    expect(bn.title).toBe('ডিজিটাল স্টোর — চাকরি ও ভর্তি প্রশ্নব্যাংক ৳১৫০ | Eduvelto');
+    expect(bn.title.length).toBeLessThanOrEqual(60);
+    expect(bn.description).toBe(
+      'চাকরি ও ভর্তি ২০টি প্রশ্নব্যাংক — প্রাইমারি, বিসিএস, ব্যাংক, NTRCA, DU, মেডিকেলসহ — প্রতিটি ৳১৫০। বিকাশ/নগদে কিনে PDF ডাউনলোড করুন। আরও প্রোডাক্ট ৳৪৯ থেকে।',
+    );
+    expect(bn.description.length).toBeLessThanOrEqual(160);
+    expect(bn.canonical).toBe(`${SITE_URL}/bn/store`);
+    const en = resolveRouteSeo('/en/store', 'en')!;
+    expect(en.title).toBe('Digital Store — Job & Admission Question Banks | Eduvelto');
+    expect(en.title.length).toBeLessThanOrEqual(60);
+    expect(en.description).toBe(
+      '20 job & admission question banks at ৳150 each — Primary, BCS, Bank, NTRCA, DU, Medical. Pay with bKash/Nagad and download the PDF. More products from ৳49.',
+    );
+    expect(en.description.length).toBeLessThanOrEqual(160);
+    expect(en.canonical).toBe(`${SITE_URL}/en/store`);
+    // Factual only: no verification label, no superlative, no
+    // competitor name. The English copy carries no Bangla word
+    // (৳ is a currency sign, allowed — same rule as the English
+    // SEO describe block above).
+    for (const seo of [bn, en]) {
+      expect(seo.description).not.toContain('যাচাইকৃত');
+      expect(seo.description).not.toContain('সেরা');
+      expect(seo.description).not.toMatch(/best/i);
+      expect(seo.description).not.toMatch(FORBIDDEN_RANK_CLAIM);
+      expect(seo.description).not.toContain('Gumroad');
+    }
+    expect(en.title).not.toMatch(/[\u0980-\u09F2\u09F4-\u09FF]/);
+    expect(en.description).not.toMatch(/[\u0980-\u09F2\u09F4-\u09FF]/);
+    expect(breadcrumbNames(bn)).toEqual(['হোম', 'ডিজিটাল স্টোর']);
+    expect(breadcrumbNames(en)).toEqual(['Home', 'Digital Store']);
+  });
+
+  it('store JSON-LD carries one Product per product — 26, with the listed BDT price, availability and store URL', () => {
+    expect(STORE_PRODUCTS).toHaveLength(26);
+    // The 20 sellable Job + Admission PDFs (owner order 5 Dec
+    // 07:35 — these come first): p10 + p12–p30, every one ৳150.
+    const sellable: StoreProductId[] = [
+      'p10',
+      'p12',
+      'p13',
+      'p14',
+      'p15',
+      'p16',
+      'p17',
+      'p18',
+      'p19',
+      'p20',
+      'p21',
+      'p22',
+      'p23',
+      'p24',
+      'p25',
+      'p26',
+      'p27',
+      'p28',
+      'p29',
+      'p30',
+    ];
+    expect(sellable).toHaveLength(20);
+    for (const id of sellable) expect(STORE_BDT[id]).toBe(150);
+    for (const lang of ['bn', 'en'] as const) {
+      const seo = resolveRouteSeo(`/${lang}/store`, lang)!;
+      const types = jsonLdTypes(seo);
+      expect(types.slice(0, 4)).toEqual(['Organization', 'WebSite', 'WebPage', 'BreadcrumbList']);
+      const products = (seo.jsonLd as Array<Record<string, unknown>>).filter(
+        (o) => o['@type'] === 'Product',
+      );
+      expect(products).toHaveLength(26);
+      expect(types.filter((t) => t === 'Product')).toHaveLength(26);
+      products.forEach((p, i) => {
+        const product = STORE_PRODUCTS[i];
+        expect(p['name']).toBe(product.nameEn);
+        expect(p['description']).toBe(lang === 'bn' ? product.lineBn : product.lineEn);
+        expect(p['url']).toBe(`${SITE_URL}/${lang}/store#${product.id}`);
+        const offer = p['offers'] as Record<string, unknown>;
+        expect(offer['@type']).toBe('Offer');
+        expect(offer['priceCurrency']).toBe('BDT');
+        expect(offer['price']).toBe(STORE_BDT[product.id]);
+        expect(offer['availability']).toBe('https://schema.org/InStock');
+        expect(offer['url']).toBe(`${SITE_URL}/${lang}/store#${product.id}`);
+      });
+      // Spot-check the listed prices: the older products keep
+      // their own prices; every bank is ৳150.
+      const byId = Object.fromEntries(
+        products.map((p) => [String(p['url']).split('#')[1], p]),
+      );
+      expect((byId['p3']['offers'] as Record<string, unknown>)['price']).toBe(149);
+      expect((byId['p5']['offers'] as Record<string, unknown>)['price']).toBe(79);
+      expect((byId['p7']['offers'] as Record<string, unknown>)['price']).toBe(49);
+      expect((byId['p9']['offers'] as Record<string, unknown>)['price']).toBe(90);
+      expect((byId['p11']['offers'] as Record<string, unknown>)['price']).toBe(90);
+    }
   });
 });
