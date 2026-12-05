@@ -1,0 +1,92 @@
+// Eduvelto — PDF form flattening (5 Dec 2026, PDF batch slice 1).
+//
+// Shared flatten helper (spec §6): used by pdf-flattener now and by
+// pdf-form-filler ("Save flattened") in a later slice. Engine:
+// pdf-lib (dynamic import). `form.flatten()` first refreshes every
+// field's appearance stream (so answers filled in other tools render)
+// then draws each widget appearance onto its page and removes the
+// field. Fields only — sticky notes / highlights are left as they
+// are. One-way: the caller must tell the user to keep the fillable
+// original. 100% in-browser; nothing is uploaded.
+//
+// Known pdf-lib behaviour: a certificate-based digital signature
+// already on the file becomes INVALID after flattening (the file
+// changed) — the caller warns before running when a signature field
+// is present. A drawn signature (pdf-signer) is already page content
+// and is unaffected.
+
+export interface FlattenPdfResult {
+  blob: Blob;
+  /** Total fillable fields found (before flattening). */
+  fieldCount: number;
+  /** Fields that were flattened (same as fieldCount; 0 = re-save only). */
+  flattenedCount: number;
+  /** True when a signature field was present (warning owed). */
+  hadSignatureField: boolean;
+  pageCount: number;
+}
+
+export interface PdfFormPeek {
+  fieldCount: number;
+  hadSignatureField: boolean;
+  pageCount: number;
+}
+
+/**
+ * Look at a form without changing it: how many fillable fields it
+ * has and whether a signature field is present. The UI calls this
+ * on file pick so it can warn about a signature BEFORE flattening
+ * (flattening invalidates a certificate-based signature).
+ */
+export async function peekPdfForm(pdf: Blob): Promise<PdfFormPeek> {
+  if (!(pdf instanceof Blob) || pdf.size === 0) {
+    throw new Error('A non-empty PDF file is required');
+  }
+  const { PDFDocument, PDFSignature } = await import('pdf-lib');
+  let doc: Awaited<ReturnType<typeof PDFDocument.load>>;
+  try {
+    doc = await PDFDocument.load(await pdf.arrayBuffer());
+  } catch {
+    throw new Error('Could not read this file as a PDF — it may be corrupt or password-protected');
+  }
+  const fields = doc.getForm().getFields();
+  return {
+    fieldCount: fields.length,
+    hadSignatureField: fields.some((f) => f instanceof PDFSignature),
+    pageCount: doc.getPageCount(),
+  };
+}
+
+/**
+ * Bake filled-in form answers into the pages and remove the fields.
+ * A file with no fields is simply re-saved (flattenedCount 0).
+ *
+ * @throws on empty/non-PDF input or password-protected files.
+ */
+export async function flattenPdfForm(pdf: Blob): Promise<FlattenPdfResult> {
+  if (!(pdf instanceof Blob) || pdf.size === 0) {
+    throw new Error('A non-empty PDF file is required');
+  }
+  const { PDFDocument, PDFSignature } = await import('pdf-lib');
+  let doc: Awaited<ReturnType<typeof PDFDocument.load>>;
+  try {
+    doc = await PDFDocument.load(await pdf.arrayBuffer());
+  } catch {
+    throw new Error('Could not read this file as a PDF — it may be corrupt or password-protected');
+  }
+  const form = doc.getForm();
+  const fields = form.getFields();
+  const hadSignatureField = fields.some((f) => f instanceof PDFSignature);
+  const fieldCount = fields.length;
+  if (fieldCount > 0) {
+    form.flatten();
+  }
+  const bytes = await doc.save();
+  return {
+    blob: new Blob([bytes as BlobPart], { type: 'application/pdf' }),
+    fieldCount,
+    flattenedCount: fieldCount,
+    hadSignatureField,
+    pageCount: doc.getPageCount(),
+  };
+}

@@ -783,6 +783,16 @@ export const TOOL_ICON_NAMES: ToolIconName[] = Object.keys(ICON_PATHS) as ToolIc
 export const TOOL_ICON_BY_SLUG: Record<string, ToolIconName> = {
   // PDF & Document (13)
   'pdf-merger': 'docMerge',
+  'pdf-reverser': 'doc',
+  'pdf-odd-even-splitter': 'docSplit',
+  'pdf-interleaver': 'docMerge',
+  'pdf-blank-page-inserter': 'doc',
+  'pdf-metadata-editor': 'doc',
+  'pdf-metadata-remover': 'doc',
+  'pdf-flattener': 'docCompress',
+  'pdf-word-counter': 'doc',
+  'pdf-page-counter': 'doc',
+  'pdf-inspector': 'doc',
   'pdf-splitter': 'docSplit',
   'pdf-compressor': 'docCompress',
   'pdf-to-jpg': 'docImage',

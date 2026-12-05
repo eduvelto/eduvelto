@@ -227,6 +227,16 @@ import { PasswordStrengthTool } from './tools/PasswordStrengthTool';
 import { RandomNumberTool } from './tools/RandomNumberTool';
 import { RandomNamePickerTool } from './tools/RandomNamePickerTool';
 import { PdfMergerTool } from './tools/PdfMergerTool';
+import { PdfReverserTool } from './tools/PdfReverserTool';
+import { PdfOddEvenSplitterTool } from './tools/PdfOddEvenSplitterTool';
+import { PdfInterleaverTool } from './tools/PdfInterleaverTool';
+import { PdfBlankPageInserterTool } from './tools/PdfBlankPageInserterTool';
+import { PdfMetadataEditorTool } from './tools/PdfMetadataEditorTool';
+import { PdfMetadataRemoverTool } from './tools/PdfMetadataRemoverTool';
+import { PdfFlattenerTool } from './tools/PdfFlattenerTool';
+import { PdfWordCounterTool } from './tools/PdfWordCounterTool';
+import { PdfPageCounterTool } from './tools/PdfPageCounterTool';
+import { PdfInspectorTool } from './tools/PdfInspectorTool';
 import { PdfRotateTool } from './tools/PdfRotateTool';
 import { PdfPageNumberTool } from './tools/PdfPageNumberTool';
 import { FlashcardMakerTool } from './tools/FlashcardMakerTool';
@@ -600,6 +610,16 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   'password-strength-checker': PasswordStrengthTool,
   'random-number-generator': RandomNumberTool,
   'pdf-merger': PdfMergerTool,
+  'pdf-reverser': PdfReverserTool,
+  'pdf-odd-even-splitter': PdfOddEvenSplitterTool,
+  'pdf-interleaver': PdfInterleaverTool,
+  'pdf-blank-page-inserter': PdfBlankPageInserterTool,
+  'pdf-metadata-editor': PdfMetadataEditorTool,
+  'pdf-metadata-remover': PdfMetadataRemoverTool,
+  'pdf-flattener': PdfFlattenerTool,
+  'pdf-word-counter': PdfWordCounterTool,
+  'pdf-page-counter': PdfPageCounterTool,
+  'pdf-inspector': PdfInspectorTool,
   'age-calculator': AgeCalculatorTool,
   'percentage-converter': PercentageConverterTool,
   'loan-emi-calculator': LoanEmiCalculatorTool,

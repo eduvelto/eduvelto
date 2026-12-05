@@ -447,3 +447,198 @@ export async function stampPdfPageNumbers(pdf: Blob, options: PageNumberOptions)
   const bytes = await output.save();
   return new Blob([bytes as BlobPart], { type: 'application/pdf' });
 }
+
+/* ------------------------------------------------- Landed 5 Dec 2026 (PDF batch, slice 1) */
+// reversePdfPages / splitOddEvenPdf / interleavePdfs / insertBlankPages.
+// Same conventions as the rest of this file: pdf-lib via dynamic
+// import inside each function, pages copied whole (no re-draw, no
+// quality change), bookmarks not carried (pdf-lib rebuild).
+
+export interface OddEvenSplitResult {
+  odd: Blob | null;
+  even: Blob | null;
+  pageCount: number;
+  oddPages: number[];
+  evenPages: number[];
+}
+
+/**
+ * Flip the page order of one PDF (last page first). 1-page PDFs pass
+ * through unchanged in content. Bookmarks are not carried (pdf-lib
+ * rebuild) — the UI says so.
+ */
+export async function reversePdfPages(pdf: Blob): Promise<Blob> {
+  const source = await loadSource(pdf);
+  const pageCount = source.getPageCount();
+  const reversed: number[] = [];
+  for (let p = pageCount; p >= 1; p--) reversed.push(p);
+  return extractPdfPages(pdf, reversed);
+}
+
+/**
+ * Pull the odd pages (1, 3, 5…) and/or even pages (2, 4, 6…) out of
+ * one PDF. `keep` selects which side(s) to return: 'odd' | 'even' |
+ * 'both'. A side with no pages comes back as null (e.g. 'even' on a
+ * 1-page file) so the caller can say so instead of offering an empty
+ * download.
+ */
+export async function splitOddEvenPdf(
+  pdf: Blob,
+  keep: 'odd' | 'even' | 'both' = 'both',
+): Promise<OddEvenSplitResult> {
+  const source = await loadSource(pdf);
+  const pageCount = source.getPageCount();
+  const oddPages: number[] = [];
+  const evenPages: number[] = [];
+  for (let p = 1; p <= pageCount; p++) (p % 2 === 1 ? oddPages : evenPages).push(p);
+  const odd =
+    (keep === 'odd' || keep === 'both') && oddPages.length > 0
+      ? await extractPdfPages(pdf, oddPages)
+      : null;
+  const even =
+    (keep === 'even' || keep === 'both') && evenPages.length > 0
+      ? await extractPdfPages(pdf, evenPages)
+      : null;
+  return { odd, even, pageCount, oddPages, evenPages };
+}
+
+export interface InterleaveResult {
+  blob: Blob;
+  pageCount: number;
+  /** True when the two files had different page counts (extras appended). */
+  hadExtraPages: boolean;
+  /** How many extra pages were appended from the longer file. */
+  extraPages: number;
+}
+
+/**
+ * Merge two PDFs page by page (front 1, back 1, front 2, back 2…).
+ * `backsReversed` (default true) treats the second file as scanned
+ * in reverse order — flipping the stack means the scanner meets the
+ * last sheet first. When the files have different page counts, the
+ * longer file's extra pages are appended at the end and reported.
+ */
+export async function interleavePdfs(
+  fronts: Blob,
+  backs: Blob,
+  backsReversed = true,
+): Promise<InterleaveResult> {
+  const frontDoc = await loadSource(fronts);
+  const backDoc = await loadSource(backs);
+  const frontCount = frontDoc.getPageCount();
+  const backCount = backDoc.getPageCount();
+  const { PDFDocument } = await import('pdf-lib');
+  const output = await PDFDocument.create();
+  const frontPages = await output.copyPages(frontDoc, frontDoc.getPageIndices());
+  const backPages = await output.copyPages(backDoc, backDoc.getPageIndices());
+  if (backsReversed) backPages.reverse();
+  const pairs = Math.min(frontCount, backCount);
+  for (let i = 0; i < pairs; i++) {
+    output.addPage(frontPages[i]);
+    output.addPage(backPages[i]);
+  }
+  const extraPages = Math.max(frontCount, backCount) - pairs;
+  if (frontCount > backCount) {
+    for (let i = pairs; i < frontCount; i++) output.addPage(frontPages[i]);
+  } else if (backCount > frontCount) {
+    for (let i = pairs; i < backCount; i++) output.addPage(backPages[i]);
+  }
+  const blob = await saveDoc(output);
+  return { blob, pageCount: frontCount + backCount, hadExtraPages: extraPages > 0, extraPages };
+}
+
+export type BlankPageWhere =
+  | 'after-every'
+  | 'after-listed'
+  | 'at-start'
+  | 'at-end'
+  | 'at-end-if-odd';
+
+export interface InsertBlankPagesOptions {
+  where: BlankPageWhere;
+  /** 1-based original page numbers (after-listed mode only). */
+  afterPages?: number[];
+  /** Blank pages added each time, 1–10 (not used by at-end-if-odd). */
+  countEachTime?: number;
+}
+
+export interface InsertBlankPagesResult {
+  blob: Blob;
+  added: number;
+  totalPages: number;
+}
+
+/**
+ * Add blank pages to a PDF. Each blank matches the size and rotation
+ * of its neighbour page (after-every / after-listed: the page before
+ * it; at-start: the first page; at-end: the last page). Page numbers
+ * in `afterPages` refer to the ORIGINAL file. at-end-if-odd adds at
+ * most one blank, only when the file has an odd page count.
+ */
+export async function insertBlankPages(
+  pdf: Blob,
+  options: InsertBlankPagesOptions,
+): Promise<InsertBlankPagesResult> {
+  const source = await loadSource(pdf);
+  const pageCount = source.getPageCount();
+  const countEachTime = options.countEachTime ?? 1;
+  if (!Number.isInteger(countEachTime) || countEachTime < 1 || countEachTime > 10) {
+    throw new Error(`Blank pages each time must be between 1 and 10, got ${countEachTime}`);
+  }
+  const { PDFDocument } = await import('pdf-lib');
+  const output = await PDFDocument.create();
+  const copied = await output.copyPages(source, source.getPageIndices());
+  const sizes = copied.map((p) => p.getSize());
+  const rotations = copied.map((p) => p.getRotation().angle);
+
+  // Build the insertion plan as a list of page indices (0-based, into
+  // the copied array) after which blanks go, plus leading/trailing.
+  let afterIndices: number[] = [];
+  let atStart = 0;
+  let atEnd = 0;
+  if (options.where === 'after-every') {
+    afterIndices = copied.map((_, i) => i);
+  } else if (options.where === 'after-listed') {
+    const listed = options.afterPages ?? [];
+    checkPages(listed, pageCount);
+    afterIndices = [...new Set(listed)].map((p) => p - 1).sort((a, b) => a - b);
+  } else if (options.where === 'at-start') {
+    atStart = countEachTime;
+  } else if (options.where === 'at-end') {
+    atEnd = countEachTime;
+  } else if (options.where === 'at-end-if-odd') {
+    atEnd = pageCount % 2 === 1 ? 1 : 0;
+  }
+
+  const blanksAfter = new Map<number, number>();
+  afterIndices.forEach((i) => blanksAfter.set(i, countEachTime));
+
+  // addPage returns the new page; set its rotation to match the neighbour.
+  const { degrees } = await import('pdf-lib');
+  const addBlank = (index: number): void => {
+    const { width, height } = sizes[index];
+    const blank = output.addPage([width, height]);
+    const rot = rotations[index];
+    if (rot === 90 || rot === 180 || rot === 270) blank.setRotation(degrees(rot));
+  };
+
+  let added = 0;
+  for (let i = 0; i < atStart; i++) {
+    addBlank(0);
+    added++;
+  }
+  copied.forEach((page, i) => {
+    output.addPage(page);
+    const n = blanksAfter.get(i) ?? 0;
+    for (let k = 0; k < n; k++) {
+      addBlank(i);
+      added++;
+    }
+  });
+  for (let i = 0; i < atEnd; i++) {
+    addBlank(copied.length - 1);
+    added++;
+  }
+  const blob = await saveDoc(output);
+  return { blob, added, totalPages: pageCount + added };
+}

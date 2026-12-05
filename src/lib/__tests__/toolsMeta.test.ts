@@ -30,14 +30,15 @@ function wordCount(text: string): number {
 }
 
 describe('TOOLS_META', () => {
-  it('has exactly 338 handwritten slugs plus every generated spec', () => {
-    // 338 handwritten (3 Dec 2026: 316 + 3 missing world-top tools
+  it('has exactly 348 handwritten slugs plus every generated spec', () => {
+    // 348 handwritten (3 Dec 2026: 316 + 3 missing world-top tools
     // batch 2 — zip maker, audio converter, daily horoscope — + 18 pi7
-    // image tools, 5 Dec 2026 + calendar-maker, 5 Dec 2026) + the spec-driven tools from the
+    // image tools, 5 Dec 2026 + calendar-maker, 5 Dec 2026 + 10 PDF
+    // batch-1 tools, 5 Dec 2026) + the spec-driven tools from the
     // tools-generator — the count grows with GENERATED_TOOL_SPECS, so a
     // future batch needs no test edit. A dropped handwritten slug still
-    // fails here (338 is the handwritten baseline).
-    expect(TOOLS_META.length).toBe(338 + GENERATED_TOOL_SPECS.length);
+    // fails here (348 is the handwritten baseline).
+    expect(TOOLS_META.length).toBe(348 + GENERATED_TOOL_SPECS.length);
   });
 
   it('has no duplicate slugs', () => {
@@ -184,7 +185,7 @@ describe('tool icons (27 Nov 2026 — picture tiles, never a letter)', () => {
     }
   });
 
-  it('has an explicit mapping entry for all 338 slugs (no silent fallback reliance)', () => {
+  it('has an explicit mapping entry for all 348 slugs (no silent fallback reliance)', () => {
     for (const tool of TOOLS_META) {
       expect(TOOL_ICON_BY_SLUG[tool.slug], tool.slug).toBeDefined();
       expect(TOOL_ICON_NAMES, tool.slug).toContain(TOOL_ICON_BY_SLUG[tool.slug]);
