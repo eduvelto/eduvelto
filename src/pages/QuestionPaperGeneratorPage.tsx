@@ -95,7 +95,7 @@ import {
   type QpgSectionType,
   type QpgSetCode,
 } from '../lib/questionPaper';
-import { QPG_PRO_MONTHLY_BDT, QPG_PRO_PER_PAPER_BDT } from '../lib/qpgPricing';
+import { QPG_PAYMENT_NUMBER, QPG_PRO_MONTHLY_BDT, QPG_PRO_PER_PAPER_BDT } from '../lib/qpgPricing';
 import {
   normalizeQpgClassId,
   qpgClassesFor,
@@ -1061,10 +1061,11 @@ export default function QuestionPaperGeneratorPage() {
         প্রশ্নপত্র দুইভাবে পাবেন। (১) নিজে বানান — জেনারেটরে ফ্রি ৩টি পেপার/মাস (জলছাপসহ PDF); জলছাপ ছাড়া
         পরিষ্কার PDF, প্রতিষ্ঠানের লোগো ও Answer Key চাইলে Pro নিন — প্রতি পেপার ৳৪৯ অথবা ৳১৯৯/মাস। (২) আমরা
         বানিয়ে দিই — কাস্টম প্রশ্নপত্র ৳৪৯/পেপার: নম্বর বণ্টনসহ যা যা লাগবে WhatsApp-এ লিখে অর্ডার করুন, আমাদের
-        টিম হাতে বানিয়ে PDF WhatsApp-এ পাঠিয়ে দেবে। পেমেন্ট: বিকাশ/নগদ ০১৭৫৪২৬৭০০১ নম্বরে পাঠিয়ে TrxID +
-        পাঠানো নম্বরের শেষ ৩ সংখ্যা WhatsApp-এ (অথবা অন-সাইট ফরমে) জানান। পেমেন্ট যাচাইয়ের পর Pro চালু হবে /
-        কাস্টম পেপার তৈরি শুরু হবে — টিম WhatsApp-এ নিশ্চিত করবে। নির্দিষ্ট সময়ের প্রতিশ্রুতি দেওয়া হয় না;
-        কাস্টম পেপার কবে নাগাদ লাগবে তা অর্ডারেই জানান।
+        টিম হাতে বানিয়ে PDF WhatsApp-এ পাঠিয়ে দেবে। পেমেন্ট: বিকাশ/নগদ{' '}
+        <strong>{QPG_PAYMENT_NUMBER}</strong> নম্বরে পাঠিয়ে TrxID + পাঠানো নম্বরের শেষ ৩ সংখ্যা WhatsApp-এ
+        (অথবা অন-সাইট ফরমে) জানান। পেমেন্ট যাচাইয়ের পর Pro চালু হবে / কাস্টম পেপার তৈরি শুরু হবে — টিম
+        WhatsApp-এ নিশ্চিত করবে। নির্দিষ্ট সময়ের প্রতিশ্রুতি দেওয়া হয় না; কাস্টম পেপার কবে নাগাদ লাগবে তা
+        অর্ডারেই জানান।
       </p>
       <p style={{ fontSize: 13, margin: '0 0 12px' }}>
         <Link to="/sheet-builder">শিট বিল্ডার (অধ্যায় → অনুশীলনী)</Link>

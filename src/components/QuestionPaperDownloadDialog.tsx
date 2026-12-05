@@ -35,6 +35,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AlertBox, Button, Card } from './ui';
+import { CopyNumberButton } from './DonationMethods';
 import { useLanguage } from '../i18n/LanguageContext';
 import RewardedAdButton from './RewardedAdButton';
 import { db } from '../firebase';
@@ -457,6 +458,9 @@ export function QuestionPaperDownloadDialog(props: {
                 <p style={{ fontSize: 13, margin: '0 0 8px' }}>
                   পেমেন্ট নম্বর (শুধু এই ধাপে দেখানো হয়): <strong>{QPG_PAYMENT_NUMBER}</strong> (bKash / Nagad)
                 </p>
+                <div style={{ margin: '0 0 8px' }}>
+                  <CopyNumberButton number={QPG_PAYMENT_NUMBER} />
+                </div>
                 <label style={{ fontSize: 13, display: 'block', marginBottom: 10 }}>
                   প্ল্যান
                   <select

@@ -6,6 +6,16 @@
 // collection (signed-in buyers only; the owner fulfils the PDF
 // by hand until a delivery flow exists).
 //
+// PAYMENT NUMBER (owner orders 13:42 + 13:47, 5 Dec 2026 — show
+// the number DIRECTLY in EVERY payment modal): the modal shows
+// the bKash/Nagad number directly with a one-click Copy button,
+// same pattern as the support modal + store buy modal. The old
+// "message on WhatsApp to learn the number" step is REMOVED —
+// buyers no longer have to ask for the number first. The number
+// comes from lib/donations.ts (SUPPORT_BKASH_NAGAD_NUMBER) —
+// the literal digits never appear in this file's source (guarded
+// by suggestionsStore.test.ts).
+//
 // SALES GATE (5 Dec 2026): the Ministries suggestion PDF is for sale —
 // the flag in lib/orders.ts is true AND the caller passes `available`
 // (only the Ministries listing + the Ministries job hub do). Every
@@ -19,6 +29,8 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { loginState } from '../lib/loginReturn';
+import { SUPPORT_BKASH_NAGAD_NUMBER } from '../lib/donations';
+import { CopyNumberButton } from './DonationMethods';
 import {
   ORDER_TRXID_MAX,
   SUGGESTION_PDF_SALES_ENABLED,
@@ -131,13 +143,41 @@ function OrderModal({ onClose }: { onClose: () => void }) {
           <>
             <p style={{ lineHeight: 1.7, margin: '14px 0 6px' }}>
               {t({
-                bn: 'WhatsApp-এ মেসেজ করে পেমেন্টের নম্বর জেনে নিন, তারপর বিকাশ/নগদে ৳১৪৯ Send Money করুন ও TrxID লিখুন।',
-                en: 'Message on WhatsApp to get the payment number, then send ৳149 via bKash or Nagad (Send Money) and enter the TrxID.',
+                bn: 'নিচের নম্বরে বিকাশ/নগদে ৳১৪৯ Send Money করুন, তারপর TrxID লিখুন।',
+                en: 'Send ৳149 via bKash or Nagad (Send Money) to the number below, then enter the TrxID.',
               })}
             </p>
+            <div
+              style={{
+                border: '1px solid var(--line)',
+                borderRadius: 12,
+                padding: '12px 14px',
+                background: 'var(--teal-soft)',
+                margin: '0 0 6px',
+              }}
+            >
+              <p style={{ margin: '0 0 4px', fontWeight: 700, fontSize: 16 }}>
+                {t({ bn: 'বিকাশ / নগদ', en: 'bKash / Nagad' })}
+              </p>
+              <p style={{ margin: '0 0 6px', color: 'var(--muted)', fontSize: 14 }}>
+                Personal • Send Money
+              </p>
+              <p
+                style={{
+                  margin: '0 0 10px',
+                  fontWeight: 700,
+                  fontSize: 17,
+                  letterSpacing: 0.5,
+                  wordBreak: 'break-all',
+                }}
+              >
+                {SUPPORT_BKASH_NAGAD_NUMBER}
+              </p>
+              <CopyNumberButton number={SUPPORT_BKASH_NAGAD_NUMBER} />
+            </div>
             <p style={{ margin: '0 0 6px' }}>
-              <Link to="/whatsapp" style={{ fontWeight: 700 }}>
-                {t({ bn: 'WhatsApp-এ পেমেন্টের নম্বর জানুন →', en: 'Get the payment number on WhatsApp →' })}
+              <Link to="/whatsapp" className="ev-btn" style={{ display: 'block', textAlign: 'center' }}>
+                {t({ bn: 'পেমেন্ট করে WhatsApp-এ জানান', en: 'Let us know on WhatsApp after paying' })}
               </Link>
             </p>
             <form

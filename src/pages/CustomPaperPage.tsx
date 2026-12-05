@@ -7,9 +7,12 @@
 //
 // FLOW (human service, never automated): the buyer fills the form →
 // the page builds the order text → the buyer copies it and sends it on
-// WhatsApp (eduvelto.com/whatsapp redirect — the raw number is never
-// shown) → pays ৳49/paper via bKash/Nagad + TrxID → the owner/team
-// builds the paper and delivers the PDF via WhatsApp. Phase 2
+// WhatsApp (eduvelto.com/whatsapp redirect) → pays ৳49/paper via
+// bKash/Nagad + TrxID → the owner/team builds the paper and delivers
+// the PDF via WhatsApp. The payment number is shown DIRECTLY on this
+// page with a Copy button (owner orders 13:42 + 13:47, 5 Dec 2026 —
+// the number in EVERY payment step; it comes from lib/qpgPricing
+// (QPG_PAYMENT_NUMBER), never a literal in this file's source).
 // (25 Nov 2026): when the buyer is signed in, the order is ALSO
 // recorded in Firestore (qpgCustomOrders) so the buyer can track it
 // on /my-orders and the admin can move it through pending_payment →
@@ -19,6 +22,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { PageShell } from '../components/PageShell';
+import { CopyNumberButton } from '../components/DonationMethods';
 import { AlertBox, Button, Card, Chip, LinkButton } from '../components/ui';
 import { useAuth } from '../lib/auth';
 import { db } from '../firebase';
@@ -127,10 +131,11 @@ export default function CustomPaperPage() {
         প্রশ্নপত্র দুইভাবে পাবেন। (১) নিজে বানান — জেনারেটরে ফ্রি ৩টি পেপার/মাস (জলছাপসহ PDF); জলছাপ ছাড়া
         পরিষ্কার PDF, প্রতিষ্ঠানের লোগো ও Answer Key চাইলে Pro নিন — প্রতি পেপার ৳৪৯ অথবা ৳১৯৯/মাস। (২) আমরা
         বানিয়ে দিই — কাস্টম প্রশ্নপত্র ৳৪৯/পেপার: নম্বর বণ্টনসহ যা যা লাগবে WhatsApp-এ লিখে অর্ডার করুন, আমাদের
-        টিম হাতে বানিয়ে PDF WhatsApp-এ পাঠিয়ে দেবে। পেমেন্ট: বিকাশ/নগদ ০১৭৫৪২৬৭০০১ নম্বরে পাঠিয়ে TrxID +
-        পাঠানো নম্বরের শেষ ৩ সংখ্যা WhatsApp-এ (অথবা অন-সাইট ফরমে) জানান। পেমেন্ট যাচাইয়ের পর Pro চালু হবে /
-        কাস্টম পেপার তৈরি শুরু হবে — টিম WhatsApp-এ নিশ্চিত করবে। নির্দিষ্ট সময়ের প্রতিশ্রুতি দেওয়া হয় না;
-        কাস্টম পেপার কবে নাগাদ লাগবে তা অর্ডারেই জানান। এটি মানুষের সেবা (owner/team হাতে বানায়) — স্বয়ংক্রিয় নয়।
+        টিম হাতে বানিয়ে PDF WhatsApp-এ পাঠিয়ে দেবে। পেমেন্ট: বিকাশ/নগদ{' '}
+        <strong>{QPG_PAYMENT_NUMBER}</strong> নম্বরে পাঠিয়ে TrxID + পাঠানো নম্বরের শেষ ৩ সংখ্যা WhatsApp-এ
+        (অথবা অন-সাইট ফরমে) জানান। পেমেন্ট যাচাইয়ের পর Pro চালু হবে / কাস্টম পেপার তৈরি শুরু হবে — টিম
+        WhatsApp-এ নিশ্চিত করবে। নির্দিষ্ট সময়ের প্রতিশ্রুতি দেওয়া হয় না; কাস্টম পেপার কবে নাগাদ লাগবে তা
+        অর্ডারেই জানান। এটি মানুষের সেবা (owner/team হাতে বানায়) — স্বয়ংক্রিয় নয়।
       </AlertBox>
 
       <Card style={{ marginTop: 16 }}>
@@ -303,6 +308,9 @@ export default function CustomPaperPage() {
           পাঠানো নম্বরের শেষ ৩ ডিজিট WhatsApp-এ জানান। পেমেন্ট নিশ্চিত হলে পেপার তৈরি শুরু হবে, আর তৈরি PDF
           WhatsApp-এ পাঠিয়ে দেওয়া হবে।
         </p>
+        <div style={{ margin: '0 0 8px' }}>
+          <CopyNumberButton number={QPG_PAYMENT_NUMBER} />
+        </div>
         <p style={{ fontSize: 13, color: '#555', lineHeight: 1.7, margin: 0 }}>
           কোনো সমস্যা হলে একই WhatsApp-এ যোগাযোগ করুন। পেমেন্টের রেকর্ড হিসেবে TrxID-ই যথেষ্ট — আলাদা ফরম
           পূরণ করতে হয় না।
