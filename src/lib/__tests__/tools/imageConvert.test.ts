@@ -9,6 +9,7 @@ import {
   hexToRgb,
   IMAGE_FILTERS,
   looksLikeBase64,
+  pixelBlockSize,
   rgbToHex,
   rgbToHsl,
   type ImageDomDeps,
@@ -92,9 +93,40 @@ describe('convertImage (fake canvas)', () => {
 describe('IMAGE_FILTERS', () => {
   it('has a none entry and the advertised filters', () => {
     expect(IMAGE_FILTERS.none).toBe('none');
-    for (const key of ['grayscale', 'sepia', 'invert', 'blur', 'vintage']) {
+    for (const key of ['grayscale', 'sepia', 'invert', 'blur', 'vintage', 'deep-fry']) {
       expect(typeof IMAGE_FILTERS[key]).toBe('string');
     }
+  });
+});
+
+describe('pixel filters + border (pi7 image-tools build, 5 Dec 2026)', () => {
+  const file = new Blob([new Uint8Array([1, 2, 3])], { type: 'image/jpeg' });
+
+  it('pixelBlockSize scales with the image and clamps to 6..64', () => {
+    expect(pixelBlockSize('pixelate', 800, 600)).toBe(10); // min(800,600)/60 = 10
+    expect(pixelBlockSize('pixel-art', 800, 600)).toBe(20); // min/30 = 20
+    expect(pixelBlockSize('pixelate', 100, 100)).toBe(6); // clamped to min
+    expect(pixelBlockSize('pixel-art', 4000, 3000)).toBe(64); // clamped to max
+    expect(() => pixelBlockSize('nope', 800, 600)).toThrow(/Not a pixel filter/);
+  });
+
+  it('pixelate and pixel-art convert without throwing', async () => {
+    for (const filter of ['pixelate', 'pixel-art', 'deep-fry']) {
+      const out = await convertImage(file, { format: 'image/png', filter }, fakeDeps());
+      expect(out.width).toBe(800);
+      expect(out.height).toBe(600);
+    }
+  });
+
+  it('border grows the output by 2x width on each side', async () => {
+    const out = await convertImage(file, { format: 'image/png', border: { widthPx: 10, color: '#ff0000' } }, fakeDeps());
+    expect(out.width).toBe(820);
+    expect(out.height).toBe(620);
+  });
+
+  it('border rejects a bad width or a bad colour', async () => {
+    await expect(convertImage(file, { border: { widthPx: 201, color: '#ffffff' } }, fakeDeps())).rejects.toThrow(/Border width/);
+    await expect(convertImage(file, { border: { widthPx: 10, color: 'red' } }, fakeDeps())).rejects.toThrow(/valid hex/);
   });
 });
 

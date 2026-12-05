@@ -1,0 +1,99 @@
+// Eduvelto — Photo Collage Maker pure logic (pi7 image-tools build, 5 Dec 2026).
+//
+// Computes the rectangle each photo occupies on the collage canvas.
+// Pure geometry — the component draws the loaded images into these rects.
+
+export type CollageLayoutName = 'grid2x2' | 'grid3x2' | 'grid2x3' | 'sideBySide' | 'verticalStrip' | 'bigPlus2';
+
+export interface CollageRect {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
+export interface CollageLayout {
+  canvas: { width: number; height: number };
+  rects: CollageRect[];
+}
+
+export const COLLAGE_LAYOUTS: Record<CollageLayoutName, { min: number; max: number }> = {
+  grid2x2: { min: 2, max: 4 },
+  grid3x2: { min: 2, max: 6 },
+  grid2x3: { min: 2, max: 6 },
+  sideBySide: { min: 2, max: 6 },
+  verticalStrip: { min: 2, max: 6 },
+  bigPlus2: { min: 3, max: 3 },
+};
+
+function gridRects(count: number, cols: number, w: number, h: number, gap: number): CollageRect[] {
+  const rows = Math.ceil(count / cols);
+  const cellW = (w - gap * (cols + 1)) / cols;
+  const cellH = (h - gap * (rows + 1)) / rows;
+  const rects: CollageRect[] = [];
+  for (let i = 0; i < count; i += 1) {
+    const col = i % cols;
+    const row = Math.floor(i / cols);
+    rects.push({ x: gap + col * (cellW + gap), y: gap + row * (cellH + gap), width: cellW, height: cellH });
+  }
+  return rects;
+}
+
+/**
+ * Compute collage rects for `count` photos (2–6) in the given layout on a
+ * w×h canvas with `gap` px between photos. Pure.
+ * Hand-check: 4 photos, grid2x2, 800×800, gap 10 → four 385×385 cells.
+ */
+export function computeCollageLayout(
+  count: number,
+  layout: CollageLayoutName,
+  w: number,
+  h: number,
+  gap: number,
+): CollageLayout {
+  if (!Number.isInteger(count) || count < 2 || count > 6) {
+    throw new Error('Collage needs 2 to 6 photos');
+  }
+  if (!Number.isFinite(w) || w <= 0 || !Number.isFinite(h) || h <= 0) {
+    throw new Error('Canvas width and height must be above 0');
+  }
+  if (!Number.isFinite(gap) || gap < 0) throw new Error('Gap must be 0 or more');
+  const spec = COLLAGE_LAYOUTS[layout];
+  if (!spec) throw new Error(`Unknown collage layout: ${String(layout)}`);
+  if (count < spec.min || count > spec.max) {
+    throw new Error(`Layout ${layout} needs ${spec.min === spec.max ? spec.min : `${spec.min}–${spec.max}`} photos`);
+  }
+  let rects: CollageRect[];
+  switch (layout) {
+    case 'grid2x2':
+      rects = gridRects(count, 2, w, h, gap);
+      break;
+    case 'grid3x2':
+      rects = gridRects(count, 3, w, h, gap);
+      break;
+    case 'grid2x3':
+      rects = gridRects(count, 2, w, h, gap);
+      break;
+    case 'sideBySide':
+      rects = gridRects(count, count, w, h, gap);
+      break;
+    case 'verticalStrip':
+      rects = gridRects(count, 1, w, h, gap);
+      break;
+    case 'bigPlus2': {
+      // 1 big photo on the left (60% wide, full height), 2 small stacked right.
+      const bigW = (w - gap * 3) * 0.6;
+      const smallW = w - gap * 3 - bigW;
+      const smallH = (h - gap * 3) / 2;
+      rects = [
+        { x: gap, y: gap, width: bigW, height: h - gap * 2 },
+        { x: gap * 2 + bigW, y: gap, width: smallW, height: smallH },
+        { x: gap * 2 + bigW, y: gap * 2 + smallH, width: smallW, height: smallH },
+      ];
+      break;
+    }
+    default:
+      throw new Error(`Unknown collage layout: ${String(layout)}`);
+  }
+  return { canvas: { width: w, height: h }, rects };
+}

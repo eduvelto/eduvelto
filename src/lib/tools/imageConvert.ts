@@ -30,7 +30,30 @@ export const IMAGE_FILTERS: Record<string, string> = {
   vintage: 'sepia(60%) contrast(110%) brightness(105%)',
   cold: 'hue-rotate(180deg) saturate(120%)',
   warm: 'sepia(30%) saturate(140%) brightness(105%)',
+  'deep-fry': 'saturate(300%) contrast(160%) brightness(110%)',
 };
+
+/**
+ * Filters that are NOT CSS filters: they pixelate by drawing the image
+ * tiny and scaling it back up with smoothing off. blockDivisor scales
+ * the block size with the image (block = clamp(round(min(w,h)/divisor),
+ * minBlock, 64)). pixel-art additionally saturates the colours.
+ * (pi7 image-tools build, 5 Dec 2026.)
+ */
+export const PIXEL_FILTERS: Record<string, { blockDivisor: number; minBlock: number; saturate: boolean }> = {
+  pixelate: { blockDivisor: 60, minBlock: 6, saturate: false },
+  'pixel-art': { blockDivisor: 30, minBlock: 12, saturate: true },
+};
+
+/** Pixel block size in px for a pixel filter at the given image size. Pure. */
+export function pixelBlockSize(filterKey: string, width: number, height: number): number {
+  const spec = PIXEL_FILTERS[filterKey];
+  if (!spec) throw new Error(`Not a pixel filter: "${filterKey}"`);
+  if (!Number.isFinite(width) || width <= 0 || !Number.isFinite(height) || height <= 0) {
+    throw new Error(`Image dimensions must be positive numbers, got ${width}x${height}`);
+  }
+  return Math.min(64, Math.max(spec.minBlock, Math.round(Math.min(width, height) / spec.blockDivisor)));
+}
 
 export const FILTER_LABELS: Record<string, { bn: string; en: string }> = {
   none: { bn: 'কোনো ফিল্টার নয়', en: 'No filter' },
@@ -45,6 +68,9 @@ export const FILTER_LABELS: Record<string, { bn: string; en: string }> = {
   vintage: { bn: 'পুরোনো ছবি', en: 'Vintage' },
   cold: { bn: 'ঠান্ডা রং', en: 'Cold' },
   warm: { bn: 'উষ্ণ রং', en: 'Warm' },
+  'deep-fry': { bn: 'ডিপ ফ্রাই', en: 'Deep fry' },
+  pixelate: { bn: 'পিক্সেলেট', en: 'Pixelate' },
+  'pixel-art': { bn: 'পিক্সেল আর্ট', en: 'Pixel art' },
 };
 
 /** Throw unless the file is an image. */
@@ -135,12 +161,18 @@ export interface ConvertOptions {
   rotateDeg?: number;
   flipH?: boolean;
   flipV?: boolean;
-  /** Key of IMAGE_FILTERS (default 'none'). */
+  /** Key of IMAGE_FILTERS or PIXEL_FILTERS (default 'none'). */
   filter?: string;
   /** Crop in fractions 0..1, applied before rotate/flip. */
   crop?: { x: number; y: number; w: number; h: number };
   /** Longest side cap in px (never upscales). */
   maxDimension?: number;
+  /**
+   * Solid border (frame) around the output: widthPx 0–200, colour as
+   * #rrggbb. The output grows by 2×widthPx on each side. Default none.
+   * (pi7 image-tools build, 5 Dec 2026.)
+   */
+  border?: { widthPx: number; color: string };
 }
 
 export interface ConvertResult {
@@ -172,8 +204,19 @@ export async function convertImage(
   }
   const rotateDeg = options.rotateDeg ?? 0;
   const filterKey = options.filter ?? 'none';
-  const filter = IMAGE_FILTERS[filterKey];
+  const pixelSpec = PIXEL_FILTERS[filterKey];
+  const filter = pixelSpec ? 'none' : IMAGE_FILTERS[filterKey];
   if (filter === undefined) throw new Error(`Unknown filter "${filterKey}"`);
+  const borderW = options.border?.widthPx ?? 0;
+  let borderColor = '#ffffff';
+  if (options.border) {
+    if (!Number.isInteger(borderW) || borderW < 0 || borderW > 200) {
+      throw new Error(`Border width must be an integer between 0 and 200 px, got ${borderW}`);
+    }
+    // Throws on a bad hex colour — the border colour must be #rrggbb.
+    hexToRgb(options.border.color);
+    borderColor = options.border.color;
+  }
   const loadImage = deps.loadImage ?? realImageDeps().loadImage!;
   const createCanvas = deps.createCanvas ?? realImageDeps().createCanvas!;
   const img = await loadImage(file);
@@ -193,31 +236,61 @@ export async function convertImage(
     width = Math.round(width * scale);
     height = Math.round(height * scale);
   }
-  const canvas = createCanvas(width, height);
-  const ctx = canvas.getContext('2d') as unknown as {
+  const canvasW = width + 2 * borderW;
+  const canvasH = height + 2 * borderW;
+  const canvas = createCanvas(canvasW, canvasH);
+  type DrawCtx = {
     save: () => void;
     restore: () => void;
     translate: (x: number, y: number) => void;
     rotate: (r: number) => void;
     scale: (x: number, y: number) => void;
-    drawImage: (img: unknown, sx: number, sy: number, sw: number, sh: number, dx: number, dy: number, dw: number, dh: number) => void;
+    drawImage: (...args: unknown[]) => void;
     filter?: string;
     fillStyle?: string;
     fillRect?: (x: number, y: number, w: number, h: number) => void;
-  } | null;
+    imageSmoothingEnabled?: boolean;
+  };
+  const ctx = canvas.getContext('2d') as unknown as DrawCtx | null;
   if (!ctx) throw new Error('Could not get a 2d canvas context to draw this image');
-  // JPEG has no transparency — paint white behind it.
-  if (format === 'image/jpeg' && ctx.fillRect) {
-    ctx.fillStyle = '#ffffff';
-    ctx.fillRect(0, 0, width, height);
+  // Border colour fills the whole canvas first; JPEG (no transparency)
+  // paints white behind the image when there is no border.
+  if (ctx.fillRect) {
+    ctx.fillStyle = borderW > 0 ? borderColor : format === 'image/jpeg' ? '#ffffff' : '#00000000';
+    ctx.fillRect(0, 0, canvasW, canvasH);
   }
-  ctx.save();
-  if (filter !== 'none') ctx.filter = filter;
-  ctx.translate(width / 2, height / 2);
-  if (rotateDeg) ctx.rotate((rotateDeg * Math.PI) / 180);
-  ctx.scale(options.flipH ? -1 : 1, options.flipV ? -1 : 1);
-  ctx.drawImage(img, sx, sy, sw, sh, -sw / 2, -sh / 2, sw, sh);
-  ctx.restore();
+  // Draw the (cropped, rotated, flipped, CSS-filtered) source onto a
+  // canvas of exactly width x height, centred at (cx, cy).
+  const drawSource = (target: DrawCtx, cx: number, cy: number, cssFilter: string): void => {
+    target.save();
+    if (cssFilter !== 'none') target.filter = cssFilter;
+    target.translate(cx, cy);
+    if (rotateDeg) target.rotate((rotateDeg * Math.PI) / 180);
+    target.scale(options.flipH ? -1 : 1, options.flipV ? -1 : 1);
+    target.drawImage(img, sx, sy, sw, sh, -sw / 2, -sh / 2, sw, sh);
+    target.restore();
+  };
+  if (pixelSpec) {
+    // Pixelate: render full-size to a temp canvas, shrink it to a tiny
+    // canvas, then scale it back up with smoothing off — the blocks
+    // stay crisp instead of blurring.
+    const block = pixelBlockSize(filterKey, width, height);
+    const temp = createCanvas(width, height);
+    const tempCtx = temp.getContext('2d') as unknown as DrawCtx | null;
+    if (!tempCtx) throw new Error('Could not get a 2d canvas context to draw this image');
+    drawSource(tempCtx, width / 2, height / 2, pixelSpec.saturate ? 'saturate(180%)' : 'none');
+    const tinyW = Math.max(1, Math.round(width / block));
+    const tinyH = Math.max(1, Math.round(height / block));
+    const tiny = createCanvas(tinyW, tinyH);
+    const tinyCtx = tiny.getContext('2d') as unknown as DrawCtx | null;
+    if (!tinyCtx) throw new Error('Could not get a 2d canvas context to draw this image');
+    tinyCtx.drawImage(temp, 0, 0, tinyW, tinyH);
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(tiny, borderW, borderW, width, height);
+    ctx.imageSmoothingEnabled = true;
+  } else {
+    drawSource(ctx, canvasW / 2, canvasH / 2, filter);
+  }
   const blob = await new Promise<Blob>((resolve, reject) => {
     canvas.toBlob(
       (result) => (result ? resolve(result) : reject(new Error('Canvas export failed for this image'))),
@@ -225,7 +298,7 @@ export async function convertImage(
       quality,
     );
   });
-  return { blob, width, height, format };
+  return { blob, width: canvasW, height: canvasH, format };
 }
 
 /** File -> data URL (data:image/...;base64,...). Works in browser and Node. */

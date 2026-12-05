@@ -91,6 +91,25 @@ import { FaviconGeneratorTool } from './tools/FaviconGeneratorTool';
 import { ImageRotateFlipTool } from './tools/ImageRotateFlipTool';
 import { ImageToBase64Tool } from './tools/ImageToBase64Tool';
 import { ImageFilterTool } from './tools/ImageFilterTool';
+// pi7 image tools (5 Dec 2026): 18 new tools, wired by the coordinator.
+import { TextToHandwritingTool } from './tools/TextToHandwritingTool';
+import { PhotoCollageTool } from './tools/PhotoCollageTool';
+import { LatexToImageTool } from './tools/LatexToImageTool';
+import { IncreaseImageSizeTool } from './tools/IncreaseImageSizeTool';
+import { ResizeSignatureTool } from './tools/ResizeSignatureTool';
+import { ResizeImageUnitsTool } from './tools/ResizeImageUnitsTool';
+import { NameDobPhotoTool } from './tools/NameDobPhotoTool';
+import { MergePhotoSignatureTool } from './tools/MergePhotoSignatureTool';
+import { JoinImagesTool } from './tools/JoinImagesTool';
+import { BlurBackgroundTool } from './tools/BlurBackgroundTool';
+import { ImageDpiTool } from './tools/ImageDpiTool';
+import { ImageFormatConverterTool } from './tools/ImageFormatConverterTool';
+import { ImageToWordTool } from './tools/ImageToWordTool';
+import { VideoToJpgTool } from './tools/VideoToJpgTool';
+import { PhotosToVideoTool } from './tools/PhotosToVideoTool';
+import { ImageCircleCropTool } from './tools/ImageCircleCropTool';
+import { ImagePadNoCropTool } from './tools/ImagePadNoCropTool';
+import { CensorPhotoTool } from './tools/CensorPhotoTool';
 import { PdfPasswordProtectorTool } from './tools/PdfPasswordProtectorTool';
 import { PdfPageRemoverTool } from './tools/PdfPageRemoverTool';
 import { MemeGeneratorTool } from './tools/MemeGeneratorTool';
@@ -436,6 +455,25 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   'image-rotate-flip': ImageRotateFlipTool,
   'image-to-base64': ImageToBase64Tool,
   'image-filter': ImageFilterTool,
+  // pi7 image tools (5 Dec 2026).
+  'text-to-handwriting': TextToHandwritingTool,
+  'photo-collage-maker': PhotoCollageTool,
+  'latex-to-image': LatexToImageTool,
+  'increase-image-size-kb': IncreaseImageSizeTool,
+  'resize-signature': ResizeSignatureTool,
+  'resize-image-units': ResizeImageUnitsTool,
+  'name-dob-on-photo': NameDobPhotoTool,
+  'merge-photo-signature': MergePhotoSignatureTool,
+  'join-multiple-images': JoinImagesTool,
+  'blur-background': BlurBackgroundTool,
+  'image-dpi-checker': ImageDpiTool,
+  'image-format-converter': ImageFormatConverterTool,
+  'image-to-word': ImageToWordTool,
+  'video-to-jpg': VideoToJpgTool,
+  'photos-to-video': PhotosToVideoTool,
+  'image-circle-crop': ImageCircleCropTool,
+  'image-pad-no-crop': ImagePadNoCropTool,
+  'censor-photo': CensorPhotoTool,
   'pdf-password-protector': PdfPasswordProtectorTool,
   'pdf-page-remover': PdfPageRemoverTool,
   'meme-generator': MemeGeneratorTool,

@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { Button } from '../../components/ui';
 import RewardedAdButton from '../../components/RewardedAdButton';
-import { convertImage, FILTER_LABELS, IMAGE_FILTERS, realImageDeps } from '../../lib/tools/imageConvert';
+import { convertImage, FILTER_LABELS, IMAGE_FILTERS, PIXEL_FILTERS, pixelBlockSize, realImageDeps } from '../../lib/tools/imageConvert';
 import {
   cardStyle, errorStyle, headlineLabelStyle, headlineStyle,
   heroDescStyle, heroStyle, heroTitleStyle, inputStyle, isOverLimit, labelStyle,
@@ -19,6 +19,8 @@ export function ImageFilterTool() {
   const [file, setFile] = useState<File | null>(null);
   const [imgEl, setImgEl] = useState<HTMLImageElement | null>(null);
   const [filter, setFilter] = useState('none');
+  const [borderWidth, setBorderWidth] = useState(0);
+  const [borderColor, setBorderColor] = useState('#ffffff');
   const [format, setFormat] = useState<'image/jpeg' | 'image/png' | 'image/webp'>('image/jpeg');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -40,25 +42,58 @@ export function ImageFilterTool() {
     img.src = url;
   }
 
-  // Live preview with the chosen CSS filter.
+  // Live preview with the chosen CSS filter (pixel filters are drawn
+  // tiny and scaled back up with smoothing off, like the real export).
   useEffect(() => {
     if (!imgEl || !canvasRef.current) return;
     const canvas = canvasRef.current;
     const scale = Math.min(1, 480 / Math.max(imgEl.naturalWidth, imgEl.naturalHeight));
-    canvas.width = Math.max(1, Math.round(imgEl.naturalWidth * scale));
-    canvas.height = Math.max(1, Math.round(imgEl.naturalHeight * scale));
+    const pw = Math.max(1, Math.round(imgEl.naturalWidth * scale));
+    const ph = Math.max(1, Math.round(imgEl.naturalHeight * scale));
+    const bw = borderWidth > 0 ? Math.max(2, Math.round(borderWidth * scale)) : 0;
+    canvas.width = pw + 2 * bw;
+    canvas.height = ph + 2 * bw;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
-    ctx.filter = IMAGE_FILTERS[filter] ?? 'none';
-    ctx.drawImage(imgEl, 0, 0, canvas.width, canvas.height);
-    ctx.filter = 'none';
-  }, [imgEl, filter]);
+    if (bw > 0) {
+      ctx.fillStyle = borderColor;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+    }
+    const pixelSpec = PIXEL_FILTERS[filter];
+    if (pixelSpec) {
+      const block = Math.max(2, Math.round(pixelBlockSize(filter, pw, ph) * scale));
+      const temp = document.createElement('canvas');
+      temp.width = pw;
+      temp.height = ph;
+      const tctx = temp.getContext('2d');
+      if (tctx) {
+        if (pixelSpec.saturate) tctx.filter = 'saturate(180%)';
+        tctx.drawImage(imgEl, 0, 0, pw, ph);
+        const tw = Math.max(1, Math.round(pw / block));
+        const th = Math.max(1, Math.round(ph / block));
+        const tiny = document.createElement('canvas');
+        tiny.width = tw;
+        tiny.height = th;
+        const tinyCtx = tiny.getContext('2d');
+        if (tinyCtx) {
+          tinyCtx.drawImage(temp, 0, 0, tw, th);
+          ctx.imageSmoothingEnabled = false;
+          ctx.drawImage(tiny, bw, bw, pw, ph);
+          ctx.imageSmoothingEnabled = true;
+        }
+      }
+    } else {
+      ctx.filter = IMAGE_FILTERS[filter] ?? 'none';
+      ctx.drawImage(imgEl, bw, bw, pw, ph);
+      ctx.filter = 'none';
+    }
+  }, [imgEl, filter, borderWidth, borderColor]);
 
   async function handleApply(): Promise<void> {
     if (!file) return;
     setBusy(true); setError(null); setResultUrl(null);
     try {
-      const out = await convertImage(file, { format, quality: 0.92, filter }, realImageDeps());
+      const out = await convertImage(file, { format, quality: 0.92, filter, border: borderWidth > 0 ? { widthPx: borderWidth, color: borderColor } : undefined }, realImageDeps());
       setResult({ width: out.width, height: out.height, bytes: out.blob.size });
       setResultUrl(URL.createObjectURL(out.blob));
     } catch {
@@ -85,7 +120,7 @@ export function ImageFilterTool() {
       {imgEl ? (
         <>
           <div style={{ marginTop: 14, display: 'flex', gap: 8, flexWrap: 'wrap' }} role="group" aria-label={t({ bn: 'ফিল্টার বাছুন', en: 'Choose a filter' })}>
-            {Object.keys(IMAGE_FILTERS).map((key) => (
+            {[...Object.keys(IMAGE_FILTERS), ...Object.keys(PIXEL_FILTERS)].map((key) => (
               <button
                 key={key}
                 type="button"
@@ -107,6 +142,27 @@ export function ImageFilterTool() {
               <option value="image/webp">WebP</option>
             </select>
           </div>
+          <div style={{ marginTop: 12, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+            <div>
+              <label style={labelStyle} htmlFor="filter-border-w">
+                {t({ bn: 'বর্ডার (পিক্সেল)', en: 'Border (pixels)' })}: {borderWidth}
+              </label>
+              <input id="filter-border-w" style={inputStyle} type="range" min="0" max="40" step="1" value={borderWidth}
+                onChange={(e) => setBorderWidth(Number(e.target.value))} />
+            </div>
+            <div>
+              <label style={labelStyle} htmlFor="filter-border-c">{t({ bn: 'বর্ডারের রং', en: 'Border colour' })}</label>
+              <input id="filter-border-c" style={{ ...inputStyle, padding: 4, height: 44 }} type="color" value={borderColor}
+                disabled={borderWidth === 0}
+                onChange={(e) => setBorderColor(e.target.value)} />
+            </div>
+          </div>
+          <p style={noteStyle}>
+            {t({
+              bn: 'বর্ডার ০ থাকলে কোনো বর্ডার বসে না; বর্ডার দিলে ছবির চারপাশে ওই রঙের ফ্রেম যোগ হয়।',
+              en: 'A border of 0 means no border; otherwise a frame of that colour is added around the image.',
+            })}
+          </p>
         </>
       ) : null}
       <div style={{ marginTop: 14 }}>

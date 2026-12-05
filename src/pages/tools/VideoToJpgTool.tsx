@@ -1,0 +1,264 @@
+// Eduvelto — Video to JPG tool UI (pi7 image-tools build, 5 Dec 2026).
+// Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
+// Upload a video, pick N evenly spaced frames (1–10) or custom times in
+// seconds, then extract each frame via <video> seek -> canvas -> JPG.
+// The video never leaves the device; frames are extracted in the browser.
+
+import { useRef, useState } from 'react';
+import { useLanguage } from '../../i18n/LanguageContext';
+import { Button } from '../../components/ui';
+import RewardedAdButton from '../../components/RewardedAdButton';
+import { computeEvenTimestamps, frameFilename, parseTimestamps } from '../../lib/tools/videoToJpg';
+import { formatSeconds } from '../../lib/tools/videoCommon';
+import { ToolSection } from './eduToolUi';
+import {
+  errorStyle, gridStyle, inputStyle, labelStyle, noteStyle,
+  PrivacyNote, resultStyle,
+} from './toolShared';
+
+interface FrameResult {
+  url: string;
+  filename: string;
+  time: number;
+}
+
+const VIDEO_LIMIT_MB = 200;
+
+function seekVideo(video: HTMLVideoElement, time: number): Promise<void> {
+  return new Promise((resolve, reject) => {
+    const onSeeked = () => {
+      video.removeEventListener('seeked', onSeeked);
+      video.removeEventListener('error', onError);
+      resolve();
+    };
+    const onError = () => {
+      video.removeEventListener('seeked', onSeeked);
+      video.removeEventListener('error', onError);
+      reject(new Error('Could not seek to that time in the video'));
+    };
+    video.addEventListener('seeked', onSeeked);
+    video.addEventListener('error', onError);
+    video.currentTime = time;
+  });
+}
+
+export function VideoToJpgTool() {
+  const { t, lang } = useLanguage();
+  const [file, setFile] = useState<File | null>(null);
+  const [duration, setDuration] = useState<number | null>(null);
+  const [mode, setMode] = useState<'even' | 'custom'>('even');
+  const [frameCount, setFrameCount] = useState('3');
+  const [customTimes, setCustomTimes] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [frames, setFrames] = useState<FrameResult[]>([]);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const frameAnchors = useRef<Array<HTMLAnchorElement | null>>([]);
+
+  function handleFile(next: File | null): void {
+    setFrames([]);
+    setDuration(null);
+    setError(null);
+    if (!next) {
+      setFile(null);
+      return;
+    }
+    if (!next.type.startsWith('video/')) {
+      setFile(null);
+      setError('not-video');
+      return;
+    }
+    if (next.size > VIDEO_LIMIT_MB * 1024 * 1024) {
+      setFile(null);
+      setError('too-big');
+      return;
+    }
+    setFile(next);
+  }
+
+  async function handleExtract(): Promise<void> {
+    if (!file || duration === null || !videoRef.current) return;
+    setBusy(true);
+    setError(null);
+    setFrames([]);
+    try {
+      const times =
+        mode === 'even'
+          ? computeEvenTimestamps(duration, Number(frameCount))
+          : parseTimestamps(customTimes, duration);
+      const video = videoRef.current;
+      const out: FrameResult[] = [];
+      for (let i = 0; i < times.length; i += 1) {
+        await seekVideo(video, times[i]);
+        const canvas = document.createElement('canvas');
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) throw new Error('Could not get a 2d canvas context to draw this frame');
+        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+        const blob = await new Promise<Blob>((resolve, reject) => {
+          canvas.toBlob(
+            (b) => (b ? resolve(b) : reject(new Error('Could not encode this frame as JPG'))),
+            'image/jpeg',
+            0.92,
+          );
+        });
+        out.push({ url: URL.createObjectURL(blob), filename: frameFilename(file.name, i, times[i]), time: times[i] });
+      }
+      setFrames(out);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'failed');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  function downloadAllFrames(): void {
+    frames.forEach((_, i) => {
+      window.setTimeout(() => frameAnchors.current[i]?.click(), i * 400);
+    });
+  }
+
+  return (
+    <ToolSection
+      id="video-to-jpg-title"
+      titleBn="ভিডিও থেকে JPG"
+      titleEn="Video to JPG"
+      descBn="ভিডিও থেকে ছবি (ফ্রেম) বের করুন — সমান বিরতিতে কয়েকটি ফ্রেম, অথবা নিজের দেওয়া সময়ের ফ্রেম। ভিডিও আপনার ডিভাইসেই থাকে, কোথাও আপলোড হয় না।"
+      descEn="Extract still frames (JPG) from a video — evenly spaced frames, or frames at times you choose. The video stays on your device and is never uploaded."
+    >
+      <div style={gridStyle}>
+        <div>
+          <label style={labelStyle} htmlFor="vid-jpg-file">
+            {t({ bn: 'ভিডিও ফাইল (MP4, WebM)', en: 'Video file (MP4, WebM)' })}
+          </label>
+          <input
+            id="vid-jpg-file"
+            style={inputStyle}
+            type="file"
+            accept="video/*"
+            onChange={(e) => handleFile(e.target.files?.[0] ?? null)}
+          />
+        </div>
+        <div>
+          <label style={labelStyle} htmlFor="vid-jpg-mode">
+            {t({ bn: 'ফ্রেম বাছাই', en: 'Frame selection' })}
+          </label>
+          <select
+            id="vid-jpg-mode"
+            style={inputStyle}
+            value={mode}
+            onChange={(e) => setMode(e.target.value as 'even' | 'custom')}
+          >
+            <option value="even">{t({ bn: 'সমান বিরতিতে', en: 'Evenly spaced' })}</option>
+            <option value="custom">{t({ bn: 'নিজের সময় (সেকেন্ড)', en: 'Custom times (seconds)' })}</option>
+          </select>
+        </div>
+        {mode === 'even' ? (
+          <div>
+            <label style={labelStyle} htmlFor="vid-jpg-count">
+              {t({ bn: 'ফ্রেমের সংখ্যা (১–১০)', en: 'Number of frames (1–10)' })}
+            </label>
+            <input
+              id="vid-jpg-count"
+              style={inputStyle}
+              type="number"
+              min="1"
+              max="10"
+              step="1"
+              inputMode="numeric"
+              value={frameCount}
+              onChange={(e) => setFrameCount(e.target.value)}
+            />
+          </div>
+        ) : (
+          <div>
+            <label style={labelStyle} htmlFor="vid-jpg-times">
+              {t({ bn: 'সময় (সেকেন্ড, কমা দিয়ে)', en: 'Times (seconds, comma-separated)' })}
+            </label>
+            <input
+              id="vid-jpg-times"
+              style={inputStyle}
+              type="text"
+              inputMode="decimal"
+              value={customTimes}
+              onChange={(e) => setCustomTimes(e.target.value)}
+              placeholder="1, 2.5, 10"
+            />
+          </div>
+        )}
+      </div>
+      {file ? (
+        <video
+          ref={videoRef}
+          src={URL.createObjectURL(file)}
+          style={{ display: 'block', maxWidth: '100%', maxHeight: 240, marginTop: 12, borderRadius: 8 }}
+          preload="metadata"
+          muted
+          playsInline
+          onLoadedMetadata={(e) => setDuration(e.currentTarget.duration)}
+          onError={() => setError('unreadable')}
+        />
+      ) : null}
+      {duration !== null ? (
+        <p style={noteStyle}>
+          {t({ bn: 'ভিডিওর দৈর্ঘ্য: ', en: 'Video length: ' })}
+          {formatSeconds(duration)} ({duration.toFixed(1)} {t({ bn: 'সেকেন্ড', en: 'seconds' })})
+        </p>
+      ) : null}
+      <div style={{ marginTop: 14 }}>
+        <Button onClick={() => void handleExtract()} loading={busy} disabled={!file || duration === null}>
+          {t({ bn: 'ফ্রেম বের করুন', en: 'Extract frames' })}
+        </Button>
+      </div>
+      <PrivacyNote limitMb={VIDEO_LIMIT_MB} />
+      {error ? (
+        <p style={errorStyle} role="alert">
+          {error === 'not-video'
+            ? t({ bn: 'একটি ভিডিও ফাইল বাছুন (MP4, WebM বা এ জাতীয়)।', en: 'Choose a video file (MP4, WebM or similar).' })
+            : error === 'too-big'
+              ? t({ bn: `ভিডিওটি ${VIDEO_LIMIT_MB} MB-এর বেশি — ছোট ফাইল বাছুন।`, en: `The video is over ${VIDEO_LIMIT_MB} MB — choose a smaller file.` })
+              : error === 'unreadable'
+                ? t({ bn: 'ভিডিওটি পড়া যায়নি — ফাইলটি নষ্ট বা অসমর্থিত হতে পারে।', en: 'The video could not be read — it may be corrupt or unsupported.' })
+                : t({ bn: 'ফ্রেম বের করা যায়নি — আবার চেষ্টা করুন।', en: 'Could not extract frames — please try again.' })}
+        </p>
+      ) : null}
+      {frames.length > 0 ? (
+        <div style={resultStyle} role="status">
+          <p style={{ margin: '0 0 6px', fontSize: 16 }}>
+            <strong>
+              {t({ bn: 'ফ্রেম তৈরি: ', en: 'Frames ready: ' })}
+              {frames.length} {t({ bn: 'টি JPG ছবি', en: 'JPG image(s)' })}
+            </strong>
+          </p>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 8 }}>
+            {frames.map((frame) => (
+              <figure key={frame.filename} style={{ margin: 0, width: 140 }}>
+                <img src={frame.url} alt={frame.filename} style={{ width: '100%', borderRadius: 8, border: '1px solid var(--line)' }} />
+                <figcaption style={{ fontSize: 12, color: 'var(--muted)', marginTop: 4 }}>
+                  {frame.time.toFixed(2)} {t({ bn: 'সেকেন্ড', en: 's' })}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+          {frames.map((frame, i) => (
+            <a
+              key={frame.filename}
+              ref={(el) => {
+                frameAnchors.current[i] = el;
+              }}
+              href={frame.url}
+              download={frame.filename}
+              style={{ display: 'none' }}
+              aria-hidden="true"
+              tabIndex={-1}
+            />
+          ))}
+          <div style={{ marginTop: 12 }}>
+            <RewardedAdButton lang={lang} durationSeconds={15} onFreeDownload={downloadAllFrames} />
+          </div>
+        </div>
+      ) : null}
+    </ToolSection>
+  );
+}

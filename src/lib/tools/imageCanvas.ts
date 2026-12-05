@@ -1,0 +1,323 @@
+// Eduvelto — shared image-canvas helpers for the pi7 image-tools build (5 Dec 2026).
+//
+// Pure functions (unit/DPI/ICO/pixelate) are unit-testable in Node with no
+// DOM. The DOM helpers (loadImageFromFile / canvasToBlob / downloadBlob)
+// run in the browser only — components must call them from event handlers,
+// never during render. All processing stays in the browser; files are
+// never uploaded anywhere.
+
+export type LengthUnit = 'px' | 'cm' | 'mm' | 'in';
+
+/** Convert a length in the given unit to pixels at the given DPI. Pure. */
+export function unitToPx(value: number, unit: LengthUnit, dpi: number): number {
+  if (!Number.isFinite(value) || value <= 0) throw new Error('Size must be above 0');
+  if (!Number.isFinite(dpi) || dpi <= 0) throw new Error('DPI must be above 0');
+  switch (unit) {
+    case 'px':
+      return Math.round(value);
+    case 'in':
+      return Math.round(value * dpi);
+    case 'cm':
+      return Math.round((value / 2.54) * dpi);
+    case 'mm':
+      return Math.round((value / 25.4) * dpi);
+    default:
+      throw new Error('Unknown unit');
+  }
+}
+
+/** Convert pixels back to the given unit at the given DPI. Pure. */
+export function pxToUnit(px: number, unit: LengthUnit, dpi: number): number {
+  if (!Number.isFinite(px) || px < 0) throw new Error('Pixels must be 0 or more');
+  if (!Number.isFinite(dpi) || dpi <= 0) throw new Error('DPI must be above 0');
+  switch (unit) {
+    case 'px':
+      return px;
+    case 'in':
+      return px / dpi;
+    case 'cm':
+      return (px / dpi) * 2.54;
+    case 'mm':
+      return (px / dpi) * 25.4;
+    default:
+      throw new Error('Unknown unit');
+  }
+}
+
+/** Human file size, e.g. 194.9 KB. Pure. */
+export function formatBytes(n: number): string {
+  if (!Number.isFinite(n) || n < 0) return '—';
+  if (n < 1024) return `${n} B`;
+  if (n < 1024 * 1024) return `${(n / 1024).toFixed(1)} KB`;
+  return `${(n / (1024 * 1024)).toFixed(2)} MB`;
+}
+
+// ---------------------------------------------------------------------------
+// JPEG DPI — read/write the JFIF APP0 density fields. Pure (Uint8Array in,
+// Uint8Array out). Returns null when no JFIF density is present. Setting DPI
+// only rewrites header bytes; the pixels are untouched.
+// ---------------------------------------------------------------------------
+
+export function readJpegDpi(bytes: Uint8Array): number | null {
+  if (bytes.length < 20 || bytes[0] !== 0xff || bytes[1] !== 0xd8) return null;
+  // APP0 marker must follow SOI: FF E0 <len hi> <len lo> 'JFIF\0' <ver 2> <units> <Xdensity 2> <Ydensity 2>
+  if (bytes[2] !== 0xff || bytes[3] !== 0xe0) return null;
+  if (bytes[6] !== 0x4a || bytes[7] !== 0x46 || bytes[8] !== 0x49 || bytes[9] !== 0x46 || bytes[10] !== 0x00) return null;
+  const units = bytes[13];
+  const xDensity = (bytes[14] << 8) | bytes[15];
+  if (xDensity === 0) return null;
+  if (units === 1) return xDensity; // dots per inch
+  if (units === 2) return Math.round(xDensity * 2.54); // dots per cm -> dpi
+  return null; // units 0 = aspect ratio only, no density
+}
+
+export function setJpegDpi(bytes: Uint8Array, dpi: number): Uint8Array {
+  if (!Number.isFinite(dpi) || dpi < 1 || dpi > 65535) throw new Error('DPI must be between 1 and 65535');
+  const out = new Uint8Array(bytes);
+  if (out.length < 20 || out[0] !== 0xff || out[1] !== 0xd8) throw new Error('Not a JPEG file');
+  if (out[2] !== 0xff || out[3] !== 0xe0) throw new Error('JPEG has no JFIF APP0 header to write DPI into');
+  if (out[6] !== 0x4a || out[7] !== 0x46 || out[8] !== 0x49 || out[9] !== 0x46 || out[10] !== 0x00) {
+    throw new Error('JPEG has no JFIF APP0 header to write DPI into');
+  }
+  const d = Math.round(dpi);
+  out[13] = 1; // units: dots per inch
+  out[14] = (d >> 8) & 0xff;
+  out[15] = d & 0xff;
+  out[16] = (d >> 8) & 0xff;
+  out[17] = d & 0xff;
+  return out;
+}
+
+// ---------------------------------------------------------------------------
+// PNG DPI — read/write the pHYs chunk (pixels per metre). Pure. Setting DPI
+// inserts a pHYs chunk after IHDR when none exists, or rewrites it in
+// place. CRCs are recomputed (CRC-32, IEEE). Pixels untouched.
+// ---------------------------------------------------------------------------
+
+const PNG_SIGNATURE = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
+
+const CRC_TABLE: Uint32Array = (() => {
+  const table = new Uint32Array(256);
+  for (let n = 0; n < 256; n += 1) {
+    let c = n;
+    for (let k = 0; k < 8; k += 1) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+    table[n] = c >>> 0;
+  }
+  return table;
+})();
+
+export function crc32(bytes: Uint8Array): number {
+  let c = 0xffffffff;
+  for (let i = 0; i < bytes.length; i += 1) c = CRC_TABLE[(c ^ bytes[i]) & 0xff] ^ (c >>> 8);
+  return (c ^ 0xffffffff) >>> 0;
+}
+
+function isPng(bytes: Uint8Array): boolean {
+  return bytes.length >= 8 && PNG_SIGNATURE.every((b, i) => bytes[i] === b);
+}
+
+function pngChunks(bytes: Uint8Array): Array<{ type: string; start: number; dataStart: number; dataEnd: number; end: number }> {
+  const chunks: Array<{ type: string; start: number; dataStart: number; dataEnd: number; end: number }> = [];
+  let pos = 8;
+  while (pos + 8 <= bytes.length) {
+    const len = (bytes[pos] << 24) | (bytes[pos + 1] << 16) | (bytes[pos + 2] << 8) | bytes[pos + 3];
+    const type = String.fromCharCode(bytes[pos + 4], bytes[pos + 5], bytes[pos + 6], bytes[pos + 7]);
+    const dataStart = pos + 8;
+    const dataEnd = dataStart + len;
+    const end = dataEnd + 4; // CRC
+    if (dataEnd > bytes.length) break;
+    chunks.push({ type, start: pos, dataStart, dataEnd, end });
+    pos = end;
+    if (type === 'IEND') break;
+  }
+  return chunks;
+}
+
+export function readPngDpi(bytes: Uint8Array): number | null {
+  if (!isPng(bytes)) return null;
+  for (const chunk of pngChunks(bytes)) {
+    if (chunk.type !== 'pHYs') continue;
+    if (chunk.dataEnd - chunk.dataStart < 9) return null;
+    const unit = bytes[chunk.dataStart + 8];
+    if (unit !== 1) return null; // 0 = unknown unit
+    const ppm = (bytes[chunk.dataStart] << 24) | (bytes[chunk.dataStart + 1] << 16) | (bytes[chunk.dataStart + 2] << 8) | bytes[chunk.dataStart + 3];
+    if (ppm <= 0) return null;
+    return Math.round(ppm * 0.0254);
+  }
+  return null;
+}
+
+export function setPngDpi(bytes: Uint8Array, dpi: number): Uint8Array {
+  if (!Number.isFinite(dpi) || dpi < 1 || dpi > 10000) throw new Error('DPI must be between 1 and 10000');
+  if (!isPng(bytes)) throw new Error('Not a PNG file');
+  const ppm = Math.round(dpi / 0.0254);
+  const data = new Uint8Array(9);
+  data[0] = (ppm >>> 24) & 0xff;
+  data[1] = (ppm >>> 16) & 0xff;
+  data[2] = (ppm >>> 8) & 0xff;
+  data[3] = ppm & 0xff;
+  data[4] = data[0];
+  data[5] = data[1];
+  data[6] = data[2];
+  data[7] = data[3];
+  data[8] = 1; // unit: metre
+  const typeBytes = new Uint8Array([0x70, 0x48, 0x59, 0x73]); // 'pHYs'
+  const crcInput = new Uint8Array(4 + 9);
+  crcInput.set(typeBytes, 0);
+  crcInput.set(data, 4);
+  const crc = crc32(crcInput);
+  const chunk = new Uint8Array(4 + 4 + 9 + 4);
+  chunk[0] = 0;
+  chunk[1] = 0;
+  chunk[2] = 0;
+  chunk[3] = 9;
+  chunk.set(typeBytes, 4);
+  chunk.set(data, 8);
+  chunk[17] = (crc >>> 24) & 0xff;
+  chunk[18] = (crc >>> 16) & 0xff;
+  chunk[19] = (crc >>> 8) & 0xff;
+  chunk[20] = crc & 0xff;
+
+  const chunks = pngChunks(bytes);
+  const phys = chunks.find((c) => c.type === 'pHYs');
+  if (phys) {
+    // Rewrite in place (same 21-byte chunk shape).
+    const out = new Uint8Array(bytes);
+    out.set(chunk, phys.start);
+    return out;
+  }
+  const ihdr = chunks.find((c) => c.type === 'IHDR');
+  if (!ihdr) throw new Error('PNG has no IHDR chunk');
+  const out = new Uint8Array(bytes.length + chunk.length);
+  out.set(bytes.subarray(0, ihdr.end), 0);
+  out.set(chunk, ihdr.end);
+  out.set(bytes.subarray(ihdr.end), ihdr.end + chunk.length);
+  return out;
+}
+
+// ---------------------------------------------------------------------------
+// PNG -> ICO. Pure: embeds the PNG bytes as the ICO image data (Vista+
+// PNG-compressed ICO entries). `sizes` lists the icon sizes to include;
+// each entry re-uses the same PNG bytes (browsers scale). Throws when the
+// input is not a PNG.
+// ---------------------------------------------------------------------------
+
+export function pngToIco(pngBytes: Uint8Array, sizes: number[] = [16, 32, 48]): Uint8Array {
+  if (pngBytes.length < 8 || !PNG_SIGNATURE.every((b, i) => pngBytes[i] === b)) {
+    throw new Error('Not a PNG file — an ICO can only be built from a PNG here');
+  }
+  const clean = sizes.filter((s) => Number.isInteger(s) && s >= 1 && s <= 256);
+  if (clean.length === 0) throw new Error('At least one icon size is required');
+  const headerLen = 6 + clean.length * 16;
+  const out = new Uint8Array(headerLen + clean.length * pngBytes.length);
+  out[0] = 0;
+  out[1] = 0;
+  out[2] = 1; // ICO type
+  out[3] = 0;
+  out[4] = clean.length & 0xff;
+  out[5] = (clean.length >> 8) & 0xff;
+  clean.forEach((size, i) => {
+    const off = 6 + i * 16;
+    out[off] = size >= 256 ? 0 : size; // 0 means 256
+    out[off + 1] = size >= 256 ? 0 : size;
+    out[off + 2] = 0; // colour count
+    out[off + 3] = 0; // reserved
+    out[off + 4] = 1; // planes
+    out[off + 5] = 0;
+    out[off + 6] = 32; // bits per pixel
+    out[off + 7] = 0;
+    const len = pngBytes.length;
+    out[off + 8] = len & 0xff;
+    out[off + 9] = (len >> 8) & 0xff;
+    out[off + 10] = (len >> 16) & 0xff;
+    out[off + 11] = (len >> 24) & 0xff;
+    const dataOff = headerLen + i * pngBytes.length;
+    out[off + 12] = dataOff & 0xff;
+    out[off + 13] = (dataOff >> 8) & 0xff;
+    out[off + 14] = (dataOff >> 16) & 0xff;
+    out[off + 15] = (dataOff >> 24) & 0xff;
+    out.set(pngBytes, dataOff);
+  });
+  return out;
+}
+
+// ---------------------------------------------------------------------------
+// Pixelate an ImageData in place (pure pixel math, no DOM). Each block of
+// blockPx x blockPx is filled with its top-left pixel's colour.
+// ---------------------------------------------------------------------------
+
+export function pixelateImageData(
+  data: Uint8ClampedArray,
+  width: number,
+  height: number,
+  blockPx: number,
+): void {
+  const block = Math.max(2, Math.floor(blockPx));
+  for (let y = 0; y < height; y += block) {
+    for (let x = 0; x < width; x += block) {
+      const src = (y * width + x) * 4;
+      const r = data[src];
+      const g = data[src + 1];
+      const b = data[src + 2];
+      const a = data[src + 3];
+      const yEnd = Math.min(y + block, height);
+      const xEnd = Math.min(x + block, width);
+      for (let yy = y; yy < yEnd; yy += 1) {
+        for (let xx = x; xx < xEnd; xx += 1) {
+          const i = (yy * width + xx) * 4;
+          data[i] = r;
+          data[i + 1] = g;
+          data[i + 2] = b;
+          data[i + 3] = a;
+        }
+      }
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Browser-only DOM helpers.
+// ---------------------------------------------------------------------------
+
+/** Load an image file into a real HTMLImageElement (valid drawImage source). */
+export function loadImageFromFile(file: Blob): Promise<HTMLImageElement> {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      resolve(img);
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(url);
+      reject(new Error('Could not decode this image — it may be corrupt or in an unsupported format'));
+    };
+    img.src = url;
+  });
+}
+
+/** Canvas -> Blob (JPEG/WebP/PNG). */
+export function canvasToBlob(
+  canvas: HTMLCanvasElement,
+  type: string,
+  quality?: number,
+): Promise<Blob> {
+  return new Promise((resolve, reject) => {
+    canvas.toBlob((blob) => {
+      if (blob) resolve(blob);
+      else reject(new Error('Could not encode the image — try a different format'));
+    }, type, quality);
+  });
+}
+
+/** Trigger a browser download for a Blob; returns the object URL for reuse. */
+export function downloadBlob(blob: Blob, filename: string): string {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  return url;
+}
