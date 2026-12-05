@@ -4,7 +4,7 @@
 // seconds, then extract each frame via <video> seek -> canvas -> JPG.
 // The video never leaves the device; frames are extracted in the browser.
 
-import { useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { Button } from '../../components/ui';
 import RewardedAdButton from '../../components/RewardedAdButton';
@@ -26,16 +26,24 @@ const VIDEO_LIMIT_MB = 200;
 
 function seekVideo(video: HTMLVideoElement, time: number): Promise<void> {
   return new Promise((resolve, reject) => {
-    const onSeeked = () => {
+    let done = false;
+    const finish = (fn: () => void) => {
+      if (done) return;
+      done = true;
+      window.clearTimeout(timer);
       video.removeEventListener('seeked', onSeeked);
       video.removeEventListener('error', onError);
-      resolve();
+      fn();
     };
-    const onError = () => {
-      video.removeEventListener('seeked', onSeeked);
-      video.removeEventListener('error', onError);
-      reject(new Error('Could not seek to that time in the video'));
-    };
+    const onSeeked = () => finish(resolve);
+    const onError = () => finish(() => reject(new Error('Could not seek to that time in the video')));
+    // A seek that never fires 'seeked' must fail honestly instead of
+    // hanging the tool on a spinner forever (e.g. if the video element
+    // is replaced mid-extraction).
+    const timer = window.setTimeout(
+      () => finish(() => reject(new Error('Seeking timed out — try a shorter video or reload the file'))),
+      15000,
+    );
     video.addEventListener('seeked', onSeeked);
     video.addEventListener('error', onError);
     video.currentTime = time;
@@ -54,6 +62,18 @@ export function VideoToJpgTool() {
   const [frames, setFrames] = useState<FrameResult[]>([]);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const frameAnchors = useRef<Array<HTMLAnchorElement | null>>([]);
+  // Memoise the preview URL: calling URL.createObjectURL(file) inline in
+  // the render made EVERY re-render mint a new blob URL, which reset the
+  // <video> src mid-extraction and aborted the in-flight seek — the tool
+  // then hung on its spinner forever (verified live 5 Dec 2026: currentTime
+  // stuck at 0.00, seeking false, busy true for 60s+).
+  const previewUrl = useMemo(() => (file ? URL.createObjectURL(file) : null), [file]);
+  useEffect(
+    () => () => {
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+    },
+    [previewUrl],
+  );
 
   function handleFile(next: File | null): void {
     setFrames([]);
@@ -195,7 +215,7 @@ export function VideoToJpgTool() {
       {file ? (
         <video
           ref={videoRef}
-          src={URL.createObjectURL(file)}
+          src={previewUrl ?? undefined}
           style={{ display: 'block', maxWidth: '100%', maxHeight: 240, marginTop: 12, borderRadius: 8 }}
           preload="metadata"
           muted
