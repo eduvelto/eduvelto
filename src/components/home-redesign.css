@@ -85,10 +85,15 @@
    underline. Floating glassmorphism icon chips over the photo's
    right side (desktop only). The photo is an <img> (object-fit
    cover), not a CSS background, so it lazy-loads like other
-   images. Stacks on mobile: text, then search, then pills. */
+   images. Stacks on mobile: text, then search, then pills.
+   5 Dec 2026 redesign (owner-verified Gemini audit): a SOFT
+   dark-emerald wash (#064E3B → transparent, left to right)
+   layered over the white gradient, so the bright sky behind the
+   heading is muted without touching the text contrast — the
+   white layer still carries the readability. */
 .ev-hero3 { position: relative; overflow: hidden; }
 .ev-hero3-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
-.ev-hero3-overlay { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.6) 45%, rgba(255, 255, 255, 0.08) 75%, rgba(255, 255, 255, 0) 100%); }
+.ev-hero3-overlay { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(6, 78, 59, 0.28) 0%, rgba(6, 78, 59, 0.14) 45%, rgba(6, 78, 59, 0) 75%, rgba(6, 78, 59, 0) 100%), linear-gradient(90deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.6) 45%, rgba(255, 255, 255, 0.08) 75%, rgba(255, 255, 255, 0) 100%); }
 .ev-hero3-inner { position: relative; z-index: 2; max-width: 1240px; margin: 0 auto; padding: 44px 20px 60px; display: flex; flex-direction: column; align-items: flex-start; }
 .ev-hero3-title { margin: 0 0 18px; max-width: 640px; font-size: 30px; line-height: 1.12; font-family: var(--font-head); font-weight: 800; }
 .ev-hero3-title-green { color: #0a3d2c; }
@@ -210,7 +215,10 @@ html[data-theme="dark"] .ev-home-sections .ev-home-card-skills .ev-home-card-ico
    without it the grid items cannot shrink below their longest word
    and the row overflows horizontally on the owner's phone (seen
    25 Nov 2026 — the row scrolled sideways with cards cut off). */
-.ev-rd-hubs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+.ev-rd-hubs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; align-items: stretch; }
+/* Equal heights: grid stretch (default, made explicit above)
+   makes every card in a row as tall as the tallest — the 2×4
+   mobile grid never shows ragged rows. */
 .ev-rd-hub { position: relative; display: flex; flex-direction: column; gap: 5px; border-radius: var(--radius); border: 1px solid var(--line); padding: 12px; text-decoration: none; color: var(--ink); background: var(--card); min-width: 0; transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease; }
 .ev-rd-hub:hover { border-color: #d9a441; box-shadow: var(--shadow-sm); transform: translateY(-1px); }
 /* Icon size lives in the pillar-icon block above. */
@@ -230,12 +238,22 @@ html[data-theme="dark"] .ev-home-sections .ev-home-card-skills .ev-home-card-ico
 .ev-rd-hub-stat { font-size: 12.5px; font-weight: 700; color: #0a3d2c; line-height: 1.4; }
 /* The dark-green circular "→" arrow is REMOVED (1 Dec 2026, owner
    brief: no decorative arrow on the cards). */
+/* 5 Dec 2026 redesign (owner-verified Gemini audit): the 8-column
+   row only fits real desktops. At 769–1199px the cards squeezed
+   to ~87px wide and wrapped into ~289px-tall columns (verified
+   live at 800px), and the page overflowed horizontally — that is
+   the narrow strip in the owner's screenshot. Tiered grid: 2
+   columns on phones, 4 on tablets / small laptops, 8 on
+   desktops ≥1200px (1280px desktop unchanged). */
 @media (min-width: 769px) {
+  .ev-rd-hubs { grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .ev-rd-hub h2, .ev-rd-hub h3 { font-size: 15px; }
+}
+@media (min-width: 1200px) {
   /* Eight explore cards in ONE row (owner mockup 3, 30 Nov 2026 +
      Verified Answers, Day 4, 1 Dec 2026) — the mockup shows all
      seven across, not 4 + 3; the eighth joins the same row. */
   .ev-rd-hubs { grid-template-columns: repeat(8, 1fr); gap: 10px; }
-  .ev-rd-hub h2, .ev-rd-hub h3 { font-size: 15px; }
 }
 /* Dark mode (1 Dec 2026, owner screenshot): the pastel tints above stay
    pale while the theme text flips to near-white (measured 1.07–1.13:1

@@ -106,6 +106,11 @@ import { QPG_PRO_PER_PAPER_BDT } from '../lib/qpgPricing';
 import { PUBLIC_GUIDE_META, type PublicGuideCategory } from '../lib/publicGuideMeta';
 import { newsPath, newsSorted } from '../lib/news';
 import { GAMES } from '../lib/games';
+// Homepage games allow-list (5 Dec 2026 redesign, owner-verified
+// Gemini audit): only these 4 brain games on the homepage —
+// Wordle, Math Duel (গণিতের লড়াই), Sudoku, Map Pin. The full
+// list stays on /games; the hub is untouched.
+const HOMEPAGE_GAME_IDS: readonly string[] = ['wordle', 'math-duel', 'sudoku', 'map-pin'];
 import { STORE_BDT, type StoreProductId } from '../lib/store';
 import '../components/home-redesign.css';
 
@@ -1171,8 +1176,9 @@ export default function HomePage() {
       <PageShell titleBn="হোম" titleEn="Home" wide hideHomeLink hideTitle maxWidth={1240}>
 
         {/* Explore Eduvelto — the eight REAL pillar cards (owner
-            mockup 3, 30 Nov 2026 + Verified Answers, Day 4, 1 Dec 2026): the mockup's pastel row, English
-            titles and real subtitles, dark-green arrow. No displayed
+            mockup 3, 30 Nov 2026 + Verified Answers, Day 4, 1 Dec 2026): the mockup's pastel row, bilingual
+            titles (Bangla on /bn, English on /en — 5 Dec 2026 redesign,
+            owner-verified Gemini audit) and real subtitles, dark-green arrow. No displayed
             counts (owner no-numbers rule, 1 Dec 2026).
             No heading above the row — the mockup shows none. The
             mockup's invented labels (Education Hub / Health / Video
@@ -1185,7 +1191,7 @@ export default function HomePage() {
                 <span className="ev-rd-hub-icon" aria-hidden="true">
                   {p.icon}
                 </span>
-                <h3>{p.titleEn}</h3>
+                <h3>{t({ bn: p.titleBn, en: p.titleEn })}</h3>
                 <p>{t({ bn: p.descBn, en: p.descEn })}</p>
                 {p.statBn ? <span className="ev-rd-hub-stat">{t({ bn: p.statBn, en: p.statEn })}</span> : null}
               </Link>
@@ -1229,14 +1235,18 @@ export default function HomePage() {
             "Eduvelto games highlights korte hobe website a" — a
             Games section everyone can see, like the News section).
             Only games that exist are linked — never a dead link.
-            Placed after News, before the trio. */}
+            Placed after News, before the trio.
+            5 Dec 2026 redesign (owner-verified Gemini audit): the
+            homepage shows only the 4 brain games below — the full
+            17-game list lives on /games (link in the section head).
+            HOMEPAGE_GAMES is the allow-list; the hub is untouched. */}
         <section className="ev-rd-section" aria-label={t({ bn: 'Eduvelto গেমস', en: 'Eduvelto Games' })}>
           <div className="ev-rd-head">
             <h2>🎮 {t({ bn: 'Eduvelto গেমস', en: 'Eduvelto Games' })}</h2>
             <Link to="/games">{t({ bn: 'সব গেম →', en: 'All games →' })}</Link>
           </div>
           <div className="ev-home-games">
-            {GAMES.map((g) => (
+            {GAMES.filter((g) => HOMEPAGE_GAME_IDS.includes(g.id)).map((g) => (
               <Link key={g.id} to={g.path} className="ev-home-game-item">
                 <span className="ev-home-game-icon" aria-hidden="true">
                   {g.icon}

@@ -200,11 +200,47 @@ describe('homepage pillar cards', () => {
   });
 
   it('desktop grid fits eight cards in one row', () => {
+    // 5 Dec 2026 redesign (owner-verified Gemini audit): the 8-column
+    // row only fits real desktops (≥1200px) — at 769–1199px the cards
+    // squeezed to ~87px and the page overflowed (verified live at
+    // 800px). Tablets / small laptops get 4 columns; phones get 2.
+    const wide = CSS_SRC.match(/@media \(min-width: 1200px\) \{([\s\S]*?)\n\}/g);
+    expect(wide, 'wide media block not found').not.toBeNull();
+    const hubsWide = wide!.find((b) => b.includes('.ev-rd-hubs'));
+    expect(hubsWide).toContain('grid-template-columns: repeat(8, 1fr)');
+  });
+
+  it('mid-width gets four columns, mobile two — equal heights', () => {
     const desktop = CSS_SRC.match(/@media \(min-width: 769px\) \{([\s\S]*?)\n\}/g);
     expect(desktop, 'desktop media block not found').not.toBeNull();
     const hubsDesktop = desktop!.find((b) => b.includes('.ev-rd-hubs'));
-    expect(hubsDesktop).toContain('grid-template-columns: repeat(8, 1fr)');
-    expect(hubsDesktop).not.toContain('repeat(4, 1fr)');
+    expect(hubsDesktop).toContain('grid-template-columns: repeat(4, 1fr)');
+    expect(hubsDesktop).not.toContain('repeat(8, 1fr)');
+    // Base (mobile) rule: 2 columns, stretch so every card in a
+    // row is as tall as the tallest.
+    expect(CSS_SRC).toContain('.ev-rd-hubs { display: grid; grid-template-columns: 1fr 1fr;');
+    expect(CSS_SRC).toContain('align-items: stretch;');
+  });
+
+  it('pillar titles are bilingual — Bangla on /bn, English on /en', () => {
+    // 5 Dec 2026 redesign (owner-verified Gemini audit): the titles
+    // were hardcoded English (<h3>{p.titleEn}</h3>) so /bn showed
+    // "Language Academy" etc. Now the locale helper picks titleBn.
+    expect(PAGE_SRC).toContain('<h3>{t({ bn: p.titleBn, en: p.titleEn })}</h3>');
+    expect(PAGE_SRC).not.toContain('<h3>{p.titleEn}</h3>');
+    const pillars = pillarsBlock();
+    for (const titleBn of ['ভাষা একাডেমি', 'ওয়ার্ল্ড ডিকশনারি', 'প্রশ্নপত্র তৈরি', 'যাচাইকৃত উত্তর']) {
+      expect(pillars).toContain(titleBn);
+    }
+  });
+
+  it('homepage shows only the 4 brain games, full list stays on /games', () => {
+    // 5 Dec 2026 redesign (owner-verified Gemini audit): all 17
+    // games on the homepage buried the study focus. The section
+    // now filters by the allow-list; /games keeps everything.
+    expect(PAGE_SRC).toContain("const HOMEPAGE_GAME_IDS: readonly string[] = ['wordle', 'math-duel', 'sudoku', 'map-pin'];");
+    expect(PAGE_SRC).toContain('GAMES.filter((g) => HOMEPAGE_GAME_IDS.includes(g.id))');
+    expect(PAGE_SRC).toContain("bn: 'সব গেম →'");
   });
 
   it('cards are compact and can shrink — the row cannot overflow', () => {
