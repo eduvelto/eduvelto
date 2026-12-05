@@ -4651,6 +4651,45 @@ html[data-theme="dark"] .ev-qpg-theme a {
 }
 
 /* ------------------------------------------------------------------ */
+/* Admission unit pages theme (5 Dec 2026, owner order): light blue  */
+/* academic theme — visually distinct from the Job pages (dark navy/  */
+/* slate, built separately). Scoped to pages that pass                */
+/* className="ev-admission-theme" to PageShell (AdmissionUnitPage     */
+/* only) so the rest of the site is untouched. Theme only — no        */
+/* behavior or copy change. Header/footer brand chrome stays as-is.  */
+/* ------------------------------------------------------------------ */
+.ev-admission-theme {
+  --heading: #0e4d64;
+  --forest: #1565a8;
+  --forest-deep: #0e4d64;
+  background: #eaf4fa;
+}
+.ev-admission-theme h2 {
+  color: #0e4d64;
+}
+.ev-admission-theme .ev-card {
+  border-color: #c9dfee;
+}
+.ev-admission-theme a {
+  color: #1565a8;
+}
+html[data-theme="dark"] .ev-admission-theme {
+  --heading: #a8d3e8;
+  --forest: #38a0d8;
+  --forest-deep: #7cc4e8;
+  background: #12202b;
+}
+html[data-theme="dark"] .ev-admission-theme h2 {
+  color: #a8d3e8;
+}
+html[data-theme="dark"] .ev-admission-theme .ev-card {
+  border-color: #24485c;
+}
+html[data-theme="dark"] .ev-admission-theme a {
+  color: #a8d3e8;
+}
+
+/* ------------------------------------------------------------------ */
 /* English Course Day 3 (1 Dec 2026): conversation-first lesson UI.  */
 /* Listen button, Speak-and-See, Sentence Builder, dialogue bubbles. */
 /* ------------------------------------------------------------------ */
