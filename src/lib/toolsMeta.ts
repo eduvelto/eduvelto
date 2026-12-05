@@ -773,6 +773,17 @@ export const TOOLS_META: ToolMeta[] = [
     relatedSlugs: ['study-routine-maker', 'exam-countdown-timer', 'printable-paper-generator'],
   },
   {
+    slug: 'calendar-maker',
+    category: 'teacher',
+    titleBn: 'ক্যালেন্ডার মেকার',
+    titleEn: 'Calendar Maker',
+    descriptionBn: 'নিজের ছবি, রং ও ছুটির দিন দিয়ে দেয়াল, ডেস্ক, পোস্টার বা পকেট ক্যালেন্ডার বানিয়ে পিডিএফ হিসেবে ছাপান।',
+    descriptionEn: 'Make a wall, desk, poster or pocket calendar with your own photos, colours and holidays, and print it as a PDF.',
+    crumbBn: 'ক্যালেন্ডার মেকার',
+    crumbEn: 'Calendar Maker',
+    relatedSlugs: ['academic-calendar-maker', 'certificate-maker', 'printable-paper-generator'],
+  },
+  {
     slug: 'quiz-stopwatch-timer',
     category: 'teacher',
     titleBn: 'কুইজ স্টপওয়াচ টাইমার',

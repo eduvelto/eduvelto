@@ -155,6 +155,7 @@ import { MeritRankTool } from './tools/MeritRankTool';
 import { PassFailTool } from './tools/PassFailTool';
 import { PrintablePaperTool } from './tools/PrintablePaperTool';
 import { AcademicCalendarTool } from './tools/AcademicCalendarTool';
+import { CalendarMakerTool } from './tools/CalendarMakerTool';
 import { QuizStopwatchTool } from './tools/QuizStopwatchTool';
 import { RandomStudentGroupTool } from './tools/RandomStudentGroupTool';
 import { AssignmentCoverTool } from './tools/AssignmentCoverTool';
@@ -520,6 +521,7 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   'pass-fail-analyzer': PassFailTool,
   'printable-paper-generator': PrintablePaperTool,
   'academic-calendar-maker': AcademicCalendarTool,
+  'calendar-maker': CalendarMakerTool,
   'quiz-stopwatch-timer': QuizStopwatchTool,
   'random-student-group-maker': RandomStudentGroupTool,
   'assignment-cover-generator': AssignmentCoverTool,

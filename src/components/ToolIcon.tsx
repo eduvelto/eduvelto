@@ -940,6 +940,7 @@ export const TOOL_ICON_BY_SLUG: Record<string, ToolIconName> = {
   'pass-fail-analyzer': 'chartCheck',
   'printable-paper-generator': 'gridPaper',
   'academic-calendar-maker': 'calendarCheck',
+  'calendar-maker': 'calendarCheck',
   'quiz-stopwatch-timer': 'stopwatch',
   'random-student-group-maker': 'users',
   'certificate-maker': 'certificate',
