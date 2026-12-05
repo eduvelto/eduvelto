@@ -15,11 +15,14 @@
 //     Dental, Nursing & Midwifery (BNMC — the first VERIFIED pattern,
 //     29 Nov 2026, circular 7 Jan 2026; see src/lib/nursingAdmission.ts),
 //     Engineering (BUET, CKRUET), GST cluster and the
-//     Agriculture cluster, unit- and subject-wise. Units + subjects
+//     Agriculture cluster, unit- and subject-wise. DU Ka is the second
+//     VERIFIED pattern (5 Dec 2026, DU Science Unit circular 2025-26;
+//     see src/pages/AdmissionUnitPage.tsx DuKaPatternSection and the DU
+//     bank SHOW-DOC). Units + subjects
 //     are NAVIGATION LABELS ONLY — no marks, no timing, no questions
 //     are invented for them; every unit's patternStatus is
 //     'unverified' until checked against the official circular
-//     (Nursing is the exception: verified, see above).
+//     (Nursing and DU Ka are the exceptions: verified, see above).
 //     (NU keeps its own verified hub and is NOT in this structure.)
 //  3. RECENT & MOST REPEATED — from the bank ONLY, and only what is
 //     already published in the public bundle: the 35 owner-verified
@@ -112,7 +115,7 @@ export const ADMISSION_STRUCTURE: AdmissionInstitution[] = [
         en: 'Ka Unit (Science)',
         subjectsBn: ['পদার্থবিজ্ঞান', 'রসায়ন', 'গণিত', 'জীববিজ্ঞান', 'বাংলা', 'ইংরেজি'],
         subjectsEn: ['Physics', 'Chemistry', 'Mathematics', 'Biology', 'Bangla', 'English'],
-        patternStatus: UNVERIFIED,
+        patternStatus: VERIFIED,
       },
       {
         slug: 'kha',

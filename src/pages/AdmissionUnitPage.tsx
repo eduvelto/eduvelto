@@ -1,10 +1,13 @@
 // Eduvelto — Admission unit page (owner order 28 Nov 2026, 10:23).
 //
-// /admissions/<institution>/<unit> — structure only, EXCEPT Nursing:
-// the BNMC pattern is VERIFIED against the official 2025-26 circular
-// (7 Jan 2026; see src/lib/nursingAdmission.ts), so the nursing unit
-// pages show the real marks table, timing, pass mark, eligibility,
-// merit formula and key dates. Every other unit's pattern is still
+// /admissions/<institution>/<unit> — structure only, EXCEPT Nursing and
+// DU Ka: the BNMC pattern is VERIFIED against the official 2025-26
+// circular (7 Jan 2026; see src/lib/nursingAdmission.ts), so the nursing
+// unit pages show the real marks table, timing, pass mark, eligibility,
+// merit formula and key dates; the DU Ka pattern is VERIFIED against the
+// official DU Science Unit circular 2025-26 (see DuKaPatternSection below
+// and the DU bank SHOW-DOC), so the DU Ka page shows the real marks
+// table, timing and pass mark. Every other unit's pattern is still
 // unverified — those pages say so plainly and show subjects only.
 // (National University keeps its own verified hub and has no page here.)
 
@@ -143,6 +146,121 @@ function NursingPatternSection({ courseSlug }: { courseSlug: string }) {
   );
 }
 
+const DU_KA_MCQ_MARKS: { bn: string; en: string; marksBn: string; marksEn: string }[] = [
+  { bn: 'পদার্থবিজ্ঞান (আবশ্যিক)', en: 'Physics (compulsory)', marksBn: '১৫', marksEn: '15' },
+  { bn: 'রসায়ন (আবশ্যিক)', en: 'Chemistry (compulsory)', marksBn: '১৫', marksEn: '15' },
+  { bn: 'উচ্চতর গণিত', en: 'Higher Mathematics', marksBn: '১৫', marksEn: '15' },
+  { bn: 'জীববিজ্ঞান', en: 'Biology', marksBn: '১৫', marksEn: '15' },
+];
+
+const DU_KA_WRITTEN_MARKS: { bn: string; en: string; marksBn: string; marksEn: string }[] = [
+  { bn: 'পদার্থবিজ্ঞান', en: 'Physics', marksBn: '১০', marksEn: '10' },
+  { bn: 'রসায়ন', en: 'Chemistry', marksBn: '১০', marksEn: '10' },
+  { bn: 'গণিত', en: 'Mathematics', marksBn: '১০', marksEn: '10' },
+  { bn: 'জীববিজ্ঞান / বাংলা / ইংরেজি', en: 'Biology / Bangla / English', marksBn: '১০', marksEn: '10' },
+];
+
+function DuKaPatternSection() {
+  const { t } = useLanguage();
+  return (
+    <div>
+      <AlertBox tone="ok">
+        {t({
+          bn: 'ধরন যাচাইকৃত ✓ — ঢাকা বিশ্ববিদ্যালয় বিজ্ঞান ইউনিট (ক ইউনিট) ভর্তি পরীক্ষা ২০২৫–২৬ অনুযায়ী। নিচের সব তথ্য ওই সার্কুলার থেকে নেওয়া।',
+          en: 'Pattern verified ✓ — per the University of Dhaka Science Unit (Ka Unit) admission test 2025–26. All information below comes from that circular.',
+        })}
+      </AlertBox>
+
+      <p style={{ marginTop: 12, lineHeight: 1.8, color: 'var(--ink-soft)', fontSize: 14 }}>
+        {t({
+          bn: '২০২৬–২৭ শিক্ষাবর্ষেও ধরন একই আছে (বিজ্ঞান ইউনিট পরীক্ষা ১২ ডিসেম্বর ২০২৬)।',
+          en: 'The pattern is unchanged for the 2026–27 session (Science Unit test 12 December 2026).',
+        })}
+      </p>
+
+      <h2 style={{ fontSize: 19, color: 'var(--heading)', marginTop: 20 }}>
+        {t({ bn: 'পরীক্ষার ধরন', en: 'Exam pattern' })}
+      </h2>
+      <Card>
+        <p style={{ margin: '0 0 8px', lineHeight: 1.8 }}>
+          {t({
+            bn: 'মোট ১০০ নম্বর, সময় ৯০ মিনিট — MCQ ৬০ নম্বর (৪৫ মিনিট) + লিখিত ৪০ নম্বর (৪৫ মিনিট)। MCQ: ৬০টি প্রশ্ন × ১ নম্বর, ভুল উত্তরে ০.২৫ নম্বর কাটা যায়।',
+            en: '100 marks in total, 90 minutes — MCQ 60 marks (45 minutes) + written 40 marks (45 minutes). MCQ: 60 questions × 1 mark, 0.25 deducted per wrong answer.',
+          })}
+        </p>
+        <p style={{ margin: 0, lineHeight: 1.8 }}>
+          {t({
+            bn: 'পাস ৪০/১০০ (MCQ + লিখিত মিলিয়ে)। চূড়ান্ত মূল্যায়ন ১২০ নম্বরে — ভর্তি পরীক্ষা ১০০ + GPA ২০।',
+            en: 'Pass 40/100 (MCQ + written combined). Final evaluation is out of 120 — admission test 100 + GPA 20.',
+          })}
+        </p>
+      </Card>
+
+      <h2 style={{ fontSize: 19, color: 'var(--heading)', marginTop: 20 }}>
+        {t({ bn: 'নম্বর-বণ্টন (MCQ)', en: 'Marks distribution (MCQ)' })}
+      </h2>
+      <Card>
+        <p style={{ margin: '0 0 8px', lineHeight: 1.8 }}>
+          {t({
+            bn: 'যেকোনো ৪টি বিষয়: পদার্থবিজ্ঞান ও রসায়ন আবশ্যিক; বাকি দুটি উচ্চতর গণিত / জীববিজ্ঞান / বাংলা / ইংরেজি থেকে বাছাই।',
+            en: 'Any 4 subjects: Physics and Chemistry are compulsory; the other two are chosen from Higher Mathematics / Biology / Bangla / English.',
+          })}
+        </p>
+        <table style={{ width: '100%', borderCollapse: 'collapse', lineHeight: 1.8 }}>
+          <tbody>
+            {DU_KA_MCQ_MARKS.map((m) => (
+              <tr key={m.en} style={{ borderTop: '1px solid var(--hatch-widget-border)' }}>
+                <td style={{ padding: '6px 0' }}>{t({ bn: m.bn, en: m.en })}</td>
+                <td style={{ padding: '6px 0', textAlign: 'right', fontWeight: 700 }}>
+                  {t({ bn: m.marksBn, en: m.marksEn })}
+                </td>
+              </tr>
+            ))}
+            <tr style={{ borderTop: '2px solid var(--hatch-widget-border)' }}>
+              <td style={{ padding: '6px 0', fontWeight: 700 }}>{t({ bn: 'মোট', en: 'Total' })}</td>
+              <td style={{ padding: '6px 0', textAlign: 'right', fontWeight: 700 }}>
+                {t({ bn: '৬০', en: '60' })}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </Card>
+
+      <h2 style={{ fontSize: 19, color: 'var(--heading)', marginTop: 20 }}>
+        {t({ bn: 'নম্বর-বণ্টন (লিখিত)', en: 'Marks distribution (written)' })}
+      </h2>
+      <Card>
+        <table style={{ width: '100%', borderCollapse: 'collapse', lineHeight: 1.8 }}>
+          <tbody>
+            {DU_KA_WRITTEN_MARKS.map((m) => (
+              <tr key={m.en} style={{ borderTop: '1px solid var(--hatch-widget-border)' }}>
+                <td style={{ padding: '6px 0' }}>{t({ bn: m.bn, en: m.en })}</td>
+                <td style={{ padding: '6px 0', textAlign: 'right', fontWeight: 700 }}>
+                  {t({ bn: m.marksBn, en: m.marksEn })}
+                </td>
+              </tr>
+            ))}
+            <tr style={{ borderTop: '2px solid var(--hatch-widget-border)' }}>
+              <td style={{ padding: '6px 0', fontWeight: 700 }}>{t({ bn: 'মোট', en: 'Total' })}</td>
+              <td style={{ padding: '6px 0', textAlign: 'right', fontWeight: 700 }}>
+                {t({ bn: '৪০', en: '40' })}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </Card>
+
+      <p style={{ marginTop: 20, fontSize: 13, lineHeight: 1.8, color: 'var(--ink-soft)' }}>
+        {t({
+          bn: 'সূত্র: ঢাকা বিশ্ববিদ্যালয়, কেন্দ্রীয় ভর্তি অফিস — ',
+          en: 'Source: University of Dhaka, Central Admission Office — ',
+        })}
+        <a href="https://admission.eis.du.ac.bd" target="_blank" rel="noreferrer">admission.eis.du.ac.bd</a>
+      </p>
+    </div>
+  );
+}
+
 export default function AdmissionUnitPage() {
   const { t } = useLanguage();
   const { institution, unit } = useParams<{ institution: string; unit: string }>();
@@ -168,10 +286,13 @@ export default function AdmissionUnitPage() {
 
   const { institution: inst, unit: u } = found;
   const isNursing = inst.slug === 'nursing';
+  const isDuKa = inst.slug === 'du' && u.slug === 'ka';
   return (
     <PageShell titleBn={`${inst.bn} — ${u.bn}`} titleEn={`${inst.en} — ${u.en}`} wide>
       {isNursing ? (
         <NursingPatternSection courseSlug={u.slug} />
+      ) : isDuKa ? (
+        <DuKaPatternSection />
       ) : (
         <AlertBox tone="info">
           {t({

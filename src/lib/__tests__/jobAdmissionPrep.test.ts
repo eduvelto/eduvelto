@@ -45,15 +45,15 @@ describe('admission structure (28 Nov 2026)', () => {
     expect(ADMISSION_STRUCTURE[5].units.map((u) => u.slug)).toEqual(['agriculture']);
   });
 
-  it('every unit is subject-wise and its pattern is unverified — except Nursing (BNMC, verified 29 Nov 2026); no marks, no timing, no questions invented on the structure itself', () => {
+  it('every unit is subject-wise and its pattern is unverified — except Nursing (BNMC, verified 29 Nov 2026) and DU Ka (verified 5 Dec 2026); no marks, no timing, no questions invented on the structure itself', () => {
     for (const inst of ADMISSION_STRUCTURE) {
       for (const unit of inst.units) {
         expect(unit.subjectsBn.length).toBeGreaterThan(0);
         expect(unit.subjectsEn.length).toBe(unit.subjectsBn.length);
-        // Nursing is the ONLY verified pattern (BNMC circular 7 Jan
-        // 2026 — see src/lib/nursingAdmission.ts); everything else
-        // stays unverified until checked against its own circular.
-        if (inst.slug === 'nursing') {
+        // Nursing (BNMC circular 7 Jan 2026) and DU Ka (DU Science
+        // Unit circular 2025-26) are the verified patterns; everything
+        // else stays unverified until checked against its own circular.
+        if (inst.slug === 'nursing' || (inst.slug === 'du' && unit.slug === 'ka')) {
           expect(unit.patternStatus).toBe('verified');
         } else {
           expect(unit.patternStatus).toBe('unverified');
