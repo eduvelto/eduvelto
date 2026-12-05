@@ -27,8 +27,12 @@
 // names anywhere in this shell — the steps' 1-2-3 are the only
 // numbers, and they are the required step markers.
 
-import type { CSSProperties } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
+import { useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
+import type { ToolFaq, ToolMeta } from '../../lib/toolsMeta';
+import { PUBLIC_GUIDE_META } from '../../lib/publicGuideMeta';
+import { langUrl } from '../../lib/langRouting';
 
 /** Display-name rule: the tool name shown on the page is always
  *  the English name, whatever the page language is. */
@@ -78,15 +82,18 @@ const headerStyle: CSSProperties = {
   background: 'var(--surface)',
   border: '1px solid var(--line)',
   borderRadius: 16,
-  padding: '28px 24px 24px',
-  marginBottom: 20,
+  padding: '32px 24px 24px',
+  marginBottom: 24,
   boxShadow: 'var(--shadow-sm)',
 };
 
 const headlineStyle: CSSProperties = {
   fontFamily: 'var(--font-head)',
-  fontSize: 'clamp(34px, 6vw, 52px)',
-  lineHeight: 1.15,
+  // Eduvelto's own scale (6 Dec 2026, owner order): a calm, premium
+  // headline — deliberately NOT the oversized display type of the
+  // reference site. No italic accent, no orange anywhere.
+  fontSize: 'clamp(28px, 5vw, 40px)',
+  lineHeight: 1.2,
   fontWeight: 700,
   color: 'var(--brand-green)',
   margin: 0,
@@ -94,7 +101,7 @@ const headlineStyle: CSSProperties = {
 };
 
 const goldBarStyle: CSSProperties = {
-  width: 56,
+  width: 48,
   height: 4,
   borderRadius: 2,
   background: 'var(--amber)',
@@ -133,15 +140,16 @@ const badgeStyle: CSSProperties = {
 const stepsStyle: CSSProperties = {
   listStyle: 'none',
   display: 'flex',
-  gap: 8,
+  flexWrap: 'wrap',
+  gap: 12,
   margin: '20px 0 0',
   padding: '16px 0 0',
   borderTop: '1px solid var(--line)',
 };
 
 const stepStyle: CSSProperties = {
-  flex: '1 1 0',
-  minWidth: 0,
+  flex: '1 1 150px',
+  minWidth: 150,
   display: 'flex',
   alignItems: 'flex-start',
   gap: 8,
@@ -237,5 +245,362 @@ export function ToolPageHeader({
       <TrustBadges />
       <ToolSteps kind={kind} />
     </div>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Below-the-fold tool-page sections (6 Dec 2026, owner order).
+//
+// STRUCTURE only is taken from the reference site (About, what it
+// does, why in the browser, step-by-step, FAQ, related tools, guide
+// cards). The VISUAL design is Eduvelto's own: white cards on the
+// warm-cream page background, dark green headings, gold as the
+// single accent — no dark page background, no oversized display
+// type, no orange, nothing copied from their cards.
+//
+// Content comes from the OPTIONAL fields on ToolMeta (toolsMeta.ts).
+// Fallbacks when a tool has no content yet: About = the tool
+// description; why-in-browser = the universal bullets below;
+// how-to = the shell's 1-2-3 steps; FAQ and guide cards are
+// omitted. Nothing here invents a claim, a count or a feature.
+// ---------------------------------------------------------------------------
+
+const sectionCardStyle: CSSProperties = {
+  background: 'var(--surface)',
+  border: '1px solid var(--line)',
+  borderRadius: 16,
+  padding: '24px',
+  marginTop: 20,
+  boxShadow: 'var(--shadow-sm)',
+};
+
+const sectionTitleStyle: CSSProperties = {
+  fontSize: 22,
+  lineHeight: 1.35,
+  fontWeight: 700,
+  color: 'var(--brand-green)',
+  margin: '0 0 4px',
+  overflowWrap: 'break-word',
+};
+
+const sectionBarStyle: CSSProperties = {
+  width: 32,
+  height: 3,
+  borderRadius: 2,
+  background: 'var(--amber)',
+  margin: '10px 0 14px',
+};
+
+const sectionTextStyle: CSSProperties = {
+  fontSize: 16,
+  lineHeight: 1.75,
+  color: 'var(--muted)',
+  margin: 0,
+};
+
+const whyListStyle: CSSProperties = {
+  listStyle: 'none',
+  margin: 0,
+  padding: 0,
+  display: 'grid',
+  gap: 10,
+};
+
+const whyItemStyle: CSSProperties = {
+  display: 'flex',
+  alignItems: 'flex-start',
+  gap: 10,
+  fontSize: 16,
+  lineHeight: 1.6,
+  color: 'var(--heading)',
+};
+
+const whyTickStyle: CSSProperties = {
+  flex: 'none',
+  display: 'inline-flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  width: 24,
+  height: 24,
+  borderRadius: '50%',
+  background: 'var(--amber-soft)',
+  color: 'var(--brand-green)',
+  fontSize: 14,
+  fontWeight: 800,
+  lineHeight: 1,
+};
+
+const howListStyle: CSSProperties = {
+  listStyle: 'none',
+  margin: 0,
+  padding: 0,
+  display: 'grid',
+  gap: 12,
+};
+
+const howItemStyle: CSSProperties = {
+  display: 'flex',
+  alignItems: 'flex-start',
+  gap: 12,
+  fontSize: 16,
+  lineHeight: 1.65,
+  color: 'var(--heading)',
+};
+
+const faqButtonStyle: CSSProperties = {
+  width: '100%',
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'space-between',
+  gap: 12,
+  padding: '14px 16px',
+  borderRadius: 12,
+  border: '1px solid var(--line)',
+  background: 'var(--surface)',
+  color: 'var(--heading)',
+  fontSize: 16,
+  fontWeight: 700,
+  lineHeight: 1.5,
+  textAlign: 'left',
+  cursor: 'pointer',
+};
+
+const faqAnswerStyle: CSSProperties = {
+  fontSize: 15,
+  lineHeight: 1.75,
+  color: 'var(--muted)',
+  margin: 0,
+  padding: '4px 16px 16px',
+};
+
+const guideGridStyle: CSSProperties = {
+  display: 'grid',
+  gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))',
+  gap: 12,
+};
+
+const guideCardStyle: CSSProperties = {
+  display: 'block',
+  textDecoration: 'none',
+  color: 'var(--heading)',
+  background: 'var(--surface)',
+  border: '1px solid var(--line)',
+  borderRadius: 16,
+  padding: '18px',
+  boxShadow: 'var(--shadow-sm)',
+};
+
+/** Universal why-in-browser reasons — true for every Eduvelto
+ *  tool: files never leave the browser, free, no sign-up, and no
+ *  watermark is added to any output. (Calendar Maker discloses its
+ *  own Eduvelto.com footer on every page — a footer credit, not a
+ *  watermark.) */
+export function whyInBrowserBullets(lang: string): string[] {
+  const bn = lang === 'bn';
+  return bn
+    ? [
+        'ফাইল কখনো ব্রাউজার ছাড়ে না — ব্যক্তিগতভাবেই নিরাপদ',
+        'সম্পূর্ণ বিনামূল্যে',
+        'কোনো সাইন-আপ লাগে না',
+        'ফলাফলে কোনো ওয়াটারমার্ক বসে না',
+      ]
+    : [
+        'Your files never leave your browser — private by design',
+        'Completely free',
+        'No sign-up needed',
+        'No watermark is added to the result',
+      ];
+}
+
+/** The 1-2-3 fallback steps, in the page language. Same wording
+ *  as the ToolSteps strip above. */
+export function fallbackHowToSteps(kind: 'file' | 'form', lang: string): string[] {
+  const bn = lang === 'bn';
+  if (kind === 'file') {
+    return bn
+      ? ['ফাইল বাছুন', 'সেটিংস ঠিক করুন', 'ফলাফল ডাউনলোড করুন']
+      : ['Choose a file', 'Set the options', 'Download the result'];
+  }
+  return bn
+    ? ['মান বসান', 'বিকল্প বাছুন', 'ফলাফল দেখুন']
+    : ['Enter the values', 'Choose the options', 'See the result'];
+}
+
+/** Pure FAQ accordion toggle: clicking the open item closes it,
+ *  clicking another opens that one. Unit-tested directly (the repo
+ *  has no DOM test environment). */
+export function faqToggle(openIndex: number | null, clicked: number): number | null {
+  return openIndex === clicked ? null : clicked;
+}
+
+function Section({
+  title,
+  children,
+}: {
+  title: string;
+  children: ReactNode;
+}) {
+  return (
+    <section style={sectionCardStyle}>
+      <h2 style={sectionTitleStyle}>{title}</h2>
+      <div aria-hidden="true" style={sectionBarStyle} />
+      {children}
+    </section>
+  );
+}
+
+/** Below-the-fold sections for a tool page: About, What does it
+ *  do, Why in the browser, How to (step by step), FAQ accordion.
+ *  Rendered by ToolsDetailPage below the tool UI. Guide cards live
+ *  in ToolGuideCards (rendered after Related tools, per the page
+ *  order); the global footer already carries the site's link
+ *  columns, so no tool-page footer block is rendered here. */
+export function ToolPageSections({
+  meta,
+  kind,
+  initialOpenFaq = null,
+}: {
+  meta: ToolMeta;
+  kind: 'file' | 'form';
+  /** Test/SSR hook: which FAQ starts open. Default: all closed. */
+  initialOpenFaq?: number | null;
+}) {
+  const { t, lang } = useLanguage();
+  const [openFaq, setOpenFaq] = useState<number | null>(initialOpenFaq);
+  const bn = lang === 'bn';
+
+  const about = bn
+    ? meta.aboutBn ?? meta.descriptionBn
+    : meta.aboutEn ?? meta.descriptionEn;
+  const whatItDoes = bn ? meta.whatItDoesBn : meta.whatItDoesEn;
+  const howTo =
+    (bn ? meta.howToStepsBn : meta.howToStepsEn) ??
+    fallbackHowToSteps(kind, lang);
+  const faqs: ToolFaq[] = meta.faqs ?? [];
+  // Per-tool why bullets when the tool has them (mirrored from
+  // its reference page); otherwise the universal bullets.
+  const why = (bn ? meta.whyBn : meta.whyEn) ?? whyInBrowserBullets(lang);
+
+  return (
+    <>
+      <Section title={t({ bn: 'এই টুলটি সম্পর্কে', en: 'About this tool' })}>
+        <p style={sectionTextStyle}>{about}</p>
+      </Section>
+
+      {whatItDoes ? (
+        <Section title={t({ bn: 'এটি কী করে?', en: 'What does it do?' })}>
+          <p style={sectionTextStyle}>{whatItDoes}</p>
+        </Section>
+      ) : null}
+
+      <Section
+        title={t({ bn: 'ব্রাউজারেই কেন করবেন?', en: 'Why do it in the browser?' })}
+      >
+        <ul style={whyListStyle}>
+          {why.map((reason) => (
+            <li key={reason} style={whyItemStyle}>
+              <span aria-hidden="true" style={whyTickStyle}>
+                ✓
+              </span>
+              <span>{reason}</span>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section
+        title={t({ bn: 'ধাপে ধাপে কীভাবে করবেন', en: 'How to do it, step by step' })}
+      >
+        <ol style={howListStyle}>
+          {howTo.map((step, i) => (
+            <li key={`${i}-${step}`} style={howItemStyle}>
+              <span style={stepNumStyle} aria-hidden="true">
+                {i + 1}
+              </span>
+              <span style={{ paddingTop: 4 }}>{step}</span>
+            </li>
+          ))}
+        </ol>
+      </Section>
+
+      {faqs.length > 0 ? (
+        <Section
+          title={t({ bn: 'প্রায়শই জিজ্ঞাসিত প্রশ্ন', en: 'Frequently asked questions' })}
+        >
+          <div style={{ display: 'grid', gap: 10 }}>
+            {faqs.map((faq, i) => {
+              const open = openFaq === i;
+              const q = bn ? faq.qBn : faq.qEn;
+              const a = bn ? faq.aBn : faq.aEn;
+              return (
+                <div key={q}>
+                  <button
+                    type="button"
+                    style={faqButtonStyle}
+                    aria-expanded={open}
+                    onClick={() => setOpenFaq(faqToggle(openFaq, i))}
+                  >
+                    <span>{q}</span>
+                    <span aria-hidden="true" style={{ flex: 'none', color: 'var(--amber)', fontSize: 20, lineHeight: 1 }}>
+                      {open ? '−' : '+'}
+                    </span>
+                  </button>
+                  {open ? <p style={faqAnswerStyle}>{a}</p> : null}
+                </div>
+              );
+            })}
+          </div>
+        </Section>
+      ) : null}
+    </>
+  );
+}
+
+/** Guide cards — ONLY where a real matching Eduvelto public guide
+ *  exists (meta.guideSlugs, looked up in PUBLIC_GUIDE_META). No
+ *  match → renders nothing. Cards link to /guides/<slug>. */
+export function ToolGuideCards({ meta }: { meta: ToolMeta }) {
+  const { t, lang } = useLanguage();
+  const guides = (meta.guideSlugs ?? [])
+    .map((slug) => PUBLIC_GUIDE_META.find((g) => g.slug === slug))
+    .filter((g): g is (typeof PUBLIC_GUIDE_META)[number] => Boolean(g));
+  if (guides.length === 0) return null;
+  return (
+    <section style={sectionCardStyle}>
+      <h2 style={sectionTitleStyle}>
+        {t({ bn: 'সম্পর্কিত গাইড', en: 'Related guides' })}
+      </h2>
+      <div aria-hidden="true" style={sectionBarStyle} />
+      <div style={guideGridStyle}>
+        {guides.map((guide) => {
+          const title = lang === 'bn' ? guide.titleBn : guide.titleEn;
+          const desc =
+            lang === 'bn' ? guide.descriptionBn : guide.descriptionEn;
+          return (
+            <a
+              key={guide.slug}
+              href={langUrl(guide.path, lang)}
+              style={guideCardStyle}
+            >
+              <strong style={{ display: 'block', fontSize: 16, lineHeight: 1.5 }}>
+                {title}
+              </strong>
+              {desc ? (
+                <span
+                  style={{ display: 'block', color: 'var(--muted)', fontSize: 14, lineHeight: 1.6, marginTop: 8 }}
+                >
+                  {desc}
+                </span>
+              ) : null}
+              <span
+                style={{ display: 'block', color: 'var(--brand-green)', fontSize: 14, fontWeight: 700, marginTop: 10 }}
+              >
+                {t({ bn: 'গাইডটি পড়ুন →', en: 'Read the guide →' })}
+              </span>
+            </a>
+          );
+        })}
+      </div>
+    </section>
   );
 }

@@ -1,9 +1,13 @@
-// Eduvelto — PDF Merger tool UI (landed 27 Nov 2026, A-tools).
+// Eduvelto — PDF Merger tool UI (landed 27 Nov 2026, A-tools;
+// restructured 6 Dec 2026: side-by-side layout — drop zone LEFT,
+// "Set your options" panel RIGHT, Eduvelto's own premium look:
+// white cards on warm cream, dark green headings, gold as the
+// single accent. No reference-site styling is copied.
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
 // Engine: mergePdfs() + getPdfPageCount() + parsePageSelection in src/lib/tools/pdfPageOps.ts (pdf-lib, dynamic import). 100% in-browser; nothing is uploaded.
 import {useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
-import {ToolHero, Tiles, ButtonRow, inputStyle, labelStyle, cardStyle, noteStyle } from './toolUi';
+import {ToolHero, Tiles, inputStyle, labelStyle, cardStyle, noteStyle } from './toolUi';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { mergePdfs, getPdfPageCount, parsePageSelection, type MergeFileInput } from '../../lib/tools/pdfPageOps';
 
@@ -14,7 +18,68 @@ const errorStyle: CSSProperties = {
   fontSize: 14,
 };
 
+// Side-by-side tool layout: the drop zone (left) and the options
+// panel (right) sit next to each other on wide screens and stack
+// on narrow ones (flex-wrap, no media query needed).
+const layoutStyle: CSSProperties = {
+  display: 'flex',
+  flexWrap: 'wrap',
+  gap: 16,
+  alignItems: 'flex-start',
+  marginTop: 16,
+};
 
+const dropZoneStyle: CSSProperties = {
+  flex: '1 1 420px',
+  minWidth: 0,
+};
+
+const dropBoxStyle: CSSProperties = {
+  border: '2px dashed var(--amber)',
+  borderRadius: 16,
+  background: 'var(--amber-soft)',
+  padding: '20px 18px',
+};
+
+const optionsPanelStyle: CSSProperties = {
+  flex: '1 1 300px',
+  minWidth: 0,
+  border: '1px solid var(--line)',
+  borderRadius: 16,
+  background: 'var(--surface)',
+  padding: '20px 18px',
+};
+
+const optionsTitleStyle: CSSProperties = {
+  fontSize: 18,
+  fontWeight: 700,
+  color: 'var(--brand-green)',
+  margin: '0 0 4px',
+};
+
+const goldRunStyle: CSSProperties = {
+  width: '100%',
+  minHeight: 48,
+  padding: '0 22px',
+  borderRadius: 10,
+  border: 'none',
+  background: 'var(--amber)',
+  color: '#142b3b',
+  fontSize: 16,
+  fontWeight: 800,
+  cursor: 'pointer',
+};
+
+const ghostButtonStyle: CSSProperties = {
+  minHeight: 44,
+  padding: '0 16px',
+  borderRadius: 10,
+  border: '1px solid var(--line)',
+  background: 'var(--surface)',
+  color: 'var(--heading)',
+  fontWeight: 600,
+  cursor: 'pointer',
+};
 
 function downloadBlob(filename: string, blob: Blob): void {
   const url = URL.createObjectURL(blob);
@@ -102,6 +167,13 @@ export function PdfMergerTool() {
     setEntries((prev) => prev.map((e) => (e.id === id ? { ...e, ...patch } : e)));
   }
 
+  function clearAll(): void {
+    setEntries([]);
+    setDone(null);
+    setResultBlob(null);
+    setError(null);
+  }
+
   async function handleMerge(): Promise<void> {
     setError(null);
     setDone(null);
@@ -138,59 +210,77 @@ export function PdfMergerTool() {
   return (
     <section className="ev-card" style={cardStyle}>
       <ToolHero titleBn="পিডিএফ মার্জার" titleEn="PDF Merger" descBn="একাধিক PDF একত্র করে একটি PDF বানান — ক্রম বদলে, পাতা বেছে ও ঘুরিয়ে।" descEn="Combine several PDFs into one — reorder, pick pages and rotate." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
-      <div>
-        <label style={labelStyle} htmlFor="pm-files">{t({ bn: 'PDF ফাইলগুলো (সর্বোচ্চ ২৫টি, প্রতিটি সর্বোচ্চ ৫০ MB)', en: 'PDF files (at most 25, each at most 50 MB)' })}</label>
-        <input id="pm-files" style={inputStyle} type="file" accept="application/pdf,.pdf" multiple onChange={(e) => void handleFiles(e.target.files)} />
-      </div>
-      {entries.length > 0 ? (
-        <>
-          <div style={{ marginTop: 14 }}>
-            {entries.map((e, i) => (
-              <div key={e.id} style={{ border: '1px solid var(--line)', borderRadius: 12, padding: '12px', marginBottom: 10, background: 'var(--card)' }}>
-                <p style={{ margin: '0 0 6px', fontSize: 15, fontWeight: 700 }}>
-                  {i + 1}. {e.file.name} <span style={{ color: 'var(--muted)', fontWeight: 400 }}>({e.pages} {t({ bn: 'পাতা', en: 'pages' })}, {fmtBytes(e.file.size)})</span>
-                </p>
-                <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
-                  <button type="button" style={{ minHeight: 36, padding: '0 10px', borderRadius: 8, border: '1px solid var(--line)', background: 'var(--surface)', cursor: 'pointer' }} onClick={() => move(e.id, -1)} disabled={i === 0} aria-label={t({ bn: 'উপরে নিন', en: 'Move up' })}>↑</button>
-                  <button type="button" style={{ minHeight: 36, padding: '0 10px', borderRadius: 8, border: '1px solid var(--line)', background: 'var(--surface)', cursor: 'pointer' }} onClick={() => move(e.id, 1)} disabled={i === entries.length - 1} aria-label={t({ bn: 'নিচে নিন', en: 'Move down' })}>↓</button>
-                  <input style={{ ...inputStyle, maxWidth: 150 }} type="text" value={e.range} onChange={(ev) => update(e.id, { range: ev.target.value })} placeholder={t({ bn: 'পাতা: 1,3-5', en: 'Pages: 1,3-5' })} aria-label={t({ bn: 'পাতার পরিসর', en: 'Page range' })} />
-                  <select style={{ ...inputStyle, maxWidth: 150 }} value={e.rotation} onChange={(ev) => update(e.id, { rotation: Number(ev.target.value) })} aria-label={t({ bn: 'ঘোরান', en: 'Rotate' })}>
-                    <option value={0}>{t({ bn: 'ঘোরাবেন না', en: 'No rotation' })}</option>
-                    <option value={90}>90°</option>
-                    <option value={180}>180°</option>
-                    <option value={270}>270°</option>
-                  </select>
-                  <button type="button" style={{ minHeight: 36, padding: '0 10px', borderRadius: 8, border: '1px solid var(--line)', background: 'var(--surface)', cursor: 'pointer', color: '#b3261e' }} onClick={() => setEntries((prev) => prev.filter((x) => x.id !== e.id))}>{t({ bn: 'সরান', en: 'Remove' })}</button>
-                </div>
-              </div>
-            ))}
+      <div style={layoutStyle}>
+        {/* Drop zone — LEFT */}
+        <div style={dropZoneStyle}>
+          <div style={dropBoxStyle}>
+            <label style={labelStyle} htmlFor="pm-files">{t({ bn: 'PDF ফাইলগুলো (সর্বোচ্চ ২৫টি, প্রতিটি সর্বোচ্চ ৫০ MB)', en: 'PDF files (at most 25, each at most 50 MB)' })}</label>
+            <input id="pm-files" style={inputStyle} type="file" accept="application/pdf,.pdf" multiple onChange={(e) => void handleFiles(e.target.files)} />
+            <p style={{ ...noteStyle, margin: '10px 0 0' }}>{t({ bn: 'ফাইল যোগ করলে এখানে তালিকা, পাতার সংখ্যা ও মোট আকার দেখা যাবে — মার্জ করার আগেই। পাতার পরিসর ফাঁকা রাখলে পুরো ফাইল নেওয়া হয়।', en: 'Add files to see the list, page counts and total size before merging. Leave the page range empty to take the whole file.' })}</p>
           </div>
-          <Tiles items={[
-            { labelBn: 'ফাইল', labelEn: 'Files', value: String(entries.length) },
-            { labelBn: 'মোট পাতা', labelEn: 'Total pages', value: String(totalPages) },
-            { labelBn: 'আনুমানিক আকার', labelEn: 'Estimated size', value: fmtBytes(totalBytes) },
-          ]} />
-          <ButtonRow>
-            <button type="button" style={{ minHeight: 44, padding: '0 18px', borderRadius: 8, border: '1px solid var(--line)', background: 'var(--surface)', color: 'var(--heading)', fontWeight: 600, cursor: 'pointer' }} onClick={() => setEntries((prev) => [...prev].sort((a, b) => a.file.name.localeCompare(b.file.name)))}>
-              {t({ bn: 'নাম অনুযায়ী সাজান (A–Z)', en: 'Sort by name (A–Z)' })}
-            </button>
-            <button type="button" style={{ minHeight: 44, padding: '0 22px', borderRadius: 8, border: 'none', background: 'var(--teal)', color: '#fff', fontWeight: 700, cursor: 'pointer' }} onClick={() => void handleMerge()} disabled={busy || entries.length < 2}>
-              {busy ? t({ bn: 'মার্জ হচ্ছে…', en: 'Merging…' }) : t({ bn: 'মার্জ করুন', en: 'Merge' })}
-            </button>
-          </ButtonRow>
-          {done ? <p style={noteStyle} role="status">{done}</p> : null}
-          {done && resultBlob ? (
-            <div style={{ marginTop: 12 }}>
-              {/* Ads rollout B2 (27 Nov 2026): this download goes through RewardedAdButton — Free Download is live, the 30s Unlock stays disabled until AdSense approval (never a fake timer). */}
-              <RewardedAdButton lang={lang} onFreeDownload={() => downloadBlob('eduvelto-merged.pdf', resultBlob)} />
+          {entries.length > 0 ? (
+            <div style={{ marginTop: 14 }}>
+              {entries.map((e, i) => (
+                <div key={e.id} style={{ border: '1px solid var(--line)', borderRadius: 12, padding: '12px', marginBottom: 10, background: 'var(--card)' }}>
+                  <p style={{ margin: '0 0 6px', fontSize: 15, fontWeight: 700 }}>
+                    {i + 1}. {e.file.name} <span style={{ color: 'var(--muted)', fontWeight: 400 }}>({e.pages} {t({ bn: 'পাতা', en: 'pages' })}, {fmtBytes(e.file.size)})</span>
+                  </p>
+                  <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+                    <button type="button" style={{ minHeight: 36, padding: '0 10px', borderRadius: 8, border: '1px solid var(--line)', background: 'var(--surface)', cursor: 'pointer' }} onClick={() => move(e.id, -1)} disabled={i === 0} aria-label={t({ bn: 'উপরে নিন', en: 'Move up' })}>↑</button>
+                    <button type="button" style={{ minHeight: 36, padding: '0 10px', borderRadius: 8, border: '1px solid var(--line)', background: 'var(--surface)', cursor: 'pointer' }} onClick={() => move(e.id, 1)} disabled={i === entries.length - 1} aria-label={t({ bn: 'নিচে নিন', en: 'Move down' })}>↓</button>
+                    <input style={{ ...inputStyle, maxWidth: 150 }} type="text" value={e.range} onChange={(ev) => update(e.id, { range: ev.target.value })} placeholder={t({ bn: 'পাতা: 1,3-5', en: 'Pages: 1,3-5' })} aria-label={t({ bn: 'পাতার পরিসর', en: 'Page range' })} />
+                    <select style={{ ...inputStyle, maxWidth: 150 }} value={e.rotation} onChange={(ev) => update(e.id, { rotation: Number(ev.target.value) })} aria-label={t({ bn: 'ঘোরান', en: 'Rotate' })}>
+                      <option value={0}>{t({ bn: 'ঘোরাবেন না', en: 'No rotation' })}</option>
+                      <option value={90}>90°</option>
+                      <option value={180}>180°</option>
+                      <option value={270}>270°</option>
+                    </select>
+                    <button type="button" style={{ minHeight: 36, padding: '0 10px', borderRadius: 8, border: '1px solid var(--line)', background: 'var(--surface)', cursor: 'pointer', color: '#b3261e' }} onClick={() => setEntries((prev) => prev.filter((x) => x.id !== e.id))}>{t({ bn: 'সরান', en: 'Remove' })}</button>
+                  </div>
+                </div>
+              ))}
             </div>
           ) : null}
-        </>
-      ) : (
-        <p style={noteStyle}>{t({ bn: 'ফাইল যোগ করলে এখানে তালিকা, পাতার সংখ্যা ও মোট আকার দেখা যাবে — মার্জ করার আগেই। পাতার পরিসর ফাঁকা রাখলে পুরো ফাইল নেওয়া হয়।', en: 'Add files to see the list, page counts and total size before merging. Leave the page range empty to take the whole file.' })}</p>
-      )}
+        </div>
+        {/* Options panel — RIGHT */}
+        <div style={optionsPanelStyle}>
+          <h3 style={optionsTitleStyle}>{t({ bn: 'সেটিংস ঠিক করুন', en: 'Set your options' })}</h3>
+          <p style={{ ...noteStyle, margin: '0 0 14px' }}>{t({ bn: 'ফাইলের ক্রমই চূড়ান্ত PDF-এর ক্রম।', en: 'The order you set is the order in the final PDF.' })}</p>
+          {entries.length > 0 ? (
+            <>
+              <Tiles items={[
+                { labelBn: 'ফাইল', labelEn: 'Files', value: String(entries.length) },
+                { labelBn: 'মোট পাতা', labelEn: 'Total pages', value: String(totalPages) },
+                { labelBn: 'আনুমানিক আকার', labelEn: 'Estimated size', value: fmtBytes(totalBytes) },
+              ]} />
+              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 14 }}>
+                <button type="button" style={ghostButtonStyle} onClick={() => setEntries((prev) => [...prev].sort((a, b) => a.file.name.localeCompare(b.file.name)))}>
+                  {t({ bn: 'নাম অনুযায়ী সাজান (A–Z)', en: 'Sort by name (A–Z)' })}
+                </button>
+                <button type="button" style={ghostButtonStyle} onClick={() => clearAll()}>
+                  {t({ bn: 'সব ফাইল সরান', en: 'Remove files' })}
+                </button>
+              </div>
+            </>
+          ) : (
+            <p style={noteStyle}>{t({ bn: 'এখনো কোনো ফাইল যোগ হয়নি — বাম দিক থেকে PDF বাছুন।', en: 'No files added yet — choose PDFs from the left.' })}</p>
+          )}
+          <div style={{ marginTop: 16 }}>
+            <button type="button" style={goldRunStyle} onClick={() => void handleMerge()} disabled={busy || entries.length < 2}>
+              {busy ? t({ bn: 'মার্জ হচ্ছে…', en: 'Merging…' }) : t({ bn: 'মার্জ করুন', en: 'Merge' })}
+            </button>
+            <p style={{ ...noteStyle, margin: '10px 0 0' }}>{t({ bn: 'মার্জ করতে অন্তত ২টি PDF ফাইল লাগবে। পাসওয়ার্ড দেওয়া PDF মার্জ হয় না।', en: 'Merging needs at least 2 PDF files. Password-protected PDFs cannot be merged.' })}</p>
+          </div>
+        </div>
+      </div>
+      {done ? <p style={noteStyle} role="status">{done}</p> : null}
+      {done && resultBlob ? (
+        <div style={{ marginTop: 12 }}>
+          {/* Ads rollout B2 (27 Nov 2026): this download goes through RewardedAdButton — Free Download is live, the 30s Unlock stays disabled until AdSense approval (never a fake timer). */}
+          <RewardedAdButton lang={lang} onFreeDownload={() => downloadBlob('eduvelto-merged.pdf', resultBlob)} />
+        </div>
+      ) : null}
       {error ? <p style={errorStyle} role="alert">{error}</p> : null}
-      <p style={noteStyle}>{t({ bn: 'মার্জ করার সময় ফাইলের ক্রমই চূড়ান্ত PDF-এর ক্রম। পাসওয়ার্ড দেওয়া PDF মার্জ হয় না।', en: 'The order you set is the order in the final PDF. Password-protected PDFs cannot be merged.' })}</p>
     </section>
   );
 }

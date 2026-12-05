@@ -237,6 +237,14 @@ import { PdfFlattenerTool } from './tools/PdfFlattenerTool';
 import { PdfWordCounterTool } from './tools/PdfWordCounterTool';
 import { PdfPageCounterTool } from './tools/PdfPageCounterTool';
 import { PdfInspectorTool } from './tools/PdfInspectorTool';
+import { PdfNUpTool } from './tools/PdfNUpTool';
+import { PdfBookletMakerTool } from './tools/PdfBookletMakerTool';
+import { PdfPageResizerTool } from './tools/PdfPageResizerTool';
+import { PdfMarginAdderTool } from './tools/PdfMarginAdderTool';
+import { PdfBlankPageRemoverTool } from './tools/PdfBlankPageRemoverTool';
+import { PdfGrayscaleConverterTool } from './tools/PdfGrayscaleConverterTool';
+import { PdfImageExtractorTool } from './tools/PdfImageExtractorTool';
+import { PdfToMarkdownTool } from './tools/PdfToMarkdownTool';
 import { PdfRotateTool } from './tools/PdfRotateTool';
 import { PdfPageNumberTool } from './tools/PdfPageNumberTool';
 import { FlashcardMakerTool } from './tools/FlashcardMakerTool';
@@ -405,7 +413,7 @@ import { DailyHoroscopeTool } from './tools/DailyHoroscopeTool';
 // The dispatch below falls back to it for any spec slug.
 import { GeneratedToolPage } from './tools/GeneratedToolPage';
 import { generatedToolBySlug } from '../lib/tools/specs/index';
-import { ToolPageHeader, toolDisplayName, toolStepsKind } from './tools/toolPageShell';
+import { ToolPageHeader, ToolPageSections, ToolGuideCards, toolDisplayName, toolStepsKind } from './tools/toolPageShell';
 import ToolGuide from './tools/ToolGuide';
 
 // ---------------------------------------------------------------------------
@@ -620,6 +628,14 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   'pdf-word-counter': PdfWordCounterTool,
   'pdf-page-counter': PdfPageCounterTool,
   'pdf-inspector': PdfInspectorTool,
+  'pdf-n-up': PdfNUpTool,
+  'pdf-booklet-maker': PdfBookletMakerTool,
+  'pdf-page-resizer': PdfPageResizerTool,
+  'pdf-margin-adder': PdfMarginAdderTool,
+  'pdf-blank-page-remover': PdfBlankPageRemoverTool,
+  'pdf-grayscale-converter': PdfGrayscaleConverterTool,
+  'pdf-image-extractor': PdfImageExtractorTool,
+  'pdf-to-markdown': PdfToMarkdownTool,
   'age-calculator': AgeCalculatorTool,
   'percentage-converter': PercentageConverterTool,
   'loan-emi-calculator': LoanEmiCalculatorTool,
@@ -937,6 +953,12 @@ export default function ToolsDetailPage() {
           <p style={guideStyle}>{guideText}</p>
         </>
       ) : null}
+      {/* Below-the-fold tool-page sections (6 Dec 2026): About,
+          What it does, Why in the browser, How-to steps, FAQ —
+          content from the tool's toolsMeta fields, shell fallbacks
+          when a tool has none yet. Related tools (already icon +
+          name + one-liner cards) follow below, then guide cards. */}
+      <ToolPageSections meta={meta} kind={toolStepsKind(meta)} />
       {faqJsonLd ? (
         // dangerouslySetInnerHTML on purpose: a plain {JSON.stringify(..)}
         // child renders HTML-escaped (&quot;) inside <script>, which is
@@ -974,6 +996,11 @@ export default function ToolsDetailPage() {
           </div>
         </>
       ) : null}
+      {/* Guide cards (6 Dec 2026): only when a real matching
+          Eduvelto public guide exists for this tool — otherwise
+          nothing renders. The global footer already carries the
+          site's link columns, so no tool-page footer block here. */}
+      <ToolGuideCards meta={meta} />
       {/* Editorial verification badge (owner order 28 Nov 2026):
           tool pages only — never on question banks, books or exam
           pages. One component covers all 275 tools. EXCEPTION:
