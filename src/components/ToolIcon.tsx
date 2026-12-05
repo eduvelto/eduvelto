@@ -1203,6 +1203,13 @@ export const TOOL_ICON_BY_SLUG: Record<string, ToolIconName> = {
   'join-files': 'docMerge',
   'audio-converter': 'convert',
   'daily-horoscope': 'moon',
+  // PrintxPDF text batch (6 Dec 2026, overnight build).
+  'reverse-text': 'reverseArrows',
+  'extract-emails': 'envelope',
+  'extract-urls': 'link',
+  'extract-numbers': 'hash',
+  'strip-html-tags': 'code',
+  'text-repeater': 'dupLines',
   // GENERATED TOOLS (tools-generator) — BEGIN
   'percentage-calculator': 'tagPercent',
   'vat-calculator': 'receipt',

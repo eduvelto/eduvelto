@@ -16440,6 +16440,48 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/citation-generator" />
   </url>
   <url>
+    <loc>https://eduvelto.com/bn/tools/reverse-text</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/reverse-text" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/reverse-text" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/reverse-text" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/tools/extract-emails</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/extract-emails" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/extract-emails" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/extract-emails" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/tools/extract-urls</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/extract-urls" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/extract-urls" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/extract-urls" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/tools/extract-numbers</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/extract-numbers" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/extract-numbers" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/extract-numbers" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/tools/strip-html-tags</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/strip-html-tags" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/strip-html-tags" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/strip-html-tags" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/tools/text-repeater</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/text-repeater" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/text-repeater" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/text-repeater" />
+  </url>
+  <url>
     <loc>https://eduvelto.com/bn/tools/json-formatter</loc>
     <lastmod>2026-12-05</lastmod>
     <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/json-formatter" />

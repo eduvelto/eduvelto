@@ -442,6 +442,13 @@ import { SplitFileTool } from './tools/SplitFileTool';
 import { JoinFilesTool } from './tools/JoinFilesTool';
 import { AudioConverterTool } from './tools/AudioConverterTool';
 import { DailyHoroscopeTool } from './tools/DailyHoroscopeTool';
+// PrintxPDF text batch (6 Dec 2026, overnight build): 6 tools.
+import { ReverseTextTool } from './tools/ReverseTextTool';
+import { ExtractEmailsTool } from './tools/ExtractEmailsTool';
+import { ExtractUrlsTool } from './tools/ExtractUrlsTool';
+import { ExtractNumbersTool } from './tools/ExtractNumbersTool';
+import { StripHtmlTagsTool } from './tools/StripHtmlTagsTool';
+import { TextRepeaterTool } from './tools/TextRepeaterTool';
 // Generated tools (tools-generator, 2 Dec 2026): spec-driven tools render
 // through ONE shared component — no per-tool import or registry entry.
 // The dispatch below falls back to it for any spec slug.
@@ -868,6 +875,13 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   'join-files': JoinFilesTool,
   'audio-converter': AudioConverterTool,
   'daily-horoscope': DailyHoroscopeTool,
+  // PrintxPDF text batch (6 Dec 2026, overnight build).
+  'reverse-text': ReverseTextTool,
+  'extract-emails': ExtractEmailsTool,
+  'extract-urls': ExtractUrlsTool,
+  'extract-numbers': ExtractNumbersTool,
+  'strip-html-tags': StripHtmlTagsTool,
+  'text-repeater': TextRepeaterTool,
 };
 
 const gridStyle: CSSProperties = {

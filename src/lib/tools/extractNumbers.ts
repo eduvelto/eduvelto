@@ -1,0 +1,71 @@
+// Eduvelto — Extract Numbers logic (Text batch, 6 Dec 2026, PrintxPDF replication).
+//
+// Pure functions, no DOM. Finds every number in a block of text and
+// lists them one per line. Whole numbers, decimals with a full stop,
+// a leading minus or plus sign, exponents such as 3e2 and commas
+// grouping thousands (1,250.50) are all recognised. A hyphen inside
+// a word, as in COVID-19, is not read as a minus sign. A comma is
+// read as a thousands separator, so 3,5 comes out as two numbers —
+// text written with decimal commas will not come out right. Each
+// group of digits in a phone number is found as a separate number.
+// Options: remove duplicates, sort by value (not alphabetically),
+// drop thousands separators so the list pastes cleanly into a
+// spreadsheet.
+
+export interface ExtractNumbersOptions {
+  /** Drop repeats (compared after separators are stripped, if set). Default false. */
+  dedupe?: boolean;
+  /** Order by numeric value instead of order found. Default false. */
+  sortByValue?: boolean;
+  /** Remove commas used as thousands separators. Default false. */
+  stripSeparators?: boolean;
+}
+
+export interface ExtractNumbersResult {
+  /** Display strings, one per line. */
+  items: string[];
+  /** Numbers found before deduping. */
+  found: number;
+  /** Repeats dropped by deduping. */
+  duplicatesRemoved: number;
+}
+
+/**
+ * A sign counts only when it is not glued to a letter or digit
+ * (lookbehind) — that is what keeps the "-" in COVID-19 from becoming
+ * a minus sign. Thousands groups must be exactly three digits, so
+ * "1,25" is found as "1" and "25", while "1,250.50" stays whole.
+ */
+const NUMBER_RE =
+  /(?<![\p{L}\p{N}])[+-]?(?:\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?|\.\d+)(?:[eE][+-]?\d+)?/gu;
+
+export function extractNumbers(text: string, options?: ExtractNumbersOptions): ExtractNumbersResult {
+  const dedupe = options?.dedupe ?? false;
+  const sortByValue = options?.sortByValue ?? false;
+  const stripSeparators = options?.stripSeparators ?? false;
+  const raw = text.match(NUMBER_RE) ?? [];
+  const display = raw.map((n) => (stripSeparators ? n.replace(/,/g, '') : n));
+  let items = [...display];
+  let duplicatesRemoved = 0;
+  if (dedupe) {
+    const seen = new Set<string>();
+    const unique: string[] = [];
+    for (const item of items) {
+      if (seen.has(item)) {
+        duplicatesRemoved += 1;
+        continue;
+      }
+      seen.add(item);
+      unique.push(item);
+    }
+    items = unique;
+  }
+  if (sortByValue) {
+    items = [...items].sort((a, b) => {
+      const diff = Number(a) - Number(b);
+      if (diff !== 0) return diff;
+      return a.localeCompare(b);
+    });
+  }
+  return { items, found: raw.length, duplicatesRemoved };
+}

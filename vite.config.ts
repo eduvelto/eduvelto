@@ -47,8 +47,17 @@ export default defineConfig(({ isSsrBuild }) => ({
       // and the build failed. 5 MiB leaves headroom for the
       // remaining planned pools (Class 11–12, Honours, Madrasa);
       // revisit if the entry chunk approaches it.
+      // RAISED 5 → 8 MiB (6 Dec 2026, files batch 65e53dd): the
+      // ToolsDetailPage chunk holds EVERY tool component statically
+      // imported, so it grows ~0.3–0.5 MB per 8–9-tool batch and
+      // reached 5.36 MB, failing the Cloudflare build (Workbox
+      // refuses to precache above the limit). 8 MiB buys headroom
+      // for the remaining PrintxPDF batches. DURABLE FIX OWED:
+      // code-split ToolsDetailPage (dynamic import() per tool slug)
+      // so the chunk stops growing with every batch — do it before
+      // the chunk approaches 8 MiB.
       injectManifest: {
-        maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
+        maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
         // Precache glob (27 Nov 2026, A-tools ONNX): workbox-build's
         // DEFAULT glob is '**/*.{js,wasm,css,html}' — it includes
         // .wasm, and the onnxruntime-web wasm would then exceed the
