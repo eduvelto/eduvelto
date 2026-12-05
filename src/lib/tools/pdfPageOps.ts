@@ -20,7 +20,10 @@ export type WatermarkPosition =
   | 'top-left'
   | 'top-right'
   | 'bottom-left'
-  | 'bottom-right';
+  | 'bottom-right'
+  | 'tiled';
+
+export type WatermarkColor = 'grey' | 'red' | 'blue' | 'black';
 
 export interface WatermarkOptions {
   text: string;
@@ -28,11 +31,27 @@ export interface WatermarkOptions {
   opacity?: number;
   /** Font size in points (default 48). */
   fontSize?: number;
-  /** Diagonal angle in degrees (default 45 for center, 0 otherwise). */
+  /** Diagonal angle in degrees (default 45 for center, 35 for tiled, 0 otherwise). */
   angleDeg?: number;
   position?: WatermarkPosition;
-  /** Greyscale 0 (black) – 1 (white), default 0.5. */
+  /** Greyscale 0 (black) – 1 (white), default 0.5. Ignored when `color` is set. */
   gray?: number;
+  /** Watermark colour (default 'grey'). */
+  color?: WatermarkColor;
+  /** 1-based pages to stamp; default = every page. */
+  pages?: number[];
+}
+
+/** Pure drag-reorder helper for the page-reorder tool: move the item
+ *  at index `from` to index `to`, keeping everything else in order. */
+export function movePageInOrder<T>(order: T[], from: number, to: number): T[] {
+  if (!Number.isInteger(from) || !Number.isInteger(to) || from < 0 || from >= order.length || to < 0 || to >= order.length) {
+    throw new Error(`movePageInOrder needs indexes inside 0..${order.length - 1}, got ${from} -> ${to}`);
+  }
+  const next = [...order];
+  const [moved] = next.splice(from, 1);
+  next.splice(to, 0, moved);
+  return next;
 }
 
 async function loadSource(pdf: Blob) {
@@ -131,10 +150,12 @@ export async function reorderPdfPages(
 }
 
 /**
- * Stamp a text watermark on every page. The text is drawn with the
- * built-in Helvetica font (Latin letters and digits only — Bangla
- * glyphs are not available in pdf-lib's standard fonts, so non-Latin
- * characters are replaced with '?'; the UI states this plainly).
+ * Stamp a text watermark on the chosen pages (default: every page).
+ * The text is drawn with the built-in Helvetica font (Latin letters
+ * and digits only — Bangla glyphs are not available in pdf-lib's
+ * standard fonts, so non-Latin characters are replaced with '?'; the
+ * UI states this plainly). Positions: centre (diagonal), four
+ * corners, or 'tiled' (the text repeats across the whole page).
  */
 export async function stampPdfWatermark(pdf: Blob, options: WatermarkOptions): Promise<Blob> {
   const text = (options.text ?? '').trim();
@@ -149,18 +170,65 @@ export async function stampPdfWatermark(pdf: Blob, options: WatermarkOptions): P
     throw new Error(`Watermark font size must be between 8 and 200, got ${fontSize}`);
   }
   const gray = options.gray ?? 0.5;
+  if (!Number.isFinite(gray) || gray < 0 || gray > 1) {
+    throw new Error(`Watermark grey must be between 0 and 1, got ${gray}`);
+  }
+  const color = options.color ?? 'grey';
+  if (!['grey', 'red', 'blue', 'black'].includes(color)) {
+    throw new Error(`Watermark colour must be grey, red, blue or black, got "${color}"`);
+  }
+  const rotation = options.angleDeg;
+  if (rotation !== undefined && (!Number.isFinite(rotation) || rotation < -90 || rotation > 90)) {
+    throw new Error(`Watermark rotation must be between -90 and 90 degrees, got ${rotation}`);
+  }
   const position = options.position ?? 'center';
   const source = await loadSource(pdf);
+  const pageCount = source.getPageCount();
+  const wanted = options.pages ?? source.getPageIndices().map((i) => i + 1);
+  checkPages(wanted, pageCount);
+  const wantedSet = new Set(wanted);
   const { PDFDocument, StandardFonts, rgb, degrees } = await import('pdf-lib');
   const output = await PDFDocument.create();
   const copied = await output.copyPages(source, source.getPages().map((_, i) => i));
   const font = await output.embedFont(StandardFonts.Helvetica);
   const safeText = text.replace(/[^\x20-\x7E]/g, '?');
-  copied.forEach((page) => {
+  const colorRgb =
+    color === 'red'
+      ? rgb(0.8, 0.1, 0.1)
+      : color === 'blue'
+        ? rgb(0.1, 0.3, 0.8)
+        : color === 'black'
+          ? rgb(0, 0, 0)
+          : rgb(gray, gray, gray);
+  copied.forEach((page, i) => {
+    if (!wantedSet.has(i + 1)) {
+      output.addPage(page);
+      return;
+    }
     const { width, height } = page.getSize();
     const textWidth = font.widthOfTextAtSize(safeText, fontSize);
-    const angleDeg = options.angleDeg ?? (position === 'center' ? 45 : 0);
+    const angleDeg = rotation ?? (position === 'center' ? 45 : position === 'tiled' ? 35 : 0);
     const angle = degrees(angleDeg);
+    if (position === 'tiled') {
+      // Repeat the text across the whole page in a diagonal grid.
+      const stepX = textWidth + fontSize * 1.5;
+      const stepY = fontSize * 3;
+      for (let y = height - fontSize; y >= -fontSize; y -= stepY) {
+        for (let x = -textWidth; x <= width; x += stepX) {
+          page.drawText(safeText, {
+            x,
+            y,
+            size: fontSize,
+            font,
+            color: colorRgb,
+            opacity,
+            rotate: angle,
+          });
+        }
+      }
+      output.addPage(page);
+      return;
+    }
     let x = (width - textWidth) / 2;
     let y = height / 2;
     if (position === 'top-left') { x = 36; y = height - 36 - fontSize; }
@@ -172,7 +240,7 @@ export async function stampPdfWatermark(pdf: Blob, options: WatermarkOptions): P
       y,
       size: fontSize,
       font,
-      color: rgb(gray, gray, gray),
+      color: colorRgb,
       opacity,
       rotate: angle,
     });

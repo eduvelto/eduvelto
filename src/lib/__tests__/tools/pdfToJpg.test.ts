@@ -9,8 +9,9 @@
 import { describe, it, expect } from 'vitest';
 import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
 import {
-  baseNameOf, computeRenderSize, getPdfInfo, isPdfFile, jpegFileName,
-  renderPdfToJpegs, validateRenderOptions, type PdfCanvas, type PdfDomDeps,
+  baseNameOf, computeRenderSize, getPdfInfo, imageFileName, isPdfFile, jpegFileName,
+  renderPdfThumbnails, renderPdfToJpegs, scaleForDpi, validateRenderOptions,
+  type PdfCanvas, type PdfDomDeps,
 } from '../../tools/pdfToJpg';
 
 /** Build a small PDF fixture with `count` numbered pages (400x600pt). */
@@ -64,6 +65,7 @@ function fakeDeps(): PdfDomDeps {
         width,
         height,
         getContext: () => ctx,
+        toDataURL: () => 'data:image/jpeg;base64,/9j/',
         toBlob: (cb: (b: Blob | null) => void, type?: string) => {
           cb(
             new Blob([new Uint8Array([0xff, 0xd8, 0xff, 0xe0])], {
@@ -96,13 +98,26 @@ describe('isPdfFile / baseNameOf / jpegFileName', () => {
     expect(jpegFileName('report', 2, 3)).toBe('report-p2.jpg');
     expect(jpegFileName('a/b:c', 1, 2)).toBe('a_b_c-p1.jpg');
   });
+
+  it('names PNGs with a .png extension', () => {
+    expect(imageFileName('report', 1, 1, 'png')).toBe('report.png');
+    expect(imageFileName('report', 2, 3, 'png')).toBe('report-p2.png');
+    expect(imageFileName('report', 2, 3, 'jpeg')).toBe('report-p2.jpg');
+  });
+
+  it('maps DPI to scale (300 DPI -> 25/6)', () => {
+    expect(scaleForDpi(72)).toBe(1);
+    expect(scaleForDpi(144)).toBe(2);
+    expect(scaleForDpi(300)).toBeCloseTo(25 / 6);
+  });
 });
 
 describe('validateRenderOptions / computeRenderSize', () => {
-  it('accepts scale 0.5–3 and quality 0.1–1', () => {
+  it('accepts scale 0.5–4.2 (up to 300 DPI) and quality 0.1–1', () => {
     expect(() => validateRenderOptions(1.5, 0.9)).not.toThrow();
+    expect(() => validateRenderOptions(25 / 6, 0.9)).not.toThrow();
     expect(() => validateRenderOptions(0.4, 0.9)).toThrow(/Scale/);
-    expect(() => validateRenderOptions(3.1, 0.9)).toThrow(/Scale/);
+    expect(() => validateRenderOptions(4.3, 0.9)).toThrow(/Scale/);
     expect(() => validateRenderOptions(1, 0.05)).toThrow(/quality/);
     expect(() => validateRenderOptions(1, 1.5)).toThrow(/quality/);
   });
@@ -162,5 +177,58 @@ describe('renderPdfToJpegs (real pdf.js + fake canvas)', () => {
     await expect(
       renderPdfToJpegs(pdf, { scale: 9, quality: 0.9 }, fakeDeps()),
     ).rejects.toThrow(/Scale/);
+  });
+
+  // Alignment 1A — PNG output, 300 DPI, page-range picker.
+  it('renders PNG at 300 DPI with image/png blobs', async () => {
+    const pdf = await makePdf(2);
+    const out = await renderPdfToJpegs(
+      pdf,
+      { scale: scaleForDpi(300), quality: 0.9, format: 'png' },
+      fakeDeps(),
+    );
+    expect(out).toHaveLength(2);
+    expect(out[0].blob.type).toBe('image/png');
+    // 400 pt × 300/72 = 1667 px wide.
+    expect(out[0].width).toBe(1667);
+    expect(out[0].height).toBe(2500);
+  });
+
+  it('renders only the chosen pages, in the chosen order', async () => {
+    const pdf = await makePdf(3);
+    const out = await renderPdfToJpegs(
+      pdf,
+      { scale: 1, quality: 0.9, pages: [3, 1] },
+      fakeDeps(),
+    );
+    expect(out.map((p) => p.pageNumber)).toEqual([3, 1]);
+    expect(out[0].width).toBe(400);
+  });
+
+  it('rejects a page number out of range', async () => {
+    const pdf = await makePdf(2);
+    await expect(
+      renderPdfToJpegs(pdf, { scale: 1, quality: 0.9, pages: [3] }, fakeDeps()),
+    ).rejects.toThrow(/out of range/);
+  });
+});
+
+describe('renderPdfThumbnails (real pdf.js + fake canvas)', () => {
+  it('renders one small thumbnail per page with a data URL', async () => {
+    const pdf = await makePdf(2);
+    const out = await renderPdfThumbnails(pdf, fakeDeps());
+    expect(out).toHaveLength(2);
+    expect(out[0].pageNumber).toBe(1);
+    // 400×600 pt page, long edge capped at 160 px.
+    expect(out[0].width).toBe(107);
+    expect(out[0].height).toBe(160);
+    expect(out[0].dataUrl.startsWith('data:image/jpeg')).toBe(true);
+  });
+
+  it('rejects an empty blob and a non-PDF', async () => {
+    await expect(renderPdfThumbnails(new Blob([]), fakeDeps())).rejects.toThrow(/non-empty/);
+    await expect(
+      renderPdfThumbnails(new Blob([new Uint8Array([1, 2, 3])]), fakeDeps()),
+    ).rejects.toThrow(/Could not read/);
   });
 });

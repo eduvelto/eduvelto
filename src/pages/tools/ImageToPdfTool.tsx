@@ -8,7 +8,7 @@ import { useRef, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { Button } from '../../components/ui';
 import RewardedAdButton from '../../components/RewardedAdButton';
-import { buildImagesPdf, type PdfImageInput } from '../../lib/tools/textPdf';
+import { buildImagesPdf, type ImagePdfFit, type ImagePdfPageSize, type PdfImageInput } from '../../lib/tools/textPdf';
 import { convertImage, fileToDataUrl, realImageDeps } from '../../lib/tools/imageConvert';
 import {
   cardStyle, errorStyle, headlineLabelStyle, headlineStyle,
@@ -24,6 +24,9 @@ interface PickedImage extends PdfImageInput {
 export function ImageToPdfTool() {
   const { t, lang } = useLanguage();
   const [images, setImages] = useState<PickedImage[]>([]);
+  const [pageSize, setPageSize] = useState<ImagePdfPageSize>('a4');
+  const [fit, setFit] = useState<ImagePdfFit>('fit');
+  const [marginMm, setMarginMm] = useState('13');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [resultUrl, setResultUrl] = useState<string | null>(null);
@@ -78,7 +81,12 @@ export function ImageToPdfTool() {
     if (images.length === 0) return;
     setBusy(true); setError(null); setResultUrl(null);
     try {
-      const blob = await buildImagesPdf(images);
+      const margin = Number(marginMm);
+      const blob = await buildImagesPdf(images, {
+        pageSize,
+        fit,
+        marginMm: Number.isFinite(margin) ? margin : undefined,
+      });
       setResultBytes(blob.size);
       setResultUrl(URL.createObjectURL(blob));
     } catch {
@@ -104,7 +112,7 @@ export function ImageToPdfTool() {
       </div>
       {images.length > 0 ? (
         <div style={{ marginTop: 14 }}>
-          <p style={noteStyle}>{t({ bn: 'প্রতিটি ছবি PDF-এর এক পাতা হবে। তীর চিহ্ন দিয়ে ক্রম বদলান।', en: 'Each image becomes one PDF page. Use the arrows to change the order.' })}</p>
+          <p style={noteStyle}>{t({ bn: 'প্রতিটি ছবি PDF-এর এক পাতা হবে। তীর চিহ্ন দিয়ে ক্রম বদলান। চওড়া ছবি হলে পাতা নিজে থেকেই আড়াআড়ি (landscape) হয়।', en: 'Each image becomes one PDF page. Use the arrows to change the order. A wide image gets a landscape page automatically.' })}</p>
           <ol style={{ listStyle: 'none', padding: 0, margin: '12px 0 0', display: 'grid', gap: 8 }}>
             {images.map((img, i) => (
               <li key={`${img.name}-${i}`} style={{ display: 'flex', alignItems: 'center', gap: 8, border: '1px solid var(--line)', borderRadius: 8, padding: '8px 10px', background: 'var(--surface)' }}>
@@ -118,6 +126,33 @@ export function ImageToPdfTool() {
           </ol>
         </div>
       ) : null}
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12, marginTop: 14 }}>
+        <div>
+          <label style={labelStyle} htmlFor="img-pdf-size">{t({ bn: 'পাতার আকার', en: 'Page size' })}</label>
+          <select id="img-pdf-size" style={inputStyle} value={pageSize} onChange={(e) => setPageSize(e.target.value as ImagePdfPageSize)}>
+            <option value="a4">A4</option>
+            <option value="letter">Letter</option>
+            <option value="same">{t({ bn: 'ছবির আকারের মতো', en: 'Same as image' })}</option>
+          </select>
+        </div>
+        <div>
+          <label style={labelStyle} htmlFor="img-pdf-fit">{t({ bn: 'ছবি বসানো', en: 'Fit' })}</label>
+          <select id="img-pdf-fit" style={inputStyle} value={fit} onChange={(e) => setFit(e.target.value as ImagePdfFit)}>
+            <option value="fit">{t({ bn: 'ভেতরে ফিট করুন', en: 'Fit inside margins' })}</option>
+            <option value="fill">{t({ bn: 'পাতা ভরে দিন', en: 'Fill the page' })}</option>
+            <option value="original">{t({ bn: 'আসল আকারে', en: 'Original size' })}</option>
+          </select>
+        </div>
+        <div>
+          <label style={labelStyle} htmlFor="img-pdf-margin">{t({ bn: 'মার্জিন (মিমি)', en: 'Margin (mm)' })}</label>
+          <input id="img-pdf-margin" style={inputStyle} type="number" min="0" max="50" value={marginMm} onChange={(e) => setMarginMm(e.target.value)} disabled={pageSize === 'same'} />
+          <p style={noteStyle}>
+            {pageSize === 'same'
+              ? t({ bn: 'ছবির আকারের মতো পাতায় মার্জিন থাকে না।', en: 'Same-as-image pages have no margin.' })
+              : t({ bn: 'পাতার চারপাশে ফাঁকা জায়গা — ডিফল্ট ১৩ মিমি (৩৬ পয়েন্ট)।', en: 'Blank space around the page — default 13 mm (36 points).' })}
+          </p>
+        </div>
+      </div>
       <div style={{ marginTop: 14 }}>
         <Button onClick={() => void handleBuild()} loading={busy} disabled={images.length === 0}>
           {t({ bn: 'পিডিএফ বানান', en: 'Make PDF' })}

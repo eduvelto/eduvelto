@@ -95,6 +95,9 @@ describe('PdfCompressorTool rendered HTML', () => {
     expect(html).toContain('সাদা-কালো');
     expect(html).toContain('value="70"');
     expect(html).toContain('value="150"');
+    // Lossless level (6 Dec 2026, Alignment 1A): the fourth level chip.
+    expect(html).toContain('কোনো ক্ষতি ছাড়া');
+    expect(html).toContain('মাঝারি');
   });
 
   it('shows the target number + unit inputs in the target-enabled state (Bangla)', async () => {
@@ -147,5 +150,8 @@ describe('PdfCompressorTool rendered HTML', () => {
     expect(html).toContain('Advanced options');
     expect(html).toContain('Strip metadata');
     expect(html).toContain('grayscale');
+    // Lossless level (6 Dec 2026, Alignment 1A).
+    expect(html).toContain('Lossless');
+    expect(html).toContain('Balanced');
   });
 });

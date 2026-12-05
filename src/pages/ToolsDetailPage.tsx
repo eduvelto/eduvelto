@@ -245,6 +245,15 @@ import { PdfBlankPageRemoverTool } from './tools/PdfBlankPageRemoverTool';
 import { PdfGrayscaleConverterTool } from './tools/PdfGrayscaleConverterTool';
 import { PdfImageExtractorTool } from './tools/PdfImageExtractorTool';
 import { PdfToMarkdownTool } from './tools/PdfToMarkdownTool';
+import { PdfUnlockerTool } from './tools/PdfUnlockerTool';
+import { PdfRepairerTool } from './tools/PdfRepairerTool';
+import { PdfComparerTool } from './tools/PdfComparerTool';
+import { PdfOcrTool } from './tools/PdfOcrTool';
+import { PdfReaderTool } from './tools/PdfReaderTool';
+import { PdfEditorTool } from './tools/PdfEditorTool';
+import { PdfAnnotatorTool } from './tools/PdfAnnotatorTool';
+import { PdfSignerTool } from './tools/PdfSignerTool';
+import { PdfRedactorTool } from './tools/PdfRedactorTool';
 import { PdfRotateTool } from './tools/PdfRotateTool';
 import { PdfPageNumberTool } from './tools/PdfPageNumberTool';
 import { FlashcardMakerTool } from './tools/FlashcardMakerTool';
@@ -636,6 +645,15 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   'pdf-grayscale-converter': PdfGrayscaleConverterTool,
   'pdf-image-extractor': PdfImageExtractorTool,
   'pdf-to-markdown': PdfToMarkdownTool,
+  'pdf-unlocker': PdfUnlockerTool,
+  'pdf-repairer': PdfRepairerTool,
+  'pdf-comparer': PdfComparerTool,
+  'ocr-pdf': PdfOcrTool,
+  'pdf-reader': PdfReaderTool,
+  'pdf-editor': PdfEditorTool,
+  'pdf-annotator': PdfAnnotatorTool,
+  'pdf-signer': PdfSignerTool,
+  'pdf-redactor': PdfRedactorTool,
   'age-calculator': AgeCalculatorTool,
   'percentage-converter': PercentageConverterTool,
   'loan-emi-calculator': LoanEmiCalculatorTool,

@@ -1,7 +1,10 @@
 // PDF Splitter (Tool #2) — unit tests.
 import { describe, it, expect } from 'vitest';
 import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
-import { parsePageSelection, splitPdf } from '../../tools/pdfSplitter';
+import {
+  groupPagesEveryN, groupPagesEveryPage, parsePageSelection, parseSplitGroups,
+  splitFileName, splitPdf, splitPdfIntoFiles,
+} from '../../tools/pdfSplitter';
 
 /** Build a small PDF fixture with `count` numbered pages. */
 async function makePdf(count: number): Promise<Blob> {
@@ -91,5 +94,77 @@ describe('splitPdf', () => {
     await expect(
       splitPdf(new Blob(['not a pdf at all'], { type: 'application/pdf' }), [1]),
     ).rejects.toThrow(/Could not read this file as a PDF/);
+  });
+});
+
+// Alignment 1A — multi-file split modes.
+describe('groupPagesEveryN / groupPagesEveryPage', () => {
+  it('chunks 10 pages by 3, last chunk short', () => {
+    expect(groupPagesEveryN(10, 3)).toEqual([[1, 2, 3], [4, 5, 6], [7, 8, 9], [10]]);
+  });
+
+  it('every-N of 1 is one page per group', () => {
+    expect(groupPagesEveryN(3, 1)).toEqual([[1], [2], [3]]);
+  });
+
+  it('every page gives one group per page', () => {
+    expect(groupPagesEveryPage(3)).toEqual([[1], [2], [3]]);
+  });
+
+  it('rejects a bad N and a bad page count', () => {
+    expect(() => groupPagesEveryN(5, 0)).toThrow(/whole number/);
+    expect(() => groupPagesEveryN(0, 2)).toThrow(/positive integer/);
+    expect(() => groupPagesEveryPage(0)).toThrow(/positive integer/);
+  });
+});
+
+describe('parseSplitGroups', () => {
+  it('parses "1-3; 4-6; 7-" on a 10-page PDF', () => {
+    expect(parseSplitGroups('1-3; 4-6; 7-', 10)).toEqual([
+      [1, 2, 3],
+      [4, 5, 6],
+      [7, 8, 9, 10],
+    ]);
+  });
+
+  it('tolerates spaces and single pages', () => {
+    expect(parseSplitGroups('2 ; 5', 6)).toEqual([[2], [5]]);
+  });
+
+  it('rejects an empty group and an out-of-range page', () => {
+    expect(() => parseSplitGroups('1-3;; 4', 6)).toThrow(/empty group/);
+    expect(() => parseSplitGroups('1-3; 9', 6)).toThrow(/out of range/);
+    expect(() => parseSplitGroups('', 6)).toThrow(/must not be empty/);
+  });
+});
+
+describe('splitFileName', () => {
+  it('names ranges and single pages after the source', () => {
+    expect(splitFileName('report', [1, 2, 3])).toBe('report-p1-3.pdf');
+    expect(splitFileName('report', [2])).toBe('report-p2.pdf');
+    expect(splitFileName('a/b:c', [1, 2])).toBe('a_b_c-p1-2.pdf');
+  });
+});
+
+describe('splitPdfIntoFiles', () => {
+  it('makes one file per group with the right page counts', async () => {
+    const pdf = await makePdf(5);
+    const out = await splitPdfIntoFiles(pdf, [[1, 2], [3, 4, 5]]);
+    expect(out).toHaveLength(2);
+    expect(await pageCountOf(out[0])).toBe(2);
+    expect(await pageCountOf(out[1])).toBe(3);
+  });
+
+  it('every-page split of a 3-page PDF gives 3 one-page files', async () => {
+    const pdf = await makePdf(3);
+    const out = await splitPdfIntoFiles(pdf, groupPagesEveryPage(3));
+    expect(out).toHaveLength(3);
+    for (const blob of out) expect(await pageCountOf(blob)).toBe(1);
+  });
+
+  it('rejects an empty group and an out-of-range page', async () => {
+    const pdf = await makePdf(3);
+    await expect(splitPdfIntoFiles(pdf, [[]])).rejects.toThrow(/at least one page/);
+    await expect(splitPdfIntoFiles(pdf, [[4]])).rejects.toThrow(/out of range/);
   });
 });

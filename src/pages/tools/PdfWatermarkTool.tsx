@@ -9,7 +9,8 @@ import { useRef, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { Button } from '../../components/ui';
 import RewardedAdButton from '../../components/RewardedAdButton';
-import { getPdfPageCount, latinSafeText, stampPdfWatermark, type WatermarkPosition } from '../../lib/tools/pdfPageOps';
+import { getPdfPageCount, latinSafeText, stampPdfWatermark, type WatermarkColor, type WatermarkPosition } from '../../lib/tools/pdfPageOps';
+import { parsePageSelection } from '../../lib/tools/pdfSplitter';
 import {
   cardStyle, errorStyle, gridStyle, headlineLabelStyle, headlineStyle,
   heroDescStyle, heroStyle, heroTitleStyle, inputStyle, isOverLimit, labelStyle,
@@ -18,10 +19,18 @@ import {
 
 const POSITIONS: { value: WatermarkPosition; bn: string; en: string }[] = [
   { value: 'center', bn: 'মাঝখানে (তির্যক)', en: 'Centre (diagonal)' },
+  { value: 'tiled', bn: 'টাইলড (সব জায়গায়)', en: 'Tiled (all over)' },
   { value: 'top-left', bn: 'ওপরে বামে', en: 'Top left' },
   { value: 'top-right', bn: 'ওপরে ডানে', en: 'Top right' },
   { value: 'bottom-left', bn: 'নিচে বামে', en: 'Bottom left' },
   { value: 'bottom-right', bn: 'নিচে ডানে', en: 'Bottom right' },
+];
+
+const COLORS: { value: WatermarkColor; bn: string; en: string }[] = [
+  { value: 'grey', bn: 'ধূসর', en: 'Grey' },
+  { value: 'red', bn: 'লাল', en: 'Red' },
+  { value: 'blue', bn: 'নীল', en: 'Blue' },
+  { value: 'black', bn: 'কালো', en: 'Black' },
 ];
 
 export function PdfWatermarkTool() {
@@ -32,6 +41,9 @@ export function PdfWatermarkTool() {
   const [opacity, setOpacity] = useState('0.3');
   const [fontSize, setFontSize] = useState('48');
   const [position, setPosition] = useState<WatermarkPosition>('center');
+  const [rotation, setRotation] = useState('45');
+  const [color, setColor] = useState<WatermarkColor>('grey');
+  const [pageList, setPageList] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [resultUrl, setResultUrl] = useState<string | null>(null);
@@ -57,11 +69,16 @@ export function PdfWatermarkTool() {
     if (!file || !text.trim()) return;
     setBusy(true); setError(null); setResultUrl(null);
     try {
+      const pages =
+        pageList.trim() && pageCount !== null ? parsePageSelection(pageList, pageCount) : undefined;
       const blob = await stampPdfWatermark(file, {
         text,
         opacity: Number(opacity),
         fontSize: Number(fontSize),
         position,
+        angleDeg: Number(rotation),
+        color,
+        pages,
       });
       setResultBytes(blob.size);
       setResultUrl(URL.createObjectURL(blob));
@@ -78,7 +95,7 @@ export function PdfWatermarkTool() {
     <section className="ev-card" style={cardStyle} aria-labelledby="pdf-watermark-title">
       <div style={heroStyle}>
         <h2 id="pdf-watermark-title" style={heroTitleStyle}>{t({ bn: 'পিডিএফ ওয়াটারমার্ক', en: 'PDF Watermark' })}</h2>
-        <p style={heroDescStyle}>{t({ bn: 'PDF-এর প্রতিটি পাতায় নিজের নাম বা লেখা ওয়াটারমার্ক হিসেবে বসান।', en: 'Add your name or text as a watermark on every page of a PDF.' })}</p>
+        <p style={heroDescStyle}>{t({ bn: 'PDF-এর পাতায় নিজের নাম বা লেখা ওয়াটারমার্ক হিসেবে বসান — সব পাতায় বা বাছা পাতায়।', en: 'Add your name or text as a watermark on PDF pages — every page or only the ones you choose.' })}</p>
         <span style={trustChipStyle}>{t({ bn: '✓ আপনার ডিভাইসেই প্রক্রিয়া হয়', en: '✓ Processed on your device' })}</span>
         <span style={trustChipStyle}>{t({ bn: '১০ MB পর্যন্ত', en: 'Up to 10 MB' })}</span>
       </div>
@@ -107,6 +124,22 @@ export function PdfWatermarkTool() {
           <label style={labelStyle} htmlFor="pdf-wm-size">{t({ bn: 'অক্ষরের আকার (pt)', en: 'Font size (pt)' })}</label>
           <input id="pdf-wm-size" style={inputStyle} type="number" min="8" max="200" value={fontSize} onChange={(e) => setFontSize(e.target.value)} />
         </div>
+        <div>
+          <label style={labelStyle} htmlFor="pdf-wm-rotation">{t({ bn: 'ঘোরানো (ডিগ্রি): ', en: 'Rotation (degrees): ' })}{rotation}°</label>
+          <input id="pdf-wm-rotation" style={inputStyle} type="range" min="-90" max="90" step="5" value={rotation} onChange={(e) => setRotation(e.target.value)} />
+        </div>
+        <div>
+          <label style={labelStyle} htmlFor="pdf-wm-color">{t({ bn: 'রং', en: 'Colour' })}</label>
+          <select id="pdf-wm-color" style={inputStyle} value={color} onChange={(e) => setColor(e.target.value as WatermarkColor)}>
+            {COLORS.map((c) => (
+              <option key={c.value} value={c.value}>{t({ bn: c.bn, en: c.en })}</option>
+            ))}
+          </select>
+        </div>
+        <div>
+          <label style={labelStyle} htmlFor="pdf-wm-pages">{t({ bn: 'কোন পাতায় (যেমন 1, 3-5; খালি রাখলে সব পাতায়)', en: 'Pages (e.g. 1, 3-5; leave empty for all pages)' })}</label>
+          <input id="pdf-wm-pages" style={inputStyle} type="text" inputMode="numeric" value={pageList} onChange={(e) => setPageList(e.target.value)} placeholder="1, 3-5" disabled={pageCount === null} />
+        </div>
       </div>
       {text.trim() ? (
         <p style={noteStyle} role="status">
@@ -116,7 +149,7 @@ export function PdfWatermarkTool() {
         </p>
       ) : null}
       {pageCount !== null && file ? (
-        <p style={noteStyle}>{t({ bn: 'এই পিডিএফে মোট পাতা: ', en: 'This PDF has ' })}{pageCount}{t({ bn: 'টি — ওয়াটারমার্ক সব পাতায় বসবে।', en: ' page(s) — the watermark goes on every page.' })}</p>
+        <p style={noteStyle}>{t({ bn: 'এই পিডিএফে মোট পাতা: ', en: 'This PDF has ' })}{pageCount}{pageList.trim() ? t({ bn: 'টি — ওয়াটারমার্ক শুধু বাছা পাতাগুলোতে বসবে।', en: ' page(s) — the watermark goes only on the chosen pages.' }) : t({ bn: 'টি — ওয়াটারমার্ক সব পাতায় বসবে।', en: ' page(s) — the watermark goes on every page.' })}</p>
       ) : null}
       <div style={{ marginTop: 14, display: 'flex', gap: 8, flexWrap: 'wrap' }}>
         <Button onClick={() => void handleStamp()} loading={busy} disabled={!file || !text.trim()}>

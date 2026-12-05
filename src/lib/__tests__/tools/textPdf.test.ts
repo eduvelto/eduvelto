@@ -4,7 +4,10 @@ import { PDFDocument } from 'pdf-lib';
 import {
   buildImagesPdf,
   buildTextPdf,
+  clampMarginMm,
   fitImageToPage,
+  mmToPt,
+  placeImageOnPage,
   sanitizeForPdf,
   splitTextToLines,
 } from '../../tools/textPdf';
@@ -66,7 +69,62 @@ describe('buildTextPdf', () => {
 
   it('rejects empty text and a bad font size', async () => {
     await expect(buildTextPdf('   ')).rejects.toThrow(/must not be empty/);
-    await expect(buildTextPdf('x', { fontSize: 100 })).rejects.toThrow(/between 8 and 24/);
+    await expect(buildTextPdf('x', { fontSize: 100 })).rejects.toThrow(/between 6 and 36/);
+    await expect(buildTextPdf('x', { fontSize: 4 })).rejects.toThrow(/between 6 and 36/);
+  });
+
+  // Alignment 1A — font choice, sheet size, margin, page numbers.
+  it('honours Letter size, a 5 mm margin and page numbers', async () => {
+    const longText = Array.from({ length: 80 }, (_, i) => `Line ${i + 1} of the document.`).join('\n');
+    const blob = await buildTextPdf(longText, { pageSize: 'letter', marginMm: 5, pageNumbers: true });
+    const doc = await PDFDocument.load(await blob.arrayBuffer());
+    expect(doc.getPageCount()).toBeGreaterThan(1);
+    const page = doc.getPage(0);
+    expect(page.getWidth()).toBeCloseTo(612);
+    expect(page.getHeight()).toBeCloseTo(792);
+  });
+
+  it('builds an A5 PDF with the Courier font', async () => {
+    const blob = await buildTextPdf('Hello Eduvelto', { pageSize: 'a5', font: 'courier' });
+    const doc = await PDFDocument.load(await blob.arrayBuffer());
+    const page = doc.getPage(0);
+    expect(page.getWidth()).toBeCloseTo(419.53);
+    expect(page.getHeight()).toBeCloseTo(595.28);
+  });
+
+  it('rejects a bad font and a bad page size', async () => {
+    await expect(buildTextPdf('x', { font: 'comic' as never })).rejects.toThrow(/helvetica, times or courier/);
+    await expect(buildTextPdf('x', { pageSize: 'b5' as never })).rejects.toThrow(/pageSize must be/);
+  });
+});
+
+describe('mmToPt / clampMarginMm', () => {
+  it('converts millimetres to points and clamps margins to 5–60 mm', () => {
+    expect(mmToPt(25.4)).toBeCloseTo(72);
+    expect(clampMarginMm(0)).toBe(5);
+    expect(clampMarginMm(100)).toBe(60);
+    expect(clampMarginMm(20)).toBe(20);
+  });
+});
+
+describe('placeImageOnPage', () => {
+  it('fill covers the box and centres the image', () => {
+    const out = placeImageOnPage(1000, 500, 595, 842, 36, 'fill');
+    // Available 523×770: cover scale = max(523/1000, 770/500) = 1.54.
+    expect(out.w).toBeCloseTo(1540);
+    expect(out.h).toBeCloseTo(770);
+    expect(out.x).toBeCloseTo((595 - 1540) / 2);
+  });
+
+  it('original keeps natural size, centred', () => {
+    const out = placeImageOnPage(100, 100, 595, 842, 36, 'original');
+    expect(out).toEqual({ w: 100, h: 100, x: 247.5, y: 371 });
+  });
+
+  it('fit still never upscales a small image', () => {
+    const out = placeImageOnPage(100, 100, 595, 842, 36, 'fit');
+    expect(out.w).toBe(100);
+    expect(out.h).toBe(100);
   });
 });
 
@@ -86,5 +144,42 @@ describe('buildImagesPdf', () => {
 
   it('rejects an empty image list', async () => {
     await expect(buildImagesPdf([])).rejects.toThrow(/At least one image/);
+  });
+
+  // Alignment 1A — page size, fit, margin.
+  it('makes a Letter landscape page for a wide image', async () => {
+    const blob = await buildImagesPdf(
+      [{ dataUrl: tinyPng, width: 800, height: 400 }],
+      { pageSize: 'letter' },
+    );
+    const doc = await PDFDocument.load(await blob.arrayBuffer());
+    const page = doc.getPage(0);
+    expect(page.getWidth()).toBeCloseTo(792);
+    expect(page.getHeight()).toBeCloseTo(612);
+  });
+
+  it('makes a same-as-image page exactly the image size', async () => {
+    const blob = await buildImagesPdf(
+      [{ dataUrl: tinyPng, width: 800, height: 400 }],
+      { pageSize: 'same' },
+    );
+    const doc = await PDFDocument.load(await blob.arrayBuffer());
+    const page = doc.getPage(0);
+    expect(page.getWidth()).toBe(800);
+    expect(page.getHeight()).toBe(400);
+  });
+
+  it('keeps a portrait A4 page for a tall image', async () => {
+    const blob = await buildImagesPdf([{ dataUrl: tinyPng, width: 400, height: 800 }]);
+    const doc = await PDFDocument.load(await blob.arrayBuffer());
+    const page = doc.getPage(0);
+    expect(page.getWidth()).toBeCloseTo(595.28);
+    expect(page.getHeight()).toBeCloseTo(841.89);
+  });
+
+  it('rejects a bad fit and a bad page size', async () => {
+    const img = { dataUrl: tinyPng, width: 1, height: 1 };
+    await expect(buildImagesPdf([img], { fit: 'stretch' as never })).rejects.toThrow(/fit must be/);
+    await expect(buildImagesPdf([img], { pageSize: 'b5' as never })).rejects.toThrow(/pageSize must be/);
   });
 });

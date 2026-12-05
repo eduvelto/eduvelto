@@ -6,7 +6,8 @@ import { useRef, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { Button } from '../../components/ui';
 import RewardedAdButton from '../../components/RewardedAdButton';
-import { getPdfPageCount, reorderPdfPages } from '../../lib/tools/pdfPageOps';
+import { getPdfPageCount, movePageInOrder, reorderPdfPages } from '../../lib/tools/pdfPageOps';
+import { renderPdfThumbnails } from '../../lib/tools/pdfToJpg';
 import {
   cardStyle, errorStyle, headlineLabelStyle, headlineStyle,
   heroDescStyle, heroStyle, heroTitleStyle, inputStyle, isOverLimit, labelStyle,
@@ -19,6 +20,8 @@ export function PdfPageReorderTool() {
   const [pageCount, setPageCount] = useState<number | null>(null);
   const [order, setOrder] = useState<number[]>([]);
   const [rotations, setRotations] = useState<Record<number, number>>({});
+  const [thumbs, setThumbs] = useState<Record<number, string>>({});
+  const [dragIndex, setDragIndex] = useState<number | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [resultUrl, setResultUrl] = useState<string | null>(null);
@@ -26,7 +29,7 @@ export function PdfPageReorderTool() {
   const [resultBytes, setResultBytes] = useState(0);
 
   async function handleFile(next: File | null): Promise<void> {
-    setResultUrl(null); setOrder([]); setRotations({}); setPageCount(null); setError(null);
+    setResultUrl(null); setOrder([]); setRotations({}); setThumbs({}); setPageCount(null); setError(null);
     if (!next) { setFile(null); return; }
     if (next.type !== 'application/pdf' && !next.name.toLowerCase().endsWith('.pdf')) {
       setFile(null); setError('not-pdf'); return;
@@ -37,6 +40,16 @@ export function PdfPageReorderTool() {
       const count = await getPdfPageCount(next);
       setPageCount(count);
       setOrder(Array.from({ length: count }, (_, i) => i + 1));
+      // Small page previews (rendered in the browser, never uploaded).
+      // A failure here must not block reordering — rows still work.
+      try {
+        const rendered = await renderPdfThumbnails(next);
+        const map: Record<number, string> = {};
+        rendered.forEach((t) => { if (t.dataUrl) map[t.pageNumber] = t.dataUrl; });
+        setThumbs(map);
+      } catch {
+        // No previews; the list still works with arrows and drag.
+      }
     } catch {
       setFile(null); setError('unreadable');
     }
@@ -44,12 +57,16 @@ export function PdfPageReorderTool() {
 
   function move(index: number, dir: -1 | 1): void {
     setOrder((prev) => {
-      const next = [...prev];
       const j = index + dir;
-      if (j < 0 || j >= next.length) return prev;
-      [next[index], next[j]] = [next[j], next[index]];
-      return next;
+      if (j < 0 || j >= prev.length) return prev;
+      return movePageInOrder(prev, index, j);
     });
+  }
+
+  function handleDrop(targetIndex: number): void {
+    if (dragIndex === null || dragIndex === targetIndex) return;
+    setOrder((prev) => movePageInOrder(prev, dragIndex, targetIndex));
+    setDragIndex(null);
   }
 
   async function handleReorder(): Promise<void> {
@@ -80,10 +97,24 @@ export function PdfPageReorderTool() {
       </div>
       {pageCount !== null && file ? (
         <div style={{ marginTop: 14 }}>
-          <p style={noteStyle}>{t({ bn: 'তীর চিহ্ন দিয়ে পাতার ক্রম বদলান; প্রয়োজনে কোনো পাতা ঘোরান।', en: 'Use the arrows to change the page order; rotate a page if needed.' })}</p>
+          <p style={noteStyle}>{t({ bn: 'পাতা টেনে ক্রম বদলান, বা তীর চিহ্ন ব্যবহার করুন; প্রয়োজনে কোনো পাতা ঘোরান।', en: 'Drag pages to change the order, or use the arrows; rotate a page if needed.' })}</p>
           <ol style={{ listStyle: 'none', padding: 0, margin: '12px 0 0', display: 'grid', gap: 8 }}>
             {order.map((page, i) => (
-              <li key={page} style={{ display: 'flex', alignItems: 'center', gap: 8, border: '1px solid var(--line)', borderRadius: 8, padding: '8px 10px', background: 'var(--surface)' }}>
+              <li
+                key={page}
+                draggable
+                onDragStart={(e) => { setDragIndex(i); e.dataTransfer.effectAllowed = 'move'; }}
+                onDragOver={(e) => { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; }}
+                onDrop={(e) => { e.preventDefault(); handleDrop(i); }}
+                onDragEnd={() => setDragIndex(null)}
+                style={{
+                  display: 'flex', alignItems: 'center', gap: 8, border: '1px solid var(--line)', borderRadius: 8,
+                  padding: '8px 10px', background: dragIndex === i ? 'var(--teal-soft)' : 'var(--surface)', cursor: 'grab',
+                }}
+              >
+                {thumbs[page] ? (
+                  <img src={thumbs[page]} alt={t({ bn: `পাতা ${page}-এর ছোট ছবি`, en: `Thumbnail of page ${page}` })} style={{ width: 48, height: 64, objectFit: 'contain', borderRadius: 4, border: '1px solid var(--line)', background: '#fff', flexShrink: 0 }} />
+                ) : null}
                 <span style={{ fontWeight: 700, minWidth: 90 }}>{t({ bn: 'পাতা ', en: 'Page ' })}{page}</span>
                 <span style={{ color: 'var(--muted)', fontSize: 13 }}>{t({ bn: 'নতুন অবস্থান ', en: 'New position ' })}{i + 1}</span>
                 <span style={{ flex: 1 }} />

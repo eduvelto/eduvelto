@@ -40,10 +40,14 @@ export interface RenderedPage {
 }
 
 export interface PdfToJpgOptions {
-  /** Render scale: 1 = 72 DPI, 2 = 144 DPI. */
+  /** Render scale: 1 = 72 DPI, 2 = 144 DPI, 3 = 216 DPI, 25/6 ≈ 300 DPI. */
   scale: number;
-  /** JPEG quality 0.1–1. */
+  /** JPEG quality 0.1–1 (ignored for PNG output). */
   quality: number;
+  /** Output format: 'jpeg' (default) or 'png'. */
+  format?: 'jpeg' | 'png';
+  /** 1-based pages to render; default = every page. */
+  pages?: number[];
   /** Max pages to render (default 50). */
   maxPages?: number;
   /** Called after each page renders: (done, total). */
@@ -55,6 +59,7 @@ export interface PdfCanvas {
   height: number;
   getContext(contextId: '2d'): CanvasRenderingContext2D | null;
   toBlob(callback: (blob: Blob | null) => void, type?: string, quality?: number): void;
+  toDataURL?(type?: string, quality?: number): string;
 }
 
 export interface PdfDomDeps {
@@ -87,13 +92,32 @@ export function baseNameOf(fileName: string): string {
 
 /** "report.pdf" page 2 of 3 -> "report-p2.jpg"; single page -> "report.jpg". */
 export function jpegFileName(baseName: string, pageNumber: number, totalPages: number): string {
+  return imageFileName(baseName, pageNumber, totalPages, 'jpeg');
+}
+
+/** Same naming as jpegFileName, for either output format. */
+export function imageFileName(
+  baseName: string,
+  pageNumber: number,
+  totalPages: number,
+  format: 'jpeg' | 'png' = 'jpeg',
+): string {
   const safe = baseName.replace(/[\\/:*?"<>|]/g, '_').trim() || 'pdf-page';
-  return totalPages <= 1 ? `${safe}.jpg` : `${safe}-p${pageNumber}.jpg`;
+  const ext = format === 'png' ? 'png' : 'jpg';
+  return totalPages <= 1 ? `${safe}.${ext}` : `${safe}-p${pageNumber}.${ext}`;
+}
+
+/** DPI presets: 72 / 144 / 216 / 300 (scale = DPI / 72). */
+export const PDF_TO_JPG_DPI_PRESETS = [72, 144, 216, 300] as const;
+
+/** Scale for a DPI value (300 DPI -> 25/6 ≈ 4.1667). */
+export function scaleForDpi(dpi: number): number {
+  return dpi / 72;
 }
 
 export function validateRenderOptions(scale: number, quality: number): void {
-  if (!Number.isFinite(scale) || scale < 0.5 || scale > 3) {
-    throw new Error('Scale must be between 0.5 and 3');
+  if (!Number.isFinite(scale) || scale < 0.5 || scale > 4.2) {
+    throw new Error('Scale must be between 0.5 and 4.2 (up to 300 DPI)');
   }
   if (!Number.isFinite(quality) || quality < 0.1 || quality > 1) {
     throw new Error('JPEG quality must be between 0.1 and 1');
@@ -175,15 +199,18 @@ export async function getPdfInfo(pdf: Blob): Promise<PdfInfo> {
 }
 
 /**
- * Render every page of a PDF to a JPG Blob (one per page).
+ * Render pages of a PDF to JPG or PNG Blobs (one per page).
  *
- * Loads the document once, then renders pages in order. The canvas
- * comes from `deps` (real browser canvas by default; inject a fake
- * one in Node tests — the real JPEG bytes are verified in a live
- * browser, where a real canvas exists).
+ * Loads the document once, then renders pages in order. `options.pages`
+ * limits the render to the given 1-based pages (default: every page).
+ * `options.format` picks JPG (default, honours `quality`) or PNG
+ * (lossless, quality ignored). The canvas comes from `deps` (real
+ * browser canvas by default; inject a fake one in Node tests — the
+ * real image bytes are verified in a live browser, where a real
+ * canvas exists).
  *
  * @throws on empty/non-PDF input, password-protected PDFs, more pages
- *   than `maxPages`, or bad scale/quality.
+ *   than `maxPages`, a page number out of range, or bad scale/quality.
  */
 export async function renderPdfToJpegs(
   pdf: Blob,
@@ -194,6 +221,10 @@ export async function renderPdfToJpegs(
     throw new Error('renderPdfToJpegs needs a non-empty PDF file');
   }
   validateRenderOptions(options.scale, options.quality);
+  const format = options.format ?? 'jpeg';
+  if (format !== 'jpeg' && format !== 'png') {
+    throw new Error(`Image format must be "jpeg" or "png", got "${format}"`);
+  }
   const maxPages = options.maxPages ?? PDF_TO_JPG_MAX_PAGES;
   const pdfjs = await loadPdfJs();
   let doc: PdfDocumentProxy;
@@ -210,8 +241,18 @@ export async function renderPdfToJpegs(
       `This PDF has ${doc.numPages} pages — this tool converts up to ${maxPages} pages at a time`,
     );
   }
+  const wanted = options.pages ?? Array.from({ length: doc.numPages }, (_, i) => i + 1);
+  wanted.forEach((p) => {
+    if (!Number.isInteger(p) || p < 1 || p > doc.numPages) {
+      throw new Error(
+        `Page ${p} is out of range: this PDF has ${doc.numPages} page(s), use pages 1-${doc.numPages}`,
+      );
+    }
+  });
+  const mime = format === 'png' ? 'image/png' : 'image/jpeg';
   const out: RenderedPage[] = [];
-  for (let n = 1; n <= doc.numPages; n++) {
+  for (let i = 0; i < wanted.length; i++) {
+    const n = wanted[i];
     const page = await doc.getPage(n);
     const viewport = page.getViewport({ scale: options.scale });
     const width = Math.max(1, Math.round(viewport.width));
@@ -223,13 +264,66 @@ export async function renderPdfToJpegs(
     await page.render({ canvas: canvas as unknown as HTMLCanvasElement, viewport }).promise;
     const blob = await new Promise<Blob>((resolve, reject) => {
       canvas.toBlob(
-        (b) => (b ? resolve(b) : reject(new Error('Could not encode this page as JPG'))),
-        'image/jpeg',
-        options.quality,
+        (b) => (b ? resolve(b) : reject(new Error(`Could not encode this page as ${format === 'png' ? 'PNG' : 'JPG'}`))),
+        mime,
+        format === 'png' ? undefined : options.quality,
       );
     });
     out.push({ pageNumber: n, width, height, blob });
-    options.onProgress?.(n, doc.numPages);
+    options.onProgress?.(i + 1, wanted.length);
+  }
+  return out;
+}
+
+export interface PdfThumbnail {
+  pageNumber: number;
+  width: number;
+  height: number;
+  /** JPEG data URL of the rendered thumbnail ('' when the canvas cannot export one). */
+  dataUrl: string;
+}
+
+/**
+ * Render a small thumbnail of every page (long edge at most
+ * `maxEdge` px, default 160) for page previews — used by the page
+ * reorder tool. Same pdf.js + injected-canvas pattern as
+ * renderPdfToJpegs; the caller caps the page count before calling.
+ */
+export async function renderPdfThumbnails(
+  pdf: Blob,
+  deps: PdfDomDeps = defaultPdfDomDeps(),
+  maxEdge = 160,
+): Promise<PdfThumbnail[]> {
+  if (!(pdf instanceof Blob) || pdf.size === 0) {
+    throw new Error('renderPdfThumbnails needs a non-empty PDF file');
+  }
+  const pdfjs = await loadPdfJs();
+  let doc: PdfDocumentProxy;
+  try {
+    doc = await pdfjs.getDocument({ data: new Uint8Array(await pdf.arrayBuffer()) }).promise;
+  } catch (e) {
+    if (isPasswordError(e)) {
+      throw new Error('This PDF is password-protected — remove the password first');
+    }
+    throw new Error('Could not read this file as a PDF — it may be corrupt or not a PDF');
+  }
+  const out: PdfThumbnail[] = [];
+  for (let n = 1; n <= doc.numPages; n++) {
+    const page = await doc.getPage(n);
+    const base = page.getViewport({ scale: 1 });
+    const scale = Math.min(maxEdge / base.width, maxEdge / base.height, 1);
+    const viewport = page.getViewport({ scale });
+    const width = Math.max(1, Math.round(viewport.width));
+    const height = Math.max(1, Math.round(viewport.height));
+    const canvas = deps.createCanvas(width, height);
+    await page.render({ canvas: canvas as unknown as HTMLCanvasElement, viewport }).promise;
+    let dataUrl = '';
+    try {
+      dataUrl = canvas.toDataURL?.('image/jpeg', 0.7) ?? '';
+    } catch {
+      dataUrl = '';
+    }
+    out.push({ pageNumber: n, width, height, dataUrl });
   }
   return out;
 }

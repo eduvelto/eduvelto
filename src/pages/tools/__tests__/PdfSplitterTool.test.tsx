@@ -76,4 +76,24 @@ describe('PdfSplitterTool rendered HTML', () => {
     expect(html).toContain('Page selection');
     expect(html).not.toContain('পিডিএফ ভাগ করুন');
   });
+
+  // Alignment 1A — split modes render in the empty state.
+  it('shows the split-mode choices in Bangla', async () => {
+    const html = await renderTool();
+    expect(html).toContain('ভাগের ধরন');
+    expect(html).toContain('নিজের মতো পাতা বাছাই');
+    expect(html).toContain('প্রতি N পাতায়');
+    expect(html).toContain('প্রতি পাতা আলাদা');
+    expect(html).toContain('কয়েকটি ভাগ একসাথে');
+    expect(html).toContain('id="pdf-split-selection"');
+  });
+
+  it('shows the split-mode choices in English', async () => {
+    const html = await renderTool('en');
+    expect(html).toContain('Split mode');
+    expect(html).toContain('Custom pages');
+    expect(html).toContain('Every N pages');
+    expect(html).toContain('Every page');
+    expect(html).toContain('Several ranges');
+  });
 });

@@ -1,0 +1,236 @@
+// Eduvelto — Edit PDF tool UI (6 Dec 2026, PDF batch slice 3: canvas editors).
+// Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
+// Engine: PdfCanvasEditor (shared canvas editor) + applyEditorItemsToPdf
+// in src/lib/tools/pdfCanvasEditor.ts.
+//
+// Overlay-only editing: new things are put ON TOP of the existing
+// page — the original text is never retyped or moved, and true reflow
+// editing of existing text is not possible in-browser. A filled box
+// over text hides it on screen/print but the original text stays in
+// the file — for anything sensitive use pdf-redactor. Added text uses
+// one standard typeface (Helvetica, 6–72 pt); Bangla or other scripts
+// become '?'. 100% in-browser; nothing is uploaded.
+import { useState } from 'react';
+import { useLanguage } from '../../i18n/LanguageContext';
+import { ToolHero, ButtonRow, noteStyle } from './toolUi';
+import { PdfBatchDropZone, infoSectionStyle, infoTitleStyle, infoTextStyle, infoListStyle, faqSummaryStyle, faqAnswerStyle } from './PdfBatchLayout';
+import { PdfCanvasEditor } from './PdfCanvasEditor';
+import RewardedAdButton from '../../components/RewardedAdButton';
+import { getPdfPageCount, removePdfPages } from '../../lib/tools/pdfPageOps';
+import {
+  applyEditorItemsToPdf,
+  countItems,
+  emptyItems,
+  shiftItemsAfterPageDelete,
+  type ItemsByPage,
+} from '../../lib/tools/pdfCanvasEditor';
+import { downloadBlob, makeSamplePdf, pdfOutputName } from '../../lib/tools/pdfSample';
+import type { CSSProperties } from 'react';
+
+const resultStyle: CSSProperties = {
+  marginTop: 14,
+  padding: '18px 16px',
+  borderRadius: 12,
+  background: 'var(--teal-soft)',
+  boxShadow: 'var(--shadow-sm)',
+};
+
+const errorStyle: CSSProperties = {
+  marginTop: 14,
+  color: '#b3261e',
+  fontSize: 14,
+};
+
+export function PdfEditorTool() {
+  const { t, lang } = useLanguage();
+  const [file, setFile] = useState<File | null>(null);
+  const [pageCount, setPageCount] = useState(0);
+  const [items, setItems] = useState<ItemsByPage>(emptyItems());
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [done, setDone] = useState<string | null>(null);
+  const [resultBlob, setResultBlob] = useState<Blob | null>(null);
+
+  const itemCount = countItems(items);
+
+  function clearResults(): void {
+    setError(null);
+    setDone(null);
+    setResultBlob(null);
+  }
+
+  async function handleFiles(files: FileList | null): Promise<void> {
+    const selected = files?.[0];
+    if (!selected) return;
+    clearResults();
+    setItems(emptyItems());
+    if (selected.size > 50 * 1024 * 1024) {
+      setError(t({ bn: 'ফাইলটি ৫০ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'The file is over 50 MB — choose a smaller file.' }));
+      return;
+    }
+    try {
+      const pages = await getPdfPageCount(selected);
+      setFile(selected);
+      setPageCount(pages);
+    } catch {
+      setError(t({ bn: 'ফাইলটি পড়া যায়নি — এটি সঠিক PDF কি না দেখুন। পাসওয়ার্ড দেওয়া ফাইল হলে আগে আনলক করুন।', en: 'Could not read the file — check it is a valid PDF. If it is password-protected, unlock it first.' }));
+    }
+  }
+
+  async function makeSample(): Promise<void> {
+    clearResults();
+    setItems(emptyItems());
+    try {
+      const sample = await makeSamplePdf(3);
+      setFile(sample);
+      setPageCount(3);
+      setDone(t({ bn: 'নমুনা PDF তৈরি হয়েছে — ৩ পাতা। টুলবার থেকে লেখা বা আয়তক্ষেত্র বেছে পাতায় বসিয়ে দেখুন।', en: 'Sample PDF created — 3 pages. Pick text or a rectangle from the toolbar and place it on a page.' }));
+    } catch {
+      setError(t({ bn: 'নমুনা PDF বানানো যায়নি।', en: 'Could not create the sample PDF.' }));
+    }
+  }
+
+  function removeFiles(): void {
+    setFile(null);
+    setPageCount(0);
+    setItems(emptyItems());
+    clearResults();
+  }
+
+  async function handleDeletePage(pageNumber: number): Promise<void> {
+    if (!file) return;
+    if (pageCount <= 1) {
+      setError(t({ bn: 'শেষ পাতাটি মোছা যাবে না — অন্তত একটি পাতা থাকতে হবে।', en: 'The last page cannot be deleted — at least one page must remain.' }));
+      return;
+    }
+    try {
+      const blob = await removePdfPages(file, [pageNumber]);
+      const nextFile = new File([blob], file.name, { type: 'application/pdf' });
+      setFile(nextFile);
+      setPageCount(pageCount - 1);
+      setItems(shiftItemsAfterPageDelete(items, pageNumber));
+      clearResults();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : t({ bn: 'পাতাটি মোছা যায়নি।', en: 'Could not delete that page.' }));
+    }
+  }
+
+  async function handleSave(): Promise<void> {
+    if (!file) return;
+    clearResults();
+    setBusy(true);
+    try {
+      const result = await applyEditorItemsToPdf(file, items);
+      setResultBlob(result.blob);
+      setDone(
+        t({
+          bn: `${result.itemCount}টি জিনিস পাতায় বসানো হয়েছে — ${result.pageCount} পাতার ফাইলটি নিচে বিনামূল্যে ডাউনলোড করুন।${result.replacedChars > 0 ? ` ${result.replacedChars}টি অক্ষর ? হয়ে গেছে — বাংলা বা অন্য ভাষার অক্ষর এই ফন্টে বসে না।` : ''}`,
+          en: `${result.itemCount} item(s) written into the pages — download the ${result.pageCount}-page file free below.${result.replacedChars > 0 ? ` ${result.replacedChars} character(s) became ? — this font cannot draw Bangla or other scripts.` : ''}`,
+        }),
+      );
+    } catch (e) {
+      setError(e instanceof Error ? e.message : t({ bn: 'সংরক্ষণ করা যায়নি — ফাইলটি সঠিক PDF কি না দেখুন।', en: 'Could not save — check the file is a valid PDF.' }));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <section className="ev-card" style={{ marginTop: 16, padding: '18px 16px' }}>
+      <ToolHero titleBn="PDF সম্পাদনা করুন" titleEn="Edit PDF" descBn="PDF-এর যেকোনো পাতায় লেখা, ছবি, আয়তক্ষেত্র, হাইলাইট ও হাতের লেখা যোগ করুন — আসল লেখা না বদলে, ওপরে নতুন জিনিস বসিয়ে।" descEn="Add text, pictures, rectangles, highlights and freehand ink to any page of a PDF — new things on top of the existing page, without changing the original text." />
+      {!file ? (
+        <PdfBatchDropZone
+          inputId="pdf-edit-file"
+          labelBn="PDF ফাইল এখানে ছাড়ুন"
+          labelEn="Drop your PDF here"
+          hintBn="অথবা ক্লিক করে ফাইল বাছুন — সর্বোচ্চ ৫০ MB। ফাইল আপনার ডিভাইসেই থাকে, কোথাও আপলোড হয় না।"
+          hintEn="Or click to choose a file — at most 50 MB. The file stays on your device; nothing is uploaded."
+          onFiles={(files) => void handleFiles(files)}
+          below={
+            <ButtonRow>
+              <button type="button" style={{ minHeight: 40, padding: '0 14px', borderRadius: 8, border: '1px solid var(--line)', background: 'var(--surface)', color: 'var(--heading)', cursor: 'pointer', fontWeight: 600 }} onClick={() => void makeSample()}>
+                {t({ bn: 'নমুনা PDF দিয়ে চেষ্টা করুন', en: 'Try with a sample PDF' })}
+              </button>
+            </ButtonRow>
+          }
+        />
+      ) : (
+        <div>
+          <p style={noteStyle}>{t({ bn: `ফাইল: ${file.name} — ${pageCount} পাতা।`, en: `File: ${file.name} — ${pageCount} page(s).` })}</p>
+          <ButtonRow>
+            <button type="button" style={{ minHeight: 40, padding: '0 14px', borderRadius: 8, border: '1px solid var(--line)', background: 'var(--surface)', color: 'var(--heading)', cursor: 'pointer', fontWeight: 600 }} onClick={removeFiles}>
+              {t({ bn: 'ফাইল সরান', en: 'Remove file' })}
+            </button>
+          </ButtonRow>
+          <div style={{ marginTop: 16 }}>
+            <PdfCanvasEditor
+              file={file}
+              pageCount={pageCount}
+              mode="edit"
+              items={items}
+              onItemsChange={setItems}
+              onDeletePage={(page) => void handleDeletePage(page)}
+            />
+          </div>
+          <div style={{ marginTop: 16 }}>
+            <button
+              type="button"
+              style={{ minHeight: 48, padding: '0 18px', borderRadius: 10, border: 'none', background: '#d9a441', color: '#0a3d2c', fontSize: 16, fontWeight: 700, cursor: itemCount === 0 || busy ? 'not-allowed' : 'pointer', opacity: itemCount === 0 || busy ? 0.55 : 1, width: '100%' }}
+              disabled={itemCount === 0 || busy}
+              onClick={() => void handleSave()}
+            >
+              {busy
+                ? t({ bn: 'সংরক্ষণ হচ্ছে…', en: 'Saving…' })
+                : t({ bn: `সংরক্ষণ ও ডাউনলোড — ${itemCount}টি জিনিস বসানো হবে`, en: `Save & download — ${itemCount} item(s) will be written` })}
+            </button>
+            <p style={noteStyle}>{t({ bn: 'যোগ করা জিনিসগুলো পাতার ভেতরে বসে যাবে — সব রিডারে দেখা যাবে, আর বন্ধ করা যাবে না।', en: 'The added items are drawn into the page — they show in every reader and cannot be switched off.' })}</p>
+          </div>
+        </div>
+      )}
+      {error ? <p style={errorStyle} role="alert">{error}</p> : null}
+      {done ? (
+        <div style={resultStyle} role="status">
+          <p style={{ margin: 0, fontSize: 15, lineHeight: 1.7 }}>{done}</p>
+        </div>
+      ) : null}
+      {done && resultBlob && file ? (
+        <div style={{ marginTop: 12 }}>
+          <RewardedAdButton lang={lang} onFreeDownload={() => downloadBlob(pdfOutputName(file.name, 'edited'), resultBlob)} />
+        </div>
+      ) : null}
+      <div style={infoSectionStyle}>
+        <h3 style={infoTitleStyle}>{t({ bn: 'কীভাবে করবেন', en: 'How to do it' })}</h3>
+        <ol style={infoListStyle}>
+          <li>{t({ bn: 'PDF ফাইলটি ছাড়ুন — প্রথম পাতা এডিটরে আসবে, তীর চিহ্নে পাতা বদলান।', en: 'Drop your PDF — the first page opens in the editor; use the arrows to move between pages.' })}</li>
+          <li>{t({ bn: 'টুলবার থেকে বাছুন: লেখা যোগ, ছবি বসান, আয়তক্ষেত্র, হাইলাইট, হাতে আঁকা, বা মোছা। পাশের প্যানেলে নতুন জিনিসের আকার, রং ও মোটা ভাব ঠিক করুন।', en: 'Pick from the toolbar: add text, place an image, rectangle, highlight, freehand ink, or erase. Set the size, colour and line width of new items in the side panel.' })}</li>
+          <li>{t({ bn: 'পাতায় ক্লিক করে লেখা বা ছবি বসান, টেনে আয়তক্ষেত্র আঁকুন। কোনো জিনিসে ক্লিক করলে তা বাছাই হয় — টেনে সরান, কোণের হাতলে ছোট-বড় করুন।', en: 'Click the page to place text or an image, drag to draw a rectangle. Clicking an item selects it — drag to move, pull the corner handle to resize.' })}</li>
+          <li>{t({ bn: 'ভুল হলে পূর্বাবস্থা (Ctrl/Cmd+Z-এর বদলে এখানকার বোতাম) চাপুন, আর পাতা মুছতে "এই পাতা মুছুন" ব্যবহার করুন।', en: 'If you make a mistake, press Undo, and use "Delete page" to remove a page.' })}</li>
+          <li>{t({ bn: 'সংরক্ষণ ও ডাউনলোড চাপুন — জিনিসগুলো পাতায় বসে যাবে।', en: 'Press Save & download — the items are drawn into the page.' })}</li>
+        </ol>
+        <h3 style={infoTitleStyle}>{t({ bn: 'এই টুল সম্পর্কে', en: 'About this tool' })}</h3>
+        <p style={infoTextStyle}>{t({ bn: 'এই টুল নতুন জিনিস ওপরে বসায় — আগের লেখা আবার টাইপ করা বা সরানো হয় না। আসল লেখার প্রবাহ বদলানো ব্রাউজারে সম্ভব নয়, তাই তা কখনো দাবি করা হয় না। যোগ করা লেখা একটি সাধারণ ফন্টে (Helvetica, ৬–৭২ পয়েন্ট) বসে — ফাইলের নিজের ফন্টের সঙ্গে মিলবে না। ভরাট বাক্স দিয়ে লেখা ঢাকলে পর্দায় ও ছাপায় তা লুকায়, কিন্তু আসল লেখা ফাইলে থেকেই যায়, সিলেক্টও করা যায় — গোপন কিছু ঢাকতে এই টুল নয়, রিডাক্ট টুল ব্যবহার করুন।', en: 'This tool puts new things on top — the original text is never retyped or moved. Reflowing existing text is not possible in a browser, so it is never promised. Added text uses one standard typeface (Helvetica, 6–72 pt) — it will not match the document’s own fonts. A filled box over text hides it on screen and in print, but the original text stays in the file and remains selectable — for anything sensitive, use the redact tool, not this one.' })}</p>
+        <h3 style={infoTitleStyle}>{t({ bn: 'সচরাচর জিজ্ঞাসা', en: 'Frequently asked questions' })}</h3>
+        <details>
+          <summary style={faqSummaryStyle}>{t({ bn: 'আগের লেখা কি বদলানো বা সরানো যাবে?', en: 'Can the existing text be changed or moved?' })}</summary>
+          <p style={faqAnswerStyle}>{t({ bn: 'না — এই টুল শুধু নতুন জিনিস ওপরে বসায়। আগের লেখা যেমন আছে তেমনই থাকে।', en: 'No — this tool only adds new things on top. The existing text stays exactly as it is.' })}</p>
+        </details>
+        <details>
+          <summary style={faqSummaryStyle}>{t({ bn: 'ঢাকা লেখা কি সত্যিই মুছে যায়?', en: 'Does covered-up text really disappear?' })}</summary>
+          <p style={faqAnswerStyle}>{t({ bn: 'না — ভরাট বাক্স শুধু চোখের আড়াল করে। আসল লেখা ফাইলে থাকে, সিলেক্ট করা যায়। গোপন তথ্য মুছতে রিডাক্ট টুল ব্যবহার করুন।', en: 'No — a filled box only hides it from view. The original text stays in the file and can still be selected. Use the redact tool to remove sensitive information.' })}</p>
+        </details>
+        <details>
+          <summary style={faqSummaryStyle}>{t({ bn: 'বাংলা লেখা যোগ করা যাবে?', en: 'Can I add Bangla text?' })}</summary>
+          <p style={faqAnswerStyle}>{t({ bn: 'না — যোগ করা লেখা শুধু ইংরেজি অক্ষরে বসে; বাংলা বা অন্য ভাষার অক্ষর ? হয়ে যাবে।', en: 'No — added text is drawn in English letters only; Bangla or other scripts become ?.' })}</p>
+        </details>
+        <details>
+          <summary style={faqSummaryStyle}>{t({ bn: 'সংরক্ষণের পর কি আবার বদলানো যাবে?', en: 'Can it be changed again after saving?' })}</summary>
+          <p style={faqAnswerStyle}>{t({ bn: 'না — জিনিসগুলো পাতার ভেতরে বসে যায়, আর আলাদা করা যায় না। আসল ফাইল অপরিবর্তিত থাকে, তাই প্রয়োজনে আবার শুরু করতে পারেন।', en: 'No — the items are drawn into the page and cannot be separated again. Your original file stays unchanged, so you can start over from it.' })}</p>
+        </details>
+        <details>
+          <summary style={faqSummaryStyle}>{t({ bn: 'ঘোরানো পাতায় কি ঠিক জায়গায় বসবে?', en: 'Will items land in the right place on a rotated page?' })}</summary>
+          <p style={faqAnswerStyle}>{t({ bn: 'হ্যাঁ — পাতা যেমন দেখা যায়, সেই হিসেবে জায়গা মাপা হয়; ঘোরানো পাতাতেও বাক্স ঠিক জায়গায় বসে।', en: 'Yes — positions are measured against the page as you see it, so boxes land in the right place even on rotated pages.' })}</p>
+        </details>
+      </div>
+    </section>
+  );
+}

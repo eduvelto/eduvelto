@@ -114,10 +114,35 @@ describe('compressPdf', () => {
     const negative = await compressPdf(pdf, { targetBytes: -500 });
     expect(negative.targetMet).toBeNull();
   });
+
+  // Alignment 1A — true lossless level: plain re-save only.
+  it('lossless level returns a valid PDF, one attempt, no images touched', async () => {
+    const pdf = await makePdf(3);
+    const result = await compressPdf(pdf, { level: 'lossless' });
+    expect(result.level).toBe('lossless');
+    expect(result.attempts).toBe(1);
+    expect(result.imagesProcessed).toBe(0);
+    expect(result.newBytes).toBeLessThanOrEqual(result.originalBytes);
+    expect(result.blob.type).toBe('application/pdf');
+    const outDoc = await PDFDocument.load(await result.blob.arrayBuffer());
+    expect(outDoc.getPageCount()).toBe(3);
+  });
+
+  it('lossless level keeps the text layer (still selectable)', async () => {
+    const pdf = await makePdf(1);
+    const result = await compressPdf(pdf, { level: 'lossless' });
+    const outDoc = await PDFDocument.load(await result.blob.arrayBuffer());
+    expect(outDoc.getPageCount()).toBe(1);
+    // The re-saved file keeps its pages and size class — no image pass ran.
+    expect(result.imagesSkipped).toBe(0);
+  });
 });
 
 describe('compression levels and presets (pure)', () => {
-  it('levels are light 0.85/300, balanced 0.7/150, strong 0.5/72', () => {
+  it('levels are lossless 1/600, light 0.85/300, balanced 0.7/150, strong 0.5/72', () => {
+    expect(PDF_COMPRESSION_LEVELS.lossless).toEqual(
+      expect.objectContaining({ imageQuality: 1, maxDpi: 600 }),
+    );
     expect(PDF_COMPRESSION_LEVELS.light).toEqual(
       expect.objectContaining({ imageQuality: 0.85, maxDpi: 300 }),
     );

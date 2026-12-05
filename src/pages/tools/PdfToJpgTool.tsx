@@ -6,13 +6,15 @@
 // browser. Scale presets: 1x = 72 DPI, 2x = 144 DPI, 3x = 216 DPI.
 
 import { useEffect, useRef, useState } from 'react';
+import JSZip from 'jszip';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { Button } from '../../components/ui';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import {
-  baseNameOf, getPdfInfo, isPdfFile, jpegFileName, renderPdfToJpegs,
+  baseNameOf, getPdfInfo, imageFileName, isPdfFile, renderPdfToJpegs, scaleForDpi,
   PDF_TO_JPG_MAX_MB, PDF_TO_JPG_MAX_PAGES, type PdfInfo, type RenderedPage,
 } from '../../lib/tools/pdfToJpg';
+import { parsePageSelection } from '../../lib/tools/pdfSplitter';
 import {
   cardStyle, errorStyle, headlineLabelStyle, headlineStyle,
   heroDescStyle, heroStyle, heroTitleStyle, inputStyle, isOverLimit, labelStyle,
@@ -26,9 +28,12 @@ interface RenderedJpg {
   url: string;
   name: string;
   bytes: number;
+  blob: Blob;
 }
 
-const SCALE_PRESETS = [1, 1.5, 2, 3];
+// DPI presets: 72 / 144 / 216 / 300 (scale = DPI / 72). The default
+// 1.5× (108 DPI) is kept from before — it is not a preset any more.
+const SCALE_PRESETS = [1, 1.5, 2, 3, scaleForDpi(300)];
 
 export function PdfToJpgTool() {
   const { t, lang } = useLanguage();
@@ -36,7 +41,10 @@ export function PdfToJpgTool() {
   const [info, setInfo] = useState<PdfInfo | null>(null);
   const [scale, setScale] = useState(1.5);
   const [quality, setQuality] = useState(0.9);
+  const [format, setFormat] = useState<'jpeg' | 'png'>('jpeg');
+  const [pageRange, setPageRange] = useState('');
   const [busy, setBusy] = useState(false);
+  const [zipping, setZipping] = useState(false);
   const [progress, setProgress] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [results, setResults] = useState<RenderedJpg[]>([]);
@@ -65,16 +73,21 @@ export function PdfToJpgTool() {
     clearResults();
     setProgress('');
     try {
-      const pages: RenderedPage[] = await renderPdfToJpegs(
+      const pages = pageRange.trim()
+        ? parsePageSelection(pageRange, info?.pageCount ?? PDF_TO_JPG_MAX_PAGES)
+        : undefined;
+      const rendered: RenderedPage[] = await renderPdfToJpegs(
         pdf,
         {
           scale: renderScale,
           quality: renderQuality,
+          format,
+          pages,
           onProgress: (done, total) => setProgress(`${done}/${total}`),
         },
       );
       const base = baseNameOf(pdf.name);
-      const made: RenderedJpg[] = pages.map((p) => {
+      const made: RenderedJpg[] = rendered.map((p) => {
         const url = URL.createObjectURL(p.blob);
         urlsRef.current.push(url);
         return {
@@ -82,8 +95,9 @@ export function PdfToJpgTool() {
           width: p.width,
           height: p.height,
           url,
-          name: jpegFileName(base, p.pageNumber, pages.length),
+          name: imageFileName(base, p.pageNumber, rendered.length, format),
           bytes: p.blob.size,
+          blob: p.blob,
         };
       });
       setResults(made);
@@ -92,6 +106,24 @@ export function PdfToJpgTool() {
       setError(e instanceof Error ? e.message : 'failed');
     } finally {
       setBusy(false);
+    }
+  }
+
+  async function handleDownloadZip(): Promise<void> {
+    if (!file || results.length === 0) return;
+    setZipping(true);
+    try {
+      const zip = new JSZip();
+      results.forEach((r) => zip.file(r.name, r.blob));
+      const blob = await zip.generateAsync({ type: 'blob' });
+      const url = URL.createObjectURL(blob);
+      urlsRef.current.push(url);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${baseNameOf(file.name)}-images.zip`;
+      a.click();
+    } finally {
+      setZipping(false);
     }
   }
 
@@ -158,6 +190,37 @@ export function PdfToJpgTool() {
             {t({ bn: 'টি।', en: ' page(s).' })}
           </p>
           <div style={{ marginTop: 10 }}>
+            <span style={labelStyle}>{t({ bn: 'ছবির ধরন', en: 'Image format' })}</span>
+            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 6 }}>
+              {(
+                [
+                  { value: 'jpeg', bn: 'JPG', en: 'JPG' },
+                  { value: 'png', bn: 'PNG', en: 'PNG' },
+                ] as const
+              ).map((f) => (
+                <button
+                  key={f.value}
+                  type="button"
+                  onClick={() => setFormat(f.value)}
+                  aria-pressed={format === f.value}
+                  style={{
+                    minHeight: 40, padding: '0 14px', borderRadius: 8, fontSize: 14, fontWeight: 600,
+                    border: format === f.value ? '2px solid var(--teal, #0b7285)' : '1px solid var(--line)',
+                    background: format === f.value ? 'var(--teal-soft)' : 'var(--surface)',
+                    color: 'var(--heading)', cursor: 'pointer',
+                  }}
+                >
+                  {t({ bn: f.bn, en: f.en })}
+                </button>
+              ))}
+            </div>
+            <p style={noteStyle}>
+              {format === 'png'
+                ? t({ bn: 'PNG মান না হারিয়ে সংরক্ষণ করে — লেখা ও লাইনচিত্র পরিষ্কার থাকে, ফাইল বড় হয়।', en: 'PNG saves without quality loss — text and line art stay crisp, files are larger.' })
+                : t({ bn: 'JPG ছবির জন্য ছোট ফাইল দেয় — কোয়ালিটি স্লাইডার দিয়ে মান বাছুন।', en: 'JPG gives smaller files for photos — pick the quality with the slider.' })}
+            </p>
+          </div>
+          <div style={{ marginTop: 10 }}>
             <span style={labelStyle}>{t({ bn: 'ছবির মান (DPI)', en: 'Image quality (DPI)' })}</span>
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 6 }}>
               {SCALE_PRESETS.map((s) => (
@@ -178,18 +241,34 @@ export function PdfToJpgTool() {
               ))}
             </div>
           </div>
+          {format === 'jpeg' ? (
+            <div style={{ marginTop: 10 }}>
+              <label style={labelStyle} htmlFor="pdf-jpg-quality">
+                {t({ bn: 'JPG কোয়ালিটি', en: 'JPG quality' })} — {Math.round(quality * 100)}%
+              </label>
+              <input
+                id="pdf-jpg-quality"
+                style={{ width: '100%' }}
+                type="range"
+                min={50}
+                max={100}
+                value={Math.round(quality * 100)}
+                onChange={(e) => setQuality(Number(e.target.value) / 100)}
+              />
+            </div>
+          ) : null}
           <div style={{ marginTop: 10 }}>
-            <label style={labelStyle} htmlFor="pdf-jpg-quality">
-              {t({ bn: 'JPG কোয়ালিটি', en: 'JPG quality' })} — {Math.round(quality * 100)}%
+            <label style={labelStyle} htmlFor="pdf-jpg-range">
+              {t({ bn: 'পাতা বাছাই (যেমন 1-3, 5; খালি রাখলে সব পাতা)', en: 'Page range (e.g. 1-3, 5; leave empty for all pages)' })}
             </label>
             <input
-              id="pdf-jpg-quality"
-              style={{ width: '100%' }}
-              type="range"
-              min={50}
-              max={100}
-              value={Math.round(quality * 100)}
-              onChange={(e) => setQuality(Number(e.target.value) / 100)}
+              id="pdf-jpg-range"
+              style={inputStyle}
+              type="text"
+              inputMode="numeric"
+              value={pageRange}
+              onChange={(e) => setPageRange(e.target.value)}
+              placeholder="1-3, 5"
             />
           </div>
           <div style={{ marginTop: 14 }}>
@@ -218,11 +297,11 @@ export function PdfToJpgTool() {
       ) : null}
       {results.length > 0 ? (
         <div style={resultStyle} role="status">
-          <p style={headlineLabelStyle}>{t({ bn: 'JPG ছবি তৈরি হয়েছে', en: 'JPG images created' })}</p>
+          <p style={headlineLabelStyle}>{t({ bn: format === 'png' ? 'PNG ছবি তৈরি হয়েছে' : 'JPG ছবি তৈরি হয়েছে', en: format === 'png' ? 'PNG images created' : 'JPG images created' })}</p>
           <p style={headlineStyle}>{results.length}</p>
           <div style={tileGridStyle}>
             <Tile label={t({ bn: 'পাতা', en: 'Pages' })} value={results.length} />
-            <Tile label={t({ bn: 'মোট JPG আকার', en: 'Total JPG size' })} value={`${(totalJpgBytes / 1024).toFixed(1)} KB`} />
+            <Tile label={t({ bn: format === 'png' ? 'মোট PNG আকার' : 'মোট JPG আকার', en: format === 'png' ? 'Total PNG size' : 'Total JPG size' })} value={`${(totalJpgBytes / 1024).toFixed(1)} KB`} />
             <Tile label={t({ bn: 'ছবির মান', en: 'Quality' })} value={`${Math.round(scale * 72)} DPI`} />
           </div>
           <ol style={{ listStyle: 'none', padding: 0, margin: '14px 0 0', display: 'grid', gap: 10 }}>
@@ -238,6 +317,13 @@ export function PdfToJpgTool() {
               </li>
             ))}
           </ol>
+          {results.length > 1 ? (
+            <div style={{ marginTop: 12 }}>
+              <Button onClick={() => void handleDownloadZip()} loading={zipping}>
+                {t({ bn: 'সবগুলো ZIP হিসেবে ডাউনলোড করুন', en: 'Download all as ZIP' })}
+              </Button>
+            </div>
+          ) : null}
         </div>
       ) : null}
     </section>

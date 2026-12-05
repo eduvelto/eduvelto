@@ -151,6 +151,9 @@ export function PdfCompressorTool({
     const l = PDF_COMPRESSION_LEVELS[next];
     setPreset('custom');
     setLevel(next);
+    // Lossless ignores quality/DPI (plain re-save only) — leave the
+    // sliders where they are so switching back restores them.
+    if (next === 'lossless') return;
     setQuality(Math.round(l.imageQuality * 100));
     setMaxDpi(l.maxDpi);
   }
@@ -328,7 +331,7 @@ export function PdfCompressorTool({
             {t({ bn: 'কমপ্রেশন লেভেল', en: 'Compression level' })}
           </p>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }} role="group" aria-label={t({ bn: 'কমপ্রেশন লেভেল', en: 'Compression level' })}>
-            {(['light', 'balanced', 'strong'] as const).map((l) => (
+            {(['lossless', 'light', 'balanced', 'strong'] as const).map((l) => (
               <button
                 key={l}
                 type="button"
@@ -341,7 +344,9 @@ export function PdfCompressorTool({
             ))}
           </div>
           <p style={noteStyle}>
-            {level === 'light'
+            {level === 'lossless'
+              ? t({ bn: 'কোনো ক্ষতি ছাড়া: ফাইলটি শুধু আবার সংরক্ষণ করা হয় — কোনো ছবি নতুন করে কোড করা হয় না, তাই মান একদম একই থাকে ও লেখা বাছাই করা যায়। আকার খুব সামান্যই কমতে পারে।', en: 'Lossless: the file is only re-saved — no image is re-encoded, so quality stays exactly the same and text stays selectable. Size may drop only a little.' })
+              : level === 'light'
               ? t({ bn: 'হালকা: ছবির মান প্রায় একই থাকে, আকার কম কমে।', en: 'Light: image quality stays near-original, size drops a little.' })
               : level === 'strong'
                 ? t({ bn: 'শক্তিশালী: ছবি ছোট ও নিম্নমানের হয়, আকার সবচেয়ে বেশি কমে।', en: 'Strong: images get smaller and lower quality, size drops the most.' })
@@ -360,10 +365,13 @@ export function PdfCompressorTool({
             min="10"
             max="95"
             value={quality}
+            disabled={level === 'lossless'}
             onChange={(e) => { setQuality(Number(e.target.value)); setPreset('custom'); }}
           />
           <p style={noteStyle}>
-            {t({ bn: 'কম মান হলে ছবি ঝাপসা হতে পারে, তবে ফাইল অনেক ছোট হয়।', en: 'Lower quality can blur images, but the file gets much smaller.' })}
+            {level === 'lossless'
+              ? t({ bn: 'কোনো ক্ষতি ছাড়া মোডে ছবির মান বদলানো হয় না।', en: 'Lossless mode does not change image quality.' })
+              : t({ bn: 'কম মান হলে ছবি ঝাপসা হতে পারে, তবে ফাইল অনেক ছোট হয়।', en: 'Lower quality can blur images, but the file gets much smaller.' })}
           </p>
         </div>
         <div>
@@ -374,6 +382,7 @@ export function PdfCompressorTool({
             id="pdf-compress-dpi"
             style={inputStyle}
             value={maxDpi}
+            disabled={level === 'lossless'}
             onChange={(e) => { setMaxDpi(Number(e.target.value)); setPreset('custom'); }}
           >
             <option value={72}>72 DPI — {t({ bn: 'স্ক্রিনের জন্য', en: 'for screens' })}</option>

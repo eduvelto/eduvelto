@@ -58,7 +58,7 @@
  * storage, no DOM — except the canvas image pass, which is guarded.
  */
 
-export type PdfCompressionLevel = 'light' | 'balanced' | 'strong';
+export type PdfCompressionLevel = 'lossless' | 'light' | 'balanced' | 'strong';
 export type PdfCompressPreset = 'email' | 'web' | 'print';
 
 export interface PdfCompressSettings {
@@ -73,6 +73,11 @@ export const PDF_COMPRESSION_LEVELS: Record<
   PdfCompressionLevel,
   { imageQuality: number; maxDpi: number; labelBn: string; labelEn: string }
 > = {
+  // Lossless (6 Dec 2026, Alignment 1A — PrintxPDF Light parity): a
+  // plain pdf-lib re-save only. No image is re-encoded, so text stays
+  // selectable and quality is untouched; the saving comes only from
+  // dropping unused objects. imageQuality/maxDpi are unused here.
+  lossless: { imageQuality: 1, maxDpi: 600, labelBn: 'কোনো ক্ষতি ছাড়া', labelEn: 'Lossless' },
   light: { imageQuality: 0.85, maxDpi: 300, labelBn: 'হালকা', labelEn: 'Light' },
   balanced: { imageQuality: 0.7, maxDpi: 150, labelBn: 'মাঝারি', labelEn: 'Balanced' },
   strong: { imageQuality: 0.5, maxDpi: 72, labelBn: 'শক্তিশালী', labelEn: 'Strong' },
@@ -492,6 +497,8 @@ interface CompressOnceResult {
 interface AdvancedCompressOptions {
   stripMetadata: boolean;
   grayscale: boolean;
+  /** Lossless mode: plain re-save only, never touch the images. */
+  lossless?: boolean;
 }
 
 async function compressOnce(
@@ -508,7 +515,8 @@ async function compressOnce(
   if (advanced.stripMetadata) stripDocumentMetadata(doc, pdfLib);
 
   // Image pass only when it can actually run and cannot break a form.
-  if (canvasAvailable() && !hasAcroForm(doc, pdfLib)) {
+  // Lossless mode skips it entirely: no image is re-encoded.
+  if (!advanced.lossless && canvasAvailable() && !hasAcroForm(doc, pdfLib)) {
     try {
       const counts = await imagePass(
         doc,
@@ -551,7 +559,9 @@ async function compressOnce(
  * Best-effort PDF compression: re-save + (in the browser) image
  * downsampling / JPEG re-encoding at the chosen level, with an
  * optional target-size mode that steps the quality down until the
- * target is hit (or the ladder runs out).
+ * target is hit (or the ladder runs out). The 'lossless' level is a
+ * plain re-save only — no image is re-encoded, so quality and
+ * selectable text are untouched.
  *
  * Default = Balanced (the pre-existing behaviour). Never returns a
  * file bigger than the input — when nothing saves, the ORIGINAL blob
@@ -583,10 +593,16 @@ export async function compressPdf(pdf: Blob, options: PdfCompressOptions = {}): 
     throw new Error('Could not read this file as a PDF — it may be corrupt or not a PDF');
   }
 
-  const qualities = targetBytes === null ? [settings.imageQuality] : targetQualitySteps(settings.imageQuality);
+  const qualities =
+    settings.level === 'lossless'
+      ? [1] // Lossless: one plain re-save; no quality ladder to walk.
+      : targetBytes === null
+        ? [settings.imageQuality]
+        : targetQualitySteps(settings.imageQuality);
   const advanced: AdvancedCompressOptions = {
     stripMetadata: options.stripMetadata === true,
     grayscale: options.grayscale === true,
+    lossless: settings.level === 'lossless',
   };
   let best: CompressOnceResult | null = null;
   let attempts = 0;

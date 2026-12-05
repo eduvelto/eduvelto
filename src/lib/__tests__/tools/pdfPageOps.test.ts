@@ -5,6 +5,7 @@ import {
   extractPdfPages,
   getPdfPageCount,
   latinSafeText,
+  movePageInOrder,
   parsePageSelection,
   removePdfPages,
   reorderPdfPages,
@@ -97,6 +98,45 @@ describe('stampPdfWatermark', () => {
   it('rejects empty text and bad opacity', async () => {
     await expect(stampPdfWatermark(await makePdf([400]), { text: '  ' })).rejects.toThrow(/must not be empty/);
     await expect(stampPdfWatermark(await makePdf([400]), { text: 'x', opacity: 2 })).rejects.toThrow(/between 0 and 1/);
+  });
+
+  // Alignment 1A — rotation, colour, tiled, page list.
+  it('accepts rotation -90..90, a colour, tiled position and a page list', async () => {
+    const out = await stampPdfWatermark(await makePdf([400, 500, 600]), {
+      text: 'DRAFT',
+      angleDeg: -30,
+      color: 'red',
+      position: 'tiled',
+      pages: [1, 3],
+    });
+    expect(out.type).toBe('application/pdf');
+    expect(await getPdfPageCount(out)).toBe(3);
+  });
+
+  it('rejects a rotation past 90 degrees, a bad colour and a page out of range', async () => {
+    const pdf = await makePdf([400, 500]);
+    await expect(
+      stampPdfWatermark(pdf, { text: 'x', angleDeg: 120 }),
+    ).rejects.toThrow(/between -90 and 90/);
+    await expect(
+      stampPdfWatermark(pdf, { text: 'x', color: 'green' as never }),
+    ).rejects.toThrow(/grey, red, blue or black/);
+    await expect(
+      stampPdfWatermark(pdf, { text: 'x', pages: [3] }),
+    ).rejects.toThrow(/out of range/);
+  });
+});
+
+describe('movePageInOrder', () => {
+  it('moves an item to its new index, keeping the rest in order', () => {
+    expect(movePageInOrder([1, 2, 3, 4], 0, 3)).toEqual([2, 3, 4, 1]);
+    expect(movePageInOrder([1, 2, 3, 4], 3, 0)).toEqual([4, 1, 2, 3]);
+    expect(movePageInOrder([1, 2, 3], 1, 1)).toEqual([1, 2, 3]);
+  });
+
+  it('rejects indexes outside the order', () => {
+    expect(() => movePageInOrder([1, 2], 0, 2)).toThrow(/inside 0\.\.1/);
+    expect(() => movePageInOrder([1, 2], -1, 0)).toThrow(/inside 0\.\.1/);
   });
 });
 

@@ -110,3 +110,129 @@ export async function splitPdf(pdf: Blob, pages: number[]): Promise<Blob> {
   const bytes = await output.save();
   return new Blob([bytes as BlobPart], { type: 'application/pdf' });
 }
+
+/* ------------------------------------------------- Landed 6 Dec 2026 (Alignment 1A) */
+// Multi-file split modes (PrintxPDF parity): every N pages, every
+// page, and several custom ranges at once. Each group becomes its own
+// PDF; the UI offers them singly or all together as a ZIP (jszip).
+
+/**
+ * Group page numbers into chunks of `n` pages each: 10 pages at
+ * every-3 gives [1,2,3], [4,5,6], [7,8,9], [10].
+ */
+export function groupPagesEveryN(pageCount: number, n: number): number[][] {
+  if (!Number.isInteger(pageCount) || pageCount < 1) {
+    throw new Error(`pageCount must be a positive integer, got ${pageCount}`);
+  }
+  if (!Number.isInteger(n) || n < 1) {
+    throw new Error(`Pages per file must be a whole number of 1 or more, got ${n}`);
+  }
+  const groups: number[][] = [];
+  for (let start = 1; start <= pageCount; start += n) {
+    const group: number[] = [];
+    for (let p = start; p < Math.min(start + n, pageCount + 1); p++) group.push(p);
+    groups.push(group);
+  }
+  return groups;
+}
+
+/** One group per page: [[1], [2], [3], …]. */
+export function groupPagesEveryPage(pageCount: number): number[][] {
+  if (!Number.isInteger(pageCount) || pageCount < 1) {
+    throw new Error(`pageCount must be a positive integer, got ${pageCount}`);
+  }
+  return Array.from({ length: pageCount }, (_, i) => [i + 1]);
+}
+
+/**
+ * Parse several custom ranges at once, separated by `;` — e.g.
+ * `"1-3; 4-6; 7-"` on a 10-page PDF gives [[1,2,3],[4,5,6],[7,8,9,10]].
+ * Each `;` group is one output file. An open end (`"7-"`) means
+ * "to the last page". Within a group the usual `parsePageSelection`
+ * rules apply (duplicates removed, order kept).
+ */
+export function parseSplitGroups(input: string, pageCount: number): number[][] {
+  if (typeof input !== 'string' || input.trim() === '') {
+    throw new Error('Page ranges must not be empty (e.g. "1-3; 4-6")');
+  }
+  if (!Number.isInteger(pageCount) || pageCount < 1) {
+    throw new Error(`pageCount must be a positive integer, got ${pageCount}`);
+  }
+  const groups: number[][] = [];
+  for (const rawGroup of input.split(';')) {
+    const group = rawGroup.trim();
+    if (group === '') {
+      throw new Error(`Invalid page ranges "${input}": empty group between ";"`);
+    }
+    // Open-ended range: "7-" means 7..pageCount. Only a trailing dash
+    // is open-ended; "7- " with a blank end is the same thing.
+    const openMatch = /^(\d+)\s*-\s*$/.exec(group);
+    if (openMatch) {
+      const start = Number(openMatch[1]);
+      if (start < 1 || start > pageCount) {
+        throw new Error(
+          `Page ${start} is out of range: this PDF has ${pageCount} page(s), use pages 1-${pageCount}`,
+        );
+      }
+      const pages: number[] = [];
+      for (let p = start; p <= pageCount; p++) pages.push(p);
+      groups.push(pages);
+      continue;
+    }
+    groups.push(parsePageSelection(group, pageCount));
+  }
+  return groups;
+}
+
+/** Output name for one split file: "report" + [1,2,3] -> "report-p1-3.pdf". */
+export function splitFileName(baseName: string, pages: number[]): string {
+  const safe = (baseName || 'split').replace(/[\\/:*?"<>|]/g, '_').trim() || 'split';
+  if (pages.length === 0) return `${safe}.pdf`;
+  const first = pages[0];
+  const last = pages[pages.length - 1];
+  return first === last ? `${safe}-p${first}.pdf` : `${safe}-p${first}-${last}.pdf`;
+}
+
+/**
+ * Split one PDF into several PDFs, one per page group. The source is
+ * loaded once; each group keeps its pages in the given order.
+ *
+ * @returns one Blob per group, in group order.
+ * @throws when the input is empty/not a PDF, or a group is empty or
+ *   out of range.
+ */
+export async function splitPdfIntoFiles(pdf: Blob, groups: number[][]): Promise<Blob[]> {
+  if (!(pdf instanceof Blob) || pdf.size === 0) {
+    throw new Error('splitPdfIntoFiles needs a non-empty PDF file');
+  }
+  if (!Array.isArray(groups) || groups.length === 0) {
+    throw new Error('splitPdfIntoFiles needs at least one page group');
+  }
+  const { PDFDocument } = await import('pdf-lib');
+  let source: Awaited<ReturnType<typeof PDFDocument.load>>;
+  try {
+    source = await PDFDocument.load(await pdf.arrayBuffer());
+  } catch {
+    throw new Error('Could not read this file as a PDF — it may be corrupt or not a PDF');
+  }
+  const pageCount = source.getPageCount();
+  const out: Blob[] = [];
+  for (const pages of groups) {
+    if (!Array.isArray(pages) || pages.length === 0) {
+      throw new Error('Each split group needs at least one page number');
+    }
+    pages.forEach((page, i) => {
+      if (!Number.isInteger(page) || page < 1 || page > pageCount) {
+        throw new Error(
+          `Page ${page} (entry ${i + 1}) is out of range: this PDF has ${pageCount} page(s), use pages 1-${pageCount}`,
+        );
+      }
+    });
+    const output = await PDFDocument.create();
+    const copied = await output.copyPages(source, pages.map((p) => p - 1));
+    copied.forEach((page) => output.addPage(page));
+    const bytes = await output.save();
+    out.push(new Blob([bytes as BlobPart], { type: 'application/pdf' }));
+  }
+  return out;
+}
