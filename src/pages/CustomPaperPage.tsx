@@ -58,7 +58,7 @@ function Field(props: { label: string; children: React.ReactNode; hint?: string 
       <span style={{ display: 'block', fontWeight: 600, marginBottom: 4 }}>{props.label}</span>
       {props.children}
       {props.hint ? (
-        <span style={{ display: 'block', fontSize: 12, color: '#666', marginTop: 4 }}>{props.hint}</span>
+        <span style={{ display: 'block', fontSize: 12, color: 'var(--muted)', marginTop: 4 }}>{props.hint}</span>
       ) : null}
     </label>
   );
@@ -141,7 +141,7 @@ export default function CustomPaperPage() {
       <Card style={{ marginTop: 16 }}>
         <h2 style={{ margin: '0 0 4px', fontSize: 17 }}>কাস্টম প্রশ্নপত্র — ১ পেপার</h2>
         <p style={{ fontSize: 14, lineHeight: 1.7, margin: '0 0 8px' }}>
-          <s style={{ color: '#888' }}>
+          <s style={{ color: 'var(--muted)' }}>
             বাজার মূল্য ৳{QPG_CUSTOM_PAPER_THEIR_MIN_BDT}–{QPG_CUSTOM_PAPER_THEIR_MAX_BDT}
           </s>{' '}
           <Chip tone="gold">{QPG_PRICE_CLAIM_BN}</Chip>{' '}
@@ -288,14 +288,14 @@ export default function CustomPaperPage() {
               WhatsApp-এ অর্ডার করুন
             </a>
           </div>
-          {copyError ? <p style={{ fontSize: 13, color: '#a00' }}>{copyError}</p> : null}
+          {copyError ? <p style={{ fontSize: 13, color: 'var(--error)' }}>{copyError}</p> : null}
           {tracked ? (
-            <p style={{ fontSize: 13, color: '#14532d' }}>
+            <p style={{ fontSize: 13, color: 'var(--success)' }}>
               অর্ডারটি রেকর্ডে জমা হয়েছে — অবস্থা <Link to="/my-orders">আমার অর্ডার</Link> পাতায় দেখতে
               পাবেন।
             </p>
           ) : null}
-          <p style={{ fontSize: 13, color: '#555', lineHeight: 1.7 }}>
+          <p style={{ fontSize: 13, color: 'var(--ink-soft)', lineHeight: 1.7 }}>
             কপি করা লেখাটি WhatsApp চ্যাটে পেস্ট করে পাঠান। অর্ডার পেলে টিম WhatsApp-এ নিশ্চিত করবে।
           </p>
         </Card>
@@ -311,7 +311,7 @@ export default function CustomPaperPage() {
         <div style={{ margin: '0 0 8px' }}>
           <CopyNumberButton number={QPG_PAYMENT_NUMBER} />
         </div>
-        <p style={{ fontSize: 13, color: '#555', lineHeight: 1.7, margin: 0 }}>
+        <p style={{ fontSize: 13, color: 'var(--ink-soft)', lineHeight: 1.7, margin: 0 }}>
           কোনো সমস্যা হলে একই WhatsApp-এ যোগাযোগ করুন। পেমেন্টের রেকর্ড হিসেবে TrxID-ই যথেষ্ট — আলাদা ফরম
           পূরণ করতে হয় না।
         </p>

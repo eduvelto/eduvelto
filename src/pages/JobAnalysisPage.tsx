@@ -161,7 +161,7 @@ export default function JobAnalysisPage() {
               one endless scroll on a budget phone. */}
           <nav
             aria-label={t({ bn: 'বিশ্লেষণ বিভাগ', en: 'Analysis sections' })}
-            style={{ position: 'sticky', top: 0, zIndex: 5, background: '#fff', borderBottom: '1px solid #E3E8EF', display: 'flex', gap: 16, padding: '10px 4px', marginTop: 16, overflowX: 'auto' }}
+            style={{ position: 'sticky', top: 0, zIndex: 5, background: 'var(--surface, #fff)', borderBottom: '1px solid #E3E8EF', display: 'flex', gap: 16, padding: '10px 4px', marginTop: 16, overflowX: 'auto' }}
           >
             <a href="#summary" style={{ fontWeight: 700, whiteSpace: 'nowrap' }}>{t({ bn: 'সারাংশ', en: 'Summary' })}</a>
             <a href="#topics" style={{ fontWeight: 700, whiteSpace: 'nowrap' }}>{t({ bn: 'বিষয়', en: 'Topics' })}</a>

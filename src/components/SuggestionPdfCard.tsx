@@ -117,7 +117,7 @@ function OrderModal({ onClose }: { onClose: () => void }) {
         }}
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 12 }}>
-          <h2 style={{ margin: 0, fontSize: 20, fontFamily: "'Poppins','Hind Siliguri',system-ui,sans-serif" }}>
+          <h2 style={{ margin: 0, fontSize: 20, fontFamily: 'var(--font-head)' }}>
             {t({ bn: 'সাজেশন PDF অর্ডার — ৳১৪৯', en: 'Suggestion PDF order — ৳149' })}
           </h2>
           <button type="button" className="ev-btn ev-btn-sm" aria-label={t({ bn: 'বন্ধ করুন', en: 'Close' })} onClick={onClose}>

@@ -66,6 +66,41 @@ describe('dark-mode CSS contract', () => {
     expect(css).toContain('--ink: #e8eef2;');
   });
 
+  it('defines the --surface tokens in both themes (5 Dec 2026: the token was never defined, so dark mode fell back to white)', () => {
+    expect(css).toContain('--surface: #ffffff;');
+    expect(css).toContain('--surface: #1a2b38;');
+    expect(css).toContain('--surface-muted: #f4f6f7;');
+    expect(css).toContain('--surface-muted: #22394a;');
+    expect(css).toContain('--surface-soft: #f8fafb;');
+  });
+
+  it('defines the --muted token dark enough to read on dark surfaces (5 Dec 2026 parent dark audit: #555/#666/#888 on #1a2b38 were 1.95–4.1:1)', () => {
+    expect(css).toContain('--muted: #68747b;');
+    expect(css).toContain('--muted: #9fb0ba;');
+    expect(css).toContain('--ink-soft: #b9c6cf;');
+  });
+
+  it('has no hardcoded muted greys left on the audited pages (5 Dec 2026 parent dark audit: /bn/custom-paper + /bn/pricing)', () => {
+    const read = (p: string) => readFileSync(fileURLToPath(new URL(p, import.meta.url)), 'utf8');
+    for (const page of ['../../pages/CustomPaperPage.tsx', '../../pages/PricingPage.tsx']) {
+      const src = read(page);
+      for (const gone of ["'#555'", "'#666'", "'#888'", "'#a00'", "'#14532d'", "'#128c4a'"]) {
+        expect(src, `${page} still contains ${gone}`).not.toContain(gone);
+      }
+    }
+    // Compressor chips: active teal fill + white text was 2.59:1 in dark
+    // (4.0:1 light) — teal-deep is 5.1:1 in both themes.
+    for (const tool of ['../../pages/tools/PdfCompressorTool.tsx', '../../pages/tools/ImageCompressorTool.tsx']) {
+      expect(read(tool)).toContain("background: active ? 'var(--teal-deep)'");
+    }
+  });
+
+  it('renders Bengali digits in Noto Serif Bengali via a digit-only @font-face (5 Dec 2026: Hind Siliguri ১ is a plain stick)', () => {
+    expect(css).toContain("font-family: 'EduDigits';");
+    expect(css).toContain('unicode-range: U+09E6-09EF;');
+    expect(css).toContain("--font-body: 'EduDigits',");
+  });
+
   it('has no leftover hardcoded light surfaces or text colours', () => {
     // Every one of these was a light-mode surface/text/border that
     // stayed light in dark mode before this fix.

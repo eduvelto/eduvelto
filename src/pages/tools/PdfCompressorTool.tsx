@@ -74,7 +74,7 @@ const chipStyle = (active: boolean): CSSProperties => ({
   padding: '8px 14px',
   borderRadius: 999,
   border: '1px solid var(--teal)',
-  background: active ? 'var(--teal)' : 'var(--card)',
+  background: active ? 'var(--teal-deep)' : 'var(--card)',
   color: active ? '#fff' : 'var(--teal-text)',
   fontSize: 14,
   fontWeight: 600,

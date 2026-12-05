@@ -27,6 +27,26 @@
  * renders offline (PWA) when the font CDN is unreachable.
  */
 
+/* Bengali digits (5 Dec 2026, owner: "১ লিখার স্টাইল ঠিক করো"):
+   Hind Siliguri renders ১ as a plain vertical stroke ("|"). Noto
+   Serif Bengali draws ১ with its traditional hook + foot, so the
+   digit is recognisable at any size. This @font-face maps ONLY the
+   Bengali digit block (U+09E6–09EF) to Noto Serif Bengali — every
+   other character falls through to the next family in the stack, so
+   body/headings text is untouched. The woff2 is the SAME file the
+   headings already download (Noto Serif Bengali Bengali subset),
+   so this costs zero extra bytes; if it ever 404s, digits fall
+   back to Hind Siliguri. Listed first in --font-body/--font-head
+   (both bn and en stacks) as 'EduDigits'. */
+@font-face {
+  font-family: 'EduDigits';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/notoserifbengali/v31/hYkhPvggTvnzO14VSXltirUdnnkt1pwmWrprmO7RjE0a5BtdKyg8JCJZ.woff2) format('woff2');
+  unicode-range: U+09E6-09EF;
+}
+
 :root {
   --forest: #142b3b;
   --forest-deep: #0d1e29;
@@ -46,6 +66,13 @@
   --line-strong: #c9cfcb;
   --bg: #f4f1e9;
   --card: #ffffff;
+  /* Generic card surface (5 Dec 2026): `var(--surface, #fff)` was
+     used ~197 times but the token was NEVER defined, so dark mode
+     always fell back to white while --ink turned near-white
+     (modal text ~1.1:1, invisible). Defined here + dark twin below. */
+  --surface: #ffffff;
+  --surface-muted: #f4f6f7;
+  --surface-soft: #f8fafb;
   --error: #b00020;
   --error-bg: #fdf0f0;
   --ok-teal: #12766e;
@@ -58,8 +85,8 @@
   /* Headings — stylish Bangla serif (Noto Serif Bengali, owner rule
      22 Nov 2026); body stays clean Hind Siliguri. Per-character
      fallback renders Bangla in the serif and Latin in Poppins. */
-  --font-head: 'Noto Serif Bengali', 'Hind Siliguri', 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-body: 'Hind Siliguri', 'Noto Sans Bengali', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-head: 'EduDigits', 'Noto Serif Bengali', 'Hind Siliguri', 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'EduDigits', 'Hind Siliguri', 'Noto Sans Bengali', system-ui, -apple-system, 'Segoe UI', sans-serif;
 /* Language system (24 Nov 2026): when English is selected, Latin
    type leads — Poppins/system-ui first — so English headings and
    body text render in a proper English typeface instead of the
@@ -67,8 +94,8 @@
    names, the বাং toggle label) still fall back to the Bengali
    fonts listed after. NOT RTL/LTR — both languages are LTR. */
 html[lang='en'] {
-  --font-head: 'Poppins', system-ui, -apple-system, 'Segoe UI', 'Noto Serif Bengali', 'Hind Siliguri', sans-serif;
-  --font-body: system-ui, -apple-system, 'Segoe UI', 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+  --font-head: 'EduDigits', 'Poppins', system-ui, -apple-system, 'Segoe UI', 'Noto Serif Bengali', 'Hind Siliguri', sans-serif;
+  --font-body: 'EduDigits', system-ui, -apple-system, 'Segoe UI', 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
 }
   /* Dark-mode tokens (22 Nov 2026): every value below has a dark twin
      in html[data-theme="dark"]; components use these names, never raw
@@ -109,6 +136,9 @@ html[lang='en'] {
 html[data-theme="dark"] {
   --bg: #0f1b24;
   --card: #1a2b38;
+  --surface: #1a2b38;
+  --surface-muted: #22394a;
+  --surface-soft: #22394a;
   --card-subtle: #22394a;
   --ink: #e8eef2;
   --heading: #dce8ef;
@@ -691,15 +721,16 @@ button.ev-chip:not(.ev-chip-outline):not(.ev-chip-teal-outline) { border: 0; }
 /* ---- Top utility bar (dark green, owner mockup 2, 30 Nov 2026) ----
    Dynamic date (left), centre slogan, right: theme toggle | Help |
    language switcher | gold Register (signed out only). Full width,
-   above the white header. */
+   above the white header. Slimmed 5 Dec 2026 (owner: sticky header
+   ate ~half the laptop viewport): 54px -> ~36px tall. */
 .ev-topbar {
   display: flex;
   align-items: center;
-  gap: 10px 16px;
-  padding: 7px 16px;
+  gap: 8px 14px;
+  padding: 4px 16px;
   background: #0a3d2c;
   color: #fff;
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 600;
 }
 .ev-topbar-date {
@@ -726,8 +757,8 @@ button.ev-chip:not(.ev-chip-outline):not(.ev-chip-teal-outline) { border: 0; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
+  width: 28px;
+  height: 28px;
   padding: 0;
   border: 0;
   border-radius: 50%;
@@ -756,7 +787,7 @@ button.ev-chip:not(.ev-chip-outline):not(.ev-chip-teal-outline) { border: 0; }
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 6px 14px;
+  padding: 4px 12px;
   border-radius: 999px;
   background: var(--amber);
   color: #142b3b;
@@ -775,15 +806,18 @@ button.ev-chip:not(.ev-chip-outline):not(.ev-chip-teal-outline) { border: 0; }
    green header is gone (the top bar above carries the dark green
    now). Brand + nav + actions share one flex row; the row wraps
    when the viewport forces it (narrow desktop: the nav drops to a
-   second row, centred). */
+   second row, centred). Slimmed 5 Dec 2026 (owner: sticky header
+   ate ~half the laptop viewport — 173px tall at 1280x720): tighter
+   padding, smaller symbol, tighter nav pills and actions so brand
+   + 12 nav pills + search fit ONE row at 1280px. */
 .ev-header {
   position: relative;
   background: var(--card);
   color: var(--heading);
-  padding: 10px 16px;
+  padding: 6px 12px;
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 16px;
+  gap: 6px 10px;
   align-items: center;
   border-bottom: 1px solid var(--line);
   box-shadow: 0 2px 8px rgba(13, 30, 41, 0.12);
@@ -800,7 +834,7 @@ button.ev-chip:not(.ev-chip-outline):not(.ev-chip-teal-outline) { border: 0; }
   text-decoration: none;
 }
 .ev-header-symbol {
-  height: 46px;
+  height: 36px;
   width: auto;
   display: block;
   flex: none;
@@ -813,7 +847,7 @@ button.ev-chip:not(.ev-chip-outline):not(.ev-chip-teal-outline) { border: 0; }
 }
 .ev-header-wordmark {
   font-family: var(--font-head);
-  font-size: 25px;
+  font-size: 22px;
   font-weight: 800;
   color: #0a3d2c;
   letter-spacing: -0.01em;
@@ -912,14 +946,14 @@ button.ev-chip:not(.ev-chip-outline):not(.ev-chip-teal-outline) { border: 0; }
 }
 @media (max-width: 560px) {
   .ev-header {
-    padding: 10px 12px;
-    gap: 8px 12px;
+    padding: 6px 12px;
+    gap: 6px 10px;
   }
   .ev-header-symbol {
-    height: 38px;
+    height: 32px;
   }
   .ev-header-wordmark {
-    font-size: 22px;
+    font-size: 20px;
   }
 }
 /* Top bar on small screens: the centre slogan goes first, then the
@@ -932,7 +966,7 @@ button.ev-chip:not(.ev-chip-outline):not(.ev-chip-teal-outline) { border: 0; }
 }
 @media (max-width: 560px) {
   .ev-topbar {
-    padding: 6px 12px;
+    padding: 4px 12px;
     gap: 8px;
   }
   .ev-topbar .ev-topbar-link {
@@ -1877,11 +1911,11 @@ button.ev-chip:not(.ev-chip-outline):not(.ev-chip-teal-outline) { border: 0; }
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 8px 16px;
+  padding: 6px 11px;
   border-radius: 999px;
   background: #0a3d2c;
   color: #fff;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
@@ -1902,13 +1936,13 @@ button.ev-chip:not(.ev-chip-outline):not(.ev-chip-teal-outline) { border: 0; }
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 10px 8px;
+  padding: 7px 6px;
   border: 0;
   border-radius: 8px;
   background: transparent;
   color: var(--heading);
   font-family: var(--font-body);
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
@@ -1993,8 +2027,8 @@ button.ev-chip:not(.ev-chip-outline):not(.ev-chip-teal-outline) { border: 0; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  width: 38px;
+  height: 38px;
   padding: 0;
   border: 0;
   border-radius: 50%;
@@ -2031,14 +2065,14 @@ button.ev-chip:not(.ev-chip-outline):not(.ev-chip-teal-outline) { border: 0; }
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  min-height: 40px;
-  padding: 0 10px;
+  min-height: 30px;
+  padding: 0 8px;
   border: 1px solid rgba(255, 255, 255, 0.4);
   border-radius: 20px;
   background: transparent;
   color: #fff;
   font-family: var(--font-body);
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 700;
   white-space: nowrap;
   cursor: pointer;
@@ -2104,8 +2138,8 @@ button.ev-chip:not(.ev-chip-outline):not(.ev-chip-teal-outline) { border: 0; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   background: #0a3d2c;
   color: #fff;

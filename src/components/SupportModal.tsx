@@ -57,7 +57,7 @@ export function SupportModal({ open, onClose }: { open: boolean; onClose: () => 
         }}
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 12 }}>
-          <h2 style={{ margin: 0, fontSize: 20, fontFamily: "'Poppins','Hind Siliguri',system-ui,sans-serif" }}>
+          <h2 style={{ margin: 0, fontSize: 20, fontFamily: 'var(--font-head)' }}>
             {t({ bn: 'Eduvelto-কে সহায়তা করুন', en: 'Support Eduvelto' })}
           </h2>
           <button

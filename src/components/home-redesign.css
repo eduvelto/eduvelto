@@ -391,14 +391,14 @@ html[data-theme="dark"] .ev-home-why-icon { background: #1e6b4a; }
 .ev-header-search { display: none; }
 @media (min-width: 861px) {
   .ev-header-search { display: flex; align-items: center; gap: 0; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--card); padding: 2px 2px 2px 12px; }
-  .ev-header-search input { width: 150px; border: 0; outline: 0; background: transparent; color: var(--ink); font-size: 14px; font-family: inherit; }
+  .ev-header-search input { width: 110px; border: 0; outline: 0; background: transparent; color: var(--ink); font-size: 14px; font-family: inherit; }
   /* Wave 7 a11y: the input kills its own outline (line above), so give it an
      explicit focus ring. Wave 9: var(--teal-text), not hardcoded teal-deep —
      #12766e measured 2.66:1 against the dark card (#1a2b38), below the 3:1
      focus-indicator bar; --teal-text is #12766e in light (unchanged) and
      #5cc8b8 in dark (~6.4:1). */
   .ev-header-search input:focus-visible { outline: 2px solid var(--teal-text); outline-offset: 2px; }
-  .ev-header-search button { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border: 0; border-radius: 50%; background: #0a3d2c; color: #fff; cursor: pointer; }
+  .ev-header-search button { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border: 0; border-radius: 50%; background: #0a3d2c; color: #fff; cursor: pointer; }
   .ev-header-search button:hover { background: #14532f; }
   .ev-header-search button:focus-visible { outline: 2px solid var(--teal-text); outline-offset: 2px; }
 }

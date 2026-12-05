@@ -60,7 +60,7 @@ function TierTable(props: { titleBn: string; tiers: QpgPriceTier[] }) {
             <tr key={t.id} style={{ borderBottom: '1px solid #eee' }}>
               <td style={{ padding: '6px 4px' }}>{t.nameBn}</td>
               <td style={{ padding: '6px 4px' }}>
-                <s style={{ color: '#888' }}>৳{t.marketBdt.toLocaleString('en-IN')}</s>
+                <s style={{ color: 'var(--muted)' }}>৳{t.marketBdt.toLocaleString('en-IN')}</s>
               </td>
               <td style={{ padding: '6px 4px' }}>
                 <Chip tone="gold">৭০% ছাড়ে</Chip>
@@ -114,7 +114,7 @@ export default function PricingPage() {
         <Card>
           <h2 style={{ margin: '0 0 4px', fontSize: 17 }}>কাস্টম প্রশ্নপত্র — আমরা বানিয়ে দিই</h2>
           <p style={{ fontSize: 14, lineHeight: 1.7, margin: '0 0 8px' }}>
-            <s style={{ color: '#888' }}>
+            <s style={{ color: 'var(--muted)' }}>
               বাজার মূল্য ৳{QPG_CUSTOM_PAPER_THEIR_MIN_BDT}–{QPG_CUSTOM_PAPER_THEIR_MAX_BDT}
             </s>{' '}
             <Chip tone="gold">{QPG_PRICE_CLAIM_BN}</Chip>
@@ -157,7 +157,7 @@ export default function PricingPage() {
             display: 'inline-block',
             padding: '10px 18px',
             borderRadius: 8,
-            background: '#128c4a',
+            background: '#0e7a3d',
             color: '#fff',
             fontWeight: 700,
             textDecoration: 'none',

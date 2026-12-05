@@ -378,7 +378,7 @@ export default function JobPracticePage() {
     <PageShell titleBn={bundle.titleBn} titleEn={bundle.titleEn} wide maxWidth={1240}>
       {/* Sticky top bar: exam + progress + autosave state. Practice
           is untimed — no timer is shown (Step 2 §3.4). */}
-      <div style={{ position: 'sticky', top: 0, zIndex: 5, background: '#fff', padding: '10px 0 8px', borderBottom: '1px solid #E3E8EF', marginBottom: 16 }}>
+      <div style={{ position: 'sticky', top: 0, zIndex: 5, background: 'var(--surface, #fff)', padding: '10px 0 8px', borderBottom: '1px solid #E3E8EF', marginBottom: 16 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
           <div style={{ fontWeight: 700, color: '#142B3B', fontSize: 16 }}>{lang === 'bn' ? bundle.titleBn : bundle.titleEn}</div>
           <div style={{ display: 'flex', gap: 8, alignItems: 'center', fontSize: 13, color: MUTED }}>
@@ -482,7 +482,7 @@ export default function JobPracticePage() {
           </Card>
 
           {/* Sticky bottom bar: prev / palette jump / next / submit. */}
-          <div style={{ position: 'sticky', bottom: 0, zIndex: 5, background: '#fff', padding: '12px 0', borderTop: '1px solid #E3E8EF', marginTop: 16, display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+          <div style={{ position: 'sticky', bottom: 0, zIndex: 5, background: 'var(--surface, #fff)', padding: '12px 0', borderTop: '1px solid #E3E8EF', marginTop: 16, display: 'flex', gap: 8, flexWrap: 'wrap' }}>
             <Button variant="outline" disabled={currentIdx <= 0} onClick={() => goTo(orderedNs[currentIdx - 1])}>
               {t({ bn: '← আগেরটি', en: '← Previous' })}
             </Button>

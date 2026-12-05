@@ -428,7 +428,7 @@ export default function JobWrongAnswersPracticePage() {
 
   return (
     <PageShell titleBn={`${jobTopicLabel(topicId, 'bn')} — ভুল-উত্তর অনুশীলন`} titleEn={`${jobTopicLabel(topicId, 'en')} — Wrong-Answer Practice`} wide maxWidth={1240}>
-      <div style={{ position: 'sticky', top: 0, zIndex: 5, background: '#fff', padding: '10px 0 8px', borderBottom: '1px solid #E3E8EF', marginBottom: 16 }}>
+      <div style={{ position: 'sticky', top: 0, zIndex: 5, background: 'var(--surface, #fff)', padding: '10px 0 8px', borderBottom: '1px solid #E3E8EF', marginBottom: 16 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
           <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 16 }}>{t({ bn: `${bundle.titleBn} — ভুল-উত্তর অনুশীলন`, en: `${bundle.titleEn} — Wrong-Answer Practice` })}</div>
           <div style={{ display: 'flex', gap: 8, alignItems: 'center', fontSize: 13, color: 'var(--muted)' }}>
@@ -561,7 +561,7 @@ export default function JobWrongAnswersPracticePage() {
             )}
           </Card>
 
-          <div style={{ position: 'sticky', bottom: 0, zIndex: 5, background: '#fff', padding: '12px 0', borderTop: '1px solid #E3E8EF', marginTop: 16, display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+          <div style={{ position: 'sticky', bottom: 0, zIndex: 5, background: 'var(--surface, #fff)', padding: '12px 0', borderTop: '1px solid #E3E8EF', marginTop: 16, display: 'flex', gap: 8, flexWrap: 'wrap' }}>
             <Button variant="outline" disabled={currentIdx <= 0} onClick={() => goTo(orderedNs[currentIdx - 1])}>
               {t({ bn: '← আগেরটি', en: '← Previous' })}
             </Button>

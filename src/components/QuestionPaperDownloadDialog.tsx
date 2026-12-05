@@ -332,9 +332,9 @@ export function QuestionPaperDownloadDialog(props: {
         if (e.target === e.currentTarget) props.onClose();
       }}
     >
-      <div style={{ background: '#fff', borderRadius: 12, maxWidth: 640, width: '100%', padding: 20 }}>
+      <div style={{ background: 'var(--surface, #fff)', borderRadius: 12, maxWidth: 640, width: '100%', padding: 20 }}>
         <h2 style={{ margin: '0 0 4px', fontSize: 20 }}>প্রশ্নপত্র ডাউনলোড</h2>
-        <p style={{ margin: '0 0 16px', fontSize: 13, color: '#555' }}>
+        <p style={{ margin: '0 0 16px', fontSize: 13, color: 'var(--ink-soft)' }}>
           শুধু এই তৈরি করা পেপারটি ডাউনলোড করা যায় — পুরো প্রশ্ন ব্যাংক ডাউনলোড করা যায় না।
         </p>
 
@@ -343,7 +343,7 @@ export function QuestionPaperDownloadDialog(props: {
           <h3 style={{ margin: '0 0 6px', fontSize: 16 }}>
             Download Free (With Eduvelto Watermark) — ৳০
           </h3>
-          <p style={{ margin: '0 0 8px', fontSize: 13, color: '#444' }}>
+          <p style={{ margin: '0 0 8px', fontSize: 13, color: 'var(--ink-soft)' }}>
             জলছাপসহ (watermarked) র‍্যাস্টার PDF — প্রতি পাতায় eduvelto.com জলছাপ, প্রশ্নের বাক্সের ভেতরে
             “Powered by Eduvelto.com” লেখা। PDF-এর লেখা সিলেক্ট/এডিট করা যায় না।
             {props.includeOmrSheet
@@ -377,7 +377,7 @@ export function QuestionPaperDownloadDialog(props: {
             </>
           )}
           {usage.remaining <= 0 && !freeDone ? (
-            <p style={{ fontSize: 13, color: '#a33', margin: '8px 0 0' }}>
+            <p style={{ fontSize: 13, color: 'var(--error)', margin: '8px 0 0' }}>
               এই মাসের {usage.limit}টি ফ্রি পেপার শেষ। Pro নিলে আনলিমিটেড ডাউনলোড করা যাবে।
             </p>
           ) : null}
@@ -388,13 +388,13 @@ export function QuestionPaperDownloadDialog(props: {
           <h3 style={{ margin: '0 0 6px', fontSize: 16 }}>
             Download Without Eduvelto Watermark (Pro) {proUnlocked ? '' : '🔒'}
           </h3>
-          <p style={{ margin: '0 0 8px', fontSize: 13, color: '#444' }}>
+          <p style={{ margin: '0 0 8px', fontSize: 13, color: 'var(--ink-soft)' }}>
             জলছাপ ছাড়া পরিষ্কার PDF — প্রতিষ্ঠানের নিজস্ব লোগো, ঐচ্ছিক Answer Key শিট। মূল্য: প্রতি পেপার ৳
             {QPG_PRO_PER_PAPER_BDT} অথবা ৳{QPG_PRO_MONTHLY_BDT}/মাস অথবা ক্লাসভিত্তিক বার্ষিক ৳
             {QPG_CHEAPEST_ANNUAL_BDT} থেকে — {QPG_PRICE_CLAIM_BN}।{' '}
             <Link to="/pricing">সম্পূর্ণ মূল্য তালিকা দেখুন</Link>
           </p>
-          <p style={{ margin: '0 0 8px', fontSize: 13, color: '#444' }}>
+          <p style={{ margin: '0 0 8px', fontSize: 13, color: 'var(--ink-soft)' }}>
             Pro-তে আরও আছে: ফন্ট / কলাম / স্পেসিং / ডিভাইডার স্টাইল, কাস্টম লোগো আপলোড, এডিটেবল লেআউট,
             এক ক্লিকে Answer Key শিট, Word (.docx) ডাউনলোড। OMR Bubble Sheet পেপারের টিয়ার অনুযায়ী আসে —
             ফ্রি পেপারে জলছাপসহ, Pro পেপারে পরিষ্কার; OMR যাচাই (স্কোর করা) সম্পূর্ণ ফ্রি, কোনো Pro লাগে না।
@@ -432,17 +432,17 @@ export function QuestionPaperDownloadDialog(props: {
             </Button>
           </div>
           {!proUnlocked ? (
-            <p style={{ fontSize: 12, color: '#666', margin: '6px 0 0' }}>
+            <p style={{ fontSize: 12, color: 'var(--ink-soft)', margin: '6px 0 0' }}>
               Pro সক্রিয় থাকলে এই বোতামগুলো চালু হবে।
             </p>
           ) : null}
           {cleanError ? (
-            <p style={{ fontSize: 13, color: '#a00', margin: '6px 0 0' }}>{cleanError}</p>
+            <p style={{ fontSize: 13, color: 'var(--error)', margin: '6px 0 0' }}>{cleanError}</p>
           ) : null}
           {cleanNote ? (
-            <p style={{ fontSize: 13, color: '#14532d', margin: '6px 0 0' }}>{cleanNote}</p>
+            <p style={{ fontSize: 13, color: 'var(--success)', margin: '6px 0 0' }}>{cleanNote}</p>
           ) : null}
-          <p style={{ fontSize: 12, color: '#666', margin: '6px 0 0' }}>
+          <p style={{ fontSize: 12, color: 'var(--ink-soft)', margin: '6px 0 0' }}>
             Pro Word ডাউনলোড: এডিটেবল টেক্সট (.docx) — PDF-এর মতো রাস্টার নয়। পেপার + ঐচ্ছিক Answer Key
             শিট।
           </p>
@@ -545,7 +545,7 @@ export function QuestionPaperDownloadDialog(props: {
                     style={{ display: 'block', width: '100%', marginTop: 4, padding: 8, boxSizing: 'border-box' }}
                   />
                 </label>
-                <p style={{ fontSize: 12, color: '#666', margin: '0 0 10px' }}>
+                <p style={{ fontSize: 12, color: 'var(--ink-soft)', margin: '0 0 10px' }}>
                   কুপন থাকলে যাচাই সাপেক্ষে প্রযোজ্য হবে — ছাড় নিজে থেকে কাটা হয় না।
                 </p>
                 <p style={{ fontSize: 13, margin: '0 0 10px' }}>
@@ -576,7 +576,7 @@ export function QuestionPaperDownloadDialog(props: {
                   />
                 </label>
                 {customLogoDataUrl ? (
-                  <p style={{ fontSize: 12, color: '#14532d', margin: '0 0 10px' }}>
+                  <p style={{ fontSize: 12, color: 'var(--success)', margin: '0 0 10px' }}>
                     লোগো আপলোড হয়েছে: {logoName} — পরিষ্কার PDF-এ লোগো আসবে।{' '}
                     <button
                       type="button"
@@ -584,14 +584,14 @@ export function QuestionPaperDownloadDialog(props: {
                         setCustomLogoDataUrl(null);
                         setLogoName('');
                       }}
-                      style={{ background: 'none', border: 'none', padding: 0, color: '#a00', textDecoration: 'underline', cursor: 'pointer', fontSize: 12 }}
+                      style={{ background: 'none', border: 'none', padding: 0, color: 'var(--error)', textDecoration: 'underline', cursor: 'pointer', fontSize: 12 }}
                     >
                       সরান
                     </button>
                   </p>
                 ) : null}
-                {logoError ? <p style={{ fontSize: 12, color: '#a00', margin: '0 0 10px' }}>{logoError}</p> : null}
-                <p style={{ fontSize: 12, color: '#666', margin: '0 0 10px' }}>
+                {logoError ? <p style={{ fontSize: 12, color: 'var(--error)', margin: '0 0 10px' }}>{logoError}</p> : null}
+                <p style={{ fontSize: 12, color: 'var(--ink-soft)', margin: '0 0 10px' }}>
                   Pro-তে লোগো আপলোড করলে ছবিটি ব্রাউজারেই ৫০KB-এর নিচে কম্প্রেস হয়ে শুধু এই সেশনের মেমরিতে
                   থাকে — কোনো ফাইল সার্ভারে/স্টোরেজে যায় না।
                 </p>

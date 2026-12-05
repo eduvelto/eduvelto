@@ -194,7 +194,7 @@ export default function TrafficAlertsSection() {
             type="button"
             onClick={() => void load()}
             disabled={refreshing}
-            style={{ padding: '6px 12px', borderRadius: 8, border: '1px solid #CBD5E1', background: '#fff', cursor: refreshing ? 'wait' : 'pointer' }}
+            style={{ padding: '6px 12px', borderRadius: 8, border: '1px solid #CBD5E1', background: 'var(--surface, #fff)', cursor: refreshing ? 'wait' : 'pointer' }}
           >
             {refreshing
               ? t({ bn: 'লোড হচ্ছে…', en: 'Loading…' })

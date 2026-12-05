@@ -176,7 +176,7 @@ export default function AdmissionsMap() {
           style={{
             flex: '1 1 260px',
             minWidth: 240,
-            background: '#fff',
+            background: 'var(--surface, #fff)',
             border: '1px solid var(--hatch-widget-border)',
             borderRadius: 12,
             padding: '16px 18px',
