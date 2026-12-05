@@ -30,7 +30,9 @@ async function renderTool(storedLang?: string): Promise<string> {
 describe('ResizeSignatureTool rendered HTML', () => {
   it('renders the form in Bangla with presets', async () => {
     const html = await renderTool();
-    expect(html).toContain('স্বাক্ষরের আকার বদলান');
+    // Display-name rule (5 Dec 2026, unified shell): the tool name
+    // renders in English on both /bn and /en.
+    expect(html).toContain('Resize Signature');
     expect(html).toContain('স্বাক্ষরের ছবি');
     expect(html).toContain('প্রিসেট');
     expect(html).toContain('নিজের মাপ (মিমি) দিন');

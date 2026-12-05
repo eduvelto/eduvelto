@@ -50,6 +50,11 @@
 :root {
   --forest: #142b3b;
   --forest-deep: #0d1e29;
+  /* Brand dark green (5 Dec 2026, unified tool shell): the single
+     dark-green of the Eduvelto brand — cream page, white header,
+     gold accent. Dark twin below keeps headline/badge text
+     readable on the dark page background. */
+  --brand-green: #0a3d2c;
   --teal: #168c82;
   --teal-deep: #12766e;
   --teal-soft: #e3f2f0;
@@ -135,6 +140,7 @@ html[lang='en'] {
    value above equals the old hardcoded value. */
 html[data-theme="dark"] {
   --bg: #0f1b24;
+  --brand-green: #7cc9a5;
   --card: #1a2b38;
   --surface: #1a2b38;
   --surface-muted: #22394a;
@@ -991,6 +997,70 @@ button.ev-chip:not(.ev-chip-outline):not(.ev-chip-teal-outline) { border: 0; }
   .ev-header-tagline2 {
     display: none;
   }
+}
+/* Header Donate button (5 Dec 2026, PrintxPDF build): the existing
+   SupportModal flow (bKash/Nagad Send Money) behind a gold
+   "ডোনেট / Donate" button with a heart. Compact on the desktop
+   header row so the 1280px one-row layout is not pushed over;
+   full-width inside the mobile / collapsed-EN menu. */
+.ev-header-donate {
+  min-height: 34px;
+  padding: 6px 12px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.ev-header-donate svg {
+  flex: none;
+}
+.ev-header-nav .ev-header-donate {
+  width: 100%;
+  min-height: 44px;
+  justify-content: center;
+  margin-top: 6px;
+}
+/* ---- Unified tool shell (5 Dec 2026, PrintxPDF build) ----
+   Every tool page renders its UI inside .ev-tool-shell
+   (ToolsDetailPage + EmbedToolPage). File tools get a big, obvious
+   drop-zone-style file input without touching any tool file: the
+   native input is restyled as a large dashed gold box with a gold
+   "choose file" button. Theme-aware (var(--surface) /
+   var(--brand-green) / var(--amber)) so dark mode stays readable;
+   box-sizing + width 100% keeps 390px clean with no horizontal
+   overflow. Tools that hide the native input behind a custom
+   label/button keep their own UI. */
+.ev-tool-shell input[type="file"] {
+  display: block;
+  width: 100%;
+  min-height: 120px;
+  padding: 20px 16px;
+  border: 2px dashed var(--amber);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--heading);
+  font-size: 15px;
+  line-height: 1.6;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+.ev-tool-shell input[type="file"]::file-selector-button {
+  min-height: 44px;
+  padding: 10px 18px;
+  margin-right: 12px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--amber);
+  color: #142b3b;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ev-tool-shell input[type="file"]:hover {
+  border-color: var(--brand-green);
+}
+.ev-tool-shell input[type="file"]:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
 }
 
 /* EN header hamburger below 1400px (5 Dec 2026, owner: "jerokom

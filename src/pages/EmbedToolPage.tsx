@@ -28,6 +28,7 @@ import { SeoHead } from '../components/SeoHead';
 import { toolBySlug } from '../lib/toolsMeta';
 import { SITE_URL } from '../lib/langRouting';
 import { TOOL_COMPONENTS } from './ToolsDetailPage';
+import { toolDisplayName } from './tools/toolPageShell';
 
 export default function EmbedToolPage() {
   const { slug = '' } = useParams<{ slug: string }>();
@@ -104,7 +105,29 @@ export default function EmbedToolPage() {
           fontFamily: "'EduDigits','Hind Siliguri','Noto Sans Bengali',system-ui,sans-serif",
         }}
       >
-        <ToolUI />
+        {/* Compact embed header (5 Dec 2026, unified shell): the
+            shared heroes no longer render a visible title — the
+            embed page carries its own, so iframed tools still show
+            a name. Display-name rule: the English name, both
+            languages; the description stays localised. */}
+        <h1
+          style={{
+            fontFamily: 'var(--font-head)',
+            fontSize: 24,
+            fontWeight: 700,
+            color: 'var(--brand-green)',
+            margin: '0 0 4px',
+            lineHeight: 1.3,
+          }}
+        >
+          {toolDisplayName(meta)}
+        </h1>
+        <p style={{ color: 'var(--muted)', fontSize: 14, lineHeight: 1.6, margin: '0 0 16px' }}>
+          {description}
+        </p>
+        <div className="ev-tool-shell">
+          <ToolUI />
+        </div>
         <footer
           style={{
             marginTop: 20,

@@ -30,7 +30,9 @@ async function renderTool(storedLang?: string): Promise<string> {
 describe('LatexToImageTool rendered HTML', () => {
   it('renders the form in Bangla with example chips', async () => {
     const html = await renderTool();
-    expect(html).toContain('LaTeX থেকে ছবি');
+    // Display-name rule (5 Dec 2026, unified shell): the tool name
+    // renders in English on both /bn and /en.
+    expect(html).toContain('LaTeX to Image');
     expect(html).toContain('LaTeX সূত্র');
     expect(html).toContain('অক্ষরের আকার (পিক্সেল)');
     expect(html).toContain('পেছন');

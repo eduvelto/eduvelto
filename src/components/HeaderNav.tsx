@@ -45,6 +45,7 @@ import { useLanguage } from '../i18n/LanguageContext';
 import { LIVE_LANGS, languageDef } from '../i18n/languages';
 import { langSwitchTarget, langUrl, stripLangPrefix, withoutLangParam } from '../lib/langRouting';
 import type { Lang } from '../i18n/strings';
+import SupportButton from './SupportModal';
 import './home-redesign.css';
 
 type MenuItem = {
@@ -584,6 +585,14 @@ function HeaderActions({ suffix }: { suffix: 'desktop' | 'mobile' }) {
           )}
         </>
       )}
+      {/* Donate (5 Dec 2026, PrintxPDF build): gold "ডোনেট / Donate"
+          button with a heart, opening the EXISTING SupportModal
+          (bKash/Nagad Send Money to +8801754267001 + DonationForm
+          record) — no new payment route. Rendered in BOTH action
+          copies: the desktop copy puts it on the header row, the
+          mobile copy puts it inside the hamburger menu. Each copy
+          owns its own modal state, like the search box. */}
+      <SupportButton variant="donate" className="ev-header-donate" />
     </span>
   );
 }

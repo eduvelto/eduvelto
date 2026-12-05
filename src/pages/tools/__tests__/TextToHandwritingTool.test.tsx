@@ -30,7 +30,9 @@ async function renderTool(storedLang?: string): Promise<string> {
 describe('TextToHandwritingTool rendered HTML', () => {
   it('renders the form in Bangla', async () => {
     const html = await renderTool();
-    expect(html).toContain('লেখাকে হাতের লেখায় বদলান');
+    // Display-name rule (5 Dec 2026, unified shell): the tool name
+    // renders in English on both /bn and /en.
+    expect(html).toContain('Text to Handwriting');
     expect(html).toContain('লেখা');
     expect(html).toContain('কালির রং');
     expect(html).toContain('কাগজ');

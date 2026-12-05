@@ -43,7 +43,9 @@ async function renderTool(storedLang?: string): Promise<string> {
 describe('MergePhotoSignatureTool rendered HTML', () => {
   it('renders the form in Bangla', async () => {
     const html = await renderTool();
-    expect(html).toContain('ছবি ও স্বাক্ষর এক করুন');
+    // Display-name rule (5 Dec 2026, unified shell): the tool name
+    // renders in English on both /bn and /en.
+    expect(html).toContain('Merge photo and signature');
     expect(html).toContain('ছবির ফাইল');
     expect(html).toContain('স্বাক্ষরের ফাইল');
     expect(html).toContain('স্বাক্ষরের জায়গা');

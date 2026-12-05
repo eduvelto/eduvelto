@@ -170,8 +170,18 @@ describe('header nav menus', () => {
     expect(NAV_SRC).toContain('className="ev-header-gold-edge"');
     expect(NAV_SRC).not.toContain('to="/search" className="ev-header-icon-btn"');
     expect(NAV_SRC).not.toContain("en: 'Get Started →'");
-    expect(NAV_SRC).not.toContain('<SupportButton />');
-    expect(NAV_SRC).not.toContain("import SupportButton");
+  });
+
+  it('header has a gold Donate button (desktop row + mobile menu) opening the existing support flow', () => {
+    // 5 Dec 2026 (PrintxPDF build): the header carries a Donate
+    // button — gold, "ডোনেট / Donate" with a heart — that opens the
+    // EXISTING SupportModal (bKash/Nagad Send Money), not a new
+    // payment route. It renders in HeaderActions, which is mounted
+    // twice (desktop row + inside the hamburger menu), so both
+    // copies carry it.
+    expect(NAV_SRC).toContain("import SupportButton from './SupportModal'");
+    expect(NAV_SRC).toContain('<SupportButton variant="donate" className="ev-header-donate" />');
+    expect(NAV_SRC).toContain('className="ev-header-donate"');
   });
 
   it('header brand is the symbol icon + dark-green wordmark + tagline (white header)', () => {

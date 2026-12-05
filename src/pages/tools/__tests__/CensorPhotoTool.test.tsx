@@ -52,7 +52,9 @@ async function renderTool(storedLang?: string): Promise<string> {
 describe('CensorPhotoTool rendered HTML', () => {
   it('renders the form in Bangla with the honest no-face-detection copy', async () => {
     const html = await renderTool();
-    expect(html).toContain('ছবির অংশ ঢাকুন');
+    // Display-name rule (5 Dec 2026, unified shell): the tool name
+    // renders in English on both /bn and /en.
+    expect(html).toContain('Censor Photo');
     expect(html).toContain('ছবির ফাইল');
     expect(html).toContain('id="censor-file"');
     expect(html).toContain('ঢাকার ধরন');

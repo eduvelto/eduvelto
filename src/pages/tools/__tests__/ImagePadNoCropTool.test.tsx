@@ -51,7 +51,9 @@ async function renderTool(storedLang?: string): Promise<string> {
 describe('ImagePadNoCropTool rendered HTML', () => {
   it('renders the form in Bangla with image input, aspects, styles and zoom-out', async () => {
     const html = await renderTool();
-    expect(html).toContain('ছবিতে প্যাডিং দিন (কাটা ছাড়া)');
+    // Display-name rule (5 Dec 2026, unified shell): the tool name
+    // renders in English on both /bn and /en.
+    expect(html).toContain('Pad Image (No Crop)');
     expect(html).toContain('ছবির ফাইল');
     expect(html).toContain('id="pad-file"');
     expect(html).toContain('লক্ষ্য অনুপাত');

@@ -30,7 +30,9 @@ async function renderTool(storedLang?: string): Promise<string> {
 describe('PhotoCollageTool rendered HTML', () => {
   it('renders the form in Bangla', async () => {
     const html = await renderTool();
-    expect(html).toContain('ছবির কোলাজ বানান');
+    // Display-name rule (5 Dec 2026, unified shell): the tool name
+    // renders in English on both /bn and /en.
+    expect(html).toContain('Photo Collage Maker');
     expect(html).toContain('ছবিগুলো (২–৬টি)');
     expect(html).toContain('লেআউট');
     expect(html).toContain('ফাঁক (পিক্সেল)');

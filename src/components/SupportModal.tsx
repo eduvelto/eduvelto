@@ -86,20 +86,58 @@ export function SupportModal({ open, onClose }: { open: boolean; onClose: () => 
   );
 }
 
+function HeartIcon() {
+  return (
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      style={{ flex: 'none' }}
+    >
+      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+    </svg>
+  );
+}
+
 /** Gold "Support Eduvelto" button + its modal (self-contained state).
- *  Used in the Navbar and the Footer. */
-export default function SupportButton() {
+ *  Used in the Navbar and the Footer.
+ *
+ *  variant="donate" (5 Dec 2026, PrintxPDF build): the header
+ *  Donate button — same modal, same bKash/Nagad flow, only the
+ *  label changes to "ডোনেট / Donate" with a heart. No new payment
+ *  route, amount, or modal is invented here. */
+export default function SupportButton({
+  variant = 'support',
+  className,
+}: {
+  variant?: 'support' | 'donate';
+  className?: string;
+} = {}) {
   const { t } = useLanguage();
   const [open, setOpen] = useState(false);
+  const donate = variant === 'donate';
   return (
     <>
       <button
         type="button"
-        className="ev-btn ev-btn-sm"
+        className={className ? `ev-btn ev-btn-sm ${className}` : 'ev-btn ev-btn-sm'}
         onClick={() => setOpen(true)}
-        style={{ background: '#D9A441', borderColor: '#D9A441', color: '#20242b', fontWeight: 700 }}
+        style={{
+          background: '#D9A441',
+          borderColor: '#D9A441',
+          color: '#20242b',
+          fontWeight: 700,
+          display: 'inline-flex',
+          alignItems: 'center',
+          gap: 6,
+        }}
       >
-        {t({ bn: 'সহায়তা করুন', en: 'Support Eduvelto' })}
+        {donate ? <HeartIcon /> : null}
+        {donate
+          ? t({ bn: 'ডোনেট', en: 'Donate' })
+          : t({ bn: 'সহায়তা করুন', en: 'Support Eduvelto' })}
       </button>
       <SupportModal open={open} onClose={() => setOpen(false)} />
     </>

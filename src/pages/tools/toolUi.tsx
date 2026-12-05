@@ -1,12 +1,16 @@
 // Eduvelto — shared tool UI helpers (Text & Developer batch, 27 Nov 2026).
 //
 // Small building blocks so the 29 text/developer tools share one look:
-// gradient hero, headline result + tiles, copy button on every output,
-// "Load example" button. Forest/teal/amber, bn+en throughout.
+// light lead hero, headline result + tiles, copy button on every output,
+// "Load example" button. bn+en throughout.
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
+// (Unified shell, 5 Dec 2026: the page headline + trust badges +
+// steps live in ToolsDetailPage's ToolPageHeader; ToolHero here is
+// only the per-tool description lead line.)
 
 import { useState, type CSSProperties, type ReactNode } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
+import { toolDisplayName, visuallyHiddenStyle } from './toolPageShell';
 import {
   AI_DAILY_LIMIT,
   aiQuotaExhaustedMessageBn,
@@ -107,36 +111,25 @@ export const tileLabelStyle: CSSProperties = {
 };
 
 const heroStyle: CSSProperties = {
-  background: 'linear-gradient(135deg, var(--forest), var(--teal-deep))',
-  borderRadius: 12,
-  padding: '20px 18px',
-  marginBottom: 16,
-  boxShadow: 'var(--shadow-md)',
+  // Unified shell (5 Dec 2026, PrintxPDF build): LIGHT lead block
+  // — no dark gradient band. The page headline lives in
+  // ToolsDetailPage's ToolPageHeader above; this hero only carries
+  // the per-tool description as a lead line (its title is rendered
+  // visually-hidden so the section stays labelled).
+  margin: '0 0 16px',
+  padding: '0 0 14px',
+  borderBottom: '1px solid var(--line)',
 };
 
 const heroTitleStyle: CSSProperties = {
-  fontFamily: 'var(--font-head)',
-  fontSize: 22,
-  color: '#ffffff',
-  margin: '0 0 6px',
+  ...visuallyHiddenStyle,
 };
 
 const heroDescStyle: CSSProperties = {
-  color: 'rgba(255, 255, 255, 0.88)',
-  fontSize: 14,
-  lineHeight: 1.6,
-  margin: '0 0 12px',
-};
-
-const trustChipStyle: CSSProperties = {
-  display: 'inline-block',
-  fontSize: 12,
-  fontWeight: 600,
-  color: '#ffffff',
-  background: 'rgba(255, 255, 255, 0.14)',
-  border: '1px solid rgba(255, 255, 255, 0.45)',
-  borderRadius: 999,
-  padding: '4px 10px',
+  color: 'var(--muted)',
+  fontSize: 15,
+  lineHeight: 1.7,
+  margin: 0,
 };
 
 export function ToolHero(props: {
@@ -148,13 +141,18 @@ export function ToolHero(props: {
   chipEn?: string;
 }) {
   const { t } = useLanguage();
+  // Unified shell (5 Dec 2026): the visible headline is the
+  // ToolPageHeader above (English display name, both locales).
+  // This hero renders the per-tool description as a lead line only;
+  // the title stays in the DOM, visually hidden, as the section's
+  // accessible heading. The per-tool chip is dropped — the unified
+  // header carries the two trust badges. titleBn / chipBn / chipEn
+  // are intentionally not rendered (display-name rule; see
+  // toolPageShell.tsx).
   return (
     <div style={heroStyle}>
-      <h2 style={heroTitleStyle}>{t({ bn: props.titleBn, en: props.titleEn })}</h2>
+      <h2 style={heroTitleStyle}>{toolDisplayName({ titleEn: props.titleEn })}</h2>
       <p style={heroDescStyle}>{t({ bn: props.descBn, en: props.descEn })}</p>
-      {props.chipBn && props.chipEn ? (
-        <span style={trustChipStyle}>{t({ bn: props.chipBn, en: props.chipEn })}</span>
-      ) : null}
     </div>
   );
 }

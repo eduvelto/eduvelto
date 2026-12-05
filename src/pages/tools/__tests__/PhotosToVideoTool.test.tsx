@@ -51,7 +51,9 @@ async function renderTool(storedLang?: string): Promise<string> {
 describe('PhotosToVideoTool rendered HTML', () => {
   it('renders the form in Bangla with photo input, seconds and resolution', async () => {
     const html = await renderTool();
-    expect(html).toContain('ছবি থেকে ভিডিও');
+    // Display-name rule (5 Dec 2026, unified shell): the tool name
+    // renders in English on both /bn and /en.
+    expect(html).toContain('Photos to Video');
     expect(html).toContain('ছবির ফাইল (২–১০টি)');
     expect(html).toContain('id="photos-video-files"');
     expect(html).toContain('multiple');

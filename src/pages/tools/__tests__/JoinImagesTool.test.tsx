@@ -43,7 +43,9 @@ async function renderTool(storedLang?: string): Promise<string> {
 describe('JoinImagesTool rendered HTML', () => {
   it('renders the form in Bangla', async () => {
     const html = await renderTool();
-    expect(html).toContain('একাধিক ছবি জোড়া দিন');
+    // Display-name rule (5 Dec 2026, unified shell): the tool name
+    // renders in English on both /bn and /en.
+    expect(html).toContain('Join multiple images');
     expect(html).toContain('ছবির ফাইল (২–৬টি)');
     expect(html).toContain('জোড়ার দিক');
     expect(html).toContain('ছবির মাঝে ফাঁক (পিক্সেল)');

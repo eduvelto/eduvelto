@@ -394,6 +394,7 @@ import { DailyHoroscopeTool } from './tools/DailyHoroscopeTool';
 // The dispatch below falls back to it for any spec slug.
 import { GeneratedToolPage } from './tools/GeneratedToolPage';
 import { generatedToolBySlug } from '../lib/tools/specs/index';
+import { ToolPageHeader, toolDisplayName, toolStepsKind } from './tools/toolPageShell';
 import ToolGuide from './tools/ToolGuide';
 
 // ---------------------------------------------------------------------------
@@ -836,18 +837,26 @@ export default function ToolsDetailPage() {
   // their title/description/crumb through the overlay; other tools
   // fall back to English.
   const tm = toolMetaForLang(meta, lang);
+  // Unified shell (5 Dec 2026, PrintxPDF build): the displayed
+  // tool name is the ENGLISH name on both /bn and /en — the
+  // PageShell title is hidden and ToolPageHeader below renders the
+  // big serif headline, trust badges and the 1-2-3 steps. The
+  // breadcrumb crumb and the share title stay localised.
+  const displayName = toolDisplayName(meta);
 
   return (
-    <PageShell titleBn={meta.titleBn} titleEn={tm.title}>
+    <PageShell titleBn={displayName} titleEn={displayName} hideTitle>
       <Breadcrumb
         items={[
           { label: t({ bn: 'টুলস', en: 'Tools' }), to: '/tools' },
           { label: tm.crumb },
         ]}
       />
-      <p className="ev-tool-desc" style={{ fontSize: 16, lineHeight: 1.7 }}>
-        {t({ bn: meta.descriptionBn, en: tm.description })}
-      </p>
+      <ToolPageHeader
+        displayName={displayName}
+        description={t({ bn: meta.descriptionBn, en: tm.description })}
+        kind={toolStepsKind(meta)}
+      />
       {/* Share / copy-link (28 Nov 2026): one shared button on every
           tool page — native share sheet where available, otherwise
           copies the canonical tool URL. */}
@@ -857,16 +866,21 @@ export default function ToolsDetailPage() {
           title={tm.title}
         />
       </div>
-      {ToolUI ? (
-        <ToolUI />
-      ) : (
-        <AlertBox tone="info">
-          {t({
-            bn: 'এই টুলটি এখনো তৈরি হয়নি।',
-            en: 'This tool is not built yet.',
-          })}
-        </AlertBox>
-      )}
+      {/* ev-tool-shell (5 Dec 2026): the shared tool shell — the
+          drop-zone styling for file inputs (see index.css) and the
+          generous first-field area apply to every tool UI inside. */}
+      <div className="ev-tool-shell">
+        {ToolUI ? (
+          <ToolUI />
+        ) : (
+          <AlertBox tone="info">
+            {t({
+              bn: 'এই টুলটি এখনো তৈরি হয়নি।',
+              en: 'This tool is not built yet.',
+            })}
+          </AlertBox>
+        )}
+      </div>
       {/* "Embed This Tool" (28 Nov 2026, growth batch item 4): the
           iframe-snippet widget for the top-20 embeddable tools only,
           directly under the tool UI and before the first AdSlot. */}
@@ -927,7 +941,7 @@ export default function ToolsDetailPage() {
                 >
                   <ToolIcon slug={relatedMeta.slug} category={relatedMeta.category} size={36} style={{ marginBottom: 10 }} />
                   <strong style={{ display: 'block', fontSize: 16 }}>
-                    {t({ bn: relatedMeta.titleBn, en: rel.title })}
+                    {toolDisplayName(relatedMeta)}
                   </strong>
                   <span style={{ display: 'block', color: 'var(--muted)', fontSize: 14, marginTop: 8 }}>
                     {t({ bn: relatedMeta.descriptionBn, en: rel.description })}

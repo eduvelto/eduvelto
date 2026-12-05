@@ -30,7 +30,9 @@ async function renderTool(storedLang?: string): Promise<string> {
 describe('ResizeImageUnitsTool rendered HTML', () => {
   it('renders the form in Bangla with presets', async () => {
     const html = await renderTool();
-    expect(html).toContain('এককে ছবির আকার বদলান');
+    // Display-name rule (5 Dec 2026, unified shell): the tool name
+    // renders in English on both /bn and /en.
+    expect(html).toContain('Resize Image by Units');
     expect(html).toContain('ছবির ফাইল');
     expect(html).toContain('প্রস্থ');
     expect(html).toContain('উচ্চতা');

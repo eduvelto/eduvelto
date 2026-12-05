@@ -13,6 +13,7 @@ import { useParams } from 'react-router-dom';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { CopyBtn, LoadExampleBtn, Tiles, ToolSection, errorStyle, gridStyle, inputStyle, labelStyle, noteStyle, resultStyle } from './eduToolUi';
 import { generatedToolBySlug } from '../../lib/tools/specs/index';
+import { toolDisplayName } from './toolPageShell';
 import type { SpecField, SpecInputs, GeneratedToolSpec } from '../../lib/tools/specs/types';
 
 function initialState(spec: GeneratedToolSpec): Record<string, string | boolean> {
@@ -163,8 +164,13 @@ export function GeneratedToolPage() {
   return (
     <ToolSection
       id={`${spec.slug}-title`}
-      titleBn={spec.titleBn}
-      titleEn={spec.titleEn}
+      // Display-name rule (5 Dec 2026, unified shell): the tool
+      // name is the English name on both /bn and /en. The section
+      // hero renders it as the (visually hidden) accessible
+      // heading; the visible headline is ToolsDetailPage's
+      // ToolPageHeader above.
+      titleBn={toolDisplayName(spec)}
+      titleEn={toolDisplayName(spec)}
       descBn={spec.descriptionBn}
       descEn={spec.descriptionEn}
     >

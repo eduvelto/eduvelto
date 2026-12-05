@@ -1,12 +1,16 @@
 // Eduvelto — shared UI kit for the PDF & Image tools (Batch 3, 27 Nov 2026).
 //
 // Small shared styles + helpers so the 22 tools look consistent
-// (forest/teal/amber, gradient hero, headline + tiles) without
-// duplicating the same style objects in every file. Renders inside
-// ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
+// (light lead card, headline + tiles) without duplicating the same
+// style objects in every file. Renders inside ToolsDetailPage's
+// PageShell (no own h1 / Breadcrumb). The page headline lives in
+// ToolsDetailPage's ToolPageHeader above (5 Dec 2026 unified shell);
+// the hero styles here are a light lead block, and the hero title
+// object is visually hidden so the name is not shown twice.
 
 import { useState, type CSSProperties, type ReactNode } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
+import { visuallyHiddenStyle } from './toolPageShell';
 
 export const inputStyle: CSSProperties = {
   width: '100%',
@@ -40,34 +44,43 @@ export const cardStyle: CSSProperties = {
 };
 
 export const heroStyle: CSSProperties = {
-  background: 'linear-gradient(135deg, var(--forest), var(--teal-deep))',
+  // Unified shell (5 Dec 2026, PrintxPDF build): LIGHT lead card
+  // — no dark gradient band. The page headline lives in
+  // ToolsDetailPage's ToolPageHeader above; these 23 tools build
+  // their own hero div from these styles, so the title object
+  // below is visually hidden (kept in the DOM as the accessible
+  // heading) and only the description + chips show.
+  background: 'var(--surface)',
+  border: '1px solid var(--line)',
   borderRadius: 12,
-  padding: '20px 18px',
+  padding: '16px 18px',
   marginBottom: 16,
-  boxShadow: 'var(--shadow-md)',
+  boxShadow: 'var(--shadow-sm)',
 };
 
 export const heroTitleStyle: CSSProperties = {
-  fontFamily: 'var(--font-head)',
-  fontSize: 22,
-  color: '#ffffff',
-  margin: '0 0 6px',
+  ...visuallyHiddenStyle,
 };
 
 export const heroDescStyle: CSSProperties = {
-  color: 'rgba(255, 255, 255, 0.88)',
-  fontSize: 14,
-  lineHeight: 1.6,
+  color: 'var(--muted)',
+  fontSize: 15,
+  lineHeight: 1.7,
   margin: '0 0 12px',
 };
 
 export const trustChipStyle: CSSProperties = {
+  // Light badge (gold border, dark-green text) — readable in both
+  // themes. These chips carry per-tool facts (accepted formats,
+  // limits, live preview) that the unified header does not, so
+  // they stay visible; the two standard trust badges live in the
+  // unified header above.
   display: 'inline-block',
   fontSize: 12,
   fontWeight: 600,
-  color: '#ffffff',
-  background: 'rgba(255, 255, 255, 0.14)',
-  border: '1px solid rgba(255, 255, 255, 0.45)',
+  color: 'var(--brand-green)',
+  background: 'var(--amber-soft)',
+  border: '1px solid var(--amber)',
   borderRadius: 999,
   padding: '4px 10px',
   marginRight: 6,

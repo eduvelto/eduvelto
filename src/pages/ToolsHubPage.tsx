@@ -26,6 +26,7 @@ import { PageShell } from '../components/PageShell';
 import { ToolIcon } from '../components/ToolIcon';
 import { TOOLS_META, TOOL_CATEGORY_META } from '../lib/toolsMeta';
 import { toolMetaForLang } from '../lib/toolsMetaI18n';
+import { toolDisplayName } from './tools/toolPageShell';
 import { langUrl } from '../lib/langRouting';
 
 // Category order follows the order in toolsMeta.ts (10 categories
@@ -190,7 +191,12 @@ export default function ToolsHubPage() {
                     >
                       <ToolIcon slug={tool.slug} category={tool.category} size={44} style={{ marginBottom: 10 }} />
                       <strong style={{ display: 'block', fontSize: 16, fontFamily: 'var(--font-head)' }}>
-                        {tm.title}
+                        {/* Display-name rule (5 Dec 2026): the card
+                            title is the English tool name on both
+                            /bn and /en; the description below stays
+                            localised, and search still matches the
+                            localised title too. */}
+                        {toolDisplayName(tool)}
                       </strong>
                       <span className="tools-hub-desc" style={{ display: 'block', color: 'var(--muted)', fontSize: 14, marginTop: 6, lineHeight: 1.5 }}>
                         {t({ bn: tool.descriptionBn, en: tm.description })}

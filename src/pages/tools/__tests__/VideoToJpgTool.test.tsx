@@ -51,7 +51,9 @@ async function renderTool(storedLang?: string): Promise<string> {
 describe('VideoToJpgTool rendered HTML', () => {
   it('renders the form in Bangla with video input, mode and frame count', async () => {
     const html = await renderTool();
-    expect(html).toContain('ভিডিও থেকে JPG');
+    // Display-name rule (5 Dec 2026, unified shell): the tool name
+    // renders in English on both /bn and /en.
+    expect(html).toContain('Video to JPG');
     expect(html).toContain('ভিডিও ফাইল (MP4, WebM)');
     expect(html).toContain('id="vid-jpg-file"');
     expect(html).toContain('ফ্রেম বাছাই');

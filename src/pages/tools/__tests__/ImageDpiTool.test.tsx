@@ -43,7 +43,9 @@ async function renderTool(storedLang?: string): Promise<string> {
 describe('ImageDpiTool rendered HTML', () => {
   it('renders the form in Bangla with DPI presets', async () => {
     const html = await renderTool();
-    expect(html).toContain('ছবির DPI দেখুন ও বদলান');
+    // Display-name rule (5 Dec 2026, unified shell): the tool name
+    // renders in English on both /bn and /en.
+    expect(html).toContain('Check &amp; change image DPI');
     expect(html).toContain('ছবির ফাইল (JPG/PNG)');
     expect(html).toContain('নতুন DPI');
     expect(html).toContain('300<!-- --> DPI');
