@@ -173,11 +173,56 @@ describe('compression levels and presets (pure)', () => {
     expect(clampDpi(150)).toBe(150);
   });
 
-  it('targetQualitySteps starts at the requested quality, then steps down, max 4', () => {
-    expect(targetQualitySteps(0.7)).toEqual([0.7, 0.6, 0.45, 0.3]);
-    expect(targetQualitySteps(0.85)).toEqual([0.85, 0.6, 0.45, 0.3]);
-    expect(targetQualitySteps(0.5)).toEqual([0.5, 0.45, 0.3, 0.2]);
+  it('targetQualitySteps starts at the requested quality, then steps down in fine 0.1 steps, max 6', () => {
+    expect(targetQualitySteps(0.7)).toEqual([0.7, 0.6, 0.5, 0.4, 0.3, 0.2]);
+    expect(targetQualitySteps(0.85)).toEqual([0.85, 0.8, 0.7, 0.6, 0.5, 0.4]);
+    expect(targetQualitySteps(0.5)).toEqual([0.5, 0.4, 0.3, 0.2, 0.1]);
     expect(targetQualitySteps(0.1)).toEqual([0.1]);
+  });
+
+  it('stripMetadata clears title/author and keeps the PDF readable', async () => {
+    const doc = await PDFDocument.create();
+    doc.setTitle('Fixture Title');
+    doc.setAuthor('Fixture Author');
+    const font = await doc.embedFont(StandardFonts.Helvetica);
+    for (let i = 1; i <= 3; i++) {
+      const page = doc.addPage([400, 600]);
+      page.drawText(`Metadata fixture page ${i} — some repeated text. `.repeat(10), {
+        x: 40,
+        y: 500,
+        size: 11,
+        font,
+        color: rgb(0, 0, 0),
+      });
+    }
+    const pdf = new Blob([ (await doc.save()) as BlobPart], { type: 'application/pdf' });
+    const result = await compressPdf(pdf, { stripMetadata: true });
+    const outDoc = await PDFDocument.load(await result.blob.arrayBuffer());
+    expect(outDoc.getTitle()).toBe('');
+    expect(outDoc.getAuthor()).toBe('');
+    expect(outDoc.getPageCount()).toBe(3);
+  });
+
+  it('keeps metadata by default', async () => {
+    const doc = await PDFDocument.create();
+    doc.setTitle('Fixture Title');
+    doc.setAuthor('Fixture Author');
+    const font = await doc.embedFont(StandardFonts.Helvetica);
+    const page = doc.addPage([400, 600]);
+    page.drawText('Metadata fixture page.', { x: 40, y: 500, size: 11, font, color: rgb(0, 0, 0) });
+    const pdf = new Blob([ (await doc.save()) as BlobPart], { type: 'application/pdf' });
+    const result = await compressPdf(pdf);
+    const outDoc = await PDFDocument.load(await result.blob.arrayBuffer());
+    expect(outDoc.getTitle()).toBe('Fixture Title');
+    expect(outDoc.getAuthor()).toBe('Fixture Author');
+  });
+
+  it('accepts the grayscale option and still returns a valid PDF', async () => {
+    const pdf = await makePdf(2);
+    const result = await compressPdf(pdf, { grayscale: true });
+    expect(result.blob.type).toBe('application/pdf');
+    const outDoc = await PDFDocument.load(await result.blob.arrayBuffer());
+    expect(outDoc.getPageCount()).toBe(2);
   });
 
   it('maxImageEdgePx and fitWithin size images by the longest page edge', () => {

@@ -5,6 +5,13 @@
 // Best-effort only — the UI reports the real before/after byte counts
 // and never promises a ratio. pdf-lib is loaded with a dynamic import()
 // only (never a static import), so it stays out of the main bundle.
+//
+// 5 Dec 2026 (pi7 model, owner order): the target-size section is
+// ALWAYS visible at the top with 100/200/300/500 KB + 1 MB preset
+// chips and a custom KB/MB input — the old "Custom size" chip hid
+// it and users could not find it. Target mode starts at the best
+// quality (90%) and only steps down as far as the target forces.
+// Advanced options: strip metadata, convert images to grayscale.
 
 import { useRef, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
@@ -111,6 +118,9 @@ export function PdfCompressorTool({
   const [targetBytes, setTargetBytes] = useState<number | null>(null);
   const [imagesProcessed, setImagesProcessed] = useState(0);
   const [imagesSkipped, setImagesSkipped] = useState(0);
+  // Advanced options (5 Dec 2026, pi7 model, owner order).
+  const [stripMetadata, setStripMetadata] = useState(false);
+  const [grayscale, setGrayscale] = useState(false);
 
   function applyPreset(next: PdfCompressPreset): void {
     const p = PDF_COMPRESS_PRESETS[next];
@@ -121,11 +131,20 @@ export function PdfCompressorTool({
     setMaxDpi(p.maxDpi);
   }
 
-  // "Custom size" sits alongside the presets (owner order, 27 Nov 2026):
-  // picking it turns the target-size mode on and shows its inputs.
-  function applyCustomSize(): void {
-    setPreset('custom');
+  // Target-size presets (5 Dec 2026, pi7 model): picking one turns
+  // target mode on with that size. Target mode starts at the best
+  // quality (90%) and only steps down as far as the target forces.
+  function applyTargetPreset(value: number, unit: 'KB' | 'MB'): void {
+    setTargetValue(String(value));
+    setTargetUnit(unit);
     setTargetEnabled(true);
+    setPreset('custom');
+    setQuality(90);
+  }
+
+  function clearTarget(): void {
+    setTargetEnabled(false);
+    setTargetValue('');
   }
 
   function applyLevel(next: PdfCompressionLevel): void {
@@ -170,6 +189,8 @@ export function PdfCompressorTool({
         imageQuality: quality / 100,
         maxDpi,
         targetBytes: target,
+        stripMetadata,
+        grayscale,
       });
       setOriginalBytes(result.originalBytes);
       setNewBytes(result.newBytes);
@@ -209,6 +230,74 @@ export function PdfCompressorTool({
           onChange={(e) => handleFileChange(e.target.files?.[0] ?? null)}
         />
       </div>
+      {/* Target size (5 Dec 2026, pi7 model, owner order): always
+          visible at the top — the old "Custom size" chip hid it and
+          users could not find it. Pick a preset or type a size. */}
+      <div style={{ marginTop: 16 }}>
+        <p style={{ margin: '0 0 8px', fontSize: 15, fontWeight: 700, color: 'var(--heading)' }}>
+          {t({ bn: 'লক্ষ্য আকার', en: 'Target size' })}
+        </p>
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }} role="group" aria-label={t({ bn: 'লক্ষ্য আকার', en: 'Target size' })}>
+          <button
+            type="button"
+            style={chipStyle(!targetEnabled)}
+            aria-pressed={!targetEnabled}
+            onClick={clearTarget}
+          >
+            {t({ bn: 'লক্ষ্য ছাড়া', en: 'No target' })}
+          </button>
+          {(
+            [
+              { value: 100, unit: 'KB', labelBn: '১০০ KB', labelEn: '100 KB' },
+              { value: 200, unit: 'KB', labelBn: '২০০ KB', labelEn: '200 KB' },
+              { value: 300, unit: 'KB', labelBn: '৩০০ KB', labelEn: '300 KB' },
+              { value: 500, unit: 'KB', labelBn: '৫০০ KB', labelEn: '500 KB' },
+              { value: 1, unit: 'MB', labelBn: '১ MB', labelEn: '1 MB' },
+            ] as const
+          ).map((p) => (
+            <button
+              key={`${p.value}-${p.unit}`}
+              type="button"
+              style={chipStyle(targetEnabled && targetValue === String(p.value) && targetUnit === p.unit)}
+              aria-pressed={targetEnabled && targetValue === String(p.value) && targetUnit === p.unit}
+              onClick={() => applyTargetPreset(p.value, p.unit)}
+            >
+              {t({ bn: p.labelBn, en: p.labelEn })}
+            </button>
+          ))}
+        </div>
+        <div style={{ display: 'flex', gap: 8, marginTop: 10 }}>
+          <input
+            id="pdf-compress-target"
+            style={inputStyle}
+            type="number"
+            min="1"
+            inputMode="decimal"
+            value={targetValue}
+            onChange={(e) => {
+              setTargetValue(e.target.value);
+              if (e.target.value) setTargetEnabled(true);
+            }}
+            placeholder="500"
+            aria-label={t({ bn: 'লক্ষ্য আকার', en: 'Target size' })}
+          />
+          <select
+            style={{ ...inputStyle, maxWidth: 110 }}
+            value={targetUnit}
+            onChange={(e) => setTargetUnit(e.target.value as 'KB' | 'MB')}
+            aria-label={t({ bn: 'একক', en: 'Unit' })}
+          >
+            <option value="KB">KB</option>
+            <option value="MB">MB</option>
+          </select>
+        </div>
+        <p style={noteStyle}>
+          {t({
+            bn: 'লক্ষ্য দিলে টুলটি মান ধাপে ধাপে কমিয়ে লক্ষ্যে পৌঁছানোর চেষ্টা করে — সবচেয়ে ভালো মান থেকে শুরু করে, যতটুকু কমানো দরকার ততটুকুই কমায়। না পারলে সবচেয়ে ছোট সংস্করণটি দেয় ও জানিয়ে দেয়।',
+            en: 'With a target, the tool steps the quality down to try to hit it — starting from the best quality and lowering only as far as needed. If it cannot, it gives the smallest version and says so.',
+          })}
+        </p>
+      </div>
       {/* Customizable options (owner order, 27 Nov 2026). Defaults = Balanced / Web. */}
       <div style={{ marginTop: 16 }}>
         <p style={{ margin: '0 0 8px', fontSize: 15, fontWeight: 700, color: 'var(--heading)' }}>
@@ -226,15 +315,7 @@ export function PdfCompressorTool({
               {t({ bn: PDF_COMPRESS_PRESETS[p].labelBn, en: PDF_COMPRESS_PRESETS[p].labelEn })}
             </button>
           ))}
-          <button
-            type="button"
-            style={chipStyle(preset === 'custom' && targetEnabled)}
-            aria-pressed={preset === 'custom' && targetEnabled}
-            onClick={applyCustomSize}
-          >
-            {t({ bn: 'কাস্টম সাইজ', en: 'Custom size' })}
-          </button>
-          {preset === 'custom' && !targetEnabled ? (
+          {preset === 'custom' ? (
             <span style={{ alignSelf: 'center', fontSize: 14, color: 'var(--muted)' }}>
               {t({ bn: 'কাস্টম সেটিংস', en: 'Custom settings' })}
             </span>
@@ -303,40 +384,40 @@ export function PdfCompressorTool({
             {t({ bn: 'এর চেয়ে বড় ছবি ছোট করা হয়; ছোট ছবি বড় করা হয় না।', en: 'Larger images are shrunk to this; smaller images are never enlarged.' })}
           </p>
         </div>
-        <div>
-          {targetEnabled ? (
-            <>
-              <label style={labelStyle} htmlFor="pdf-compress-target">
-                {t({ bn: 'লক্ষ্য আকার', en: 'Target size' })}
-              </label>
-              <div style={{ display: 'flex', gap: 8 }}>
-                <input
-                  id="pdf-compress-target"
-                  style={inputStyle}
-                  type="number"
-                  min="1"
-                  inputMode="decimal"
-                  value={targetValue}
-                  onChange={(e) => setTargetValue(e.target.value)}
-                  placeholder="500"
-                  aria-label={t({ bn: 'লক্ষ্য আকার', en: 'Target size' })}
-                />
-                <select
-                  style={{ ...inputStyle, maxWidth: 110 }}
-                  value={targetUnit}
-                  onChange={(e) => setTargetUnit(e.target.value as 'KB' | 'MB')}
-                  aria-label={t({ bn: 'একক', en: 'Unit' })}
-                >
-                  <option value="KB">KB</option>
-                  <option value="MB">MB</option>
-                </select>
-              </div>
-            </>
-          ) : null}
-          <p style={noteStyle}>
-            {t({ bn: 'লক্ষ্য দিলে টুলটি মান ধাপে ধাপে কমিয়ে লক্ষ্যে পৌঁছানোর চেষ্টা করে। না পারলে সবচেয়ে ছোট সংস্করণটি দেয় ও জানিয়ে দেয়।', en: 'With a target, the tool steps the quality down to try to hit it. If it cannot, it gives the smallest version and says so.' })}
-          </p>
-        </div>
+      </div>
+      {/* Advanced options (5 Dec 2026, pi7 model, owner order). */}
+      <div style={{ marginTop: 16 }}>
+        <p style={{ margin: '0 0 8px', fontSize: 15, fontWeight: 700, color: 'var(--heading)' }}>
+          {t({ bn: 'উন্নত অপশন', en: 'Advanced options' })}
+        </p>
+        <label style={{ display: 'flex', gap: 8, alignItems: 'flex-start', fontSize: 14, lineHeight: 1.6, color: 'var(--heading)', cursor: 'pointer' }}>
+          <input
+            type="checkbox"
+            checked={stripMetadata}
+            onChange={(e) => setStripMetadata(e.target.checked)}
+            style={{ marginTop: 4 }}
+          />
+          <span>
+            {t({ bn: 'মেটাডেটা মুছুন', en: 'Strip metadata' })}
+            <span style={{ display: 'block', fontSize: 13, color: 'var(--muted)' }}>
+              {t({ bn: 'লেখক, শিরোনাম ও অন্যান্য তথ্য এবং পাতার ছোট ছবি (থাম্বনেইল) মুছে ফেলা হয়।', en: 'Removes author, title and other info, plus page thumbnails.' })}
+            </span>
+          </span>
+        </label>
+        <label style={{ display: 'flex', gap: 8, alignItems: 'flex-start', fontSize: 14, lineHeight: 1.6, color: 'var(--heading)', cursor: 'pointer', marginTop: 8 }}>
+          <input
+            type="checkbox"
+            checked={grayscale}
+            onChange={(e) => setGrayscale(e.target.checked)}
+            style={{ marginTop: 4 }}
+          />
+          <span>
+            {t({ bn: 'ছবি সাদা-কালো করুন', en: 'Convert images to grayscale' })}
+            <span style={{ display: 'block', fontSize: 13, color: 'var(--muted)' }}>
+              {t({ bn: 'রঙিন ছবি সাদা-কালো করে আকার আরও কমানো হয়।', en: 'Colour images become black-and-white, shrinking the file further.' })}
+            </span>
+          </span>
+        </label>
       </div>
       <div style={{ marginTop: 14 }}>
         <Button onClick={() => void handleCompress()} loading={busy} disabled={!file}>

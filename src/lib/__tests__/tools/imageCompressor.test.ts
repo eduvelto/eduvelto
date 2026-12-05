@@ -10,6 +10,7 @@ import {
   compressImage,
   computeTargetDimensions,
   assertImageFile,
+  imageTargetQualitySteps,
   type ImageDomDeps,
   type MinimalCanvas,
 } from '../../tools/imageCompressor';
@@ -149,5 +150,117 @@ describe('compressImage (fake-DOM wiring)', () => {
     await expect(
       compressImage(makeImageFile(), { outputType: 'image/gif' as 'image/jpeg' }, deps),
     ).rejects.toThrow(/outputType/);
+  });
+});
+
+/**
+ * Fake DOM deps whose output size depends on the encode quality and
+ * the canvas size — the shape real JPEG encoding has (higher quality
+ * and more pixels cost more bytes). Size = quality * w * h / 1000.
+ */
+function fakeDepsSized(
+  imageWidth: number,
+  imageHeight: number,
+  sizeFn: (quality: number, width: number, height: number) => number = (q, w, h) =>
+    Math.round((q * w * h) / 1000),
+): {
+  deps: ImageDomDeps;
+  toBlobArgs: Array<{ type?: string; quality?: number }>;
+} {
+  const toBlobArgs: Array<{ type?: string; quality?: number }> = [];
+  let canvasW = 0;
+  let canvasH = 0;
+  const fakeImg = {
+    naturalWidth: imageWidth,
+    naturalHeight: imageHeight,
+  } as unknown as HTMLImageElement;
+  const deps: ImageDomDeps = {
+    loadImage: () => Promise.resolve(fakeImg),
+    createCanvas: (width: number, height: number): MinimalCanvas => {
+      canvasW = width;
+      canvasH = height;
+      return {
+        width,
+        height,
+        getContext: () => ({
+          drawImage: () => {},
+        }),
+        toBlob: (callback: (blob: Blob | null) => void, type?: string, quality?: number) => {
+          toBlobArgs.push({ type, quality });
+          callback(
+            new Blob([new Uint8Array(sizeFn(quality ?? 0.8, canvasW, canvasH))], {
+              type: type ?? 'image/jpeg',
+            }),
+          );
+        },
+      };
+    },
+  };
+  return { deps, toBlobArgs };
+}
+
+describe('imageTargetQualitySteps', () => {
+  it('starts at the requested quality, then steps down in fine steps, max 6', () => {
+    expect(imageTargetQualitySteps(0.95)).toEqual([0.95, 0.9, 0.85, 0.8, 0.7, 0.6]);
+    expect(imageTargetQualitySteps(0.8)).toEqual([0.8, 0.7, 0.6, 0.5, 0.4, 0.3]);
+    expect(imageTargetQualitySteps(0.5)).toEqual([0.5, 0.4, 0.3, 0.2, 0.1]);
+    expect(imageTargetQualitySteps(0.1)).toEqual([0.1]);
+  });
+});
+
+describe('compressImage target-size mode', () => {
+  it('hits the target at the best quality that fits (1920x1440, target 2000 B)', async () => {
+    const { deps, toBlobArgs } = fakeDepsSized(4000, 3000);
+    // Ladder from 0.95: 2626, 2488, 2350, 2211, 1935 — hits at 0.7.
+    const result = await compressImage(makeImageFile(5000), { targetBytes: 2000 }, deps);
+    expect(result.targetMet).toBe(true);
+    expect(result.targetBytes).toBe(2000);
+    expect(result.newBytes).toBe(1935);
+    expect(result.attempts).toBe(5);
+    expect(toBlobArgs.map((a) => a.quality)).toEqual([0.95, 0.9, 0.85, 0.8, 0.7]);
+  });
+
+  it('steps dimensions down when quality alone cannot reach the target (target 1500 B)', async () => {
+    const { deps } = fakeDepsSized(4000, 3000);
+    // Quality ladder at 1920x1440 bottoms out at 1658 (q0.6); the
+    // 0.75x step (1440x1080, q0.7) gives 1089 and hits.
+    const result = await compressImage(makeImageFile(5000), { targetBytes: 1500 }, deps);
+    expect(result.targetMet).toBe(true);
+    expect(result.newBytes).toBe(1089);
+    expect(result.width).toBe(1440);
+    expect(result.height).toBe(1080);
+    expect(result.attempts).toBe(7);
+  });
+
+  it('reports targetMet false and delivers the smallest attempt when unreachable (target 100 B)', async () => {
+    const { deps } = fakeDepsSized(4000, 3000);
+    // Smallest attempt is the 0.5x step (960x720, q0.7) at 484 B.
+    const result = await compressImage(makeImageFile(5000), { targetBytes: 100 }, deps);
+    expect(result.targetMet).toBe(false);
+    expect(result.newBytes).toBe(484);
+    expect(result.width).toBe(960);
+    expect(result.height).toBe(720);
+    expect(result.attempts).toBe(8);
+  });
+
+  it('delivers the original untouched when it already fits the target', async () => {
+    const { deps, toBlobArgs } = fakeDepsSized(800, 600);
+    const file = makeImageFile(1000);
+    const result = await compressImage(file, { targetBytes: 2000 }, deps);
+    expect(result.targetMet).toBe(true);
+    expect(result.newBytes).toBe(1000);
+    expect(result.blob).toBe(file);
+    expect(result.attempts).toBe(0);
+    expect(toBlobArgs).toEqual([]);
+  });
+
+  it('delivers the original when every attempt would make it bigger', async () => {
+    const { deps } = fakeDepsSized(800, 600, () => 99999);
+    const file = makeImageFile(1000);
+    const result = await compressImage(file, { targetBytes: 500 }, deps);
+    expect(result.targetMet).toBe(false);
+    expect(result.newBytes).toBe(1000);
+    expect(result.blob).toBe(file);
+    expect(result.savedPercent).toBe(0);
   });
 });

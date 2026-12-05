@@ -17,6 +17,12 @@ export interface ImageCompressionOptions {
   quality?: number;
   /** Output format (default image/jpeg). */
   outputType?: 'image/jpeg' | 'image/webp' | 'image/png';
+  /** Target-size mode: try to get under this many bytes. Null = off.
+   *  In target mode the quality ladder starts at the best quality
+   *  (0.95, or the chosen quality when higher) and only steps down
+   *  as far as the target forces; when quality alone cannot reach
+   *  the target, the dimensions step down (0.75x, then 0.5x). */
+  targetBytes?: number | null;
 }
 
 export interface ImageCompressionResult {
@@ -32,6 +38,31 @@ export interface ImageCompressionResult {
   width: number;
   /** Output height in px. */
   height: number;
+  /** Target-size mode: true when the target was hit, false when it
+   *  was not, null when no target was set. */
+  targetMet: boolean | null;
+  /** The target in bytes (null when target-size mode is off). */
+  targetBytes: number | null;
+  /** How many encodes ran (1 without a target, 0 when the original
+   *  already met the target and was delivered untouched). */
+  attempts: number;
+}
+
+/**
+ * Quality ladder for target-size mode: start at the chosen quality,
+ * then step down in fine steps. At most 6 attempts — each attempt is
+ * a full canvas encode, so the ladder is short on purpose. Fine
+ * steps are what make the mode quality-preserving: the delivered
+ * image is the best-quality version that fits the target.
+ */
+export function imageTargetQualitySteps(startQuality: number): number[] {
+  const start = Math.min(1, Math.max(0.1, startQuality));
+  const steps: number[] = [start];
+  for (const q of [0.9, 0.85, 0.8, 0.7, 0.6, 0.5, 0.4, 0.3, 0.2, 0.1]) {
+    if (q < start) steps.push(q);
+    if (steps.length >= 6) break;
+  }
+  return steps;
 }
 
 /** Minimal canvas surface the image tools need (structural, injectable). */
@@ -121,6 +152,15 @@ function defaultCreateCanvas(width: number, height: number): MinimalCanvas {
 /**
  * Compress an image via canvas: downscale to `maxDimension` and export at
  * `quality`. Returns the real byte counts — no ratio is promised.
+ *
+ * Target-size mode (`targetBytes`): the quality ladder starts at the
+ * best quality (0.95, or the chosen quality when higher) and steps
+ * down only as far as the target forces; when quality alone cannot
+ * reach the target, the dimensions step down (0.75x, then 0.5x).
+ * The delivered image is the smallest attempt — or the ORIGINAL file
+ * when every attempt would make it bigger (a compressor must never
+ * deliver a bigger file). When the original already fits the target
+ * it is delivered untouched (attempts 0, target met).
  */
 export async function compressImage(
   file: Blob,
@@ -140,34 +180,135 @@ export async function compressImage(
   if (!SUPPORTED_OUTPUT_TYPES.has(outputType)) {
     throw new Error(`outputType must be image/jpeg, image/webp or image/png, got ${outputType}`);
   }
+  const targetBytes =
+    options.targetBytes !== undefined &&
+    options.targetBytes !== null &&
+    Number.isFinite(options.targetBytes) &&
+    options.targetBytes > 0
+      ? Math.floor(options.targetBytes)
+      : null;
 
   const loadImage = deps.loadImage ?? defaultLoadImage;
   const createCanvas = deps.createCanvas ?? defaultCreateCanvas;
   const img = await loadImage(file);
-  const { width, height } = computeTargetDimensions(img.naturalWidth, img.naturalHeight, maxDimension);
-  const canvas = createCanvas(width, height);
-  const ctx = canvas.getContext('2d');
-  if (!ctx) throw new Error('Could not get a 2d canvas context to draw this image');
-  ctx.drawImage(img, 0, 0, width, height);
-  const blob = await new Promise<Blob>((resolve, reject) => {
-    canvas.toBlob(
-      (result) =>
-        result ? resolve(result) : reject(new Error('Canvas export failed for this image')),
-      outputType,
-      quality,
-    );
-  });
   const originalBytes = file.size;
-  const newBytes = blob.size;
+  const naturalWidth = img.naturalWidth;
+  const naturalHeight = img.naturalHeight;
+
+  // The original already fits the target — deliver it untouched.
+  if (targetBytes !== null && originalBytes <= targetBytes) {
+    return {
+      blob: file,
+      originalBytes,
+      newBytes: originalBytes,
+      savedPercent: 0,
+      width: naturalWidth,
+      height: naturalHeight,
+      targetMet: true,
+      targetBytes,
+      attempts: 0,
+    };
+  }
+
+  const encode = async (width: number, height: number, q: number): Promise<Blob> => {
+    const canvas = createCanvas(width, height);
+    const ctx = canvas.getContext('2d');
+    if (!ctx) throw new Error('Could not get a 2d canvas context to draw this image');
+    ctx.drawImage(img, 0, 0, width, height);
+    return new Promise<Blob>((resolve, reject) => {
+      canvas.toBlob(
+        (result) =>
+          result ? resolve(result) : reject(new Error('Canvas export failed for this image')),
+        outputType,
+        q,
+      );
+    });
+  };
+
+  const savedPercentOf = (newBytes: number): number =>
+    newBytes >= originalBytes
+      ? 0
+      : Math.round(((originalBytes - newBytes) / originalBytes) * 1000) / 10;
+
+  // No target: one encode, exactly as before.
+  if (targetBytes === null) {
+    const { width, height } = computeTargetDimensions(naturalWidth, naturalHeight, maxDimension);
+    const blob = await encode(width, height, quality);
+    return {
+      blob,
+      originalBytes,
+      newBytes: blob.size,
+      savedPercent: savedPercentOf(blob.size),
+      width,
+      height,
+      targetMet: null,
+      targetBytes: null,
+      attempts: 1,
+    };
+  }
+
+  // Target mode: best quality first, then step down; dimensions only
+  // when quality alone cannot reach the target. PNG ignores quality,
+  // so its ladder is a single attempt per size.
+  const startQuality = Math.min(1, Math.max(quality, 0.95));
+  const qualities =
+    outputType === 'image/png' ? [quality] : imageTargetQualitySteps(startQuality);
+  let best: { blob: Blob; width: number; height: number } | null = null;
+  let attempts = 0;
+  const baseDims = computeTargetDimensions(naturalWidth, naturalHeight, maxDimension);
+  for (const q of qualities) {
+    attempts += 1;
+    const blob = await encode(baseDims.width, baseDims.height, q);
+    if (best === null || blob.size < best.blob.size) {
+      best = { blob, width: baseDims.width, height: baseDims.height };
+    }
+    if (blob.size <= targetBytes) break;
+  }
+  if (best !== null && best.blob.size > targetBytes) {
+    for (const scale of [0.75, 0.5]) {
+      const dims = computeTargetDimensions(
+        naturalWidth,
+        naturalHeight,
+        Math.max(1, Math.floor(maxDimension * scale)),
+      );
+      const stepQualities = outputType === 'image/png' ? [quality] : [0.7];
+      for (const q of stepQualities) {
+        attempts += 1;
+        const blob = await encode(dims.width, dims.height, q);
+        if (best === null || blob.size < best.blob.size) {
+          best = { blob, width: dims.width, height: dims.height };
+        }
+        if (blob.size <= targetBytes) break;
+      }
+      if (best !== null && best.blob.size <= targetBytes) break;
+    }
+  }
+
+  if (best === null) throw new Error('Compression produced no output');
+  const winner = best;
+  // Never deliver a bigger file than the input.
+  if (winner.blob.size >= originalBytes) {
+    return {
+      blob: file,
+      originalBytes,
+      newBytes: originalBytes,
+      savedPercent: 0,
+      width: naturalWidth,
+      height: naturalHeight,
+      targetMet: false,
+      targetBytes,
+      attempts,
+    };
+  }
   return {
-    blob,
+    blob: winner.blob,
     originalBytes,
-    newBytes,
-    savedPercent:
-      newBytes >= originalBytes
-        ? 0
-        : Math.round(((originalBytes - newBytes) / originalBytes) * 1000) / 10,
-    width,
-    height,
+    newBytes: winner.blob.size,
+    savedPercent: savedPercentOf(winner.blob.size),
+    width: winner.width,
+    height: winner.height,
+    targetMet: winner.blob.size <= targetBytes,
+    targetBytes,
+    attempts,
   };
 }

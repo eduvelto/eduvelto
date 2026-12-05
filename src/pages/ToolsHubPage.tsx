@@ -87,22 +87,9 @@ export default function ToolsHubPage() {
           boxShadow: 'var(--shadow-md)',
         }}
       >
-        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 10, marginBottom: 10 }}>
-          <span
-            style={{
-              border: '1px solid rgba(255,255,255,0.45)',
-              color: '#fff',
-              fontSize: 13,
-              borderRadius: 999,
-              padding: '4px 12px',
-            }}
-          >
-            {t({
-              bn: '১০০% ফ্রি • ব্রাউজারেই চলে • কোনো আপলোড নয়',
-              en: '100% free • runs in your browser • nothing uploaded',
-            })}
-          </span>
-        </div>
+        {/* 5 Dec 2026, owner order (screenshot of /bn/tools): the
+            "১০০% ফ্রি • ব্রাউজারেই চলে • কোনো আপলোড নয়" pill is
+            removed — the hero starts cleanly at the heading. */}
         <h1
           id="tools-hub-title"
           style={{ fontFamily: 'var(--font-head)', fontSize: 30, fontWeight: 700, margin: '0 0 8px', lineHeight: 1.3, color: '#fff' }}

@@ -68,6 +68,14 @@ describe('ImageCompressorTool rendered HTML', () => {
     expect(html).toContain('আউটপুট ধরন');
     expect(html).toContain('ছোট করুন');
     expect(html).toContain('আপলোড হয় না');
+    // Target size is always visible (5 Dec 2026, pi7 model):
+    // preset chips + the number/unit inputs render by default.
+    expect(html).toContain('লক্ষ্য আকার');
+    expect(html).toContain('id="img-compress-target"');
+    expect(html).toContain('লক্ষ্য ছাড়া');
+    expect(html).toContain('২০০ KB');
+    expect(html).toContain('৫০০ KB');
+    expect(html).toContain('লক্ষ্য দিলে টুলটি মান ধাপে ধাপে কমিয়ে');
   });
 
   it('empty state shows no download link, preview or result', async () => {
@@ -87,6 +95,10 @@ describe('ImageCompressorTool rendered HTML', () => {
     expect(html).toContain('Longest side');
     expect(html).toContain('Output format');
     expect(html).not.toContain('ছবি ছোট করুন');
+    expect(html).toContain('Target size');
+    expect(html).toContain('id="img-compress-target"');
+    expect(html).toContain('No target');
+    expect(html).toContain('200 KB');
   });
 });
 

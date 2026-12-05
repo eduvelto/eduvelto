@@ -9,9 +9,12 @@
 //      the sales gate stays OFF. (28 Nov 2026 completeness audit:
 //      the old "coming soon" chips are removed.)
 //  (2) WALL + NUMBER: the Supporters Wall shows REAL donors from
-//      the donations collection (never invented names/amounts),
-//      and the donation number / WhatsApp number link are NEVER
-//      visible to visitors — payment goes via the branded
+//      the donations collection (never invented names/amounts).
+//      The donation number is shown directly on the support page
+//      + modal with a Copy button (owner orders 27 Nov + 5 Dec
+//      2026) — but NEVER as a literal in component source (it
+//      comes from lib/donations.ts data only), and no raw wa.me
+//      link is ever rendered — WhatsApp goes via the branded
 //      eduvelto.com/whatsapp redirect only.
 // Source-level assertions (same pattern as HomeHubs.test.tsx):
 // the pages pull in router + Firestore imports, so the rendered
@@ -108,15 +111,16 @@ describe('Supporters Wall — real donors only', () => {
   });
 });
 
-describe('donation number — never in source, modal shows it on owner order', () => {
-  // Rule as of 27 Nov 2026 20:43 (owner order): the numbers must
-  // never appear as LITERALS in visitor-facing component source
-  // (they come from lib/donations.ts data only), and the FULL
-  // support page still hides them. EXCEPTION: the support modal
-  // (compact) shows the bKash/Nagad number directly with a Copy
-  // Number button, and a "পেমেন্ট করে WhatsApp-এ জানান" button
-  // below — the owner explicitly ordered that. Bank Transfer was
-  // NOT added (owner dropped it 20:48); no bank number is in code.
+describe('donation number — never in source, page + modal show it on owner order', () => {
+  // Rule as of 5 Dec 2026 (owner orders 27 Nov 20:43 for the modal,
+  // 5 Dec for the full page): the numbers must never appear as
+  // LITERALS in visitor-facing component source (they come from
+  // lib/donations.ts data only). The support modal (compact) AND
+  // the full support page show the bKash/Nagad number directly
+  // with a Copy Number button, and a "পেমেন্ট করে WhatsApp-এ
+  // জানান" button below — the owner explicitly ordered both.
+  // Bank Transfer was NOT added (owner dropped it 20:48); no bank
+  // number is in code.
   it('no visitor-facing component contains the numbers or a raw wa.me link', () => {
     for (const src of [SUPPORT_SRC, METHODS_SRC, CARD_SRC, STORE_SRC]) {
       for (const hidden of HIDDEN) {
@@ -139,5 +143,15 @@ describe('donation number — never in source, modal shows it on owner order', (
     expect(METHODS_SRC).toContain('<CopyNumberButton number={method.number} />');
     expect(METHODS_SRC).toContain('পেমেন্ট করে WhatsApp-এ জানান');
     expect(METHODS_SRC).toContain('Personal • Send Money');
+  });
+
+  it('the full support page shows the number directly with copy (owner order 5 Dec 2026)', () => {
+    // The full-page card renders the number from lib data
+    // ({method.number}), never a literal — the literal guard above
+    // still applies. The page keeps the branded /whatsapp link.
+    expect(METHODS_SRC).toContain('{method.number}');
+    expect(METHODS_SRC).toContain('<CopyNumberButton number={method.number} />');
+    expect(METHODS_SRC).toContain('to="/whatsapp"');
+    expect(SUPPORT_SRC).toContain('নিচে দেওয়া বিকাশ/নগদ নম্বরে Send Money করুন');
   });
 });

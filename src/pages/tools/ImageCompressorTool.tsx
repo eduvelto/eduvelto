@@ -84,6 +84,18 @@ const previewStyle: CSSProperties = {
   border: '1px solid var(--line)',
 };
 
+const chipStyle = (active: boolean): CSSProperties => ({
+  minHeight: 40,
+  padding: '8px 14px',
+  borderRadius: 999,
+  border: '1px solid var(--teal)',
+  background: active ? 'var(--teal)' : 'var(--card)',
+  color: active ? '#fff' : 'var(--teal-text)',
+  fontSize: 14,
+  fontWeight: 600,
+  cursor: 'pointer',
+});
+
 function fmtBytes(n: number): string {
   if (n < 1024) return `${n} B`;
   if (n < 1024 * 1024) return `${(n / 1024).toFixed(1)} KB`;
@@ -144,10 +156,34 @@ export function ImageCompressorTool() {
   const [newBytes, setNewBytes] = useState(0);
   const [savedPercent, setSavedPercent] = useState(0);
   const [resultDims, setResultDims] = useState<{ width: number; height: number } | null>(null);
+  // Target-size mode (5 Dec 2026, pi7 model, owner order): the user
+  // names the KB they need; the tool starts at the best quality and
+  // only steps down as far as the target forces.
+  const [targetEnabled, setTargetEnabled] = useState(false);
+  const [targetValue, setTargetValue] = useState('');
+  const [targetUnit, setTargetUnit] = useState<'KB' | 'MB'>('KB');
+  const [targetMet, setTargetMet] = useState<boolean | null>(null);
+  const [targetBytes, setTargetBytes] = useState<number | null>(null);
+
+  function applyTargetPreset(value: number, unit: 'KB' | 'MB'): void {
+    setTargetValue(String(value));
+    setTargetUnit(unit);
+    setTargetEnabled(true);
+    // Target mode starts at the best quality and only steps down as
+    // far as the target forces (quality-preserving ladder).
+    setQuality('0.95');
+  }
+
+  function clearTarget(): void {
+    setTargetEnabled(false);
+    setTargetValue('');
+  }
 
   function handleFileChange(next: File | null): void {
     setResultUrl(null);
     setResultDims(null);
+    setTargetMet(null);
+    setTargetBytes(null);
     setError(null);
     if (!next) {
       setFile(null);
@@ -174,13 +210,20 @@ export function ImageCompressorTool() {
     setError(null);
     setResultUrl(null);
     setResultDims(null);
+    setTargetMet(null);
     try {
+      const value = Number(targetValue);
+      const target =
+        targetEnabled && Number.isFinite(value) && value > 0
+          ? Math.floor(value * (targetUnit === 'MB' ? 1024 * 1024 : 1024))
+          : null;
       const result = await compressImage(
         file,
         {
           quality: Number(quality),
           maxDimension: Number(maxDimension),
           outputType,
+          targetBytes: target,
         },
         realImageDeps(),
       );
@@ -188,6 +231,8 @@ export function ImageCompressorTool() {
       setNewBytes(result.newBytes);
       setSavedPercent(result.savedPercent);
       setResultDims({ width: result.width, height: result.height });
+      setTargetMet(result.targetMet);
+      setTargetBytes(result.targetBytes);
       setResultUrl(URL.createObjectURL(result.blob));
     } catch {
       setError('failed');
@@ -209,6 +254,73 @@ export function ImageCompressorTool() {
           en: 'Shrink an image and convert it to JPG/WebP. The image stays on your device and is never uploaded.',
         })}
       </p>
+      {/* Target size (5 Dec 2026, pi7 model, owner order): always
+          visible — the user names the KB they need. */}
+      <div style={{ marginBottom: 14 }}>
+        <p style={{ margin: '0 0 8px', fontSize: 15, fontWeight: 700, color: 'var(--heading)' }}>
+          {t({ bn: 'লক্ষ্য আকার', en: 'Target size' })}
+        </p>
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }} role="group" aria-label={t({ bn: 'লক্ষ্য আকার', en: 'Target size' })}>
+          <button
+            type="button"
+            style={chipStyle(!targetEnabled)}
+            aria-pressed={!targetEnabled}
+            onClick={clearTarget}
+          >
+            {t({ bn: 'লক্ষ্য ছাড়া', en: 'No target' })}
+          </button>
+          {(
+            [
+              { value: 100, unit: 'KB', labelBn: '১০০ KB', labelEn: '100 KB' },
+              { value: 200, unit: 'KB', labelBn: '২০০ KB', labelEn: '200 KB' },
+              { value: 300, unit: 'KB', labelBn: '৩০০ KB', labelEn: '300 KB' },
+              { value: 500, unit: 'KB', labelBn: '৫০০ KB', labelEn: '500 KB' },
+              { value: 1, unit: 'MB', labelBn: '১ MB', labelEn: '1 MB' },
+            ] as const
+          ).map((p) => (
+            <button
+              key={`${p.value}-${p.unit}`}
+              type="button"
+              style={chipStyle(targetEnabled && targetValue === String(p.value) && targetUnit === p.unit)}
+              aria-pressed={targetEnabled && targetValue === String(p.value) && targetUnit === p.unit}
+              onClick={() => applyTargetPreset(p.value, p.unit)}
+            >
+              {t({ bn: p.labelBn, en: p.labelEn })}
+            </button>
+          ))}
+        </div>
+        <div style={{ display: 'flex', gap: 8, marginTop: 10 }}>
+          <input
+            id="img-compress-target"
+            style={inputStyle}
+            type="number"
+            min="1"
+            inputMode="decimal"
+            value={targetValue}
+            onChange={(e) => {
+              setTargetValue(e.target.value);
+              if (e.target.value) setTargetEnabled(true);
+            }}
+            placeholder="200"
+            aria-label={t({ bn: 'লক্ষ্য আকার', en: 'Target size' })}
+          />
+          <select
+            style={{ ...inputStyle, maxWidth: 110 }}
+            value={targetUnit}
+            onChange={(e) => setTargetUnit(e.target.value as 'KB' | 'MB')}
+            aria-label={t({ bn: 'একক', en: 'Unit' })}
+          >
+            <option value="KB">KB</option>
+            <option value="MB">MB</option>
+          </select>
+        </div>
+        <p style={noteStyle}>
+          {t({
+            bn: 'লক্ষ্য দিলে টুলটি মান ধাপে ধাপে কমিয়ে লক্ষ্যে পৌঁছানোর চেষ্টা করে — সবচেয়ে ভালো মান থেকে শুরু করে, যতটুকু কমানো দরকার ততটুকুই কমায়। না পারলে সবচেয়ে ছোট সংস্করণটি দেয় ও জানিয়ে দেয়।',
+            en: 'With a target, the tool steps the quality down to try to hit it — starting from the best quality and lowering only as far as needed. If it cannot, it gives the smallest version and says so.',
+          })}
+        </p>
+      </div>
       <div style={gridStyle}>
         <div>
           <label style={labelStyle} htmlFor="img-compress-file">
@@ -307,6 +419,22 @@ export function ImageCompressorTool() {
               ? ` · ${t({ bn: 'সাশ্রয়: ', en: 'Saved: ' })}${savedPercent}%`
               : ` · ${t({ bn: 'আর ছোট হয়নি', en: 'No bytes saved' })}`}
           </p>
+          {targetMet === false && targetBytes !== null ? (
+            <p style={{ margin: '0 0 6px', fontSize: 15, color: 'var(--danger, #b42318)' }}>
+              {t({
+                bn: `লক্ষ্য আকার ${fmtBytes(targetBytes)}-এর নিচে নামানো যায়নি — ${fmtBytes(newBytes)} পাওয়া গেছে, এটাই সবচেয়ে ছোট সংস্করণ।`,
+                en: `The target size of ${fmtBytes(targetBytes)} could not be reached — ${fmtBytes(newBytes)} is the smallest version we could make.`,
+              })}
+            </p>
+          ) : null}
+          {targetMet === true && targetBytes !== null ? (
+            <p style={{ margin: '0 0 6px', fontSize: 15 }}>
+              {t({
+                bn: `লক্ষ্য আকার ${fmtBytes(targetBytes)} অর্জিত হয়েছে।`,
+                en: `Target size of ${fmtBytes(targetBytes)} reached.`,
+              })}
+            </p>
+          ) : null}
           <img src={resultUrl} alt={t({ bn: 'ছোট করা ছবির প্রিভিউ', en: 'Preview of the compressed image' })} style={previewStyle} />
           <a ref={downloadRef} href={resultUrl} download={outputType === 'image/png' ? 'compressed.png' : outputType === 'image/webp' ? 'compressed.webp' : 'compressed.jpg'} style={{ display: 'none' }} aria-hidden="true" tabIndex={-1} />
           {/* Ads rollout B3 (27 Nov 2026): this image download goes through RewardedAdButton (15s) — Free Download is live, the 15s Unlock stays disabled until AdSense approval (never a fake timer). */}

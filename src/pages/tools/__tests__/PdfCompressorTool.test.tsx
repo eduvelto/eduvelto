@@ -6,14 +6,15 @@
 // the empty state shows no download link and no bogus before/after
 // sizes. The async compress logic is covered by the pdfCompressor
 // logic tests; this file covers the UI wiring only — including the
-// "Custom size" chip (owner order, 27 Nov 2026): it renders visibly
-// alongside the presets in both languages, the target inputs stay
-// hidden until it is picked, and the target-visible state (the exact
-// state the chip's click handler sets, rendered here via the
-// component's initialTargetEnabled entry point) shows the number
-// field + KB/MB selector. There is no jsdom in this repo, so the
-// click itself is not simulated; the engine's honest target-met /
-// target-missed states are covered by pdfCompressor.test.ts.
+// target-size section (5 Dec 2026, pi7 model, owner order): it is
+// ALWAYS visible at the top with 100/200/300/500 KB + 1 MB preset
+// chips and a custom KB/MB input — the old "Custom size" chip hid
+// it and users could not find it. The target-enabled state (the
+// state a preset chip's click handler sets, rendered here via the
+// component's initialTargetEnabled entry point) shows the same
+// number field + KB/MB selector. There is no jsdom in this repo, so
+// the click itself is not simulated; the engine's honest target-met
+// / target-missed states are covered by pdfCompressor.test.ts.
 
 import { describe, expect, it, vi } from 'vitest';
 import { renderToString } from 'react-dom/server';
@@ -75,38 +76,45 @@ describe('PdfCompressorTool rendered HTML', () => {
     expect(html).toContain('কমপ্রেশন লেভেল');
     expect(html).toContain('id="pdf-compress-quality"');
     expect(html).toContain('id="pdf-compress-dpi"');
-    // "Custom size" sits visibly alongside the presets — not behind a
-    // toggle — and the target inputs stay hidden until it is picked.
+    // Target size is ALWAYS visible at the top (5 Dec 2026, pi7
+    // model): preset chips + the number/unit inputs render in the
+    // default state — the old "Custom size" chip that hid them is gone.
     expect(html).toContain('ইমেইল (সবচেয়ে ছোট)');
     expect(html).toContain('ওয়েব');
     expect(html).toContain('প্রিন্ট মান');
-    expect(html).toContain('কাস্টম সাইজ');
-    expect(html).not.toContain('id="pdf-compress-target"');
+    expect(html).not.toContain('কাস্টম সাইজ');
+    expect(html).toContain('লক্ষ্য আকার');
+    expect(html).toContain('id="pdf-compress-target"');
+    expect(html).toContain('লক্ষ্য ছাড়া');
+    expect(html).toContain('২০০ KB');
+    expect(html).toContain('৫০০ KB');
     expect(html).toContain('লক্ষ্য দিলে টুলটি মান ধাপে ধাপে কমিয়ে');
+    // Advanced options render with the form.
+    expect(html).toContain('উন্নত অপশন');
+    expect(html).toContain('মেটাডেটা মুছুন');
+    expect(html).toContain('সাদা-কালো');
     expect(html).toContain('value="70"');
     expect(html).toContain('value="150"');
   });
 
-  it('shows the target number + unit inputs in the Custom-size state (Bangla)', async () => {
+  it('shows the target number + unit inputs in the target-enabled state (Bangla)', async () => {
     const html = await renderTool(undefined, true);
-    expect(html).toContain('কাস্টম সাইজ');
+    expect(html).toContain('লক্ষ্য আকার');
     expect(html).toContain('id="pdf-compress-target"');
     expect(html).toContain('type="number"');
     expect(html).toContain('placeholder="500"');
     expect(html).toContain('>KB<');
     expect(html).toContain('>MB<');
-    expect(html).toContain('লক্ষ্য আকার');
   });
 
-  it('shows the target number + unit inputs in the Custom-size state (English)', async () => {
+  it('shows the target number + unit inputs in the target-enabled state (English)', async () => {
     const html = await renderTool('en', true);
-    expect(html).toContain('Custom size');
+    expect(html).toContain('Target size');
     expect(html).toContain('id="pdf-compress-target"');
     expect(html).toContain('type="number"');
     expect(html).toContain('placeholder="500"');
     expect(html).toContain('>KB<');
     expect(html).toContain('>MB<');
-    expect(html).toContain('Target size');
   });
 
   it('empty state shows no download link and no result', async () => {
@@ -126,12 +134,18 @@ describe('PdfCompressorTool rendered HTML', () => {
     expect(html).toContain('Compression level');
     expect(html).toContain('Image quality');
     expect(html).toContain('Max image resolution');
-    // "Custom size" sits visibly alongside the presets — not behind a
-    // toggle — and the target inputs stay hidden until it is picked.
+    // Target size is always visible (5 Dec 2026, pi7 model) — the
+    // old "Custom size" chip that hid it is gone.
     expect(html).toContain('Email (smallest)');
     expect(html).toContain('Web');
     expect(html).toContain('Print quality');
-    expect(html).toContain('Custom size');
-    expect(html).not.toContain('id="pdf-compress-target"');
+    expect(html).not.toContain('Custom size');
+    expect(html).toContain('Target size');
+    expect(html).toContain('id="pdf-compress-target"');
+    expect(html).toContain('No target');
+    expect(html).toContain('200 KB');
+    expect(html).toContain('Advanced options');
+    expect(html).toContain('Strip metadata');
+    expect(html).toContain('grayscale');
   });
 });

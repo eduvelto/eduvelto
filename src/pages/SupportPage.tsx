@@ -42,16 +42,12 @@ export default function SupportPage() {
       <ol style={{ lineHeight: 1.9, paddingLeft: 20 }}>
         <li>
           {t({
-            bn: 'WhatsApp-এ মেসেজ করুন — পেমেন্টের বিকাশ/নগদ নম্বর সেখানে জানিয়ে দেওয়া হবে। ',
-            en: 'Message on WhatsApp — the bKash/Nagad payment number will be shared there. ',
+            bn: 'নিচে দেওয়া বিকাশ/নগদ নম্বরে Send Money করুন — নম্বরটি কপি বাটনে কপি করা যায়। ',
+            en: 'Send Money to the bKash/Nagad number shown below — the Copy button copies it. ',
           })}
           <Link to="/whatsapp" style={{ fontWeight: 700 }}>
-            {t({ bn: 'WhatsApp-এ যান', en: 'Go to WhatsApp' })}
+            {t({ bn: 'পেমেন্ট করে WhatsApp-এ জানান', en: 'Let us know on WhatsApp after paying' })}
           </Link>
-          {t({
-            bn: ' — তারপর আপনার সুবিধামতো টাকা পাঠান (Send Money)।',
-            en: ' — then send any amount you like (Send Money).',
-          })}
         </li>
         <li>
           {t({

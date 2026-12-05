@@ -14,6 +14,17 @@
  *    real savings come from on image-heavy files — the plain re-save
  *    above barely moves them (owner's file: 4.71 MB -> 4.70 MB).
  *
+ * Target-size mode (5 Dec 2026, pi7-model rebuild, owner order):
+ * the user names the KB they need and the tool steps the JPEG quality
+ * down in fine steps from the chosen quality (best quality first —
+ * the ladder only goes as low as the target forces), so the delivered
+ * file is the best-quality version that fits the target. Advanced
+ * options: strip metadata (info dict + page thumbnails) and convert
+ * embedded images to grayscale. NOT built (not feasible in-browser
+ * with pdf-lib): removing embedded fonts (un-embedding breaks text
+ * rendering) and shrinking oversized pages (content-stream matrix
+ * transforms break annotations/links) — the UI never promises them.
+ *
  * Honesty rules: the result always reports the real byte counts, never
  * a promised ratio. If compression would make the file BIGGER, the
  * ORIGINAL file is returned (savedPercent 0) — a compressor must never
@@ -117,16 +128,18 @@ export function presetSettings(preset: PdfCompressPreset): PdfCompressSettings {
 
 /**
  * Quality ladder for target-size mode: start at the chosen quality,
- * then step down. At most 4 attempts — each attempt re-runs the whole
- * compression, so the ladder is short on purpose.
+ * then step down in fine 0.1 steps (0.85 rounds to the 0.8 rung).
+ * At most 6 attempts — each attempt re-runs the whole compression,
+ * so the ladder is short on purpose. Fine steps are what make the
+ * mode quality-preserving: the delivered file is the best-quality
+ * version that fits the target, not a jump from 0.7 straight to 0.45.
  */
 export function targetQualitySteps(startQuality: number): number[] {
   const start = clampQuality(startQuality);
-  const ladder = [start, 0.6, 0.45, 0.3, 0.2, 0.1];
-  const steps: number[] = [];
-  for (const q of ladder) {
-    if (q <= start && !steps.includes(q)) steps.push(q);
-    if (steps.length >= 4) break;
+  const steps: number[] = [start];
+  for (const q of [0.9, 0.8, 0.7, 0.6, 0.5, 0.4, 0.3, 0.2, 0.1]) {
+    if (q < start) steps.push(q);
+    if (steps.length >= 6) break;
   }
   return steps;
 }
@@ -139,6 +152,12 @@ export interface PdfCompressOptions {
   maxDpi?: number;
   /** Target-size mode: try to get under this many bytes. Null = off. */
   targetBytes?: number | null;
+  /** Advanced option: clear the info dict (title/author/…) and drop
+   *  page thumbnails. Default false (metadata survives). */
+  stripMetadata?: boolean;
+  /** Advanced option: re-encode embedded images as grayscale.
+   *  Default false. */
+  grayscale?: boolean;
 }
 
 export interface PdfCompressionResult {
@@ -213,13 +232,30 @@ function canvasToJpegBytes(canvas: HTMLCanvasElement, quality: number): Promise<
   });
 }
 
-function drawToCanvas(source: CanvasImageSource, width: number, height: number): HTMLCanvasElement {
+function drawToCanvas(
+  source: CanvasImageSource,
+  width: number,
+  height: number,
+  grayscale = false,
+): HTMLCanvasElement {
   const canvas = document.createElement('canvas');
   canvas.width = width;
   canvas.height = height;
   const ctx = canvas.getContext('2d');
   if (!ctx) throw new Error('Canvas is unavailable in this browser');
   ctx.drawImage(source, 0, 0, width, height);
+  if (grayscale) {
+    // Luminance desaturation on the drawn pixels (Rec. 601 weights).
+    const imageData = ctx.getImageData(0, 0, width, height);
+    const d = imageData.data;
+    for (let i = 0; i < d.length; i += 4) {
+      const v = Math.round(0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]);
+      d[i] = v;
+      d[i + 1] = v;
+      d[i + 2] = v;
+    }
+    ctx.putImageData(imageData, 0, 0);
+  }
   return canvas;
 }
 
@@ -240,6 +276,7 @@ async function imagePass(
   pdfLib: PdfLib,
   quality: number,
   maxDpi: number,
+  grayscale = false,
 ): Promise<ImagePassCounts> {
   const { PDFName, PDFDict, PDFRawStream, PDFNumber, PDFArray, decodePDFRawStream } = pdfLib;
   let processed = 0;
@@ -319,7 +356,7 @@ async function imagePass(
             new Blob([jpegBytes as BlobPart], { type: 'image/jpeg' }),
           );
           try {
-            canvas = drawToCanvas(bitmap, target.width, target.height);
+            canvas = drawToCanvas(bitmap, target.width, target.height, grayscale);
           } finally {
             bitmap.close();
           }
@@ -373,7 +410,7 @@ async function imagePass(
             }
           }
           fullCtx.putImageData(imageData, 0, 0);
-          canvas = drawToCanvas(full, target.width, target.height);
+          canvas = drawToCanvas(full, target.width, target.height, grayscale);
         }
 
         const jpegBytes = await canvasToJpegBytes(canvas, quality);
@@ -421,26 +458,65 @@ function copyInfoDict(
   }
 }
 
+/** Clear the info dict and drop page thumbnails (advanced option).
+ *  Best-effort: a failure here must not break compression. */
+function stripDocumentMetadata(
+  doc: Awaited<ReturnType<PdfLib['PDFDocument']['load']>>,
+  pdfLib: PdfLib,
+): void {
+  try {
+    doc.setTitle('');
+    doc.setAuthor('');
+    doc.setSubject('');
+    doc.setKeywords([]);
+    doc.setCreator('');
+    doc.setProducer('');
+    for (const page of doc.getPages()) {
+      try {
+        page.node.delete(pdfLib.PDFName.of('Thumb'));
+      } catch {
+        // One stubborn page must not break the strip.
+      }
+    }
+  } catch {
+    // Metadata is best-effort; a failure here must not break compression.
+  }
+}
+
 interface CompressOnceResult {
   blob: Blob;
   imagesProcessed: number;
   imagesSkipped: number;
 }
 
+interface AdvancedCompressOptions {
+  stripMetadata: boolean;
+  grayscale: boolean;
+}
+
 async function compressOnce(
   pdfBytes: Uint8Array,
   settings: PdfCompressSettings,
   pdfLib: PdfLib,
+  advanced: AdvancedCompressOptions = { stripMetadata: false, grayscale: false },
 ): Promise<CompressOnceResult> {
   const { PDFDocument } = pdfLib;
   const doc = await PDFDocument.load(pdfBytes);
   let imagesProcessed = 0;
   let imagesSkipped = 0;
 
+  if (advanced.stripMetadata) stripDocumentMetadata(doc, pdfLib);
+
   // Image pass only when it can actually run and cannot break a form.
   if (canvasAvailable() && !hasAcroForm(doc, pdfLib)) {
     try {
-      const counts = await imagePass(doc, pdfLib, settings.imageQuality, settings.maxDpi);
+      const counts = await imagePass(
+        doc,
+        pdfLib,
+        settings.imageQuality,
+        settings.maxDpi,
+        advanced.grayscale,
+      );
       imagesProcessed = counts.processed;
       imagesSkipped = counts.skipped;
     } catch {
@@ -449,17 +525,20 @@ async function compressOnce(
     }
   }
 
+  // updateMetadata:false when stripping, so pdf-lib's save() does not
+  // re-add Producer/Creator/dates to the info dict it just cleared.
+  const saveOptions = { useObjectStreams: true, updateMetadata: !advanced.stripMetadata };
   let bytes: Uint8Array;
   if (imagesProcessed > 0) {
     // Rebuild so the replaced (orphaned) images are dropped — pdf-lib's
     // save() keeps unreferenced objects, so an in-place save would grow.
     const fresh = await PDFDocument.create();
-    copyInfoDict(doc, fresh);
+    if (!advanced.stripMetadata) copyInfoDict(doc, fresh);
     const copied = await fresh.copyPages(doc, doc.getPageIndices());
     copied.forEach((page) => fresh.addPage(page));
-    bytes = await fresh.save({ useObjectStreams: true });
+    bytes = await fresh.save(saveOptions);
   } else {
-    bytes = await doc.save({ useObjectStreams: true });
+    bytes = await doc.save(saveOptions);
   }
   return {
     blob: new Blob([bytes as BlobPart], { type: 'application/pdf' }),
@@ -505,11 +584,15 @@ export async function compressPdf(pdf: Blob, options: PdfCompressOptions = {}): 
   }
 
   const qualities = targetBytes === null ? [settings.imageQuality] : targetQualitySteps(settings.imageQuality);
+  const advanced: AdvancedCompressOptions = {
+    stripMetadata: options.stripMetadata === true,
+    grayscale: options.grayscale === true,
+  };
   let best: CompressOnceResult | null = null;
   let attempts = 0;
   for (const quality of qualities) {
     attempts += 1;
-    const attempt = await compressOnce(pdfBytes, { ...settings, imageQuality: quality }, pdfLib);
+    const attempt = await compressOnce(pdfBytes, { ...settings, imageQuality: quality }, pdfLib, advanced);
     if (!best || attempt.blob.size < best.blob.size) best = attempt;
     if (targetBytes !== null && attempt.blob.size <= targetBytes) break;
   }

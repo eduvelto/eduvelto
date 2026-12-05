@@ -14,11 +14,12 @@
 //   from the modal. Bank Transfer was NOT added — the owner dropped
 //   it 20:48 after the public-number risk discussion, so NO bank
 //   account number ever entered the code.
-// - The FULL /support page (non-compact) keeps the Day 6 behavior:
-//   no number rendered, payment via the /whatsapp redirect — and
-//   since 28 Nov 2026 (completeness audit) it also shows bKash /
-//   Nagad only: the Rocket / Bank Transfer cards only ever showed
-//   a "coming soon" state.
+// - 5 Dec 2026, OWNER ORDER (owner approved in chat, "haa"): the
+//   Day 6 rule is reversed for the FULL /support page too — the
+//   bKash/Nagad number is shown DIRECTLY on the page with a
+//   one-click Copy Number button, exactly like the modal. The store
+//   buy flow and the modal already show the number publicly, so
+//   hiding it on the page only added donor friction.
 // Copying is click-only (SSR-safe: no navigator access at render
 // time) with a textarea fallback where clipboard.writeText is
 // unavailable. The number itself always comes from
@@ -56,9 +57,9 @@ async function copyText(text: string): Promise<boolean> {
 }
 
 /** Copy-to-clipboard button for a payment number. Used by the
- *  support modal (compact): the number is shown directly there per
- *  the owner's 27 Nov 2026 order. The full support page still
- *  hides the number (Day 6 rule). */
+ *  support modal (compact) and by the full support page (owner
+ *  orders 27 Nov + 5 Dec 2026): the number is shown directly there
+ *  with a one-click copy. */
 export function CopyNumberButton({ number }: { number: string }) {
   const { t } = useLanguage();
   const [copied, setCopied] = useState(false);
@@ -120,6 +121,10 @@ function CompactMethodCard({ method }: { method: DonationMethod }) {
   );
 }
 
+/** Full-page card (non-compact): bKash / Nagad only — Personal
+ *  account, Send Money, the number shown directly, one-click copy
+ *  (owner order 5 Dec 2026 — the Day 6 page-hides-number rule is
+ *  reversed, same as the modal since 27 Nov 2026). */
 function MethodCard({ method }: { method: DonationMethod }) {
   const { t } = useLanguage();
   return (
@@ -133,15 +138,21 @@ function MethodCard({ method }: { method: DonationMethod }) {
         </p>
       ) : (
         <>
-          <p style={{ margin: '0 0 8px', color: 'var(--muted)', fontSize: 14, lineHeight: 1.7 }}>
-            {t({
-              bn: 'পেমেন্টের নম্বর WhatsApp-এ জানিয়ে দেওয়া হবে।',
-              en: 'The payment number will be shared on WhatsApp.',
-            })}
+          <p style={{ margin: '0 0 6px', color: 'var(--muted)', fontSize: 14 }}>
+            Personal • Send Money
           </p>
-          <Link to="/whatsapp" className="ev-btn ev-btn-sm">
-            {t({ bn: 'WhatsApp-এ পেমেন্ট করুন', en: 'Pay via WhatsApp' })}
-          </Link>
+          <p
+            style={{
+              margin: '0 0 10px',
+              fontWeight: 700,
+              fontSize: 17,
+              letterSpacing: 0.5,
+              wordBreak: 'break-all',
+            }}
+          >
+            {method.number}
+          </p>
+          <CopyNumberButton number={method.number} />
         </>
       )}
     </div>
@@ -201,10 +212,19 @@ export default function DonationMethods({ compact = false }: { compact?: boolean
           <MethodCard key={m.id} method={m} />
         ))}
       </div>
+      <p style={{ margin: '10px 0 0' }}>
+        <Link
+          to="/whatsapp"
+          className="ev-btn"
+          style={{ display: 'block', textAlign: 'center' }}
+        >
+          {t({ bn: 'পেমেন্ট করে WhatsApp-এ জানান', en: 'Let us know on WhatsApp after paying' })}
+        </Link>
+      </p>
       <p style={{ margin: '10px 0 0', color: 'var(--muted)', fontSize: 13, lineHeight: 1.6 }}>
         {t({
-          bn: 'বিকাশ ও নগদ — পেমেন্টের নম্বর WhatsApp-এ জানিয়ে দেওয়া হবে।',
-          en: 'bKash and Nagad — the payment number will be shared on WhatsApp.',
+          bn: 'নম্বর কপি করে বিকাশ/নগদ অ্যাপ থেকে Send Money করুন, তারপর উপরের বাটনে WhatsApp-এ জানান।',
+          en: 'Copy the number, send money from the bKash/Nagad app, then let us know on WhatsApp above.',
         })}
       </p>
     </div>
